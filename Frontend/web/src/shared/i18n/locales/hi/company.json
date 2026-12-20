@@ -1,0 +1,95 @@
+{
+  "what": "the company profile",
+  "notSet": "Not set",
+  "page": {
+    "title": "Company profile",
+    "description": "How your company appears on documents and in the app."
+  },
+  "banner": {
+    "title_one": "{{count}} required detail is still missing",
+    "title_other": "{{count}} required details are still missing"
+  },
+  "section": {
+    "identity": "व्यवसाय विवरण",
+    "tax": "जीएसटी और कर",
+    "address": "Address",
+    "contact": "Contact"
+  },
+  "field": {
+    "name": {
+      "label": "Company name"
+    },
+    "legalName": {
+      "label": "Legal name"
+    },
+    "entityType": {
+      "label": "Type of entity",
+      "none": "Not set"
+    },
+    "financialYearStartMonth": {
+      "label": "Financial year starts in",
+      "locked": "Locked: this company already has a financial year."
+    },
+    "gstin": {
+      "label": "GSTIN"
+    },
+    "pan": {
+      "label": "PAN"
+    },
+    "addressLine1": {
+      "label": "Address line 1"
+    },
+    "addressLine2": {
+      "label": "Address line 2"
+    },
+    "city": {
+      "label": "City"
+    },
+    "stateCode": {
+      "label": "State",
+      "placeholder": "Select a state",
+      "option": "{{code}} {{name}}"
+    },
+    "pincode": {
+      "label": "Pincode"
+    },
+    "phone": {
+      "label": "Phone"
+    },
+    "email": {
+      "label": "Email"
+    },
+    "currency": {
+      "label": "Currency"
+    }
+  },
+  "action": {
+    "save": "Save changes"
+  },
+  "toast": {
+    "saved": "Company profile saved"
+  },
+  "error": {
+    "gstinPanMismatch": "The PAN inside the GSTIN does not match the PAN."
+  },
+  "logo": {
+    "heading": "Logo",
+    "alt": "Logo of {{name}}",
+    "none": "No logo yet.",
+    "hint": "PNG, JPEG or WebP, up to 1 MB. Drop a file here or choose one.",
+    "choose": "Choose a logo",
+    "replace": "Replace logo",
+    "remove": "Remove logo",
+    "removeTitle": "Remove the logo?",
+    "removeBody": "Documents will go without a logo until you upload another.",
+    "toast": {
+      "uploaded": "Logo uploaded",
+      "removed": "Logo removed"
+    },
+    "error": {
+      "type": "The logo must be a PNG, JPEG or WebP image.",
+      "size": "The logo is larger than 1 MB. Choose a smaller file.",
+      "upload": "The file couldn't be uploaded. Please try again."
+    }
+  }
+}

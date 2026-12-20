@@ -1,0 +1,117 @@
+import { z } from 'zod';
+
+import { listQuery, paginated } from '../pagination.js';
+
+/**
+ * T-0702 — members and roles: the contract for company users, firm staff, role
+ * changes, deactivation, and the user's own profile. The API validates and
+ * serialises with these; the web (T-0705) parses with the same schemas.
+ *
+ * Additive only. `firmMember` / `FirmMember` in `practice` is the T-0601 shape
+ * and is untouched: `caFirmMember` below is its superset (D8).
+ */
+
+/** The languages a user can store. The web's SUPPORTED_LOCALES re-points here in T-0705. */
+export const localeCode = z.enum(['en', 'hi']);
+export type LocaleCode = z.infer<typeof localeCode>;
+
+export const memberStatus = z.enum(['active', 'deactivated']);
+export type MemberStatus = z.infer<typeof memberStatus>;
+
+export const accountStatus = z.enum(['invited', 'active', 'suspended', 'disabled']);
+
+export const memberRole = z.object({
+  assignmentId: z.string().uuid(),
+  roleId: z.string().uuid(),
+  slug: z.string(),
+  name: z.string(),
+});
+export type MemberRole = z.infer<typeof memberRole>;
+
+export const previousRole = z.object({ roleId: z.string().uuid(), slug: z.string(), name: z.string() });
+export type PreviousRole = z.infer<typeof previousRole>;
+
+export const member = z.object({
+  userId: z.string().uuid(),
+  fullName: z.string(),
+  email: z.string(),
+  phone: z.string().nullable(),
+  accountStatus: accountStatus,
+  memberStatus,
+  roles: z.array(memberRole),
+  previousRoles: z.array(previousRole),
+  joinedAt: z.string(),
+  deactivatedAt: z.string().nullable(),
+  deactivatedBy: z.object({ userId: z.string().uuid(), fullName: z.string() }).nullable(),
+  isSelf: z.boolean(),
+});
+export type Member = z.infer<typeof member>;
+export const memberList = paginated(member);
+
+/** A firm member adds `firmWide` (T-0601 D3: holds `company.create` at the firm). */
+export const caFirmMember = member.extend({ firmWide: z.boolean() });
+export type CaFirmMember = z.infer<typeof caFirmMember>;
+export const caFirmMemberList = paginated(caFirmMember);
+
+export const assignableRole = z.object({
+  roleId: z.string().uuid(),
+  slug: z.string(),
+  name: z.string(),
+  description: z.string().nullable(),
+  isSystem: z.boolean(),
+  assignable: z.boolean(),
+  reason: z.literal('EXCEEDS_GRANTOR').optional(),
+});
+export type AssignableRole = z.infer<typeof assignableRole>;
+export const assignableRoleList = z.array(assignableRole);
+
+export const memberListQuery = listQuery.extend({
+  status: z.enum(['active', 'deactivated', 'all']).default('active'),
+});
+export type MemberListQuery = z.infer<typeof memberListQuery>;
+
+export const companyMemberParams = z.object({ id: z.string().uuid() });
+export const companyMemberUserParams = z.object({ id: z.string().uuid(), userId: z.string().uuid() });
+export const caFirmMemberParams = z.object({ firmId: z.string().uuid() });
+export const caFirmMemberUserParams = z.object({ firmId: z.string().uuid(), userId: z.string().uuid() });
+
+const roleIdList = z.array(z.string().uuid()).min(1).max(10);
+const unique = (ids: string[]) => new Set(ids).size === ids.length;
+
+/** `PUT …/members/:userId/roles` — replaces the active set. */
+export const setMemberRolesBody = z.object({
+  roleIds: roleIdList.refine(unique, { message: 'roleIds must be unique' }),
+});
+export type SetMemberRolesBody = z.infer<typeof setMemberRolesBody>;
+
+/** `POST …/members/:userId/reactivate` — defaults to the roles held before deactivation. */
+export const reactivateMemberBody = z.object({
+  roleIds: roleIdList.refine(unique, { message: 'roleIds must be unique' }).optional(),
+});
+export type ReactivateMemberBody = z.infer<typeof reactivateMemberBody>;
+
+export const reactivatedMember = member.extend({ skippedRoleIds: z.array(z.string().uuid()) });
+export const reactivatedCaFirmMember = caFirmMember.extend({ skippedRoleIds: z.array(z.string().uuid()) });
+
+// ---------------------------------------------------------------- /me/profile
+
+export const phoneNumber = z.string().regex(/^\+?[0-9]{10,15}$/);
+
+export const profile = z.object({
+  id: z.string().uuid(),
+  email: z.string(),
+  fullName: z.string(),
+  phone: z.string().nullable(),
+  locale: localeCode.nullable(),
+  mfaEnabled: z.boolean(),
+});
+export type Profile = z.infer<typeof profile>;
+
+export const updateProfileBody = z
+  .object({
+    fullName: z.string().trim().min(1).max(120).optional(),
+    phone: phoneNumber.nullable().optional(),
+    locale: localeCode.nullable().optional(),
+  })
+  .refine((body) => Object.values(body).some((value) => value !== undefined), { message: 'At least one field is required' });
+export type UpdateProfileBody = z.infer<typeof updateProfileBody>;

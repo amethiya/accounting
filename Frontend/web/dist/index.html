@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Static fallback only, shown for the instant before main.tsx sets the
+         real, brand-specific title (HANDOFF §7.3 — never hardcode "BooksERP"
+         in UI chrome). Keep this generic. -->
+    <title>User Portal</title>
+    <script>
+      // Pre-paint theme-mode bootstrap (T-0311 D1). Runs before the module script,
+      // synchronously, so `data-theme` is set before first paint — this is what
+      // prevents a white flash when the OS is in dark mode. No colour values here on
+      // purpose: only `color-scheme` (a browser-native hint, not a hex) can affect the
+      // canvas before any CSS has loaded. Wrapped in try/catch because a private-mode
+      // or storage-disabled browser must still render, just without a saved
+      // preference. The key string below is duplicated (deliberately) in
+      // `shared/lib/theme-mode.ts`'s `THEME_MODE_STORAGE_KEY` constant — a test
+      // asserts the two stay equal.
+      (function () {
+        var mode = 'light';
+        try {
+          var stored = window.localStorage.getItem('booksERP.web.themeMode');
+          if (stored === 'light' || stored === 'dark') {
+            mode = stored;
+          } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            mode = 'dark';
+          }
+        } catch (e) {
+          // Storage/matchMedia unavailable — fall back to light.
+        }
+        document.documentElement.dataset.theme = mode;
+        document.documentElement.style.colorScheme = mode;
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-CfuTzF0Z.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-BZQZZ0Iw.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-d3i0T9Dx.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

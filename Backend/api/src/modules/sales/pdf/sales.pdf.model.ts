@@ -1,0 +1,290 @@
+import { INDIAN_STATES, type CompanyProfile, type PrintView, type SalesDocType, type SalesDocumentDetail } from '@books/shared';
+import { Decimal } from 'decimal.js';
+import type { TFunction } from 'i18next';
+
+import { amountInWords } from '../../../lib/amount-in-words.js';
+import { formatAmount, formatDate, formatPercent, formatQuantity, formatRate, formatRupees } from '../../../lib/format.js';
+import type { DocumentBrand } from '../../branding/branding.service.js';
+
+/**
+ * T-1307 D7: the print model of a sales document. A pure function of what the service gathered (the document
+ * detail, the company profile, the print settings, the bank account, the logo, the brand): no database, no
+ * HTTP. Values are already formatted (D10: lakh/crore grouping, Latin digits, DD-MM-YYYY) and labels are
+ * resolved through the `documents` translator, so the template only lays them out.
+ */
+export type CopyKind = 'original' | 'duplicate' | 'triplicate';
+
+export interface PdfBankDetails {
+  name: string;
+  bankName: string | null;
+  accountNumber: string;
+  ifsc: string;
+  branch: string | null;
+}
+
+export interface PdfModelInput {
+  t: TFunction;
+  detail: SalesDocumentDetail;
+  profile: CompanyProfile;
+  print: PrintView;
+  bank: PdfBankDetails | null;
+  /** A `data:` URI of the company's logo, or null. */
+  logoDataUri: string | null;
+  brand: DocumentBrand;
+  locale: string;
+  copy: CopyKind;
+}
+
+export interface PdfParty {
+  name: string;
+  addressLines: string[];
+  gstin: string | null;
+  pan: string | null;
+  stateText: string | null;
+  phone: string | null;
+  email: string | null;
+}
+
+export interface PdfLine {
+  serial: string;
+  item: string;
+  description: string | null;
+  hsn: string;
+  quantity: string;
+  unit: string;
+  rate: string;
+  discount: string;
+  taxable: string;
+  gstRate: string;
+  /** CGST (or IGST) cell; for an intra-state document `half` is the SGST/UTGST cell. */
+  first: { amount: string; rate: string };
+  half: { amount: string; rate: string } | null;
+  cess: string;
+  total: string;
+}
+
+export interface PdfBreakupRow {
+  rate: string;
+  taxable: string;
+  first: string;
+  half: string | null;
+  cess: string;
+  totalTax: string;
+}
+
+export interface PdfModel {
+  t: TFunction;
+  locale: string;
+  brand: DocumentBrand;
+  docType: SalesDocType;
+  title: string;
+  copyLabel: string | null;
+  watermark: string | null;
+  paper: 'A4' | 'A5';
+  logoDataUri: string | null;
+  supplier: PdfParty;
+  customer: PdfParty;
+  shipTo: { name: string | null; addressLines: string[]; stateText: string | null } | null;
+  meta: Array<{ label: string; value: string }>;
+  regime: 'intra' | 'inter';
+  firstTaxLabel: string;
+  halfTaxLabel: string;
+  showCess: boolean;
+  lines: PdfLine[];
+  totals: Array<{ label: string; value: string; strong: boolean }>;
+  breakup: PdfBreakupRow[];
+  amountInWords: string;
+  notes: string | null;
+  terms: string | null;
+  bank: Array<{ label: string; value: string }> | null;
+  signature: { forCompany: string; label: string } | null;
+  footer: string | null;
+}
+
+const TITLE_KEY = {
+  sales_invoice: 'title.taxInvoice',
+  credit_note: 'title.creditNote',
+  quotation: 'title.quotation',
+  sales_order: 'title.salesOrder',
+  delivery_challan: 'title.deliveryChallan',
+} as const satisfies Record<SalesDocType, string>;
+
+const NUMBER_LABEL_KEY = {
+  sales_invoice: 'label.invoiceNumber',
+  credit_note: 'label.creditNoteNumber',
+  quotation: 'label.quotationNumber',
+  sales_order: 'label.salesOrderNumber',
+  delivery_challan: 'label.challanNumber',
+} as const satisfies Record<SalesDocType, string>;
+
+/** Types that carry a copy label (Q-SAL-18 A, Rule 48 practice for goods). */
+const COPY_TYPES: readonly SalesDocType[] = ['sales_invoice', 'delivery_challan'];
+/** GST documents: they state whether reverse charge applies. */
+const GST_TYPES: readonly SalesDocType[] = ['sales_invoice', 'credit_note'];
+
+const isZero = (amount: string): boolean => !/[1-9]/.test(amount);
+
+/** "Maharashtra (27)"; a code outside the list prints as the bare code. */
+export function stateText(code: string | null | undefined): string | null {
+  if (!code) return null;
+  const state = INDIAN_STATES.find((s) => s.code === code);
+  return state ? `${state.name} (${code})` : code;
+}
+
+const splitLines = (text: string | null | undefined): string[] =>
+  (text ?? '').split(/\r?\n/).map((l) => l.trim()).filter((l) => l !== '');
+
+function supplierOf(input: PdfModelInput): PdfParty {
+  const { profile, detail } = input;
+  const cityLine = [profile.city, profile.pincode].filter((x): x is string => !!x).join(' ');
+  return {
+    name: profile.legalName ?? profile.name,
+    addressLines: [profile.addressLine1, profile.addressLine2, cityLine].filter((x): x is string => !!x && x !== ''),
+    gstin: detail.supplier.gstin ?? profile.gstin,
+    pan: profile.pan,
+    stateText: stateText(detail.supplier.stateCode ?? profile.stateCode),
+    phone: profile.phone,
+    email: profile.email,
+  };
+}
+
+function watermarkOf(input: PdfModelInput): string | null {
+  const { detail, print, t } = input;
+  if (detail.status === 'voided') return t('watermark.cancelled');
+  if (detail.number === null) return t('watermark.draft');
+  const state = detail.review?.state;
+  // Q-REV-04 A: a submitted invoice prints with no marking unless the company switched the watermark on.
+  if (print.watermarkPendingReview && (state === 'submitted' || state === 'returned')) return t('watermark.pendingReview');
+  return null;
+}
+
+function metaOf(input: PdfModelInput): PdfModel['meta'] {
+  const { detail, t } = input;
+  const rows: PdfModel['meta'] = [];
+  const add = (label: string, value: string | null | undefined): void => {
+    if (value) rows.push({ label, value });
+  };
+  add(t(NUMBER_LABEL_KEY[detail.docType]), detail.number);
+  add(t('label.date'), formatDate(detail.date));
+  if (detail.docType === 'sales_invoice') add(t('label.dueDate'), formatDate(detail.dueDate));
+  if (detail.docType === 'quotation') add(t('label.validUntil'), formatDate(detail.validUntil));
+  add(t('label.placeOfSupply'), stateText(detail.placeOfSupply));
+  add(t('label.customerReference'), detail.customerReference);
+  add(t('label.customerReferenceDate'), formatDate(detail.customerReferenceDate));
+  if (detail.docType === 'credit_note' && detail.originalInvoice) {
+    add(t('label.originalInvoice'), detail.originalInvoice.number);
+    add(t('label.originalInvoiceDate'), formatDate(detail.originalInvoice.date));
+    add(t('label.reason'), detail.reason);
+  }
+  if (GST_TYPES.includes(detail.docType)) add(t('label.reverseCharge'), t('label.no'));
+  return rows;
+}
+
+export function buildPdfModel(input: PdfModelInput): PdfModel {
+  const { t, detail, print, bank, brand } = input;
+  const intra = detail.taxRegime === 'intra';
+  const halfLabel = detail.stateHalfLabel === 'UTGST' ? t('table.utgst') : t('table.sgst');
+  const showCess = detail.lines.some((l) => !isZero(l.cessAmount)) || !isZero(detail.totals.cessTotal);
+
+  const lines: PdfLine[] = detail.lines.map((l, i) => {
+    const isQuantity = l.lineKind === 'quantity';
+    return {
+      serial: String(i + 1),
+      item: l.item.name,
+      description: l.description,
+      hsn: l.hsnCode ?? '',
+      quantity: isQuantity && l.quantity !== null ? formatQuantity(l.quantity) : '',
+      unit: isQuantity ? l.item.unit : '',
+      rate: isQuantity && l.rate !== null ? formatRate(l.rate) : '',
+      discount: isZero(l.discountAmount) ? '' : formatAmount(l.discountAmount),
+      taxable: formatAmount(l.taxableAmount),
+      gstRate: formatPercent(l.taxRate.rate),
+      first: intra ? { amount: formatAmount(l.cgstAmount), rate: formatPercent(l.cgstRate) } : { amount: formatAmount(l.igstAmount), rate: formatPercent(l.igstRate) },
+      half: intra ? { amount: formatAmount(l.sgstAmount), rate: formatPercent(l.sgstRate) } : null,
+      cess: formatAmount(l.cessAmount),
+      total: formatAmount(l.lineTotal),
+    };
+  });
+
+  const totals: PdfModel['totals'] = [];
+  const row = (label: string, value: string, strong = false): void => {
+    totals.push({ label, value, strong });
+  };
+  if (!isZero(detail.totals.discountTotal)) row(t('totals.discount'), formatRupees(detail.totals.discountTotal));
+  row(t('totals.taxable'), formatRupees(detail.totals.taxableTotal));
+  if (intra) {
+    row(t('totals.cgst'), formatRupees(detail.totals.cgstTotal));
+    row(detail.stateHalfLabel === 'UTGST' ? t('totals.utgst') : t('totals.sgst'), formatRupees(detail.totals.sgstTotal));
+  } else {
+    row(t('totals.igst'), formatRupees(detail.totals.igstTotal));
+  }
+  if (showCess) row(t('totals.cess'), formatRupees(detail.totals.cessTotal));
+  if (!isZero(detail.totals.roundOff)) row(t('totals.roundOff'), formatRupees(detail.totals.roundOff));
+  row(t('totals.grandTotal'), formatRupees(detail.totals.grandTotal), true);
+
+  const breakup: PdfBreakupRow[] = detail.breakup.map((b) => {
+    const firstAmount = intra ? b.cgst : b.igst;
+    const halfAmount = intra ? b.sgst : '0.00';
+    const totalTax = [firstAmount, halfAmount, b.cess].reduce((s, v) => s.plus(v), new Decimal(0));
+    return {
+      rate: formatPercent(b.taxRate),
+      taxable: formatAmount(b.taxable),
+      first: formatAmount(firstAmount),
+      half: intra ? formatAmount(halfAmount) : null,
+      cess: formatAmount(b.cess),
+      totalTax: formatAmount(totalTax.toFixed(2)),
+    };
+  });
+
+  const shipTo = detail.shipTo
+    ? { name: detail.shipTo.name, addressLines: splitLines(detail.shipTo.address), stateText: stateText(detail.shipTo.stateCode) }
+    : null;
+
+  return {
+    t,
+    locale: input.locale,
+    brand,
+    docType: detail.docType,
+    title: t(TITLE_KEY[detail.docType]),
+    copyLabel: COPY_TYPES.includes(detail.docType) ? t(`copy.${input.copy}`) : null,
+    watermark: watermarkOf(input),
+    paper: print.paperSize === 'a5' ? 'A5' : 'A4',
+    logoDataUri: print.showLogo ? input.logoDataUri : null,
+    supplier: supplierOf(input),
+    customer: {
+      name: detail.customerSnapshot.name,
+      addressLines: splitLines(detail.customerSnapshot.billingAddress),
+      gstin: detail.customerSnapshot.gstin,
+      pan: null,
+      stateText: stateText(detail.customerSnapshot.stateCode),
+      phone: null,
+      email: null,
+    },
+    shipTo,
+    meta: metaOf(input),
+    regime: detail.taxRegime,
+    firstTaxLabel: intra ? t('table.cgst') : t('table.igst'),
+    halfTaxLabel: halfLabel,
+    showCess,
+    lines,
+    totals,
+    breakup,
+    amountInWords: amountInWords(detail.totals.grandTotal),
+    notes: detail.notes,
+    terms: detail.terms ?? print.terms,
+    bank:
+      print.showBankDetails && bank
+        ? [
+            { label: t('bank.accountName'), value: bank.name },
+            ...(bank.bankName ? [{ label: t('bank.bankName'), value: bank.bankName }] : []),
+            { label: t('bank.accountNumber'), value: bank.accountNumber },
+            { label: t('bank.ifsc'), value: bank.ifsc },
+            ...(bank.branch ? [{ label: t('bank.branch'), value: bank.branch }] : []),
+          ]
+        : null,
+    signature: print.showSignature
+      ? { forCompany: t('signature.for', { company: input.profile.legalName ?? input.profile.name }), label: print.signatoryLabel ?? t('signature.authorised') }
+      : null,
+    footer: print.footer,
+  };
+}

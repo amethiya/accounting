@@ -1,0 +1,791 @@
+{
+  "layout": {
+    "title": "Banking",
+    "description": "Record the money you receive and pay, and settle it against invoices and bills.",
+    "tabs": {
+      "receipts": "Receipts",
+      "payments": "Payments",
+      "contras": "Contra",
+      "cheques": "Cheques",
+      "reconciliation": "Reconciliation",
+      "onAccount": "On account"
+    },
+    "receivePayment": "Receive payment",
+    "makePayment": "Make payment",
+    "newContra": "New contra entry"
+  },
+  "list": {
+    "draft": "Draft",
+    "numberedOnApproval": "Numbered on approval",
+    "newReceipt": "New receipt",
+    "newPayment": "New payment",
+    "searchPlaceholder": "Search number, party or reference",
+    "whatReceipts": "the receipts",
+    "whatPayments": "the payments",
+    "col": {
+      "number": "Number",
+      "date": "Date",
+      "from": "Received from",
+      "to": "Paid to",
+      "mode": "Mode",
+      "bank": "Bank",
+      "amount": "Amount",
+      "allocated": "Allocated",
+      "onAccount": "On account",
+      "status": "Status",
+      "createdBy": "Created by"
+    },
+    "filter": {
+      "status": "Status",
+      "allStatuses": "All statuses",
+      "review": "Review state",
+      "allReview": "Any review state",
+      "mode": "Payment mode",
+      "allModes": "All modes",
+      "bank": "Bank or cash account",
+      "allBanks": "All accounts",
+      "party": "Party",
+      "partyActive": "Selected party",
+      "from": "From date",
+      "to": "To date",
+      "onAccountOnly": "On account only"
+    },
+    "empty": {
+      "titleReceipts": "No receipts yet",
+      "bodyReceipts": "Record a payment from a customer to settle their invoices.",
+      "titlePayments": "No payments yet",
+      "bodyPayments": "Record a payment to a supplier to settle their bills.",
+      "noMatch": "Nothing matches these filters",
+      "noMatchBody": "Try removing a filter or searching for something else.",
+      "titleContras": "No contra entries yet",
+      "bodyContras": "Record cash put into the bank, cash taken out, or a transfer between two banks."
+    },
+    "newContra": "New contra entry",
+    "whatContras": "contra entries",
+    "resultCount_one": "{{count}} result",
+    "resultCount_other": "{{count}} results",
+    "pageTotal": "Page total"
+  },
+  "entry": {
+    "title": {
+      "newReceipt": "New receipt",
+      "newPayment": "New payment",
+      "editReceipt": "Edit receipt",
+      "editPayment": "Edit payment",
+      "newContra": "New contra entry",
+      "editContra": "Edit contra entry"
+    },
+    "description": {
+      "newReceipt": "Record money received and spread it across the party's open invoices.",
+      "newPayment": "Record money paid and spread it across the party's open bills.",
+      "edit": "Change this draft and save it again.",
+      "newContra": "Move money between two of your cash or bank accounts."
+    },
+    "date": "Date",
+    "receivedInto": "Received into",
+    "paidFrom": "Paid from",
+    "pickLedger": "Pick an account",
+    "ledgerKind": {
+      "cash": "Cash",
+      "bank": "Bank"
+    },
+    "from": "Received from",
+    "to": "Paid to",
+    "fromPlaceholder": "Search a customer or party",
+    "toPlaceholder": "Search a party, or pick a ledger such as Rent",
+    "ledgerNoAllocations": "Paid to a ledger: there is nothing to allocate.",
+    "newParty": "New party",
+    "newPartyBody": "Add the party here and it is picked for this entry.",
+    "amount": "Amount",
+    "mode": "Payment mode",
+    "chequeNumber": "Cheque number",
+    "chequeDate": "Cheque date",
+    "chequeBank": "Cheque drawn on (bank)",
+    "instrumentReference": "Reference",
+    "instrumentReferenceHint": "UTR, UPI or card reference.",
+    "reference": "Your reference",
+    "narration": "Narration",
+    "saveDraft": "Save draft",
+    "saveCorrection": "Save correction",
+    "saveAndSubmit": "Save & submit",
+    "saveAndPost": "Save & post",
+    "fixErrors": "Fix the highlighted fields and try again.",
+    "reload": "Reload",
+    "shortcuts": "Ctrl or Cmd with Enter saves the draft. In the allocation grid, A allocates oldest first and Enter moves down. Press ? for all keys.",
+    "shortcutsButton": "Keyboard shortcuts",
+    "section": {
+      "party": "Party and account",
+      "partyHelp": "Who the money is with, which account it moves through, and the date.",
+      "amount": "Amount and mode",
+      "amountHelp": "How much, and how it is paid: cash, cheque, bank transfer, UPI or card.",
+      "allocateReceipt": "Allocate against invoices",
+      "allocatePayment": "Allocate against bills",
+      "allocateHelp": "Spread the amount over the open documents, oldest first. What is left stays on account.",
+      "notes": "Notes",
+      "accounts": "Accounts",
+      "accountsHelp": "Which account the money leaves, which it enters, and the date."
+    }
+  },
+  "counterparty": {
+    "placeholder": "Search a party",
+    "empty": "No party matches.",
+    "unregistered": "Unregistered",
+    "ledgerHint": "Ledger · {{group}}"
+  },
+  "allocation": {
+    "label": "Open items to allocate",
+    "titleReceipt": "Settle invoices",
+    "titlePayment": "Settle bills and expenses",
+    "oldestFirst": "Allocate oldest first",
+    "clear": "Clear",
+    "empty": "Nothing is open for this party.",
+    "emptyReceipt": "This customer has no open invoices. The whole amount stays on account.",
+    "emptyPayment": "This party has no open bills or expenses. The whole amount stays on account.",
+    "col": {
+      "document": "Document",
+      "date": "Date",
+      "due": "Due",
+      "original": "Original",
+      "balance": "Balance",
+      "pending": "Pending elsewhere",
+      "allocate": "Allocate"
+    },
+    "overdue_one": "{{count}} day overdue",
+    "overdue_other": "{{count}} days overdue",
+    "pendingHint": "Part of this balance is already held by another draft or submission.",
+    "amountOf": "Amount to allocate to {{number}}",
+    "exceedsAmount": "The allocations are more than the amount of {{amount}}."
+  },
+  "advance": {
+    "label": "Advance — no GST",
+    "tooltip": "Recorded without GST on advances; your accountant will review it."
+  },
+  "footer": {
+    "amount": "Amount",
+    "allocated": "Allocated",
+    "onAccount": "On account",
+    "advanceHint": "Whatever is not allocated is recorded as an advance received, without GST.",
+    "onAccountHint": "Whatever is not allocated stays on account with this party."
+  },
+  "postDated": {
+    "note": "Post-dated cheque — it can be posted on or after {{date}}",
+    "postDisabled": "Post-dated cheque — it can be posted on or after {{date}}"
+  },
+  "actions": {
+    "edit": "Edit",
+    "post": "Post",
+    "discard": "Discard draft",
+    "void": "Void",
+    "changeAllocation": "Change allocation",
+    "back": "Back",
+    "more": "More"
+  },
+  "confirmPost": {
+    "title": "Post this {{type}}?",
+    "warning": "This enters your books. A posted entry cannot be edited: void it and enter it again. Its allocations can be changed later.",
+    "reviewTitle": "This needs review first",
+    "reviewBody": "Review is switched on, so it cannot be posted directly. Submit it for review instead and it is numbered when it is approved.",
+    "date": "Date",
+    "from": "Received from",
+    "to": "Paid to",
+    "receivedInto": "Received into",
+    "paidFrom": "Paid from",
+    "mode": "Mode",
+    "chequeDetail": "cheque {{number}} dated {{date}}",
+    "referenceDetail": "ref {{reference}}",
+    "number": "Number",
+    "numberOnPosting": "Assigned on posting",
+    "amount": "Amount",
+    "allocations": "Allocations",
+    "allocated": "Allocated",
+    "balanceAfter": "Balance after",
+    "allocatedTotal": "Total allocated",
+    "noAllocations": "Nothing is allocated.",
+    "onAccount": "On account",
+    "advanceNote": "Recorded as an advance without GST. Your accountant will review it.",
+    "voucher": "Voucher that will be written",
+    "voucherTitle": "{{type}} voucher",
+    "side": "Dr / Cr",
+    "ledger": "Ledger",
+    "voucherAmount": "Amount",
+    "confirm": "Post",
+    "submitInstead": "Submit for review"
+  },
+  "reallocate": {
+    "title": "Change allocation of {{number}}",
+    "body": "Spread the {{amount}} across the open items. The voucher does not change.",
+    "review": "Review change",
+    "confirmTitle": "Confirm the new allocation",
+    "confirmBody": "Check what changes before you save.",
+    "before": "Before",
+    "after": "After",
+    "confirm": "Save allocation",
+    "voucherUnchanged": "The voucher stays as it is; only the settlement of the documents changes."
+  },
+  "void": {
+    "title": "Void this entry?",
+    "body": "{{number}} stays in the register, its voucher is voided, and the documents it settled open again.",
+    "reason": "Reason",
+    "confirm": "Void entry",
+    "reconciled": "Reconciled with the bank statement — undo the match in Reconciliation first.",
+    "consequence1": "The voucher is voided and drops out of the books; no new entry is posted.",
+    "consequence2": "The invoices or bills it settled open again with their balance restored.",
+    "consequence3": "The number stays in the register and cannot be reused."
+  },
+  "discard": {
+    "title": "Discard this draft?",
+    "body": "The draft is dropped and cannot be brought back.",
+    "confirm": "Discard draft",
+    "consequence1": "No voucher is posted and nothing is recorded against any invoice or bill.",
+    "consequence2": "The draft cannot be brought back."
+  },
+  "view": {
+    "what": "this entry",
+    "backReceipts": "Back to receipts",
+    "backPayments": "Back to payments",
+    "backToDocument": "Back to the entry",
+    "postedAs": "Posted as {{number}}.",
+    "draftSaved": "Draft saved.",
+    "edited": "Changes saved.",
+    "submittedAs": "{{number}} was submitted to {{reviewer}} for review.",
+    "discarded": "This draft was discarded.",
+    "cancelled": {
+      "title": "This entry was voided",
+      "body": "Reason: {{reason}}"
+    },
+    "field": {
+      "status": "Status",
+      "number": "Number",
+      "date": "Date",
+      "from": "Received from",
+      "to": "Paid to",
+      "receivedInto": "Received into",
+      "paidFrom": "Paid from",
+      "mode": "Mode",
+      "amount": "Amount",
+      "allocated": "Allocated",
+      "onAccount": "On account",
+      "reference": "Reference",
+      "narration": "Narration",
+      "createdBy": "Created by",
+      "postedAt": "Posted at"
+    },
+    "allocations": {
+      "caption": "Documents settled by this entry",
+      "amount": "Allocated",
+      "currentBalance": "Balance now",
+      "status": "Status",
+      "none": "Nothing is allocated; the whole amount is on account.",
+      "titleReceipt": "Against invoices",
+      "titlePayment": "Against bills",
+      "description": "The documents this entry settles, with what each still owes now."
+    },
+    "history": {
+      "title": "History ({{count}})",
+      "caption": "Allocations released earlier",
+      "releasedOn": "Released",
+      "reason": "Why",
+      "reasonValue": {
+        "reallocated": "Allocation changed",
+        "discarded": "Discarded",
+        "voided": "Voided",
+        "bounced": "Cheque bounced"
+      }
+    },
+    "cheque": {
+      "title": "Cheque",
+      "number": "Cheque number",
+      "date": "Cheque date",
+      "bank": "Bank",
+      "status": "Register status"
+    },
+    "bounce": {
+      "title": "This cheque bounced",
+      "on": "Bounced on {{date}}",
+      "reason": "Reason: {{reason}}",
+      "charges": "Bank charges: {{amount}}",
+      "voucher": "Reversing entry"
+    },
+    "links": {
+      "voucher": "voucher"
+    },
+    "backContras": "Back to contra entries",
+    "bounceAction": "Bounce",
+    "reconciled": {
+      "title": "Reconciled with the bank statement on {{date}}. Undo the match before voiding or bouncing.",
+      "link": "Open the match in Reconciliation"
+    },
+    "detailsTitle": "Details",
+    "summary": {
+      "amountReceived": "Amount received",
+      "amountPaid": "Amount paid",
+      "amountTransferred": "Amount transferred"
+    }
+  },
+  "issues": {
+    "blocking_one": "This cannot be posted yet",
+    "blocking_other": "This cannot be posted yet",
+    "warnings_one": "Check this before you go on",
+    "warnings_other": "Check these before you go on",
+    "unknown": "This could not be explained.",
+    "dateInFuture": "The date {{date}} is in the future (today is {{today}})."
+  },
+  "toast": {
+    "saved": "Saved",
+    "posted": "Posted as {{number}}",
+    "submitted": "Submitted to {{reviewer}} for review — numbered on approval",
+    "submittedNumbered": "Submitted to {{reviewer}} for review as {{number}}",
+    "discarded": "Draft discarded",
+    "voided": "Entry voided",
+    "reallocated": "Allocation changed",
+    "stale": "This entry changed while you were looking. Reload and try again.",
+    "recordedReceipt": "Receipt {{number}} recorded",
+    "recordedPayment": "Payment {{number}} recorded",
+    "viewReceipt": "View receipt",
+    "viewPayment": "View payment"
+  },
+  "shortcuts": {
+    "title": "Keyboard shortcuts",
+    "body": "Record a receipt or payment without the mouse.",
+    "item": {
+      "save": {
+        "keys": "Ctrl/Cmd + Enter",
+        "label": "Save the draft"
+      },
+      "allocateOldest": {
+        "keys": "A (in the grid)",
+        "label": "Allocate oldest first"
+      },
+      "moveDown": {
+        "keys": "Enter (in the grid)",
+        "label": "Move down the Allocate column"
+      },
+      "help": {
+        "keys": "?",
+        "label": "Open this list"
+      }
+    }
+  },
+  "payments": {
+    "title": "Payments",
+    "titleReceived": "Receipts",
+    "original": "Document amount",
+    "adjustments": "Credit and debit notes",
+    "paid": "Paid",
+    "balance": "Balance",
+    "paidAmount": "Paid so far",
+    "caption": "Receipts and payments against this document",
+    "col": {
+      "number": "Number",
+      "date": "Date",
+      "mode": "Mode",
+      "amount": "Amount",
+      "effect": "Effect",
+      "payment": "Payment"
+    },
+    "pendingReview": "Pending review",
+    "bounced": "Bounced",
+    "empty": "Nothing recorded against this document yet.",
+    "loadError": "The payments could not be loaded.",
+    "retry": "Retry",
+    "chequeNo": "cheque {{number}}",
+    "dueBalance": "{{amount}} due",
+    "creditBalance": "{{amount}} in credit",
+    "recordReceipt": "Record receipt",
+    "recordPayment": "Record payment",
+    "recordRefund": "Record refund",
+    "dialog": {
+      "title": "Record receipt for {{number}}",
+      "titleEdit": "Edit receipt for {{number}}",
+      "body": "Money received from {{customer}}. It goes to your accountant for approval; nothing is posted from here.",
+      "invoices": "Customer's open invoices",
+      "noInvoices": "This customer has no open invoices.",
+      "allocateAll": "Allocate the whole amount to invoices",
+      "submitted": "Sent to your accountant for approval",
+      "edit": "Edit",
+      "discard": "Discard",
+      "discardTitle": "Discard this receipt?",
+      "discardBody": "The draft receipt is removed and nothing is recorded against the invoice."
+    },
+    "matchedFrom": "Matched from {{type}} {{number}}",
+    "openVoucher": "Open entry",
+    "onAccountChip": "On account"
+  },
+  "contra": {
+    "from": "From (money goes out of)",
+    "to": "To (money comes into)",
+    "mode": "Mode",
+    "hintEmpty": "Pick both accounts to see what this entry is.",
+    "movement": {
+      "cashDeposit": "Cash deposit",
+      "cashWithdrawal": "Cash withdrawal",
+      "bankTransfer": "Bank transfer",
+      "cashToCash": "Cash transfer"
+    },
+    "chequeNeedsBank": "A cheque needs a bank account in From.",
+    "filterLedger": "Cash or bank account",
+    "allLedgers": "All accounts",
+    "confirm": {
+      "from": "From (credited)",
+      "to": "To (debited)"
+    }
+  },
+  "cheques": {
+    "description": "Every cheque you received or issued, and where it stands. Marking a cheque presented only records that it went to the bank.",
+    "statusAll": "All",
+    "statusGroup": "Filter by status",
+    "directionGroup": "Direction",
+    "searchPlaceholder": "Cheque number, party or document",
+    "what": "the cheque register",
+    "col": {
+      "number": "Cheque no.",
+      "date": "Cheque date",
+      "party": "Party or account",
+      "bank": "Bank",
+      "amount": "Amount",
+      "document": "Document",
+      "status": "Status",
+      "when": "Dates",
+      "actions": "Actions"
+    },
+    "direction": {
+      "received": "Received",
+      "issued": "Issued",
+      "all": "All"
+    },
+    "when": {
+      "presented": "Presented {{date}}",
+      "cleared": "Cleared {{date}}",
+      "bounced": "Bounced {{date}}",
+      "clearedLink": "Open the match in Reconciliation"
+    },
+    "actions": {
+      "openToPost": "Open to post",
+      "markPresented": "Mark presented",
+      "unmark": "Unmark",
+      "bounce": "Bounce"
+    },
+    "presented": {
+      "title": "Mark cheque {{number}} presented",
+      "body": "Record the day this cheque (dated {{date}}) went to the bank. It stays pending until the bank statement matches it.",
+      "date": "Presented on",
+      "confirm": "Mark presented",
+      "dateRequired": "Pick the date it was presented."
+    },
+    "toast": {
+      "presented": "Cheque {{number}} marked presented.",
+      "unmarked": "Cheque {{number}} is pending again.",
+      "bounced": "Cheque {{number}} bounced; the reversing entry is posted."
+    },
+    "filter": {
+      "from": "Cheque date from",
+      "to": "Cheque date to"
+    },
+    "empty": {
+      "title": "No cheques yet",
+      "body": "Cheques you receive or issue in a receipt, payment or contra entry appear here.",
+      "noMatch": "No cheques match these filters",
+      "noMatchBody": "Remove a filter or search for something else."
+    },
+    "bounce": {
+      "title": "Bounce cheque {{number}}",
+      "body": "Record that the bank returned this cheque. Preview shows the reversing entry and the invoices or bills that reopen before anything is posted.",
+      "date": "Bounce date",
+      "reason": "Reason",
+      "quickPicks": "Common reasons",
+      "reasonRequired": "Enter a reason for the bounce.",
+      "dateRequired": "Pick the bounce date.",
+      "reasons": {
+        "insufficientFunds": "Insufficient funds",
+        "signatureMismatch": "Signature mismatch",
+        "paymentStopped": "Payment stopped",
+        "accountClosed": "Account closed"
+      },
+      "charges": "Bank charges (optional)",
+      "chargesLedger": "Charges ledger",
+      "chargesLedgerNone": "Select a ledger",
+      "chargesInvalid": "Enter a valid charge amount.",
+      "chargesLedgerRequired": "Pick the ledger the charges are debited to.",
+      "preview": "Preview",
+      "previewTitle": "Bounce preview",
+      "voucherTitle": "Reversing entry dated {{date}}",
+      "reopenTitle": "Invoices or bills that reopen",
+      "reopens": "Reopens",
+      "balanceAfter": "Balance after",
+      "reopenNone": "No invoice or bill was settled by this cheque.",
+      "warning": "The original entry stays; a reversing entry dated {{date}} is posted. This cannot be undone.",
+      "confirm": "Confirm bounce",
+      "cleared": "Reconciled with the statement — undo the match in Reconciliation first"
+    },
+    "resultCount_one": "{{count}} cheque",
+    "resultCount_other": "{{count}} cheques",
+    "practiceHint": "Your accountant handles changes to posted entries for this company."
+  },
+  "reconciliation": {
+    "last4": "ending {{last4}}",
+    "workspaceDescription": "Match the books against the bank statement and clear the difference.",
+    "asOf": "As of",
+    "uploadStatement": "Upload statement",
+    "readOnly": "You can view this reconciliation. Matching and undoing need the reconcile permissions.",
+    "retry": "Try again",
+    "search": "Search both lists (press / )",
+    "paneSwitch": "Choose a list",
+    "paneBooks": "Books ({{count}})",
+    "paneBank": "Bank ({{count}})",
+    "truncated": "Only the first 2,000 entries of a list are shown. Narrow the date to see the rest.",
+    "noResults": "Nothing matches your search.",
+    "loading": "Loading…",
+    "back": "All bank accounts",
+    "createEntry": "Create entry",
+    "chequeRef": "Cheque {{number}}",
+    "selectBook": "Select book entry {{number}}",
+    "selectLine": "Select bank line of {{date}}",
+    "col": {
+      "in": "In",
+      "out": "Out"
+    },
+    "books": {
+      "title": "In books, not in bank",
+      "empty": "Every book entry is matched with the bank."
+    },
+    "bank": {
+      "title": "In bank, not in books",
+      "empty": "Every bank line is matched with the books."
+    },
+    "matched": {
+      "title": "Matched ({{count}})",
+      "empty": "Nothing has been matched yet.",
+      "clearedOn": "Cleared {{date}}",
+      "postingNote": "Matched by the statement posting; unpost it in Bank statements.",
+      "book": "Books",
+      "bank": "Bank"
+    },
+    "attention": {
+      "title": "Needs attention ({{count}})",
+      "reason": {
+        "voucher_not_posted": "The book entry is no longer posted.",
+        "voucher_changed": "The book entry changed after it was matched.",
+        "line_hidden": "A bank line of this match is no longer available."
+      }
+    },
+    "bar": {
+      "label": "Selected entries",
+      "books": "Books ({{count}})",
+      "bank": "Bank ({{count}})",
+      "gap": "Gap",
+      "clear": "Clear",
+      "setDate": "Set bank date…",
+      "match": "Match",
+      "matchHint": "Tick book entries and bank lines with equal totals to match them."
+    },
+    "bankDate": {
+      "title": "Set bank date",
+      "body_one": "Record the date the bank cleared this entry. No statement line is needed.",
+      "body_other": "Record the date the bank cleared these {{count}} entries. No statement line is needed.",
+      "label": "Bank date",
+      "confirm": "Set bank date",
+      "required": "Choose a date.",
+      "tooEarly": "The bank date cannot be before {{date}}.",
+      "future": "The bank date cannot be in the future."
+    },
+    "auto": {
+      "button": "Auto-match",
+      "title": "Auto-match preview",
+      "body": "These pairs match by cheque or reference, or by amount and date, as of {{date}}. Nothing is matched until you confirm.",
+      "none": "No pairs could be matched automatically.",
+      "pairs": "Proposed pairs",
+      "book": "In books",
+      "bank": "In bank",
+      "ruleReference": "Cheque / reference",
+      "ruleAmount": "Amount and date",
+      "dayGap_one": "{{count}} day apart",
+      "dayGap_other": "{{count}} days apart",
+      "ambiguous_one": "{{count}} entry could not be matched automatically (more than one candidate).",
+      "ambiguous_other": "{{count}} entries could not be matched automatically (more than one candidate).",
+      "confirm_one": "Reconcile {{count}} entry",
+      "confirm_other": "Reconcile {{count}} entries",
+      "done_one": "{{count}} entry reconciled.",
+      "done_other": "{{count}} entries reconciled.",
+      "changed": "The entries changed — previewing again.",
+      "sameDay": "Same day"
+    },
+    "undo": {
+      "button": "Undo",
+      "title": "Undo this match?",
+      "body": "Its book entries and bank lines return to the unmatched lists.",
+      "confirm": "Undo match",
+      "done": "Match undone."
+    },
+    "toast": {
+      "dated_one": "Bank date set for {{count}} entry.",
+      "dated_other": "Bank date set for {{count}} entries.",
+      "matched_one": "{{count}} item matched.",
+      "matched_other": "{{count}} items matched."
+    },
+    "entry": {
+      "titleReceipt": "Receipt from a bank line",
+      "titlePayment": "Payment from a bank line",
+      "body": "Date, amount and bank come from the line. Choose who it is from or to.",
+      "date": "Date",
+      "amount": "Amount",
+      "fromBank": "Bank narration",
+      "receivedFrom": "Received from",
+      "paidTo": "Paid to",
+      "counterpartyHint": "A party, or a ledger such as Interest Received or Bank Charges.",
+      "allocate": "Settle open items",
+      "draftSaved": "Draft saved. It matches the bank line once it is posted.",
+      "posted": "{{number}} posted and matched with the bank line."
+    },
+    "accounts": {
+      "emptyTitle": "No bank accounts yet",
+      "emptyBody": "Add a bank account in Masters to reconcile it with its statements.",
+      "addAccount": "Go to Masters",
+      "pick": "Choose a bank account to reconcile.",
+      "latestStatement": "Latest statement",
+      "lastCleared": "Last cleared",
+      "unmatchedBooks": "Book entries to match",
+      "unmatchedBank": "Bank lines to match",
+      "open": "Reconcile",
+      "noLedger": "Link a ledger in Masters to reconcile this account.",
+      "linkLedger": "Open Masters"
+    }
+  },
+  "brs": {
+    "title": "Bank reconciliation statement",
+    "asOf": "As of {{date}}",
+    "bookBalance": "Balance as per books",
+    "chequesNotPresented": "Cheques issued, not presented",
+    "depositsNotCredited": "Deposits not credited by the bank",
+    "creditsNotInBooks": "Bank credits not in the books",
+    "debitsNotInBooks": "Bank debits not in the books",
+    "computedBank": "Balance as per bank (computed)",
+    "statementClosing": "Closing balance on the statement",
+    "unknown": "Statement balance unknown",
+    "difference": "Difference",
+    "differenceHint": "A difference means statement rows are missing or misread — check the uploads for this period.",
+    "expand": "Show items of {{label}}",
+    "collapse": "Hide items of {{label}}",
+    "items_one": "{{count}} item",
+    "items_other": "{{count}} items"
+  },
+  "onAccount": {
+    "description": "Money received or paid that isn't matched to an invoice or bill yet. Match it so invoices show as paid. Your books don't change.",
+    "stat": {
+      "received": "Unmatched received",
+      "receivedHint": "Money in that no invoice has been matched to yet",
+      "paid": "Unmatched paid",
+      "paidHint": "Money out that no bill or expense has been matched to yet"
+    },
+    "col": {
+      "date": "Date",
+      "number": "Number",
+      "party": "Party",
+      "source": "Source",
+      "type": "Type",
+      "amount": "Amount",
+      "matched": "Matched",
+      "unmatched": "Unmatched",
+      "action": "Action"
+    },
+    "type": {
+      "receipt": "Receipt",
+      "payment": "Payment",
+      "journal": "Journal"
+    },
+    "origin": {
+      "statement": "Bank statement",
+      "manual": "Manual entry",
+      "banking": "Banking"
+    },
+    "filter": {
+      "side": "Money in or out",
+      "allSides": "Received and paid",
+      "received": "Received",
+      "paid": "Paid",
+      "source": "Source",
+      "allSources": "All sources",
+      "showMatched": "Show matched too"
+    },
+    "resultCount_one": "{{count}} entry",
+    "resultCount_other": "{{count}} entries",
+    "what": "the on-account entries",
+    "empty": {
+      "title": "Nothing on account",
+      "body": "Everything received and paid is matched."
+    },
+    "match": "Match",
+    "view": "View",
+    "notice": {
+      "received": "{{amount}} received outside Banking isn't matched yet.",
+      "paid": "{{amount}} paid outside Banking isn't matched yet."
+    },
+    "matchIt": "Match it",
+    "toast": {
+      "saved": "Matches saved"
+    },
+    "drawer": {
+      "title": "Match {{number}}",
+      "bodyReceived": "Match this money received to the customer's open invoices. Your books don't change.",
+      "bodyPaid": "Match this money paid to the supplier's open bills and expenses. Your books don't change.",
+      "bankingBody": "This receipt or payment came from Banking. Its matches are its allocations.",
+      "source": "Money being matched",
+      "leftToMatch": "Left to match",
+      "matchedNow": "Matched now",
+      "current": "Current matches",
+      "noneYet": "Nothing matched yet.",
+      "open": "Open invoices and bills",
+      "remove": "Remove",
+      "removeOf": "Remove the match to {{number}}",
+      "fillOldest": "Fill oldest first",
+      "save": "Save matches",
+      "close": "Close",
+      "changed": "Someone changed these matches. Review and save again.",
+      "tooMuch": "The matches add up to more than the {{amount}} available.",
+      "booksUnchanged": "Matching changes what shows as paid. It does not change your books.",
+      "readOnly": "You can view these matches but not change them.",
+      "practice": "Your accountant matches entries for this company.",
+      "openDocument": "Open {{number}}"
+    }
+  },
+  "settle": {
+    "action": "Settle balance",
+    "title": "Settle balance on {{number}}",
+    "descriptionSales": "{{party}} paid less than the invoice and you accept it. Choose how to close the small balance.",
+    "descriptionPurchase": "You paid {{party}} less than the bill and they accept it. Choose how to close the small balance.",
+    "amountLabel": "Amount to settle",
+    "amountHelp": "Up to the balance of {{balance}}.",
+    "amountRequired": "Enter an amount greater than zero.",
+    "amountTooLarge": "The amount cannot be more than the balance of {{balance}}.",
+    "methodLabel": "How do you want to settle it?",
+    "recommended": "Recommended",
+    "noteSales": "Credit note, reduces GST",
+    "noteSalesHelp": "The note splits this amount across the invoice lines and works out GST for each. You can change it before posting.",
+    "notePurchase": "Debit note, reduces the GST you claimed",
+    "notePurchaseHelp": "The note splits this amount across the bill lines and works out GST for each. You can change it before posting.",
+    "journal": "Write-off journal, GST unchanged",
+    "journalSalesHelp": "The difference goes to an expense ledger such as Discount Allowed. GST stays as it was. You then match the journal to the invoice on the On account page.",
+    "journalPurchaseHelp": "The difference goes to an income ledger such as Discount Received. GST stays as it was. You then match the journal to the bill on the On account page.",
+    "ledgerLabelSales": "Expense ledger for the difference",
+    "ledgerLabelPurchase": "Income ledger for the difference",
+    "ledgerPlaceholder": "Search a ledger",
+    "ledgerEmpty": "No matching ledger",
+    "ledgerSuggested": "Suggested: {{name}}",
+    "ledgerRequired": "Choose a ledger.",
+    "ledgerLoadError": "Ledgers could not be loaded. Close this window and try again.",
+    "noLedger": "There is no matching ledger yet.",
+    "createLedger": "Create a ledger in Masters",
+    "partyLedgerError": "Could not find this party's ledger. Check the party in Masters and try again.",
+    "confirmSalesNote": "Create credit note draft",
+    "confirmPurchaseNote": "Create debit note draft",
+    "confirmJournal": "Open journal",
+    "reasonSales": "Short payment accepted (kasar)",
+    "reasonPurchase": "Short payment to supplier accepted (kasar)",
+    "narration": "Short payment on {{number}}",
+    "banner": "Pre-filled to settle {{amount}}.",
+    "bannerDifference": "Pre-filled to settle {{amount}}. Difference after rounding: {{difference}}.",
+    "remainingTitle": "{{number}} still has {{amount}} to {{verb}}.",
+    "remainingVerbReceive": "receive",
+    "remainingVerbPay": "pay",
+    "remainingAction": "Settle the remaining {{amount}}"
+  }
+}

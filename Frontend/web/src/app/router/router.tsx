@@ -1,0 +1,1022 @@
+import { PROFIT_FIGURE_KEYS } from '@books/shared';
+import { lazy } from 'react';
+import type { ComponentType, LazyExoticComponent } from 'react';
+import { createBrowserRouter, Navigate, Outlet, RouterProvider } from 'react-router-dom';
+
+import { RequireAnyPermission } from './RequireAnyPermission.js';
+import { RequireAuth } from './RequireAuth.js';
+import { RequireMode } from './RequireMode.js';
+import { RequirePermission } from './RequirePermission.js';
+import { AcceptInvitePage } from '../../pages/accept-invite/index.js';
+import { DashboardPage } from '../../pages/dashboard/DashboardPage.js';
+import { LoginPage } from '../../pages/login/LoginPage.js';
+import { NotFoundPage } from '../../pages/not-found/NotFoundPage.js';
+import { APPROVAL_PERMISSIONS, AppShell, SUBMISSION_PERMISSIONS } from '../../widgets/app-shell/index.js';
+
+/**
+ * Route-level code splitting (T-4219 D1): every area's pages and layouts load on demand, one chunk
+ * per page barrel. Login, accept-invite, the app shell and the dashboard stay eager. The names are
+ * unchanged, so the route objects below keep their literal shape for the registry coverage check.
+ */
+/** One lazy page: `key` is the named export of the area barrel the loader returns. */
+function page<M extends Record<string, unknown>, K extends keyof M & string>(
+  load: () => Promise<M>,
+  key: K,
+): LazyExoticComponent<M[K] extends ComponentType<infer P> ? ComponentType<P> : never> {
+  return lazy(() => load().then((m) => ({ default: m[key] as never })));
+}
+const loadAccounting = () => import('../../pages/accounting/index.js');
+const loadApprovals = () => import('../../pages/approvals/index.js');
+const loadApprovalsItem = () => import('../../pages/approvals-item/index.js');
+const loadBankingCheques = () => import('../../pages/banking-cheques/index.js');
+const loadBankingContras = () => import('../../pages/banking-contras/index.js');
+const loadBankingDocument = () => import('../../pages/banking-document/index.js');
+const loadBankingOnAccount = () => import('../../pages/banking-on-account/index.js');
+const loadBankingPayments = () => import('../../pages/banking-payments/index.js');
+const loadBankingReceipts = () => import('../../pages/banking-receipts/index.js');
+const loadBankingReconciliation = () => import('../../pages/banking-reconciliation/index.js');
+const loadBankingReconciliationAccount = () => import('../../pages/banking-reconciliation-account/index.js');
+const loadExpense = () => import('../../pages/expense/index.js');
+const loadExpenseReceipts = () => import('../../pages/expense-receipts/index.js');
+const loadExpenseRecurring = () => import('../../pages/expense-recurring/index.js');
+const loadExpenseRecurringList = () => import('../../pages/expense-recurring-list/index.js');
+const loadExpenses = () => import('../../pages/expenses/index.js');
+const loadFeatureDirectory = () => import('../../pages/feature-directory/index.js');
+const loadInventory = () => import('../../pages/inventory/index.js');
+const loadMasters = () => import('../../pages/masters/index.js');
+const loadPracticeClients = () => import('../../pages/practice-clients/index.js');
+const loadPracticeReview = () => import('../../pages/practice-review/index.js');
+const loadPracticeRequests = () => import('../../pages/practice-requests/index.js');
+const loadPracticeReviewItem = () => import('../../pages/practice-review-item/index.js');
+const loadPracticeTeam = () => import('../../pages/practice-team/index.js');
+const loadPracticeActivity = () => import('../../pages/practice-activity/index.js');
+const loadPurchaseBill = () => import('../../pages/purchase-bill/index.js');
+const loadPurchaseBills = () => import('../../pages/purchase-bills/index.js');
+const loadPurchaseDebitNote = () => import('../../pages/purchase-debit-note/index.js');
+const loadPurchaseDebitNotes = () => import('../../pages/purchase-debit-notes/index.js');
+const loadPurchaseOrder = () => import('../../pages/purchase-order/index.js');
+const loadPurchaseOrders = () => import('../../pages/purchase-orders/index.js');
+const loadReports = () => import('../../pages/reports/index.js');
+const loadSalesCreditNote = () => import('../../pages/sales-credit-note/index.js');
+const loadSalesCreditNotes = () => import('../../pages/sales-credit-notes/index.js');
+const loadSalesDocuments = () => import('../../pages/sales-documents/index.js');
+const loadSalesInvoice = () => import('../../pages/sales-invoice/index.js');
+const loadSalesInvoices = () => import('../../pages/sales-invoices/index.js');
+const loadSalesRecurring = () => import('../../pages/sales-recurring/index.js');
+const loadSettings = () => import('../../pages/settings/index.js');
+const loadSettingsAccess = () => import('../../pages/settings-access/index.js');
+const loadSettingsAudit = () => import('../../pages/settings-audit/index.js');
+const loadGst = () => import('../../pages/gst/index.js');
+const loadGstGstr1 = () => import('../../pages/gst-gstr1/index.js');
+const loadGstGstr3b = () => import('../../pages/gst-gstr3b/index.js');
+const loadGstGstr2b = () => import('../../pages/gst-gstr2b/index.js');
+const loadGstHsnSummary = () => import('../../pages/gst-hsn-summary/index.js');
+const loadSettingsCompany = () => import('../../pages/settings-company/index.js');
+const loadSettingsUsers = () => import('../../pages/settings-users/index.js');
+const loadStatement = () => import('../../pages/statement/index.js');
+const loadRequests = () => import('../../pages/requests/index.js');
+const loadSubmissions = () => import('../../pages/submissions/index.js');
+const loadBankingLayout = () => import('../../widgets/banking-layout/index.js');
+const loadExpensesLayout = () => import('../../widgets/expenses-layout/index.js');
+const loadPurchaseLayout = () => import('../../widgets/purchase-layout/index.js');
+const loadSalesLayout = () => import('../../widgets/sales-layout/index.js');
+const ReportsCentrePage = page(loadReports, 'ReportsCentrePage');
+const OutstandingLayout = page(loadReports, 'OutstandingLayout');
+const OutstandingIndexRedirect = page(loadReports, 'OutstandingIndexRedirect');
+const ReceivablesPage = page(loadReports, 'ReceivablesPage');
+const PayablesPage = page(loadReports, 'PayablesPage');
+const DueDatesPage = page(loadReports, 'DueDatesPage');
+const FollowUpsPage = page(loadReports, 'FollowUpsPage');
+const CashBookPage = page(loadReports, 'CashBookPage');
+const BankBookPage = page(loadReports, 'BankBookPage');
+const JournalRegisterPage = page(loadReports, 'JournalRegisterPage');
+const SalesRegisterPage = page(loadReports, 'SalesRegisterPage');
+const PartyStatementPage = page(loadReports, 'PartyStatementPage');
+const SalesReturnsRegisterPage = page(loadReports, 'SalesReturnsRegisterPage');
+const ItemWiseSalesPage = page(loadReports, 'ItemWiseSalesPage');
+const CustomerSummaryPage = page(loadReports, 'CustomerSummaryPage');
+const QuotationRegisterPage = page(loadReports, 'QuotationRegisterPage');
+const PurchaseRegisterPage = page(loadReports, 'PurchaseRegisterPage');
+const PurchaseReturnsRegisterPage = page(loadReports, 'PurchaseReturnsRegisterPage');
+const ItemWisePurchasesPage = page(loadReports, 'ItemWisePurchasesPage');
+const SupplierSummaryPage = page(loadReports, 'SupplierSummaryPage');
+const ExpenseRegisterPage = page(loadReports, 'ExpenseRegisterPage');
+const ExpenseCategorySummaryPage = page(loadReports, 'ExpenseCategorySummaryPage');
+const ProfitAndLossPage = page(loadReports, 'ProfitAndLossPage');
+const BalanceSheetPage = page(loadReports, 'BalanceSheetPage');
+const CashFlowPage = page(loadReports, 'CashFlowPage');
+const AccountingLayout = page(loadAccounting, 'AccountingLayout');
+const AccountingSettingsPage = page(loadAccounting, 'AccountingSettingsPage');
+const DayBookPage = page(loadAccounting, 'DayBookPage');
+const AccountingLedgersPage = page(loadAccounting, 'LedgersPage');
+const LedgerStatementPage = page(loadAccounting, 'LedgerStatementPage');
+const TrialBalancePage = page(loadAccounting, 'TrialBalancePage');
+const VoucherEntryPage = page(loadAccounting, 'VoucherEntryPage');
+const VoucherPage = page(loadAccounting, 'VoucherPage');
+const VouchersPage = page(loadAccounting, 'VouchersPage');
+const ApprovalsPage = page(loadApprovals, 'ApprovalsPage');
+const ApprovalsItemPage = page(loadApprovalsItem, 'ApprovalsItemPage');
+const BankingChequesPage = page(loadBankingCheques, 'BankingChequesPage');
+const BankingContrasPage = page(loadBankingContras, 'BankingContrasPage');
+const BankingDocumentPage = page(loadBankingDocument, 'BankingDocumentPage');
+const BankingOnAccountPage = page(loadBankingOnAccount, 'BankingOnAccountPage');
+const BankingPaymentsPage = page(loadBankingPayments, 'BankingPaymentsPage');
+const BankingReceiptsPage = page(loadBankingReceipts, 'BankingReceiptsPage');
+const BankingReconciliationPage = page(loadBankingReconciliation, 'BankingReconciliationPage');
+const BankingReconciliationAccountPage = page(loadBankingReconciliationAccount, 'BankingReconciliationAccountPage');
+const ExpensePage = page(loadExpense, 'ExpensePage');
+const ExpenseReceiptsPage = page(loadExpenseReceipts, 'ExpenseReceiptsPage');
+const ExpenseRecurringPage = page(loadExpenseRecurring, 'ExpenseRecurringPage');
+const ExpenseRecurringListPage = page(loadExpenseRecurringList, 'ExpenseRecurringListPage');
+const ExpensesPage = page(loadExpenses, 'ExpensesPage');
+const FeatureDirectoryPage = page(loadFeatureDirectory, 'FeatureDirectoryPage');
+const AdjustmentPage = page(loadInventory, 'AdjustmentPage');
+const AdjustmentsPage = page(loadInventory, 'AdjustmentsPage');
+const GodownsPage = page(loadInventory, 'GodownsPage');
+const InventoryLayout = page(loadInventory, 'InventoryLayout');
+const ItemLedgerPage = page(loadInventory, 'ItemLedgerPage');
+const LowStockPage = page(loadInventory, 'LowStockPage');
+const StockPage = page(loadInventory, 'StockPage');
+const StockValuationPage = page(loadInventory, 'StockValuationPage');
+const TransferPage = page(loadInventory, 'TransferPage');
+const TransfersPage = page(loadInventory, 'TransfersPage');
+const BankAccountsPage = page(loadMasters, 'BankAccountsPage');
+const CustomersPage = page(loadMasters, 'CustomersPage');
+const ExpenseCategoriesPage = page(loadMasters, 'ExpenseCategoriesPage');
+const HsnCodesPage = page(loadMasters, 'HsnCodesPage');
+const ItemsPage = page(loadMasters, 'ItemsPage');
+const LedgerGroupsPage = page(loadMasters, 'LedgerGroupsPage');
+const LedgersPage = page(loadMasters, 'LedgersPage');
+const MastersHubPage = page(loadMasters, 'MastersHubPage');
+const MastersLayout = page(loadMasters, 'MastersLayout');
+const SuppliersPage = page(loadMasters, 'SuppliersPage');
+const TaxRatesPage = page(loadMasters, 'TaxRatesPage');
+const PracticeClientsPage = page(loadPracticeClients, 'PracticeClientsPage');
+const PracticeReviewPage = page(loadPracticeReview, 'PracticeReviewPage');
+const PracticeReviewItemPage = page(loadPracticeReviewItem, 'PracticeReviewItemPage');
+const PracticeRequestsPage = page(loadPracticeRequests, 'PracticeRequestsPage');
+const PracticeRequestPage = page(loadPracticeRequests, 'PracticeRequestPage');
+const PracticeTeamPage = page(loadPracticeTeam, 'PracticeTeamPage');
+const PracticeActivityPage = page(loadPracticeActivity, 'PracticeActivityPage');
+const PurchaseBillPage = page(loadPurchaseBill, 'PurchaseBillPage');
+const PurchaseBillsPage = page(loadPurchaseBills, 'PurchaseBillsPage');
+const PurchaseDebitNotePage = page(loadPurchaseDebitNote, 'PurchaseDebitNotePage');
+const PurchaseDebitNotesPage = page(loadPurchaseDebitNotes, 'PurchaseDebitNotesPage');
+const PurchaseOrderPage = page(loadPurchaseOrder, 'PurchaseOrderPage');
+const PurchaseOrdersPage = page(loadPurchaseOrders, 'PurchaseOrdersPage');
+const SalesCreditNotePage = page(loadSalesCreditNote, 'SalesCreditNotePage');
+const SalesCreditNotesPage = page(loadSalesCreditNotes, 'SalesCreditNotesPage');
+const SalesChallanPage = page(loadSalesDocuments, 'SalesChallanPage');
+const SalesChallansPage = page(loadSalesDocuments, 'SalesChallansPage');
+const SalesOrderPage = page(loadSalesDocuments, 'SalesOrderPage');
+const SalesOrdersPage = page(loadSalesDocuments, 'SalesOrdersPage');
+const SalesQuotationPage = page(loadSalesDocuments, 'SalesQuotationPage');
+const SalesQuotationsPage = page(loadSalesDocuments, 'SalesQuotationsPage');
+const SalesInvoicePage = page(loadSalesInvoice, 'SalesInvoicePage');
+const SalesInvoicesPage = page(loadSalesInvoices, 'SalesInvoicesPage');
+const SalesRecurringListPage = page(loadSalesRecurring, 'SalesRecurringListPage');
+const SalesRecurringPage = page(loadSalesRecurring, 'SalesRecurringPage');
+const SettingsDocumentsPage = page(loadSettings, 'SettingsDocumentsPage');
+const SettingsFeaturesPage = page(loadSettings, 'SettingsFeaturesPage');
+const SettingsInventoryPage = page(loadSettings, 'SettingsInventoryPage');
+const SettingsLanguagePage = page(loadSettings, 'SettingsLanguagePage');
+const SettingsLayout = page(loadSettings, 'SettingsLayout');
+const SettingsNumberingPage = page(loadSettings, 'SettingsNumberingPage');
+const SettingsPrintPage = page(loadSettings, 'SettingsPrintPage');
+const SettingsReviewPage = page(loadSettings, 'SettingsReviewPage');
+const SettingsAccessPage = page(loadSettingsAccess, 'SettingsAccessPage');
+const SettingsAuditPage = page(loadSettingsAudit, 'SettingsAuditPage');
+const GstCentrePage = page(loadGst, 'GstCentrePage');
+const GstSettingsPage = page(loadGst, 'GstSettingsPage');
+const Gstr1Page = page(loadGstGstr1, 'Gstr1Page');
+const Gstr2bPage = page(loadGstGstr2b, 'Gstr2bPage');
+const Gstr3bPage = page(loadGstGstr3b, 'Gstr3bPage');
+const HsnSummaryPage = page(loadGstHsnSummary, 'HsnSummaryPage');
+const SettingsCompanyPage = page(loadSettingsCompany, 'SettingsCompanyPage');
+const SettingsUsersPage = page(loadSettingsUsers, 'SettingsUsersPage');
+const PartiesPage = page(loadStatement, 'PartiesPage');
+const PartyDetailPage = page(loadStatement, 'PartyDetailPage');
+const StatementLayout = page(loadStatement, 'StatementLayout');
+const TransactionsPage = page(loadStatement, 'TransactionsPage');
+const UploadsPage = page(loadStatement, 'UploadsPage');
+const SubmissionsPage = page(loadSubmissions, 'SubmissionsPage');
+const RequestsPage = page(loadRequests, 'RequestsPage');
+const RequestPage = page(loadRequests, 'RequestPage');
+const BankingLayout = page(loadBankingLayout, 'BankingLayout');
+const ExpensesLayout = page(loadExpensesLayout, 'ExpensesLayout');
+const PurchaseLayout = page(loadPurchaseLayout, 'PurchaseLayout');
+const SalesLayout = page(loadSalesLayout, 'SalesLayout');
+
+/**
+ * `/login` is public, outside the app shell. Everything else is nested under
+ * the app-shell layout route and gated by `RequireAuth` — see RequireAuth.tsx.
+ *
+ * Every route below Dashboard is wrapped in `RequirePermission` with the same
+ * D8 key its `NAV_ITEMS` entry uses (`widgets/app-shell/navItems.ts`), so a
+ * deep link to a module the session can't see renders the no-access state
+ * instead of the page (T-0311 WP-D, AC #10). Dashboard itself is never
+ * wrapped — it is the one item `NAV_ITEMS` always shows.
+ *
+ * `/masters` nests `MastersLayout` and its resource routes under the same
+ * `RequirePermission permission="masters.view"` wrapper (see that wrapper's
+ * doc comment). WP-E1 wired Customers/Suppliers/Ledger Groups/Ledgers;
+ * WP-E2 wired Items/Bank Accounts/Tax Rates/HSN-SAC/Expense Categories as
+ * more children of the same route (plus `MastersLayout`'s tab list).
+ *
+ * There is no `/ca-workspace` route: D8 leaves CA Workspace out of `NAV_ITEMS`
+ * entirely (no permission key exists for it yet), and fail-closed applies to
+ * the route too — there is nothing to gate it with, so it isn't routed.
+ *
+ * Only `/` (Dashboard) has a real page; the rest of HANDOFF §4.3's page list
+ * routes to `ComingSoonPage` until its own ticket lands.
+ */
+/**
+ * The developer kit page (T-4004 D12). In `vite build` the mode is `production`, so this condition
+ * is a constant `false` and the branch and its dynamic import are removed: no route and no chunk
+ * ship. `MODE` is checked as well as `DEV` because the repo-root `.env` sets `NODE_ENV=development`,
+ * which makes `import.meta.env.DEV` true even in a build.
+ */
+const DesignShowcasePage = import.meta.env.DEV && import.meta.env.MODE !== 'production'
+  ? lazy(() => import('../../pages/dev-design/index.js').then((module) => ({ default: module.DesignShowcasePage })))
+  : null;
+
+const router = createBrowserRouter([
+  {
+    path: '/login',
+    element: <LoginPage />,
+  },
+  {
+    path: '/accept-invite',
+    element: <AcceptInvitePage />,
+  },
+  {
+    path: '/',
+    element: (
+      <RequireAuth>
+        <AppShell />
+      </RequireAuth>
+    ),
+    children: [
+      { index: true, element: <DashboardPage /> },
+      ...(DesignShowcasePage ? [{ path: '__design', element: <DesignShowcasePage /> }] : []),
+      {
+        path: 'sales',
+        element: (
+          <RequirePermission permission="sales.view">
+            <RequireMode mode="company">
+              <Outlet />
+            </RequireMode>
+          </RequirePermission>
+        ),
+        children: [
+          { index: true, element: <Navigate to="/sales/invoices" replace /> },
+          {
+            element: <SalesLayout />,
+            children: [
+              { path: 'invoices', element: <SalesInvoicesPage /> },
+              { path: 'quotations', element: <SalesQuotationsPage /> },
+              { path: 'orders', element: <SalesOrdersPage /> },
+              { path: 'challans', element: <SalesChallansPage /> },
+              { path: 'credit-notes', element: <SalesCreditNotesPage /> },
+              { path: 'recurring', element: <SalesRecurringListPage /> },
+            ],
+          },
+          {
+            path: 'invoices/new',
+            element: (
+              <RequirePermission permission="sales.create">
+                <SalesInvoicePage />
+              </RequirePermission>
+            ),
+          },
+          { path: 'invoices/:id', element: <SalesInvoicePage /> },
+          {
+            path: 'quotations/new',
+            element: (
+              <RequirePermission permission="sales.create">
+                <SalesQuotationPage />
+              </RequirePermission>
+            ),
+          },
+          { path: 'quotations/:id', element: <SalesQuotationPage /> },
+          {
+            path: 'orders/new',
+            element: (
+              <RequirePermission permission="sales.create">
+                <SalesOrderPage />
+              </RequirePermission>
+            ),
+          },
+          { path: 'orders/:id', element: <SalesOrderPage /> },
+          {
+            path: 'challans/new',
+            element: (
+              <RequirePermission permission="sales.create">
+                <SalesChallanPage />
+              </RequirePermission>
+            ),
+          },
+          { path: 'challans/:id', element: <SalesChallanPage /> },
+          { path: 'credit-notes/:id', element: <SalesCreditNotePage /> },
+          {
+            path: 'recurring/new',
+            element: (
+              <RequirePermission permission="sales.create">
+                <SalesRecurringPage />
+              </RequirePermission>
+            ),
+          },
+          { path: 'recurring/:id', element: <SalesRecurringPage /> },
+        ],
+      },
+      {
+        path: 'purchase',
+        element: (
+          <RequirePermission permission="purchase.view">
+            <Outlet />
+          </RequirePermission>
+        ),
+        children: [
+          { index: true, element: <Navigate to="/purchase/bills" replace /> },
+          {
+            element: <PurchaseLayout />,
+            children: [
+              { path: 'bills', element: <PurchaseBillsPage /> },
+              { path: 'orders', element: <PurchaseOrdersPage /> },
+              { path: 'debit-notes', element: <PurchaseDebitNotesPage /> },
+            ],
+          },
+          {
+            path: 'bills/new',
+            element: (
+              <RequirePermission permission="purchase.create">
+                <PurchaseBillPage />
+              </RequirePermission>
+            ),
+          },
+          { path: 'bills/:id', element: <PurchaseBillPage /> },
+          {
+            path: 'orders/new',
+            element: (
+              <RequirePermission permission="purchase.create">
+                <PurchaseOrderPage />
+              </RequirePermission>
+            ),
+          },
+          { path: 'orders/:id', element: <PurchaseOrderPage /> },
+          { path: 'debit-notes/:id', element: <PurchaseDebitNotePage /> },
+        ],
+      },
+      {
+        path: 'expenses',
+        element: (
+          <RequirePermission permission="expenses.view">
+            <Outlet />
+          </RequirePermission>
+        ),
+        children: [
+          { index: true, element: <Navigate to="/expenses/list" replace /> },
+          {
+            element: <ExpensesLayout />,
+            children: [
+              { path: 'list', element: <ExpensesPage /> },
+              { path: 'receipts', element: <ExpenseReceiptsPage /> },
+              { path: 'recurring', element: <ExpenseRecurringListPage /> },
+            ],
+          },
+          {
+            path: 'new',
+            element: (
+              <RequirePermission permission="expenses.create">
+                <ExpensePage />
+              </RequirePermission>
+            ),
+          },
+          {
+            path: 'recurring/new',
+            element: (
+              <RequirePermission permission="expenses.create">
+                <ExpenseRecurringPage />
+              </RequirePermission>
+            ),
+          },
+          { path: 'recurring/:id', element: <ExpenseRecurringPage /> },
+          { path: ':id', element: <ExpensePage /> },
+        ],
+      },
+      {
+        path: 'banking',
+        element: (
+          <RequirePermission permission="banking.view">
+            <Outlet />
+          </RequirePermission>
+        ),
+        children: [
+          { index: true, element: <Navigate to="/banking/receipts" replace /> },
+          {
+            element: <BankingLayout />,
+            children: [
+              { path: 'receipts', element: <BankingReceiptsPage /> },
+              { path: 'payments', element: <BankingPaymentsPage /> },
+              { path: 'on-account', element: <BankingOnAccountPage /> },
+              { path: 'contras', element: <BankingContrasPage /> },
+              { path: 'cheques', element: <BankingChequesPage /> },
+              { path: 'reconciliation', element: <BankingReconciliationPage /> },
+              { path: 'reconciliation/:bankAccountId', element: <BankingReconciliationAccountPage /> },
+            ],
+          },
+          {
+            path: 'receipts/new',
+            element: (
+              <RequirePermission permission="banking.create">
+                <BankingDocumentPage kind="receipts" />
+              </RequirePermission>
+            ),
+          },
+          { path: 'receipts/:id', element: <BankingDocumentPage kind="receipts" /> },
+          {
+            path: 'payments/new',
+            element: (
+              <RequirePermission permission="banking.create">
+                <BankingDocumentPage kind="payments" />
+              </RequirePermission>
+            ),
+          },
+          { path: 'payments/:id', element: <BankingDocumentPage kind="payments" /> },
+          {
+            path: 'contras/new',
+            element: (
+              <RequirePermission permission="banking.create">
+                <BankingDocumentPage kind="contras" />
+              </RequirePermission>
+            ),
+          },
+          { path: 'contras/:id', element: <BankingDocumentPage kind="contras" /> },
+        ],
+      },
+      {
+        path: 'statement',
+        element: (
+          <RequirePermission permission="statement.view">
+            <StatementLayout />
+          </RequirePermission>
+        ),
+        children: [
+          { index: true, element: <Navigate to="/statement/transactions" replace /> },
+          { path: 'transactions', element: <TransactionsPage /> },
+          { path: 'parties', element: <PartiesPage /> },
+          { path: 'parties/:id', element: <PartyDetailPage /> },
+          { path: 'uploads', element: <UploadsPage /> },
+        ],
+      },
+      {
+        path: 'accounting',
+        element: (
+          <RequirePermission permission="accounting.view">
+            <RequireMode mode="company">
+              <Outlet />
+            </RequireMode>
+          </RequirePermission>
+        ),
+        children: [
+          { index: true, element: <Navigate to="/accounting/vouchers" replace /> },
+          {
+            element: <AccountingLayout />,
+            children: [
+              { path: 'vouchers', element: <VouchersPage /> },
+              {
+                path: 'day-book',
+                element: (
+                  <RequirePermission permission="reports.view">
+                    <DayBookPage />
+                  </RequirePermission>
+                ),
+              },
+              {
+                path: 'ledgers',
+                element: (
+                  <RequirePermission permission="reports.view" allOf={PROFIT_FIGURE_KEYS}>
+                    <Outlet />
+                  </RequirePermission>
+                ),
+                children: [
+                  { index: true, element: <AccountingLedgersPage /> },
+                  { path: ':ledgerId', element: <LedgerStatementPage /> },
+                ],
+              },
+              {
+                path: 'trial-balance',
+                element: (
+                  <RequirePermission permission="reports.view" allOf={PROFIT_FIGURE_KEYS}>
+                    <TrialBalancePage />
+                  </RequirePermission>
+                ),
+              },
+              { path: 'settings', element: <AccountingSettingsPage /> },
+            ],
+          },
+          {
+            path: 'vouchers/new',
+            element: (
+              <RequirePermission permission="accounting.create">
+                <VoucherEntryPage />
+              </RequirePermission>
+            ),
+          },
+          { path: 'vouchers/:id', element: <VoucherPage /> },
+          {
+            path: 'vouchers/:id/edit',
+            element: (
+              <RequirePermission permission="accounting.edit">
+                <VoucherEntryPage />
+              </RequirePermission>
+            ),
+          },
+        ],
+      },
+      {
+        path: 'masters',
+        element: (
+          <RequirePermission permission="masters.view">
+            <MastersLayout />
+          </RequirePermission>
+        ),
+        children: [
+          { index: true, element: <MastersHubPage /> },
+          { path: 'customers', element: <CustomersPage /> },
+          { path: 'suppliers', element: <SuppliersPage /> },
+          { path: 'ledger-groups', element: <LedgerGroupsPage /> },
+          { path: 'ledgers', element: <LedgersPage /> },
+          { path: 'items', element: <ItemsPage /> },
+          { path: 'bank-accounts', element: <BankAccountsPage /> },
+          { path: 'tax-rates', element: <TaxRatesPage /> },
+          { path: 'hsn-codes', element: <HsnCodesPage /> },
+          { path: 'expense-categories', element: <ExpenseCategoriesPage /> },
+        ],
+      },
+      {
+        path: 'submissions',
+        element: (
+          <RequireMode mode="company">
+            <RequireAnyPermission permissions={SUBMISSION_PERMISSIONS}>
+              <SubmissionsPage />
+            </RequireAnyPermission>
+          </RequireMode>
+        ),
+      },
+      {
+        path: 'requests',
+        element: (
+          <RequireMode mode="company">
+            <RequirePermission permission="tasks.view">
+              <Outlet />
+            </RequirePermission>
+          </RequireMode>
+        ),
+        children: [
+          { index: true, element: <RequestsPage /> },
+          { path: ':id', element: <RequestPage /> },
+        ],
+      },
+      {
+        path: 'approvals',
+        element: (
+          <RequireMode mode="company">
+            <RequireAnyPermission permissions={APPROVAL_PERMISSIONS}>
+              <Outlet />
+            </RequireAnyPermission>
+          </RequireMode>
+        ),
+        children: [
+          { index: true, element: <ApprovalsPage /> },
+          { path: ':itemId', element: <ApprovalsItemPage /> },
+        ],
+      },
+      {
+        path: 'outstanding',
+        element: (
+          <RequirePermission permission="reports.view">
+            <RequireMode mode="company">
+              <Outlet />
+            </RequireMode>
+          </RequirePermission>
+        ),
+        children: [
+          { index: true, element: <OutstandingIndexRedirect /> },
+          {
+            element: <OutstandingLayout />,
+            children: [
+              { path: 'receivables', element: <ReceivablesPage /> },
+              { path: 'payables', element: <PayablesPage /> },
+              { path: 'due-dates', element: <DueDatesPage /> },
+              { path: 'follow-ups', element: <FollowUpsPage /> },
+            ],
+          },
+        ],
+      },
+      {
+        path: 'reports',
+        element: (
+          <RequirePermission permission="reports.view">
+            <ReportsCentrePage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'reports/cash-book',
+        element: (
+          <RequirePermission permission="reports.view">
+            <CashBookPage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'reports/bank-book',
+        element: (
+          <RequirePermission permission="reports.view">
+            <BankBookPage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'reports/journal-register',
+        element: (
+          <RequirePermission permission="reports.view">
+            <JournalRegisterPage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'reports/profit-and-loss',
+        element: (
+          <RequirePermission permission="reports.view" allOf={PROFIT_FIGURE_KEYS}>
+            <ProfitAndLossPage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'reports/balance-sheet',
+        element: (
+          <RequirePermission permission="reports.view" allOf={PROFIT_FIGURE_KEYS}>
+            <BalanceSheetPage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'reports/cash-flow',
+        element: (
+          <RequirePermission permission="reports.view" allOf={PROFIT_FIGURE_KEYS}>
+            <CashFlowPage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'reports/party-statement',
+        element: (
+          <RequirePermission permission="reports.view" allOf={PROFIT_FIGURE_KEYS}>
+            <PartyStatementPage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'reports/sales-register',
+        element: (
+          <RequirePermission permission="reports.view">
+            <SalesRegisterPage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'reports/sales-returns',
+        element: (
+          <RequirePermission permission="reports.view">
+            <SalesReturnsRegisterPage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'reports/item-wise-sales',
+        element: (
+          <RequirePermission permission="reports.view">
+            <ItemWiseSalesPage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'reports/customer-summary',
+        element: (
+          <RequirePermission permission="reports.view">
+            <CustomerSummaryPage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'reports/quotation-register',
+        element: (
+          <RequirePermission permission="reports.view">
+            <QuotationRegisterPage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'reports/purchase-register',
+        element: (
+          <RequirePermission permission="reports.view">
+            <PurchaseRegisterPage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'reports/purchase-returns',
+        element: (
+          <RequirePermission permission="reports.view">
+            <PurchaseReturnsRegisterPage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'reports/item-wise-purchases',
+        element: (
+          <RequirePermission permission="reports.view">
+            <ItemWisePurchasesPage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'reports/supplier-summary',
+        element: (
+          <RequirePermission permission="reports.view">
+            <SupplierSummaryPage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'reports/expense-register',
+        element: (
+          <RequirePermission permission="reports.view">
+            <ExpenseRegisterPage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'reports/expense-category-summary',
+        element: (
+          <RequirePermission permission="reports.view">
+            <ExpenseCategorySummaryPage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'gst',
+        element: (
+          <RequirePermission permission="gst.view">
+            <GstCentrePage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'gst/gstr1',
+        element: (
+          <RequirePermission permission="gst.view">
+            <Gstr1Page />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'gst/gstr3b',
+        element: (
+          <RequirePermission permission="gst.view">
+            <Gstr3bPage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'gst/gstr2b',
+        element: (
+          <RequirePermission permission="gst.view">
+            <Gstr2bPage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'gst/hsn-summary',
+        element: (
+          <RequirePermission permission="gst.view">
+            <HsnSummaryPage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'gst/settings',
+        element: (
+          <RequirePermission permission="gst.view">
+            <GstSettingsPage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'inventory',
+        element: (
+          <RequirePermission permission="inventory.view">
+            <InventoryLayout />
+          </RequirePermission>
+        ),
+        children: [
+          { index: true, element: <Navigate to="/inventory/stock" replace /> },
+          { path: 'stock', element: <StockPage /> },
+          { path: 'stock/:itemId', element: <ItemLedgerPage /> },
+          { path: 'reports', element: <Navigate to="/inventory/reports/low-stock" replace /> },
+          { path: 'reports/valuation', element: <StockValuationPage /> },
+          { path: 'reports/low-stock', element: <LowStockPage /> },
+          { path: 'transfers', element: <TransfersPage /> },
+          {
+            path: 'transfers/new',
+            element: (
+              <RequirePermission permission="inventory.create">
+                <TransferPage />
+              </RequirePermission>
+            ),
+          },
+          { path: 'transfers/:id', element: <TransferPage /> },
+          { path: 'adjustments', element: <AdjustmentsPage /> },
+          {
+            path: 'adjustments/new',
+            element: (
+              <RequirePermission permission="inventory.create">
+                <AdjustmentPage />
+              </RequirePermission>
+            ),
+          },
+          { path: 'adjustments/:id', element: <AdjustmentPage /> },
+          { path: 'items', element: <ItemsPage /> },
+          { path: 'godowns', element: <GodownsPage /> },
+        ],
+      },
+      {
+        path: 'practice/clients',
+        element: (
+          <RequirePermission permission="company.view">
+            <RequireMode mode="practice">
+              <PracticeClientsPage />
+            </RequireMode>
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'practice/review',
+        element: (
+          <RequirePermission permission="company.view">
+            <RequireMode mode="practice">
+              <Outlet />
+            </RequireMode>
+          </RequirePermission>
+        ),
+        children: [
+          { index: true, element: <PracticeReviewPage /> },
+          { path: ':companyId/:itemId', element: <PracticeReviewItemPage /> },
+        ],
+      },
+      {
+        path: 'practice/requests',
+        element: (
+          <RequirePermission permission="tasks.view">
+            <RequireMode mode="practice">
+              <Outlet />
+            </RequireMode>
+          </RequirePermission>
+        ),
+        children: [
+          { index: true, element: <PracticeRequestsPage /> },
+          { path: ':companyId/:requestId', element: <PracticeRequestPage /> },
+        ],
+      },
+      {
+        path: 'practice/team',
+        element: (
+          <RequirePermission permission="users.view">
+            <RequireMode mode="practice">
+              <PracticeTeamPage />
+            </RequireMode>
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'practice/activity',
+        element: (
+          <RequirePermission permission="audit.view">
+            <RequireMode mode="practice">
+              <PracticeActivityPage />
+            </RequireMode>
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'settings',
+        element: (
+          <RequireMode mode="company">
+            <SettingsLayout />
+          </RequireMode>
+        ),
+        children: [
+          {
+            path: 'company',
+            element: (
+              <RequirePermission permission="company.view">
+                <SettingsCompanyPage />
+              </RequirePermission>
+            ),
+          },
+          {
+            path: 'users',
+            element: (
+              <RequirePermission permission="users.view">
+                <SettingsUsersPage />
+              </RequirePermission>
+            ),
+          },
+          {
+            path: 'access',
+            element: (
+              <RequirePermission permission="users.view">
+                <SettingsAccessPage />
+              </RequirePermission>
+            ),
+          },
+          {
+            path: 'documents',
+            element: (
+              <RequirePermission permission="settings.view">
+                <SettingsDocumentsPage />
+              </RequirePermission>
+            ),
+          },
+          {
+            path: 'printing',
+            element: (
+              <RequirePermission permission="settings.view">
+                <SettingsPrintPage />
+              </RequirePermission>
+            ),
+          },
+          {
+            path: 'review',
+            element: (
+              <RequirePermission permission="settings.view">
+                <SettingsReviewPage />
+              </RequirePermission>
+            ),
+          },
+          {
+            path: 'numbering',
+            element: (
+              <RequirePermission permission="settings.view">
+                <SettingsNumberingPage />
+              </RequirePermission>
+            ),
+          },
+          {
+            path: 'features',
+            element: (
+              <RequirePermission permission="settings.view">
+                <SettingsFeaturesPage />
+              </RequirePermission>
+            ),
+          },
+          {
+            path: 'inventory',
+            element: (
+              <RequirePermission permission="inventory.view">
+                <SettingsInventoryPage />
+              </RequirePermission>
+            ),
+          },
+          {
+            path: 'language',
+            element: (
+              <RequirePermission permission="settings.view">
+                <SettingsLanguagePage />
+              </RequirePermission>
+            ),
+          },
+          {
+            path: 'audit',
+            element: (
+              <RequirePermission permission="audit.view">
+                <SettingsAuditPage />
+              </RequirePermission>
+            ),
+          },
+        ],
+      },
+      // The All features directory: login only, any mode (T-4106 D1).
+      { path: 'features', element: <FeatureDirectoryPage /> },
+      // Any other address: "not found" inside the shell (T-4006 D6). A signed-out visitor is sent to sign in first.
+      { path: '*', element: <NotFoundPage /> },
+    ],
+  },
+]);
+
+export function AppRouter() {
+  // Opt in to the v7 behaviour now (it was a console warning on every load).
+  return <RouterProvider router={router} future={{ v7_startTransition: true }} />;
+}

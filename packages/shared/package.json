@@ -1,0 +1,29 @@
+{
+  "name": "@books/shared",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./feature-registry": "./src/feature-registry/index.ts",
+    "./fixtures/*": "./fixtures/*"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "lint": "eslint . && tsx scripts/check-feature-registry.ts --validate-only",
+    "registry:check": "tsx scripts/check-feature-registry.ts"
+  },
+  "dependencies": {
+    "decimal.js": "^10.4.3",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@books/config": "workspace:*",
+    "tsx": "^4.19.2",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.4"
+  }
+}

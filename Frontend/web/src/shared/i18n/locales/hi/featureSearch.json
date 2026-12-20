@@ -1,0 +1,88 @@
+{
+  "trigger": {
+    "placeholder": "सुविधाएँ खोजें…",
+    "label": "सुविधाएँ खोजें"
+  },
+  "palette": {
+    "ariaLabel": "सुविधाएँ खोजें",
+    "placeholder": "सुविधा खोजें, जैसे “stock listing” या “record payment”",
+    "description": "स्क्रीन या कार्य खोजने के लिए टाइप करें, फिर खोलने के लिए Enter दबाएँ।"
+  },
+  "groups": {
+    "bestMatch": "सबसे अच्छा मिलान",
+    "recent": "हाल की",
+    "suggested": "सुझाई गई"
+  },
+  "showAll": "सभी {{count}} परिणाम दिखाएँ",
+  "alsoCalled": "इसे यह भी कहते हैं: {{text}}",
+  "chip": {
+    "comingSoon": "जल्द आ रहा है",
+    "turnedOff": "बंद है",
+    "locked": "आपके प्लान में नहीं",
+    "action": "कार्य"
+  },
+  "detail": {
+    "back": "परिणामों पर वापस",
+    "plannedFallback": "यह सुविधा अभी उपलब्ध नहीं है। यह आगे के संस्करण में आएगी।",
+    "lockedNote": "यह सुविधा आपके मौजूदा प्लान में नहीं है। अपने एडमिनिस्ट्रेटर से पूछें।",
+    "useForNow": "अभी {{title}} का उपयोग करें"
+  },
+  "empty": {
+    "title": "“{{query}}” से कोई सुविधा नहीं मिली",
+    "tips": "वर्तनी जाँचें, या दूसरा शब्द आज़माएँ (जैसे “invoice” की जगह “bill”)।",
+    "practiceTip": "कई सुविधाएँ केवल क्लाइंट की बही के अंदर दिखती हैं। ऊपर की पट्टी से किसी क्लाइंट पर जाएँ।",
+    "start": "हर स्क्रीन और कार्य खोजने के लिए टाइप करें।"
+  },
+  "error": {
+    "unavailable": "खोज उपलब्ध नहीं है। पेज फिर से लोड करें।"
+  },
+  "loading": "खोज लोड हो रही है",
+  "howToUse": "उपयोग कैसे करें",
+  "guide": {
+    "howToUse": "उपयोग कैसे करें",
+    "howToUseThisPage": "इस पेज का उपयोग कैसे करें",
+    "howToUseTitle": "{{title}} का उपयोग कैसे करें",
+    "openFeature": "{{title}} खोलें",
+    "searchAll": "सभी सुविधाएँ खोजें",
+    "turnedOff": "यह सुविधा इस कंपनी के लिए बंद है।",
+    "openFeatureSettings": "सुविधा सेटिंग खोलें",
+    "useInterim": "अभी {{title}} का उपयोग करें",
+    "thisPage": "यह पेज",
+    "drawerDescription": "इस सुविधा का उद्देश्य, चरण और सुझाव।"
+  },
+  "directory": {
+    "title": "सभी फीचर",
+    "description": "यहाँ आप जो कुछ कर सकते हैं, क्षेत्र के अनुसार। अपने शब्दों में खोजें।",
+    "searchButton": "खोजें",
+    "filterPlaceholder": "फीचर छानें, जैसे “stock listing”",
+    "status": {
+      "label": "दिखाएँ",
+      "all": "सभी",
+      "available": "उपलब्ध",
+      "comingSoon": "जल्द आ रहा है"
+    },
+    "categoriesLabel": "क्षेत्र",
+    "categoriesNav": "किसी क्षेत्र पर जाएँ",
+    "count_one": "{{count}} फीचर",
+    "count_other": "{{count}} फीचर",
+    "resultCount_one": "{{count}} फीचर दिख रहा है",
+    "resultCount_other": "{{count}} फीचर दिख रहे हैं",
+    "quickActions": "त्वरित कार्य",
+    "open": "खोलें",
+    "howToUse": "उपयोग कैसे करें",
+    "openSettings": "फीचर सेटिंग खोलें",
+    "useForNow": "अभी {{title}} उपयोग करें",
+    "openAria": "{{title}} खोलें",
+    "howToUseAria": "{{title}} का उपयोग कैसे करें",
+    "showAll": "सभी {{count}} नतीजे दिखाएँ",
+    "bestMatch": "“{{query}}” के लिए सबसे अच्छा मेल",
+    "clearFilters": "फ़िल्टर हटाएँ",
+    "noneInStatus": "इस फ़िल्टर के लिए कुछ नहीं है।",
+    "loading": "फीचर लोड हो रहे हैं",
+    "loadError": "फीचर सूची लोड नहीं हो सकी",
+    "loadErrorHint": "कनेक्शन जाँचें और फिर कोशिश करें।",
+    "retry": "फिर कोशिश करें",
+    "browseAll": "सभी फीचर देखें",
+    "emptyAll": "इस दृश्य के लिए अभी कोई फीचर उपलब्ध नहीं है।"
+  }
+}

@@ -1,0 +1,865 @@
+{
+  "layout": {
+    "title": "Sales",
+    "description": "Raise GST invoices, post them or send them to your accountant.",
+    "tabs": {
+      "invoices": "Invoices",
+      "quotations": "Quotations",
+      "orders": "Orders",
+      "challans": "Challans",
+      "creditNotes": "Credit notes",
+      "recurring": "Recurring"
+    }
+  },
+  "list": {
+    "draft": "Draft",
+    "description": "Tax invoices raised to your customers.",
+    "new": "New invoice",
+    "overdue": "Overdue",
+    "searchPlaceholder": "Search number or customer",
+    "what": "the invoices",
+    "col": {
+      "number": "Number",
+      "date": "Date",
+      "customer": "Customer",
+      "placeOfSupply": "Place of supply",
+      "grandTotal": "Total",
+      "dueDate": "Due date",
+      "status": "Status",
+      "createdBy": "Created by"
+    },
+    "filter": {
+      "status": "Status",
+      "review": "Review state",
+      "customer": "Customer",
+      "customerActive": "Selected customer",
+      "from": "From date",
+      "to": "To date",
+      "overdue": "Overdue",
+      "allStatuses": "All statuses",
+      "allReview": "Any review state"
+    },
+    "empty": {
+      "title": "No invoices yet",
+      "body": "Raise your first invoice to see it here.",
+      "noMatch": "No invoices match",
+      "noMatchBody": "Try removing a filter or changing the search."
+    },
+    "resultCount_one": "{{count}} result",
+    "resultCount_other": "{{count}} results",
+    "pageTotal": "Page total"
+  },
+  "entry": {
+    "title": {
+      "new": "New invoice",
+      "edit": "Edit invoice"
+    },
+    "description": {
+      "new": "Pick the customer, type the items and watch GST and the total update as you go.",
+      "edit": "Change the invoice, then save it."
+    },
+    "fixErrors": "Fix the highlighted fields and try again.",
+    "reload": "Reload the invoice",
+    "noCompanyState": "Your company's state is not set, so GST cannot be worked out. Set it in Settings, Company.",
+    "customer": "Customer",
+    "newCustomer": "New customer",
+    "newCustomerBody": "Add the customer here and it is picked for this invoice.",
+    "date": "Invoice date",
+    "dueDate": "Due date",
+    "placeOfSupply": "Place of supply",
+    "pickState": "Choose a state",
+    "interState": "Inter-state — IGST applies",
+    "intraState": "Same state — CGST and SGST apply",
+    "more": "More details",
+    "shipName": "Ship to: name",
+    "shipState": "Ship to: state",
+    "shipAddress": "Ship to: address",
+    "customerReference": "Customer reference (PO number)",
+    "customerReferenceDate": "Customer reference date",
+    "pricesIncludeTax": "Prices include tax",
+    "salesLedger": "Sales ledger",
+    "salesLedgerDefault": "Company default",
+    "godown": "Godown",
+    "pickGodown": "Default godown",
+    "notes": "Notes",
+    "terms": "Terms",
+    "available": "Available:",
+    "moreThanAvailable": "More than the stock available",
+    "addLine": "Add line",
+    "shortcutsButton": "Keyboard shortcuts",
+    "shortcuts": "Enter moves along the line and adds a new one at the end. Ctrl or Cmd with Enter saves the draft. Alt with Backspace removes the line. Press ? for all keys.",
+    "saveCorrection": "Save correction",
+    "saveDraft": "Save draft",
+    "saveAndSubmit": "Save and submit",
+    "saveAndPost": "Save and post",
+    "grid": {
+      "label": "Invoice lines",
+      "number": "#",
+      "item": "Item",
+      "quantity": "Qty",
+      "rate": "Rate",
+      "discount": "Discount",
+      "gst": "GST",
+      "amount": "Amount",
+      "actions": "Actions",
+      "taxable": "Taxable",
+      "tax": "Tax",
+      "total": "Total",
+      "description": "Description",
+      "hsn": "HSN/SAC",
+      "godown": "Godown",
+      "godownInherit": "Invoice godown",
+      "lineN": "Line {{n}}",
+      "removeLine": "Remove line {{n}}",
+      "itemOf": "Item, line {{n}}",
+      "quantityOf": "Quantity, line {{n}}",
+      "rateOf": "Rate, line {{n}}",
+      "discountOf": "Discount, line {{n}}",
+      "discountKindOf": "Discount type, line {{n}}",
+      "discountPercent": "%",
+      "discountAmount": "₹",
+      "gstOf": "GST rate, line {{n}}",
+      "pickRate": "Choose",
+      "gstRequired": "Choose a GST rate",
+      "descriptionOf": "Description, line {{n}}",
+      "hsnOf": "HSN or SAC, line {{n}}",
+      "godownOf": "Godown, line {{n}}",
+      "labelOf": {
+        "sales_invoice": "Invoice lines",
+        "quotation": "Quotation lines",
+        "sales_order": "Order lines",
+        "delivery_challan": "Challan lines"
+      },
+      "godownInheritDispatch": "Dispatch godown",
+      "fromSource": "from {{number}}"
+    },
+    "validUntil": "Valid until",
+    "dispatchGodown": "Dispatch godown",
+    "saveAndIssue": "Save and issue",
+    "dateOf": {
+      "sales_invoice": "Invoice date",
+      "quotation": "Quotation date",
+      "sales_order": "Order date",
+      "delivery_challan": "Challan date"
+    },
+    "dueDays": "Due in (days)",
+    "dueDaysPlaceholder": "Customer or company terms",
+    "section": {
+      "party": "Party and dates",
+      "items": "Items",
+      "notesTerms": "Notes and terms"
+    }
+  },
+  "totals": {
+    "title": "Totals",
+    "live": "Updates as you type",
+    "empty": "Totals appear once a line has an item, a quantity, a rate and a GST rate.",
+    "taxable": "Taxable amount",
+    "discount": "Discount given",
+    "cgst": "CGST",
+    "sgst": "SGST",
+    "utgst": "UTGST",
+    "igst": "IGST",
+    "cess": "Cess",
+    "roundOff": "Round-off",
+    "grandTotal": "Grand total",
+    "breakup": "Tax breakup by rate",
+    "rate": "GST rate"
+  },
+  "confirmPost": {
+    "title": "Post this invoice?",
+    "warning": "This enters your books and moves stock. A posted invoice cannot be edited. Cancel it or raise a credit note instead.",
+    "reviewTitle": "This invoice needs review first",
+    "reviewBody": "Review is switched on for invoices, so it cannot be posted directly. Submit it for review instead.",
+    "customer": "Customer",
+    "placeOfSupply": "Place of supply",
+    "date": "Date",
+    "number": "Number",
+    "numberOnPosting": "Assigned on posting",
+    "voucher": "What will be posted",
+    "side": "Dr/Cr",
+    "ledger": "Ledger",
+    "amount": "Amount",
+    "submitInstead": "Submit for review",
+    "confirm": "Post invoice"
+  },
+  "cancel": {
+    "title": {
+      "sales_invoice": "Cancel this invoice?",
+      "quotation": "Cancel this quotation?",
+      "sales_order": "Cancel this sales order?",
+      "delivery_challan": "Cancel this delivery challan?",
+      "credit_note": "Cancel this credit note?"
+    },
+    "body": {
+      "sales_invoice": "Invoice {{number}} stays in your register as cancelled. Its entry in the books is reversed and the stock comes back. This cannot be undone.",
+      "quotation": "Quotation {{number}} stays in your register as cancelled and can no longer be converted. This cannot be undone.",
+      "sales_order": "Sales order {{number}} stays in your register as cancelled. It cannot be cancelled while challans or invoices made from it are still live. This cannot be undone.",
+      "delivery_challan": "Challan {{number}} stays in your register as cancelled and the stock it took out comes back. If an invoice was made from it, cancel that invoice first. This cannot be undone.",
+      "credit_note": "Credit note {{number}} stays in your register as cancelled. Its entry in the books is reversed and any stock it brought back goes out again. This cannot be undone."
+    },
+    "reason": "Reason for cancelling",
+    "confirm": {
+      "sales_invoice": "Cancel invoice",
+      "quotation": "Cancel quotation",
+      "sales_order": "Cancel order",
+      "delivery_challan": "Cancel challan",
+      "credit_note": "Cancel credit note"
+    },
+    "consequences": {
+      "sales_invoice": "The invoice is reversed in the books and the stock comes back.",
+      "quotation": "The quotation can no longer be converted.",
+      "sales_order": "It cannot be cancelled while challans or invoices made from it are still live.",
+      "delivery_challan": "The stock it took out comes back.",
+      "credit_note": "Its entry in the books is reversed and any stock it brought back goes out again.",
+      "register": "The number stays in your register as cancelled. This cannot be undone."
+    }
+  },
+  "discard": {
+    "title": "Discard this draft?",
+    "body": "The draft is removed and no number is used.",
+    "confirm": "Discard draft",
+    "consequence1": "The draft and its lines are removed.",
+    "consequence2": "No document number is used."
+  },
+  "actions": {
+    "post": "Post",
+    "cancelInvoice": "Cancel",
+    "discard": "Discard draft",
+    "copy": "Copy",
+    "edit": "Edit",
+    "issue": "Issue",
+    "markAccepted": "Mark accepted",
+    "markDeclined": "Mark declined",
+    "reopenQuotation": "Reopen",
+    "closeOrder": "Close order",
+    "reopenOrder": "Reopen order",
+    "more": "More"
+  },
+  "toast": {
+    "posted": "Invoice {{number}} posted",
+    "cancelled": {
+      "sales_invoice": "Invoice cancelled",
+      "quotation": "Quotation cancelled",
+      "sales_order": "Order cancelled",
+      "delivery_challan": "Challan cancelled",
+      "credit_note": "Credit note cancelled"
+    },
+    "discarded": "Draft discarded",
+    "copied": "Copied to a new draft",
+    "saved": "Invoice saved",
+    "submitted": "Submitted to {{reviewer}}",
+    "submittedNumbered": "Submitted to {{reviewer}} as {{number}}",
+    "stale": "This invoice was changed by someone else. It has been reloaded.",
+    "issued": {
+      "quotation": "Quotation {{number}} issued",
+      "sales_order": "Sales order {{number}} issued",
+      "delivery_challan": "Challan {{number}} issued"
+    },
+    "outcome": {
+      "open": "Quotation reopened",
+      "accepted": "Quotation marked accepted",
+      "declined": "Quotation marked declined"
+    },
+    "orderClosed": "Order closed",
+    "orderReopened": "Order reopened"
+  },
+  "issues": {
+    "blocking_one": "This invoice cannot be posted yet",
+    "blocking_other": "This invoice cannot be posted yet",
+    "warnings_one": "Check this before you go on",
+    "warnings_other": "Check these before you go on"
+  },
+  "warning": {
+    "unknown": "Please check this invoice.",
+    "anItem": "an item",
+    "aGodown": "a godown",
+    "SALES_CREDIT_LIMIT_EXCEEDED": "This customer's credit limit is {{limit}}. They already owe {{outstanding}}, and this invoice of {{total}} takes them over it. You can still go on.",
+    "SALES_GSTIN_STATE_MISMATCH": "The customer's GSTIN starts with state code {{gstinState}}, but their state is {{stateCode}}. Check the customer.",
+    "SALES_QUOTATION_EXPIRED": "The quotation was valid until {{validUntil}}.",
+    "SALES_CONVERSION_EXCEEDS_REMAINING": "Line {{lineNo}} is more than the quantity remaining ({{remaining}}).",
+    "STOCK_GOES_NEGATIVE": "{{item}} in {{godown}} would be {{quantity}} on {{date}}. Stock below zero is allowed, but check the quantity.",
+    "DATE_IN_FUTURE": "The invoice date is in the future."
+  },
+  "customerPicker": {
+    "placeholder": "Search customers…",
+    "empty": "No customers found"
+  },
+  "itemPicker": {
+    "placeholder": "Search items…",
+    "empty": "No items found"
+  },
+  "shortcuts": {
+    "title": "Keyboard shortcuts",
+    "body": "Raise an invoice without the mouse.",
+    "item": {
+      "moveCell": {
+        "keys": "Tab",
+        "label": "Move to the next field"
+      },
+      "enter": {
+        "keys": "Enter",
+        "label": "Move along the line"
+      },
+      "addLine": {
+        "keys": "Enter on the last field",
+        "label": "Add a new line"
+      },
+      "removeLine": {
+        "keys": "Alt + Backspace",
+        "label": "Remove the current line"
+      },
+      "saveDraft": {
+        "keys": "Ctrl/Cmd + Enter",
+        "label": "Save the draft"
+      },
+      "help": {
+        "keys": "?",
+        "label": "Show this list"
+      }
+    }
+  },
+  "invoice": {
+    "type": "Invoice",
+    "what": "the invoice",
+    "back": "Back to invoices",
+    "backToDocument": "Back to the invoice",
+    "postedAs": "Posted as {{number}}.",
+    "draftSaved": "Draft saved.",
+    "edited": "Changes saved.",
+    "submittedAs": "Submitted to {{reviewer}} as {{number}}. You can withdraw it until they start reviewing.",
+    "cancelled": {
+      "title": "This invoice was cancelled",
+      "body": "Reason: {{reason}}"
+    },
+    "discarded": "This draft was discarded.",
+    "yes": "Yes",
+    "no": "No",
+    "gstin": "GSTIN {{gstin}}",
+    "regime": {
+      "inter": "Inter-state (IGST)",
+      "intra": "Same state (CGST + SGST)"
+    },
+    "field": {
+      "status": "Status",
+      "number": "Number",
+      "date": "Date",
+      "dueDate": "Due date",
+      "customer": "Customer",
+      "placeOfSupply": "Place of supply",
+      "shipTo": "Ship to",
+      "pricesIncludeTax": "Prices include tax",
+      "customerReference": "Customer reference",
+      "salesLedger": "Sales ledger",
+      "godown": "Godown",
+      "createdBy": "Created by",
+      "issuedAt": "Posted or submitted"
+    },
+    "lines": {
+      "caption": "Invoice lines"
+    },
+    "links": {
+      "copiedFrom": "Copied from",
+      "voucher": "Voucher",
+      "target": {
+        "quotation": "Quotation",
+        "sales_order": "Sales order",
+        "delivery_challan": "Delivery challan",
+        "sales_invoice": "Invoice",
+        "credit_note": "Credit note"
+      },
+      "status": {
+        "draft": "Draft",
+        "issued": "Issued",
+        "posted": "Posted",
+        "discarded": "Discarded",
+        "voided": "Cancelled"
+      }
+    }
+  },
+  "view": {
+    "remaining": "Remaining",
+    "madeFrom": "Made from"
+  },
+  "confirmIssue": {
+    "title": {
+      "quotation": "Issue this quotation?",
+      "sales_order": "Issue this sales order?",
+      "delivery_challan": "Issue this delivery challan?"
+    },
+    "warning": "Issuing gives the document its number. Numbered documents cannot be edited — cancel and re-issue instead.",
+    "reviewTitle": "This document needs review first",
+    "reviewBody": {
+      "quotation": "Review is switched on for quotations, so it cannot be issued directly. Submit it for review instead.",
+      "sales_order": "Review is switched on for sales orders, so it cannot be issued directly. Submit it for review instead.",
+      "delivery_challan": "Review is switched on for delivery challans, so it cannot be issued directly. Submit it for review instead."
+    },
+    "customer": "Customer",
+    "date": "Date",
+    "number": "Number",
+    "numberOnIssue": "Assigned on issue",
+    "stockTitle": "Stock that will leave the godown",
+    "stockBody": "Issuing the challan takes these quantities out of stock now. Nothing is posted to the books.",
+    "item": "Item",
+    "godown": "Godown",
+    "quantity": "Quantity",
+    "submitInstead": "Submit for review",
+    "confirm": {
+      "quotation": "Issue quotation",
+      "sales_order": "Issue sales order",
+      "delivery_challan": "Issue challan"
+    }
+  },
+  "closeOrder": {
+    "title": "Close this order?",
+    "body": "Order {{number}} will be marked closed and cannot be converted until you reopen it. Use this when the customer cancelled part of it.",
+    "reason": "Reason (optional)",
+    "confirm": "Close order",
+    "consequence1": "No further challans or invoices can be made from it.",
+    "consequence2": "You can reopen it later from this page."
+  },
+  "convert": {
+    "title": {
+      "sales_order": "Convert to sales order",
+      "delivery_challan": "Create delivery challan",
+      "sales_invoice": "Create invoice"
+    },
+    "body": "Choose how much of each line to carry over. The remaining quantity is filled in. Enter 0 to leave a line out.",
+    "nothingLeft": "Nothing is left to convert on this document.",
+    "col": {
+      "quantity": "Quantity",
+      "remaining": "Remaining",
+      "convert": "Convert"
+    },
+    "quantityOf": "Quantity to convert, line {{n}}",
+    "overRemaining": "More than remaining. The draft will warn you, and it cannot be issued or posted this way.",
+    "zeroRemoves": "The new document is saved as a draft that you can edit before issuing or posting.",
+    "confirm": {
+      "sales_order": "Create sales order",
+      "delivery_challan": "Create challan",
+      "sales_invoice": "Create invoice"
+    },
+    "draftMade": "Draft created from the source document. Check it, then issue or post it.",
+    "invoiceChallans_one": "Create invoice from {{count}} challan",
+    "invoiceChallans_other": "Create invoice from {{count}} challans",
+    "action": {
+      "quotationToOrder": "Convert to sales order",
+      "quotationToInvoice": "Convert to invoice",
+      "orderToChallan": "Create challan",
+      "orderToInvoice": "Create invoice",
+      "challanToInvoice": "Create invoice"
+    },
+    "blocked": {
+      "closed": "This order is closed. Reopen it to convert it.",
+      "declined": "This quotation was declined. Reopen it to convert it.",
+      "featureOff": "This feature is turned off for your company.",
+      "customers": "These challans are for different customers.",
+      "places": "These challans have different places of supply.",
+      "notEligible": "Only issued challans that are not fully invoiced can be invoiced."
+    }
+  },
+  "quotation": {
+    "type": "Quotation",
+    "what": "the quotation",
+    "back": "Back to quotations",
+    "backToDocument": "Back to the quotation",
+    "cannotDecline": "A quotation that already has an order or invoice made from it cannot be declined.",
+    "title": {
+      "new": "New quotation",
+      "edit": "Edit quotation"
+    },
+    "description": {
+      "new": "Pick the customer and type the items. Valid until is optional.",
+      "edit": "Change the quotation, then save it."
+    },
+    "issuedAs": "Issued as {{number}}.",
+    "cancelled": {
+      "title": "This quotation was cancelled",
+      "body": "Reason: {{reason}}"
+    },
+    "field": {
+      "derived": "Outcome",
+      "issuedAt": "Issued or submitted"
+    },
+    "col": {
+      "fulfilled": "Converted"
+    },
+    "toast": {
+      "saved": "Quotation saved",
+      "stale": "This quotation was changed by someone else. It has been reloaded."
+    },
+    "list": {
+      "description": "Price offers sent to your customers.",
+      "new": "New quotation",
+      "searchPlaceholder": "Search number or customer",
+      "what": "the quotations",
+      "emptyTitle": "No quotations yet",
+      "emptyBody": "Create your first quotation to see it here.",
+      "noMatch": "No quotations match",
+      "derivedColumn": "Outcome",
+      "derivedFilter": "Outcome",
+      "allDerived": "Any outcome"
+    }
+  },
+  "order": {
+    "type": "Sales order",
+    "what": "the sales order",
+    "back": "Back to orders",
+    "backToDocument": "Back to the order",
+    "title": {
+      "new": "New sales order",
+      "edit": "Edit sales order"
+    },
+    "description": {
+      "new": "Book what the customer has ordered. Deliver it later with challans or invoices.",
+      "edit": "Change the order, then save it."
+    },
+    "issuedAs": "Issued as {{number}}.",
+    "cancelled": {
+      "title": "This sales order was cancelled",
+      "body": "Reason: {{reason}}"
+    },
+    "closedNotice": "This order is closed. Reopen it to convert what is left.",
+    "field": {
+      "derived": "Fulfilment",
+      "issuedAt": "Issued or submitted",
+      "closed": "Closed"
+    },
+    "col": {
+      "fulfilled": "Delivered"
+    },
+    "toast": {
+      "saved": "Order saved",
+      "stale": "This order was changed by someone else. It has been reloaded."
+    },
+    "list": {
+      "description": "Orders booked from your customers.",
+      "new": "New order",
+      "searchPlaceholder": "Search number or customer",
+      "what": "the orders",
+      "emptyTitle": "No sales orders yet",
+      "emptyBody": "Book your first order to see it here.",
+      "noMatch": "No orders match",
+      "derivedColumn": "Fulfilment",
+      "derivedFilter": "Fulfilment",
+      "allDerived": "Any fulfilment"
+    }
+  },
+  "challan": {
+    "type": "Delivery challan",
+    "what": "the delivery challan",
+    "back": "Back to challans",
+    "backToDocument": "Back to the challan",
+    "title": {
+      "new": "New delivery challan",
+      "edit": "Edit delivery challan"
+    },
+    "description": {
+      "new": "Record goods leaving the godown. Stock reduces when the challan is issued.",
+      "edit": "Change the challan, then save it."
+    },
+    "issuedAs": "Issued as {{number}}. Stock has been taken out.",
+    "cancelled": {
+      "title": "This delivery challan was cancelled",
+      "body": "Reason: {{reason}}"
+    },
+    "field": {
+      "derived": "Invoicing",
+      "issuedAt": "Issued or submitted"
+    },
+    "col": {
+      "fulfilled": "Invoiced"
+    },
+    "toast": {
+      "saved": "Challan saved",
+      "stale": "This challan was changed by someone else. It has been reloaded."
+    },
+    "list": {
+      "description": "Goods sent to your customers, to be invoiced later.",
+      "new": "New challan",
+      "searchPlaceholder": "Search number or customer",
+      "what": "the challans",
+      "emptyTitle": "No delivery challans yet",
+      "emptyBody": "Create your first challan to see it here.",
+      "noMatch": "No challans match",
+      "derivedColumn": "Invoicing",
+      "derivedFilter": "Invoicing",
+      "allDerived": "Any invoicing",
+      "selectRow": "Select challan {{number}} of {{customer}}",
+      "selectAll": "Select all challans on this page",
+      "selection": "Selected challans",
+      "selected_one": "{{count}} challan selected",
+      "selected_other": "{{count}} challans selected",
+      "clearSelection": "Clear selection"
+    }
+  },
+  "creditNote": {
+    "type": "Credit note",
+    "what": "the credit note",
+    "back": "Back to credit notes",
+    "backToDocument": "Back to the credit note",
+    "title": {
+      "edit": "Edit credit note"
+    },
+    "description": {
+      "return": "Goods the customer sent back. Choose how much of each invoice line is returned; stock comes back in when you post.",
+      "adjustment": "A value reduction with no goods. Pick the invoice lines and the taxable amount to credit."
+    },
+    "draftCreated": "Credit note draft created. Check the lines, add a reason, then save.",
+    "submittedAs": "Submitted to {{reviewer}} as {{number}}. You can withdraw it until they start reviewing.",
+    "cancelled": {
+      "title": "This credit note was cancelled",
+      "body": "Reason: {{reason}}"
+    },
+    "valueLine": "Value adjustment",
+    "lines": {
+      "caption": "Credit note lines"
+    },
+    "field": {
+      "date": "Credit note date",
+      "reason": "Reason",
+      "invoice": "Against invoice",
+      "kind": "Kind"
+    },
+    "reasonPlaceholder": "Why is this credit being given? Needed to submit or post.",
+    "reload": "Reload the credit note",
+    "loadingInvoice": "Loading the invoice lines…",
+    "exceeds": "More than what is left to credit ({{remaining}}).",
+    "atMost": "At most {{remaining}} can be credited here.",
+    "liveHint": "Figures update as you type. The saved figures come from the server and are the ones that count.",
+    "grid": {
+      "returnLabel": "Goods returned",
+      "adjustmentLabel": "Value adjustment lines",
+      "invoiced": "Invoiced",
+      "returned": "Already returned",
+      "remaining": "Remaining",
+      "returnQty": "Return qty",
+      "returnQtyOf": "Return quantity, invoice line {{n}}",
+      "returnHint": "Leave a line empty or at 0 to keep it out of the credit note. You cannot return more than what is remaining.",
+      "lineN": "Invoice line {{n}}",
+      "godownDefault": "Default",
+      "invoiceLine": "Invoice line",
+      "invoiceLineOf": "Invoice line, row {{n}}",
+      "leftToCredit": "Left to credit",
+      "leftHint": "{{amount}} left",
+      "adjustAmount": "Taxable amount",
+      "adjustAmountOf": "Taxable amount, row {{n}}",
+      "pickLine": "Choose an invoice line",
+      "noLines": "No lines",
+      "addLine": "Add line",
+      "removeLine": "Remove row {{n}}"
+    },
+    "create": {
+      "button": "Create credit note",
+      "title": "Create a credit note",
+      "body": "A credit note reverses part of this invoice. It can never credit more than is left on the invoice.",
+      "kindLabel": "Kind of credit note",
+      "return": "Goods return",
+      "returnHelp": "The customer sends goods back. Stock comes back in when the credit note is posted.",
+      "adjustment": "Value adjustment",
+      "adjustmentHelp": "A price difference or discount after the sale. No goods move.",
+      "confirm": "Create draft",
+      "nothingLeft": "Everything on this invoice has already been returned or is on another credit note. Try a value adjustment instead."
+    },
+    "confirmPost": {
+      "title": "Post this credit note?",
+      "warning": "This reverses part of the sale in your books. A posted credit note cannot be edited. You can cancel it instead.",
+      "stockIn": "Stock coming back in",
+      "confirm": "Post credit note"
+    },
+    "toast": {
+      "posted": "Credit note {{number}} posted",
+      "saved": "Credit note saved",
+      "stale": "This credit note was changed by someone else. It has been reloaded."
+    },
+    "invoice": {
+      "credited": "Credited"
+    },
+    "list": {
+      "description": "Returns and value adjustments raised against your invoices. Start one from a posted invoice.",
+      "searchPlaceholder": "Search number or customer",
+      "what": "the credit notes",
+      "kindFilter": "Kind",
+      "allKinds": "All kinds",
+      "emptyTitle": "No credit notes yet",
+      "emptyBody": "Open a posted invoice and choose Create credit note.",
+      "noMatch": "No credit notes match"
+    },
+    "blockingTitle": "This credit note cannot be posted yet"
+  },
+  "recurring": {
+    "what": "the recurring invoice",
+    "back": "Back to recurring invoices",
+    "title": {
+      "new": "New recurring invoice"
+    },
+    "description": {
+      "new": "Set an invoice up once and a ready draft waits for you on each due date."
+    },
+    "draftsOnly": "Generated invoices are drafts. They are never numbered, sent or posted automatically; you check and post each one yourself.",
+    "created": "Recurring invoice saved. The next invoice dates are below.",
+    "generatedCount_one": "{{count}} invoice created so far",
+    "generatedCount_other": "{{count}} invoices created so far",
+    "ranBanner_one": "{{count}} draft created",
+    "ranBanner_other": "{{count}} drafts created",
+    "field": {
+      "name": "Name",
+      "namePlaceholder": "For example, Office rent",
+      "nextRun": "Next run",
+      "lastRun": "Last run",
+      "owner": "Set up by",
+      "templateTotal": "Each invoice"
+    },
+    "template": {
+      "title": "Invoice template"
+    },
+    "save": {
+      "create": "Save recurring invoice",
+      "update": "Save changes"
+    },
+    "summary": {
+      "week_one": "Every week",
+      "week_other": "Every {{count}} weeks",
+      "month_one": "Every month",
+      "month_other": "Every {{count}} months",
+      "monthDay_one": "Every month on day {{day}}",
+      "monthDay_other": "Every {{count}} months on day {{day}}",
+      "year_one": "Every year",
+      "year_other": "Every {{count}} years",
+      "yearDay_one": "Every year on day {{day}}",
+      "yearDay_other": "Every {{count}} years on day {{day}}"
+    },
+    "schedule": {
+      "title": "Schedule",
+      "every": "Repeat every",
+      "unit": "Unit",
+      "dayOfMonth": "Day of the month",
+      "dayOfMonthPlaceholder": "Start date's day",
+      "dayOfMonthHint": "A day past the month's end runs on its last day.",
+      "startDate": "Start date",
+      "endLabel": "Ends",
+      "end": {
+        "never": "Never",
+        "date": "On a date",
+        "count": "After a number of invoices"
+      },
+      "endDate": "End date",
+      "maxOccurrences": "Number of invoices",
+      "upcomingTitle": "Next 6 invoice dates",
+      "upcomingNone": "No more invoice dates.",
+      "upcomingAfterSave": "The dates appear after you save."
+    },
+    "list": {
+      "description": "Invoices that repeat on a schedule, such as rent, AMC or retainers.",
+      "new": "New recurring invoice",
+      "searchPlaceholder": "Search by name",
+      "what": "the recurring invoices",
+      "emptyTitle": "No recurring invoices yet",
+      "emptyBody": "Set up rent, AMC or retainer invoices once and find a draft waiting on each due date.",
+      "noMatch": "No recurring invoices match",
+      "col": {
+        "name": "Name",
+        "customer": "Customer",
+        "schedule": "Schedule",
+        "nextRun": "Next run",
+        "generated": "Generated",
+        "status": "Status"
+      }
+    },
+    "actions": {
+      "runNow": "Run now",
+      "pause": "Pause",
+      "resume": "Resume",
+      "end": "End"
+    },
+    "resume": {
+      "title": "Resume this recurring invoice?",
+      "body": "Drafts will be created again from the next due date. Nothing is posted for you.",
+      "catchUp": "Create the missed invoices too",
+      "catchUpHint": "One draft for each due date that passed while it was paused.",
+      "confirm": "Resume"
+    },
+    "end": {
+      "title": "End this recurring invoice?",
+      "body": "{{name}} will stop creating invoices for good. This cannot be undone. Drafts already created are kept.",
+      "confirm": "End recurring invoice",
+      "consequence1": "No more invoices are created from this profile.",
+      "consequence2": "Drafts already created are kept; the profile cannot be restarted."
+    },
+    "toast": {
+      "pause": "Recurring invoice paused",
+      "resume": "Recurring invoice resumed",
+      "resumeCatchUp": "Resumed. The missed invoices will be created as drafts in the next daily run.",
+      "resumeCatchUpRan_one": "Resumed. {{count}} missed draft created.",
+      "resumeCatchUpRan_other": "Resumed. {{count}} missed drafts created.",
+      "resumeNoneMissed": "Resumed. Nothing was missed, so no draft was created.",
+      "end": "Recurring invoice ended",
+      "saved": "Recurring invoice saved",
+      "ran_one": "{{count}} draft created",
+      "ran_other": "{{count}} drafts created",
+      "ranNone": "Nothing is due yet, so no draft was created",
+      "openDraft": "Open draft"
+    },
+    "paused": {
+      "manual": "This recurring invoice is paused. Resume it to start creating drafts again.",
+      "generationFailed": {
+        "title": "Paused: an invoice could not be created",
+        "body": "{{reason}} Fix it, then resume."
+      },
+      "ownerNoAccess": {
+        "title": "Paused: the person who set this up no longer has access",
+        "body": "Edit and save to take it over, then resume."
+      },
+      "fix": {
+        "item": "Open the items",
+        "customer": "Open the customers",
+        "taxRate": "Open the tax rates"
+      },
+      "failure": {
+        "unknown": "The invoice could not be created from this template.",
+        "SALES_ITEM_INVALID": "An item in the template is missing or inactive.",
+        "SALES_CUSTOMER_INVALID": "The customer is missing or inactive.",
+        "SALES_TAX_RATE_INVALID": "A GST rate in the template is no longer valid.",
+        "SALES_TAX_RATE_REQUIRED": "A line in the template needs a GST rate.",
+        "SALES_FEATURE_DISABLED": "Recurring invoices are switched off for this company.",
+        "SALES_LEDGER_INVALID": "The sales ledger in the template is not valid."
+      }
+    },
+    "recent": {
+      "title": "Recent invoices",
+      "none": "No invoice has been created yet."
+    }
+  },
+  "print": {
+    "menu": "Print",
+    "menuLabel": "Print, preview or download",
+    "preview": "Preview",
+    "download": "Download",
+    "print": "Print",
+    "closePreview": "Close preview",
+    "copy": {
+      "label": "Copy",
+      "original": "Original for Recipient",
+      "duplicate": "Duplicate for Transporter",
+      "triplicate": "Triplicate for Supplier"
+    },
+    "dialogTitle": "PDF preview · {{number}}",
+    "dialogDescription": "Preview of the document as it will print.",
+    "frameTitle": "PDF of {{number}}",
+    "loading": "Preparing the PDF…",
+    "unavailable": "PDF service is not available on this machine",
+    "rowLabel": "Print options for {{number}}",
+    "toast": {
+      "downloaded": "PDF downloaded.",
+      "popupBlocked": "Your browser blocked the print tab. Allow pop-ups and try again."
+    }
+  },
+  "summary": {
+    "amount": "Total amount",
+    "balanceDue": "Balance due",
+    "items": "Items",
+    "details": "Details",
+    "notesTerms": "Notes and terms",
+    "party": "Customer"
+  }
+}

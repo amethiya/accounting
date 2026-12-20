@@ -1,0 +1,70 @@
+{
+  "rows": [
+    {
+      "date": "2026-04-01",
+      "narration": "NEFT/N123456789012/RAM ENTP/SPARES",
+      "reference": null,
+      "debit": null,
+      "credit": "0.30",
+      "balance": "100000.30",
+      "confidence": 0.95,
+      "page": 1,
+      "channel": "neft",
+      "counterpartyName": "RAM ENTP",
+      "counterpartyVpa": null,
+      "sourceRow": 2
+    },
+    {
+      "date": "2026-04-01",
+      "narration": "UPI/DR/451203998812/SHREE TRADERS/HDFC/paid for stock",
+      "reference": null,
+      "debit": "1234.50",
+      "credit": null,
+      "balance": "98765.80",
+      "confidence": 1.0,
+      "page": 1,
+      "channel": "upi",
+      "counterpartyName": "SHREE TRADERS",
+      "counterpartyVpa": null,
+      "sourceRow": 3
+    },
+    {
+      "date": "2026-04-01",
+      "narration": "IMPS/P2A/412345678901/OLA CABS/HDFC/cab fare",
+      "reference": null,
+      "debit": "100.00",
+      "credit": null,
+      "balance": "98665.80",
+      "confidence": 1.0,
+      "page": 1,
+      "channel": "imps",
+      "counterpartyName": "OLA CABS",
+      "counterpartyVpa": null,
+      "sourceRow": 5
+    }
+  ],
+  "meta": {
+    "bankDetected": null,
+    "pageCount": 1,
+    "parserUsed": "spreadsheet:generic",
+    "warnings": [
+      "Sheet Noise row 4 skipped — amount has more than 2 decimal places"
+    ],
+    "openingBalance": null,
+    "closingBalance": null,
+    "periodFrom": null,
+    "periodTo": null,
+    "accountNumber": null,
+    "appliedMapping": {
+      "sheetName": null,
+      "headers": {
+        "date": "Date",
+        "narration": "Narration",
+        "debit": "Debit",
+        "credit": "Credit",
+        "balance": "Balance"
+      },
+      "dateOrder": "auto"
+    }
+  }
+}

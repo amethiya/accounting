@@ -1,0 +1,323 @@
+{
+  "title": "Requests & queries",
+  "description": {
+    "client": "Questions and document requests from your accountant, and your answers.",
+    "practice": "Questions and document requests you raised with this client, and what they have answered."
+  },
+  "what": "requests",
+  "overdue": "Overdue",
+  "waitingOn": {
+    "prefix": "Waiting on:"
+  },
+  "tabs": {
+    "label": "Request views",
+    "withCount": "{{label}} ({{count}})",
+    "client": {
+      "mine": "Waiting on you",
+      "theirs": "With your accountant"
+    },
+    "practice": {
+      "mine": "Answered by client",
+      "theirs": "Waiting on client"
+    },
+    "resolved": "Resolved",
+    "all": "All"
+  },
+  "filters": {
+    "searchPlaceholder": "Search requests",
+    "kind": "Kind",
+    "kindCount": "Kind ({{count}})",
+    "overdue": "Overdue only",
+    "clearAll": "Clear all",
+    "results_one": "{{count}} request",
+    "results_other": "{{count}} requests"
+  },
+  "table": {
+    "request": "Request",
+    "kind": "Kind",
+    "waitingOn": "Waiting on",
+    "due": "Due",
+    "noDue": "No due date",
+    "lastActivity": "Last activity",
+    "files": "Files",
+    "fileCount_one": "{{count}} file",
+    "fileCount_other": "{{count}} files",
+    "status": "Status",
+    "loaded_one": "{{count}} request shown",
+    "loaded_other": "{{count}} requests shown",
+    "loadMore": "Load more",
+    "end": "End of list"
+  },
+  "empty": {
+    "filtered": "No requests match your search or filters.",
+    "all": {
+      "client": "Nothing from your accountant yet. When they ask a question or need a document, it shows up here.",
+      "practice": "No requests raised with this client yet."
+    },
+    "allHint": {
+      "client": "You will see a count beside Requests & queries in the menu whenever something is waiting on you.",
+      "practice": "Raise a question or ask for a document and the conversation appears here."
+    },
+    "mine": {
+      "client": "Nothing is waiting on you. You are all caught up.",
+      "practice": "No client replies waiting for you."
+    },
+    "theirs": {
+      "client": "Nothing is with your accountant right now.",
+      "practice": "Nothing is waiting on the client."
+    },
+    "resolved": {
+      "client": "No resolved requests yet.",
+      "practice": "No resolved requests yet."
+    }
+  },
+  "priority": {
+    "normal": "Normal",
+    "high": "High",
+    "highChip": "High priority"
+  },
+  "actions": {
+    "reply": "Reply",
+    "resolve": "Resolve",
+    "more": "More",
+    "edit": "Edit request",
+    "reopen": "Reopen",
+    "cancel": "Cancel request"
+  },
+  "yourTurn": {
+    "client": "Your accountant is waiting for your reply on this request.",
+    "practice": "The client has replied. Review the answer, then resolve the request or reply."
+  },
+  "details": {
+    "kind": "Kind",
+    "raisedBy": "Raised by",
+    "due": "Due",
+    "noDue": "No due date",
+    "raisedOn": "Raised on",
+    "period": "Period",
+    "linked": "Linked item"
+  },
+  "link": {
+    "voucher": "Voucher"
+  },
+  "thread": {
+    "label": "Conversation",
+    "empty": "No messages yet.",
+    "files": "Attached files",
+    "internalNote": "Internal note - not visible to the client",
+    "event": {
+      "raised": "{{name}} raised this request",
+      "resolved": "{{name}} resolved this request",
+      "cancelled": "{{name}} cancelled this request",
+      "reopened": "{{name}} reopened this request"
+    }
+  },
+  "composer": {
+    "label": "Your reply",
+    "noteLabel": "Internal note",
+    "placeholder": "Write your reply...",
+    "notePlaceholder": "Write a note for your team. The client will not see it.",
+    "internalBanner": "Internal note - not visible to the client",
+    "internalToggle": "Internal note",
+    "attach": "Attach files",
+    "attachHint": "PDF, image, Excel or CSV, up to {{max}} MB each, {{count}} per message",
+    "attached": "Files ready to send",
+    "removeFile": "Remove {{name}}",
+    "dropHere": "Drop files to attach",
+    "counter": "{{count}} / {{max}}",
+    "send": "Send",
+    "sendNote": "Add note",
+    "sending": "Sending...",
+    "sent": "Reply sent",
+    "noteSent": "Note added",
+    "fileType": "{{name}} is not a supported file. Attach a PDF, image (JPG, PNG, WebP), Excel (XLSX, XLS) or CSV file.",
+    "fileTooLarge": "{{name}} is larger than {{max}} MB. Choose a smaller file.",
+    "fileEmpty": "{{name}} is empty.",
+    "fileCount": "You can attach at most {{max}} files to one message.",
+    "closedResolved": "This request is resolved, so replies are closed.",
+    "closedCancelled": "This request was cancelled, so replies are closed."
+  },
+  "file": {
+    "size": {
+      "b": "{{value}} B",
+      "kb": "{{value}} KB",
+      "mb": "{{value}} MB"
+    },
+    "removedBy": "Removed by {{name}}",
+    "view": "View",
+    "viewNamed": "View {{name}}",
+    "download": "Download",
+    "downloadNamed": "Download {{name}}",
+    "remove": "Remove",
+    "removeNamed": "Remove {{name}}"
+  },
+  "transition": {
+    "noteLabel": "Note (optional)",
+    "noteHint": "{{count}} / {{max}}",
+    "conflict": "This request changed. Reload to see the latest.",
+    "reload": "Reload",
+    "back": "Back",
+    "resolve": {
+      "title": "Resolve this request?",
+      "description": "\"{{title}}\" will be marked resolved and replies will close.",
+      "confirm": "Resolve",
+      "done": "Request resolved"
+    },
+    "cancel": {
+      "title": "Cancel this request?",
+      "description": "\"{{title}}\" will be cancelled and replies will close. This cannot be undone, but you can raise a new request.",
+      "confirm": "Cancel request",
+      "done": "Request cancelled"
+    },
+    "reopen": {
+      "title": "Reopen this request?",
+      "description": "\"{{title}}\" goes back to the client and replies open again.",
+      "confirm": "Reopen",
+      "done": "Request reopened"
+    }
+  },
+  "removeFile": {
+    "title": "Remove this file?",
+    "description": "{{name}} will be removed from the conversation. You can only do this within 24 hours of uploading it.",
+    "confirm": "Remove file",
+    "cancel": "Keep file",
+    "done": "File removed"
+  },
+  "edit": {
+    "title": "Edit request",
+    "description": "Change the title, due date or priority.",
+    "titleLabel": "Title",
+    "titleInvalid": "Enter a title of {{min}} to {{max}} characters.",
+    "dueLabel": "Due date",
+    "dueHint": "Leave empty for no due date.",
+    "duePast": "The due date cannot be in the past.",
+    "priorityLabel": "Priority",
+    "save": "Save changes",
+    "done": "Request updated"
+  },
+  "page": {
+    "back": "Requests & queries",
+    "notFound": "This request could not be found."
+  },
+  "raise": {
+    "titlePractice": "Ask the client",
+    "titleClient": "Ask your accountant",
+    "descriptionPractice": "Ask about an entry or request missing documents. The client sees it under Waiting on you.",
+    "descriptionClient": "Send a question to your accounting firm. Their reply appears in the same request.",
+    "kindLabel": "What do you need?",
+    "kind": {
+      "query": {
+        "title": "Question about an entry",
+        "description": "Ask the client to explain or confirm something."
+      },
+      "document": {
+        "title": "Request documents",
+        "description": "Ask for statements, bills or other files."
+      }
+    },
+    "quickPicks": "Quick picks",
+    "titleLabel": "Title",
+    "titlePlaceholder": {
+      "query": "What do you want to ask?",
+      "document": "Which document do you need?",
+      "question": "What is your question about?"
+    },
+    "titleInvalid": "Enter a title of {{min}} to {{max}} characters.",
+    "bodyLabel": "Message",
+    "bodyPlaceholder": {
+      "query": "Explain what you need the client to confirm.",
+      "document": "Say what you need and anything the client should know.",
+      "question": "Write your question for your accountant."
+    },
+    "bodyInvalid": "Write a message of up to {{max}} characters.",
+    "periodLabel": "Period",
+    "periodHint": "For example Sep 2026. Added to the title of a quick pick.",
+    "periodInvalid": "The period can be at most {{max}} characters.",
+    "dueLabel": "Due date",
+    "dueHint": "Optional. Leave empty for no due date.",
+    "duePast": "The due date cannot be in the past.",
+    "priorityLabel": "Priority",
+    "linkLabel": "About this entry",
+    "removeLink": "Remove the linked entry",
+    "linkDocumentHint": "A document request is not linked to an entry.",
+    "cancel": "Cancel",
+    "send": "Send request",
+    "sendQuestion": "Send question",
+    "sent": "Request sent",
+    "sentTo": "Request sent to {{name}}",
+    "questionSent": "Question sent",
+    "questionSentTo": "Question sent to {{name}}",
+    "newRequest": "New request",
+    "askAccountant": "Ask your accountant",
+    "askClientAbout": "Ask the client about this",
+    "askAccountantAbout": "Ask my accountant about this",
+    "requestDocuments": "Request documents",
+    "clientLabel": "Client",
+    "clientHint": "Only clients you can reach are listed.",
+    "clientPlaceholder": "Search and choose a client",
+    "clientEmpty": "No matching client",
+    "clientRequired": "Choose the client to ask."
+  },
+  "quickPick": {
+    "bankStatement": "Bank statement",
+    "purchaseBills": "Purchase bills",
+    "salesInvoices": "Sales invoices",
+    "expenseReceipts": "Expense receipts",
+    "loanStatement": "Loan statement",
+    "cashBook": "Cash book",
+    "other": "Other"
+  },
+  "practice": {
+    "title": "Client requests",
+    "description": "Every open question and document request across your clients. Start with what clients have answered.",
+    "stats": {
+      "answered": "Answered by clients",
+      "answeredHint": "Your turn: review the reply",
+      "waiting": "Waiting on clients",
+      "waitingHint": "Still with the client",
+      "overdue": "Overdue",
+      "overdueHint": "Past the due date"
+    },
+    "filters": {
+      "client": "Client",
+      "clientPlaceholder": "All clients",
+      "clientEmpty": "No client has an open request",
+      "clientUnknown": "Client",
+      "clientCounts": "{{answered}} answered, {{waiting}} waiting",
+      "waitingLabel": "Waiting on",
+      "waiting": {
+        "all": "All open requests",
+        "practice": "Answered by clients",
+        "client": "Waiting on clients"
+      },
+      "truncated": "Only the first clients are listed in the client filter. Use search to find a request for any other client."
+    },
+    "table": {
+      "client": "Client"
+    },
+    "empty": {
+      "answered": "No client replies waiting for you.",
+      "answeredHint": "When a client answers a request it appears here.",
+      "waiting": "Nothing is waiting on a client.",
+      "all": "No open requests across your clients.",
+      "allHint": "Use Request documents to ask a client for files, or raise a question from any entry."
+    },
+    "page": {
+      "back": "Client requests",
+      "breadcrumb": "Breadcrumb",
+      "thisClient": "This client",
+      "clientHeader": "Client",
+      "client": "Client",
+      "openBooks": "Open client's books",
+      "next": "Next answered request"
+    },
+    "home": {
+      "label": "Client requests",
+      "hint": "Answered by clients",
+      "overdue_one": "{{count}} overdue",
+      "overdue_other": "{{count}} overdue",
+      "viewAll": "View all requests",
+      "waiting": "{{count}} waiting on clients"
+    }
+  }
+}

@@ -1,0 +1,121 @@
+import { Decimal } from 'decimal.js';
+export const ZERO_SUMS = { settled: '0.00', refunded: '0.00', pending: '0.00' };
+/**
+ * Per target: the live allocation sums. `excludeDocumentId`'s own allocations do not count as pending, so the
+ * edit form of a draft shows its own amounts as editable. A `bounced` or `voided` document's allocations are
+ * released (`released_at` set) and never counted.
+ */
+export async function sumLiveAllocations(client, companyId, targetType, targetIds, excludeDocumentId) {
+    const out = new Map();
+    if (targetIds.length === 0)
+        return out;
+    const { rows } = await client.query(`SELECT a.target_id,
+            COALESCE(sum(a.amount) FILTER (WHERE d.status = 'posted' AND a.effect = 'settle'), 0)::text AS settled,
+            COALESCE(sum(a.amount) FILTER (WHERE d.status = 'posted' AND a.effect = 'refund'), 0)::text AS refunded,
+            COALESCE(sum(a.amount) FILTER (WHERE d.status = 'draft' AND ($4::uuid IS NULL OR d.id <> $4::uuid)), 0)::text AS pending
+       FROM banking_allocations a
+       JOIN banking_documents d ON d.company_id = a.company_id AND d.id = a.banking_document_id
+      WHERE a.company_id = $1 AND a.target_type = $2::banking_alloc_target AND a.target_id = ANY($3::uuid[]) AND a.released_at IS NULL
+      GROUP BY a.target_id`, [companyId, targetType, targetIds, excludeDocumentId]);
+    for (const r of rows)
+        out.set(r.target_id, { settled: r.settled, refunded: r.refunded, pending: r.pending });
+    // T-4203 D6: live matches of on-account vouchers (`voucher_settlements`) count as settled or refunded too. The
+    // voucher is posted by construction (a settled voucher cannot be voided, reversed or edited: T-4202 D4).
+    const matches = await client.query(`SELECT target_id,
+            COALESCE(sum(amount) FILTER (WHERE effect = 'settle'), 0)::text AS settled,
+            COALESCE(sum(amount) FILTER (WHERE effect = 'refund'), 0)::text AS refunded
+       FROM voucher_settlements
+      WHERE company_id = $1 AND target_type = $2::banking_alloc_target AND target_id = ANY($3::uuid[]) AND released_at IS NULL
+      GROUP BY target_id`, [companyId, targetType, targetIds]);
+    for (const m of matches.rows) {
+        const cur = out.get(m.target_id) ?? ZERO_SUMS;
+        out.set(m.target_id, {
+            settled: new Decimal(cur.settled).plus(m.settled).toFixed(2),
+            refunded: new Decimal(cur.refunded).plus(m.refunded).toFixed(2),
+            pending: cur.pending,
+        });
+    }
+    return out;
+}
+/** The live allocations (posted and pending) of the given targets with their banking document, for the payments panel. Allocations released by a bounce stay listed with state 'bounced' (never counted in the balance; T-1606). */
+export async function listTargetAllocations(client, companyId, targetType, targetIds) {
+    if (targetIds.length === 0)
+        return [];
+    const { rows } = await client.query(`SELECT a.target_id, d.id AS document_id, d.doc_type, d.number, d.date::text AS date, a.amount::text AS amount, a.effect,
+            d.status::text AS status, d.instrument, d.cheque_number
+       FROM banking_allocations a
+       JOIN banking_documents d ON d.company_id = a.company_id AND d.id = a.banking_document_id
+      WHERE a.company_id = $1 AND a.target_type = $2::banking_alloc_target AND a.target_id = ANY($3::uuid[])
+        AND ((a.released_at IS NULL AND d.status IN ('posted', 'draft'))
+             OR (a.release_reason = 'bounced' AND d.status = 'bounced'))
+      ORDER BY d.date, d.number NULLS LAST, a.line_no`, [companyId, targetType, targetIds]);
+    return rows.map((r) => ({
+        targetId: r.target_id,
+        documentId: r.document_id,
+        docType: r.doc_type,
+        number: r.number,
+        date: r.date,
+        amount: r.amount,
+        effect: r.effect,
+        state: r.status === 'posted' ? 'posted' : r.status === 'bounced' ? 'bounced' : 'pending',
+        instrument: r.instrument,
+        chequeNumber: r.cheque_number,
+    }));
+}
+/** D6: live allocations of posted banking documents against one target: how many, and the first document's number. */
+export async function countPostedAllocations(client, companyId, targetType, targetId) {
+    const { rows } = await client.query(`SELECT count(*)::text AS n, (array_agg(d.number ORDER BY d.date, d.number))[1] AS first_number
+       FROM banking_allocations a
+       JOIN banking_documents d ON d.company_id = a.company_id AND d.id = a.banking_document_id
+      WHERE a.company_id = $1 AND a.target_type = $2::banking_alloc_target AND a.target_id = $3
+        AND a.released_at IS NULL AND d.status = 'posted'`, [companyId, targetType, targetId]);
+    return { count: Number(rows[0]?.n ?? '0'), firstNumber: rows[0]?.first_number ?? null };
+}
+/** D5: a transaction-scoped advisory lock on one key (released at commit or rollback). */
+export async function advisoryXactLock(client, key) {
+    await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1, 0))', [key]);
+}
+/** Today in the company's calendar (Asia/Kolkata, as the other modules). */
+export async function today(client) {
+    const { rows } = await client.query(`SELECT ((now() AT TIME ZONE 'Asia/Kolkata')::date)::text AS d`);
+    return rows[0].d;
+}
+/** T-4202: the live matches (`voucher_settlements`) of one voucher: target type and id only; numbers come from the owners. */
+export async function listLiveVoucherSettlementTargets(client, companyId, voucherId) {
+    const { rows } = await client.query(`SELECT target_type::text AS target_type, target_id FROM voucher_settlements
+      WHERE company_id = $1 AND voucher_id = $2 AND released_at IS NULL`, [companyId, voucherId]);
+    return rows.map((r) => ({ targetType: r.target_type, targetId: r.target_id }));
+}
+/**
+ * T-1710 D1: the settled and refunded sums of targets AS AT a date. A document counts when it is dated on or before
+ * `asOf` and is either live-posted now, or was bounced after `asOf` (its money was in the books on that date). Live
+ * `voucher_settlements` matches (T-4203 D6) count by their voucher's date, as they do in `sumLiveAllocations`.
+ * Without `targetIds` every target of the type is covered. Drafts never count (Q-BNK-14 A).
+ */
+export async function sumAllocationsAsOf(client, companyId, targetType, asOf, targetIds) {
+    const { rows } = await client.query(`SELECT target_id, COALESCE(sum(amount) FILTER (WHERE effect = 'settle'), 0)::text AS settled,
+            COALESCE(sum(amount) FILTER (WHERE effect = 'refund'), 0)::text AS refunded
+       FROM (
+         SELECT a.target_id, a.amount, a.effect
+           FROM banking_allocations a
+           JOIN banking_documents d ON d.company_id = a.company_id AND d.id = a.banking_document_id
+          WHERE a.company_id = $1 AND a.target_type = $2::banking_alloc_target AND ($4::uuid[] IS NULL OR a.target_id = ANY($4::uuid[]))
+            AND d.date <= $3::date
+            AND ((a.released_at IS NULL AND d.status = 'posted')
+                 OR (a.release_reason = 'bounced' AND d.status = 'bounced' AND d.bounced_on > $3::date))
+         UNION ALL
+         SELECT s.target_id, s.amount, s.effect
+           FROM voucher_settlements s
+           JOIN vouchers v ON v.company_id = s.company_id AND v.id = s.voucher_id
+          WHERE s.company_id = $1 AND s.target_type = $2::banking_alloc_target AND ($4::uuid[] IS NULL OR s.target_id = ANY($4::uuid[]))
+            AND s.released_at IS NULL AND v.voucher_date <= $3::date
+       ) x
+      GROUP BY target_id`, [companyId, targetType, asOf, targetIds]);
+    return new Map(rows.map((r) => [r.target_id, { settled: r.settled, refunded: r.refunded }]));
+}
+/** T-1710 D1: whether the company has ever reallocated a posted document's allocations (as-at figures then use the current targets). */
+export async function hasReallocations(client, companyId) {
+    const { rows } = await client.query(`SELECT 1 AS x FROM banking_allocations WHERE company_id = $1 AND release_reason = 'reallocated' LIMIT 1`, [companyId]);
+    return rows.length > 0;
+}
+//# sourceMappingURL=banking.allocations.repository.js.map

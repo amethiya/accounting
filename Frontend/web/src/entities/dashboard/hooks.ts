@@ -1,0 +1,79 @@
+import type { DashboardPeriodKey } from '@books/shared';
+import { useQuery } from '@tanstack/react-query';
+
+import { getBusinessAlerts, getBusinessGst, getBusinessSummary, getBusinessTop, getBusinessTrends, getPracticeDashboard } from './api.js';
+import { dashboardKeys } from './keys.js';
+import { useCompanyKey } from '../../shared/hooks/useCompanyKey.js';
+
+const STALE_MS = 60_000;
+
+/** The six KPI figures and ageing for one period; the previous period comes back in the same response. */
+export function useBusinessSummary(period: DashboardPeriodKey) {
+  const companyKey = useCompanyKey();
+  return useQuery({
+    queryKey: dashboardKeys.summary(companyKey, period),
+    queryFn: () => getBusinessSummary(period),
+    enabled: companyKey !== '',
+    staleTime: STALE_MS,
+    retry: false,
+  });
+}
+
+/** Monthly sales, purchases and expenses for the trend chart. */
+export function useBusinessTrends(months: 6 | 12, enabled = true) {
+  const companyKey = useCompanyKey();
+  return useQuery({
+    queryKey: dashboardKeys.trends(companyKey, months),
+    queryFn: () => getBusinessTrends(months),
+    enabled: enabled && companyKey !== '',
+    staleTime: STALE_MS,
+    retry: false,
+  });
+}
+
+/** Top five customers, items, suppliers and expense categories for the period (shared by two cards through one query). */
+export function useBusinessTop(period: DashboardPeriodKey, limit = 5) {
+  const companyKey = useCompanyKey();
+  return useQuery({
+    queryKey: dashboardKeys.top(companyKey, period, limit),
+    queryFn: () => getBusinessTop(period, limit),
+    enabled: companyKey !== '',
+    staleTime: STALE_MS,
+    retry: false,
+  });
+}
+
+/** Server-side alert counts for the Needs attention row: one request for every count. */
+export function useBusinessAlerts() {
+  const companyKey = useCompanyKey();
+  return useQuery({
+    queryKey: dashboardKeys.alerts(companyKey),
+    queryFn: getBusinessAlerts,
+    enabled: companyKey !== '',
+    staleTime: STALE_MS,
+    retry: false,
+  });
+}
+
+/** The GST liability snapshot. `enabled` is the caller's `gst.view` check, so nothing is requested without it. */
+export function useBusinessGst(enabled: boolean) {
+  const companyKey = useCompanyKey();
+  return useQuery({
+    queryKey: dashboardKeys.gst(companyKey),
+    queryFn: getBusinessGst,
+    enabled: enabled && companyKey !== '',
+    staleTime: STALE_MS,
+    retry: false,
+  });
+}
+
+/** The accountant's morning view in one request: review, requests and client health. The firm comes from the tenant context. */
+export function usePracticeDashboard(firmId: string | null) {
+  return useQuery({
+    queryKey: dashboardKeys.practice(firmId ?? ''),
+    queryFn: ({ signal }) => getPracticeDashboard(firmId as string, signal),
+    enabled: firmId !== null,
+    staleTime: STALE_MS,
+    retry: false,
+  });
+}

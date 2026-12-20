@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Every colour and font here comes from a CSS variable set by the active
+   brand at bootstrap (HANDOFF §7.2) — nothing in this file is a literal. */
+body {
+  @apply bg-surface-muted font-sans text-text antialiased;
+}
+
+/* Plain Inter by default (no stylistic sets). Money and number cells use `tabular-nums`
+   or this class so digit columns align (docs/design-system.md, section 3). */
+@layer utilities {
+  .num {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+}

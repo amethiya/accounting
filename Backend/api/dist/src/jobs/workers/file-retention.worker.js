@@ -1,0 +1,28 @@
+import { Worker } from 'bullmq';
+import { pool } from '../../db/client.js';
+import { runPurge } from '../../modules/retention/retention.service.js';
+import { QUEUE_NAMES, fileRetentionQueue, redisConnection } from '../queues.js';
+/**
+ * Uploaded-file purge worker (T-4205 D5). The work is in `retention.service.ts`; this wires the queue to it.
+ * At start-up it upserts the daily scheduler (03:30 Asia/Kolkata, never duplicated by a restart) and queues one
+ * `startup` run for catch-up. Concurrency 1 here, plus an advisory lock in the service, so two runs never overlap.
+ */
+const SCHEDULER_ID = 'file-retention-daily';
+async function registerSchedule() {
+    await fileRetentionQueue.upsertJobScheduler(SCHEDULER_ID, { pattern: '0 30 3 * * *', tz: 'Asia/Kolkata' }, { name: 'purge', data: { trigger: 'schedule' } });
+    await fileRetentionQueue.add('purge', { trigger: 'startup' });
+}
+export function startFileRetentionWorker() {
+    const worker = new Worker(QUEUE_NAMES.fileRetention, async (job) => {
+        const totals = await runPurge(pool, job.data.trigger);
+        console.warn(`file-retention ${job.data.trigger}: ${totals ? JSON.stringify(totals) : 'another run holds the lock'}`);
+    }, { connection: redisConnection, concurrency: 1 });
+    worker.on('failed', (job, err) => {
+        console.error(`file-retention job ${job?.id ?? '?'} failed: ${err.name}`);
+    });
+    void registerSchedule().catch((err) => {
+        console.error(`file-retention: could not register the schedule: ${err instanceof Error ? err.name : 'error'}`);
+    });
+    return worker;
+}
+//# sourceMappingURL=file-retention.worker.js.map

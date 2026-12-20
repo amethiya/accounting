@@ -1,0 +1,16 @@
+{
+  "actions": {
+    "retry": "Retry",
+    "close": "Close",
+    "cancel": "Cancel"
+  },
+  "state": {
+    "loading": "Loading…"
+  },
+  "language": {
+    "label": "Language"
+  },
+  "comingSoon": {
+    "badge": "Coming soon"
+  }
+}

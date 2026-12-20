@@ -1,0 +1,155 @@
+{
+  "via": {
+    "company": "Direct",
+    "ca_firm": "via {{name}}",
+    "partner": "Partner",
+    "platform": "Platform"
+  },
+  "scopeType": {
+    "ca_firm": "CA firm",
+    "partner": "Partner",
+    "platform": "Platform"
+  },
+  "engagementStatus": {
+    "active": "Active",
+    "ended": "Ended",
+    "revoked": "Revoked"
+  },
+  "clients": {
+    "title": "Clients",
+    "description": "The companies {{firm}} keeps books for.",
+    "descriptionNoFirm": "The companies your practice keeps books for.",
+    "assignedNote": "Showing the clients assigned to you.",
+    "search": "Search clients by name or GSTIN…",
+    "statusLabel": "Engagement status",
+    "filter": {
+      "all": "All",
+      "active": "Active",
+      "ended": "Ended",
+      "revoked": "Revoked"
+    },
+    "column": {
+      "client": "Client",
+      "status": "Status",
+      "staff": "Staff",
+      "managing": "Managing firm",
+      "since": "Since",
+      "waiting": "Waiting"
+    },
+    "noGstin": "No GSTIN",
+    "managing": "Managing",
+    "staffNone": "Not assigned",
+    "staffMore": "+{{count}} more",
+    "revokedHint": "Ended by the client. Only the client can restore access.",
+    "action": {
+      "add": "Add client",
+      "open": "Open books",
+      "assign": "Assign staff",
+      "end": "End engagement",
+      "menu": "Actions for {{name}}"
+    },
+    "empty": {
+      "title": "No clients yet",
+      "body": "Add your first client to start keeping their books.",
+      "assignedTitle": "No clients assigned to you yet",
+      "assignedBody": "Ask an administrator of your firm to assign you to a client.",
+      "noResultsTitle": "No clients match “{{search}}”",
+      "noFilterResultsTitle": "No clients match these filters",
+      "noResultsBody": "Try a different name or GSTIN, or clear the filters."
+    },
+    "noFirm": {
+      "title": "Choose a CA firm",
+      "body": "Switch to one of your CA firms in the company switcher to see its clients."
+    },
+    "loadError": "clients"
+  },
+  "addClient": {
+    "title": "Add a client",
+    "description": "Creates the company, its starter masters and your firm's engagement in one step.",
+    "section": {
+      "basic": "Client",
+      "tax": "Tax details"
+    },
+    "field": {
+      "name": "Client name",
+      "legalName": "Legal name",
+      "gstin": "GSTIN",
+      "gstinHint": "The state is filled in from the GSTIN.",
+      "pan": "PAN",
+      "stateCode": "State",
+      "statePlaceholder": "Select a state",
+      "stateOption": "{{code}} · {{name}}",
+      "fyStartMonth": "Financial year starts in"
+    },
+    "submit": "Add client",
+    "discard": {
+      "title": "Discard this client?",
+      "body": "What you entered won't be saved."
+    },
+    "toast": {
+      "added": "{{name}} added",
+      "open": "Open books"
+    }
+  },
+  "assignStaff": {
+    "title": "Assign staff",
+    "description": "Choose who at {{firm}} works on {{company}}.",
+    "search": "Search people…",
+    "searchLabel": "Search people in the firm",
+    "firmWide": "Sees all clients",
+    "empty": "No one else has joined this firm yet.",
+    "noResults": "No one matches “{{search}}”.",
+    "selected_one": "{{count}} person selected",
+    "selected_other": "{{count}} people selected",
+    "loadMore": "Load more",
+    "loading": "Loading people…",
+    "loadError": "Couldn't load the people in this firm.",
+    "save": "Save",
+    "toast": "Staff updated for {{company}}"
+  },
+  "endEngagement": {
+    "title": "End engagement with {{company}}?",
+    "body": "{{firm}} and its staff lose access to these books immediately.",
+    "confirm": "End engagement",
+    "toast": "Engagement with {{company}} ended",
+    "consequence": {
+      "access": "{{firm}} and its staff lose access to this company's books immediately.",
+      "queue": "Documents of this company leave the review queue.",
+      "records": "Nothing already posted is deleted; the books stay with the company."
+    }
+  },
+  "access": {
+    "title": "Who has access to your books",
+    "description": "The CA firms and staff who can open this company. Revoking access takes effect immediately.",
+    "loadError": "who has access",
+    "managing": "Managing firm",
+    "since": "Since {{date}}",
+    "staffHeading": "Staff",
+    "noStaff": "No individual staff are assigned. Administrators of {{firm}} can still open your books.",
+    "revoke": "Revoke access",
+    "restore": "Restore access",
+    "revokedNote": "Access was revoked on {{date}}.",
+    "endedNote": "{{firm}} ended this engagement on {{date}}.",
+    "empty": {
+      "title": "No CA firm has access",
+      "body": "Only people in your own company can open these books."
+    },
+    "denied": {
+      "title": "You can't see who has access here"
+    },
+    "revokeDialog": {
+      "title": "Revoke access for {{firm}}?",
+      "body_one": "{{firm}} and its {{count}} staff member will lose access to your books immediately. You can restore access later.",
+      "body_other": "{{firm}} and its {{count}} staff members will lose access to your books immediately. You can restore access later.",
+      "bodyNone": "{{firm}} will lose access to your books immediately. You can restore access later.",
+      "confirm": "Revoke access",
+      "toast": "{{firm}} no longer has access"
+    },
+    "restoreDialog": {
+      "title": "Restore access for {{firm}}?",
+      "body": "{{firm}} and its assigned staff will be able to open your books again.",
+      "confirm": "Restore access",
+      "toast": "Access restored for {{firm}}"
+    }
+  }
+}

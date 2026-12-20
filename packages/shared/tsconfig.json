@@ -1,0 +1,4 @@
+{
+  "extends": "@books/config/tsconfig",
+  "include": ["src", "fixtures", "scripts"]
+}

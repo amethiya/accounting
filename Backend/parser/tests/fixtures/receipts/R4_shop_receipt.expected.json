@@ -1,0 +1,26 @@
+{
+    "vendor": "Corner Stationery Mart",
+    "date": "2026-03-07",
+    "total": "245.00",
+    "taxAmount": null,
+    "taxRate": null,
+    "invoiceNumber": "332",
+    "confidence": 0.599,
+    "warnings": [],
+    "gstins": [],
+    "subtotal": null,
+    "cgst": null,
+    "sgst": null,
+    "igst": null,
+    "cess": null,
+    "fieldConfidence": {
+        "vendor": 0.599,
+        "date": 0.949,
+        "total": 0.95,
+        "taxAmount": null,
+        "invoiceNumber": 0.936,
+        "subtotal": null
+    },
+    "pageCount": 1,
+    "ocrUsed": true
+}

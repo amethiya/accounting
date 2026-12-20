@@ -1,0 +1,92 @@
+import { Compass, MessagesSquare } from 'lucide-react';
+import { lazy, Suspense } from 'react';
+import { Link } from 'react-router-dom';
+
+import { BusinessDashboard } from './business/BusinessDashboard.js';
+import { ClientHome } from './ClientHome/ClientHome.js';
+import { ExploreGrid } from './ExploreGrid.js';
+import { HomeCashBank } from './HomeCashBank.js';
+import { HomeHeader } from './HomeHeader.js';
+import { visibleLeafIds } from './homeModel.js';
+import { NeedsAttention } from './NeedsAttention.js';
+import { useClientHomeQuery } from '../../entities/client-request/index.js';
+import { useActingContext } from '../../shared/hooks/useActingContext.js';
+import { usePermission } from '../../shared/hooks/usePermission.js';
+import { useAppTranslation } from '../../shared/i18n/index.js';
+import { EmptyState, PageHeader, PageSkeleton, StatCard } from '../../shared/ui/index.js';
+import { useVisibleNav } from '../../widgets/app-shell/index.js';
+
+/**
+ * The existing company home (T-4006): Create menu, needs-attention counts, cash and bank, and a guided tour of every
+ * area. A practice user inside a client also gets the count of open requests to this client (T-1814 D1).
+ */
+function StandardHome({ openRequestsToClient }: { openRequestsToClient: number | null }) {
+  const { t } = useAppTranslation('dashboard');
+  const sections = useVisibleNav();
+  const visible = visibleLeafIds(sections);
+  return (
+    <>
+      <HomeHeader visibleLeaves={visible} />
+      {openRequestsToClient !== null ? (
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <StatCard
+            label={t('client.practiceCard.label')}
+            icon={MessagesSquare}
+            description={t('client.practiceCard.hint')}
+            value={openRequestsToClient}
+            href="/requests"
+            linkComponent={Link}
+          />
+        </div>
+      ) : null}
+      <BusinessDashboard />
+      <NeedsAttention visibleLeaves={visible} />
+      <HomeCashBank />
+      <ExploreGrid sections={sections} />
+    </>
+  );
+}
+
+/**
+ * Company mode (T-1814 D1): the client home when the signed-in person is on the client side of a firm-managed company,
+ * otherwise the existing home unchanged. The home read is skipped without `company.view` (fail closed), and a failed
+ * read falls back to the existing home, which needs nothing from it.
+ */
+function CompanyHome() {
+  const canViewCompany = usePermission('company.view');
+  const home = useClientHomeQuery({ enabled: canViewCompany });
+  if (canViewCompany && home.isLoading) return <PageSkeleton variant="detail" />;
+  const data = home.data;
+  if (data && data.context.viewerSide === 'client' && data.context.managingFirm !== null) return <ClientHome home={data} />;
+  const openRequests = data && data.context.viewerSide === 'practice' && data.requests ? data.requests.counts.waitingOnOther : null;
+  return <StandardHome openRequestsToClient={openRequests} />;
+}
+
+/**
+ * Home (`/`, T-4006). Company mode: greeting, Create menu, needs-attention counts, cash and bank,
+ * and a guided tour of every area, or the client home for a firm-managed company's own users.
+ * Practice mode: the firm's own landing page. Only real data is shown; the old sample KPI tiles and
+ * the API health card are gone (health stays in the admin portal).
+ */
+// The cash and bank chart pulls in the charting library (~0.5 MB), so it loads after the first
+// paint of the dashboard rather than with it (T-4219).
+const PracticeHome = lazy(() => import('./PracticeHome.js').then((m) => ({ default: m.PracticeHome })));
+
+export function DashboardPage() {
+  const { t } = useAppTranslation('dashboard');
+  const { mode } = useActingContext();
+  if (mode === 'company') return <CompanyHome />;
+  if (mode === 'practice') {
+    return (
+      <Suspense fallback={<PageSkeleton variant="detail" />}>
+        <PracticeHome />
+      </Suspense>
+    );
+  }
+  return (
+    <>
+      <PageHeader title={t('title')} />
+      <EmptyState icon={Compass} title={t('noContext.title')} description={t('noContext.body')} />
+    </>
+  );
+}

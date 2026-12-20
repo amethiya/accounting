@@ -1,0 +1,39 @@
+# Local development only. Postgres + Redis, nothing else (HANDOFF §0, §2.6).
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: bookserp-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: books
+      POSTGRES_PASSWORD: books
+      POSTGRES_DB: bookserp
+    ports:
+      # 5433 on the host: a native Postgres may already own 5432 on loopback.
+      - '5433:5432'
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U books -d bookserp']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: bookserp-redis
+    restart: unless-stopped
+    ports:
+      # 6380 on the host: a native Redis may already own 6379 on loopback.
+      - '6380:6379'
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres-data:
+  redis-data:

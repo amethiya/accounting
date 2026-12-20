@@ -1,0 +1,72 @@
+{
+  "rows": [
+    {
+      "date": "2026-04-01",
+      "narration": "UPI/DR/451203998812/SHREE TRADERS/HDFC/paid for stock",
+      "reference": null,
+      "debit": "18500.00",
+      "credit": null,
+      "balance": "81500.00",
+      "confidence": 1.0,
+      "page": 1,
+      "channel": "upi",
+      "counterpartyName": "SHREE TRADERS",
+      "counterpartyVpa": null,
+      "sourceRow": null
+    },
+    {
+      "date": "2026-04-03",
+      "narration": "NEFT CR-ICIC0000104-VIKRAM ENTERPRISE-INV 0042",
+      "reference": null,
+      "debit": null,
+      "credit": "42000.00",
+      "balance": "123500.00",
+      "confidence": 1.0,
+      "page": 1,
+      "channel": "neft",
+      "counterpartyName": "VIKRAM ENTERPRISE",
+      "counterpartyVpa": null,
+      "sourceRow": null
+    },
+    {
+      "date": "2026-04-05",
+      "narration": "IMPS/P2A/412345678901/OLA CABS/HDFC/cab fare",
+      "reference": null,
+      "debit": "130000.00",
+      "credit": null,
+      "balance": "-6500.00",
+      "confidence": 1.0,
+      "page": 1,
+      "channel": "imps",
+      "counterpartyName": "OLA CABS",
+      "counterpartyVpa": null,
+      "sourceRow": null
+    },
+    {
+      "date": "2026-04-09",
+      "narration": "UPI-RAM ENTERPRISES-ramenterprises@okicici-ICIC0001234-412398765432-SPARES",
+      "reference": null,
+      "debit": null,
+      "credit": "10000.00",
+      "balance": "3500.00",
+      "confidence": 1.0,
+      "page": 1,
+      "channel": "upi",
+      "counterpartyName": "RAM ENTERPRISES",
+      "counterpartyVpa": "ramenterprises@okicici",
+      "sourceRow": null
+    }
+  ],
+  "meta": {
+    "bankDetected": "SYNB",
+    "pageCount": 1,
+    "parserUsed": "digital_pdf:generic",
+    "warnings": [],
+    "openingBalance": "100000.00",
+    "closingBalance": "3500.00",
+    "periodFrom": "2026-04-01",
+    "periodTo": "2026-04-30",
+    "accountNumber": "XXXXXX1234",
+    "appliedMapping": null
+  }
+}

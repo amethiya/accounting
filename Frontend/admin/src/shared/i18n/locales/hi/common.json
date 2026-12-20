@@ -1,0 +1,16 @@
+{
+  "actions": {
+    "retry": "फिर कोशिश करें",
+    "close": "बंद करें",
+    "cancel": "रद्द करें"
+  },
+  "state": {
+    "loading": "लोड हो रहा है…"
+  },
+  "language": {
+    "label": "भाषा"
+  },
+  "comingSoon": {
+    "badge": "जल्द आ रहा है"
+  }
+}

@@ -1,0 +1,423 @@
+{
+  "page": {
+    "title": "Inventory",
+    "description": "Stock on hand, item movements and godowns."
+  },
+  "nav": {
+    "stock": "Stock",
+    "items": "Items",
+    "godowns": "Godowns",
+    "transfers": "Transfers",
+    "adjustments": "Adjustments",
+    "reports": "रिपोर्ट"
+  },
+  "disabled": {
+    "title": "Inventory is turned off",
+    "body": "This company is not tracking stock. Turn Inventory on in Settings to use this section.",
+    "openSettings": "Open settings"
+  },
+  "stock": {
+    "what": "stock",
+    "asOf": "As of",
+    "asOfLine": "Stock as of {{date}}",
+    "searchPlaceholder": "Search items",
+    "lowOnly": "Low stock only",
+    "lowChip": "कम",
+    "costMissing": "No cost recorded yet, so this value is incomplete.",
+    "col": {
+      "item": "Item",
+      "unit": "Unit",
+      "quantity": "Quantity",
+      "reorderLevel": "Reorder level",
+      "unitCost": "Unit cost",
+      "value": "Value",
+      "godown": "Godown"
+    },
+    "header": {
+      "items": "Items",
+      "lowStock": "Low stock",
+      "totalValue": "Total value",
+      "method": "Valuation method"
+    },
+    "view": {
+      "label": "Stock view",
+      "items": "By item",
+      "godown": "By godown"
+    },
+    "empty": {
+      "title": "No stock yet",
+      "body": "Items that hold stock appear here once they have a quantity."
+    },
+    "noResults": {
+      "title": "No items match",
+      "body": "Try a different search, date or godown."
+    },
+    "pageTotal": "पृष्ठ कुल",
+    "chip": {
+      "asOf": "{{date}} तक",
+      "godown": "गोदाम फ़िल्टर चालू"
+    }
+  },
+  "ledger": {
+    "title": "Item ledger",
+    "description": "Every stock movement of this item, with a running balance.",
+    "what": "the item ledger",
+    "back": "Back to stock",
+    "item": "Item",
+    "opening": "Opening",
+    "closing": "Closing",
+    "openingRow": "Opening balance",
+    "openingForPage": "Opening for this page",
+    "closingRow": "Closing balance",
+    "caption": "Stock movements of {{name}}",
+    "rangeSummary": "{{from}} to {{to}}",
+    "rangeHint": "A ledger covers one financial year at a time. Choose dates inside the same year.",
+    "col": {
+      "date": "Date",
+      "document": "Document",
+      "kind": "Kind",
+      "godown": "Godown",
+      "in": "In",
+      "out": "Out",
+      "balance": "Balance",
+      "unitCost": "Unit cost",
+      "inValue": "In value",
+      "outValue": "Out value",
+      "balanceValue": "Balance value"
+    },
+    "kind": {
+      "opening": "Opening stock"
+    },
+    "empty": {
+      "title": "No movements",
+      "body": "This item has no stock movements in this period."
+    }
+  },
+  "godown": {
+    "what": "godowns",
+    "select": "Godown",
+    "all": "All godowns",
+    "unknown": "Inactive godown",
+    "new": "New godown",
+    "defaultBadge": "Default",
+    "makeDefault": "Make default",
+    "searchPlaceholder": "Search godowns",
+    "statusFilter": "Godown status",
+    "gone": "This godown no longer exists.",
+    "field": {
+      "name": "Name",
+      "code": "Code",
+      "address": "Address"
+    },
+    "col": {
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "form": {
+      "titleCreate": "New godown",
+      "titleEdit": "Edit godown"
+    },
+    "empty": {
+      "title": "No godowns",
+      "body": "Add a godown to keep stock in more than one place."
+    },
+    "noResults": {
+      "title": "No godowns match"
+    },
+    "confirm": {
+      "deactivate": {
+        "title": "Deactivate {{name}}?",
+        "body": "Stock can no longer be moved into an inactive godown."
+      }
+    },
+    "toast": {
+      "created": "Godown {{name}} created",
+      "updated": "Godown {{name}} updated",
+      "activated": "{{name}} activated",
+      "deactivated": "{{name}} deactivated",
+      "madeDefault": "{{name}} is now the default godown",
+      "statusFailed": "Could not change {{name}}",
+      "defaultFailed": "Could not make {{name}} the default"
+    },
+    "resultCount": "कुल {{count}}"
+  },
+  "valuation": {
+    "what": "valuation methods",
+    "title": "Inventory",
+    "description": "How stock is valued in each financial year.",
+    "caption": "Valuation method by financial year",
+    "readOnly": "You can view these settings but not change them.",
+    "selectLabel": "Valuation method for {{fy}}",
+    "col": {
+      "year": "Financial year",
+      "method": "Method",
+      "source": "Source",
+      "change": "Change"
+    },
+    "source": {
+      "set": "Set",
+      "inherited": "Inherited",
+      "default": "Default"
+    },
+    "locked": {
+      "has_movements": "Locked: this year already has stock movements.",
+      "period_locked": "Locked: this year's period is closed."
+    },
+    "confirm": {
+      "title": "Change the method for {{fy}}?",
+      "body": "Applies to every stock value in {{fy}}.",
+      "action": "Change method"
+    },
+    "toast": {
+      "saved": "Valuation method for {{fy}} saved",
+      "failed": "Could not change the method"
+    }
+  },
+  "item": {
+    "viewStock": "View stock"
+  },
+  "warning": {
+    "title_one": "Check this before you go on",
+    "title_other": "Check these before you go on",
+    "unknown": "Please check this document.",
+    "anItem": "An item",
+    "aGodown": "a godown",
+    "STOCK_GOES_NEGATIVE": "{{item}} in {{godown}} would be {{quantity}} on {{date}}. Stock below zero is allowed, but check the quantity.",
+    "DATE_IN_FUTURE": "The date is in the future."
+  },
+  "docs": {
+    "itemPicker": {
+      "placeholder": "Search items…",
+      "empty": "No stock item found"
+    },
+    "direction": {
+      "in": "In",
+      "out": "Out"
+    },
+    "back": {
+      "transfer": "Back to transfers",
+      "adjustment": "Back to adjustments"
+    },
+    "action": {
+      "post": "Post",
+      "void": "Void",
+      "discard": "Discard draft",
+      "edit": "Edit"
+    },
+    "post": {
+      "title": "Post this document?",
+      "warning": "Posting moves stock now. A posted document cannot be edited, only voided.",
+      "reviewTitle": "This document needs review first",
+      "reviewBody": "Review is switched on for this kind of document, so it cannot be posted directly. Submit it for review instead.",
+      "date": "Date",
+      "godowns_one": "Godown",
+      "godowns_other": "Godowns",
+      "lines": "Lines",
+      "quantity": "Total quantity",
+      "confirm": "Post",
+      "submitInstead": "Submit for review"
+    },
+    "void": {
+      "title": "Void this document?",
+      "body": "The document stays on record as voided and its stock movements are reversed. This cannot be undone.",
+      "reason": "Reason",
+      "confirm": "Void"
+    },
+    "discard": {
+      "title": "Discard this draft?",
+      "body": "The draft is dropped and never posted.",
+      "confirm": "Discard"
+    },
+    "toast": {
+      "posted": "Posted as {{number}}",
+      "voided": "Document voided",
+      "discarded": "Draft discarded",
+      "saved": "Saved",
+      "stale": "This document changed since you opened it. It has been reloaded."
+    },
+    "list": {
+      "draft": "Draft",
+      "what": "the list",
+      "searchPlaceholder": "Search number or narration",
+      "description": {
+        "transfer": "Stock moved between godowns.",
+        "adjustment": "Shortages, damage and stock found in excess."
+      },
+      "new": {
+        "transfer": "New transfer",
+        "adjustment": "New adjustment"
+      },
+      "col": {
+        "number": "Number",
+        "date": "Date",
+        "route": "From → To",
+        "lines": "Lines",
+        "status": "Status",
+        "review": "Review",
+        "createdBy": "Created by"
+      },
+      "filter": {
+        "status": "Status",
+        "allStatuses": "All statuses",
+        "from": "From date",
+        "to": "To date",
+        "item": "Filter by item",
+        "itemActive": "Selected item",
+        "clearItem": "Clear item"
+      },
+      "empty": {
+        "noMatch": "No documents match",
+        "noMatchBody": "Try different filters.",
+        "transfer": {
+          "title": "No transfers yet",
+          "body": "Move stock between godowns and it is recorded here."
+        },
+        "adjustment": {
+          "title": "No adjustments yet",
+          "body": "Record shortages, damage or stock found in excess and it is recorded here."
+        }
+      },
+      "chip": {
+        "from": "{{date}} से",
+        "to": "{{date}} तक",
+        "godown": "गोदाम फ़िल्टर चालू",
+        "item": "आइटम: {{name}}"
+      },
+      "resultCount": "कुल {{count}}"
+    },
+    "entry": {
+      "title": {
+        "new": {
+          "transfer": "New stock transfer",
+          "adjustment": "New stock adjustment"
+        },
+        "edit": {
+          "transfer": "Edit stock transfer",
+          "adjustment": "Edit stock adjustment"
+        }
+      },
+      "description": {
+        "transfer": "Move stock from one godown to another. Nothing moves until the document is posted.",
+        "adjustment": "Record a shortage, damage or stock found in excess. Nothing changes until the document is posted.",
+        "edit": "Saving replaces the lines of this draft."
+      },
+      "date": "Date",
+      "fromGodown": "From godown",
+      "toGodown": "To godown",
+      "pickGodown": "Choose a godown",
+      "narration": "Narration",
+      "sameGodown": "Choose two different godowns.",
+      "fixErrors": "Some information is missing or not valid. Check the highlighted fields.",
+      "reload": "Reload this document",
+      "available": "Available:",
+      "moreThanAvailable": "More than is available. Stock would go below zero.",
+      "addLine": "Add line",
+      "total": "Total",
+      "currentCost": "Current cost",
+      "shortcuts": "Enter adds a line. Ctrl or Cmd with Enter saves the draft.",
+      "saveDraft": "Save draft",
+      "saveCorrection": "Save correction",
+      "saveAndPost": "Save and post",
+      "saveAndSubmit": "Save and submit for review",
+      "grid": {
+        "label": "Lines",
+        "number": "#",
+        "item": "Item",
+        "godown": "Godown",
+        "direction": "Direction",
+        "quantity": "Quantity",
+        "unitCost": "Unit cost",
+        "reason": "Reason",
+        "narration": "Narration",
+        "actions": "Actions",
+        "lineN": "Line {{n}}",
+        "removeLine": "Remove line {{n}}",
+        "itemOf": "Item, line {{n}}",
+        "godownOf": "Godown, line {{n}}",
+        "directionOf": "Direction, line {{n}}",
+        "quantityOf": "Quantity, line {{n}}",
+        "unitCostOf": "Unit cost, line {{n}}",
+        "reasonOf": "Reason, line {{n}}",
+        "narrationOf": "Narration, line {{n}}"
+      },
+      "section": {
+        "details": {
+          "title": "तारीख और टिप्पणी",
+          "description": "स्टॉक कब गया और आपके रिकॉर्ड के लिए एक टिप्पणी।"
+        },
+        "route": {
+          "title": "किस गोदाम से किस गोदाम तक",
+          "description": "तारीख और वे गोदाम चुनें जिनके बीच स्टॉक जाएगा।"
+        },
+        "items": {
+          "title": "आइटम",
+          "description": "हर आइटम और मात्रा जोड़ें।"
+        },
+        "notes": {
+          "title": "कारण और टिप्पणी",
+          "description": "यह स्टॉक क्यों जा रहा है। दस्तावेज़ पर दिखेगा।"
+        }
+      }
+    },
+    "view": {
+      "what": {
+        "transfer": "this transfer",
+        "adjustment": "this adjustment"
+      },
+      "type": {
+        "transfer": "Stock transfer",
+        "adjustment": "Stock adjustment"
+      },
+      "backToDocument": "Back to the document",
+      "postedAs": "Posted as {{number}}.",
+      "draftSaved": "Draft saved. Nothing has moved yet.",
+      "edited": "Changes saved.",
+      "discarded": "This draft was discarded.",
+      "voided": {
+        "title": "This document was voided",
+        "body": "Its stock movements were reversed. Reason: {{reason}}"
+      },
+      "field": {
+        "status": "Status",
+        "number": "Number",
+        "date": "Date",
+        "route": "From → To",
+        "narration": "Narration",
+        "createdBy": "Created by",
+        "postedAt": "Posted at"
+      },
+      "lines": {
+        "caption": "Lines of this document"
+      },
+      "items": {
+        "title": "आइटम"
+      }
+    }
+  },
+  "reports": {
+    "yes": "हाँ",
+    "item": "आइटम",
+    "total": "कुल",
+    "method": "विधि: {{method}}",
+    "nav": {
+      "label": "स्टॉक रिपोर्ट",
+      "summary": "स्टॉक सारांश",
+      "godown": "गोदाम-वार",
+      "valuation": "मूल्यांकन",
+      "lowStock": "कम स्टॉक"
+    },
+    "col": {
+      "costFlag": "लागत",
+      "onHand": "हाथ में",
+      "shortfall": "कमी"
+    },
+    "costMissing": "लागत नहीं",
+    "costMissingTip": "लागत ज्ञात नहीं; आखिरी लागत या शून्य पर मूल्यांकन।",
+    "costMissingBanner_one": "{{count}} आइटम की लागत ज्ञात नहीं, इसलिए उसका मूल्य कम दिख सकता है।",
+    "costMissingBanner_other": "{{count}} आइटम की लागत ज्ञात नहीं, इसलिए उनका मूल्य कम दिख सकता है।",
+    "lowEmpty": {
+      "title": "दोबारा मँगाने को कुछ नहीं",
+      "body": "कोई आइटम रीऑर्डर स्तर या उससे कम पर नहीं है।"
+    }
+  }
+}

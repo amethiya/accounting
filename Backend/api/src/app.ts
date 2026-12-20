@@ -1,0 +1,111 @@
+import Fastify, { type FastifyInstance } from 'fastify';
+import { serializerCompiler, validatorCompiler, type ZodTypeProvider } from 'fastify-type-provider-zod';
+
+import { API_PREFIX } from './config/constants.js';
+import { env } from './config/env.js';
+import { accountingRoutes } from './modules/accounting/accounting.routes.js';
+import { auditRoutes } from './modules/audit/audit.routes.js';
+import { authRoutes } from './modules/auth/auth.routes.js';
+import { bankingRoutes } from './modules/banking/banking.routes.js';
+import { brandingPublicRoutes } from './modules/branding/branding.public.routes.js';
+import { brandingRoutes } from './modules/branding/branding.routes.js';
+import { clientPortalRoutes } from './modules/client-portal/client-portal.routes.js';
+import { clientRequestsRoutes } from './modules/client-requests/client-requests.routes.js';
+import { dashboardRoutes } from './modules/dashboard/dashboard.routes.js';
+import { expensesRoutes } from './modules/expenses/expenses.routes.js';
+import { gstPlatformRoutes } from './modules/gst/gst.platform.routes.js';
+import { gstRoutes } from './modules/gst/gst.routes.js';
+import { healthRoutes } from './modules/health/health.routes.js';
+import { inventoryRoutes } from './modules/inventory/inventory.routes.js';
+import { mastersRoutes } from './modules/masters/masters.routes.js';
+import { numberingRoutes } from './modules/numbering/numbering.routes.js';
+import { platformAnalyticsRoutes } from './modules/platform-analytics/platform-analytics.routes.js';
+import { purchaseRoutes } from './modules/purchase/purchase.routes.js';
+import { rbacRoutes } from './modules/rbac/rbac.routes.js';
+import { reportsExportRoutes } from './modules/reports/reports.export.routes.js';
+import { reportsRoutes } from './modules/reports/reports.routes.js';
+import { retentionRoutes } from './modules/retention/retention.routes.js';
+import { reviewQueueRoutes } from './modules/review/review.queue.routes.js';
+import { reviewRoutes } from './modules/review/review.routes.js';
+import { salesRoutes } from './modules/sales/sales.routes.js';
+import { settingsRoutes } from './modules/settings/settings.routes.js';
+import { statementRoutes } from './modules/statement/statement.routes.js';
+import { tenancyEngagementRoutes } from './modules/tenancy/tenancy.engagements.routes.js';
+import { tenancyRoutes } from './modules/tenancy/tenancy.routes.js';
+import { usersRoutes } from './modules/users/users.routes.js';
+import { auditPlugin } from './plugins/audit.plugin.js';
+import { authPlugin } from './plugins/auth.plugin.js';
+import { errorHandlerPlugin } from './plugins/error-handler.plugin.js';
+import { rbacPlugin } from './plugins/rbac.plugin.js';
+import { securityPlugin } from './plugins/security.plugin.js';
+import { swaggerPlugin } from './plugins/swagger.plugin.js';
+import { tenancyPlugin } from './plugins/tenancy.plugin.js';
+
+/**
+ * Builds (but does not start listening on) a fully-configured Fastify
+ * instance. Kept separate from main.ts so tests can build an app and use
+ * `.inject()` / Supertest without binding a real port.
+ *
+ * Phase 2 plugin order (PROGRESS.md "Next" item 1, HANDOFF §3.2's folder
+ * layout comment): error handler → security → audit → auth → tenancy → rbac
+ * → routes.
+ *   - error handler first: must be registered before anything that can throw.
+ *   - audit before auth/rbac: both depend on the `AuditWriter` being wired
+ *     (plugins/audit.plugin.ts) before any route that records an entry runs;
+ *     it has no request hook of its own, so "before routes" is what matters.
+ *   - auth before tenancy before rbac: each reads what the previous one
+ *     attached to the request — see common/context.ts's header comment for
+ *     the exact chain (request.auth → request.tenancy → the permission
+ *     check) and each plugin's own doc comment for why.
+ */
+export function buildApp(): FastifyInstance {
+  const app = Fastify({
+    logger: {
+      level: env.NODE_ENV === 'test' ? 'silent' : env.API_LOG_LEVEL,
+    },
+  }).withTypeProvider<ZodTypeProvider>();
+
+  app.setValidatorCompiler(validatorCompiler);
+  app.setSerializerCompiler(serializerCompiler);
+
+  void app.register(errorHandlerPlugin);
+  void app.register(securityPlugin);
+  void app.register(swaggerPlugin);
+  void app.register(auditPlugin);
+  void app.register(authPlugin);
+  void app.register(tenancyPlugin);
+  void app.register(rbacPlugin);
+
+  void app.register(healthRoutes, { prefix: API_PREFIX });
+  void app.register(authRoutes, { prefix: API_PREFIX });
+  void app.register(rbacRoutes, { prefix: API_PREFIX });
+  void app.register(tenancyRoutes, { prefix: API_PREFIX });
+  void app.register(tenancyEngagementRoutes, { prefix: API_PREFIX });
+  void app.register(usersRoutes, { prefix: API_PREFIX });
+  void app.register(auditRoutes, { prefix: API_PREFIX });
+  void app.register(mastersRoutes, { prefix: API_PREFIX });
+  void app.register(statementRoutes, { prefix: API_PREFIX });
+  void app.register(accountingRoutes, { prefix: API_PREFIX });
+  void app.register(settingsRoutes, { prefix: API_PREFIX });
+  void app.register(numberingRoutes, { prefix: API_PREFIX });
+  void app.register(reviewRoutes, { prefix: API_PREFIX });
+  void app.register(reviewQueueRoutes, { prefix: API_PREFIX });
+  void app.register(inventoryRoutes, { prefix: API_PREFIX });
+  void app.register(salesRoutes, { prefix: API_PREFIX });
+  void app.register(purchaseRoutes, { prefix: API_PREFIX });
+  void app.register(expensesRoutes, { prefix: API_PREFIX });
+  void app.register(bankingRoutes, { prefix: API_PREFIX });
+  void app.register(reportsRoutes, { prefix: API_PREFIX });
+  void app.register(reportsExportRoutes, { prefix: API_PREFIX });
+  void app.register(dashboardRoutes, { prefix: API_PREFIX });
+  void app.register(retentionRoutes, { prefix: API_PREFIX });
+  void app.register(clientRequestsRoutes, { prefix: API_PREFIX });
+  void app.register(clientPortalRoutes, { prefix: API_PREFIX });
+  void app.register(gstRoutes, { prefix: API_PREFIX });
+  void app.register(gstPlatformRoutes, { prefix: API_PREFIX });
+  void app.register(brandingRoutes, { prefix: API_PREFIX });
+  void app.register(brandingPublicRoutes, { prefix: API_PREFIX });
+  void app.register(platformAnalyticsRoutes, { prefix: API_PREFIX });
+
+  return app;
+}

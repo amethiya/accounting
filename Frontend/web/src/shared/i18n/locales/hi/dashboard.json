@@ -1,0 +1,417 @@
+{
+  "title": "होम",
+  "greeting": {
+    "morning": "सुप्रभात, {{name}}",
+    "afternoon": "नमस्कार, {{name}}",
+    "evening": "शुभ संध्या, {{name}}",
+    "fallback": "आप"
+  },
+  "meta": {
+    "financialYear": "वित्त वर्ष {{label}}"
+  },
+  "create": {
+    "button": "बनाएँ",
+    "label": "नया बनाएँ",
+    "invoice": "नया इनवॉइस",
+    "quotation": "नया कोटेशन",
+    "bill": "नया बिल",
+    "expense": "खर्च दर्ज करें",
+    "receipt": "भुगतान प्राप्त करें",
+    "payment": "भुगतान करें",
+    "contra": "नया कॉन्ट्रा",
+    "voucher": "नया वाउचर",
+    "statementUpload": "बैंक स्टेटमेंट अपलोड करें",
+    "transfer": "नया ट्रांसफ़र"
+  },
+  "attention": {
+    "title": "ध्यान देने योग्य",
+    "description": "जो अभी आपका इंतज़ार कर रहा है।",
+    "approvals": {
+      "label": "मेरी मंज़ूरी की प्रतीक्षा में",
+      "hint": "आपकी मंज़ूरी के लिए जमा किए गए दस्तावेज़"
+    },
+    "returned": {
+      "label": "मुझे लौटाए गए",
+      "hint": "बदलाव के लिए वापस भेजे गए सबमिशन"
+    },
+    "lowStock": {
+      "label": "कम स्टॉक वाले आइटम",
+      "hint": "रीऑर्डर स्तर पर या उससे नीचे"
+    },
+    "statementLines": {
+      "label": "समीक्षा के लिए बैंक स्टेटमेंट पंक्तियाँ",
+      "hint": "अभी किसी लेजर या पार्टी को नहीं सौंपी गईं"
+    },
+    "loadFailed": "{{label}} लोड नहीं हो सका",
+    "retry": "फिर कोशिश करें",
+    "allClear": "सब ठीक है",
+    "allClearHint": "अभी किसी कार्रवाई की ज़रूरत नहीं",
+    "overdueReceivables": {
+      "label": "अतिदेय प्राप्य",
+      "hint_one": "{{count}} अतिदेय इनवॉइस",
+      "hint_other": "{{count}} अतिदेय इनवॉइस"
+    },
+    "overduePayables": {
+      "label": "अतिदेय देय",
+      "hint_one": "{{count}} अतिदेय बिल",
+      "hint_other": "{{count}} अतिदेय बिल"
+    },
+    "dueThisWeek": {
+      "label": "इस सप्ताह देय",
+      "receivable": "मिलना है {{amount}} ({{count}})",
+      "payable": "चुकाना है {{amount}} ({{count}})"
+    },
+    "unreconciled": {
+      "label": "अमिलान बैंक पंक्तियाँ",
+      "hint_one": "{{count}} बैंक खाते में",
+      "hint_other": "{{count}} बैंक खातों में"
+    },
+    "alerts": {
+      "label": "अलर्ट"
+    }
+  },
+  "cash": {
+    "title": "नकद और बैंक",
+    "description": "{{date}} तक के शेष",
+    "empty": "अभी कोई नकद या बैंक शेष नहीं",
+    "listLabel": "नकद और बैंक लेजर",
+    "total": "कुल",
+    "categoryLabel": "खाता",
+    "chartLabel": "लेजर के अनुसार नकद और बैंक शेष",
+    "series": "शेष",
+    "loadFailed": "नकद और बैंक शेष लोड नहीं हो सके",
+    "retry": "फिर कोशिश करें",
+    "viewLedgers": "सभी लेजर"
+  },
+  "explore": {
+    "title": "अपनी बही-खाता देखें",
+    "description": "{{productName}} के सभी हिस्से एक जगह। शुरू करने के लिए एक चुनें।",
+    "open": "{{name}} खोलें"
+  },
+  "practice": {
+    "subtitle": "आपकी प्रैक्टिस एक नज़र में",
+    "clients": {
+      "label": "क्लाइंट",
+      "hint": "जिन कंपनियों को आप संभालते हैं"
+    },
+    "review": {
+      "label": "समीक्षा की प्रतीक्षा में",
+      "hint": "आपके क्लाइंट द्वारा जमा किए गए दस्तावेज़"
+    },
+    "noFirm": "अपनी प्रैक्टिस देखने के लिए स्विचर से फ़र्म चुनें।",
+    "sectionsTitle": "प्रैक्टिस",
+    "sectionsDescription": "अपनी प्रैक्टिस के ज़रूरी हिस्से पर सीधे जाएँ।",
+    "dash": {
+      "tiles": {
+        "review": {
+          "label": "समीक्षा की प्रतीक्षा में",
+          "hint": "आपके क्लाइंट के जमा किए दस्तावेज़",
+          "total": "{{amount}} जमा"
+        },
+        "overSla": {
+          "label": "SLA से अधिक",
+          "hint": "फर्म के SLA से ज़्यादा प्रतीक्षा में",
+          "slaHint": "SLA {{hours}} घंटे"
+        },
+        "requests": {
+          "label": "खुले अनुरोध",
+          "hint": "आपकी प्रैक्टिस की प्रतीक्षा में"
+        }
+      },
+      "ageing": {
+        "title": "समीक्षा कतार की आयु",
+        "description": "दस्तावेज़ कितने समय से प्रतीक्षा में हैं",
+        "chartLabel": "आयु के अनुसार समीक्षा की प्रतीक्षा में दस्तावेज़",
+        "categoryLabel": "आयु",
+        "seriesLabel": "दस्तावेज़",
+        "buckets": {
+          "lt24h": "24 घंटे से कम",
+          "h24to72": "1-3 दिन",
+          "d3to7": "3-7 दिन",
+          "gt7d": "7 दिन से अधिक"
+        },
+        "overSla_one": "{{count}} दस्तावेज़ फर्म के {{hours}} घंटे के SLA से अधिक है",
+        "overSla_other": "{{count}} दस्तावेज़ फर्म के {{hours}} घंटे के SLA से अधिक हैं",
+        "overSlaNone": "फर्म के {{hours}} घंटे के SLA से कुछ भी अधिक नहीं है",
+        "viewOverSla": "SLA से अधिक दस्तावेज़ देखें",
+        "viewAll": "समीक्षा कतार खोलें",
+        "byType": "दस्तावेज़ के प्रकार के अनुसार",
+        "empty": "समीक्षा की प्रतीक्षा में कुछ नहीं है।"
+      },
+      "health": {
+        "title": "क्लाइंट की स्थिति",
+        "description": "पहले किसे फ़ोन करें, और क्यों",
+        "attention": "ध्यान चाहिए",
+        "watch": "नज़र रखें",
+        "ok": "ठीक चल रहा है",
+        "chipLabel": "{{label}} {{count}}",
+        "columns": {
+          "client": "क्लाइंट",
+          "health": "स्थिति",
+          "reasons": "कारण",
+          "review": "समीक्षा बाकी",
+          "requests": "खुले अनुरोध",
+          "activity": "अंतिम गतिविधि"
+        },
+        "noReasons": "कुछ बताने लायक नहीं",
+        "noActivity": "अभी कोई गतिविधि नहीं",
+        "open": "{{name}} की बही खोलें",
+        "opening": "खुल रहा है...",
+        "reason": {
+          "over_sla": "{{count}} SLA से अधिक",
+          "overdue_requests_one": "{{count}} अतिदेय अनुरोध",
+          "overdue_requests_other": "{{count}} अतिदेय अनुरोध",
+          "gst_overdue": "GST रिटर्न अतिदेय",
+          "gst_due_soon": "GST रिटर्न जल्द देय",
+          "pending_review": "{{count}} समीक्षा बाकी",
+          "open_requests_one": "{{count}} खुला अनुरोध",
+          "open_requests_other": "{{count}} खुले अनुरोध"
+        },
+        "viewAll": "सभी क्लाइंट देखें",
+        "showing": "{{total}} में से {{shown}} क्लाइंट दिख रहे हैं",
+        "empty": "अभी कोई क्लाइंट नहीं",
+        "emptyHint": "उनकी स्थिति यहाँ देखने के लिए पहला क्लाइंट जोड़ें।",
+        "add": "क्लाइंट जोड़ें",
+        "switchFailed": "उस क्लाइंट की बही नहीं खुल सकी।"
+      },
+      "loadFailed": "{{label}} लोड नहीं हो सका।",
+      "retry": "फिर कोशिश करें"
+    }
+  },
+  "noContext": {
+    "title": "काम करने की जगह चुनें",
+    "body": "होम देखने के लिए ऊपर स्विचर से कंपनी या प्रैक्टिस चुनें।"
+  },
+  "client": {
+    "accountant": {
+      "title": "आपका अकाउंटेंट",
+      "policyPractice": "आप जो दस्तावेज़ भेजते हैं वे आपकी बही में पहुँचने से पहले {{firm}} की समीक्षा में जाते हैं।",
+      "policyOther": "आपके अकाउंटेंट के पास आपकी बही की पहुँच है।",
+      "viewRequests": "अनुरोध देखें",
+      "what": "आपका अकाउंटेंट"
+    },
+    "stats": {
+      "needsYou": {
+        "label": "आपकी कार्रवाई चाहिए",
+        "hint": "लौटाए गए दस्तावेज़ और आपके जवाब की प्रतीक्षा वाले अनुरोध"
+      },
+      "withAccountant": {
+        "label": "अकाउंटेंट के पास",
+        "hint": "{{firm}} के जवाब की प्रतीक्षा वाले दस्तावेज़ और सवाल"
+      },
+      "posted": {
+        "label": "पोस्ट, पिछले 30 दिन",
+        "hint": "जो दस्तावेज़ आपकी बही में पहुँचे"
+      },
+      "loadFailed": "{{label}} लोड नहीं हो सका"
+    },
+    "needs": {
+      "title": "आपकी कार्रवाई चाहिए",
+      "description": "आपका अकाउंटेंट किसका इंतज़ार कर रहा है, और क्यों।",
+      "returnedAt": "लौटाया गया {{when}}",
+      "noNote": "बदलाव के लिए लौटाया गया, कोई टिप्पणी नहीं जोड़ी गई।",
+      "noteBy": "{{actor}} की टिप्पणी",
+      "fix": "सुधारें और दोबारा भेजें",
+      "reply": "जवाब दें",
+      "overdue": "देर हो चुकी",
+      "due": "देय {{date}}",
+      "empty": {
+        "title": "सब निपट चुका है",
+        "body": "आपकी ओर से कुछ बाकी नहीं है।"
+      },
+      "allSubmissions": "सभी सबमिशन",
+      "allRequests": "सभी अनुरोध",
+      "listLabel": "जिन पर आपकी कार्रवाई चाहिए",
+      "what": "आपकी कार्रवाई वाली सूची"
+    },
+    "activity": {
+      "title": "हाल की गतिविधि",
+      "description": "पिछले 30 दिनों में आपकी बही पर अकाउंटेंट ने क्या किया।",
+      "empty": "हाल में कोई गतिविधि नहीं",
+      "listLabel": "हाल की गतिविधि",
+      "what": "हाल की गतिविधि",
+      "review": {
+        "returned": "{{actor}} ने {{target}} लौटाया",
+        "approved": "{{actor}} ने {{target}} अनुमोदित किया",
+        "reviewer_edited": "{{actor}} ने {{target}} बदला",
+        "voided": "{{actor}} ने {{target}} रद्द किया"
+      },
+      "request": {
+        "raised": "{{actor}} ने {{target}} उठाया",
+        "message": "{{actor}} ने {{target}} पर जवाब दिया",
+        "resolved": "{{actor}} ने {{target}} हल किया",
+        "cancelled": "{{actor}} ने {{target}} रद्द किया",
+        "reopened": "{{actor}} ने {{target}} दोबारा खोला"
+      }
+    },
+    "access": {
+      "title": "किसके पास पहुँच है",
+      "description": "वे अकाउंटेंट जो आपकी बही देख सकते हैं।",
+      "people_one": "{{count}} व्यक्ति के पास पहुँच",
+      "people_other": "{{count}} लोगों के पास पहुँच",
+      "morePeople": "+{{count}} और",
+      "noPeople": "अभी कोई व्यक्ति नहीं जोड़ा गया",
+      "managing": "प्रबंधन करने वाली फ़र्म",
+      "manage": "पहुँच प्रबंधित करें",
+      "empty": "किसी अकाउंटेंट के पास आपकी बही की पहुँच नहीं है।",
+      "listLabel": "आपकी बही की पहुँच वाली फ़र्में",
+      "what": "किसके पास पहुँच है"
+    },
+    "practiceCard": {
+      "label": "इस क्लाइंट को खुले अनुरोध",
+      "hint": "क्लाइंट के जवाब की प्रतीक्षा में"
+    },
+    "kpi": {
+      "title": "आपके आँकड़े",
+      "fyToDate": "वित्त वर्ष अब तक"
+    }
+  },
+  "business": {
+    "title": "कारोबार एक नज़र में",
+    "description": "पिछली अवधि की तुलना में कारोबार कैसा चल रहा है।",
+    "loadFailed": "{{label}} लोड नहीं हो सका",
+    "retry": "दोबारा कोशिश करें",
+    "period": {
+      "label": "अवधि",
+      "options": {
+        "thisMonth": "यह महीना",
+        "lastMonth": "पिछला महीना",
+        "thisQuarter": "यह तिमाही",
+        "thisFy": "यह वित्त वर्ष",
+        "lastFy": "पिछला वित्त वर्ष"
+      },
+      "range": "{{from}} से {{to}}"
+    },
+    "compare": {
+      "thisMonth": "पिछले महीने की तुलना में",
+      "lastMonth": "उससे पिछले महीने की तुलना में",
+      "thisQuarter": "पिछली तिमाही की तुलना में",
+      "thisFy": "पिछले वर्ष की इसी अवधि की तुलना में",
+      "lastFy": "उससे पिछले वर्ष की तुलना में",
+      "unknown": "तुलना के लिए पहले का आँकड़ा नहीं"
+    },
+    "kpi": {
+      "sales": {
+        "label": "बिक्री",
+        "secondary": "कुल {{gross}} · वापसी {{returns}}",
+        "empty": "इस अवधि में कोई बिक्री दर्ज नहीं",
+        "create": "इनवॉइस बनाएँ"
+      },
+      "purchases": {
+        "label": "खरीद",
+        "secondary": "कुल {{gross}} · वापसी {{returns}}",
+        "empty": "इस अवधि में कोई खरीद दर्ज नहीं"
+      },
+      "expenses": {
+        "label": "खर्च",
+        "secondary": "पिछली अवधि {{previous}}",
+        "empty": "इस अवधि में कोई खर्च दर्ज नहीं"
+      },
+      "cashBank": {
+        "label": "नकद और बैंक",
+        "secondary": "नकद {{cash}} · बैंक {{bank}}",
+        "empty": "अभी कोई नकद या बैंक शेष नहीं"
+      },
+      "receivables": {
+        "label": "प्राप्य",
+        "secondary_one": "अतिदेय {{overdue}} · {{count}} पक्ष",
+        "secondary_other": "अतिदेय {{overdue}} · {{count}} पक्ष",
+        "empty": "ग्राहकों पर कुछ बकाया नहीं"
+      },
+      "payables": {
+        "label": "देय",
+        "secondary_one": "अतिदेय {{overdue}} · {{count}} पक्ष",
+        "secondary_other": "अतिदेय {{overdue}} · {{count}} पक्ष",
+        "empty": "आपूर्तिकर्ताओं का कुछ बकाया नहीं"
+      }
+    },
+    "trend": {
+      "title": "मासिक रुझान",
+      "caption": "जीएसटी से पहले का चालान मूल्य; वापसी घटाई नहीं गई।",
+      "range": {
+        "six": "6 महीने",
+        "twelve": "12 महीने",
+        "label": "दिखाए गए महीने"
+      },
+      "series": {
+        "sales": "बिक्री",
+        "purchases": "खरीद",
+        "expenses": "खर्च"
+      },
+      "categoryLabel": "महीना",
+      "chartLabel": "मासिक बिक्री, खरीद और खर्च",
+      "openRegister": "{{name}} रजिस्टर खोलें",
+      "empty": "अभी दिखाने के लिए कोई रुझान नहीं"
+    },
+    "ageing": {
+      "title": "आयु के अनुसार बकाया",
+      "description": "{{date}} तक के खुले शेष।",
+      "tabs": {
+        "label": "दिखाएँ",
+        "receivables": "प्राप्य",
+        "payables": "देय"
+      },
+      "buckets": {
+        "not_due": "देय नहीं",
+        "d0_30": "0-30 दिन",
+        "d31_60": "31-60 दिन",
+        "d61_90": "61-90 दिन",
+        "d90_plus": "90 दिन से अधिक"
+      },
+      "share": "कुल का {{percent}}%",
+      "total_one": "कुल बकाया {{amount}} · {{count}} पक्ष",
+      "total_other": "कुल बकाया {{amount}} · {{count}} पक्ष",
+      "open": "{{label}} खोलें",
+      "empty": "कुछ भी बकाया नहीं।"
+    },
+    "top": {
+      "title": "शीर्ष प्रदर्शन",
+      "description": "इस अवधि में कौन और क्या आगे रहा।",
+      "tabs": {
+        "label": "दिखाएँ",
+        "customers": "ग्राहक",
+        "items": "आइटम",
+        "suppliers": "आपूर्तिकर्ता"
+      },
+      "invoices_one": "{{count}} इनवॉइस",
+      "invoices_other": "{{count}} इनवॉइस",
+      "bills_one": "{{count}} बिल",
+      "bills_other": "{{count}} बिल",
+      "others": "अन्य",
+      "viewReport": "{{name}} रिपोर्ट देखें",
+      "empty": {
+        "customers": "इस अवधि में ग्राहकों को कोई बिक्री नहीं।",
+        "items": "इस अवधि में कोई आइटम नहीं बिका।",
+        "suppliers": "इस अवधि में आपूर्तिकर्ताओं से कोई खरीद नहीं।"
+      }
+    },
+    "expenses": {
+      "title": "खर्च विश्लेषण",
+      "description": "इस अवधि में पैसा कहाँ गया।",
+      "total": "कुल",
+      "others": "अन्य",
+      "categoryLabel": "श्रेणी",
+      "valueLabel": "रकम",
+      "chartLabel": "श्रेणी के अनुसार खर्च",
+      "empty": "इस अवधि में कोई खर्च दर्ज नहीं।",
+      "viewReport": "खर्च श्रेणी रिपोर्ट खोलें"
+    },
+    "gst": {
+      "title": "इस रिटर्न का GST",
+      "description": "{{period}}। कार्यकारी आँकड़े, फाइलिंग नहीं।",
+      "open": "GSTR-3B कार्य-पत्र खोलें",
+      "output": "आउटपुट कर",
+      "itc": "इनपुट टैक्स क्रेडिट",
+      "cashPayable": "नकद में शुद्ध देय",
+      "due": "GSTR-3B देय तिथि",
+      "overdue": "अतिदेय",
+      "status": {
+        "open": "शुरू नहीं",
+        "prepared": "तैयार",
+        "filed": "फाइल हुआ"
+      },
+      "gstr1": "GSTR-1",
+      "gstr3b": "GSTR-3B"
+    }
+  }
+}

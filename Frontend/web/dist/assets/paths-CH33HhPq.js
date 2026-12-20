@@ -1,0 +1,1 @@
+const s="/expenses",n="/expenses/list",P="/expenses/new",r=e=>`${s}/${e}`,E="/expenses/recurring",t="/expenses/recurring/new",a=e=>`${E}/${e}`;export{n as E,t as N,E as R,P as a,s as b,r as e,a as r};

@@ -1,0 +1,1012 @@
+{
+  "reviewer": {
+    "company": "आपके अनुमोदक",
+    "approvers": "आपके अनुमोदक"
+  },
+  "conflict": "यह दस्तावेज़ बदल गया है; नवीनतम संस्करण देखें।",
+  "action": {
+    "submit": "समीक्षा के लिए जमा करें",
+    "resubmit": "फिर से समीक्षा के लिए जमा करें",
+    "withdraw": "वापस लें",
+    "discard": "रद्द करें"
+  },
+  "submit": {
+    "title": "क्या {{reviewer}} को समीक्षा के लिए जमा करें?",
+    "body": "उनके समीक्षा शुरू करने तक आप इसे वापस ले सकते हैं।",
+    "confirm": "जमा करें",
+    "done": "{{reviewer}} को जमा किया गया",
+    "doneNumbered": "{{reviewer}} को {{number}} के रूप में जमा किया गया"
+  },
+  "withdraw": {
+    "done": "वापस ले लिया। यह फिर से ड्राफ़्ट है।"
+  },
+  "discard": {
+    "title": "यह प्रविष्टि रद्द करें?",
+    "body": "इसे बदलाव के लिए लौटाया गया था। रद्द करने पर यह हमेशा के लिए बंद हो जाएगी और कुछ पोस्ट नहीं होगा।",
+    "reason": "कारण (वैकल्पिक)",
+    "confirm": "रद्द करें",
+    "done": "रद्द किया गया"
+  },
+  "comments": {
+    "label": "टिप्पणियाँ",
+    "what": "टिप्पणियाँ",
+    "empty": "अभी कोई टिप्पणी नहीं।",
+    "readOnly": "आप टिप्पणियाँ पढ़ सकते हैं, पर जोड़ नहीं सकते।",
+    "newLabel": "टिप्पणी जोड़ें",
+    "replyLabel": "उत्तर लिखें",
+    "placeholder": "टिप्पणी लिखें…",
+    "counter": "{{used}} / {{max}}",
+    "internalToggle": "आंतरिक नोट",
+    "internalLabel": "इसे केवल आपकी फ़र्म देखती है",
+    "returnedWith": "इस टिप्पणी के साथ लौटाया गया",
+    "post": "टिप्पणी पोस्ट करें",
+    "postReply": "उत्तर पोस्ट करें",
+    "reply": "उत्तर दें",
+    "sending": "भेजा जा रहा है…"
+  },
+  "diff": {
+    "was": "पहले",
+    "now": "अब",
+    "empty": "(खाली)",
+    "unavailable": "तुलना के लिए पिछला संस्करण उपलब्ध नहीं है।",
+    "none": "कोई अंतर नहीं।",
+    "fields": "विवरण",
+    "totals": "कुल",
+    "column": {
+      "change": "बदलाव"
+    },
+    "row": {
+      "added": "जोड़ा गया",
+      "removed": "हटाया गया",
+      "changed": "बदला गया"
+    }
+  },
+  "manual_voucher": {
+    "field": {
+      "type": "प्रकार",
+      "number": "संख्या",
+      "date": "तारीख़",
+      "narration": "विवरण",
+      "reference": "संदर्भ",
+      "referenceDate": "संदर्भ तारीख़"
+    },
+    "table": {
+      "lines": "पंक्तियाँ"
+    },
+    "column": {
+      "ledger": "खाता",
+      "debit": "नामे",
+      "credit": "जमा",
+      "narration": "विवरण"
+    },
+    "total": {
+      "debit": "कुल नामे",
+      "credit": "कुल जमा"
+    }
+  },
+  "stock_transfer": {
+    "field": {
+      "number": "संख्या",
+      "date": "तारीख़",
+      "fromGodown": "किस गोदाम से",
+      "toGodown": "किस गोदाम में",
+      "narration": "विवरण"
+    },
+    "table": {
+      "lines": "पंक्तियाँ"
+    },
+    "column": {
+      "item": "मद",
+      "quantity": "मात्रा",
+      "narration": "विवरण"
+    }
+  },
+  "stock_adjustment": {
+    "field": {
+      "number": "संख्या",
+      "date": "तारीख़",
+      "narration": "विवरण"
+    },
+    "table": {
+      "lines": "पंक्तियाँ"
+    },
+    "column": {
+      "item": "मद",
+      "godown": "गोदाम",
+      "direction": "दिशा",
+      "quantity": "मात्रा",
+      "reason": "कारण",
+      "narration": "विवरण"
+    }
+  },
+  "sales_invoice": {
+    "field": {
+      "number": "इनवॉइस नंबर",
+      "date": "इनवॉइस की तारीख",
+      "dueDate": "देय तिथि",
+      "customer": "ग्राहक",
+      "placeOfSupply": "आपूर्ति का स्थान",
+      "pricesIncludeTax": "कीमतों में कर शामिल है",
+      "salesLedger": "बिक्री खाता",
+      "customerReference": "ग्राहक संदर्भ",
+      "notes": "टिप्पणियाँ"
+    },
+    "table": {
+      "lines": "वस्तुएँ"
+    },
+    "column": {
+      "item": "वस्तु",
+      "hsn": "HSN/SAC",
+      "quantity": "मात्रा",
+      "unit": "इकाई",
+      "rate": "दर",
+      "discount": "छूट",
+      "taxable": "करयोग्य मूल्य",
+      "gstRate": "GST दर (%)",
+      "tax": "GST",
+      "cess": "उपकर",
+      "total": "पंक्ति कुल"
+    },
+    "total": {
+      "taxable": "करयोग्य मूल्य",
+      "cgst": "CGST",
+      "sgst": "SGST",
+      "utgst": "UTGST",
+      "igst": "IGST",
+      "cess": "उपकर",
+      "roundOff": "राउंड ऑफ",
+      "grandTotal": "इनवॉइस कुल"
+    }
+  },
+  "quotation": {
+    "field": {
+      "number": "कोटेशन नंबर",
+      "date": "कोटेशन की तारीख",
+      "customer": "ग्राहक",
+      "placeOfSupply": "आपूर्ति का स्थान",
+      "pricesIncludeTax": "कीमतों में कर शामिल है",
+      "customerReference": "ग्राहक संदर्भ",
+      "notes": "टिप्पणियाँ",
+      "validUntil": "मान्य तिथि तक"
+    },
+    "table": {
+      "lines": "वस्तुएँ"
+    },
+    "column": {
+      "item": "वस्तु",
+      "hsn": "HSN/SAC",
+      "quantity": "मात्रा",
+      "unit": "इकाई",
+      "rate": "दर",
+      "discount": "छूट",
+      "taxable": "करयोग्य मूल्य",
+      "gstRate": "GST दर (%)",
+      "tax": "GST",
+      "cess": "उपकर",
+      "total": "पंक्ति कुल"
+    },
+    "total": {
+      "taxable": "करयोग्य मूल्य",
+      "cgst": "CGST",
+      "sgst": "SGST",
+      "utgst": "UTGST",
+      "igst": "IGST",
+      "cess": "उपकर",
+      "roundOff": "राउंड ऑफ",
+      "grandTotal": "कुल"
+    }
+  },
+  "sales_order": {
+    "field": {
+      "number": "ऑर्डर नंबर",
+      "date": "ऑर्डर की तारीख",
+      "customer": "ग्राहक",
+      "placeOfSupply": "आपूर्ति का स्थान",
+      "pricesIncludeTax": "कीमतों में कर शामिल है",
+      "customerReference": "ग्राहक संदर्भ",
+      "notes": "टिप्पणियाँ"
+    },
+    "table": {
+      "lines": "वस्तुएँ"
+    },
+    "column": {
+      "item": "वस्तु",
+      "hsn": "HSN/SAC",
+      "quantity": "मात्रा",
+      "unit": "इकाई",
+      "rate": "दर",
+      "discount": "छूट",
+      "taxable": "करयोग्य मूल्य",
+      "gstRate": "GST दर (%)",
+      "tax": "GST",
+      "cess": "उपकर",
+      "total": "पंक्ति कुल"
+    },
+    "total": {
+      "taxable": "करयोग्य मूल्य",
+      "cgst": "CGST",
+      "sgst": "SGST",
+      "utgst": "UTGST",
+      "igst": "IGST",
+      "cess": "उपकर",
+      "roundOff": "राउंड ऑफ",
+      "grandTotal": "कुल"
+    }
+  },
+  "delivery_challan": {
+    "field": {
+      "number": "चालान नंबर",
+      "date": "चालान की तारीख",
+      "customer": "ग्राहक",
+      "placeOfSupply": "आपूर्ति का स्थान",
+      "pricesIncludeTax": "कीमतों में कर शामिल है",
+      "customerReference": "ग्राहक संदर्भ",
+      "notes": "टिप्पणियाँ",
+      "godown": "गोदाम"
+    },
+    "table": {
+      "lines": "वस्तुएँ"
+    },
+    "column": {
+      "item": "वस्तु",
+      "hsn": "HSN/SAC",
+      "quantity": "मात्रा",
+      "unit": "इकाई",
+      "rate": "दर",
+      "discount": "छूट",
+      "taxable": "करयोग्य मूल्य",
+      "gstRate": "GST दर (%)",
+      "tax": "GST",
+      "cess": "उपकर",
+      "total": "पंक्ति कुल",
+      "godown": "गोदाम"
+    },
+    "total": {
+      "taxable": "करयोग्य मूल्य",
+      "cgst": "CGST",
+      "sgst": "SGST",
+      "utgst": "UTGST",
+      "igst": "IGST",
+      "cess": "उपकर",
+      "roundOff": "राउंड ऑफ",
+      "grandTotal": "कुल"
+    }
+  },
+  "credit_note": {
+    "field": {
+      "number": "Credit note number",
+      "date": "Credit note date",
+      "customer": "Customer",
+      "placeOfSupply": "Place of supply",
+      "pricesIncludeTax": "Prices include tax",
+      "salesLedger": "Sales ledger",
+      "customerReference": "Customer reference",
+      "notes": "Notes",
+      "originalInvoice": "Original invoice",
+      "kind": "Kind",
+      "reason": "Reason"
+    },
+    "table": {
+      "lines": "Items"
+    },
+    "column": {
+      "item": "Item",
+      "hsn": "HSN/SAC",
+      "quantity": "Quantity",
+      "unit": "Unit",
+      "rate": "Rate",
+      "discount": "Discount",
+      "taxable": "Taxable value",
+      "gstRate": "GST rate (%)",
+      "tax": "GST",
+      "cess": "Cess",
+      "total": "Line total",
+      "invoiceLine": "Invoice line"
+    },
+    "total": {
+      "taxable": "Taxable value",
+      "cgst": "CGST",
+      "sgst": "SGST",
+      "utgst": "UTGST",
+      "igst": "IGST",
+      "cess": "Cess",
+      "roundOff": "Round off",
+      "grandTotal": "Credit note total"
+    }
+  },
+  "changes": {
+    "titleEdit": "{{actor}} द्वारा किए गए बदलाव",
+    "titleResubmit": "पिछली प्रस्तुति के बाद के बदलाव",
+    "descriptionEdit": "आपकी प्रविष्टि की समीक्षा के दौरान क्या बदला गया।",
+    "descriptionResubmit": "दोबारा जमा करने से पहले आपने क्या बदला।",
+    "what": "ये बदलाव"
+  },
+  "timeline": {
+    "label": "समीक्षा की समयरेखा",
+    "what": "समयरेखा",
+    "empty": "अभी तक कुछ नहीं हुआ।",
+    "viewChanges": "बदलाव देखें",
+    "asNumber": "{{number}} के रूप में",
+    "title": {
+      "submitted": "{{actor}} ने समीक्षा के लिए जमा किया",
+      "withdrawn": "{{actor}} ने वापस ले लिया",
+      "review_started": "{{actor}} ने समीक्षा शुरू की",
+      "author_edited": "{{actor}} ने संपादित किया",
+      "reviewer_edited": "{{actor}} द्वारा बदलाव",
+      "returned": "{{actor}} ने बदलाव के लिए लौटाया",
+      "approved": "{{actor}} ने स्वीकृत किया",
+      "discarded": "{{actor}} ने रद्द किया",
+      "voided": "{{actor}} ने निरस्त किया"
+    }
+  },
+  "panel": {
+    "label": "समीक्षा",
+    "title": "समीक्षा",
+    "reviewer": "समीक्षक",
+    "submittedAt": "जमा किया",
+    "reviewStartedAt": "समीक्षा शुरू",
+    "decidedAt": "निर्णय",
+    "waiting": "{{reviewer}} के शुरू करने की प्रतीक्षा है। तब तक आप इसे वापस ले सकते हैं।",
+    "beingReviewed": "{{reviewer}} अभी इसकी समीक्षा कर रहे हैं।",
+    "fallback": "कोई अकाउंटेंट नियुक्त नहीं है, इसलिए आपकी कंपनी के अनुमोदक इसकी समीक्षा करते हैं।",
+    "returnedBy": "{{reviewer}} ने लौटाया",
+    "returnedHint": "जो कहा गया है उसे ठीक करें, फिर दोबारा जमा करें।",
+    "postedAs": "{{number}} के रूप में पोस्ट किया गया",
+    "tabs": "समीक्षा अनुभाग",
+    "tab": {
+      "timeline": "समयरेखा",
+      "comments": "टिप्पणियाँ",
+      "commentsCount": "टिप्पणियाँ ({{total}})"
+    },
+    "more": "और"
+  },
+  "page": {
+    "tab": "समीक्षा",
+    "submitted": "{{reviewer}} को जमा किया गया",
+    "draftNotSubmitted": "ड्राफ़्ट के रूप में सहेजा गया, पर जमा नहीं हो सका: {{reason}}",
+    "needsReview": "यह प्रविष्टि ड्राफ़्ट है। पोस्ट होने के लिए इसे समीक्षा हेतु जमा करें।",
+    "withdrawFirst": "संपादित करने के लिए पहले इसे वापस लें।",
+    "withReviewer": "यह आपके समीक्षक के पास है।",
+    "returnedBadge": "लौटाया गया",
+    "filterReturned": "केवल लौटाए गए",
+    "column": "समीक्षा",
+    "statusError": "समीक्षा विकल्प लोड नहीं हो सके, इसलिए अभी कुछ जमा या पोस्ट नहीं किया जा सकता।"
+  },
+  "entry": {
+    "saveAndSubmit": "सहेजें और जमा करें",
+    "saveAndResubmit": "सहेजें और दोबारा जमा करें"
+  },
+  "inbox": {
+    "title": "समीक्षा",
+    "description": "आपके ग्राहकों द्वारा जमा किए गए सभी दस्तावेज़, सभी ग्राहकों में। सबसे पुराने पहले।",
+    "shortcuts": "कीबोर्ड शॉर्टकट",
+    "noFirm": "समीक्षा तब उपलब्ध है जब आप किसी अकाउंटिंग फर्म के रूप में कार्य कर रहे हों।",
+    "what": "समीक्षा कतार",
+    "tab": {
+      "label": "समीक्षा कतार",
+      "submitted": "जमा किए गए",
+      "returned": "लौटाए गए",
+      "decided": "हाल में निर्णय",
+      "submittedCount": "जमा किए गए ({{count}})",
+      "returnedCount": "लौटाए गए ({{count}})"
+    },
+    "summary": {
+      "label": "कतार सारांश",
+      "waiting": "प्रतीक्षा में",
+      "waitingTotal": "कुल {{amount}}",
+      "overSla": "SLA से अधिक",
+      "clean": "साफ़",
+      "cleanHint": "कोई चेतावनी नहीं; एक साथ स्वीकृत किए जा सकते हैं",
+      "oldest": "सबसे पुराना",
+      "none": "कोई नहीं",
+      "returned": "ग्राहकों को लौटाए गए",
+      "returnedHint": "वापस भेजे गए, ग्राहक के सुधारने की प्रतीक्षा में",
+      "overSlaHint": "{{hours}} घंटे से अधिक से प्रतीक्षा में",
+      "overSlaTrend": "ध्यान चाहिए"
+    },
+    "sla": {
+      "label": "SLA: {{hours}} घंटे",
+      "edit": "SLA बदलें",
+      "field": "SLA घंटों में ({{min}} से {{max}})",
+      "saved": "SLA {{hours}} घंटे पर सेट किया गया"
+    },
+    "age": {
+      "underHour": "1 घंटे से कम",
+      "hours_one": "{{count}} घंटा",
+      "hours_other": "{{count}} घंटे",
+      "days_one": "{{count}} दिन",
+      "days_other": "{{count}} दिन",
+      "overdue": "विलंबित",
+      "near": "जल्द देय"
+    },
+    "filter": {
+      "label": "फ़िल्टर",
+      "client": "ग्राहक",
+      "clientPlaceholder": "ग्राहक खोजें…",
+      "clientEmpty": "प्रतीक्षा में दस्तावेज़ वाला कोई ग्राहक नहीं",
+      "clientWaiting_one": "{{count}} प्रतीक्षा में",
+      "clientWaiting_other": "{{count}} प्रतीक्षा में",
+      "clientUnknown": "चयनित ग्राहक",
+      "type": "प्रकार",
+      "typePlaceholder": "प्रकार जोड़ें…",
+      "typeEmpty": "और कोई प्रकार नहीं",
+      "dateRange": "दस्तावेज़ की तिथि",
+      "dateFrom": "दस्तावेज़ की तिथि से",
+      "dateTo": "दस्तावेज़ की तिथि तक",
+      "amountRange": "राशि",
+      "amountMin": "न्यूनतम राशि",
+      "amountMax": "अधिकतम राशि",
+      "search": "दस्तावेज़ खोजें",
+      "searchPlaceholder": "विवरण, संख्या, पक्ष खोजें…",
+      "clean": "केवल साफ़",
+      "overSla": "केवल SLA से अधिक",
+      "active": "सक्रिय फ़िल्टर",
+      "remove": "फ़िल्टर {{name}} हटाएँ"
+    },
+    "table": {
+      "caption": "समीक्षा के लिए जमा दस्तावेज़",
+      "selectAll": "बल्क में स्वीकृत हो सकने वाले सभी दस्तावेज़ चुनें",
+      "selectRow": "{{client}} {{number}} चुनें",
+      "client": "ग्राहक",
+      "type": "प्रकार",
+      "description": "विवरण",
+      "date": "तिथि",
+      "amount": "राशि",
+      "waiting": "प्रतीक्षा",
+      "changed": "अंतिम बदलाव",
+      "submittedBy": "जमा करने वाला",
+      "warnings": "चेतावनियाँ",
+      "comments": "टिप्पणियाँ",
+      "hasWarnings_one": "{{count}} चेतावनी",
+      "hasWarnings_other": "{{count}} चेतावनियाँ",
+      "commentCount_one": "{{count}} टिप्पणी",
+      "commentCount_other": "{{count}} टिप्पणियाँ",
+      "loaded_one": "{{count}} दस्तावेज़ लोड हुआ",
+      "loaded_other": "{{count}} दस्तावेज़ लोड हुए",
+      "loadMore": "और लोड करें",
+      "end": "सूची समाप्त"
+    },
+    "bulk": {
+      "unselectable": {
+        "state": "केवल समीक्षा की प्रतीक्षा वाले दस्तावेज़ बल्क में स्वीकृत हो सकते हैं",
+        "warnings": "चेतावनियाँ हैं: इसे अलग से खोलकर देखें",
+        "noAuthority": "आप इस दस्तावेज़ को स्वीकृत नहीं कर सकते"
+      },
+      "selected_one": "{{count}} चयनित",
+      "selected_other": "{{count}} चयनित",
+      "selectedCap": "{{count}} चयनित (अधिकतम {{max}} चुने जा सकते हैं)",
+      "approve": "चयनित स्वीकृत करें",
+      "clear": "चयन हटाएँ"
+    },
+    "empty": {
+      "filtered": "इन फ़िल्टरों से कोई दस्तावेज़ मेल नहीं खाता",
+      "submitted": "कुछ भी प्रतीक्षा में नहीं",
+      "submittedHint": "आपके ग्राहकों के नए दस्तावेज़ यहाँ दिखेंगे।",
+      "returned": "कोई भी दस्तावेज़ ग्राहक के पास वापस नहीं",
+      "returnedHint": "बदलाव के लिए लौटाए गए दस्तावेज़ दोबारा जमा होने तक यहाँ दिखेंगे।",
+      "decided": "पिछले 30 दिनों में कोई निर्णय नहीं",
+      "decidedHint": "स्वीकृत दस्तावेज़ 30 दिनों तक यहाँ दिखेंगे।"
+    },
+    "meta": {
+      "waiting_one": "{{count}} प्रतीक्षा में",
+      "waiting_other": "{{count}} प्रतीक्षा में",
+      "overSla_one": "{{count}} विलंबित",
+      "overSla_other": "{{count}} विलंबित"
+    }
+  },
+  "bulk": {
+    "confirm": {
+      "title": "{{clients}} ग्राहकों के {{count}} दस्तावेज़ स्वीकृत करें, कुल {{amount}}?",
+      "body": "हर दस्तावेज़ उसके ग्राहक की बहियों में दर्ज होगा। दर्ज होने के बाद उसे केवल उलटा या रद्द किया जा सकता है।",
+      "perClient": "प्रति ग्राहक दस्तावेज़",
+      "documents_one": "{{count}} दस्तावेज़",
+      "documents_other": "{{count}} दस्तावेज़",
+      "confirm": "{{count}} स्वीकृत करें",
+      "titleOne": "{{client}} के लिए {{count}} दस्तावेज़ अनुमोदित करें, कुल {{amount}}?"
+    },
+    "progress": {
+      "title": "स्वीकृत किया जा रहा है…",
+      "body": "{{total}} में से {{done}} समूह पूरे",
+      "label": "बल्क स्वीकृति की प्रगति"
+    },
+    "result": {
+      "title": "बल्क स्वीकृति के परिणाम",
+      "summary": "{{approved}} स्वीकृत, {{problems}} पर ध्यान चाहिए",
+      "label": "प्रत्येक दस्तावेज़ का परिणाम",
+      "posted": "{{number}} के रूप में दर्ज",
+      "approved": "स्वीकृत",
+      "notSent": "भेजा नहीं गया: उत्तर आने से पहले कनेक्शन टूट गया",
+      "waiting": "प्रतीक्षा में",
+      "unsent": "कुछ समूहों का उत्तर नहीं मिला। दोबारा प्रयास करने पर वे सुरक्षित रूप से फिर भेजे जाएँगे: कुछ भी दो बार दर्ज नहीं होगा।",
+      "retry": "विफल समूह दोबारा भेजें",
+      "done": "पूर्ण",
+      "outcome": {
+        "approved": "स्वीकृत",
+        "failed": "विफल",
+        "skipped": "छोड़ा गया",
+        "rejected": "अस्वीकार",
+        "notSent": "भेजा नहीं गया",
+        "waiting": "प्रतीक्षा में"
+      }
+    }
+  },
+  "approve": {
+    "title": "स्वीकृत करके दर्ज करें?",
+    "postsTo": "यह {{client}} की बहियों में दर्ज होगा।",
+    "client": "ग्राहक",
+    "type": "प्रकार",
+    "date": "तिथि",
+    "amount": "राशि",
+    "number": "संख्या",
+    "numberOnApproval": "संख्या स्वीकृति पर दी जाएगी",
+    "totals": "डेबिट / क्रेडिट",
+    "totalsValue": "{{debit}} / {{credit}}",
+    "confirm": "स्वीकृत करें और दर्ज करें"
+  },
+  "reject": {
+    "title": "बदलाव के लिए लौटाएँ",
+    "body": "ग्राहक आपकी टिप्पणी देखेगा और सुधारकर दोबारा जमा कर सकता है।",
+    "commentLabel": "क्या बदलना है",
+    "placeholder": "बताएँ क्या सुधारना है…",
+    "hint": "ग्राहक को दिखेगा। Enter भेजता है, Shift+Enter नई पंक्ति जोड़ता है।",
+    "confirm": "लौटाएँ"
+  },
+  "shortcuts": {
+    "title": {
+      "inbox": "इनबॉक्स शॉर्टकट",
+      "screen": "समीक्षा स्क्रीन शॉर्टकट"
+    },
+    "hint": "किसी फ़ील्ड में टाइप करते समय शॉर्टकट काम नहीं करते।",
+    "key": {
+      "j": "J",
+      "k": "K",
+      "x": "X",
+      "enter": "Enter / O",
+      "shiftA": "Shift+A",
+      "slash": "/",
+      "help": "?",
+      "a": "A",
+      "r": "R",
+      "e": "E",
+      "c": "C",
+      "esc": "Esc"
+    },
+    "inbox": {
+      "j": "नीचे जाएँ",
+      "k": "ऊपर जाएँ",
+      "x": "पंक्ति चुनें या हटाएँ",
+      "enter": "दस्तावेज़ खोलें",
+      "shiftA": "चयन स्वीकृत करें",
+      "slash": "खोजें",
+      "help": "यह सूची दिखाएँ"
+    },
+    "screen": {
+      "a": "स्वीकृत करें",
+      "r": "बदलाव के लिए लौटाएँ",
+      "e": "दस्तावेज़ सुधारें",
+      "c": "टिप्पणी लिखें",
+      "j": "इनबॉक्स में अगला दस्तावेज़",
+      "k": "इनबॉक्स में पिछला दस्तावेज़",
+      "esc": "इनबॉक्स पर वापस",
+      "help": "यह सूची दिखाएँ"
+    }
+  },
+  "reviewScreen": {
+    "notFound": "यह दस्तावेज़ नहीं मिला",
+    "back": "समीक्षा इनबॉक्स पर वापस",
+    "thisClient": "यह ग्राहक",
+    "what": "यह दस्तावेज़",
+    "blocked": "अभी स्वीकृत नहीं हो सकता: {{reason}}",
+    "approved": "{{number}} के रूप में दर्ज",
+    "approvedNoNumber": "स्वीकृत और दर्ज",
+    "returned": "आपकी टिप्पणी के साथ ग्राहक को लौटाया गया",
+    "regions": "समीक्षा अनुभाग",
+    "region": {
+      "document": "जमा किया गया",
+      "willPost": "दर्ज होगा",
+      "panel": "समीक्षा",
+      "details": "विवरण",
+      "decision": "निर्णय"
+    },
+    "action": {
+      "approve": "स्वीकृत करें",
+      "reject": "लौटाएँ",
+      "edit": "संपादित करें",
+      "previous": "पिछला दस्तावेज़",
+      "next": "अगला दस्तावेज़"
+    },
+    "position": {
+      "of": "{{total}} में से {{index}}",
+      "more": "{{total}}+ में से {{index}}"
+    },
+    "edit": {
+      "title": "स्वीकृत करने से पहले सुधारें",
+      "description": "आपके बदलाव {{client}} की प्रविष्टि में सहेजे जाएँगे और टाइमलाइन में दिखेंगे। स्वीकृति अलग चरण है।",
+      "saved": "सुधार सहेजा गया। बदलाव देखें, फिर स्वीकृत करें।",
+      "save": "सुधार सहेजें",
+      "what": "प्रविष्टि",
+      "inModule": "{{module}} में संपादित करें"
+    },
+    "snapshot": {
+      "unavailable": "जमा किया गया दस्तावेज़ अब उपलब्ध नहीं है।",
+      "showChanges": "पिछली बार जमा करने के बाद के बदलाव दिखाएँ",
+      "hideChanges": "बदलाव छिपाएँ"
+    },
+    "willPost": {
+      "label": "क्या दर्ज होगा",
+      "ledger": "लेजर",
+      "debit": "डेबिट",
+      "credit": "क्रेडिट",
+      "total": "कुल",
+      "balanced": "संतुलित",
+      "unbalanced": "असंतुलित",
+      "none": "इस दस्तावेज़ के लिए दर्ज करने को कुछ नहीं है।",
+      "stock": {
+        "title": "No accounting entry — stock movement only",
+        "body": "Approving moves stock as listed below. Nothing is posted to the books."
+      },
+      "noEntry": {
+        "title": "कोई लेखा प्रविष्टि नहीं",
+        "body": {
+          "quotation": "मंज़ूर करने पर कोटेशन जारी हो जाता है और उसे नंबर मिलता है। बही में कुछ दर्ज नहीं होता और स्टॉक नहीं बदलता।",
+          "sales_order": "मंज़ूर करने पर ऑर्डर जारी हो जाता है और उसे नंबर मिलता है। बही में कुछ दर्ज नहीं होता और स्टॉक नहीं बदलता।",
+          "purchase_order": "मंज़ूर करने पर परचेज़ ऑर्डर जारी हो जाता है और उसे नंबर मिलता है। बही में कुछ दर्ज नहीं होता और स्टॉक नहीं बदलता।"
+        }
+      }
+    },
+    "validation": {
+      "label": "जाँच",
+      "blocking": "स्वीकृति रोकता है",
+      "warning": "चेतावनी",
+      "clean": "कोई समस्या नहीं मिली"
+    },
+    "readOnly": "आप यह दस्तावेज़ पढ़ सकते हैं, पर इस पर निर्णय नहीं ले सकते।"
+  },
+  "issue": {
+    "unknown": "कृपया इस दस्तावेज़ की जाँच करें।"
+  },
+  "submissions": {
+    "title": "मेरे सबमिशन",
+    "description": "आपने समीक्षा के लिए जो दस्तावेज़ भेजे, और हर एक की स्थिति।",
+    "what": "आपके सबमिशन",
+    "searchLabel": "अपने सबमिशन खोजें",
+    "searchPlaceholder": "विवरण, नंबर, पक्ष खोजें…",
+    "tab": {
+      "label": "सबमिशन की स्थिति",
+      "returned": "मेरी कार्रवाई चाहिए",
+      "returnedCount": "मेरी कार्रवाई चाहिए ({{count}})",
+      "submitted": "प्रतीक्षा में",
+      "submittedCount": "प्रतीक्षा में ({{count}})",
+      "posted": "पोस्ट किए गए",
+      "all": "सभी"
+    },
+    "reviewer": {
+      "approvers": "कंपनी के अनुमोदक"
+    },
+    "table": {
+      "caption": "समीक्षा के लिए जमा किए गए दस्तावेज़",
+      "type": "प्रकार",
+      "description": "विवरण / नंबर",
+      "date": "दस्तावेज़ की तारीख़",
+      "amount": "राशि",
+      "status": "स्थिति",
+      "reviewer": "समीक्षक",
+      "updated": "अंतिम अपडेट",
+      "comments": "टिप्पणियाँ",
+      "commentCount_one": "{{count}} टिप्पणी",
+      "commentCount_other": "{{count}} टिप्पणियाँ",
+      "open": "{{name}} खोलें",
+      "loaded_one": "{{count}} दस्तावेज़ लोड हुआ",
+      "loaded_other": "{{count}} दस्तावेज़ लोड हुए",
+      "loadMore": "और लोड करें",
+      "end": "सूची का अंत"
+    },
+    "returnedNote": "लौटाया गया: {{note}}",
+    "returnedNoNote": "बदलाव के लिए लौटाया गया",
+    "empty": {
+      "all": "समीक्षा के लिए जमा किए गए दस्तावेज़ यहाँ दिखेंगे।",
+      "returned": "आपकी कार्रवाई के लिए कुछ नहीं है",
+      "returnedHint": "बदलाव के लिए आपको लौटाए गए दस्तावेज़ यहाँ दिखेंगे।",
+      "submitted": "समीक्षा के लिए कुछ प्रतीक्षा में नहीं है",
+      "submittedHint": "आपके जमा किए गए दस्तावेज़, जिन पर अभी निर्णय नहीं हुआ, यहाँ दिखेंगे।",
+      "posted": "अभी तक कुछ पोस्ट नहीं हुआ",
+      "postedHint": "स्वीकृत और पोस्ट किए गए दस्तावेज़ अपने नंबर के साथ यहाँ दिखेंगे।",
+      "filtered": "इस खोज से कोई सबमिशन नहीं मिला"
+    },
+    "returnedBanner_one": "{{count}} आइटम आपको लौटाया गया",
+    "returnedBanner_other": "{{count}} आइटम आपको लौटाए गए",
+    "returnedBannerHint": "हर एक खोलें, समीक्षक ने जो कहा है उसे ठीक करें और दोबारा जमा करें।",
+    "showReturned": "लौटाए गए आइटम दिखाएँ",
+    "changedByAccountant": "आपके अकाउंटेंट ने बदला",
+    "editedByReviewer": "समीक्षक ने बदला",
+    "quickViewOpen": "झलक देखें",
+    "quickViewOpenFor": "{{name}} की झलक"
+  },
+  "approvals": {
+    "title": "अनुमोदन",
+    "description": "आपके अनुमोदन की प्रतीक्षा में दस्तावेज़। सबसे पुराने पहले।",
+    "what": "अनुमोदन",
+    "searchLabel": "अनुमोदन खोजें",
+    "searchPlaceholder": "विवरण, नंबर, पक्ष खोजें…",
+    "noCompany": "अनुमोदन किसी कंपनी के भीतर उपलब्ध हैं।",
+    "empty": {
+      "title": "आपके अनुमोदन के लिए कुछ प्रतीक्षा में नहीं है",
+      "internalHint": "आपके सहकर्मी आंतरिक समीक्षा के लिए जो दस्तावेज़ जमा करते हैं और जिन्हें आप अनुमोदित कर सकते हैं, वे यहाँ दिखेंगे।",
+      "practiceHint": "{{firm}} आपके दस्तावेज़ों की समीक्षा करता है। अनुमोदन यहाँ केवल आंतरिक समीक्षा में दिखते हैं।",
+      "practiceHintNoName": "आपका एकाउंटेंट आपके दस्तावेज़ों की समीक्षा करता है। अनुमोदन यहाँ केवल आंतरिक समीक्षा में दिखते हैं।",
+      "filtered": "इस खोज से कोई अनुमोदन नहीं मिला",
+      "settings": "समीक्षा सेटिंग्स"
+    },
+    "screen": {
+      "back": "अनुमोदन पर वापस जाएँ",
+      "returned": "आपकी टिप्पणी के साथ लेखक को लौटाया गया"
+    },
+    "thisCompany": "आपकी कंपनी"
+  },
+  "warning": {
+    "EXPENSE_VENDOR_BILL_DUPLICATE": "इस विक्रेता बिल नंबर वाला एक और खर्च मौजूद है ({{number}})। जाँच लें कि यह दोहराव तो नहीं है।",
+    "EXPENSE_BILL_NUMBER_MISSING": "जीएसटी इनपुट क्रेडिट लिया गया है, पर विक्रेता का बिल नंबर नहीं है। टैक्स इनवॉइस से नंबर जोड़ें।",
+    "EXPENSE_RECEIPT_MISSING": "इस खर्च के साथ कोई रसीद संलग्न नहीं है।",
+    "EXPENSE_GSTIN_STATE_MISMATCH": "विक्रेता का जीएसटीआईएन राज्य कोड {{gstinState}} से शुरू होता है, पर उनका राज्य {{stateCode}} है। विक्रेता की जाँच करें।",
+    "STOCK_GOES_NEGATIVE": "Stock would go below zero for an item in this document.",
+    "SALES_CREDIT_LIMIT_EXCEEDED": "यह ग्राहक अपनी क्रेडिट सीमा से ऊपर चला जाएगा (सीमा {{limit}}, बकाया {{outstanding}}, यह इनवॉइस {{total}})।",
+    "SALES_GSTIN_STATE_MISMATCH": "ग्राहक के जीएसटीआईएन का राज्य कोड ({{gstinState}}) उनके राज्य ({{stateCode}}) से अलग है।",
+    "SALES_QUOTATION_EXPIRED": "कोटेशन {{validUntil}} तक मान्य था।",
+    "SALES_CONVERSION_EXCEEDS_REMAINING": "पंक्ति {{lineNo}} बची हुई मात्रा ({{remaining}}) से ज़्यादा है।",
+    "PURCHASE_SUPPLIER_BILL_DUPLICATE": "यह आपूर्तिकर्ता बिल नंबर इस आपूर्तिकर्ता के किसी अन्य बिल पर पहले से उपयोग में है।",
+    "PURCHASE_TOTAL_MISMATCH": "आपूर्तिकर्ता के बिल का कुल ({{expected}}) गणना किए गए कुल ({{computed}}) से अलग है।",
+    "PURCHASE_GSTIN_STATE_MISMATCH": "आपूर्तिकर्ता के जीएसटीआईएन का राज्य कोड ({{gstinState}}) उनके राज्य ({{stateCode}}) से अलग है।",
+    "PURCHASE_CONVERSION_EXCEEDS_REMAINING": "पंक्ति {{lineNo}} बची हुई मात्रा ({{remaining}}) से ज़्यादा है।",
+    "DATE_IN_FUTURE": "तारीख {{date}} भविष्य की है (आज {{today}} है)।",
+    "BANKING_ADVANCE_NO_GST": "{{amount}} किसी इनवॉइस से जुड़ी नहीं है। इसे बिना GST के प्राप्त अग्रिम के रूप में दर्ज किया गया है। कर व्यवहार जाँचें।",
+    "BANKING_ON_ACCOUNT": "{{amount}} किसी बिल से जुड़ी नहीं है। यह इस पक्ष के खाते में शेष रहती है।",
+    "BANKING_ALLOCATION_EXCEEDS_BALANCE": "{{targetNumber}} पर आवंटन उसके खुले शेष ({{balance}}) से अधिक है।",
+    "BANKING_ALLOCATION_PENDING_ELSEWHERE": "एक और अप्रकाशित रसीद या भुगतान पहले से इन दस्तावेज़ों में से एक पर {{amount}} आवंटित कर चुका है।",
+    "BANKING_CHEQUE_DUPLICATE": "इस पक्ष का इस नंबर का चेक पहले से दर्ज है ({{number}})।",
+    "BANKING_CHEQUE_NUMBER_USED": "चेक नंबर {{number}} इस बैंक खाते पर पहले से उपयोग हो चुका है।"
+  },
+  "debit_note": {
+    "field": {
+      "supplier": "आपूर्तिकर्ता",
+      "date": "डेबिट नोट की तारीख",
+      "placeOfSupply": "आपूर्ति का स्थान",
+      "pricesIncludeTax": "कीमतों में कर शामिल है",
+      "purchaseLedger": "खरीद खाता",
+      "attachments": "संलग्नक",
+      "notes": "टिप्पणियाँ",
+      "originalBill": "मूल बिल",
+      "kind": "प्रकार",
+      "reason": "कारण"
+    },
+    "table": {
+      "lines": "वस्तुएँ"
+    },
+    "column": {
+      "item": "वस्तु",
+      "hsn": "HSN/SAC",
+      "quantity": "मात्रा",
+      "unit": "इकाई",
+      "rate": "दर",
+      "discount": "छूट",
+      "taxable": "करयोग्य मूल्य",
+      "gstRate": "GST दर (%)",
+      "tax": "GST",
+      "cess": "उपकर",
+      "rcm": "रिवर्स चार्ज",
+      "itc": "ITC",
+      "total": "पंक्ति कुल",
+      "billLine": "बिल की पंक्ति"
+    },
+    "total": {
+      "taxable": "करयोग्य मूल्य",
+      "cgst": "CGST",
+      "sgst": "SGST",
+      "utgst": "UTGST",
+      "igst": "IGST",
+      "cess": "उपकर",
+      "rcmTax": "रिवर्स चार्ज के तहत देय कर",
+      "itc": "उलटा किया गया इनपुट टैक्स क्रेडिट",
+      "costTax": "लागत से हटाया गया कर",
+      "roundOff": "पूर्णांकन",
+      "grandTotal": "डेबिट नोट कुल"
+    }
+  },
+  "purchase_bill": {
+    "field": {
+      "supplier": "आपूर्तिकर्ता",
+      "supplierBillNumber": "आपूर्तिकर्ता बिल नंबर",
+      "supplierBillDate": "आपूर्तिकर्ता बिल की तारीख",
+      "date": "बिल की तारीख",
+      "dueDate": "देय तिथि",
+      "placeOfSupply": "आपूर्ति का स्थान",
+      "pricesIncludeTax": "कीमतों में कर शामिल है",
+      "purchaseLedger": "खरीद खाता",
+      "supplierBillTotal": "आपूर्तिकर्ता के बिल का कुल",
+      "attachments": "संलग्नक",
+      "notes": "टिप्पणियाँ"
+    },
+    "table": {
+      "lines": "वस्तुएँ"
+    },
+    "column": {
+      "item": "वस्तु",
+      "hsn": "HSN/SAC",
+      "quantity": "मात्रा",
+      "unit": "इकाई",
+      "rate": "दर",
+      "discount": "छूट",
+      "taxable": "करयोग्य मूल्य",
+      "gstRate": "GST दर (%)",
+      "tax": "GST",
+      "cess": "उपकर",
+      "rcm": "रिवर्स चार्ज",
+      "itc": "ITC",
+      "total": "पंक्ति कुल"
+    },
+    "total": {
+      "taxable": "करयोग्य मूल्य",
+      "cgst": "CGST",
+      "sgst": "SGST",
+      "utgst": "UTGST",
+      "igst": "IGST",
+      "cess": "उपकर",
+      "rcmTax": "रिवर्स चार्ज के तहत देय कर",
+      "itc": "इनपुट टैक्स क्रेडिट",
+      "costTax": "लागत में जोड़ा गया कर",
+      "roundOff": "पूर्णांकन",
+      "grandTotal": "बिल कुल"
+    }
+  },
+  "purchase_order": {
+    "field": {
+      "supplier": "आपूर्तिकर्ता",
+      "date": "ऑर्डर की तारीख",
+      "expectedDate": "डिलीवरी की अपेक्षित तारीख",
+      "placeOfSupply": "आपूर्ति का स्थान",
+      "pricesIncludeTax": "कीमत में कर शामिल",
+      "attachments": "संलग्न फ़ाइलें",
+      "notes": "टिप्पणियाँ"
+    },
+    "table": {
+      "lines": "वस्तुएँ"
+    },
+    "column": {
+      "item": "वस्तु",
+      "hsn": "HSN/SAC",
+      "quantity": "मात्रा",
+      "unit": "इकाई",
+      "rate": "दर",
+      "discount": "छूट",
+      "taxable": "करयोग्य मूल्य",
+      "gstRate": "GST दर (%)",
+      "tax": "GST",
+      "cess": "उपकर",
+      "rcm": "रिवर्स चार्ज",
+      "itc": "ITC",
+      "total": "पंक्ति कुल"
+    },
+    "total": {
+      "taxable": "करयोग्य मूल्य",
+      "cgst": "CGST",
+      "sgst": "SGST",
+      "utgst": "UTGST",
+      "igst": "IGST",
+      "cess": "उपकर",
+      "rcmTax": "रिवर्स चार्ज के तहत देय कर",
+      "itc": "इनपुट टैक्स क्रेडिट",
+      "costTax": "लागत में जोड़ा गया कर",
+      "roundOff": "पूर्णांकन",
+      "grandTotal": "ऑर्डर का कुल"
+    }
+  },
+  "expense": {
+    "field": {
+      "date": "खर्च की तारीख",
+      "paymentMode": "भुगतान",
+      "paidFrom": "भुगतान का खाता",
+      "party": "आपूर्तिकर्ता",
+      "vendor": "विक्रेता",
+      "vendorBillNumber": "विक्रेता बिल नंबर",
+      "vendorBillDate": "विक्रेता बिल की तारीख",
+      "dueDate": "देय तिथि",
+      "placeOfSupply": "आपूर्ति का स्थान",
+      "pricesIncludeTax": "कीमतों में कर शामिल",
+      "reference": "भुगतान संदर्भ",
+      "receipts": "रसीदें",
+      "notes": "टिप्पणियाँ"
+    },
+    "table": {
+      "lines": "खर्च की पंक्तियाँ"
+    },
+    "column": {
+      "category": "श्रेणी",
+      "ledger": "लेजर",
+      "description": "विवरण",
+      "amount": "राशि",
+      "taxable": "कर योग्य मूल्य",
+      "gstRate": "जीएसटी दर (%)",
+      "tax": "जीएसटी",
+      "cess": "उपकर",
+      "rcm": "रिवर्स चार्ज",
+      "itc": "आईटीसी",
+      "total": "पंक्ति कुल"
+    },
+    "total": {
+      "taxable": "कर योग्य मूल्य",
+      "cgst": "सीजीएसटी",
+      "sgst": "एसजीएसटी",
+      "utgst": "यूटीजीएसटी",
+      "igst": "आईजीएसटी",
+      "cess": "उपकर",
+      "rcmTax": "रिवर्स चार्ज के तहत देय कर",
+      "itc": "इनपुट टैक्स क्रेडिट",
+      "costTax": "लागत में जोड़ा गया कर",
+      "roundOff": "राउंड ऑफ",
+      "grandTotal": "खर्च कुल"
+    }
+  },
+  "banking": {
+    "field": {
+      "docType": "प्रकार",
+      "date": "तारीख",
+      "cashBankLedger": "नकद या बैंक खाता",
+      "contraFrom": "से",
+      "contraTo": "को",
+      "counterparty": "पक्ष या खाता",
+      "amount": "राशि",
+      "instrument": "माध्यम",
+      "instrumentReference": "संदर्भ",
+      "chequeNumber": "चेक नंबर",
+      "chequeDate": "चेक की तारीख",
+      "chequeBank": "चेक का बैंक",
+      "reference": "हमारा संदर्भ",
+      "narration": "विवरण",
+      "onAccount": "खाते में शेष",
+      "advanceNoGst": "अग्रिम, GST नहीं"
+    },
+    "table": {
+      "allocations": "निपटान"
+    },
+    "column": {
+      "document": "दस्तावेज़",
+      "date": "तारीख",
+      "effect": "प्रभाव",
+      "balanceBefore": "अभी का शेष",
+      "amount": "राशि"
+    },
+    "total": {
+      "allocated": "आवंटित",
+      "onAccount": "खाते में शेष"
+    }
+  },
+  "warningShort": {
+    "EXPENSE_VENDOR_BILL_DUPLICATE": "विक्रेता बिल संभवतः दोहराया गया है",
+    "EXPENSE_GSTIN_STATE_MISMATCH": "विक्रेता के जीएसटीआईएन का राज्य उनके राज्य से अलग है",
+    "SALES_CREDIT_LIMIT_EXCEEDED": "क्रेडिट सीमा पार हो गई",
+    "SALES_GSTIN_STATE_MISMATCH": "ग्राहक के जीएसटीआईएन का राज्य उनके राज्य से अलग है",
+    "SALES_QUOTATION_EXPIRED": "कोटेशन की वैधता समाप्त हो गई",
+    "SALES_CONVERSION_EXCEEDS_REMAINING": "बची हुई मात्रा से ज़्यादा",
+    "PURCHASE_TOTAL_MISMATCH": "बिल का कुल गणना किए गए कुल से अलग है",
+    "PURCHASE_GSTIN_STATE_MISMATCH": "आपूर्तिकर्ता के जीएसटीआईएन का राज्य उनके राज्य से अलग है",
+    "PURCHASE_CONVERSION_EXCEEDS_REMAINING": "बची हुई मात्रा से ज़्यादा",
+    "DATE_IN_FUTURE": "तारीख भविष्य की है",
+    "BANKING_ADVANCE_NO_GST": "बिना GST के अग्रिम प्राप्त",
+    "BANKING_ON_ACCOUNT": "राशि खाते में शेष है",
+    "BANKING_ALLOCATION_EXCEEDS_BALANCE": "आवंटन खुले शेष से अधिक है",
+    "BANKING_ALLOCATION_PENDING_ELSEWHERE": "किसी और अप्रकाशित प्रविष्टि पर पहले से आवंटित",
+    "BANKING_CHEQUE_DUPLICATE": "चेक पहले से दर्ज है",
+    "BANKING_CHEQUE_NUMBER_USED": "चेक नंबर पहले से उपयोग में है"
+  },
+  "quickView": {
+    "title": "झलक",
+    "returnedNote": "इस टिप्पणी के साथ लौटाया गया",
+    "whatChanged": "क्या बदला",
+    "noEdits": "समीक्षा के दौरान इस दस्तावेज़ को किसी ने नहीं बदला।",
+    "timeline": "समयरेखा",
+    "comments": "टिप्पणियाँ",
+    "noComments": "अभी कोई टिप्पणी नहीं।",
+    "openDocument": "दस्तावेज़ खोलें",
+    "what": "यह सबमिशन",
+    "close": "बंद करें"
+  }
+}

@@ -1,0 +1,35 @@
+{
+    "vendor": "Metro Hardware Stores",
+    "date": "2026-04-03",
+    "total": "1298.00",
+    "taxAmount": "180.00",
+    "taxRate": "18.00",
+    "invoiceNumber": "MH-2204",
+    "confidence": 0.76,
+    "warnings": [
+        "RECEIPT_DATE_AMBIGUOUS",
+        "RECEIPT_MULTIPLE_TOTALS",
+        "RECEIPT_TAX_MISMATCH"
+    ],
+    "gstins": [
+        {
+            "value": "33AAACH2468L1ZJ",
+            "checksumValid": true
+        }
+    ],
+    "subtotal": "1000.00",
+    "cgst": "90.00",
+    "sgst": "90.00",
+    "igst": null,
+    "cess": null,
+    "fieldConfidence": {
+        "vendor": 0.9,
+        "date": 0.95,
+        "total": 0.76,
+        "taxAmount": 0.95,
+        "invoiceNumber": 0.95,
+        "subtotal": 0.95
+    },
+    "pageCount": 1,
+    "ocrUsed": false
+}

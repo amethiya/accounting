@@ -1,0 +1,11 @@
+import type { FastifyReply, FastifyRequest } from 'fastify';
+export declare function companyGuard(request: FastifyRequest): Promise<void>;
+export declare function list(request: FastifyRequest, reply: FastifyReply): Promise<void>;
+export declare function counts(request: FastifyRequest, reply: FastifyReply): Promise<void>;
+export declare function get(request: FastifyRequest, reply: FastifyReply): Promise<void>;
+export declare function create(request: FastifyRequest, reply: FastifyReply): Promise<void>;
+export declare function update(request: FastifyRequest, reply: FastifyReply): Promise<void>;
+export declare function postMessage(request: FastifyRequest, reply: FastifyReply): Promise<void>;
+export declare function resolve(request: FastifyRequest, reply: FastifyReply): Promise<void>;
+export declare function cancel(request: FastifyRequest, reply: FastifyReply): Promise<void>;
+export declare function reopen(request: FastifyRequest, reply: FastifyReply): Promise<void>;

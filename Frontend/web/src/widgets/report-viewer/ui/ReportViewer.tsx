@@ -1,0 +1,73 @@
+import type { ReportKey, ReportWarning } from '@books/shared';
+import { Building2 } from 'lucide-react';
+import type { ReactNode } from 'react';
+
+import { ReportActions } from './ReportActions.js';
+import { useCompanyProfile } from '../../../entities/company/index.js';
+import type { ReportFilterSummaryLine } from '../../../features/export-report/index.js';
+import { useAppTranslation } from '../../../shared/i18n/index.js';
+import { useSessionStore } from '../../../shared/model/session.store.js';
+import { Alert, ReportErrorState, TableSkeleton } from '../../../shared/ui/index.js';
+
+export interface ReportViewerProps {
+  reportKey: ReportKey;
+  /** The period or as-of chip and any other facts under the title. */
+  subtitle?: ReactNode;
+  /** Parameters Export and Print send (what the report is showing right now). */
+  params: Record<string, unknown>;
+  /** Read-only lines for the export dialog. */
+  summary: readonly ReportFilterSummaryLine[];
+  /** The filter strip (`ReportFilterBar` or the page's own). */
+  filters?: ReactNode;
+  /** `meta.warnings` of the response. */
+  warnings?: readonly ReportWarning[] | undefined;
+  isLoading?: boolean;
+  error?: unknown;
+  onRetry?: () => void;
+  children?: ReactNode;
+}
+
+/**
+ * The one frame every report page sits in (T-1721 D4): header (title, period, company), a filters slot, the
+ * actions area (Favourite, Export, Print: each only when the catalogue allows it), warning banners, a loading
+ * skeleton, the shared error state and the body. Title and description come from `reports:items.<key>.*`.
+ */
+export function ReportViewer({ reportKey, subtitle, params, summary, filters, warnings, isLoading, error, onRetry, children }: ReportViewerProps) {
+  const { t } = useAppTranslation('reports');
+  const companyId = useSessionStore((state) => state.activeCompanyId);
+  const profile = useCompanyProfile(companyId);
+  const companyName = profile.data?.name;
+  const title = t(`items.${reportKey}.title`);
+
+  return (
+    <div className="flex flex-col gap-4">
+      <header className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div className="flex min-w-0 flex-col gap-1">
+          <h2 className="text-xl font-semibold tracking-tight text-text">{title}</h2>
+          <p className="text-sm text-text-muted">{t(`items.${reportKey}.description`)}</p>
+          <div className="flex flex-wrap items-center gap-2 pt-1">
+            {subtitle}
+            {companyName ? (
+              <span className="inline-flex items-center gap-1 text-sm text-text-muted">
+                <Building2 aria-hidden="true" className="h-4 w-4" />
+                {companyName}
+              </span>
+            ) : null}
+          </div>
+        </div>
+        <ReportActions reportKey={reportKey} params={params} summary={summary} />
+      </header>
+      {filters}
+      {warnings?.map((w) => (
+        <Alert key={w.code} tone="warning" title={t(`warnings.${w.code}` as 'warnings.REPORTS_ROWS_TRUNCATED', { defaultValue: w.code, ...(w.params ?? {}) })} />
+      ))}
+      {error ? (
+        <ReportErrorState error={error} onRetry={onRetry ?? (() => undefined)} what={title.toLowerCase()} />
+      ) : isLoading ? (
+        <TableSkeleton rows={8} columns={5} />
+      ) : (
+        children
+      )}
+    </div>
+  );
+}

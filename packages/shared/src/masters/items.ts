@@ -1,0 +1,95 @@
+import { z } from 'zod';
+
+import { masterBaseFields, masterListQuery, unsignedRateString } from './common.js';
+
+export const itemType = z.enum(['goods', 'service']);
+export type ItemType = z.infer<typeof itemType>;
+
+export const listItemsQuery = masterListQuery.extend({
+  itemType: itemType.optional(),
+  taxRateId: z.string().uuid().optional(),
+});
+export type ListItemsQuery = z.infer<typeof listItemsQuery>;
+
+const itemFields = {
+  ...masterBaseFields,
+  name: z.string(),
+  code: z.string().nullable(),
+  itemType,
+  unit: z.string(),
+  hsnCode: z.string().nullable(),
+  /**
+   * A foreign key, never a denormalised number (HANDOFF §9.5) — resolved to
+   * the actual `tax_rates` row by `GET /masters/items/:id`'s caller if the
+   * rate value itself is needed; T-0303/T-0304 snapshot the resolved rate
+   * onto the voucher/invoice line at posting time.
+   */
+  taxRateId: z.string().uuid().nullable(),
+  openingStock: unsignedRateString,
+  reorderLevel: unsignedRateString,
+};
+
+/** The full row as stored: server-internal (services, guards). Never sent to a client as is. */
+export const itemRecord = z.object({
+  ...itemFields,
+  saleRate: unsignedRateString,
+  purchaseRate: unsignedRateString,
+  openingStockRate: unsignedRateString,
+});
+export type ItemRecord = z.infer<typeof itemRecord>;
+
+/**
+ * What the API sends (T-1209 D2, HANDOFF §5.3). A rate the caller may not see is
+ * `null`, never a zero, so "hidden" and "free" cannot be confused. `ratesVisible`
+ * says which of the two groups the caller may see (and set).
+ */
+export const itemResponse = z.object({
+  ...itemFields,
+  saleRate: unsignedRateString.nullable(),
+  purchaseRate: unsignedRateString.nullable(),
+  openingStockRate: unsignedRateString.nullable(),
+  ratesVisible: z.object({ cost: z.boolean(), sale: z.boolean() }),
+});
+export type ItemResponse = z.infer<typeof itemResponse>;
+
+/** Free text, uppercased/trimmed, capped at 12 chars — see `items.unit`'s doc comment in db/schema/masters.ts (open question #36). */
+const unitField = z
+  .string()
+  .trim()
+  .min(1)
+  .max(12)
+  .transform((value) => value.toUpperCase());
+
+export const createItemBody = z.object({
+  name: z.string().trim().min(1),
+  code: z.string().trim().min(1).optional(),
+  itemType: itemType.default('goods'),
+  unit: unitField,
+  /** Required for `itemType = 'goods'`, rejected for `itemType = 'service'` — enforced in `masters.service.ts` (both directions, so create and update agree), since it depends on the sibling `itemType` field. */
+  hsnCode: z.string().trim().min(1).optional(),
+  taxRateId: z.string().uuid().optional(),
+  saleRate: unsignedRateString.optional(),
+  purchaseRate: unsignedRateString.optional(),
+  openingStock: unsignedRateString.optional(),
+  openingStockRate: unsignedRateString.optional(),
+  reorderLevel: unsignedRateString.optional(),
+});
+export type CreateItemBody = z.infer<typeof createItemBody>;
+
+/** `.strict()` so sending `status` (or any other unknown field) here is a real `400 VALIDATION_FAILED`, not a silent no-op. */
+export const updateItemBody = z
+  .object({
+    name: z.string().trim().min(1).optional(),
+    code: z.string().trim().min(1).nullable().optional(),
+    itemType: itemType.optional(),
+    unit: unitField.optional(),
+    hsnCode: z.string().trim().min(1).nullable().optional(),
+    taxRateId: z.string().uuid().nullable().optional(),
+    saleRate: unsignedRateString.optional(),
+    purchaseRate: unsignedRateString.optional(),
+    openingStock: unsignedRateString.optional(),
+    openingStockRate: unsignedRateString.optional(),
+    reorderLevel: unsignedRateString.optional(),
+  })
+  .strict();
+export type UpdateItemBody = z.infer<typeof updateItemBody>;

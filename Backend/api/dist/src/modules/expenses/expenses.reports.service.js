@@ -1,0 +1,150 @@
+import { EXPENSE_MONTHLY_MAX, EXPENSE_ROW_CATEGORIES_MAX, } from '@books/shared';
+import { Decimal } from 'decimal.js';
+import * as repo from './expenses.reports.repository.js';
+import { AppError } from '../../common/errors.js';
+import * as mastersService from '../masters/masters.service.js';
+import { assertRegisterRange } from '../sales/sales.reports.service.js';
+const amount = (v) => new Decimal(v).toFixed(2);
+const paging = (page, pageSize) => ({ limit: pageSize, offset: (page - 1) * pageSize });
+function envelope(total, page, pageSize) {
+    return { page, pageSize, total, totalPages: Math.max(1, Math.ceil(total / pageSize)) };
+}
+function metaOf(key, dateFrom, dateTo, warnings = []) {
+    return { key, generatedAt: new Date().toISOString(), range: { from: dateFrom, to: dateTo }, currency: 'INR', warnings };
+}
+const sums = (r) => ({
+    taxable: amount(r.taxable),
+    cgst: amount(r.cgst),
+    sgst: amount(r.sgst),
+    igst: amount(r.igst),
+    cess: amount(r.cess),
+    rcmTax: amount(r.rcm_tax),
+    itc: amount(r.itc),
+    total: amount(r.total),
+});
+export async function expenseRegister(ctx, q) {
+    assertRegisterRange(q.dateFrom, q.dateTo);
+    const f = {
+        companyId: ctx.companyId,
+        dateFrom: q.dateFrom,
+        dateTo: q.dateTo,
+        categoryId: q.categoryId,
+        paymentMode: q.paymentMode,
+        supplierId: q.supplierId,
+        includeVoided: q.includeVoided,
+        groupBy: q.groupBy,
+    };
+    const [rows, totals, groups] = await Promise.all([
+        repo.listExpenses(ctx.client, f, EXPENSE_ROW_CATEGORIES_MAX, paging(q.page, q.pageSize)),
+        repo.expenseTotals(ctx.client, f),
+        repo.expenseGroups(ctx.client, f),
+    ]);
+    return {
+        data: rows.map((r) => ({
+            id: r.id,
+            number: r.number,
+            date: r.date,
+            paymentMode: r.payment_mode,
+            supplierId: r.supplier_id,
+            vendorName: r.vendor_name,
+            vendorGstin: r.vendor_gstin,
+            vendorBillNumber: r.vendor_bill_number,
+            categories: r.categories,
+            categoryCount: Number(r.category_count),
+            ...sums(r),
+            status: r.status,
+            voucherId: r.voucher_id,
+        })),
+        ...envelope(Number(totals.count), q.page, q.pageSize),
+        totals: sums(totals),
+        groups: groups.map((g) => ({ key: g.key, label: g.label, totals: sums(g) })),
+        meta: metaOf('expense_register', q.dateFrom, q.dateTo),
+    };
+}
+/** `YYYY-MM` of every calendar month from the month of `dateFrom` to the month of `dateTo`. */
+function monthsOf(dateFrom, dateTo) {
+    const out = [];
+    let y = Number(dateFrom.slice(0, 4));
+    let m = Number(dateFrom.slice(5, 7));
+    const endY = Number(dateTo.slice(0, 4));
+    const endM = Number(dateTo.slice(5, 7));
+    while (y < endY || (y === endY && m <= endM)) {
+        out.push(`${String(y).padStart(4, '0')}-${String(m).padStart(2, '0')}`);
+        m += 1;
+        if (m > 12) {
+            m = 1;
+            y += 1;
+        }
+    }
+    return out;
+}
+export async function expenseCategorySummary(ctx, q) {
+    assertRegisterRange(q.dateFrom, q.dateTo);
+    const months = q.columns === 'monthly' ? monthsOf(q.dateFrom, q.dateTo) : [];
+    if (months.length > EXPENSE_MONTHLY_MAX) {
+        throw new AppError('REPORTS_PARAMS_INVALID', undefined, { fieldIssues: { columns: [{ code: 'TOO_LARGE' }] } });
+    }
+    const f = { companyId: ctx.companyId, dateFrom: q.dateFrom, dateTo: q.dateTo, sort: q.sort };
+    const [rows, totals, roundOffs] = await Promise.all([
+        repo.listCategories(ctx.client, f, paging(q.page, q.pageSize)),
+        repo.categoryTotals(ctx.client, f),
+        repo.roundOffCount(ctx.client, f),
+    ]);
+    const ids = rows.map((r) => r.category_id);
+    const categories = ids.length > 0 ? await mastersService.getExpenseCategoriesByIds(ctx.client, ctx.companyId, ids) : [];
+    const ledgerIds = [...new Set(categories.flatMap((c) => (c.ledgerId ? [c.ledgerId] : [])))];
+    const ledgers = ledgerIds.length > 0 ? await mastersService.listReportLedgers(ctx.client, ctx.companyId, ledgerIds) : [];
+    const ledgerName = new Map(ledgers.map((l) => [l.id, l.name]));
+    const ledgerOfCategory = new Map(categories.map((c) => [c.id, c.ledgerId ? (ledgerName.get(c.ledgerId) ?? null) : null]));
+    const cells = new Map();
+    let monthTotals;
+    if (months.length > 0) {
+        const [cellRows, totalRows] = await Promise.all([repo.categoryMonthly(ctx.client, f, ids), repo.monthlyTotals(ctx.client, f)]);
+        for (const c of cellRows)
+            cells.set(`${c.category_id}|${c.month}`, c.total);
+        const byMonth = new Map(totalRows.map((t) => [t.month, t.total]));
+        monthTotals = months.map((m) => amount(byMonth.get(m) ?? '0'));
+    }
+    return {
+        data: rows.map((r) => ({
+            categoryId: r.category_id,
+            name: r.name,
+            ledgerName: ledgerOfCategory.get(r.category_id) ?? null,
+            expenseCount: Number(r.expense_count),
+            taxable: amount(r.taxable),
+            tax: amount(r.tax),
+            itc: amount(r.itc),
+            total: amount(r.total),
+            ...(months.length > 0 ? { monthly: months.map((m) => amount(cells.get(`${r.category_id}|${m}`) ?? '0')) } : {}),
+        })),
+        ...envelope(Number(totals.count), q.page, q.pageSize),
+        totals: {
+            expenseCount: Number(totals.expense_count),
+            taxable: amount(totals.taxable),
+            tax: amount(totals.tax),
+            itc: amount(totals.itc),
+            total: amount(totals.total),
+            ...(monthTotals ? { monthly: monthTotals } : {}),
+        },
+        months,
+        meta: metaOf('expense_category_summary', q.dateFrom, q.dateTo, roundOffs > 0 ? [{ code: 'REPORTS_ROUND_OFF_EXCLUDED', params: { count: String(roundOffs) } }] : []),
+    };
+}
+/** T-1710 D2: payable expenses that may be open as at `asOf` (no adjustments exist for expenses); keyset pages of 5,000, uncapped. */
+export async function listPayablesForAgeing(ctx, args) {
+    const out = [];
+    let after = null;
+    for (;;) {
+        const page = await repo.listPayablesForAgeing(ctx.client, ctx.companyId, args.asOf, args.partyIds ?? null, after);
+        for (const r of page) {
+            out.push({
+                id: r.id, number: r.number, date: r.date, dueDate: r.due_date, partyId: r.party_id, partyName: r.party_name,
+                status: r.status, partyAmount: r.total, adjustments: '0.00',
+            });
+        }
+        if (page.length < repo.AGEING_PAGE)
+            return out;
+        after = page[page.length - 1].id;
+    }
+}
+//# sourceMappingURL=expenses.reports.service.js.map

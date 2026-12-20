@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-labelledby="title">
+  <title id="title">BooksERP</title>
+  <style>
+    .mark { color: #111827; }
+    @media (prefers-color-scheme: dark) {
+      .mark { color: #F5F5F5; }
+    }
+  </style>
+  <g class="mark" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="4" width="26" height="24" rx="4" fill="currentColor" fill-opacity="0.08" />
+    <path d="M16 6.5v21" />
+    <path d="M9.5 6.5c-2.6 0-4.5 1.2-4.5 3v17c0-1.6 1.6-2.8 4.5-2.8H16" />
+    <path d="M22.5 6.5c2.6 0 4.5 1.2 4.5 3v17c0-1.6-1.6-2.8-4.5-2.8H16" />
+  </g>
+</svg>

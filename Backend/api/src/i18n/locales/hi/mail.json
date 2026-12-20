@@ -1,0 +1,31 @@
+{
+  "invitation": {
+    "subject": "{{inviterName}} ने आपको {{scopeName}} में आमंत्रित किया है",
+    "greeting": "नमस्ते {{fullName}},",
+    "body": "{{inviterName}} ने आपको {{scopeName}} से जुड़ने के लिए आमंत्रित किया है। आपकी भूमिका: {{roles}}।",
+    "action": "आमंत्रण स्वीकार करने के लिए यह लिंक खोलें:",
+    "expiry": "यह लिंक केवल एक बार उपयोग किया जा सकता है और {{expiresAt}} को समाप्त हो जाएगा।",
+    "ignore": "यदि आपको इस आमंत्रण की अपेक्षा नहीं थी, तो आप इस ईमेल को अनदेखा कर सकते हैं।"
+  },
+  "paymentReminder": {
+    "openItemsHeading": "बकाया चालान",
+    "col": {
+      "number": "चालान",
+      "date": "तारीख़",
+      "dueDate": "देय तिथि",
+      "daysOverdue": "विलंब के दिन",
+      "balance": "शेष (INR)"
+    },
+    "total": "कुल बकाया (INR)",
+    "asOf": "{{date}} तक",
+    "noNumber": "(बिना नंबर)",
+    "default": {
+      "subject": "{{companyName}} की ओर से भुगतान अनुस्मारक",
+      "body": "प्रिय {{partyName}},\n\nयह एक अनुस्मारक है कि {{companyName}} के पास {{invoiceCount}} चालान में कुल INR {{amountDue}} बकाया है। बकाया चालान नीचे सूचीबद्ध हैं।\n\nयदि आप यह भुगतान पहले ही कर चुके हैं, तो कृपया इस संदेश को अनदेखा करें।\n\nधन्यवाद,\n{{companyName}}"
+    }
+  },
+  "email": {
+    "needHelp": "सहायता चाहिए?",
+    "poweredBy": "{{platformName}} द्वारा संचालित"
+  }
+}

@@ -1,0 +1,5 @@
+# Local-only port override (gitignored): another project's Redis owns 6380 on this machine.
+services:
+  redis:
+    ports: !override
+      - '6390:6379'

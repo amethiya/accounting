@@ -1,0 +1,1012 @@
+{
+  "reviewer": {
+    "company": "your approvers",
+    "approvers": "your approvers"
+  },
+  "conflict": "This document changed; review the latest version.",
+  "action": {
+    "submit": "Submit for review",
+    "resubmit": "Resubmit for review",
+    "withdraw": "Withdraw",
+    "discard": "Discard"
+  },
+  "submit": {
+    "title": "Submit to {{reviewer}} for review?",
+    "body": "You can withdraw it until they start reviewing.",
+    "confirm": "Submit",
+    "done": "Submitted to {{reviewer}}",
+    "doneNumbered": "Submitted to {{reviewer}} as {{number}}"
+  },
+  "withdraw": {
+    "done": "Withdrawn. It is a draft again."
+  },
+  "discard": {
+    "title": "Discard this entry?",
+    "body": "It was returned for changes. Discarding closes it for good and nothing is posted.",
+    "reason": "Reason (optional)",
+    "confirm": "Discard",
+    "done": "Discarded"
+  },
+  "comments": {
+    "label": "Comments",
+    "what": "the comments",
+    "empty": "No comments yet.",
+    "readOnly": "You can read the comments but not add to them.",
+    "newLabel": "Add a comment",
+    "replyLabel": "Write a reply",
+    "placeholder": "Write a comment…",
+    "counter": "{{used}} / {{max}}",
+    "internalToggle": "Internal note",
+    "internalLabel": "Only your practice sees this",
+    "returnedWith": "Returned with this comment",
+    "post": "Post comment",
+    "postReply": "Post reply",
+    "reply": "Reply",
+    "sending": "Sending…"
+  },
+  "diff": {
+    "was": "Was",
+    "now": "Now",
+    "empty": "(empty)",
+    "unavailable": "The earlier version is not available to compare.",
+    "none": "No differences.",
+    "fields": "Details",
+    "totals": "Totals",
+    "column": {
+      "change": "Change"
+    },
+    "row": {
+      "added": "Added",
+      "removed": "Removed",
+      "changed": "Changed"
+    }
+  },
+  "manual_voucher": {
+    "field": {
+      "type": "Type",
+      "number": "Number",
+      "date": "Date",
+      "narration": "Narration",
+      "reference": "Reference",
+      "referenceDate": "Reference date"
+    },
+    "table": {
+      "lines": "Lines"
+    },
+    "column": {
+      "ledger": "Ledger",
+      "debit": "Debit",
+      "credit": "Credit",
+      "narration": "Narration"
+    },
+    "total": {
+      "debit": "Total debit",
+      "credit": "Total credit"
+    }
+  },
+  "stock_transfer": {
+    "field": {
+      "number": "Number",
+      "date": "Date",
+      "fromGodown": "From godown",
+      "toGodown": "To godown",
+      "narration": "Narration"
+    },
+    "table": {
+      "lines": "Lines"
+    },
+    "column": {
+      "item": "Item",
+      "quantity": "Quantity",
+      "narration": "Narration"
+    }
+  },
+  "stock_adjustment": {
+    "field": {
+      "number": "Number",
+      "date": "Date",
+      "narration": "Narration"
+    },
+    "table": {
+      "lines": "Lines"
+    },
+    "column": {
+      "item": "Item",
+      "godown": "Godown",
+      "direction": "Direction",
+      "quantity": "Quantity",
+      "reason": "Reason",
+      "narration": "Narration"
+    }
+  },
+  "sales_invoice": {
+    "field": {
+      "number": "Invoice number",
+      "date": "Invoice date",
+      "dueDate": "Due date",
+      "customer": "Customer",
+      "placeOfSupply": "Place of supply",
+      "pricesIncludeTax": "Prices include tax",
+      "salesLedger": "Sales ledger",
+      "customerReference": "Customer reference",
+      "notes": "Notes"
+    },
+    "table": {
+      "lines": "Items"
+    },
+    "column": {
+      "item": "Item",
+      "hsn": "HSN/SAC",
+      "quantity": "Quantity",
+      "unit": "Unit",
+      "rate": "Rate",
+      "discount": "Discount",
+      "taxable": "Taxable value",
+      "gstRate": "GST rate (%)",
+      "tax": "GST",
+      "cess": "Cess",
+      "total": "Line total"
+    },
+    "total": {
+      "taxable": "Taxable value",
+      "cgst": "CGST",
+      "sgst": "SGST",
+      "utgst": "UTGST",
+      "igst": "IGST",
+      "cess": "Cess",
+      "roundOff": "Round off",
+      "grandTotal": "Invoice total"
+    }
+  },
+  "quotation": {
+    "field": {
+      "number": "Quotation number",
+      "date": "Quotation date",
+      "customer": "Customer",
+      "placeOfSupply": "Place of supply",
+      "pricesIncludeTax": "Prices include tax",
+      "customerReference": "Customer reference",
+      "notes": "Notes",
+      "validUntil": "Valid until"
+    },
+    "table": {
+      "lines": "Items"
+    },
+    "column": {
+      "item": "Item",
+      "hsn": "HSN/SAC",
+      "quantity": "Quantity",
+      "unit": "Unit",
+      "rate": "Rate",
+      "discount": "Discount",
+      "taxable": "Taxable value",
+      "gstRate": "GST rate (%)",
+      "tax": "GST",
+      "cess": "Cess",
+      "total": "Line total"
+    },
+    "total": {
+      "taxable": "Taxable value",
+      "cgst": "CGST",
+      "sgst": "SGST",
+      "utgst": "UTGST",
+      "igst": "IGST",
+      "cess": "Cess",
+      "roundOff": "Round off",
+      "grandTotal": "Total"
+    }
+  },
+  "sales_order": {
+    "field": {
+      "number": "Order number",
+      "date": "Order date",
+      "customer": "Customer",
+      "placeOfSupply": "Place of supply",
+      "pricesIncludeTax": "Prices include tax",
+      "customerReference": "Customer reference",
+      "notes": "Notes"
+    },
+    "table": {
+      "lines": "Items"
+    },
+    "column": {
+      "item": "Item",
+      "hsn": "HSN/SAC",
+      "quantity": "Quantity",
+      "unit": "Unit",
+      "rate": "Rate",
+      "discount": "Discount",
+      "taxable": "Taxable value",
+      "gstRate": "GST rate (%)",
+      "tax": "GST",
+      "cess": "Cess",
+      "total": "Line total"
+    },
+    "total": {
+      "taxable": "Taxable value",
+      "cgst": "CGST",
+      "sgst": "SGST",
+      "utgst": "UTGST",
+      "igst": "IGST",
+      "cess": "Cess",
+      "roundOff": "Round off",
+      "grandTotal": "Total"
+    }
+  },
+  "delivery_challan": {
+    "field": {
+      "number": "Challan number",
+      "date": "Challan date",
+      "customer": "Customer",
+      "placeOfSupply": "Place of supply",
+      "pricesIncludeTax": "Prices include tax",
+      "customerReference": "Customer reference",
+      "notes": "Notes",
+      "godown": "Godown"
+    },
+    "table": {
+      "lines": "Items"
+    },
+    "column": {
+      "item": "Item",
+      "hsn": "HSN/SAC",
+      "quantity": "Quantity",
+      "unit": "Unit",
+      "rate": "Rate",
+      "discount": "Discount",
+      "taxable": "Taxable value",
+      "gstRate": "GST rate (%)",
+      "tax": "GST",
+      "cess": "Cess",
+      "total": "Line total",
+      "godown": "Godown"
+    },
+    "total": {
+      "taxable": "Taxable value",
+      "cgst": "CGST",
+      "sgst": "SGST",
+      "utgst": "UTGST",
+      "igst": "IGST",
+      "cess": "Cess",
+      "roundOff": "Round off",
+      "grandTotal": "Total"
+    }
+  },
+  "credit_note": {
+    "field": {
+      "number": "Credit note number",
+      "date": "Credit note date",
+      "customer": "Customer",
+      "placeOfSupply": "Place of supply",
+      "pricesIncludeTax": "Prices include tax",
+      "salesLedger": "Sales ledger",
+      "customerReference": "Customer reference",
+      "notes": "Notes",
+      "originalInvoice": "Original invoice",
+      "kind": "Kind",
+      "reason": "Reason"
+    },
+    "table": {
+      "lines": "Items"
+    },
+    "column": {
+      "item": "Item",
+      "hsn": "HSN/SAC",
+      "quantity": "Quantity",
+      "unit": "Unit",
+      "rate": "Rate",
+      "discount": "Discount",
+      "taxable": "Taxable value",
+      "gstRate": "GST rate (%)",
+      "tax": "GST",
+      "cess": "Cess",
+      "total": "Line total",
+      "invoiceLine": "Invoice line"
+    },
+    "total": {
+      "taxable": "Taxable value",
+      "cgst": "CGST",
+      "sgst": "SGST",
+      "utgst": "UTGST",
+      "igst": "IGST",
+      "cess": "Cess",
+      "roundOff": "Round off",
+      "grandTotal": "Credit note total"
+    }
+  },
+  "changes": {
+    "titleEdit": "Changes by {{actor}}",
+    "titleResubmit": "Changes since the last submission",
+    "descriptionEdit": "What was changed while your entry was being reviewed.",
+    "descriptionResubmit": "What you changed before submitting again.",
+    "what": "these changes"
+  },
+  "timeline": {
+    "label": "Review timeline",
+    "what": "the timeline",
+    "empty": "Nothing has happened yet.",
+    "viewChanges": "View changes",
+    "asNumber": "as {{number}}",
+    "title": {
+      "submitted": "{{actor}} submitted it for review",
+      "withdrawn": "{{actor}} withdrew it",
+      "review_started": "{{actor}} started reviewing",
+      "author_edited": "{{actor}} edited it",
+      "reviewer_edited": "Changes by {{actor}}",
+      "returned": "{{actor}} returned it for changes",
+      "approved": "{{actor}} approved it",
+      "discarded": "{{actor}} discarded it",
+      "voided": "{{actor}} voided it"
+    }
+  },
+  "panel": {
+    "label": "Review",
+    "title": "Review",
+    "reviewer": "Reviewer",
+    "submittedAt": "Submitted",
+    "reviewStartedAt": "Review started",
+    "decidedAt": "Decided",
+    "waiting": "Waiting for {{reviewer}} to start. You can withdraw it until then.",
+    "beingReviewed": "{{reviewer}} is reviewing this now.",
+    "fallback": "No accountant is engaged, so your company's approvers review this.",
+    "returnedBy": "Returned by {{reviewer}}",
+    "returnedHint": "Fix what was asked, then resubmit.",
+    "postedAs": "Posted as {{number}}",
+    "tabs": "Review sections",
+    "tab": {
+      "timeline": "Timeline",
+      "comments": "Comments",
+      "commentsCount": "Comments ({{total}})"
+    },
+    "more": "More"
+  },
+  "page": {
+    "tab": "Review",
+    "submitted": "Submitted to {{reviewer}}",
+    "draftNotSubmitted": "Saved as a draft, but it could not be submitted: {{reason}}",
+    "needsReview": "This entry is a draft. Submit it for review to get it posted.",
+    "withdrawFirst": "Withdraw it first to edit.",
+    "withReviewer": "It is with your reviewer.",
+    "returnedBadge": "Returned",
+    "filterReturned": "Returned only",
+    "column": "Review",
+    "statusError": "Review options couldn't be loaded, so nothing can be submitted or posted yet."
+  },
+  "entry": {
+    "saveAndSubmit": "Save and submit",
+    "saveAndResubmit": "Save and resubmit"
+  },
+  "inbox": {
+    "title": "Review",
+    "description": "Everything your clients submitted, across clients. Oldest first.",
+    "shortcuts": "Keyboard shortcuts",
+    "noFirm": "Review is available while you are acting for an accounting firm.",
+    "what": "the review queue",
+    "tab": {
+      "label": "Review queue",
+      "submitted": "Submitted",
+      "returned": "Returned",
+      "decided": "Recently decided",
+      "submittedCount": "Submitted ({{count}})",
+      "returnedCount": "Returned ({{count}})"
+    },
+    "summary": {
+      "label": "Queue summary",
+      "waiting": "Waiting",
+      "waitingTotal": "Total {{amount}}",
+      "overSla": "Over the SLA",
+      "clean": "Clean",
+      "cleanHint": "No warnings; can be approved in bulk",
+      "oldest": "Oldest waiting",
+      "none": "None",
+      "returned": "Returned to clients",
+      "returnedHint": "Sent back and waiting for the client to fix",
+      "overSlaHint": "Waiting longer than {{hours}} hours",
+      "overSlaTrend": "Needs attention"
+    },
+    "sla": {
+      "label": "SLA: {{hours}} hours",
+      "edit": "Change the SLA",
+      "field": "SLA in hours ({{min}} to {{max}})",
+      "saved": "SLA set to {{hours}} hours"
+    },
+    "age": {
+      "underHour": "Under 1 hour",
+      "hours_one": "{{count}} hour",
+      "hours_other": "{{count}} hours",
+      "days_one": "{{count}} day",
+      "days_other": "{{count}} days",
+      "overdue": "Overdue",
+      "near": "Due soon"
+    },
+    "filter": {
+      "label": "Filters",
+      "client": "Client",
+      "clientPlaceholder": "Search clients…",
+      "clientEmpty": "No client with documents waiting",
+      "clientWaiting_one": "{{count}} waiting",
+      "clientWaiting_other": "{{count}} waiting",
+      "clientUnknown": "Selected client",
+      "type": "Type",
+      "typePlaceholder": "Add a type…",
+      "typeEmpty": "No more types",
+      "dateRange": "Document date",
+      "dateFrom": "Document date from",
+      "dateTo": "Document date to",
+      "amountRange": "Amount",
+      "amountMin": "Min amount",
+      "amountMax": "Max amount",
+      "search": "Search documents",
+      "searchPlaceholder": "Search description, number, party…",
+      "clean": "Clean only",
+      "overSla": "Over SLA only",
+      "active": "Active filters",
+      "remove": "Remove filter {{name}}"
+    },
+    "table": {
+      "caption": "Documents submitted for review",
+      "selectAll": "Select every document that can be approved in bulk",
+      "selectRow": "Select {{client}} {{number}}",
+      "client": "Client",
+      "type": "Type",
+      "description": "Description",
+      "date": "Date",
+      "amount": "Amount",
+      "waiting": "Waiting",
+      "changed": "Last change",
+      "submittedBy": "Submitted by",
+      "warnings": "Warnings",
+      "comments": "Comments",
+      "hasWarnings_one": "{{count}} warning",
+      "hasWarnings_other": "{{count}} warnings",
+      "commentCount_one": "{{count}} comment",
+      "commentCount_other": "{{count}} comments",
+      "loaded_one": "{{count}} document loaded",
+      "loaded_other": "{{count}} documents loaded",
+      "loadMore": "Load more",
+      "end": "End of the list"
+    },
+    "bulk": {
+      "unselectable": {
+        "state": "Only documents waiting for review can be approved in bulk",
+        "warnings": "Has warnings: open it to review it one by one",
+        "noAuthority": "You cannot approve this document"
+      },
+      "selected_one": "{{count}} selected",
+      "selected_other": "{{count}} selected",
+      "selectedCap": "{{count}} selected (the most you can select is {{max}})",
+      "approve": "Approve selected",
+      "clear": "Clear selection"
+    },
+    "empty": {
+      "filtered": "No documents match these filters",
+      "submitted": "Nothing is waiting",
+      "submittedHint": "New documents from your clients appear here.",
+      "returned": "Nothing is back with a client",
+      "returnedHint": "Documents you return for changes appear here until they are resubmitted.",
+      "decided": "Nothing decided in the last 30 days",
+      "decidedHint": "Approved documents appear here for 30 days."
+    },
+    "meta": {
+      "waiting_one": "{{count}} waiting",
+      "waiting_other": "{{count}} waiting",
+      "overSla_one": "{{count}} overdue",
+      "overSla_other": "{{count}} overdue"
+    }
+  },
+  "bulk": {
+    "confirm": {
+      "title": "Approve {{count}} documents for {{clients}} clients, total {{amount}}?",
+      "body": "Each one posts to its client's books. You can only reverse or void a posted entry afterwards.",
+      "perClient": "Documents per client",
+      "documents_one": "{{count}} document",
+      "documents_other": "{{count}} documents",
+      "confirm": "Approve {{count}}",
+      "titleOne": "Approve {{count}} documents for {{client}}, total {{amount}}?"
+    },
+    "progress": {
+      "title": "Approving…",
+      "body": "{{done}} of {{total}} batches done",
+      "label": "Bulk approval progress"
+    },
+    "result": {
+      "title": "Bulk approval results",
+      "summary": "{{approved}} approved, {{problems}} need attention",
+      "label": "Result for each document",
+      "posted": "Posted as {{number}}",
+      "approved": "Approved",
+      "notSent": "Not sent: the connection dropped before an answer came back",
+      "waiting": "Waiting",
+      "unsent": "Some batches got no answer. Retrying sends them again safely: nothing is posted twice.",
+      "retry": "Retry failed batch",
+      "done": "Done",
+      "outcome": {
+        "approved": "Approved",
+        "failed": "Failed",
+        "skipped": "Skipped",
+        "rejected": "Refused",
+        "notSent": "Not sent",
+        "waiting": "Waiting"
+      }
+    }
+  },
+  "approve": {
+    "title": "Approve and post?",
+    "postsTo": "This posts to {{client}}'s books.",
+    "client": "Client",
+    "type": "Type",
+    "date": "Date",
+    "amount": "Amount",
+    "number": "Number",
+    "numberOnApproval": "Number assigned on approval",
+    "totals": "Debit / Credit",
+    "totalsValue": "{{debit}} / {{credit}}",
+    "confirm": "Approve and post"
+  },
+  "reject": {
+    "title": "Return for changes",
+    "body": "The client sees your comment and can fix and resubmit.",
+    "commentLabel": "What needs to change",
+    "placeholder": "Explain what to fix…",
+    "hint": "Visible to the client. Enter sends, Shift+Enter adds a line.",
+    "confirm": "Return"
+  },
+  "shortcuts": {
+    "title": {
+      "inbox": "Inbox shortcuts",
+      "screen": "Review screen shortcuts"
+    },
+    "hint": "Shortcuts do not work while you are typing in a field.",
+    "key": {
+      "j": "J",
+      "k": "K",
+      "x": "X",
+      "enter": "Enter / O",
+      "shiftA": "Shift+A",
+      "slash": "/",
+      "help": "?",
+      "a": "A",
+      "r": "R",
+      "e": "E",
+      "c": "C",
+      "esc": "Esc"
+    },
+    "inbox": {
+      "j": "Move down",
+      "k": "Move up",
+      "x": "Select or deselect the row",
+      "enter": "Open the document",
+      "shiftA": "Approve the selection",
+      "slash": "Search",
+      "help": "Show this list"
+    },
+    "screen": {
+      "a": "Approve",
+      "r": "Return for changes",
+      "e": "Correct the document",
+      "c": "Write a comment",
+      "j": "Next document in the inbox",
+      "k": "Previous document in the inbox",
+      "esc": "Back to the inbox",
+      "help": "Show this list"
+    }
+  },
+  "reviewScreen": {
+    "notFound": "This document could not be found",
+    "back": "Back to the review inbox",
+    "thisClient": "this client",
+    "what": "this document",
+    "blocked": "Can't approve yet: {{reason}}",
+    "approved": "Posted as {{number}}",
+    "approvedNoNumber": "Approved and posted",
+    "returned": "Returned to the client with your comment",
+    "regions": "Review sections",
+    "region": {
+      "document": "Submitted",
+      "willPost": "Will post",
+      "panel": "Review",
+      "details": "Details",
+      "decision": "Decision"
+    },
+    "action": {
+      "approve": "Approve",
+      "reject": "Return",
+      "edit": "Edit",
+      "previous": "Previous document",
+      "next": "Next document"
+    },
+    "position": {
+      "of": "{{index}} of {{total}}",
+      "more": "{{index}} of {{total}}+"
+    },
+    "edit": {
+      "title": "Correct before approving",
+      "description": "Your changes are saved to {{client}}'s entry and shown in the timeline. Approving is a separate step.",
+      "saved": "Correction saved. Review the changes, then approve.",
+      "save": "Save correction",
+      "what": "the entry",
+      "inModule": "Edit in {{module}}"
+    },
+    "snapshot": {
+      "unavailable": "The submitted document is no longer available.",
+      "showChanges": "Show changes since the last submission",
+      "hideChanges": "Hide changes"
+    },
+    "willPost": {
+      "label": "What will be posted",
+      "ledger": "Ledger",
+      "debit": "Debit",
+      "credit": "Credit",
+      "total": "Total",
+      "balanced": "Balanced",
+      "unbalanced": "Not balanced",
+      "none": "There is nothing to post for this document.",
+      "stock": {
+        "title": "No accounting entry — stock movement only",
+        "body": "Approving moves stock as listed below. Nothing is posted to the books."
+      },
+      "noEntry": {
+        "title": "No accounting entry",
+        "body": {
+          "quotation": "Approving issues the quotation and gives it its number. Nothing is posted to the books and no stock moves.",
+          "sales_order": "Approving issues the order and gives it its number. Nothing is posted to the books and no stock moves.",
+          "purchase_order": "Approving issues the purchase order and gives it its number. Nothing is posted to the books and no stock moves."
+        }
+      }
+    },
+    "validation": {
+      "label": "Checks",
+      "blocking": "Blocks approval",
+      "warning": "Warning",
+      "clean": "No problems found"
+    },
+    "readOnly": "You can read this document but not decide on it."
+  },
+  "issue": {
+    "unknown": "Please check this document."
+  },
+  "submissions": {
+    "title": "My submissions",
+    "description": "Documents you sent for review, and where each one stands.",
+    "what": "your submissions",
+    "searchLabel": "Search your submissions",
+    "searchPlaceholder": "Search description, number, party…",
+    "tab": {
+      "label": "Submission status",
+      "returned": "Needs my action",
+      "returnedCount": "Needs my action ({{count}})",
+      "submitted": "Waiting",
+      "submittedCount": "Waiting ({{count}})",
+      "posted": "Posted",
+      "all": "All"
+    },
+    "reviewer": {
+      "approvers": "Company approvers"
+    },
+    "table": {
+      "caption": "Documents you submitted for review",
+      "type": "Type",
+      "description": "Description / number",
+      "date": "Document date",
+      "amount": "Amount",
+      "status": "Status",
+      "reviewer": "Reviewer",
+      "updated": "Last update",
+      "comments": "Comments",
+      "commentCount_one": "{{count}} comment",
+      "commentCount_other": "{{count}} comments",
+      "open": "Open {{name}}",
+      "loaded_one": "{{count}} document loaded",
+      "loaded_other": "{{count}} documents loaded",
+      "loadMore": "Load more",
+      "end": "End of the list"
+    },
+    "returnedNote": "Returned: {{note}}",
+    "returnedNoNote": "Returned for changes",
+    "empty": {
+      "all": "Documents you submit for review appear here.",
+      "returned": "Nothing needs your action",
+      "returnedHint": "Documents sent back to you for changes appear here.",
+      "submitted": "Nothing is waiting for review",
+      "submittedHint": "Documents you have submitted and nobody has decided yet appear here.",
+      "posted": "Nothing has been posted yet",
+      "postedHint": "Documents that were approved and posted appear here with their number.",
+      "filtered": "No submissions match this search"
+    },
+    "returnedBanner_one": "{{count}} item was returned to you",
+    "returnedBanner_other": "{{count}} items were returned to you",
+    "returnedBannerHint": "Open each one, fix what the reviewer asked for and submit it again.",
+    "showReturned": "Show returned items",
+    "changedByAccountant": "Changed by your accountant",
+    "editedByReviewer": "Edited by reviewer",
+    "quickViewOpen": "Quick view",
+    "quickViewOpenFor": "Quick view of {{name}}"
+  },
+  "approvals": {
+    "title": "Approvals",
+    "description": "Documents waiting for your approval. Oldest first.",
+    "what": "the approvals",
+    "searchLabel": "Search approvals",
+    "searchPlaceholder": "Search description, number, party…",
+    "noCompany": "Approvals are available inside a company.",
+    "empty": {
+      "title": "Nothing is waiting for your approval",
+      "internalHint": "Documents your colleagues submit for internal review appear here when you can approve them.",
+      "practiceHint": "{{firm}} reviews your documents. Approvals appear here only for internal review.",
+      "practiceHintNoName": "Your accountant reviews your documents. Approvals appear here only for internal review.",
+      "filtered": "No approvals match this search",
+      "settings": "Review settings"
+    },
+    "screen": {
+      "back": "Back to approvals",
+      "returned": "Returned to the author with your comment"
+    },
+    "thisCompany": "your company"
+  },
+  "warning": {
+    "EXPENSE_VENDOR_BILL_DUPLICATE": "Another expense with this vendor bill number exists ({{number}}). Check that it is not a repeat.",
+    "EXPENSE_BILL_NUMBER_MISSING": "GST input credit is claimed but there is no vendor bill number. Add the number from the tax invoice.",
+    "EXPENSE_RECEIPT_MISSING": "No receipt is attached to this expense.",
+    "EXPENSE_GSTIN_STATE_MISMATCH": "The vendor GSTIN starts with state code {{gstinState}}, but their state is {{stateCode}}. Check the vendor.",
+    "STOCK_GOES_NEGATIVE": "Stock would go below zero for an item in this document.",
+    "SALES_CREDIT_LIMIT_EXCEEDED": "This customer would go over their credit limit (limit {{limit}}, outstanding {{outstanding}}, this invoice {{total}}).",
+    "SALES_GSTIN_STATE_MISMATCH": "The customer's GSTIN state code ({{gstinState}}) differs from their state ({{stateCode}}).",
+    "SALES_QUOTATION_EXPIRED": "The quotation was valid until {{validUntil}}.",
+    "SALES_CONVERSION_EXCEEDS_REMAINING": "Line {{lineNo}} is more than the quantity remaining ({{remaining}}).",
+    "PURCHASE_SUPPLIER_BILL_DUPLICATE": "This supplier bill number is already used on another bill for this supplier.",
+    "PURCHASE_TOTAL_MISMATCH": "The total on the supplier's bill ({{expected}}) differs from the computed total ({{computed}}).",
+    "PURCHASE_GSTIN_STATE_MISMATCH": "The supplier's GSTIN state code ({{gstinState}}) differs from their state ({{stateCode}}).",
+    "PURCHASE_CONVERSION_EXCEEDS_REMAINING": "Line {{lineNo}} is more than the quantity remaining ({{remaining}}).",
+    "DATE_IN_FUTURE": "The date {{date}} is in the future (today is {{today}}).",
+    "BANKING_ADVANCE_NO_GST": "{{amount}} is not allocated to any invoice. It is recorded as an advance received without GST. Check the tax treatment.",
+    "BANKING_ON_ACCOUNT": "{{amount}} is not allocated to any bill. It stays on account with this party.",
+    "BANKING_ALLOCATION_EXCEEDS_BALANCE": "An allocation to {{targetNumber}} is more than the balance still open on it ({{balance}}).",
+    "BANKING_ALLOCATION_PENDING_ELSEWHERE": "Another unposted receipt or payment already allocates {{amount}} to one of these documents.",
+    "BANKING_CHEQUE_DUPLICATE": "A cheque with this number from this party is already recorded ({{number}}).",
+    "BANKING_CHEQUE_NUMBER_USED": "Cheque number {{number}} is already used on this bank account."
+  },
+  "debit_note": {
+    "field": {
+      "supplier": "Supplier",
+      "date": "Debit note date",
+      "placeOfSupply": "Place of supply",
+      "pricesIncludeTax": "Prices include tax",
+      "purchaseLedger": "Purchase ledger",
+      "attachments": "Attachments",
+      "notes": "Notes",
+      "originalBill": "Original bill",
+      "kind": "Kind",
+      "reason": "Reason"
+    },
+    "table": {
+      "lines": "Items"
+    },
+    "column": {
+      "item": "Item",
+      "hsn": "HSN/SAC",
+      "quantity": "Quantity",
+      "unit": "Unit",
+      "rate": "Rate",
+      "discount": "Discount",
+      "taxable": "Taxable value",
+      "gstRate": "GST rate (%)",
+      "tax": "GST",
+      "cess": "Cess",
+      "rcm": "Reverse charge",
+      "itc": "ITC",
+      "total": "Line total",
+      "billLine": "Bill line"
+    },
+    "total": {
+      "taxable": "Taxable value",
+      "cgst": "CGST",
+      "sgst": "SGST",
+      "utgst": "UTGST",
+      "igst": "IGST",
+      "cess": "Cess",
+      "rcmTax": "Tax payable under reverse charge",
+      "itc": "Input tax credit reversed",
+      "costTax": "Tax removed from cost",
+      "roundOff": "Round off",
+      "grandTotal": "Debit note total"
+    }
+  },
+  "purchase_bill": {
+    "field": {
+      "supplier": "Supplier",
+      "supplierBillNumber": "Supplier bill number",
+      "supplierBillDate": "Supplier bill date",
+      "date": "Bill date",
+      "dueDate": "Due date",
+      "placeOfSupply": "Place of supply",
+      "pricesIncludeTax": "Prices include tax",
+      "purchaseLedger": "Purchase ledger",
+      "supplierBillTotal": "Total on supplier's bill",
+      "attachments": "Attachments",
+      "notes": "Notes"
+    },
+    "table": {
+      "lines": "Items"
+    },
+    "column": {
+      "item": "Item",
+      "hsn": "HSN/SAC",
+      "quantity": "Quantity",
+      "unit": "Unit",
+      "rate": "Rate",
+      "discount": "Discount",
+      "taxable": "Taxable value",
+      "gstRate": "GST rate (%)",
+      "tax": "GST",
+      "cess": "Cess",
+      "rcm": "Reverse charge",
+      "itc": "ITC",
+      "total": "Line total"
+    },
+    "total": {
+      "taxable": "Taxable value",
+      "cgst": "CGST",
+      "sgst": "SGST",
+      "utgst": "UTGST",
+      "igst": "IGST",
+      "cess": "Cess",
+      "rcmTax": "Tax payable under reverse charge",
+      "itc": "Input tax credit",
+      "costTax": "Tax added to cost",
+      "roundOff": "Round off",
+      "grandTotal": "Bill total"
+    }
+  },
+  "purchase_order": {
+    "field": {
+      "supplier": "Supplier",
+      "date": "Order date",
+      "expectedDate": "Expected delivery date",
+      "placeOfSupply": "Place of supply",
+      "pricesIncludeTax": "Prices include tax",
+      "attachments": "Attachments",
+      "notes": "Notes"
+    },
+    "table": {
+      "lines": "Items"
+    },
+    "column": {
+      "item": "Item",
+      "hsn": "HSN/SAC",
+      "quantity": "Quantity",
+      "unit": "Unit",
+      "rate": "Rate",
+      "discount": "Discount",
+      "taxable": "Taxable value",
+      "gstRate": "GST rate (%)",
+      "tax": "GST",
+      "cess": "Cess",
+      "rcm": "Reverse charge",
+      "itc": "ITC",
+      "total": "Line total"
+    },
+    "total": {
+      "taxable": "Taxable value",
+      "cgst": "CGST",
+      "sgst": "SGST",
+      "utgst": "UTGST",
+      "igst": "IGST",
+      "cess": "Cess",
+      "rcmTax": "Tax payable under reverse charge",
+      "itc": "Input tax credit",
+      "costTax": "Tax added to cost",
+      "roundOff": "Round off",
+      "grandTotal": "Order total"
+    }
+  },
+  "expense": {
+    "field": {
+      "date": "Expense date",
+      "paymentMode": "Payment",
+      "paidFrom": "Paid from",
+      "party": "Supplier",
+      "vendor": "Vendor",
+      "vendorBillNumber": "Vendor bill number",
+      "vendorBillDate": "Vendor bill date",
+      "dueDate": "Due date",
+      "placeOfSupply": "Place of supply",
+      "pricesIncludeTax": "Prices include tax",
+      "reference": "Payment reference",
+      "receipts": "Receipts",
+      "notes": "Notes"
+    },
+    "table": {
+      "lines": "Expense lines"
+    },
+    "column": {
+      "category": "Category",
+      "ledger": "Ledger",
+      "description": "Description",
+      "amount": "Amount",
+      "taxable": "Taxable value",
+      "gstRate": "GST rate (%)",
+      "tax": "GST",
+      "cess": "Cess",
+      "rcm": "Reverse charge",
+      "itc": "ITC",
+      "total": "Line total"
+    },
+    "total": {
+      "taxable": "Taxable value",
+      "cgst": "CGST",
+      "sgst": "SGST",
+      "utgst": "UTGST",
+      "igst": "IGST",
+      "cess": "Cess",
+      "rcmTax": "Tax payable under reverse charge",
+      "itc": "Input tax credit",
+      "costTax": "Tax added to cost",
+      "roundOff": "Round off",
+      "grandTotal": "Expense total"
+    }
+  },
+  "banking": {
+    "field": {
+      "docType": "Type",
+      "date": "Date",
+      "cashBankLedger": "Cash or bank account",
+      "contraFrom": "From",
+      "contraTo": "To",
+      "counterparty": "Party or ledger",
+      "amount": "Amount",
+      "instrument": "Mode",
+      "instrumentReference": "Reference",
+      "chequeNumber": "Cheque number",
+      "chequeDate": "Cheque date",
+      "chequeBank": "Cheque bank",
+      "reference": "Our reference",
+      "narration": "Narration",
+      "onAccount": "Left on account",
+      "advanceNoGst": "Advance, no GST"
+    },
+    "table": {
+      "allocations": "Settles"
+    },
+    "column": {
+      "document": "Document",
+      "date": "Date",
+      "effect": "Effect",
+      "balanceBefore": "Balance now",
+      "amount": "Amount"
+    },
+    "total": {
+      "allocated": "Allocated",
+      "onAccount": "Left on account"
+    }
+  },
+  "warningShort": {
+    "EXPENSE_VENDOR_BILL_DUPLICATE": "Possible duplicate vendor bill",
+    "EXPENSE_GSTIN_STATE_MISMATCH": "Vendor GSTIN state differs from their state",
+    "SALES_CREDIT_LIMIT_EXCEEDED": "Credit limit exceeded",
+    "SALES_GSTIN_STATE_MISMATCH": "Customer GSTIN state differs from their state",
+    "SALES_QUOTATION_EXPIRED": "Quotation has expired",
+    "SALES_CONVERSION_EXCEEDS_REMAINING": "More than the quantity remaining",
+    "PURCHASE_TOTAL_MISMATCH": "Bill total differs from the computed total",
+    "PURCHASE_GSTIN_STATE_MISMATCH": "Supplier GSTIN state differs from their state",
+    "PURCHASE_CONVERSION_EXCEEDS_REMAINING": "More than the quantity remaining",
+    "DATE_IN_FUTURE": "Date is in the future",
+    "BANKING_ADVANCE_NO_GST": "Advance received without GST",
+    "BANKING_ON_ACCOUNT": "Amount left on account",
+    "BANKING_ALLOCATION_EXCEEDS_BALANCE": "Allocation is more than the open balance",
+    "BANKING_ALLOCATION_PENDING_ELSEWHERE": "Already allocated on another unposted entry",
+    "BANKING_CHEQUE_DUPLICATE": "Cheque already recorded",
+    "BANKING_CHEQUE_NUMBER_USED": "Cheque number already used"
+  },
+  "quickView": {
+    "title": "Quick view",
+    "returnedNote": "Returned with this note",
+    "whatChanged": "What changed",
+    "noEdits": "Nobody has edited this document during review.",
+    "timeline": "Timeline",
+    "comments": "Comments",
+    "noComments": "No comments yet.",
+    "openDocument": "Open document",
+    "what": "this submission",
+    "close": "Close"
+  }
+}

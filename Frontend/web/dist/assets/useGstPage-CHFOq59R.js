@@ -1,0 +1,1 @@
+import{c as a,d as i}from"./queries-C-ECveZ2.js";import{b as d}from"./ExportGstReturnMenu-BaJJ1Nfl.js";function u(){const s=a(),{period:t,setPeriod:r}=d(s.data?.returnFrequency),e=i(t);return{settings:s,period:t,setPeriod:r,readiness:e,registered:e.data?.registered===!0,notRegistered:e.data?.registered===!1}}export{u};

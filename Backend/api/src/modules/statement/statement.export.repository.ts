@@ -1,0 +1,126 @@
+import type { StatementTxnFilter } from '@books/shared';
+import type { PoolClient } from 'pg';
+
+import { buildTxnWhere, VISIBLE_TXNS } from './statement.txns.repository.js';
+
+/**
+ * Data access for the party-ledger export (T-0404). It reuses T-0403's
+ * visible-txn predicate (`VISIBLE_TXNS`) and its ONE filter builder
+ * (`buildTxnWhere`), so an export can never disagree with `GET /statement/txns`
+ * about which rows exist: parsed uploads only, no duplicates, company-scoped.
+ * Only ASSIGNED rows of ACTIVE statement parties are exported.
+ */
+
+export interface ExportSelection {
+  partyId?: string;
+  side?: 'purchase' | 'sales';
+  dateFrom?: string;
+  dateTo?: string;
+  bankAccountId?: string;
+  /** All-parties export only: parties linked (true) or not linked (false) to Masters. */
+  linked?: boolean;
+}
+
+export interface ExportRow {
+  partyId: string;
+  partyName: string;
+  mastersName: string | null;
+  /** `ledger` when the party settles to a ledger (T-0804 D6); then `mastersName` is the ledger's name. */
+  mastersType: 'customer' | 'supplier' | 'both' | 'ledger' | null;
+  txnDate: string;
+  narration: string;
+  reference: string | null;
+  bankAccountName: string;
+  accountNumber: string;
+  statementFile: string;
+  side: 'purchase' | 'sales';
+  debit: string | null;
+  credit: string | null;
+  runningBalance: string | null;
+}
+
+interface ExportDbRow {
+  party_id: string;
+  party_name: string;
+  masters_name: string | null;
+  masters_type: 'customer' | 'supplier' | 'both' | 'ledger' | null;
+  txn_date: string;
+  narration: string;
+  reference: string | null;
+  bank_account_name: string;
+  account_number: string;
+  statement_file: string;
+  side: 'purchase' | 'sales';
+  debit: string | null;
+  credit: string | null;
+  running_balance: string | null;
+}
+
+function whereFor(companyId: string, selection: ExportSelection): { sql: string; params: unknown[] } {
+  const filter: StatementTxnFilter = {
+    assignment: 'assigned',
+    ...(selection.partyId !== undefined ? { assignedPartyId: selection.partyId } : {}),
+    ...(selection.side !== undefined ? { side: selection.side } : {}),
+    ...(selection.dateFrom !== undefined ? { dateFrom: selection.dateFrom } : {}),
+    ...(selection.dateTo !== undefined ? { dateTo: selection.dateTo } : {}),
+    ...(selection.bankAccountId !== undefined ? { bankAccountId: selection.bankAccountId } : {}),
+  };
+  const base = buildTxnWhere(companyId, filter);
+  const params = [...base.params];
+  let sql = `${base.sql} AND sp.status = 'active'`;
+  if (selection.linked !== undefined) {
+    params.push(selection.linked);
+    sql += ` AND (sp.party_id IS NOT NULL OR sp.ledger_id IS NOT NULL) = $${params.length}`;
+  }
+  return { sql, params };
+}
+
+const FROM = `${VISIBLE_TXNS}
+  JOIN statement_parties sp ON sp.id = t.assigned_party_id AND sp.company_id = t.company_id
+  JOIN bank_accounts ba ON ba.id = t.bank_account_id`;
+
+export async function countExportRows(client: PoolClient, companyId: string, selection: ExportSelection): Promise<number> {
+  const where = whereFor(companyId, selection);
+  const { rows } = await client.query<{ count: number }>(`SELECT COUNT(*)::int AS count FROM ${FROM} ${where.sql}`, where.params);
+  return rows[0]?.count ?? 0;
+}
+
+/** Ordered: party name (case-insensitive), txn date, upload created-at, seq. The linked Masters name/type is a read-only display join. */
+export async function listExportRows(client: PoolClient, companyId: string, selection: ExportSelection): Promise<ExportRow[]> {
+  const where = whereFor(companyId, selection);
+  const { rows } = await client.query<ExportDbRow>(
+    `SELECT sp.id AS party_id, sp.name AS party_name, COALESCE(mp.name, lg.name) AS masters_name,
+            CASE WHEN lg.id IS NOT NULL THEN 'ledger' ELSE mp.party_type::text END AS masters_type,
+            to_char(t.txn_date, 'YYYY-MM-DD') AS txn_date, t.narration, t.reference,
+            ba.name AS bank_account_name, ba.account_number, u.original_filename AS statement_file,
+            t.side, t.debit, t.credit, t.running_balance
+       FROM ${FROM}
+       LEFT JOIN parties mp ON mp.id = sp.party_id AND mp.company_id = sp.company_id
+       LEFT JOIN ledgers lg ON lg.id = sp.ledger_id AND lg.company_id = sp.company_id
+       ${where.sql}
+      ORDER BY lower(sp.name) ASC, sp.id ASC, t.txn_date ASC, u.created_at ASC, t.seq ASC, t.id ASC`,
+    where.params,
+  );
+  return rows.map((row) => ({
+    partyId: row.party_id,
+    partyName: row.party_name,
+    mastersName: row.masters_name,
+    mastersType: row.masters_type,
+    txnDate: row.txn_date,
+    narration: row.narration,
+    reference: row.reference,
+    bankAccountName: row.bank_account_name,
+    accountNumber: row.account_number,
+    statementFile: row.statement_file,
+    side: row.side,
+    debit: row.debit,
+    credit: row.credit,
+    runningBalance: row.running_balance,
+  }));
+}
+
+/** The display name of the caller, for the "generated by" line. */
+export async function findUserName(client: PoolClient, userId: string): Promise<string | null> {
+  const { rows } = await client.query<{ full_name: string }>(`SELECT full_name FROM users WHERE id = $1`, [userId]);
+  return rows[0]?.full_name ?? null;
+}

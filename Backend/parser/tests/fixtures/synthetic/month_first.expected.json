@@ -1,0 +1,70 @@
+{
+  "rows": [
+    {
+      "date": "2026-04-01",
+      "narration": "UPI/DR/451203998812/SHREE TRADERS/HDFC/paid for stock",
+      "reference": null,
+      "debit": "18500.00",
+      "credit": null,
+      "balance": "81500.00",
+      "confidence": 1.0,
+      "page": 1,
+      "channel": "upi",
+      "counterpartyName": "SHREE TRADERS",
+      "counterpartyVpa": null,
+      "sourceRow": 2
+    },
+    {
+      "date": "2026-04-13",
+      "narration": "NEFT CR-ICIC0000104-VIKRAM ENTERPRISE-INV 0042",
+      "reference": null,
+      "debit": null,
+      "credit": "42000.00",
+      "balance": "123500.00",
+      "confidence": 1.0,
+      "page": 1,
+      "channel": "neft",
+      "counterpartyName": "VIKRAM ENTERPRISE",
+      "counterpartyVpa": null,
+      "sourceRow": 3
+    },
+    {
+      "date": "2026-04-20",
+      "narration": "IMPS/P2A/412345678901/OLA CABS/HDFC/cab fare",
+      "reference": null,
+      "debit": "1250.00",
+      "credit": null,
+      "balance": "122226.40",
+      "confidence": 1.0,
+      "page": 1,
+      "channel": "imps",
+      "counterpartyName": "OLA CABS",
+      "counterpartyVpa": null,
+      "sourceRow": 4
+    }
+  ],
+  "meta": {
+    "bankDetected": null,
+    "pageCount": 1,
+    "parserUsed": "csv:generic",
+    "warnings": [
+      "Dates in this file are month-first (MM/DD/YYYY); they were read that way."
+    ],
+    "openingBalance": null,
+    "closingBalance": null,
+    "periodFrom": null,
+    "periodTo": null,
+    "accountNumber": null,
+    "appliedMapping": {
+      "sheetName": null,
+      "headers": {
+        "date": "Date",
+        "narration": "Description",
+        "debit": "Debit",
+        "credit": "Credit",
+        "balance": "Balance"
+      },
+      "dateOrder": "auto"
+    }
+  }
+}

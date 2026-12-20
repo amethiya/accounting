@@ -1,0 +1,60 @@
+import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+
+import { RequireAuth } from './RequireAuth.js';
+import { LoginPage } from '../../pages/auth/LoginPage.js';
+import { BrandEditorPage, BrandListPage, NewBrandPage } from '../../pages/branding/index.js';
+import { FeatureDirectoryPage } from '../../pages/feature-directory/index.js';
+import { ComingSoonPage } from '../../pages/placeholder/ComingSoonPage.js';
+import { AuditLogPage } from '../../pages/platform/AuditLogPage.js';
+import { DataRetentionPage } from '../../pages/platform/DataRetentionPage.js';
+import { GstRulesPage } from '../../pages/platform/GstRulesPage.js';
+import { PlatformOverviewPage } from '../../pages/platform/PlatformOverviewPage.js';
+import { AppShell } from '../../widgets/app-shell/AppShell.js';
+
+const router = createBrowserRouter([
+  // Public — outside the app shell (T-0204).
+  { path: '/login', element: <LoginPage /> },
+
+  // Everything else is nested under the app shell, gated by RequireAuth —
+  // see RequireAuth.tsx.
+  {
+    path: '/',
+    element: (
+      <RequireAuth>
+        <AppShell />
+      </RequireAuth>
+    ),
+    children: [
+      { index: true, element: <PlatformOverviewPage /> },
+      { path: 'features', element: <FeatureDirectoryPage /> },
+      {
+        path: 'plans',
+        element: (
+          <ComingSoonPage module="plans" />
+        ),
+      },
+      {
+        path: 'partners',
+        element: (
+          <ComingSoonPage module="partners" />
+        ),
+      },
+      { path: 'branding', element: <BrandListPage /> },
+      { path: 'branding/new', element: <NewBrandPage /> },
+      { path: 'branding/:brandId', element: <BrandEditorPage /> },
+      {
+        path: 'platform-users',
+        element: (
+          <ComingSoonPage module="platformUsers" />
+        ),
+      },
+      { path: 'data-retention', element: <DataRetentionPage /> },
+      { path: 'gst-rules', element: <GstRulesPage /> },
+      { path: 'audit', element: <AuditLogPage /> },
+    ],
+  },
+]);
+
+export function AppRouter() {
+  return <RouterProvider router={router} />;
+}

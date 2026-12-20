@@ -1,0 +1,91 @@
+{
+  "dialog": {
+    "close": "Close"
+  },
+  "toast": {
+    "dismiss": "Dismiss",
+    "region": "Notifications ({{hotkey}})"
+  },
+  "spinner": {
+    "loading": "Loading"
+  },
+  "select": {
+    "placeholder": "Select…"
+  },
+  "combobox": {
+    "placeholder": "Search…",
+    "loading": "Loading…",
+    "clearSelection": "Clear selection",
+    "noResults": "No results"
+  },
+  "search": {
+    "placeholder": "Search…",
+    "clear": "Clear search"
+  },
+  "pagination": {
+    "label": "Pagination",
+    "previous": "Previous page",
+    "next": "Next page",
+    "rowsPerPage": "Rows per page",
+    "summary": "Showing {{from}}–{{to}} of {{total}}",
+    "pageOf": "Page {{page}} of {{totalPages}}"
+  },
+  "dataTable": {
+    "selectPage": "Select all rows on this page",
+    "actions": "Actions",
+    "moreActions": "More actions",
+    "moreActionsFor": "More actions for {{title}}",
+    "empty": "No results",
+    "columns": "कॉलम",
+    "columnsReset": "कॉलम रीसेट करें",
+    "totals": "कुल"
+  },
+  "confirmDialog": {
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "typeToConfirm": "पुष्टि करने के लिए \"{{text}}\" टाइप करें",
+    "working": "काम हो रहा है"
+  },
+  "statusBadge": {
+    "active": "Active",
+    "inactive": "Inactive"
+  },
+  "filterBar": {
+    "filters": "फ़िल्टर",
+    "clearAll": "सभी साफ़ करें",
+    "activeFilters": "फ़िल्टर, {{count}} सक्रिय",
+    "apply": "लागू करें",
+    "removeFilter": "फ़िल्टर हटाएँ"
+  },
+  "emptyState": {
+    "clearFilters": "फ़िल्टर साफ़ करें"
+  },
+  "skeleton": {
+    "loading": "लोड हो रहा है"
+  },
+  "statCard": {
+    "open": "{{label}} खोलें"
+  },
+  "chart": {
+    "noData": "दिखाने के लिए कोई डेटा नहीं",
+    "dataTable": "चार्ट डेटा"
+  },
+  "breadcrumbs": {
+    "label": "ब्रेडक्रम्ब",
+    "back": "{{label}}"
+  },
+  "drawer": {
+    "close": "पैनल बंद करें"
+  },
+  "commandPalette": {
+    "navigate": "चुनें",
+    "select": "खोलें",
+    "secondary": "उपयोग कैसे करें",
+    "close": "बंद करें"
+  },
+  "guide": {
+    "steps": "चरण",
+    "tips": "सुझाव",
+    "related": "संबंधित सुविधाएँ"
+  }
+}

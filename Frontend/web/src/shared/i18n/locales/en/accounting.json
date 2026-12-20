@@ -1,0 +1,514 @@
+{
+  "nav": {
+    "label": "Accounting sections",
+    "tab": {
+      "vouchers": "Vouchers",
+      "dayBook": "Day book",
+      "ledgers": "Ledgers",
+      "trialBalance": "Trial balance",
+      "settings": "Settings"
+    }
+  },
+  "voucher": {
+    "noNumber": "Draft"
+  },
+  "module": {
+    "statement": "Statement",
+    "accounting": "Accounting"
+  },
+  "typeRule": {
+    "payment_needs_cash_bank_credit": "A payment needs a cash or bank ledger on the credit side.",
+    "receipt_needs_cash_bank_debit": "A receipt needs a cash or bank ledger on the debit side.",
+    "contra_cash_bank_only": "A contra entry may only use cash and bank ledgers."
+  },
+  "warning": {
+    "title_one": "Saved, with a note to check",
+    "title_other": "Saved, with notes to check",
+    "unknown": "Please check this entry.",
+    "JOURNAL_TOUCHES_CASH_BANK": "This journal touches a cash or bank ledger. Payments, receipts and contra entries keep the cash and bank books cleaner.",
+    "DATE_IN_FUTURE": "The date is in the future."
+  },
+  "ledgerPicker": {
+    "placeholder": "Search ledgers…",
+    "empty": "No ledger found"
+  },
+  "range": {
+    "from": "From",
+    "to": "To",
+    "asOf": "As of",
+    "presets": "Date range presets",
+    "filters": "Filters",
+    "filtersBody": "Changes apply as you make them.",
+    "apply": "Done",
+    "summary": "{{from}} to {{to}}",
+    "summaryAsOf": "As of {{date}}",
+    "preset": {
+      "today": "Today",
+      "thisMonth": "This month",
+      "lastMonth": "Last month",
+      "thisFy": "This FY",
+      "lastFy": "Last FY"
+    }
+  },
+  "list": {
+    "title": "Vouchers",
+    "description": "Journal, payment, receipt and contra entries.",
+    "what": "vouchers",
+    "new": "New voucher",
+    "searchPlaceholder": "Search number or narration…",
+    "emptyAction": "Enter a journal",
+    "tab": {
+      "label": "Voucher status",
+      "posted": "Posted",
+      "draft": "Drafts",
+      "voided": "Voided"
+    },
+    "filter": {
+      "type": "Type",
+      "allTypes": "All types",
+      "from": "From date",
+      "to": "To date"
+    },
+    "column": {
+      "date": "Date",
+      "number": "Number",
+      "type": "Type",
+      "narration": "Narration",
+      "amount": "Amount",
+      "status": "Status",
+      "createdBy": "Created by"
+    },
+    "empty": {
+      "posted": "No posted vouchers yet",
+      "draft": "No drafts",
+      "voided": "No voided vouchers",
+      "body": "Entries you post appear here.",
+      "noMatch": "No vouchers match these filters",
+      "noMatchBody": "Try a different date range, type or search."
+    },
+    "resultCount_one": "{{count}} voucher",
+    "resultCount_other": "{{count}} vouchers",
+    "pageTotal": "Page total"
+  },
+  "entry": {
+    "title": {
+      "new": "New {{type}} voucher",
+      "edit": "Edit {{type}} voucher"
+    },
+    "description": {
+      "create": "Enter the lines, balance the debits and credits, then save.",
+      "draft": "This draft is not in your books yet.",
+      "posted": "This voucher is posted. Your change is recorded with a reason in its history."
+    },
+    "readOnly": "You can view this entry but not change it.",
+    "reload": "Reload the voucher",
+    "shortcutsButton": "Shortcuts",
+    "header": {
+      "label": "Voucher details"
+    },
+    "field": {
+      "type": "Voucher type",
+      "date": "Date",
+      "reference": "Reference",
+      "referenceDate": "Reference date",
+      "narration": "Narration",
+      "number": "Number",
+      "numberPreview": "Assigned when posted"
+    },
+    "typeHint": {
+      "journal": "A journal moves value between any ledgers. Debits must equal credits.",
+      "payment": "Money paid out: credit a cash or bank ledger, debit what it was paid for.",
+      "receipt": "Money received: debit a cash or bank ledger, credit where it came from.",
+      "contra": "A transfer between cash and bank ledgers only."
+    },
+    "grid": {
+      "label": "Voucher lines",
+      "number": "#",
+      "ledger": "Ledger",
+      "narration": "Narration",
+      "actions": "Actions",
+      "lineN": "Line {{n}}",
+      "ledgerPlaceholder": "Type to search a ledger",
+      "ledgerOf": "Ledger, line {{n}}",
+      "debitOf": "Debit, line {{n}}",
+      "creditOf": "Credit, line {{n}}",
+      "narrationOf": "Narration, line {{n}}",
+      "removeLine": "Remove line {{n}}",
+      "add": "Add line",
+      "hint": "Tab moves between cells. Press ? for all shortcuts."
+    },
+    "totals": {
+      "debit": "Total {{side}}",
+      "credit": "Total {{side}}",
+      "difference": "Difference",
+      "debitHigher": "debit is higher",
+      "creditHigher": "credit is higher",
+      "balanced": "balanced",
+      "balancedChip": "Balanced"
+    },
+    "action": {
+      "saveDraft": "Save draft",
+      "saveAndPost": "Save and post",
+      "saveChanges": "Save changes"
+    },
+    "discard": {
+      "title": "Discard your changes?",
+      "body": "What you entered here will be lost.",
+      "confirm": "Discard changes"
+    },
+    "blocked": {
+      "source": "This voucher was created by the {{module}} module and can only be changed there.",
+      "status": "This voucher can no longer be edited.",
+      "reversed": "This voucher has been reversed, so it can no longer be edited.",
+      "locked": "This voucher is in a locked period, so it can no longer be edited.",
+      "back": "Back to the voucher"
+    },
+    "footer": {
+      "saveDraft": "Save draft",
+      "post": "Post or submit",
+      "help": "Shortcuts"
+    }
+  },
+  "shortcuts": {
+    "title": "Keyboard shortcuts",
+    "body": "Everything on this screen works without a mouse.",
+    "item": {
+      "moveCell": {
+        "keys": "Tab / Shift+Tab",
+        "label": "Move to the next or previous cell"
+      },
+      "enter": {
+        "keys": "Enter",
+        "label": "From a ledger, go to its amount; from anywhere else, go to the next line's ledger"
+      },
+      "fillBalance": {
+        "keys": "=",
+        "label": "In an empty Debit or Credit cell, fill the amount that balances the entry"
+      },
+      "addRow": {
+        "keys": "Alt+N",
+        "label": "Add a line"
+      },
+      "removeRow": {
+        "keys": "Alt+Backspace",
+        "label": "Remove the current line"
+      },
+      "saveDraft": {
+        "keys": "Ctrl+S",
+        "label": "Save as a draft"
+      },
+      "post": {
+        "keys": "Ctrl+Enter",
+        "label": "Post (asks you to confirm first), or save changes to a posted voucher"
+      },
+      "help": {
+        "keys": "?",
+        "label": "Show this list"
+      }
+    }
+  },
+  "post": {
+    "title": "Post this voucher?",
+    "type": "Type",
+    "date": "Date",
+    "total": "Total",
+    "warning": "This enters your books. It can only be reversed or voided afterwards.",
+    "confirm": "Post voucher",
+    "toast": "Voucher posted"
+  },
+  "edit": {
+    "reason": {
+      "title": "Edit a posted voucher",
+      "body": "The change is saved with your reason in the voucher's history.",
+      "label": "Reason for the change",
+      "confirm": "Save change"
+    }
+  },
+  "discard": {
+    "title": "Discard this draft?",
+    "body": "The draft is removed from your list. Nothing in your books changes.",
+    "confirm": "Discard draft",
+    "toast": "Draft discarded"
+  },
+  "void": {
+    "title": "Void this voucher?",
+    "body": "The entry stays in your books as voided and stops counting in balances. This cannot be undone.",
+    "reason": "Reason for voiding",
+    "confirm": "Void voucher",
+    "toast": "Voucher voided",
+    "consequences": "What happens when you void",
+    "consequence1": "The voucher is voided and drops out of every balance and report; no new entry is posted.",
+    "consequence2": "It stays in the day book and its history, marked as voided.",
+    "consequence3": "The number stays in the register and cannot be reused."
+  },
+  "reverse": {
+    "title": "Reverse this voucher",
+    "body": "A new journal that mirrors this entry is posted on the date you choose. The original stays as it is, and the two link to each other.",
+    "date": "Date of the reversal",
+    "narration": "Narration (optional)",
+    "confirm": "Post reversal",
+    "toast": "Reversal posted",
+    "consequences": "What happens when you reverse",
+    "consequence1": "A reversing entry dated {{date}} is posted, with debits and credits swapped.",
+    "consequence1Undated": "A reversing entry is posted on the date you choose, with debits and credits swapped.",
+    "consequence2": "The original stays as it is, and the two vouchers link to each other."
+  },
+  "viewer": {
+    "back": "Vouchers",
+    "backToVoucher": "Back to the voucher",
+    "what": "this voucher",
+    "postedAs": "Posted as {{number}}",
+    "draftSaved": "Draft saved",
+    "edited": "Change saved",
+    "tab": {
+      "label": "Voucher view",
+      "details": "Details",
+      "history": "History"
+    },
+    "action": {
+      "edit": "Edit",
+      "post": "Post",
+      "discard": "Discard draft",
+      "void": "Void",
+      "reverse": "Reverse"
+    },
+    "field": {
+      "type": "Type",
+      "status": "Status",
+      "number": "Number",
+      "date": "Date",
+      "reference": "Reference",
+      "referenceDate": "Reference date",
+      "narration": "Narration",
+      "amount": "Amount",
+      "createdBy": "Created by",
+      "postedAt": "Posted",
+      "approvedBy": "Approved by"
+    },
+    "lines": {
+      "caption": "Voucher lines",
+      "total": "Total",
+      "title": "Lines"
+    },
+    "source": {
+      "title": "Created from {{module}}",
+      "body": "This entry belongs to its source, so it cannot be edited, voided or reversed here.",
+      "open": "Open the source"
+    },
+    "voided": {
+      "title": "This voucher is voided",
+      "body": "Voided by {{who}} on {{when}}. Reason: {{reason}}"
+    },
+    "reversedNotice": "This voucher has been reversed.",
+    "reversesNotice": "This voucher reverses an earlier one.",
+    "reversedBy": "Open the reversal",
+    "reverses": "Open the reversed voucher",
+    "locked": {
+      "title": "This voucher is in a locked period",
+      "body": "Entries in a locked period cannot be edited or voided. You can still reverse it with a new entry on an open date."
+    },
+    "matchNow": "Now match it to {{number}}",
+    "matchNowLink": "Open On account to match it"
+  },
+  "history": {
+    "what": "the history",
+    "empty": "No history yet",
+    "timeline": "Versions",
+    "version": "Version {{n}}",
+    "by": "By {{name}} on {{when}}",
+    "reason": "Reason:",
+    "first": "The first version. Every line below was entered with it.",
+    "noChange": "The entry itself did not change in this version.",
+    "headerChanges": "Changes to the details",
+    "lineChanges": "Changes to the lines",
+    "col": {
+      "field": "Field",
+      "before": "Before",
+      "after": "After",
+      "change": "Change"
+    },
+    "field": {
+      "date": "Date",
+      "narration": "Narration",
+      "reference": "Reference",
+      "referenceDate": "Reference date"
+    },
+    "kind": {
+      "added": "Added",
+      "removed": "Removed",
+      "changed": "Changed"
+    },
+    "showUnchanged_one": "Show {{count}} unchanged line",
+    "showUnchanged_other": "Show {{count}} unchanged lines",
+    "hideUnchanged": "Hide unchanged lines",
+    "title": "History",
+    "cardDescription": "Every change, with who made it and when."
+  },
+  "dayBook": {
+    "title": "Day book",
+    "description": "Every voucher in the range, with its lines.",
+    "what": "the day book",
+    "caption": "Vouchers in the date range with their lines",
+    "col": {
+      "date": "Date",
+      "particulars": "Particulars"
+    },
+    "totals": "Total",
+    "showVoided": "Show voided",
+    "empty": {
+      "title": "No vouchers in this range",
+      "body": "Pick another date range, or enter a voucher."
+    }
+  },
+  "ledgers": {
+    "title": "Ledgers",
+    "description": "Balance of every ledger as of a date. Open one to see its statement.",
+    "what": "the ledger balances",
+    "caption": "Ledger balances as of {{date}}",
+    "searchPlaceholder": "Search ledgers…",
+    "nonZeroOnly": "Hide zero balances",
+    "col": {
+      "nature": "Nature",
+      "balance": "Balance"
+    },
+    "empty": {
+      "title": "No ledgers to show",
+      "body": "Clear the search, or show zero balances."
+    }
+  },
+  "ledgerStatement": {
+    "title": "Ledger statement",
+    "description": "Every entry on one ledger with a running balance.",
+    "what": "the ledger statement",
+    "back": "All ledgers",
+    "pick": "Choose a ledger",
+    "ledger": "Ledger",
+    "opening": "Opening balance",
+    "closing": "Closing balance",
+    "openingRow": "Opening balance",
+    "broughtForward": "Brought forward",
+    "caption": "Statement of {{name}}",
+    "totals": "Total",
+    "col": {
+      "voucher": "Voucher",
+      "particulars": "Particulars",
+      "balance": "Balance"
+    },
+    "more": "+{{count}}",
+    "empty": {
+      "title": "No entries in this range",
+      "body": "The opening and closing balances above still apply."
+    }
+  },
+  "trialBalance": {
+    "title": "Trial balance",
+    "description": "Opening, movement and closing for every group, inside one financial year.",
+    "what": "the trial balance",
+    "caption": "Trial balance from {{from}} to {{to}}",
+    "view": {
+      "label": "View",
+      "group": "By group",
+      "ledger": "By ledger"
+    },
+    "showZero": "Show zero balances",
+    "col": {
+      "particulars": "Particulars",
+      "ledger": "Ledger",
+      "group": "Group",
+      "opening": "Opening",
+      "debit": "Debit",
+      "credit": "Credit",
+      "closing": "Closing"
+    },
+    "expand": "Expand {{name}}",
+    "collapse": "Collapse {{name}}",
+    "showLedgers": "Show the ledgers of {{name}}",
+    "filteredByGroup": "Showing the ledgers of one group. The totals below cover the whole trial balance.",
+    "clearGroup": "Show all ledgers",
+    "totals": "Total",
+    "balanced": "Balanced",
+    "notBalanced": "Does not balance",
+    "unbalanced": {
+      "title": "The trial balance does not balance",
+      "body": "This should never happen. Do not rely on these figures; please report it."
+    },
+    "empty": {
+      "title": "Nothing to show in this range",
+      "body": "Try another range, or show zero balances."
+    },
+    "synthetic": {
+      "computed": "Computed",
+      "explainLabel": "What is {{name}}?",
+      "openingDifference": {
+        "label": "Difference in opening balances",
+        "explain": "Opening balances entered in Masters do not net to zero. The difference is shown here and never posted."
+      },
+      "priorYears": {
+        "label": "Profit and loss of earlier years",
+        "explain": "Net profit or loss of earlier years, until year-end closing transfers it."
+      }
+    }
+  },
+  "settings": {
+    "title": "Accounting settings",
+    "description": "The start of your books, your financial years and the period lock.",
+    "what": "the accounting settings",
+    "booksStart": {
+      "title": "Books start date",
+      "label": "Books start date",
+      "hint": "Entries cannot be dated before this. It can be changed until the first voucher is posted.",
+      "fixed": "It cannot change now that a voucher has been posted.",
+      "saved": "Books start date saved",
+      "description": "The earliest date an entry can carry."
+    },
+    "years": {
+      "title": "Financial years",
+      "description": "Created as entries need them.",
+      "label": "Year",
+      "start": "Starts",
+      "end": "Ends",
+      "status": "Status",
+      "current": "Current",
+      "state": {
+        "open": "Open",
+        "closed": "Closed"
+      }
+    },
+    "lock": {
+      "title": "Period lock",
+      "current": "Current lock",
+      "through": "Locked through {{date}}",
+      "none": "No period is locked.",
+      "hint": "Entries dated in a locked period cannot be added, edited or voided.",
+      "readOnly": "Only someone who can approve entries can change the lock.",
+      "change": "Change lock",
+      "saved": "Period lock updated",
+      "reload": "Reload the current lock",
+      "conflict": "Someone else changed the period lock just now. It is now locked through {{date}}. Reload to see it before changing it again.",
+      "conflictNone": "Someone else changed the period lock just now, and no period is locked now. Reload to see it before changing it again.",
+      "mode": {
+        "lock": "Lock through a date",
+        "unlock": "Remove the lock"
+      },
+      "confirm": {
+        "lock": "Lock period",
+        "unlock": "Remove lock"
+      },
+      "dialog": {
+        "title": "Change the period lock",
+        "body": "Everyone in this company is affected right away.",
+        "mode": "What to do",
+        "date": "Lock entries through"
+      },
+      "effect": {
+        "lock": "Entries dated on or before {{date}} can no longer be added, edited or voided.",
+        "unlock": "Entries on or before {{date}} can be changed again."
+      },
+      "description": "Close a period so nothing in it can change."
+    }
+  },
+  "page": {
+    "title": "Accounting",
+    "description": "Vouchers, the day book, ledgers and the trial balance of your books."
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "tagline": "Plans, partners and platform health in one place",
+  "loginHeadline": "{{productName}} — Platform Admin",
+  "loginSubheadline": "Platform administrator access only.",
+  "supportLine": "Trouble signing in? Contact the platform owner.",
+  "footerText": "{{productName}} — all rights reserved",
+  "poweredBy": "Powered by {{platformName}}",
+  "needHelp": "Need help?"
+}

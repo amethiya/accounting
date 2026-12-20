@@ -1,0 +1,245 @@
+import type { SalesDocStatus, SalesDocType, SalesIssue } from '@books/shared';
+import { Decimal } from 'decimal.js';
+import type { PoolClient } from 'pg';
+
+import type { SalesCtx } from './sales.types.js';
+import { AppError } from '../../common/errors.js';
+
+/**
+ * T-1302 D9: links between sales documents (quotation -> order -> challan -> invoice -> credit
+ * note). Used by the invoice service now and by T-1304 and T-1305 later. Quantities are
+ * decimal.js, never numbers (HANDOFF section 9.7). Every query filters `company_id`.
+ */
+
+/** Which document types a line may be converted into, per source type. */
+export const ALLOWED_TARGETS: Readonly<Record<SalesDocType, readonly SalesDocType[]>> = {
+  quotation: ['sales_order', 'sales_invoice'],
+  sales_order: ['delivery_challan', 'sales_invoice'],
+  delivery_challan: ['sales_invoice'],
+  sales_invoice: ['credit_note'],
+  credit_note: [],
+};
+
+/** A source document must be in this status to be converted from. */
+const CONVERTIBLE_STATUS: Readonly<Record<SalesDocType, SalesDocStatus>> = {
+  quotation: 'issued',
+  sales_order: 'issued',
+  delivery_challan: 'issued',
+  sales_invoice: 'posted',
+  credit_note: 'posted',
+};
+
+export interface SourceLineRow {
+  lineId: string;
+  documentId: string;
+  docType: SalesDocType;
+  status: SalesDocStatus;
+  number: string | null;
+  customerId: string;
+  itemId: string;
+  quantity: string | null;
+  taxableAmount: string;
+}
+
+export async function findSourceLines(client: PoolClient, companyId: string, lineIds: string[]): Promise<Map<string, SourceLineRow>> {
+  const out = new Map<string, SourceLineRow>();
+  if (lineIds.length === 0) return out;
+  const { rows } = await client.query<{
+    line_id: string;
+    document_id: string;
+    doc_type: SalesDocType;
+    status: SalesDocStatus;
+    number: string | null;
+    customer_id: string;
+    item_id: string;
+    quantity: string | null;
+    taxable_amount: string;
+  }>(
+    `SELECT l.id AS line_id, d.id AS document_id, d.doc_type, d.status, d.number, d.customer_id, l.item_id,
+            l.quantity::text AS quantity, l.taxable_amount::text AS taxable_amount
+       FROM sales_document_lines l
+       JOIN sales_documents d ON d.company_id = l.company_id AND d.id = l.document_id
+      WHERE l.company_id = $1 AND l.id = ANY($2::uuid[])`,
+    [companyId, lineIds],
+  );
+  for (const r of rows) {
+    out.set(r.line_id, {
+      lineId: r.line_id,
+      documentId: r.document_id,
+      docType: r.doc_type,
+      status: r.status,
+      number: r.number,
+      customerId: r.customer_id,
+      itemId: r.item_id,
+      quantity: r.quantity,
+      taxableAmount: r.taxable_amount,
+    });
+  }
+  return out;
+}
+
+export interface Remaining {
+  quantity: Decimal | null;
+  taxable: Decimal;
+}
+
+/**
+ * Source quantity minus the quantity of every line that references it from a document that is
+ * not discarded or voided (drafts count, so two drafts cannot both take the same quantity).
+ * `excludeDocumentId` leaves out the document being checked. `finalOnly` (T-1304 AC10) counts only issued and
+ * posted documents: the check that blocks a submit, post or issue must let the first of two competing drafts win
+ * (the sources are locked, so the loser sees the winner as final), while the draft warning still counts drafts.
+ */
+export async function remainingForSourceLines(
+  client: PoolClient,
+  companyId: string,
+  sourceLineIds: string[],
+  opts: { excludeDocumentId?: string; finalOnly?: boolean } = {},
+): Promise<Map<string, Remaining>> {
+  const out = new Map<string, Remaining>();
+  if (sourceLineIds.length === 0) return out;
+  const { rows } = await client.query<{ id: string; quantity: string | null; taxable_amount: string; used_qty: string; used_taxable: string }>(
+    `SELECT s.id, s.quantity::text AS quantity, s.taxable_amount::text AS taxable_amount,
+            COALESCE(u.q, 0)::text AS used_qty, COALESCE(u.t, 0)::text AS used_taxable
+       FROM sales_document_lines s
+       LEFT JOIN LATERAL (
+         SELECT sum(c.quantity) AS q, sum(c.taxable_amount) AS t
+           FROM sales_document_lines c
+           JOIN sales_documents d ON d.company_id = c.company_id AND d.id = c.document_id
+          WHERE c.company_id = s.company_id AND c.source_line_id = s.id
+            AND CASE WHEN $4::boolean THEN d.status IN ('issued', 'posted') ELSE d.status NOT IN ('discarded', 'voided') END
+            AND ($3::uuid IS NULL OR d.id <> $3::uuid)
+       ) u ON true
+      WHERE s.company_id = $1 AND s.id = ANY($2::uuid[])`,
+    [companyId, sourceLineIds, opts.excludeDocumentId ?? null, opts.finalOnly ?? false],
+  );
+  for (const r of rows) {
+    out.set(r.id, {
+      quantity: r.quantity === null ? null : new Decimal(r.quantity).minus(r.used_qty),
+      taxable: new Decimal(r.taxable_amount).minus(r.used_taxable),
+    });
+  }
+  return out;
+}
+
+/** Locks the given source documents FOR UPDATE in ascending id order (deadlock-free), before a remaining check. */
+export async function lockSourceDocuments(client: PoolClient, companyId: string, documentIds: string[]): Promise<void> {
+  const ids = [...new Set(documentIds)].sort();
+  if (ids.length === 0) return;
+  await client.query(`SELECT id FROM sales_documents WHERE company_id = $1 AND id = ANY($2::uuid[]) ORDER BY id FOR UPDATE`, [companyId, ids]);
+}
+
+export interface LineLink {
+  lineNo: number;
+  sourceLineId: string | null | undefined;
+  itemId: string;
+}
+
+/**
+ * Save-time check of a document's links: the pair is allowed, the source is convertible and of
+ * the same customer, and the source line is for the same item. Returns the source rows by line id.
+ */
+export async function resolveSources(
+  ctx: SalesCtx,
+  targetType: SalesDocType,
+  customerId: string,
+  lines: LineLink[],
+): Promise<Map<string, SourceLineRow>> {
+  const ids = lines.map((l) => l.sourceLineId).filter((x): x is string => !!x);
+  const found = await findSourceLines(ctx.client, ctx.companyId, ids);
+  for (const line of lines) {
+    if (!line.sourceLineId) continue;
+    const src = found.get(line.sourceLineId);
+    if (!src) throw new AppError('SALES_CONVERSION_LINE_MISMATCH', { lineNo: line.lineNo });
+    if (!ALLOWED_TARGETS[src.docType].includes(targetType)) throw new AppError('SALES_CONVERSION_TARGET_INVALID', { from: src.docType, to: targetType });
+    if (src.status !== CONVERTIBLE_STATUS[src.docType] || src.customerId !== customerId) {
+      throw new AppError('SALES_CONVERSION_SOURCE_INVALID', { documentId: src.documentId });
+    }
+    if (src.itemId !== line.itemId) throw new AppError('SALES_CONVERSION_LINE_MISMATCH', { lineNo: line.lineNo });
+  }
+  return found;
+}
+
+/**
+ * The remaining-quantity check for a document's linked lines. Returns one issue per line that
+ * exceeds what is left on its source. The caller decides blocking (submit, post, issue) or
+ * warning (a draft).
+ */
+export async function conversionIssues(
+  ctx: SalesCtx,
+  documentId: string,
+  lines: Array<{ lineNo: number; quantity: string | null; sourceLineId: string | null }>,
+  opts: { finalOnly?: boolean } = {},
+): Promise<SalesIssue[]> {
+  const linked = lines.filter((l): l is typeof l & { sourceLineId: string } => !!l.sourceLineId);
+  if (linked.length === 0) return [];
+  const remaining = await remainingForSourceLines(ctx.client, ctx.companyId, linked.map((l) => l.sourceLineId), { excludeDocumentId: documentId, finalOnly: opts.finalOnly ?? false });
+  const issues: SalesIssue[] = [];
+  // Several lines of this document may take from the same source line: they share what is left.
+  const taken = new Map<string, Decimal>();
+  for (const line of linked) {
+    const left = remaining.get(line.sourceLineId);
+    if (!left || left.quantity === null || line.quantity === null) continue;
+    const already = taken.get(line.sourceLineId) ?? new Decimal(0);
+    const free = left.quantity.minus(already);
+    if (new Decimal(line.quantity).gt(free)) {
+      issues.push({ code: 'SALES_CONVERSION_EXCEEDS_REMAINING', params: { lineNo: line.lineNo, remaining: Decimal.max(free, 0).toFixed(4) }, lineNo: line.lineNo });
+    }
+    taken.set(line.sourceLineId, already.plus(line.quantity));
+  }
+  return issues;
+}
+
+export interface DocumentLinks {
+  sources: Array<{ id: string; docType: SalesDocType; number: string | null }>;
+  targets: Array<{ id: string; docType: SalesDocType; number: string | null; status: SalesDocStatus }>;
+}
+
+/** The documents this one was made from and the documents made from it (line links, and credit notes by `original_invoice_id`). */
+export async function linksFor(client: PoolClient, companyId: string, documentId: string): Promise<DocumentLinks> {
+  const sources = await client.query<{ id: string; doc_type: SalesDocType; number: string | null }>(
+    `SELECT DISTINCT d.id, d.doc_type, d.number
+       FROM sales_document_lines l
+       JOIN sales_documents d ON d.company_id = l.company_id AND d.id = l.source_document_id
+      WHERE l.company_id = $1 AND l.document_id = $2
+      ORDER BY d.id`,
+    [companyId, documentId],
+  );
+  const targets = await client.query<{ id: string; doc_type: SalesDocType; number: string | null; status: SalesDocStatus }>(
+    `SELECT d.id, d.doc_type, d.number, d.status
+       FROM sales_documents d
+      WHERE d.company_id = $1
+        AND (d.original_invoice_id = $2
+             OR EXISTS (SELECT 1 FROM sales_document_lines l WHERE l.company_id = d.company_id AND l.document_id = d.id AND l.source_document_id = $2))
+      ORDER BY d.created_at, d.id`,
+    [companyId, documentId],
+  );
+  return {
+    sources: sources.rows.map((r) => ({ id: r.id, docType: r.doc_type, number: r.number })),
+    targets: targets.rows.map((r) => ({ id: r.id, docType: r.doc_type, number: r.number, status: r.status })),
+  };
+}
+
+/** Per source line: the quantity and taxable amount already taken by live documents, split by the taking document's type. */
+export async function consumptionByType(
+  client: PoolClient,
+  companyId: string,
+  sourceLineIds: string[],
+): Promise<Map<string, Map<SalesDocType, { quantity: Decimal; taxable: Decimal }>>> {
+  const out = new Map<string, Map<SalesDocType, { quantity: Decimal; taxable: Decimal }>>();
+  if (sourceLineIds.length === 0) return out;
+  const { rows } = await client.query<{ source_line_id: string; doc_type: SalesDocType; q: string; t: string }>(
+    `SELECT c.source_line_id, d.doc_type, COALESCE(sum(c.quantity), 0)::text AS q, sum(c.taxable_amount)::text AS t
+       FROM sales_document_lines c
+       JOIN sales_documents d ON d.company_id = c.company_id AND d.id = c.document_id
+      WHERE c.company_id = $1 AND c.source_line_id = ANY($2::uuid[]) AND d.status NOT IN ('discarded', 'voided')
+      GROUP BY c.source_line_id, d.doc_type`,
+    [companyId, sourceLineIds],
+  );
+  for (const r of rows) {
+    const byType = out.get(r.source_line_id) ?? new Map();
+    byType.set(r.doc_type, { quantity: new Decimal(r.q), taxable: new Decimal(r.t) });
+    out.set(r.source_line_id, byType);
+  }
+  return out;
+}

@@ -1,0 +1,67 @@
+{
+  "documentTitle": "{{productName}} — Admin",
+  "nav": {
+    "primaryLabel": "Primary",
+    "mobileTitle": "Navigation",
+    "mobileDescription": "Browse every area of the admin portal",
+    "closeNavigation": "Close navigation",
+    "sections": {
+      "overview": {
+        "label": "Overview",
+        "description": "Platform status at a glance"
+      },
+      "commercial": {
+        "label": "Commercial",
+        "description": "Subscription plans and the partners who resell the product"
+      },
+      "brand": {
+        "label": "Brand",
+        "description": "Logos, colours and white-label look for each partner"
+      },
+      "platform": {
+        "label": "Platform",
+        "description": "Platform team access and the platform-wide audit trail"
+      }
+    },
+    "items": {
+      "overview": "Platform overview",
+      "plans": "Plans",
+      "partners": "Partners",
+      "branding": "Branding",
+      "platformUsers": "Platform users",
+      "audit": "Audit log",
+      "dataRetention": "Data retention",
+      "gstRules": "GST rules"
+    }
+  },
+  "sidebar": {
+    "collapse": "Collapse",
+    "collapseLabel": "Collapse sidebar",
+    "expandLabel": "Expand sidebar",
+    "allFeatures": "All features"
+  },
+  "topbar": {
+    "openNavigation": "Open navigation",
+    "logoAlt": "{{productName}} logo",
+    "adminChip": "Admin"
+  },
+  "userMenu": {
+    "account": "Account",
+    "openFor": "Account menu for {{name}}",
+    "logOut": "Log out",
+    "language": "Language",
+    "appearance": "Appearance",
+    "theme": {
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
+    },
+    "roles": {
+      "platform": "Platform administrator",
+      "partner": "Partner administrator",
+      "ca_firm": "Practice administrator",
+      "company": "Company user"
+    },
+    "allFeatures": "All features"
+  }
+}

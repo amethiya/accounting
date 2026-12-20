@@ -1,0 +1,111 @@
+{
+  "rows": [
+    {
+      "date": "2026-04-01",
+      "narration": "UPI/DR/451203998812/SHREE TRADERS/HDFC/paid for stock",
+      "reference": "451203998812",
+      "debit": "18500.00",
+      "credit": null,
+      "balance": "81500.00",
+      "confidence": 1.0,
+      "page": 1,
+      "channel": "upi",
+      "counterpartyName": "SHREE TRADERS",
+      "counterpartyVpa": null,
+      "sourceRow": 9
+    },
+    {
+      "date": "2026-04-03",
+      "narration": "NEFT CR-ICIC0000104-VIKRAM ENTERPRISE-INV 0042",
+      "reference": "ICICN52260403119",
+      "debit": null,
+      "credit": "42000.00",
+      "balance": "123500.00",
+      "confidence": 1.0,
+      "page": 1,
+      "channel": "neft",
+      "counterpartyName": "VIKRAM ENTERPRISE",
+      "counterpartyVpa": null,
+      "sourceRow": 10
+    },
+    {
+      "date": "2026-04-05",
+      "narration": "BANK CHARGES INCL GST",
+      "reference": null,
+      "debit": "23.60",
+      "credit": null,
+      "balance": "123476.40",
+      "confidence": 1.0,
+      "page": 1,
+      "channel": "bank",
+      "counterpartyName": null,
+      "counterpartyVpa": null,
+      "sourceRow": 11
+    },
+    {
+      "date": "2026-04-07",
+      "narration": "IMPS/P2A/412345678901/OLA CABS/HDFC/cab fare",
+      "reference": "412345678901",
+      "debit": "1250.00",
+      "credit": null,
+      "balance": "122226.40",
+      "confidence": 1.0,
+      "page": 1,
+      "channel": "imps",
+      "counterpartyName": "OLA CABS",
+      "counterpartyVpa": null,
+      "sourceRow": 12
+    },
+    {
+      "date": "2026-04-10",
+      "narration": "RTGS CR-SBIN0000123-KRISHNA STEELS PVT LTD-SBINR52026040312345",
+      "reference": "SBINR52026040312345",
+      "debit": null,
+      "credit": "250000.50",
+      "balance": "372226.90",
+      "confidence": 1.0,
+      "page": 1,
+      "channel": "rtgs",
+      "counterpartyName": "KRISHNA STEELS PVT LTD",
+      "counterpartyVpa": null,
+      "sourceRow": 13
+    },
+    {
+      "date": "2026-04-12",
+      "narration": "CHQ DEP/000123/SHARMA & SONS",
+      "reference": "000123",
+      "debit": null,
+      "credit": "15000.00",
+      "balance": "387226.90",
+      "confidence": 1.0,
+      "page": 1,
+      "channel": "cheque",
+      "counterpartyName": "SHARMA & SONS",
+      "counterpartyVpa": null,
+      "sourceRow": 14
+    }
+  ],
+  "meta": {
+    "bankDetected": "SYNB",
+    "pageCount": 1,
+    "parserUsed": "spreadsheet:generic",
+    "warnings": [],
+    "openingBalance": "100000.00",
+    "closingBalance": "387226.90",
+    "periodFrom": "2026-04-01",
+    "periodTo": "2026-04-30",
+    "accountNumber": "XXXXXX1234",
+    "appliedMapping": {
+      "sheetName": null,
+      "headers": {
+        "date": "Txn Date",
+        "narration": "Narration",
+        "reference": "Chq/Ref No",
+        "debit": "Withdrawal",
+        "credit": "Deposit",
+        "balance": "Balance"
+      },
+      "dateOrder": "auto"
+    }
+  }
+}

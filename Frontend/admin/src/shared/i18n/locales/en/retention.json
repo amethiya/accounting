@@ -1,0 +1,62 @@
+{
+  "title": "Data retention",
+  "description": "How long uploaded files are kept, and the daily clean-up of files people removed.",
+  "refresh": "Refresh",
+  "policy": {
+    "title": "Retention policy",
+    "books": "Books and their files are kept for {{years}} years.",
+    "purge": "When someone discards a bank statement or removes a receipt or bill attachment, it is hidden at once and its file is deleted after {{days}} days.",
+    "records": "Records stay; only the file is removed."
+  },
+  "lastRun": {
+    "title": "Last clean-up run",
+    "none": "No clean-up has run yet.",
+    "finished": "Finished",
+    "running": "Still running",
+    "nextRun": "Next run",
+    "notScheduled": "Not scheduled",
+    "removed": "Files removed",
+    "spaceFreed": "Space freed",
+    "errors": "Errors"
+  },
+  "status": {
+    "ok": "OK",
+    "failed": "Failed",
+    "running": "Running"
+  },
+  "trigger": {
+    "schedule": "Scheduled",
+    "startup": "Start-up"
+  },
+  "kind": {
+    "statements": "Bank statements",
+    "receipts": "Receipts",
+    "attachments": "Bill attachments"
+  },
+  "due": {
+    "title": "Due now",
+    "description": "Files already past the {{days}}-day window. The next run deletes them.",
+    "count": "{{count}} file(s)",
+    "none": "Nothing is due."
+  },
+  "runs": {
+    "title": "Recent runs",
+    "description": "The latest clean-up runs, newest first.",
+    "empty": "No clean-up has run yet.",
+    "started": "Started",
+    "trigger": "Trigger",
+    "status": "Status",
+    "statements": "Statements",
+    "receipts": "Receipts",
+    "attachments": "Attachments",
+    "spaceFreed": "Space freed",
+    "errors": "Errors",
+    "errorsHint": "Open the API log for this run's errors."
+  },
+  "error": {
+    "title": "Could not load data retention",
+    "retry": "Try again",
+    "noAccessTitle": "No access",
+    "noAccess": "You don't have access to platform settings."
+  }
+}

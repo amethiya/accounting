@@ -1,0 +1,96 @@
+import {
+  documentDefaultsResponse,
+  numberSeriesSettingsView,
+  settingsView,
+} from '@books/shared';
+import type {
+  DocumentDefaultsResponse,
+  NumberSeriesSettingsView,
+  PutDocumentDefaultsBody,
+  PutFeaturesBody,
+  PutGeneralBody,
+  PutPrintBody,
+  PutReviewPolicyBody,
+  SetTemplateBody,
+  SetYearSeriesBody,
+  SettingsView,
+} from '@books/shared';
+import type { z } from 'zod';
+
+import { apiFetch } from './client.js';
+
+/**
+ * Company settings (T-0901 #1-#7) and number series (T-0902 #1-#3). Parsed with `@books/shared`
+ * in dev builds only, the `companyProfile.ts` convention. The company is the session's active
+ * company (the `X-Company-Id` header), never typed in (HANDOFF section 9.8).
+ */
+
+const CONTRACT_CHECK_ENABLED = import.meta.env.DEV;
+
+function checked<S extends z.ZodTypeAny>(schema: S, raw: unknown, what: string): z.infer<S> {
+  if (CONTRACT_CHECK_ENABLED) {
+    const result = schema.safeParse(raw);
+    if (!result.success) {
+      throw new Error(`shared/api/settings.ts: ${what} did not match the shared schema: ${result.error.message}`);
+    }
+  }
+  return raw as z.infer<S>;
+}
+
+export async function getSettings(signal?: AbortSignal): Promise<SettingsView> {
+  const raw = await apiFetch<unknown>('/settings', { signal });
+  return checked(settingsView, raw, 'GET /settings');
+}
+
+export async function getDocumentDefaults(signal?: AbortSignal): Promise<DocumentDefaultsResponse> {
+  const raw = await apiFetch<unknown>('/settings/document-defaults', { signal });
+  return checked(documentDefaultsResponse, raw, 'GET /settings/document-defaults');
+}
+
+async function putSection(path: string, body: unknown): Promise<SettingsView> {
+  const raw = await apiFetch<unknown>(`/settings/${path}`, { method: 'PUT', body });
+  return checked(settingsView, raw, `PUT /settings/${path}`);
+}
+
+export const putGeneral = (body: PutGeneralBody) => putSection('general', body);
+export const putDocumentDefaults = (body: PutDocumentDefaultsBody) => putSection('document-defaults', body);
+export const putPrint = (body: PutPrintBody) => putSection('print', body);
+export const putReviewPolicy = (body: PutReviewPolicyBody) => putSection('review-policy', body);
+export const putFeatures = (body: PutFeaturesBody) => putSection('features', body);
+
+export async function getNumberSeries(signal?: AbortSignal): Promise<NumberSeriesSettingsView> {
+  const raw = await apiFetch<unknown>('/settings/number-series', { signal });
+  return checked(numberSeriesSettingsView, raw, 'GET /settings/number-series');
+}
+
+export async function putSeriesTemplate(seriesKey: string, body: SetTemplateBody): Promise<NumberSeriesSettingsView> {
+  const raw = await apiFetch<unknown>(`/settings/number-series/templates/${encodeURIComponent(seriesKey)}`, {
+    method: 'PUT',
+    body,
+  });
+  return checked(numberSeriesSettingsView, raw, 'PUT number-series template');
+}
+
+export async function putYearSeries(
+  financialYearId: string,
+  seriesKey: string,
+  body: SetYearSeriesBody,
+): Promise<NumberSeriesSettingsView> {
+  const raw = await apiFetch<unknown>(
+    `/settings/number-series/years/${encodeURIComponent(financialYearId)}/${encodeURIComponent(seriesKey)}`,
+    { method: 'PUT', body },
+  );
+  return checked(numberSeriesSettingsView, raw, 'PUT number-series year');
+}
+
+/**
+ * Every key starts `['settings', <company key>]`, so the tenant cache drop on a context switch
+ * (`QueryProvider`) removes the whole family, and two companies never share an entry.
+ */
+export const settingsKeys = {
+  all: ['settings'] as const,
+  company: (companyKey: string) => ['settings', companyKey] as const,
+  main: (companyKey: string) => ['settings', companyKey, 'main'] as const,
+  documentDefaults: (companyKey: string) => ['settings', companyKey, 'document-defaults'] as const,
+  numberSeries: (companyKey: string) => ['settings', companyKey, 'number-series'] as const,
+};

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Portal</title>
+    <script>
+      // Pre-paint theme-mode bootstrap (T-4005 D3). Runs synchronously before the module script so
+      // `data-theme` is set before first paint (no flash). No colour values here, only the
+      // `color-scheme` hint. The key is duplicated in `shared/lib/theme-mode.ts`
+      // (THEME_MODE_STORAGE_KEY): keep the two equal.
+      (function () {
+        var mode = 'light';
+        try {
+          var stored = window.localStorage.getItem('booksERP.admin.themeMode');
+          if (stored === 'light' || stored === 'dark') {
+            mode = stored;
+          } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            mode = 'dark';
+          }
+        } catch (e) {
+          // Storage/matchMedia unavailable: fall back to light.
+        }
+        document.documentElement.dataset.theme = mode;
+        document.documentElement.style.colorScheme = mode;
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

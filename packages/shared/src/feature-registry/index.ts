@@ -1,0 +1,12 @@
+export { ADMIN_FEATURES, ADMIN_ROUTE_EXCLUSIONS } from './entries/admin.js';
+export { WEB_FEATURES, WEB_ROUTE_EXCLUSIONS } from './entries/web/index.js';
+export { FEATURE_CATEGORIES, categoryOrder } from './categories.js';
+export type { FeatureCategory } from './categories.js';
+export { FEATURE_LANGUAGES } from './types.js';
+export type * from './types.js';
+export { normalisePhrase, tokenise } from './normalise.js';
+export { buildFeatureIndex, searchFeatures } from './search.js';
+export type { FeatureHit, FeatureIndex, MatchField, SearchOptions, SearchResult } from './search.js';
+export { findFeatureForPath } from './match-path.js';
+export { validateRegistry } from './validate.js';
+export type { RegistryIssue } from './validate.js';

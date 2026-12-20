@@ -1,0 +1,1 @@
+const o={retry:"Retry",close:"Close",cancel:"Cancel"},n={loading:"Loading…"},a={label:"Language"},e={badge:"Coming soon"},c={actions:o,state:n,language:a,comingSoon:e};export{o as actions,e as comingSoon,c as default,a as language,n as state};

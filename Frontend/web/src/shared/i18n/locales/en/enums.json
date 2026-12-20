@@ -1,0 +1,528 @@
+{
+  "partyType": {
+    "customer": "Customer",
+    "supplier": "Supplier",
+    "both": "Both"
+  },
+  "ledgerNature": {
+    "asset": "Asset",
+    "liability": "Liability",
+    "income": "Income",
+    "expense": "Expense"
+  },
+  "drCr": {
+    "dr": "Debit",
+    "cr": "Credit"
+  },
+  "itemType": {
+    "goods": "Goods",
+    "service": "Service"
+  },
+  "hsnKind": {
+    "hsn": "HSN",
+    "sac": "SAC"
+  },
+  "masterStatusValue": {
+    "active": "Active",
+    "inactive": "Inactive"
+  },
+  "indianState": {
+    "10": "Bihar",
+    "11": "Sikkim",
+    "12": "Arunachal Pradesh",
+    "13": "Nagaland",
+    "14": "Manipur",
+    "15": "Mizoram",
+    "16": "Tripura",
+    "17": "Meghalaya",
+    "18": "Assam",
+    "19": "West Bengal",
+    "20": "Jharkhand",
+    "21": "Odisha",
+    "22": "Chhattisgarh",
+    "23": "Madhya Pradesh",
+    "24": "Gujarat",
+    "26": "Dadra and Nagar Haveli and Daman and Diu",
+    "27": "Maharashtra",
+    "29": "Karnataka",
+    "30": "Goa",
+    "31": "Lakshadweep",
+    "32": "Kerala",
+    "33": "Tamil Nadu",
+    "34": "Puducherry",
+    "35": "Andaman and Nicobar Islands",
+    "36": "Telangana",
+    "37": "Andhra Pradesh",
+    "38": "Ladakh",
+    "01": "Jammu and Kashmir",
+    "02": "Himachal Pradesh",
+    "03": "Punjab",
+    "04": "Chandigarh",
+    "05": "Uttarakhand",
+    "06": "Haryana",
+    "07": "Delhi",
+    "08": "Rajasthan",
+    "09": "Uttar Pradesh",
+    "96": "Foreign Country",
+    "97": "Other Territory",
+    "99": "Centre Jurisdiction"
+  },
+  "statementUploadStatus": {
+    "queued": "Queued",
+    "processing": "Processing",
+    "needs_mapping": "Needs column mapping",
+    "parsed": "Parsed",
+    "failed": "Failed",
+    "discarded": "Discarded"
+  },
+  "statementChannel": {
+    "upi": "UPI",
+    "neft": "NEFT",
+    "imps": "IMPS",
+    "rtgs": "RTGS",
+    "nach": "NACH",
+    "cheque": "Cheque",
+    "cash": "Cash",
+    "bank": "Bank",
+    "transfer": "Transfer",
+    "other": "Other"
+  },
+  "statementSide": {
+    "purchase": "Purchase",
+    "purchase_long": "Purchase side",
+    "sales": "Sales",
+    "sales_long": "Sales side"
+  },
+  "fileType": {
+    "pdf": "PDF",
+    "xlsx": "Excel",
+    "xls": "Excel",
+    "csv": "CSV",
+    "image": "Image"
+  },
+  "statementBalanceCheck": {
+    "ok": "Balances reconcile",
+    "mismatch": "Some rows don't reconcile with the running balance",
+    "unavailable": "No running balance to check"
+  },
+  "statementMappingOrigin": {
+    "auto": "Detected automatically",
+    "remembered": "Remembered from the last upload",
+    "user": "Chosen by you"
+  },
+  "statementTxnFlag": {
+    "low_confidence": "Low confidence",
+    "balance_mismatch": "Balance mismatch",
+    "duplicate": "Duplicate"
+  },
+  "voucherType": {
+    "journal": "Journal",
+    "payment": "Payment",
+    "receipt": "Receipt",
+    "contra": "Contra",
+    "sales": "Sales",
+    "purchase": "Purchase",
+    "debit_note": "Debit note",
+    "credit_note": "Credit note"
+  },
+  "voucherStatus": {
+    "draft": "Draft",
+    "posted": "Posted",
+    "voided": "Voided",
+    "discarded": "Discarded"
+  },
+  "voucherEvent": {
+    "posted": "Posted",
+    "edited": "Edited",
+    "voided": "Voided",
+    "reversed": "Reversed"
+  },
+  "statementPostSkipReason": {
+    "already_posted": "Already posted",
+    "duplicate": "Duplicate rows",
+    "unassigned": "Not assigned to a party",
+    "party_unlinked": "Party not linked",
+    "ledger_inactive": "Ledger is inactive",
+    "ledger_not_allowed": "Ledger can't be used",
+    "bank_ledger_missing": "Bank account has no ledger",
+    "same_ledger": "Same ledger on both sides",
+    "before_books_start": "Before the books start",
+    "period_locked": "In a locked period",
+    "flagged_excluded": "Flagged rows left out",
+    "reconciled": "Already reconciled in Banking"
+  },
+  "statementPostChange": {
+    "count": "The number of entries that can post is different now.",
+    "totals": "The amounts are different now.",
+    "rows": "The count and amounts match, but the rows or the ledgers they post to changed. For example, a row was assigned to another party."
+  },
+  "memberStatus": {
+    "active": "Active",
+    "deactivated": "Deactivated"
+  },
+  "invitationStatus": {
+    "pending": "Pending",
+    "expired": "Expired",
+    "accepted": "Accepted",
+    "revoked": "Revoked"
+  },
+  "accountStatus": {
+    "invited": "Invited",
+    "active": "Active",
+    "suspended": "Suspended",
+    "disabled": "Disabled"
+  },
+  "companyEntityType": {
+    "proprietorship": "Proprietorship",
+    "partnership": "Partnership",
+    "llp": "LLP",
+    "private_limited": "Private limited company",
+    "public_limited": "Public limited company"
+  },
+  "currency": {
+    "INR": "Indian rupee (INR)"
+  },
+  "reviewPolicy": {
+    "auto": "Automatic",
+    "practice": "By our accountant",
+    "internal": "Internal approval",
+    "none": "Off"
+  },
+  "reviewDocumentType": {
+    "manual_voucher": "Manual vouchers",
+    "statement_batch": "Statement posting",
+    "sales_invoice": "Sales invoices",
+    "credit_note": "Credit notes",
+    "quotation": "Quotations",
+    "sales_order": "Sales orders",
+    "delivery_challan": "Delivery challans",
+    "purchase_order": "Purchase orders",
+    "purchase_bill": "Purchase bills",
+    "debit_note": "Debit notes",
+    "expense": "Expenses",
+    "stock_transfer": "Stock transfers",
+    "stock_adjustment": "Stock adjustments",
+    "receipt": "Receipts",
+    "payment": "Payments",
+    "contra": "Contra entries"
+  },
+  "companyFeature": {
+    "quotations": "Quotations",
+    "sales_orders": "Sales orders",
+    "delivery_challans": "Delivery challans",
+    "recurring_invoices": "Recurring invoices",
+    "purchase_orders": "Purchase orders",
+    "recurring_expenses": "Recurring expenses",
+    "inventory": "Inventory",
+    "multi_godown": "Multiple godowns",
+    "cost_centres": "Cost centres",
+    "projects": "Projects"
+  },
+  "paperSize": {
+    "a4": "A4",
+    "a5": "A5"
+  },
+  "reviewState": {
+    "draft": "Draft",
+    "submitted": "Submitted",
+    "returned": "Returned",
+    "approved": "Approved",
+    "posted": "Posted",
+    "discarded": "Discarded",
+    "voided": "Voided"
+  },
+  "reviewEventKind": {
+    "submitted": "Submitted",
+    "withdrawn": "Withdrawn",
+    "review_started": "Review started",
+    "author_edited": "Edited",
+    "reviewer_edited": "Changed by reviewer",
+    "returned": "Returned",
+    "approved": "Approved",
+    "discarded": "Discarded",
+    "voided": "Voided"
+  },
+  "stockMovementKind": {
+    "transfer_out": "Transfer out",
+    "transfer_in": "Transfer in",
+    "adjustment_in": "Adjustment in",
+    "adjustment_out": "Adjustment out",
+    "sale_out": "Sale",
+    "challan_out": "Delivery challan",
+    "sales_return_in": "Sales return",
+    "purchase_in": "Purchase receipt",
+    "purchase_return_out": "Purchase return"
+  },
+  "stockAdjustmentReason": {
+    "shortage": "Shortage",
+    "damage": "Damage",
+    "expiry": "Expiry",
+    "excess": "Excess",
+    "physical_count": "Physical count",
+    "other": "Other"
+  },
+  "valuationMethod": {
+    "weighted_average": "Weighted average",
+    "fifo": "First in, first out"
+  },
+  "stockDirection": {
+    "in": "In",
+    "out": "Out"
+  },
+  "inventoryDocStatus": {
+    "draft": "Draft",
+    "posted": "Posted",
+    "voided": "Voided",
+    "discarded": "Discarded"
+  },
+  "recurringStatus": {
+    "active": "Active",
+    "paused": "Paused",
+    "ended": "Ended"
+  },
+  "recurringUnit": {
+    "week": "Week",
+    "month": "Month",
+    "year": "Year"
+  },
+  "recurringPauseReason": {
+    "manual": "Paused by a user",
+    "owner_no_access": "The owner no longer has access",
+    "generation_failed": "An invoice could not be created"
+  },
+  "creditNoteKind": {
+    "return": "Sales return",
+    "adjustment": "Value adjustment"
+  },
+  "debitNoteKind": {
+    "return": "Purchase return",
+    "adjustment": "Value adjustment"
+  },
+  "quotationOutcome": {
+    "open": "Open",
+    "accepted": "Accepted",
+    "declined": "Declined"
+  },
+  "salesDerivedStatus": {
+    "quotation": {
+      "open": "Open",
+      "accepted": "Accepted",
+      "declined": "Declined",
+      "expired": "Expired",
+      "converted": "Converted"
+    },
+    "sales_order": {
+      "open": "Open",
+      "partial": "Partly delivered",
+      "fulfilled": "Fulfilled",
+      "closed": "Closed"
+    },
+    "delivery_challan": {
+      "pending": "Not invoiced",
+      "partial": "Partly invoiced",
+      "invoiced": "Invoiced"
+    }
+  },
+  "salesDocStatus": {
+    "draft": "Draft",
+    "pending_review": "Pending review",
+    "returned": "Returned",
+    "issued": "Issued",
+    "posted": "Posted",
+    "voided": "Cancelled",
+    "discarded": "Discarded"
+  },
+  "purchaseDerivedStatus": {
+    "open": "Open",
+    "partial": "Partly billed",
+    "billed": "Billed",
+    "closed": "Closed"
+  },
+  "taxRegime": {
+    "intra": "Same state (CGST + SGST)",
+    "inter": "Inter-state (IGST)"
+  },
+  "itcEligibility": {
+    "eligible": "Eligible",
+    "ineligible": "Blocked / ineligible",
+    "reversal": "Reversal"
+  },
+  "purchaseDocStatus": {
+    "draft": "Draft",
+    "pending_review": "Pending review",
+    "returned": "Returned",
+    "issued": "Issued",
+    "posted": "Posted",
+    "voided": "Cancelled",
+    "discarded": "Discarded"
+  },
+  "expensePaymentMode": {
+    "paid": "Paid now",
+    "payable": "Payable later"
+  },
+  "expenseStatus": {
+    "draft": "Draft",
+    "pending_review": "Pending review",
+    "returned": "Returned",
+    "posted": "Posted",
+    "voided": "Cancelled",
+    "discarded": "Discarded"
+  },
+  "bankingInstrument": {
+    "cash": "Cash",
+    "cheque": "Cheque",
+    "bank_transfer": "Bank transfer",
+    "upi": "UPI",
+    "card": "Card",
+    "other": "Other"
+  },
+  "bankingDocType": {
+    "receipt": "Receipt",
+    "payment": "Payment",
+    "contra": "Contra entry"
+  },
+  "bankingAllocationEffect": {
+    "settle": "Settles",
+    "refund": "Refund"
+  },
+  "bankingDocStatus": {
+    "draft": "Draft",
+    "pending_review": "Pending review",
+    "returned": "Returned",
+    "posted": "Posted",
+    "bounced": "Bounced",
+    "voided": "Cancelled",
+    "discarded": "Discarded"
+  },
+  "settlementStatus": {
+    "unpaid": "Unpaid",
+    "partly_paid": "Partly paid",
+    "paid": "Paid",
+    "credit": "Credit"
+  },
+  "chequeRegisterStatus": {
+    "post_dated": "Post-dated",
+    "due": "Due to present",
+    "pending": "Pending",
+    "presented": "Presented",
+    "cleared": "Cleared",
+    "bounced": "Bounced",
+    "cancelled": "Cancelled"
+  },
+  "reconMatchMethod": {
+    "auto": "Auto",
+    "manual": "Manual",
+    "manual_date": "Bank date",
+    "statement_posting": "Statement posting"
+  },
+  "reminderStatus": {
+    "queued": "Queued",
+    "sent": "Sent",
+    "failed": "Failed"
+  },
+  "followUpStatus": {
+    "open": "Open",
+    "done": "Done",
+    "cancelled": "Cancelled"
+  },
+  "clientRequestKind": {
+    "query": "Query",
+    "document": "Document request",
+    "question": "Question"
+  },
+  "clientRequestStatus": {
+    "open": "Open",
+    "resolved": "Resolved",
+    "cancelled": "Cancelled"
+  },
+  "clientRequestWaitingOn": {
+    "client": "Client",
+    "practice": "Accounting firm"
+  },
+  "clientRequestWaitingOnForClient": {
+    "client": "You",
+    "practice": "Your accountant"
+  },
+  "clientRequestWaitingOnForPractice": {
+    "client": "Client",
+    "practice": "Your firm"
+  },
+  "gstSupplyCategory": {
+    "nil_rated": "Nil rated",
+    "exempt": "Exempt",
+    "non_gst": "Non-GST"
+  },
+  "gstReturnFrequency": {
+    "monthly": "Monthly",
+    "quarterly": "Quarterly (QRMP)"
+  },
+  "gstItcBasis": {
+    "matched_2b": "Claim only what suppliers reported in GSTR-2B (recommended)",
+    "books": "Claim what is in my books"
+  },
+  "gstAatoBand": {
+    "upto_5cr": "Up to ₹5 crore",
+    "above_5cr": "Above ₹5 crore"
+  },
+  "gstReadinessCode": {
+    "company_not_registered": "GSTIN missing",
+    "hsn_missing": "HSN or SAC missing",
+    "invoice_number_too_long": "Invoice number too long",
+    "customer_gstin_invalid": "Customer GSTIN invalid",
+    "hsn_too_short": "HSN code too short",
+    "unit_unmapped": "Unit not mapped to a UQC",
+    "unclassified_zero_rate": "0% rate not classified",
+    "late_credit_note": "Late credit note",
+    "pending_documents": "Documents not yet posted",
+    "pos_other_territory": "Supply to other territory",
+    "advances_not_reported": "Advances not reported"
+  },
+  "gstReadinessSeverity": {
+    "error": "Errors",
+    "warning": "Warnings",
+    "info": "For your information"
+  },
+  "gstr1Section": {
+    "b2b": "B2B",
+    "b2cl": "B2CL",
+    "b2cs": "B2CS",
+    "cdnr": "CDNR",
+    "cdnur": "CDNUR",
+    "exp": "Exports",
+    "nil": "Nil, exempt, non-GST",
+    "hsn": "HSN summary",
+    "docs": "Documents issued"
+  },
+  "gstUqcSource": {
+    "mapping": "Mapped",
+    "code": "Exact code",
+    "alias": "Recognised",
+    "fallback": "Fallback"
+  },
+  "itcMatchStatus": {
+    "matched": "Matched",
+    "matched_manual": "Matched manually",
+    "mismatch": "Mismatch",
+    "probable": "Probable match",
+    "books_only": "Missing in 2B",
+    "portal_only": "Not in books",
+    "ignored": "Ignored"
+  },
+  "itcIgnoreReason": {
+    "not_our_purchase": "Not our purchase",
+    "duplicate_in_2b": "Duplicate in 2B",
+    "claim_later": "Claim later",
+    "other": "Other"
+  },
+  "gst2bUploadStatus": {
+    "queued": "Queued",
+    "processing": "Reading",
+    "ready": "Ready",
+    "failed": "Failed"
+  },
+  "gstReturnStatus": {
+    "open": "Open",
+    "prepared": "Prepared",
+    "filed": "Filed"
+  }
+}

@@ -1,0 +1,205 @@
+{
+  "documentTitle": "{{productName}} — User Portal",
+  "nav": {
+    "primaryLabel": "Primary",
+    "mobileTitle": "Navigation",
+    "reviewWaiting": "{{count}} waiting for review",
+    "approvalsWaiting": "{{count}} waiting for your approval",
+    "inventoryLowStock": "{{count}} items low on stock",
+    "mobileDescription": "Browse every area of the product",
+    "closeNavigation": "Close navigation",
+    "sections": {
+      "home": {
+        "label": "Home",
+        "description": "Your dashboard, approvals and submissions"
+      },
+      "sales": {
+        "label": "Sales",
+        "description": "Quotations, invoices, credit notes and your customers"
+      },
+      "purchases": {
+        "label": "Purchases",
+        "description": "Bills, purchase orders, debit notes and your suppliers"
+      },
+      "expenses": {
+        "label": "Expenses",
+        "description": "Day-to-day spending, receipts and recurring costs"
+      },
+      "banking": {
+        "label": "Banking",
+        "description": "Receipts, payments, cheques, reconciliation and bank accounts"
+      },
+      "inventory": {
+        "label": "Inventory",
+        "description": "Stock, transfers, adjustments and your items"
+      },
+      "accounting": {
+        "label": "Accounting",
+        "description": "Vouchers, day book, ledgers, trial balance and tax setup"
+      },
+      "reports": {
+        "label": "Reports",
+        "description": "Financial statements, registers and exports"
+      },
+      "gst": {
+        "label": "GST",
+        "description": "GST summaries and return-ready figures"
+      },
+      "practice": {
+        "label": "Practice",
+        "description": "Your clients, review queue and team"
+      },
+      "settings": {
+        "label": "Settings",
+        "description": "Company profile, users, numbering and features"
+      },
+      "outstanding": {
+        "label": "Outstanding",
+        "description": "Receivables, payables and what falls due"
+      }
+    },
+    "items": {
+      "dashboard": "Dashboard",
+      "approvals": "Approvals",
+      "submissions": "My submissions",
+      "requests": "Requests & queries",
+      "invoices": "Invoices",
+      "quotations": "Quotations",
+      "salesOrders": "Sales orders",
+      "challans": "Delivery challans",
+      "creditNotes": "Credit notes",
+      "recurringInvoices": "Recurring invoices",
+      "customers": "Customers",
+      "bills": "Bills",
+      "purchaseOrders": "Purchase orders",
+      "debitNotes": "Debit notes",
+      "suppliers": "Suppliers",
+      "expenses": "Expenses",
+      "receiptsInbox": "Receipts inbox",
+      "recurringExpenses": "Recurring expenses",
+      "expenseCategories": "Expense categories",
+      "bankReceipts": "Receipts",
+      "bankPayments": "Payments",
+      "contras": "Contra",
+      "cheques": "Cheques",
+      "reconciliation": "Reconciliation",
+      "bankStatements": "Bank statements",
+      "bankAccounts": "Bank accounts",
+      "stock": "Stock",
+      "transfers": "Transfers",
+      "adjustments": "Adjustments",
+      "godowns": "Godowns",
+      "items": "Items",
+      "vouchers": "Vouchers",
+      "dayBook": "Day book",
+      "ledgers": "Ledgers",
+      "trialBalance": "Trial balance",
+      "chartOfAccounts": "Chart of accounts",
+      "ledgerMasters": "Ledger masters",
+      "taxRates": "Tax rates",
+      "hsnCodes": "HSN/SAC codes",
+      "accountingSettings": "Accounting settings",
+      "reports": "Reports",
+      "gstOverview": "Overview",
+      "gstGstr1": "GSTR-1",
+      "gstGstr3b": "GSTR-3B",
+      "gstHsnSummary": "HSN summary",
+      "gstGstr2b": "GSTR-2B match",
+      "gstSettings": "GST settings",
+      "practiceClients": "Clients",
+      "practiceReview": "Review queue",
+      "practiceRequests": "Client requests",
+      "practiceTeam": "Team",
+      "practiceActivity": "Activity log",
+      "settings": "Settings",
+      "outstanding": "Outstanding"
+    },
+    "followUpsDue_one": "{{count}} follow-up due",
+    "followUpsDue_other": "{{count}} follow-ups due",
+    "requestsWaiting_one": "{{count}} request waiting for you",
+    "requestsWaiting_other": "{{count}} requests waiting for you",
+    "practiceRequestsAnswered_one": "{{count}} client request answered",
+    "practiceRequestsAnswered_other": "{{count}} client requests answered"
+  },
+  "sidebar": {
+    "collapse": "Collapse",
+    "collapseLabel": "Collapse sidebar",
+    "expandLabel": "Expand sidebar",
+    "allFeatures": "All features"
+  },
+  "topbar": {
+    "openNavigation": "Open navigation",
+    "logoAlt": "{{productName}} logo"
+  },
+  "companySwitcher": {
+    "trigger": "Switch company or practice",
+    "loading": "Loading…",
+    "select": "Select company…",
+    "searchPlaceholder": "Search companies…",
+    "searchLabel": "Search companies",
+    "companiesHeading": "Companies",
+    "none": "No companies yet",
+    "noResults": "No companies match “{{search}}”",
+    "loadError": "Couldn't load companies",
+    "loadMore": "Load more",
+    "loadingMore": "Loading…",
+    "switching": "Switching…",
+    "switchFailed": "Couldn't switch",
+    "retry": "Retry",
+    "modeCompany": "Company",
+    "modePractice": "Practice",
+    "myCompaniesHeading": "My companies",
+    "clientsHeading": "Clients",
+    "firmsHeading": "Firms"
+  },
+  "userMenu": {
+    "account": "Account",
+    "logOut": "Log out",
+    "language": "Language",
+    "appearance": "Appearance",
+    "theme": {
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
+    },
+    "myProfile": "My profile",
+    "openFor": "Account menu for {{name}}",
+    "actingVia": "Acting as {{name}}",
+    "allFeatures": "All features",
+    "contactSupport": "Contact support"
+  },
+  "settings": {
+    "title": "Settings",
+    "nav": {
+      "label": "Settings sections",
+      "company": "Company profile",
+      "users": "Users",
+      "access": "Access",
+      "documents": "Documents and defaults",
+      "printing": "Printing",
+      "review": "Review",
+      "numbering": "Numbering",
+      "features": "Features",
+      "language": "Language",
+      "inventory": "Inventory",
+      "audit": "Audit log"
+    },
+    "description": "Everything about how your company is set up.",
+    "desc": {
+      "company": "Name, logo, GST and address",
+      "users": "People, roles and invitations",
+      "access": "Which accountants can see your books",
+      "documents": "Pricing, round-off and payment terms",
+      "printing": "Paper, logo, terms and signature",
+      "review": "Who checks documents before they post",
+      "numbering": "Prefixes and number series",
+      "features": "Switch optional features on or off",
+      "inventory": "Stock valuation method per year",
+      "language": "Language for documents and new members",
+      "audit": "Who changed what, and when"
+    }
+  },
+  "crumb": {
+    "new": "New"
+  }
+}

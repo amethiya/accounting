@@ -1,0 +1,137 @@
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
+import { Outlet, useLocation, useNavigate, useNavigationType } from 'react-router-dom';
+
+import { ChunkErrorBoundary } from './ChunkErrorBoundary.js';
+import { MobileNavSheet } from './MobileNavSheet.js';
+import { Sidebar } from './Sidebar.js';
+import { Topbar } from './Topbar.js';
+import { useFeatureAccessContext } from './useFeatureAccessContext.js';
+import { HowToUseButton, useCurrentFeature, useGuideStore } from '../../features/feature-guide/index.js';
+import { resolveFeatureAccess, useFeatureRegistry } from '../../features/feature-search/index.js';
+import { useActingContext } from '../../shared/hooks/useActingContext.js';
+import { useAppTranslation } from '../../shared/i18n/index.js';
+import { requestFeatureSearch } from '../../shared/lib/feature-search-bus.js';
+import { readSidebarCollapsed, writeSidebarCollapsed } from '../../shared/lib/nav-prefs.js';
+import { PageCrumbProvider } from '../../shared/lib/PageCrumbProvider.js';
+import { useSessionStore } from '../../shared/model/session.store.js';
+import { DensityProvider, PageContainer, PageHeaderHelpContext, PageSkeleton, Skeleton } from '../../shared/ui/index.js';
+
+/**
+ * Layout for every authenticated route (HANDOFF §4.3 `widgets/`, T-4004). `lg` and above: the ink
+ * sidebar (256px, or a 64px rail remembered per browser). Below `lg`: the same tree in a hamburger
+ * `MobileNavSheet`. The page area has no fixed max width: until each area ticket picks its own
+ * `PageContainer` width, content is wrapped at `wide`. Density follows the mode (Q-UI-02 A):
+ * compact inside a practice, comfortable inside one company's books.
+ */
+const GuideDrawer = lazy(() =>
+  import('../../features/feature-guide/ui/GuideDrawer.js').then((m) => ({ default: m.GuideDrawer })),
+);
+
+export function AppShell() {
+  const location = useLocation();
+  const { t } = useAppTranslation('common');
+  const { i18n } = useAppTranslation('featureSearch');
+  const navigate = useNavigate();
+  const navigationType = useNavigationType();
+  const { mode } = useActingContext();
+  const syncing = useSessionStore((state) => state.contextStatus !== 'ready');
+  const [collapsed, setCollapsed] = useState(() => readSidebarCollapsed());
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+
+  // "How to use" (T-4105): the registry loads once for the shell; the guide resolves the page's entry from the route.
+  const access = useFeatureAccessContext();
+  const registryState = useFeatureRegistry(true);
+  const registry = registryState.status === 'ready' ? registryState.registry : undefined;
+  const resolve = useCallback((entry: Parameters<typeof resolveFeatureAccess>[0]) => resolveFeatureAccess(entry, access), [access]);
+  const current = useCurrentFeature(registry, location.pathname, resolve);
+  const openGuide = useGuideStore((state) => state.open);
+  // The drawer loads the first time a guide opens, then stays mounted so it can animate closed.
+  const openGuideId = useGuideStore((state) => state.featureId);
+  const [guideLoaded, setGuideLoaded] = useState(false);
+  useEffect(() => {
+    if (openGuideId !== null) setGuideLoaded(true);
+  }, [openGuideId]);
+  const language: 'en' | 'hi' = i18n.language.startsWith('hi') ? 'hi' : 'en';
+  const currentFeatureId = current?.entry.id;
+  const guideFeatureId = (location.state as { featureGuide?: unknown } | null)?.featureGuide;
+
+  // Arriving from a search result with the guide requested: open it once, then clear the state so
+  // Back and refresh do not reopen it (D7).
+  useEffect(() => {
+    if (typeof guideFeatureId !== 'string') return;
+    openGuide(guideFeatureId);
+    void navigate(location.pathname + location.search, { replace: true, state: null });
+  }, [guideFeatureId, openGuide, navigate, location.pathname, location.search]);
+
+  // Browser Back or Forward leaves the panel behind: close it so history never lands on a stale guide.
+  const closeGuide = useGuideStore((state) => state.close);
+  useEffect(() => {
+    if (navigationType === 'POP') closeGuide();
+  }, [location.key, navigationType, closeGuide]);
+
+  const help = useMemo(
+    () => (currentFeatureId ? <HowToUseButton variant="header" onClick={() => openGuide(currentFeatureId)} /> : null),
+    [currentFeatureId, openGuide],
+  );
+  const topbarHelp = currentFeatureId ? <HowToUseButton variant="topbar" onClick={() => openGuide(currentFeatureId)} /> : null;
+  const currentFeature = current ? { id: current.entry.id, title: current.entry.text[language].title } : undefined;
+
+  function toggleCollapsed() {
+    setCollapsed((value) => {
+      writeSidebarCollapsed(!value);
+      return !value;
+    });
+  }
+
+  return (
+    <PageCrumbProvider>
+      <DensityProvider value={mode === 'practice' ? 'compact' : 'comfortable'}>
+        <div className="flex h-screen overflow-hidden bg-background">
+          <Sidebar collapsed={collapsed} onToggleCollapsed={toggleCollapsed} />
+          <MobileNavSheet open={mobileNavOpen} onOpenChange={setMobileNavOpen} />
+          <div className="flex min-w-0 flex-1 flex-col">
+            <Topbar onOpenNav={() => setMobileNavOpen(true)} help={topbarHelp} currentFeature={currentFeature} />
+            <main className="flex-1 overflow-y-auto bg-background px-4 py-6 md:px-6">
+              {/* Route content cross-fades (opacity only, no transform). Keyed by pathname so a
+                  navigation replays it; the sidebar and topbar sit outside and never re-animate. */}
+              <div key={location.pathname} className="animate-in fade-in duration-fast ease-enter">
+                <PageContainer width="wide">
+                  {syncing ? (
+                    // A switch is waiting for the server's permissions for the new context (T-0603 D3):
+                    // nothing from the previous context renders, not even for a frame.
+                    <div role="status" aria-busy="true" className="flex flex-col gap-4">
+                      <span className="sr-only">{t('state.loading')}</span>
+                      <Skeleton className="h-8 w-48" />
+                      <Skeleton className="h-10 w-full max-w-md" />
+                      <Skeleton className="h-64 w-full" />
+                    </div>
+                  ) : (
+                    <PageHeaderHelpContext.Provider value={help}>
+                      {/* Keyed by pathname so a failed chunk offers a reload only until the next navigation. */}
+                      <ChunkErrorBoundary key={location.pathname}>
+                        <Suspense fallback={<PageSkeleton variant="list" />}>
+                          <Outlet />
+                        </Suspense>
+                      </ChunkErrorBoundary>
+                    </PageHeaderHelpContext.Provider>
+                  )}
+                </PageContainer>
+              </div>
+            </main>
+          </div>
+        </div>
+        {guideLoaded || openGuideId !== null ? (
+          <Suspense fallback={null}>
+            <GuideDrawer
+              registry={registry}
+              resolve={resolve}
+              language={language}
+              currentFeatureId={currentFeatureId}
+              onSearchAll={requestFeatureSearch}
+            />
+          </Suspense>
+        ) : null}
+      </DensityProvider>
+    </PageCrumbProvider>
+  );
+}

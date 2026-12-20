@@ -1,0 +1,61 @@
+/**
+ * Every piece of built-in text a `packages/ui` component can render (T-0501 D4).
+ * `packages/ui` has no i18n library: each portal builds one of these from its own
+ * `ui` translation namespace and hands it to `UiTextProvider`.
+ *
+ * Entries that interpolate values are functions, so the portal decides how a
+ * sentence is assembled in each language (never concatenated here).
+ */
+export interface UiText {
+  dialog: { close: string };
+  toast: { dismiss: string; region: (values: { hotkey: string }) => string };
+  spinner: { loading: string };
+  select: { placeholder: string };
+  combobox: {
+    placeholder: string;
+    loading: string;
+    clearSelection: string;
+    noResults: string;
+  };
+  search: { placeholder: string; clear: string };
+  pagination: {
+    label: string;
+    previous: string;
+    next: string;
+    rowsPerPage: string;
+    summary: (values: { from: number; to: number; total: number }) => string;
+    pageOf: (values: { page: number; totalPages: number }) => string;
+  };
+  dataTable: {
+    selectPage: string;
+    actions: string;
+    /** `title` is the row's title text when the card layout has one. */
+    moreActions: (values: { title?: string }) => string;
+    empty: string;
+    columns: string;
+    columnsReset: string;
+    totals: string;
+  };
+  filterBar: {
+    filters: string;
+    clearAll: string;
+    activeFilters: (values: { count: number }) => string;
+    apply: string;
+    removeFilter: string;
+  };
+  emptyState: { clearFilters: string };
+  skeleton: { loading: string };
+  statCard: { open: (values: { label: string }) => string };
+  confirmDialog: {
+    confirm: string;
+    cancel: string;
+    typeToConfirm: (values: { text: string }) => string;
+    working: string;
+  };
+  chart: { noData: string; dataTable: string };
+  breadcrumbs: { label: string; back: (values: { label: string }) => string };
+  drawer: { close: string };
+  statusBadge: { active: string; inactive: string };
+  commandPalette: { navigate: string; select: string; secondary: string; close: string };
+  guide: { steps: string; tips: string; related: string };
+}

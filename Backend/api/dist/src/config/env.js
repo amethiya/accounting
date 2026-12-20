@@ -1,0 +1,78 @@
+import { config } from 'dotenv';
+import { isAbsolute, resolve } from 'node:path';
+import { z } from 'zod';
+// The workspace keeps a single .env at the repo root, but scripts run with their
+// own package as the working directory, so the default dotenv lookup misses it.
+// Load the root file first, then any package-local .env, which wins if present.
+// This file lives at Backend/api/src/config, four levels below repo root
+// (config -> src -> api -> Backend -> root).
+const REPO_ROOT = resolve(import.meta.dirname, '../../../..');
+config({ path: resolve(REPO_ROOT, '.env') });
+config();
+/**
+ * The complete set of environment variables the API needs (HANDOFF §11).
+ * Anything not listed here should not be read from process.env elsewhere —
+ * add it here first so it is validated and fails fast, in one place.
+ */
+const envSchema = z.object({
+    NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
+    PORT: z.coerce.number().int().positive().default(3000),
+    /** T-1307: the API log level (`debug` shows the PDF renderer's blocked-request count). Tests stay silent. */
+    API_LOG_LEVEL: z.enum(['debug', 'info', 'warn', 'error']).default('info'),
+    /** Runtime connection. Must be a non-owner role so RLS policies apply (see migration 0001). */
+    DATABASE_URL: z.string().min(1, 'DATABASE_URL is required'),
+    /** Owner connection, used only by migrations. Falls back to DATABASE_URL for convenience. */
+    DATABASE_MIGRATION_URL: z.string().min(1).optional(),
+    REDIS_URL: z.string().min(1, 'REDIS_URL is required'),
+    JWT_SECRET: z.string().min(1, 'JWT_SECRET is required'),
+    JWT_REFRESH_SECRET: z.string().min(1, 'JWT_REFRESH_SECRET is required'),
+    FILE_STORAGE_PATH: z.string().min(1, 'FILE_STORAGE_PATH is required'),
+    PARSER_SERVICE_URL: z.string().url('PARSER_SERVICE_URL must be a valid URL'),
+    DEFAULT_BRAND: z.string().min(1, 'DEFAULT_BRAND is required'),
+    /** Global per-IP request limit per minute (@fastify/rate-limit). */
+    RATE_LIMIT_MAX: z.coerce.number().int().min(1).default(100),
+    /** T-0703: how long an invitation link stays valid. 168 hours = 7 days (Q-USR-01 A). */
+    INVITE_TTL_HOURS: z.coerce.number().int().min(1).max(24 * 90).default(168),
+    /** T-0703 D7: `file` is the only transport (HANDOFF §0, §9.11): .eml files under FILE_STORAGE_PATH/mail-outbox. */
+    MAIL_TRANSPORT: z.enum(['file']).default('file'),
+    /** The From address of outgoing mail. */
+    MAIL_FROM: z.string().min(1, 'MAIL_FROM is required').email('MAIL_FROM must be an email address'),
+    /** The web app's public origin: the base of the link in an invitation email (D5). */
+    WEB_APP_URL: z.string().url('WEB_APP_URL must be a valid URL'),
+    /** T-2302 D1: the platform's base domain. `<partner-slug>.<this>` selects that partner's brand (Q-WL-01 A). `*.localhost` resolves to 127.0.0.1 in Chrome and Firefox. */
+    PLATFORM_BASE_DOMAIN: z.string().trim().min(1).default('localhost'),
+    /** T-2302 D1: the API's public origin; T-2303 uses it for absolute image URLs in email. */
+    API_PUBLIC_URL: z.string().url().optional(),
+});
+/**
+ * Validates a raw environment (defaults to `process.env`) and returns a typed,
+ * safe-to-use config object. Throws a single readable error listing every
+ * missing/invalid variable — fail fast rather than crash later on `undefined`.
+ */
+export function loadEnv(source = process.env) {
+    const result = envSchema.safeParse(source);
+    if (!result.success) {
+        const problems = result.error.issues.map((issue) => `  - ${issue.path.join('.') || '(root)'}: ${issue.message}`);
+        throw new Error(`Invalid environment configuration. Fix the following and restart:\n${problems.join('\n')}`);
+    }
+    return result.data;
+}
+/**
+ * The app's live environment, validated once at import time. Importing this
+ * module with required variables missing crashes the process immediately —
+ * that is the intended fail-fast behaviour, not a bug.
+ */
+export const env = loadEnv();
+/**
+ * Absolute directory both services read uploaded files from (M2-D12). A
+ * relative FILE_STORAGE_PATH resolves against the REPO ROOT — the same anchor
+ * as the `.env` lookup above — never against the process working directory,
+ * which differs between `pnpm --filter` scripts, the worker and tests.
+ * Backend/parser resolves it the same way (`Path(__file__).resolve().parents[3]`).
+ */
+export const FILE_STORAGE_ROOT = isAbsolute(env.FILE_STORAGE_PATH)
+    ? resolve(env.FILE_STORAGE_PATH)
+    : resolve(REPO_ROOT, env.FILE_STORAGE_PATH);
+/** T-2302 D1: the API's public origin (no trailing slash). */
+export const API_PUBLIC_URL = (env.API_PUBLIC_URL ?? `http://localhost:${env.PORT}`).replace(/\/+$/, '');
+//# sourceMappingURL=env.js.map

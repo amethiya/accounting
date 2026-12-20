@@ -1,0 +1,67 @@
+{
+  "error": {
+    "code": "COLUMN_MAPPING_REQUIRED",
+    "message": "Could not identify the date, narration and amount columns. Map them once and upload again.",
+    "details": {
+      "sheets": [
+        {
+          "name": null,
+          "candidates": [
+            {
+              "headerRow": 1,
+              "headers": [
+                "When",
+                "What",
+                "Out",
+                "In"
+              ]
+            },
+            {
+              "headerRow": 2,
+              "headers": [
+                "01/04/2026",
+                "UPI/DR/451203998812/SHREE TRADERS/HDFC/paid for stock",
+                "18500.00"
+              ]
+            },
+            {
+              "headerRow": 3,
+              "headers": [
+                "03/04/2026",
+                "NEFT CR-ICIC0000104-VIKRAM ENTERPRISE-INV 0042",
+                "",
+                "42000.00"
+              ]
+            }
+          ],
+          "sampleRows": [
+            [
+              "01/04/2026",
+              "UPI/DR/451203998812/SHREE TRADERS/HDFC/paid for stock",
+              "18500.00",
+              ""
+            ],
+            [
+              "03/04/2026",
+              "NEFT CR-ICIC0000104-VIKRAM ENTERPRISE-INV 0042",
+              "",
+              "42000.00"
+            ],
+            [
+              "05/04/2026",
+              "BANK CHARGES INCL GST",
+              "23.60",
+              ""
+            ],
+            [
+              "07/04/2026",
+              "IMPS/P2A/412345678901/OLA CABS/HDFC/cab fare",
+              "1250.00",
+              ""
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

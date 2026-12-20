@@ -1,0 +1,1 @@
+import{fj as o}from"./index-CfuTzF0Z.js";const c="/purchase/bills",e="/purchase/orders",r="/purchase/debit-notes",n=s=>`${r}/${s}`,p=s=>`${e}/${s}`,P=s=>`${c}/${s}`,a=s=>`/purchase/${o[s]}`,$=s=>`${a(s)}/new`,u=(s,t)=>`${a(s)}/${t}`;export{c as B,r as D,e as O,$ as a,P as b,n as d,p as o,u as p};

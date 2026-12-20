@@ -1,0 +1,72 @@
+{
+  "rows": [
+    {
+      "date": "2026-04-12",
+      "narration": "CHQ DEP/000123/SHARMA & SONS",
+      "reference": "000123",
+      "debit": null,
+      "credit": "15000.00",
+      "balance": "387226.90",
+      "confidence": 0.98,
+      "page": 1,
+      "channel": "cheque",
+      "counterpartyName": "SHARMA & SONS",
+      "counterpartyVpa": null,
+      "sourceRow": null
+    },
+    {
+      "date": "2026-04-10",
+      "narration": "RTGS CR-SBIN0000123-KRISHNA STEELS PVT LTD-SBINR52026040312345",
+      "reference": "SBINR52026040312345",
+      "debit": null,
+      "credit": "250000.50",
+      "balance": "372226.90",
+      "confidence": 0.98,
+      "page": 1,
+      "channel": "rtgs",
+      "counterpartyName": "KRISHNA STEELS PVT LTD",
+      "counterpartyVpa": null,
+      "sourceRow": null
+    },
+    {
+      "date": "2026-04-07",
+      "narration": "IMPS/P2A/412345678901/OLA CABS/HDFC/cab fare",
+      "reference": "412345678901",
+      "debit": "1250.00",
+      "credit": null,
+      "balance": "122226.40",
+      "confidence": 0.98,
+      "page": 1,
+      "channel": "imps",
+      "counterpartyName": "OLA CABS",
+      "counterpartyVpa": null,
+      "sourceRow": null
+    },
+    {
+      "date": "2026-04-05",
+      "narration": "BANK CHARGES INCL GST",
+      "reference": null,
+      "debit": "23.60",
+      "credit": null,
+      "balance": "123476.40",
+      "confidence": 0.98,
+      "page": 1,
+      "channel": "bank",
+      "counterpartyName": null,
+      "counterpartyVpa": null,
+      "sourceRow": null
+    }
+  ],
+  "meta": {
+    "bankDetected": "SYNB",
+    "pageCount": 1,
+    "parserUsed": "digital_pdf:generic",
+    "warnings": [],
+    "openingBalance": null,
+    "closingBalance": null,
+    "periodFrom": "2026-04-01",
+    "periodTo": "2026-04-30",
+    "accountNumber": "XXXXXX1234",
+    "appliedMapping": null
+  }
+}
