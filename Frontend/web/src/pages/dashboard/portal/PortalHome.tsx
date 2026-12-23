@@ -4,9 +4,11 @@ import type { LucideIcon } from 'lucide-react';
 import { lazy, Suspense, useState } from 'react';
 import { Link } from 'react-router-dom';
 
+import { MonthsDueCard } from './MonthsDueCard.js';
 import { SendAgainCard } from './SendAgainCard.js';
 import { SendPapersCard } from './SendPapersCard.js';
-import { usePapersSummary } from '../../../entities/customer-paper/index.js';
+import { SignOffWaitingCard } from './SignOffWaitingCard.js';
+import { WhatsAppNote, usePapersCompanyId, usePapersSummary } from '../../../entities/customer-paper/index.js';
 import { SendPapersDialog } from '../../../features/send-papers/index.js';
 import { useAppTranslation } from '../../../shared/i18n/index.js';
 import { useSessionStore } from '../../../shared/model/session.store.js';
@@ -42,6 +44,7 @@ export function PortalHome({ home }: { home: ClientHomeView }) {
   const companyName = useSessionStore((s) => s.via?.name ?? '');
   const permissions = useSessionStore((s) => s.permissions);
   const visible = visibleLeafIds(useVisibleNav());
+  const companyId = usePapersCompanyId();
   const summary = usePapersSummary();
   const links = useDrillDown();
   const { items } = useClientHomeModel(home);
@@ -63,7 +66,10 @@ export function PortalHome({ home }: { home: ClientHomeView }) {
         }
       />
       <SendPapersCard accountant={accountant} onPick={send} />
+      <WhatsAppNote from={{ companyId }} />
       <SendAgainCard onSend={send} />
+      <SignOffWaitingCard />
+      <MonthsDueCard onSend={send} />
       {items.length > 0 ? <NeedsYouList items={items} showSubmissions={visible.has('submissions')} showRequests={visible.has('requests')} /> : null}
       {shortcuts.length > 0 ? (
         <nav aria-label={t('portal:home.shortcuts')} className="flex flex-wrap gap-2">

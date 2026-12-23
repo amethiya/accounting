@@ -14,6 +14,10 @@ export const paperKeys = {
   list: (companyId: string, query: object) => [ROOT, 'company', companyId, 'list', query] as const,
   firmPapers: (firmId: string, query: object | 'waiting') => [ROOT, 'firm', firmId, 'papers', query] as const,
   customers: (firmId: string, query: object) => [ROOT, 'firm', firmId, 'customers', query] as const,
+  months: (companyId: string) => [ROOT, 'company', companyId, 'months'] as const,
+  firmMonths: (firmId: string, query: object) => [ROOT, 'firm', firmId, 'months', query] as const,
+  firmMonthList: (firmId: string) => [ROOT, 'firm', firmId, 'month-list'] as const,
+  whatsapp: (from: string) => [ROOT, 'whatsapp', from] as const,
   logins: (firmId: string, companyId: string) => [ROOT, 'firm', firmId, 'logins', companyId] as const,
 };
 

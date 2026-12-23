@@ -472,4 +472,86 @@ export const homeEntries: FeatureEntry[] = [
       },
     },
   }),
+  webEntry({
+    id: 'web.home.months',
+    category: 'home',
+    mode: 'company',
+    route: '/papers/months',
+    allOf: ['portal.view'],
+    related: ['web.home.papers', 'web.home.signOffs'],
+    en: {
+      title: 'Monthly papers',
+      description: 'See which papers are needed for each month, what has come, and what is still missing.',
+      synonyms: ['monthly checklist', 'missing papers', 'papers due this month', 'sales bills purchase bills bank statement'],
+      guide: {
+        steps: [
+          'Open Papers from the left menu and choose Month by month.',
+          'Each month shows the papers that are needed and the last date to send them.',
+          'Choose Send beside a paper to add photos or files for that month.',
+          'Choose That is all when everything of one kind is sent, or Nothing this month when there is none.',
+        ],
+        tips: [
+          'Reminders stop when a month is complete.',
+        ],
+      },
+    },
+    hi: {
+      title: 'हर महीने के कागज़ात',
+      description: 'देखें कि हर महीने कौन से कागज़ात चाहिए, क्या आ गया है और क्या बाकी है।',
+      synonyms: ['महीने की सूची', 'बाकी कागज़ात', 'क्या भेजना है', 'इस महीने के बिल', 'बैंक स्टेटमेंट भेजना'],
+      guide: {
+        steps: [
+          'बाईं ओर के मेन्यू से कागज़ात खोलें और महीने के हिसाब से चुनें।',
+          'हर महीने में दिखता है कि कौन से कागज़ात चाहिए और आखिरी तारीख क्या है।',
+          'उस महीने की फ़ोटो या फ़ाइल जोड़ने के लिए कागज़ के पास भेजें चुनें।',
+          'जब सब भेज दिया हो तो बस इतना ही चुनें, या कुछ न हो तो इस महीने कुछ नहीं चुनें।',
+        ],
+        tips: [
+          'महीना पूरा होने पर याद दिलाना बंद हो जाता है।',
+        ],
+      },
+    },
+  }),
+  webEntry({
+    id: 'web.home.signOffs',
+    category: 'home',
+    mode: 'company',
+    route: '/sign-offs',
+    allOf: ['portal.edit'],
+    related: ['web.home.months', 'web.home.papers'],
+    en: {
+      title: 'Sign-off',
+      description: 'Read the final figures of a year or a GST return and approve them before they are filed.',
+      synonyms: ['approve figures', 'sign off accounts', 'customer approval', 'confirm GST return', 'approve GSTR-3B', 'final figures', 'approve before filing'],
+      guide: {
+        steps: [
+          'Open Sign-off from the left menu.',
+          'Click the figures to read them, with every line behind them.',
+          'A customer ticks that the figures are correct and chooses Approve these figures, or chooses Something is wrong and writes what to change.',
+          'An accountant chooses Send figures for approval to send new ones.',
+        ],
+        tips: [
+          'The app keeps the name, the date and the time of every approval.',
+          'If the books change after an approval, that approval no longer counts and new figures must be approved.',
+        ],
+      },
+    },
+    hi: {
+      title: 'आँकड़ों की मंज़ूरी',
+      description: 'साल के हिसाब या GST रिटर्न के अंतिम आँकड़े पढ़ें और फ़ाइल होने से पहले मंज़ूर करें।',
+      synonyms: ['आँकड़े मंज़ूर करना', 'हिसाब की मंज़ूरी', 'GST रिटर्न की पुष्टि', 'फ़ाइल करने से पहले मंज़ूरी'],
+      guide: {
+        steps: [
+          'बाईं ओर के मेन्यू से आँकड़ों की मंज़ूरी खोलें।',
+          'आँकड़ों पर क्लिक करके उन्हें और उनके पीछे की हर लाइन पढ़ें।',
+          'ग्राहक सही का निशान लगाकर ये आँकड़े मंज़ूर करें चुनता है, या कुछ गलत है चुनकर लिखता है कि क्या बदलना है।',
+          'अकाउंटेंट नए आँकड़े भेजने के लिए मंज़ूरी के लिए आँकड़े भेजें चुनता है।',
+        ],
+        tips: [
+          'हर मंज़ूरी का नाम, तारीख और समय ऐप में रहता है।',
+          'मंज़ूरी के बाद किताबें बदलें तो वह मंज़ूरी मान्य नहीं रहती और नए आँकड़े मंज़ूर करने होते हैं।',
+        ],
+      },
+    },
+  }),
 ];

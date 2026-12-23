@@ -149,7 +149,10 @@
       "counter": "Shop billing",
       "foreignCurrency": "Foreign currency",
       "papers": "Papers",
-      "practicePapers": "Customer papers"
+      "practicePapers": "Customer papers",
+      "signOffs": "Sign-off",
+      "practiceSignOffs": "Sign-off",
+      "months": "Monthly papers"
     },
     "followUpsDue_one": "{{count}} follow-up due",
     "followUpsDue_other": "{{count}} follow-ups due",
@@ -160,7 +163,9 @@
     "papersNew_one": "{{count}} new paper",
     "papersNew_other": "{{count}} new papers",
     "papersResend_one": "{{count}} paper to send again",
-    "papersResend_other": "{{count}} papers to send again"
+    "papersResend_other": "{{count}} papers to send again",
+    "signOffsWaiting_one": "{{count}} set of figures to approve",
+    "signOffsWaiting_other": "{{count}} sets of figures to approve"
   },
   "sidebar": {
     "collapse": "Collapse",

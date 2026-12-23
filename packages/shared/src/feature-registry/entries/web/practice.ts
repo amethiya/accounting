@@ -591,4 +591,86 @@ export const practiceEntries: FeatureEntry[] = [
       },
     },
   }),
+  webEntry({
+    id: 'web.practice.papers.months',
+    category: 'practice',
+    mode: 'practice',
+    route: '/practice/papers/months',
+    allOf: ['portal.view'],
+    related: ['web.practice.papers', 'web.practice.papers.customers', 'web.practice.signOffs'],
+    en: {
+      title: 'Monthly papers of customers',
+      description: 'See which customers have sent everything for a month and remind the ones who have not.',
+      synonyms: ['who has not sent papers', 'pending papers', 'chase clients', 'document reminder'],
+      guide: {
+        steps: [
+          'Open Customer papers from Practice in the left menu and choose Month by month.',
+          'Choose What we ask for to set the papers you need and the day they are due.',
+          'Pick a month to see who is complete, who is late and what is missing.',
+          'Choose Remind beside a customer, or tick several and remind them together.',
+        ],
+        tips: [
+          'Reminders also go out by themselves until everything is in.',
+          'One customer can have a different list from the others.',
+        ],
+      },
+    },
+    hi: {
+      title: 'ग्राहकों के हर महीने के कागज़ात',
+      description: 'देखें कि किन ग्राहकों ने महीने का सब कुछ भेज दिया है, और बाकी को याद दिलाएँ।',
+      synonyms: ['किसने नहीं भेजा', 'ग्राहक को याद दिलाना', 'कागज़ात माँगना'],
+      guide: {
+        steps: [
+          'बाईं ओर प्रैक्टिस से ग्राहकों के कागज़ात खोलें और महीने के हिसाब से चुनें।',
+          'ज़रूरी कागज़ात और आखिरी दिन तय करने के लिए हम क्या माँगते हैं चुनें।',
+          'महीना चुनकर देखें कि किसका पूरा है, किसे देर हुई है और क्या बाकी है।',
+          'ग्राहक के पास याद दिलाएँ चुनें, या कई ग्राहकों को चुनकर एक साथ याद दिलाएँ।',
+        ],
+        tips: [
+          'सब कुछ आने तक याद अपने आप भी दिलाई जाती है।',
+          'किसी एक ग्राहक की सूची बाकी से अलग हो सकती है।',
+        ],
+      },
+    },
+  }),
+  webEntry({
+    id: 'web.practice.signOffs',
+    category: 'practice',
+    mode: 'practice',
+    route: '/practice/sign-offs',
+    allOf: ['portal.edit'],
+    related: ['web.practice.papers.months', 'web.practice.clients'],
+    en: {
+      title: 'Customer sign-off',
+      description: 'Send final figures to your customers for approval, and see who approved, who asked for changes and who has not answered.',
+      synonyms: ['client approval', 'customer sign off', 'who approved', 'GST return approval', 'accounts approval'],
+      guide: {
+        steps: [
+          'Open Sign-off from Practice in the left menu.',
+          'Choose Send figures for approval, then the customer and the year or GST return.',
+          'Check the figures shown and choose Send.',
+          'File once the status says Approved.',
+        ],
+        tips: [
+          'If the figures change after they were sent, the status says so and you can send the new ones.',
+        ],
+      },
+    },
+    hi: {
+      title: 'ग्राहक की मंज़ूरी',
+      description: 'अंतिम आँकड़े ग्राहकों को मंज़ूरी के लिए भेजें, और देखें कि किसने मंज़ूर किया, किसने बदलाव माँगा और किसका जवाब बाकी है।',
+      synonyms: ['किसने मंज़ूर किया', 'GST रिटर्न की मंज़ूरी'],
+      guide: {
+        steps: [
+          'बाईं ओर प्रैक्टिस से आँकड़ों की मंज़ूरी खोलें।',
+          'मंज़ूरी के लिए आँकड़े भेजें चुनें, फिर ग्राहक और साल या GST रिटर्न चुनें।',
+          'दिखाए गए आँकड़े जाँचें और भेजें चुनें।',
+          'स्थिति मंज़ूर होने पर फ़ाइल करें।',
+        ],
+        tips: [
+          'भेजने के बाद आँकड़े बदलें तो स्थिति में दिखता है और आप नए आँकड़े भेज सकते हैं।',
+        ],
+      },
+    },
+  }),
 ];

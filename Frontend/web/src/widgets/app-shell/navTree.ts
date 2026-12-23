@@ -24,6 +24,7 @@ import {
   Settings2,
   ShoppingBag,
   ShoppingCart,
+  Signature,
   Users,
   Wallet,
 } from 'lucide-react';
@@ -56,6 +57,8 @@ export type NavLeafId =
   | 'files'
   | 'papers'
   | 'practicePapers'
+  | 'signOffs'
+  | 'practiceSignOffs'
   | 'practiceRequests'
   | 'practiceActivity'
   | 'invoices'
@@ -167,7 +170,7 @@ export interface NavLeaf {
   /** Only when the server would admit the caller as the client itself. Convenience only; the API answers 403. */
   clientSideOnly?: boolean;
   /** A live count beside the label. */
-  badge?: 'reviewCount' | 'approvalCount' | 'lowStockCount' | 'followUpCount' | 'requestCount' | 'practiceRequestCount' | 'papersCount' | 'newPapersCount';
+  badge?: 'reviewCount' | 'approvalCount' | 'lowStockCount' | 'followUpCount' | 'requestCount' | 'practiceRequestCount' | 'papersCount' | 'newPapersCount' | 'signOffCount';
   feature?: NavFeatureGate;
   /** Extra path prefixes that belong to this leaf (detail pages whose URL is not under `path`). Longest match wins. */
   matchPrefixes?: string[];
@@ -232,6 +235,7 @@ export const NAV_SECTIONS: NavSection[] = [
       },
       { id: 'requests', path: '/requests', icon: MessagesSquare, permission: 'tasks.view', mode: 'company', badge: 'requestCount' },
       { id: 'papers', path: '/papers', icon: Inbox, permission: 'portal.view', mode: 'company', badge: 'papersCount' },
+      { id: 'signOffs', path: '/sign-offs', icon: Signature, permission: 'portal.edit', mode: 'company', badge: 'signOffCount' },
       { id: 'files', path: '/files', icon: FolderOpen, permission: 'accounting.view', mode: 'company' },
     ],
   },
@@ -382,6 +386,7 @@ export const NAV_SECTIONS: NavSection[] = [
       { id: 'practiceOverview', path: '/practice/overview', icon: LayoutList, permission: 'company.view', matchPrefixes: ['/practice/statements'] },
       { id: 'practiceClients', path: '/practice/clients', permission: 'company.view' },
       { id: 'practicePapers', path: '/practice/papers', icon: Inbox, permission: 'portal.view', badge: 'newPapersCount' },
+      { id: 'practiceSignOffs', path: '/practice/sign-offs', icon: Signature, permission: 'portal.edit' },
       { id: 'practiceReview', path: '/practice/review', permission: 'company.view', badge: 'reviewCount' },
       { id: 'practiceGst', path: '/practice/gst', icon: BadgeIndianRupee, permission: 'company.view' },
       { id: 'practiceRequests', path: '/practice/requests', icon: MessagesSquare, permission: 'tasks.view', badge: 'practiceRequestCount' },
@@ -414,6 +419,7 @@ export const NAV_SECTIONS: NavSection[] = [
 export const PORTAL_LEAVES: ReadonlySet<NavLeafId> = new Set<NavLeafId>([
   'dashboard',
   'papers',
+  'signOffs',
   'submissions',
   'requests',
   'invoices',

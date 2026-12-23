@@ -101,6 +101,7 @@ const loadPos = () => import('../../pages/pos/index.js');
 const loadFx = () => import('../../pages/multicurrency/index.js');
 const loadStatement = () => import('../../pages/statement/index.js');
 const loadPapers = () => import('../../pages/papers/index.js');
+const loadSignOffs = () => import('../../pages/sign-offs/index.js');
 const loadPracticePapers = () => import('../../pages/practice-papers/index.js');
 const loadFiles = () => import('../../pages/files/index.js');
 const loadRequests = () => import('../../pages/requests/index.js');
@@ -330,6 +331,13 @@ const TransactionsPage = page(loadStatement, 'TransactionsPage');
 const UploadsPage = page(loadStatement, 'UploadsPage');
 const SubmissionsPage = page(loadSubmissions, 'SubmissionsPage');
 const PapersPage = page(loadPapers, 'PapersPage');
+const MonthsPage = page(loadPapers, 'MonthsPage');
+const SignOffsPage = page(loadSignOffs, 'SignOffsPage');
+const SignOffPage = page(loadSignOffs, 'SignOffPage');
+const PracticeSignOffsPage = page(loadSignOffs, 'PracticeSignOffsPage');
+const PracticeSignOffPage = page(loadSignOffs, 'PracticeSignOffPage');
+const PracticeMonthsPage = page(loadPracticePapers, 'PracticeMonthsPage');
+const PracticeCustomerMonthsPage = page(loadPracticePapers, 'PracticeCustomerMonthsPage');
 const PracticePapersLayout = page(loadPracticePapers, 'PracticePapersLayout');
 const PracticeInboxPage = page(loadPracticePapers, 'PracticeInboxPage');
 const PracticeCustomersPage = page(loadPracticePapers, 'PracticeCustomersPage');
@@ -783,10 +791,28 @@ const router = createBrowserRouter([
         element: (
           <RequireMode mode="company">
             <RequirePermission permission="portal.view">
-              <PapersPage />
+              <Outlet />
             </RequirePermission>
           </RequireMode>
         ),
+        children: [
+          { index: true, element: <PapersPage /> },
+          { path: 'months', element: <MonthsPage /> },
+        ],
+      },
+      {
+        path: 'sign-offs',
+        element: (
+          <RequireMode mode="company">
+            <RequirePermission permission="portal.edit">
+              <Outlet />
+            </RequirePermission>
+          </RequireMode>
+        ),
+        children: [
+          { index: true, element: <SignOffsPage /> },
+          { path: ':id', element: <SignOffPage /> },
+        ],
       },
       {
         path: 'files',
@@ -1412,7 +1438,23 @@ const router = createBrowserRouter([
         ),
         children: [
           { index: true, element: <PracticeInboxPage /> },
+          { path: 'months', element: <PracticeMonthsPage /> },
+          { path: 'months/:companyId', element: <PracticeCustomerMonthsPage /> },
           { path: 'customers', element: <PracticeCustomersPage /> },
+        ],
+      },
+      {
+        path: 'practice/sign-offs',
+        element: (
+          <RequirePermission permission="portal.edit">
+            <RequireMode mode="practice">
+              <Outlet />
+            </RequireMode>
+          </RequirePermission>
+        ),
+        children: [
+          { index: true, element: <PracticeSignOffsPage /> },
+          { path: ':companyId/:id', element: <PracticeSignOffPage /> },
         ],
       },
       {
