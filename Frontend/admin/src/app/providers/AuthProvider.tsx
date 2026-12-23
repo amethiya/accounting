@@ -14,9 +14,9 @@ export interface AuthProviderProps {
 const RETRY_DELAYS_MS = [1000, 2000, 4000, 8000];
 
 /**
- * Bootstraps the session on load (T-0208, T-0605). Rehydrates the persisted refresh
- * token + advisory snapshot, exchanges it through `refreshSession()` (the single refresh
- * path, serialised across tabs), and only then flips `status` off `bootstrapping`.
+ * Bootstraps the session on load (T-0208, T-0605). When a session snapshot is stored, gets a new access token through
+ * `refreshSession()` (the single refresh path, serialised across tabs; the refresh token is in the httpOnly cookie), and
+ * only then flips `status` off `bootstrapping`.
  *
  * Only a definitive 401 ends the session, with a reason code for the login page. A network
  * error, 429 or 5xx keeps the stored session and shows a "can't reach the server" screen that
@@ -50,8 +50,6 @@ export function AuthProvider({ children }: AuthProviderProps) {
         session.signIn({
           accessToken: outcome.tokens.accessToken,
           accessTokenExpiresInSeconds: outcome.tokens.accessTokenExpiresInSeconds,
-          refreshToken: outcome.tokens.refreshToken,
-          refreshTokenExpiresInSeconds: outcome.tokens.refreshTokenExpiresInSeconds,
           user: outcome.snapshot.user,
           defaultScope: outcome.snapshot.defaultScope,
           permissions: outcome.snapshot.permissions,

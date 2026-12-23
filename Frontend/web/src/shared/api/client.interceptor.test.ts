@@ -20,7 +20,7 @@ describe('apiFetch — interceptor', () => {
   });
 
   function authenticate(): void {
-    seedStoredSession({ refreshToken: 'stored-refresh-token' });
+    seedStoredSession();
     useSessionStore.setState({
       status: 'authenticated',
       accessToken: 'old-access-token',

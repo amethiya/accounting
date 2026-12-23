@@ -1,3 +1,4 @@
+import cookie from '@fastify/cookie';
 import cors from '@fastify/cors';
 import helmet from '@fastify/helmet';
 import multipart from '@fastify/multipart';
@@ -7,17 +8,35 @@ import fp from 'fastify-plugin';
 
 import { env } from '../config/env.js';
 
+/**
+ * True for a page of ours: on the API's own host (any port, as in development), on the web app's host, or on the
+ * platform's base domain or below it, where partner brands and the admin portal live.
+ */
+export function isPortalOrigin(origin: string | undefined, apiHost: string): boolean {
+  if (!origin || !URL.canParse(origin)) return false;
+  const { hostname, protocol } = new URL(origin);
+  if (env.NODE_ENV === 'production' && protocol !== 'https:') return false;
+  const base = env.PLATFORM_BASE_DOMAIN.toLowerCase();
+  return hostname === apiHost || hostname === new URL(env.WEB_APP_URL).hostname || hostname === base || hostname.endsWith(`.${base}`);
+}
+
 /** Cross-cutting security/transport plugins (HANDOFF §2.2). */
 export const securityPlugin: FastifyPluginAsync = fp(async (app) => {
   await app.register(helmet);
 
+  await app.register(cookie);
+
   await app.register(cors, {
-    // TODO(lead): restrict to the real frontend and admin origins once
-    // they have fixed local ports/domains — open is fine for local dev only.
-    origin: true,
-    // File downloads (T-0404 export) name the file here; the browser hides
-    // non-safelisted headers from cross-origin JS unless they are exposed.
-    exposedHeaders: ['Content-Disposition', 'Retry-After'],
+    delegator: (request, callback) => {
+      callback(null, {
+        origin: true,
+        // Only our own portals may send and receive the sign-in cookie.
+        credentials: isPortalOrigin(request.headers.origin, request.hostname),
+        // File downloads (T-0404 export) name the file here; the browser hides
+        // non-safelisted headers from cross-origin JS unless they are exposed.
+        exposedHeaders: ['Content-Disposition', 'Retry-After'],
+      });
+    },
   });
 
   await app.register(rateLimit, {

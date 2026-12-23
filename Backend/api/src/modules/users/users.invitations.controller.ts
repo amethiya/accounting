@@ -8,7 +8,7 @@ import * as members from './users.members.service.js';
 import type { AuthContext, TenancyContext } from '../../common/context.js';
 import { AppError } from '../../common/errors.js';
 import { HTTP_STATUS } from '../../common/http.js';
-import { ACCESS_TOKEN_TTL_SECONDS, REFRESH_TOKEN_TTL_SECONDS } from '../../lib/tokens.js';
+import { issueTokens } from '../../common/session-tokens.js';
 
 /** HTTP to service only (HANDOFF §3.1). Company and firm route families share these handlers. */
 
@@ -74,13 +74,9 @@ export async function lookupInvitation(request: FastifyRequest<{ Body: LookupInv
 
 export async function acceptInvitation(request: FastifyRequest<{ Body: AcceptInvitationBody }>, reply: FastifyReply) {
   const result = await publicFlow.acceptInvitation(request.body, metaOf(request));
-  const accessToken = await reply.jwtSign(result.accessTokenPayload, { expiresIn: ACCESS_TOKEN_TTL_SECONDS });
   // The same shape as /auth/login; `defaultScope` is the invited scope.
   return reply.status(HTTP_STATUS.OK).send({
-    accessToken,
-    accessTokenExpiresInSeconds: ACCESS_TOKEN_TTL_SECONDS,
-    refreshToken: result.refreshToken,
-    refreshTokenExpiresInSeconds: REFRESH_TOKEN_TTL_SECONDS,
+    ...(await issueTokens(request, reply, result)),
     user: result.user,
     defaultScope: result.defaultScope,
     permissions: result.permissions,

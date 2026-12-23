@@ -1677,6 +1677,9 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-5502 · Certificate and tax statement are ticked by hand — reading them from the government needs outside access (phase 2).
 - T-5503 · Only partly paid documents count as small balances, and one journal per party — matches how the existing one-by-one write-off is matched.
 - T-5502 · Recording tax and tax payments now respects approval limits by amount, as other vouchers do; it saves a draft when a limit applies — it used to post past the limit.
+- T-5601 · The API tells a browser portal from other clients by the `X-Session-Client` header, and only a portal gets the cookie — the phone app keeps working unchanged.
+- T-5601 · Everyone signed in to a portal before this change signs in once more; the old stored token is not carried over — simpler, and it leaves browser storage at once.
+- T-5601 · The HSN summary reads the API's pages until it has every row, instead of raising the page limit for all lists.
 - T-5403 · Filters take effect when the person presses Apply, as the PO asked; search still works while typing.
 - T-5403 · A short list already in the browser pages there (`useLocalTable`); long ones are paged by the server.
 - T-5501 · A mobile number is a login name kept as an address under a reserved domain — sign-in, lockout and audit stay one path, and no mail goes to it.

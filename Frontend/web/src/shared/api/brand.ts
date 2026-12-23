@@ -3,7 +3,7 @@ import type { CurrentBrand, PublicBrand } from '@books/shared';
 
 import { apiFetch } from './client.js';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3200/api/v1';
+import { API_URL } from './apiUrl.js';
 
 /** `GET /public/brand?host=` (T-2302). Public, unauthenticated, so it bypasses the token interceptor on purpose.
  * Aborts after `timeoutMs`. The payload is validated against the shared contract. */
