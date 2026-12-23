@@ -11,7 +11,7 @@ export interface LedgerDefaultDef {
   /** `system_key` of the ledger group the ledger belongs under. */
   groupKey: string;
   name: string;
-  /** Created on first use only, never for every new company (a specialist feature's ledger). */
+  /** Created on first use only, never for every new company (year-end transfer, a specialist feature's ledger). */
   onDemand?: boolean;
   /** Marks the created ledger as a non-cash expense (depreciation). */
   isNonCashExpense?: boolean;
@@ -35,6 +35,9 @@ export const LEDGER_DEFAULT_KEYS = [
   { key: 'rcm_cess_payable', groupKey: 'duties_taxes', name: 'RCM Cess Payable' },
   // T-1909: the cash left to pay after the monthly GST set-off; the challan payment clears it.
   { key: 'gst_cash_payable', groupKey: 'duties_taxes', name: 'GST Payable' },
+  // T-2001 D4: used by the year-end profit transfer only, so they do not clutter a new company's chart of accounts.
+  { key: 'pnl_appropriation', groupKey: 'reserves_surplus', name: 'Profit & Loss Appropriation A/c', onDemand: true },
+  { key: 'pnl_surplus', groupKey: 'reserves_surplus', name: 'Surplus in Profit & Loss', onDemand: true },
   // Fixed assets
   { key: 'depreciation', groupKey: 'indirect_expenses', name: 'Depreciation', onDemand: true, isNonCashExpense: true },
   { key: 'accumulated_depreciation', groupKey: 'fixed_assets', name: 'Accumulated Depreciation', onDemand: true },
@@ -43,6 +46,10 @@ export const LEDGER_DEFAULT_KEYS = [
   // Loans
   { key: 'loan_interest', groupKey: 'indirect_expenses', name: 'Interest on Loans', onDemand: true },
   { key: 'loan_charges', groupKey: 'indirect_expenses', name: 'Loan Charges', onDemand: true },
+  // T-4901 (M13): tax deducted from suppliers and collected from customers, owed to the government until the challan is paid.
+  { key: 'tds_payable', groupKey: 'duties_taxes', name: 'TDS Payable' },
+  { key: 'tcs_payable', groupKey: 'duties_taxes', name: 'TCS Payable' },
+  { key: 'tds_interest', groupKey: 'indirect_expenses', name: 'Interest and Late Fees on TDS/TCS' },
 ] as const satisfies readonly LedgerDefaultDef[];
 
 export type LedgerDefaultKey = (typeof LEDGER_DEFAULT_KEYS)[number]['key'];

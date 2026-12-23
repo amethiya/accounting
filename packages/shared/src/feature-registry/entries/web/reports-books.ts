@@ -254,4 +254,87 @@ export const reportsBooksEntries: FeatureEntry[] = [
     kind: 'report',
     reportKey: 'cash_flow',
   },
+  webEntry({
+    id: 'web.reports.itrPack',
+    category: 'reports',
+    route: '/reports/itr-pack',
+    allOf: ['reports.export', 'accounting.view'],
+    related: ['web.accounting.yearEnd', 'web.reports.statementCategorySummary', 'web.reports.interestChargesSummary'],
+    en: {
+      title: 'ITR working papers',
+      description: 'One Excel workbook for the year: final accounts, schedules, ledgers and summaries for the income-tax return.',
+      synonyms: ['ITR working papers', 'ITR pack', 'ITR excel', 'income tax return working', 'income tax papers', 'ITR data', 'data for ITR', 'books for ITR', 'year end pack', 'final accounts excel', 'annual accounts export', 'CA working file', 'computation working', 'tax filing support', 'export full year'],
+      guide: {
+        steps: ['Open Reports, then ITR working papers.', 'Choose the financial year.', 'Read whether the workbook is Final or Provisional.', 'Untick sheets you do not need and check the interest ledgers.', 'Choose Download workbook and confirm.'],
+        tips: ['Close the year first for a final workbook.', 'Filing is done on the Income Tax portal; this file prepares it.'],
+      },
+    },
+    hi: {
+      title: 'ITR वर्किंग पेपर',
+      description: 'साल की एक Excel वर्कबुक: आयकर रिटर्न के लिए अंतिम खाते, अनुसूचियाँ, लेजर और सारांश।',
+      synonyms: ['आयकर रिटर्न', 'आईटीआर', 'ITR के कागज़', 'income tax ka data', 'सालाना खाते', 'final accounts', 'ITR excel'],
+      guide: {
+        steps: ['Reports खोलें, फिर ITR वर्किंग पेपर।', 'वित्त वर्ष चुनें।', 'देखें कि वर्कबुक अंतिम है या अनंतिम।', 'जो शीट नहीं चाहिए उनसे टिक हटाएँ और ब्याज के लेजर जाँचें।', 'वर्कबुक डाउनलोड करें दबाएँ और पक्का करें।'],
+        tips: ['अंतिम वर्कबुक के लिए पहले वर्ष बंद करें।', 'फ़ाइलिंग Income Tax पोर्टल पर होती है; यह फ़ाइल उसकी तैयारी है।'],
+      },
+    },
+  }),
+  {
+    ...webEntry({
+    id: 'web.reports.statementCategorySummary',
+    category: 'reports',
+    route: '/reports/statement-category-summary',
+    allOf: ['reports.view', 'statement.view'],
+    related: ['web.reports.itrPack', 'web.reports.interestChargesSummary'],
+    en: {
+      title: 'Statement category summary',
+      description: 'Bank transactions totalled by the group you assigned, for any period and bank account.',
+      synonyms: ['statement category summary', 'bank statement summary', 'statement group totals', 'party-wise bank summary', 'bank statement analysis', 'grouped statement', 'category wise totals'],
+      guide: {
+        steps: ['Open Reports, then Statement category summary.', 'Pick the period and, if needed, one bank account.', 'Read the payments, receipts and net of each group.', 'Open Not grouped to assign the lines that are left.'],
+        tips: ['Use Export for Excel or PDF.'],
+      },
+    },
+    hi: {
+      title: 'स्टेटमेंट श्रेणी सारांश',
+      description: 'आपके चुने समूह के अनुसार बैंक लेनदेन का कुल, किसी भी अवधि और बैंक खाते के लिए।',
+      synonyms: ['बैंक स्टेटमेंट सारांश', 'statement summary', 'ग्रुप के हिसाब से कुल'],
+      guide: {
+        steps: ['Reports खोलें, फिर स्टेटमेंट श्रेणी सारांश।', 'अवधि चुनें और चाहें तो एक बैंक खाता।', 'हर समूह का भुगतान, प्राप्ति और शुद्ध देखें।', 'बची लाइनों को समूह में डालने के लिए “समूह में नहीं” खोलें।'],
+        tips: ['Excel या PDF के लिए Export दबाएँ।'],
+      },
+    },
+  }),
+    kind: 'report',
+    reportKey: 'statement_category_summary',
+  },
+  {
+    ...webEntry({
+    id: 'web.reports.interestChargesSummary',
+    category: 'reports',
+    route: '/reports/interest-charges-summary',
+    allOf: PROFIT,
+    related: ['web.reports.itrPack', 'web.accounting.ledgers'],
+    en: {
+      title: 'Interest and charges summary',
+      description: 'Interest and bank charges paid, and interest received, ledger by ledger.',
+      synonyms: ['interest summary', 'interest paid', 'interest received', 'bank charges report', 'finance costs', 'loan interest', 'interest and charges'],
+      guide: {
+        steps: ['Open Reports, then Interest and charges summary.', 'Pick the period.', 'Check the ledgers included. Add or remove any that do not fit.', 'Click a ledger to open its statement.'],
+        tips: ['Ledgers are first picked by name, such as interest or bank charges.'],
+      },
+    },
+    hi: {
+      title: 'ब्याज और शुल्क सारांश',
+      description: 'दिया गया ब्याज और बैंक शुल्क, और मिला ब्याज, लेजर के अनुसार।',
+      synonyms: ['ब्याज सारांश', 'बैंक शुल्क', 'interest report'],
+      guide: {
+        steps: ['Reports खोलें, फिर ब्याज और शुल्क सारांश।', 'अवधि चुनें।', 'शामिल लेजर जाँचें। जो सही न हो उसे हटाएँ या जोड़ें।', 'स्टेटमेंट खोलने के लिए लेजर दबाएँ।'],
+        tips: ['लेजर पहले नाम से चुने जाते हैं, जैसे ब्याज या बैंक शुल्क।'],
+      },
+    },
+  }),
+    kind: 'report',
+    reportKey: 'interest_charges_summary',
+  },
 ];

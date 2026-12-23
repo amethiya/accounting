@@ -14,6 +14,7 @@ import { createHash } from 'node:crypto';
 import type { PoolClient } from 'pg';
 import { z } from 'zod';
 
+import { approverOf } from './review.approvals.service.js';
 import * as repo from './review.queue.repository.js';
 import { toView } from './review.service.js';
 import { AUDIT_ACTIONS } from '../../common/audit-contract.js';
@@ -161,6 +162,7 @@ export async function listQueue(ctx: QueueCtx, q: QueueListQuery): Promise<Queue
     sort,
     after ? { value: after[0], id: after[1] } : null,
     modulesWith(ctx, 'approve'),
+    await approverOf(ctx.client, ctx.userId, { scopeType: 'ca_firm', scopeId: ctx.firmId }),
     q.limit + 1,
   );
   const page = rows.slice(0, q.limit);

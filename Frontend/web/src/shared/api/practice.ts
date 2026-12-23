@@ -8,6 +8,7 @@ import {
   firmMemberList,
   myPermissionsResponse,
   myScopeList,
+  practiceYearEndResponse,
 } from '@books/shared';
 import type {
   AccessEntry,
@@ -20,6 +21,8 @@ import type {
   EngagementListQuery,
   ListQuery,
   MyPermissionsResponse,
+  PracticeYearEndQuery,
+  PracticeYearEndResponse,
 } from '@books/shared';
 import type { z } from 'zod';
 
@@ -166,4 +169,12 @@ export async function restoreAccess(companyId: string, engagementId: string): Pr
 export async function getCompanyWithVia(companyId: string, signal?: AbortSignal): Promise<CompanyWithVia> {
   const raw = await apiFetch<unknown>(`/companies/${companyId}`, { acting: null, signal });
   return checked(companyWithVia, raw, 'GET /companies/:id');
+}
+
+// ---------------------------------------------------------------- year-end board (T-2006)
+
+/** `GET /practice/year-end/status`: every client the caller may see, with the state of one financial year. */
+export async function getPracticeYearEnd(firmId: string, query: Partial<PracticeYearEndQuery>, signal?: AbortSignal): Promise<PracticeYearEndResponse> {
+  const raw = await apiFetch<unknown>(withQuery('/practice/year-end/status', query), { acting: firmActing(firmId), signal });
+  return checked(practiceYearEndResponse, raw, 'GET /practice/year-end/status');
 }

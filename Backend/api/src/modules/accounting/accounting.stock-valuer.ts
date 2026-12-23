@@ -1,4 +1,6 @@
+import { addDays } from './accounting.rules.js';
 import type { AccountingCtx } from './accounting.types.js';
+import { listFrozenStock } from './accounting.year-end.repository.js';
 
 /**
  * T-1704 D1: the periodic stock-valuer registry (Q-INV-07 A, Tally-style). Stock movements never post vouchers;
@@ -34,7 +36,13 @@ export async function closingStock(ctx: AccountingCtx, date: string): Promise<St
   return valuer ? valuer.closingValue(ctx, date) : ZERO_FIGURE;
 }
 
-/** Memoises figures for one report run (a monthly P&L asks for the same boundary twice). */
+/**
+ * Memoises figures for one report run (a monthly P&L asks for the same boundary twice).
+ *
+ * T-2002 D7 (Q-YE-02 A): the closing stock of a CLOSED year is the figure stored when it was closed, on that year's last
+ * day and as the next year's opening stock, so a later change of item cost or valuation method cannot move it. Reopening
+ * the year removes the freeze.
+ */
 export function cachedStock(ctx: AccountingCtx): {
   opening: (date: string) => Promise<StockFigure>;
   closing: (date: string) => Promise<StockFigure>;
@@ -49,8 +57,13 @@ export function cachedStock(ctx: AccountingCtx): {
     }
     return p;
   };
+  let frozen: Promise<Map<string, StockFigure>> | null = null;
+  const frozenAt = async (yearEnd: string): Promise<StockFigure | undefined> => {
+    frozen ??= listFrozenStock(ctx.client, ctx.companyId).then((rows) => new Map(rows.map((r) => [r.endDate, { value: r.value, costMissingCount: r.costMissingCount }])));
+    return (await frozen).get(yearEnd);
+  };
   return {
-    opening: (date) => memo(o, date, () => openingStock(ctx, date)),
-    closing: (date) => memo(c, date, () => closingStock(ctx, date)),
+    opening: (date) => memo(o, date, async () => (await frozenAt(addDays(date, -1))) ?? openingStock(ctx, date)),
+    closing: (date) => memo(c, date, async () => (await frozenAt(date)) ?? closingStock(ctx, date)),
   };
 }

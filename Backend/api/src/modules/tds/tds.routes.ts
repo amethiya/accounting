@@ -1,0 +1,118 @@
+import {
+  cancelTdsBody,
+  createTdsDepositBody,
+  createTdsEntryBody,
+  setTdsChallanBody,
+  setTdsPartySectionBody,
+  tdsDepositsResponse,
+  tdsDepositView,
+  tdsEntriesResponse,
+  tdsEntryResult,
+  tdsExclusionBody,
+  tdsExclusionParams,
+  tdsExportQuery,
+  tdsIdParams,
+  tdsPartiesResponse,
+  tdsPartyParams,
+  tdsPendingResponse,
+  tdsPeriodQuery,
+  tdsSectionsResponse,
+  tdsSettingsView,
+  tdsSummaryView,
+  tdsYearQuery,
+  updateTdsSettingsBody,
+} from '@books/shared';
+import { z } from 'zod';
+
+import * as controller from './tds.controller.js';
+import type { FastifyPluginAsyncZod } from '../../common/http.js';
+import './tds.guards.js';
+
+/**
+ * T-4901 (M13) - tax deducted (TDS) and collected (TCS), under `/api/v1/tds`. Recording and paying tax also needs the
+ * accounting keys a voucher needs; the service checks those. No route here talks to a government system.
+ */
+export const tdsRoutes: FastifyPluginAsyncZod = async (app) => {
+  const tags = ['tds'];
+  const preValidation = controller.companyGuard;
+  const none = { 204: z.null() };
+
+  app.get('/tds/sections', { config: { requiredPermission: 'tds.view' }, preValidation, schema: { tags, response: { 200: tdsSectionsResponse } } }, controller.getSections);
+  app.get('/tds/settings', { config: { requiredPermission: 'tds.view' }, preValidation, schema: { tags, response: { 200: tdsSettingsView } } }, controller.getSettings);
+  app.put(
+    '/tds/settings',
+    { config: { requiredPermission: 'tds.edit' }, preValidation, schema: { tags, body: updateTdsSettingsBody, response: { 200: tdsSettingsView } } },
+    controller.putSettings,
+  );
+  app.get(
+    '/tds/summary',
+    { config: { requiredPermission: 'tds.view' }, preValidation, schema: { tags, querystring: tdsPeriodQuery, response: { 200: tdsSummaryView } } },
+    controller.getSummary,
+  );
+  app.get(
+    '/tds/pending',
+    { config: { requiredPermission: 'tds.view' }, preValidation, schema: { tags, querystring: tdsPeriodQuery, response: { 200: tdsPendingResponse } } },
+    controller.getPending,
+  );
+  app.get(
+    '/tds/parties',
+    { config: { requiredPermission: 'tds.view' }, preValidation, schema: { tags, querystring: tdsYearQuery, response: { 200: tdsPartiesResponse } } },
+    controller.getParties,
+  );
+  app.put(
+    '/tds/parties/:partyId',
+    { config: { requiredPermission: 'tds.edit' }, preValidation, schema: { tags, params: tdsPartyParams, body: setTdsPartySectionBody, response: none } },
+    controller.putPartySection,
+  );
+  app.post(
+    '/tds/exclusions',
+    { config: { requiredPermission: 'tds.edit' }, preValidation, schema: { tags, body: tdsExclusionBody, response: none } },
+    controller.postExclusion,
+  );
+  app.delete(
+    '/tds/exclusions/:kind/:sourceType/:sourceId',
+    { config: { requiredPermission: 'tds.edit' }, preValidation, schema: { tags, params: tdsExclusionParams, response: none } },
+    controller.deleteExclusion,
+  );
+  app.get(
+    '/tds/entries',
+    { config: { requiredPermission: 'tds.view' }, preValidation, schema: { tags, querystring: tdsPeriodQuery, response: { 200: tdsEntriesResponse } } },
+    controller.getEntries,
+  );
+  app.post(
+    '/tds/entries',
+    { config: { requiredPermission: 'tds.create' }, preValidation, schema: { tags, body: createTdsEntryBody, response: { 201: tdsEntryResult } } },
+    controller.postEntry,
+  );
+  app.post(
+    '/tds/entries/:id/match',
+    { config: { requiredPermission: 'tds.edit' }, preValidation, schema: { tags, params: tdsIdParams, response: { 200: tdsEntryResult } } },
+    controller.matchEntry,
+  );
+  app.post(
+    '/tds/entries/:id/cancel',
+    { config: { requiredPermission: 'tds.edit' }, preValidation, schema: { tags, params: tdsIdParams, body: cancelTdsBody, response: { 200: tdsEntryResult } } },
+    controller.cancelEntry,
+  );
+  app.get(
+    '/tds/deposits',
+    { config: { requiredPermission: 'tds.view' }, preValidation, schema: { tags, querystring: tdsPeriodQuery, response: { 200: tdsDepositsResponse } } },
+    controller.getDeposits,
+  );
+  app.post(
+    '/tds/deposits',
+    { config: { requiredPermission: 'tds.create' }, preValidation, schema: { tags, body: createTdsDepositBody, response: { 201: tdsDepositView } } },
+    controller.postDeposit,
+  );
+  app.put(
+    '/tds/deposits/:id/challan',
+    { config: { requiredPermission: 'tds.edit' }, preValidation, schema: { tags, params: tdsIdParams, body: setTdsChallanBody, response: { 200: tdsDepositView } } },
+    controller.putChallan,
+  );
+  app.post(
+    '/tds/deposits/:id/cancel',
+    { config: { requiredPermission: 'tds.edit' }, preValidation, schema: { tags, params: tdsIdParams, body: cancelTdsBody, response: { 200: tdsDepositView } } },
+    controller.cancelDeposit,
+  );
+  app.get('/tds/export', { config: { requiredPermission: 'tds.export' }, preValidation, schema: { tags, querystring: tdsExportQuery } }, controller.exportQuarter);
+};

@@ -11,6 +11,7 @@ import {
 } from '@books/shared';
 import type { PoolClient } from 'pg';
 
+import * as approvals from './review.approvals.service.js';
 import { withReviewErrors } from './review.errors.js';
 import { emitReviewEvent } from './review.hooks.js';
 import { getReviewAdapter } from './review.registry.js';
@@ -84,6 +85,7 @@ export async function buildReviewCtx(input: {
     },
     via,
     permissions: new Set(keys),
+    approver: await approvals.approverOf(input.client, input.userId, via),
   };
 }
 
@@ -135,6 +137,7 @@ export function toView(item: ReviewItemRow): ReviewItemView {
     decidedAt: item.decidedAt,
     stateChangedAt: item.stateChangedAt,
     commentCount: item.commentCount,
+    approval: approvals.approvalView(item),
   };
 }
 
@@ -156,10 +159,16 @@ export function isReviewerWith(ctx: Pick<ReviewCtx, 'via'>, item: ReviewItemRow,
   return true;
 }
 
+/** T-2601: the item row for the alert job (its own company session, no caller). Never returned to a client as is. */
+export async function findItemForAlert(client: PoolClient, companyId: string, itemId: string): Promise<ReviewItemRow | null> {
+  return repo.findById(client, companyId, itemId);
+}
+
+const managingOf = async (ctx: ReviewCtx, item: ReviewItemRow) =>
+  item.route === 'practice' ? tenancyService.getManagingEngagement(ctx.client, ctx.companyId) : null;
+
 async function isReviewer(ctx: ReviewCtx, item: ReviewItemRow): Promise<boolean> {
-  if (!isReviewSide(ctx)) return false;
-  const managing = item.route === 'practice' ? await tenancyService.getManagingEngagement(ctx.client, ctx.companyId) : null;
-  return isReviewerWith(ctx, item, managing);
+  return isReviewSide(ctx) && isReviewerWith(ctx, item, await managingOf(ctx, item));
 }
 
 async function assertReviewer(ctx: ReviewCtx, item: ReviewItemRow): Promise<void> {
@@ -338,6 +347,7 @@ export async function submit(ctx: ReviewCtx, body: SubmitReviewBody): Promise<{ 
       amount: summary.amount,
       documentNumber: summary.documentNumber,
       warningCodes,
+      ...(await approvals.captureChain(ctx.client, ctx.companyId, { route: routing.route, documentType: body.documentType, amount: summary.amount })),
     };
     const item = existing ? await repo.resubmitItem(ctx.client, ctx.companyId, existing.id, input) : await repo.insertItem(ctx.client, input);
     await appendEvent(ctx, item, 'submitted', existing ? existing.state : null, {
@@ -350,6 +360,7 @@ export async function submit(ctx: ReviewCtx, body: SubmitReviewBody): Promise<{ 
         caFirmId: item.caFirmId,
         warnings: warningCodes,
         submissionCount: item.submissionCount,
+        ...(item.approvalChain.length > 0 ? { approvalRule: item.approvalRuleName, approvalLevels: item.approvalChain.length } : {}),
       },
     });
     await audit(ctx, AUDIT_ACTIONS.REVIEW_SUBMITTED, item, existing ? existing.state : null);
@@ -421,6 +432,8 @@ export async function approveOne(
     assertNotMaker(ctx, item);
     assertState(item, ['submitted'], 'approve');
     assertVersion(item, body.expectedVersion);
+    const step = approvals.pendingStep(item, await managingOf(ctx, item));
+    approvals.assertMayGive(item, step, ctx.actor.userId, ctx.approver);
 
     await adapter.load(ctx, item.documentId, { lock: true });
     const check = await adapter.validate(ctx, item.documentId);
@@ -428,6 +441,17 @@ export async function approveOne(
     if (first) throw blocked('REVIEW_APPROVAL_BLOCKED', first);
     if (opts.skipWarnings && check.warnings.length > 0) {
       throw new AppError('REVIEW_BULK_HAS_WARNINGS', { codes: check.warnings.map((w) => w.code).join(',') });
+    }
+
+    // M20: not the last level, so the document stays `submitted` and nothing is posted.
+    const giveLevel = step ? { userId: ctx.actor.userId, approvalChain: approvals.stamped(item, step) } : undefined;
+    if (step && giveLevel && step.level < item.approvalChain.length) {
+      const waiting = await repo.patchItem(ctx.client, ctx.companyId, item.id, { bumpVersion: true, startReviewBy: ctx.actor.userId, giveLevel });
+      await appendEvent(ctx, waiting, 'level_approved', item.state, {
+        details: { level: step.level, total: item.approvalChain.length, role: step.roleName, warnings: check.warnings.map((w) => w.code) },
+      });
+      await audit(ctx, AUDIT_ACTIONS.REVIEW_LEVEL_APPROVED, waiting, item.state);
+      return { item: toView(waiting), voucher: null };
     }
 
     // Explicit approve only (HANDOFF §9.4): the one place a reviewed document is posted.
@@ -446,6 +470,7 @@ export async function approveOne(
       counterpartyName: after.summary.counterpartyName,
       documentDate: after.summary.documentDate,
       amount: after.summary.amount,
+      ...(giveLevel ? { giveLevel } : {}),
     });
     await appendEvent(ctx, next, 'approved', item.state, {
       snapshot: after.snapshot,
@@ -573,6 +598,10 @@ export async function recordContentEdit(
     if (!item) return;
     const doc = await adapter.load(ctx, documentId, { lock: false });
     const reviewer = edit.mode === 'reviewer';
+    // M20: approvals were given to the old content, so a reviewer's change starts the chain again under the rule for the new amount.
+    const restartChain = reviewer
+      ? await approvals.captureChain(ctx.client, ctx.companyId, { route: item.route, documentType, amount: doc.summary.amount })
+      : undefined;
     const next = await repo.patchItem(ctx.client, ctx.companyId, item.id, {
       bumpVersion: true,
       description: doc.summary.description,
@@ -580,6 +609,7 @@ export async function recordContentEdit(
       documentDate: doc.summary.documentDate,
       amount: doc.summary.amount,
       ...(reviewer ? { startReviewBy: ctx.actor.userId } : {}),
+      ...(restartChain ? { restartChain } : {}),
     });
     if (reviewer) {
       await appendEvent(ctx, next, 'reviewer_edited', item.state, { snapshot: edit.after, beforeSnapshot: edit.before });
@@ -640,16 +670,41 @@ export async function assertDirectPostAllowed(ctx: PolicyCtx, documentType: Revi
 }
 
 /**
+ * M20 — a direct post (or an edit of a posted document) never steps around an approval rule, under any review policy and
+ * for the managing firm too. Called once the document exists in the request transaction, before or after its posting:
+ * a refusal rolls the whole request back. The route is the one a submission would take now.
+ */
+export async function assertNoApprovalRule(ctx: PolicyCtx, documentType: ReviewDocumentType | string, documentId: string): Promise<void> {
+  if (!ctx.via) throw new AppError('REVIEW_ADMISSION_NOT_ALLOWED');
+  const rule = await approvalRuleFor(ctx, documentType, async () => {
+    // Loading reads by company and id only; no permission or actor takes part.
+    const doc = await getReviewAdapter(documentType).load({ ...ctx, via: ctx.via!, actor: { userId: '' }, permissions: new Set() }, documentId, { lock: false });
+    return doc.summary.amount;
+  });
+  if (rule) throw new AppError('APPROVAL_RULE_REQUIRES_REVIEW', { rule });
+}
+
+/** The name of the rule a document of this amount falls under today, or null. */
+export async function approvalRuleFor(ctx: PolicyCtx, documentType: string, amountOf: () => Promise<string>): Promise<string | null> {
+  const { route } = routingFrom(await settingsService.resolveReviewPolicy(ctx.client, ctx.companyId, documentType));
+  return (await approvals.captureChain(ctx.client, ctx.companyId, { route, documentType, amount: await amountOf() })).approvalRuleName;
+}
+
+/**
  * The practice-control gate (T-1002 D4 and D8): while the company's effective
  * policy for the type is practice with an active managing engagement, only a
  * caller admitted via the managing firm passes. Under internal, none, or
  * practice with no engaged firm the existing permission keys decide.
  */
 export async function assertPracticeControlled(ctx: PolicyCtx, documentType: ReviewDocumentType | string): Promise<void> {
+  if (await isPracticeControlled(ctx, documentType)) throw new AppError('REVIEW_PRACTICE_CONTROLLED');
+}
+
+/** The same rule as a question, for a screen that says so before the caller tries. */
+export async function isPracticeControlled(ctx: PolicyCtx, documentType: ReviewDocumentType | string): Promise<boolean> {
   const res = await settingsService.resolveReviewPolicy(ctx.client, ctx.companyId, documentType);
-  if (res.policy !== 'practice' || !res.managingFirm) return;
-  if (ctx.via?.scopeType === 'ca_firm' && ctx.via.scopeId === res.managingFirm.id) return;
-  throw new AppError('REVIEW_PRACTICE_CONTROLLED');
+  if (res.policy !== 'practice' || !res.managingFirm) return false;
+  return !(ctx.via?.scopeType === 'ca_firm' && ctx.via.scopeId === res.managingFirm.id);
 }
 
 /** T-1002 D4: editing, voiding or reversing a POSTED document. */

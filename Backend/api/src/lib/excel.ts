@@ -253,6 +253,21 @@ function setPlainNumber(cell: ExcelJS.Cell, value: string, format: string | null
  */
 export async function writeReportWorkbook(model: ReportSheetModel): Promise<Buffer> {
   const workbook = new ExcelJS.Workbook();
+  addReportSheet(workbook, model);
+  return Buffer.from(await workbook.xlsx.writeBuffer());
+}
+
+/** T-2005: several report sheets in one workbook, each set to print landscape on one page width. */
+export async function writeWorkbook(models: ReportSheetModel[]): Promise<Buffer> {
+  const workbook = new ExcelJS.Workbook();
+  for (const model of models) {
+    const sheet = addReportSheet(workbook, model);
+    sheet.pageSetup = { paperSize: 9, orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 0 };
+  }
+  return Buffer.from(await workbook.xlsx.writeBuffer());
+}
+
+function addReportSheet(workbook: ExcelJS.Workbook, model: ReportSheetModel): ExcelJS.Worksheet {
   const sheet = workbook.addWorksheet(model.sheetName.slice(0, 31));
   const state = { textFallback: false };
 
@@ -337,7 +352,7 @@ export async function writeReportWorkbook(model: ReportSheetModel): Promise<Buff
   for (const column of model.columns) sheet.getColumn(start.get(column.key)!).width = textWidth(column);
   sheet.views = [{ state: 'frozen', ySplit: headerRowNumber }];
 
-  return Buffer.from(await workbook.xlsx.writeBuffer());
+  return sheet;
 }
 
 // ------------------------------------------------------------------ template workbook (T-1903)

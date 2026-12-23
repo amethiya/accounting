@@ -497,3 +497,13 @@ export async function listClearedDocumentIds(client: PoolClient, companyId: stri
   );
   return rows.map((r) => r.id);
 }
+
+/** T-2003: drafts of these types dated in the range, for the year-end checklist. */
+export async function listDraftsInRange(client: PoolClient, companyId: string, docTypes: string[], from: string, to: string): Promise<{ docType: string; id: string }[]> {
+  const { rows } = await client.query<{ doc_type: string; id: string }>(
+    `SELECT doc_type::text AS doc_type, id FROM banking_documents
+      WHERE company_id = $1 AND status = 'draft' AND doc_type::text = ANY($2::text[]) AND date BETWEEN $3::date AND $4::date`,
+    [companyId, docTypes, from, to],
+  );
+  return rows.map((r) => ({ docType: r.doc_type, id: r.id }));
+}

@@ -4,13 +4,18 @@ import {
   BadgeIndianRupee,
   BarChart3,
   BookOpen,
+  CalendarCheck,
   FileCheck2,
+  FolderOpen,
+  FileSpreadsheet,
   Home,
   Hourglass,
   LayoutDashboard,
   Landmark,
+  ListTodo,
   MessagesSquare,
   Package,
+  Scissors,
   Send,
   Settings,
   Settings2,
@@ -33,6 +38,7 @@ export type NavSectionId =
   | 'accounting'
   | 'reports'
   | 'gst'
+  | 'tds'
   | 'practice'
   | 'settings';
 
@@ -42,6 +48,7 @@ export type NavLeafId =
   | 'approvals'
   | 'submissions'
   | 'requests'
+  | 'files'
   | 'practiceRequests'
   | 'practiceActivity'
   | 'invoices'
@@ -80,16 +87,28 @@ export type NavLeafId =
   | 'ledgerMasters'
   | 'taxRates'
   | 'hsnCodes'
+  | 'yearEnd'
+  | 'costCentres'
+  | 'budgets'
+  | 'importBooks'
+  | 'exportBooks'
   | 'accountingSettings'
   | 'reports'
+  | 'itrPack'
   | 'gstOverview'
   | 'gstGstr1'
   | 'gstGstr3b'
   | 'gstHsnSummary'
   | 'gstGstr2b'
   | 'gstSettings'
+  | 'tdsOverview'
+  | 'tdsParties'
+  | 'tdsSettings'
   | 'practiceClients'
   | 'practiceReview'
+  | 'practiceGst'
+  | 'practiceYearEnd'
+  | 'practiceTasks'
   | 'practiceTeam'
   | 'fixedAssets'
   | 'loans'
@@ -194,6 +213,7 @@ export const NAV_SECTIONS: NavSection[] = [
         mode: 'company',
       },
       { id: 'requests', path: '/requests', icon: MessagesSquare, permission: 'tasks.view', mode: 'company', badge: 'requestCount' },
+      { id: 'files', path: '/files', icon: FolderOpen, permission: 'accounting.view', mode: 'company' },
     ],
   },
   {
@@ -275,11 +295,16 @@ export const NAV_SECTIONS: NavSection[] = [
       { id: 'dayBook', path: '/accounting/day-book', permission: 'reports.view' },
       { id: 'ledgers', path: '/accounting/ledgers', permission: 'reports.view', allOf: PROFIT_FIGURE_KEYS },
       { id: 'trialBalance', path: '/accounting/trial-balance', permission: 'reports.view', allOf: PROFIT_FIGURE_KEYS },
+      { id: 'budgets', path: '/budgets', permission: 'budgets.view' },
       { id: 'chartOfAccounts', path: '/masters/ledger-groups', permission: 'masters.view' },
       { id: 'ledgerMasters', path: '/masters/ledgers', permission: 'masters.view' },
       { id: 'fixedAssets', path: '/fixed-assets/register', permission: 'fixedassets.view', feature: 'module.fixed_assets', matchPrefixes: ['/fixed-assets'] },
       { id: 'taxRates', path: '/masters/tax-rates', permission: 'masters.view' },
       { id: 'hsnCodes', path: '/masters/hsn-codes', permission: 'masters.view' },
+      { id: 'yearEnd', path: '/accounting/year-end', icon: CalendarCheck, permission: 'accounting.view' },
+      { id: 'costCentres', path: '/masters/cost-centres', permission: 'masters.view' },
+      { id: 'importBooks', path: '/import-books', permission: 'imports.view' },
+      { id: 'exportBooks', path: '/export-books', permission: 'exports.export' },
       { id: 'accountingSettings', path: '/accounting/settings', permission: 'accounting.view' },
     ],
   },
@@ -287,7 +312,10 @@ export const NAV_SECTIONS: NavSection[] = [
     id: 'reports',
     icon: BarChart3,
     mode: 'company',
-    items: [{ id: 'reports', path: '/reports', permission: 'reports.view' }],
+    items: [
+      { id: 'reports', path: '/reports', permission: 'reports.view' },
+      { id: 'itrPack', path: '/reports/itr-pack', icon: FileSpreadsheet, permission: 'reports.export', allOf: PROFIT_FIGURE_KEYS },
+    ],
   },
   {
     id: 'gst',
@@ -303,13 +331,26 @@ export const NAV_SECTIONS: NavSection[] = [
     ],
   },
   {
+    id: 'tds',
+    icon: Scissors,
+    mode: 'company',
+    items: [
+      { id: 'tdsOverview', path: '/tds', permission: 'tds.view' },
+      { id: 'tdsParties', path: '/tds/parties', permission: 'tds.view' },
+      { id: 'tdsSettings', path: '/tds/settings', icon: Settings2, permission: 'tds.view' },
+    ],
+  },
+  {
     id: 'practice',
     icon: Users,
     mode: 'practice',
     items: [
       { id: 'practiceClients', path: '/practice/clients', permission: 'company.view' },
       { id: 'practiceReview', path: '/practice/review', permission: 'company.view', badge: 'reviewCount' },
+      { id: 'practiceGst', path: '/practice/gst', icon: BadgeIndianRupee, permission: 'company.view' },
       { id: 'practiceRequests', path: '/practice/requests', icon: MessagesSquare, permission: 'tasks.view', badge: 'practiceRequestCount' },
+      { id: 'practiceYearEnd', path: '/practice/year-end', icon: CalendarCheck, permission: 'company.view' },
+      { id: 'practiceTasks', path: '/practice/tasks', icon: ListTodo, permission: 'tasks.view' },
       { id: 'practiceTeam', path: '/practice/team', permission: 'users.view' },
       { id: 'practiceActivity', path: '/practice/activity', permission: 'audit.view' },
     ],

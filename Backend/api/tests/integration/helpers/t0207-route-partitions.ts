@@ -99,6 +99,42 @@ export const isFixedAssetsRoute = specialistPrefix('fixed-assets');
 export const isLoansRoute = specialistPrefix('loans');
 /** `rbac-matrix-crm.test.ts` — sales leads. */
 export const isCrmRoute = specialistPrefix('crm');
+/** `rbac-matrix-notifications.test.ts` — the signed-in user's own alerts and choices (T-2601). */
+export const isNotificationsRoute = (r: EnumeratedRoute): boolean => r.url.startsWith('/api/v1/notifications');
+
+/** `rbac-matrix-files.test.ts` — the company file store (T-2601). */
+export const isFilesRoute = (r: EnumeratedRoute): boolean => r.url === '/api/v1/files' || r.url.startsWith('/api/v1/files/');
+
+/** `firm-tasks.test.ts` — the accounting firm's own tasks. */
+export const isFirmTasksRoute = (r: EnumeratedRoute): boolean => r.url === '/api/v1/practice/tasks' || r.url.startsWith('/api/v1/practice/tasks/');
+
+/** `rbac-matrix-partners.test.ts` — M44: partner onboarding, a partner's people and invitations, adding clients in bulk. */
+export const isPartnerOnboardingRoute = (r: EnumeratedRoute): boolean =>
+  r.url.startsWith('/api/v1/admin/partners') || r.url.startsWith('/api/v1/partners/:partnerId/') || r.url === '/api/v1/ca-firms/:firmId/clients/bulk';
+
+/** `rbac-matrix-website-leads.test.ts` — T-5002, the public demo form and the platform list. */
+export const isWebsiteLeadsRoute = (r: EnumeratedRoute): boolean => r.url.includes('/website-leads');
+
+/** T-4901 - `rbac-matrix-tds-reads.test.ts` and `rbac-matrix-tds-writes.test.ts`, split for the same rate-limit reason. */
+export const isTdsReadRoute = (r: EnumeratedRoute): boolean => r.url.startsWith('/api/v1/tds/') && r.method === 'GET';
+export const isTdsWriteRoute = (r: EnumeratedRoute): boolean => r.url.startsWith('/api/v1/tds/') && r.method !== 'GET';
+
+/** `rbac-matrix-books-transfer.test.ts` — T-2101..T-2104: whole books in and out. */
+export const isBooksTransferRoute = (r: EnumeratedRoute): boolean => r.url.startsWith('/api/v1/imports/books') || r.url === '/api/v1/exports/books';
+
+/** `rbac-matrix-sales-share.test.ts` — T-2702: sharing an invoice, and the customer's public side of it. */
+export const isSalesShareRoute = (r: EnumeratedRoute): boolean =>
+  r.url === '/api/v1/sales/invoices/:id/share' || r.url.startsWith('/api/v1/sales/invoices/:id/share/') || r.url.startsWith('/api/v1/public/shared-invoice/');
+
+/** `rbac-matrix-year-end.test.ts` — T-2001..T-2003: the closing checklist, close, reopen and carry-forward. */
+export const isYearEndRoute = (r: EnumeratedRoute): boolean => r.url.startsWith('/api/v1/accounting/financial-years');
+
+/** `rbac-matrix-tax-papers.test.ts` — T-2004..T-2006: the ITR workbook, its two reports and the practice year-end board. */
+export const isTaxPapersRoute = (r: EnumeratedRoute): boolean =>
+  r.url.startsWith('/api/v1/reports/itr-pack') ||
+  r.url.startsWith('/api/v1/reports/interest-charges-summary') ||
+  r.url.startsWith('/api/v1/reports/statement-category-summary') ||
+  r.url === '/api/v1/practice/year-end/status';
 
 /**
  * Every partition, in one place — this array IS the coverage contract.
@@ -114,6 +150,7 @@ export const ALL_ROUTE_PARTITIONS: RoutePartition[] = [
   { name: 'rbac-module-b (role-assignments)', predicate: isRbacModuleBRoute },
   { name: 'auth (auth/events/sessions)', predicate: isAuthModuleRoute },
   { name: 'audit-health (audit/health)', predicate: isAuditHealthRoute },
+  { name: 'notifications', predicate: isNotificationsRoute },
   { name: 'masters-a (ledger-groups/ledgers)', predicate: isMastersLedgerGroupsOrLedgersRoute },
   { name: 'masters-b (parties/items)', predicate: isMastersPartiesOrItemsRoute },
   { name: 'masters-c (bank-accounts/tax-rates)', predicate: isMastersBankAccountsOrTaxRatesRoute },
@@ -121,4 +158,14 @@ export const ALL_ROUTE_PARTITIONS: RoutePartition[] = [
   { name: 'fixed-assets', predicate: isFixedAssetsRoute },
   { name: 'loans', predicate: isLoansRoute },
   { name: 'crm', predicate: isCrmRoute },
+  { name: 'files (company file store)', predicate: isFilesRoute },
+  { name: 'firm-tasks (practice/tasks)', predicate: isFirmTasksRoute },
+  { name: 'partners (onboarding/people/bulk clients)', predicate: isPartnerOnboardingRoute },
+  { name: 'website-leads', predicate: isWebsiteLeadsRoute },
+  { name: 'tds-reads', predicate: isTdsReadRoute },
+  { name: 'tds-writes', predicate: isTdsWriteRoute },
+  { name: 'books-transfer (imports/exports of whole books)', predicate: isBooksTransferRoute },
+  { name: 'sales-share (share/public shared invoice)', predicate: isSalesShareRoute },
+  { name: 'year-end (financial years)', predicate: isYearEndRoute },
+  { name: 'tax-papers (ITR pack/reports/practice board)', predicate: isTaxPapersRoute },
 ];

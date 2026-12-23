@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { ExploreGrid } from './ExploreGrid.js';
 import { firstNameOf, greetingPart, visibleLeafIds } from './homeModel.js';
 import { ClientHealthCard } from './practice/ClientHealthCard.js';
+import { GstStatusCard } from './practice/GstStatusCard.js';
 import { PracticeRequestsCard } from './practice/PracticeRequestsCard.js';
 import { ReviewAgeingChart } from './practice/ReviewAgeingChart.js';
 import { OverSlaTile, WaitingReviewTile } from './practice/ReviewSlaCard.js';
@@ -19,6 +20,7 @@ import { useVisibleNav } from '../../widgets/app-shell/index.js';
 
 const CLIENTS_LEAF = 'practiceClients' as const;
 const REVIEW_LEAF = 'practiceReview' as const;
+const GST_LEAF = 'practiceGst' as const;
 
 function ClientsCard({ firmId }: { firmId: string }) {
   const { t } = useAppTranslation('dashboard');
@@ -92,6 +94,7 @@ export function PracticeHome() {
                 <OverSlaTile review={dashboard.data?.review} />
               )
             ) : null}
+            {visible.has(GST_LEAF) ? <GstStatusCard firmId={firmId} /> : null}
             {/* `requests` is null without tasks.view: the tile is not rendered at all (D4). */}
             {dashboard.data?.requests ? <PracticeRequestsCard requests={dashboard.data.requests} /> : null}
           </div>

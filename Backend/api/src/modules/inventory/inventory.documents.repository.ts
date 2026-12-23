@@ -382,3 +382,14 @@ export async function documentNumbers(client: PoolClient, companyId: string, typ
   );
   return new Map(rows.map((r) => [r.id, r.number]));
 }
+
+/** T-2003: draft stock documents dated in the range, for the year-end checklist. */
+export async function listDraftsInRange(client: PoolClient, companyId: string, from: string, to: string): Promise<{ docType: 'stock_transfer' | 'stock_adjustment'; id: string }[]> {
+  const { rows } = await client.query<{ doc_type: 'stock_transfer' | 'stock_adjustment'; id: string }>(
+    `SELECT 'stock_transfer' AS doc_type, id FROM stock_transfers WHERE company_id = $1 AND status = 'draft' AND date BETWEEN $2::date AND $3::date
+     UNION ALL
+     SELECT 'stock_adjustment', id FROM stock_adjustments WHERE company_id = $1 AND status = 'draft' AND date BETWEEN $2::date AND $3::date`,
+    [companyId, from, to],
+  );
+  return rows.map((r) => ({ docType: r.doc_type, id: r.id }));
+}

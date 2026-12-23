@@ -1,3 +1,5 @@
+import { costCentreResponse, createCostCentreBody, listCostCentresQuery, updateCostCentreBody } from '@books/shared';
+
 import { createBankAccountBody, bankAccountResponse, listBankAccountsQuery, updateBankAccountBody } from './masters.bank-accounts.schema.js';
 import { createExpenseCategoryBody, expenseCategoryResponse, listExpenseCategoriesQuery, updateExpenseCategoryBody } from './masters.expense-categories.schema.js';
 import { createHsnCodeBody, hsnCodeResponse, listHsnCodesQuery, updateHsnCodeBody } from './masters.hsn-codes.schema.js';
@@ -144,6 +146,22 @@ export const mastersRoutes: FastifyPluginAsyncZod = async (app) => {
       create: service.createHsnCode,
       update: service.updateHsnCode,
       setStatus: service.setHsnCodeStatus,
+    },
+  });
+
+  registerMasterResource(app, {
+    path: 'cost-centres',
+    responseSchema: costCentreResponse,
+    listQuerySchema: listCostCentresQuery,
+    createBodySchema: createCostCentreBody,
+    updateBodySchema: updateCostCentreBody,
+    permissions: MASTERS_PERMISSIONS,
+    ops: {
+      list: service.listCostCentres,
+      get: service.getCostCentre,
+      create: service.createCostCentre,
+      update: service.updateCostCentre,
+      setStatus: service.setCostCentreStatus,
     },
   });
 

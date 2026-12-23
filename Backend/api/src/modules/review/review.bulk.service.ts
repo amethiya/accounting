@@ -101,6 +101,7 @@ export async function bulkApprove(ctx: ReviewCtx, idempotencyKey: string, body: 
         id: entry.id,
         outcome: 'approved',
         ...(res.voucher ? { voucher: res.voucher } : {}),
+        ...(res.item.state === 'submitted' ? { awaitingNextLevel: true } : {}),
         version: res.item.version,
       });
     } catch (err) {

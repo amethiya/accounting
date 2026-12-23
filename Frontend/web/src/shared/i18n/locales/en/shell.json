@@ -56,6 +56,10 @@
       "outstanding": {
         "label": "Outstanding",
         "description": "Receivables, payables and what falls due"
+      },
+      "tds": {
+        "label": "TDS and TCS",
+        "description": "Tax deducted on payments and collected on sales"
       }
     },
     "items": {
@@ -115,7 +119,20 @@
       "outstanding": "Outstanding",
       "fixedAssets": "Fixed assets",
       "loans": "Loans",
-      "leads": "Sales leads"
+      "leads": "Sales leads",
+      "practiceGst": "GST status",
+      "files": "Files",
+      "yearEnd": "Year-end closing",
+      "itrPack": "ITR working papers",
+      "practiceYearEnd": "Year-end status",
+      "practiceTasks": "Tasks",
+      "tdsOverview": "This quarter",
+      "tdsParties": "Parties and types",
+      "tdsSettings": "TDS settings",
+      "costCentres": "Cost centres",
+      "budgets": "Budgets",
+      "importBooks": "Bring in old books",
+      "exportBooks": "Take books out"
     },
     "followUpsDue_one": "{{count}} follow-up due",
     "followUpsDue_other": "{{count}} follow-ups due",
@@ -185,7 +202,8 @@
       "features": "Features",
       "language": "Language",
       "inventory": "Inventory",
-      "audit": "Audit log"
+      "audit": "Audit log",
+      "approvals": "Approval rules"
     },
     "description": "Everything about how your company is set up.",
     "desc": {
@@ -199,7 +217,8 @@
       "features": "Switch optional features on or off",
       "inventory": "Stock valuation method per year",
       "language": "Language for documents and new members",
-      "audit": "Who changed what, and when"
+      "audit": "Who changed what, and when",
+      "approvals": "Who must approve, by amount"
     }
   },
   "crumb": {

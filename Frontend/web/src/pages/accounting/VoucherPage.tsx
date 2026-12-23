@@ -5,6 +5,7 @@ import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'reac
 
 import { VoucherReviewPanel } from './VoucherReviewPanel.js';
 import { onAccountForPartyPath } from '../../entities/banking-on-account/index.js';
+import { useCostCentreOptions } from '../../entities/cost-centre/index.js';
 import { MANUAL_VOUCHER_DOCUMENT, postedChangeBlocked, useReviewStatus } from '../../entities/review-item/index.js';
 import {
   VoucherNumber,
@@ -360,6 +361,7 @@ function Notices({ voucher }: { voucher: VoucherDetailView }) {
 
 function Details({ voucher }: { voucher: VoucherDetailView }) {
   const { t } = useAccountingTranslation();
+  const costCentres = useCostCentreOptions();
   const dash = '—';
   // A ledger's statement shows profit figures, so the link needs `reports.view` and the profit-figure keys; without it the name is plain text.
   const canReports = useAllPermissions(PROFIT_VIEW_KEYS);
@@ -440,7 +442,16 @@ function Details({ voucher }: { voucher: VoucherDetailView }) {
                   </th>
                   <td className={REPORT_NUM}>{isPositiveMoney(line.debit) ? formatMoney(line.debit) : ''}</td>
                   <td className={REPORT_NUM}>{isPositiveMoney(line.credit) ? formatMoney(line.credit) : ''}</td>
-                  <td className="px-3 py-2 text-text-muted">{line.narration ?? ''}</td>
+                  <td className="px-3 py-2 text-text-muted">
+                    {line.narration ?? ''}
+                    {line.costCentreId ? (
+                      <span className="block text-xs text-text-subtle">
+                        {t('accounting:viewer.lines.costCentre', {
+                          name: costCentres.find((c) => c.id === line.costCentreId)?.name ?? t('accounting:entry.grid.inactiveCostCentre'),
+                        })}
+                      </span>
+                    ) : null}
+                  </td>
                 </tr>
               ))}
             </tbody>

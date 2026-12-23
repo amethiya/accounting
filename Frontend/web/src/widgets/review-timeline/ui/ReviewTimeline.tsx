@@ -25,6 +25,7 @@ const DOT: Record<ReviewEventKind, string> = {
   author_edited: 'bg-text-subtle',
   reviewer_edited: 'bg-warning',
   returned: 'bg-warning',
+  level_approved: 'bg-success',
   approved: 'bg-success',
   discarded: 'bg-text-subtle',
   voided: 'bg-danger',
@@ -94,6 +95,9 @@ export function ReviewTimeline({ itemId, renderDiff }: ReviewTimelineProps) {
                 <p className="text-sm text-text">
                   <span className="sr-only">{enumLabel(t, 'reviewEventKind', event.kind)}: </span>
                   {t(`review:timeline.title.${event.kind}`, { actor: event.actor.name })}
+                  {typeof event.details.level === 'number' && typeof event.details.total === 'number' ? (
+                    <span className="text-text-muted"> {t('review:timeline.level', { level: event.details.level, total: event.details.total })}</span>
+                  ) : null}
                   {number ? <span className="font-medium"> {t('review:timeline.asNumber', { number })}</span> : null}
                 </p>
                 <p className="text-xs text-text-muted tabular-nums">{formatDateTime(event.at)}</p>

@@ -41,6 +41,7 @@ export interface HeaderRow {
   roundOffEnabled: boolean;
   reference: string | null;
   notes: string | null;
+  costCentreId: string | null;
   grossTotal: string;
   taxableTotal: string;
   cgstTotal: string;
@@ -123,6 +124,7 @@ const HEADER_COLS: Record<keyof HeaderRow, ColKind> = {
   roundOffEnabled: 'bool',
   reference: 'text',
   notes: 'text',
+  costCentreId: 'text',
   grossTotal: 'num',
   taxableTotal: 'num',
   cgstTotal: 'num',
@@ -623,4 +625,13 @@ export async function listPayableSettlementBases(client: PoolClient, companyId: 
     id: r.id, number: r.number, date: r.date, dueDate: r.due_date, partyId: r.party_id, partyName: r.party_name,
     status: r.status, partyAmount: r.grand_total, adjustments: '0.00',
   }));
+}
+
+/** T-2003: draft expenses dated in the range, for the year-end checklist. */
+export async function listDraftIdsInRange(client: PoolClient, companyId: string, from: string, to: string): Promise<string[]> {
+  const { rows } = await client.query<{ id: string }>(
+    `SELECT id FROM expenses WHERE company_id = $1 AND status = 'draft' AND date BETWEEN $2::date AND $3::date`,
+    [companyId, from, to],
+  );
+  return rows.map((r) => r.id);
 }

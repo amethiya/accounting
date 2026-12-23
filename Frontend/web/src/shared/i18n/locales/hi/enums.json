@@ -248,7 +248,8 @@
     "returned": "लौटाया गया",
     "approved": "स्वीकृत",
     "discarded": "रद्द किया गया",
-    "voided": "निरस्त"
+    "voided": "निरस्त",
+    "level_approved": "मंज़ूरी दी गई"
   },
   "stockMovementKind": {
     "transfer_out": "Transfer out",

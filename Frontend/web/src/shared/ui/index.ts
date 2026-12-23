@@ -11,6 +11,7 @@ export * from './DecimalField.js';
 export * from './LineEditor.js';
 export * from './MoreActions.js';
 export * from './ReasonDialog.js';
+export * from './RowActionsMenu.js';
 export * from './RecordForm.js';
 export * from './RecordTable.js';
 export * from './recordColumn.js';

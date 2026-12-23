@@ -20,6 +20,10 @@ import {
   member,
   memberList,
   memberListQuery,
+  partnerInvitationIdParams,
+  partnerInvitationParams,
+  partnerMemberParams,
+  partnerMemberUserParams,
   reactivateMemberBody,
   reactivatedCaFirmMember,
   reactivatedMember,
@@ -197,6 +201,54 @@ export const usersRoutes: FastifyPluginAsyncZod = async (app) => {
     },
     controller.listAssignableRoles,
   );
+  // ---------------------------------------------------------- partners (M44)
+  app.get(
+    '/partners/:partnerId/members',
+    {
+      config: { requiredPermission: 'users.view' },
+      schema: { tags: ['users'], summary: 'The people of a partner, with their roles', params: partnerMemberParams, querystring: memberListQuery, response: { 200: memberList } },
+    },
+    controller.listMembers,
+  );
+  app.put(
+    '/partners/:partnerId/members/:userId/roles',
+    {
+      config: { requiredPermission: 'users.edit' },
+      schema: { tags: ['users'], summary: "Replace a partner member's roles", params: partnerMemberUserParams, body: setMemberRolesBody, response: { 200: member } },
+    },
+    controller.setMemberRoles,
+  );
+  app.post(
+    '/partners/:partnerId/members/:userId/deactivate',
+    {
+      config: { requiredPermission: 'users.edit' },
+      schema: { tags: ['users'], summary: "End a person's access to the partner", params: partnerMemberUserParams, response: { 200: member } },
+    },
+    controller.deactivateMember,
+  );
+  app.post(
+    '/partners/:partnerId/members/:userId/reactivate',
+    {
+      config: { requiredPermission: 'users.edit' },
+      schema: {
+        tags: ['users'],
+        summary: 'Bring a deactivated person back to the partner',
+        params: partnerMemberUserParams,
+        body: reactivateMemberBody,
+        response: { 200: reactivatedMember },
+      },
+    },
+    controller.reactivateMember,
+  );
+  app.get(
+    '/partners/:partnerId/assignable-roles',
+    {
+      config: { requiredPermission: 'users.view' },
+      schema: { tags: ['users'], summary: 'Roles that exist for a partner, each flagged with whether you can assign it', params: partnerMemberParams, response: { 200: assignableRoleList } },
+    },
+    controller.listAssignableRoles,
+  );
+
   // ------------------------------------------------ invitations (T-0703)
   const RESEND_LIMIT = {
     max: 5,
@@ -208,6 +260,7 @@ export const usersRoutes: FastifyPluginAsyncZod = async (app) => {
   for (const family of [
     { prefix: '/companies/:id', params: companyInvitationParams, idParams: companyInvitationIdParams, label: 'company' },
     { prefix: '/ca-firms/:firmId', params: caFirmInvitationParams, idParams: caFirmInvitationIdParams, label: 'CA firm' },
+    { prefix: '/partners/:partnerId', params: partnerInvitationParams, idParams: partnerInvitationIdParams, label: 'partner' },
   ] as const) {
     app.post(
       `${family.prefix}/invitations`,

@@ -152,3 +152,19 @@ export const salesDocumentLines = pgTable('sales_document_lines', {
   sourceDocumentId: uuid('source_document_id'),
   sourceLineId: uuid('source_line_id'),
 });
+
+/** M23: public links to a sales document (`0050_invoice_sharing.sql`). Only the token's hash is stored; a row is switched off, never deleted. */
+export const salesDocumentShares = pgTable('sales_document_shares', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  companyId: uuid('company_id').notNull().references(() => companies.id),
+  documentId: uuid('document_id').notNull(),
+  channel: text('channel').notNull(),
+  tokenHash: char('token_hash', { length: 64 }).notNull(),
+  expiresAt: ts('expires_at').notNull(),
+  viewCount: integer('view_count').notNull().default(0),
+  lastViewedAt: ts('last_viewed_at'),
+  revokedAt: ts('revoked_at'),
+  revokedBy: uuid('revoked_by').references(() => users.id),
+  createdBy: uuid('created_by').notNull().references(() => users.id),
+  createdAt: ts('created_at').notNull().defaultNow(),
+});

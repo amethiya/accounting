@@ -56,6 +56,10 @@
       "outstanding": {
         "label": "बकाया",
         "description": "प्राप्य, देय और जो देय होने वाला है"
+      },
+      "tds": {
+        "label": "TDS और TCS",
+        "description": "भुगतान पर काटा और बिक्री पर वसूला गया टैक्स"
       }
     },
     "items": {
@@ -115,7 +119,20 @@
       "outstanding": "बकाया",
       "fixedAssets": "स्थायी संपत्तियाँ",
       "loans": "लोन",
-      "leads": "सेल्स लीड"
+      "leads": "सेल्स लीड",
+      "practiceGst": "GST स्थिति",
+      "files": "फ़ाइलें",
+      "yearEnd": "वर्ष समापन",
+      "itrPack": "ITR वर्किंग पेपर",
+      "practiceYearEnd": "वर्ष समापन की स्थिति",
+      "practiceTasks": "कार्य",
+      "tdsOverview": "यह तिमाही",
+      "tdsParties": "पार्टियाँ और प्रकार",
+      "tdsSettings": "TDS सेटिंग",
+      "costCentres": "लागत केंद्र",
+      "budgets": "बजट",
+      "importBooks": "पुराने बहीखाते लाएँ",
+      "exportBooks": "बहीखाते बाहर ले जाएँ"
     },
     "followUpsDue_one": "{{count}} फॉलो-अप देय",
     "followUpsDue_other": "{{count}} फॉलो-अप देय",
@@ -185,7 +202,8 @@
       "features": "Features",
       "language": "Language",
       "inventory": "Inventory",
-      "audit": "ऑडिट लॉग"
+      "audit": "ऑडिट लॉग",
+      "approvals": "मंज़ूरी नियम"
     },
     "description": "आपकी कंपनी कैसे सेट अप है, यह सब यहाँ है।",
     "desc": {
@@ -199,7 +217,8 @@
       "features": "वैकल्पिक सुविधाएँ चालू या बंद करें",
       "inventory": "हर वर्ष की स्टॉक मूल्यांकन विधि",
       "language": "दस्तावेज़ों और नए सदस्यों की भाषा",
-      "audit": "किसने क्या और कब बदला"
+      "audit": "किसने क्या और कब बदला",
+      "approvals": "राशि के अनुसार किसकी मंज़ूरी चाहिए"
     }
   },
   "crumb": {

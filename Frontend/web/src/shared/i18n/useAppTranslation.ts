@@ -126,6 +126,13 @@ export function useBankingTranslation() {
   return useTranslation(BANKING_NAMESPACES);
 }
 
+/** Namespaces the Budgets screens read (T-5302): their own strings, generic actions, field-error codes and error reasons. */
+export const BUDGETS_NAMESPACES = ['budgets', 'common', 'validation', 'errors'] as const;
+
+export function useBudgetsTranslation() {
+  return useTranslation(BUDGETS_NAMESPACES);
+}
+
 /** Namespaces the Requests & queries screens read (T-1811): their own strings, enum labels, generic actions, error reasons and the review labels a linked document shares. */
 export const REQUESTS_NAMESPACES = ['requests', 'enums', 'common', 'errors', 'review'] as const;
 
@@ -136,6 +143,13 @@ export function useRequestsTranslation() {
   return useTranslation(REQUESTS_NAMESPACES);
 }
 
+/** Namespaces the firm's Tasks screens read (T-2611): their own strings, generic actions and error reasons. */
+export const TASKS_NAMESPACES = ['tasks', 'common', 'errors'] as const;
+
+export function useTasksTranslation() {
+  return useTranslation(TASKS_NAMESPACES);
+}
+
 /** Namespaces the GST screens read (T-1911): their own strings, enum labels, generic actions, field-error codes and error reasons. */
 export const GST_NAMESPACES = ['gst', 'enums', 'common', 'validation', 'errors'] as const;
 
@@ -144,6 +158,26 @@ export type GstT = TFunction<typeof GST_NAMESPACES>;
 
 export function useGstTranslation() {
   return useTranslation(GST_NAMESPACES);
+}
+
+/** Namespaces the Files screen reads (T-2601): its own strings, generic actions and error reasons. */
+export const FILES_NAMESPACES = ['files', 'common', 'errors'] as const;
+
+/** `t` as the Files screen and its helpers receive it. Keys are written with the namespace prefix. */
+export type FilesT = TFunction<typeof FILES_NAMESPACES>;
+
+export function useFilesTranslation() {
+  return useTranslation(FILES_NAMESPACES);
+}
+
+/** Namespaces the year-end closing screens read (T-2011): their own strings, enum labels, generic actions and error reasons. */
+export const YEAR_END_NAMESPACES = ['yearEnd', 'enums', 'common', 'errors'] as const;
+
+/** `t` as the year-end screens and their entity helpers receive it. Keys are written with the namespace prefix. */
+export type YearEndT = TFunction<typeof YEAR_END_NAMESPACES>;
+
+export function useYearEndTranslation() {
+  return useTranslation(YEAR_END_NAMESPACES);
 }
 
 /** Namespaces the Assets screens read: their own strings, enum labels, generic actions, field-error codes and error reasons. */
@@ -174,4 +208,21 @@ export type LeadsT = TFunction<typeof LEADS_NAMESPACES>;
 
 export function useLeadsTranslation() {
   return useTranslation(LEADS_NAMESPACES);
+}
+
+/** Namespaces the TDS and TCS screens read (T-4902): their own strings, generic actions and error reasons. */
+export const TDS_NAMESPACES = ['tds', 'common', 'errors'] as const;
+
+export function useTdsTranslation() {
+  return useTranslation(TDS_NAMESPACES);
+}
+
+/** Namespaces the screens that move books in and out read (T-2103): their own strings, enum labels, generic actions and error reasons. */
+export const BOOK_IMPORT_NAMESPACES = ['bookImport', 'enums', 'common', 'errors'] as const;
+
+/** `t` as the book import screens receive it. Keys are written with the namespace prefix. */
+export type BookImportT = TFunction<typeof BOOK_IMPORT_NAMESPACES>;
+
+export function useBookImportTranslation() {
+  return useTranslation(BOOK_IMPORT_NAMESPACES);
 }

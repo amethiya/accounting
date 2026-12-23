@@ -329,4 +329,144 @@ export const mastersEntries: FeatureEntry[] = [
       },
     },
   }),
+  webEntry({
+    id: 'web.accounting.budgets',
+    category: 'accounting',
+    route: '/budgets',
+    allOf: ['budgets.view'],
+    related: ['web.accounting.costCentres', 'web.accounting.trialBalance'],
+    en: {
+      title: 'Budgets',
+      description: 'Plan income and spending by month and compare the plan with the actual figures.',
+      synonyms: ['budget', 'budget vs actual', 'budget variance', 'spending limit', 'yearly plan', 'forecast'],
+      guide: {
+        steps: [
+          'Open Accounting, then Budgets, and choose New budget.',
+          'Give it a name and pick the financial year.',
+          'Add the ledgers you want to plan and type an amount for each month.',
+          'Save, then open the budget to see it next to the actual figures.',
+        ],
+        tips: ['Copy first month to all fills the whole year in one click.', 'A cost centre budget counts only entries tagged with that cost centre.'],
+      },
+    },
+    hi: {
+      title: 'बजट',
+      description: 'महीने के हिसाब से आय और खर्च की योजना बनाएँ और वास्तविक आँकड़ों से मिलाएँ।',
+      synonyms: ['बजट', 'budget banao', 'खर्च की सीमा', 'budget aur actual'],
+      guide: {
+        steps: [
+          'Accounting खोलें, फिर Budgets, और New budget चुनें।',
+          'नाम दें और वित्त वर्ष चुनें।',
+          'जिन लेजर की योजना बनानी है उन्हें जोड़ें और हर महीने की राशि भरें।',
+          'Save करें, फिर बजट खोलकर वास्तविक आँकड़ों से मिलाएँ।',
+        ],
+        tips: ['पहला महीना सब में भरें से पूरा साल एक क्लिक में भर जाता है।'],
+      },
+    },
+  }),
+  webEntry({
+    id: 'web.accounting.costCentres',
+    category: 'accounting',
+    route: '/masters/cost-centres',
+    allOf: MV,
+    related: ['web.accounting.budgets', 'web.accounting.ledgerMasters'],
+    en: {
+      title: 'Cost centres',
+      description: 'Branches, departments or projects whose income and spending you want to see separately.',
+      synonyms: ['cost center', 'cost centre', 'branch wise profit', 'department wise expense', 'project wise expense', 'profit centre'],
+      guide: {
+        steps: [
+          'Open Accounting, then Cost centres, and choose New cost centre.',
+          'Enter a name, such as a branch or department, and save.',
+          'Choose the cost centre on journal lines and on expenses.',
+          'See the totals under Budgets, By cost centre.',
+        ],
+        tips: ['The cost centre field appears on entries once you have made one.'],
+      },
+    },
+    hi: {
+      title: 'लागत केंद्र',
+      description: 'शाखाएँ, विभाग या प्रोजेक्ट जिनकी आय और खर्च आप अलग देखना चाहते हैं।',
+      synonyms: ['लागत केंद्र', 'cost centre banao', 'शाखा के अनुसार खर्च', 'branch ka kharcha'],
+      guide: {
+        steps: [
+          'Accounting खोलें, फिर Cost centres, और New cost centre चुनें।',
+          'शाखा या विभाग जैसा नाम भरें और सहेजें।',
+          'जर्नल की लाइनों और खर्चों पर लागत केंद्र चुनें।',
+          'Budgets में By cost centre के तहत जोड़ देखें।',
+        ],
+        tips: ['एक लागत केंद्र बनाते ही एंट्री में यह फ़ील्ड दिखने लगता है।'],
+      },
+    },
+  }),
+  webEntry({
+    id: 'web.accounting.budget.create',
+    category: 'accounting',
+    route: '/budgets/new',
+    allOf: ['budgets.view', 'budgets.create'],
+    related: ['web.accounting.budgets'],
+    en: {
+      title: 'New budget',
+      description: 'Set monthly amounts for income and spending ledgers.',
+      synonyms: ['create budget', 'add budget', 'make a budget', 'set monthly budget'],
+      guide: {
+        steps: [
+          'Open Budgets and choose New budget.',
+          'Enter a name and pick the year.',
+          'Add ledgers and type an amount for each month.',
+          'Choose Save.',
+        ],
+        tips: ['A month left empty counts as nothing planned.'],
+      },
+    },
+    hi: {
+      title: 'नया बजट',
+      description: 'आय और खर्च के लेजर की मासिक राशियाँ तय करें।',
+      synonyms: ['नया बजट बनाएँ', 'naya budget', 'budget set karo'],
+      guide: {
+        steps: [
+          'Budgets खोलें और New budget चुनें।',
+          'नाम भरें और वर्ष चुनें।',
+          'लेजर जोड़ें और हर महीने की राशि भरें।',
+          'Save दबाएँ।',
+        ],
+        tips: ['खाली महीने का मतलब है कि कुछ तय नहीं।'],
+      },
+    },
+  }),
+  webEntry({
+    id: 'web.accounting.costCentreSummary',
+    category: 'accounting',
+    route: '/budgets/cost-centres',
+    allOf: ['budgets.view'],
+    related: ['web.accounting.costCentres', 'web.accounting.budgets'],
+    en: {
+      title: 'Figures by cost centre',
+      description: 'Income, spending and what is left for each branch, department or project.',
+      synonyms: ['branch wise report', 'department wise report', 'cost centre report', 'branch profit'],
+      guide: {
+        steps: [
+          'Open Accounting, then Budgets.',
+          'Choose the By cost centre tab.',
+          'Pick the date range.',
+          'Read income, spending and what is left per cost centre.',
+        ],
+        tips: ['The last row is everything posted without a cost centre.'],
+      },
+    },
+    hi: {
+      title: 'लागत केंद्र के आँकड़े',
+      description: 'हर शाखा, विभाग या प्रोजेक्ट की आय, खर्च और बचा हुआ।',
+      synonyms: ['शाखा की रिपोर्ट', 'branch report', 'cost centre report', 'vibhag ki report'],
+      guide: {
+        steps: [
+          'Accounting खोलें, फिर Budgets।',
+          'By cost centre टैब चुनें।',
+          'तारीख सीमा चुनें।',
+          'हर लागत केंद्र की आय, खर्च और बचत देखें।',
+        ],
+        tips: ['आख़िरी पंक्ति में बिना लागत केंद्र की पोस्टिंग हैं।'],
+      },
+    },
+  }),
 ];

@@ -1,0 +1,21 @@
+{
+  "draft": "Draft. This text has not been checked by a lawyer yet.",
+  "updated": "Last changed: 23 December 2026",
+  "privacy": {
+    "title": "Privacy",
+    "lead": "This page covers this website only, not the {{productName}} app.",
+    "s1": { "title": "What we collect", "body": "Only what you type in the demo form: your name, email, who you are, and, if you add them, your phone number, business name and message. We also keep the time you agreed and your language." },
+    "s2": { "title": "Why", "body": "To reply to your request and show you the product. We do not sell it or use it for anything else." },
+    "s3": { "title": "How long", "body": "Your request is deleted automatically {{months}} months after you send it." },
+    "s4": { "title": "Your choices", "body": "You can ask us to show, correct or delete your details, or withdraw your consent. Send a message through the contact page using the same email address." },
+    "s5": { "title": "Cookies and tracking", "body": "This website sets no cookies and has no advertising or visitor tracking. If you change the colours, that choice is remembered in your own browser. To stop misuse, our server sees the internet address each request comes from." }
+  },
+  "terms": {
+    "title": "Terms",
+    "lead": "These terms cover this website only. Using the {{productName}} app has its own agreement.",
+    "s1": { "title": "Information, not advice", "body": "This website describes a product. It is not tax, legal or accounting advice." },
+    "s2": { "title": "What you see", "body": "Pictures show the app with sample data. Features may change as the product develops." },
+    "s3": { "title": "Fair use", "body": "Please do not try to break the website, or send requests on behalf of someone who has not agreed." },
+    "s4": { "title": "GST and other official names", "body": "{{productName}} is not run by, or linked to, the government or the GST portal." }
+  }
+}

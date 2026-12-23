@@ -4,6 +4,7 @@ import { purchaseConversionsRoutes } from './purchase.conversions.routes.js';
 import { purchaseDebitNotesRoutes } from './purchase.debit-notes.routes.js';
 import { purchaseOrdersRoutes } from './purchase.orders.routes.js';
 import { purchasePdfRoutes } from './purchase.pdf.routes.js';
+import './purchase.year-end-check.js';
 import type { FastifyPluginAsyncZod } from '../../common/http.js';
 
 /**

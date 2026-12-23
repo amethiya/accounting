@@ -82,6 +82,12 @@ export interface BlobDownload {
 
 type RawResult<T> = { ok: true; data: T } | { ok: false; error: ApiError };
 
+/** The `X-Scope` value for an admin-portal scope; undefined for scopes this portal does not act in. */
+export function scopeHeaderValue(scope: { scopeType: string; scopeId: string | null }): string | undefined {
+  if (scope.scopeType === 'platform') return 'platform';
+  return scope.scopeType === 'partner' && scope.scopeId ? `partner:${scope.scopeId}` : undefined;
+}
+
 function buildHeaders(options: ApiFetchOptions): Record<string, string> {
   const headers: Record<string, string> = { Accept: options.responseType === 'blob' ? '*/*' : 'application/json', ...(options.headers ?? {}) };
   // A FormData body (a file upload) sets its own multipart boundary header.
@@ -97,6 +103,11 @@ function buildHeaders(options: ApiFetchOptions): Record<string, string> {
   const companyId = options.companyId ?? session.activeCompanyId ?? undefined;
   if (companyId) {
     headers['X-Company-Id'] = companyId;
+  } else if (session.accessToken && session.defaultScope && !headers['X-Scope']) {
+    // M44: someone holding several roles has no default scope on the server, so every call names the one they signed in to.
+    // Never sent together with a company: the API refuses the pair (T-0601 D6).
+    const scope = scopeHeaderValue(session.defaultScope);
+    if (scope) headers['X-Scope'] = scope;
   }
 
   return headers;

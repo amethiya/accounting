@@ -1,0 +1,104 @@
+{
+  "page": {
+    "title": "Budgets",
+    "description": "Plan income and spending by month, then compare it with what was posted."
+  },
+  "tab": {
+    "budgets": "Budgets",
+    "costCentres": "By cost centre"
+  },
+  "wholeCompany": "Whole company",
+  "nature": {
+    "income": "Income",
+    "expense": "Spending"
+  },
+  "col": {
+    "ledger": "Ledger",
+    "total": "Total",
+    "actions": "Actions",
+    "budget": "Budget",
+    "actual": "Actual",
+    "variance": "Difference",
+    "used": "Used"
+  },
+  "list": {
+    "what": "budgets",
+    "new": "New budget",
+    "income": "Planned income",
+    "expense": "Planned spending",
+    "empty": {
+      "title": "No budgets yet",
+      "body": "Set monthly amounts for the ledgers you want to keep an eye on. You will then see how the actual figures compare."
+    }
+  },
+  "form": {
+    "create": "New budget",
+    "edit": "Edit budget",
+    "description": "Twelve monthly amounts for each income or spending ledger.",
+    "name": "Name",
+    "namePlaceholder": "e.g. Main budget",
+    "year": "Financial year",
+    "scope": "For",
+    "scopeHint": "A cost centre budget counts only entries tagged with that cost centre.",
+    "lines": "Monthly amounts",
+    "linesHint": "Leave a month empty when nothing is planned.",
+    "addLedger": "Add a ledger",
+    "noLedger": "No ledger found",
+    "emptyLines": "Add a ledger to start planning.",
+    "amountOf": "{{ledger}}, {{month}}",
+    "fill": "Copy first month to all",
+    "remove": "Remove {{ledger}}",
+    "totals": "Planned income {{income}}, planned spending {{expense}}",
+    "saved": "{{name}} saved",
+    "error": {
+      "nameRequired": "Enter a name.",
+      "nameTaken": "This year already has a budget with this name.",
+      "noLines": "Add at least one ledger.",
+      "amountInvalid": "Some amounts are not valid. Use digits with up to two decimals."
+    }
+  },
+  "report": {
+    "what": "the budget",
+    "from": "From",
+    "to": "To",
+    "actual": {
+      "income": "Actual income",
+      "expense": "Actual spending"
+    },
+    "total": {
+      "income": "Total income",
+      "expense": "Total spending"
+    },
+    "ofBudget": "Budget {{amount}}",
+    "onBudget": "On budget",
+    "better": "{{amount}} better",
+    "worse": "{{amount}} worse",
+    "notBudgeted": "Not in the budget",
+    "empty": "Nothing budgeted or posted in these months.",
+    "caption": "Budget compared with actual figures by ledger",
+    "chart": {
+      "title": "Spending by month",
+      "description": "Budget next to what was posted.",
+      "month": "Month"
+    }
+  },
+  "centres": {
+    "what": "figures by cost centre",
+    "manage": "Manage cost centres",
+    "name": "Cost centre",
+    "income": "Income",
+    "expense": "Spending",
+    "net": "What is left",
+    "none": "Without a cost centre",
+    "empty": {
+      "title": "Nothing tagged in this period",
+      "body": "Create a cost centre, then choose it on journal lines and expenses."
+    }
+  },
+  "delete": {
+    "action": "Delete budget",
+    "title": "Delete {{name}}?",
+    "body": "Only the plan is removed. Your posted entries do not change.",
+    "done": "Budget deleted"
+  }
+}

@@ -1,5 +1,6 @@
 import {
   gstDriftView,
+  practiceGstStatusResponse,
   gstRateClassificationsResponse,
   gstReturnListResponse,
   gstReturnPeriodView,
@@ -20,6 +21,8 @@ import {
   itcMatchSummaryView,
 } from '@books/shared';
 import type {
+  PracticeGstStatusFilter,
+  PracticeGstStatusResponse,
   CreateGstVoucherBody,
   GstDriftView,
   GstReturnListResponse,
@@ -47,6 +50,7 @@ import type { z } from 'zod';
 
 import { apiFetch, apiFetchBlob } from './client.js';
 import type { BlobDownload } from './client.js';
+import type { ActingContext } from '../model/session.store.js';
 
 /**
  * The company GST API (T-1901 #1-#8, T-1902 #1-#3), all under `/gst`. Parsed with `@books/shared` in dev builds only,
@@ -275,7 +279,31 @@ export async function createGstVoucher(period: string, body: CreateGstVoucherBod
   );
 }
 
+// ------------------------------------------------------------------------------ practice board (T-1908 #8, T-1915)
+
+export interface PracticeGstStatusParams {
+  /** Always a month; the server maps a quarterly client to its quarter. */
+  period: string;
+  status?: PracticeGstStatusFilter;
+  search?: string;
+  page?: number;
+  pageSize?: number;
+}
+
+/** `GET /practice/gst/status`: every reachable client's GSTR-1 and GSTR-3B for a month. Names its firm explicitly, like the other practice reads. */
+export async function getPracticeGstStatus(firmId: string, params: PracticeGstStatusParams, signal?: AbortSignal): Promise<PracticeGstStatusResponse> {
+  const acting: ActingContext = { kind: 'scope', scopeType: 'ca_firm', scopeId: firmId };
+  const qs = new URLSearchParams({ period: params.period });
+  if (params.status) qs.set('status', params.status);
+  if (params.search) qs.set('search', params.search);
+  if (params.page) qs.set('page', String(params.page));
+  if (params.pageSize) qs.set('pageSize', String(params.pageSize));
+  return checked(practiceGstStatusResponse, await apiFetch<unknown>(`/practice/gst/status?${qs.toString()}`, { acting, signal }), 'GET /practice/gst/status');
+}
+
 export const gstKeys = {
+  practiceStatus: (firmId: string, params: PracticeGstStatusParams) =>
+    ['gst', 'practice', firmId, params.period, params.status ?? '', params.search ?? '', params.page ?? 1, params.pageSize ?? 50] as const,
   gstr3b: (companyKey: string, period: string) => ['gst', companyKey, 'gstr3b', period] as const,
   returns: (companyKey: string, fy: number | undefined) => ['gst', companyKey, 'returns', fy ?? 'current'] as const,
   returnPeriod: (companyKey: string, type: string, period: string) => ['gst', companyKey, 'return', type, period] as const,
