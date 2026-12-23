@@ -546,6 +546,11 @@ export const ERROR_REASONS = [
   'MODULE_VERSION_CONFLICT',
   'MODULE_STATE_INVALID',
   'MODULE_NAME_TAKEN',
+  // Fixed assets
+  'ASSET_NOTHING_DUE',
+  'ASSET_FIGURES_LOCKED',
+  'ASSET_RUN_NOT_LATEST',
+  'ASSET_DISPOSAL_DATE_INVALID',
 ] as const;
 
 export type ErrorReason = (typeof ERROR_REASONS)[number];
@@ -768,6 +773,7 @@ export interface ReasonsWithParams {
   AUDIT_EXPORT_TOO_LARGE: { rows: number; limit: number };
   MODULE_VERSION_CONFLICT: { current: number };
   MODULE_NAME_TAKEN: { name: string };
+  ASSET_DISPOSAL_DATE_INVALID: { after: string };
 }
 
 /** Compile-time guard: every key above must be a real reason. */

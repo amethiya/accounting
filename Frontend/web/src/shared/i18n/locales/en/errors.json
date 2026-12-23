@@ -17,6 +17,10 @@
     "INTERNAL": "Something went wrong on our side. Please try again."
   },
   "reason": {
+    "ASSET_NOTHING_DUE": "There is no depreciation to charge up to this date.",
+    "ASSET_FIGURES_LOCKED": "Depreciation is already posted for this asset. Undo it before changing cost, dates or method.",
+    "ASSET_RUN_NOT_LATEST": "Only the latest depreciation run can be undone, and not after one of its assets was disposed of.",
+    "ASSET_DISPOSAL_DATE_INVALID": "The disposal date must be after {{after}}, the last day depreciation was charged.",
     "MODULE_FEATURE_DISABLED": "This feature is switched off for this company. Turn it on under Settings, Features.",
     "MODULE_RECORD_NOT_FOUND": "This record no longer exists.",
     "MODULE_VERSION_CONFLICT": "Someone else changed this record. Reload it and try again.",

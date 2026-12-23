@@ -145,3 +145,13 @@ export type GstT = TFunction<typeof GST_NAMESPACES>;
 export function useGstTranslation() {
   return useTranslation(GST_NAMESPACES);
 }
+
+/** Namespaces the Assets screens read: their own strings, enum labels, generic actions, field-error codes and error reasons. */
+export const ASSETS_NAMESPACES = ['assets', 'enums', 'common', 'validation', 'errors'] as const;
+
+/** `t` as the Assets screens receive it. Keys are written with the namespace prefix. */
+export type AssetsT = TFunction<typeof ASSETS_NAMESPACES>;
+
+export function useAssetsTranslation() {
+  return useTranslation(ASSETS_NAMESPACES);
+}

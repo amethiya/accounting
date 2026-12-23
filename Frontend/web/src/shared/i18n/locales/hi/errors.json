@@ -17,6 +17,10 @@
     "INTERNAL": "Something went wrong on our side. Please try again."
   },
   "reason": {
+    "ASSET_NOTHING_DUE": "इस तारीख तक कोई मूल्यह्रास बाकी नहीं है।",
+    "ASSET_FIGURES_LOCKED": "इस संपत्ति का मूल्यह्रास पोस्ट हो चुका है। लागत, तारीख या विधि बदलने से पहले उसे वापस लें।",
+    "ASSET_RUN_NOT_LATEST": "सिर्फ़ सबसे नया मूल्यह्रास वापस हो सकता है, और तब नहीं जब उसकी कोई संपत्ति निपटाई जा चुकी हो।",
+    "ASSET_DISPOSAL_DATE_INVALID": "निपटान की तारीख {{after}} के बाद की होनी चाहिए, जिस दिन तक मूल्यह्रास लगा है।",
     "MODULE_FEATURE_DISABLED": "यह सुविधा इस कंपनी के लिए बंद है। इसे Settings में Features से चालू करें।",
     "MODULE_RECORD_NOT_FOUND": "यह रिकॉर्ड अब मौजूद नहीं है।",
     "MODULE_VERSION_CONFLICT": "यह रिकॉर्ड किसी और ने बदल दिया है। दोबारा लोड करके फिर कोशिश करें।",

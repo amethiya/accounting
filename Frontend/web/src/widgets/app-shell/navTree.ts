@@ -91,6 +91,7 @@ export type NavLeafId =
   | 'practiceClients'
   | 'practiceReview'
   | 'practiceTeam'
+  | 'fixedAssets'
   | 'settings';
 
 /** A specialist feature, gated straight on its company switch (`GET /settings/document-defaults`). */
@@ -272,6 +273,7 @@ export const NAV_SECTIONS: NavSection[] = [
       { id: 'trialBalance', path: '/accounting/trial-balance', permission: 'reports.view', allOf: PROFIT_FIGURE_KEYS },
       { id: 'chartOfAccounts', path: '/masters/ledger-groups', permission: 'masters.view' },
       { id: 'ledgerMasters', path: '/masters/ledgers', permission: 'masters.view' },
+      { id: 'fixedAssets', path: '/fixed-assets/register', permission: 'fixedassets.view', feature: 'module.fixed_assets', matchPrefixes: ['/fixed-assets'] },
       { id: 'taxRates', path: '/masters/tax-rates', permission: 'masters.view' },
       { id: 'hsnCodes', path: '/masters/hsn-codes', permission: 'masters.view' },
       { id: 'accountingSettings', path: '/accounting/settings', permission: 'accounting.view' },

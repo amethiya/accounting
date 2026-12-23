@@ -112,7 +112,8 @@
     "expenses": "Expenses",
     "gst": "GST",
     "reports": "Reports",
-    "expense": "Expenses"
+    "expense": "Expenses",
+    "fixedassets": "Fixed assets"
   },
   "entity": {
     "company": "Company",
@@ -136,7 +137,10 @@
     "user_session": "Session",
     "audit_log": "Audit log",
     "ca_firm": "CA firm",
-    "expense_receipt": "Expense receipt"
+    "expense_receipt": "Expense receipt",
+    "fixed_asset": "Fixed asset",
+    "asset_category": "Asset category",
+    "depreciation_run": "Depreciation run"
   },
   "action": {
     "auth_login": "Signed in",

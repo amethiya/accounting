@@ -38,23 +38,29 @@ export interface RecordFormProps<V extends RecordValues, B> {
   initial: V;
   /** The shared request schema: the same rules the server applies. */
   schema: ZodType<B, ZodTypeDef, unknown>;
-  /** Form values to the request body. The default sends blanks as `null` and integers as numbers. */
+  /** Form values to the request body. The default sends blanks as `null`, integers as numbers and a picked record as its id. */
   toBody?: ((values: V) => unknown) | undefined;
   /** Throw to keep the form open; an `ApiError` is shown on the fields it names, or above the form. */
   onSubmit: (body: B, values: V) => Promise<unknown>;
   onCancel?: (() => void) | undefined;
+  /** Fills other fields when one changes; answers the patch to apply. */
+  derive?: ((patch: Partial<V>, values: V) => Partial<V>) | undefined;
+  /** Form-only fields that are not part of the request. */
+  omit?: readonly (keyof V & string)[] | undefined;
   submitLabel?: string | undefined;
   columns?: 1 | 2 | 3;
   /** Extra content under the fields (line editors, live totals). */
   children?: ((values: V, set: (patch: Partial<V>) => void, errorOf: (path: string) => string | undefined) => ReactNode) | undefined;
 }
 
-function defaultBody<V extends RecordValues>(fields: RecordField<V>[], values: V): RecordValues {
-  const body = blankToNull(values);
+function defaultBody<V extends RecordValues>(fields: RecordField<V>[], values: V, omit: readonly string[] = []): RecordValues {
+  // A picked record (party, account, item) is held as `{ id, name }` and sent as its id.
+  const body = Object.fromEntries(Object.entries(blankToNull(values)).map(([k, v]) => [k, v !== null && typeof v === 'object' && 'id' in v ? v.id : v]));
   for (const f of fields) {
     const v = body[f.name];
     if (f.kind === 'integer' && typeof v === 'string') body[f.name] = Number(v);
   }
+  for (const name of omit) delete body[name];
   return body;
 }
 
@@ -62,7 +68,7 @@ function defaultBody<V extends RecordValues>(fields: RecordField<V>[], values: V
  * A create or edit form described by data: labelled fields, the shared Zod schema and one submit. Validation messages,
  * server field errors and the discard question behave the same on every specialist screen.
  */
-export function RecordForm<V extends RecordValues, B>({ fields, initial, schema, toBody, onSubmit, onCancel, submitLabel, columns = 2, children }: RecordFormProps<V, B>) {
+export function RecordForm<V extends RecordValues, B>({ fields, initial, schema, toBody, onSubmit, onCancel, derive, omit, submitLabel, columns = 2, children }: RecordFormProps<V, B>) {
   const { t } = useAppTranslation(['common', 'errors', 'validation', 'masters']);
   const fieldError = useFieldErrorText();
   const [values, setValues] = useState<V>(initial);
@@ -72,7 +78,8 @@ export function RecordForm<V extends RecordValues, B>({ fields, initial, schema,
   const [dirty, setDirty] = useState(false);
   const [asking, setAsking] = useState(false);
 
-  const set = (patch: Partial<V>) => {
+  const set = (change: Partial<V>) => {
+    const patch = derive ? derive(change, values) : change;
     setDirty(true);
     setValues((prev) => ({ ...prev, ...patch }));
     setErrors((prev) => {
@@ -87,13 +94,12 @@ export function RecordForm<V extends RecordValues, B>({ fields, initial, schema,
     event.preventDefault();
     event.stopPropagation();
     setBanner(null);
-    const parsed = schema.safeParse(toBody ? toBody(values) : defaultBody(fields, values));
+    const parsed = schema.safeParse(toBody ? toBody(values) : defaultBody(fields, values, omit));
     if (!parsed.success) {
       const next: Record<string, string> = {};
       for (const issue of parsed.error.issues) next[issue.path.join('.')] ??= zodIssueToken(issue);
       setErrors(next);
-      const unseen = Object.keys(next).filter((path) => !fields.some((f) => f.name === path) && !children);
-      setBanner(t(unseen.length > 0 ? 'errors:code.VALIDATION_FAILED' : 'errors:reason.REQUEST_VALIDATION_FAILED'));
+      setBanner(t('errors:reason.REQUEST_VALIDATION_FAILED'));
       return;
     }
     setErrors({});

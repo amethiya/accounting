@@ -68,7 +68,7 @@ export const COMPANY_FEATURES = [
   { key: 'multi_godown', module: 'inventory', default: false, available: true },
   { key: 'cost_centres', module: 'masters', default: false, available: false },
   // Specialist features: off until the company switches them on; the menu shows them only then.
-  { key: 'fixed_assets', module: 'fixedassets', default: false, available: false },
+  { key: 'fixed_assets', module: 'fixedassets', default: false, available: true },
   { key: 'loans', module: 'loans', default: false, available: false },
   { key: 'crm', module: 'crm', default: false, available: false },
   { key: 'payroll', module: 'payroll', default: false, available: false },

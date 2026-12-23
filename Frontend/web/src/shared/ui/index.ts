@@ -16,3 +16,4 @@ export * from './recordColumn.js';
 export * from './ReportErrorState.js';
 export * from './MasterStatusChip.js';
 export * from './PoweredBy.js';
+export * from './VoucherLink.js';

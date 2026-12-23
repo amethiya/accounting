@@ -112,7 +112,8 @@
     "expenses": "खर्च",
     "gst": "GST",
     "reports": "रिपोर्ट",
-    "expense": "खर्च"
+    "expense": "खर्च",
+    "fixedassets": "स्थायी संपत्तियाँ"
   },
   "entity": {
     "company": "कंपनी",
@@ -136,7 +137,10 @@
     "user_session": "सत्र",
     "audit_log": "ऑडिट लॉग",
     "ca_firm": "CA फ़र्म",
-    "expense_receipt": "खर्च की रसीद"
+    "expense_receipt": "खर्च की रसीद",
+    "fixed_asset": "स्थायी संपत्ति",
+    "asset_category": "संपत्ति श्रेणी",
+    "depreciation_run": "मूल्यह्रास"
   },
   "action": {
     "auth_login": "साइन इन किया",
