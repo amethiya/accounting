@@ -5,7 +5,7 @@ import type { PoolClient } from 'pg';
 import { REACH, reachOf, type FirmScope } from './customer-portal.uploads.repository.js';
 import { escapeLike } from '../../lib/sql.js';
 
-/** SQL for the firm's list of customers and the logins it gave out (0072). No business rules. */
+/** SQL for the firm's list of customers and the logins it gave out (0077). No business rules. */
 
 // ----------------------------------------------------------------- customers
 

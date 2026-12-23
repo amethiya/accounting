@@ -4,7 +4,7 @@ import { scopeType } from './enums.ts';
 import { users } from './identity.ts';
 import { caFirms, companies } from './tenancy.ts';
 
-/** The customer portal. `0072_customer_portal.sql` is the source of truth (checks, partial indexes, forced RLS). */
+/** The customer portal. `0077_customer_portal.sql` is the source of truth (checks, partial indexes, forced RLS). */
 export const portalLogins = pgTable(
   'portal_logins',
   {
