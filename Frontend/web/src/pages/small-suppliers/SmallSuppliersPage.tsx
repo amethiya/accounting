@@ -68,6 +68,7 @@ export function SmallSuppliersPage() {
       </div>
       <Alert tone="info" title={t('smallSuppliers:rule.title')} description={t('smallSuppliers:rule.body')} />
       <SegmentedControl
+        className="self-start"
         aria-label={t('smallSuppliers:view.label')}
         options={(['bills', 'suppliers'] as const).map((v) => ({
           value: v,

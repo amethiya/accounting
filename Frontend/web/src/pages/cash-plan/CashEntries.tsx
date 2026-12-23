@@ -65,7 +65,7 @@ export function CashEntries({ entries }: { entries: readonly CashEntryView[] }) 
             col('kind', t('cashPlan:entries.kind'), (r) => (r.number ? `${t(`cashPlan:kind.${r.kind}`)} · ${r.number}` : t(`cashPlan:kind.${r.kind}`)), { mobile: 'subtitle' }),
             col(
               'direction',
-              t('cashPlan:entries.label'),
+              t('cashPlan:items.direction'),
               (r) => (
                 <div className="flex flex-wrap gap-1">
                   <StatusChip tone={r.direction === 'in' ? 'success' : 'neutral'}>{t(`cashPlan:entries.${r.direction}`)}</StatusChip>

@@ -45,7 +45,7 @@ Full history: `docs/progress-history.md` · Ticket-level events: `docs/build-log
 - Step 22 (M26 plans, trials, limits, bills, test payments; T-2201–T-2204) is built with tests on `claude/project-thread-e88n3i`, waiting for the combined pull request. Reviewed once: five findings, all fixed with tests; no second review round. Q-PLAN-12/13/14 are pending sync to the PO artifact.
 - M28–M36 specialist features (fixed assets, sales leads, loans, payroll, foreign currency, projects, procurement, shop billing, manufacturing): built with API, permission and screen tests on `claude/project-thread-aq1fq9`, migrations 0058–0066, for the combined pull request. Each is off until turned on under Settings, Features. No reviewer verdict, no browser check. As built and limits: `v2.md` in each folder under `docs/features/`. An accountant should check the PF and ESI rates and the export entries in GSTR-1.
 
-- Small supplier payments, tax notices and cash in the next 90 days: T-5701 to T-5703 built with tests (migrations 0081 to 0083), waiting for the pull request and a review. A chartered accountant should confirm the 45-day rule. As built: `docs/features/{small-suppliers,tax-notices,cash-plan}/v2.md`.
+- Small supplier payments, tax notices and cash in the next 90 days: T-5701 to T-5703 built with tests (migrations 0110 to 0112), waiting for the pull request and a review. A chartered accountant should confirm the 45-day rule. As built: `docs/features/{small-suppliers,tax-notices,cash-plan}/v2.md`.
 
 ## Phase 2 (deferred by PO, 2026-10-29)
 - T-1915 web practice GST status board: built 2026-12-23 (`/practice/gst`), awaiting review. Other remaining GST extras stay in Phase 2.
