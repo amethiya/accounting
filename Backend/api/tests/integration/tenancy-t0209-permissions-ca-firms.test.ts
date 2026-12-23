@@ -36,7 +36,5 @@ afterAll(async () => {
 
 runPermissionMatrix({
   getApp: () => app,
-  getAdminClient: () => adminClient,
-  getDemo: () => demo,
   routes: buildCaFirmRoutes(() => demo),
 });

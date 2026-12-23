@@ -25,8 +25,10 @@ import { AUDIT_ACTIONS } from '../../src/common/audit-contract.js';
  * caller (Partner Admin, creating a company under their own partner).
  */
 
-/** 20 base ledgers (cash, tax, rounding, ...: `BASE_LEDGER_DEFAULTS`) plus one per default expense category (25). */
-const DEFAULT_LEDGERS = 45;
+/** What `provisionCompanyDefaults` itself reports: 4 base ledgers plus one per default expense category (25). */
+const PROVISIONED_LEDGERS = 29;
+/** What a new company ends up with: those plus the 16 GST, TDS and TCS ledgers. */
+const DEFAULT_LEDGERS = PROVISIONED_LEDGERS + 16;
 
 let app: FastifyInstance;
 let adminClient: Client;
@@ -113,7 +115,7 @@ describe('T-0301 AC 6 — POST /companies provisions defaults in the same transa
       await client.query('BEGIN');
       await setSessionVars(client, { userId: partnerAdminUserId, scopeType: 'platform', companyId, partnerId: null, caFirmId: null });
       const counts = await mastersService.provisionCompanyDefaults(client, companyId, { userId: partnerAdminUserId });
-      expect(counts).toEqual({ ledgerGroups: 26, ledgers: DEFAULT_LEDGERS, taxRates: 10, expenseCategories: 25 });
+      expect(counts).toEqual({ ledgerGroups: 26, ledgers: PROVISIONED_LEDGERS, taxRates: 10, expenseCategories: 25 });
       await client.query('COMMIT');
     } finally {
       client.release();
@@ -180,7 +182,7 @@ describe('T-0301 — FK-ordering regression (T-0210 shape): provisioning outside
       await client.query('BEGIN');
       await setSessionVars(client, { userId: partnerAdminUserId, scopeType: 'partner', companyId, partnerId, caFirmId: null });
       const counts = await mastersService.provisionCompanyDefaults(client, companyId, { userId: partnerAdminUserId });
-      expect(counts).toEqual({ ledgerGroups: 26, ledgers: DEFAULT_LEDGERS, taxRates: 10, expenseCategories: 25 });
+      expect(counts).toEqual({ ledgerGroups: 26, ledgers: PROVISIONED_LEDGERS, taxRates: 10, expenseCategories: 25 });
       await client.query('COMMIT');
     } finally {
       client.release();
@@ -294,7 +296,7 @@ describe('T-0301 reviewer finding 6 — a case-only rename of a system row survi
       await client.query('BEGIN');
       await setSessionVars(client, { userId: partnerAdminUserId, scopeType: 'platform', companyId, partnerId: null, caFirmId: null });
       const counts = await mastersService.provisionCompanyDefaults(client, companyId, { userId: partnerAdminUserId });
-      expect(counts).toEqual({ ledgerGroups: 26, ledgers: DEFAULT_LEDGERS, taxRates: 10, expenseCategories: 25 });
+      expect(counts).toEqual({ ledgerGroups: 26, ledgers: PROVISIONED_LEDGERS, taxRates: 10, expenseCategories: 25 });
       await client.query('COMMIT');
     } finally {
       client.release();
