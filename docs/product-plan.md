@@ -280,7 +280,7 @@ Status verified against `Backend/api/src/modules`, `Frontend/web/src`, `Frontend
 | M34 | Procurement and vendor management | T4 | Not started | M6, M14 |
 | M35 | POS | T4 | Not started | M5, M12, M14 |
 | M36 | Manufacturing — BOM and work orders | T4 | Not started | M14 |
-| M37 | Mobile app | T3 | Not started (final) | M3–M12, M40 |
+| M37 | Mobile app | T3 | In progress (T-5201) | M3–M12, M40 |
 | **M38** | **i18n foundation and motion system** | T0 | Not started (prerequisite) | M0.5 |
 | **M39** | **Practice access and client engagements** (fixes #34, staff-client assignment, client revoke, PRD §2.4 seed reconciliation) | T0 | Not started (prerequisite) | M0.3 |
 | **M40** | **Review pipeline** (submit → review → post engine and company-side UI) | T1 | Not started | M3, M4, M39 |

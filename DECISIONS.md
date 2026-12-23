@@ -1513,3 +1513,8 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - M44 · A duplicate client is looked for only among the firm's own clients, so one firm can never learn another firm's client list.
 - M44 · The admin portal sends `X-Scope` on every call and finds the scope itself when login returns none (an owner holds two roles). An account with no platform or partner role is refused and signed out.
 - M44 · For a CA firm or company scope the partner list is empty and one partner is 404, the same as `/partners`; no existence is disclosed.
+## T-5201
+- T-5201 · `Frontend/mobile` is its own pnpm root linking the shared packages — as a workspace member its React 19 types broke the web portals' typecheck.
+- T-5201 · Wording, formats and brand defaults are read from `Frontend/web/src` through one file (`src/shared/webShared.ts`) — avoids a second copy of every error and status text.
+- T-5201 · First version is approvals, bills and bill photos only, not all of PRD §6 — that is what the PO asked for.
+- T-5201 · Phone tests use jest-expo, not Vitest — React Native's own test kit supports only Jest.
