@@ -30,7 +30,7 @@ export function PosSettingsPage() {
           { name: 'cashLedgerId', label: t('pos:settings.cash'), type: 'custom', required: true, render: ({ value, onChange }) => account(value, onChange, false) },
           { name: 'upiLedgerId', label: t('pos:settings.upi'), type: 'custom', hint: t('pos:settings.methodHint'), render: ({ value, onChange }) => account(value, onChange, true) },
           { name: 'cardLedgerId', label: t('pos:settings.card'), type: 'custom', hint: t('pos:settings.methodHint'), render: ({ value, onChange }) => account(value, onChange, true) },
-          { name: 'maxDiscountPercent', label: t('pos:settings.maxDiscount'), type: 'rate', hint: t('pos:settings.maxHint') },
+          { name: 'maxDiscountPercent', label: t('pos:settings.maxDiscount'), type: 'percent', hint: t('pos:settings.maxHint') },
           { name: 'receiptNote', label: t('pos:settings.note'), type: 'text', validation: { maxLength: 300 }, wide: true },
         ]}
       />

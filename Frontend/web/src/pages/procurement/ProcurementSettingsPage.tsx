@@ -25,8 +25,8 @@ export function ProcurementSettingsPage() {
         fields={[
           { name: 'autoApproveBelow', label: t('procurement:settings.autoApproveBelow'), type: 'money', hint: t('procurement:settings.autoHint') },
           { name: 'allowSelfApproval', label: t('procurement:settings.allowSelfApproval'), type: 'checkbox' },
-          { name: 'quantityTolerance', label: t('procurement:settings.quantityTolerance'), type: 'rate', required: true },
-          { name: 'rateTolerance', label: t('procurement:settings.rateTolerance'), type: 'rate', required: true },
+          { name: 'quantityTolerance', label: t('procurement:settings.quantityTolerance'), type: 'percent', required: true },
+          { name: 'rateTolerance', label: t('procurement:settings.rateTolerance'), type: 'percent', required: true },
           { name: 'holdBills', label: t('procurement:settings.holdBills'), type: 'checkbox', wide: true },
         ]}
       />

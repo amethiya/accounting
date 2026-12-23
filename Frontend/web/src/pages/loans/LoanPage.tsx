@@ -231,7 +231,7 @@ export function LoanPage() {
           }}
           fields={[
             { name: 'effectiveOn', label: t('loans:rate.effectiveOn'), type: 'date', required: true },
-            { name: 'annualRate', label: t('loans:field.annualRate'), type: 'rate', required: true },
+            { name: 'annualRate', label: t('loans:field.annualRate'), type: 'percent', required: true },
             { name: 'emi', label: t('loans:col.newEmi'), type: 'money', hint: t('loans:hint.emi') },
           ]}
         />

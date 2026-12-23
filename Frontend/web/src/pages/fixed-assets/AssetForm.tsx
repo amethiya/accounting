@@ -58,7 +58,7 @@ export function AssetForm({ categories, asset, onSubmit, onCancel }: AssetFormPr
         { name: 'method', label: t('assets:field.method'), type: 'select', required: true, disabled: locked, options: [{ value: 'slm', label: t('assets:method.slm') }, { value: 'wdv', label: t('assets:method.wdv') }] },
         { name: 'lifeYears', label: t('assets:field.lifeYears'), type: 'text', required: true, disabled: locked, validation: { maxLength: 6 } },
         { name: 'residualValue', label: t('assets:field.residualValue'), type: 'money', disabled: locked },
-        { name: 'wdvRate', label: t('assets:field.wdvRate'), type: 'rate', disabled: locked, hint: t('assets:hint.wdvRate'), show: (v) => v.method === 'wdv' },
+        { name: 'wdvRate', label: t('assets:field.wdvRate'), type: 'percent', disabled: locked, hint: t('assets:hint.wdvRate'), show: (v) => v.method === 'wdv' },
         { name: 'openingAccumulated', label: t('assets:field.openingAccumulated'), type: 'money', disabled: locked, hint: t('assets:hint.opening') },
         { name: 'openingAsOf', label: t('assets:field.openingAsOf'), type: 'date', disabled: locked },
         { name: 'supplierId', label: t('assets:field.supplier'), type: 'custom', render: ({ value, onChange }) => <PartySelect type="supplier" value={value as PartyOption | null} onChange={onChange} /> },

@@ -106,7 +106,7 @@ export function LoansPage() {
             { name: 'name', label: t('loans:field.name'), type: 'text', required: true, validation: { maxLength: 120 } },
             { name: 'kind', label: t('loans:field.kind'), type: 'select', required: true, options: (['business', 'personal'] as const).map((v) => ({ value: v, label: t(`loans:kind.${v}`) })) },
             { name: 'principal', label: t('loans:field.principal'), type: 'money', required: true, hint: t('loans:hint.principal') },
-            { name: 'annualRate', label: t('loans:field.annualRate'), type: 'rate', required: true },
+            { name: 'annualRate', label: t('loans:field.annualRate'), type: 'percent', required: true },
             { name: 'months', label: t('loans:field.months'), type: 'number', required: true, validation: { maxLength: 3 } },
             { name: 'emi', label: t('loans:field.emi'), type: 'money', hint: t('loans:hint.emi') },
             { name: 'startDate', label: t('loans:field.startDate'), type: 'date', required: true },

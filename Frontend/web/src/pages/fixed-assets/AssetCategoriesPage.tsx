@@ -91,9 +91,9 @@ export function AssetCategoriesPage() {
             { name: 'name', label: t('assets:field.name'), type: 'text', required: true, validation: { maxLength: 120 } },
             { name: 'method', label: t('assets:field.method'), type: 'select', required: true, options: [{ value: 'slm', label: t('assets:method.slm') }, { value: 'wdv', label: t('assets:method.wdv') }] },
             { name: 'lifeYears', label: t('assets:field.lifeYears'), type: 'text', required: true, validation: { maxLength: 6 } },
-            { name: 'residualPercent', label: t('assets:field.residualPercent'), type: 'text', required: true, validation: { maxLength: 8 } },
+            { name: 'residualPercent', label: t('assets:field.residualPercent'), type: 'percent', required: true, validation: { maxLength: 8 } },
             { name: 'wdvRate', label: t('assets:field.wdvRate'), type: 'text', validation: { maxLength: 8 }, hint: t('assets:hint.wdvRate'), show: (v) => v.method === 'wdv' },
-            { name: 'taxRate', label: t('assets:field.taxRate'), type: 'text', validation: { maxLength: 8 }, hint: t('assets:hint.taxRate') },
+            { name: 'taxRate', label: t('assets:field.taxRate'), type: 'percent', validation: { maxLength: 8 }, hint: t('assets:hint.taxRate') },
             {
               name: 'assetLedgerId',
               label: t('assets:field.assetLedger'),
