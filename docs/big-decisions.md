@@ -345,6 +345,7 @@ Small and medium decisions are in `DECISIONS.md`. Full option wording for each I
 - **Recommendation:** A. Lets M26 be built before prices are final.
 - **Why it is big:** Pricing.
 - **Status:** `built-on-recommendation` (was blocked; unblocked 2026-10-24 evening)
+- **PO answer (2026-12-23):** two plans, Silver ₹2,000 and Gold ₹5,000 per month, GST on top; Gold adds budgets, approval levels, custom roles, group reports and the AI helper. Still open: prices for accounting firms, the GST rate, the payment company.
 - **Affects:** M26 seed (step 22)
 
 ### 31. Q-PLAN-02 · Wholesale pricing metric (platform to partner).
@@ -458,6 +459,39 @@ Small and medium decisions are in `DECISIONS.md`. Full option wording for each I
 - **Why it is big:** Pricing.
 - **Status:** `built-on-recommendation` (was blocked; unblocked 2026-10-24 evening)
 - **Affects:** M26 seat counting
+
+### 40a. Q-PLAN-12 · What happens to a customer without a plan?
+
+- A. Nothing is limited and nothing is billed; our team gives the first plan **(recommended)**
+- B. Read-only until a plan is chosen
+- C. Everyone starts on a trial automatically
+
+- **Recommendation:** A. Existing customers keep working on the day this goes live.
+- **Why it is big:** Revenue; until a plan is given, use is free.
+- **Status:** `built-on-recommendation` (2026-12-23, artifact sync pending)
+- **Affects:** T-2202, T-2203
+
+### 40b. Q-PLAN-13 · An accounting firm does not pay. What about its clients?
+
+- A. The firm's people can only read; the clients' own users carry on **(recommended)**
+- B. The firm and all its clients can only read
+- C. Only a warning
+
+- **Recommendation:** A. A business should not lose its books because its accountant is late.
+- **Why it is big:** Pricing and access.
+- **Status:** `built-on-recommendation` (2026-12-23, artifact sync pending)
+- **Affects:** T-2202
+
+### 40c. Q-PLAN-14 · Price when a plan changes in the middle of a paid period.
+
+- A. No part-period sums: the new price starts with the next bill **(recommended)**
+- B. Charge or credit the difference for the remaining days
+
+- **Recommendation:** A. Easy to explain, and no credit notes.
+- **Why it is big:** Pricing.
+- **Status:** `built-on-recommendation` (2026-12-23, artifact sync pending)
+- **As built:** a free plan has no paid time, so an upgrade from it starts as soon as its bill is paid.
+- **Affects:** T-2203
 
 ## White-label (M27, M44)
 
@@ -861,6 +895,16 @@ Small and medium decisions are in `DECISIONS.md`. Full option wording for each I
 - **Why it is big:** it widens who may approve client documents.
 - **Status:** `built-on-recommendation`
 - **Affects:** T-5301. Isolated in the role check of `review.approvals.service.ts`.
+
+### Q-CON-01 · Who sees a group of companies?
+
+- A. Only the person who made it; each report checks that person's rights in every company **(recommended)**
+- B. Everyone who can open all the companies in it
+
+- **Recommendation:** A.
+- **Why it is big:** a shared group tells people which other companies belong together.
+- **Status:** `built-on-recommendation`
+- **Affects:** T-5303. Isolated in the row rules of migration 0055 and the owner check in `consolidation.repository.ts`.
 ### 74. Q-SHARE-01 · Who can open a shared invoice link?
 
 - A. Anyone holding the link, for 90 days or until it is switched off **(recommended)**
@@ -948,3 +992,24 @@ Small and medium decisions are in `DECISIONS.md`. Full option wording for each I
 - **Why it is big:** filing needs a paid provider, credentials and legal responsibility.
 - **Status:** `built-on-recommendation`
 - **Affects:** T-4901, T-4902.
+
+### Q-AI-01 · Who may use Ask for help, and what is shared with a language model?
+
+- A. Every signed-in person; a model would see only the question and the app's own guides; nothing is stored **(recommended)**
+- B. Only roles given a new permission
+- C. A model may also read the company's figures to answer questions about them
+
+- **Recommendation:** A.
+- **Why it is big:** what leaves the app once a real model is connected, and its cost.
+- **Status:** `built-on-recommendation`
+- **Affects:** T-5304. Isolated in `assistant.provider.ts` and the route's `selfService` flag.
+
+### Q-CRL-01 · What happens to a custom role when the plan no longer includes custom roles, or the partner stops offering a role?
+
+- A. People keep the role they have; it can be deleted but not changed or newly made **(recommended)**
+- B. Move them to the nearest ready-made role and tell the owner (as Q-PLAN-07 suggested before custom roles existed)
+
+- **Recommendation:** A. The nearest ready-made role usually allows more than the trimmed copy, so moving people could quietly give them rights nobody chose.
+- **Why it is big:** who can see and change real books.
+- **Status:** `built-on-recommendation`
+- **Affects:** T-5305, and Q-PLAN-07, whose automatic move is not built.

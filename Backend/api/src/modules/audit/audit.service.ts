@@ -16,7 +16,7 @@ import { visibleSummary } from './audit.visibility.js';
 import type { AuditEvent, AuditWriter } from '../../common/audit-contract.js';
 import type { TenancyContext } from '../../common/context.js';
 import { AppError } from '../../common/errors.js';
-import { pool } from '../../db/client.js';
+import { sidePool } from '../../db/client.js';
 import { getUserBasics } from '../auth/auth.service.js';
 import { getCompanyNames } from '../tenancy/tenancy.service.js';
 
@@ -152,7 +152,7 @@ export const auditWriter: AuditWriter = {
   // discards it at COMMIT/ROLLBACK, so a failed reset can no longer leak
   // anything.
   async record(event, actor) {
-    const client = await pool.connect();
+    const client = await sidePool.connect();
     try {
       await client.query('BEGIN');
       // Platform scope so the RLS insert policy accepts an entry that may not

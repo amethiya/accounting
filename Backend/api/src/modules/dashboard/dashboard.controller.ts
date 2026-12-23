@@ -5,7 +5,7 @@ import * as gstService from './dashboard.gst.service.js';
 import * as insights from './dashboard.insights.service.js';
 import * as service from './dashboard.service.js';
 import type { DashboardCaller, DashboardCtx } from './dashboard.types.js';
-import { permissionScopeOf, type AuthContext, type TenancyContext } from '../../common/context.js';
+import { type AuthContext, type TenancyContext } from '../../common/context.js';
 import { AppError } from '../../common/errors.js';
 import { HTTP_STATUS } from '../../common/http.js';
 import * as rbacService from '../rbac/rbac.service.js';
@@ -31,8 +31,7 @@ function scoped(request: FastifyRequest): { auth: AuthContext; tenancy: TenancyC
 }
 
 async function callerOf(auth: AuthContext, tenancy: TenancyContext): Promise<DashboardCaller> {
-  const scope = permissionScopeOf(tenancy);
-  const keys = await rbacService.getEffectivePermissions(auth.userId, scope.scopeType, scope.scopeId);
+  const keys = await rbacService.getRequestPermissions(auth.userId, tenancy);
   return { userId: auth.userId, permissions: new Set(keys) };
 }
 

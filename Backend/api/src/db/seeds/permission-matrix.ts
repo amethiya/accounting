@@ -153,6 +153,9 @@ const BOOKS: readonly Module[] = [
   'ewaybill',
 ];
 
+/** M46, Q-ROLE-11 A: what an approved support window adds for its 24 hours. Never part of a role; see `getRequestPermissions`. */
+export const SUPPORT_VIEW_KEYS: readonly PermissionKey[] = [...BOOKS, 'reports' as const, 'audit' as const].map((module) => `${module}.view` as const);
+
 /** What Article and Data-Entry Operator may enter: no GST, e-invoice or e-way bill. */
 const ENTRY_BOOKS: readonly Module[] = ['masters', 'sales', 'purchase', 'banking', 'statement', 'accounting', 'inventory', 'expenses'];
 
@@ -169,14 +172,14 @@ export const ROLE_GRANTS: Record<string, Grant[]> = {
   'super-admin': [{ kind: 'all' }],
 
   // §2.4 "—" on every books row, so no B / reports / imports / exports (R9).
-  // Never a `delete` (#1, §2.2 "cannot … delete platform data"). plans S: view only.
+  // Never a `delete` (#1, §2.2 "cannot … delete platform data"). plans S: view and assign, never price.
   'platform-admin': [
     { kind: 'modules', modules: ['company', 'users', 'roles', 'branding', 'settings', 'tasks'], actions: VIEW_CREATE_EDIT }, // §2.4 create companies / manage users & roles / branding / settings; §2.2 tasks
-    { kind: 'modules', modules: ['plans'], actions: ['view'] }, // §2.4 manage plans: S, view only (assignment deferred to M26)
+    { kind: 'modules', modules: ['plans'], actions: ['view', 'edit'] }, // §2.4 manage plans: S. T-2201: may give customers a plan; prices need `plans.create`, payments `plans.approve`
     { kind: 'modules', modules: ['audit'], actions: VIEW_EXPORT_PRINT }, // §2.4 view audit log: Y
   ],
 
-  // Support's view of a customer's data needs consent (M46, Q-ROLE-11): none until then (R9).
+  // Support's view of a customer's data needs the company's consent, so it is not a grant: SUPPORT_VIEW_KEYS below (M46, Q-ROLE-11).
   'support-agent': [
     { kind: 'modules', modules: ['company', 'users'], actions: ['view'] }, // §2.2 support: find the account
     { kind: 'modules', modules: ['tasks'], actions: VIEW_CREATE_EDIT }, // §2.2 support tickets
@@ -197,11 +200,13 @@ export const ROLE_GRANTS: Record<string, Grant[]> = {
     { kind: 'modules', modules: ['branding'], actions: FULL }, // §2.4 branding: Y
     { kind: 'modules', modules: ['audit'], actions: ['view'] }, // §2.4 view audit log: S (own partner)
     { kind: 'modules', modules: ['tasks'], actions: ['view', 'create', 'edit', 'delete', 'print'] }, // §2.2 derived, unchanged
+    { kind: 'modules', modules: ['plans'], actions: FULL }, // T-2201: its own plan and bills now, its plans for clients in M43; platform routes check the scope
   ],
 
   'partner-staff': [
     { kind: 'modules', modules: ['company'], actions: ['view', 'create'] }, // §2.4 create companies: Y
     { kind: 'modules', modules: ['tasks'], actions: ['view', 'create', 'edit', 'print'] }, // §2.2 derived, unchanged
+    { kind: 'modules', modules: ['plans'], actions: ['view'] }, // T-2201
   ],
 
   // ---- CA firm ------------------------------------------------------------
@@ -355,8 +360,6 @@ export const DEFERRED_SCOPED_GRANTS: DeferredScopedGrant[] = [
   { role: 'ca-staff', keys: ['statement.delete'], limit: 'Void only their own unposted drafts (Q-ROLE-09 A); discard in the next Statement ticket', owner: 'Next Statement ticket' },
   { role: 'sales-user', keys: ['einvoice.view', 'einvoice.create', 'einvoice.print', 'ewaybill.view', 'ewaybill.create', 'ewaybill.print'], limit: 'Own invoices only; the APIs are excluded (X1-X3)', owner: 'M5' },
   { role: 'partner-admin', keys: ['settings.view', 'settings.edit'], limit: 'Partner-level settings only', owner: 'M4 / M27' },
-  { role: 'platform-admin', keys: ['plans.edit'], limit: 'Assign plans without changing pricing', owner: 'M26' },
-  { role: 'support-agent', keys: 'books view (B), reports.view, audit.view', limit: 'Consent window (Q-ROLE-11 A)', owner: 'M46' },
   { role: 'platform-admin', keys: 'tax and HSN library', limit: 'Ownership is still open (#19, #37)', owner: 'M46' },
 ];
 

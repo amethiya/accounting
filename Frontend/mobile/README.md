@@ -21,6 +21,18 @@ Why separate: the app needs React 19 and a flat `node_modules`. Inside the works
 
 In development the app talks to port 3200 on the computer it was started from. For any other server set `EXPO_PUBLIC_API_URL`, for example `EXPO_PUBLIC_API_URL=https://api.example.com/api/v1`. Release builds must have it; it is written into the app.
 
+### Test build (no hosted server yet)
+
+`EXPO_PUBLIC_TEST_BUILD=1` makes a separate app, "BooksERP Test", that asks for the server address on the sign-in screen and may use plain http on Android. Never give it to customers. With the Android SDK and `ANDROID_HOME` set:
+
+```sh
+export EXPO_PUBLIC_TEST_BUILD=1
+pnpm exec expo prebuild --platform android --clean
+cd android && ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a,armeabi-v7a
+```
+
+The file is `android/app/build/outputs/apk/release/app-release.apk`, signed with the public debug key. The phone and the computer running the API must be on the same Wi-Fi, and the computer's firewall must let port 3200 through.
+
 One person has one session at a time, so signing in on the phone signs the web portal out (`docs/open-questions.md` #8).
 
 ## Checks

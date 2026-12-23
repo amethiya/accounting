@@ -8,4 +8,7 @@ export * from './analytics.js';
 export * from './audit.js';
 export * from './adminScopes.js';
 export * from './partners.js';
+export * from './people.js';
+export * from './supportAccess.js';
 export * from './websiteLeads.js';
+export * from './plans.js';

@@ -90,6 +90,32 @@ export function mayGive(item: ReviewItemRow, step: ApprovalStep | null, userId: 
   return !item.approvalUserIds.includes(userId) && holdsLevel(item, step, approver);
 }
 
+/**
+ * Who to alert about the level that is waiting: `holders` have its role, `standIns` are owners who may give it instead.
+ * Null when no level is waiting, so anyone who may review is told.
+ */
+export async function levelApprovers(
+  client: PoolClient,
+  item: ReviewItemRow,
+  managing: { caFirmId: string } | null,
+  people: readonly { userId: string; via: AdmissionVia }[],
+): Promise<{ holders: ReadonlySet<string>; standIns: ReadonlySet<string> } | null> {
+  const step = pendingStep(item, managing);
+  if (!step) return null;
+  const holders = new Set<string>();
+  const standIns = new Set<string>();
+  const side = people.filter((p) => p.via.scopeType === SCOPE_OF_ROUTE[item.route]);
+  for (const scopeId of new Set(side.map((p) => p.via.scopeId))) {
+    const assignments = await rbacService.listAssignmentsAt(client, { scopeType: SCOPE_OF_ROUTE[item.route], scopeId });
+    for (const p of side.filter((x) => x.via.scopeId === scopeId)) {
+      const mine = assignments.filter((a) => a.userId === p.userId);
+      const approver = { roleIds: mine.map((a) => a.roleId), isOwner: mine.some((a) => OWNER_SLUGS.has(a.slug)) };
+      if (mayGive(item, step, p.userId, approver)) (approver.roleIds.includes(step.roleId) ? holders : standIns).add(p.userId);
+    }
+  }
+  return { holders, standIns };
+}
+
 /** The chain with the waiting level stamped. */
 export function stamped(item: ReviewItemRow, step: ApprovalStep): ApprovalStep[] {
   const now = new Date().toISOString();
@@ -121,7 +147,9 @@ async function roleOptions(ctx: RulesCtx): Promise<ApprovalRoleOption[]> {
   const partnerId = await tenancyService.getCompanyPartnerId(ctx.client, ctx.companyId);
   const out: ApprovalRoleOption[] = [];
   for (const route of ['company', 'practice'] as const) {
-    for (const { role, permissionKeys } of await rbacService.listRolesWithKeys(ctx.client, SCOPE_OF_ROUTE[route], partnerId)) {
+    // A firm's own roles are left out: a rule naming one would stop working when the company changes firm.
+    const scope = { scopeType: SCOPE_OF_ROUTE[route], scopeId: route === 'company' ? ctx.companyId : null };
+    for (const { role, permissionKeys } of await rbacService.listRolesWithKeys(ctx.client, scope, partnerId)) {
       const approveModules = ALL_MODULES.filter((m) => permissionKeys.includes(`${m}.approve`));
       if (approveModules.length > 0) out.push({ id: role.id, slug: role.slug, name: role.name, route, approveModules });
     }
@@ -143,6 +171,14 @@ export async function listRules(ctx: RulesCtx): Promise<ApprovalRulesResponse> {
     roleOptions: await roleOptions(ctx),
     managingFirm: managing ? { id: managing.caFirmId, name: managing.caFirmName } : null,
   };
+}
+
+/** M48: what would stop working if this role lost its approval right: the rule, and the modules it must be able to approve. */
+export async function approvalsNeedingRole(client: PoolClient, companyId: string, roleId: string): Promise<{ ruleName: string; modules: string[] }[]> {
+  return (await repo.listNeedingRole(client, companyId, roleId)).map(({ ruleName, documentType }) => {
+    const type = documentType === null ? null : findReviewDocumentType(documentType);
+    return { ruleName, modules: type ? [type.module] : ALL_MODULES };
+  });
 }
 
 /** Every level's role must be able to approve what the rule covers, or documents would wait for ever. */

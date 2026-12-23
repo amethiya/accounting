@@ -3,7 +3,7 @@ import type { PoolClient } from 'pg';
 
 import { renderInvitationEmail } from './users.invitations.mail.js';
 import * as repo from './users.invitations.repository.js';
-import { auditEvent, rejectRoles, roleProblem, type Actor, type MemberScope } from './users.members.service.js';
+import { auditEvent, rejectRoles, roleProblem, rolesNotOffered, type Actor, type MemberScope } from './users.members.service.js';
 import { afterCommit } from '../../common/after-commit.js';
 import { AUDIT_ACTIONS } from '../../common/audit-contract.js';
 import { AppError } from '../../common/errors.js';
@@ -15,6 +15,7 @@ import { recordOn } from '../audit/audit.service.js';
 import * as authService from '../auth/auth.service.js';
 import * as brandingService from '../branding/branding.service.js';
 import * as rbacService from '../rbac/rbac.service.js';
+import { assertCanAddUser } from '../subscriptions/subscriptions.entitlements.js';
 import { describeScope } from '../tenancy/tenancy.service.js';
 import { parseSort, toPaginated } from '../tenancy/tenancy.service.js';
 
@@ -37,17 +38,23 @@ const REVOKE_KEY: PermissionKey = 'users.edit';
 const MAX_SENDS = 10;
 const SORT: Record<string, string> = { createdAt: 'created_at', email: 'email', expiresAt: 'expires_at' };
 
+/** What the invited person is joining. The platform has no tenant row: its name is the default brand's, and it is always open. */
+export async function describeInvitedScope(client: PoolClient, kind: MemberScope['kind'], id: string): Promise<{ name: string; active: boolean } | null> {
+  if (kind === 'platform') return { name: (await brandingService.getScopeBrand(client, 'platform', null)).name, active: true };
+  return describeScope(client, { scopeType: kind, scopeId: id });
+}
+
 // ----------------------------------------------------------------- views
 
 async function toViews(client: PoolClient, scope: MemberScope, rows: repo.InvitationRow[]): Promise<Invitation[]> {
   if (rows.length === 0) return [];
-  const summary = await describeScope(client, { scopeType: scope.kind, scopeId: scope.id });
+  const summary = await describeInvitedScope(client, scope.kind, scope.id);
   const roles = new Map((await rbacService.getRolesByIds(client, [...new Set(rows.flatMap((row) => row.roleIds))])).map((role) => [role.id, role]));
   const people = new Map((await authService.getUserBasics(rows.map((row) => row.invitedBy))).map((person) => [person.id, person]));
   return rows.map((row) => ({
     id: row.id,
     scopeType: row.scopeType,
-    scopeId: row.scopeId,
+    scopeId: row.scopeType === 'platform' ? null : row.scopeId,
     scopeName: summary?.name ?? '',
     email: row.email,
     fullName: row.fullName,
@@ -92,7 +99,7 @@ async function queueInvitationMail(
   token: string,
   inviterUserId: string,
 ): Promise<void> {
-  const summary = await describeScope(client, { scopeType: scope.kind, scopeId: scope.id });
+  const summary = await describeInvitedScope(client, scope.kind, scope.id);
   const [inviter] = await authService.getUserBasics([inviterUserId]);
   const roleNames = (await rbacService.getRolesByIds(client, [...row.roleIds, ...(row.companion?.roleIds ?? [])])).map((role) => role.name);
   const message = renderInvitationEmail({
@@ -104,7 +111,7 @@ async function queueInvitationMail(
     roleNames,
     locale: row.locale,
     expiresAt: row.expiresAt,
-    brand: await brandingService.getScopeBrand(client, scope.kind, scope.id),
+    brand: await brandingService.getScopeBrand(client, scope.kind, scope.ref.scopeId),
   });
   const job = { kind: 'invitation' as const, invitationId: row.id, tokenHash: row.tokenHash, message };
   afterCommit(client, async () => {
@@ -118,14 +125,20 @@ async function queueInvitationMail(
 async function checkRoles(client: PoolClient, scope: MemberScope, actorUserId: string, roleIds: string[], key: PermissionKey) {
   const found = new Map((await rbacService.getRolesByIds(client, roleIds)).map((role) => [role.id, role]));
   const issues: Record<string, FieldIssue[]> = {};
+  const notOffered = await rolesNotOffered(client, scope);
   roleIds.forEach((roleId, index) => {
-    const problem = roleProblem(found.get(roleId), scope);
+    const problem = roleProblem(found.get(roleId), scope, notOffered);
     if (problem) issues[`roleIds.${index}`] = [problem];
   });
   if (Object.keys(issues).length > 0) rejectRoles(issues);
   const roles = roleIds.map((id) => found.get(id)!);
   for (const role of roles) await rbacService.assertCanManageRoleAt(client, actorUserId, scope.ref, role, key);
   return roles;
+}
+
+/** M48: an open invitation that would give this role. */
+export async function hasPendingInvitationWithRole(client: PoolClient, scope: MemberScope, roleId: string): Promise<boolean> {
+  return repo.hasPendingWithRole(client, scope.kind, scope.id, roleId);
 }
 
 // ------------------------------------------------------------- mutations
@@ -153,6 +166,7 @@ export async function createInvitation(
   if (!user.created && (await rbacService.listAssignmentsAt(client, scope.ref, user.id)).length > 0) {
     throw new AppError('USERS_ALREADY_MEMBER');
   }
+  await assertCanAddUser(client, scope);
 
   const token = generateInvitationToken();
   const row = await repo.insertInvitation(client, {
@@ -214,6 +228,9 @@ export async function resendInvitation(client: PoolClient, scope: MemberScope, a
   if (locked.sendCount >= MAX_SENDS) throw new AppError('USERS_INVITATION_SEND_LIMIT', { max: MAX_SENDS });
   // Whoever resends must be able to grant these roles too (fail closed).
   await checkRoles(client, scope, actorUserId, locked.roleIds, INVITE_KEY);
+
+  // An expired invitation gave its seat back; sending it again takes one.
+  if (locked.status === 'pending' && locked.isExpired) await assertCanAddUser(client, scope);
 
   const token = generateInvitationToken();
   const row = await repo.rotateToken(client, locked.id, hashToken(token), env.INVITE_TTL_HOURS);

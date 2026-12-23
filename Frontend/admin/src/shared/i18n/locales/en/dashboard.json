@@ -49,23 +49,11 @@
     "title": "Admin areas",
     "description": "Every area of the admin portal and what it is for.",
     "empty": "No admin areas available.",
-    "plans": {
-      "description": "Define subscription plans and decide which features each plan includes.",
-      "bullet1": "Create plans with a price, billing period and limits",
-      "bullet2": "Switch features on or off for each plan",
-      "bullet3": "See which companies and partners are on which plan"
-    },
     "branding": {
       "description": "Control how the product looks for each partner: logo, colours and wording.",
       "bullet1": "Upload a logo and pick brand colours for a partner",
       "bullet2": "Preview light and dark mode before publishing",
       "bullet3": "Set the product name and login wording a partner's users see"
-    },
-    "platformUsers": {
-      "description": "Manage the people who run the platform and what each of them may do.",
-      "bullet1": "Invite platform team members",
-      "bullet2": "Assign roles and permissions at platform level",
-      "bullet3": "Deactivate access when someone leaves the team"
     },
     "audit": {
       "description": "A tamper-evident trail of important actions taken across the platform.",

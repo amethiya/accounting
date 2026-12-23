@@ -385,4 +385,40 @@ export const practiceEntries: FeatureEntry[] = [
       },
     },
   }),
+  webEntry({
+    id: 'web.practice.roles',
+    category: 'practice',
+    mode: 'practice',
+    route: '/practice/roles',
+    allOf: ['roles.view'],
+    related: ['web.practice.team'],
+    en: {
+      title: 'Firm roles',
+      description: 'See what each role allows, and make your own roles for the people in your firm.',
+      synonyms: ['firm custom role', 'staff role', 'team permissions', 'limit article access', 'firm role rights'],
+      guide: {
+        steps: [
+          'Open Practice, then Roles.',
+          'Find a ready-made role close to what you need and choose Copy.',
+          'Give it a name, then tick or clear what the team can do.',
+          'Save, then open Practice, Team and give the role to a person.',
+        ],
+        tips: ['A role that can add client companies also sees every client.'],
+      },
+    },
+    hi: {
+      title: 'फ़र्म की भूमिकाएँ',
+      description: 'देखें हर भूमिका से क्या हो सकता है, और अपनी फ़र्म की टीम के लिए अपनी भूमिकाएँ बनाएँ।',
+      synonyms: ['फ़र्म की अपनी भूमिका', 'टीम के अधिकार', 'staff ka role banao', 'firm role'],
+      guide: {
+        steps: [
+          'प्रैक्टिस खोलें, फिर भूमिकाएँ।',
+          'ज़रूरत के करीब की भूमिका ढूँढें और कॉपी करें चुनें।',
+          'नाम दें, फिर तय करें टीम क्या कर सकती है।',
+          'सहेजें, फिर प्रैक्टिस में टीम खोलकर किसी को यह भूमिका दें।',
+        ],
+        tips: ['जो भूमिका क्लाइंट कंपनियाँ जोड़ सकती है, वह सभी क्लाइंट देख सकती है।'],
+      },
+    },
+  }),
 ];

@@ -1,4 +1,4 @@
-import { Boxes, Building2, ChevronLeft, ChevronRight, ClipboardCheck, FileText, Hash, Languages, ListChecks, Printer, ScrollText, ShieldCheck, ToggleRight, Users } from 'lucide-react';
+import { Boxes, Building2, ChevronLeft, ChevronRight, ClipboardCheck, FileText, Hash, Languages, ListChecks, Printer, ScrollText, ShieldCheck, ToggleRight, UserCog, Users, Wallet } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { Link, Navigate, Outlet, useLocation } from 'react-router-dom';
 
@@ -11,6 +11,7 @@ import { PageHeader, cn } from '../../shared/ui/index.js';
 const ICONS: Record<SettingsSectionKey, LucideIcon> = {
   company: Building2,
   users: Users,
+  roles: UserCog,
   access: ShieldCheck,
   documents: FileText,
   printing: Printer,
@@ -20,6 +21,7 @@ const ICONS: Record<SettingsSectionKey, LucideIcon> = {
   features: ToggleRight,
   inventory: Boxes,
   language: Languages,
+  billing: Wallet,
   audit: ScrollText,
 };
 

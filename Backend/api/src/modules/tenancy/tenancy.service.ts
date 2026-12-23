@@ -51,6 +51,7 @@ import * as inventoryProvisioning from '../inventory/inventory.provisioning.js';
 import * as mastersService from '../masters/masters.service.js';
 import * as rbacService from '../rbac/rbac.service.js';
 import * as settingsProvisioning from '../settings/settings.provisioning.js';
+import { assertCanAddCompany, assertCanReactivateCompany } from '../subscriptions/subscriptions.entitlements.js';
 
 /**
  * Who performed a mutating tenancy call, for the audit entry (B6, T-0205).
@@ -237,6 +238,29 @@ async function loadAdmittedCompany(
   return { company, via: { ...via, name: await nameOfVia(client, via, restore) } };
 }
 
+/**
+ * T-5303: runs `fn` inside another company the caller may open, for a read over several companies. Admission is the same
+ * one every request goes through, and the admitting assignment itself must hold every key in `keys`. Null when it does
+ * not. The request's own scope is restored afterwards.
+ */
+export async function readInCompany<T>(
+  client: PoolClient,
+  userId: string,
+  currentTenancy: TenancyContext,
+  companyId: string,
+  keys: readonly string[],
+  fn: (company: { id: string; name: string }) => Promise<T>,
+): Promise<T | null> {
+  const admission = await resolveCompanyAdmission(client, userId, companyId, restoreVarsOf(userId, currentTenancy));
+  if (!admission) return null;
+  const held: readonly string[] = await rbacService.getEffectivePermissions(userId, admission.via.scopeType, admission.via.scopeId);
+  if (!keys.every((key) => held.includes(key))) return null;
+  return withTemporaryScope(client, userId, currentTenancy, { scopeType: 'company', companyId, partnerId: null }, async () => {
+    const company = await repo.findCompanyById(client, companyId);
+    return company ? fn({ id: company.id, name: company.name }) : null;
+  });
+}
+
 /** `GET /companies/:id`. */
 export async function getCompanyWithVia(
   client: PoolClient,
@@ -395,6 +419,7 @@ export async function insertCompanyWithDefaults(
   audit: { scopeType: TenancyContext['scopeType']; scopeId: string | null },
   actor: Actor,
 ): Promise<repo.CompanyRow> {
+  await assertCanAddCompany(client, input.partnerId ?? null);
   const company = await repo.insertCompany(client, input);
   await setSessionVars(client, { userId, ...vars, companyId: company.id, caFirmId: null });
   await recordOn(
@@ -542,6 +567,7 @@ export async function updateCompany(
   }
 
   if (currentTenancy.companyId === companyId) {
+    if (patch.status === 'active') await assertCanReactivateCompany(client, companyId);
     updated = await withCompanyDbErrors(() => repo.updateCompany(client, companyId, patch));
     auditScope = { scopeType: 'company', scopeId: companyId };
   } else {
@@ -549,6 +575,8 @@ export async function updateCompany(
     // separate allow/deny branch on `myAdminScope`.
     const adminScope = await actingAdminScope(client, userId, currentTenancy);
     if (!adminScope) throw companyForbidden();
+    // After the reach check, and only for the partner's own company: the update below refuses any other without a reason.
+    if (patch.status === 'active') await assertCanReactivateCompany(client, companyId, adminScope.scopeType === 'partner' ? adminScope.partnerId : undefined);
     const vars =
       adminScope.scopeType === 'platform'
         ? { scopeType: 'platform' as const, companyId: null, partnerId: null }

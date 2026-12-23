@@ -1,8 +1,8 @@
 import type { DemoIds } from './t0209-fixtures.js';
-import type { ScopeType } from '../../../src/db/seeds/permission-matrix.js';
+import { permissionsForRole, type ScopeType } from '../../../src/db/seeds/permission-matrix.js';
 
 /**
- * The 11 T-0209 route cases, factored out of the (three, rate-limit-sized —
+ * The T-0209 route cases, factored out of the (three, rate-limit-sized —
  * see each test file's header comment) permission-matrix test files so the
  * oracle logic lives in exactly one place.
  */
@@ -12,17 +12,19 @@ export type Outcome = 'success' | 'forbidden' | 'not_found';
 export interface RouteCase {
   name: string;
   permKey: string;
-  method: 'get' | 'post' | 'patch' | 'delete';
+  method: 'get' | 'post' | 'put' | 'patch' | 'delete';
   path: () => string;
-  /** A function, not a static value — some bodies (membership POST) need an id only known once fixtures are set up in `beforeAll`. */
+  /** A function, not a static value: some bodies need an id only known once fixtures are set up in `beforeAll`. */
   body?: () => Record<string, unknown>;
   successStatus: number;
   /** Given the role holds `permKey`, does it also clear containment? */
-  containmentPasses: (scopeType: ScopeType) => boolean;
+  containmentPasses: (scopeType: ScopeType, slug: string) => boolean;
   /** What a key-holder who fails containment gets back — 403 for every route except the two `:id` getters (404, existence not disclosed). */
   containmentFailOutcome: Outcome;
-  /** Set for the membership DELETE case: needs a fresh row created just before the call, only on the success path. */
-  needsFreshMembershipRow?: boolean;
+  /** Sent as `X-Company-Id` when set. */
+  companyId?: () => string;
+  /** Creates the rows one call needs, just before it, and returns the path and body to send. */
+  prepare?: () => Promise<{ path: string; body?: Record<string, unknown> }>;
 }
 
 export function buildPartnerRoutes(getDemo: () => DemoIds): RouteCase[] {
@@ -115,36 +117,55 @@ export function buildCaFirmRoutes(getDemo: () => DemoIds): RouteCase[] {
   ];
 }
 
-export function buildMembershipRoutes(getDemo: () => DemoIds, getMembershipTargetUserId: () => string): RouteCase[] {
+/**
+ * T-0702's company member routes, which replaced T-0209's `/memberships`
+ * family. Only the client side may use them: a company role or the platform.
+ * A CA-firm or partner role that is admitted to this company and holds the key
+ * is still refused (`USERS_MANAGED_BY_CLIENT`).
+ */
+export function buildMemberRoutes(getDemo: () => DemoIds, newMember: (state: 'active' | 'deactivated') => Promise<{ userId: string; roleId: string }>): RouteCase[] {
+  const members = () => `/api/v1/companies/${getDemo().companyAId}/members`;
+  const clientSide = (s: ScopeType) => s === 'company' || s === 'platform';
+  /** Taking roles away or giving them back also needs every permission those roles carry (T-0701). */
+  const coversTarget = (s: ScopeType, slug: string) => {
+    const held = permissionsForRole(slug);
+    return clientSide(s) && permissionsForRole('sales-user').every((key) => held.includes(key));
+  };
+  const shared = { path: members, successStatus: 200, containmentPasses: clientSide, containmentFailOutcome: 'forbidden', companyId: () => getDemo().companyAId } as const;
   return [
+    { ...shared, name: 'GET /companies/:id/members', permKey: 'users.view', method: 'get' },
     {
-      name: 'GET /companies/:id/memberships',
+      ...shared,
+      name: 'GET /companies/:id/members/:userId',
       permKey: 'users.view',
       method: 'get',
-      path: () => `/api/v1/companies/${getDemo().companyAId}/memberships`,
-      successStatus: 200,
-      containmentPasses: (s) => s === 'company',
-      containmentFailOutcome: 'forbidden',
+      prepare: async () => ({ path: `${members()}/${(await newMember('active')).userId}` }),
     },
     {
-      name: 'POST /companies/:id/memberships',
-      permKey: 'users.create',
+      ...shared,
+      name: 'PUT /companies/:id/members/:userId/roles',
+      permKey: 'users.edit',
+      method: 'put',
+      prepare: async () => {
+        const target = await newMember('active');
+        return { path: `${members()}/${target.userId}/roles`, body: { roleIds: [target.roleId] } };
+      },
+    },
+    {
+      ...shared,
+      name: 'POST /companies/:id/members/:userId/deactivate',
+      containmentPasses: coversTarget,
+      permKey: 'users.edit',
       method: 'post',
-      path: () => `/api/v1/companies/${getDemo().companyAId}/memberships`,
-      body: () => ({ userId: getMembershipTargetUserId() }),
-      successStatus: 201,
-      containmentPasses: (s) => s === 'company',
-      containmentFailOutcome: 'forbidden',
+      prepare: async () => ({ path: `${members()}/${(await newMember('active')).userId}/deactivate` }),
     },
     {
-      name: 'DELETE /companies/:id/memberships/:membershipId',
-      permKey: 'users.delete',
-      method: 'delete',
-      path: () => `/api/v1/companies/${getDemo().companyAId}/memberships/00000000-0000-0000-0000-000000000000`,
-      successStatus: 204,
-      containmentPasses: (s) => s === 'company',
-      containmentFailOutcome: 'forbidden',
-      needsFreshMembershipRow: true,
+      ...shared,
+      name: 'POST /companies/:id/members/:userId/reactivate',
+      containmentPasses: coversTarget,
+      permKey: 'users.edit',
+      method: 'post',
+      prepare: async () => ({ path: `${members()}/${(await newMember('deactivated')).userId}/reactivate`, body: {} }),
     },
   ];
 }

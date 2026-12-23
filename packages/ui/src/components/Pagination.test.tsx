@@ -1,7 +1,8 @@
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { Pagination } from './Pagination.js';
+import { renderWithText } from '../testing/renderWithText.js';
 
 function mockMatchMedia(matches: boolean) {
   window.matchMedia = vi.fn().mockImplementation((query: string) => ({
@@ -23,7 +24,7 @@ describe('Pagination', () => {
 
   it('has an aria-label nav landmark', () => {
     mockMatchMedia(true);
-    render(
+    renderWithText(
       <Pagination
         page={1}
         pageSize={50}
@@ -38,7 +39,7 @@ describe('Pagination', () => {
 
   it('shows the range at md+ and disables Prev on the first page', () => {
     mockMatchMedia(true);
-    render(
+    renderWithText(
       <Pagination
         page={2}
         pageSize={50}
@@ -54,7 +55,7 @@ describe('Pagination', () => {
 
   it('disables Prev on page 1 and Next on the last page', () => {
     mockMatchMedia(true);
-    const { rerender } = render(
+    const { rerender } = renderWithText(
       <Pagination
         page={1}
         pageSize={50}
@@ -82,7 +83,7 @@ describe('Pagination', () => {
 
   it('shows Prev/Next and Page x of y below md', () => {
     mockMatchMedia(false);
-    render(
+    renderWithText(
       <Pagination
         page={2}
         pageSize={50}

@@ -12,6 +12,7 @@ import * as rbacService from './rbac.service.js';
 import { permissionScopeOf } from '../../common/context.js';
 import { AppError } from '../../common/errors.js';
 import { HTTP_STATUS } from '../../common/http.js';
+import { assertCanAddUser } from '../subscriptions/subscriptions.entitlements.js';
 import * as tenancyService from '../tenancy/tenancy.service.js';
 
 /** Translates HTTP ↔ service (HANDOFF §3.1) — no business logic here. */
@@ -32,13 +33,18 @@ export async function listPermissions(_request: FastifyRequest, reply: FastifyRe
   return reply.status(HTTP_STATUS.OK).send(rows);
 }
 
-export async function listRoles(_request: FastifyRequest, reply: FastifyReply) {
-  const rows = await rbacService.listRoles();
+function viewerFrom(request: FastifyRequest): rbacService.RoleViewer {
+  if (!request.tenancy) throw new AppError('TENANCY_SCOPE_REQUIRED');
+  return request.tenancy;
+}
+
+export async function listRoles(request: FastifyRequest, reply: FastifyReply) {
+  const rows = await rbacService.listRoles(viewerFrom(request));
   return reply.status(HTTP_STATUS.OK).send(rows);
 }
 
 export async function getRole(request: FastifyRequest<{ Params: RoleParams }>, reply: FastifyReply) {
-  const role = await rbacService.getRoleWithPermissions(request.params.roleId);
+  const role = await rbacService.getRoleWithPermissions(request.params.roleId, viewerFrom(request));
   return reply.status(HTTP_STATUS.OK).send(role);
 }
 
@@ -57,16 +63,19 @@ export async function assignRole(request: FastifyRequest<{ Params: UserParams; B
   if (!request.pg) {
     throw new AppError('TENANCY_SCOPE_REQUIRED');
   }
-  const assignment = await rbacService.assignRole(
-    request.pg,
-    request.params.userId,
-    {
-      roleId: request.body.roleId,
-      scopeType: request.body.scopeType,
-      scopeId: request.body.scopeId ?? null,
-    },
-    actorFrom(request),
-  );
+  const { roleId, scopeType, scopeId = null } = request.body;
+  const pg = request.pg;
+  // This route can bring someone new into a company or firm, so it counts against the plan like an invitation does.
+  const checkPlan = async (): Promise<void> => {
+    if (scopeType === 'company' && scopeId) {
+      const blocked = await rbacService.blockedRoleIds(pg, await tenancyService.getCompanyPartnerId(pg, scopeId));
+      if (blocked.has(roleId)) throw new AppError('USERS_ROLE_NOT_ASSIGNABLE');
+    }
+    if ((scopeType !== 'company' && scopeType !== 'ca_firm') || !scopeId) return;
+    const held = await rbacService.listAssignmentsAt(pg, { scopeType, scopeId }, request.params.userId);
+    if (held.length === 0) await assertCanAddUser(pg, { kind: scopeType, id: scopeId });
+  };
+  const assignment = await rbacService.assignRole(pg, request.params.userId, { roleId, scopeType, scopeId }, actorFrom(request), undefined, checkPlan);
   return reply.status(HTTP_STATUS.CREATED).send(assignment);
 }
 
@@ -119,9 +128,9 @@ export async function getMyPermissions(request: FastifyRequest, reply: FastifyRe
     return reply.status(HTTP_STATUS.OK).send({ scope: null, companyId: null, via: null, permissions: [] });
   }
   const scope = permissionScopeOf(tenancy);
-  const permissions = await rbacService.getEffectivePermissions(request.auth.userId, scope.scopeType, scope.scopeId);
+  const permissions = await rbacService.getRequestPermissions(request.auth.userId, tenancy);
   const via = tenancy.via
     ? { ...tenancy.via, name: await tenancyService.scopeDisplayName(request.pg, request.auth.userId, tenancy, tenancy.via) }
     : null;
-  return reply.status(HTTP_STATUS.OK).send({ scope, companyId: tenancy.companyId, via, permissions });
+  return reply.status(HTTP_STATUS.OK).send({ scope, companyId: tenancy.companyId, via, permissions, supportAccess: tenancy.supportAccess ? { expiresAt: tenancy.supportAccess.expiresAt } : null });
 }

@@ -126,6 +126,26 @@ export function useBankingTranslation() {
   return useTranslation(BANKING_NAMESPACES);
 }
 
+/** Namespaces the Group reports screens read (T-5303): their own strings, plus the statement row names and warnings of `reports`. */
+export const GROUP_REPORTS_NAMESPACES = ['groupReports', 'reports', 'common', 'errors'] as const;
+
+export function useGroupReportsTranslation() {
+  return useTranslation(GROUP_REPORTS_NAMESPACES);
+}
+
+/** Namespaces the Ask for help screen reads (T-5304). */
+export const ROLES_NAMESPACES = ['roles', 'common', 'errors'] as const;
+
+export function useRolesTranslation() {
+  return useTranslation(ROLES_NAMESPACES);
+}
+
+export const ASSISTANT_NAMESPACES = ['assistant', 'common', 'errors'] as const;
+
+export function useAssistantTranslation() {
+  return useTranslation(ASSISTANT_NAMESPACES);
+}
+
 /** Namespaces the Budgets screens read (T-5302): their own strings, generic actions, field-error codes and error reasons. */
 export const BUDGETS_NAMESPACES = ['budgets', 'common', 'validation', 'errors'] as const;
 

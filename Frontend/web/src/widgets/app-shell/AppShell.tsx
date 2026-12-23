@@ -3,7 +3,9 @@ import { Outlet, useLocation, useNavigate, useNavigationType } from 'react-route
 
 import { ChunkErrorBoundary } from './ChunkErrorBoundary.js';
 import { MobileNavSheet } from './MobileNavSheet.js';
+import { PlanGate } from './PlanGate.js';
 import { Sidebar } from './Sidebar.js';
+import { SupportAccessNotice } from './SupportAccessNotice.js';
 import { Topbar } from './Topbar.js';
 import { useFeatureAccessContext } from './useFeatureAccessContext.js';
 import { HowToUseButton, useCurrentFeature, useGuideStore } from '../../features/feature-guide/index.js';
@@ -107,10 +109,13 @@ export function AppShell() {
                     </div>
                   ) : (
                     <PageHeaderHelpContext.Provider value={help}>
+                      <SupportAccessNotice />
                       {/* Keyed by pathname so a failed chunk offers a reload only until the next navigation. */}
                       <ChunkErrorBoundary key={location.pathname}>
                         <Suspense fallback={<PageSkeleton variant="list" />}>
-                          <Outlet />
+                          <PlanGate path={location.pathname}>
+                            <Outlet />
+                          </PlanGate>
                         </Suspense>
                       </ChunkErrorBoundary>
                     </PageHeaderHelpContext.Provider>

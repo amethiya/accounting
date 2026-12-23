@@ -4,7 +4,7 @@
     "features": { "title": "Features | {{productName}}", "description": "Bank statements, sales, purchases, expenses, stock, GST workings and reports in one set of books." },
     "how": { "title": "How it works | {{productName}}", "description": "Five steps from a raw bank statement to books your accountant has checked." },
     "accountants": { "title": "For accountants and CA firms | {{productName}}", "description": "One review queue across all your clients, with your own name and colours on the product." },
-    "pricing": { "title": "Pricing | {{productName}}", "description": "Options for businesses, accounting firms and resellers." },
+    "pricing": { "title": "Pricing | {{productName}}", "description": "Silver and Gold plans, with prices per month." },
     "about": { "title": "About | {{productName}}", "description": "Why {{productName}} starts from the bank statement." },
     "contact": { "title": "Ask for a demo | {{productName}}", "description": "Tell us who you are and we will arrange a demo of {{productName}}." },
     "privacy": { "title": "Privacy | {{productName}}", "description": "What this website collects, why, and when it is deleted." },
@@ -97,13 +97,61 @@
     }
   },
   "pricing": {
-    "title": "Pick the option that fits you",
-    "lead": "Prices are not published yet. Tell us your size and we will send you a price.",
-    "ask": "Ask for a price",
+    "title": "Two plans",
+    "lead": "Tell us about your work and we will help you pick one.",
+    "ask": "Ask for a demo",
     "plans": {
-      "business": { "name": "For a business", "for": "You run one or more companies and want your books kept up to date.", "a": "Bank statements, sales, purchases and expenses", "b": "Stock, GST workings and reports", "c": "Your own accountant can join and review" },
-      "practice": { "name": "For an accounting firm", "for": "You look after the books of many clients.", "a": "One review queue across all clients", "b": "Staff access by client", "c": "Client requests and questions in one place" },
-      "partner": { "name": "For a reseller", "for": "You want to offer the product under your own name.", "a": "Your logo, colours and web address", "b": "Your name on emails and printed documents", "c": "Your own clients and firms, kept separate" }
+      "silver": "Silver",
+      "gold": "Gold"
+    },
+    "period": {
+      "month": "per month",
+      "year": "per year"
+    },
+    "tax": {
+      "excluded": "GST is added to this price",
+      "included": "GST is included in this price"
+    },
+    "includes": {
+      "books": "Sales, purchases, expenses and bank",
+      "gst": "GST workings",
+      "stock": "Stock",
+      "statements": "Reading bank statements",
+      "silver": "Everything in Silver",
+      "budgets": "Budgets",
+      "approvals": "Several levels of approval",
+      "groups": "Combined reports for a group of companies",
+      "help": "A helper that answers how-to questions",
+      "roles": "Your own staff roles"
+    },
+    "soon": "coming soon",
+    "note": "Running an accounting firm, or want to resell? Ask us for a price.",
+    "usesTitle": "What it does for you",
+    "uses": {
+      "business": {
+        "name": "For a business",
+        "for": "You run one or more companies and want your books kept up to date.",
+        "a": "Bank statements, sales, purchases and expenses",
+        "b": "Stock, GST workings and reports",
+        "c": "Your own accountant can join and review",
+        "ask": "Ask as a business"
+      },
+      "practice": {
+        "name": "For an accounting firm",
+        "for": "You look after the books of many clients.",
+        "a": "One review queue across all clients",
+        "b": "Staff access by client",
+        "c": "Client requests and questions in one place",
+        "ask": "Ask as an accounting firm"
+      },
+      "partner": {
+        "name": "For a reseller",
+        "for": "You want to offer the product under your own name.",
+        "a": "Your logo, colours and web address",
+        "b": "Your name on emails and printed documents",
+        "c": "Your own clients and firms, kept separate",
+        "ask": "Ask as a reseller"
+      }
     }
   },
   "about": {

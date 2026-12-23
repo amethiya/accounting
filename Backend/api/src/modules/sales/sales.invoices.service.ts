@@ -8,6 +8,7 @@ import { AppError } from '../../common/errors.js';
 import * as accountingService from '../accounting/accounting.service.js';
 import * as inventoryService from '../inventory/inventory.service.js';
 import * as reviewService from '../review/review.service.js';
+import { countPostedInvoice } from '../subscriptions/subscriptions.entitlements.js';
 import './sales.posting.js';
 
 /**
@@ -85,6 +86,7 @@ export async function post(ctx: SalesCtx, id: string, body: Pick<SalesPostBody, 
     approvedBy: ctx.actor.userId,
     updatedBy: ctx.actor.userId,
   });
+  await countPostedInvoice(ctx.client, ctx.companyId);
   await core.audit(ctx, 'posted', { ...header, number: assigned.number }, lines.length, { voucherNumber: voucher.number });
   return { warnings };
 }

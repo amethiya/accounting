@@ -30,7 +30,7 @@ type State =
   | { kind: 'limited'; seconds: number }
   | { kind: 'error'; error: unknown }
   | { kind: 'ready'; invitation: LookupInvitationResponse }
-  | { kind: 'joinedPartner'; partnerName: string; login: AuthSuccess };
+  | { kind: 'joinedAdmin'; scope: 'partner' | 'platform'; name: string; login: AuthSuccess };
 
 /**
  * `/accept-invite` (T-0705 D5): public, on the login page's layout. The token is read once, removed
@@ -91,9 +91,10 @@ export function AcceptInvitePage() {
   }, [token, attempt]);
 
   function onAccepted(result: AuthSuccess) {
-    if (state.kind === 'ready' && state.invitation.scopeType === 'partner') {
-      // M44: a partner is run from the admin portal, so say where to go instead of dropping them into the books app.
-      setState({ kind: 'joinedPartner', partnerName: state.invitation.scopeName, login: result });
+    const scopeType = state.kind === 'ready' ? state.invitation.scopeType : null;
+    if (state.kind === 'ready' && (scopeType === 'partner' || scopeType === 'platform')) {
+      // M44, M45: partners and the platform are run from the admin portal, so say where to go instead of dropping them into the books app.
+      setState({ kind: 'joinedAdmin', scope: scopeType, name: state.invitation.scopeName, login: result });
       return;
     }
     openApp(result);
@@ -165,9 +166,9 @@ export function AcceptInvitePage() {
               </div>
             ) : null}
 
-            {state.kind === 'joinedPartner' ? (
+            {state.kind === 'joinedAdmin' ? (
               <div className="flex flex-col gap-4">
-                <Alert tone="success" title={t('auth:invite.partner.joined', { partner: state.partnerName })} description={t('auth:invite.partner.next')} />
+                <Alert tone="success" title={t('auth:invite.partner.joined', { partner: state.name })} description={state.scope === 'platform' ? t('auth:invite.partner.nextStaff') : t('auth:invite.partner.next')} />
                 <div className="flex flex-wrap gap-2">
                   {ADMIN_URL ? (
                     <Button asChild>

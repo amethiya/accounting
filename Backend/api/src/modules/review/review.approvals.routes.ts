@@ -15,18 +15,19 @@ export const approvalRulesRoutes: FastifyPluginAsyncZod = async (app) => {
   );
   app.post(
     '/settings/approval-rules',
-    { config: { requiredPermission: 'settings.edit' }, preValidation, schema: { tags, body: approvalRuleBody, response: { 201: approvalRulesResponse } } },
+    { config: { requiredPermission: 'settings.edit', requiredFeature: 'feature.approval_levels' }, preValidation, schema: { tags, body: approvalRuleBody, response: { 201: approvalRulesResponse } } },
     controller.create,
   );
   app.put(
     '/settings/approval-rules/:id',
     {
-      config: { requiredPermission: 'settings.edit' },
+      config: { requiredPermission: 'settings.edit', requiredFeature: 'feature.approval_levels' },
       preValidation,
       schema: { tags, params: approvalRuleIdParams, body: updateApprovalRuleBody, response: { 200: approvalRulesResponse } },
     },
     controller.update,
   );
+  // In every plan: rules made earlier stay in force after a change of plan, so it must stay possible to remove one.
   app.delete(
     '/settings/approval-rules/:id',
     {

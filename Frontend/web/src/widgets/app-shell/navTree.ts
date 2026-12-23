@@ -11,6 +11,7 @@ import {
   Home,
   Hourglass,
   LayoutDashboard,
+  MessageCircleQuestion,
   Landmark,
   ListTodo,
   MessagesSquare,
@@ -46,6 +47,7 @@ export type NavSectionId =
 /** Leaf ids double as `shell:nav.items.<id>` translation keys. */
 export type NavLeafId =
   | 'dashboard'
+  | 'assistant'
   | 'approvals'
   | 'submissions'
   | 'requests'
@@ -95,6 +97,7 @@ export type NavLeafId =
   | 'exportBooks'
   | 'accountingSettings'
   | 'reports'
+  | 'groupReports'
   | 'itrPack'
   | 'gstOverview'
   | 'gstGstr1'
@@ -111,6 +114,7 @@ export type NavLeafId =
   | 'practiceYearEnd'
   | 'practiceTasks'
   | 'practiceTeam'
+  | 'practiceRoles'
   | 'fixedAssets'
   | 'loans'
   | 'leads'
@@ -202,6 +206,7 @@ export const NAV_SECTIONS: NavSection[] = [
     flat: true,
     items: [
       { id: 'dashboard', path: '/', icon: LayoutDashboard, permission: null, mode: 'any' },
+      { id: 'assistant', path: '/ask', icon: MessageCircleQuestion, permission: null, mode: 'any' },
       {
         id: 'approvals',
         path: '/approvals',
@@ -334,6 +339,7 @@ export const NAV_SECTIONS: NavSection[] = [
     mode: 'company',
     items: [
       { id: 'reports', path: '/reports', permission: 'reports.view' },
+      { id: 'groupReports', path: '/group-reports', permission: 'reports.view', allOf: PROFIT_FIGURE_KEYS },
       { id: 'itrPack', path: '/reports/itr-pack', icon: FileSpreadsheet, permission: 'reports.export', allOf: PROFIT_FIGURE_KEYS },
     ],
   },
@@ -372,6 +378,7 @@ export const NAV_SECTIONS: NavSection[] = [
       { id: 'practiceYearEnd', path: '/practice/year-end', icon: CalendarCheck, permission: 'company.view' },
       { id: 'practiceTasks', path: '/practice/tasks', icon: ListTodo, permission: 'tasks.view' },
       { id: 'practiceTeam', path: '/practice/team', permission: 'users.view' },
+      { id: 'practiceRoles', path: '/practice/roles', permission: 'roles.view' },
       { id: 'practiceActivity', path: '/practice/activity', permission: 'audit.view' },
     ],
   },

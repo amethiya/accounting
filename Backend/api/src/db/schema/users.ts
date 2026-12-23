@@ -81,6 +81,25 @@ export const partnerMemberships = pgTable(
   ],
 );
 
+/** M45: the platform's own staff. One platform, so `scope_type` is a constant and stands where the others keep a scope id. */
+export const platformMemberships = pgTable(
+  'platform_memberships',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    scopeType: scopeType('scope_type').notNull().default('platform'),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    status: memberStatus('status').notNull().default('active'),
+    deactivatedAt: timestamp('deactivated_at', { withTimezone: true }),
+    deactivatedBy: uuid('deactivated_by').references(() => users.id),
+    previousRoleIds: uuid('previous_role_ids').array().notNull().default([]),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [uniqueIndex('platform_memberships_scope_user_key').on(table.scopeType, table.userId)],
+);
+
 /**
  * T-0703: an invitation to join ONE scope (a company, a CA firm or, since M44, a partner) with 1-10
  * roles of that scope. A partner owner's invitation also carries the CA firm created with the partner

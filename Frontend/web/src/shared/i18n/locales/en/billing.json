@@ -1,0 +1,114 @@
+{
+  "retry": "Try again",
+  "cycles": {
+    "month": "Monthly",
+    "year": "Yearly"
+  },
+  "per": {
+    "month": "a month",
+    "year": "a year"
+  },
+  "states": {
+    "trialing": "On trial",
+    "trial_ended": "Trial over",
+    "active": "Active",
+    "past_due": "Payment late",
+    "suspended": "Stopped",
+    "cancelled": "Cancelled",
+    "ended": "Ended"
+  },
+  "stateHelp": {
+    "trialing": "Everything in the plan works until the trial ends.",
+    "trial_ended": "The trial is over. Everything can be read and exported, but nothing can be changed until a plan is paid for.",
+    "active": "Everything in the plan works.",
+    "past_due": "A bill is overdue. Everything still works for now.",
+    "suspended": "A bill stayed unpaid too long. Everything can be read and exported, but nothing can be changed until it is paid.",
+    "cancelled": "No more bills are sent. The plan works until its time is over.",
+    "ended": "The cancelled plan has run out. Everything can be read and exported, but nothing can be changed."
+  },
+  "features": {
+    "sales": "Sales",
+    "purchase": "Purchases",
+    "expenses": "Expenses",
+    "banking": "Banking",
+    "statement": "Bank statement upload",
+    "inventory": "Stock",
+    "gst_working": "GST return working",
+    "posting": "Posting to the books",
+    "white_label": "Own brand",
+    "budgets": "Budgets",
+    "approval_levels": "Approval levels",
+    "group_reports": "Group reports",
+    "assistant": "AI helper",
+    "custom_roles": "Custom roles",
+    "itr_papers": "Income tax working papers",
+    "einvoice": "E-invoices and e-way bills"
+  },
+  "limits": {
+    "companies": "Client companies",
+    "practice_seats": "People in the firm",
+    "users": "Users in each company",
+    "invoices_per_month": "Sales invoices a month",
+    "statement_pages_per_month": "Bank statement pages a month"
+  },
+  "price": {
+    "free": "Free",
+    "base": "{{amount}} {{per}}",
+    "perClient": "{{amount}} per client {{per}}",
+    "both": "{{base}} + {{perClient}}"
+  },
+  "detail": {
+    "planTitle": "Plan",
+    "next": "Next plan",
+    "nextFrom": "{{plan}}, from the next period",
+    "period": "Current period",
+    "periodRange": "{{from}} to {{to}}",
+    "trialUntil": "Trial until",
+    "stopsOn": "Changes stop on",
+    "amountDue": "To pay",
+    "usageTitle": "Use this month",
+    "usageOf": "{{used}} of {{limit}}",
+    "usageOpen": "{{used}}, no limit",
+    "nearLimit": "Close to the limit",
+    "atLimit": "Limit reached",
+    "billsTitle": "Bills",
+    "noBills": "No bills yet",
+    "cancelTitle": "Cancel this plan?",
+    "cancelText": "No more bills are sent. The plan works until its time is over, then nothing can be changed. Nothing is deleted.",
+    "done": "Done"
+  },
+  "bills": {
+    "due": "Pay by",
+    "statuses": {
+      "open": "To pay",
+      "overdue": "Overdue",
+      "paid": "Paid",
+      "void": "Cancelled"
+    },
+    "clients": "Clients counted"
+  },
+  "mine": {
+    "title": "Plan and billing",
+    "description": "Your plan, what you use of it, and your bills.",
+    "none": "You have no plan yet",
+    "noneHint": "Nothing is limited and nothing is billed.",
+    "choose": "Plans you can choose",
+    "current": "Your plan",
+    "pick": "Choose this plan",
+    "pickTitle": "Choose {{plan}}?",
+    "pickPaid": "The new plan starts at the next renewal. Until then nothing changes.",
+    "pickBill": "You get a bill now. The plan starts the day it is paid.",
+    "picked": "Plan chosen",
+    "keep": "Keep this plan",
+    "pay": "Pay now",
+    "howToPay": "How to pay",
+    "testNote": "Online payment is in test mode: no real money moves.",
+    "cancel": "Cancel plan",
+    "waiting": "Your plan starts when bill {{number}} is paid.",
+    "byPartner": "Your plan is managed by {{partner}}",
+    "byPartnerHint": "Ask them if you need more, or want to change something.",
+    "load": "plan and billing",
+    "clientOnly": "Only the client can see this page",
+    "clientOnlyHint": "What a client pays for its plan is shown to its own users only."
+  }
+}

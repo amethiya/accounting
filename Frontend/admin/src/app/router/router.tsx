@@ -5,11 +5,13 @@ import { LoginPage } from '../../pages/auth/LoginPage.js';
 import { BrandEditorPage, BrandListPage, NewBrandPage } from '../../pages/branding/index.js';
 import { FeatureDirectoryPage } from '../../pages/feature-directory/index.js';
 import { NewPartnerPage, PartnerDetailPage, PartnerListPage } from '../../pages/partners/index.js';
-import { ComingSoonPage } from '../../pages/placeholder/ComingSoonPage.js';
+import { BillingSettingsPage, BillsPage, CustomerDetailPage, CustomersPage, MyPlanPage, PlanEditorPage, PlanListPage } from '../../pages/plans/index.js';
 import { AuditLogPage } from '../../pages/platform/AuditLogPage.js';
 import { DataRetentionPage } from '../../pages/platform/DataRetentionPage.js';
 import { GstRulesPage } from '../../pages/platform/GstRulesPage.js';
 import { PlatformOverviewPage } from '../../pages/platform/PlatformOverviewPage.js';
+import { PlatformStaffPage } from '../../pages/platform/PlatformStaffPage.js';
+import { SupportAccessPage } from '../../pages/platform/SupportAccessPage.js';
 import { WebsiteLeadsPage } from '../../pages/platform/WebsiteLeadsPage.js';
 import { AppShell } from '../../widgets/app-shell/AppShell.js';
 
@@ -29,12 +31,14 @@ const router = createBrowserRouter([
     children: [
       { index: true, element: <PlatformOverviewPage /> },
       { path: 'features', element: <FeatureDirectoryPage /> },
-      {
-        path: 'plans',
-        element: (
-          <ComingSoonPage module="plans" />
-        ),
-      },
+      { path: 'plans', element: <PlanListPage /> },
+      { path: 'plans/mine', element: <MyPlanPage /> },
+      { path: 'plans/new', element: <PlanEditorPage /> },
+      { path: 'plans/customers', element: <CustomersPage /> },
+      { path: 'plans/customers/:subscriptionId', element: <CustomerDetailPage /> },
+      { path: 'plans/bills', element: <BillsPage /> },
+      { path: 'plans/settings', element: <BillingSettingsPage /> },
+      { path: 'plans/:planId', element: <PlanEditorPage /> },
       { path: 'partners', element: <PartnerListPage /> },
       { path: 'partners/new', element: <NewPartnerPage /> },
       { path: 'partners/:partnerId', element: <PartnerDetailPage /> },
@@ -42,12 +46,8 @@ const router = createBrowserRouter([
       { path: 'branding', element: <BrandListPage /> },
       { path: 'branding/new', element: <NewBrandPage /> },
       { path: 'branding/:brandId', element: <BrandEditorPage /> },
-      {
-        path: 'platform-users',
-        element: (
-          <ComingSoonPage module="platformUsers" />
-        ),
-      },
+      { path: 'platform-users', element: <PlatformStaffPage /> },
+      { path: 'support-access', element: <SupportAccessPage /> },
       { path: 'data-retention', element: <DataRetentionPage /> },
       { path: 'gst-rules', element: <GstRulesPage /> },
       { path: 'audit', element: <AuditLogPage /> },

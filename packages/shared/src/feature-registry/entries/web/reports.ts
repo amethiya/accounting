@@ -122,4 +122,74 @@ export const reportsEntries: FeatureEntry[] = [
       hi: { title: r.hiTitle, description: r.hiDesc, synonyms: r.hiSyn, plannedNote: r.hiNote },
     }),
   ),
+  webEntry({
+    id: 'web.reports.group',
+    category: 'reports',
+    route: '/group-reports',
+    allOf: ['reports.view', 'reports.export', 'accounting.view'],
+    related: ['web.reports.group.create'],
+    en: {
+      title: 'Group reports',
+      description: 'Combined profit and loss, balance sheet and trial balance of several companies.',
+      synonyms: ['consolidated report', 'combined balance sheet', 'all companies together', 'group profit and loss', 'consolidation'],
+      guide: {
+        steps: [
+          'Open Reports, then Group reports.',
+          'Open a group.',
+          'Choose Profit and loss, Balance sheet or Trial balance and pick the dates.',
+          'To take out business between the companies, open Adjustments and add an entry.',
+        ],
+        tips: ['Adjustments change the group reports only, never a company\'s books.'],
+      },
+    },
+    hi: {
+      title: 'समूह रिपोर्ट',
+      description: 'कई कंपनियों का मिला-जुला लाभ-हानि, बैलेंस शीट और ट्रायल बैलेंस।',
+      synonyms: ['सभी कंपनियाँ एक साथ', 'consolidated report hindi', 'sab company ek sath', 'samuh report'],
+      guide: {
+        steps: [
+          'Reports खोलें, फिर Group reports।',
+          'कोई समूह खोलें।',
+          'Profit and loss, Balance sheet या Trial balance चुनें और तारीख चुनें।',
+          'कंपनियों के बीच का कारोबार हटाने के लिए Adjustments खोलें और प्रविष्टि जोड़ें।',
+        ],
+        tips: ['समायोजन केवल समूह रिपोर्ट बदलता है, किसी कंपनी की किताबें नहीं।'],
+      },
+    },
+  }),
+  webEntry({
+    id: 'web.reports.group.create',
+    category: 'reports',
+    route: '/group-reports/new',
+    allOf: ['reports.view', 'reports.export', 'accounting.view'],
+    related: ['web.reports.group'],
+    en: {
+      title: 'New company group',
+      description: 'Choose the companies you want to read together.',
+      synonyms: ['create company group', 'combine companies', 'add group of companies'],
+      guide: {
+        steps: [
+          'Open Group reports and choose New group.',
+          'Enter a name.',
+          'Search and add at least two companies.',
+          'Choose Save.',
+        ],
+        tips: ['Only you can see your groups.'],
+      },
+    },
+    hi: {
+      title: 'नया कंपनी समूह',
+      description: 'वे कंपनियाँ चुनें जिन्हें साथ देखना है।',
+      synonyms: ['कंपनी समूह बनाएँ', 'company group banao', 'companies jodo'],
+      guide: {
+        steps: [
+          'Group reports खोलें और New group चुनें।',
+          'नाम भरें।',
+          'कम से कम दो कंपनियाँ खोजकर जोड़ें।',
+          'Save दबाएँ।',
+        ],
+        tips: ['आपके समूह केवल आपको दिखते हैं।'],
+      },
+    },
+  }),
 ];

@@ -23,6 +23,8 @@ Full history: `docs/progress-history.md` · Ticket-level events: `docs/build-log
 - M0.4 Audit log viewer, both portals, step 47: `a7e23cf` (5 of 5 PASS; audit read API with filters, names, detail diff, facets and own-scope RLS (0041); CSV/XLSX export; web Settings > Audit log, document History and practice activity log; admin platform audit viewer; Q-AUD-01/02 built on recommendation, #72–73). Follow-ups: `docs/progress-history.md` (2026-10-29 step 47).
 - M50 Public website (`Frontend/site`), demo-request API and admin page: T-5001 to T-5003, built with tests 2026-12-23, awaiting review in the combined pull request. Pending: prices (M26), final name, legal check, hosting.
 - M15 Imports and exports, step 21: T-2101 to T-2105 built (whole books in from Tally, BUSY, Miracle and spreadsheets with preview and undo; out to Tally and Excel; nightly encrypted backups with restore, `docs/backups.md`; migration 0043). Not yet through review or the PO testing round. Left: Tally Connector, GSTR-1 sales import.
+- M50 Public website (`Frontend/site`), demo-request API and admin page: T-5001 to T-5003, built with tests 2026-12-23, awaiting review in the combined pull request. Pending: what each plan includes, final name, legal check, hosting.
+- M50 Public website (`Frontend/site`), demo-request API and admin page: T-5001 to T-5003, built with tests 2026-12-23, awaiting review in the combined pull request. Pending: final name, legal check, hosting.
 
 ## In progress
 - M16 Alerts and email copies, step 26 (T-2601): built, no reviewer verdict yet. Real email waits for a mail provider.
@@ -35,8 +37,11 @@ Full history: `docs/progress-history.md` · Ticket-level events: `docs/build-log
 - The other feature items are being built in parallel branches. Migration numbers are reserved per feature: 0042 belongs to step 20.
 
 - M19 Tasks and due dates, step 26: built on a feature branch, not yet reviewed or looked at in a browser (T-2601 to T-2613; migration 0047). As built: `docs/features/tasks/v2.md`.
-- M44 White-label partner onboarding: onboarding, partner admin pages, partner people and bulk client add are built with tests (`docs/features/partner-onboarding/v2.md`). Left: the plan step (needs M26), custom domains.
+- M44 White-label partner onboarding: onboarding, partner admin pages, partner people and bulk client add are built with tests (`docs/features/partner-onboarding/v2.md`). The plan step is built too. Left: custom domains.
+- M43 Partner to client billing, step 24: partners sell plans to clients, bill them, and draft GST invoices in their own company (`docs/features/partner-client-billing/v2.md`, migration 0069). Built with tests, not reviewed, no browser check.
+- M45/M46 Platform staff page and support access with the company's consent are built with tests (`docs/features/admin-portal-core/v2.md`). Left in M46: tax library and provider settings.
 - Nothing else building. Architect tickets for step 20 (T-2001–T-2013, year-end + ITR) are written but uncommitted.
+- Step 22 (M26 plans, trials, limits, bills, test payments; T-2201–T-2204) is built with tests on `claude/project-thread-e88n3i`, waiting for the combined pull request. Reviewed once: five findings, all fixed with tests; no second review round. Q-PLAN-12/13/14 are pending sync to the PO artifact.
 
 ## Phase 2 (deferred by PO, 2026-10-29)
 - T-1915 web practice GST status board: built 2026-12-23 (`/practice/gst`), awaiting review. Other remaining GST extras stay in Phase 2.

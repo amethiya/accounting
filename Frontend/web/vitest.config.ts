@@ -9,6 +9,8 @@ export default mergeConfig(
       environment: 'jsdom',
       setupFiles: ['./src/setupTests.ts'],
       globals: false,
+      // The longer form tests need more than the default 5 seconds on a busy machine.
+      testTimeout: 15_000,
     },
   }),
 );

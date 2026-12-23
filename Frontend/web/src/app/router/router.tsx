@@ -29,7 +29,9 @@ const loadAccounting = () => import('../../pages/accounting/index.js');
 const loadNotifications = () => import('../../pages/notifications/index.js');
 const loadApprovals = () => import('../../pages/approvals/index.js');
 const loadApprovalsItem = () => import('../../pages/approvals-item/index.js');
+const loadAssistant = () => import('../../pages/assistant/index.js');
 const loadBudgets = () => import('../../pages/budgets/index.js');
+const loadGroupReports = () => import('../../pages/group-reports/index.js');
 const loadBankingCheques = () => import('../../pages/banking-cheques/index.js');
 const loadBankingContras = () => import('../../pages/banking-contras/index.js');
 const loadBankingDocument = () => import('../../pages/banking-document/index.js');
@@ -53,6 +55,7 @@ const loadPracticeRequests = () => import('../../pages/practice-requests/index.j
 const loadPracticeReviewItem = () => import('../../pages/practice-review-item/index.js');
 const loadPracticeYearEnd = () => import('../../pages/practice-year-end/index.js');
 const loadPracticeTasks = () => import('../../pages/practice-tasks/index.js');
+const loadPracticeRoles = () => import('../../pages/practice-roles/index.js');
 const loadPracticeTeam = () => import('../../pages/practice-team/index.js');
 const loadPracticeActivity = () => import('../../pages/practice-activity/index.js');
 const loadPurchaseBill = () => import('../../pages/purchase-bill/index.js');
@@ -62,6 +65,7 @@ const loadPurchaseDebitNotes = () => import('../../pages/purchase-debit-notes/in
 const loadPurchaseOrder = () => import('../../pages/purchase-order/index.js');
 const loadPurchaseOrders = () => import('../../pages/purchase-orders/index.js');
 const loadReports = () => import('../../pages/reports/index.js');
+const loadSalesClientFees = () => import('../../pages/sales-client-fees/index.js');
 const loadSharedInvoice = () => import('../../pages/shared-invoice/index.js');
 const loadSalesCreditNote = () => import('../../pages/sales-credit-note/index.js');
 const loadSalesCreditNotes = () => import('../../pages/sales-credit-notes/index.js');
@@ -80,7 +84,9 @@ const loadGstGstr1 = () => import('../../pages/gst-gstr1/index.js');
 const loadGstGstr3b = () => import('../../pages/gst-gstr3b/index.js');
 const loadGstGstr2b = () => import('../../pages/gst-gstr2b/index.js');
 const loadGstHsnSummary = () => import('../../pages/gst-hsn-summary/index.js');
+const loadSettingsBilling = () => import('../../pages/settings-billing/index.js');
 const loadSettingsCompany = () => import('../../pages/settings-company/index.js');
+const loadSettingsRoles = () => import('../../pages/settings-roles/index.js');
 const loadSettingsUsers = () => import('../../pages/settings-users/index.js');
 const loadFixedAssets = () => import('../../pages/fixed-assets/index.js');
 const loadLoans = () => import('../../pages/loans/index.js');
@@ -196,6 +202,10 @@ const YearEndListPage = page(loadAccounting, 'YearEndListPage');
 const YearEndPage = page(loadAccounting, 'YearEndPage');
 const ApprovalsPage = page(loadApprovals, 'ApprovalsPage');
 const ApprovalsItemPage = page(loadApprovalsItem, 'ApprovalsItemPage');
+const GroupReportsPage = page(loadGroupReports, 'GroupReportsPage');
+const GroupFormPage = page(loadGroupReports, 'GroupFormPage');
+const GroupReportPage = page(loadGroupReports, 'GroupReportPage');
+const AssistantPage = page(loadAssistant, 'AssistantPage');
 const BudgetsLayout = page(loadBudgets, 'BudgetsLayout');
 const BudgetsPage = page(loadBudgets, 'BudgetsPage');
 const BudgetFormPage = page(loadBudgets, 'BudgetFormPage');
@@ -249,6 +259,7 @@ const TasksLayout = page(loadPracticeTasks, 'TasksLayout');
 const TasksPage = page(loadPracticeTasks, 'TasksPage');
 const EveryClientPage = page(loadPracticeTasks, 'EveryClientPage');
 const RepeatingWorkPage = page(loadPracticeTasks, 'RepeatingWorkPage');
+const PracticeRolesPage = page(loadPracticeRoles, 'PracticeRolesPage');
 const PracticeTeamPage = page(loadPracticeTeam, 'PracticeTeamPage');
 const PracticeActivityPage = page(loadPracticeActivity, 'PracticeActivityPage');
 const PurchaseBillPage = page(loadPurchaseBill, 'PurchaseBillPage');
@@ -258,6 +269,7 @@ const PurchaseDebitNotesPage = page(loadPurchaseDebitNotes, 'PurchaseDebitNotesP
 const PurchaseOrderPage = page(loadPurchaseOrder, 'PurchaseOrderPage');
 const PurchaseOrdersPage = page(loadPurchaseOrders, 'PurchaseOrdersPage');
 const SalesCreditNotePage = page(loadSalesCreditNote, 'SalesCreditNotePage');
+const SalesClientFeesPage = page(loadSalesClientFees, 'SalesClientFeesPage');
 const SalesCreditNotesPage = page(loadSalesCreditNotes, 'SalesCreditNotesPage');
 const SalesChallanPage = page(loadSalesDocuments, 'SalesChallanPage');
 const SalesChallansPage = page(loadSalesDocuments, 'SalesChallansPage');
@@ -279,6 +291,7 @@ const SettingsNumberingPage = page(loadSettings, 'SettingsNumberingPage');
 const SettingsPrintPage = page(loadSettings, 'SettingsPrintPage');
 const SettingsReviewPage = page(loadSettings, 'SettingsReviewPage');
 const SettingsAccessPage = page(loadSettingsAccess, 'SettingsAccessPage');
+const SettingsBillingPage = page(loadSettingsBilling, 'SettingsBillingPage');
 const SettingsAuditPage = page(loadSettingsAudit, 'SettingsAuditPage');
 const TdsOverviewPage = page(loadTds, 'TdsOverviewPage');
 const TdsPartiesPage = page(loadTds, 'TdsPartiesPage');
@@ -293,6 +306,7 @@ const Gstr2bPage = page(loadGstGstr2b, 'Gstr2bPage');
 const Gstr3bPage = page(loadGstGstr3b, 'Gstr3bPage');
 const HsnSummaryPage = page(loadGstHsnSummary, 'HsnSummaryPage');
 const SettingsCompanyPage = page(loadSettingsCompany, 'SettingsCompanyPage');
+const SettingsRolesPage = page(loadSettingsRoles, 'SettingsRolesPage');
 const SettingsUsersPage = page(loadSettingsUsers, 'SettingsUsersPage');
 const PartiesPage = page(loadStatement, 'PartiesPage');
 const PartyDetailPage = page(loadStatement, 'PartyDetailPage');
@@ -390,6 +404,7 @@ const router = createBrowserRouter([
               { path: 'challans', element: <SalesChallansPage /> },
               { path: 'credit-notes', element: <SalesCreditNotesPage /> },
               { path: 'recurring', element: <SalesRecurringListPage /> },
+              { path: 'client-fees', element: <SalesClientFeesPage /> },
             ],
           },
           {
@@ -666,6 +681,22 @@ const router = createBrowserRouter([
           { path: 'hsn-codes', element: <HsnCodesPage /> },
           { path: 'expense-categories', element: <ExpenseCategoriesPage /> },
           { path: 'cost-centres', element: <CostCentresPage /> },
+        ],
+      },
+      {
+        path: 'group-reports',
+        element: (
+          <RequirePermission permission="reports.view" allOf={PROFIT_FIGURE_KEYS}>
+            <RequireMode mode="company">
+              <Outlet />
+            </RequireMode>
+          </RequirePermission>
+        ),
+        children: [
+          { index: true, element: <GroupReportsPage /> },
+          { path: 'new', element: <GroupFormPage /> },
+          { path: ':id', element: <GroupReportPage /> },
+          { path: ':id/edit', element: <GroupFormPage /> },
         ],
       },
       {
@@ -1356,6 +1387,16 @@ const router = createBrowserRouter([
         ),
       },
       {
+        path: 'practice/roles',
+        element: (
+          <RequirePermission permission="roles.view">
+            <RequireMode mode="practice">
+              <PracticeRolesPage />
+            </RequireMode>
+          </RequirePermission>
+        ),
+      },
+      {
         path: 'practice/activity',
         element: (
           <RequirePermission permission="audit.view">
@@ -1386,6 +1427,14 @@ const router = createBrowserRouter([
             element: (
               <RequirePermission permission="users.view">
                 <SettingsUsersPage />
+              </RequirePermission>
+            ),
+          },
+          {
+            path: 'roles',
+            element: (
+              <RequirePermission permission="roles.view">
+                <SettingsRolesPage />
               </RequirePermission>
             ),
           },
@@ -1462,6 +1511,14 @@ const router = createBrowserRouter([
             ),
           },
           {
+            path: 'billing',
+            element: (
+              <RequirePermission permission="settings.view">
+                <SettingsBillingPage />
+              </RequirePermission>
+            ),
+          },
+          {
             path: 'audit',
             element: (
               <RequirePermission permission="audit.view">
@@ -1475,6 +1532,8 @@ const router = createBrowserRouter([
       { path: 'notifications', element: <NotificationsPage /> },
       // The All features directory: login only, any mode (T-4106 D1).
       { path: 'features', element: <FeatureDirectoryPage /> },
+      // The helper (T-5304): login only, any mode; what it answers is limited by permission on the server.
+      { path: 'ask', element: <AssistantPage /> },
       // Any other address: "not found" inside the shell (T-4006 D6). A signed-out visitor is sent to sign in first.
       { path: '*', element: <NotFoundPage /> },
     ],

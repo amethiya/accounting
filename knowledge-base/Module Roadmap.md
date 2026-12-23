@@ -93,7 +93,7 @@ Rules in force: one module at a time, no PO stop between modules (decision 2026-
 | M17 | [[Document Vault]] — Document vault and document requests | Planned | 26 | M3 |
 | M18 | [[CA Workspace]] — CA Workspace — multi-client control room | Planned | 26 | M39, M41, M19 |
 | M19 | [[Tasks]] — Tasks and compliance calendar | Planned | 26 | M0.3 |
-| M26 | [[Subscriptions]] — Subscriptions and entitlements | Planned | 22 | M0.3, M39 |
+| M26 | [[Subscriptions]] — Subscriptions and entitlements | Built, review pending | 22 | M0.3, M39 |
 | M27 | [[Branding]] — Branding and white-label | Done (E2E) | 23 | M0.5 |
 | M42 | [[Client Portal]] — Client portal experience | Done | 18 | M40, M39, M17 |
 | M43 | [[Partner Client Billing]] — Partner → client billing | Planned | 24 | M26 |
@@ -108,16 +108,16 @@ Rules in force: one module at a time, no PO stop between modules (decision 2026-
 | M20 | [[Approval Rules]] — Approval rules — multi-level and value bands | Done (T-5301) | 27+ | M40 |
 | M22 | [[Payment Collection]] — Payment collection — UPI on invoices | Built, in review | 27+ | M5, M8 |
 | M23 | [[Integrations]] — Sharing — WhatsApp link and email | Invoices built, in review | 27+ | M5, M16 |
-| M24 | [[AI Assistant]] — AI assistant | Planned | 27+ | M9 |
+| M24 | [[AI Assistant]] — AI assistant | Done (T-5304) | 27+ | M9 |
 | M37 | [[Mobile App]] — Mobile app | Planned | 27+ | M3, M5, M9, M12, M40 |
-| M48 | [[Custom Roles]] — Custom roles and partner role policy | Planned | 27+ | M0.2, M26 |
+| M48 | [[Custom Roles]] — Custom roles and partner role policy | Done (T-5305) | 27+ | M0.2, M26 |
 
 ## Tier 4: ERP extensions
 
 | ID | Module | Status | Step | Depends on |
 |---|---|---|---|---|
 | M21 | [[Budgets and Cost Centres]] — Budgets and cost centres | Done (T-5302) | 27+ | M3, M9 |
-| M25 | [[Consolidation]] — Multi-company consolidation | Planned | 27+ | M9 |
+| M25 | [[Consolidation]] — Multi-company consolidation | Done (T-5303) | 27+ | M9 |
 | M28 | [[Fixed Assets]] — Fixed assets | Planned | 27+ | M3 |
 | M29 | [[CRM - Lead and Customer Pipeline]] — CRM — lead and customer pipeline | Planned | 27+ | M1, M5 |
 | M30 | [[Loan and EMI Tracker]] — Loan and EMI tracker | Planned | 27+ | M3, M2 |

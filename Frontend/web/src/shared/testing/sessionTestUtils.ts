@@ -67,8 +67,9 @@ export function jsonResponse(status: number, body: unknown): Response {
   });
 }
 
-export function errorResponse(status: number, code: ErrorCode | string, message: string): Response {
-  return jsonResponse(status, { error: { code, message } });
+/** An error as the API sends it; `reason` is what the portals translate into the words a person sees. */
+export function errorResponse(status: number, code: ErrorCode | string, message: string, reason?: string): Response {
+  return jsonResponse(status, { error: { code, message, ...(reason ? { reason } : {}) } });
 }
 
 /** A schema-valid `AuthSuccess` payload, as a real `/auth/login` (or `/auth/refresh` + snapshot) response would shape it. */

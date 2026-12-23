@@ -209,7 +209,7 @@ describe('tenancy RLS session variables do not leak across pooled connections (T
       .get('/api/v1/companies')
       .set('Authorization', `Bearer ${isolatedOwner.accessToken}`);
     expect(res.status).toBe(200);
-    const ids = (res.body as { id: string }[]).map((c) => c.id);
+    const ids = (res.body.data as { id: string }[]).map((c) => c.id);
     expect(ids).toContain(isolatedCompanyId);
     expect(ids).not.toContain(companyAId);
   });
