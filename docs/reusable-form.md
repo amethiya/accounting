@@ -83,4 +83,4 @@ Errors the server sends for an input appear under that input. To put one there y
 
 ## Where it is not used
 
-Screens that are not a list of inputs keep their own code: entries with lines (invoices, bills, vouchers, stock), the budget and number-series grids, shop billing, sharing and reminder messages, chat boxes, the new-partner steps, pasting many clients, and the branding editor. They still use the same small inputs.
+Screens that are not a list of inputs keep their own code: entries with lines (invoices, bills, vouchers, stock), the budget and number-series grids, shop billing, sharing and reminder messages, chat boxes, the new-partner steps, pasting many clients, logins for many customers at once, and the branding editor. They still use the same small inputs.
