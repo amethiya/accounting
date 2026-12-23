@@ -102,6 +102,14 @@ describe('spreadsheets', () => {
     ]);
   });
 
+  it('recognises the columns again when only the kind or the title row was chosen', async () => {
+    const path = await temp('late.csv', 'Item Name,Unit\nold,old\nName,Group\nCash,Cash-in-Hand\n');
+    const file = { name: 'late.csv', path, extension: 'csv' as const };
+    const { books, sheets } = await readSheetFiles([file], [{ sheet: '1:csv', kind: 'accounts', headerRow: 3, columns: {} }]);
+    expect(sheets[0]).toMatchObject({ kind: 'accounts', columns: { name: 0, group: 1 }, missing: [] });
+    expect(books.accounts).toMatchObject([{ name: 'Cash', group: 'Cash-in-Hand' }]);
+  });
+
   it('reports the columns it could not recognise and uses the ones the person picks', async () => {
     const path = await temp('odd.csv', 'Khata,Kahan,Baki\nCash,Cash-in-Hand,100\n');
     const file = { name: 'odd.csv', path, extension: 'csv' as const };

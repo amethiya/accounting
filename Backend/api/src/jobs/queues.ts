@@ -27,6 +27,7 @@ export const QUEUE_NAMES = {
   fileRetention: 'file-retention',
   gst2bImport: 'gst-2b-import',
   bookImport: 'book-import',
+  backup: 'backup',
 } as const;
 
 /**
@@ -215,3 +216,9 @@ export const bookImportQueue = new Queue<BookImportJobData>(QUEUE_NAMES.bookImpo
 export async function enqueueBookImport(data: BookImportJobData, round: number): Promise<void> {
   await bookImportQueue.add(data.step, data, { jobId: `books:${data.importId}:${data.step}-${round}` });
 }
+
+/** T-2105: the nightly encrypted backup. Tried again twice, half an hour apart, then left for the next night. */
+export const backupQueue = new Queue(QUEUE_NAMES.backup, {
+  connection: redisConnection,
+  defaultJobOptions: { attempts: 3, backoff: { type: 'fixed', delay: 30 * 60_000 }, removeOnComplete: true, removeOnFail: true },
+});
