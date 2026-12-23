@@ -1,7 +1,7 @@
 import type { ColumnDef } from '@tanstack/react-table';
 import { Columns3 } from 'lucide-react';
 
-import { Button } from './Button.js';
+import { Button } from '../components/Button.js';
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -9,12 +9,12 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from './DropdownMenu.js';
+} from '../components/DropdownMenu.js';
 import { chooserColumns } from '../lib/columnDefs.js';
 import { useColumnPrefs } from '../lib/columnPrefs.js';
 import { useUiText } from '../text/useUiText.js';
 
-export interface DataTableColumnChooserProps<T> {
+export interface TableColumnChooserProps<T> {
   /** Same id as the table's `tableId`; the table and this chooser share one stored choice. */
   tableId: string;
   columns: ColumnDef<T, unknown>[];
@@ -22,7 +22,7 @@ export interface DataTableColumnChooserProps<T> {
 }
 
 /** "Columns" menu with a checkbox per column. Use it in `FilterBar.actions`, or set `columnChooser` on the table. */
-export function DataTableColumnChooser<T>({ tableId, columns, className }: DataTableColumnChooserProps<T>) {
+export function TableColumnChooser<T>({ tableId, columns, className }: TableColumnChooserProps<T>) {
   const text = useUiText();
   const { hidden, setHidden, reset } = useColumnPrefs(tableId);
   const items = chooserColumns(columns);
