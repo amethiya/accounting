@@ -2,6 +2,7 @@ import { Worker } from 'bullmq';
 
 import { pool } from '../../db/client.js';
 import { onClientRequestEvent } from '../../modules/client-requests/client-requests.events.js';
+import { onPortalEvent } from '../../modules/customer-portal/customer-portal.events.js';
 import { hourIst } from '../../modules/notifications/notifications.dates.js';
 import * as notifications from '../../modules/notifications/notifications.service.js';
 import type { AlertJobData } from '../../modules/notifications/notifications.types.js';
@@ -45,6 +46,7 @@ export function startNotificationsWorker(): Worker<AlertJobData> {
   });
   onReviewEvent((event) => enqueue({ kind: 'review', event }));
   onClientRequestEvent((event) => enqueue({ kind: 'request', event, at: new Date().toISOString() }));
+  onPortalEvent((event) => enqueue({ kind: 'papers', event, at: new Date().toISOString() }));
   void registerSchedule().catch((err: unknown) => {
     console.error(`notifications: could not register the schedule: ${err instanceof Error ? err.name : 'error'}`);
   });

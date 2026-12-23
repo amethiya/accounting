@@ -1,13 +1,13 @@
+import { loginId, passwordPolicy } from '@books/shared';
 import { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import type { Location } from 'react-router-dom';
-import { z } from 'zod';
 
 import { useMfaCodeField } from './useMfaCodeField.js';
-import { login } from '../../shared/api/index.js';
+import { ApiError, login } from '../../shared/api/index.js';
 import { useAppTranslation } from '../../shared/i18n/index.js';
 import { useSessionStore } from '../../shared/model/session.store.js';
-import { Button, Form, asTyped } from '../../shared/ui/index.js';
+import { Alert, Button, Form, asTyped } from '../../shared/ui/index.js';
 
 interface LoginLocationState {
   from?: Location;
@@ -17,10 +17,14 @@ interface LoginValues {
   email: string;
   password: string;
   mfaCode: string;
+  newPassword: string;
+  newPasswordAgain: string;
 }
 
+const BLANK: LoginValues = { email: '', password: '', mfaCode: '', newPassword: '', newPasswordAgain: '' };
+
 /** UI-demo only — no backend account exists yet behind these credentials. */
-const SAMPLE_CREDENTIALS: LoginValues = { email: 'demo@booksERP.dev', password: 'Demo@1234', mfaCode: '' };
+const SAMPLE_CREDENTIALS: LoginValues = { ...BLANK, email: 'demo@booksERP.dev', password: 'Demo@1234' };
 
 /**
  * Single-call login (T-0204 / auth.schema.ts): `mfaCode` rides on the same
@@ -34,21 +38,31 @@ export function LoginForm() {
   const { t } = useAppTranslation('auth');
   const mfaCodeField = useMfaCodeField();
   const [needsMfaCode, setNeedsMfaCode] = useState(false);
+  // Someone given a starting password by their accountant chooses their own before they get in.
+  const [choosing, setChoosing] = useState(false);
+  const locked = needsMfaCode || choosing;
 
-  async function signIn({ email, password, mfaCode }: LoginValues) {
-    const result = await login({ email, password, ...(mfaCode ? { mfaCode } : {}) });
-    if ('mfaRequired' in result) {
-      setNeedsMfaCode(true);
-      return;
+  async function signIn({ email, password, mfaCode, newPassword }: LoginValues) {
+    try {
+      const result = await login({ email: email.trim(), password, ...(mfaCode ? { mfaCode } : {}), ...(choosing ? { newPassword } : {}) });
+      if ('mfaRequired' in result) {
+        setNeedsMfaCode(true);
+        return;
+      }
+      useSessionStore.getState().signIn(result);
+      const from = (location.state as LoginLocationState | null)?.from;
+      navigate(from ? `${from.pathname}${from.search}` : '/', { replace: true });
+    } catch (error) {
+      // Being asked for a password of their own is the next step, not a mistake.
+      if (error instanceof ApiError && error.reason === 'AUTH_PASSWORD_CHANGE_REQUIRED') setChoosing(true);
+      else throw error;
     }
-    useSessionStore.getState().signIn(result);
-    const from = (location.state as LoginLocationState | null)?.from;
-    navigate(from ? `${from.pathname}${from.search}` : '/', { replace: true });
   }
 
-  function emailRule(value: unknown): string | undefined {
-    if (value === '') return t('validation.emailRequired');
-    return z.string().email().safeParse(value).success ? undefined : t('validation.emailInvalid');
+  /** An email, or the mobile number an accountant made a customer's login with. */
+  function loginIdRule(value: unknown): string | undefined {
+    if (String(value).trim() === '') return t('validation.loginIdRequired');
+    return loginId.safeParse(value).success ? undefined : t('validation.loginIdInvalid');
   }
 
   return (
@@ -56,19 +70,20 @@ export function LoginForm() {
       className="gap-4"
       bodyClassName="gap-4"
       columns={1}
-      initialValues={{ email: '', password: '', mfaCode: '' }}
+      initialValues={BLANK}
       toBody={asTyped}
       onSubmit={signIn}
+      notice={choosing ? <Alert tone="info" title={t('choose.title')} description={t('choose.body')} /> : null}
       fields={[
         {
           name: 'email',
           id: 'email',
           type: 'email',
-          label: t('fields.email'),
-          placeholder: t('fields.emailPlaceholder'),
+          label: t('fields.loginId'),
+          placeholder: t('fields.loginIdPlaceholder'),
           autoComplete: 'username',
-          disabled: needsMfaCode,
-          validation: { custom: emailRule },
+          disabled: locked,
+          validation: { custom: loginIdRule },
         },
         {
           name: 'password',
@@ -77,10 +92,28 @@ export function LoginForm() {
           label: t('fields.password'),
           placeholder: t('fields.passwordPlaceholder'),
           autoComplete: 'current-password',
-          disabled: needsMfaCode,
+          disabled: locked,
           validation: { custom: (value) => (value === '' ? t('validation.passwordRequired') : undefined) },
         },
         { ...mfaCodeField, autoFocus: true, show: () => needsMfaCode },
+        {
+          name: 'newPassword',
+          type: 'password',
+          label: t('choose.first'),
+          hint: t('invite.field.passwordHint'),
+          autoComplete: 'new-password',
+          autoFocus: true,
+          show: () => choosing,
+          validation: { custom: (value) => (passwordPolicy.safeParse(value).success ? undefined : t('validation.newPasswordShort')) },
+        },
+        {
+          name: 'newPasswordAgain',
+          type: 'password',
+          label: t('choose.again'),
+          autoComplete: 'new-password',
+          show: () => choosing,
+          validation: { custom: (value, { newPassword }) => (value === newPassword ? undefined : t('validation.newPasswordDifferent')) },
+        },
       ]}
       actions={({ busy, set }) => (
         <>
@@ -88,9 +121,9 @@ export function LoginForm() {
             {t('fields.forgot')}
           </a>
           <Button type="submit" loading={busy}>
-            {busy ? t('signIn.submitting') : needsMfaCode ? t('signIn.verify') : t('signIn.submit')}
+            {busy ? t('signIn.submitting') : choosing ? t('choose.submit') : needsMfaCode ? t('signIn.verify') : t('signIn.submit')}
           </Button>
-          {needsMfaCode ? null : (
+          {locked ? null : (
             <button
               type="button"
               className="text-center text-xs text-text-muted underline-offset-2 hover:text-primary hover:underline"

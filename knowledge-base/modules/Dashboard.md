@@ -1,7 +1,7 @@
 ---
 tags: [module, backend, frontend]
 status: done
-updated: 2026-10-29
+updated: 2026-12-23
 ---
 
 # Dashboard
@@ -20,6 +20,6 @@ updated: 2026-10-29
 
 **Rules worth knowing:** sales and purchases are before GST and net of returns; computed live, browser-cached 60 s; admin analytics exclude revenue (Phase 2, M26/M43). Decisions Q-DASH-01..11 in `docs/product-questions.md`; Q-DASH-01/02 built-on-recommendation, PO answer pending.
 
-**Status:** Done, as in `PROGRESS.md`. Not built: tile customisation, per-month trend click-through.
+**Status:** Done, as in `PROGRESS.md`. Since 2026-12-23: 15 charts, and each person chooses their cards (T-2731, T-2732), plus two admin charts (T-2733). Not built: per-month trend click-through.
 
-**Feature record:** `docs/features/dashboard/v2.md`. Roadmap: [[Module Roadmap]].
+**Feature record:** `docs/features/dashboard/v3.md`. Roadmap: [[Module Roadmap]].

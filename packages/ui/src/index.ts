@@ -49,6 +49,7 @@ export * from './components/Tooltip.js';
 export * from './form/index.js';
 export * from './table/index.js';
 export * from './charts/ChartCard.js';
+export { ChartLegend } from './charts/chartCommon.js';
 export * from './charts/CartesianChart.js';
 export * from './charts/DonutChart.js';
 export type { ChartBaseProps, ChartColor, ChartSeries } from './charts/chartUtils.js';

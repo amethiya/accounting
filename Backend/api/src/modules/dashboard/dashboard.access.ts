@@ -45,3 +45,8 @@ export function canSeeTile(caller: DashboardCaller, tile: DashboardTileKey): boo
 export function visibleTiles(caller: DashboardCaller): VisibleTiles {
   return new Set((Object.keys(TILE_ACCESS) as DashboardTileKey[]).filter((t) => canSeeTile(caller, t)));
 }
+
+/** T-2731: a chart shows what these reports show, so it needs the view keys of every one of them. */
+export function canSeeReports(caller: DashboardCaller, ...reports: [keyof typeof REPORT_ACCESS, ...(keyof typeof REPORT_ACCESS)[]]): boolean {
+  return reports.every((r) => REPORT_ACCESS[r].view.length > 0 && REPORT_ACCESS[r].view.every((k) => caller.permissions.has(k)));
+}
