@@ -80,6 +80,52 @@ export const practiceEntries: FeatureEntry[] = [
     },
   }),
   webEntry({
+    id: 'web.practice.gstStatus',
+    category: 'practice',
+    mode: 'practice',
+    route: '/practice/gst',
+    allOf: ['company.view'],
+    suggested: true,
+    related: ['web.gst.home', 'web.practice.clients'],
+    en: {
+      title: 'GST status',
+      description: 'Which clients have filed GSTR-1 and GSTR-3B for a month, and who is late.',
+      synonyms: [
+        'client GST status',
+        'GST filing tracker',
+        'GST compliance tracker',
+        'pending GST returns',
+        'overdue GST returns',
+        'which clients filed GSTR-1',
+        'GSTR-3B pending clients',
+        'return filing status',
+      ],
+      guide: {
+        steps: [
+          'Open GST status from the left menu in practice mode and pick the month.',
+          'Choose the Overdue card to see only the clients who are late.',
+          'Choose Open GST on a client to work on that return in their books.',
+          'File on the GST portal, then use Mark as filed on the return. The client shows as Filed here.',
+        ],
+        tips: ['Clients who file quarterly show the quarter that the month falls in.', 'This page does not file anything with the government.'],
+      },
+    },
+    hi: {
+      title: 'GST स्थिति',
+      description: 'किन क्लाइंट ने महीने का GSTR-1 और GSTR-3B दाखिल किया, और कौन देर से है।',
+      synonyms: ['जीएसटी स्थिति', 'क्लाइंट जीएसटी स्थिति', 'बकाया रिटर्न', 'kis client ka gst baaki'],
+      guide: {
+        steps: [
+          'प्रैक्टिस मोड में बाएँ मेन्यू से GST स्थिति खोलें और महीना चुनें।',
+          'केवल देर वाले क्लाइंट देखने के लिए देर हो चुकी कार्ड दबाएँ।',
+          'उस रिटर्न पर काम करने के लिए क्लाइंट की पंक्ति में GST खोलें दबाएँ।',
+          'GST पोर्टल पर रिटर्न भरें, फिर रिटर्न पर दाखिल चिह्नित करें दबाएँ। यहाँ क्लाइंट दाखिल दिखेगा।',
+        ],
+        tips: ['तिमाही रिटर्न वाले क्लाइंट के लिए वह तिमाही दिखती है जिसमें महीना आता है।', 'यह पेज सरकार के पास कुछ दाखिल नहीं करता।'],
+      },
+    },
+  }),
+  webEntry({
     id: 'web.practice.requests',
     category: 'practice',
     mode: 'practice',

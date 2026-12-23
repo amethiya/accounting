@@ -89,6 +89,7 @@ export type NavLeafId =
   | 'gstSettings'
   | 'practiceClients'
   | 'practiceReview'
+  | 'practiceGst'
   | 'practiceTeam'
   | 'settings';
 
@@ -298,6 +299,7 @@ export const NAV_SECTIONS: NavSection[] = [
     items: [
       { id: 'practiceClients', path: '/practice/clients', permission: 'company.view' },
       { id: 'practiceReview', path: '/practice/review', permission: 'company.view', badge: 'reviewCount' },
+      { id: 'practiceGst', path: '/practice/gst', icon: BadgeIndianRupee, permission: 'company.view' },
       { id: 'practiceRequests', path: '/practice/requests', icon: MessagesSquare, permission: 'tasks.view', badge: 'practiceRequestCount' },
       { id: 'practiceTeam', path: '/practice/team', permission: 'users.view' },
       { id: 'practiceActivity', path: '/practice/activity', permission: 'audit.view' },

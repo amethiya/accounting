@@ -26,7 +26,7 @@ Full history: `docs/progress-history.md` · Ticket-level events: `docs/build-log
 - Nothing building. Architect tickets for step 20 (T-2001–T-2013, year-end + ITR) are written but uncommitted.
 
 ## Phase 2 (deferred by PO, 2026-10-29)
-- T-1915 web practice GST status board (ticket committed, not built; API T-1908 is built). Other remaining GST extras also move to Phase 2.
+- T-1915 web practice GST status board: built 2026-12-23 (`/practice/gst`), awaiting review. Other remaining GST extras stay in Phase 2.
 
 ## Blocked (waiting on PO big decisions)
 - None. `docs/blocked.md` is fully unblocked (2026-10-24); step 47 adds no blocked tickets. Q-WL-08/09/10 (#67–69), Q-DASH-01/02 (#70–71) and Q-AUD-01/02 (#72–73) are built on recommendation, pending sync to the PO artifact.

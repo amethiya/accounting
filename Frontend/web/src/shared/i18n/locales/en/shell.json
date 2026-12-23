@@ -108,6 +108,7 @@
       "gstSettings": "GST settings",
       "practiceClients": "Clients",
       "practiceReview": "Review queue",
+      "practiceGst": "GST status",
       "practiceRequests": "Client requests",
       "practiceTeam": "Team",
       "practiceActivity": "Activity log",

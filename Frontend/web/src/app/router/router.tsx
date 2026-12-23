@@ -45,6 +45,7 @@ const loadFeatureDirectory = () => import('../../pages/feature-directory/index.j
 const loadInventory = () => import('../../pages/inventory/index.js');
 const loadMasters = () => import('../../pages/masters/index.js');
 const loadPracticeClients = () => import('../../pages/practice-clients/index.js');
+const loadPracticeGst = () => import('../../pages/practice-gst/index.js');
 const loadPracticeReview = () => import('../../pages/practice-review/index.js');
 const loadPracticeRequests = () => import('../../pages/practice-requests/index.js');
 const loadPracticeReviewItem = () => import('../../pages/practice-review-item/index.js');
@@ -152,6 +153,7 @@ const MastersLayout = page(loadMasters, 'MastersLayout');
 const SuppliersPage = page(loadMasters, 'SuppliersPage');
 const TaxRatesPage = page(loadMasters, 'TaxRatesPage');
 const PracticeClientsPage = page(loadPracticeClients, 'PracticeClientsPage');
+const PracticeGstPage = page(loadPracticeGst, 'PracticeGstPage');
 const PracticeReviewPage = page(loadPracticeReview, 'PracticeReviewPage');
 const PracticeReviewItemPage = page(loadPracticeReviewItem, 'PracticeReviewItemPage');
 const PracticeRequestsPage = page(loadPracticeRequests, 'PracticeRequestsPage');
@@ -875,6 +877,16 @@ const router = createBrowserRouter([
           { index: true, element: <PracticeReviewPage /> },
           { path: ':companyId/:itemId', element: <PracticeReviewItemPage /> },
         ],
+      },
+      {
+        path: 'practice/gst',
+        element: (
+          <RequirePermission permission="company.view">
+            <RequireMode mode="practice">
+              <PracticeGstPage />
+            </RequireMode>
+          </RequirePermission>
+        ),
       },
       {
         path: 'practice/requests',

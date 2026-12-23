@@ -1417,3 +1417,11 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-4712 · Removed the synonym "activity log" (en, hi) from `web.settings.audit` — it is the title of `web.practice.activity` and the registry rejects ambiguous phrases; also dropped "edit log" from the history entry for the same reason.
 - T-4712 · "Open in Audit log" uses `range=custom` with no dates (all time) — the default 30-day window would hide older document history.
 - T-4712 · Activity log uses April as the financial-year start for its "This financial year" preset — a firm has no single company settings.
+
+## T-1915
+- T-1915 · Added four status filters to `GET /practice/gst/status` (`unfiled`, `gstr1_filed`, `gstr3b_filed`, `not_registered`) although the ticket said no backend change — four tiles had no filter that returned the clients they count (the existing `pending` means "still open" and leaves out prepared returns). Additive; no migration.
+- T-1915 · `switchToCompany` takes an optional landing path — the ticket needs a switch that arrives on the client's GST page, not the company home.
+- T-1915 · A quarterly client whose quarter has not ended opens its GST page without a period — the GST pages reject an unfinished quarter and pick their own default.
+- T-1915 · Previous rows stay on screen only within the same firm and month — one month's statuses must not show under another month's label.
+- T-1915 · Dropped the Hindi synonym "रिटर्न स्थिति" — it already belongs to `web.gst.home` and the registry rejects ambiguous phrases.
+- T-1915 · Verified by typecheck, lint, registry check, i18n:check, web build and live API calls on a scratch database; no browser check (PO instruction 2026-10-29).
