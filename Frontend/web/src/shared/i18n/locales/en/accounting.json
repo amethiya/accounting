@@ -136,7 +136,11 @@
       "narrationOf": "Narration, line {{n}}",
       "removeLine": "Remove line {{n}}",
       "add": "Add line",
-      "hint": "Tab moves between cells. Press ? for all shortcuts."
+      "hint": "Tab moves between cells. Press ? for all shortcuts.",
+      "costCentre": "Cost centre",
+      "costCentreOf": "Cost centre, line {{n}}",
+      "noCostCentre": "None",
+      "inactiveCostCentre": "Inactive cost centre"
     },
     "totals": {
       "debit": "Total {{side}}",
@@ -289,7 +293,8 @@
     "lines": {
       "caption": "Voucher lines",
       "total": "Total",
-      "title": "Lines"
+      "title": "Lines",
+      "costCentre": "Cost centre: {{name}}"
     },
     "source": {
       "title": "Created from {{module}}",

@@ -620,7 +620,16 @@
     "TDS_ENTRY_IN_DEPOSIT": "This tax is already part of a payment to the government. Cancel that payment first.",
     "TDS_SOURCE_HAS_ENTRY": "Tax is recorded on this document. Cancel the tax entry first.",
     "TDS_SETTINGS_VERSION_CONFLICT": "These settings were changed by someone else. Refresh and try again.",
-    "TDS_EXPORT_CONFIRM_REQUIRED": "Confirm that you want to download this working paper."
+    "TDS_EXPORT_CONFIRM_REQUIRED": "Confirm that you want to download this working paper.",
+    "MASTERS_COST_CENTRE_NOT_FOUND": "This cost centre no longer exists.",
+    "MASTERS_COST_CENTRE_NAME_TAKEN": "A cost centre with this name or code already exists.",
+    "ACCOUNTING_COST_CENTRE_INVALID": "A cost centre on this entry does not exist or is inactive.",
+    "BUDGET_NOT_FOUND": "This budget no longer exists.",
+    "BUDGET_NAME_TAKEN": "A budget with this name already exists for this year.",
+    "BUDGET_VERSION_CONFLICT": "This budget changed since you opened it (now version {{current}}). Refresh and try again.",
+    "BUDGET_YEAR_INVALID": "The budget must start on the first day of the company's financial year ({{month}}).",
+    "BUDGET_LEDGER_INVALID": "A budget can only hold active income and expense ledgers, each once.",
+    "BUDGET_RANGE_INVALID": "The months must be inside the budget's year, first before last."
   },
   "param": {
     "linkedKind": {

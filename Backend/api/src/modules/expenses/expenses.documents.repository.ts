@@ -41,6 +41,7 @@ export interface HeaderRow {
   roundOffEnabled: boolean;
   reference: string | null;
   notes: string | null;
+  costCentreId: string | null;
   grossTotal: string;
   taxableTotal: string;
   cgstTotal: string;
@@ -123,6 +124,7 @@ const HEADER_COLS: Record<keyof HeaderRow, ColKind> = {
   roundOffEnabled: 'bool',
   reference: 'text',
   notes: 'text',
+  costCentreId: 'text',
   grossTotal: 'num',
   taxableTotal: 'num',
   cgstTotal: 'num',

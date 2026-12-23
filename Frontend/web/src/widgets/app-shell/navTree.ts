@@ -88,6 +88,8 @@ export type NavLeafId =
   | 'taxRates'
   | 'hsnCodes'
   | 'yearEnd'
+  | 'costCentres'
+  | 'budgets'
   | 'accountingSettings'
   | 'reports'
   | 'itrPack'
@@ -287,12 +289,14 @@ export const NAV_SECTIONS: NavSection[] = [
       { id: 'dayBook', path: '/accounting/day-book', permission: 'reports.view' },
       { id: 'ledgers', path: '/accounting/ledgers', permission: 'reports.view', allOf: PROFIT_FIGURE_KEYS },
       { id: 'trialBalance', path: '/accounting/trial-balance', permission: 'reports.view', allOf: PROFIT_FIGURE_KEYS },
+      { id: 'budgets', path: '/budgets', permission: 'budgets.view' },
       { id: 'chartOfAccounts', path: '/masters/ledger-groups', permission: 'masters.view' },
       { id: 'ledgerMasters', path: '/masters/ledgers', permission: 'masters.view' },
       { id: 'fixedAssets', path: '/fixed-assets/register', permission: 'fixedassets.view', feature: 'module.fixed_assets', matchPrefixes: ['/fixed-assets'] },
       { id: 'taxRates', path: '/masters/tax-rates', permission: 'masters.view' },
       { id: 'hsnCodes', path: '/masters/hsn-codes', permission: 'masters.view' },
       { id: 'yearEnd', path: '/accounting/year-end', icon: CalendarCheck, permission: 'accounting.view' },
+      { id: 'costCentres', path: '/masters/cost-centres', permission: 'masters.view' },
       { id: 'accountingSettings', path: '/accounting/settings', permission: 'accounting.view' },
     ],
   },

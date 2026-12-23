@@ -126,6 +126,13 @@ export function useBankingTranslation() {
   return useTranslation(BANKING_NAMESPACES);
 }
 
+/** Namespaces the Budgets screens read (T-5302): their own strings, generic actions, field-error codes and error reasons. */
+export const BUDGETS_NAMESPACES = ['budgets', 'common', 'validation', 'errors'] as const;
+
+export function useBudgetsTranslation() {
+  return useTranslation(BUDGETS_NAMESPACES);
+}
+
 /** Namespaces the Requests & queries screens read (T-1811): their own strings, enum labels, generic actions, error reasons and the review labels a linked document shares. */
 export const REQUESTS_NAMESPACES = ['requests', 'enums', 'common', 'errors', 'review'] as const;
 

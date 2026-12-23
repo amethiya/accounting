@@ -1021,3 +1021,4 @@ Append with: `echo "$(date '+%Y-%m-%d %H:%M') | T-XXXX | backend-dev | build-sta
 2026-12-23 | T-5001..T-5003 | build | build-done | site 34 tests, admin 5, API 34, shared 6 pass; lint/typecheck/build/i18n:check pass; browser check approved by PO for this site
 2026-12-23 | T-4901 | backend | build-done | migration 0049, modules/tds; typecheck, lint, live API checks and integration tests pass
 2026-12-23 | T-4902 | frontend | build-done | /tds screens; typecheck, lint, build, i18n:check, registry check and screen tests pass; no browser check (PO rule); no reviewer verdict yet
+2026-12-23 | T-5302 | main-session | build-done | migration 0054 (down + up run in one transaction); tests: budgets.test.ts (13), BudgetForm.test.tsx (4), entryForm.costCentre.test.ts (2); web and api typecheck/lint, i18n:check, registry; no browser check (PO rule)

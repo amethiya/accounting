@@ -115,7 +115,8 @@
     "expense": "खर्च",
     "firm_task": "कार्य",
     "fixedassets": "स्थायी संपत्तियाँ",
-    "tds": "TDS और TCS"
+    "tds": "TDS और TCS",
+    "budget": "बजट"
   },
   "entity": {
     "company": "कंपनी",
@@ -151,7 +152,9 @@
     "tds_deposit": "टैक्स भुगतान",
     "tds_party": "पार्टी का टैक्स प्रकार",
     "tds_document": "दस्तावेज़",
-    "tds_settings": "TDS सेटिंग"
+    "tds_settings": "TDS सेटिंग",
+    "budget": "बजट",
+    "cost_centre": "लागत केंद्र"
   },
   "action": {
     "documents_file_added": "फ़ाइल जोड़ी गई",
@@ -232,7 +235,10 @@
     "tds_deposit_recorded": "टैक्स भुगतान दर्ज हुआ",
     "tds_deposit_challan_set": "चालान नंबर सहेजे गए",
     "tds_deposit_cancelled": "टैक्स भुगतान रद्द हुआ",
-    "tds_working_exported": "टैक्स कार्य-फ़ाइल डाउनलोड हुई"
+    "tds_working_exported": "टैक्स कार्य-फ़ाइल डाउनलोड हुई",
+    "budget_created": "बजट जोड़ा गया",
+    "budget_updated": "बजट बदला गया",
+    "budget_deleted": "बजट हटाया गया"
   },
   "field": {
     "gstin": "GSTIN",

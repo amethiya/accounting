@@ -243,6 +243,38 @@ export async function movementForLedgers(
   return rows.map((r) => ({ ledgerId: r.ledger_id, debit: r.d, credit: r.c }));
 }
 
+/** M21: Σ debit and Σ credit per ledger and month over [from, to], for one cost centre or (null) every line. */
+export async function movementByLedgerAndMonth(
+  client: PoolClient,
+  companyId: string,
+  q: { from: string; to: string; costCentreId: string | null },
+): Promise<{ ledgerId: string; month: string; debit: string; credit: string }[]> {
+  const { rows } = await client.query<{ ledger_id: string; month: string; d: string; c: string }>(
+    `SELECT ledger_id, date_trunc('month', voucher_date)::date::text AS month, sum(debit)::text AS d, sum(credit)::text AS c
+       FROM posted_voucher_lines
+      WHERE company_id = $1 AND voucher_date >= $2::date AND voucher_date <= $3::date AND ($4::uuid IS NULL OR cost_centre_id = $4::uuid)
+      GROUP BY 1, 2`,
+    [companyId, q.from, q.to, q.costCentreId],
+  );
+  return rows.map((r) => ({ ledgerId: r.ledger_id, month: r.month, debit: r.d, credit: r.c }));
+}
+
+/** M21: Σ debit and Σ credit per cost centre and ledger over [from, to]; lines without one have a null cost centre. */
+export async function movementByCostCentre(
+  client: PoolClient,
+  companyId: string,
+  q: { from: string; to: string },
+): Promise<{ costCentreId: string | null; ledgerId: string; debit: string; credit: string }[]> {
+  const { rows } = await client.query<{ cost_centre_id: string | null; ledger_id: string; d: string; c: string }>(
+    `SELECT cost_centre_id, ledger_id, sum(debit)::text AS d, sum(credit)::text AS c
+       FROM posted_voucher_lines
+      WHERE company_id = $1 AND voucher_date >= $2::date AND voucher_date <= $3::date
+      GROUP BY 1, 2`,
+    [companyId, q.from, q.to],
+  );
+  return rows.map((r) => ({ costCentreId: r.cost_centre_id, ledgerId: r.ledger_id, debit: r.d, credit: r.c }));
+}
+
 /**
  * T-1705 D7: every line of every posted, non-voided voucher dated in the range that has at least one line on a flagged
  * (non-cash expense) ledger. Signed, debit positive. The service splits flagged, counter, cash and P&L lines.

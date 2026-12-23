@@ -126,7 +126,9 @@
       "fixedAssets": "स्थायी संपत्तियाँ",
       "tdsOverview": "यह तिमाही",
       "tdsParties": "पार्टियाँ और प्रकार",
-      "tdsSettings": "TDS सेटिंग"
+      "tdsSettings": "TDS सेटिंग",
+      "costCentres": "लागत केंद्र",
+      "budgets": "बजट"
     },
     "followUpsDue_one": "{{count}} फॉलो-अप देय",
     "followUpsDue_other": "{{count}} फॉलो-अप देय",

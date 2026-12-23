@@ -91,6 +91,8 @@ function assertRange(dateFrom: string, dateTo: string): void {
   if (Object.keys(issues).length > 0) throw new AppError('ACCOUNTING_RANGE_INVALID', undefined, { fieldIssues: issues });
 }
 
+export { financialYearOf };
+
 export interface Books {
   startMonth: number;
   booksStartDate: string;
@@ -580,6 +582,20 @@ function parseBalanceSort(sort: string | undefined): { field: 'name' | 'group'; 
     );
   }
   return { field, dir };
+}
+
+// ------------------------------------------------------ cost centres (M21)
+
+/** Posted movement per ledger and month, for budgets. `costCentreId` null = the whole company. */
+export async function monthlyLedgerMovement(ctx: AccountingCtx, q: { dateFrom: string; dateTo: string; costCentreId: string | null }) {
+  assertRange(q.dateFrom, q.dateTo);
+  return reports.movementByLedgerAndMonth(ctx.client, ctx.companyId, { from: q.dateFrom, to: q.dateTo, costCentreId: q.costCentreId });
+}
+
+/** Posted movement per cost centre and ledger. */
+export async function costCentreMovement(ctx: AccountingCtx, q: { dateFrom: string; dateTo: string }) {
+  assertRange(q.dateFrom, q.dateTo);
+  return reports.movementByCostCentre(ctx.client, ctx.companyId, { from: q.dateFrom, to: q.dateTo });
 }
 
 // ------------------------------------------------------------ trial balance

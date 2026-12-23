@@ -115,7 +115,8 @@
     "reports": "Reports",
     "expense": "Expenses",
     "fixedassets": "Fixed assets",
-    "tds": "TDS and TCS"
+    "tds": "TDS and TCS",
+    "budget": "Budgets"
   },
   "entity": {
     "company": "Company",
@@ -151,7 +152,9 @@
     "tds_deposit": "Tax payment",
     "tds_party": "Party tax type",
     "tds_document": "Document",
-    "tds_settings": "TDS settings"
+    "tds_settings": "TDS settings",
+    "budget": "Budget",
+    "cost_centre": "Cost centre"
   },
   "action": {
     "documents_file_added": "File added",
@@ -232,7 +235,10 @@
     "tds_deposit_recorded": "Tax payment recorded",
     "tds_deposit_challan_set": "Challan numbers saved",
     "tds_deposit_cancelled": "Tax payment cancelled",
-    "tds_working_exported": "Tax working file downloaded"
+    "tds_working_exported": "Tax working file downloaded",
+    "budget_created": "Budget added",
+    "budget_updated": "Budget edited",
+    "budget_deleted": "Budget deleted"
   },
   "field": {
     "gstin": "GSTIN",

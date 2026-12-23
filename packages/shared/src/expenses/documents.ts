@@ -74,6 +74,8 @@ const expenseBodyShape = {
   /** Payment reference: UPI, cheque or card slip. */
   reference: z.string().trim().max(60, VALIDATION_CODES.TOO_LONG).nullish(),
   notes: z.string().trim().max(2000, VALIDATION_CODES.TOO_LONG).nullish(),
+  /** M21: the branch or department this spending belongs to. */
+  costCentreId: z.string().uuid().nullish(),
   lines: z.array(expenseLineInput).min(1, VALIDATION_CODES.TOO_FEW).max(EXPENSE_MAX_LINES, VALIDATION_CODES.TOO_MANY),
   /** "Link these receipts too"; never unlinks (T-1503 D8). */
   receiptIds: z.array(z.string().uuid()).max(EXPENSE_MAX_RECEIPTS, VALIDATION_CODES.TOO_MANY).optional(),
@@ -238,6 +240,7 @@ export const expenseDetail = expenseSummary.extend({
   roundOffEnabled: z.boolean(),
   reference: z.string().nullable(),
   notes: z.string().nullable(),
+  costCentre: expenseNameRef.nullable(),
   lines: z.array(expenseLineView),
   totals: purchaseTotalsView,
   breakup: z.array(purchaseBreakupRow),

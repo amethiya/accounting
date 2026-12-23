@@ -126,7 +126,9 @@
       "fixedAssets": "Fixed assets",
       "tdsOverview": "This quarter",
       "tdsParties": "Parties and types",
-      "tdsSettings": "TDS settings"
+      "tdsSettings": "TDS settings",
+      "costCentres": "Cost centres",
+      "budgets": "Budgets"
     },
     "followUpsDue_one": "{{count}} follow-up due",
     "followUpsDue_other": "{{count}} follow-ups due",

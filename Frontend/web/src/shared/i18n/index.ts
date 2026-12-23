@@ -25,6 +25,7 @@ export {
   ASSETS_NAMESPACES,
   useAssetsTranslation,
   useAccountingTranslation,
+  useBudgetsTranslation,
   useCompanyTranslation,
   useFilesTranslation,
   useGstTranslation,

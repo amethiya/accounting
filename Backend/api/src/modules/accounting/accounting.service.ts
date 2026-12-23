@@ -224,6 +224,20 @@ interface Prepared {
   warnings: VoucherWarning[];
 }
 
+/** M21: a tagged line names an active cost centre of this company. Reversing keeps the original's tag, active or not. */
+async function assertCostCentres(ctx: AccountingCtx, lines: NormalisedLine[], allowInactive = false): Promise<void> {
+  const ids = [...new Set(lines.flatMap((l) => (l.costCentreId === null ? [] : [l.costCentreId])))];
+  if (ids.length === 0) return;
+  const usable = new Set(
+    (await mastersService.getCostCentresByIds(ctx.client, ctx.companyId, ids)).filter((c) => allowInactive || c.status === 'active').map((c) => c.id),
+  );
+  const fieldIssues: Record<string, { code: 'NOT_FOUND' }[]> = {};
+  lines.forEach((l, i) => {
+    if (l.costCentreId !== null && !usable.has(l.costCentreId)) fieldIssues[`lines.${i}.costCentreId`] = [{ code: 'NOT_FOUND' }];
+  });
+  if (Object.keys(fieldIssues).length > 0) throw new AppError('ACCOUNTING_COST_CENTRE_INVALID', undefined, { fieldIssues });
+}
+
 /**
  * Validation shared by every write and by the dry run. `full` = what posting
  * requires (balance, type rule, books start, lock). A draft only needs shape,
@@ -234,7 +248,7 @@ async function prepare(
   ctx: AccountingCtx,
   env: Environment,
   input: Pick<VoucherInput, 'type' | 'date' | 'narration' | 'reference' | 'referenceDate' | 'lines' | 'source'>,
-  mode: { full: boolean; dryRun: boolean },
+  mode: { full: boolean; dryRun: boolean; allowInactiveCentres?: boolean },
 ): Promise<Prepared> {
   assertHeaderShape(input);
   const lines = normaliseLines(input.lines);
@@ -247,6 +261,7 @@ async function prepare(
   const ledgers = new Map(found.map((l) => [l.id, l]));
   assertPostableLedgers(lines, ledgers);
   if (mode.full) assertTypeRule(input.type, lines, ledgers);
+  await assertCostCentres(ctx, lines, mode.allowInactiveCentres);
 
   assertDateInRange(env, input.date);
   if (mode.full) assertDateOpen(env, input.date);
@@ -438,7 +453,7 @@ async function postNew(ctx: AccountingCtx, input: VoucherInput, opts: PostOption
   if (replay) return { voucher: replay, replayed: true };
 
   const env = await environment(ctx);
-  const prepared = await prepare(ctx, env, input, { full: true, dryRun: false });
+  const prepared = await prepare(ctx, env, input, { full: true, dryRun: false, allowInactiveCentres: extras.reversesVoucherId != null });
   await assertSourceFree(ctx, input.source);
 
   return withAccountingErrors(async () => {

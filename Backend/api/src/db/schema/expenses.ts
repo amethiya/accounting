@@ -78,6 +78,7 @@ export const expenses = pgTable('expenses', {
   roundOffEnabled: boolean('round_off_enabled').notNull().default(false),
   reference: text('reference'),
   notes: text('notes'),
+  costCentreId: uuid('cost_centre_id'),
   grossTotal: money('gross_total').notNull().default('0'),
   taxableTotal: money('taxable_total').notNull().default('0'),
   cgstTotal: money('cgst_total').notNull().default('0'),

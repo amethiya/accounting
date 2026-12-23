@@ -1538,3 +1538,9 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-4902 · One page per quarter with three steps instead of a register, a challan list and a return page — the owner is new to tax and needs the next action.
 - T-4902 · Interest is filled in but can be changed — the government's receipt is the final figure.
 - T-4902 · Menu entry of its own next to GST — it is income tax, not GST.
+
+## T-5302
+- T-5302 · New permission module `budgets` instead of reusing `reports` — planning figures need create and edit rights that reports do not have.
+- T-5302 · Budgets can be deleted — they are plans, not financial records; the deletion is audited.
+- T-5302 · The `cost_centres` settings toggle stays unused; the field appears once a cost centre exists — one less switch, and companies that do not use it never see it.
+- T-5302 · The voucher-line foreign key is added NOT VALID — old lines could hold any id, new ones are checked.
