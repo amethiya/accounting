@@ -19,7 +19,8 @@ test.describe('Year-end closing', () => {
 
     await page.goto('/accounting/year-end');
     await row(main(page), '2025-26').getByRole('link').first().click();
-    await expect(main(page)).toContainText('Loss ₹1,000.00');
+    await expect(main(page)).toContainText('Nothing blocks closing this year');
+    await expect(main(page)).toContainText(/Net result\s*Loss ₹1,000\.00/);
     for (const box of await main(page).getByRole('checkbox', { name: 'Reviewed' }).all()) {
       await box.click();
       await expect(box).toBeChecked();
