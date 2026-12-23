@@ -1,3 +1,4 @@
+import { emailToLoginId } from '@books/shared';
 import type { CaFirmMember, Invitation, Member } from '@books/shared';
 import type { ColumnDef } from '@tanstack/react-table';
 import { HelpCircle, Plus } from 'lucide-react';
@@ -77,7 +78,7 @@ function buildMemberColumns(t: UsersT, scope: UsersScope): ColumnDef<MemberRow, 
               {row.original.isSelf ? <StatusChip tone="info" dot={false}>{t('users:members.you')}</StatusChip> : null}
               {scope.kind === 'ca_firm' && row.original.firmWide ? <StatusChip tone="neutral" dot={false}>{t('users:members.firmWide')}</StatusChip> : null}
             </span>
-            <span className="break-all text-xs text-text-muted">{row.original.email}</span>
+            <span className="break-all text-xs text-text-muted">{emailToLoginId(row.original.email)}</span>
             {row.original.phone ? <span className="text-xs text-text-muted">{row.original.phone}</span> : null}
           </span>
         </span>

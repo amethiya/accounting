@@ -1,5 +1,6 @@
-import type { ClientHomeView } from '@books/shared';
+import type { ClientHomeView, PortalUploadKind } from '@books/shared';
 import { Clock, ListChecks, ShieldCheck } from 'lucide-react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
 import { AccessCard } from './AccessCard.js';
@@ -8,6 +9,7 @@ import { ActivityFeed } from './ActivityFeed.js';
 import { ClientKpiStrip } from './ClientKpiStrip.js';
 import { NeedsYouList } from './NeedsYouList.js';
 import { useClientHomeModel } from './useClientHome.js';
+import { SendPapersDialog } from '../../../features/send-papers/index.js';
 import { usePermission } from '../../../shared/hooks/usePermission.js';
 import { useAppTranslation } from '../../../shared/i18n/index.js';
 import { StatCard, cn } from '../../../shared/ui/index.js';
@@ -16,6 +18,8 @@ import { ExploreGrid } from '../ExploreGrid.js';
 import { HomeCashBank } from '../HomeCashBank.js';
 import { HomeHeader } from '../HomeHeader.js';
 import { visibleLeafIds } from '../homeModel.js';
+import { SendAgainCard } from '../portal/SendAgainCard.js';
+import { SendPapersCard } from '../portal/SendPapersCard.js';
 import { useCanViewCashBank } from '../useCanViewCashBank.js';
 
 /**
@@ -30,6 +34,8 @@ export function ClientHome({ home }: { home: ClientHomeView }) {
   const model = useClientHomeModel(home);
   const canViewUsers = usePermission('users.view');
   const canViewCash = useCanViewCashBank();
+  const canSend = usePermission('portal.create');
+  const [sending, setSending] = useState<{ kind: PortalUploadKind; period?: string } | null>(null);
   const hasSubmissions = visible.has('submissions');
   const hasRequests = visible.has('requests');
 
@@ -42,6 +48,13 @@ export function ClientHome({ home }: { home: ClientHomeView }) {
   return (
     <>
       <HomeHeader visibleLeaves={visible} />
+      {canSend ? (
+        <>
+          <SendPapersCard accountant={model.firmName} onPick={(kind) => setSending({ kind })} />
+          <SendAgainCard onSend={(kind, period) => setSending({ kind, period })} />
+          <SendPapersDialog open={sending !== null} onOpenChange={(open) => !open && setSending(null)} kind={sending?.kind} period={sending?.period} accountant={model.firmName} />
+        </>
+      ) : null}
       <ClientKpiStrip />
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
         <div className="lg:col-span-4">

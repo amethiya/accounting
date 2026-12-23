@@ -393,7 +393,7 @@ export const homeEntries: FeatureEntry[] = [
     en: {
       title: 'Files',
       description: 'Every paper of the business in one place: certificates, agreements, tax returns, bills, receipts and bank statements.',
-      synonyms: ['documents', 'papers', 'document vault', 'file store', 'folders', 'upload a document', 'GST certificate', 'PAN card copy', 'agreements', 'rent agreement', 'old tax returns', 'where is my document', 'download bank statement file'],
+      synonyms: ['documents', 'document vault', 'file store', 'folders', 'upload a document', 'GST certificate', 'PAN card copy', 'agreements', 'rent agreement', 'old tax returns', 'where is my document', 'download bank statement file'],
       guide: {
         steps: [
           'Open Files from Home in the left menu.',
@@ -412,7 +412,7 @@ export const homeEntries: FeatureEntry[] = [
     hi: {
       title: 'फ़ाइलें',
       description: 'व्यवसाय के सभी कागज़ात एक जगह: प्रमाणपत्र, अनुबंध, टैक्स रिटर्न, बिल, रसीदें और बैंक स्टेटमेंट।',
-      synonyms: ['कागज़ात', 'दस्तावेज़', 'फ़ोल्डर', 'GST प्रमाणपत्र', 'अनुबंध', 'kagaz', 'documents', 'papers', 'document vault', 'GST certificate', 'rent agreement'],
+      synonyms: ['दस्तावेज़', 'फ़ोल्डर', 'GST प्रमाणपत्र', 'अनुबंध', 'kagaz', 'documents', 'document vault', 'GST certificate', 'rent agreement'],
       guide: {
         steps: [
           'बाएँ मेन्यू में Home के नीचे फ़ाइलें खोलें।',
@@ -425,6 +425,49 @@ export const homeEntries: FeatureEntry[] = [
           'खरीद बिल, रसीदें, बैंक स्टेटमेंट, GSTR-2B और अनुरोध की फ़ाइलें अपने आप दिखती हैं। उन्हें वहीं बदलें या हटाएँ जहाँ वे जुड़ी हैं।',
           'आपकी अकाउंटिंग फर्म यहाँ रखे कागज़ात देख सकती है।',
           'टैक्स रिटर्न और वित्तीय विवरण केवल उन्हें दिखते हैं जो लाभ के आँकड़े देख सकते हैं।',
+        ],
+      },
+    },
+  }),
+  webEntry({
+    id: 'web.home.papers',
+    category: 'home',
+    route: '/papers',
+    allOf: ['portal.view'],
+    related: ['web.home.files', 'web.home.requests'],
+    en: {
+      title: 'Papers',
+      description: 'Send bills, bank statements and documents to your accountant, and see what was checked and what to send again.',
+      synonyms: ['send bills', 'upload bills', 'send bank statement', 'send photos', 'send documents', 'take a photo of a bill', 'papers to send again'],
+      guide: {
+        steps: [
+          'Open Papers from Home in the left menu.',
+          'Choose Send papers, pick what you are sending and the month it belongs to.',
+          'Drop your files, or take a photo of the bill on your phone, and choose Send.',
+          'Follow the status: Sent, Checked, or Send again with the reason beside it.',
+        ],
+        tips: [
+          'A ZIP file or many photos can go in one go.',
+          'The same file is never added twice.',
+          'An accountant can open a paper beside the page and type the bill from it.',
+        ],
+      },
+    },
+    hi: {
+      title: 'कागज़ात',
+      description: 'अपने अकाउंटेंट को बिल, बैंक स्टेटमेंट और दस्तावेज़ भेजें, और देखें कि क्या जाँचा गया और क्या फिर से भेजना है।',
+      synonyms: ['बिल भेजें', 'बैंक स्टेटमेंट भेजें', 'दस्तावेज़ भेजें', 'bill bhejna', 'kagaz bhejna', 'send bills', 'upload bills', 'send bank statement'],
+      guide: {
+        steps: [
+          'बाएँ मेन्यू में Home के नीचे कागज़ात खोलें।',
+          'कागज़ात भेजें दबाएँ, क्या भेज रहे हैं और किस महीने का है, यह चुनें।',
+          'फ़ाइलें छोड़ें या फ़ोन से बिल की फ़ोटो लें, फिर भेजें दबाएँ।',
+          'स्थिति देखें: भेजा गया, जाँचा गया, या कारण के साथ फिर से भेजें।',
+        ],
+        tips: [
+          'ZIP फ़ाइल या कई फ़ोटो एक साथ भेज सकते हैं।',
+          'एक ही फ़ाइल दो बार नहीं जुड़ती।',
+          'अकाउंटेंट कागज़ को पेज के साथ खोलकर बिल दर्ज कर सकते हैं।',
         ],
       },
     },

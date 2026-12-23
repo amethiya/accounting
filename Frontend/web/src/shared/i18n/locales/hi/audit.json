@@ -128,7 +128,8 @@
     "procurement": "खरीद प्रबंधन",
     "manufacturing": "उत्पादन",
     "pos": "दुकान बिलिंग",
-    "multicurrency": "विदेशी मुद्रा"
+    "multicurrency": "विदेशी मुद्रा",
+    "portal": "ग्राहक के कागज़ात"
   },
   "entity": {
     "company": "कंपनी",
@@ -192,7 +193,9 @@
     "fx_settlement": "विदेशी भुगतान",
     "fx_revaluation": "अवधि के अंत का मूल्य",
     "fx_rate": "विनिमय दर",
-    "fx_lut": "लेटर ऑफ़ अंडरटेकिंग"
+    "fx_lut": "लेटर ऑफ़ अंडरटेकिंग",
+    "customer_upload": "ग्राहक का कागज़",
+    "portal_login": "ग्राहक का लॉगिन"
   },
   "action": {
     "auth_login": "साइन इन किया",
@@ -310,7 +313,15 @@
     "rbac_custom_role_created": "भूमिका बनाई गई",
     "rbac_custom_role_updated": "भूमिका बदली गई",
     "rbac_custom_role_deleted": "भूमिका हटाई गई",
-    "rbac_partner_client_roles_changed": "क्लाइंट को दी जाने वाली भूमिकाएँ बदलीं"
+    "rbac_partner_client_roles_changed": "क्लाइंट को दी जाने वाली भूमिकाएँ बदलीं",
+    "portal_papers_sent": "कागज़ात भेजे गए",
+    "portal_paper_removed": "कागज़ हटाया गया",
+    "portal_papers_marked": "कागज़ात की स्थिति बदली",
+    "portal_paper_used": "कागज़ किताबों में इस्तेमाल हुआ",
+    "portal_login_created": "ग्राहक का लॉगिन बनाया गया",
+    "portal_login_reset": "ग्राहक का पासवर्ड बदला गया",
+    "portal_login_turned_off": "ग्राहक का लॉगिन बंद किया गया",
+    "portal_login_turned_on": "ग्राहक का लॉगिन चालू किया गया"
   },
   "field": {
     "gstin": "GSTIN",

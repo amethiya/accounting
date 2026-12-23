@@ -1,3 +1,4 @@
+import { loginId, passwordPolicy } from '@books/shared';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation } from '@tanstack/react-query';
 import { useState } from 'react';
@@ -7,10 +8,10 @@ import type { Location } from 'react-router-dom';
 import { z } from 'zod';
 
 import { MfaCodeField } from './MfaCodeField.js';
-import { login } from '../../shared/api/index.js';
+import { ApiError, login } from '../../shared/api/index.js';
 import { translateApiError, useAppTranslation } from '../../shared/i18n/index.js';
 import { useSessionStore } from '../../shared/model/session.store.js';
-import { Badge, Button, Input, Label } from '../../shared/ui/index.js';
+import { Alert, Badge, Button, Input, Label } from '../../shared/ui/index.js';
 
 interface LoginLocationState {
   from?: Location;
@@ -18,13 +19,15 @@ interface LoginLocationState {
 
 /** Validation messages are translation keys, translated where they are shown, so an error
  * already on screen follows a language switch. */
-type ValidationKey = 'validation.emailRequired' | 'validation.emailInvalid' | 'validation.passwordRequired';
+type ValidationKey = 'validation.loginIdRequired' | 'validation.loginIdInvalid' | 'validation.passwordRequired' | 'validation.newPasswordShort' | 'validation.newPasswordDifferent';
 
 const formSchema = z.object({
+  /** An email, or the mobile number an accountant made a customer's login with. */
   email: z
     .string()
-    .min(1, 'validation.emailRequired' satisfies ValidationKey)
-    .email('validation.emailInvalid' satisfies ValidationKey),
+    .trim()
+    .min(1, 'validation.loginIdRequired' satisfies ValidationKey)
+    .refine((value) => value === '' || loginId.safeParse(value).success, 'validation.loginIdInvalid' satisfies ValidationKey),
   password: z.string().min(1, 'validation.passwordRequired' satisfies ValidationKey),
   mfaCode: z.string().optional(),
 });
@@ -48,6 +51,10 @@ export function LoginForm() {
   const location = useLocation();
   const { t } = useAppTranslation('auth');
   const [needsMfaCode, setNeedsMfaCode] = useState(false);
+  // Someone given a starting password by their accountant chooses their own before they get in.
+  const [choosing, setChoosing] = useState(false);
+  const [chosen, setChosen] = useState({ first: '', again: '' });
+  const [chosenError, setChosenError] = useState<ValidationKey | null>(null);
 
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
@@ -60,7 +67,11 @@ export function LoginForm() {
         email: values.email,
         password: values.password,
         ...(values.mfaCode ? { mfaCode: values.mfaCode } : {}),
+        ...(choosing ? { newPassword: chosen.first } : {}),
       }),
+    onError: (error) => {
+      if (error instanceof ApiError && error.reason === 'AUTH_PASSWORD_CHANGE_REQUIRED') setChoosing(true);
+    },
     onSuccess: (result) => {
       if ('mfaRequired' in result) {
         setNeedsMfaCode(true);
@@ -73,20 +84,32 @@ export function LoginForm() {
     },
   });
 
+  const locked = needsMfaCode || choosing;
+  // Being asked for a password of their own is the next step, not a mistake.
+  const problem = loginMutation.error instanceof ApiError && loginMutation.error.reason === 'AUTH_PASSWORD_CHANGE_REQUIRED' ? null : loginMutation.error;
+
+  function submit(values: FormValues) {
+    if (choosing) {
+      const wrong: ValidationKey | null = !passwordPolicy.safeParse(chosen.first).success ? 'validation.newPasswordShort' : chosen.first !== chosen.again ? 'validation.newPasswordDifferent' : null;
+      setChosenError(wrong);
+      if (wrong) return;
+    }
+    loginMutation.mutate(values);
+  }
+
   return (
-    <form
-      className="flex flex-col gap-4"
-      onSubmit={form.handleSubmit((values) => loginMutation.mutate(values))}
-      noValidate
-    >
+    <form className="flex flex-col gap-4" onSubmit={form.handleSubmit(submit)} noValidate>
       <div className="flex flex-col gap-1.5">
-        <Label htmlFor="email">{t('fields.email')}</Label>
+        <Label htmlFor="email">{t('fields.loginId')}</Label>
         <Input
           id="email"
-          type="email"
+          type="text"
+          inputMode="email"
           autoComplete="username"
-          placeholder={t('fields.emailPlaceholder')}
-          disabled={needsMfaCode}
+          autoCapitalize="none"
+          spellCheck={false}
+          placeholder={t('fields.loginIdPlaceholder')}
+          readOnly={locked}
           {...form.register('email')}
         />
         {form.formState.errors.email && (
@@ -106,7 +129,7 @@ export function LoginForm() {
           type="password"
           autoComplete="current-password"
           placeholder={t('fields.passwordPlaceholder')}
-          disabled={needsMfaCode}
+          readOnly={locked}
           {...form.register('password')}
         />
         {form.formState.errors.password && (
@@ -116,17 +139,37 @@ export function LoginForm() {
 
       {needsMfaCode && <MfaCodeField autoFocus {...form.register('mfaCode')} />}
 
-      {loginMutation.isError && <Badge variant="danger">{translateApiError(loginMutation.error)}</Badge>}
+      {choosing && (
+        <fieldset className="flex flex-col gap-4 border-t border-border pt-4">
+          <Alert tone="info" title={t('choose.title')} description={t('choose.body')} />
+          <div className="flex flex-col gap-1.5">
+            <Label htmlFor="new-password">{t('choose.first')}</Label>
+            <Input id="new-password" type="password" autoComplete="new-password" autoFocus value={chosen.first} aria-describedby="new-password-hint" onChange={(e) => setChosen((c) => ({ ...c, first: e.target.value }))} />
+            <p id="new-password-hint" className="text-xs text-text-muted">
+              {t('invite.field.passwordHint')}
+            </p>
+          </div>
+          <div className="flex flex-col gap-1.5">
+            <Label htmlFor="new-password-again">{t('choose.again')}</Label>
+            <Input id="new-password-again" type="password" autoComplete="new-password" value={chosen.again} onChange={(e) => setChosen((c) => ({ ...c, again: e.target.value }))} />
+          </div>
+          {chosenError && <p className="text-sm text-danger">{t(chosenError)}</p>}
+        </fieldset>
+      )}
+
+      {problem && <Badge variant="danger">{translateApiError(problem)}</Badge>}
 
       <Button type="submit" disabled={loginMutation.isPending}>
         {loginMutation.isPending
           ? t('signIn.submitting')
-          : needsMfaCode
+          : choosing
+            ? t('choose.submit')
+            : needsMfaCode
             ? t('signIn.verify')
             : t('signIn.submit')}
       </Button>
 
-      {!needsMfaCode && (
+      {!locked && (
         <button
           type="button"
           className="text-center text-xs text-text-muted underline-offset-2 hover:text-primary hover:underline"
