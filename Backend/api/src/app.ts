@@ -11,6 +11,7 @@ import { bankingRoutes } from './modules/banking/banking.routes.js';
 import { brandingPublicRoutes } from './modules/branding/branding.public.routes.js';
 import { brandingRoutes } from './modules/branding/branding.routes.js';
 import { budgetsRoutes } from './modules/budgets/budgets.routes.js';
+import { caWorkspaceRoutes } from './modules/ca-workspace/ca-workspace.routes.js';
 import { clientPortalRoutes } from './modules/client-portal/client-portal.routes.js';
 import { clientRequestsRoutes } from './modules/client-requests/client-requests.routes.js';
 import { consolidationRoutes } from './modules/consolidation/consolidation.routes.js';
@@ -133,6 +134,7 @@ export function buildApp(): FastifyInstance {
   void app.register(retentionRoutes, { prefix: API_PREFIX });
   void app.register(clientRequestsRoutes, { prefix: API_PREFIX });
   void app.register(notificationsRoutes, { prefix: API_PREFIX });
+  void app.register(caWorkspaceRoutes, { prefix: API_PREFIX });
   void app.register(tasksRoutes, { prefix: API_PREFIX });
   void app.register(clientPortalRoutes, { prefix: API_PREFIX });
   void app.register(documentsRoutes, { prefix: API_PREFIX });

@@ -114,17 +114,21 @@ export interface UploadStatementInput {
   /** PDF only. Sent once in the request body; never put in a URL or stored. */
   password?: string | undefined;
   file: File;
+  /** Upload into this company instead of the open one: a firm sends files for many clients in one go (T-2622). */
+  companyId?: string | undefined;
 }
 
 /** Multipart: the text fields are appended BEFORE the file, as the server reads the stream in order. */
-export function uploadStatement(input: UploadStatementInput): Promise<StatementUploadAccepted> {
+export async function uploadStatement(input: UploadStatementInput): Promise<StatementUploadAccepted> {
   const form = new FormData();
   form.append('bankAccountId', input.bankAccountId);
   if (input.password) {
     form.append('password', input.password);
   }
   form.append('file', input.file);
-  return send('POST', '/statement/uploads', form, statementUploadAccepted);
+  const accepted = await apiFetch<StatementUploadAccepted>('/statement/uploads', { method: 'POST', body: form, companyId: input.companyId });
+  assertShape('POST /statement/uploads', statementUploadAccepted, accepted);
+  return accepted;
 }
 
 export function submitStatementMapping(id: string, body: SubmitColumnMappingBody): Promise<StatementUploadAccepted> {

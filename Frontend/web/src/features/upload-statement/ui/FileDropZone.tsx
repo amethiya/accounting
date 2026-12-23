@@ -2,9 +2,9 @@ import { FileSpreadsheet, FileText, UploadCloud, X } from 'lucide-react';
 import { forwardRef, useState } from 'react';
 import type { DragEvent } from 'react';
 
+import { ACCEPT_ATTRIBUTE, MAX_UPLOAD_MB, isPdfFile } from '../../../entities/statement-upload/index.js';
 import { useStatementTranslation } from '../../../shared/i18n/index.js';
 import { cn } from '../../../shared/ui/index.js';
-import { ACCEPT_ATTRIBUTE, MAX_UPLOAD_MB, isPdfFile } from '../model/schema.js';
 
 export interface FileDropZoneProps {
   name: string;

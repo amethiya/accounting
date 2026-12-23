@@ -55,7 +55,7 @@ The as-built version is written at the end of a ticket, in the same Record step 
 
 Status re-verified against the code on 2026-10-22 (M14, M5, M6, M7 updated 2026-10-23/24; M8, UX and SEARCH 2026-10-25; step 42 follow-ups 2026-10-25; M9, M49 and M42 2026-10-26; M9 cash flow, M12, M27, M10 and M0.4 2026-10-29) (full table with what exists and what is pending: `knowledge-base/Feature Status Register.md`). Columns: catalogue ID, feature (links to its current version), tier (T0 prerequisite · T1 core books · T2 practice/SaaS · T3 growth · T4 ERP extension), status, depends on, used by.
 
-**Totals:** 64 catalogue features plus the step-42 file-retention follow-up (listed above, not counted) — 29 Done (E2E, incl. UX, SEARCH, M49 and M42 at 2026-10-26, M9, M12, M27, M10 and M0.4 at 2026-10-29) · 29 built on 2026-12-23 in the combined pull request, not merged · 1 Planned (M18) · 7 Excluded; the register `knowledge-base/Feature Status Register.md` is the authoritative count.
+**Totals:** 64 catalogue features plus the step-42 file-retention follow-up (listed above, not counted) — 29 Done (E2E, incl. UX, SEARCH, M49 and M42 at 2026-10-26, M9, M12, M27, M10 and M0.4 at 2026-10-29) · 30 built on 2026-12-23 in the combined pull request, not merged · 0 Planned · 7 Excluded; the register `knowledge-base/Feature Status Register.md` is the authoritative count.
 
 | ID | Feature | Tier | Status | Depends on | Used by |
 |---|---|---|---|---|---|
@@ -86,7 +86,7 @@ Status re-verified against the code on 2026-10-22 (M14, M5, M6, M7 updated 2026-
 | M15 | [Imports and exports — Tally, BUSY, Miracle, smart import, backups](imports-exports/v2.md) | T2 | Built in the combined pull request, not merged | M3, M9 | — |
 | M16 | [Notifications and reminders](notifications/v2.md) | T2 | Built in the combined pull request, not merged | M40, M41, M5 | M23 |
 | M17 | [Document vault and document requests](document-vault/v2.md) | T2 | Built in the combined pull request, not merged | M3 | M42 |
-| M18 | [CA Workspace — multi-client control room](ca-workspace/v1.md) | T2 | Planned | M39, M41, M19 | — |
+| M18 | [CA Workspace — multi-client control room](ca-workspace/v2.md) | T2 | Built in the combined pull request, not merged | M39, M41, M19 | — |
 | M19 | [Tasks and compliance calendar](tasks/v2.md) | T2 | Built in the combined pull request, not merged | M0.3 | M18, M33 |
 | M20 | [Approval rules — multi-level and value bands](approval-rules/v2.md) | T3 | Built in the combined pull request, not merged | M40 | — |
 | M21 | [Budgets and cost centres](budgets-cost-centres/v2.md) | T4 | Built in the combined pull request, not merged | M3, M9 | — |

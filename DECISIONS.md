@@ -1652,3 +1652,12 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - M32 · IGST on an export is billed to the customer in their currency; the foreign balance follows the rupee balance.
 - M32 · `putVoucherSettlements` can be told which module owns a voucher, so a foreign payment can match its own invoice.
 - M12 · Exports with no tax go to GSTR-1 Table 6A as "without payment" (credit notes as EXPWOP), not nil-rated; imports are left out of GSTR-3B Table 5.
+
+## T-2621 to T-2623 (client overview)
+- T-2621 · A new screen beside Clients instead of a bigger Clients page — one is for the daily look, the other for adding clients and staff.
+- T-2621 · Late firm tasks make a client "Needs attention", on the home page too — both screens must give the same answer.
+- T-2621 · What a person may not see is a dash, never a zero — zero would read as "nothing waits".
+- T-2622 · The browser sends each file to the client's own upload address instead of one new bulk address — the client's rights, plan and audit log apply unchanged.
+- T-2622 · The client and account are guessed from the file name and marked as a guess; no guess when two fit — a statement in the wrong books is worse than one more click.
+- T-2622 · 50 files at a time, one after the other — stays inside the server's request limit.
+- T-2623 · The firm's export is the client's own export with the client named in the request — same file, same audit line.

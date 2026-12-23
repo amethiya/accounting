@@ -161,6 +161,8 @@
           "over_sla": "{{count}} over SLA",
           "overdue_requests_one": "{{count}} overdue request",
           "overdue_requests_other": "{{count}} overdue requests",
+          "overdue_tasks_one": "{{count}} overdue task",
+          "overdue_tasks_other": "{{count}} overdue tasks",
           "gst_overdue": "GST return overdue",
           "gst_due_soon": "GST return due soon",
           "pending_review": "{{count}} awaiting review",

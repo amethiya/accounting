@@ -14,15 +14,17 @@ export interface ExportBooksFormProps {
   to: string;
   /** The date choice, which the page keeps in the address. */
   dates: ReactNode;
+  /** Export this company instead of the open one: a firm exporting one client's data (T-2623). */
+  companyId?: string | undefined;
 }
 
 /** Which software, which dates, with or without the account and item lists; then the file (`exports.export`). */
-export function ExportBooksForm({ from, to, dates }: ExportBooksFormProps) {
+export function ExportBooksForm({ from, to, dates, companyId }: ExportBooksFormProps) {
   const { t } = useBookImportTranslation();
   const [format, setFormat] = useState<BooksExportParams['format']>('tally_xml');
   const [masters, setMasters] = useState(true);
   const download = useMutation({
-    mutationFn: () => downloadBooks({ format, from, to, masters }),
+    mutationFn: () => downloadBooks({ format, from, to, masters }, companyId),
     onSuccess: ({ blob, contentDisposition }) => {
       saveBlob(blob, contentDisposition, format === 'tally_xml' ? 'books.xml' : 'books.xlsx');
       toast({ tone: 'success', title: t('bookImport:export.toast') });

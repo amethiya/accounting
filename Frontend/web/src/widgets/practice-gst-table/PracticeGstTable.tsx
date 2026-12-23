@@ -1,12 +1,12 @@
-import type { PracticeGstReturnCell, PracticeGstStatusRow } from '@books/shared';
+import type { PracticeGstStatusRow } from '@books/shared';
 import type { ColumnDef } from '@tanstack/react-table';
 import { MoreVertical } from 'lucide-react';
 import { useMemo } from 'react';
 import type { ReactNode } from 'react';
 
-import { GstReturnStatusChip, formatGstPeriod } from '../../entities/gst/index.js';
+import { PracticeGstReturn, formatGstPeriod } from '../../entities/gst/index.js';
 import { htmlLang, useGstTranslation } from '../../shared/i18n/index.js';
-import { formatDate, formatDateTime } from '../../shared/lib/dates.js';
+import { formatDateTime } from '../../shared/lib/dates.js';
 import { formatRelative } from '../../shared/lib/relativeTime.js';
 import {
   BREAKPOINTS,
@@ -16,7 +16,6 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-  StatusChip,
   useMediaQuery,
 } from '../../shared/ui/index.js';
 
@@ -31,34 +30,6 @@ export interface PracticeGstTableProps {
   openingId: string | null;
   onOpen: (row: PracticeGstStatusRow, target: PracticeGstTarget) => void;
   emptyState: ReactNode;
-}
-
-/** One return of one client: the status chip, then when it was filed, or when it is (or was) due. */
-function ReturnCell({ cell }: { cell: PracticeGstReturnCell | null }) {
-  const { t } = useGstTranslation();
-  if (!cell) return <span className="text-text-subtle">—</span>;
-  if (cell.overdue) {
-    return (
-      <span className="flex flex-col items-start gap-0.5">
-        <StatusChip tone="danger">{t('gst:practice.overdue')}</StatusChip>
-        <span className="text-xs font-medium tabular-nums text-danger">
-          {t(cell.status === 'prepared' ? 'gst:practice.wasDuePrepared' : 'gst:practice.wasDue', { date: formatDate(cell.due) })}
-        </span>
-      </span>
-    );
-  }
-  return (
-    <span className="flex flex-col items-start gap-0.5">
-      <GstReturnStatusChip status={cell.status} />
-      <span className="text-xs tabular-nums text-text-muted">
-        {cell.status === 'filed'
-          ? cell.filedOn
-            ? t('gst:returnStatus.filedOn', { date: formatDate(cell.filedOn) })
-            : null
-          : t('gst:returnStatus.due', { date: formatDate(cell.due) })}
-      </span>
-    </span>
-  );
 }
 
 /** The board's rows (T-1915 D2): one client per row with both returns. A row click opens the client's GST page for that period. */
@@ -98,13 +69,13 @@ export function PracticeGstTable({ rows, loading, busy, openingId, onOpen, empty
         id: 'gstr1',
         header: t('gst:cards.gstr1.title'),
         meta: { kind: 'status', mobile: 'detail' },
-        cell: ({ row }) => <ReturnCell cell={row.original.gstr1} />,
+        cell: ({ row }) => <PracticeGstReturn cell={row.original.gstr1} />,
       },
       {
         id: 'gstr3b',
         header: t('gst:cards.gstr3b.title'),
         meta: { kind: 'status', mobile: 'detail' },
-        cell: ({ row }) => <ReturnCell cell={row.original.gstr3b} />,
+        cell: ({ row }) => <PracticeGstReturn cell={row.original.gstr3b} />,
       },
       {
         id: 'activity',
