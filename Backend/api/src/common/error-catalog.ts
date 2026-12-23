@@ -1255,7 +1255,7 @@ export const ERROR_CATALOG = {
   AUDIT_EXPORT_NOT_CONFIRMED: { code: C.VALIDATION_FAILED, status: 400, en: 'Confirm the export before downloading the audit log.' },
   AUDIT_EXPORT_TOO_LARGE: { code: C.VALIDATION_FAILED, status: 422, en: 'This export has {{rows}} rows; the limit is {{limit}}. Narrow the filters and try again.' },
   // Specialist features (fixed assets, loans, leads, payroll, projects, procurement, manufacturing, shop billing, foreign currency): shared refusals
-  MODULE_FEATURE_DISABLED: { code: C.FORBIDDEN, status: 403, en: "This feature is switched off for this company. Turn it on under Settings, Features." },
+  MODULE_FEATURE_DISABLED: { code: C.CONFLICT, status: 409, en: "This feature is switched off for this company. Turn it on under Settings, Features." },
   MODULE_RECORD_NOT_FOUND: { code: C.NOT_FOUND, status: 404, en: "This record no longer exists." },
   MODULE_VERSION_CONFLICT: { code: C.CONFLICT, status: 409, en: "Someone else changed this record. Reload it and try again." },
   MODULE_STATE_INVALID: { code: C.CONFLICT, status: 409, en: "This action is not possible in the record's current status." },
@@ -1268,6 +1268,9 @@ export const ERROR_CATALOG = {
   // Loans
   LOAN_PAYMENT_TOO_LARGE: { code: C.CONFLICT, status: 409, en: "Only {{outstanding}} is left to pay on this loan." },
   LOAN_REPAYMENT_NOT_LATEST: { code: C.CONFLICT, status: 409, en: "Only the latest repayment can be undone, and not after the interest rate was changed." },
+  // Sales leads
+  LEAD_STAGE_IN_USE: { code: C.CONFLICT, status: 409, en: "This stage is still needed: it has leads on it, or it is the won or lost stage." },
+  LEAD_HAS_NO_ITEMS: { code: C.CONFLICT, status: 409, en: "Add the items the lead wants before starting a quotation." },
 } as const satisfies { [R in ErrorReason]: CatalogEntry };
 
 export type { ErrorReasonParams };

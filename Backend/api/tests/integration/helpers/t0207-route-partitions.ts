@@ -91,6 +91,15 @@ export const isMastersBankAccountsOrTaxRatesRoute = (r: EnumeratedRoute): boolea
 export const isMastersHsnCodesOrExpenseCategoriesRoute = (r: EnumeratedRoute): boolean =>
   mastersResourcePrefix('hsn-codes')(r) || mastersResourcePrefix('expense-categories')(r);
 
+/** The specialist features: one matrix file each, matched by the feature's own address prefix. */
+const specialistPrefix = (prefix: string) => (r: EnumeratedRoute): boolean => r.url === `/api/v1/${prefix}` || r.url.startsWith(`/api/v1/${prefix}/`);
+/** `rbac-matrix-fixed-assets.test.ts` — fixed assets. */
+export const isFixedAssetsRoute = specialistPrefix('fixed-assets');
+/** `rbac-matrix-loans.test.ts` — loans. */
+export const isLoansRoute = specialistPrefix('loans');
+/** `rbac-matrix-crm.test.ts` — sales leads. */
+export const isCrmRoute = specialistPrefix('crm');
+
 /**
  * Every partition, in one place — this array IS the coverage contract.
  * Adding a ninth matrix file means adding its predicate here too, or the
@@ -109,4 +118,7 @@ export const ALL_ROUTE_PARTITIONS: RoutePartition[] = [
   { name: 'masters-b (parties/items)', predicate: isMastersPartiesOrItemsRoute },
   { name: 'masters-c (bank-accounts/tax-rates)', predicate: isMastersBankAccountsOrTaxRatesRoute },
   { name: 'masters-d (hsn-codes/expense-categories)', predicate: isMastersHsnCodesOrExpenseCategoriesRoute },
+  { name: 'fixed-assets', predicate: isFixedAssetsRoute },
+  { name: 'loans', predicate: isLoansRoute },
+  { name: 'crm', predicate: isCrmRoute },
 ];

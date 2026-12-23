@@ -27,6 +27,8 @@ export interface TestCompany {
   /** Sum of debits minus credits over every posted line: must always be zero. */
   outOfBalance(): Promise<string>;
   ledgerId(name: string): Promise<string>;
+  /** A goods item taxed at 18 %. */
+  item(name: string, over?: object): Promise<string>;
   sql<T extends pg.QueryResultRow>(text: string, params?: unknown[]): Promise<T[]>;
 }
 export interface Harness {
@@ -101,6 +103,10 @@ export async function startHarness(): Promise<Harness> {
             [id],
           );
           return row!.net;
+        },
+        async item(name, over = {}) {
+          const [rate] = await sql<{ id: string }>(`SELECT id FROM tax_rates WHERE company_id = $1 AND rate = 18 AND status = 'active' LIMIT 1`, [id]);
+          return (await ok(api.post('/masters/items', { name, itemType: 'goods', hsnCode: '940330', unit: 'NOS', ...(rate ? { taxRateId: rate.id } : {}), ...over }))).id as string;
         },
         async ledgerId(name) {
           const [row] = await sql<{ id: string }>(`SELECT id FROM ledgers WHERE company_id = $1 AND name = $2`, [id, name]);

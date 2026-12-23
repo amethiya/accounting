@@ -554,6 +554,9 @@ export const ERROR_REASONS = [
   // Loans
   'LOAN_PAYMENT_TOO_LARGE',
   'LOAN_REPAYMENT_NOT_LATEST',
+  // Sales leads
+  'LEAD_STAGE_IN_USE',
+  'LEAD_HAS_NO_ITEMS',
 ] as const;
 
 export type ErrorReason = (typeof ERROR_REASONS)[number];

@@ -165,3 +165,13 @@ export type LoansT = TFunction<typeof LOANS_NAMESPACES>;
 export function useLoansTranslation() {
   return useTranslation(LOANS_NAMESPACES);
 }
+
+/** Namespaces the Leads screens read: their own strings, enum labels, generic actions, field-error codes and error reasons. */
+export const LEADS_NAMESPACES = ['leads', 'enums', 'common', 'validation', 'errors'] as const;
+
+/** `t` as the Leads screens receive it. Keys are written with the namespace prefix. */
+export type LeadsT = TFunction<typeof LEADS_NAMESPACES>;
+
+export function useLeadsTranslation() {
+  return useTranslation(LEADS_NAMESPACES);
+}

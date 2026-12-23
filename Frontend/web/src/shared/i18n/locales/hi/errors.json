@@ -17,6 +17,8 @@
     "INTERNAL": "Something went wrong on our side. Please try again."
   },
   "reason": {
+    "LEAD_STAGE_IN_USE": "यह चरण अभी ज़रूरी है: इस पर लीड हैं, या यह जीत या हार का चरण है।",
+    "LEAD_HAS_NO_ITEMS": "कोटेशन शुरू करने से पहले लीड को चाहिए आइटम जोड़ें।",
     "LOAN_PAYMENT_TOO_LARGE": "इस लोन पर सिर्फ़ {{outstanding}} बाकी है।",
     "LOAN_REPAYMENT_NOT_LATEST": "सिर्फ़ सबसे नया भुगतान वापस हो सकता है, और ब्याज दर बदलने के बाद नहीं।",
     "ASSET_NOTHING_DUE": "इस तारीख तक कोई मूल्यह्रास बाकी नहीं है।",

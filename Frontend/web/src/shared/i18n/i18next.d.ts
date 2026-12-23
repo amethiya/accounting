@@ -26,6 +26,7 @@ import type shell from './locales/en/shell.json';
 import type statement from './locales/en/statement.json';
 import type assets from './locales/en/assets.json';
 import type loans from './locales/en/loans.json';
+import type leads from './locales/en/leads.json';
 import type ui from './locales/en/ui.json';
 import type users from './locales/en/users.json';
 import type validation from './locales/en/validation.json';
@@ -63,6 +64,7 @@ declare module 'i18next' {
       gst: typeof gst;
       requests: typeof requests;
       audit: typeof audit;
+      leads: typeof leads;
       loans: typeof loans;
       assets: typeof assets;
     };

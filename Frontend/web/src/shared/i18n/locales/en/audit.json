@@ -114,7 +114,8 @@
     "reports": "Reports",
     "expense": "Expenses",
     "fixedassets": "Fixed assets",
-    "loans": "Loans"
+    "loans": "Loans",
+    "crm": "Sales leads"
   },
   "entity": {
     "company": "Company",
@@ -142,7 +143,9 @@
     "fixed_asset": "Fixed asset",
     "asset_category": "Asset category",
     "depreciation_run": "Depreciation run",
-    "loan": "Loan"
+    "loan": "Loan",
+    "lead": "Lead",
+    "lead_stage": "Lead stage"
   },
   "action": {
     "auth_login": "Signed in",

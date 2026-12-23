@@ -44,7 +44,7 @@ describe('asset register', () => {
   it('fills life and end value from the category and sends the new asset', async () => {
     const page = await renderModulePage(<AssetsPage />, {
       permissions: ['fixedassets.view', 'fixedassets.create'],
-      api: { ...listApi, 'POST /fixed-assets/assets': refusal(403, 'FORBIDDEN', 'MODULE_FEATURE_DISABLED') },
+      api: { ...listApi, 'POST /fixed-assets/assets': refusal(409, 'CONFLICT', 'MODULE_FEATURE_DISABLED') },
     });
     const user = userEvent.setup();
     await screen.findByText('Delivery van');

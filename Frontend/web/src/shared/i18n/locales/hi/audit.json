@@ -114,7 +114,8 @@
     "reports": "रिपोर्ट",
     "expense": "खर्च",
     "fixedassets": "स्थायी संपत्तियाँ",
-    "loans": "लोन"
+    "loans": "लोन",
+    "crm": "लीड"
   },
   "entity": {
     "company": "कंपनी",
@@ -142,7 +143,9 @@
     "fixed_asset": "स्थायी संपत्ति",
     "asset_category": "संपत्ति श्रेणी",
     "depreciation_run": "मूल्यह्रास",
-    "loan": "लोन"
+    "loan": "लोन",
+    "lead": "लीड",
+    "lead_stage": "लीड का चरण"
   },
   "action": {
     "auth_login": "साइन इन किया",

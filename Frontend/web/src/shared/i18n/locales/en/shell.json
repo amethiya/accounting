@@ -114,7 +114,8 @@
       "settings": "Settings",
       "outstanding": "Outstanding",
       "fixedAssets": "Fixed assets",
-      "loans": "Loans"
+      "loans": "Loans",
+      "leads": "Sales leads"
     },
     "followUpsDue_one": "{{count}} follow-up due",
     "followUpsDue_other": "{{count}} follow-ups due",

@@ -11,6 +11,7 @@ import { brandingPublicRoutes } from './modules/branding/branding.public.routes.
 import { brandingRoutes } from './modules/branding/branding.routes.js';
 import { clientPortalRoutes } from './modules/client-portal/client-portal.routes.js';
 import { clientRequestsRoutes } from './modules/client-requests/client-requests.routes.js';
+import { crmRoutes } from './modules/crm/crm.routes.js';
 import { dashboardRoutes } from './modules/dashboard/dashboard.routes.js';
 import { expensesRoutes } from './modules/expenses/expenses.routes.js';
 import { fixedAssetsRoutes } from './modules/fixed-assets/fixed-assets.routes.js';
@@ -111,6 +112,7 @@ export function buildApp(): FastifyInstance {
   // Specialist features: each answers 403 until the company switches it on.
   void app.register(fixedAssetsRoutes, { prefix: API_PREFIX });
   void app.register(loansRoutes, { prefix: API_PREFIX });
+  void app.register(crmRoutes, { prefix: API_PREFIX });
 
   return app;
 }

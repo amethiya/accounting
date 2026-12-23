@@ -300,4 +300,9 @@ export const AUDIT_ACTIONS = {
   LOAN_REPAID: 'loans.repaid',
   LOAN_REPAYMENT_UNDONE: 'loans.repayment_undone',
   LOAN_RATE_CHANGED: 'loans.rate_changed',
+  // Sales leads - entities `lead`, `lead_stage`; summaries carry code, name and stage names, never phone or email.
+  LEAD_SAVED: 'crm.lead_saved',
+  LEAD_STAGE_CHANGED: 'crm.stage_changed',
+  LEAD_CONVERTED: 'crm.lead_converted',
+  LEAD_STAGE_SAVED: 'crm.stage_saved',
 } as const;

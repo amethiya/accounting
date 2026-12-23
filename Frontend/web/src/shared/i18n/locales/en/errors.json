@@ -17,6 +17,8 @@
     "INTERNAL": "Something went wrong on our side. Please try again."
   },
   "reason": {
+    "LEAD_STAGE_IN_USE": "This stage is still needed: it has leads on it, or it is the won or lost stage.",
+    "LEAD_HAS_NO_ITEMS": "Add the items the lead wants before starting a quotation.",
     "LOAN_PAYMENT_TOO_LARGE": "Only {{outstanding}} is left to pay on this loan.",
     "LOAN_REPAYMENT_NOT_LATEST": "Only the latest repayment can be undone, and not after the interest rate was changed.",
     "ASSET_NOTHING_DUE": "There is no depreciation to charge up to this date.",
