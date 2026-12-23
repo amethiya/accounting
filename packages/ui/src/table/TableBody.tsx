@@ -7,7 +7,7 @@ import { cn } from '../lib/cn.js';
 
 /** Holds the rows. A table with groups may have several. */
 export function TableBody({ className, ...props }: ComponentPropsWithoutRef<'tbody'>) {
-  return <tbody className={cn('[&:last-child>tr:last-child>*]:border-b-0', className)} {...props} />;
+  return <tbody className={cn('text-text [&:last-child>tr:last-child>*]:border-b-0', className)} {...props} />;
 }
 
 /** One cell across the whole table, for "nothing here yet". */

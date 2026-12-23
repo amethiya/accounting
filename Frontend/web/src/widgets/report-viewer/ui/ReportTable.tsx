@@ -1,16 +1,6 @@
 import type { ReactNode } from 'react';
 
-import { ReportScroll } from '../../../shared/lib/ReportScroll.js';
-import {
-  REPORT_BALANCE_ROW,
-  REPORT_NUM,
-  REPORT_ROW,
-  REPORT_TABLE,
-  REPORT_TFOOT,
-  REPORT_TH,
-  REPORT_THEAD,
-} from '../../../shared/lib/reportTable.js';
-import { cn } from '../../../shared/ui/index.js';
+import { cn, Table, TableBody, TableCell, TableColumn, TableFooter, TableHeader, TableRow } from '../../../shared/ui/index.js';
 import { formatReportCell } from '../model/formatCell.js';
 import type { ReportBalanceValue, ReportColumnKind } from '../model/formatCell.js';
 
@@ -47,19 +37,12 @@ export interface ReportTableProps<T> {
 
 const NUMERIC: readonly ReportColumnKind[] = ['money', 'signed_money', 'balance', 'quantity', 'count', 'percent'];
 
-const ROW_SCOPE = 'row' as const;
-const INDENT = ['pl-3', 'pl-6', 'pl-9', 'pl-12', 'pl-14', 'pl-16', 'pl-20'] as const;
+const INDENT = ['pl-4', 'pl-7', 'pl-9', 'pl-12', 'pl-14', 'pl-16', 'pl-20'] as const;
 
-function rowClass(kind: ReportRowKind): string {
-  switch (kind) {
-    case 'group':
-      return cn(REPORT_BALANCE_ROW, 'text-text');
-    case 'subtotal':
-    case 'total':
-      return cn(REPORT_ROW, 'bg-surface font-semibold');
-    default:
-      return cn(REPORT_ROW, 'bg-surface');
-  }
+const ROW_LOOK: Partial<Record<ReportRowKind, string>> = { group: 'font-medium', subtotal: 'font-semibold', total: 'font-semibold' };
+
+function sideOf({ align, kind = 'text' }: { align?: 'left' | 'right' | 'center'; kind?: ReportColumnKind }): 'left' | 'right' {
+  return align === 'right' || (!align && NUMERIC.includes(kind)) ? 'right' : 'left';
 }
 
 /**
@@ -73,62 +56,51 @@ export function ReportTable<T extends Record<string, unknown>>({ columns, rows, 
 
   const cell = (row: ReportTableRow<T>, col: ReportTableColumn<T>, colIndex: number) => {
     const kind = col.kind ?? 'text';
-    const numeric = col.align ? col.align === 'right' : NUMERIC.includes(kind);
     const content = col.render ? col.render(row) : formatReportCell(kind, row.data[col.key]);
     const first = colIndex === 0;
-    const Tag = first ? 'th' : 'td';
     return (
-      <Tag
+      <TableCell
         key={col.key}
-        {...(first ? { scope: ROW_SCOPE } : {})}
+        rowHeader={first}
+        sticky={first ? 'first' : undefined}
+        align={sideOf(col)}
         className={cn(
-          numeric ? `${REPORT_NUM} whitespace-nowrap` : 'px-3 py-2 text-left',
+          kind !== 'text' && 'whitespace-nowrap',
           col.align === 'center' && 'text-center',
-          first && 'sticky left-0 z-[1] bg-inherit text-left font-[inherit]',
-          first && (INDENT[Math.min(row.depth ?? 0, 6)] ?? 'pl-3'),
-          kind === 'date' && 'whitespace-nowrap',
+          first && (INDENT[Math.min(row.depth ?? 0, 6)] ?? 'pl-4'),
         )}
       >
         {content}
-      </Tag>
+      </TableCell>
     );
   };
 
   return (
-    <ReportScroll>
-      <table className={cn(REPORT_TABLE)}>
-        <caption className="sr-only">{caption}</caption>
-        <thead className={REPORT_THEAD}>
-          <tr>
-            {columns.map((col, i) => {
-              const numeric = col.align ? col.align === 'right' : NUMERIC.includes(col.kind ?? 'text');
-              return (
-                <th
-                  key={col.key}
-                  scope="col"
-                  className={cn(REPORT_TH, numeric ? 'text-right' : 'text-left', col.align === 'center' && 'text-center', i === 0 && 'sticky left-0 z-[3] bg-header')}
-                >
-                  {col.renderHeader ? col.renderHeader() : col.header}
-                </th>
-              );
-            })}
-          </tr>
-        </thead>
-        <tbody>
-          {body.map((row) => (
-            <tr key={row.id} className={cn(rowClass(row.kind), rowClassName?.(row))}>
-              {columns.map((col, i) => cell(row, col, i))}
-            </tr>
+    <Table maxHeight="fit">
+      <caption className="sr-only">{caption}</caption>
+      <TableHeader>
+        <tr>
+          {columns.map((col, i) => (
+            <TableColumn key={col.key} align={sideOf(col)} sticky={i === 0 ? 'first' : undefined} className={cn(col.align === 'center' && 'text-center')}>
+              {col.renderHeader ? col.renderHeader() : col.header}
+            </TableColumn>
           ))}
-        </tbody>
-        {totals.length > 0 ? (
-          <tfoot className={cn(REPORT_TFOOT, '[&_th]:bg-surface-muted')}>
-            {totals.map((row) => (
-              <tr key={row.id}>{columns.map((col, i) => cell(row, col, i))}</tr>
-            ))}
-          </tfoot>
-        ) : null}
-      </table>
-    </ReportScroll>
+        </tr>
+      </TableHeader>
+      <TableBody>
+        {body.map((row) => (
+          <TableRow key={row.id} tone={row.kind === 'group' ? 'muted' : undefined} className={cn(ROW_LOOK[row.kind], rowClassName?.(row))}>
+            {columns.map((col, i) => cell(row, col, i))}
+          </TableRow>
+        ))}
+      </TableBody>
+      {totals.length > 0 ? (
+        <TableFooter>
+          {totals.map((row) => (
+            <tr key={row.id}>{columns.map((col, i) => cell(row, col, i))}</tr>
+          ))}
+        </TableFooter>
+      ) : null}
+    </Table>
   );
 }

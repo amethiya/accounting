@@ -30,7 +30,6 @@ import { formatDate, formatDateTime } from '../../shared/lib/dates.js';
 import { formatMoney, isPositiveMoney, sumMoney } from '../../shared/lib/money.js';
 import { withDefined } from '../../shared/lib/optional-props.js';
 import { usePageCrumb } from '../../shared/lib/page-crumb.js';
-import { REPORT_NUM, REPORT_ROW, REPORT_TABLE, REPORT_TFOOT, REPORT_TH, REPORT_TH_STICKY, REPORT_THEAD } from '../../shared/lib/reportTable.js';
 import {
   Alert,
   ApiErrorState,
@@ -42,6 +41,13 @@ import {
   SectionCard,
   SegmentedControl,
   Skeleton,
+  Table,
+  TableBody,
+  TableCell,
+  TableColumn,
+  TableFooter,
+  TableHeader,
+  TableRow,
   useMediaQuery,
 } from '../../shared/ui/index.js';
 import { ReviewActions } from '../../widgets/review-panel/index.js';
@@ -408,69 +414,67 @@ function Details({ voucher }: { voucher: VoucherDetailView }) {
       </div>
 
       <SectionCard title={t('accounting:viewer.lines.title')} bodyClassName="p-0">
-        <div className="overflow-x-auto">
-          <table className={`${REPORT_TABLE} min-w-[34rem]`}>
-            <caption className="sr-only">{t('accounting:viewer.lines.caption')}</caption>
-            <thead className={REPORT_THEAD}>
-              <tr>
-                <th scope="col" className={`${REPORT_TH_STICKY} text-left`}>
-                  {t('accounting:entry.grid.ledger')}
-                </th>
-                <th scope="col" className={`${REPORT_TH} w-36 text-right`}>
-                  {enumLabel(t, 'drCr', 'dr')}
-                </th>
-                <th scope="col" className={`${REPORT_TH} w-36 text-right`}>
-                  {enumLabel(t, 'drCr', 'cr')}
-                </th>
-                <th scope="col" className={`${REPORT_TH} text-left`}>
-                  {t('accounting:entry.grid.narration')}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {voucher.lines.map((line) => (
-                <tr key={line.lineNo} className={REPORT_ROW}>
-                  <th scope="row" className="sticky left-0 z-[1] bg-surface px-3 py-2 text-left font-normal">
-                    {canReports ? (
-                      <Link to={`/accounting/ledgers/${line.ledger.id}`} className={LINK_CLASS}>
-                        {line.ledger.name}
-                      </Link>
-                    ) : (
-                      <span className="font-medium">{line.ledger.name}</span>
-                    )}
-                    <span className="block text-xs text-text-subtle">{line.ledger.groupName}</span>
-                  </th>
-                  <td className={REPORT_NUM}>{isPositiveMoney(line.debit) ? formatMoney(line.debit) : ''}</td>
-                  <td className={REPORT_NUM}>{isPositiveMoney(line.credit) ? formatMoney(line.credit) : ''}</td>
-                  <td className="px-3 py-2 text-text-muted">
-                    {line.narration ?? ''}
-                    {line.costCentreId ? (
-                      <span className="block text-xs text-text-subtle">
-                        {t('accounting:viewer.lines.costCentre', {
-                          name: costCentres.find((c) => c.id === line.costCentreId)?.name ?? t('accounting:entry.grid.inactiveCostCentre'),
-                        })}
-                      </span>
-                    ) : null}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-            <tfoot className={REPORT_TFOOT}>
-              <tr>
-                <th scope="row" className="sticky left-0 z-[1] bg-surface-muted px-3 py-2 text-left">
-                  {t('accounting:viewer.lines.total')}
-                </th>
-                <td className={REPORT_NUM} data-testid="viewer-total-debit">
-                  {formatMoney(debit)}
-                </td>
-                <td className={REPORT_NUM} data-testid="viewer-total-credit">
-                  {formatMoney(credit)}
-                </td>
-                <td />
-              </tr>
-            </tfoot>
-          </table>
-        </div>
+        <Table bare maxHeight="none" className="min-w-[34rem]">
+          <caption className="sr-only">{t('accounting:viewer.lines.caption')}</caption>
+          <TableHeader>
+            <tr>
+              <TableColumn sticky="first">
+                {t('accounting:entry.grid.ledger')}
+              </TableColumn>
+              <TableColumn align="right" className="w-36">
+                {enumLabel(t, 'drCr', 'dr')}
+              </TableColumn>
+              <TableColumn align="right" className="w-36">
+                {enumLabel(t, 'drCr', 'cr')}
+              </TableColumn>
+              <TableColumn>
+                {t('accounting:entry.grid.narration')}
+              </TableColumn>
+            </tr>
+          </TableHeader>
+          <TableBody>
+            {voucher.lines.map((line) => (
+              <TableRow key={line.lineNo}>
+                <TableCell sticky="first" rowHeader>
+                  {canReports ? (
+                    <Link to={`/accounting/ledgers/${line.ledger.id}`} className={LINK_CLASS}>
+                      {line.ledger.name}
+                    </Link>
+                  ) : (
+                    <span className="font-medium">{line.ledger.name}</span>
+                  )}
+                  <span className="block text-xs text-text-subtle">{line.ledger.groupName}</span>
+                </TableCell>
+                <TableCell kind="money">{isPositiveMoney(line.debit) ? formatMoney(line.debit) : ''}</TableCell>
+                <TableCell kind="money">{isPositiveMoney(line.credit) ? formatMoney(line.credit) : ''}</TableCell>
+                <TableCell className="text-text-muted">
+                  {line.narration ?? ''}
+                  {line.costCentreId ? (
+                    <span className="block text-xs text-text-subtle">
+                      {t('accounting:viewer.lines.costCentre', {
+                        name: costCentres.find((c) => c.id === line.costCentreId)?.name ?? t('accounting:entry.grid.inactiveCostCentre'),
+                      })}
+                    </span>
+                  ) : null}
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+          <TableFooter>
+            <tr>
+              <TableCell sticky="first" rowHeader>
+                {t('accounting:viewer.lines.total')}
+              </TableCell>
+              <TableCell kind="money" data-testid="viewer-total-debit">
+                {formatMoney(debit)}
+              </TableCell>
+              <TableCell kind="money" data-testid="viewer-total-credit">
+                {formatMoney(credit)}
+              </TableCell>
+              <TableCell />
+            </tr>
+          </TableFooter>
+        </Table>
       </SectionCard>
     </div>
   );

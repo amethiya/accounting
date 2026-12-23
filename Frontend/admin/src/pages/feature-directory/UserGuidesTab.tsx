@@ -7,13 +7,13 @@ import { useAppTranslation } from '../../shared/i18n/index.js';
 import {
   Button,
   Card,
+  cn,
   Drawer,
   EmptyState,
-  FilterBar,
   GuidePanel,
   SegmentedControl,
   StatusChip,
-  cn,
+  TableToolbar,
 } from '../../shared/ui/index.js';
 import type { BreadcrumbLinkProps } from '../../shared/ui/index.js';
 
@@ -120,21 +120,21 @@ export function UserGuidesTab({ registry, uiLanguage }: { registry: ReferenceReg
   return (
     <div className="flex flex-col gap-6">
       <p className="text-sm text-text-muted">{t('userGuides.readOnlyNote')}</p>
-      <FilterBar
+      <TableToolbar
         search={{ value: query, onChange: setQuery, placeholder: t('directory.filterPlaceholder') }}
         resultCount={t('directory.resultCount', { count: shown.length })}
-        {...(searching || category ? { onClearAll: clear } : {})}
-      >
-        <SegmentedControl
-          aria-label={t('userGuides.languageLabel')}
-          options={[
-            { value: 'en', label: t('userGuides.languageEn') },
-            { value: 'hi', label: t('userGuides.languageHi') },
-          ]}
-          value={language}
-          onValueChange={(value) => setLanguage(value as Language)}
-        />
-      </FilterBar>
+        start={
+          <SegmentedControl
+            aria-label={t('userGuides.languageLabel')}
+            options={[
+              { value: 'en', label: t('userGuides.languageEn') },
+              { value: 'hi', label: t('userGuides.languageHi') },
+            ]}
+            value={language}
+            onValueChange={(value) => setLanguage(value as Language)}
+          />
+        }
+      />
 
       {found && found.exact && !expanded && found.total > 1 ? (
         <div className="flex flex-wrap items-center gap-3 text-sm text-text-muted">

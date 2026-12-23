@@ -14,13 +14,19 @@ import { addDaysIso, formatDate, todayIso } from '../../shared/lib/dates.js';
 import {
   Alert,
   Button,
+  cn,
   ConfirmDialog,
   EmptyState,
   Pagination,
   SegmentedControl,
   Skeleton,
   StatusChip,
-  cn,
+  Table,
+  TableBody,
+  TableCell,
+  TableColumn,
+  TableHeader,
+  TableRow,
   toast,
 } from '../../shared/ui/index.js';
 
@@ -45,26 +51,26 @@ function FollowUpRow({ row, onEdit, onClose }: { row: FollowUpView; onEdit: (row
   const open = row.status === 'open';
   const partyLink = row.side === 'receivable' ? '/outstanding/receivables' : '/outstanding/payables';
   return (
-    <tr className="align-top">
-      <td className="px-3 py-3">
+    <TableRow className="align-top">
+      <TableCell>
         <Link
           to={`${partyLink}?${new URLSearchParams({ view: 'bill', partyId: row.partyId }).toString()}`}
           className="font-medium text-primary underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           {row.partyName}
         </Link>
-      </td>
-      <td className="px-3 py-3 text-sm">{t(`followUps.side.${row.side}`)}</td>
-      <td className="whitespace-nowrap px-3 py-3 text-sm tabular-nums">
+      </TableCell>
+      <TableCell>{t(`followUps.side.${row.side}`)}</TableCell>
+      <TableCell kind="date">
         <span className={cn(row.overdue && 'font-semibold text-danger')}>{formatDate(row.dueOn)}</span>
         {row.overdue ? <span className="ml-2 text-xs text-danger">{t('followUps.overdue')}</span> : null}
-      </td>
-      <td className="max-w-xs whitespace-pre-wrap px-3 py-3 text-sm text-text">{row.note}</td>
-      <td className="px-3 py-3 text-sm">{row.assignedTo.fullName}</td>
-      <td className="px-3 py-3">
+      </TableCell>
+      <TableCell className="max-w-xs whitespace-pre-wrap">{row.note}</TableCell>
+      <TableCell>{row.assignedTo.fullName}</TableCell>
+      <TableCell>
         <StatusChip tone={STATUS_TONE[row.status]}>{te(`followUpStatus.${row.status}`)}</StatusChip>
-      </td>
-      <td className="px-3 py-3">
+      </TableCell>
+      <TableCell>
         {open && canWrite ? (
           <div className="flex flex-wrap justify-end gap-1.5">
             <Button type="button" size="sm" variant="secondary" onClick={() => onClose(row, 'done')}>
@@ -78,8 +84,8 @@ function FollowUpRow({ row, onEdit, onClose }: { row: FollowUpView; onEdit: (row
             </Button>
           </div>
         ) : null}
-      </td>
-    </tr>
+      </TableCell>
+    </TableRow>
   );
 }
 
@@ -206,27 +212,25 @@ export function FollowUpsPage() {
         <EmptyState icon={CalendarCheck} title={t('followUps.empty.title')} description={t(`followUps.empty.body.${status}`)} />
       ) : (
         <div className="overflow-hidden rounded-lg border border-border bg-surface">
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[44rem] text-left">
-              <caption className="sr-only">{t('followUps.caption')}</caption>
-              <thead className="bg-header text-xs font-semibold text-header-foreground">
-                <tr>
-                  <th scope="col" className="px-3 py-2 font-medium">{t('followUps.col.party')}</th>
-                  <th scope="col" className="px-3 py-2 font-medium">{t('followUps.col.side')}</th>
-                  <th scope="col" className="px-3 py-2 font-medium">{t('followUps.col.due')}</th>
-                  <th scope="col" className="px-3 py-2 font-medium">{t('followUps.col.note')}</th>
-                  <th scope="col" className="px-3 py-2 font-medium">{t('followUps.col.assignee')}</th>
-                  <th scope="col" className="px-3 py-2 font-medium">{t('followUps.col.status')}</th>
-                  <th scope="col" className="px-3 py-2 text-right font-medium">{t('followUps.col.actions')}</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border">
-                {rows.map((row) => (
-                  <FollowUpRow key={row.id} row={row} onEdit={setEditing} onClose={(r, outcome) => (outcome === 'done' ? void closeRow(r, 'done') : setCancelling(r))} />
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <Table bare maxHeight="none" className="min-w-[44rem]">
+            <caption className="sr-only">{t('followUps.caption')}</caption>
+            <TableHeader>
+              <tr>
+                <TableColumn>{t('followUps.col.party')}</TableColumn>
+                <TableColumn>{t('followUps.col.side')}</TableColumn>
+                <TableColumn>{t('followUps.col.due')}</TableColumn>
+                <TableColumn>{t('followUps.col.note')}</TableColumn>
+                <TableColumn>{t('followUps.col.assignee')}</TableColumn>
+                <TableColumn>{t('followUps.col.status')}</TableColumn>
+                <TableColumn align="right">{t('followUps.col.actions')}</TableColumn>
+              </tr>
+            </TableHeader>
+            <TableBody>
+              {rows.map((row) => (
+                <FollowUpRow key={row.id} row={row} onEdit={setEditing} onClose={(r, outcome) => (outcome === 'done' ? void closeRow(r, 'done') : setCancelling(r))} />
+              ))}
+            </TableBody>
+          </Table>
           <Pagination
             page={list.data?.page ?? 1}
             pageSize={list.data?.pageSize ?? pageSize}
