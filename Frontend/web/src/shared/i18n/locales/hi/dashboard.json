@@ -161,6 +161,8 @@
           "over_sla": "{{count}} SLA से अधिक",
           "overdue_requests_one": "{{count}} अतिदेय अनुरोध",
           "overdue_requests_other": "{{count}} अतिदेय अनुरोध",
+          "overdue_tasks_one": "{{count}} अतिदेय कार्य",
+          "overdue_tasks_other": "{{count}} अतिदेय कार्य",
           "gst_overdue": "GST रिटर्न अतिदेय",
           "gst_due_soon": "GST रिटर्न जल्द देय",
           "pending_review": "{{count}} समीक्षा बाकी",
@@ -176,6 +178,11 @@
       },
       "loadFailed": "{{label}} लोड नहीं हो सका।",
       "retry": "फिर कोशिश करें"
+    },
+    "gst": {
+      "label": "GST में देर",
+      "hint_one": "{{period}} के लिए {{count}} क्लाइंट का दाखिल करना बाकी",
+      "hint_other": "{{period}} के लिए {{count}} क्लाइंट का दाखिल करना बाकी"
     }
   },
   "noContext": {

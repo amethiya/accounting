@@ -25,7 +25,7 @@ import type {
 import * as service from './accounting.service.js';
 import { assertNotOwnedBySource } from './accounting.sources.js';
 import type { AccountingCtx, VoucherInput } from './accounting.types.js';
-import { permissionScopeOf, type AuthContext, type TenancyContext } from '../../common/context.js';
+import { type AuthContext, type TenancyContext } from '../../common/context.js';
 import { AppError } from '../../common/errors.js';
 import { HTTP_STATUS } from '../../common/http.js';
 import { PROFIT_FIGURE_KEYS, type PermissionKey } from '../../db/seeds/permission-matrix.js';
@@ -63,7 +63,7 @@ export async function companyGuard(request: FastifyRequest): Promise<void> {
   requireCompanyScope(request);
 }
 
-function accountingCtx(request: FastifyRequest): { rc: RequestCtx; ctx: AccountingCtx } {
+export function accountingCtx(request: FastifyRequest): { rc: RequestCtx; ctx: AccountingCtx } {
   const rc = requireCompanyScope(request);
   return {
     rc,
@@ -76,14 +76,19 @@ function accountingCtx(request: FastifyRequest): { rc: RequestCtx; ctx: Accounti
  * admitting assignment's set (T-0601 D4), fail-closed: a missing key denies.
  */
 async function requireKey(rc: RequestCtx, key: PermissionKey): Promise<void> {
-  const scope = permissionScopeOf(rc.tenancy);
-  const effective = await rbacService.getEffectivePermissions(rc.auth.userId, scope.scopeType, scope.scopeId);
+  const effective = await rbacService.getRequestPermissions(rc.auth.userId, rc.tenancy);
   if (!effective.includes(key)) throw new AppError('RBAC_PERMISSION_MISSING', { permission: key });
 }
 
 /** Profit figures (HANDOFF 5.3, Q-RPT-01 A): the same key pair the reports access table applies to the profit reports. */
-async function requireProfitFigureKeys(rc: RequestCtx): Promise<void> {
+export async function requireProfitFigureKeys(rc: RequestCtx): Promise<void> {
   for (const key of PROFIT_FIGURE_KEYS) await requireKey(rc, key);
+}
+
+/** T-2001 D8: whether to show profit amounts, for a route that still answers without them. */
+export async function hasProfitFigureKeys(rc: RequestCtx): Promise<boolean> {
+  const effective = await rbacService.getRequestPermissions(rc.auth.userId, rc.tenancy);
+  return PROFIT_FIGURE_KEYS.every((key) => effective.includes(key));
 }
 
 /** The review engine's context (T-1001): resolves the caller's permissions against the ADMITTING assignment. */
@@ -99,7 +104,7 @@ async function reviewCtxOf(request: FastifyRequest, rc: RequestCtx): Promise<rev
 }
 
 /** What the policy gates (T-1002 D3/D4) need: the company and the admitting assignment. */
-function policyCtxOf(rc: RequestCtx): reviewService.PolicyCtx {
+export function policyCtxOf(rc: RequestCtx): reviewService.PolicyCtx {
   return { client: rc.pg, companyId: rc.companyId, via: rc.tenancy.via };
 }
 
@@ -182,6 +187,7 @@ export async function createVoucher(request: FastifyRequest, reply: FastifyReply
   const result = body.post
     ? await service.postVoucherTracked(ctx, input, { approvedBy: rc.auth.userId })
     : await service.createDraftVoucherTracked(ctx, input);
+  if (body.post && !result.replayed) await review.assertNoApprovalRule(policyCtxOf(rc), result.voucher.id);
   await reply
     .status(result.replayed ? HTTP_STATUS.OK : HTTP_STATUS.CREATED)
     .send(await reports.writeView(ctx, result.voucher));
@@ -209,6 +215,7 @@ export async function updateVoucher(request: FastifyRequest, reply: FastifyReply
       expectedVersion: body.expectedVersion,
       ...(body.reason !== undefined ? { reason: body.reason } : {}),
     });
+    await review.assertNoApprovalRule(policyCtxOf(rc), id);
   } else {
     voucher = await review.updateDraft(await reviewCtxOf(request, rc), id, input, body.expectedVersion);
   }
@@ -222,6 +229,7 @@ export async function postDraft(request: FastifyRequest, reply: FastifyReply): P
   // T-1002 D5/D3: a draft under review posts only through `/review/items/:id/approve`; otherwise the direct-post gate applies.
   await review.assertNotUnderReview(await reviewCtxOf(request, rc), id);
   await review.assertDirectPostAllowed(policyCtxOf(rc));
+  await review.assertNoApprovalRule(policyCtxOf(rc), id);
   const voucher = await service.postDraftVoucher(ctx, id, { expectedVersion, approvedBy: rc.auth.userId });
   await reply.status(HTTP_STATUS.OK).send(await reports.writeView(ctx, voucher));
 }

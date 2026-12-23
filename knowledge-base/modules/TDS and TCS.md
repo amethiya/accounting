@@ -1,20 +1,20 @@
 ---
 tags: [module, backend]
-status: not-started
-updated: 2026-10-21
+status: built
+updated: 2026-12-23
 ---
 
 # TDS and TCS
 
-**M13 · Tier T3 · Build step 27+ · Status: Planned**
+**M13 · Tier T3 · Status: Built, not merged (T-4901, T-4902)**
 
 **Purpose:** Deduct and track TDS on payments and TCS on sales by section, with working reports for quarterly returns (no filing).
 
-**Depends on:** [[Banking]], [[GST]], [[Purchase]]
+**Depends on:** [[Banking]], [[Purchase]], [[Expenses]], [[Sales]], [[Accounting]]
 
 **Used by:** [[Payroll and HR]]
 
-**Permission keys:** `gst.*` is wrong home — Q-ROLE-05 (module key for TDS)
+**Permission keys:** `tds.view`, `tds.create`, `tds.edit`, `tds.export`
 
-**Feature record:** `docs/features/tds-tcs/v1.md`. Plan: `docs/product-plan.md`. Roadmap: [[Module Roadmap]].
+**Feature record:** `docs/features/tds-tcs/v2.md`. Plan: `docs/product-plan.md`. Roadmap: [[Module Roadmap]].
 

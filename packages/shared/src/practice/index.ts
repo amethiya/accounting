@@ -80,6 +80,8 @@ export const myPermissionsResponse = z.object({
   companyId: z.string().uuid().nullable(),
   via: admissionViaNamed.nullable(),
   permissions: z.array(z.string()),
+  /** Set while a support colleague reads this company with its approval: the window's end. */
+  supportAccess: z.object({ expiresAt: z.string() }).nullable().optional(),
 });
 export type MyPermissionsResponse = z.infer<typeof myPermissionsResponse>;
 
@@ -190,3 +192,5 @@ export const accessEntry = z.object({
 });
 export type AccessEntry = z.infer<typeof accessEntry>;
 export const accessList = paginated(accessEntry);
+export * from './year-end.js';
+export * from './overview.js';

@@ -24,7 +24,7 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  sm: 'h-8 px-3 text-sm gap-1.5',
+  sm: 'whitespace-nowrap h-8 px-3 text-sm gap-1.5',
   md: 'h-10 px-4 text-base gap-2',
   icon: 'h-10 w-10 p-0',
 };

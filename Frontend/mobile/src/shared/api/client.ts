@@ -1,0 +1,141 @@
+import { ERROR_CODES, errorEnvelope } from '@books/shared';
+import { fetch } from 'expo/fetch';
+
+import { apiUrl } from '../config';
+import { useSession } from '../session/store';
+import type { SignOutReason, Workspace } from '../session/types';
+
+/** A failed request. The screens translate `reason`/`code`; the server's English `message` is never shown. */
+export class ApiError extends Error {
+  constructor(
+    readonly status: number,
+    readonly code: string,
+    readonly reason?: string,
+    readonly params?: Record<string, string | number>,
+  ) {
+    super(reason ?? code);
+    this.name = 'ApiError';
+  }
+}
+
+export interface RequestOptions {
+  method?: 'GET' | 'POST' | 'PATCH';
+  body?: object;
+  /** Overrides the current workspace. `null` sends none (finding companies, signing in). */
+  workspace?: Pick<Workspace, 'kind' | 'id'> | null;
+  signal?: AbortSignal;
+  accept?: 'json' | 'bytes';
+}
+
+interface Tokens {
+  accessToken: string;
+  refreshToken: string;
+}
+
+export function buildHeaders(options: RequestOptions, accessToken: string | null, current: Workspace | null): Record<string, string> {
+  const headers: Record<string, string> = { Accept: options.accept === 'bytes' ? '*/*' : 'application/json' };
+  if (options.body && !(options.body instanceof FormData)) headers['Content-Type'] = 'application/json';
+  if (accessToken) headers.Authorization = `Bearer ${accessToken}`;
+  // Exactly one of the two, never both: the API refuses the pair.
+  const workspace = options.workspace === undefined ? current : options.workspace;
+  if (workspace?.kind === 'company') headers['X-Company-Id'] = workspace.id;
+  else if (workspace?.kind === 'firm') headers['X-Scope'] = `ca_firm:${workspace.id}`;
+  return headers;
+}
+
+/** Nulls in `params` would make the shared envelope refuse the whole error. */
+function withoutNullParams(data: unknown): unknown {
+  const error = (data as { error?: { params?: unknown } } | null | undefined)?.error;
+  if (!error || typeof error.params !== 'object' || error.params === null) return data;
+  return { error: { ...error, params: Object.fromEntries(Object.entries(error.params).filter(([, v]) => v !== null)) } };
+}
+
+export function toApiError(status: number, raw: string): ApiError {
+  let data: unknown;
+  try {
+    data = JSON.parse(raw);
+  } catch {
+    data = undefined;
+  }
+  const parsed = errorEnvelope.safeParse(withoutNullParams(data));
+  if (!parsed.success) return new ApiError(status, ERROR_CODES.INTERNAL);
+  const { code, reason, params } = parsed.data.error;
+  return new ApiError(status, code, reason, params);
+}
+
+async function send<T>(path: string, options: RequestOptions): Promise<T> {
+  const { accessToken, workspace } = useSession.getState();
+  let response: Awaited<ReturnType<typeof fetch>>;
+  try {
+    response = await fetch(`${apiUrl()}${path}`, {
+      method: options.method ?? 'GET',
+      headers: buildHeaders(options, accessToken, workspace),
+      ...(options.body ? { body: options.body instanceof FormData ? options.body : JSON.stringify(options.body) } : {}),
+      ...(options.signal ? { signal: options.signal } : {}),
+    });
+  } catch {
+    throw new ApiError(0, ERROR_CODES.INTERNAL);
+  }
+  if (!response.ok) throw toApiError(response.status, await response.text());
+  if (options.accept === 'bytes') return new Uint8Array(await response.arrayBuffer()) as T;
+  const text = await response.text();
+  return (text ? JSON.parse(text) : undefined) as T;
+}
+
+export type RefreshOutcome = 'ok' | 'ended' | 'unreachable';
+
+function signOutReason(error: ApiError): SignOutReason {
+  if (error.reason === 'SESSION_SUPERSEDED') return 'signedOutElsewhere';
+  if (error.reason === 'SESSION_EXPIRED') return 'sessionExpired';
+  return 'sessionEnded';
+}
+
+let refreshing: Promise<RefreshOutcome> | null = null;
+
+/** Swaps the refresh token for a new pair. Many requests failing at once share one swap. */
+export function refreshTokens(): Promise<RefreshOutcome> {
+  refreshing ??= swapTokens().finally(() => {
+    refreshing = null;
+  });
+  return refreshing;
+}
+
+async function swapTokens(): Promise<RefreshOutcome> {
+  const { refreshToken, epoch } = useSession.getState();
+  if (!refreshToken) return 'ended';
+  try {
+    const next = await send<Tokens>('/auth/refresh', { method: 'POST', body: { refreshToken }, workspace: null });
+    await useSession.getState().rotate(next.accessToken, next.refreshToken, epoch);
+    return useSession.getState().epoch === epoch ? 'ok' : 'ended';
+  } catch (error) {
+    // Only a definite "no" ends the session. A lost signal must not sign anyone out.
+    if (!(error instanceof ApiError) || error.status !== 401) return 'unreachable';
+    if (useSession.getState().epoch === epoch) await useSession.getState().end(signOutReason(error));
+    return 'ended';
+  }
+}
+
+const NO_RETRY = new Set(['/auth/login', '/auth/refresh']);
+
+export async function api<T>(path: string, options: RequestOptions = {}): Promise<T> {
+  const { epoch } = useSession.getState();
+  try {
+    return await send<T>(path, options);
+  } catch (error) {
+    if (!(error instanceof ApiError) || NO_RETRY.has(path)) throw error;
+    if (error.code === ERROR_CODES.SESSION_REVOKED) {
+      if (useSession.getState().epoch === epoch) await useSession.getState().end('signedOutElsewhere');
+      throw error;
+    }
+    // A 401 means the server did nothing, so sending the same request again is safe.
+    if (error.code === ERROR_CODES.UNAUTHENTICATED && (await refreshTokens()) === 'ok') return send<T>(path, options);
+    throw error;
+  }
+}
+
+export function query(path: string, params: Record<string, string | number | boolean | undefined>): string {
+  const search = new URLSearchParams();
+  for (const [key, value] of Object.entries(params)) if (value !== undefined && value !== '') search.append(key, String(value));
+  const text = search.toString();
+  return text ? `${path}?${text}` : path;
+}

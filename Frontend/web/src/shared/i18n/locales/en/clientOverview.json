@@ -1,0 +1,161 @@
+{
+  "title": "Client overview",
+  "description": "Every client in one table: what is waiting, what is late and what is done.",
+  "what": "your clients",
+  "uploadStatements": "Upload bank statements",
+  "search": "Search by client name or GSTIN…",
+  "filterLabel": "Show clients",
+  "orderLabel": "Order",
+  "order": {
+    "urgency": "Most urgent first",
+    "name": "Name, A to Z"
+  },
+  "show": {
+    "all": "All clients",
+    "attention": "Needs attention",
+    "watch": "Watch",
+    "ok": "On track",
+    "gst_overdue": "GST return late",
+    "review": "To review",
+    "requests": "Open requests",
+    "tasks_overdue": "Tasks late",
+    "statements_attention": "Statements to fix",
+    "year_open": "Last year not closed",
+    "no_staff": "No one assigned"
+  },
+  "results_one": "{{count}} client",
+  "results_other": "{{count}} clients",
+  "col": {
+    "client": "Client",
+    "health": "Status",
+    "review": "To review",
+    "requests": "Requests",
+    "tasks": "Tasks",
+    "gstr1": "GSTR-1",
+    "gstr3b": "GSTR-3B",
+    "statements": "Bank statements",
+    "yearEnd": "Last year",
+    "staff": "Assigned to",
+    "activity": "Last activity"
+  },
+  "noGstin": "No GSTIN",
+  "noStaff": "No one",
+  "late": "{{count}} late",
+  "link": {
+    "review": "{{name}}: {{count}} to review",
+    "requests": "{{name}}: {{count}} open requests",
+    "tasks": "{{name}}: {{count}} open tasks"
+  },
+  "statements": {
+    "upTo": "Up to {{date}}",
+    "none": "None yet",
+    "noAccounts": "No bank account",
+    "without_one": "{{count}} account without any",
+    "without_other": "{{count}} accounts without any",
+    "reading_one": "{{count}} file being read",
+    "reading_other": "{{count}} files being read",
+    "attention_one": "{{count}} file to fix",
+    "attention_other": "{{count}} files to fix"
+  },
+  "yearEnd": {
+    "closed": "Closed",
+    "open": "Not closed",
+    "no_books": "No books"
+  },
+  "action": {
+    "open": "Open books",
+    "gst": "Open GST",
+    "statements": "Open bank statements",
+    "export": "Export data",
+    "menu": "More for {{name}}"
+  },
+  "empty": {
+    "title": "No clients yet",
+    "body": "Add a client to start.",
+    "action": "Go to clients",
+    "filtered": "No clients match",
+    "assigned": "No clients assigned to you",
+    "assignedBody": "Ask your firm owner to assign you to a client."
+  },
+  "assignedOnly": "You see the clients assigned to you.",
+  "export": {
+    "title": "Export this client's data"
+  },
+  "upload": {
+    "pageTitle": "Bank statements for many clients",
+    "pageDescription": "Upload statements for several clients in one go, and see which files need a look.",
+    "back": "Client overview",
+    "what": "your clients' bank accounts",
+    "title": "Upload files",
+    "description": "Check the client and bank account of each file before you upload.",
+    "drop": "Drag statements here, or click to browse",
+    "dropHint": "PDF, Excel or CSV. Up to {{max}} files, {{maxMb}} MB each.",
+    "choose": "Choose statement files",
+    "files": "Files to upload",
+    "sendNone": "Upload",
+    "clearSent": "Clear uploaded files",
+    "paused": "Too many requests just now. Waiting a moment, then going on.",
+    "keepOpen": "Keep this page open until it is done.",
+    "clientPlaceholder": "Choose a client…",
+    "accountPlaceholder": "Choose a bank account…",
+    "password": "PDF password, if any",
+    "clientFor": "Client for {{name}}",
+    "accountFor": "Bank account for {{name}}",
+    "passwordFor": "PDF password for {{name}}",
+    "remove": "Remove {{name}}",
+    "noAccounts": "No bank account",
+    "account": "{{name}} (ends {{last4}})",
+    "noneTitle": "No client has a bank account yet",
+    "noneBody": "Open a client's books and add its bank account in Masters first.",
+    "send_one": "Upload {{count}} file",
+    "send_other": "Upload {{count}} files",
+    "sentCount_one": "{{count}} uploaded.",
+    "sentCount_other": "{{count}} uploaded.",
+    "failedCount_one": "{{count}} not uploaded.",
+    "failedCount_other": "{{count}} not uploaded.",
+    "incomplete_one": "{{count}} still needs a client and bank account.",
+    "incomplete_other": "{{count}} still need a client and bank account.",
+    "leftOut_one": "{{count}} file was left out. You can upload {{max}} at a time.",
+    "leftOut_other": "{{count}} files were left out. You can upload {{max}} at a time.",
+    "state": {
+      "unusable": "Cannot be uploaded",
+      "sent": "Uploaded",
+      "failed": "Not uploaded",
+      "sending": "Uploading",
+      "choose": "Choose client and account",
+      "guessed": "Guessed from the file name, please check",
+      "ready": "Ready"
+    },
+    "problem": {
+      "type": "Only PDF, Excel and CSV files can be read.",
+      "size": "This file is larger than {{maxMb}} MB.",
+      "empty": "This file is empty."
+    }
+  },
+  "files": {
+    "title": "Uploaded files",
+    "description": "Every client you can open, newest first.",
+    "what": "the uploaded files",
+    "filterLabel": "Show files",
+    "mapping": "Open it to say which column is which.",
+    "mismatch": "The account number in the file is different. Check the client and account.",
+    "open": "Open in client",
+    "period": "{{from}} to {{to}}",
+    "empty": "No statements uploaded yet",
+    "emptyFiltered": "No files match",
+    "rows_one": "{{count}} entry",
+    "rows_other": "{{count}} entries",
+    "show": {
+      "all": "All files",
+      "reading": "Being read",
+      "attention": "To fix",
+      "read": "Read"
+    },
+    "col": {
+      "file": "File",
+      "status": "Status",
+      "period": "Dates",
+      "uploaded": "Uploaded"
+    }
+  }
+}

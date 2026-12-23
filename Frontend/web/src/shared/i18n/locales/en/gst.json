@@ -760,5 +760,62 @@
         "past_deadline": "Past the claim deadline"
       }
     }
+  },
+  "practice": {
+    "what": "the GST status board",
+    "title": "GST status",
+    "description": "Return status for every client you manage. Filing happens on the GST portal.",
+    "showing": "Showing {{period}}. Quarterly clients show the quarter that month falls in.",
+    "search": "Search by name or GSTIN…",
+    "filterLabel": "Return status",
+    "results_one": "{{count}} client",
+    "results_other": "{{count}} clients",
+    "tile": {
+      "clients": "All clients",
+      "gstr1Filed": "GSTR-1 filed",
+      "gstr3bFiled": "GSTR-3B filed",
+      "pending": "Still to file",
+      "overdue": "Overdue",
+      "notRegistered": "No GSTIN"
+    },
+    "filter": {
+      "all": "All clients",
+      "overdue": "Overdue",
+      "unfiled": "Still to file",
+      "pending": "Not started",
+      "prepared": "Prepared, not filed",
+      "filed": "Both returns filed",
+      "gstr1_filed": "GSTR-1 filed",
+      "gstr3b_filed": "GSTR-3B filed",
+      "not_registered": "No GSTIN"
+    },
+    "column": {
+      "client": "Client",
+      "frequency": "Files",
+      "activity": "Last activity"
+    },
+    "monthly": "Monthly",
+    "quarterly": "Quarterly, {{period}}",
+    "noGstin": "No GSTIN",
+    "overdue": "Overdue",
+    "wasDue": "Was due {{date}}",
+    "wasDuePrepared": "Prepared, was due {{date}}",
+    "action": {
+      "home": "Open client",
+      "gst": "Open GST",
+      "gstr1": "Open GSTR-1",
+      "gstr3b": "Open GSTR-3B",
+      "menu": "More actions for {{name}}"
+    },
+    "empty": {
+      "title": "No clients to show",
+      "description": "Clients your firm looks after, or that are assigned to you, appear here.",
+      "action": "Go to clients",
+      "filtered": "No clients match these filters"
+    },
+    "noFirm": {
+      "title": "Choose a CA firm",
+      "body": "Switch to one of your CA firms in the company switcher to see its clients' GST status."
+    }
   }
 }

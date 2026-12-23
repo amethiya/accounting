@@ -1,3 +1,4 @@
+import { reloadForNewVersion } from '@books/ui';
 import { StrictMode, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -23,6 +24,8 @@ import { ToastProvider } from './shared/ui/index.js';
 
 import '@fontsource-variable/inter';
 import './app/styles/index.css';
+
+reloadForNewVersion();
 
 const rootElement = document.getElementById('root');
 if (!rootElement) {

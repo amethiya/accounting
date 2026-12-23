@@ -1,0 +1,59 @@
+import { useState } from 'react';
+
+import { login } from '../shared/api/endpoints';
+import { isTestBuild, savedServer, saveServer } from '../shared/config';
+import { errorText, useT } from '../shared/i18n';
+import { enter } from '../shared/session/start';
+import { useSession } from '../shared/session/store';
+import { brand } from '../shared/theme';
+import { Button, Card, Field, Notice, Screen, Txt } from '../shared/ui';
+
+export default function SignIn() {
+  const { t } = useT();
+  const reason = useSession((s) => s.signOutReason);
+  const [server, setServer] = useState(savedServer);
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [code, setCode] = useState('');
+  const [needsCode, setNeedsCode] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function submit() {
+    if (busy) return;
+    if (isTestBuild && !saveServer(server)) return setError(t('testBuild.serverRequired'));
+    if (!email.trim() || !password) return setError(t('signIn.required'));
+    if (needsCode && !code.trim()) return setError(t('signIn.codeRequired'));
+    setBusy(true);
+    setError(null);
+    try {
+      const result = await login({ email: email.trim(), password, ...(needsCode ? { mfaCode: code.trim() } : {}) });
+      if ('mfaRequired' in result) setNeedsCode(true);
+      else await enter(result);
+    } catch (e) {
+      setError(errorText(e));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <Screen title={brand.name}>
+      {reason ? <Notice tone="info">{t(`signIn.ended.${reason}`)}</Notice> : null}
+      <Card style={{ gap: 16 }}>
+        <Txt as="heading">{t('signIn.title')}</Txt>
+        {isTestBuild ? (
+          <Field label={t('testBuild.server')} hint={t('testBuild.serverHelp')} value={server} onChangeText={setServer} autoCapitalize="none" autoCorrect={false} keyboardType="url" />
+        ) : null}
+        <Field label={t('signIn.email')} value={email} onChangeText={setEmail} autoCapitalize="none" autoCorrect={false} autoComplete="email" keyboardType="email-address" textContentType="username" />
+        <Field label={t('signIn.password')} value={password} onChangeText={setPassword} secureTextEntry autoCapitalize="none" autoComplete="current-password" textContentType="password" onSubmitEditing={() => void submit()} />
+        {needsCode ? (
+          <Field label={t('signIn.code')} hint={t('signIn.codeHelp')} value={code} onChangeText={setCode} autoFocus autoCapitalize="none" autoComplete="one-time-code" textContentType="oneTimeCode" maxLength={20} onSubmitEditing={() => void submit()} />
+        ) : null}
+        {error ? <Notice tone="danger">{error}</Notice> : null}
+        <Button label={t('actions.signIn')} busy={busy} onPress={() => void submit()} />
+      </Card>
+      <Txt as="small" color="textMuted">{t('signIn.oneDevice')}</Txt>
+    </Screen>
+  );
+}

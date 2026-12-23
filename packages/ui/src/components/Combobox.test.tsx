@@ -1,10 +1,11 @@
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import type { ComponentProps } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { Combobox } from './Combobox.js';
+import { renderWithText } from '../testing/renderWithText.js';
 
 const OPTIONS = [
   { value: 'mh', label: 'Maharashtra' },
@@ -30,7 +31,7 @@ function ControlledCombobox(props: Partial<ComponentProps<typeof Combobox>>) {
 
 describe('Combobox', () => {
   it('exposes the WAI-ARIA 1.2 combobox roles', () => {
-    render(<ControlledCombobox />);
+    renderWithText(<ControlledCombobox />);
     const input = screen.getByRole('combobox', { name: 'State' });
     expect(input).toHaveAttribute('aria-autocomplete', 'list');
     expect(input).toHaveAttribute('aria-expanded', 'false');
@@ -38,7 +39,7 @@ describe('Combobox', () => {
 
   it('filters options client-side as the user types', async () => {
     const user = userEvent.setup();
-    render(<ControlledCombobox />);
+    renderWithText(<ControlledCombobox />);
     await user.type(screen.getByRole('combobox', { name: 'State' }), 'Delhi');
     expect(await screen.findByRole('option', { name: 'Delhi' })).toBeInTheDocument();
     expect(screen.queryByRole('option', { name: 'Maharashtra' })).not.toBeInTheDocument();
@@ -47,7 +48,7 @@ describe('Combobox', () => {
   it('selects an option with ArrowDown then Enter', async () => {
     const user = userEvent.setup();
     const onValueChange = vi.fn();
-    render(<ControlledCombobox onValueChange={onValueChange} />);
+    renderWithText(<ControlledCombobox onValueChange={onValueChange} />);
     const input = screen.getByRole('combobox', { name: 'State' });
     await user.click(input);
     await user.keyboard('{ArrowDown}{Enter}');
@@ -56,7 +57,7 @@ describe('Combobox', () => {
 
   it('closes on Escape and reverts the text to the current selection', async () => {
     const user = userEvent.setup();
-    render(<ControlledCombobox value="mh" />);
+    renderWithText(<ControlledCombobox value="mh" />);
     const input = screen.getByRole('combobox', { name: 'State' }) as HTMLInputElement;
     expect(input.value).toBe('Maharashtra');
     await user.click(input);
@@ -67,22 +68,35 @@ describe('Combobox', () => {
   });
 
   it('shows a loading row', async () => {
-    render(<ControlledCombobox loading />);
+    renderWithText(<ControlledCombobox loading />);
     await userEvent.setup().click(screen.getByRole('combobox', { name: 'State' }));
     expect(await screen.findByText('Loading…')).toBeInTheDocument();
   });
 
   it('shows emptyText when nothing matches', async () => {
     const user = userEvent.setup();
-    render(<ControlledCombobox emptyText="No states found" />);
+    renderWithText(<ControlledCombobox emptyText="No states found" />);
     await user.type(screen.getByRole('combobox', { name: 'State' }), 'zzz');
     expect(await screen.findByText('No states found')).toBeInTheDocument();
   });
 
   it('shows a clear button when clearable and a value is set, which clears the selection', async () => {
     const onValueChange = vi.fn();
-    render(<ControlledCombobox value="mh" clearable onValueChange={onValueChange} />);
+    renderWithText(<ControlledCombobox value="mh" clearable onValueChange={onValueChange} />);
     await userEvent.setup().click(screen.getByRole('button', { name: 'Clear selection' }));
     expect(onValueChange).toHaveBeenCalledWith(null);
+  });
+
+  it('stays open after a click, with every option on show, and picks the one clicked', async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    renderWithText(<ControlledCombobox onValueChange={onValueChange} />);
+    const input = screen.getByRole('combobox', { name: 'State' });
+    await user.click(input);
+    expect(await screen.findAllByRole('option')).toHaveLength(OPTIONS.length);
+    await user.click(input);
+    expect(screen.getAllByRole('option')).toHaveLength(OPTIONS.length);
+    await user.click(screen.getByRole('option', { name: 'Delhi' }));
+    expect(onValueChange).toHaveBeenCalledWith('dl');
   });
 });

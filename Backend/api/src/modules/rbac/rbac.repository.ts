@@ -32,6 +32,11 @@ export interface RoleRow {
   isSystem: boolean;
   partnerId: string | null;
   description: string | null;
+  /** M48: the company or CA firm that made this role; both null for built-in and partner roles. */
+  ownerCompanyId: string | null;
+  ownerCaFirmId: string | null;
+  basedOnRoleId: string | null;
+  version: number;
 }
 
 export interface AssignmentRow {
@@ -65,6 +70,10 @@ const roleColumns = {
   isSystem: roles.isSystem,
   partnerId: roles.partnerId,
   description: roles.description,
+  ownerCompanyId: roles.ownerCompanyId,
+  ownerCaFirmId: roles.ownerCaFirmId,
+  basedOnRoleId: roles.basedOnRoleId,
+  version: roles.version,
 };
 
 const assignmentColumns = {
@@ -337,26 +346,38 @@ type RoleSqlRow = {
   is_system: boolean;
   partner_id: string | null;
   description: string | null;
+  owner_company_id: string | null;
+  owner_ca_firm_id: string | null;
+  based_on_role_id: string | null;
+  version: number;
 };
+
+const ROLE_COLUMNS = `r.id, r.name, r.slug, r.scope_type, r.is_system, r.partner_id, r.description,
+            r.owner_company_id, r.owner_ca_firm_id, r.based_on_role_id, r.version`;
+
+function toRole(row: RoleSqlRow): RoleRow {
+  return {
+    id: row.id,
+    name: row.name,
+    slug: row.slug,
+    scopeType: row.scope_type,
+    isSystem: row.is_system,
+    partnerId: row.partner_id,
+    description: row.description,
+    ownerCompanyId: row.owner_company_id,
+    ownerCaFirmId: row.owner_ca_firm_id,
+    basedOnRoleId: row.based_on_role_id,
+    version: row.version,
+  };
+}
 
 /** The role row, locked FOR UPDATE: two concurrent edits of one role serialise here. */
 export async function lockRoleById(client: PoolClient, roleId: string): Promise<RoleRow | null> {
   const { rows } = await client.query<RoleSqlRow>(
-    `SELECT id, name, slug, scope_type, is_system, partner_id, description FROM roles WHERE id = $1 FOR UPDATE`,
+    `SELECT ${ROLE_COLUMNS} FROM roles r WHERE r.id = $1 FOR UPDATE`,
     [roleId],
   );
-  const row = rows[0];
-  return row
-    ? {
-        id: row.id,
-        name: row.name,
-        slug: row.slug,
-        scopeType: row.scope_type,
-        isSystem: row.is_system,
-        partnerId: row.partner_id,
-        description: row.description,
-      }
-    : null;
+  return rows[0] ? toRole(rows[0]) : null;
 }
 
 /**
@@ -521,46 +542,83 @@ export async function lockAssignmentsAt(client: PoolClient, userId: string, scop
 
 export async function getRolesByIdsTx(client: PoolClient, roleIds: string[]): Promise<RoleRow[]> {
   if (roleIds.length === 0) return [];
-  const { rows } = await client.query<RoleSqlRow>(
-    `SELECT id, name, slug, scope_type, is_system, partner_id, description FROM roles WHERE id = ANY($1::uuid[])`,
-    [roleIds],
-  );
-  return rows.map((row) => ({
-    id: row.id,
-    name: row.name,
-    slug: row.slug,
-    scopeType: row.scope_type,
-    isSystem: row.is_system,
-    partnerId: row.partner_id,
-    description: row.description,
-  }));
+  const { rows } = await client.query<RoleSqlRow>(`SELECT ${ROLE_COLUMNS} FROM roles r WHERE r.id = ANY($1::uuid[])`, [roleIds]);
+  return rows.map(toRole);
 }
 
-/** Roles of one scope type that `partnerId` may use: platform-owned ones, plus its own custom roles. */
+/**
+ * Roles that can be used at one scope: the platform's, its partner's (`partnerId`), and the ones that company or firm
+ * made itself (`scopeId`; null leaves those out). Never another company's or firm's.
+ */
 export async function listRolesForScopeType(
   client: PoolClient,
   scopeType: ScopeType,
+  scopeId: string | null,
   partnerId: string | null,
 ): Promise<{ role: RoleRow; permissionKeys: string[] }[]> {
   const { rows } = await client.query<RoleSqlRow & { permission_keys: string[] }>(
-    `SELECT r.id, r.name, r.slug, r.scope_type, r.is_system, r.partner_id, r.description,
+    `SELECT ${ROLE_COLUMNS},
             COALESCE(ARRAY(SELECT p.key FROM role_permissions rp JOIN permissions p ON p.id = rp.permission_id
                             WHERE rp.role_id = r.id), '{}') AS permission_keys
        FROM roles r
-      WHERE r.scope_type = $1 AND (r.partner_id IS NULL OR r.partner_id = $2::uuid)
+      WHERE r.scope_type = $1 AND (r.partner_id IS NULL OR r.partner_id = $3::uuid)
+        AND (COALESCE(r.owner_company_id, r.owner_ca_firm_id) IS NULL OR COALESCE(r.owner_company_id, r.owner_ca_firm_id) = $2::uuid)
       ORDER BY r.is_system DESC, r.name`,
-    [scopeType, partnerId],
+    [scopeType, scopeId, partnerId],
   );
-  return rows.map((row) => ({
-    role: {
-      id: row.id,
-      name: row.name,
-      slug: row.slug,
-      scopeType: row.scope_type,
-      isSystem: row.is_system,
-      partnerId: row.partner_id,
-      description: row.description,
-    },
-    permissionKeys: row.permission_keys,
-  }));
+  return rows.map((row) => ({ role: toRole(row), permissionKeys: row.permission_keys }));
+}
+
+
+// ------------------------------------------------------------ M48 custom roles
+
+export interface NewRole {
+  scopeType: ScopeType;
+  scopeId: string;
+  name: string;
+  slug: string;
+  description: string | null;
+  basedOnRoleId: string | null;
+}
+
+/** Null when that company or firm already has a role of this name. */
+export async function insertOwnedRole(client: PoolClient, input: NewRole): Promise<RoleRow | null> {
+  const { rows } = await client.query<RoleSqlRow>(
+    `INSERT INTO roles AS r (name, slug, scope_type, description, based_on_role_id, owner_company_id, owner_ca_firm_id)
+     VALUES ($1, $2, $3::scope_type, $4, $5, CASE WHEN $3::scope_type = 'company' THEN $6::uuid END, CASE WHEN $3::scope_type = 'ca_firm' THEN $6::uuid END)
+     ON CONFLICT DO NOTHING
+     RETURNING ${ROLE_COLUMNS}`,
+    [input.name, input.slug, input.scopeType, input.description, input.basedOnRoleId, input.scopeId],
+  );
+  return rows[0] ? toRole(rows[0]) : null;
+}
+
+/** False when the new name is taken in the same company or firm. The caller holds the row lock. */
+export async function updateOwnedRole(client: PoolClient, roleId: string, name: string, description: string | null): Promise<boolean> {
+  const { rowCount } = await client.query(
+    `UPDATE roles r SET name = $2, description = $3, version = version + 1, updated_at = now()
+      WHERE r.id = $1
+        AND NOT EXISTS (SELECT 1 FROM roles o WHERE o.id <> r.id AND lower(o.name) = lower($2)
+                          AND o.owner_company_id IS NOT DISTINCT FROM r.owner_company_id
+                          AND o.owner_ca_firm_id IS NOT DISTINCT FROM r.owner_ca_firm_id)`,
+    [roleId, name, description],
+  );
+  return rowCount === 1;
+}
+
+export async function deleteRole(client: PoolClient, roleId: string): Promise<void> {
+  await client.query('DELETE FROM roles WHERE id = $1 AND NOT is_system', [roleId]);
+}
+
+export async function listBlockedRoleIds(client: PoolClient, partnerId: string): Promise<string[]> {
+  const { rows } = await client.query<{ role_id: string }>('SELECT role_id FROM partner_blocked_roles WHERE partner_id = $1', [partnerId]);
+  return rows.map((r) => r.role_id);
+}
+
+export async function replaceBlockedRoles(client: PoolClient, partnerId: string, roleIds: string[], actorUserId: string): Promise<void> {
+  await client.query('DELETE FROM partner_blocked_roles WHERE partner_id = $1 AND role_id <> ALL($2::uuid[])', [partnerId, roleIds]);
+  await client.query(
+    `INSERT INTO partner_blocked_roles (partner_id, role_id, created_by) SELECT $1, unnest($2::uuid[]), $3 ON CONFLICT DO NOTHING`,
+    [partnerId, roleIds, actorUserId],
+  );
 }

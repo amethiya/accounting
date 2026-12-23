@@ -6,6 +6,7 @@ import { takeAfterCommit, trackRequestClient } from '../common/after-commit.js';
 import type { AdmissionVia, ScopeType, TenancyContext } from '../common/context.js';
 import { AppError } from '../common/errors.js';
 import { pool } from '../db/client.js';
+import { findOpenWindow } from '../modules/support-access/support-access.service.js';
 import { resolveCompanyAdmission, type RestoreVars } from '../modules/tenancy/tenancy.admission.js';
 import { findCompanyById, holdsAssignmentInScope, mySingleAssignment } from '../modules/tenancy/tenancy.repository.js';
 import { setSessionVars } from '../modules/tenancy/tenancy.session.js';
@@ -98,7 +99,12 @@ async function applyNonCompanyScope(
 async function admitCompany(client: PoolClient, userId: string, companyId: string): Promise<TenancyContext> {
   const admission = await resolveCompanyAdmission(client, userId, companyId, bootstrapVars(userId));
   if (!admission) throw companyForbidden();
-  return resolveCompanyScope(client, userId, companyId, admission.via);
+  const tenancy = await resolveCompanyScope(client, userId, companyId, admission.via);
+  // M46: platform staff see a company's books only inside a window the company approved. Asked on every request, never
+  // cached, so ending the window bites at once.
+  if (admission.via.scopeType !== 'platform') return tenancy;
+  const supportAccess = await findOpenWindow(client, userId, companyId);
+  return supportAccess ? { ...tenancy, supportAccess } : tenancy;
 }
 
 declare module 'fastify' {

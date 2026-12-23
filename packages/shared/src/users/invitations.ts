@@ -23,8 +23,9 @@ export const invitationRole = z.object({ roleId: z.string().uuid(), slug: z.stri
 
 export const invitation = z.object({
   id: z.string().uuid(),
-  scopeType: z.enum(['company', 'ca_firm']),
-  scopeId: z.string().uuid(),
+  /** `platform` (the platform's own staff) has no scope id. */
+  scopeType: z.enum(['company', 'ca_firm', 'partner', 'platform']),
+  scopeId: z.string().uuid().nullable(),
   scopeName: z.string(),
   email: z.string(),
   fullName: z.string(),
@@ -69,6 +70,10 @@ export const companyInvitationIdParams = z.object({ id: z.string().uuid(), invit
 export const caFirmInvitationParams = z.object({ firmId: z.string().uuid() });
 export const caFirmInvitationIdParams = z.object({ firmId: z.string().uuid(), invitationId: z.string().uuid() });
 
+export const partnerInvitationParams = z.object({ partnerId: z.string().uuid() });
+export const partnerInvitationIdParams = z.object({ partnerId: z.string().uuid(), invitationId: z.string().uuid() });
+export const platformInvitationIdParams = z.object({ invitationId: z.string().uuid() });
+
 // ------------------------------------------------------------- public calls
 
 /** Any non-empty string: an unknown, malformed, expired or used token is the same `USERS_INVITATION_INVALID`. */
@@ -78,7 +83,7 @@ export const lookupInvitationBody = z.object({ token: invitationToken });
 export type LookupInvitationBody = z.infer<typeof lookupInvitationBody>;
 
 export const lookupInvitationResponse = z.object({
-  scopeType: z.enum(['company', 'ca_firm']),
+  scopeType: z.enum(['company', 'ca_firm', 'partner', 'platform']),
   scopeName: z.string(),
   inviterName: z.string(),
   email: z.string(),

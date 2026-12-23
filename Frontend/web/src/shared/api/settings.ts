@@ -1,9 +1,12 @@
 import {
+  approvalRulesResponse,
   documentDefaultsResponse,
   numberSeriesSettingsView,
   settingsView,
 } from '@books/shared';
 import type {
+  ApprovalRuleBody,
+  ApprovalRulesResponse,
   DocumentDefaultsResponse,
   NumberSeriesSettingsView,
   PutDocumentDefaultsBody,
@@ -14,6 +17,7 @@ import type {
   SetTemplateBody,
   SetYearSeriesBody,
   SettingsView,
+  UpdateApprovalRuleBody,
 } from '@books/shared';
 import type { z } from 'zod';
 
@@ -83,6 +87,27 @@ export async function putYearSeries(
   return checked(numberSeriesSettingsView, raw, 'PUT number-series year');
 }
 
+/** M20 approval rules. Every write answers with the whole list. */
+export async function getApprovalRules(signal?: AbortSignal): Promise<ApprovalRulesResponse> {
+  const raw = await apiFetch<unknown>('/settings/approval-rules', { signal });
+  return checked(approvalRulesResponse, raw, 'GET /settings/approval-rules');
+}
+
+export async function createApprovalRule(body: ApprovalRuleBody): Promise<ApprovalRulesResponse> {
+  const raw = await apiFetch<unknown>('/settings/approval-rules', { method: 'POST', body });
+  return checked(approvalRulesResponse, raw, 'POST /settings/approval-rules');
+}
+
+export async function updateApprovalRule(id: string, body: UpdateApprovalRuleBody): Promise<ApprovalRulesResponse> {
+  const raw = await apiFetch<unknown>(`/settings/approval-rules/${encodeURIComponent(id)}`, { method: 'PUT', body });
+  return checked(approvalRulesResponse, raw, 'PUT /settings/approval-rules');
+}
+
+export async function deleteApprovalRule(id: string): Promise<ApprovalRulesResponse> {
+  const raw = await apiFetch<unknown>(`/settings/approval-rules/${encodeURIComponent(id)}`, { method: 'DELETE' });
+  return checked(approvalRulesResponse, raw, 'DELETE /settings/approval-rules');
+}
+
 /**
  * Every key starts `['settings', <company key>]`, so the tenant cache drop on a context switch
  * (`QueryProvider`) removes the whole family, and two companies never share an entry.
@@ -92,5 +117,6 @@ export const settingsKeys = {
   company: (companyKey: string) => ['settings', companyKey] as const,
   main: (companyKey: string) => ['settings', companyKey, 'main'] as const,
   documentDefaults: (companyKey: string) => ['settings', companyKey, 'document-defaults'] as const,
+  approvalRules: (companyKey: string) => ['settings', companyKey, 'approval-rules'] as const,
   numberSeries: (companyKey: string) => ['settings', companyKey, 'number-series'] as const,
 };

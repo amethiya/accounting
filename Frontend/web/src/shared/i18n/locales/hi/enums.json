@@ -216,7 +216,15 @@
     "inventory": "Inventory",
     "multi_godown": "Multiple godowns",
     "cost_centres": "Cost centres",
-    "projects": "Projects"
+    "projects": "जॉब कॉस्टिंग (प्रोजेक्ट)",
+    "fixed_assets": "स्थायी संपत्तियाँ",
+    "loans": "लोन",
+    "crm": "बिक्री लीड",
+    "payroll": "वेतन",
+    "procurement": "खरीद प्रक्रिया",
+    "manufacturing": "उत्पादन",
+    "pos": "दुकान बिलिंग (POS)",
+    "multi_currency": "विदेशी मुद्रा"
   },
   "paperSize": {
     "a4": "A4",
@@ -240,7 +248,8 @@
     "returned": "लौटाया गया",
     "approved": "स्वीकृत",
     "discarded": "रद्द किया गया",
-    "voided": "निरस्त"
+    "voided": "निरस्त",
+    "level_approved": "मंज़ूरी दी गई"
   },
   "stockMovementKind": {
     "transfer_out": "Transfer out",
@@ -251,7 +260,9 @@
     "challan_out": "Delivery challan",
     "sales_return_in": "Sales return",
     "purchase_in": "Purchase receipt",
-    "purchase_return_out": "Purchase return"
+    "purchase_return_out": "Purchase return",
+    "production_out": "उत्पादन में लगा",
+    "production_in": "उत्पादन से मिला"
   },
   "stockAdjustmentReason": {
     "shortage": "Shortage",

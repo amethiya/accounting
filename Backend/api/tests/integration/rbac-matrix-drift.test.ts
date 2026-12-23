@@ -1,6 +1,6 @@
 import type { FastifyInstance } from 'fastify';
 import request from 'supertest';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 
 import { demoEmail, DEMO_PASSWORD } from './helpers/live-env.js';
 import { classifyRoute, enumerateRoutes } from './helpers/t0207-route-matrix.js';
@@ -31,6 +31,12 @@ import { readyTestApp } from './helpers/test-app.js';
  */
 
 let throwawayApp: FastifyInstance | undefined;
+
+// Loading the whole app for the first time takes several seconds; doing it here
+// keeps that out of the first test's own time limit.
+beforeAll(async () => {
+  await import('../../src/app.js');
+}, 60_000);
 
 afterEach(async () => {
   await throwawayApp?.close();

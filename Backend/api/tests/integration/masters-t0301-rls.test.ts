@@ -1,9 +1,7 @@
-import { readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import type { Client, Pool, PoolClient } from 'pg';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
+import { createDatabaseAt, readMigration } from './helpers/scratch-database.js';
 import { loadDemoIds, type DemoIds } from './helpers/t0209-fixtures.js';
 // See helpers/live-env.ts's doc comment — imported for its side effect of
 // pointing src/config/env.ts at the real Postgres, before any dynamic
@@ -30,9 +28,6 @@ import type { SessionVars } from '../../src/modules/tenancy/tenancy.session.js';
  * "NOT the table owner", migration `0001`'s own header comment), which is
  * the same restricted role the live app connects as.
  */
-
-const MIGRATIONS_DIR = join(dirname(fileURLToPath(import.meta.url)), '../../src/db/migrations');
-const readMigration = (name: string): string => readFileSync(join(MIGRATIONS_DIR, name), 'utf8');
 
 let ownerClient: Client;
 let demo: DemoIds;
@@ -156,6 +151,9 @@ async function withScopedClient<T>(scope: Scope | null, fn: (client: PoolClient)
 const PLATFORM: Scope = { scopeType: 'platform', companyId: null, partnerId: null, caFirmId: null };
 const COMPANY_A = (): Scope => ({ scopeType: 'company', companyId: demo.companyAId, partnerId: null, caFirmId: null });
 
+/** T-2622: a CA firm reads the bank accounts of its actively engaged clients (migration 0070). Never a write. */
+const FIRM_READS: Partial<Record<string, [string, string][]>> = { bank_accounts: [['bank_accounts_firm_select', 'SELECT']] };
+
 describe('T-0301 AC 2 — relrowsecurity AND relforcerowsecurity are true on all eight tables, exactly one policy each with an explicit WITH CHECK', () => {
   it.each(TABLES.map((t) => [t.name] as const))('%s', async (table) => {
     const classRow = await ownerClient.query<{ relrowsecurity: boolean; relforcerowsecurity: boolean }>(
@@ -166,11 +164,13 @@ describe('T-0301 AC 2 — relrowsecurity AND relforcerowsecurity are true on all
     expect(classRow.rows[0]!.relrowsecurity, `${table}.relrowsecurity`).toBe(true);
     expect(classRow.rows[0]!.relforcerowsecurity, `${table}.relforcerowsecurity`).toBe(true);
 
-    const policyRows = await ownerClient.query<{ with_check: string | null; qual: string | null }>(
-      `SELECT with_check, qual FROM pg_policies WHERE schemaname = 'public' AND tablename = $1`,
+    const policyRows = await ownerClient.query<{ policyname: string; cmd: string; with_check: string | null; qual: string | null }>(
+      `SELECT policyname, cmd, with_check, qual FROM pg_policies WHERE schemaname = 'public' AND tablename = $1 ORDER BY (cmd = 'SELECT')`,
       [table],
     );
-    expect(policyRows.rows, `${table} must have exactly one RLS policy`).toHaveLength(1);
+    const [, ...extra] = policyRows.rows;
+    // Read-only rules added on purpose. Each must be named here, and may only ever allow SELECT.
+    expect(extra.map((p) => [p.policyname, p.cmd]), `${table} must have exactly one RLS policy, plus its named read-only ones`).toEqual(FIRM_READS[table] ?? []);
     expect(policyRows.rows[0]!.with_check, `${table}'s policy must declare an explicit WITH CHECK, not fall back to USING`).not.toBeNull();
     expect(policyRows.rows[0]!.qual, `${table}'s policy must declare a USING clause`).not.toBeNull();
   });
@@ -267,82 +267,26 @@ describe('T-0301 — platform scope sees rows from BOTH companies (by design: ap
 });
 
 describe('T-0301 — migration 0006 reversibility', () => {
-  // Unlike 0004/0005 (redefine a policy — nothing to lose), 0006's down
-  // migration DROPs all eight tables outright, taking every row with them —
-  // running it for real against the shared local dev database, even
-  // "temporarily", would destroy any masters data a developer has locally
-  // beyond what this file knows how to restore. Postgres DDL is fully
-  // transactional (unlike MySQL), so instead of running down-then-up as two
-  // committed statements against shared state, the whole sequence runs
-  // inside ONE transaction on `ownerClient` that is always rolled back in
-  // `finally` — never committed. Every assertion below queries pg_class /
-  // to_regclass on THIS SAME session, which sees its own in-progress DDL
-  // (Postgres transactional visibility), so the assertions are exactly as
-  // strong as if the migrations had really been applied — but the moment
-  // the transaction ends, the DROP TABLE / CREATE TABLE never happened as
-  // far as any other connection (or any later test) is concerned. No
-  // separate scratch database is needed, and no post-hoc restore step is
-  // needed either, because there is nothing to restore: this file's own
-  // `beforeAll` fixtures, and both demo companies' provisioned defaults
-  // inserted long before this test ran, are entirely untouched.
-  //
-  // `fileParallelism: false` (vitest.config.ts) guarantees no other test
-  // file is running concurrently and could be blocked by the ACCESS
-  // EXCLUSIVE locks this transaction briefly holds on the eight tables.
-  it(
-    '0006 down then up both run cleanly inside a transaction that is rolled back; the eight tables/six enums are recreated with the same RLS shape; the shared dev DB is left exactly as it was',
-    async () => {
-      await ownerClient.query('BEGIN');
-      try {
-        await ownerClient.query(readMigration('0006_masters.down.sql'));
-
-        for (const spec of TABLES) {
-          const reg = await ownerClient.query<{ reg: string | null }>(`SELECT to_regclass('public.' || $1) AS reg`, [spec.name]);
-          expect(reg.rows[0]!.reg, `${spec.name} must not exist after the down migration`).toBeNull();
-        }
-
-        await ownerClient.query(readMigration('0006_masters.sql'));
-
-        for (const spec of TABLES) {
-          const classRow = await ownerClient.query<{ relrowsecurity: boolean; relforcerowsecurity: boolean }>(
-            `SELECT relrowsecurity, relforcerowsecurity FROM pg_class WHERE relname = $1 AND relnamespace = 'public'::regnamespace`,
-            [spec.name],
-          );
-          expect(classRow.rows, `${spec.name} must exist again after reapplying 0006`).toHaveLength(1);
-          expect(classRow.rows[0]!.relrowsecurity).toBe(true);
-          expect(classRow.rows[0]!.relforcerowsecurity).toBe(true);
-        }
-      } finally {
-        // Never COMMIT — this is the whole point. Roll back unconditionally,
-        // pass or fail, so the shared dev DB (schema AND data, including
-        // both demo companies' rows in these very tables) comes out of this
-        // test in precisely the state it went in.
-        await ownerClient.query('ROLLBACK');
+  it('0006 down removes the eight tables and up recreates them with the same RLS shape', async () => {
+    // On a scratch database that stops at 0006: later migrations build on these tables.
+    const { owner, drop } = await createDatabaseAt('0006_masters');
+    try {
+      await owner.query(readMigration('0006_masters.down.sql'));
+      for (const spec of TABLES) {
+        const reg = await owner.query<{ reg: string | null }>(`SELECT to_regclass('public.' || $1) AS reg`, [spec.name]);
+        expect(reg.rows[0]!.reg, `${spec.name} must not exist after the down migration`).toBeNull();
       }
 
-      // Verify the rollback actually took effect: the real, committed
-      // catalog state (queried fresh, same connection, now outside any
-      // transaction) still has all eight tables — proving nothing was
-      // actually torn down.
+      await owner.query(readMigration('0006_masters.sql'));
       for (const spec of TABLES) {
-        const reg = await ownerClient.query<{ reg: string | null }>(`SELECT to_regclass('public.' || $1) AS reg`, [spec.name]);
-        expect(reg.rows[0]!.reg, `${spec.name} must still exist after ROLLBACK — no destructive change should survive this test`).not.toBeNull();
-      }
-
-      // And the data itself survived undisturbed: this file's own beforeAll
-      // fixture rows (one per company per table, inserted long before this
-      // test ran) are all still present, never touched by the in-transaction
-      // DROP TABLE because that transaction was rolled back rather than
-      // committed.
-      for (const spec of TABLES) {
-        const { aId, bId } = rowsByTable.get(spec.name)!;
-        const res = await ownerClient.query<{ id: string }>(`SELECT id FROM ${spec.name} WHERE id = ANY($1::uuid[])`, [[aId, bId]]);
-        const ids = res.rows.map((r) => r.id);
-        expect(ids, `${spec.name}'s fixture rows must survive the rolled-back reversibility test`).toEqual(
-          expect.arrayContaining([aId, bId]),
+        const classRow = await owner.query<{ relrowsecurity: boolean; relforcerowsecurity: boolean }>(
+          `SELECT relrowsecurity, relforcerowsecurity FROM pg_class WHERE relname = $1 AND relnamespace = 'public'::regnamespace`,
+          [spec.name],
         );
+        expect(classRow.rows, `${spec.name} must exist again after reapplying 0006`).toEqual([{ relrowsecurity: true, relforcerowsecurity: true }]);
       }
-    },
-    30_000,
-  );
+    } finally {
+      await drop();
+    }
+  }, 30_000);
 });

@@ -31,6 +31,7 @@ function applyResponse(response: MyPermissionsResponse): void {
     permissions: response.permissions,
     via,
     resolved: resolvedOf(response),
+    supportAccessUntil: response.supportAccess?.expiresAt ?? null,
   });
 }
 
@@ -86,6 +87,7 @@ export function switchActingContext(target: ActingContext, beforeReady?: () => v
       permissions: before.permissions,
       via: before.via,
       resolved: before.resolvedContext,
+      supportAccessUntil: before.supportAccessUntil,
     };
     const epoch = before.sessionEpoch;
     before.setContextStatus('syncing');
@@ -107,7 +109,7 @@ export function switchActingContext(target: ActingContext, beforeReady?: () => v
       if (useSessionStore.getState().sessionEpoch === epoch) {
         const state = useSessionStore.getState();
         state.setActingContext(previous.context);
-        state.applyServerContext({ permissions: previous.permissions, via: previous.via, resolved: previous.resolved });
+        state.applyServerContext({ permissions: previous.permissions, via: previous.via, resolved: previous.resolved, supportAccessUntil: previous.supportAccessUntil });
       }
       throw error;
     }

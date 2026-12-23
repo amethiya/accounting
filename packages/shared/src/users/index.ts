@@ -60,7 +60,8 @@ export const assignableRole = z.object({
   description: z.string().nullable(),
   isSystem: z.boolean(),
   assignable: z.boolean(),
-  reason: z.literal('EXCEEDS_GRANTOR').optional(),
+  /** `NOT_OFFERED`: the company's partner does not offer this role (M48). */
+  reason: z.enum(['EXCEEDS_GRANTOR', 'NOT_OFFERED']).optional(),
 });
 export type AssignableRole = z.infer<typeof assignableRole>;
 export const assignableRoleList = z.array(assignableRole);
@@ -74,6 +75,11 @@ export const companyMemberParams = z.object({ id: z.string().uuid() });
 export const companyMemberUserParams = z.object({ id: z.string().uuid(), userId: z.string().uuid() });
 export const caFirmMemberParams = z.object({ firmId: z.string().uuid() });
 export const caFirmMemberUserParams = z.object({ firmId: z.string().uuid(), userId: z.string().uuid() });
+
+export const partnerMemberParams = z.object({ partnerId: z.string().uuid() });
+export const partnerMemberUserParams = z.object({ partnerId: z.string().uuid(), userId: z.string().uuid() });
+/** The platform's own staff: there is one platform, so the path names no scope. */
+export const platformMemberUserParams = z.object({ userId: z.string().uuid() });
 
 const roleIdList = z.array(z.string().uuid()).min(1).max(10);
 const unique = (ids: string[]) => new Set(ids).size === ids.length;

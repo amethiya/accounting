@@ -282,3 +282,24 @@ export async function firmMemberUserIds(client: PoolClient, firmId: string, user
   );
   return new Set(rows.map((r) => r.user_id));
 }
+
+export interface ClientProfile {
+  financialYearStartMonth: number;
+  staff: { id: string; name: string }[];
+}
+
+/** T-2621: per actively engaged client, its year's start month and who of the firm is put on it (people who left are not listed). */
+export async function listClientProfiles(client: PoolClient, firmId: string): Promise<Map<string, ClientProfile>> {
+  const { rows } = await client.query<{ company_id: string; start_month: number; staff: ClientProfile['staff'] }>(
+    `SELECT e.company_id, c.financial_year_start_month AS start_month,
+            COALESCE((SELECT jsonb_agg(jsonb_build_object('id', u.id, 'name', u.full_name) ORDER BY u.full_name, u.id)
+               FROM ca_firm_client_staff st JOIN users u ON u.id = st.user_id
+              WHERE st.engagement_id = e.id
+                AND EXISTS (SELECT 1 FROM user_role_assignments a WHERE a.user_id = u.id AND a.scope_type = 'ca_firm' AND a.scope_id = e.ca_firm_id)), '[]'::jsonb) AS staff
+       FROM ca_firm_clients e
+       JOIN companies c ON c.id = e.company_id
+      WHERE e.ca_firm_id = $1::uuid AND e.status = 'active'`,
+    [firmId],
+  );
+  return new Map(rows.map((r) => [r.company_id, { financialYearStartMonth: r.start_month, staff: r.staff }]));
+}

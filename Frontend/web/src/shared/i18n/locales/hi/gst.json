@@ -760,5 +760,62 @@
         "past_deadline": "क्लेम की समय सीमा बीत चुकी"
       }
     }
+  },
+  "practice": {
+    "what": "GST स्थिति बोर्ड",
+    "title": "GST स्थिति",
+    "description": "आपके हर क्लाइंट के रिटर्न की स्थिति। रिटर्न GST पोर्टल पर दाखिल होता है।",
+    "showing": "{{period}} दिख रहा है। तिमाही क्लाइंट के लिए वह तिमाही दिखती है जिसमें यह महीना आता है।",
+    "search": "नाम या GSTIN से खोजें…",
+    "filterLabel": "रिटर्न की स्थिति",
+    "results_one": "{{count}} क्लाइंट",
+    "results_other": "{{count}} क्लाइंट",
+    "tile": {
+      "clients": "सभी क्लाइंट",
+      "gstr1Filed": "GSTR-1 दाखिल",
+      "gstr3bFiled": "GSTR-3B दाखिल",
+      "pending": "दाखिल करना बाकी",
+      "overdue": "देर हो चुकी",
+      "notRegistered": "GSTIN नहीं"
+    },
+    "filter": {
+      "all": "सभी क्लाइंट",
+      "overdue": "देर हो चुकी",
+      "unfiled": "दाखिल करना बाकी",
+      "pending": "शुरू नहीं हुआ",
+      "prepared": "तैयार, दाखिल नहीं",
+      "filed": "दोनों रिटर्न दाखिल",
+      "gstr1_filed": "GSTR-1 दाखिल",
+      "gstr3b_filed": "GSTR-3B दाखिल",
+      "not_registered": "GSTIN नहीं"
+    },
+    "column": {
+      "client": "क्लाइंट",
+      "frequency": "कब भरते हैं",
+      "activity": "अंतिम गतिविधि"
+    },
+    "monthly": "मासिक",
+    "quarterly": "तिमाही, {{period}}",
+    "noGstin": "GSTIN नहीं",
+    "overdue": "देर हो चुकी",
+    "wasDue": "देय तिथि {{date}} थी",
+    "wasDuePrepared": "तैयार, देय तिथि {{date}} थी",
+    "action": {
+      "home": "क्लाइंट खोलें",
+      "gst": "GST खोलें",
+      "gstr1": "GSTR-1 खोलें",
+      "gstr3b": "GSTR-3B खोलें",
+      "menu": "{{name}} के लिए और विकल्प"
+    },
+    "empty": {
+      "title": "दिखाने के लिए कोई क्लाइंट नहीं",
+      "description": "आपकी फ़र्म के या आपको सौंपे गए क्लाइंट यहाँ दिखेंगे।",
+      "action": "क्लाइंट पर जाएँ",
+      "filtered": "इन फ़िल्टर से कोई क्लाइंट नहीं मिला"
+    },
+    "noFirm": {
+      "title": "CA फ़र्म चुनें",
+      "body": "क्लाइंट की GST स्थिति देखने के लिए कंपनी स्विचर से अपनी CA फ़र्म चुनें।"
+    }
   }
 }

@@ -1417,3 +1417,247 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-4712 · Removed the synonym "activity log" (en, hi) from `web.settings.audit` — it is the title of `web.practice.activity` and the registry rejects ambiguous phrases; also dropped "edit log" from the history entry for the same reason.
 - T-4712 · "Open in Audit log" uses `range=custom` with no dates (all time) — the default 30-day window would hide older document history.
 - T-4712 · Activity log uses April as the financial-year start for its "This financial year" preset — a firm has no single company settings.
+
+## T-1915
+- T-1915 · Added four status filters to `GET /practice/gst/status` (`unfiled`, `gstr1_filed`, `gstr3b_filed`, `not_registered`) although the ticket said no backend change — four tiles had no filter that returned the clients they count (the existing `pending` means "still open" and leaves out prepared returns). Additive; no migration.
+- T-1915 · `switchToCompany` takes an optional landing path — the ticket needs a switch that arrives on the client's GST page, not the company home.
+- T-1915 · A quarterly client whose quarter has not ended opens its GST page without a period — the GST pages reject an unfinished quarter and pick their own default.
+- T-1915 · Previous rows stay on screen only within the same firm and month — one month's statuses must not show under another month's label.
+- T-1915 · Dropped the Hindi synonym "रिटर्न स्थिति" — it already belongs to `web.gst.home` and the registry rejects ambiguous phrases.
+- T-1915 · Verified by typecheck, lint, registry check, i18n:check, web build and live API calls on a scratch database; no browser check (PO instruction 2026-10-29).
+## T-2601
+- T-2601 · Alerts belong to the user, not a company, and are fetched without a company header — one bell must cover every company; RLS is on `app.user_id`.
+- T-2601 · No SMTP client was added; email copies use the existing file transport — the choice of provider is open and real sending is infrastructure (HANDOFF).
+- T-2601 · Email is on by default only for returned work, new requests and due dates — these need the person to act.
+- T-2601 · Emails and alerts never carry amounts, comments or rejection reasons — mail gets forwarded.
+- T-2601 · Firm owners are told only when no staff member on the client can act — an owner of many clients would otherwise get everything.
+- T-2601 · The bell polls every 60 seconds — simplest thing that works; the count is one indexed query.
+- T-2601 · `notifications.kind` has no database CHECK — later modules add a kind without a migration.
+## T-2601
+- T-2601 · Files of other modules are listed through a read-only `security_invoker` view, not copied into `document_files` — one source of truth and each table's own row level security still applies.
+- T-2601 · A download re-reads the row through the module's own rules (internal notes, linked items) — the list alone must not grant access.
+- T-2601 · `sniffAttachment` moved from client-requests to `lib/file-signature.ts` — both uploads need the same content check.
+- T-2601 · An upload with one bad or duplicate file is refused whole — a half-finished upload is hard to notice.
+- T-2601 · No Word files — same allowed types as request files.
+## T-5301
+- T-5301 · Amount bands include the minimum and exclude the maximum — bands placed end to end leave no gap and no overlap.
+- T-5301 · Best rule wins: exact type, then highest minimum, then longest chain, then oldest — the most specific and strictest rule applies, and the order is deterministic.
+- T-5301 · The chain is copied to the document at submission — changing a rule never moves documents already waiting.
+- T-5301 · One person gives one approval per document; an owner may stand in for a level unless a later level names a role they hold — two approvals always mean two people, and a missing manager does not block the books.
+- T-5301 · A reviewer's edit restarts the chain — earlier approvals were for different figures.
+- T-5301 · Rules block direct posting and edits of posted vouchers into a band — otherwise a rule could be avoided by posting first.
+- T-5301 · Voids, reversals and statement posting are outside rules — they carry no comparable single amount today.
+## T-2701 / T-2702
+- T-2701 · The code asks for the balance due, not the invoice total — a part-paid invoice must not collect twice.
+- T-2701 · One UPI ID per company, in Settings > Printing — one place to set it; per-bank-account IDs can be added later.
+- T-2701 · `tr` is left out of the payment link — it is meant for merchant transactions; the invoice number travels in the note.
+- T-2701 · No UPI limit is hard-coded — banks set and change their own.
+- T-2701 · New dependency `qrcode` (API only) — small and widely used, and the code is drawn without calling anyone.
+- T-2702 · Links last 90 days and are switched off per invoice, not one by one — covers a normal credit period; stored links cannot be told apart by the user.
+- T-2702 · Sharing also needs `sales.view` — the link shows the whole invoice.
+- T-2702 · The shared page keeps the token in the address bar, unlike invitations — customers reload and bookmark it.
+- T-2702 · 50 invoice emails per company per hour — stops misuse; the same style of limit as reminders.
+- T-2702 · Only invoices for now; reports and other documents later — invoices are what customers pay from.
+## T-2001
+- T-2001 · Migration 0042 holds all year-end and ITR objects (closings, export log, firm read policies); T-2005 and T-2006 planned 0043 and 0044 — migration numbers are now reserved per feature, and one file keeps the others free.
+- T-2001 · The overview carries `practiceControlled` (added while building T-2011) — the page must say who closes the books before the user tries.
+
+## T-2002
+- T-2002 · Closing and the carry-forward proof need the profit-figure keys as well as their own key; reopening needs only `accounting.approve` — a reopen shows no figure.
+- T-2002 · The opening stock of the very first year is not frozen, since no earlier closing exists; it stays the item opening rates — unchanged behaviour.
+
+## T-2004
+- T-2004 · Query parameters are `dateFrom` and `dateTo`, not `from` and `to` — every other report uses these names.
+- T-2004 · The interest summary also returns `ledgers`, every income and expense ledger with a `selected` flag — the page's picker needs them, and reading Masters would need another permission.
+
+## T-2005
+- T-2005 · A download list entry stays for ever but is marked final only when the year was closed at that time; the board ignores a final file made before a reopen — such a file no longer matches the books.
+
+## T-2006
+- T-2006 · Rows carry `financialYearId`, and the status filter also takes `exported` and `no_books` — the page links straight to a client's year and its tiles act as filters.
+
+## T-2011
+- T-2011 · The wizard is a widget, with closing and reopening as features — features may not import widgets, and the steps reuse the checklist and transfer panels.
+- T-2011 · Check wording is `yearEnd:check.<code>.title|detail`, not `enums:yearEndCheck` — each check needs two lines.
+- T-2011 · The year list shows five years at a time — each row runs every module's checks.
+- T-2011 · Row actions of the year list are a column, not `rowActions` — on a phone those sit in a menu, which would close the reopen dialog.
+- T-2011 · `ReasonDialog` takes an optional `minLength` and hint — reopening needs a reason of a minimum length.
+- T-2011 · The checklist's bank-statement link goes to `/statement/transactions?assignment=all` — `/statement` drops the date filter.
+- T-2011 · No admin-portal error keys: its catalogue type covers only its own prefixes and it never calls these endpoints.
+- T-2011 · The `web.accounting.reopenYear` route is `/accounting/year-end?reopen=1` — the registry refuses two entries on one route.
+
+## T-2012
+- T-2012 · Removing every interest ledger leaves the interest sheet out of the workbook — an empty sheet would look like a mistake.
+- T-2012 · The Reports menu section becomes a group with two entries for users who may export, and stays one link for others.
+- T-2012 · The bank-account filter shows only with `masters.view` — the account list needs that key.
+
+## T-2013
+- T-2013 · `switchToCompany` takes an optional path — the board opens the client's own year instead of its home page.
+- T-2013 · The leaf sits after Requests; there is no practice GST board on the web yet to follow (T-1915).
+## T-2601 to T-2613 (firm tasks)
+- T-2601 · Tasks belong to the accounting firm only; clients never see them and there is no company-side list yet — the PRD describes this for CA offices, and asking a client for something is already Client requests.
+- T-2601 · A task with no client is the firm's own work, seen only by its maker, its assignee and firm-wide people — it may be private.
+- T-2601 · `tasks.approve` means "may give work to others"; staff can take an unassigned task and edit only what they created — PRD 2.2 gives assignment to managers.
+- T-2602 · Only firm-wide holders of `tasks.approve` manage repeating work — one rule makes work for every client.
+- T-2602 · Suggestions cover GST returns only, with due days read from `gst_rules`; the user picks monthly or quarterly clients — no other tax dates are kept as data, and none are invented.
+- T-2602 · A deleted generated task is not made again, past-due work is never created, and editing a rule leaves existing tasks as they are — nobody's list changes by surprise.
+- T-2602 · "The client's staff member" assigns only when exactly one person is on the client — choosing between several would be a guess.
+- T-2603 · The every-client list carries no GST filing columns — the GST status board (T-1915) owns those.
+- T-2611 · Added `shared/ui/RowActionsMenu` and `entities/engagement` `ClientPicker` — both patterns existed only inside one screen each.
+## M44 partner onboarding (2026-12-23)
+- M44 · Only someone holding every permission the new owner receives may onboard, so today that is a Super Admin; `GET /admin/partners` returns `canOnboard` and the page says why. The no-escalation rule is not loosened for one screen.
+- M44 · The owner gets one invitation that grants both roles (Partner Admin on the partner, CA Owner on its firm) through `companion_ca_firm_id` / `companion_role_ids` on the invitation: one e-mail, one acceptance.
+- M44 · Only platform staff change a partner's status (before, a partner could lift its own suspension). A partner can still rename itself.
+- M44 · The web address cannot be changed after onboarding: clients' links and e-mails contain it. Reserved words (`admin`, `www`, `api`, ...) are refused.
+- M44 · Clients are imported from pasted spreadsheet cells or a CSV file read in the browser, not from an uploaded .xlsx: no file is stored and problems show by row. At most 100 rows; the page sends them in groups of 25, each group all-or-none.
+- M44 · A duplicate client is looked for only among the firm's own clients, so one firm can never learn another firm's client list.
+- M44 · The admin portal sends `X-Scope` on every call and finds the scope itself when login returns none (an owner holds two roles). An account with no platform or partner role is refused and signed out.
+- M44 · For a CA firm or company scope the partner list is empty and one partner is 404, the same as `/partners`; no existence is disclosed.
+
+## M45/M46 platform staff and support access (2026-12-23)
+- M45 · Platform staff use the same member and invitation code as companies, firms and partners, as a fourth scope with no id. Nobody can change their own platform roles: only a Super Admin can manage a Super Admin, so the last one stepping down would lock everyone out.
+- M46 · Support asks first and names a reason; the company approves one named person, not "support" in general. The narrowest reading of Q-ROLE-11 A.
+- M46 · The 24 hours are also a database CHECK, and the window is looked up on every request, never cached, so ending it bites on the next request.
+- M46 · The window adds `*.view` keys for the books, reports and audit log, honoured on GET only. Exports stay closed, and so do profit figures (they need `reports.export`).
+- M46 · A company's accounting firm may answer only while nobody at the company can manage users. A partner and the platform never can, whatever permissions they hold, and nobody answers their own request.
+- M46 · Every request read under a window is one audit row in the company's own log, with the path and no query string (it may hold a searched name).
+- M46 · A Super Admin still holds every permission by role (PRD 2.2) and does not need a window. Not changed here.
+
+## T-5201
+- T-5201 · `Frontend/mobile` is its own pnpm root linking the shared packages — as a workspace member its React 19 types broke the web portals' typecheck.
+- T-5201 · Wording, formats and brand defaults are read from `Frontend/web/src` through one file (`src/shared/webShared.ts`) — avoids a second copy of every error and status text.
+- T-5201 · First version is approvals, bills and bill photos only, not all of PRD §6 — that is what the PO asked for.
+- T-5201 · Phone tests use jest-expo, not Vitest — React Native's own test kit supports only Jest.
+## T-5001 to T-5004 (M50 public website)
+- T-5001 · Pages are finished HTML files made at build time, not rendered in the browser or on a server — search engines read them and any static host works.
+- T-5001 · Pricing shows Silver ₹2,000 and Gold ₹5,000, per month before GST, with what each includes — confirmed by the PO on 2026-12-23 (now Q-WEB-02 A).
+- T-5001 · Custom roles shows "coming soon" until it is built (`COMING_SOON` in `plans.ts`), and the Gold helper is described as answering how-to questions, not as AI — T-5304 matches guides and has no model connected.
+- T-5001 · Privacy and Terms are published as visible drafts — a lawyer has not checked them.
+- T-5002 · Reused `tasks.view` / `tasks.edit` limited to platform scope instead of new keys — platform staff and support already hold them.
+- T-5002 · Requests are kept 12 months, then deleted — the shortest period that still covers a yearly sales cycle; change `WEBSITE_LEAD_RETENTION_MONTHS` and the Privacy text together.
+- T-5002 · A delete really removes the row, unlike books data — these are visitors' personal details.
+- T-5004 · The 3D ledger loads only on wide screens without reduced motion or data saving — phones get a still picture.
+
+## T-4901
+- T-4901 · New permission module key `tds` with the same roles as the other books modules — closes the TDS part of Q-ROLE-05.
+- T-4901 · Tax due is worked out on read from posted documents — no stored list that can go stale.
+- T-4901 · Deduction is a separate journal matched to the bill — the posted bill stays unchanged and there is one posting path.
+- T-4901 · TCS is on the invoice value with GST, TDS on the value without it — section 394 and the department's guidance.
+- T-4901 · Tax is rounded to the nearest rupee in each entry — it is what gets paid and returned, so the books and the return agree.
+
+## T-4902
+- T-4902 · One page per quarter with three steps instead of a register, a challan list and a return page — the owner is new to tax and needs the next action.
+- T-4902 · Interest is filled in but can be changed — the government's receipt is the final figure.
+- T-4902 · Menu entry of its own next to GST — it is income tax, not GST.
+
+## T-5302
+- T-5302 · New permission module `budgets` instead of reusing `reports` — planning figures need create and edit rights that reports do not have.
+- T-5302 · Budgets can be deleted — they are plans, not financial records; the deletion is audited.
+- T-5302 · The `cost_centres` settings toggle stays unused; the field appears once a cost centre exists — one less switch, and companies that do not use it never see it.
+- T-5302 · The voucher-line foreign key is added NOT VALID — old lines could hold any id, new ones are checked.
+
+## T-5303
+- T-5303 · A report is refused when one company of the group is closed to the person — leaving it out would give a wrong total.
+- T-5303 · Adjustments are made on standard account groups, not ledgers — ledgers differ per company, standard groups do not.
+- T-5303 · Companies whose financial years start in different months cannot be grouped — their yearly figures cover different periods.
+- T-5303 · No new permission — reading a group is reading each company's reports, so the same keys apply in each.
+## T-2101 to T-2105
+- T-2101 · Spreadsheets are read in the Node worker with `exceljs`, not in the Python parser — the library is already there and the parser is built for bank statements.
+- T-2101 · Unknown groups are kept as the company's own groups under the app group the person picks — old report headings stay recognisable.
+- T-2101 · Goods without an HSN code may come in (with a warning); the item form still asks for one. A 0% rate is left for the person to classify, since nil-rated, exempt and non-GST look the same in old books.
+- T-2101 · Opening balances are left out when the books already start on another date and have entries — changing them would move every later balance.
+- T-2101 · A stock-in-hand account's opening is dropped when the items bring their own opening stock — otherwise it counts twice.
+- T-2101 · Changing what a sheet holds, or its title row, sends no columns and the server recognises them again.
+- T-2102 · An import posts in one transaction; entries are ordinary editable vouchers numbered `IMP/<TYPE>/<FY>/<old number>`, outside the company's own number series.
+- T-2102 · Confirm needs `accounting.approve` and undo needs `accounting.delete` — they post and void vouchers, so `imports.*` alone must not be enough. In a company its CA firm controls, only the firm may do either.
+- T-2102 · Undo voids entries and restores opening balances but keeps the new accounts and items — someone may already use them, and a second try then matches them.
+- T-2102 · Uploaded files are deleted when the import completes or is discarded; preview rows can be deleted only before completion (trigger).
+- T-2103 · Screens live at `/import-books` and `/export-books`, under Accounting in the menu — their permission keys differ from `accounting.view`.
+- T-2104 · Exports hold accounting entries only, not item movements — Tally would otherwise need every godown and batch to match.
+- T-2105 · Backups are for whoever runs the server, set in `.env`, not a company screen — one file holds every company. Off until `BACKUP_PATH` and `BACKUP_KEY` are set.
+- T-2105 · Own file format on Node's AES-256-GCM (numbered chunks, scrypt key) — no new dependency, and a cut-short or reordered file is refused.
+- T-2105 · The outgoing mail folder is left out of backups — it holds one-time sign-in links. Restore refuses a database or folder that is not empty.
+
+## M43 partner to client billing (2026-12-23)
+- M43 · One set of plan, subscription and bill code with the acting scope as seller, instead of separate `/partner/plans` routes — one behaviour to test, and a partner sees only what it owns.
+- M43 · A partner may sell only features and limits that are in its own plan; plans made earlier stay valid and editable — a smaller own plan must not break clients already sold to.
+- M43 · Fees become draft invoices only, with GST from the service item the user picks — no tax rate is assumed and nothing is posted unseen.
+- M43 · Giving a plan to many clients is all or nothing, 100 at most — a half-done list is hard to notice.
+- M43 · The partner's own company is left out of the client list, and cannot be both a client and the company that invoices — a firm does not bill itself.
+- M43 · An unpaid first bill for an upgrade is not invoiced — the change starts only when it is paid.
+- M43 · The Client fees tab shows only in the partner's own company; the page opened elsewhere explains itself — the menu stays short for everyone else.
+
+## T-2201 to T-2204
+- T-2201 · Plan edits reach customers already on the plan: features and limits at once, the price from the next bill — one plan, one meaning; make a new plan to keep old customers on old terms.
+- T-2201 · Two business plans, confirmed by the PO on 2026-12-23: Silver ₹2,000 and Gold ₹5,000 per month, GST on top. Both are seeded on sale; the 14-day trial is our pick.
+- T-2202 · Budgets, approval levels, group reports and the helper became plan features — Gold must differ from Silver. Rules made on an earlier plan stay in force and can still be removed.
+- T-2202 · A stopped plan also blocks changes to TDS, fixed assets, loans, leads and budgets — they are books like the rest.
+- T-2201 · The example plans for firms are seeded as drafts at price 0 — final prices are the PO's, and a draft cannot be given to anyone.
+- T-2202 · Without a feature, old records stay readable and exportable; only GST figures close — no plan change may hide a customer's own books.
+- T-2202 · GST settings, rate classifications, unit mappings and rules are in every plan — each invoice needs them.
+- T-2202 · Subscription state is worked out from dates in SQL, not stored — a stored state goes stale when a job does not run.
+- T-2202 · The web portal treats an unknown plan as open — the server is what refuses, and a failed read must not lock anyone out.
+- T-2202 · Limits warn on screen at 80%, without emails — emails belong to the alerts feature.
+- T-2203 · Bills say "bill", not "tax invoice", and add tax only from a name and rate finance enters — the platform's own GST invoicing needs an accountant's advice.
+- T-2203 · Clients are counted on the day the bill is made — the simplest rule a firm can check for itself.
+- T-2203 · A stopped subscription that is paid later starts a new period that day; the stopped time is not billed.
+- T-2203 · Only unpaid bills can be cancelled, and their numbers are never reused.
+- T-2204 · A payment for the wrong amount or an already paid bill is kept as "unapplied" and logged — money is never dropped or guessed onto a bill.
+- T-2204 · A bad payment signature answers 400 — the address is public, so it is a malformed notification, not a permission problem.
+- T-2204 · Screens for customers exist in both portals (web for a company, admin for a partner) with their own copies of the small billing components — the portals share only primitives.
+- T-2202 · Review decisions and repeating drafts check the plan too, in the service — their routes carry only `company.view` or no route at all.
+- T-2202 · A stopped plan skips repeating profiles without pausing them — paying is enough to carry on.
+- T-2203 · An accountant in a client's books cannot see or cancel the client's own plan — what a client pays is its own business.
+- T-2203 · An upgrade from a free plan starts when its bill is paid, not at the next renewal — no paid time is lost; an unpaid upgrade bill never stops the free plan.
+- T-5301 · An alert goes to the people holding the waiting level's role; an owner who could stand in is told only when nobody holds it — owners would otherwise be told about every level.
+
+## T-5304
+- T-5304 · Word matching over the feature registry instead of pgvector — about 115 short guides, and no embedding model to run locally.
+- T-5304 · Steps are always copied from the guide, never written by the model — a wrong step in accounts is worse than no answer.
+- T-5304 · No permission key for asking — the answers are already limited by the person's own keys.
+
+## T-5305
+- T-5305 · A partner's choice is stored as roles NOT offered — nothing changes for existing clients, and a new ready-made role is offered by default.
+- T-5305 · Custom roles are for companies and CA firms only — a partner has two kinds of staff, and a partner cannot safely make a role with rights over client books that it does not hold.
+- T-5305 · A person who can make roles still cannot change a role that allows more than they have — otherwise they could weaken or take over a stronger one.
+- T-5305 · Deleting a role is a real delete, with its name and rights kept in the audit log — a role nobody holds is not a financial record.
+## Old failing tests
+- Tests · Two sets of ten database connections: one held by each request, one for the short permission, session and audit reads made meanwhile — with a single set, ten requests at once waited on each other and failed with 500s. The API can now open up to 20 connections.
+- Tests · The `/companies/:id/memberships` tests are replaced by tests of `/companies/:id/members`, which replaced those addresses in T-0702.
+- Tests · Undoing an old migration is tested in a throwaway database that stops at that migration — later migrations build on it, so it can no longer be undone in the full one.
+- Tests · `TEST_DATABASE_NAME` and `TEST_REDIS_DB` pick the test database — demo users allow one session each, so a parallel run (`vitest run --shard=1/4`) needs one seeded copy per part.
+
+## Specialist features (M28–M36)
+- All · Each feature is off by default and answers 409 while off — most companies need none of them.
+- All · Posting from these features follows the company's review rule for journals — no way round a review.
+- All · Internal codes (assets, loans, leads, orders) come from `module_counters`, not the invoice number series — they are not statutory numbers.
+- M28 · Adding an asset posts nothing — its purchase bill already did.
+- M28 · Opening accumulated depreciation is taken as at the previous year end; income tax blocks are a calculation only.
+- M30 · The payment plan is worked out, not stored, and the EMI is rounded up to the rupee — one source, and the loan always clears.
+- M30 · Personal loans never post; overdrafts are left out; only the latest payment can be undone, and not after a rate change.
+- M29 · Default stages are made on first use; leads are visible to all with a "mine" filter; one follow-up per lead; no public web form.
+- M31 · Earned pay is rounded to the rupee; extra pay is outside PF and ESI wages; the wage rule defaults to the labour code.
+- M31 · Government dues are paid in full once a month; professional tax and income tax are typed per employee; advances are credited to Salary Advances.
+- M31 · Leave, gratuity, bonus provisions and statutory filing are left out of this version.
+- M33 · People on projects are separate from sign-ins — many workers never sign in.
+- M33 · Income and cost are tagged by whole entry or a share; time is a management figure and is not posted; billing costs on is left out.
+- M34 · Receiving too much is limited by a tolerance; order approval by value reuses the approval rules; no supplier portal.
+- M34 · Orders with no receipt go back to stock moving with the bill when the feature is turned off.
+- M36 · One active recipe per item, and an order keeps a copy — later recipe changes never alter an order.
+- M36 · Steps are undone newest first; failed units' cost falls on the good ones; a material with no stock cost uses the recipe or buying price.
+- M35 · One receipt number per way of paying; the item code doubles as the barcode.
+- M35 · Selling offline, bills on hold, and warnings on large cash sales are left out.
+- M32 · Currencies are a fixed list and rates are typed by hand — no paid rate feed.
+- M32 · Realised and unrealised gains use separate ledgers; revaluation reverses the next day, and only the latest can be undone.
+- M32 · IGST on an export is billed to the customer in their currency; the foreign balance follows the rupee balance.
+- M32 · `putVoucherSettlements` can be told which module owns a voucher, so a foreign payment can match its own invoice.
+- M12 · Exports with no tax go to GSTR-1 Table 6A as "without payment" (credit notes as EXPWOP), not nil-rated; imports are left out of GSTR-3B Table 5.
+
+## T-2621 to T-2623 (client overview)
+- T-2621 · A new screen beside Clients instead of a bigger Clients page — one is for the daily look, the other for adding clients and staff.
+- T-2621 · Late firm tasks make a client "Needs attention", on the home page too — both screens must give the same answer.
+- T-2621 · What a person may not see is a dash, never a zero — zero would read as "nothing waits".
+- T-2622 · The browser sends each file to the client's own upload address instead of one new bulk address — the client's rights, plan and audit log apply unchanged.
+- T-2622 · The client and account are guessed from the file name and marked as a guess; no guess when two fit — a statement in the wrong books is worse than one more click.
+- T-2622 · 50 files at a time, one after the other — stays inside the server's request limit.
+- T-2623 · The firm's export is the client's own export with the client named in the request — same file, same audit line.

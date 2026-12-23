@@ -110,5 +110,10 @@
   "page": {
     "page": "Page",
     "of": "of"
+  },
+  "scanToPay": {
+    "title": "स्कैन करके भुगतान करें",
+    "hint": "किसी भी UPI ऐप से स्कैन करें",
+    "upiId": "UPI ID"
   }
 }

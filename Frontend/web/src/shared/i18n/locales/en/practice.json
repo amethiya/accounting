@@ -151,5 +151,103 @@
       "confirm": "Restore access",
       "toast": "Access restored for {{firm}}"
     }
+  },
+  "support": {
+    "title": "Support access",
+    "description": "Our support team can look at your books only if you say yes. They can read, not change anything, for 24 hours.",
+    "waiting": "{{name}} from support asks to look at your books",
+    "reason": "Their reason",
+    "approve": "Allow for 24 hours",
+    "decline": "No",
+    "open": "{{name}} from support can read your books until {{time}}",
+    "end": "End access now",
+    "cannotDecide": "Someone who manages users at this company can answer.",
+    "approveTitle": "Let {{name}} read your books?",
+    "approveBody": "They can read everything in this company for 24 hours, but not change it. You can end it at any time, and everything they open is listed in your audit log.",
+    "approved": "{{name}} can now read your books",
+    "declined": "You said no to {{name}}",
+    "ended": "Support access ended",
+    "none": "Nobody from support has asked.",
+    "history": "Earlier requests",
+    "loadError": "Could not load support access.",
+    "audit": "See what support opened",
+    "state": {
+      "requested": "Waiting",
+      "active": "Open",
+      "declined": "You said no",
+      "withdrawn": "Withdrawn",
+      "ended": "Ended",
+      "expired": "Time was up",
+      "unanswered": "Not answered"
+    },
+    "banner": {
+      "asked": "Support asks to look at your books",
+      "askedBody": "Nothing is shared until you say yes.",
+      "review": "Answer",
+      "reading": "You are reading this company's books with its permission",
+      "readingBody": "Read only, until {{time}}. Everything you open is recorded."
+    }
+  },
+  "yearEnd": {
+    "title": "Year-end status",
+    "description": "See which clients' books are closed and whose ITR working papers are ready.",
+    "year": "Financial year",
+    "yearOption": "FY {{label}}",
+    "search": "Search clients by name or PAN…",
+    "filterLabel": "Show",
+    "loadError": "year-end status",
+    "summary": "Summary, also filters",
+    "filter": {
+      "all": "All clients",
+      "closed": "Books closed",
+      "open": "Books open",
+      "no_books": "No books",
+      "not_exported": "ITR papers not exported",
+      "exported": "Final papers exported",
+      "provisional_only": "Provisional papers only"
+    },
+    "tile": {
+      "clients": "Clients",
+      "closed": "Closed",
+      "open": "Open",
+      "exported": "Final papers",
+      "provisional_only": "Provisional only",
+      "no_books": "No books"
+    },
+    "col": {
+      "client": "Client",
+      "year": "Year",
+      "books": "Books",
+      "papers": "ITR papers",
+      "activity": "Last activity"
+    },
+    "noPan": "No PAN",
+    "books": {
+      "closed": "Closed",
+      "ended": "Open, year ended",
+      "inProgress": "In progress",
+      "none": "No books"
+    },
+    "papers": {
+      "final": "Final",
+      "provisional": "Provisional",
+      "none": "Not exported"
+    },
+    "by": "{{date}} by {{name}}",
+    "open": "Open",
+    "empty": {
+      "title": "No clients yet",
+      "body": "Add a client to start.",
+      "action": "Go to clients",
+      "filtered": "No clients match",
+      "filteredBody": "Try another search, or clear the filters."
+    },
+    "entity": {
+      "proprietorship": "Proprietorship",
+      "partnership": "Partnership firm",
+      "llp": "LLP",
+      "private_limited": "Private limited company",
+      "public_limited": "Public limited company"
+    }
   }
 }

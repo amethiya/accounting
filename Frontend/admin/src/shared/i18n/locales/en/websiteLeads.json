@@ -1,0 +1,39 @@
+{
+  "title": "Website requests",
+  "description": "People who asked for a demo on the public website.",
+  "search": "Search name, email or business",
+  "statusFilter": "Filter by status",
+  "all": "All",
+  "status": { "new": "New", "contacted": "Contacted", "closed": "Closed" },
+  "audience": { "business": "Business owner", "accountant": "Accountant or CA firm", "partner": "Wants to resell" },
+  "language": { "en": "English", "hi": "Hindi" },
+  "field": {
+    "name": "Name",
+    "organisation": "Business or firm",
+    "audience": "Who they are",
+    "email": "Email",
+    "phone": "Phone",
+    "language": "Language",
+    "received": "Received",
+    "status": "Status",
+    "message": "Message",
+    "deleteAfter": "Deleted automatically on"
+  },
+  "notGiven": "—",
+  "setStatus": "Change status",
+  "statusSaved": "Status updated",
+  "delete": "Delete request",
+  "deleteTitle": "Delete this request?",
+  "deleteBody": "The name, contact details and message are removed for good. This cannot be undone.",
+  "deleted": "Request deleted",
+  "actionFailed": "That did not work",
+  "empty": "No requests yet",
+  "emptyHint": "New demo requests from the website appear here.",
+  "noMatch": "No requests match",
+  "error": {
+    "title": "Could not load the requests",
+    "retry": "Try again",
+    "noAccessTitle": "No access",
+    "noAccess": "Only platform staff can see website requests."
+  }
+}

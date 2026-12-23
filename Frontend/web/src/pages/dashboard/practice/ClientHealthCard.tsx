@@ -4,6 +4,7 @@ import { useCallback, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 
 import { PracticeCardError } from './PracticeCardError.js';
+import { CLIENT_HEALTH_TONE, useClientHealthReasons } from '../../../entities/practice-client/index.js';
 import { useActingContext } from '../../../shared/hooks/useActingContext.js';
 import { usePermission } from '../../../shared/hooks/usePermission.js';
 import { translateApiError, useAppTranslation } from '../../../shared/i18n/index.js';
@@ -13,7 +14,6 @@ import { Card, DataTable, EmptyState, Skeleton, StatusChip, toast } from '../../
 
 type Clients = PracticeDashboardView['clients'];
 
-const TONE: Record<ClientHealthLevel, 'danger' | 'warning' | 'success'> = { attention: 'danger', watch: 'warning', ok: 'success' };
 const LEVELS: ClientHealthLevel[] = ['attention', 'watch', 'ok'];
 const LINK = 'font-medium text-primary underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
 
@@ -32,6 +32,7 @@ interface ClientHealthCardProps {
 export function ClientHealthCard({ clients, showRequests, isError, onRetry }: ClientHealthCardProps) {
   const { t, i18n } = useAppTranslation('dashboard');
   const { switchToCompany, status: contextStatus } = useActingContext();
+  const reasonText = useClientHealthReasons();
   const canAdd = usePermission('company.create');
   const [opening, setOpening] = useState<string | null>(null);
   const title = t('practice.dash.health.title');
@@ -49,19 +50,6 @@ export function ClientHealthCard({ clients, showRequests, isError, onRetry }: Cl
   }, [opening, switchToCompany, t]);
 
   const columns = useMemo<ColumnDef<PracticeDashboardClientRow, unknown>[]>(() => {
-    function reasonText(row: PracticeDashboardClientRow): string[] {
-      const out: string[] = [];
-      for (const reason of row.reasons) {
-        if (reason === 'over_sla') out.push(t('practice.dash.health.reason.over_sla', { count: row.overSla }));
-        else if (reason === 'pending_review') out.push(t('practice.dash.health.reason.pending_review', { count: row.submitted }));
-        else if (reason === 'overdue_requests' && row.overdueRequests !== null) {
-          out.push(t('practice.dash.health.reason.overdue_requests', { count: row.overdueRequests }));
-        } else if (reason === 'open_requests' && row.openRequests !== null) {
-          out.push(t('practice.dash.health.reason.open_requests', { count: row.openRequests }));
-        } else if (reason === 'gst_overdue' || reason === 'gst_due_soon') out.push(t(`practice.dash.health.reason.${reason}`));
-      }
-      return out;
-    }
     const cols: ColumnDef<PracticeDashboardClientRow, unknown>[] = [
       {
         id: 'client',
@@ -86,14 +74,14 @@ export function ClientHealthCard({ clients, showRequests, isError, onRetry }: Cl
         id: 'health',
         header: t('practice.dash.health.columns.health'),
         meta: { kind: 'status', mobile: 'subtitle' },
-        cell: ({ row }) => <StatusChip tone={TONE[row.original.health]}>{t(`practice.dash.health.${row.original.health}`)}</StatusChip>,
+        cell: ({ row }) => <StatusChip tone={CLIENT_HEALTH_TONE[row.original.health]}>{t(`practice.dash.health.${row.original.health}`)}</StatusChip>,
       },
       {
         id: 'reasons',
         header: t('practice.dash.health.columns.reasons'),
         meta: { mobile: 'detail' },
         cell: ({ row }) => {
-          const lines = reasonText(row.original);
+          const lines = reasonText(row.original.reasons, row.original);
           return lines.length > 0 ? (
             <span className="text-sm text-text">{lines.join(' · ')}</span>
           ) : (
@@ -127,7 +115,7 @@ export function ClientHealthCard({ clients, showRequests, isError, onRetry }: Cl
       },
     });
     return cols;
-  }, [t, i18n.language, showRequests, opening, contextStatus, openBooks]);
+  }, [t, i18n.language, showRequests, opening, contextStatus, openBooks, reasonText]);
 
   if (isError) return <PracticeCardError label={title} onRetry={onRetry} />;
   if (!clients) {
@@ -166,7 +154,7 @@ export function ClientHealthCard({ clients, showRequests, isError, onRetry }: Cl
         <ul className="flex flex-wrap gap-2">
           {LEVELS.map((level) => (
             <li key={level}>
-              <StatusChip tone={TONE[level]} size="md">
+              <StatusChip tone={CLIENT_HEALTH_TONE[level]} size="md">
                 {t('practice.dash.health.chipLabel', { label: t(`practice.dash.health.${level}`), count: clients[level] })}
               </StatusChip>
             </li>
@@ -185,7 +173,7 @@ export function ClientHealthCard({ clients, showRequests, isError, onRetry }: Cl
       />
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3 text-sm">
         <span className="text-text-muted">{t('practice.dash.health.showing', { shown: clients.rows.length, total: clients.total })}</span>
-        <Link to="/practice/clients" className={LINK}>
+        <Link to="/practice/overview" className={LINK}>
           {t('practice.dash.health.viewAll')}
         </Link>
       </div>

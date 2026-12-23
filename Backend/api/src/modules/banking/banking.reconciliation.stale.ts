@@ -18,7 +18,7 @@ import * as statementService from '../statement/statement.service.js';
 export type StaleReason = 'voucher_not_posted' | 'voucher_changed' | 'line_hidden';
 
 /** `matchId -> reason` for the matches of these entries that are stale (the first reason found, book entries first). */
-export async function evaluateStale(ctx: BankingCtx, entries: repo.LiveEntryRow[]): Promise<Map<string, StaleReason>> {
+export async function evaluateStale(ctx: Pick<BankingCtx, 'client' | 'companyId' | 'actor'>, entries: repo.LiveEntryRow[]): Promise<Map<string, StaleReason>> {
   const stale = new Map<string, StaleReason>();
   if (entries.length === 0) return stale;
   const accountIds = [...new Set(entries.map((e) => e.bankAccountId))];

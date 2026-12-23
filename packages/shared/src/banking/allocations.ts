@@ -57,7 +57,7 @@ export const openItemsQuery = z
 export type OpenItemsQuery = z.infer<typeof openItemsQuery>;
 
 export const openItemsResponse = z.object({
-  party: z.object({ id: z.string().uuid(), name: z.string(), type: z.string() }),
+  party: z.object({ id: z.string().uuid(), name: z.string(), type: z.string(), gstin: z.string().nullable() }),
   items: z.array(openItem),
   totals: z.object({ receivable: z.string(), payable: z.string() }),
   partyLedgerBalance: z.string(),

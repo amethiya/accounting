@@ -2,18 +2,23 @@ import type { PoolClient } from 'pg';
 
 /**
  * Data access for the per-scope membership records this module owns
- * (`company_memberships`, `ca_firm_memberships`). No business rules, and no
+ * (`company_memberships`, `ca_firm_memberships`, `partner_memberships`, `platform_memberships`). No business rules, and no
  * assignment or user queries: those tables belong to rbac and auth (rule 12).
  *
- * Both tables share a shape, so one set of functions serves both. The table
+ * The tables share a shape, so one set of functions serves all four. The table
  * and column names come from the fixed map below, never from input.
  */
 
-export type MembershipKind = 'company' | 'ca_firm';
+export type MembershipKind = 'company' | 'ca_firm' | 'partner' | 'platform';
 
-const TARGET: Record<MembershipKind, { table: string; scopeColumn: string }> = {
-  company: { table: 'company_memberships', scopeColumn: 'company_id' },
-  ca_firm: { table: 'ca_firm_memberships', scopeColumn: 'ca_firm_id' },
+/** The platform is one scope with no id; its rows carry the constant scope type instead. */
+export const PLATFORM_SCOPE_KEY = 'platform';
+
+const TARGET: Record<MembershipKind, { table: string; scopeColumn: string; conflict: string }> = {
+  company: { table: 'company_memberships', scopeColumn: 'company_id', conflict: 'user_id, company_id' },
+  ca_firm: { table: 'ca_firm_memberships', scopeColumn: 'ca_firm_id', conflict: 'ca_firm_id, user_id' },
+  partner: { table: 'partner_memberships', scopeColumn: 'partner_id', conflict: 'partner_id, user_id' },
+  platform: { table: 'platform_memberships', scopeColumn: 'scope_type', conflict: 'scope_type, user_id' },
 };
 
 export interface MembershipRow {
@@ -76,11 +81,11 @@ export async function markDeactivated(
   deactivatedBy: string,
   previousRoleIds: string[],
 ): Promise<void> {
-  const { table, scopeColumn } = TARGET[kind];
+  const { table, scopeColumn, conflict } = TARGET[kind];
   await client.query(
     `INSERT INTO ${table} (${scopeColumn}, user_id, status, deactivated_at, deactivated_by, previous_role_ids)
      VALUES ($1, $2, 'deactivated', now(), $3, $4::uuid[])
-     ON CONFLICT (${scopeColumn === 'company_id' ? 'user_id, company_id' : 'ca_firm_id, user_id'})
+     ON CONFLICT (${conflict})
      DO UPDATE SET status = 'deactivated', deactivated_at = now(), deactivated_by = EXCLUDED.deactivated_by,
                    previous_role_ids = EXCLUDED.previous_role_ids, updated_at = now()`,
     [scopeId, userId, deactivatedBy, previousRoleIds],
@@ -93,11 +98,11 @@ export async function markDeactivated(
  * (T-0703) has no membership record until they accept.
  */
 export async function markActive(client: PoolClient, kind: MembershipKind, scopeId: string, userId: string): Promise<void> {
-  const { table, scopeColumn } = TARGET[kind];
+  const { table, scopeColumn, conflict } = TARGET[kind];
   await client.query(
     `INSERT INTO ${table} (${scopeColumn}, user_id, status)
      VALUES ($1, $2, 'active')
-     ON CONFLICT (${scopeColumn === 'company_id' ? 'user_id, company_id' : 'ca_firm_id, user_id'})
+     ON CONFLICT (${conflict})
      DO UPDATE SET status = 'active', deactivated_at = NULL, deactivated_by = NULL, previous_role_ids = '{}', updated_at = now()`,
     [scopeId, userId],
   );

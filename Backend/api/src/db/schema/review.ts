@@ -1,7 +1,8 @@
-import { boolean, char, date, integer, smallint, jsonb, numeric, pgEnum, pgTable, text, timestamp, unique, uuid } from 'drizzle-orm/pg-core';
+import { boolean, char, date, integer, smallint, jsonb, numeric, pgEnum, pgTable, primaryKey, text, timestamp, unique, uuid } from 'drizzle-orm/pg-core';
 
 import { scopeType } from './enums.ts';
 import { users } from './identity.ts';
+import { roles } from './rbac.ts';
 import { reviewPolicyEnum } from './settings.ts';
 import { caFirms, companies } from './tenancy.ts';
 
@@ -24,6 +25,7 @@ export const reviewEventKind = pgEnum('review_event_kind', [
   'approved',
   'discarded',
   'voided',
+  'level_approved',
 ]);
 export const reviewCommentVisibility = pgEnum('review_comment_visibility', ['shared', 'internal']);
 export const reviewCommentKind = pgEnum('review_comment_kind', ['comment', 'rejection']);
@@ -64,6 +66,10 @@ export const reviewItems = pgTable('review_items', {
   warningCodes: text('warning_codes').array().notNull().default([]),
   commentCount: integer('comment_count').notNull().default(0),
   internalCommentCount: integer('internal_comment_count').notNull().default(0),
+  approvalRuleName: text('approval_rule_name'),
+  approvalChain: jsonb('approval_chain').notNull().default([]),
+  approvalsDone: smallint('approvals_done').notNull().default(0),
+  approvalUserIds: uuid('approval_user_ids').array().notNull().default([]),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
 });
@@ -136,3 +142,39 @@ export const reviewFirmSettings = pgTable('review_firm_settings', {
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
   updatedBy: uuid('updated_by').references(() => users.id),
 });
+
+/** M20 — approval rules (0053_approval_rules.sql is the source of truth). The minimum is inclusive, the maximum exclusive. */
+export const approvalRules = pgTable('approval_rules', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  companyId: uuid('company_id')
+    .notNull()
+    .references(() => companies.id, { onDelete: 'restrict' }),
+  name: text('name').notNull(),
+  route: reviewRoute('route').notNull(),
+  documentType: text('document_type'),
+  minAmount: numeric('min_amount', { precision: 18, scale: 2 }).notNull().default('0'),
+  maxAmount: numeric('max_amount', { precision: 18, scale: 2 }),
+  isActive: boolean('is_active').notNull().default(true),
+  version: integer('version').notNull().default(1),
+  createdBy: uuid('created_by')
+    .notNull()
+    .references(() => users.id),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  updatedBy: uuid('updated_by')
+    .notNull()
+    .references(() => users.id),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const approvalRuleSteps = pgTable(
+  'approval_rule_steps',
+  {
+    companyId: uuid('company_id').notNull(),
+    ruleId: uuid('rule_id').notNull(),
+    level: smallint('level').notNull(),
+    roleId: uuid('role_id')
+      .notNull()
+      .references(() => roles.id),
+  },
+  (table) => [primaryKey({ columns: [table.ruleId, table.level] })],
+);

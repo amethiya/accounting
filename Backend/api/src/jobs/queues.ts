@@ -2,6 +2,7 @@ import { Queue } from 'bullmq';
 import { Redis } from 'ioredis';
 
 import { env } from '../config/env.js';
+import type { AlertJobData } from '../modules/notifications/notifications.types.js';
 
 /**
  * Single shared Redis connection for every BullMQ queue/worker in the process.
@@ -26,6 +27,11 @@ export const QUEUE_NAMES = {
   expensesRecurring: 'expenses-recurring',
   fileRetention: 'file-retention',
   gst2bImport: 'gst-2b-import',
+  notifications: 'notifications',
+  firmTasks: 'firm-tasks',
+  bookImport: 'book-import',
+  backup: 'backup',
+  billingRenewals: 'billing-renewals',
 } as const;
 
 /**
@@ -73,8 +79,22 @@ export interface PaymentReminderMailJobData {
   message: MailJobMessage;
 }
 
-/** What the mail worker delivers (T-0703 D8; T-1712 adds the payment reminder). */
-export type MailJobData = InvitationMailJobData | PaymentReminderMailJobData;
+/** T-2601: the email copy of one person's alerts. Ids only: the worker reads and words them when it sends. */
+export interface NotificationMailJobData {
+  kind: 'notification';
+  notificationIds: string[];
+}
+
+/** M23: an invoice shared by email. The message carries the link, so the worker sends it only while the link still works. */
+export interface SalesShareMailJobData {
+  kind: 'sales_share';
+  companyId: string;
+  shareId: string;
+  message: MailJobMessage;
+}
+
+/** What the mail worker delivers (T-0703 D8; T-1712 adds the payment reminder, M23 the shared invoice, T-2601 alerts). */
+export type MailJobData = InvitationMailJobData | PaymentReminderMailJobData | SalesShareMailJobData | NotificationMailJobData;
 
 /**
  * BullMQ queue for outgoing mail (T-0703 D8). The payload carries the rendered
@@ -163,6 +183,17 @@ export const fileRetentionQueue = new Queue<{ trigger: 'schedule' | 'startup' }>
   },
 });
 
+/** BullMQ queue for subscription renewals (T-2203): daily and once at start-up. Consumed by `workers/billing-renewals.worker.ts`. */
+export const billingRenewalsQueue = new Queue<{ trigger: 'schedule' | 'startup' }>(QUEUE_NAMES.billingRenewals, {
+  connection: redisConnection,
+  defaultJobOptions: {
+    attempts: 2,
+    backoff: { type: 'exponential', delay: 5000 },
+    removeOnComplete: true,
+    removeOnFail: true,
+  },
+});
+
 /** Payload of a `gst-2b-import` job (T-1905 D2): ids only; nothing about the company or the file travels through Redis. */
 export interface Gst2bImportJobData {
   companyId: string;
@@ -188,3 +219,62 @@ export const gst2bImportQueue = new Queue<Gst2bImportJobData>(QUEUE_NAMES.gst2bI
 export async function enqueueGst2bImport(data: Gst2bImportJobData, round: number | string): Promise<void> {
   await gst2bImportQueue.add('import', data, { jobId: `gst2b:${data.uploadId}:${round}` });
 }
+
+/**
+ * BullMQ queue for alerts (T-2601): one job per review or client-request event, and the daily due-date check (08:00
+ * Asia/Kolkata). Payloads carry ids and codes only. Every alert has a dedupe key, so a retry never repeats one.
+ */
+export const notificationsQueue = new Queue<AlertJobData>(QUEUE_NAMES.notifications, {
+  connection: redisConnection,
+  defaultJobOptions: {
+    attempts: 3,
+    backoff: { type: 'exponential', delay: 2000 },
+    removeOnComplete: true,
+    removeOnFail: true,
+  },
+});
+/**
+ * BullMQ queue for repeating firm work (T-2602). One job kind, `scan`: the daily one (05:30 Asia/Kolkata) and one at
+ * start-up for catch-up. The payload is empty; nothing about a firm or a client travels through Redis.
+ */
+export const firmTasksQueue = new Queue(QUEUE_NAMES.firmTasks, {
+  connection: redisConnection,
+  defaultJobOptions: {
+    attempts: 3,
+    backoff: { type: 'exponential', delay: 2000 },
+    removeOnComplete: true,
+    removeOnFail: true,
+  },
+});
+
+/** Payload of a `book-import` job (T-2101): ids and the step only; nothing about the company or its books travels through Redis. */
+export interface BookImportJobData {
+  companyId: string;
+  importId: string;
+  step: 'read' | 'apply' | 'undo';
+}
+
+/**
+ * BullMQ queue for book imports (T-2101). Enqueued after the request commits and by the start-up sweep; consumed only by
+ * `workers/book-import.worker.ts`. Each step claims the import first, so a repeated job does nothing.
+ */
+export const bookImportQueue = new Queue<BookImportJobData>(QUEUE_NAMES.bookImport, {
+  connection: redisConnection,
+  defaultJobOptions: {
+    attempts: 2,
+    backoff: { type: 'exponential', delay: 3000 },
+    removeOnComplete: true,
+    removeOnFail: true,
+  },
+});
+
+/** The job id (`books:<id>:<step>-<round>`) makes a second enqueue of the same round a no-op. */
+export async function enqueueBookImport(data: BookImportJobData, round: number): Promise<void> {
+  await bookImportQueue.add(data.step, data, { jobId: `books:${data.importId}:${data.step}-${round}` });
+}
+
+/** T-2105: the nightly encrypted backup. Tried again twice, half an hour apart, then left for the next night. */
+export const backupQueue = new Queue(QUEUE_NAMES.backup, {
+  connection: redisConnection,
+  defaultJobOptions: { attempts: 3, backoff: { type: 'fixed', delay: 30 * 60_000 }, removeOnComplete: true, removeOnFail: true },
+});

@@ -64,7 +64,8 @@ function withQuery(path: string, query: object): string {
   return qs ? `${path}?${qs}` : path;
 }
 
-function base(scope: UsersScope): { prefix: string; options: Pick<ApiFetchOptions, 'companyId' | 'acting'> } {
+/** The route prefix and context header of a company or firm; also used by `customRoles.ts`. */
+export function scopeRequest(scope: UsersScope): { prefix: string; options: Pick<ApiFetchOptions, 'companyId' | 'acting'> } {
   if (scope.kind === 'company') {
     return { prefix: `/companies/${scope.companyId}`, options: { companyId: scope.companyId } };
   }
@@ -75,7 +76,7 @@ function base(scope: UsersScope): { prefix: string; options: Pick<ApiFetchOption
 export type MemberRow = Member & { firmWide?: boolean | undefined };
 
 export async function listMembers(scope: UsersScope, query: Partial<MemberListQuery>, signal?: AbortSignal) {
-  const { prefix, options } = base(scope);
+  const { prefix, options } = scopeRequest(scope);
   const raw = await apiFetch<unknown>(withQuery(`${prefix}/members`, query), { ...options, signal });
   return scope.kind === 'company'
     ? checked(memberList, raw, 'GET members')
@@ -83,19 +84,19 @@ export async function listMembers(scope: UsersScope, query: Partial<MemberListQu
 }
 
 export async function listAssignableRoles(scope: UsersScope, signal?: AbortSignal): Promise<AssignableRole[]> {
-  const { prefix, options } = base(scope);
+  const { prefix, options } = scopeRequest(scope);
   const raw = await apiFetch<unknown>(`${prefix}/assignable-roles`, { ...options, signal });
   return checked(assignableRoleList, raw, 'GET assignable-roles');
 }
 
 export async function setMemberRoles(scope: UsersScope, userId: string, body: SetMemberRolesBody): Promise<MemberRow> {
-  const { prefix, options } = base(scope);
+  const { prefix, options } = scopeRequest(scope);
   const raw = await apiFetch<unknown>(`${prefix}/members/${userId}/roles`, { ...options, method: 'PUT', body });
   return raw as MemberRow;
 }
 
 export async function deactivateMember(scope: UsersScope, userId: string): Promise<MemberRow> {
-  const { prefix, options } = base(scope);
+  const { prefix, options } = scopeRequest(scope);
   const raw = await apiFetch<unknown>(`${prefix}/members/${userId}/deactivate`, { ...options, method: 'POST' });
   return raw as MemberRow;
 }
@@ -105,7 +106,7 @@ export async function reactivateMember(
   userId: string,
   body: ReactivateMemberBody,
 ): Promise<MemberRow & { skippedRoleIds: string[] }> {
-  const { prefix, options } = base(scope);
+  const { prefix, options } = scopeRequest(scope);
   const raw = await apiFetch<unknown>(`${prefix}/members/${userId}/reactivate`, { ...options, method: 'POST', body });
   return checked(scope.kind === 'company' ? reactivatedMember : reactivatedCaFirmMember, raw, 'POST reactivate') as MemberRow & {
     skippedRoleIds: string[];
@@ -115,25 +116,25 @@ export async function reactivateMember(
 // ------------------------------------------------------------- invitations
 
 export async function listInvitations(scope: UsersScope, query: Partial<InvitationListQuery>, signal?: AbortSignal) {
-  const { prefix, options } = base(scope);
+  const { prefix, options } = scopeRequest(scope);
   const raw = await apiFetch<unknown>(withQuery(`${prefix}/invitations`, query), { ...options, signal });
   return checked(invitationList, raw, 'GET invitations');
 }
 
 export async function createInvitation(scope: UsersScope, body: CreateInvitationBody): Promise<Invitation> {
-  const { prefix, options } = base(scope);
+  const { prefix, options } = scopeRequest(scope);
   const raw = await apiFetch<unknown>(`${prefix}/invitations`, { ...options, method: 'POST', body });
   return checked(invitation, raw, 'POST invitations');
 }
 
 export async function resendInvitation(scope: UsersScope, invitationId: string): Promise<Invitation> {
-  const { prefix, options } = base(scope);
+  const { prefix, options } = scopeRequest(scope);
   const raw = await apiFetch<unknown>(`${prefix}/invitations/${invitationId}/resend`, { ...options, method: 'POST' });
   return checked(invitation, raw, 'POST resend');
 }
 
 export async function revokeInvitation(scope: UsersScope, invitationId: string): Promise<Invitation> {
-  const { prefix, options } = base(scope);
+  const { prefix, options } = scopeRequest(scope);
   const raw = await apiFetch<unknown>(`${prefix}/invitations/${invitationId}/revoke`, { ...options, method: 'POST' });
   return checked(invitation, raw, 'POST revoke');
 }

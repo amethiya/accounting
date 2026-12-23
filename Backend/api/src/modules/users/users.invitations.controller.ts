@@ -27,13 +27,15 @@ function actorFrom(request: FastifyRequest): members.Actor {
   return { ...(request.auth?.userId !== undefined ? { userId: request.auth.userId } : {}), ip: request.ip, requestId: request.id };
 }
 
-type ScopeParams = { id: string } | { firmId: string };
-type InvitationParams = ({ id: string } | { firmId: string }) & { invitationId: string };
+type ScopeParams = { id: string } | { firmId: string } | { partnerId: string } | Record<string, never>;
+type InvitationParams = ScopeParams & { invitationId: string };
 
-async function scopeOf(request: FastifyRequest<{ Params: ScopeParams }>, ctx: RequestCtx): Promise<members.MemberScope> {
-  const params = request.params;
-  if ('firmId' in params) return members.resolveFirmScope(ctx.pg, ctx.auth.userId, ctx.tenancy, params.firmId);
-  return members.resolveCompanyScope(ctx.tenancy, params.id);
+async function scopeOf(request: { params: unknown }, ctx: RequestCtx): Promise<members.MemberScope> {
+  const params = request.params as Record<string, string>;
+  if ('firmId' in params) return members.resolveFirmScope(ctx.pg, ctx.auth.userId, ctx.tenancy, params['firmId'] as string);
+  if ('partnerId' in params) return members.resolvePartnerScope(ctx.pg, ctx.tenancy, params['partnerId'] as string);
+  if ('id' in params) return members.resolveCompanyScope(ctx.tenancy, params['id'] as string);
+  return members.resolvePlatformScope(ctx.tenancy);
 }
 
 export async function createInvitation(request: FastifyRequest<{ Params: ScopeParams; Body: CreateInvitationBody }>, reply: FastifyReply) {

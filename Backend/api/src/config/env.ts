@@ -45,7 +45,21 @@ const envSchema = z.object({
   PLATFORM_BASE_DOMAIN: z.string().trim().min(1).default('localhost'),
   /** T-2302 D1: the API's public origin; T-2303 uses it for absolute image URLs in email. */
   API_PUBLIC_URL: z.string().url().optional(),
-});
+  /** T-2105: the folder nightly encrypted backups go to, best on another disk. Backups are off until this and BACKUP_KEY are set. */
+  BACKUP_PATH: z.string().trim().min(1).refine(isAbsolute, 'BACKUP_PATH must be an absolute path').optional(),
+  /** T-2105: the secret backups are encrypted with. Keep a copy away from this server: without it no backup can be opened. */
+  BACKUP_KEY: z.string().min(32, 'BACKUP_KEY must be at least 32 characters').optional(),
+  /** T-2105: how many backups to keep; the oldest go first. */
+  BACKUP_KEEP: z.coerce.number().int().min(1).max(3650).default(14),
+  /** T-2105: a role that may read past row security (superuser or BYPASSRLS). Defaults to DATABASE_MIGRATION_URL. */
+  BACKUP_DATABASE_URL: z.string().min(1).optional(),
+  /** T-2105: the folder with pg_dump and pg_restore, when they are not on the PATH. */
+  PG_BIN_PATH: z.string().min(1).optional(),
+  /** T-2204: how customers pay the platform online. `mock` = a test page where no money moves; ignored in production. */
+  PAYMENT_GATEWAY: z.enum(['none', 'mock']).default('none'),
+  /** Signs payment notifications. Optional for `mock`, which otherwise makes its own secret at every start. */
+  PAYMENT_WEBHOOK_SECRET: z.string().min(16).optional(),
+}).refine((e) => (e.BACKUP_PATH === undefined) === (e.BACKUP_KEY === undefined), { path: ['BACKUP_KEY'], message: 'BACKUP_PATH and BACKUP_KEY must be set together' });
 
 export type Env = z.infer<typeof envSchema>;
 

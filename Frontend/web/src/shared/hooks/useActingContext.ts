@@ -20,8 +20,11 @@ export interface UseActingContextResult {
   context: ActingContext | null;
   via: ContextVia | null;
   status: ContextStatus;
-  /** Each switch is one action (T-0603 D3): audit, context, server permissions, home of the new mode. Rejects with the `ApiError`. */
-  switchToCompany: (companyId: string) => Promise<void>;
+  /**
+   * Each switch is one action (T-0603 D3): audit, context, server permissions, home of the new mode. Rejects with the `ApiError`.
+   * `landing` is the company page to arrive on (T-1915: a client's GST page); default the company home.
+   */
+  switchToCompany: (companyId: string, landing?: string) => Promise<void>;
   switchToScope: (scope: ScopeTarget) => Promise<void>;
 }
 
@@ -44,13 +47,15 @@ export function useActingContext(): UseActingContextResult {
 
   const switchTo = useCallback(
     async (target: ActingContext, home: string) => {
-      await switchActingContext(target, () => void navigate(home));
+      // flushSync commits the new page before the new context is applied. Without it the old page can still be on
+      // screen for a moment, and its mode guard sends the person to the dashboard instead of the page they asked for.
+      await switchActingContext(target, () => void navigate(home, { flushSync: true }));
     },
     [navigate],
   );
 
   const switchToCompany = useCallback(
-    (companyId: string) => switchTo({ kind: 'company', companyId }, COMPANY_HOME),
+    (companyId: string, landing: string = COMPANY_HOME) => switchTo({ kind: 'company', companyId }, landing),
     [switchTo],
   );
   const switchToScope = useCallback((scope: ScopeTarget) => switchTo(scope, PRACTICE_HOME), [switchTo]);

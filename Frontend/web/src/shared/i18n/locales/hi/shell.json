@@ -56,6 +56,14 @@
       "outstanding": {
         "label": "बकाया",
         "description": "प्राप्य, देय और जो देय होने वाला है"
+      },
+      "tds": {
+        "label": "TDS और TCS",
+        "description": "भुगतान पर काटा और बिक्री पर वसूला गया टैक्स"
+      },
+      "payroll": {
+        "label": "वेतन",
+        "description": "कर्मचारी और उनका वेतन"
       }
     },
     "items": {
@@ -106,13 +114,40 @@
       "gstHsnSummary": "HSN सारांश",
       "gstGstr2b": "GSTR-2B मिलान",
       "gstSettings": "GST सेटिंग्स",
+      "practiceOverview": "क्लाइंट ओवरव्यू",
       "practiceClients": "क्लाइंट",
       "practiceReview": "समीक्षा कतार",
       "practiceRequests": "क्लाइंट अनुरोध",
       "practiceTeam": "टीम",
       "practiceActivity": "गतिविधि लॉग",
       "settings": "सेटिंग्स",
-      "outstanding": "बकाया"
+      "outstanding": "बकाया",
+      "fixedAssets": "स्थायी संपत्तियाँ",
+      "loans": "लोन",
+      "leads": "सेल्स लीड",
+      "practiceGst": "GST स्थिति",
+      "files": "फ़ाइलें",
+      "yearEnd": "वर्ष समापन",
+      "itrPack": "ITR वर्किंग पेपर",
+      "practiceYearEnd": "वर्ष समापन की स्थिति",
+      "practiceTasks": "कार्य",
+      "tdsOverview": "यह तिमाही",
+      "tdsParties": "पार्टियाँ और प्रकार",
+      "tdsSettings": "TDS सेटिंग",
+      "costCentres": "लागत केंद्र",
+      "budgets": "बजट",
+      "importBooks": "पुराने बहीखाते लाएँ",
+      "exportBooks": "बहीखाते बाहर ले जाएँ",
+      "groupReports": "समूह रिपोर्ट",
+      "assistant": "मदद पूछें",
+      "payRuns": "वेतन रन",
+      "employees": "कर्मचारी",
+      "projects": "प्रोजेक्ट",
+      "practiceRoles": "भूमिकाएँ",
+      "procurement": "खरीद प्रबंधन",
+      "manufacturing": "उत्पादन",
+      "counter": "दुकान बिलिंग",
+      "foreignCurrency": "विदेशी मुद्रा"
     },
     "followUpsDue_one": "{{count}} फॉलो-अप देय",
     "followUpsDue_other": "{{count}} फॉलो-अप देय",
@@ -182,7 +217,10 @@
       "features": "Features",
       "language": "Language",
       "inventory": "Inventory",
-      "audit": "ऑडिट लॉग"
+      "audit": "ऑडिट लॉग",
+      "approvals": "मंज़ूरी नियम",
+      "billing": "प्लान और बिलिंग",
+      "roles": "भूमिकाएँ"
     },
     "description": "आपकी कंपनी कैसे सेट अप है, यह सब यहाँ है।",
     "desc": {
@@ -196,10 +234,26 @@
       "features": "वैकल्पिक सुविधाएँ चालू या बंद करें",
       "inventory": "हर वर्ष की स्टॉक मूल्यांकन विधि",
       "language": "दस्तावेज़ों और नए सदस्यों की भाषा",
-      "audit": "किसने क्या और कब बदला"
+      "audit": "किसने क्या और कब बदला",
+      "approvals": "राशि के अनुसार किसकी मंज़ूरी चाहिए",
+      "billing": "आपका प्लान, इस्तेमाल और बिल",
+      "roles": "हर भूमिका से लोग क्या कर सकते हैं"
     }
   },
   "crumb": {
     "new": "नया"
+  },
+  "plan": {
+    "title": "यह आपके प्लान में नहीं है",
+    "body": "आपका डेटा सुरक्षित है। इस हिस्से को फिर इस्तेमाल करने के लिए प्लान बढ़ाएँ।",
+    "readOnly": "आप सब कुछ देख और एक्सपोर्ट कर सकते हैं, लेकिन प्लान का भुगतान होने तक कुछ बदल नहीं सकते।",
+    "notIncluded": "यह हिस्सा आपके प्लान में नहीं है। यहाँ जो है उसे आप देख और एक्सपोर्ट कर सकते हैं, लेकिन जोड़ या बदल नहीं सकते।",
+    "trialEnds": "आपका मुफ़्त ट्रायल {{date}} को खत्म होगा।",
+    "paymentLate": "आपके प्लान का एक बिल देर से है। भुगतान न होने पर {{date}} से बदलाव रुक जाएँगे।",
+    "nearLimit": "आप अपने प्लान की एक सीमा के करीब हैं।",
+    "atLimit": "आप अपने प्लान की एक सीमा तक पहुँच गए हैं।",
+    "open": "प्लान और बिलिंग देखें",
+    "askPartner": "यह प्लान आपके अकाउंटेंट संभालते हैं। बदलने के लिए उनसे कहें।",
+    "askOwner": "जो आपका प्लान संभालते हैं उनसे पूछें।"
   }
 }

@@ -20,6 +20,7 @@ export interface ExpenseTemplateSeed {
   notes: string;
   /** Days after each generated expense's date that a payable one falls due; text, as typed. */
   dueInDays: string;
+  costCentreId: string;
   lines: ExpenseLineState[];
 }
 
@@ -52,6 +53,7 @@ export function expenseTemplateSeedFrom(template: ExpenseTemplate, party: Expens
     roundOffEnabled: template.roundOffEnabled ?? false,
     reference: template.reference ?? '',
     notes: template.notes ?? '',
+    costCentreId: template.costCentreId ?? '',
     dueInDays: template.dueInDays === null || template.dueInDays === undefined ? '' : String(template.dueInDays),
     lines: lines.length > 0 ? lines : [newExpenseLine()],
   };

@@ -336,8 +336,10 @@
       "returned": "{{actor}} returned it for changes",
       "approved": "{{actor}} approved it",
       "discarded": "{{actor}} discarded it",
-      "voided": "{{actor}} voided it"
-    }
+      "voided": "{{actor}} voided it",
+      "level_approved": "{{actor}} gave an approval"
+    },
+    "level": "({{level}} of {{total}})"
   },
   "panel": {
     "label": "Review",
@@ -358,7 +360,14 @@
       "comments": "Comments",
       "commentsCount": "Comments ({{total}})"
     },
-    "more": "More"
+    "more": "More",
+    "approval": {
+      "title": "Approvals: {{done}} of {{total}}",
+      "rule": "Rule: {{name}}",
+      "given": "Approved {{when}}",
+      "next": "Next",
+      "waiting": "Waiting"
+    }
   },
   "page": {
     "tab": "Review",
@@ -527,7 +536,8 @@
         "rejected": "Refused",
         "notSent": "Not sent",
         "waiting": "Waiting"
-      }
+      },
+      "awaitingNext": "Approved. Waiting for the next approval, nothing posted yet."
     }
   },
   "approve": {
@@ -541,7 +551,10 @@
     "numberOnApproval": "Number assigned on approval",
     "totals": "Debit / Credit",
     "totalsValue": "{{debit}} / {{credit}}",
-    "confirm": "Approve and post"
+    "confirm": "Approve and post",
+    "levelTitle": "Give approval {{level}} of {{total}}?",
+    "levelBody": "Nothing posts to {{client}}'s books yet. The document goes on to: {{next}}.",
+    "levelConfirm": "Approve"
   },
   "reject": {
     "title": "Return for changes",
@@ -660,7 +673,8 @@
       "warning": "Warning",
       "clean": "No problems found"
     },
-    "readOnly": "You can read this document but not decide on it."
+    "readOnly": "You can read this document but not decide on it.",
+    "levelApproved": "Approval {{done}} of {{total}} given. It now waits for the next approval."
   },
   "issue": {
     "unknown": "Please check this document."

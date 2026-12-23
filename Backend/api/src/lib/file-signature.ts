@@ -65,3 +65,27 @@ export function looksLikeJson(head: Buffer): boolean {
   while (i < head.length && (head[i] === 0x20 || head[i] === 0x09 || head[i] === 0x0a || head[i] === 0x0d)) i += 1;
   return i < head.length && head[i] === 0x7b;
 }
+
+const GENERIC_TYPES = new Set(['', 'application/octet-stream']);
+const DECLARED_OK: Record<string, string[]> = {
+  'application/pdf': ['application/pdf', 'application/x-pdf'],
+  'image/jpeg': ['image/jpeg', 'image/jpg', 'image/pjpeg'],
+  'image/png': ['image/png'],
+  'image/webp': ['image/webp'],
+  'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': ['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'],
+  'application/vnd.ms-excel': ['application/vnd.ms-excel'],
+  'text/csv': ['text/csv', 'application/csv', 'text/plain', 'text/comma-separated-values', 'application/vnd.ms-excel'],
+};
+const EXTENSIONS: Record<string, string[]> = { pdf: ['pdf'], jpg: ['jpg', 'jpeg'], png: ['png'], webp: ['webp'], xlsx: ['xlsx'], xls: ['xls'], csv: ['csv'] };
+
+/** PDF, image, spreadsheet or CSV: the sniffed type decides; the declared content type and the extension must agree with it. */
+export function sniffAttachment(head: Buffer, fileName: string, declared: string): { contentType: string; extension: string } | null {
+  const found = sniffPdfOrImage(head) ?? sniffSpreadsheetOrCsv(head, fileName);
+  if (!found) return null;
+  const dot = fileName.lastIndexOf('.');
+  const ext = dot >= 0 ? fileName.slice(dot + 1).toLowerCase() : '';
+  if (ext !== '' && !EXTENSIONS[found.extension]!.includes(ext)) return null;
+  const type = (declared.split(';')[0] ?? '').trim().toLowerCase();
+  if (!GENERIC_TYPES.has(type) && !DECLARED_OK[found.contentType]!.includes(type)) return null;
+  return found;
+}

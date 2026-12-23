@@ -18,7 +18,7 @@ const D = Decimal.clone({ precision: 40, rounding: Decimal.ROUND_HALF_UP });
 const round2 = (v: Decimal): Decimal => v.toDecimalPlaces(2, Decimal.ROUND_HALF_UP);
 
 /** `settleAmount` of the create-from-document calls: a positive money string. */
-export const settleAmountString = moneyString.refine((v) => new D(v).gt(0), VALIDATION_CODES.TOO_SMALL);
+export const settleAmountString = moneyString.refine((v) => Number(v) > 0, VALIDATION_CODES.TOO_SMALL);
 
 /** The prefill outcome returned with the new draft. Strings with 2 decimals. */
 export const settlePrefill = z.object({ target: z.string(), total: z.string(), difference: z.string() }).nullable();

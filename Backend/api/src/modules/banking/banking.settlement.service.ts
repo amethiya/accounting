@@ -301,7 +301,7 @@ export async function getOpenItems(ctx: BankingCtx, query: OpenItemsQuery): Prom
 
   const ledgerBalance = party.ledgerId ? await accountingService.getLedgerClosingBalance(ctx, party.ledgerId, today) : '0.00';
   return {
-    party: { id: party.id, name: party.name, type: party.partyType },
+    party: { id: party.id, name: party.name, type: party.partyType, gstin: party.gstin },
     items,
     totals: { receivable: receivable.toFixed(2), payable: payable.toFixed(2) },
     partyLedgerBalance: new Decimal(ledgerBalance).toFixed(2),

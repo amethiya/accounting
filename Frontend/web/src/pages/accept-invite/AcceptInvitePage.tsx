@@ -20,13 +20,17 @@ function readToken(): string | null {
   return token && token.length > 0 ? token : null;
 }
 
+/** Where the admin portal lives; without it the page only names the portal. */
+const ADMIN_URL = import.meta.env.VITE_ADMIN_URL || null;
+
 type State =
   | { kind: 'loading' }
   | { kind: 'missing' }
   | { kind: 'invalid'; error: ApiError | null }
   | { kind: 'limited'; seconds: number }
   | { kind: 'error'; error: unknown }
-  | { kind: 'ready'; invitation: LookupInvitationResponse };
+  | { kind: 'ready'; invitation: LookupInvitationResponse }
+  | { kind: 'joinedAdmin'; scope: 'partner' | 'platform'; name: string; login: AuthSuccess };
 
 /**
  * `/accept-invite` (T-0705 D5): public, on the login page's layout. The token is read once, removed
@@ -87,6 +91,16 @@ export function AcceptInvitePage() {
   }, [token, attempt]);
 
   function onAccepted(result: AuthSuccess) {
+    const scopeType = state.kind === 'ready' ? state.invitation.scopeType : null;
+    if (state.kind === 'ready' && (scopeType === 'partner' || scopeType === 'platform')) {
+      // M44, M45: partners and the platform are run from the admin portal, so say where to go instead of dropping them into the books app.
+      setState({ kind: 'joinedAdmin', scope: scopeType, name: state.invitation.scopeName, login: result });
+      return;
+    }
+    openApp(result);
+  }
+
+  function openApp(result: AuthSuccess) {
     const store = useSessionStore.getState();
     // A different user was signed in: end that session first so no cached data of theirs survives.
     if (store.status === 'authenticated') store.signOut();
@@ -149,6 +163,24 @@ export function AcceptInvitePage() {
                 <Button type="button" variant="secondary" onClick={() => setAttempt((n) => n + 1)}>
                   {t('auth:invite.retry')}
                 </Button>
+              </div>
+            ) : null}
+
+            {state.kind === 'joinedAdmin' ? (
+              <div className="flex flex-col gap-4">
+                <Alert tone="success" title={t('auth:invite.partner.joined', { partner: state.name })} description={state.scope === 'platform' ? t('auth:invite.partner.nextStaff') : t('auth:invite.partner.next')} />
+                <div className="flex flex-wrap gap-2">
+                  {ADMIN_URL ? (
+                    <Button asChild>
+                      <a href={ADMIN_URL}>{t('auth:invite.partner.openAdmin')}</a>
+                    </Button>
+                  ) : null}
+                  {state.login.defaultScope?.scopeType === 'ca_firm' ? (
+                    <Button type="button" variant="secondary" onClick={() => openApp(state.login)}>
+                      {t('auth:invite.partner.openFirm')}
+                    </Button>
+                  ) : null}
+                </div>
               </div>
             ) : null}
 

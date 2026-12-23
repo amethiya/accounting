@@ -215,7 +215,7 @@ Small and medium decisions are in `DECISIONS.md`. Full option wording for each I
 
 - **Recommendation:** B. B invents nothing. A needs the partners' profit-sharing ratio, which we do not capture, so for partnerships it would be guessing. (The company's entity type is already captured, T-0704.)
 - **Why it is big:** Accounting treatment: changes the balance sheet carried into the new year.
-- **Status:** `built-on-recommendation` (was blocked; unblocked 2026-10-24 evening)
+- **Status:** built on **A** in step 20, not on the recommendation above: the year-end tickets take A and ask the accountant for the partners' shares at closing, so nothing is guessed. The project coordinator chose A on 2026-12-23; the PO has not confirmed it. Changing to B means skipping the transfer step (see #74, option C).
 - **Affects:** M11 (P&L transfer step)
 
 ## GST / Sales (M5) (includes Q-SAL-01)
@@ -345,6 +345,7 @@ Small and medium decisions are in `DECISIONS.md`. Full option wording for each I
 - **Recommendation:** A. Lets M26 be built before prices are final.
 - **Why it is big:** Pricing.
 - **Status:** `built-on-recommendation` (was blocked; unblocked 2026-10-24 evening)
+- **PO answer (2026-12-23):** two plans, Silver ₹2,000 and Gold ₹5,000 per month, GST on top; Gold adds budgets, approval levels, custom roles, group reports and the AI helper. Still open: prices for accounting firms, the GST rate, the payment company.
 - **Affects:** M26 seed (step 22)
 
 ### 31. Q-PLAN-02 · Wholesale pricing metric (platform to partner).
@@ -458,6 +459,39 @@ Small and medium decisions are in `DECISIONS.md`. Full option wording for each I
 - **Why it is big:** Pricing.
 - **Status:** `built-on-recommendation` (was blocked; unblocked 2026-10-24 evening)
 - **Affects:** M26 seat counting
+
+### 40a. Q-PLAN-12 · What happens to a customer without a plan?
+
+- A. Nothing is limited and nothing is billed; our team gives the first plan **(recommended)**
+- B. Read-only until a plan is chosen
+- C. Everyone starts on a trial automatically
+
+- **Recommendation:** A. Existing customers keep working on the day this goes live.
+- **Why it is big:** Revenue; until a plan is given, use is free.
+- **Status:** `built-on-recommendation` (2026-12-23, artifact sync pending)
+- **Affects:** T-2202, T-2203
+
+### 40b. Q-PLAN-13 · An accounting firm does not pay. What about its clients?
+
+- A. The firm's people can only read; the clients' own users carry on **(recommended)**
+- B. The firm and all its clients can only read
+- C. Only a warning
+
+- **Recommendation:** A. A business should not lose its books because its accountant is late.
+- **Why it is big:** Pricing and access.
+- **Status:** `built-on-recommendation` (2026-12-23, artifact sync pending)
+- **Affects:** T-2202
+
+### 40c. Q-PLAN-14 · Price when a plan changes in the middle of a paid period.
+
+- A. No part-period sums: the new price starts with the next bill **(recommended)**
+- B. Charge or credit the difference for the remaining days
+
+- **Recommendation:** A. Easy to explain, and no credit notes.
+- **Why it is big:** Pricing.
+- **Status:** `built-on-recommendation` (2026-12-23, artifact sync pending)
+- **As built:** a free plan has no paid time, so an upgrade from it starts as soon as its bill is paid.
+- **Affects:** T-2203
 
 ## White-label (M27, M44)
 
@@ -839,3 +873,195 @@ Small and medium decisions are in `DECISIONS.md`. Full option wording for each I
 - **Why it is big:** privacy of client businesses' books (same stance as Q-DASH-01).
 - **Status:** `built-on-recommendation`
 - **Affects:** T-4701, T-4702, T-4711, T-4712, T-4721. Isolated in `visibleSummary()` in `audit.visibility.ts`, used by list, detail and export.
+
+## Document vault (M17)
+
+### 74. Q-VLT-01 · Who may see the papers in a company's file store?
+
+- A. Everyone who may see the books (`accounting.view`); tax returns and financial statements only for those who may see the profit figures; files from another module only with that module's own right **(recommended)**
+- B. A new permission key for the file store, granted role by role
+- C. Only the owner and the accounting firm
+
+- **Recommendation:** A.
+- **Why it is big:** access to a business's private papers.
+- **Status:** `built-on-recommendation` (not yet added to the PO artifact)
+- **Affects:** T-2601. Isolated in `documents.service.ts`.
+### 75. Q-APR-01 · Who may be an approval level?
+
+- A. Only roles that already hold the approve permission for that kind of document (Business Owner, Accountant Manager, CA Owner, CA Manager) **(recommended)**
+- B. Also CA Staff, as a first checker who can never give the last approval
+
+- **Recommendation:** A.
+- **Why it is big:** it widens who may approve client documents.
+- **Status:** `built-on-recommendation`
+- **Affects:** T-5301. Isolated in the role check of `review.approvals.service.ts`.
+
+### 76. Q-CON-01 · Who sees a group of companies?
+
+- A. Only the person who made it; each report checks that person's rights in every company **(recommended)**
+- B. Everyone who can open all the companies in it
+
+- **Recommendation:** A.
+- **Why it is big:** a shared group tells people which other companies belong together.
+- **Status:** `built-on-recommendation`
+- **Affects:** T-5303. Isolated in the row rules of migration 0055 and the owner check in `consolidation.repository.ts`.
+### 77. Q-SHARE-01 · Who can open a shared invoice link?
+
+- A. Anyone holding the link, for 90 days or until it is switched off **(recommended)**
+- B. Only after a code sent to the customer's phone or email
+- C. Only customers with a login
+
+- **Recommendation:** A. It is how customers expect a bill to arrive; B and C need a messaging service or accounts for customers.
+- **Why it is big:** the invoice shows the customer's name, address, GSTIN and amounts to anyone the link is forwarded to.
+- **Status:** `built-on-recommendation` (not yet copied to the PO artifact)
+- **Affects:** T-2702. Isolated in `modules/sales/share/`; the lifetime is `INVOICE_SHARE_TTL_DAYS`.
+## Year-end closing and ITR working papers (M11 + M47)
+
+### 78. Q-YE-01 · How is the year's profit or loss transferred when a year is closed?
+
+- A. One journal dated the last day of the year, posted by the close: profit moves from a "Profit & Loss Appropriation A/c" ledger to the proprietor's capital ledger, to the partners' capital ledgers in shares the accountant enters at close (default: last year's shares, else equal), or to "Surplus in Profit & Loss" under Reserves & Surplus for LLPs and companies; a loss moves the other way; no journal when the result is zero; interest on capital, partner salary and commission are not calculated (the accountant posts them before closing); reports show the transfer inside the Profit & Loss A/c block **(recommended)**
+- B. Same, but dated the first day of the next year (the closing balance sheet keeps the profit in the P&L A/c)
+- C. No journal; profit stays in "Profit & Loss A/c" and the accountant transfers it manually (Q-ACC-07 B)
+
+- **Recommendation:** A.
+- **Why it is big:** accounting treatment in every client's final accounts.
+- **Status:** `built-on-recommendation`
+- **Affects:** T-2001, T-2002, T-2005, T-2011. Isolated in `accounting.year-end.target.ts` and the transfer step of `accounting.year-end.close.ts`.
+
+### 79. Q-YE-02 · How are balances carried forward to the next year?
+
+- A. Computed, not posted: balance-sheet ledgers simply continue (closing = next year's opening), income and expense restart each year (as today); the close stores a snapshot of every closing balance and the closing stock; the next year's opening stock is frozen at that closing stock; a carry-forward check compares the two **(recommended)**
+- B. Post an opening-balance voucher in the new year for every balance-sheet ledger (and zero the old year)
+
+- **Recommendation:** A.
+- **Why it is big:** how the books are structured across years; hard to undo once many years exist.
+- **Status:** `built-on-recommendation`
+- **Affects:** T-2002, T-2005. Isolated in `accounting.year-end.snapshot.ts`, `openingStockFor()` and `accounting.year-end.carry-forward.ts`.
+
+### 80. Q-YE-03 · What stops a year from being closed?
+
+- A. Blocks: an earlier year still open, the year not yet ended, entity type missing, no capital ledger chosen (proprietorship/partnership), and any document dated in the year that is not posted (drafts and documents in review: vouchers, invoices, credit notes, bills, debit notes, expenses, receipts, payments, contras, stock documents), since they could never be posted afterwards. Warnings the accountant must tick as reviewed: unreconciled bank entries, statement rows not posted, a suspense balance, a Masters opening-balance difference, items without cost, GST periods not marked filed. The ticked warnings are stored with the close **(recommended)**
+- B. Everything is a warning; nothing blocks
+- C. Everything blocks
+
+- **Recommendation:** A.
+- **Why it is big:** decides when books can be finalised for every client.
+- **Status:** `built-on-recommendation`
+- **Affects:** T-2001, T-2002, T-2003, T-2011. Isolated in the check registry `accounting.year-end.checks.ts` and each module's `*.year-end-check.ts`.
+
+### 81. Q-YE-04 · Locking, reopening and who may close.
+
+- A. Closing sets the period lock to the year end (never moves it backwards) and marks the year closed. Only `accounting.approve` holders (Q-ACC-02 A) may close or reopen; in a company whose books a practice manages (review policy "practice"), only the practice team may. Only the latest closed year can be reopened, with a reason; reopening voids the transfer journal and puts the lock back to what it was before closing (never later than the day before the year end). Every close and reopen is kept in history and audited **(recommended)**
+- B. Reopening needs a new `unlock` action (Q-ACC-02 B)
+- C. The client's Business Owner may also close a practice-managed company
+
+- **Recommendation:** A.
+- **Why it is big:** permission and data-locking rules on finalised books.
+- **Status:** `built-on-recommendation`
+- **Affects:** T-2002, T-2011. Isolated in `accounting.year-end.close.ts` and the `isPracticeControlled` call.
+
+### 82. Q-ITR-01 · What is in the ITR working-papers workbook?
+
+- A. One Excel workbook per financial year, one sheet each: Cover (company, PAN, GSTIN, entity type, FY, assessment year, Final/Provisional), Profit & Loss, Balance Sheet, Trial Balance, Schedules (every group with its ledgers), Capital accounts (proprietorship/partnership), Debtors, Creditors, Expense category summary, Interest and charges summary, Bank-statement category summary, full Ledger entries, Year-end record. Figures come from the same builders as the on-screen reports. No ITR JSON, no mapping to ITR form schedules, no tax computation **(recommended)**
+- B. Also map figures to ITR-3/ITR-5/ITR-6 schedule fields (BP, BS, P&L codes)
+- C. A smaller pack (final accounts and ledgers only)
+
+- **Recommendation:** A.
+- **Why it is big:** a document the accountant hands to clients and uses for returns.
+- **Status:** `built-on-recommendation`
+- **Affects:** T-2005, T-2012. Isolated in `reports.itr-pack.sections.ts`.
+
+## TDS and TCS (M13)
+
+### 83. Q-TDS-01 · Which rates and yearly limits does the app use for tax deducted and collected?
+
+- A. The rates and limits of the Income-tax Act 2025 as published on the department's site, stored as dated rows; an accountant checks them before real use **(recommended)**
+- B. Each company types its own rates
+
+- **Recommendation:** A.
+- **Why it is big:** a wrong rate means wrong tax paid for customers.
+- **Status:** `built-on-recommendation`
+- **Affects:** T-4901. Isolated in the `tds_sections` rows of migration 0049.
+
+### 84. Q-TDS-02 · Does the app file the returns or pay the tax?
+
+- A. No. It keeps the figures and prepares an Excel working file **(recommended)**
+- B. Yes, through a government-approved provider
+
+- **Recommendation:** A. Same stance as GST.
+- **Why it is big:** filing needs a paid provider, credentials and legal responsibility.
+- **Status:** `built-on-recommendation`
+- **Affects:** T-4901, T-4902.
+
+### 85. Q-AI-01 · Who may use Ask for help, and what is shared with a language model?
+
+- A. Every signed-in person; a model would see only the question and the app's own guides; nothing is stored **(recommended)**
+- B. Only roles given a new permission
+- C. A model may also read the company's figures to answer questions about them
+
+- **Recommendation:** A.
+- **Why it is big:** what leaves the app once a real model is connected, and its cost.
+- **Status:** `built-on-recommendation`
+- **Affects:** T-5304. Isolated in `assistant.provider.ts` and the route's `selfService` flag.
+
+### 86. Q-CRL-01 · What happens to a custom role when the plan no longer includes custom roles, or the partner stops offering a role?
+
+- A. People keep the role they have; it can be deleted but not changed or newly made **(recommended)**
+- B. Move them to the nearest ready-made role and tell the owner (as Q-PLAN-07 suggested before custom roles existed)
+
+- **Recommendation:** A. The nearest ready-made role usually allows more than the trimmed copy, so moving people could quietly give them rights nobody chose.
+- **Why it is big:** who can see and change real books.
+- **Status:** `built-on-recommendation`
+- **Affects:** T-5305, and Q-PLAN-07, whose automatic move is not built.
+
+### 87. Q-PAY-RUN-01 · Which PF and ESI rates does payroll use, and does it file anything?
+
+- A. Dated rates kept as data, checked by an accountant; amounts are worked out and posted, nothing is filed **(recommended)**
+- B. File PF and ESI from the app
+- C. Leave PF and ESI out
+
+- **Recommendation:** A.
+- **Why it is big:** wrong rates mean wrong pay and penalties. The PF wage limit of ₹25,000 from 17 September 2026 needs an accountant's check.
+- **Status:** `built-on-recommendation`
+- **Affects:** M31, table `payroll_rates`.
+
+### 88. Q-PROC-01 · When do bought goods enter stock?
+
+- A. When they are received, if procurement is on; with the bill otherwise **(recommended)**
+- B. Always with the bill
+
+- **Recommendation:** A.
+- **Why it is big:** it changes stock quantity and value between delivery and bill.
+- **Status:** `built-on-recommendation`
+- **Affects:** M34, M6, M14.
+
+### 89. Q-MFG-01 · Does production post to the books?
+
+- A. No; finished stock carries its material and making cost, and the year-end stock value picks it up **(recommended)**
+- B. Yes, a journal for each step with a work-in-progress ledger
+
+- **Recommendation:** A.
+- **Why it is big:** it changes how profit is shown during the year. Work in progress is not in the stock value today.
+- **Status:** `built-on-recommendation`
+- **Affects:** M36, M9.
+
+### 90. Q-POS-01 · May a cashier's bill post without a review?
+
+- A. Yes, with the shop billing permission; refused where the company's invoices need a review or approval **(recommended)**
+- B. Shop bills always skip the review
+- C. Shop bills wait in the review queue
+
+- **Recommendation:** A.
+- **Why it is big:** who may put sales in the books.
+- **Status:** `built-on-recommendation`
+- **Affects:** M35, M40.
+
+### 91. Q-FX-01 · How are foreign amounts kept?
+
+- A. The books stay in rupees; the foreign amount sits beside each document **(recommended)**
+- B. Every ledger entry carries a currency, with foreign bank accounts
+
+- **Recommendation:** A.
+- **Why it is big:** B changes the core of the books. A leaves out foreign-currency bank accounts.
+- **Status:** `built-on-recommendation`
+- **Affects:** M32, M3, M8.

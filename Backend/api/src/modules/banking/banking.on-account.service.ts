@@ -76,12 +76,17 @@ async function partyLinesOf(ctx: BankingCtx, voucher: Voucher, known?: ReadonlyM
 const notSettleable = (reason: 'not_posted' | 'voided' | 'reversed' | 'owned_by_document' | 'no_party_line' | 'many_party_lines' | 'wrong_type') =>
   new AppError('BANKING_VOUCHER_NOT_SETTLEABLE', { reason });
 
+/** For a module that posts a voucher and matches it itself: the source type it registered. Never taken from a request. */
+export interface OwnedMatch {
+  ownedBy?: string;
+}
+
 /** D1 a: the checks a voucher must pass; returns its single party line. */
-async function settleableLineOf(ctx: BankingCtx, v: Voucher): Promise<PartyLine> {
+async function settleableLineOf(ctx: BankingCtx, v: Voucher, opts: OwnedMatch = {}): Promise<PartyLine> {
   if (v.status === 'voided') throw notSettleable('voided');
   if (v.status !== 'posted') throw notSettleable('not_posted');
   if (v.reversed) throw notSettleable('reversed');
-  if (v.sourceType !== null && v.sourceType !== 'statement_txn') throw notSettleable('owned_by_document');
+  if (v.sourceType !== null && v.sourceType !== 'statement_txn' && v.sourceType !== opts.ownedBy) throw notSettleable('owned_by_document');
   if (v.voucherType !== 'receipt' && v.voucherType !== 'payment' && v.voucherType !== 'journal') throw notSettleable('wrong_type');
   const lines = await partyLinesOf(ctx, v);
   if (lines.length === 0) throw notSettleable('no_party_line');
@@ -97,6 +102,11 @@ async function loadVoucher(ctx: BankingCtx, voucherId: string, forUpdate: boolea
 
 /** The banking document type a voucher side behaves as (D2): money received is a receipt, money paid a payment. */
 export const docTypeOfSide = (side: 'credit' | 'debit'): 'receipt' | 'payment' => (side === 'credit' ? 'receipt' : 'payment');
+
+/** T-4901: how much of each voucher is matched to documents (absent = nothing), for a module that shows its own vouchers. Read-only. */
+export async function matchedByVoucher(ctx: Pick<BankingCtx, 'client' | 'companyId'>, voucherIds: string[]): Promise<Map<string, string>> {
+  return repo.sumLiveByVoucher(ctx.client, ctx.companyId, voucherIds);
+}
 
 /** For the controller's posted-change gate: which document type this voucher's matching behaves as. Throws as the detail does. */
 export async function settlementDocType(ctx: BankingCtx, voucherId: string): Promise<'receipt' | 'payment'> {
@@ -287,9 +297,9 @@ async function detailOf(ctx: BankingCtx, v: Voucher, line: PartyLine): Promise<V
   };
 }
 
-export async function getVoucherSettlements(ctx: BankingCtx, voucherId: string): Promise<VoucherSettlementDetail> {
+export async function getVoucherSettlements(ctx: BankingCtx, voucherId: string, opts: OwnedMatch = {}): Promise<VoucherSettlementDetail> {
   const v = await loadVoucher(ctx, voucherId, false);
-  return detailOf(ctx, v, await settleableLineOf(ctx, v));
+  return detailOf(ctx, v, await settleableLineOf(ctx, v, opts));
 }
 
 // ------------------------------------------------------------ replace-set write (#3)
@@ -303,9 +313,9 @@ const keyOf = (type: string, id: string): string => `${type}:${id}`;
  * mode, after the released rows no longer count. An identical set changes and audits nothing. The caller checked
  * `banking.edit` and the posted-change gate (D5). The period lock does not apply: the books do not change.
  */
-export async function putVoucherSettlements(ctx: BankingCtx, voucherId: string, body: PutVoucherSettlementsBody): Promise<VoucherSettlementDetail> {
+export async function putVoucherSettlements(ctx: BankingCtx, voucherId: string, body: PutVoucherSettlementsBody, opts: OwnedMatch = {}): Promise<VoucherSettlementDetail> {
   const v = await loadVoucher(ctx, voucherId, true);
-  const line = await settleableLineOf(ctx, v);
+  const line = await settleableLineOf(ctx, v, opts);
 
   const old = await repo.listLive(ctx.client, ctx.companyId, voucherId);
   await lockTargets(ctx, [...old, ...body.allocations]);

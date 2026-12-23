@@ -1,10 +1,12 @@
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
 
 import { RequireAuth } from './RequireAuth.js';
 import { useSessionStore } from '../../shared/model/session.store.js';
+import { loadCopyForTest } from '../../shared/testing/i18nForTest.js';
 import { resetSessionForTest } from '../../shared/testing/sessionTestUtils.js';
+import { TranslatedTestProviders } from '../../shared/testing/TranslatedTestProviders.js';
 
 /**
  * T-0208 ticket test list — "RequireAuth": renders children when
@@ -12,25 +14,29 @@ import { resetSessionForTest } from '../../shared/testing/sessionTestUtils.js';
  * state (not children, not a redirect) while bootstrapping.
  */
 describe('RequireAuth', () => {
+  beforeAll(() => loadCopyForTest());
+
   beforeEach(() => {
     resetSessionForTest();
   });
 
   function renderGuarded() {
     render(
-      <MemoryRouter initialEntries={['/protected']}>
-        <Routes>
-          <Route path="/login" element={<div>Login page</div>} />
-          <Route
-            path="/protected"
-            element={
-              <RequireAuth>
-                <div>Protected content</div>
-              </RequireAuth>
-            }
-          />
-        </Routes>
-      </MemoryRouter>,
+      <TranslatedTestProviders>
+        <MemoryRouter initialEntries={['/protected']}>
+          <Routes>
+            <Route path="/login" element={<div>Login page</div>} />
+            <Route
+              path="/protected"
+              element={
+                <RequireAuth>
+                  <div>Protected content</div>
+                </RequireAuth>
+              }
+            />
+          </Routes>
+        </MemoryRouter>
+      </TranslatedTestProviders>,
     );
   }
 

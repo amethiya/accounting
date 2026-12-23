@@ -54,7 +54,9 @@ export function RolePicker({ scope, value, onChange, disabled, ...aria }: RolePi
               label={role.name}
               hint={
                 blocked
-                  ? t('users:roles.exceeds')
+                  ? role.reason === 'NOT_OFFERED'
+                    ? t('users:roles.notOffered')
+                    : t('users:roles.exceeds')
                   : (role.description ?? undefined)
               }
             />

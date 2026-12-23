@@ -33,7 +33,9 @@
     "due_dates": "देय तिथियाँ",
     "party_statement": "खाता विवरण",
     "balance_confirmation": "शेष राशि की पुष्टि",
-    "cash_flow": "नकद प्रवाह विवरण"
+    "cash_flow": "नकद प्रवाह विवरण",
+    "statement_category_summary": "समूह के अनुसार बैंक स्टेटमेंट सारांश",
+    "interest_charges_summary": "ब्याज और शुल्क सारांश"
   },
   "col": {
     "date": "Date",
@@ -167,7 +169,12 @@
     "paid": "भुगतान",
     "days": "दिन",
     "daysOverdue": "अतिदेय दिन",
-    "bucket": "आयु"
+    "bucket": "आयु",
+    "statementGroup": "समूह",
+    "linkedTo": "किससे जुड़ा",
+    "transactions": "लेन-देन",
+    "posted": "पोस्ट किए गए",
+    "net": "शुद्ध"
   },
   "row": {
     "opening": "Opening balance",
@@ -211,7 +218,15 @@
     "financingTotal": "वित्तपोषण गतिविधियों से शुद्ध नकद",
     "changeIn": "{{name}} में परिवर्तन",
     "addBack": "जोड़ें: {{name}} (गैर-नकद)",
-    "difference": "अंतर (शून्य होना चाहिए)"
+    "difference": "अंतर (शून्य होना चाहिए)",
+    "profitLossTransferred": "पूंजी / रिज़र्व में स्थानांतरित",
+    "notLinked": "जुड़ा नहीं",
+    "notGrouped": "समूह नहीं दिया गया",
+    "moneyOutTotal": "कुल बाहर गया पैसा",
+    "moneyInTotal": "कुल आया पैसा",
+    "interestPaidTotal": "कुल चुकाया ब्याज और शुल्क",
+    "interestReceivedTotal": "कुल प्राप्त ब्याज",
+    "noLedgers": "कोई मेल खाता खाता नहीं"
   },
   "side": {
     "dr": "Dr",
@@ -254,7 +269,8 @@
     "basis": "आयु आधार",
     "overdueOnly": "केवल अतिदेय",
     "bucket": "आयु श्रेणी",
-    "minAmount": "न्यूनतम राशि"
+    "minAmount": "न्यूनतम राशि",
+    "ledgersIncluded": "शामिल खाते"
   },
   "value": {
     "yes": "Included",
@@ -362,7 +378,9 @@
     "challan_out": "डिलीवरी चालान",
     "sales_return_in": "बिक्री वापसी",
     "purchase_in": "खरीद",
-    "purchase_return_out": "खरीद वापसी"
+    "purchase_return_out": "खरीद वापसी",
+    "production_out": "उत्पादन में लगा",
+    "production_in": "उत्पादन से मिला"
   },
   "creditNoteKind": {
     "return": "बिक्री वापसी",
@@ -380,7 +398,11 @@
     "assets": "संपत्तियाँ",
     "operating": "संचालन गतिविधियों से नकद प्रवाह",
     "investing": "निवेश गतिविधियों से नकद प्रवाह",
-    "financing": "वित्तपोषण गतिविधियों से नकद प्रवाह"
+    "financing": "वित्तपोषण गतिविधियों से नकद प्रवाह",
+    "moneyOut": "बाहर गया पैसा (खरीद और खर्च)",
+    "moneyIn": "आया पैसा (बिक्री और प्राप्तियाँ)",
+    "interestPaid": "चुकाया ब्याज और शुल्क",
+    "interestReceived": "प्राप्त ब्याज"
   },
   "debitNoteKind": {
     "return": "खरीद वापसी",
@@ -409,5 +431,120 @@
     "intro": "हमारी लेखा पुस्तकों के अनुसार, {{date}} तक आपके खाते में {{amount}} {{side}} की शेष राशि है।",
     "request": "कृपया इस शेष राशि की पुष्टि करें, या अपना खाता विवरण हमें भेजें, ताकि किसी भी अंतर का मिलान किया जा सके।",
     "extractHeading": "{{dateFrom}} से {{dateTo}} तक आपके खाते का सार:"
+  },
+  "itr": {
+    "stock": "स्टॉक (गणना से: प्रारंभिक और अंतिम स्टॉक)",
+    "totalOf": "कुल: {{name}}",
+    "section": {
+      "cover": "आयकर कार्य-पत्र",
+      "profit_and_loss": "व्यापार और लाभ-हानि खाता",
+      "balance_sheet": "तुलन पत्र (बैलेंस शीट)",
+      "trial_balance": "तलपट (ट्रायल बैलेंस)",
+      "schedules": "अनुसूचियाँ",
+      "capital_accounts": "पूंजी खाते",
+      "debtors": "विविध देनदार",
+      "creditors": "विविध लेनदार",
+      "expense_summary": "खर्च श्रेणी सारांश",
+      "interest_charges": "ब्याज और शुल्क सारांश",
+      "statement_summary": "समूह के अनुसार बैंक स्टेटमेंट सारांश",
+      "ledger_entries": "खाता प्रविष्टियाँ",
+      "year_end_record": "वर्ष-समाप्ति रिकॉर्ड"
+    },
+    "sheet": {
+      "cover": "मुख पृष्ठ",
+      "profit_and_loss": "लाभ और हानि",
+      "balance_sheet": "तुलन पत्र",
+      "trial_balance": "तलपट",
+      "schedules": "अनुसूचियाँ",
+      "capital_accounts": "पूंजी खाते",
+      "debtors": "देनदार",
+      "creditors": "लेनदार",
+      "expense_summary": "खर्च",
+      "interest_charges": "ब्याज और शुल्क",
+      "statement_summary": "बैंक स्टेटमेंट समूह",
+      "ledger_entries": "खाता प्रविष्टियाँ",
+      "year_end_record": "वर्ष-समाप्ति रिकॉर्ड"
+    },
+    "col": {
+      "pan": "पैन",
+      "detail": "विवरण",
+      "count": "संख्या",
+      "capitalLedger": "पूंजी खाता",
+      "introduced": "लगाई गई पूंजी",
+      "shareOfResult": "लाभ / (हानि) का हिस्सा",
+      "drawings": "आहरण"
+    },
+    "area": {
+      "accounting": "लेखांकन",
+      "masters": "मास्टर्स",
+      "expenses": "खर्च",
+      "statement": "बैंक स्टेटमेंट"
+    },
+    "entityType": {
+      "proprietorship": "एकल स्वामित्व",
+      "partnership": "साझेदारी फर्म",
+      "llp": "एलएलपी",
+      "private_limited": "प्राइवेट लिमिटेड कंपनी",
+      "public_limited": "पब्लिक लिमिटेड कंपनी"
+    },
+    "cover": {
+      "company": "नाम",
+      "entityType": "व्यवसाय का प्रकार",
+      "address": "पता",
+      "assessmentYear": "निर्धारण वर्ष",
+      "status": "बहियाँ",
+      "closed": "{{date}} को {{name}} द्वारा बंद",
+      "provisional": "अनंतिम (PROVISIONAL): वर्ष बंद नहीं हुआ है",
+      "included": "इस वर्कबुक की शीट",
+      "omitted": "छोड़ी गई",
+      "noAccess": "{{area}} की पहुँच नहीं है",
+      "noData": "इस वर्ष के लिए दिखाने को कुछ नहीं"
+    },
+    "record": {
+      "openChecks": "वर्ष बंद करने से पहले बाकी काम",
+      "noChecks": "कोई नहीं",
+      "closing": "वर्ष बंदी",
+      "closedOn": "बंद होने की तिथि",
+      "journal": "लाभ स्थानांतरण जर्नल",
+      "noJournal": "कोई नहीं (लाभ या हानि नहीं)",
+      "lockedTo": "बहियाँ इस तिथि तक लॉक",
+      "note": "टिप्पणी",
+      "acknowledged": "बंद करते समय मानी गई चेतावनियाँ",
+      "carryForward": "अगले वर्ष में ले जाए गए शेष",
+      "carryOk": "हर अंतिम शेष अगले वर्ष के प्रारंभिक शेष से मेल खाता है (जाँचे गए खाते)",
+      "carryDiffers": "कुछ शेष वर्ष बंदी से अलग हैं (अलग खाते)"
+    },
+    "severity": {
+      "blocker": "बंद करने से पहले ठीक करना ज़रूरी",
+      "warning": "जाँचें",
+      "info": "जानकारी के लिए"
+    },
+    "check": {
+      "earlier_year_open": "पिछला वर्ष अभी खुला है",
+      "year_not_ended": "वर्ष अभी समाप्त नहीं हुआ",
+      "entity_type_missing": "व्यवसाय का प्रकार नहीं चुना गया",
+      "transfer_target_missing": "लाभ लेने के लिए कोई पूंजी खाता नहीं",
+      "vouchers_draft": "वाउचर पोस्ट नहीं हुए",
+      "suspense_balance": "सस्पेंस खाते में शेष है",
+      "opening_difference": "प्रारंभिक शेष मेल नहीं खाते",
+      "stock_cost_missing": "स्टॉक में बिना लागत के आइटम",
+      "appropriation_used": "विनियोजन खाते पर हाथ से की गई प्रविष्टियाँ",
+      "nil_result": "वर्ष में कोई लाभ या हानि नहीं",
+      "no_vouchers": "वर्ष में कोई वाउचर नहीं",
+      "check_failed": "एक जाँच नहीं चल सकी",
+      "sales_unposted": "बिक्री दस्तावेज़ पोस्ट नहीं हुए",
+      "purchase_unposted": "खरीद दस्तावेज़ पोस्ट नहीं हुए",
+      "expenses_unposted": "खर्च पोस्ट नहीं हुए",
+      "banking_unposted": "रसीद, भुगतान या कॉन्ट्रा पोस्ट नहीं हुए",
+      "inventory_unposted": "स्टॉक दस्तावेज़ पोस्ट नहीं हुए",
+      "bank_unreconciled": "बैंक प्रविष्टियों का मिलान बाकी",
+      "statement_unposted": "बैंक स्टेटमेंट की पंक्तियाँ बहियों में पोस्ट नहीं हुईं",
+      "gst_periods_open": "जीएसटी रिटर्न अवधि दाखिल चिह्नित नहीं"
+    },
+    "note": {
+      "notFiled": "आपके कर सलाहकार के उपयोग के लिए बहियों से तैयार। यह रिटर्न नहीं है और दाखिल नहीं किया गया है।",
+      "shareNotTransferred": "वर्ष बंद नहीं हुआ है, इसलिए वर्ष का लाभ या हानि अभी इन खातों में नहीं है।",
+      "tooManyEntries": "एक शीट के लिए प्रविष्टियाँ बहुत अधिक हैं, इसलिए केवल कुल दिखाए गए हैं। हर खाते को रिपोर्ट, खाता विवरण से निर्यात करें।"
+    }
   }
 }

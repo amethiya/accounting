@@ -142,6 +142,7 @@ export function PartyForm({ mode, party, defaultPartyType, onSaved, onCancel }: 
   return (
     <form
       id="party-form"
+      noValidate
       className="flex flex-col gap-6"
       onSubmit={(e) => {
         void handleSubmit(onSubmit)(e);

@@ -56,6 +56,14 @@
       "outstanding": {
         "label": "Outstanding",
         "description": "Receivables, payables and what falls due"
+      },
+      "tds": {
+        "label": "TDS and TCS",
+        "description": "Tax deducted on payments and collected on sales"
+      },
+      "payroll": {
+        "label": "Payroll",
+        "description": "Employees and their salaries"
       }
     },
     "items": {
@@ -106,13 +114,40 @@
       "gstHsnSummary": "HSN summary",
       "gstGstr2b": "GSTR-2B match",
       "gstSettings": "GST settings",
+      "practiceOverview": "Client overview",
       "practiceClients": "Clients",
       "practiceReview": "Review queue",
       "practiceRequests": "Client requests",
       "practiceTeam": "Team",
       "practiceActivity": "Activity log",
       "settings": "Settings",
-      "outstanding": "Outstanding"
+      "outstanding": "Outstanding",
+      "fixedAssets": "Fixed assets",
+      "loans": "Loans",
+      "leads": "Sales leads",
+      "practiceGst": "GST status",
+      "files": "Files",
+      "yearEnd": "Year-end closing",
+      "itrPack": "ITR working papers",
+      "practiceYearEnd": "Year-end status",
+      "practiceTasks": "Tasks",
+      "tdsOverview": "This quarter",
+      "tdsParties": "Parties and types",
+      "tdsSettings": "TDS settings",
+      "costCentres": "Cost centres",
+      "budgets": "Budgets",
+      "importBooks": "Bring in old books",
+      "exportBooks": "Take books out",
+      "groupReports": "Group reports",
+      "assistant": "Ask for help",
+      "payRuns": "Pay runs",
+      "employees": "Employees",
+      "projects": "Projects",
+      "practiceRoles": "Roles",
+      "procurement": "Procurement",
+      "manufacturing": "Manufacturing",
+      "counter": "Shop billing",
+      "foreignCurrency": "Foreign currency"
     },
     "followUpsDue_one": "{{count}} follow-up due",
     "followUpsDue_other": "{{count}} follow-ups due",
@@ -182,7 +217,10 @@
       "features": "Features",
       "language": "Language",
       "inventory": "Inventory",
-      "audit": "Audit log"
+      "audit": "Audit log",
+      "approvals": "Approval rules",
+      "billing": "Plan and billing",
+      "roles": "Roles"
     },
     "description": "Everything about how your company is set up.",
     "desc": {
@@ -196,10 +234,26 @@
       "features": "Switch optional features on or off",
       "inventory": "Stock valuation method per year",
       "language": "Language for documents and new members",
-      "audit": "Who changed what, and when"
+      "audit": "Who changed what, and when",
+      "approvals": "Who must approve, by amount",
+      "billing": "Your plan, what you use and your bills",
+      "roles": "What each role lets people do"
     }
   },
   "crumb": {
     "new": "New"
+  },
+  "plan": {
+    "title": "This is not in your plan",
+    "body": "Your data is safe. Upgrade the plan to use this part again.",
+    "readOnly": "You can read and export everything, but not change anything until the plan is paid for.",
+    "notIncluded": "This part is not in your plan. You can read and export what is here, but not add or change it.",
+    "trialEnds": "Your free trial ends on {{date}}.",
+    "paymentLate": "A bill for your plan is overdue. If it stays unpaid, changes stop on {{date}}.",
+    "nearLimit": "You are close to a limit of your plan.",
+    "atLimit": "You have reached a limit of your plan.",
+    "open": "See plan and billing",
+    "askPartner": "Your accountant manages this plan. Ask them to change it.",
+    "askOwner": "Ask the person who manages your plan."
   }
 }

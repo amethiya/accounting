@@ -1,9 +1,7 @@
-import { readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import type { Client, Pool, PoolClient } from 'pg';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
+import { createDatabaseAt, readMigration, type ScratchDatabase } from './helpers/scratch-database.js';
 import { createForeignFixtures, loadDemoIds, type DemoIds, type ForeignFixtures } from './helpers/t0209-fixtures.js';
 // See helpers/live-env.ts's doc comment — imported for its side effect of
 // pointing src/config/env.ts at the real Postgres, before any dynamic
@@ -23,9 +21,6 @@ import type { SessionVars } from '../../src/modules/tenancy/tenancy.session.js';
  * owning partner (the exact condition migration `0004`'s looser `WITH
  * CHECK` let slip through — see that migration file's own header comment).
  */
-
-const MIGRATIONS_DIR = join(dirname(fileURLToPath(import.meta.url)), '../../src/db/migrations');
-const readMigration = (name: string): string => readFileSync(join(MIGRATIONS_DIR, name), 'utf8');
 
 let ownerClient: Client;
 let demo: DemoIds;
@@ -151,57 +146,63 @@ describe('T-0209 — ca_firms RLS at the connection level (current, post-0005 st
 });
 
 describe('T-0209 — migration reversibility (0004, 0005)', () => {
+  // On a scratch database that stops at 0005: later migrations build on these policies.
+  let scratch: ScratchDatabase;
+  let partnerId: string;
+  let caFirmId: string;
+  let companyId: string;
+
+  beforeAll(async () => {
+    scratch = await createDatabaseAt('0005_ca_firm_writecheck_scopetype');
+    const insert = async (text: string, values: unknown[]) => (await scratch.owner.query<{ id: string }>(text, values)).rows[0]!.id;
+    partnerId = await insert(`INSERT INTO partners (name, slug) VALUES ('Scratch Partner', 'scratch-partner') RETURNING id`, []);
+    caFirmId = await insert(`INSERT INTO ca_firms (name, partner_id) VALUES ('Scratch Firm', $1) RETURNING id`, [partnerId]);
+    companyId = await insert(`INSERT INTO companies (name, partner_id, ca_firm_id, state_code) VALUES ('Scratch Company', $1, $2, '27') RETURNING id`, [
+      partnerId,
+      caFirmId,
+    ]);
+  }, 30_000);
+
   afterAll(async () => {
-    // Always leave the real dev database in its fully-migrated state,
-    // regardless of where a failing assertion above left it mid-sequence.
-    await ownerClient.query(readMigration('0004_ca_firm_scope.sql')).catch(() => undefined);
-    await ownerClient.query(readMigration('0005_ca_firm_writecheck_scopetype.sql')).catch(() => undefined);
+    await scratch?.drop();
   });
 
+  /** Runs one statement as the app role in the given scope, and always rolls it back. */
+  async function asScope(scopeType: 'ca_firm' | 'company', text: string) {
+    const vars =
+      scopeType === 'company'
+        ? { 'app.scope_type': 'company', 'app.company_id': companyId, 'app.partner_id': partnerId, 'app.ca_firm_id': '' }
+        : { 'app.scope_type': 'ca_firm', 'app.company_id': '', 'app.partner_id': '', 'app.ca_firm_id': caFirmId };
+    await scratch.app.query('BEGIN');
+    try {
+      for (const [key, value] of Object.entries(vars)) await scratch.app.query(`SELECT set_config($1, $2, true)`, [key, value]);
+      return await scratch.app.query(text, [caFirmId]);
+    } finally {
+      await scratch.app.query('ROLLBACK');
+    }
+  }
+  const companyWrites = () => asScope('company', `UPDATE ca_firms SET name = name WHERE id = $1`);
+  const firmReadsItself = () => asScope('ca_firm', `SELECT id FROM ca_firms WHERE id = $1`);
+
   it('0005 down: reverting it reproduces the company-scope write regression; reapplying fixes it again', async () => {
-    await ownerClient.query(readMigration('0005_ca_firm_writecheck_scopetype.down.sql'));
+    await scratch.owner.query(readMigration('0005_ca_firm_writecheck_scopetype.down.sql'));
+    // 0004's looser WITH CHECK (partner_id match alone, no scope_type guard)
+    // lets a company session write to its own partner's ca_firms row again.
+    expect((await companyWrites()).rowCount).toBe(1);
 
-    await withScopedClient(COMPANY_SCOPE(), async (client) => {
-      // Regression reproduced: 0004's looser WITH CHECK (partner_id match
-      // alone, no scope_type guard) lets a company-scope session write to
-      // its own partner's ca_firms row again.
-      const res = await client.query(`UPDATE ca_firms SET name = name WHERE id = $1`, [demo.caFirmId]);
-      expect(res.rowCount).toBe(1);
-    });
-
-    await ownerClient.query(readMigration('0005_ca_firm_writecheck_scopetype.sql'));
-
-    await withScopedClient(COMPANY_SCOPE(), async (client) => {
-      await expect(client.query(`UPDATE ca_firms SET name = name WHERE id = $1`, [demo.caFirmId])).rejects.toThrow(
-        /row-level security/i,
-      );
-    });
+    await scratch.owner.query(readMigration('0005_ca_firm_writecheck_scopetype.sql'));
+    await expect(companyWrites()).rejects.toThrow(/row-level security/i);
   });
 
   it('0004 down (after 0005 is also reverted): reproduces the CA-Owner-sees-nothing regression (AC 4); reapplying both restores visibility', async () => {
-    await ownerClient.query(readMigration('0005_ca_firm_writecheck_scopetype.down.sql'));
-    await ownerClient.query(readMigration('0004_ca_firm_scope.down.sql'));
+    await scratch.owner.query(readMigration('0005_ca_firm_writecheck_scopetype.down.sql'));
+    await scratch.owner.query(readMigration('0004_ca_firm_scope.down.sql'));
+    // No `id = app_current_ca_firm()` branch in USING at all, so a firm cannot see even its own row.
+    expect((await firmReadsItself()).rowCount).toBe(0);
 
-    await withScopedClient(OWN_CA_FIRM(), async (client) => {
-      // Pre-0004 regression: no `id = app_current_ca_firm()` branch in
-      // USING at all, so a ca_firm-scoped session cannot see even its own
-      // row — the exact bug T-0209 AC 4 describes.
-      const res = await client.query(`SELECT id FROM ca_firms WHERE id = $1`, [demo.caFirmId]);
-      expect(res.rowCount).toBe(0);
-    });
-
-    await ownerClient.query(readMigration('0004_ca_firm_scope.sql'));
-    await ownerClient.query(readMigration('0005_ca_firm_writecheck_scopetype.sql'));
-
-    await withScopedClient(OWN_CA_FIRM(), async (client) => {
-      const res = await client.query(`SELECT id FROM ca_firms WHERE id = $1`, [demo.caFirmId]);
-      expect(res.rowCount).toBe(1);
-    });
-
-    await withScopedClient(COMPANY_SCOPE(), async (client) => {
-      await expect(client.query(`UPDATE ca_firms SET name = name WHERE id = $1`, [demo.caFirmId])).rejects.toThrow(
-        /row-level security/i,
-      );
-    });
+    await scratch.owner.query(readMigration('0004_ca_firm_scope.sql'));
+    await scratch.owner.query(readMigration('0005_ca_firm_writecheck_scopetype.sql'));
+    expect((await firmReadsItself()).rowCount).toBe(1);
+    await expect(companyWrites()).rejects.toThrow(/row-level security/i);
   });
 });

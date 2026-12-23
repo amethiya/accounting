@@ -256,7 +256,7 @@ Status verified against `Backend/api/src/modules`, `Frontend/web/src`, `Frontend
 | M10 | Dashboard and KPIs | T2 | **Partial** (shell placeholder only) | M9 |
 | M11 | Year-end closing and carry-forward | T1 | Not started | M3, M9 |
 | M12 | GST tax engine and return working data (GSTR-1/3B, HSN, 2B match from uploaded JSON, offline-tool JSON) | T1 | Not started (filing excluded) | M5, M6 |
-| M13 | TDS / TCS | T3 | Not started | M6, M8, M12 |
+| M13 | TDS / TCS | T3 | Built, not merged | M6, M8, M12 |
 | M14 | Inventory (godowns, stock ledger, transfers, adjustments, valuation) | T1 | Not started | M1, M3 |
 | M15 | Imports and exports (smart import, Tally XML, BUSY/Miracle, backups) | T2 | Not started | M3, M9 |
 | M16 | Notifications and reminders (in-app, email via local transport) | T2 | Not started | M40, M5 |
@@ -265,11 +265,11 @@ Status verified against `Backend/api/src/modules`, `Frontend/web/src`, `Frontend
 | M19 | Tasks and compliance calendar | T2 | Not started | M0 |
 | M20 | Approval rules (multi-level, value bands) on the review engine | T3 | Not started | M40 |
 | M21 | Budgets and cost centres | T4 | Not started | M3, M9 |
-| M22 | Payment collection (UPI intent/QR on invoices; gateway mocked) | T3 | Not started | M5, M8 |
-| M23 | WhatsApp and email sharing (wa.me deep link and email only; Business API excluded) | T3 | Not started | M5, M16 |
+| M22 | Payment collection (UPI intent/QR on invoices; gateway mocked) | T3 | Built, in review | M5, M8 |
+| M23 | WhatsApp and email sharing (wa.me deep link and email only; Business API excluded) | T3 | Invoices built, in review | M5, M16 |
 | M24 | AI assistant (LLM behind an interface, mocked locally) | T3 | Not started | M9 |
 | M25 | Multi-company consolidation | T4 | Not started | M9 |
-| M26 | Subscriptions and entitlements (plans, flags, limits, trials, mock gateway) | T2 | Not started | M0, M39 |
+| M26 | Subscriptions and entitlements (plans, flags, limits, trials, mock gateway) | T2 | Built, review pending | M0, M39 |
 | M27 | Branding and white-label (DB brands, domain/host resolution, branded PDFs/emails) | T2 | **Partial** (per-portal file brands only) | M0.5 |
 | M28 | Fixed assets | T4 | Not started | M3 |
 | M29 | CRM — lead pipeline | T4 | Not started | M1, M5 |
@@ -280,7 +280,7 @@ Status verified against `Backend/api/src/modules`, `Frontend/web/src`, `Frontend
 | M34 | Procurement and vendor management | T4 | Not started | M6, M14 |
 | M35 | POS | T4 | Not started | M5, M12, M14 |
 | M36 | Manufacturing — BOM and work orders | T4 | Not started | M14 |
-| M37 | Mobile app | T3 | Not started (final) | M3–M12, M40 |
+| M37 | Mobile app | T3 | In progress (T-5201) | M3–M12, M40 |
 | **M38** | **i18n foundation and motion system** | T0 | Not started (prerequisite) | M0.5 |
 | **M39** | **Practice access and client engagements** (fixes #34, staff-client assignment, client revoke, PRD §2.4 seed reconciliation) | T0 | Not started (prerequisite) | M0.3 |
 | **M40** | **Review pipeline** (submit → review → post engine and company-side UI) | T1 | Not started | M3, M4, M39 |

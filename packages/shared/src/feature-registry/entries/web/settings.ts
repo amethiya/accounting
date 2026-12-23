@@ -51,7 +51,7 @@ export const settingsEntries: FeatureEntry[] = [
     en: {
       title: 'Users',
       description: 'People who can sign in to this company: invite, change roles and deactivate.',
-      synonyms: ['invite user', 'team members', 'add staff', 'roles', 'add user', 'user list', 'manage users'],
+      synonyms: ['invite user', 'team members', 'add staff', 'add user', 'user list', 'manage users'],
       guide: {
         steps: [
           'Open Settings, then Users.',
@@ -85,31 +85,33 @@ export const settingsEntries: FeatureEntry[] = [
     allOf: ['users.view'],
     related: ['web.settings.users'],
     en: {
-      title: 'Accountant access',
-      description: 'Which CA firms can see your books, with the option to revoke or restore their access.',
-      synonyms: ['who has access', 'my accountant', 'CA access', 'revoke access', 'accountant access', 'CA firm access to my books', 'who can see my books', 'revoke accountant access', 'remove CA access', 'stop sharing books'],
+      title: 'Accountant and support access',
+      description: 'Which CA firms can see your books, and whether our support team may look when you ask for help.',
+      synonyms: ['who has access', 'my accountant', 'CA access', 'revoke access', 'accountant access', 'CA firm access to my books', 'who can see my books', 'revoke accountant access', 'remove CA access', 'stop sharing books', 'support access', 'let support see my books', 'allow support', 'end support access'],
       guide: {
         steps: [
           'Open Settings, then Access.',
           'Read the list of CA firms that have access to your books.',
           'Choose Revoke access on a firm to stop it.',
           'Choose Restore access if you change your mind.',
+          'Under Support access, choose Allow for 24 hours or No when support asks to look.',
         ],
-        tips: ['Revoking does not delete anything the firm already entered.'],
+        tips: ['Revoking does not delete anything the firm already entered.', 'Support can only read, and you can end it at any time.'],
       },
     },
     hi: {
-      title: 'अकाउंटेंट की पहुँच',
-      description: 'कौन-सी CA फ़र्म आपकी बही देख सकती है, पहुँच हटाने या वापस देने के विकल्प के साथ।',
-      synonyms: ['किसके पास पहुँच है', 'मेरा अकाउंटेंट', 'ca access', 'access hatao', 'किसके पास एक्सेस है', 'CA ka access hatao'],
+      title: 'अकाउंटेंट और सहायता की पहुँच',
+      description: 'कौन-सी CA फ़र्म आपकी बही देख सकती है, और मदद माँगने पर हमारी सहायता टीम देख सकती है या नहीं।',
+      synonyms: ['किसके पास पहुँच है', 'मेरा अकाउंटेंट', 'ca access', 'access hatao', 'किसके पास एक्सेस है', 'CA ka access hatao', 'support access', 'सहायता पहुँच'],
       guide: {
         steps: [
           'Settings खोलें, फिर Access।',
           'उन CA फ़र्मों की सूची पढ़ें जिनके पास आपकी बही की पहुँच है।',
           'किसी फ़र्म को रोकने के लिए Revoke access दबाएँ।',
           'मन बदले तो Restore access दबाएँ।',
+          'सहायता टीम पूछे तो सहायता पहुँच में 24 घंटे के लिए अनुमति दें या मना करें।',
         ],
-        tips: ['पहुँच हटाने से फ़र्म की पहले की एंट्री नहीं मिटतीं।'],
+        tips: ['पहुँच हटाने से फ़र्म की पहले की एंट्री नहीं मिटतीं।', 'सहायता टीम केवल पढ़ सकती है, और आप इसे कभी भी समाप्त कर सकते हैं।'],
       },
     },
   }),
@@ -157,12 +159,13 @@ export const settingsEntries: FeatureEntry[] = [
     en: {
       title: 'Printing',
       description: 'How documents look when printed or sent as PDF: logo, bank details, terms and footer.',
-      synonyms: ['invoice print settings', 'bank details on invoice', 'terms on invoice', 'invoice layout', 'paper size', 'invoice logo', 'print settings'],
+      synonyms: ['invoice print settings', 'bank details on invoice', 'terms on invoice', 'invoice layout', 'paper size', 'invoice logo', 'print settings', 'upi id', 'upi qr code', 'qr code on invoice', 'scan to pay'],
       guide: {
         steps: [
           'Open Settings, then Printing.',
           'Choose the Paper size and whether to Show the company logo.',
           'Turn on Show bank details and pick the Bank account to show.',
+          'Type your UPI ID under Payment to print a scan-to-pay code on unpaid invoices.',
           'Type Terms and conditions and Footer text.',
           'Choose Save changes.',
         ],
@@ -172,12 +175,13 @@ export const settingsEntries: FeatureEntry[] = [
     hi: {
       title: 'प्रिंटिंग',
       description: 'प्रिंट या PDF में दस्तावेज़ कैसे दिखें: लोगो, बैंक विवरण, शर्तें और फ़ुटर।',
-      synonyms: ['इनवॉइस प्रिंट', 'invoice print settings', 'bank details invoice par', 'print setting'],
+      synonyms: ['इनवॉइस प्रिंट', 'invoice print settings', 'bank details invoice par', 'print setting', 'upi id', 'यूपीआई कोड', 'qr code on invoice', 'scan to pay'],
       guide: {
         steps: [
           'Settings खोलें, फिर Printing।',
           'Paper size चुनें और तय करें कि Show the company logo चाहिए या नहीं।',
           'Show bank details चालू करें और दिखाने वाला Bank account चुनें।',
+          'बिना भुगतान वाले इनवॉइस पर स्कैन कोड छापने के लिए भुगतान में अपनी UPI ID लिखें।',
           'Terms and conditions और Footer text लिखें।',
           'Save changes दबाएँ।',
         ],
@@ -216,6 +220,40 @@ export const settingsEntries: FeatureEntry[] = [
           'पूछे जाने पर बदलाव की पुष्टि करें।',
         ],
         tips: ['Inherit का मतलब कंपनी की नीति लागू है।', 'Currently applies कॉलम में लागू नीति दिखती है।'],
+      },
+    },
+  }),
+  e({
+    id: 'web.settings.approvalRules',
+    route: '/settings/approval-rules',
+    allOf: SV,
+    related: ['web.settings.review', 'web.home.approvals'],
+    en: {
+      title: 'Approval rules',
+      description: 'Ask for one or more approvals, by amount and document type, before a document posts.',
+      synonyms: ['approval levels', 'two level approval', 'approval limit', 'approval chain', 'payment approval limit'],
+      guide: {
+        steps: [
+          'Open Settings, then Approval rules.',
+          'Choose New rule and give it a name.',
+          'Pick the document type and the amounts it covers.',
+          'Add one role per level, in the order they approve, then save.',
+        ],
+        tips: ['Each level needs a different person.', 'Documents already waiting keep the levels they were submitted with.'],
+      },
+    },
+    hi: {
+      title: 'मंज़ूरी नियम',
+      description: 'दस्तावेज़ पोस्ट होने से पहले राशि और प्रकार के अनुसार एक या अधिक मंज़ूरियाँ माँगें।',
+      synonyms: ['मंज़ूरी के स्तर', 'approval level', 'do level ki manzoori', 'approval limit'],
+      guide: {
+        steps: [
+          'सेटिंग खोलें, फिर मंज़ूरी नियम।',
+          'नया नियम चुनें और उसे नाम दें।',
+          'दस्तावेज़ प्रकार और राशि सीमा चुनें।',
+          'हर स्तर के लिए क्रम से एक भूमिका जोड़ें, फिर सहेजें।',
+        ],
+        tips: ['हर स्तर पर अलग व्यक्ति चाहिए।', 'पहले से प्रतीक्षा में दस्तावेज़ अपने पुराने स्तर रखते हैं।'],
       },
     },
   }),
@@ -402,6 +440,41 @@ export const settingsEntries: FeatureEntry[] = [
     },
   }),
   e({
+    id: 'web.settings.billing',
+    route: '/settings/billing',
+    allOf: SV,
+    clientSideOnly: true,
+    related: ['web.settings.users'],
+    en: {
+      title: 'Plan and billing',
+      description: 'Your plan, how much of it you use, and the bills for it.',
+      synonyms: ['my plan', 'subscription', 'upgrade plan', 'pay for the app', 'free trial', 'subscription bill', 'plan limits', 'cancel subscription'],
+      guide: {
+        steps: [
+          'Open Settings, then Plan and billing.',
+          'See your plan, how long it runs and what you have used this month.',
+          'To change plan, choose one under Plans you can choose.',
+          'Pay an open bill with the bank details shown, or with Pay now when it is there.',
+        ],
+        tips: ['If the plan stops, you can still read and export everything.'],
+      },
+    },
+    hi: {
+      title: 'प्लान और बिलिंग',
+      description: 'आपका प्लान, उसका कितना इस्तेमाल हुआ, और उसके बिल।',
+      synonyms: ['मेरा प्लान', 'सब्सक्रिप्शन', 'प्लान बढ़ाएँ', 'मुफ़्त ट्रायल', 'subscription', 'upgrade plan'],
+      guide: {
+        steps: [
+          'सेटिंग्स खोलें, फिर प्लान और बिलिंग।',
+          'अपना प्लान, उसकी अवधि और इस महीने का इस्तेमाल देखें।',
+          'प्लान बदलने के लिए "प्लान जो आप चुन सकते हैं" में से एक चुनें।',
+          'दिखाई गई बैंक जानकारी से खुला बिल चुकाएँ, या Pay now हो तो उससे।',
+        ],
+        tips: ['प्लान रुक जाए तब भी आप सब कुछ देख और एक्सपोर्ट कर सकते हैं।'],
+      },
+    },
+  }),
+  e({
     id: 'web.settings.audit',
     route: '/settings/audit',
     allOf: ['audit.view'],
@@ -445,6 +518,41 @@ export const settingsEntries: FeatureEntry[] = [
           'अपने काग़ज़ात के लिए छँटी सूची डाउनलोड करने को Export दबाएँ।',
         ],
         tips: ['प्रविष्टियाँ बदली या हटाई नहीं जा सकतीं।'],
+      },
+    },
+  }),
+  webEntry({
+    id: 'web.settings.roles',
+    category: 'settings',
+    route: '/settings/roles',
+    allOf: ['roles.view'],
+    related: ['web.settings.users', 'web.settings.approvalRules'],
+    en: {
+      title: 'Roles',
+      description: 'See what each role allows, and make your own roles for the people in your company.',
+      synonyms: ['custom role', 'make a role', 'copy a role', 'role permissions', 'restrict user access', 'who can see what'],
+      guide: {
+        steps: [
+          'Open Settings, then Roles.',
+          'Find a ready-made role close to what you need and choose Copy.',
+          'Give it a name, then tick or clear what people can do.',
+          'Save, then open Settings, Users and give the role to a person.',
+        ],
+        tips: ['You can only give rights that you have yourself.', 'A change to a role reaches everyone who has it at once.'],
+      },
+    },
+    hi: {
+      title: 'भूमिकाएँ',
+      description: 'देखें हर भूमिका से क्या हो सकता है, और अपनी कंपनी के लोगों के लिए अपनी भूमिकाएँ बनाएँ।',
+      synonyms: ['अपनी भूमिका बनाएँ', 'भूमिका के अधिकार', 'naya role banao', 'role copy karo', 'kaun kya dekh sakta hai'],
+      guide: {
+        steps: [
+          'सेटिंग खोलें, फिर भूमिकाएँ।',
+          'ज़रूरत के करीब की भूमिका ढूँढें और कॉपी करें चुनें।',
+          'नाम दें, फिर तय करें लोग क्या कर सकते हैं।',
+          'सहेजें, फिर सेटिंग में उपयोगकर्ता खोलकर किसी को यह भूमिका दें।',
+        ],
+        tips: ['आप केवल वही अधिकार दे सकते हैं जो आपके पास हैं।', 'भूमिका का बदलाव उसे रखने वाले सभी लोगों पर तुरंत लागू होता है।'],
       },
     },
   }),

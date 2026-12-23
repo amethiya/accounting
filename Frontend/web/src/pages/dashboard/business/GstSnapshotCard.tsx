@@ -5,6 +5,7 @@ import { useBusinessGst } from '../../../entities/dashboard/index.js';
 import { usePermission } from '../../../shared/hooks/usePermission.js';
 import { useAppTranslation } from '../../../shared/i18n/index.js';
 import { formatDate } from '../../../shared/lib/dates.js';
+import { useEntitlements } from '../../../shared/lib/entitlements.js';
 import { formatMoney } from '../../../shared/lib/money.js';
 import { Button, Card, Skeleton, StatusChip } from '../../../shared/ui/index.js';
 import type { StatusChipTone } from '../../../shared/ui/index.js';
@@ -21,7 +22,8 @@ const STATUS_TONE: Record<'open' | 'prepared' | 'filed', StatusChipTone> = {
  */
 export function GstSnapshotCard() {
   const { t } = useAppTranslation('dashboard');
-  const canView = usePermission('gst.view');
+  const entitled = useEntitlements();
+  const canView = usePermission('gst.view') && entitled('feature.gst_working');
   const query = useBusinessGst(canView);
 
   if (!canView) return null;

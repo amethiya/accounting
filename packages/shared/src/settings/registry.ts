@@ -67,7 +67,16 @@ export const COMPANY_FEATURES = [
   { key: 'inventory', module: 'inventory', default: true, available: true },
   { key: 'multi_godown', module: 'inventory', default: false, available: true },
   { key: 'cost_centres', module: 'masters', default: false, available: false },
-  { key: 'projects', module: 'masters', default: false, available: false },
+  // Specialist features: off until the company switches them on; the menu shows them only then.
+  { key: 'fixed_assets', module: 'fixedassets', default: false, available: true },
+  { key: 'loans', module: 'loans', default: false, available: true },
+  { key: 'crm', module: 'crm', default: false, available: true },
+  { key: 'payroll', module: 'payroll', default: false, available: true },
+  { key: 'projects', module: 'projects', default: false, available: true },
+  { key: 'procurement', module: 'procurement', default: false, available: true },
+  { key: 'manufacturing', module: 'manufacturing', default: false, available: true },
+  { key: 'pos', module: 'pos', default: false, available: true },
+  { key: 'multi_currency', module: 'multicurrency', default: false, available: true },
 ] as const satisfies readonly CompanyFeatureDef[];
 
 export type CompanyFeatureKey = (typeof COMPANY_FEATURES)[number]['key'];

@@ -117,3 +117,8 @@ export async function clients(ctx: PracticeCtx): Promise<PracticeClientRequestCl
   const truncated = rows.length > PRACTICE_CLIENT_REQUEST_CLIENTS_MAX;
   return { clients: truncated ? rows.slice(0, PRACTICE_CLIENT_REQUEST_CLIENTS_MAX) : rows, truncated };
 }
+
+/** Open and overdue requests per client, for the screens that show every client at once (T-2703, T-2621). */
+export async function countsByClient(ctx: PracticeCtx): ReturnType<typeof repo.countsByClient> {
+  return repo.countsByClient(ctx.client, await scopeOf(ctx));
+}

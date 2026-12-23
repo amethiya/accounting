@@ -33,7 +33,9 @@
     "due_dates": "Due Dates",
     "party_statement": "Statement of Account",
     "balance_confirmation": "Balance Confirmation",
-    "cash_flow": "Cash Flow Statement"
+    "cash_flow": "Cash Flow Statement",
+    "statement_category_summary": "Bank Statement Summary by Group",
+    "interest_charges_summary": "Interest & Charges Summary"
   },
   "col": {
     "date": "Date",
@@ -167,7 +169,12 @@
     "paid": "Paid",
     "days": "Days",
     "daysOverdue": "Days overdue",
-    "bucket": "Ageing"
+    "bucket": "Ageing",
+    "statementGroup": "Group",
+    "linkedTo": "Linked to",
+    "transactions": "Transactions",
+    "posted": "Posted",
+    "net": "Net"
   },
   "row": {
     "opening": "Opening balance",
@@ -211,7 +218,15 @@
     "financingTotal": "Net cash from financing activities",
     "changeIn": "Change in {{name}}",
     "addBack": "Add: {{name}} (non-cash)",
-    "difference": "Difference (should be zero)"
+    "difference": "Difference (should be zero)",
+    "profitLossTransferred": "Transferred to capital / reserves",
+    "notLinked": "Not linked",
+    "notGrouped": "Not grouped",
+    "moneyOutTotal": "Total money out",
+    "moneyInTotal": "Total money in",
+    "interestPaidTotal": "Total interest and charges paid",
+    "interestReceivedTotal": "Total interest received",
+    "noLedgers": "No matching ledgers"
   },
   "side": {
     "dr": "Dr",
@@ -254,7 +269,8 @@
     "basis": "Ageing basis",
     "overdueOnly": "Overdue only",
     "bucket": "Ageing bucket",
-    "minAmount": "Minimum amount"
+    "minAmount": "Minimum amount",
+    "ledgersIncluded": "Ledgers included"
   },
   "value": {
     "yes": "Included",
@@ -362,7 +378,9 @@
     "challan_out": "Delivery challan",
     "sales_return_in": "Sales return",
     "purchase_in": "Purchase",
-    "purchase_return_out": "Purchase return"
+    "purchase_return_out": "Purchase return",
+    "production_out": "Used in production",
+    "production_in": "Made in production"
   },
   "creditNoteKind": {
     "return": "Sales return",
@@ -380,7 +398,11 @@
     "assets": "Assets",
     "operating": "Cash flow from operating activities",
     "investing": "Cash flow from investing activities",
-    "financing": "Cash flow from financing activities"
+    "financing": "Cash flow from financing activities",
+    "moneyOut": "Money out (purchases and expenses)",
+    "moneyIn": "Money in (sales and receipts)",
+    "interestPaid": "Interest and charges paid",
+    "interestReceived": "Interest received"
   },
   "debitNoteKind": {
     "return": "Purchase return",
@@ -409,5 +431,120 @@
     "intro": "As per our books of account, your account shows a balance of {{amount}} {{side}} as on {{date}}.",
     "request": "Please confirm this balance, or send us your statement of account, so that any difference can be reconciled.",
     "extractHeading": "Extract of your account from {{dateFrom}} to {{dateTo}}:"
+  },
+  "itr": {
+    "stock": "Stock (computed: opening and closing stock)",
+    "totalOf": "Total: {{name}}",
+    "section": {
+      "cover": "Income-tax working papers",
+      "profit_and_loss": "Trading and Profit & Loss Account",
+      "balance_sheet": "Balance Sheet",
+      "trial_balance": "Trial Balance",
+      "schedules": "Schedules",
+      "capital_accounts": "Capital Accounts",
+      "debtors": "Sundry Debtors",
+      "creditors": "Sundry Creditors",
+      "expense_summary": "Expense Category Summary",
+      "interest_charges": "Interest & Charges Summary",
+      "statement_summary": "Bank Statement Summary by Group",
+      "ledger_entries": "Ledger Entries",
+      "year_end_record": "Year-end Record"
+    },
+    "sheet": {
+      "cover": "Cover",
+      "profit_and_loss": "Profit and Loss",
+      "balance_sheet": "Balance Sheet",
+      "trial_balance": "Trial Balance",
+      "schedules": "Schedules",
+      "capital_accounts": "Capital Accounts",
+      "debtors": "Debtors",
+      "creditors": "Creditors",
+      "expense_summary": "Expenses",
+      "interest_charges": "Interest and Charges",
+      "statement_summary": "Bank Statement Groups",
+      "ledger_entries": "Ledger Entries",
+      "year_end_record": "Year-end Record"
+    },
+    "col": {
+      "pan": "PAN",
+      "detail": "Details",
+      "count": "Count",
+      "capitalLedger": "Capital account",
+      "introduced": "Capital introduced",
+      "shareOfResult": "Share of profit / (loss)",
+      "drawings": "Drawings"
+    },
+    "area": {
+      "accounting": "Accounting",
+      "masters": "Masters",
+      "expenses": "Expenses",
+      "statement": "Bank statements"
+    },
+    "entityType": {
+      "proprietorship": "Proprietorship",
+      "partnership": "Partnership firm",
+      "llp": "LLP",
+      "private_limited": "Private limited company",
+      "public_limited": "Public limited company"
+    },
+    "cover": {
+      "company": "Name",
+      "entityType": "Type of business",
+      "address": "Address",
+      "assessmentYear": "Assessment year",
+      "status": "Books",
+      "closed": "Closed on {{date}} by {{name}}",
+      "provisional": "PROVISIONAL: the year is not closed",
+      "included": "Sheets in this workbook",
+      "omitted": "Left out",
+      "noAccess": "No access to {{area}}",
+      "noData": "Nothing to show for this year"
+    },
+    "record": {
+      "openChecks": "Still open before the year can be closed",
+      "noChecks": "None",
+      "closing": "Closing",
+      "closedOn": "Closed on",
+      "journal": "Profit transfer journal",
+      "noJournal": "None (no profit or loss)",
+      "lockedTo": "Books locked through",
+      "note": "Note",
+      "acknowledged": "Warnings accepted at closing",
+      "carryForward": "Balances carried to the next year",
+      "carryOk": "Every closing balance matches the next year's opening balance (ledgers compared)",
+      "carryDiffers": "Some balances differ from the closing (ledgers that differ)"
+    },
+    "severity": {
+      "blocker": "Must be fixed before closing",
+      "warning": "Review",
+      "info": "For information"
+    },
+    "check": {
+      "earlier_year_open": "An earlier year is still open",
+      "year_not_ended": "The year has not ended yet",
+      "entity_type_missing": "The type of business is not set",
+      "transfer_target_missing": "No capital ledger to receive the profit",
+      "vouchers_draft": "Vouchers not posted",
+      "suspense_balance": "Suspense account has a balance",
+      "opening_difference": "Opening balances do not match",
+      "stock_cost_missing": "Items in stock without a cost",
+      "appropriation_used": "Entries made by hand on the appropriation ledger",
+      "nil_result": "No profit or loss for the year",
+      "no_vouchers": "No vouchers in the year",
+      "check_failed": "A check could not run",
+      "sales_unposted": "Sales documents not posted",
+      "purchase_unposted": "Purchase documents not posted",
+      "expenses_unposted": "Expenses not posted",
+      "banking_unposted": "Receipts, payments or contras not posted",
+      "inventory_unposted": "Stock documents not posted",
+      "bank_unreconciled": "Bank entries not reconciled",
+      "statement_unposted": "Bank statement lines not posted to the books",
+      "gst_periods_open": "GST return periods not marked filed"
+    },
+    "note": {
+      "notFiled": "Prepared from the books of account for use by your tax adviser. This is not a return and has not been filed.",
+      "shareNotTransferred": "The year is not closed, so the year's profit or loss is not in these accounts yet.",
+      "tooManyEntries": "Too many entries for one sheet, so only totals are shown. Export each ledger from Reports, Ledger statement."
+    }
   }
 }

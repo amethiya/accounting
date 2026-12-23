@@ -1,12 +1,16 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { LoginPage } from './LoginPage.js';
 import { useSessionStore } from '../../shared/model/session.store.js';
-import { TestProviders } from '../../shared/testing/renderTestUtils.js';
+import { loadTestStrings } from '../../shared/testing/loadTestStrings.js';
 import { errorResponse, jsonResponse, resetSessionForTest, testAuthSuccess } from '../../shared/testing/sessionTestUtils.js';
+import { TranslatedTestProviders } from '../../shared/testing/TranslatedTestProviders.js';
+
+const LOCKED = 'This account is temporarily locked after too many failed attempts. Try again later.';
+const WRONG_PASSWORD = 'Incorrect email or password.';
 
 /**
  * T-0208 ticket test list — "Login flow, real contract": a first response of
@@ -16,6 +20,8 @@ import { errorResponse, jsonResponse, resetSessionForTest, testAuthSuccess } fro
  * a distinct message from a wrong-password error.
  */
 describe('LoginPage — real login contract', () => {
+  beforeAll(() => loadTestStrings('auth'));
+
   beforeEach(() => {
     resetSessionForTest();
     useSessionStore.setState({ status: 'anonymous' });
@@ -27,11 +33,11 @@ describe('LoginPage — real login contract', () => {
 
   function renderLoginPage() {
     render(
-      <TestProviders>
+      <TranslatedTestProviders>
         <MemoryRouter initialEntries={['/login']}>
           <LoginPage />
         </MemoryRouter>
-      </TestProviders>,
+      </TranslatedTestProviders>,
     );
   }
 
@@ -96,7 +102,7 @@ describe('LoginPage — real login contract', () => {
     const user = userEvent.setup();
     const fetchMock = vi
       .fn()
-      .mockResolvedValue(errorResponse(401, 'ACCOUNT_LOCKED', 'This account is temporarily locked. Try again later.'));
+      .mockResolvedValue(errorResponse(401, 'ACCOUNT_LOCKED', 'This account is temporarily locked. Try again later.', 'AUTH_ACCOUNT_LOCKED'));
     vi.stubGlobal('fetch', fetchMock);
 
     renderLoginPage();
@@ -105,13 +111,13 @@ describe('LoginPage — real login contract', () => {
     await user.type(screen.getByLabelText('Password'), 'wrong-password');
     await user.click(screen.getByRole('button', { name: 'Sign in' }));
 
-    expect(await screen.findByText('This account is temporarily locked. Try again later.')).toBeInTheDocument();
-    expect(screen.queryByText('Invalid email or password.')).not.toBeInTheDocument();
+    expect(await screen.findByText(LOCKED)).toBeInTheDocument();
+    expect(screen.queryByText(WRONG_PASSWORD)).not.toBeInTheDocument();
   });
 
   it('renders a distinct wrong-password message from ACCOUNT_LOCKED', async () => {
     const user = userEvent.setup();
-    const fetchMock = vi.fn().mockResolvedValue(errorResponse(401, 'UNAUTHENTICATED', 'Invalid email or password.'));
+    const fetchMock = vi.fn().mockResolvedValue(errorResponse(401, 'UNAUTHENTICATED', 'Invalid email or password.', 'AUTH_INVALID_CREDENTIALS'));
     vi.stubGlobal('fetch', fetchMock);
 
     renderLoginPage();
@@ -120,7 +126,7 @@ describe('LoginPage — real login contract', () => {
     await user.type(screen.getByLabelText('Password'), 'wrong-password');
     await user.click(screen.getByRole('button', { name: 'Sign in' }));
 
-    expect(await screen.findByText('Invalid email or password.')).toBeInTheDocument();
-    expect(screen.queryByText('This account is temporarily locked. Try again later.')).not.toBeInTheDocument();
+    expect(await screen.findByText(WRONG_PASSWORD)).toBeInTheDocument();
+    expect(screen.queryByText(LOCKED)).not.toBeInTheDocument();
   });
 });

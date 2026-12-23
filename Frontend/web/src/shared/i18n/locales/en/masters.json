@@ -13,7 +13,8 @@
       "bankAccounts": "Bank Accounts",
       "taxRates": "Tax Rates",
       "hsnCodes": "HSN / SAC",
-      "expenseCategories": "Expense Categories"
+      "expenseCategories": "Expense Categories",
+      "costCentres": "Cost Centres"
     },
     "filter": {
       "all": "All",
@@ -95,6 +96,10 @@
       "expenseCategories": {
         "title": "Expense categories",
         "description": "Heads you book day-to-day expenses under."
+      },
+      "costCentres": {
+        "title": "Cost centres",
+        "description": "Branches, departments or projects you want to see separately."
       }
     }
   },
@@ -528,6 +533,33 @@
       "banking": "Banking",
       "accounting": "Accounting",
       "expenses": "Expenses"
+    }
+  },
+  "costCentre": {
+    "form": {
+      "title": "Cost centre",
+      "titleCreate": "New cost centre",
+      "titleEdit": "Edit cost centre"
+    },
+    "action": {
+      "new": "New cost centre"
+    },
+    "list": {
+      "searchPlaceholder": "Search cost centres…",
+      "resourcePlural": "cost centres",
+      "empty": {
+        "title": "No cost centres yet"
+      }
+    },
+    "field": {
+      "name": {
+        "label": "Name",
+        "hint": "For example Pune branch or Marketing."
+      },
+      "code": {
+        "label": "Short code",
+        "hint": "Optional."
+      }
     }
   }
 }

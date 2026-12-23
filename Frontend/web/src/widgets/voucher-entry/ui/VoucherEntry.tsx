@@ -6,6 +6,7 @@ import { useFieldArray, useForm, useWatch } from 'react-hook-form';
 import { EntryGrid } from './EntryGrid.js';
 import { ShortcutSheet } from './ShortcutSheet.js';
 import { TotalsBar } from './TotalsBar.js';
+import { useCostCentreOptions } from '../../../entities/cost-centre/index.js';
 import type { LedgerOption } from '../../../entities/ledger/index.js';
 import { buildLedgerGroupIndex, useAllLedgerGroups } from '../../../entities/ledger-group/index.js';
 import {
@@ -148,6 +149,7 @@ export function VoucherEntry({ mode, type, onTypeChange, voucher, onDone, onCanc
   const editPostedAllowed = editingPosted && canEdit && canApprove;
   const mayChange = draftAllowed || editPostedAllowed;
 
+  const costCentres = useCostCentreOptions(companyId);
   const { groups } = useAllLedgerGroups(companyId);
   const groupIndex = useMemo(() => buildLedgerGroupIndex(groups), [groups]);
   const groupNameOf = useCallback((groupId: string) => groupIndex.get(groupId)?.name ?? '', [groupIndex]);
@@ -244,6 +246,11 @@ export function VoucherEntry({ mode, type, onTypeChange, voucher, onDone, onCanc
   function setNarration(row: number, value: string) {
     setValue(`lines.${row}.narration`, value, { shouldDirty: true });
     clearError(`lines.${row}.narration`);
+  }
+
+  function setCostCentre(row: number, id: string) {
+    setValue(`lines.${row}.costCentreId`, id, { shouldDirty: true });
+    clearError(`lines.${row}.costCentreId`);
   }
 
   function fillBalance(row: number, column: AmountColumn) {
@@ -586,6 +593,8 @@ export function VoucherEntry({ mode, type, onTypeChange, voucher, onDone, onCanc
             onLedger={setLedger}
             onAmount={setAmount}
             onNarration={setNarration}
+            costCentres={costCentres}
+            onCostCentre={setCostCentre}
             onFillBalance={fillBalance}
             onRemove={removeRow}
           />

@@ -55,7 +55,7 @@ The as-built version is written at the end of a ticket, in the same Record step 
 
 Status re-verified against the code on 2026-10-22 (M14, M5, M6, M7 updated 2026-10-23/24; M8, UX and SEARCH 2026-10-25; step 42 follow-ups 2026-10-25; M9, M49 and M42 2026-10-26; M9 cash flow, M12, M27, M10 and M0.4 2026-10-29) (full table with what exists and what is pending: `knowledge-base/Feature Status Register.md`). Columns: catalogue ID, feature (links to its current version), tier (T0 prerequisite · T1 core books · T2 practice/SaaS · T3 growth · T4 ERP extension), status, depends on, used by.
 
-**Totals:** 64 catalogue features plus the step-42 file-retention follow-up (listed above, not counted) — 29 Done (E2E, incl. UX, SEARCH, M49 and M42 at 2026-10-26, M9, M12, M27, M10 and M0.4 at 2026-10-29) · 0 Partial · 30 Planned · 7 Excluded; the register `knowledge-base/Feature Status Register.md` is the authoritative count.
+**Totals:** 64 catalogue features plus the step-42 file-retention follow-up (listed above, not counted) — 29 Done (E2E, incl. UX, SEARCH, M49 and M42 at 2026-10-26, M9, M12, M27, M10 and M0.4 at 2026-10-29) · 30 built on 2026-12-23 in the combined pull request, not merged · 0 Planned · 7 Excluded; the register `knowledge-base/Feature Status Register.md` is the authoritative count.
 
 | ID | Feature | Tier | Status | Depends on | Used by |
 |---|---|---|---|---|---|
@@ -79,46 +79,46 @@ Status re-verified against the code on 2026-10-22 (M14, M5, M6, M7 updated 2026-
 | M8 | [Banking — receipts, payments, contra, BRS, cheques](banking/v4.md) | T1 | Done (E2E; on-account matching built, T-4215 web UX open) | M3, M4, M2, M5, M6, M7, M40 | M9, M13, M22, M49 |
 | M9 | [Core reports](reports/v3.md) | T1 | Done (E2E; cash flow built on Q-RPT-03 A, PO answer pending) | M3, M5, M6, M7, M8, M14 | M10, M11, M15, M21, M24, M25, M37, M47, M49 |
 | M10 | [Dashboard and KPIs](dashboard/v2.md) | T2 | Done (E2E in code; web verified by AC walk) | M9, M12, M40, M41 | — |
-| M11 | [Year-end closing and carry-forward](year-end-closing/v1.md) | T1 | Planned | M3, M9 | M47 |
+| M11 | [Year-end closing and carry-forward](year-end-closing/v1.md) | T1 | Built in the combined pull request, not merged | M3, M9 | M47 |
 | M12 | [GST tax engine and return working data](gst-working-data/v2.md) | T1 | Done (E2E; practice board web screen T-1915 deferred to Phase 2) | M5, M6, M7 | M13, M32, M35, M37 |
-| M13 | [TDS / TCS](tds-tcs/v1.md) | T3 | Planned | M6, M8, M12 | M31 |
+| M13 | [TDS / TCS](tds-tcs/v2.md) | T3 | Built in the combined pull request, not merged | M6, M8, M12 | M31 |
 | M14 | [Inventory — godowns, stock ledger, transfers, valuation](inventory/v2.md) | T1 | Done (core; T-1206 stock value in books pending) | M1, M3, M4, M40 | M5, M6, M9, M34, M35, M36 |
-| M15 | [Imports and exports — Tally, BUSY, Miracle, smart import, backups](imports-exports/v1.md) | T2 | Planned | M3, M9 | — |
-| M16 | [Notifications and reminders](notifications/v1.md) | T2 | Planned | M40, M41, M5 | M23 |
-| M17 | [Document vault and document requests](document-vault/v1.md) | T2 | Planned | M3 | M42 |
-| M18 | [CA Workspace — multi-client control room](ca-workspace/v1.md) | T2 | Planned | M39, M41, M19 | — |
-| M19 | [Tasks and compliance calendar](tasks/v1.md) | T2 | Planned | M0.3 | M18, M33 |
-| M20 | [Approval rules — multi-level and value bands](approval-rules/v1.md) | T3 | Planned | M40 | — |
-| M21 | [Budgets and cost centres](budgets-cost-centres/v1.md) | T4 | Planned | M3, M9 | — |
-| M22 | [Payment collection — UPI on invoices](payment-collection/v1.md) | T3 | Planned | M5, M8 | — |
-| M23 | [Sharing — WhatsApp link and email](sharing-whatsapp-email/v1.md) | T3 | Planned | M5, M16 | — |
-| M24 | [AI assistant](ai-assistant/v1.md) | T3 | Planned | M9 | — |
-| M25 | [Multi-company consolidation](consolidation/v1.md) | T4 | Planned | M9 | — |
-| M26 | [Subscriptions and entitlements](subscriptions-entitlements/v1.md) | T2 | Planned | M0.3, M4, M39 | M43, M44, M46, M48 |
+| M15 | [Imports and exports — Tally, BUSY, Miracle, smart import, backups](imports-exports/v2.md) | T2 | Built in the combined pull request, not merged | M3, M9 | — |
+| M16 | [Notifications and reminders](notifications/v2.md) | T2 | Built in the combined pull request, not merged | M40, M41, M5 | M23 |
+| M17 | [Document vault and document requests](document-vault/v2.md) | T2 | Built in the combined pull request, not merged | M3 | M42 |
+| M18 | [CA Workspace — multi-client control room](ca-workspace/v2.md) | T2 | Built in the combined pull request, not merged | M39, M41, M19 | — |
+| M19 | [Tasks and compliance calendar](tasks/v2.md) | T2 | Built in the combined pull request, not merged | M0.3 | M18, M33 |
+| M20 | [Approval rules — multi-level and value bands](approval-rules/v2.md) | T3 | Built in the combined pull request, not merged | M40 | — |
+| M21 | [Budgets and cost centres](budgets-cost-centres/v2.md) | T4 | Built in the combined pull request, not merged | M3, M9 | — |
+| M22 | [Payment collection — UPI on invoices](payment-collection/v2.md) | T3 | Built in the combined pull request, not merged | M5, M8 | — |
+| M23 | [Sharing — WhatsApp link and email](sharing-whatsapp-email/v2.md) | T3 | Built in the combined pull request, not merged | M5, M16 | — |
+| M24 | [AI assistant](ai-assistant/v2.md) | T3 | Built in the combined pull request, not merged | M9 | — |
+| M25 | [Multi-company consolidation](consolidation/v2.md) | T4 | Built in the combined pull request, not merged | M9 | — |
+| M26 | [Subscriptions and entitlements](subscriptions-entitlements/v2.md) | T2 | Built in the combined pull request, not merged | M0.3, M4, M39 | M43, M44, M46, M48 |
 | M27 | [Branding and white-label](branding-white-label/v2.md) | T2 | Done (branding only; no custom domains or SSL) | M0.5 | M44 |
-| M28 | [Fixed assets](fixed-assets/v1.md) | T4 | Planned | M3 | — |
-| M29 | [CRM — lead and customer pipeline](crm/v1.md) | T4 | Planned | M1, M5 | — |
-| M30 | [Loan and EMI tracker](loan-emi-tracker/v1.md) | T4 | Planned | M3, M2 | — |
-| M31 | [Payroll and HR](payroll-hr/v1.md) | T4 | Planned | M3, M13 | — |
-| M32 | [Multi-currency and export billing](multi-currency/v1.md) | T4 | Planned | M12 | — |
-| M33 | [Project and job costing](project-job-costing/v1.md) | T4 | Planned | M19 | — |
-| M34 | [Procurement and vendor management](procurement/v1.md) | T4 | Planned | M6, M14 | — |
-| M35 | [POS](pos/v1.md) | T4 | Planned | M5, M12, M14 | — |
-| M36 | [Manufacturing — BOM and work orders](manufacturing/v1.md) | T4 | Planned | M14 | — |
-| M37 | [Mobile app](mobile-app/v1.md) | T3 | Planned | M3, M5, M9, M12, M40, M41 | — |
+| M28 | [Fixed assets](fixed-assets/v2.md) | T4 | Built in the combined pull request, not merged | M3 | — |
+| M29 | [CRM — lead and customer pipeline](crm/v2.md) | T4 | Built in the combined pull request, not merged | M1, M5 | — |
+| M30 | [Loan and EMI tracker](loan-emi-tracker/v2.md) | T4 | Built in the combined pull request, not merged | M3, M2 | — |
+| M31 | [Payroll and HR](payroll-hr/v2.md) | T4 | Built in the combined pull request, not merged | M3, M13 | — |
+| M32 | [Multi-currency and export billing](multi-currency/v2.md) | T4 | Built in the combined pull request, not merged | M12 | — |
+| M33 | [Project and job costing](project-job-costing/v2.md) | T4 | Built in the combined pull request, not merged | M19 | — |
+| M34 | [Procurement and vendor management](procurement/v2.md) | T4 | Built in the combined pull request, not merged | M6, M14 | — |
+| M35 | [POS](pos/v2.md) | T4 | Built in the combined pull request, not merged | M5, M12, M14 | — |
+| M36 | [Manufacturing — BOM and work orders](manufacturing/v2.md) | T4 | Built in the combined pull request, not merged | M14 | — |
+| M37 | [Mobile app](mobile-app/v2.md) | T3 | Built in the combined pull request, not merged | M3, M5, M9, M12, M40, M41 | — |
 | M38 | [i18n foundation and motion system](i18n-motion-foundation/v1.md) | T0 | Done | M0.5 | M3, M4, M45 |
 | M39 | [Practice access and client engagements](practice-access/v1.md) | T0 | Done | M0.3 | M3, M4, M18, M26, M40, M41, M42, M44, M45 |
 | M40 | [Review pipeline — submit, review, post](review-pipeline/v1.md) | T1 | In progress (T-1001/T-1002 built, unreviewed) | M0.4, M3, M4, M39, M45 | M2, M5, M6, M7, M8, M14, M16, M20, M37, M41, M42 |
 | M41 | [Practice review queue](practice-review-queue/v1.md) | T1 | Planned (T-1101–T-1103) | M3, M39, M40 | M16, M18, M37, M42 |
 | M42 | [Client portal experience](client-portal/v2.md) | T2 | Done (E2E) | M4, M40, M41, M39, M17 | — |
-| M43 | [Partner → client billing](partner-client-billing/v1.md) | T2 | Planned | M26 | — |
-| M44 | [White-label partner onboarding](partner-onboarding/v1.md) | T2 | Planned | M27, M26, M39 | — |
+| M43 | [Partner → client billing](partner-client-billing/v2.md) | T2 | Built in the combined pull request, not merged | M26 | — |
+| M44 | [White-label partner onboarding](partner-onboarding/v2.md) | T2 | Built in the combined pull request, not merged | M27, M26, M39 | — |
 | M45 | [Company and user management](company-user-management/v1.md) | T1 | In progress (T-0705/T-0706 web) | M0.1, M0.2, M0.3, M38, M39 | M3, M5, M11, M18, M26, M40, M42, M44, M46 |
-| M46 | [Admin portal core](admin-portal-core/v1.md) | T2 | Planned | M26 | — |
-| M47 | [ITR working papers](itr-working-papers/v1.md) | T1 | Planned | M9, M11, M2 | — |
-| M48 | [Custom roles and partner role policy](custom-roles/v1.md) | T3 | Planned | M0.2, M26 | — |
+| M46 | [Admin portal core](admin-portal-core/v2.md) | T2 | Built in the combined pull request, not merged | M26 | — |
+| M47 | [ITR working papers](itr-working-papers/v1.md) | T1 | Built in the combined pull request, not merged | M9, M11, M2 | — |
+| M48 | [Custom roles and partner role policy](custom-roles/v2.md) | T3 | Built in the combined pull request, not merged | M0.2, M26 | — |
 | M49 | [Payment tracking — outstanding, ageing, reminders](payment-tracking/v2.md) | T1 | Done (E2E) | M5, M6, M8, M9 | — |
-| M50 | [Public product website](product-website/v1.md) | T1 | Planned | all product modules, M26 | — |
+| M50 | [Public product website](product-website/v1.md) | T1 | Built in the combined pull request, not merged | all product modules, M26 | — |
 | X1 | [GST return filing with GSTN](excluded-gst-filing/v1.md) | — | Excluded | — | — |
 | X2 | [e-Invoice IRN generation and cancellation](excluded-einvoice-irn/v1.md) | — | Excluded | — | — |
 | X3 | [e-Way bill API generation](excluded-eway-bill-api/v1.md) | — | Excluded | — | — |

@@ -2,7 +2,7 @@ import { useCompanySettings } from '../../entities/company-settings/index.js';
 import { useActingContext } from '../../shared/hooks/useActingContext.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 
-export type SettingsSectionKey = 'company' | 'users' | 'access' | 'documents' | 'printing' | 'review' | 'numbering' | 'features' | 'inventory' | 'language' | 'audit';
+export type SettingsSectionKey = 'company' | 'users' | 'roles' | 'access' | 'documents' | 'printing' | 'review' | 'approvals' | 'numbering' | 'features' | 'inventory' | 'language' | 'billing' | 'audit';
 
 export interface SettingsSection {
   path: string;
@@ -15,6 +15,7 @@ export function useSettingsSections(): readonly SettingsSection[] {
   const { via } = useActingContext();
   const canCompany = usePermission('company.view');
   const canUsers = usePermission('users.view');
+  const canRoles = usePermission('roles.view');
   const canSettings = usePermission('settings.view');
   const canInventory = usePermission('inventory.view');
   const canAudit = usePermission('audit.view');
@@ -27,14 +28,18 @@ export function useSettingsSections(): readonly SettingsSection[] {
   return [
     { path: '/settings/company', key: 'company', show: canCompany },
     { path: '/settings/users', key: 'users', show: canUsers && clientSide },
+    { path: '/settings/roles', key: 'roles', show: canRoles && clientSide },
     { path: '/settings/access', key: 'access', show: canUsers && clientSide },
     { path: '/settings/documents', key: 'documents', show: canSettings },
     { path: '/settings/printing', key: 'printing', show: canSettings },
     { path: '/settings/review', key: 'review', show: canSettings },
+    { path: '/settings/approval-rules', key: 'approvals', show: canSettings },
     { path: '/settings/numbering', key: 'numbering', show: canSettings },
     { path: '/settings/features', key: 'features', show: canSettings && hasFeatures },
     { path: '/settings/inventory', key: 'inventory', show: canInventory && inventoryOn },
     { path: '/settings/language', key: 'language', show: canSettings },
+    // A firm working in the client's books neither sees nor picks what the client pays for.
+    { path: '/settings/billing', key: 'billing', show: canSettings && clientSide },
     { path: '/settings/audit', key: 'audit', show: canAudit },
   ];
 }

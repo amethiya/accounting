@@ -127,7 +127,7 @@ export function toOfflineJson(working: Gstr1Working, options: OfflineJsonOptions
 
   if (rows.cdnur.length > 0) {
     out.cdnur = rows.cdnur.map((d) => ({
-      typ: d.subType === 'EXPWP' ? 'EXPWP' : 'B2CL',
+      typ: d.subType ?? 'B2CL',
       ntty: 'C',
       nt_num: d.number,
       nt_dt: offlineDate(d.date),
@@ -140,7 +140,10 @@ export function toOfflineJson(working: Gstr1Working, options: OfflineJsonOptions
   }
 
   if (rows.exp.length > 0) {
-    out.exp = [{ exp_typ: 'WPAY', inv: rows.exp.map((d) => ({ inum: d.number, idt: offlineDate(d.date), val: money(d.invoiceValue), itms: d.items.map(exportItem) })) }];
+    out.exp = groupBy(rows.exp, (r) => r.subType ?? 'WPAY').map(([exp_typ, docs]) => ({
+      exp_typ,
+      inv: docs.map((d) => ({ inum: d.number, idt: offlineDate(d.date), val: money(d.invoiceValue), itms: d.items.map(exportItem) })),
+    }));
   }
 
   if (rows.nil.length > 0) {

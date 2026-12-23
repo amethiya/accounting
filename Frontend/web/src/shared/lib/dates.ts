@@ -44,3 +44,8 @@ export function addDaysIso(iso: string, days: number): string {
   const date = parseIso(iso);
   return toIsoDate(new Date(date.getFullYear(), date.getMonth(), date.getDate() + days));
 }
+
+/** `2026-06` as "June 2026" in the viewer's language. */
+export function formatMonth(month: string, locale: string): string {
+  return new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' }).format(parseIso(`${month}-01`));
+}

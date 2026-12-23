@@ -12,6 +12,10 @@ export const financialYearView = z.object({
   startDate: z.string(),
   endDate: z.string(),
   status: z.enum(['open', 'closed']),
+  /** T-2001 D9: the live year-end closing, null while the year is open. */
+  closing: z
+    .object({ closedAt: z.string(), closedByName: z.string(), transferVoucherId: z.string().uuid().nullable(), transferVoucherNumber: z.string().nullable() })
+    .nullable(),
 });
 export type FinancialYearView = z.infer<typeof financialYearView>;
 

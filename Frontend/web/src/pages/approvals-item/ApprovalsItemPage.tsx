@@ -26,7 +26,7 @@ import {
   useReviewItems,
 } from '../../entities/review-item/index.js';
 import { QUEUE_SORT_KEYS, ShortcutsDialog, defaultSort } from '../../entities/review-queue/index.js';
-import { ApproveReviewDialog, useApproveReviewItem } from '../../features/approve-review-item/index.js';
+import { ApproveReviewDialog, pendingLevel, useApproveReviewItem } from '../../features/approve-review-item/index.js';
 import { RejectReviewDialog, useRejectReviewItem } from '../../features/reject-review-item/index.js';
 import { openReviewItem } from '../../shared/api/review.js';
 import { useKeyboardShortcuts } from '../../shared/hooks/useKeyboardShortcuts.js';
@@ -272,6 +272,7 @@ function ApprovalScreen({ companyId, itemId }: { companyId: string; itemId: stri
     number: item.documentNumber ?? item.voucher?.number ?? null,
     totalDebit: preview?.totalDebit ?? null,
     totalCredit: preview?.totalCredit ?? null,
+    level: pendingLevel(item.approval),
   };
 
   async function confirmApprove() {
@@ -284,7 +285,13 @@ function ApprovalScreen({ companyId, itemId }: { companyId: string; itemId: stri
       throw error;
     }
     const number = result.voucher?.number;
-    toast({ tone: 'success', title: number ? t('review:reviewScreen.approved', { number }) : t('review:reviewScreen.approvedNoNumber') });
+    const approval = result.item.state === 'submitted' ? result.item.approval : null;
+    toast({
+      tone: 'success',
+      title: approval
+        ? t('review:reviewScreen.levelApproved', { done: approval.done, total: approval.total })
+        : number ? t('review:reviewScreen.approved', { number }) : t('review:reviewScreen.approvedNoNumber'),
+    });
     await moveOn();
   }
 

@@ -6,6 +6,7 @@ import { bankingOnAccountRoutes } from './banking.on-account.routes.js';
 import { bankingReconciliationRoutes } from './banking.reconciliation.routes.js';
 import { bankingSalesReceiptsRoutes } from './banking.sales-receipts.routes.js';
 import { bankingSettlementsRoutes } from './banking.settlements.routes.js';
+import './banking.year-end-check.js';
 import type { FastifyPluginAsyncZod } from '../../common/http.js';
 
 /**
