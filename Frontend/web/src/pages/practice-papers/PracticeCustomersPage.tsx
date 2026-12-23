@@ -15,10 +15,9 @@ import { useListQueryParams } from '../../shared/hooks/useListQueryParams.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { translateApiError, useAppTranslation } from '../../shared/i18n/index.js';
 import { formatDate, formatDateTime, formatMonth } from '../../shared/lib/dates.js';
-import { ApiErrorState, Button, DataTable, EmptyState, FilterBar, Pagination, Select, StatCard, StatusChip, Tooltip, toast } from '../../shared/ui/index.js';
+import { ApiErrorState, Button, DataTable, EmptyState, Select, StatCard, StatusChip, Tooltip, toast } from '../../shared/ui/index.js';
 import type { StatCardTone } from '../../shared/ui/index.js';
 
-const ALL = 'all';
 const TILES: { show: PracticeCustomerFilter | null; count: 'customers' | 'withNewPapers' | 'nothingSent' | 'noLogin'; icon: typeof Users; tone: StatCardTone }[] = [
   { show: null, count: 'customers', icon: Users, tone: 'primary' },
   { show: 'new_papers', count: 'withNewPapers', icon: Inbox, tone: 'info' },
@@ -199,55 +198,45 @@ export function PracticeCustomersPage() {
         ))}
       </div>
 
-      <FilterBar
-        search={{ value: params.searchInput, onChange: params.setSearchInput, placeholder: t('portal:customers.search') }}
-        chips={[
-          ...(show ? [{ key: 'show', label: t(`portal:customers.show.${show}`), onRemove: () => params.setFilter('show', null) }] : []),
-          ...(size ? [{ key: 'size', label: t(`portal:size.${size}`), onRemove: () => params.setFilter('size', null) }] : []),
-        ]}
-        onClearAll={params.clearFilters}
-        resultCount={data ? t('portal:customers.count', { count: data.total }) : undefined}
-        quick={
-          <div className="w-44">
-            <Select aria-label={t('portal:filter.month')} value={period} onValueChange={(value) => params.setFilter('month', value)} options={recentPeriods().map((value) => ({ value, label: formatMonth(value, i18n.language) }))} />
-          </div>
-        }
-      >
-        <div className="w-full md:w-52">
-          <Select
-            aria-label={t('portal:customers.showLabel')}
-            value={show ?? ALL}
-            onValueChange={(value) => params.setFilter('show', value === ALL ? null : value)}
-            options={[{ value: ALL, label: t('portal:customers.show.all') }, ...PRACTICE_CUSTOMER_FILTERS.map((value) => ({ value, label: t(`portal:customers.show.${value}`) }))]}
-          />
-        </div>
-        <div className="w-full md:w-40">
-          <Select
-            aria-label={t('portal:column.size')}
-            value={size ?? ALL}
-            onValueChange={(value) => params.setFilter('size', value === ALL ? null : value)}
-            options={[{ value: ALL, label: t('portal:size.all') }, ...[...CUSTOMER_SIZES, 'unset' as const].map((value) => ({ value, label: t(`portal:size.${value}`) }))]}
-          />
-        </div>
-        <div className="w-full md:w-48">
-          <Select
-            aria-label={t('portal:customers.orderLabel')}
-            value={sort}
-            onValueChange={(value) => params.setFilter('order', value === 'name' ? null : value)}
-            options={PRACTICE_CUSTOMER_SORTS.map((value) => ({ value, label: t(`portal:customers.order.${value}`) }))}
-          />
-        </div>
-      </FilterBar>
-
-      {query.isError && !data ? (
-        <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('portal:customers.what')} />
-      ) : (
         <DataTable
           columns={columns}
           data={rows}
           loading={query.isPending}
-          sort={null}
-          onSortChange={() => undefined}
+          error={query.isError && !data ? <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('portal:customers.what')} /> : undefined}
+          search={{ value: params.searchInput, onChange: params.setSearchInput, placeholder: t('portal:customers.search') }}
+          filters={{
+            fields: [
+              { type: 'select', name: 'show', label: t('portal:customers.showLabel'), placeholder: t('portal:customers.show.all'), options: PRACTICE_CUSTOMER_FILTERS.map((value) => ({ value, label: t(`portal:customers.show.${value}`) })) },
+              { type: 'select', name: 'size', label: t('portal:column.size'), placeholder: t('portal:size.all'), options: [...CUSTOMER_SIZES, 'unset' as const].map((value) => ({ value, label: t(`portal:size.${value}`) })) },
+            ],
+            values: { show, size },
+            onApply: params.setFilters,
+          }}
+          toolbarStart={
+            <>
+              <div className="w-44">
+                <Select aria-label={t('portal:filter.month')} value={period} onValueChange={(value) => params.setFilter('month', value)} options={recentPeriods().map((value) => ({ value, label: formatMonth(value, i18n.language) }))} />
+              </div>
+              <div className="w-52">
+                <Select
+                  aria-label={t('portal:customers.orderLabel')}
+                  value={sort}
+                  onValueChange={(value) => params.setFilter('order', value === 'name' ? null : value)}
+                  options={PRACTICE_CUSTOMER_SORTS.map((value) => ({ value, label: t(`portal:customers.order.${value}`) }))}
+                />
+              </div>
+            </>
+          }
+          resultCount={data ? t('portal:customers.count', { count: data.total }) : undefined}
+          pagination={{
+            enabled: data !== undefined && data.total > 0,
+            page: data?.page ?? 1,
+            pageSize: data?.pageSize ?? params.pageSize,
+            total: data?.total ?? 0,
+            totalPages: data?.totalPages ?? 1,
+            onPageChange: params.setPage,
+            onPageSizeChange: params.setPageSize,
+          }}
           getRowId={(c) => c.id}
           onRowClick={(c) => void open(c, '/papers')}
           maxHeight="none"
@@ -283,11 +272,6 @@ export function PracticeCustomersPage() {
             )
           }
         />
-      )}
-      {data && data.total > 0 ? (
-        <Pagination page={data.page} pageSize={data.pageSize} total={data.total} totalPages={data.totalPages} onPageChange={params.setPage} onPageSizeChange={params.setPageSize} />
-      ) : null}
-
       {chosen.length > 0 ? (
         <div role="status" className="sticky bottom-4 z-20 mx-auto flex w-full max-w-3xl flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-surface-elevated px-4 py-3 shadow-lg">
           <span className="text-sm font-medium text-text">{t('portal:customers.selected', { count: chosen.length })}</span>

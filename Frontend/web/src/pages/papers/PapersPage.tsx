@@ -8,8 +8,8 @@ import { useListQueryParams } from '../../shared/hooks/useListQueryParams.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { useAppTranslation } from '../../shared/i18n/index.js';
 import { useSessionStore } from '../../shared/model/session.store.js';
-import { ApiErrorState, Button, EmptyState, PageContainer, PageHeader, Pagination, Skeleton } from '../../shared/ui/index.js';
-import { PAPER_FILTER_KEYS, PaperFilters, paperQueryOf } from '../../widgets/paper-filters/index.js';
+import { ApiErrorState, Button, EmptyState, PageContainer, PageHeader, Skeleton } from '../../shared/ui/index.js';
+import { PAPER_FILTER_KEYS, paperQueryOf, usePaperList } from '../../widgets/paper-list/index.js';
 import { PaperTable } from '../../widgets/paper-table/index.js';
 import { PapersByMonth } from '../../widgets/papers-by-month/index.js';
 
@@ -29,6 +29,7 @@ export function PapersPage() {
   const params = useListQueryParams({ allowedSortKeys: [], filterKeys: PAPER_FILTER_KEYS, defaultPageSize: 25 });
   const query = paperQueryOf(params, null);
   const list = usePapers(query);
+  const settings = usePaperList({ params, query, usual: null, side, data: list.data, searchPlaceholder: t('portal:papers.search') });
   const summary = usePapersSummary();
   const [sending, setSending] = useState<{ kind?: PortalUploadKind; period?: string } | null>(null);
 
@@ -45,18 +46,6 @@ export function PapersPage() {
     <PageContainer width="wide">
       <PageHeader icon={Inbox} title={t('portal:papers.title')} description={t(`portal:papers.description.${side}`)} primaryAction={sendButton} />
       {summary.isPending ? <Skeleton className="h-64 w-full" /> : summary.data ? <PapersByMonth months={summary.data.months} onSend={canSend ? (kind, period) => setSending({ kind, period }) : undefined} /> : null}
-      <PaperFilters
-        params={params}
-        query={query}
-        usual={null}
-        side={side}
-        counts={data?.counts}
-        searchPlaceholder={t('portal:papers.search')}
-        resultCount={data ? t('portal:papers.count', { count: data.total }) : undefined}
-      />
-      {list.isError && !data ? (
-        <ApiErrorState error={list.error} onRetry={() => void list.refetch()} what={t('portal:papers.what')} />
-      ) : (
         <PaperTable
           papers={(data?.data ?? []).map((p) => ({ ...p, company: { id: companyId, name: companyName } }))}
           loading={list.isPending}
@@ -65,6 +54,8 @@ export function PapersPage() {
           // With no accounting firm behind the company, its own people finish the papers.
           canMark={canMark && (fromFirm || summary.data?.accountant === null)}
           downloadFrom={{ companyId }}
+          list={settings}
+          error={list.isError && !data ? <ApiErrorState error={list.error} onRetry={() => void list.refetch()} what={t('portal:papers.what')} /> : undefined}
           emptyState={
             filtered ? (
               <EmptyState
@@ -81,10 +72,6 @@ export function PapersPage() {
             )
           }
         />
-      )}
-      {data && data.total > 0 ? (
-        <Pagination page={data.page} pageSize={data.pageSize} total={data.total} totalPages={data.totalPages} onPageChange={params.setPage} onPageSizeChange={params.setPageSize} />
-      ) : null}
       <SendPapersDialog open={sending !== null} onOpenChange={(open) => !open && setSending(null)} kind={sending?.kind} period={sending?.period} accountant={summary.data?.accountant ?? null} />
     </PageContainer>
   );

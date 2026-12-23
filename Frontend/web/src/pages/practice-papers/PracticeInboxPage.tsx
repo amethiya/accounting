@@ -5,8 +5,9 @@ import { PRACTICE_CUSTOMER_LOGINS_PATH, useFirmPapers } from '../../entities/cus
 import { useListQueryParams } from '../../shared/hooks/useListQueryParams.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { useAppTranslation } from '../../shared/i18n/index.js';
-import { ApiErrorState, Button, EmptyState, Pagination } from '../../shared/ui/index.js';
-import { PAPER_FILTER_KEYS, PaperFilters, paperQueryOf } from '../../widgets/paper-filters/index.js';
+import { ApiErrorState, Button, EmptyState } from '../../shared/ui/index.js';
+import type { FilterField } from '../../shared/ui/index.js';
+import { PAPER_FILTER_KEYS, paperQueryOf, usePaperList } from '../../widgets/paper-list/index.js';
 import { PaperTable } from '../../widgets/paper-table/index.js';
 
 /** Only a real id reaches the server; anything else in the address bar is ignored. */
@@ -26,21 +27,14 @@ export function PracticeInboxPage() {
   const narrowed = params.search !== '' || query.kind !== undefined || query.period !== undefined || companyId !== undefined;
   const never = data !== undefined && !narrowed && data.counts.new + data.counts.done + data.counts.resend === 0;
 
+  // One customer is chosen by coming from that customer (the list, an alert), so it is a tag to take off, not a list of a thousand names.
+  const oneCustomer: FilterField[] = companyId
+    ? [{ type: 'select', name: 'customer', label: t('portal:column.customer'), placeholder: t('portal:customers.show.all'), options: [{ value: companyId, label: data?.data[0]?.company.name ?? t('portal:inbox.oneCustomer') }] }]
+    : [];
+  const settings = usePaperList({ params, query, usual: 'new', side: 'accountant', data, searchPlaceholder: t('portal:inbox.search'), extraFields: oneCustomer });
+
   return (
     <>
-      <PaperFilters
-        params={params}
-        query={query}
-        usual="new"
-        side="accountant"
-        counts={data?.counts}
-        searchPlaceholder={t('portal:inbox.search')}
-        resultCount={data ? t('portal:papers.count', { count: data.total }) : undefined}
-        extraChips={companyId ? [{ key: 'customer', label: data?.data[0]?.company.name ?? t('portal:inbox.oneCustomer'), onRemove: () => params.setFilter('customer', null) }] : []}
-      />
-      {list.isError && !data ? (
-        <ApiErrorState error={list.error} onRetry={() => void list.refetch()} what={t('portal:papers.what')} />
-      ) : (
         <PaperTable
           papers={(data?.data ?? []).map((p) => ({ ...p, canRemove: false }))}
           loading={list.isPending}
@@ -48,6 +42,8 @@ export function PracticeInboxPage() {
           showCustomer
           canMark={canMark}
           downloadFrom={{ firmId }}
+          list={settings}
+          error={list.isError && !data ? <ApiErrorState error={list.error} onRetry={() => void list.refetch()} what={t('portal:papers.what')} /> : undefined}
           emptyState={
             never ? (
               <EmptyState
@@ -75,10 +71,6 @@ export function PracticeInboxPage() {
             )
           }
         />
-      )}
-      {data && data.total > 0 ? (
-        <Pagination page={data.page} pageSize={data.pageSize} total={data.total} totalPages={data.totalPages} onPageChange={params.setPage} onPageSizeChange={params.setPageSize} />
-      ) : null}
     </>
   );
 }

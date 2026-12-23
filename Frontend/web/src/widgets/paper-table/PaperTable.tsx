@@ -18,6 +18,7 @@ import { translateApiError, useAppTranslation } from '../../shared/i18n/index.js
 import { formatDate, formatDateTime, formatMonth } from '../../shared/lib/dates.js';
 import { saveBlob } from '../../shared/lib/download.js';
 import { Button, ConfirmDialog, DataTable, toast } from '../../shared/ui/index.js';
+import type { PaperListSettings } from '../paper-list/index.js';
 
 export interface PaperTableProps {
   papers: PaperItem[];
@@ -28,10 +29,14 @@ export interface PaperTableProps {
   canMark: boolean;
   downloadFrom: { companyId: string } | { firmId: string };
   emptyState: ReactNode;
+  /** Takes the place of the rows when the list could not be loaded. */
+  error?: ReactNode;
+  /** Search, filters and pages, from `usePaperList`. */
+  list: PaperListSettings;
 }
 
 /** Papers as rows: open one large, or tick several to download, finish or ask for again together. Used by the customer, by the accountant inside a customer, and by the firm's inbox. */
-export function PaperTable({ papers, loading, side, showCustomer, canMark, downloadFrom, emptyState }: PaperTableProps) {
+export function PaperTable({ papers, loading, side, showCustomer, canMark, downloadFrom, emptyState, error, list }: PaperTableProps) {
   const { t, i18n } = useAppTranslation(['portal', 'common']);
   const invalidate = useInvalidatePapers();
   const openInBooks = useOpenInBooks();
@@ -201,8 +206,8 @@ export function PaperTable({ papers, loading, side, showCustomer, canMark, downl
         columns={columns}
         data={papers}
         loading={loading}
-        sort={null}
-        onSortChange={() => undefined}
+        error={error}
+        {...list}
         getRowId={(p) => p.id}
         onRowClick={open}
         emptyState={emptyState}
