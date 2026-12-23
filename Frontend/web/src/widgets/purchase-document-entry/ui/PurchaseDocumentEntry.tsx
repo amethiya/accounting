@@ -573,7 +573,7 @@ export function PurchaseDocumentEntry({
           </p>
         ) : null}
 
-        <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_22rem] xl:items-start">
+        <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_22rem] xl:items-start xl:group-data-[paper-beside=true]/shell:grid-cols-1">
         <div className="flex min-w-0 flex-col gap-6">
         <SectionCard title={order ? t('purchase:order.entry.section.supplier') : t('purchase:entry.section.supplier')}>
         <div className="grid gap-4 md:grid-cols-2 2xl:grid-cols-3">

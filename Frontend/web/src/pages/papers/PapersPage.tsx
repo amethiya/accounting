@@ -1,9 +1,12 @@
+import { PORTAL_UPLOAD_KINDS } from '@books/shared';
 import type { PortalUploadKind } from '@books/shared';
 import { Inbox, Upload } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 
-import { usePapers, usePapersCompanyId, usePapersSummary } from '../../entities/customer-paper/index.js';
+import { isPeriod, usePapers, usePapersCompanyId, usePapersSummary } from '../../entities/customer-paper/index.js';
 import { SendPapersDialog } from '../../features/send-papers/index.js';
+import { useCompanyName } from '../../features/switch-acting-context/index.js';
 import { useListQueryParams } from '../../shared/hooks/useListQueryParams.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { useAppTranslation } from '../../shared/i18n/index.js';
@@ -25,13 +28,32 @@ export function PapersPage() {
   // The owner of the company holds every right too, but is still the one who sends.
   const fromFirm = useSessionStore((s) => s.via !== null && s.via.scopeType !== 'company');
   const side = fromFirm ? 'accountant' : 'customer';
-  const companyName = useSessionStore((s) => s.via?.name ?? '');
+  const companyName = useCompanyName(companyId).data ?? '';
   const params = useListQueryParams({ allowedSortKeys: [], filterKeys: PAPER_FILTER_KEYS, defaultPageSize: 25 });
   const query = paperQueryOf(params, null);
   const list = usePapers(query);
   const settings = usePaperList({ params, query, usual: null, side, data: list.data, searchPlaceholder: t('portal:papers.search') });
   const summary = usePapersSummary();
   const [sending, setSending] = useState<{ kind?: PortalUploadKind; period?: string } | null>(null);
+
+  // A link such as /papers?send=bank_statement&month=2026-11 opens the send window once, then leaves the address clean.
+  const [address, setAddress] = useSearchParams();
+  const asked = address.get('send');
+  useEffect(() => {
+    if (asked === null) return;
+    const kind = PORTAL_UPLOAD_KINDS.find((k) => k === asked);
+    const month = address.get('month') ?? undefined;
+    if (canSend) setSending({ ...(kind ? { kind } : {}), ...(isPeriod(month) ? { period: month } : {}) });
+    setAddress(
+      (current) => {
+        const next = new URLSearchParams(current);
+        next.delete('send');
+        next.delete('month');
+        return next;
+      },
+      { replace: true },
+    );
+  }, [asked, address, canSend, setAddress]);
 
   const data = list.data;
   const filtered = params.search !== '' || query.status !== undefined || query.kind !== undefined || query.period !== undefined;

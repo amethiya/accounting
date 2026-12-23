@@ -80,7 +80,7 @@ export function PracticeHome() {
         <p className="text-sm text-text-muted">{t('practice.noFirm')}</p>
       ) : (
         <>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:[grid-template-columns:repeat(auto-fit,minmax(12rem,1fr))]">
             {visible.has(CLIENTS_LEAF) ? <ClientsCard firmId={firmId} /> : null}
             {visible.has(REVIEW_LEAF) ? (
               dashboard.isError ? (

@@ -20,7 +20,8 @@ export function GstStatusCard({ firmId }: { firmId: string }) {
       label={label}
       icon={BadgeIndianRupee}
       {...(summary ? { description: t('practice.gst.hint', { count: summary.pending, period: formatGstPeriod(period, htmlLang(i18n.language)) }) } : {})}
-      value={summary ? <span className={summary.overdue > 0 ? 'text-danger' : undefined}>{summary.overdue}</span> : '—'}
+      tone="danger"
+      value={summary ? summary.overdue : '—'}
       loading={!summary}
       href={summary && summary.overdue > 0 ? `/practice/gst?period=${period}&status=overdue` : `/practice/gst?period=${period}`}
       linkComponent={Link}
