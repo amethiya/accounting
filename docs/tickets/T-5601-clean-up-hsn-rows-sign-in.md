@@ -12,4 +12,4 @@
 
 - `Backend/api/tests/integration/auth-session-cookie.test.ts`: cookie flags, refresh, wrong portal, wrong user, logout, phone app, allowed pages, both replaced-session cases.
 - `Frontend/{web,admin}/src/shared/api/session-refresh.test.ts`, `Frontend/web/src/pages/gst-hsn-summary/HsnSummaryPage.test.tsx` (450 rows).
-- Not tried in a browser (CLAUDE.md pauses browser testing). To check: sign in to both portals, reload, sign out, open a partner brand address.
+- Tried in Chromium: both portals signed in side by side, three reloads, two tabs at once, a second device replacing the first, sign-out, a session stored by the old version, and a partner brand address. All 17 checks passed with no console errors. The HSN pages were checked by tests only.
