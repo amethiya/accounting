@@ -6,6 +6,7 @@ import { authAuditEvent, buildActor, recordAudit } from './audit.js';
 import * as repo from './auth.repository.js';
 import { deriveDeviceLabel } from './device-label.js';
 import { decryptMfaSecret, encryptMfaSecret } from './mfa-crypto.js';
+import { afterCommit } from '../../common/after-commit.js';
 import { AUDIT_ACTIONS } from '../../common/audit-contract.js';
 import type { ScopeType, TenancyContext } from '../../common/context.js';
 import { AppError } from '../../common/errors.js';
@@ -394,8 +395,9 @@ export async function logout(sessionId: string, userId: string, meta: RequestMet
 
 async function revokeEverySessionFor(
   userId: string,
-  reason: 'password_change' | 'mfa_reset',
+  reason: 'password_change' | 'mfa_reset' | 'admin',
   meta: RequestMeta,
+  actorUserId: string = userId,
 ): Promise<void> {
   const revokedIds = await repo.revokeAllSessions(userId, reason);
   for (const sid of revokedIds) {
@@ -403,7 +405,7 @@ async function revokeEverySessionFor(
     await publishSessionRevoked(sid, reason);
     await recordAudit(
       authAuditEvent(AUDIT_ACTIONS.SESSION_REVOKED, { entityType: 'user_session', entityId: sid, summary: { reason } }),
-      buildActor(actorContext(meta), userId),
+      buildActor(actorContext(meta), actorUserId),
     );
   }
 }
@@ -657,4 +659,26 @@ export async function adminRevokeSession(
       buildActor(actorContext(meta), actorUserId),
     );
   }
+}
+
+// ---------------------------------------------------------------- the platform's own controls (M46)
+
+/** Signs a person out of every device. Runs after COMMIT when `client` is the request's, so a rollback signs nobody out. */
+export function signOutEverywhere(client: PoolClient, userId: string, meta: RequestMeta, actorUserId: string): void {
+  afterCommit(client, () => revokeEverySessionFor(userId, 'admin', meta, actorUserId));
+}
+
+/**
+ * Stops or allows a person's sign-in on the whole platform; roles stay as they are. Returns false when there was nothing
+ * to change. The caller has already proven platform authority over this person.
+ */
+export async function setSignInAllowed(client: PoolClient, userId: string, allowed: boolean, meta: RequestMeta, actorUserId: string): Promise<boolean> {
+  const changed = await repo.setSignInAllowed(client, userId, allowed);
+  if (changed && !allowed) signOutEverywhere(client, userId, meta, actorUserId);
+  return changed;
+}
+
+/** Ends the wait after too many wrong passwords. */
+export async function unlockAccount(client: PoolClient, userId: string): Promise<boolean> {
+  return repo.unlockAccount(client, userId);
 }

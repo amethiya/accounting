@@ -104,6 +104,7 @@
     "RBAC_SYSTEM_ROLE_NOT_EDITABLE": "This is a built-in role. It can be copied but not edited.",
     "RBAC_ROLE_ALREADY_ASSIGNED": "This user already has that role here.",
     "USERS_MEMBER_NOT_FOUND": "This person is not a member here.",
+    "USERS_PLATFORM_STAFF_ELSEWHERE": "This person is on the platform team. Change their access under Platform users.",
     "USERS_MANAGED_BY_CLIENT": "This company's users are managed by the company itself.",
     "USERS_CANNOT_DEACTIVATE_SELF": "You can't deactivate yourself.",
     "USERS_MEMBER_ALREADY_DEACTIVATED": "This person is already deactivated.",
