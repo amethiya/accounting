@@ -1,5 +1,5 @@
 import { BOOK_IMPORT_BUSY } from '@books/shared';
-import type { BookImportStatus } from '@books/shared';
+import type { BookImportStatus, ImportPurpose } from '@books/shared';
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import {
@@ -20,12 +20,12 @@ import { usePermission } from '../../../shared/hooks/usePermission.js';
 const POLL_MS = 2000;
 export const isBookImportBusy = (status: BookImportStatus | undefined): boolean => status !== undefined && BOOK_IMPORT_BUSY.includes(status);
 
-export function useBookImports(page: number, pageSize: number) {
+export function useBookImports(purpose: ImportPurpose, page: number, pageSize: number) {
   const companyKey = useCompanyKey();
   const allowed = usePermission('imports.view');
   return useQuery({
-    queryKey: bookImportKeys.list(companyKey, page, pageSize),
-    queryFn: ({ signal }) => listBookImports({ page, pageSize }, signal),
+    queryKey: bookImportKeys.list(companyKey, purpose, page, pageSize),
+    queryFn: ({ signal }) => listBookImports({ purpose, page, pageSize }, signal),
     enabled: allowed && companyKey !== '',
     staleTime: 0,
     placeholderData: keepPreviousData,

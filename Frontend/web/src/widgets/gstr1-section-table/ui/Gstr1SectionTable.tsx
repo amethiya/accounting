@@ -1,7 +1,7 @@
 import type { Gstr1DocRow, Gstr1HsnRow, Gstr1SectionResponse } from '@books/shared';
 import { FileSearch } from 'lucide-react';
 
-import { b2csColumns, docColumns, docsColumns, hsnColumns, nilColumns, totalCells } from './columns.js';
+import { b2csColumns, docColumns, docsColumns, ecoColumns, hsnColumns, nilColumns, totalCells } from './columns.js';
 import { filterHsnRows } from './filterHsnRows.js';
 import type { HsnSplitFilter } from './filterHsnRows.js';
 import { useGstTranslation } from '../../../shared/i18n/index.js';
@@ -23,7 +23,7 @@ export interface Gstr1SectionTableProps {
 const noop = () => undefined;
 
 /**
- * One table for all nine GSTR-1 sections, each with its own column set (T-1912 D3). Presentational: the page owns the query,
+ * One table for all ten GSTR-1 sections, each with its own column set (T-1912 D3). Presentational: the page owns the query,
  * the paging and the search. Money is formatted from the server's decimal strings; totals come from the server or `sumMoney`.
  */
 export function Gstr1SectionTable({ data, loading, periodLabel, hsnSplit = 'all', hsnPrefix = '' }: Gstr1SectionTableProps) {
@@ -118,6 +118,16 @@ export function Gstr1SectionTable({ data, loading, periodLabel, hsnSplit = 'all'
     }
     case 'docs':
       return <DataTable {...common} columns={docsColumns(t)} data={data.rows} getRowId={(r) => `${r.docType}|${r.seriesKey}|${r.from}`} />;
+    case 'eco':
+      return (
+        <DataTable
+          {...common}
+          columns={ecoColumns(t)}
+          data={data.rows}
+          getRowId={(r) => r.shopId}
+          {...(data.rows.length > 0 ? { totals: { label: t('gst:gstr1.totals.section'), cells: totalCells(data.totals, false) } } : {})}
+        />
+      );
     default:
       return null;
   }

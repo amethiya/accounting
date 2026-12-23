@@ -46,11 +46,11 @@ ALTER TABLE sales_documents
 CREATE INDEX sales_documents_agent_idx ON sales_documents (company_id, agent_id, date) WHERE agent_id IS NOT NULL;
 --> statement-breakpoint
 
--- The 0023 guard, with one addition: agent_id and agent_commission_percent.
+-- The 0086 guard, with one addition: agent_id and agent_commission_percent.
 CREATE OR REPLACE FUNCTION sales_documents_guard() RETURNS trigger
 LANGUAGE plpgsql SET search_path = public AS $$
 DECLARE
-  v_status_cols text[] := ARRAY['status','version','updated_by','updated_at','voided_by','voided_at','void_reason'];
+  v_status_cols text[] := ARRAY['status','version','updated_by','updated_at','voided_by','voided_at','void_reason','withdrawn'];
   v_agent_cols text[] := ARRAY['agent_id','agent_commission_percent','version','updated_by','updated_at'];
   v_issued_cols text[] := ARRAY['agent_id','agent_commission_percent','quotation_outcome','closed_at','closed_by','close_reason','version','updated_by','updated_at'];
 BEGIN

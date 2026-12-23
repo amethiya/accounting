@@ -29,6 +29,7 @@ Full history: `docs/progress-history.md` · Ticket-level events: `docs/build-log
 - M5 Sales, T-1321 to T-1323: proforma invoices, packing lists, invoice designer, agents and agent reports; built with tests 2026-12-23 (migrations 0095 to 0097), tried in a browser, awaiting review.
 - M42 Monthly paper list, sign-off and papers by WhatsApp, T-5502 to T-5504: built with tests 2026-12-23 (migrations 0107 to 0109), tried in a browser, awaiting review. WhatsApp waits for a verified number (`docs/whatsapp-setup.md`).
 - M14 Batches, expiry dates and serial numbers, T-5801, and M36 Job work, T-5802: built with tests 2026-12-23 (migrations 0098, 0099), not looked at in a browser, awaiting review.
+- M15 and M12, T-5701 to T-5703: sales and purchases from Excel, online shop sales, draft bills from GSTR-2B; built with tests 2026-12-23 (migrations 0086, 0087), tried in a browser, awaiting review. Waiting for real files from the shops.
 
 ## In progress
 - M16 Alerts and email copies, step 26 (T-2601): built, no reviewer verdict yet. Real email waits for a mail provider.

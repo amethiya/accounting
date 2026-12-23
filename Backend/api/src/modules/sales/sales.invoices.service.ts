@@ -62,7 +62,7 @@ export async function post(ctx: SalesCtx, id: string, body: Pick<SalesPostBody, 
       referenceDate: header.date,
       narration: null,
       source: SOURCE(id),
-      numbering: { assigned },
+      numbering: { assigned: await voucherNumberOf(ctx, header, assigned, financialYear.token) },
     },
     { makerUserId: header.createdBy, approvedBy: ctx.actor.userId },
   );
@@ -93,10 +93,20 @@ export async function post(ctx: SalesCtx, id: string, body: Pick<SalesPostBody, 
 }
 
 /**
+ * The voucher takes the invoice's number. One that was numbered elsewhere (K3) may meet a voucher that has it already,
+ * from another year or from an import that was undone, so its voucher gets the nearest free one.
+ */
+async function voucherNumberOf(ctx: SalesCtx, header: repo.HeaderRow, assigned: { number: string; seriesKey: string; seq: number }, fyToken: string): Promise<typeof assigned> {
+  if (header.number === null) return assigned;
+  const stem = assigned.seriesKey === INVOICE_SPEC.seriesKey ? assigned.number : `IMP/${fyToken}/${assigned.number}`;
+  return { ...assigned, number: await accountingService.freeVoucherNumber(ctx, stem) };
+}
+
+/**
  * D8: void (cancel) a posted invoice. The voucher and the stock movements are voided, the number
  * stays in the series. The caller checked `sales.delete` and the practice-control gate.
  */
-export async function voidInvoice(ctx: SalesCtx, id: string, body: SalesVoidBody): Promise<{ warnings: SalesIssue[] }> {
+export async function voidInvoice(ctx: SalesCtx, id: string, body: SalesVoidBody, opts: { withdraw?: boolean } = {}): Promise<{ warnings: SalesIssue[] }> {
   const header = await core.lockDocument(ctx, INVOICE_SPEC, id);
   core.assertState(header, 'posted', 'voided', body.expectedVersion);
   const live = await repo.countLiveCreditNotes(ctx.client, ctx.companyId, id);
@@ -108,7 +118,7 @@ export async function voidInvoice(ctx: SalesCtx, id: string, body: SalesVoidBody
   await accountingService.voidVoucher(ctx, header.voucherId, { expectedVersion: voucherRef.version, reason: body.reason, viaSourceModule: 'sales' });
 
   const voided = await inventoryService.voidMovements(ctx, SOURCE(id), body.reason);
-  await repo.markVoided(ctx.client, ctx.companyId, id, ctx.actor.userId, body.reason);
+  await (opts.withdraw ? repo.markWithdrawn : repo.markVoided)(ctx.client, ctx.companyId, id, ctx.actor.userId, body.reason);
   if (await reviewService.getReviewHead(ctx.client, ctx.companyId, 'sales_invoice', id)) {
     await reviewService.markVoided(ctx, 'sales_invoice', id, body.reason);
   }

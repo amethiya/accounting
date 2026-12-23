@@ -497,7 +497,9 @@
     "late_credit_note": "Late credit note",
     "pending_documents": "Documents not yet posted",
     "pos_other_territory": "Supply to other territory",
-    "advances_not_reported": "Advances not reported"
+    "advances_not_reported": "Advances not reported",
+    "shop_gstin_missing": "Online shop has no GSTIN",
+    "shop_number_missing": "Shop sales without an invoice number"
   },
   "gstReadinessSeverity": {
     "error": "Errors",
@@ -513,7 +515,8 @@
     "exp": "Exports",
     "nil": "Nil, exempt, non-GST",
     "hsn": "HSN summary",
-    "docs": "Documents issued"
+    "docs": "Documents issued",
+    "eco": "Online shops"
   },
   "gstUqcSource": {
     "mapping": "Mapped",

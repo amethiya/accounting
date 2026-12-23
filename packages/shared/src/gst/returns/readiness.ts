@@ -13,6 +13,8 @@ export const READINESS_CODES = [
   'pending_documents',
   'pos_other_territory',
   'advances_not_reported',
+  'shop_gstin_missing',
+  'shop_number_missing',
 ] as const;
 export const readinessCode = z.enum(READINESS_CODES);
 export type ReadinessCode = z.infer<typeof readinessCode>;
@@ -33,12 +35,14 @@ export const READINESS_SEVERITY: Readonly<Record<ReadinessCode, ReadinessSeverit
   pending_documents: 'info',
   pos_other_territory: 'info',
   advances_not_reported: 'info',
+  shop_gstin_missing: 'error',
+  shop_number_missing: 'warning',
 };
 
 export const READINESS_SAMPLE_MAX = 20;
 
 export const readinessSample = z.object({
-  kind: z.enum(['sales_invoice', 'credit_note', 'tax_rate', 'unit', 'item']),
+  kind: z.enum(['sales_invoice', 'credit_note', 'tax_rate', 'unit', 'item', 'shop']),
   id: z.string().nullable(),
   label: z.string(),
   date: z.string().nullable(),

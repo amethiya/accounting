@@ -497,7 +497,9 @@
     "late_credit_note": "देर से बना क्रेडिट नोट",
     "pending_documents": "दस्तावेज़ अभी पोस्ट नहीं हुए",
     "pos_other_territory": "अन्य क्षेत्र को आपूर्ति",
-    "advances_not_reported": "अग्रिम रिपोर्ट नहीं हुए"
+    "advances_not_reported": "अग्रिम रिपोर्ट नहीं हुए",
+    "shop_gstin_missing": "ऑनलाइन दुकान का GSTIN नहीं है",
+    "shop_number_missing": "बिना इनवॉइस नंबर की दुकान बिक्री"
   },
   "gstReadinessSeverity": {
     "error": "त्रुटियाँ",
@@ -513,7 +515,8 @@
     "exp": "निर्यात",
     "nil": "Nil, छूट, गैर-GST",
     "hsn": "HSN सारांश",
-    "docs": "जारी दस्तावेज़"
+    "docs": "जारी दस्तावेज़",
+    "eco": "ऑनलाइन दुकानें"
   },
   "gstUqcSource": {
     "mapping": "तय किया गया",

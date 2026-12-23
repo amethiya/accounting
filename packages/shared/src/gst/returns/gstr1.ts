@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { readinessCheckSummary } from './readiness.js';
 
 /** T-1902: the GSTR-1 working contracts. Every money and quantity value is a decimal string. */
-export const GSTR1_SECTIONS = ['b2b', 'b2cl', 'b2cs', 'cdnr', 'cdnur', 'exp', 'nil', 'hsn', 'docs'] as const;
+export const GSTR1_SECTIONS = ['b2b', 'b2cl', 'b2cs', 'cdnr', 'cdnur', 'exp', 'nil', 'hsn', 'docs', 'eco'] as const;
 export const gstr1Section = z.enum(GSTR1_SECTIONS);
 export type Gstr1Section = z.infer<typeof gstr1Section>;
 
@@ -64,6 +64,8 @@ export const gstr1DocRow = z.object({
   sgst: money,
   cess: money,
   original: z.object({ number: z.string(), date: z.string() }).optional(),
+  /** The document came in through an online shop's sales file: it has no page of its own in the app. */
+  viaShop: z.boolean().optional(),
   subType: z.enum(['B2CL', 'EXPWP', 'EXPWOP', 'WPAY', 'WOPAY', 'R']).optional(),
 });
 export type Gstr1DocRow = z.infer<typeof gstr1DocRow>;
@@ -116,6 +118,23 @@ export const gstr1DocsRow = z.object({
 });
 export type Gstr1DocsRow = z.infer<typeof gstr1DocsRow>;
 
+/**
+ * Table 14(a): what was sold through each online shop that collects tax at source, net of returns. The same sales are also
+ * in Tables 4 to 10, so this section is never added to the return's totals.
+ */
+export const gstr1EcoRow = z.object({
+  shopId: z.string().uuid(),
+  shopName: z.string(),
+  /** Null = not entered yet; the row then stays out of the files. */
+  shopGstin: z.string().nullable(),
+  taxable: money,
+  igst: money,
+  cgst: money,
+  sgst: money,
+  cess: money,
+});
+export type Gstr1EcoRow = z.infer<typeof gstr1EcoRow>;
+
 export const GSTR1_PAGE_SIZE_MAX = 200;
 export const gstr1SectionQuery = z.object({
   period: periodParam,
@@ -140,5 +159,6 @@ export const gstr1SectionResponse = z.discriminatedUnion('section', [
   sectionResponse('nil', gstr1NilRow),
   sectionResponse('hsn', gstr1HsnRow),
   sectionResponse('docs', gstr1DocsRow),
+  sectionResponse('eco', gstr1EcoRow),
 ]);
 export type Gstr1SectionResponse = z.infer<typeof gstr1SectionResponse>;

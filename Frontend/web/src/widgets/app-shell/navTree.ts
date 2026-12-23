@@ -104,6 +104,8 @@ export type NavLeafId =
   | 'costCentres'
   | 'budgets'
   | 'importBooks'
+  | 'importDocuments'
+  | 'onlineSales'
   | 'exportBooks'
   | 'accountingSettings'
   | 'reports'
@@ -264,6 +266,7 @@ export const NAV_SECTIONS: NavSection[] = [
       { id: 'creditNotes', path: '/sales/credit-notes', permission: 'sales.view' },
       { id: 'recurringInvoices', path: '/sales/recurring', permission: 'sales.view', feature: 'sales.recurringInvoices' },
       { id: 'agents', path: '/sales/agents', permission: 'sales.view', feature: 'sales.salesAgents' },
+      { id: 'onlineSales', path: '/online-sales', permission: 'imports.view' },
       { id: 'counter', path: '/pos/counter', permission: 'pos.view', feature: 'module.pos', matchPrefixes: ['/pos'] },
       { id: 'leads', path: '/leads/board', permission: 'crm.view', feature: 'module.crm', matchPrefixes: ['/leads'] },
       { id: 'projects', path: '/projects/list', permission: 'projects.view', feature: 'module.projects', matchPrefixes: ['/projects'] },
@@ -357,6 +360,7 @@ export const NAV_SECTIONS: NavSection[] = [
       { id: 'hsnCodes', path: '/masters/hsn-codes', permission: 'masters.view' },
       { id: 'yearEnd', path: '/accounting/year-end', icon: CalendarCheck, permission: 'accounting.view' },
       { id: 'costCentres', path: '/masters/cost-centres', permission: 'masters.view' },
+      { id: 'importDocuments', path: '/import-documents', permission: 'imports.view' },
       { id: 'importBooks', path: '/import-books', permission: 'imports.view' },
       { id: 'exportBooks', path: '/export-books', permission: 'exports.export' },
       { id: 'accountingSettings', path: '/accounting/settings', permission: 'accounting.view' },

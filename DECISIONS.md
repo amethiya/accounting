@@ -1751,3 +1751,12 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-5802 · Job work posts no journal; bills and invoices are entered as usual — the same choice as manufacturing (Q-MFG-01).
 - T-5802 · Job work uses the manufacturing permissions — the same people do both, and no role has to be set up again.
 - T-5802 · Return-by date is one year for goods; tools and moulds (three years) are left out — few small businesses send them, and they need their own record.
+
+## T-5701 to T-5703
+- T-5701 · In a reviewed company, "post at once" still brings papers in as drafts and says so — the review is never stepped around, and the work is not lost.
+- T-5701 · Tax is worked out by the shared engine and compared with the sheet — an imported invoice behaves like a typed one.
+- T-5702 · Tax of shop sales is taken from the shop's file — the shop issued the invoice, so its figure is the reported one.
+- T-5702 · The books get one sales entry and one returns entry per shop and month — thousands of small orders would bury the ledgers; each order is still kept for GST.
+- T-5702 · Shop sales have no draft stage and are refused in a reviewed company, except to the reviewing firm — a month of orders cannot be checked one by one.
+- T-5702 · Tax collected by the shop is shown, not posted — whether it is credited is only known from the GST portal.
+- T-5703 · A draft from GSTR-2B has one line named by its rate — the file has no items.

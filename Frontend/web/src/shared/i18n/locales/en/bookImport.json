@@ -1,18 +1,19 @@
 {
   "page": {
-    "title": "Bring in old books",
-    "description": "Move accounts, items, opening balances and entries from Tally, BUSY, Miracle or a spreadsheet. Nothing is saved until you check it and agree.",
     "back": "All imports",
-    "what": "This import",
+    "what": "this import",
     "exportLink": "Take your books out"
   },
   "upload": {
-    "from": "Where are your old books?",
     "source": {
       "tally": "Tally",
       "busy": "BUSY",
       "miracle": "Miracle",
-      "other": "Excel or other software"
+      "other": "Excel or other software",
+      "amazon": "Amazon",
+      "flipkart": "Flipkart",
+      "meesho": "Meesho",
+      "otherShop": "Another shop"
     },
     "howTitle": "First, get the files out of {{name}}",
     "steps": {
@@ -39,6 +40,36 @@
         "s2": "If you want your items too, add a sheet with the item name, unit, HSN code and opening stock.",
         "s3": "For entries, use one line per account with the date, voucher number, account, debit and credit.",
         "s4": "Upload the files here. We recognise common column titles and ask about the rest."
+      },
+      "sheet": {
+        "s1": "Use one line for each item sold or bought. Repeat the invoice number on every line of the same invoice.",
+        "s2": "Sales need a date and a customer. Leave the invoice number empty and we give the next number.",
+        "s3": "Purchases need a date, the supplier’s bill number and the supplier. A GSTIN lets you claim the credit.",
+        "s4": "Give a price and a GST rate, or the taxable value with the tax. Keep sales and purchases in separate sheets."
+      },
+      "amazon": {
+        "s1": "In Seller Central open Reports, then Tax Document Library.",
+        "s2": "Under Merchant Tax Reports, make the monthly report for the month you need.",
+        "s3": "Download both files: B2B (buyers with a GSTIN) and B2C (all other buyers).",
+        "s4": "Upload both here together. Leave the files as they are."
+      },
+      "flipkart": {
+        "s1": "In Flipkart Seller Hub open Reports, then Report Centre.",
+        "s2": "Choose Tax reports and ask for the Sales Report of the month.",
+        "s3": "Download the Excel file when it is ready.",
+        "s4": "Upload it here. Leave the sheets as they are."
+      },
+      "meesho": {
+        "s1": "In the Meesho supplier panel open Payments, then Download, then GST Report.",
+        "s2": "Choose the month and download. Open the zip file: it holds a sales file and a returns file.",
+        "s3": "Also download the Tax Invoice report. It holds the invoice numbers the sales file leaves out.",
+        "s4": "Upload all of these files here together."
+      },
+      "otherShop": {
+        "s1": "Download the month’s sales or GST report from the shop as Excel or CSV.",
+        "s2": "It needs the date, the buyer’s state and the taxable value of every sale. Tax, order number and HSN code help too.",
+        "s3": "Returns can be in the same file, with a column that says so or with a minus sign.",
+        "s4": "Upload it here. We ask what each column means in the next step."
       }
     },
     "dropTitle": "Drop your files here, or click to choose",
@@ -49,15 +80,19 @@
       "type": "Choose the .xml files Tally exported, or .xlsx or .csv files.",
       "size": "{{name}} is larger than {{maxMb}} MB. Export a shorter period, for example one year at a time.",
       "mixed": "Bring in Tally files and spreadsheets separately.",
-      "count": "Choose at most {{max}} files at a time."
-    }
+      "count": "Choose at most {{max}} files at a time.",
+      "typeSheet": "Choose .xlsx or .csv files. If you have a zip file, open it and choose the files inside."
+    },
+    "sheetTitle": "How to fill the sheet",
+    "sampleSales": "Download a sales sample",
+    "samplePurchases": "Download a purchases sample",
+    "dropHintSheet": "Up to {{max}} files, .xlsx or .csv, up to {{sheetMb}} MB each. Open zip files first and upload what is inside."
   },
   "history": {
     "title": "Earlier imports",
     "description": "Open one to continue, see what came in, or undo it.",
-    "empty": "No books brought in yet",
     "emptyHint": "Your uploads will be listed here.",
-    "what": "Your imports",
+    "what": "your imports",
     "by": "{{name}}, {{date}}",
     "open": "Open {{name}}"
   },
@@ -84,16 +119,18 @@
   "progress": {
     "label": "Import progress",
     "reading": "Reading your files",
-    "importing": "Bringing in your books",
     "undoing": "Taking everything back out",
-    "count": "{{done}} of {{total}}",
-    "leave": "Large books can take a few minutes. You can leave this page and come back."
+    "count": "{{done}} of {{total}}"
   },
   "kind": {
     "group": "Account groups",
     "account": "Accounts",
     "item": "Items",
-    "entry": "Entries"
+    "entry": "Entries",
+    "invoice": "Invoices",
+    "bill": "Bills",
+    "party": "Customers and suppliers",
+    "shop": "Sales and returns"
   },
   "match": {
     "title": "We need a few answers",
@@ -119,7 +156,10 @@
       "accounts": "Accounts",
       "items": "Items",
       "entries": "Entries",
-      "skip": "Nothing, skip it"
+      "skip": "Nothing, skip it",
+      "sales": "Sales",
+      "purchases": "Purchases",
+      "shop_sales": "Shop sales"
     },
     "headerRow": "Row with the column titles",
     "headerChanged": "Save to read the titles from the new row.",
@@ -165,7 +205,28 @@
       "amount": "Amount",
       "side": "Dr or Cr",
       "narration": "Narration",
-      "reference": "Reference"
+      "reference": "Reference",
+      "party": "Customer or supplier",
+      "item": "Item",
+      "description": "Description",
+      "quantity": "Quantity",
+      "rate": "Price",
+      "discountPercent": "Discount %",
+      "discount": "Discount amount",
+      "taxable": "Taxable value",
+      "igst": "IGST amount",
+      "cgst": "CGST amount",
+      "sgst": "SGST amount",
+      "cess": "Cess amount",
+      "lineTotal": "Total with tax",
+      "documentTotal": "Invoice or bill total",
+      "dueDate": "Due date",
+      "notes": "Notes",
+      "reverseCharge": "Reverse charge (yes or no)",
+      "kind": "Sale or return",
+      "noteDate": "Return date",
+      "noteNumber": "Credit note number",
+      "orderId": "Order number"
     }
   },
   "options": {
@@ -192,8 +253,15 @@
     "entryTotal": "Total of all entries",
     "period": "Entries from {{from}} to {{to}}",
     "openingAsOn": "Opening balances as on {{date}}",
-    "compare": "Compare these totals with the trial balance in your old software before you go on.",
-    "byType": "Entries by kind"
+    "byType": "Entries by kind",
+    "sales": "Sales",
+    "purchases": "Purchases",
+    "number": "How many",
+    "taxable": "Taxable value",
+    "tax": "GST",
+    "total": "Total",
+    "side": "Kind",
+    "periodPapers": "From {{from}} to {{to}}"
   },
   "rows": {
     "title": "Look inside",
@@ -205,7 +273,7 @@
     "kindLabel": "What to look at",
     "empty": "Nothing to show here",
     "emptyHint": "Try another tab or clear the search.",
-    "what": "These rows",
+    "what": "these rows",
     "action": {
       "create": "New",
       "match": "Already here",
@@ -214,7 +282,20 @@
     "lines": "Show the accounts",
     "account": "Account",
     "debit": "Debit",
-    "credit": "Credit"
+    "credit": "Credit",
+    "open": "Open",
+    "items": "Show the items",
+    "item": "Item",
+    "hsn": "HSN",
+    "quantity": "Quantity",
+    "rate": "GST rate",
+    "taxable": "Taxable value",
+    "tax": "GST",
+    "type": {
+      "invoice": "Sale",
+      "credit_note": "Return",
+      "cancelled": "Cancelled"
+    }
   },
   "blocker": {
     "NOTHING_TO_IMPORT": "There is nothing left to bring in from these files.",
@@ -222,9 +303,13 @@
     "GROUPS_NEED_MATCHING": "Choose a group for each unknown account group.",
     "ACCOUNTS_NEED_MATCHING": "Choose a group for each missing account.",
     "VOUCHER_TYPES_NEED_MATCHING": "Choose what each unknown kind of entry is.",
-    "TOO_MANY_ENTRIES": "There are too many entries for one import. Export one year at a time from the old software.",
+    "TOO_MANY_ENTRIES": "There is too much for one import. Bring in a shorter period at a time.",
     "OPENINGS_LOCKED": "Opening balances cannot change because that period is locked. Turn off opening balances, or ask your accountant to unlock it.",
-    "OPENING_DATE_INVALID": "The opening balance date does not fit the entries. Choose an earlier date."
+    "OPENING_DATE_INVALID": "The opening balance date does not fit the entries. Choose an earlier date.",
+    "COMPANY_GST_MISSING": "Your own GSTIN and state are missing. Add them in the company profile first.",
+    "SHOP_NOT_CHOSEN": "Tell us which shop the files are from.",
+    "SHOPS_MIXED": "These files are from more than one shop. Upload each shop on its own.",
+    "SHOP_FILE_INCOMPLETE": "The sales file itself is missing. Upload it together with the others."
   },
   "notice": {
     "OPENINGS_DIFFER": "The opening balances do not add up: debit is {{debit}} and credit is {{credit}}. The difference of {{difference}} will sit in your books until you fix it.",
@@ -232,14 +317,21 @@
     "BOOKS_START_WILL_CHANGE": "Your books will start on {{to}} instead of {{from}}. This cannot be changed once entries are in.",
     "SKIPPED_CANCELLED": "{{n}} cancelled entries in the file will be left out.",
     "SKIPPED_NOT_ACCOUNTING": "{{n}} orders, notes or other papers that do not change the accounts will be left out.",
-    "ALREADY_IMPORTED": "{{n}} entries were brought in before and will not be added twice.",
+    "ALREADY_IMPORTED": "{{n}} are already in from an earlier upload and will not be added twice.",
     "STOCK_SWITCHED_OFF": "Stock is switched off for this company, so opening stock of {{n}} items will be left out.",
     "STOCK_LEDGER_OPENING": "The opening balance of your stock account comes from the items, so it is not added a second time.",
     "BOOKS_HAVE_ENTRIES": "This company already has entries. The old books will be added to them.",
     "NO_ACCOUNTS_IN_FILE": "There is no account list in these files, only entries. In Tally, export Masters too.",
     "NO_ENTRIES_IN_FILE": "There are no entries in these files, only accounts. In Tally, export Transactions too if you want them.",
     "COMPANY_NAME_DIFFERS": "These files are from {{file}}, but you are in {{company}}. Make sure this is the right company.",
-    "STOCK_COUNT_NOT_READ": "{{n}} stock counts in the file will be left out."
+    "STOCK_COUNT_NOT_READ": "{{n}} stock counts in the file will be left out.",
+    "APP_GIVES_NUMBERS": "Invoices without a number in the sheet: {{n}}. They get your next invoice numbers.",
+    "SHOP_OTHER_GSTIN": "Rows left out because they belong to another GSTIN of yours ({{gstin}}): {{n}}. Bring them into that company.",
+    "SHOP_NUMBERS_MISSING": "Sales or returns with no number of their own in the file: {{n}}. They count in the GST totals, but the list of numbers issued in GSTR-1 (Table 13) must be completed by hand.",
+    "SHOP_GSTIN_MISSING": "The GSTIN of {{shop}} is not known yet. GSTR-1 needs it for the list of shops (Table 14). Add it below or later.",
+    "SHOP_CASHBACK_NOT_READ": "The cash back sheet is not read. Flipkart gives those as separate notes: enter them by hand if they change your sales value.",
+    "SHOP_ROWS_NOT_SALES": "Rows left out because they are not sales or returns, such as stock moved between warehouses: {{n}}.",
+    "SHOP_FORMAT_FROM_GUIDE": "We read this file the way {{shop}} describes it. Compare the totals with the shop’s own report the first time."
   },
   "issue": {
     "GROUP_UNKNOWN": "We do not know the group {{group}}. Answer it above.",
@@ -267,20 +359,57 @@
     "ITEM_OPENING_NEGATIVE": "Opening stock is below zero ({{quantity}}) and will be left out.",
     "STOCK_NOT_READ": "The stock quantity of {{item}} could not be read.",
     "ENTRY_POSTED_AS_JOURNAL": "This {{type}} does not fit the usual pattern, so it comes in as a journal.",
-    "ENTRY_NUMBER_REPEATED": "The number {{number}} is used more than once, so a suffix is added."
+    "ENTRY_NUMBER_REPEATED": "The number {{number}} is used more than once, so a suffix is added.",
+    "PARTY_MISSING": "No customer or supplier is given.",
+    "PARTY_INACTIVE": "{{name}} is switched off in your books. Switch it on first.",
+    "PARTY_GSTIN_INVALID": "GSTIN {{gstin}} is not valid. Correct it in the sheet, or leave it empty.",
+    "STATE_UNKNOWN": "We could not tell which state this is: {{state}}",
+    "STATE_GSTIN_DIFFER": "The state does not match the GSTIN.",
+    "SUPPLIER_GSTIN_NEEDED": "{{name}} charged GST but has no GSTIN here. Add it to the sheet.",
+    "ITEM_HSN_NEEDED": "{{item}} needs an HSN code. Add it to the sheet.",
+    "ITEM_INACTIVE": "{{item}} is switched off in your items. Switch it on first.",
+    "TAX_RATE_UNKNOWN": "GST at {{rate}}% is not set up in your tax rates.",
+    "TAX_RATE_MISSING": "We cannot tell the GST rate. Add a rate or the tax amount.",
+    "TAX_KIND_DIFFERS_both": "IGST is charged together with CGST and SGST. Only one kind can apply.",
+    "TAX_KIND_DIFFERS_igst": "The sheet has IGST, but a sale or purchase within {{state}} has CGST and SGST.",
+    "TAX_KIND_DIFFERS_cgst": "The sheet has CGST and SGST, but with {{state}} on the other side it should be IGST.",
+    "AMOUNT_MISSING": "No amount is given.",
+    "AMOUNT_NEGATIVE": "The amount is below zero. Returns are entered as credit notes.",
+    "QUANTITY_INVALID": "The quantity could not be read.",
+    "NUMBER_MISSING": "The supplier’s bill number is missing.",
+    "NUMBER_TOO_LONG": "The number is longer than {{max}} characters.",
+    "NUMBER_USED": "{{number}} is already in your books.",
+    "BILL_ENTERED": "Bill {{number}} of this supplier is already in your books.",
+    "DOCUMENT_ROWS_DIFFER": "Lines with this number do not agree on: {{field}}",
+    "DOCUMENT_TOO_MANY_LINES": "It has more than {{max}} lines.",
+    "TOTAL_DIFFERS": "The sheet says {{sheet}} and we work out {{app}}. Ours is used.",
+    "NUMBER_OVER_GST_LIMIT": "{{number}} is longer than the {{max}} characters GST allows.",
+    "HSN_DROPPED": "HSN {{hsn}} is not a valid code and is left out.",
+    "ITEM_NOT_NAMED": "No item is named, so a general one is used.",
+    "QUANTITY_ASSUMED": "No quantity is given for {{item}}, so 1 is used.",
+    "PARTY_NOT_NAMED": "No name is given, so {{name}} is used.",
+    "PARTY_BECOMES_BOTH": "{{name}} becomes both a customer and a supplier.",
+    "PARTY_GSTIN_ADDED": "GSTIN {{gstin}} is added to {{name}}.",
+    "PARTY_NAME_SHARED": "Another one has the same name, so this one is called {{name}}.",
+    "SHOP_TAX_KIND_ODD": "The kind of GST does not fit a buyer in {{state}}. It is taken as the shop reported it.",
+    "SHOP_RETURN_TAKEN_BACK": "A return that the shop later cancelled. It counts as a sale again."
   },
   "confirm": {
     "title": "Bring it in",
     "body": "Everything comes in together, or nothing does. You can undo it afterwards.",
-    "gst": "Old sales and purchases come in as accounting entries, not as invoices. They will not appear in GST returns or in bill-by-bill dues.",
     "leaveOut_one": "Leave out {{count}} row with a problem and bring in the rest",
     "leaveOut_other": "Leave out {{count}} rows with problems and bring in the rest",
-    "leaveOutHint": "Your totals will then differ from the old books. It is better to fix them in the old software and upload again.",
-    "action": "Bring in my books",
     "noPermission": "Someone who can approve accounting entries has to do this last step.",
     "fixFirst": "Finish these first",
     "failedTitle": "The last try did not go through",
-    "failedRow": "It stopped at {{row}}."
+    "failedRow": "It stopped at {{row}}.",
+    "how": "How should they come in?",
+    "post": "Post them now",
+    "postHint": "They count in your books and GST at once. If your accountant checks this company’s papers first, they come in as drafts.",
+    "drafts": "Keep them as drafts",
+    "draftsHint": "Check and post each one yourself. Nothing counts until then.",
+    "actionDrafts": "Make the drafts",
+    "shopReviewed": "This company checks papers before they count, and shop sales have no draft to check. The accounting firm that reviews the books can bring them in, or the review of invoices can be turned off in Settings, Review."
   },
   "discard": {
     "action": "Discard",
@@ -290,23 +419,26 @@
     "toast": "Upload discarded"
   },
   "done": {
-    "title": "Your old books are in",
     "leftOut_one": "{{count}} row with a problem was left out.",
     "leftOut_other": "{{count}} rows with problems were left out.",
-    "next": "Check your trial balance against the old software.",
     "trialBalance": "Open the trial balance",
-    "vouchers": "See the entries"
+    "vouchers": "See the entries",
+    "draftsTitle": "Your drafts are ready",
+    "draftsNext": "Check each one and post it. They do not count in your books or GST until then.",
+    "invoices": "See the invoices",
+    "bills": "See the bills",
+    "gstr1": "See them in GSTR-1",
+    "shops": "See your shops",
+    "draftsReview": "Papers of this company are checked before they are posted, so these came in as drafts. Open each one and send it for approval."
   },
   "undo": {
     "action": "Undo this import",
     "title": "Undo this import?",
-    "body": "Entries that came in are cancelled and opening balances go back to what they were. The new accounts and items stay, ready for another try.",
     "reason": "Why are you undoing it?",
     "keep": "Keep it"
   },
   "end": {
     "undoneTitle": "This import was undone",
-    "undoneBody": "Its entries are cancelled and the opening balances are back as they were. The accounts and items stay. You can upload the files again.",
     "discardedTitle": "This upload was discarded",
     "discardedBody": "Nothing was changed in your books.",
     "failedTitle": "These files could not be read",
@@ -355,5 +487,97 @@
     "purchase_accounts": "Purchase accounts",
     "direct_expenses": "Direct expenses",
     "indirect_expenses": "Indirect expenses"
+  },
+  "purpose": {
+    "books": {
+      "title": "Bring in old books",
+      "description": "Move accounts, items, opening balances and entries from Tally, BUSY, Miracle or a spreadsheet. Nothing is saved until you check it and agree.",
+      "from": "Where are your old books?",
+      "historyEmpty": "No books brought in yet",
+      "importing": "Bringing in your books",
+      "leave": "Large books can take a few minutes. You can leave this page and come back.",
+      "compare": "Compare these totals with the trial balance in your old software before you go on.",
+      "confirmNote": "Old sales and purchases come in as accounting entries, not as invoices. They will not appear in GST returns or in bill-by-bill dues.",
+      "leaveOutHint": "Your totals will then differ from the old books. It is better to fix them in the old software and upload again.",
+      "action": "Bring in my books",
+      "doneTitle": "Your old books are in",
+      "doneNext": "Check your trial balance against the old software.",
+      "undoBody": "Entries that came in are cancelled and opening balances go back to what they were. The new accounts and items stay, ready for another try.",
+      "undoneBody": "Its entries are cancelled and the opening balances are back as they were. The accounts and items stay. You can upload the files again."
+    },
+    "documents": {
+      "title": "Sales and purchases from Excel",
+      "description": "One sheet of your invoices and bills becomes real invoices and bills here, with GST. Nothing is saved until you check it and agree.",
+      "from": "Put your sales and purchases in a sheet",
+      "historyEmpty": "No sheets brought in yet",
+      "importing": "Making your invoices and bills",
+      "leave": "A long sheet can take a few minutes. You can leave this page and come back.",
+      "compare": "Compare these totals with your sheet before you go on.",
+      "confirmNote": "Invoices and bills are posted to your books, count in stock and dues, and appear in the GST returns of their month.",
+      "leaveOutHint": "Rows you leave out are not saved. You can correct them in the sheet and upload it again: what is already in is not added twice.",
+      "action": "Make the invoices and bills",
+      "doneTitle": "Your invoices and bills are in",
+      "doneNext": "They now count in your dues, stock and GST returns.",
+      "undoBody": "Invoices and bills from this sheet are cancelled. An invoice with a payment or credit note against it must be cleared first. New customers, suppliers and items stay.",
+      "undoneBody": "Its invoices and bills are cancelled. Customers, suppliers and items stay. You can upload the sheet again."
+    },
+    "shops": {
+      "title": "Online shop sales",
+      "description": "Upload the monthly sales files of Amazon, Flipkart, Meesho or any other shop. They reach your GST returns and your books.",
+      "from": "Which shop are the files from?",
+      "historyEmpty": "No shop files brought in yet",
+      "importing": "Adding the shop sales",
+      "leave": "A big month can take a few minutes. You can leave this page and come back.",
+      "compare": "Compare these totals with the shop’s own tax report before you go on.",
+      "confirmNote": "Each order keeps its own number, state and tax for GST. Your books get one sales entry and one returns entry for each month.",
+      "leaveOutHint": "Rows you leave out are missing from your GST figures. It is better to find out what is wrong with them first.",
+      "action": "Add these sales",
+      "doneTitle": "The shop sales are in",
+      "doneNext": "They now count in GSTR-1, GSTR-3B and your books.",
+      "undoBody": "The sales and returns of these files leave your GST figures, and their entries in the books are cancelled. The shop stays.",
+      "undoneBody": "Its sales are out of your GST figures and their entries are cancelled. You can upload the files again."
+    }
+  },
+  "shop": {
+    "title": "Which shop is this?",
+    "description": "We remember it for next month.",
+    "platform": "Shop",
+    "name": "Name in your books",
+    "nameHint": "What the shop owes you is kept under this name.",
+    "gstin": "The shop’s GSTIN for tax collected",
+    "gstinHint": "It has C as its fourteenth letter. You find it in the shop’s tax report or TCS certificate. GSTR-1 names the shop by it. You can add it later.",
+    "gstinInvalid": "This is not a GSTIN of that kind. It has 15 characters and the fourteenth is C.",
+    "save": "Save the shop and check again",
+    "months": "Month by month",
+    "month": "Month",
+    "sold": "Sold",
+    "returned": "Taken back",
+    "taxable": "Taxable value",
+    "tax": "GST",
+    "net": "Total after returns",
+    "count_one": "{{count}} sale",
+    "count_other": "{{count}} sales",
+    "returns_one": "{{count}} return",
+    "returns_other": "{{count}} returns",
+    "tcs": "The shop collected {{amount}} of GST from you as TCS. It is shown here only. Claim it on the GST portal, under TDS and TCS credit received."
+  },
+  "shops": {
+    "title": "Your online shops",
+    "description": "What each shop has sold so far, and the GSTIN GSTR-1 names it by.",
+    "empty": "No shops yet",
+    "emptyHint": "A shop is added when its first file comes in.",
+    "what": "your online shops",
+    "noGstin": "GSTIN not added yet",
+    "lastSale": "Sales up to {{date}}",
+    "edit": "Change GSTIN",
+    "add": "Add GSTIN",
+    "save": "Save",
+    "cancel": "Cancel",
+    "saved": "GSTIN saved",
+    "account": "Open its account",
+    "sales": "Sales",
+    "returns": "Returns",
+    "tax": "GST",
+    "month": "Month"
   }
 }

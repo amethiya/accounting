@@ -1590,7 +1590,7 @@ export async function listAllItems(client: PoolClient, companyId: string): Promi
 }
 
 /** M15: every active tax rate. Read-only. */
-export async function listActiveTaxRates(client: PoolClient, companyId: string): Promise<Array<{ id: string; rate: string }>> {
+export async function listActiveTaxRates(client: PoolClient, companyId: string): Promise<Array<{ id: string; rate: string; cessRate: string }>> {
   return taxRatesRepo.listActiveRates(client, companyId);
 }
 

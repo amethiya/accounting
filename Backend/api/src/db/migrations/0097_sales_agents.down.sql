@@ -5,7 +5,7 @@
 CREATE OR REPLACE FUNCTION sales_documents_guard() RETURNS trigger
 LANGUAGE plpgsql SET search_path = public AS $$
 DECLARE
-  v_status_cols text[] := ARRAY['status','version','updated_by','updated_at','voided_by','voided_at','void_reason'];
+  v_status_cols text[] := ARRAY['status','version','updated_by','updated_at','voided_by','voided_at','void_reason','withdrawn'];
   v_issued_cols text[] := ARRAY['quotation_outcome','closed_at','closed_by','close_reason','version','updated_by','updated_at'];
 BEGIN
   IF TG_OP = 'INSERT' THEN

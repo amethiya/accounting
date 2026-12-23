@@ -160,7 +160,9 @@
       "practiceSignOffs": "आँकड़ों की मंज़ूरी",
       "tdsHeldBack": "ग्राहकों का काटा टैक्स",
       "batches": "बैच और सीरियल नंबर",
-      "jobWork": "जॉब वर्क"
+      "jobWork": "जॉब वर्क",
+      "importDocuments": "Excel से बिक्री और खरीद",
+      "onlineSales": "ऑनलाइन दुकान की बिक्री"
     },
     "followUpsDue_one": "{{count}} फॉलो-अप देय",
     "followUpsDue_other": "{{count}} फॉलो-अप देय",

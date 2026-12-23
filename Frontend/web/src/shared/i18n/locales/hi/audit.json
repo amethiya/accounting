@@ -119,7 +119,7 @@
     "fixedassets": "स्थायी संपत्तियाँ",
     "tds": "TDS और TCS",
     "budget": "बजट",
-    "imports": "बहीखाते लाना",
+    "imports": "डेटा लाना",
     "exports": "बहीखाते बाहर ले जाना",
     "small_suppliers": "छोटे सप्लायर",
     "notices": "टैक्स नोटिस",
@@ -135,7 +135,8 @@
     "multicurrency": "विदेशी मुद्रा",
     "portal": "ग्राहक के कागज़ात",
     "sign_off": "मंज़ूरियाँ",
-    "job_work": "जॉब वर्क"
+    "job_work": "जॉब वर्क",
+    "online_sales": "ऑनलाइन दुकान की बिक्री"
   },
   "entity": {
     "company": "कंपनी",
@@ -178,7 +179,7 @@
     "tds_settings": "TDS सेटिंग",
     "budget": "बजट",
     "cost_centre": "लागत केंद्र",
-    "book_import": "पुराने बहीखातों का इम्पोर्ट",
+    "book_import": "इम्पोर्ट",
     "loan": "लोन",
     "lead": "लीड",
     "lead_stage": "लीड का चरण",
@@ -212,7 +213,8 @@
     "small_balance_write_off": "छोटे बैलेंस",
     "stock_lot": "बैच या सीरियल नंबर",
     "item": "आइटम",
-    "job_order": "जॉब"
+    "job_order": "जॉब",
+    "online_shop": "ऑनलाइन दुकान"
   },
   "action": {
     "auth_login": "साइन इन किया",
@@ -318,10 +320,10 @@
     "budget_created": "बजट जोड़ा गया",
     "budget_updated": "बजट बदला गया",
     "budget_deleted": "बजट हटाया गया",
-    "imports_books_uploaded": "पुराने बहीखाते अपलोड किए",
+    "imports_books_uploaded": "इम्पोर्ट की फ़ाइलें अपलोड कीं",
     "imports_books_mapped": "इम्पोर्ट के जवाब बदले",
     "imports_books_confirmed": "इम्पोर्ट शुरू किया",
-    "imports_books_completed": "पुराने बहीखाते लाए गए",
+    "imports_books_completed": "इम्पोर्ट पूरा हुआ",
     "imports_books_discarded": "इम्पोर्ट हटाया",
     "imports_books_undone": "इम्पोर्ट वापस लिया",
     "exports_books_exported": "बहीखाते डाउनलोड किए",
@@ -373,7 +375,10 @@
     "job_work_order_cancelled": "जॉब रद्द की",
     "job_work_order_closed": "जॉब पहले पूरी की",
     "job_work_goods_moved": "जॉब वर्क का माल हिला",
-    "job_work_step_undone": "जॉब वर्क का कदम वापस लिया"
+    "job_work_step_undone": "जॉब वर्क का कदम वापस लिया",
+    "online_sales_shop_created": "ऑनलाइन दुकान जोड़ी",
+    "online_sales_shop_updated": "ऑनलाइन दुकान बदली",
+    "gst_draft_bills_made": "GSTR-2B से ड्राफ़्ट बिल बनाए"
   },
   "field": {
     "gstin": "GSTIN",

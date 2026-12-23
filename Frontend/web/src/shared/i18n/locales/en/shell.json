@@ -160,7 +160,9 @@
       "practiceSignOffs": "Sign-off",
       "tdsHeldBack": "Tax customers held back",
       "batches": "Batches and serial numbers",
-      "jobWork": "Job work"
+      "jobWork": "Job work",
+      "importDocuments": "Sales and purchases from Excel",
+      "onlineSales": "Online shop sales"
     },
     "followUpsDue_one": "{{count}} follow-up due",
     "followUpsDue_other": "{{count}} follow-ups due",

@@ -197,7 +197,7 @@ export async function prepare(ctx: SalesCtx, spec: SalesTypeSpec, body: SalesBod
   });
 
   const computed = computeForSave(
-    { supplierStateCode: env.company.stateCode, placeOfSupply, pricesIncludeTax, roundOff: env.defaults.roundOff.enabled },
+    { supplierStateCode: env.company.stateCode, placeOfSupply, pricesIncludeTax, roundOff: body.roundOffEnabled ?? env.defaults.roundOff.enabled },
     taxInputs,
   );
 

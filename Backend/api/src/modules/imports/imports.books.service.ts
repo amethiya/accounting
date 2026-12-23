@@ -10,9 +10,11 @@ import {
   type BookImportRowView,
   type BookImportView,
   type ConfirmBookImportBody,
+  type ImportPurpose,
   type UndoBookImportBody,
   type UpdateBookImportMappingBody,
 } from '@books/shared';
+import { Decimal } from 'decimal.js';
 import { randomUUID } from 'node:crypto';
 import type { Readable } from 'node:stream';
 import type { PoolClient } from 'pg';
@@ -21,12 +23,13 @@ import { importFileTooLarge, importFilesMixed, importFileType, importHasProblems
 import * as repo from './imports.repository.js';
 import { afterCommit } from '../../common/after-commit.js';
 import { AUDIT_ACTIONS } from '../../common/audit-contract.js';
-import type { AdmissionVia } from '../../common/context.js';
+import type { AdmissionVia, TenancyContext } from '../../common/context.js';
 import { enqueueBookImport, type BookImportJobData } from '../../jobs/queues.js';
 import { sniffSpreadsheetOrCsv } from '../../lib/file-signature.js';
 import { FileTooLargeError, removeStorageKey, writeStreamToStorage } from '../../lib/file-storage.js';
 import { recordOn } from '../audit/audit.service.js';
 import * as reviewService from '../review/review.service.js';
+import { assertDocumentChangeAllowed } from '../subscriptions/subscriptions.entitlements.js';
 
 /**
  * T-2101: the request side of a book import (upload, look, match, confirm, undo). Runs in the caller's transaction and
@@ -37,6 +40,7 @@ export interface ImportsCtx {
   companyId: string;
   actor: { userId: string; ip?: string; requestId?: string };
   via: AdmissionVia | null;
+  tenancy: TenancyContext;
 }
 
 async function audit(ctx: ImportsCtx, action: string, importId: string, summary: Record<string, unknown>): Promise<void> {
@@ -46,6 +50,7 @@ async function audit(ctx: ImportsCtx, action: string, importId: string, summary:
 export function toView(r: repo.ImportRecord): BookImportView {
   return {
     id: r.id,
+    purpose: r.purpose,
     source: r.source,
     status: r.status,
     version: r.version,
@@ -121,17 +126,19 @@ export async function storeFile(ctx: ImportsCtx, importId: string, part: UploadP
   if (!typeOk) throw importFileType();
 }
 
-export async function create(ctx: ImportsCtx, importId: string, files: repo.ImportFile[]): Promise<BookImportView> {
+export async function create(ctx: ImportsCtx, importId: string, files: repo.ImportFile[], purpose: ImportPurpose): Promise<BookImportView> {
   const xml = files.filter((f) => f.extension === 'xml').length;
+  if (xml > 0 && purpose !== 'books') throw importFileType();
   if (xml > 0 && xml < files.length) throw importFilesMixed();
   await repo.insertImport(ctx.client, ctx.companyId, {
     id: importId,
+    purpose,
     source: xml > 0 ? 'tally_xml' : 'spreadsheet',
     files,
     mapping: DEFAULT_BOOK_IMPORT_MAPPING,
     createdBy: ctx.actor.userId,
   });
-  await audit(ctx, AUDIT_ACTIONS.BOOK_IMPORT_UPLOADED, importId, { files: files.map((f) => ({ name: f.name, sizeBytes: f.sizeBytes, sha256: f.sha256 })) });
+  await audit(ctx, AUDIT_ACTIONS.BOOK_IMPORT_UPLOADED, importId, { purpose, files: files.map((f) => ({ name: f.name, sizeBytes: f.sizeBytes, sha256: f.sha256 })) });
   enqueueAfterCommit(ctx, importId, 'read', 0);
   return toView(await requireImport(ctx, importId));
 }
@@ -153,6 +160,8 @@ export async function get(ctx: ImportsCtx, id: string): Promise<BookImportView> 
   return toView(await requireImport(ctx, id));
 }
 
+const shopTax = (l: { igst: string; cgst: string; sgst: string; cess: string }): string => new Decimal(l.igst).plus(l.cgst).plus(l.sgst).plus(l.cess).toFixed(2);
+
 function toRowView(r: repo.RowRecord): BookImportRowView {
   return {
     id: r.id,
@@ -166,6 +175,7 @@ function toRowView(r: repo.RowRecord): BookImportRowView {
     issues: r.issues,
     targetId: r.targetId,
     lines: r.payload.kind === 'entry' ? r.payload.lines : [],
+    items: r.payload.kind === 'shop_document' ? r.payload.lines.map((l) => ({ item: l.itemName, hsn: l.hsn, quantity: l.quantity, gstRate: l.taxRate, taxable: l.taxable, tax: shopTax(l) })) : r.payload.kind === 'document' ? r.payload.lines.map((l) => ({ item: l.itemName, hsn: l.hsn, quantity: l.quantity, gstRate: l.gstRate, taxable: l.taxable, tax: l.tax })) : [],
   };
 }
 
@@ -188,6 +198,41 @@ export async function updateMapping(ctx: ImportsCtx, id: string, body: UpdateBoo
   return toView(await requireImport(ctx, id));
 }
 
+/** Whose keys an import needs on top of the route's: those of the invoices, bills or shop sales it makes. */
+async function assertMayConfirm(ctx: ImportsCtx, row: repo.ImportRecord, asDrafts: boolean): Promise<void> {
+  if (row.purpose === 'books') {
+    await reviewService.assertPracticeControlled(ctx, 'manual_voucher');
+    return;
+  }
+  const person = await reviewService.buildReviewCtx({ client: ctx.client, companyId: ctx.companyId, userId: ctx.actor.userId, tenancy: ctx.tenancy });
+  const counts = row.analysis?.counts;
+  const sides = row.purpose === 'shops' ? (['sales'] as const) : (['sales', 'purchase'] as const).filter((s) => ((s === 'sales' ? counts?.invoice : counts?.bill)?.create ?? 0) > 0);
+  for (const side of sides) {
+    reviewService.requireKey(person, `${side}.create`);
+    if (!asDrafts) reviewService.requireKey(person, `${side}.approve`);
+    await assertDocumentChangeAllowed(ctx.client, ctx.companyId, person.via, side);
+  }
+  // A shop's month reaches the books as plain entries, so nobody may bring one in past the accounting firm.
+  if (row.purpose === 'shops') await reviewService.assertDirectPostAllowed(ctx, 'sales_invoice');
+}
+
+async function assertMayUndo(ctx: ImportsCtx, row: repo.ImportRecord): Promise<void> {
+  if (row.purpose === 'books') {
+    await reviewService.assertPracticeControlled(ctx, 'manual_voucher');
+    return;
+  }
+  const person = await reviewService.buildReviewCtx({ client: ctx.client, companyId: ctx.companyId, userId: ctx.actor.userId, tenancy: ctx.tenancy });
+  const made = row.result;
+  if (row.purpose === 'shops' || (made?.invoices ?? 0) > 0) {
+    reviewService.requireKey(person, 'sales.delete');
+    await reviewService.assertPostedChangeAllowed(ctx, 'sales_invoice');
+  }
+  if ((made?.bills ?? 0) > 0) {
+    reviewService.requireKey(person, 'purchase.delete');
+    await reviewService.assertPostedChangeAllowed(ctx, 'purchase_bill');
+  }
+}
+
 /**
  * An import posts straight to the books, so it needs the key that posting an entry needs (the route checks it), and in a
  * company whose books an accounting firm controls only that firm may do it.
@@ -197,11 +242,12 @@ export async function confirm(ctx: ImportsCtx, id: string, body: ConfirmBookImpo
   if (row.status !== 'ready' || !row.analysis) throw importStateInvalid(row.status);
   if (row.version !== body.expectedVersion) throw importVersionConflict();
   if (row.analysis.blockers.length > 0) throw importNotReady();
-  await reviewService.assertPracticeControlled(ctx, 'manual_voucher');
+  const asDrafts = row.purpose === 'documents' && body.asDrafts;
+  await assertMayConfirm(ctx, row, asDrafts);
   const { good, errors } = await repo.countRows(ctx.client, ctx.companyId, id);
   if (errors > 0 && !body.leaveOutProblems) throw importHasProblems(errors);
   await repo.patchImport(ctx.client, ctx.companyId, id, {
-    status: 'import_queued', error: null, leaveOutProblems: body.leaveOutProblems, confirmedBy: ctx.actor.userId, progressDone: 0, progressTotal: good, bump: true,
+    status: 'import_queued', mapping: { ...row.mapping, asDrafts }, error: null, leaveOutProblems: body.leaveOutProblems, confirmedBy: ctx.actor.userId, progressDone: 0, progressTotal: good, bump: true,
   });
   await audit(ctx, AUDIT_ACTIONS.BOOK_IMPORT_CONFIRMED, id, { rows: good, leftOut: errors });
   enqueueAfterCommit(ctx, id, 'apply', row.round + 1);
@@ -221,7 +267,7 @@ export async function undo(ctx: ImportsCtx, id: string, body: UndoBookImportBody
   const row = await requireImport(ctx, id, true);
   if (row.status !== 'completed') throw importStateInvalid(row.status);
   if (row.version !== body.expectedVersion) throw importVersionConflict();
-  await reviewService.assertPracticeControlled(ctx, 'manual_voucher');
+  await assertMayUndo(ctx, row);
   await repo.patchImport(ctx.client, ctx.companyId, id, { status: 'undo_queued', error: null, undoneBy: ctx.actor.userId, undoReason: body.reason, progressDone: 0, bump: true });
   enqueueAfterCommit(ctx, id, 'undo', row.round + 1);
   return toView(await requireImport(ctx, id));

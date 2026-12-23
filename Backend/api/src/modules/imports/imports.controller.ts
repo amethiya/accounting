@@ -1,4 +1,4 @@
-import { BOOK_IMPORT_MAX_FILES, BOOK_IMPORT_XML_MAX_BYTES, type BookImportListQuery, type BookImportRowsQuery, type ConfirmBookImportBody, type UndoBookImportBody, type UpdateBookImportMappingBody } from '@books/shared';
+import { BOOK_IMPORT_MAX_FILES, BOOK_IMPORT_XML_MAX_BYTES, type BookImportListQuery, type BookImportRowsQuery, type ConfirmBookImportBody, type ImportPurpose, type UndoBookImportBody, type UpdateBookImportMappingBody } from '@books/shared';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 
 import * as service from './imports.books.service.js';
@@ -20,6 +20,7 @@ function importsCtx(request: FastifyRequest): service.ImportsCtx {
     companyId: request.tenancy.companyId,
     actor: { userId: request.auth.userId, ip: request.ip, requestId: request.id },
     via: request.tenancy.via,
+    tenancy: request.tenancy,
   };
 }
 
@@ -33,6 +34,7 @@ const fileProblem = (code: 'FILE_REQUIRED' | 'FILE_COUNT_INVALID' | 'FORMAT_INVA
 /** Multipart, 1 to 5 files in field `file`, streamed straight to storage (never buffered). */
 export async function upload(request: FastifyRequest, reply: FastifyReply): Promise<void> {
   const ctx = importsCtx(request);
+  const { purpose } = request.query as { purpose: ImportPurpose };
   if (!request.isMultipart()) throw fileProblem('FILE_REQUIRED');
   const importId = service.newImportId();
   const files: ImportFile[] = [];
@@ -48,7 +50,7 @@ export async function upload(request: FastifyRequest, reply: FastifyReply): Prom
       }
     }
     if (files.length === 0) throw fileProblem('FILE_REQUIRED');
-    await reply.status(HTTP_STATUS.ACCEPTED).send(await service.create(ctx, importId, files));
+    await reply.status(HTTP_STATUS.ACCEPTED).send(await service.create(ctx, importId, files, purpose));
   } catch (error) {
     // The transaction rolls back, so the stored files go too.
     await service.removeFiles(files, (m) => request.log.warn(m));

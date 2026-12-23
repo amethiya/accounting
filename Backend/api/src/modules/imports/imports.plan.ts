@@ -88,9 +88,9 @@ const lower = (s: string): string => s.trim().toLowerCase();
 const ZERO = new Decimal(0);
 const TYPE_SHORT: Record<ImportVoucherType, string> = { journal: 'JRN', payment: 'PMT', receipt: 'RCT', contra: 'CTR', sales: 'SAL', purchase: 'PUR', debit_note: 'DBN', credit_note: 'CRN' };
 
-const issue = (code: ImportIssueCode, severity: 'error' | 'warning', params?: Record<string, string>): ImportIssue => ({ code, severity, ...(params ? { params } : {}) });
-const hasError = (issues: ImportIssue[]): boolean => issues.some((i) => i.severity === 'error');
-const cut = (s: string | null, max: number): string | null => (s === null ? null : s.length > max ? `${s.slice(0, max - 1)}…` : s);
+export const issue = (code: ImportIssueCode, severity: 'error' | 'warning', params?: Record<string, string>): ImportIssue => ({ code, severity, ...(params ? { params } : {}) });
+export const hasError = (issues: ImportIssue[]): boolean => issues.some((i) => i.severity === 'error');
+export const cut = (s: string | null, max: number): string | null => (s === null ? null : s.length > max ? `${s.slice(0, max - 1)}…` : s);
 
 const STATES = new Map(PARTY_STATES.flatMap((s) => [[squash(s.name), s.code] as const]));
 for (const [name, code] of [
@@ -99,11 +99,34 @@ for (const [name, code] of [
 ] as const) STATES.set(squash(name), code);
 const STATE_CODES = new Set(PARTY_STATES.map((s) => s.code));
 
-function stateCodeOf(raw: string | null): string | null {
+export function stateCodeOf(raw: string | null): string | null {
   if (!raw) return null;
   const digits = /^\s*(\d{1,2})\b/.exec(raw)?.[1]?.padStart(2, '0');
   if (digits && STATE_CODES.has(digits)) return digits;
   return STATES.get(squash(raw.replace(/\(.*\)$/, ''))) ?? null;
+}
+
+export type DateRules = Pick<PlanContext, 'today' | 'fyStartMonth' | 'booksStart' | 'lockedThrough' | 'closedYears'>;
+
+/** Why nothing can be entered on this day, or null. */
+export function dateIssue(date: string | null, rules: DateRules): ImportIssue | null {
+  if (!date) return issue('DATE_INVALID', 'error');
+  if (date < rules.booksStart) return issue('ENTRY_BEFORE_BOOKS_START', 'error', { date: rules.booksStart });
+  const latest = maxVoucherDate(rules.today, rules.fyStartMonth);
+  if (date > latest) return issue('ENTRY_TOO_FAR_AHEAD', 'error', { date: latest });
+  if (rules.lockedThrough !== null && date <= rules.lockedThrough) return issue('ENTRY_PERIOD_LOCKED', 'error', { date: rules.lockedThrough });
+  const closed = rules.closedYears.find((y) => date >= y.startDate && date <= y.endDate);
+  return closed ? issue('ENTRY_YEAR_CLOSED', 'error', { year: closed.label }) : null;
+}
+
+export function countRows(list: PlanRow[]): ImportKindCounts {
+  return {
+    total: list.length,
+    create: list.filter((r) => r.action === 'create' && !hasError(r.issues)).length,
+    match: list.filter((r) => r.action === 'match').length,
+    errors: list.filter((r) => hasError(r.issues)).length,
+    warnings: list.filter((r) => !hasError(r.issues) && r.issues.length > 0).length,
+  };
 }
 
 export function buildPlan(books: SourceBooks, mapping: BookImportMapping, ctx: PlanContext, sheets: BookImportSheetView[] = []): Plan {
@@ -464,7 +487,6 @@ export function buildPlan(books: SourceBooks, mapping: BookImportMapping, ctx: P
   const usedNumbers = new Set(ctx.usedNumbers);
   const fingerprints = new Map<string, number>();
   const byType = new Map<ImportVoucherType, { count: number; total: Decimal }>();
-  const latest = maxVoucherDate(ctx.today, ctx.fyStartMonth);
   let entryTotal = ZERO;
   let already = 0;
   let stockSkipped = 0;
@@ -482,14 +504,8 @@ export function buildPlan(books: SourceBooks, mapping: BookImportMapping, ctx: P
       issues.push(issue('ENTRY_TYPE_UNKNOWN', 'error', { type: entry.typeName }));
     }
 
-    if (!entry.date) issues.push(issue('DATE_INVALID', 'error'));
-    else if (entry.date < booksStart) issues.push(issue('ENTRY_BEFORE_BOOKS_START', 'error', { date: booksStart }));
-    else if (entry.date > latest) issues.push(issue('ENTRY_TOO_FAR_AHEAD', 'error', { date: latest }));
-    else if (ctx.lockedThrough !== null && entry.date <= ctx.lockedThrough) issues.push(issue('ENTRY_PERIOD_LOCKED', 'error', { date: ctx.lockedThrough }));
-    else {
-      const closed = ctx.closedYears.find((y) => entry.date! >= y.startDate && entry.date! <= y.endDate);
-      if (closed) issues.push(issue('ENTRY_YEAR_CLOSED', 'error', { year: closed.label }));
-    }
+    const dateProblem = dateIssue(entry.date, { ...ctx, booksStart });
+    if (dateProblem) issues.push(dateProblem);
 
     let sum = ZERO;
     let total = ZERO;
@@ -616,13 +632,6 @@ export function buildPlan(books: SourceBooks, mapping: BookImportMapping, ctx: P
   const plain = (s: string): string => squash(s.replace(/\(.*\)/g, ''));
   if (books.companyName && plain(books.companyName) !== plain(ctx.companyName)) notice('COMPANY_NAME_DIFFERS', { file: books.companyName, company: ctx.companyName });
 
-  const counts = (list: PlanRow[]): ImportKindCounts => ({
-    total: list.length,
-    create: list.filter((r) => r.action === 'create' && !hasError(r.issues)).length,
-    match: list.filter((r) => r.action === 'match').length,
-    errors: list.filter((r) => hasError(r.issues)).length,
-    warnings: list.filter((r) => !hasError(r.issues) && r.issues.length > 0).length,
-  });
   const toMatch = (m: Map<string, { name: string; count: number }>): BookImportAnalysis['groupsToMatch'] =>
     [...m].map(([key, v]) => ({ key, name: v.name, count: v.count, chosen: null })).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
   // An answered question stays on the list, so the answer can be changed.
@@ -636,7 +645,7 @@ export function buildPlan(books: SourceBooks, mapping: BookImportMapping, ctx: P
     rows,
     analysis: {
       companyName: books.companyName,
-      counts: { group: counts(newGroups), account: counts(accountRows), item: counts(itemRows), entry: counts(entryRows) },
+      counts: { group: countRows(newGroups), account: countRows(accountRows), item: countRows(itemRows), entry: countRows(entryRows) },
       entriesByType: [...byType].map(([type, v]) => ({ type, count: v.count, total: v.total.toFixed(2) })).sort((a, b) => b.count - a.count),
       firstDate,
       lastDate: dates[dates.length - 1] ?? null,

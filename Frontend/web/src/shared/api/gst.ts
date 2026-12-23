@@ -19,6 +19,7 @@ import {
   itcCandidatesResponse,
   itcMatchListResponse,
   itcMatchRow,
+  makeDraftBillsResponse,
   itcMatchSummaryView,
 } from '@books/shared';
 import type {
@@ -37,6 +38,8 @@ import type {
   ItcMatchRow,
   ItcMatchStatus,
   ItcMatchSummaryView,
+  MakeDraftBillsBody,
+  MakeDraftBillsResponse,
   SetItcDecisionBody,
   GstReadinessView,
   GstRulesAsOfResponse,
@@ -239,6 +242,11 @@ export async function getItcCandidates(period: string, rowKey: string, search: s
 /** `rowKey` contains `|`, so it is URL-encoded in the path. */
 export async function putItcDecision(rowKey: string, body: SetItcDecisionBody): Promise<ItcMatchRow> {
   return checked(itcMatchRow, await apiFetch<unknown>(`/gst/itc-match/decisions/${encodeURIComponent(rowKey)}`, { method: 'PUT', body }), 'PUT decision');
+}
+
+/** `gst.edit` and `purchase.create`: bills only the supplier reported become drafts. */
+export async function makeDraftBills(body: MakeDraftBillsBody): Promise<MakeDraftBillsResponse> {
+  return checked(makeDraftBillsResponse, await apiFetch<unknown>('/gst/itc-match/draft-bills', { method: 'POST', body }), 'POST /gst/itc-match/draft-bills');
 }
 
 export async function deleteItcDecision(rowKey: string): Promise<ItcMatchRow> {

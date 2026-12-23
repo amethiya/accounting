@@ -1158,8 +1158,36 @@ const router = createBrowserRouter([
           </RequirePermission>
         ),
         children: [
-          { index: true, element: <BookImportsPage /> },
-          { path: ':id', element: <BookImportPage /> },
+          { index: true, element: <BookImportsPage purpose="books" /> },
+          { path: ':id', element: <BookImportPage purpose="books" /> },
+        ],
+      },
+      {
+        path: 'import-documents',
+        element: (
+          <RequirePermission permission="imports.view">
+            <RequireMode mode="company">
+              <Outlet />
+            </RequireMode>
+          </RequirePermission>
+        ),
+        children: [
+          { index: true, element: <BookImportsPage purpose="documents" /> },
+          { path: ':id', element: <BookImportPage purpose="documents" /> },
+        ],
+      },
+      {
+        path: 'online-sales',
+        element: (
+          <RequirePermission permission="imports.view">
+            <RequireMode mode="company">
+              <Outlet />
+            </RequireMode>
+          </RequirePermission>
+        ),
+        children: [
+          { index: true, element: <BookImportsPage purpose="shops" /> },
+          { path: ':id', element: <BookImportPage purpose="shops" /> },
         ],
       },
       {

@@ -47,6 +47,7 @@ export const TEST_IMPORT_ID = '0b7c0a52-6d0c-4a83-9f0e-1f2f3a4b5c6d';
 export function testImport(over: Partial<BookImportView> = {}): BookImportView {
   return {
     id: TEST_IMPORT_ID,
+    purpose: 'books',
     source: 'tally_xml',
     status: 'ready',
     version: 3,

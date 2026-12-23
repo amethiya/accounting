@@ -4,7 +4,7 @@ export const BOOK_IMPORT_STEPS = ['upload', 'match', 'check', 'done'] as const;
 export type BookImportStep = (typeof BOOK_IMPORT_STEPS)[number];
 
 /** Blockers the person clears by answering a question. The others need a different file or option. */
-const QUESTIONS: ReadonlySet<ImportBlocker> = new Set<ImportBlocker>(['SHEETS_NEED_MATCHING', 'GROUPS_NEED_MATCHING', 'ACCOUNTS_NEED_MATCHING', 'VOUCHER_TYPES_NEED_MATCHING']);
+const QUESTIONS: ReadonlySet<ImportBlocker> = new Set<ImportBlocker>(['SHEETS_NEED_MATCHING', 'GROUPS_NEED_MATCHING', 'ACCOUNTS_NEED_MATCHING', 'VOUCHER_TYPES_NEED_MATCHING', 'SHOP_NOT_CHOSEN']);
 
 export function needsAnswers(analysis: BookImportAnalysis | null): boolean {
   return analysis?.blockers.some((b) => QUESTIONS.has(b)) ?? false;
@@ -26,6 +26,5 @@ export function currentStep(status: BookImportStatus, analysis: BookImportAnalys
 }
 
 export function problemCount(analysis: BookImportAnalysis): number {
-  const { group, account, item, entry } = analysis.counts;
-  return group.errors + account.errors + item.errors + entry.errors;
+  return Object.values(analysis.counts).reduce((sum, c) => sum + (c?.errors ?? 0), 0);
 }

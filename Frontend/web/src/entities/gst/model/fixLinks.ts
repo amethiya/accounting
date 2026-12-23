@@ -22,6 +22,8 @@ function sampleLink(sample: ReadinessSample): string | null {
       return '/gst/settings#units';
     case 'item':
       return sample.id ? `/inventory/items?panel=${sample.id}` : '/inventory/items';
+    case 'shop':
+      return '/online-sales';
     default:
       return null;
   }
