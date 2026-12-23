@@ -18,7 +18,7 @@
     "db:generate": "pnpm --filter @books/backend db:generate",
     "db:migrate": "pnpm --filter @books/backend db:migrate",
     "db:seed": "pnpm --filter @books/backend db:seed",
-    "i18n:check": "pnpm --filter @books/frontend --filter @books/admin i18n:check"
+    "i18n:check": "pnpm --filter @books/frontend --filter @books/admin --filter @books/site i18n:check"
   },
   "devDependencies": {
     "@types/node": "^22.15.0",

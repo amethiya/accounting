@@ -33,6 +33,7 @@ import { statementRoutes } from './modules/statement/statement.routes.js';
 import { tenancyEngagementRoutes } from './modules/tenancy/tenancy.engagements.routes.js';
 import { tenancyRoutes } from './modules/tenancy/tenancy.routes.js';
 import { usersRoutes } from './modules/users/users.routes.js';
+import { websiteLeadsRoutes } from './modules/website-leads/website-leads.routes.js';
 import { auditPlugin } from './plugins/audit.plugin.js';
 import { authPlugin } from './plugins/auth.plugin.js';
 import { errorHandlerPlugin } from './plugins/error-handler.plugin.js';
@@ -106,6 +107,7 @@ export function buildApp(): FastifyInstance {
   void app.register(brandingRoutes, { prefix: API_PREFIX });
   void app.register(brandingPublicRoutes, { prefix: API_PREFIX });
   void app.register(platformAnalyticsRoutes, { prefix: API_PREFIX });
+  void app.register(websiteLeadsRoutes, { prefix: API_PREFIX });
 
   return app;
 }

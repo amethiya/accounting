@@ -120,6 +120,7 @@
     "GST_SETOFF_BANK_LEDGER_INVALID": "Choose a cash or bank account to pay the GST from.",
     "GST_SETOFF_ACCOUNTING_PERMISSION": "You need permission to create accounting vouchers to book GST entries.",
     "BRAND_NOT_FOUND": "Brand not found.",
+    "WEBSITE_LEAD_NOT_FOUND": "This request no longer exists.",
     "BRAND_INVALID": "The brand is not valid: {{detail}}",
     "BRAND_COLOR_INVALID": "\"{{token}}\" must be a #RRGGBB colour ({{mode}} mode); the overlay must be rgba().",
     "BRAND_FONT_NOT_ALLOWED": "This font is not on the allowed list.",

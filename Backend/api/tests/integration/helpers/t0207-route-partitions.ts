@@ -91,6 +91,9 @@ export const isMastersBankAccountsOrTaxRatesRoute = (r: EnumeratedRoute): boolea
 export const isMastersHsnCodesOrExpenseCategoriesRoute = (r: EnumeratedRoute): boolean =>
   mastersResourcePrefix('hsn-codes')(r) || mastersResourcePrefix('expense-categories')(r);
 
+/** `rbac-matrix-website-leads.test.ts` — T-5002, the public demo form and the platform list. */
+export const isWebsiteLeadsRoute = (r: EnumeratedRoute): boolean => r.url.includes('/website-leads');
+
 /**
  * Every partition, in one place — this array IS the coverage contract.
  * Adding a ninth matrix file means adding its predicate here too, or the
@@ -109,4 +112,5 @@ export const ALL_ROUTE_PARTITIONS: RoutePartition[] = [
   { name: 'masters-b (parties/items)', predicate: isMastersPartiesOrItemsRoute },
   { name: 'masters-c (bank-accounts/tax-rates)', predicate: isMastersBankAccountsOrTaxRatesRoute },
   { name: 'masters-d (hsn-codes/expense-categories)', predicate: isMastersHsnCodesOrExpenseCategoriesRoute },
+  { name: 'website-leads', predicate: isWebsiteLeadsRoute },
 ];

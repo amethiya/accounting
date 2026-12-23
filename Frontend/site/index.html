@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--head-->
+    <script>
+      // Sets the theme before first paint. The key is also in src/shared/lib/theme.ts.
+      (function () {
+        var mode = 'light';
+        try {
+          var stored = localStorage.getItem('site.theme');
+          if (stored === 'light' || stored === 'dark') mode = stored;
+          else if (matchMedia('(prefers-color-scheme: dark)').matches) mode = 'dark';
+        } catch (e) {
+          // Storage unavailable: stay light.
+        }
+        document.documentElement.dataset.theme = mode;
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"><!--app--></div>
+    <script type="module" src="/src/app/main.tsx"></script>
+  </body>
+</html>

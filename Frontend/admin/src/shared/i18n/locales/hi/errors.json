@@ -120,6 +120,7 @@
     "GST_SETOFF_BANK_LEDGER_INVALID": "GST चुकाने के लिए नकद या बैंक खाता चुनें।",
     "GST_SETOFF_ACCOUNTING_PERMISSION": "GST प्रविष्टियाँ बुक करने के लिए आपके पास लेखा वाउचर बनाने की अनुमति होनी चाहिए।",
     "BRAND_NOT_FOUND": "ब्रांड नहीं मिला।",
+    "WEBSITE_LEAD_NOT_FOUND": "यह अनुरोध अब मौजूद नहीं है।",
     "BRAND_INVALID": "ब्रांड मान्य नहीं है: {{detail}}",
     "BRAND_COLOR_INVALID": "\"{{token}}\" #RRGGBB रंग होना चाहिए ({{mode}} मोड); ओवरले rgba() होना चाहिए।",
     "BRAND_FONT_NOT_ALLOWED": "यह फ़ॉन्ट अनुमत सूची में नहीं है।",
