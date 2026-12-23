@@ -28,7 +28,7 @@ export interface BulkChunk {
 }
 
 export type DocumentOutcome =
-  | { kind: 'approved'; number: string | null }
+  | { kind: 'approved'; number: string | null; awaitingNext: boolean }
   | { kind: 'failed'; reason: string; params?: Record<string, string | number> | undefined }
   | { kind: 'skipped'; reason: string; params?: Record<string, string | number> | undefined }
   | { kind: 'rejected'; error: unknown }
@@ -146,7 +146,7 @@ export function useBulkApprove(onApproved: (ids: string[]) => void) {
           if (chunk.status === 'rejected') return { row, outcome: { kind: 'rejected', error: chunk.error } };
           const result = chunk.results?.find((r) => r.id === row.id);
           if (!result) return { row, outcome: { kind: 'failed', reason: 'REVIEW_ITEM_NOT_FOUND' } };
-          if (result.outcome === 'approved') return { row, outcome: { kind: 'approved', number: result.voucher?.number ?? null } };
+          if (result.outcome === 'approved') return { row, outcome: { kind: 'approved', number: result.voucher?.number ?? null, awaitingNext: result.awaitingNextLevel === true } };
           return { row, outcome: { kind: result.outcome, reason: result.reason ?? '', params: result.params } };
         }),
       ),

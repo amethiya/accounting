@@ -991,6 +991,15 @@ export const ERROR_CATALOG = {
     status: 409,
     en: 'These settings changed since you opened them (now version {{current}}). Refresh and try again.',
   },
+  // ---------------------------------------------------------------- M20
+  APPROVAL_LEVEL_ROLE_REQUIRED: { code: C.FORBIDDEN, status: 403, en: 'Approval {{level}} of {{total}} must come from: {{role}}.' },
+  APPROVAL_ALREADY_GIVEN: { code: C.FORBIDDEN, status: 403, en: 'You already approved this document. The next approval must come from someone else.' },
+  APPROVAL_RULE_REQUIRES_REVIEW: { code: C.CONFLICT, status: 409, en: 'The approval rule "{{rule}}" applies to this document. Submit it for approval instead of posting it.' },
+  APPROVAL_RULE_NOT_FOUND: { code: C.NOT_FOUND, status: 404, en: 'This approval rule no longer exists.' },
+  APPROVAL_RULE_VERSION_CONFLICT: { code: C.CONFLICT, status: 409, en: 'This rule changed since you opened it (now version {{current}}). Refresh and try again.' },
+  APPROVAL_RULE_BAND_INVALID: { code: C.VALIDATION_FAILED, status: 400, en: 'The upper amount must be greater than the lower amount.' },
+  APPROVAL_RULE_TYPE_INVALID: { code: C.VALIDATION_FAILED, status: 400, en: 'This document type cannot have an approval rule.' },
+  APPROVAL_RULE_ROLE_INVALID: { code: C.VALIDATION_FAILED, status: 400, en: 'The role at level {{level}} cannot approve these documents.' },
   // ------------------------------------------------------------- T-1201
   INVENTORY_DISABLED: { code: C.CONFLICT, status: 409, en: 'Inventory is turned off for this company.' },
   INVENTORY_MULTI_GODOWN_DISABLED: { code: C.CONFLICT, status: 409, en: 'Multiple godowns are turned off for this company.' },

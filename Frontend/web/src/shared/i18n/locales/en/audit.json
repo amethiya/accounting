@@ -136,7 +136,8 @@
     "user_session": "Session",
     "audit_log": "Audit log",
     "ca_firm": "CA firm",
-    "expense_receipt": "Expense receipt"
+    "expense_receipt": "Expense receipt",
+    "approval_rule": "Approval rule"
   },
   "action": {
     "auth_login": "Signed in",
@@ -192,7 +193,11 @@
     "review_returned": "Review returned",
     "statement_exported": "Statement exported",
     "statement_txns_posted": "Statement entries posted",
-    "inventory_valuation_method_set": "Stock valuation method set"
+    "inventory_valuation_method_set": "Stock valuation method set",
+    "review_level_approved": "Approval level given",
+    "approval_rule_created": "Approval rule added",
+    "approval_rule_updated": "Approval rule edited",
+    "approval_rule_deleted": "Approval rule deleted"
   },
   "field": {
     "gstin": "GSTIN",

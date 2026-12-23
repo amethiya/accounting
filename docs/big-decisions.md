@@ -839,3 +839,13 @@ Small and medium decisions are in `DECISIONS.md`. Full option wording for each I
 - **Why it is big:** privacy of client businesses' books (same stance as Q-DASH-01).
 - **Status:** `built-on-recommendation`
 - **Affects:** T-4701, T-4702, T-4711, T-4712, T-4721. Isolated in `visibleSummary()` in `audit.visibility.ts`, used by list, detail and export.
+
+### Q-APR-01 · Who may be an approval level?
+
+- A. Only roles that already hold the approve permission for that kind of document (Business Owner, Accountant Manager, CA Owner, CA Manager) **(recommended)**
+- B. Also CA Staff, as a first checker who can never give the last approval
+
+- **Recommendation:** A.
+- **Why it is big:** it widens who may approve client documents.
+- **Status:** `built-on-recommendation`
+- **Affects:** T-5301. Isolated in the role check of `review.approvals.service.ts`.

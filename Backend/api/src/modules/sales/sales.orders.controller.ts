@@ -50,6 +50,7 @@ export function makeOrdersController(spec: SalesTypeSpec) {
         await reply.status(HTTP_STATUS.OK).send({ document, warnings: document.issues.warnings });
         return;
       }
+      if (issue) await reviewService.assertNoApprovalRule(policyCtxOf(ctx), spec.reviewType, created.id);
       const warnings = issue ? (await orders.issue(ctx, spec, created.id, { expectedVersion: 1 })).warnings : undefined;
       const document = await core.getDetail(ctx, spec, created.id);
       await reply.status(HTTP_STATUS.CREATED).send({ document, warnings: warnings ?? document.issues.warnings });
@@ -61,6 +62,7 @@ export function makeOrdersController(spec: SalesTypeSpec) {
       const { id } = request.params as IdParams;
       await salesReview.assertNotUnderReview(ctx, spec, id);
       await reviewService.assertDirectPostAllowed(policyCtxOf(ctx), spec.reviewType);
+      await reviewService.assertNoApprovalRule(policyCtxOf(ctx), spec.reviewType, id);
       const { warnings } = await orders.issue(ctx, spec, id, request.body as IssueDocumentBody);
       await reply.status(HTTP_STATUS.OK).send({ document: await core.getDetail(ctx, spec, id), warnings });
     },

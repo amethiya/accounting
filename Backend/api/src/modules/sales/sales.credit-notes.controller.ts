@@ -44,6 +44,7 @@ export async function post(request: FastifyRequest, reply: FastifyReply): Promis
   const { id } = request.params as IdParams;
   await salesReview.assertNotUnderReview(ctx, SPEC, id);
   await reviewService.assertDirectPostAllowed(policyCtxOf(ctx), TYPE);
+  await reviewService.assertNoApprovalRule(policyCtxOf(ctx), TYPE, id);
   const { warnings } = await creditNotes.post(ctx, id, { expectedVersion: (request.body as SalesPostBody).expectedVersion });
   await reply.status(HTTP_STATUS.OK).send({ document: await core.getDetail(ctx, SPEC, id), warnings });
 }

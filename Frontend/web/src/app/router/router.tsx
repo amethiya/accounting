@@ -176,6 +176,7 @@ const SalesInvoicePage = page(loadSalesInvoice, 'SalesInvoicePage');
 const SalesInvoicesPage = page(loadSalesInvoices, 'SalesInvoicesPage');
 const SalesRecurringListPage = page(loadSalesRecurring, 'SalesRecurringListPage');
 const SalesRecurringPage = page(loadSalesRecurring, 'SalesRecurringPage');
+const SettingsApprovalRulesPage = page(loadSettings, 'SettingsApprovalRulesPage');
 const SettingsDocumentsPage = page(loadSettings, 'SettingsDocumentsPage');
 const SettingsFeaturesPage = page(loadSettings, 'SettingsFeaturesPage');
 const SettingsInventoryPage = page(loadSettings, 'SettingsInventoryPage');
@@ -963,6 +964,14 @@ const router = createBrowserRouter([
             element: (
               <RequirePermission permission="settings.view">
                 <SettingsReviewPage />
+              </RequirePermission>
+            ),
+          },
+          {
+            path: 'approval-rules',
+            element: (
+              <RequirePermission permission="settings.view">
+                <SettingsApprovalRulesPage />
               </RequirePermission>
             ),
           },

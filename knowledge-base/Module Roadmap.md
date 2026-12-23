@@ -105,7 +105,7 @@ Rules in force: one module at a time, no PO stop between modules (decision 2026-
 | ID | Module | Status | Step | Depends on |
 |---|---|---|---|---|
 | M13 | [[TDS and TCS]] — TDS / TCS | Planned | 27+ | M6, M8, M12 |
-| M20 | [[Approval Rules]] — Approval rules — multi-level and value bands | Planned | 27+ | M40 |
+| M20 | [[Approval Rules]] — Approval rules — multi-level and value bands | Done (T-5301) | 27+ | M40 |
 | M22 | [[Payment Collection]] — Payment collection — UPI on invoices | Planned | 27+ | M5, M8 |
 | M23 | [[Integrations]] — Sharing — WhatsApp link and email | Planned | 27+ | M5, M16 |
 | M24 | [[AI Assistant]] — AI assistant | Planned | 27+ | M9 |

@@ -25,6 +25,7 @@ import { rbacRoutes } from './modules/rbac/rbac.routes.js';
 import { reportsExportRoutes } from './modules/reports/reports.export.routes.js';
 import { reportsRoutes } from './modules/reports/reports.routes.js';
 import { retentionRoutes } from './modules/retention/retention.routes.js';
+import { approvalRulesRoutes } from './modules/review/review.approvals.routes.js';
 import { reviewQueueRoutes } from './modules/review/review.queue.routes.js';
 import { reviewRoutes } from './modules/review/review.routes.js';
 import { salesRoutes } from './modules/sales/sales.routes.js';
@@ -89,6 +90,7 @@ export function buildApp(): FastifyInstance {
   void app.register(settingsRoutes, { prefix: API_PREFIX });
   void app.register(numberingRoutes, { prefix: API_PREFIX });
   void app.register(reviewRoutes, { prefix: API_PREFIX });
+  void app.register(approvalRulesRoutes, { prefix: API_PREFIX });
   void app.register(reviewQueueRoutes, { prefix: API_PREFIX });
   void app.register(inventoryRoutes, { prefix: API_PREFIX });
   void app.register(salesRoutes, { prefix: API_PREFIX });

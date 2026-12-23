@@ -240,7 +240,8 @@
     "returned": "Returned",
     "approved": "Approved",
     "discarded": "Discarded",
-    "voided": "Voided"
+    "voided": "Voided",
+    "level_approved": "Approval given"
   },
   "stockMovementKind": {
     "transfer_out": "Transfer out",

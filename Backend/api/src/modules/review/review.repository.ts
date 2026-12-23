@@ -1,6 +1,6 @@
 import type { PoolClient } from 'pg';
 
-import type { ReviewHead, ReviewItemRow } from './review.types.js';
+import type { ApprovalStep, ReviewHead, ReviewItemRow } from './review.types.js';
 
 /**
  * T-1001 — SQL only; no business rules (HANDOFF §3.1). Every statement is
@@ -40,12 +40,17 @@ export interface ItemDbRow {
   warning_codes: string[];
   comment_count: number;
   internal_comment_count: number;
+  approval_rule_name: string | null;
+  approval_chain: ApprovalStep[];
+  approvals_done: number;
+  approval_user_ids: string[];
 }
 
 export const ITEM_COLUMNS = `id, company_id, document_type, document_id, module, state, version, policy, policy_source, route, ca_firm_id,
   route_fallback, submission_count, created_by, submitted_by, submitted_at, review_started_at, review_started_by, decided_by,
   decided_at, state_changed_at, description, counterparty_name, document_date::text AS document_date, amount::text AS amount,
-  document_number, voucher_id, voucher_number, warning_codes, comment_count, internal_comment_count`;
+  document_number, voucher_id, voucher_number, warning_codes, comment_count, internal_comment_count,
+  approval_rule_name, approval_chain, approvals_done, approval_user_ids`;
 
 const iso = (d: Date | null): string | null => (d ? d.toISOString() : null);
 
@@ -82,6 +87,10 @@ export function toItem(r: ItemDbRow): ReviewItemRow {
     warningCodes: r.warning_codes,
     commentCount: r.comment_count,
     internalCommentCount: r.internal_comment_count,
+    approvalRuleName: r.approval_rule_name,
+    approvalChain: r.approval_chain,
+    approvalsDone: r.approvals_done,
+    approvalUserIds: r.approval_user_ids,
   };
 }
 
@@ -152,6 +161,8 @@ export interface InsertItemInput {
   amount: string;
   documentNumber: string | null;
   warningCodes: string[];
+  approvalRuleName: string | null;
+  approvalChain: ApprovalStep[];
 }
 
 export async function insertItem(client: PoolClient, i: InsertItemInput): Promise<ReviewItemRow> {
@@ -159,8 +170,8 @@ export async function insertItem(client: PoolClient, i: InsertItemInput): Promis
     `INSERT INTO review_items
        (company_id, document_type, document_id, module, state, version, policy, policy_source, route, ca_firm_id, route_fallback,
         submission_count, created_by, submitted_by, submitted_at, description, counterparty_name, document_date, amount,
-        document_number, warning_codes)
-     VALUES ($1,$2,$3,$4,'submitted',1,$5,$6,$7,$8,$9,1,$10,$11,now(),$12,$13,$14,$15,$16,$17)
+        document_number, warning_codes, approval_rule_name, approval_chain)
+     VALUES ($1,$2,$3,$4,'submitted',1,$5,$6,$7,$8,$9,1,$10,$11,now(),$12,$13,$14,$15,$16,$17,$18,$19)
      RETURNING ${ITEM_COLUMNS}`,
     [
       i.companyId,
@@ -180,6 +191,8 @@ export async function insertItem(client: PoolClient, i: InsertItemInput): Promis
       i.amount,
       i.documentNumber,
       i.warningCodes,
+      i.approvalRuleName,
+      JSON.stringify(i.approvalChain),
     ],
   );
   return toItem(rows[0]!);
@@ -193,7 +206,8 @@ export async function resubmitItem(client: PoolClient, companyId: string, id: st
         submission_count = submission_count + 1, submitted_by = $8, submitted_at = now(),
         review_started_at = NULL, review_started_by = NULL, decided_by = NULL, decided_at = NULL,
         state_changed_at = now(), updated_at = now(), description = $9, counterparty_name = $10, document_date = $11, amount = $12,
-        document_number = $13, warning_codes = $14
+        document_number = $13, warning_codes = $14,
+        approval_rule_name = $15, approval_chain = $16, approvals_done = 0, approval_user_ids = '{}'
       WHERE company_id = $1 AND id = $2
       RETURNING ${ITEM_COLUMNS}`,
     [
@@ -211,6 +225,8 @@ export async function resubmitItem(client: PoolClient, companyId: string, id: st
       i.amount,
       i.documentNumber,
       i.warningCodes,
+      i.approvalRuleName,
+      JSON.stringify(i.approvalChain),
     ],
   );
   return toItem(rows[0]!);
@@ -232,6 +248,10 @@ export interface ItemPatch {
   amount?: string;
   warningCodes?: string[];
   addSharedComment?: boolean;
+  /** M20: replaces the chain and restarts it (a reviewer changed the content). */
+  restartChain?: { approvalRuleName: string | null; approvalChain: ApprovalStep[] };
+  /** M20: one more level given by `userId`. */
+  giveLevel?: { userId: string; approvalChain: ApprovalStep[] };
 }
 
 /** One UPDATE for a transition or an edit. Always bumps `updated_at`; `state_changed_at` moves with the state. */
@@ -264,6 +284,16 @@ export async function patchItem(client: PoolClient, companyId: string, id: strin
   if (p.documentDate !== undefined) add('document_date', p.documentDate);
   if (p.amount !== undefined) add('amount', p.amount);
   if (p.warningCodes !== undefined) add('warning_codes', p.warningCodes);
+  if (p.restartChain) {
+    add('approval_rule_name', p.restartChain.approvalRuleName);
+    add('approval_chain', JSON.stringify(p.restartChain.approvalChain));
+    sets.push('approvals_done = 0', `approval_user_ids = '{}'`);
+  }
+  if (p.giveLevel) {
+    add('approval_chain', JSON.stringify(p.giveLevel.approvalChain));
+    values.push(p.giveLevel.userId);
+    sets.push('approvals_done = approvals_done + 1', `approval_user_ids = approval_user_ids || $${values.length}::uuid`);
+  }
   if (p.addSharedComment) sets.push('comment_count = comment_count + 1');
   const { rows } = await client.query<ItemDbRow>(
     `UPDATE review_items SET ${sets.join(', ')} WHERE company_id = $1 AND id = $2 RETURNING ${ITEM_COLUMNS}`,
@@ -349,8 +379,19 @@ export interface ItemListFilter {
   dateFrom?: string;
   dateTo?: string;
   /** `awaiting=me`: SQL form of "canApprove would be true" for a submitted item. */
-  awaiting?: { userId: string; approveModules: string[]; viaType: 'company' | 'ca_firm'; viaId: string | null; managingFirmId: string | null };
+  awaiting?: { userId: string; approveModules: string[]; viaType: 'company' | 'ca_firm'; viaId: string | null; managingFirmId: string | null; roleIds: string[]; isOwner: boolean };
 }
+
+/**
+ * M20: SQL form of `mayGive` (approvals service) over a `review_items` row or alias. An owner stands in for a level
+ * unless a later level names a role they hold: that one is theirs, and nobody approves twice.
+ */
+export const levelIsMine = (t: string, isOwner: string, roleIds: string, userId: string): string =>
+  `(${t}.approval_chain = '[]'::jsonb OR (NOT (${userId}::uuid = ANY(${t}.approval_user_ids)) AND (
+     (${t}.approval_chain->(${t}.approvals_done::int)->>'roleId')::uuid = ANY(${roleIds}::uuid[])
+     OR (${isOwner}::boolean AND NOT EXISTS (
+       SELECT 1 FROM jsonb_array_elements(${t}.approval_chain) WITH ORDINALITY AS later(step, n)
+        WHERE later.n > ${t}.approvals_done + 1 AND (later.step->>'roleId')::uuid = ANY(${roleIds}::uuid[]))))))`;
 
 export type ItemSortColumn = 'submitted_at' | 'document_date' | 'amount' | 'state_changed_at';
 
@@ -398,6 +439,10 @@ function itemWhere(companyId: string, f: ItemListFilter): { sql: string; values:
         clauses.push(`NOT (route = 'practice' AND ca_firm_id = ${m})`);
       }
     }
+    // M20: the waiting level is mine to give. A practice chain lapses with the engagement (pendingStep in the approvals service).
+    values.push(a.managingFirmId, a.isOwner, a.roleIds, a.userId);
+    const n = values.length;
+    clauses.push(`((route = 'practice' AND ca_firm_id IS DISTINCT FROM $${n - 3}::uuid) OR ${levelIsMine('review_items', `$${n - 2}`, `$${n - 1}`, `$${n}`)})`);
   }
   return { sql: clauses.join(' AND '), values };
 }

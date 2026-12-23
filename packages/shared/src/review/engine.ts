@@ -25,6 +25,8 @@ export const REVIEW_EVENT_KINDS = [
   'approved',
   'discarded',
   'voided',
+  // M20: an approval that is not the last one; the item stays `submitted` and nothing is posted.
+  'level_approved',
 ] as const;
 export const reviewEventKind = z.enum(REVIEW_EVENT_KINDS);
 export type ReviewEventKind = z.infer<typeof reviewEventKind>;
@@ -128,6 +130,15 @@ export type ReviewItemIdParams = z.infer<typeof reviewItemIdParams>;
 export const reviewHeadView = z.object({ itemId: z.string().uuid(), state: reviewState, version: z.number().int() });
 export type ReviewHeadView = z.infer<typeof reviewHeadView>;
 
+/** M20: the approval chain captured at submit. Shows roles, never people (the timeline shapes people per viewer). */
+export const reviewApprovalView = z.object({
+  ruleName: z.string(),
+  done: z.number().int(),
+  total: z.number().int(),
+  steps: z.array(z.object({ level: z.number().int(), roleName: z.string(), approvedAt: z.string().nullable() })),
+});
+export type ReviewApprovalView = z.infer<typeof reviewApprovalView>;
+
 export const reviewItemView = z.object({
   id: z.string().uuid(),
   documentType: z.string(),
@@ -151,6 +162,8 @@ export const reviewItemView = z.object({
   decidedAt: z.string().nullable(),
   stateChangedAt: z.string(),
   commentCount: z.number().int(),
+  /** Null when no approval rule applies (one approval is enough). */
+  approval: reviewApprovalView.nullable(),
 });
 export type ReviewItemView = z.infer<typeof reviewItemView>;
 
@@ -187,6 +200,8 @@ export const bulkApproveItemResult = z.object({
   reason: z.string().optional(),
   params: z.record(z.union([z.string(), z.number()])).optional(),
   voucher: z.object({ id: z.string().uuid(), number: z.string().nullable() }).optional(),
+  /** M20: approved at this level, and the document still waits for the next one. */
+  awaitingNextLevel: z.boolean().optional(),
   version: z.number().int().optional(),
 });
 export type BulkApproveItemResult = z.infer<typeof bulkApproveItemResult>;

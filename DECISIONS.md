@@ -1417,3 +1417,12 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-4712 · Removed the synonym "activity log" (en, hi) from `web.settings.audit` — it is the title of `web.practice.activity` and the registry rejects ambiguous phrases; also dropped "edit log" from the history entry for the same reason.
 - T-4712 · "Open in Audit log" uses `range=custom` with no dates (all time) — the default 30-day window would hide older document history.
 - T-4712 · Activity log uses April as the financial-year start for its "This financial year" preset — a firm has no single company settings.
+
+## T-5301
+- T-5301 · Amount bands include the minimum and exclude the maximum — bands placed end to end leave no gap and no overlap.
+- T-5301 · Best rule wins: exact type, then highest minimum, then longest chain, then oldest — the most specific and strictest rule applies, and the order is deterministic.
+- T-5301 · The chain is copied to the document at submission — changing a rule never moves documents already waiting.
+- T-5301 · One person gives one approval per document; an owner may stand in for a level unless a later level names a role they hold — two approvals always mean two people, and a missing manager does not block the books.
+- T-5301 · A reviewer's edit restarts the chain — earlier approvals were for different figures.
+- T-5301 · Rules block direct posting and edits of posted vouchers into a band — otherwise a rule could be avoided by posting first.
+- T-5301 · Voids, reversals and statement posting are outside rules — they carry no comparable single amount today.

@@ -16,9 +16,11 @@ import {
 } from '@books/shared';
 import type { Paginated } from '@books/shared';
 
+import * as approvals from './review.approvals.service.js';
 import { getReviewAdapter, listReviewAdapters } from './review.registry.js';
 import * as repo from './review.repository.js';
 import {
+  approvalRuleFor,
   directPostAllowedBy,
   isReviewerWith,
   isReviewSide,
@@ -141,6 +143,11 @@ function mayReview(ctx: ReviewCtx, item: ReviewItemRow, managing: Managing): boo
   return item.state === 'submitted' && has(ctx, keyOf({ module: item.module as ReviewAdapter['module'] }, 'approve')) && isReviewerWith(ctx, item, managing) && !isMaker(ctx, item);
 }
 
+/** M20: `mayReview`, and the waiting approval level is this caller's to give. */
+function mayApprove(ctx: ReviewCtx, item: ReviewItemRow, managing: Managing): boolean {
+  return mayReview(ctx, item, managing) && approvals.mayGive(item, approvals.pendingStep(item, managing), ctx.actor.userId, ctx.approver);
+}
+
 export function capabilitiesOf(
   ctx: ReviewCtx,
   item: ReviewItemRow | null,
@@ -162,7 +169,7 @@ export function capabilitiesOf(
     canSubmit: reviewSide && authorState && key('create'),
     canWithdraw: !!item && state === 'submitted' && item.submittedBy === ctx.actor.userId && item.reviewStartedAt === null && key('create'),
     canOpen: review,
-    canApprove: review,
+    canApprove: !!item && mayApprove(ctx, item, managing),
     canReject: review,
     editMode: review ? 'reviewer' : reviewSide && authorState && key('edit') ? 'author' : null,
     canDiscard: !!item && (state === 'draft' || state === 'returned') && key('edit') && (adapter.numbering !== 'on_submit' || key('delete')),
@@ -202,7 +209,7 @@ async function summariesOf(ctx: ReviewCtx, items: ReviewItemRow[], managing: Man
       decidedBy: r.decided ? actor(r.decided) : null,
       reviewStartedBy: r.started ? actor(r.started) : null,
       reviewer: firmReviews && item.caFirmId ? { kind: 'firm', id: item.caFirmId, name: firmName } : { kind: 'company' },
-      canApprove: mayReview(ctx, item, managing),
+      canApprove: mayApprove(ctx, item, managing),
       reviewerEdited: edited.has(item.id),
       ...(sawInternal(ctx) ? { internalCommentCount: item.internalCommentCount } : {}),
     };
@@ -260,6 +267,8 @@ export async function listItems(ctx: ReviewCtx, q: ReviewItemListQuery): Promise
             viaType: ctx.via.scopeType as 'company' | 'ca_firm',
             viaId: ctx.via.scopeId,
             managingFirmId: managing?.caFirmId ?? null,
+            roleIds: ctx.approver?.roleIds ?? [],
+            isOwner: ctx.approver?.isOwner ?? false,
           },
         }
       : {}),
@@ -349,6 +358,8 @@ export async function getStatus(ctx: ReviewCtx, documentType: string, documentId
   const doc = item ? null : await adapter.load(ctx, documentId, { lock: false });
   const managing = await managingOf(ctx);
   const res = await settingsService.resolveReviewPolicy(ctx.client, ctx.companyId, documentType);
+  // M20: a document that has never been submitted and falls under an approval rule cannot be posted directly.
+  const ruled = doc !== null && (await approvalRuleFor(ctx, documentType, async () => doc.summary.amount)) !== null;
   const routing = routingFrom(res);
   const [summary] = item ? await summariesOf(ctx, [item], managing) : [];
   return {
@@ -360,7 +371,7 @@ export async function getStatus(ctx: ReviewCtx, documentType: string, documentId
       routeFallback: routing.routeFallback,
       managingFirm: res.managingFirm,
     },
-    capabilities: capabilitiesOf(ctx, item, adapter, managing, directPostAllowedBy(res, ctx.via), doc?.status === 'editable', await isOwn(ctx, adapter, documentId)),
+    capabilities: capabilitiesOf(ctx, item, adapter, managing, directPostAllowedBy(res, ctx.via) && !ruled, doc?.status === 'editable', await isOwn(ctx, adapter, documentId)),
   };
 }
 
