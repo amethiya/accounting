@@ -114,6 +114,7 @@ export const salesDocuments = pgTable('sales_documents', {
   voidedBy: uuid('voided_by').references(() => users.id),
   voidedAt: ts('voided_at'),
   voidReason: text('void_reason'),
+  withdrawn: boolean('withdrawn').notNull().default(false),
   createdAt: ts('created_at').notNull().defaultNow(),
   updatedAt: ts('updated_at').notNull().defaultNow(),
 });

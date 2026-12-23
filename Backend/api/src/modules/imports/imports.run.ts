@@ -1,29 +1,29 @@
-import type { ImportVoucherType, StockMovementKind } from '@books/shared';
+import type { ImportPurpose, ImportVoucherType, StockMovementKind } from '@books/shared';
 import { UnrecoverableError, type Job } from 'bullmq';
 import { Decimal } from 'decimal.js';
 import type { Pool, PoolClient } from 'pg';
 
 import { removeFiles } from './imports.books.service.js';
-import type { AccountPayload, EntryPayload, GroupPayload, GroupRef, ItemPayload, SourceBooks } from './imports.books.types.js';
+import type { AccountPayload, EntryPayload, GroupPayload, GroupRef, ItemPayload } from './imports.books.types.js';
+import { documentSteps } from './imports.documents.run.js';
 import { importFileUnreadable, importNothingFound, importOutOfDate } from './imports.errors.js';
-import { buildPlan, type PlanContext } from './imports.plan.js';
+import { buildPlan, type Plan, type PlanContext } from './imports.plan.js';
 import * as repo from './imports.repository.js';
-import { readSheetFiles, SheetInvalidError } from './imports.sheets.js';
+import { readSheetFiles, SheetInvalidError, type SheetFile } from './imports.sheets.js';
+import { shopSteps } from './imports.shops.run.js';
+import { audit, onRow, progressOf, reasonOf, withCompanyTx, type PurposeSteps } from './imports.steps.js';
 import { readTallyFiles } from './imports.tally.js';
 import { XmlInvalidError } from './imports.xml.js';
 import { AUDIT_ACTIONS } from '../../common/audit-contract.js';
-import { AppError } from '../../common/errors.js';
 import { pool } from '../../db/client.js';
 import { enqueueBookImport, type BookImportJobData } from '../../jobs/queues.js';
 import { resolveStorageKey } from '../../lib/file-storage.js';
 import * as accountingService from '../accounting/accounting.service.js';
 import type { AccountingCtx } from '../accounting/accounting.types.js';
-import { recordOn } from '../audit/audit.service.js';
 import * as inventoryService from '../inventory/inventory.service.js';
 import * as mastersService from '../masters/masters.service.js';
 import * as settingsService from '../settings/settings.service.js';
 import * as tenancyService from '../tenancy/tenancy.service.js';
-import { setSessionVars } from '../tenancy/tenancy.session.js';
 
 /**
  * T-2101: the worker side of a book import, called by `jobs/workers/book-import.worker.ts` ONLY. Three steps, each
@@ -38,54 +38,14 @@ const STALE_MINUTES = 60;
 const SOURCE = { module: 'imports', type: 'book_import_entry' } as const;
 export const IMPORT_NUMBER_PREFIX = 'IMP/';
 
+/** Kinds of import with steps of their own; old books are read and entered right here. */
+const STEPS: Record<ImportPurpose, PurposeSteps | null> = { books: null, documents: documentSteps, shops: shopSteps };
+
 // An imported entry can be corrected or voided like any other: imports does not own the voucher, it only keeps the stock in step.
 inventoryService.registerStockSource(SOURCE.type, { ownerModule: SOURCE.module, documentNumbers: repo.findEntryNumbers });
 accountingService.registerVoucherVoidGuard(SOURCE.type, async (ctx, sourceId) => {
   await inventoryService.voidMovements(ctx, { ...SOURCE, id: sourceId }, 'Imported entry voided');
 });
-
-async function withCompanyTx<T>(companyId: string, fn: (client: PoolClient) => Promise<T>): Promise<T> {
-  const client = await pool.connect();
-  try {
-    await client.query('BEGIN');
-    await setSessionVars(client, { userId: null, scopeType: 'company', companyId, partnerId: null, caFirmId: null });
-    const result = await fn(client);
-    await client.query('COMMIT');
-    return result;
-  } catch (error) {
-    await client.query('ROLLBACK').catch(() => undefined);
-    throw error;
-  } finally {
-    client.release();
-  }
-}
-
-async function audit(client: PoolClient, companyId: string, userId: string, action: string, importId: string, summary: Record<string, unknown>): Promise<void> {
-  await recordOn(client, { action, scopeType: 'company', scopeId: companyId, companyId, entityType: 'book_import', entityId: importId, summary }, { userId });
-}
-
-/** A typed reason for the person, with the row it happened on. */
-class RowError extends Error {
-  constructor(
-    readonly error: AppError,
-    readonly row: string,
-  ) {
-    super(error.reason);
-  }
-}
-function reasonOf(error: unknown): { code: string; params: Record<string, string> } | null {
-  const inner = error instanceof RowError ? error.error : error;
-  if (!(inner instanceof AppError)) return null;
-  const params = Object.fromEntries(Object.entries(inner.params ?? {}).map(([k, v]) => [k, String(v)]));
-  return { code: inner.reason, params: error instanceof RowError ? { ...params, row: error.row } : params };
-}
-async function onRow<T>(title: string, fn: () => Promise<T>): Promise<T> {
-  try {
-    return await fn();
-  } catch (error) {
-    throw error instanceof AppError ? new RowError(error, title) : error;
-  }
-}
 
 // ---------------------------------------------------------------- read
 
@@ -140,19 +100,19 @@ async function read(data: BookImportJobData): Promise<string> {
   const claimed = await claim(data, ['queued', 'reading'], 'reading');
   if (!claimed) return 'nothing to do';
 
-  const paths = claimed.files.map((f) => resolveStorageKey(f.storageKey));
-  let books: SourceBooks;
-  let sheets: Awaited<ReturnType<typeof readSheetFiles>>['sheets'] = [];
+  const files = claimed.files.map((f): SheetFile => ({ name: f.name, path: resolveStorageKey(f.storageKey), extension: f.extension === 'csv' ? 'csv' : 'xlsx' }));
+  let plan: (client: PoolClient, row: repo.ImportRecord) => Promise<Plan>;
   try {
-    if (claimed.source === 'tally_xml') {
-      books = await readTallyFiles(paths);
+    const steps = STEPS[claimed.purpose];
+    if (steps) plan = await steps.read(files, claimed);
+    else if (claimed.source === 'tally_xml') {
+      const books = await readTallyFiles(files.map((f) => f.path));
       if (books.groups.length + books.accounts.length + books.items.length + books.entries.length === 0) throw importNothingFound();
+      plan = async (client, row) => buildPlan(books, row.mapping, await loadContext(client, companyId));
     } else {
-      ({ books, sheets } = await readSheetFiles(
-        claimed.files.map((f, i) => ({ name: f.name, path: paths[i]!, extension: f.extension === 'csv' ? 'csv' : 'xlsx' })),
-        claimed.mapping.sheets,
-      ));
+      const { books, sheets } = await readSheetFiles(files, claimed.mapping.sheets);
       if (sheets.length === 0) throw importNothingFound();
+      plan = async (client, row) => buildPlan(books, row.mapping, await loadContext(client, companyId), sheets);
     }
   } catch (error) {
     if (error instanceof XmlInvalidError || error instanceof SheetInvalidError) throw importFileUnreadable();
@@ -162,11 +122,11 @@ async function read(data: BookImportJobData): Promise<string> {
   return withCompanyTx(companyId, async (client) => {
     const row = await repo.findImport(client, companyId, importId, true);
     if (row?.status !== 'reading') return 'discarded meanwhile';
-    const plan = buildPlan(books, row.mapping, await loadContext(client, companyId), sheets);
-    await repo.replaceRows(client, companyId, importId, plan.rows);
+    const { rows, analysis } = await plan(client, row);
+    await repo.replaceRows(client, companyId, importId, rows);
     // An error from a failed import stays, next to the new preview.
-    await repo.patchImport(client, companyId, importId, { status: 'ready', analysis: plan.analysis, bump: true });
-    return `ready, ${plan.rows.length} row(s)`;
+    await repo.patchImport(client, companyId, importId, { status: 'ready', analysis, bump: true });
+    return `ready, ${rows.length} row(s)`;
   });
 }
 
@@ -185,11 +145,6 @@ const sideOf = (signed: string): { openingBalance: string; openingDrCr: 'dr' | '
 };
 const lower = (s: string): string => s.trim().toLowerCase();
 
-/** Progress is written on its own connection, so the person sees it while the one big transaction is open. */
-function progressOf(data: BookImportJobData): (done: number) => Promise<void> {
-  return (done) => withCompanyTx(data.companyId, (client) => repo.patchImport(client, data.companyId, data.importId, { progressDone: done }));
-}
-
 async function apply(data: BookImportJobData): Promise<string> {
   const { companyId, importId } = data;
   const claimed = await claim(data, ['import_queued', 'importing'], 'importing');
@@ -197,10 +152,17 @@ async function apply(data: BookImportJobData): Promise<string> {
   const userId = claimed.confirmedBy;
   const analysis = claimed.analysis;
   const progress = progressOf(data);
+  const steps = STEPS[claimed.purpose];
 
   const outcome = await withCompanyTx(companyId, async (client) => {
     await repo.lockCompanyImports(client, companyId);
     if ((await repo.findImport(client, companyId, importId))?.status !== 'importing') return 'already handled';
+    if (steps) {
+      const { result, handled } = await steps.apply(client, claimed, userId, progress);
+      await repo.patchImport(client, companyId, importId, { status: 'completed', result, progressDone: handled, completed: true, error: null, bump: true });
+      await audit(client, companyId, userId, AUDIT_ACTIONS.BOOK_IMPORT_COMPLETED, importId, { purpose: claimed.purpose, ...result });
+      return `completed, ${handled} row(s)`;
+    }
     const ctx: AccountingCtx = { client, companyId, actor: { userId } };
     const actor = { userId };
 
@@ -319,7 +281,8 @@ async function apply(data: BookImportJobData): Promise<string> {
         await onRow(row.title, async () => {
           if (row.action === 'create') {
             const id =
-              p.kind === 'group' ? await addGroup(p) : p.kind === 'account' ? await addAccount(p) : p.kind === 'item' ? await addItem(p) : await addEntry(row.id, row.sourceKey, p, (entrySeq += 1));
+              p.kind === 'group' ? await addGroup(p) : p.kind === 'account' ? await addAccount(p) : p.kind === 'item' ? await addItem(p) : p.kind === 'entry' ? await addEntry(row.id, row.sourceKey, p, (entrySeq += 1)) : null;
+            if (id === null) throw importOutOfDate();
             targets.push({ id: row.id, targetId: id });
           } else if (row.action === 'match' && row.targetId && p.kind === 'account' && p.opening !== null) {
             const current = ledgers.get(lower(p.name));
@@ -358,10 +321,17 @@ async function undo(data: BookImportJobData): Promise<string> {
   const userId = claimed.undoneBy;
   const reason = claimed.undoReason ?? 'Import undone';
   const progress = progressOf(data);
+  const steps = STEPS[claimed.purpose];
 
   return withCompanyTx(companyId, async (client) => {
     await repo.lockCompanyImports(client, companyId);
     if ((await repo.findImport(client, companyId, importId))?.status !== 'undoing') return 'already handled';
+    if (steps) {
+      const { undone, handled } = await steps.undo(client, claimed, userId, reason, progress);
+      await repo.patchImport(client, companyId, importId, { status: 'undone', progressDone: handled, undone: true, error: null, bump: true });
+      await audit(client, companyId, userId, AUDIT_ACTIONS.BOOK_IMPORT_UNDONE, importId, { purpose: claimed.purpose, entries: undone, reason });
+      return `undone, ${undone} document(s)`;
+    }
     const ctx: AccountingCtx = { client, companyId, actor: { userId } };
     const actor = { userId };
     const ledgers = new Map((await mastersService.listReportLedgers(client, companyId)).map((l) => [l.id, signedOpening(l)]));

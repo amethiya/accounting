@@ -33,6 +33,7 @@ import { mastersRoutes } from './modules/masters/masters.routes.js';
 import { multicurrencyRoutes } from './modules/multicurrency/multicurrency.routes.js';
 import { notificationsRoutes } from './modules/notifications/notifications.routes.js';
 import { numberingRoutes } from './modules/numbering/numbering.routes.js';
+import { onlineSalesRoutes } from './modules/online-sales/online-sales.routes.js';
 import { partnersRoutes } from './modules/partners/partners.routes.js';
 import { payrollRoutes } from './modules/payroll/payroll.routes.js';
 import { platformAnalyticsRoutes } from './modules/platform-analytics/platform-analytics.routes.js';
@@ -160,6 +161,7 @@ export function buildApp(): FastifyInstance {
   void app.register(procurementRoutes, { prefix: API_PREFIX });
   void app.register(manufacturingRoutes, { prefix: API_PREFIX });
   void app.register(posRoutes, { prefix: API_PREFIX });
+  void app.register(onlineSalesRoutes, { prefix: API_PREFIX });
   void app.register(multicurrencyRoutes, { prefix: API_PREFIX });
 
   return app;

@@ -6,6 +6,7 @@ import {
   bookImportRowsResponse,
   bookImportView,
   confirmBookImportBody,
+  importPurposeQuery,
   undoBookImportBody,
   updateBookImportMappingBody,
 } from '@books/shared';
@@ -24,7 +25,7 @@ export const importsRoutes: FastifyPluginAsyncZod = async (app) => {
 
   app.post(
     '/imports/books',
-    { config: { requiredPermission: 'imports.create' }, preValidation, schema: { tags, consumes: ['multipart/form-data'], response: { 202: bookImportView } } },
+    { config: { requiredPermission: 'imports.create' }, preValidation, schema: { tags, consumes: ['multipart/form-data'], querystring: importPurposeQuery, response: { 202: bookImportView } } },
     controller.upload,
   );
   app.get(

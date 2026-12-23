@@ -36,6 +36,8 @@ import { ruleResolver } from './gst.source.js';
 import type { GstCtx } from './gst.types.js';
 import { AUDIT_ACTIONS } from '../../common/audit-contract.js';
 import { recordOn } from '../audit/audit.service.js';
+import * as mastersService from '../masters/masters.service.js';
+import * as purchaseImport from '../purchase/purchase.import.service.js';
 
 /**
  * T-1906: GSTR-2B to books ITC match. Read paths build one `Evaluation` (books window, the month's active upload,
@@ -61,14 +63,14 @@ const fmtHeads = (h: Heads): ItcHeads => ({ igst: h.igst.toFixed(2), cgst: h.cgs
 
 const portalSign = (t: PortalDoc['docType']): 1 | -1 => (t === 'credit_note' ? -1 : 1);
 
-interface EvalRow {
+export interface EvalRow {
   engine: EngineRow;
   flags: ItcMatchFlag[];
   pastDeadline: boolean;
   booksInfo: InwardBooks | null;
 }
 
-interface Evaluation {
+export interface Evaluation {
   period: string;
   range: { from: string; to: string };
   basis: GstItcBasis;
@@ -115,7 +117,7 @@ const previousMonth = (period: string): string => {
   return m === 1 ? `${y - 1}-12` : `${y}-${String(m - 1).padStart(2, '0')}`;
 };
 
-async function evaluate(ctx: GstCtx, period: string, opts: { skipDecision?: string } = {}): Promise<Evaluation> {
+export async function evaluate(ctx: GstCtx, period: string, opts: { skipDecision?: string } = {}): Promise<Evaluation> {
   assertValidPeriod(period);
   await assertGstRegistered(ctx);
   const range = periodRange(period);
@@ -419,8 +421,10 @@ export async function list(ctx: GstCtx, q: ItcMatchQuery): Promise<ItcMatchListR
     .filter((r) => !gstin || (r.portal?.supplierGstin ?? r.books?.supplierGstin) === gstin)
     .filter((r) => !needle || matchesSearch(r, needle));
   const start = (q.page - 1) * q.pageSize;
+  const page = all.slice(start, start + q.pageSize);
+  const drafts = await waitingDrafts(ctx, page.flatMap((r) => (r.status === 'portal_only' && r.portal ? [r.portal] : [])));
   return {
-    data: all.slice(start, start + q.pageSize),
+    data: page.map((r) => (r.status === 'portal_only' ? { ...r, draftBillId: drafts.get(r.key) ?? null } : r)),
     page: q.page,
     pageSize: q.pageSize,
     total: all.length,
@@ -429,7 +433,21 @@ export async function list(ctx: GstCtx, q: ItcMatchQuery): Promise<ItcMatchListR
   };
 }
 
-function findRow(ev: Evaluation, rowKey: string): EvalRow | undefined {
+/** K2: the bills only the supplier reported that are already in the app as a draft, by 2B row key. */
+async function waitingDrafts(ctx: GstCtx, portal: Array<{ rowKey: string; supplierGstin: string; docNumber: string }>): Promise<Map<string, string>> {
+  const out = new Map<string, string>();
+  if (portal.length === 0) return out;
+  const bills = (await purchaseImport.listBillsByNumber(ctx, portal.map((p) => p.docNumber))).filter((b) => b.status === 'draft');
+  if (bills.length === 0) return out;
+  const gstins = new Map((await mastersService.listPartiesForReports(ctx.client, ctx.companyId)).map((p) => [p.id, p.gstin?.toUpperCase() ?? null]));
+  for (const p of portal) {
+    const bill = bills.find((b) => b.key === purchaseImport.billNumberKey(p.docNumber) && gstins.get(b.supplierId) === p.supplierGstin.toUpperCase());
+    if (bill) out.set(p.rowKey, bill.id);
+  }
+  return out;
+}
+
+export function findRow(ev: Evaluation, rowKey: string): EvalRow | undefined {
   return ev.rows.find((r) => r.engine.rowKey === rowKey);
 }
 

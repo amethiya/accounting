@@ -174,6 +174,14 @@ export function toOfflineJson(working: Gstr1Working, options: OfflineJsonOptions
     }
   }
 
+  // Table 14(a). A shop without its GSTIN has no place here; the readiness check says so.
+  const shops = rows.eco.filter((r) => r.shopGstin !== null);
+  if (shops.length > 0) {
+    out.supeco = {
+      clttx: shops.map((r) => ({ etin: r.shopGstin!, suppval: money(r.taxable), igst: money(r.igst), cgst: money(r.cgst), sgst: money(r.sgst), cess: money(r.cess), flag: 'N' })),
+    };
+  }
+
   if (rows.docs.length > 0) {
     const byType = groupBy(rows.docs, (r) => r.docType);
     out.doc_issue = {

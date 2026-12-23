@@ -118,8 +118,8 @@ export const isWebsiteLeadsRoute = (r: EnumeratedRoute): boolean => r.url.includ
 export const isTdsReadRoute = (r: EnumeratedRoute): boolean => r.url.startsWith('/api/v1/tds/') && r.method === 'GET';
 export const isTdsWriteRoute = (r: EnumeratedRoute): boolean => r.url.startsWith('/api/v1/tds/') && r.method !== 'GET';
 
-/** `rbac-matrix-books-transfer.test.ts` — T-2101..T-2104: whole books in and out. */
-export const isBooksTransferRoute = (r: EnumeratedRoute): boolean => r.url.startsWith('/api/v1/imports/books') || r.url === '/api/v1/exports/books';
+/** `rbac-matrix-books-transfer.test.ts` — T-2101..T-2104: whole books in and out; K15: online shops. */
+export const isBooksTransferRoute = (r: EnumeratedRoute): boolean => r.url.startsWith('/api/v1/imports/books') || r.url === '/api/v1/exports/books' || r.url.startsWith('/api/v1/online-sales/');
 
 /** `rbac-matrix-sales-share.test.ts` — T-2702: sharing an invoice, and the customer's public side of it. */
 export const isSalesShareRoute = (r: EnumeratedRoute): boolean =>

@@ -52,6 +52,8 @@ function matches(section: Gstr1Section, row: Record<string, unknown>, needle: st
           ? ['placeOfSupply']
           : section === 'nil'
             ? ['supplyType']
+            : section === 'eco'
+              ? ['shopName', 'shopGstin']
             : ['number', 'counterpartyName', 'counterpartyGstin', 'original.number'];
   return fields.some((f) => {
     const v = f.includes('.') ? (row.original as { number?: string } | undefined)?.number : row[f];

@@ -616,6 +616,27 @@ export async function findDuplicateBills(
   return rows;
 }
 
+export interface SupplierBillInUse {
+  id: string;
+  status: 'draft' | 'posted';
+  supplierId: string;
+  key: string;
+  date: string;
+  total: string;
+  live: boolean;
+}
+
+/** K3: the bills that already carry one of these supplier bill numbers. A cancelled bill can be entered again. */
+export async function findBillsByKey(client: PoolClient, companyId: string, keys: string[]): Promise<SupplierBillInUse[]> {
+  const { rows } = await client.query<SupplierBillInUse>(
+    `SELECT id, status, supplier_id AS "supplierId", supplier_bill_key AS key, supplier_bill_date::text AS date, grand_total::text AS total, true AS live
+       FROM purchase_documents
+      WHERE company_id = $1 AND doc_type = 'purchase_bill' AND supplier_bill_key = ANY($2::text[]) AND status IN ('draft','posted')`,
+    [companyId, keys],
+  );
+  return rows;
+}
+
 /** D8: numbers of the debit notes on a bill that are not discarded or voided (null = still a draft). */
 export async function listLiveDebitNoteNumbers(client: PoolClient, companyId: string, billId: string): Promise<Array<string | null>> {
   const { rows } = await client.query<{ number: string | null }>(

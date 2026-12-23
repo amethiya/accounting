@@ -107,6 +107,8 @@ export const gstDriftDoc = z.object({
   cgst: money,
   sgst: money,
   cess: money,
+  /** Issued by an online shop: it has no page of its own in the app. */
+  viaShop: z.boolean().optional(),
 });
 export type GstDriftDoc = z.infer<typeof gstDriftDoc>;
 

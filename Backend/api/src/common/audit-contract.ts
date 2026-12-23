@@ -318,11 +318,15 @@ export const AUDIT_ACTIONS = {
   BOOK_IMPORT_DISCARDED: 'imports.books.discarded',
   BOOK_IMPORT_UNDONE: 'imports.books.undone',
   BOOKS_EXPORTED: 'exports.books.exported',
+  // K15 - entity `online_shop`; summaries carry the shop's name and its GSTIN, never buyers or amounts.
+  ONLINE_SHOP_CREATED: 'online_sales.shop_created',
+  ONLINE_SHOP_UPDATED: 'online_sales.shop_updated',
   // T-1903 - entity `gst_return`, id = company id; summary carries return type, period, format, document count and error check count, never row contents.
   GST_RETURN_EXPORTED: 'gst_return.exported',
   // T-1907 - same entity and summary shape as the export (returnType, period, format), written when the PDF print is produced.
   GST_RETURN_PRINTED: 'gst_return.printed',
   // T-1906 - entity `gst_itc_decision`, id = company id; summary carries the 2B row key, action, document id and type, reason. Never amounts of other tenants; never row contents.
+  GST_DRAFT_BILLS_MADE: 'gst.draft_bills.made',
   GST_ITC_DECISION_SET: 'gst.itc_decision.set',
   GST_ITC_DECISION_CLEARED: 'gst.itc_decision.cleared',
   // T-1908 - entity `gst_return_period`, id = period row id; summary carries returnType and period; FILED adds filedOn and arn, REOPENED adds reason. Never snapshot contents.

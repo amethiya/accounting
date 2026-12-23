@@ -9,12 +9,11 @@ import {
   type ReadinessSample,
 } from '@books/shared';
 
-import { isZeroLine, type Gstr1Working } from './gst.gstr1.compute.js';
+import { isZeroLine, type Gstr1Working, type OutwardDocument } from './gst.gstr1.compute.js';
 import { buildGstr1Working } from './gst.gstr1.working.js';
 import { assertValidPeriod } from './gst.settings.service.js';
 import type { GstSource } from './gst.source.js';
 import type { GstCtx } from './gst.types.js';
-import type { OutwardDocument } from '../sales/sales.gst.service.js';
 import * as tenancyService from '../tenancy/tenancy.service.js';
 
 /**
@@ -35,7 +34,7 @@ class Bucket {
 }
 
 const docSample = (d: OutwardDocument, detail: string | null): ReadinessSample => ({
-  kind: d.docType === 'credit_note' ? 'credit_note' : 'sales_invoice',
+  kind: d.shop ? 'shop' : d.docType === 'credit_note' ? 'credit_note' : 'sales_invoice',
   id: d.id,
   label: d.number ?? d.id,
   date: d.date,
@@ -58,8 +57,12 @@ export function computeChecks(source: GstSource, working: Gstr1Working): Readine
   const unclassified = new Bucket();
   const late = new Bucket();
   const otherTerritory = new Bucket();
+  const shopGstin = new Bucket();
+  const shopNumber = new Bucket();
 
   for (const d of docs) {
+    if (d.shop && !d.shop.gstin) shopGstin.add(d.shop.id, { kind: 'shop', id: d.shop.id, label: d.shop.name, date: null, detail: null });
+    if (d.shop && d.number === null) shopNumber.add(d.id, { ...docSample(d, d.shop.name), label: d.shop.name });
     if (d.number && d.number.length > MAX_INVOICE_NUMBER) tooLong.add(d.id, docSample(d, `${d.number.length} characters`));
     if (d.customerGstin && !gstinChecksumValid(d.customerGstin)) gstinInvalid.add(d.id, docSample(d, d.customerGstin));
     if (d.placeOfSupply === '97') otherTerritory.add(d.id, docSample(d, null));
@@ -87,10 +90,12 @@ export function computeChecks(source: GstSource, working: Gstr1Working): Readine
     toCheck('hsn_missing', hsnMissing),
     toCheck('invoice_number_too_long', tooLong),
     toCheck('customer_gstin_invalid', gstinInvalid),
+    toCheck('shop_gstin_missing', shopGstin),
     toCheck('hsn_too_short', hsnShort),
     toCheck('unit_unmapped', unitUnmapped),
     toCheck('unclassified_zero_rate', unclassified),
     toCheck('late_credit_note', late),
+    toCheck('shop_number_missing', shopNumber),
     toCheck('pending_documents', pending),
     toCheck('pos_other_territory', otherTerritory),
     toCheck('advances_not_reported', advances),

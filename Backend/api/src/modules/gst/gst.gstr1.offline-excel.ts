@@ -166,5 +166,14 @@ export function toOfflineSheets(working: Gstr1Working): TemplateSheet[] {
     rows: rows.docs.map((r) => ({ cells: [DOC_LABEL[r.docType], r.from, r.to, String(r.total), String(r.cancelled)] })),
   };
 
-  return [b2b, b2cl, b2cs, cdnr, cdnur, exp, exemp, ...hsnSheets, docs];
+  const shops = rows.eco.filter((r) => r.shopGstin !== null);
+  const eco: TemplateSheet = {
+    name: 'eco',
+    columns: [
+      text('Nature of Supply', 34), text('GSTIN of E-Commerce Operator', 24), text('E-Commerce Operator Name', 28), money('Net value of supplies'), money('Integrated tax'), money('Central tax'), money('State/UT tax'), money('Cess'),
+    ],
+    rows: shops.map((r) => ({ cells: ['Liable to collect tax u/s 52(TCS)', r.shopGstin, r.shopName, r.taxable, r.igst, r.cgst, r.sgst, r.cess] })),
+  };
+
+  return [b2b, b2cl, b2cs, cdnr, cdnur, exp, exemp, ...hsnSheets, docs, ...(shops.length > 0 ? [eco] : [])];
 }

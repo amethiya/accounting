@@ -484,6 +484,20 @@
       "when": 1787483700071,
       "tag": "0071_vitta_name_and_look",
       "breakpoints": true
+    },
+    {
+      "idx": 72,
+      "version": "7",
+      "when": 1787483700086,
+      "tag": "0086_import_documents",
+      "breakpoints": true
+    },
+    {
+      "idx": 73,
+      "version": "7",
+      "when": 1787483700087,
+      "tag": "0087_online_shops",
+      "breakpoints": true
     }
   ]
 }

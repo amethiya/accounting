@@ -16,7 +16,7 @@ export interface SheetFile {
   path: string;
   extension: 'xlsx' | 'csv';
 }
-interface RawSheet {
+export interface RawSheet {
   id: string;
   fileName: string;
   sheetName: string;
@@ -41,10 +41,10 @@ const WORDS: Record<ImportSheetField, string[]> = {
   openingSide: ['dr/cr', 'dr cr', 'side', 'type dr/cr', 'opening dr/cr', 'd/c'],
   openingDebit: ['debit', 'opening debit', 'dr', 'debit balance', 'debit amount', 'opening dr', 'opening balance dr', 'op bal dr'],
   openingCredit: ['credit', 'opening credit', 'cr', 'credit balance', 'credit amount', 'opening cr', 'opening balance cr', 'op bal cr'],
-  gstin: ['gstin', 'gst no', 'gst number', 'gstin/uin', 'gstin no', 'gst in'],
-  state: ['state', 'state name', 'place of supply'],
+  gstin: ['gstin', 'gst no', 'gst number', 'gstin/uin', 'gstin no', 'gst in', 'gstin number', 'customer gstin', 'customer gst no', 'buyer gstin', 'party gstin', 'supplier gstin', 'supplier gst no', 'vendor gstin', 'gstin of supplier', 'gstin of recipient', 'gstin/uin of recipient', 'gstin/uin of supplier'],
+  state: ['state', 'state name', 'place of supply', 'pos', 'customer state', 'supplier state', 'party state', 'state code', 'state of supply', 'delivery state', 'ship to state', 'customer delivery state', 'supplier state name'],
   pan: ['pan', 'pan no', 'pan number', 'it pan'],
-  phone: ['phone', 'mobile', 'mobile no', 'phone no', 'contact no', 'contact number'],
+  phone: ['phone', 'mobile', 'mobile no', 'phone no', 'contact no', 'contact number', 'phone number', 'mobile number'],
   email: ['email', 'e-mail', 'email id', 'mail id'],
   address: ['address', 'address 1', 'address1', 'billing address'],
   city: ['city', 'station', 'town'],
@@ -52,26 +52,51 @@ const WORDS: Record<ImportSheetField, string[]> = {
   creditDays: ['credit days', 'credit period', 'due days'],
   accountNumber: ['account number', 'bank account number', 'bank account no', 'a/c no', 'account no', 'bank a/c no'],
   ifsc: ['ifsc', 'ifsc code'],
-  unit: ['unit', 'uom', 'units', 'main unit', 'base unit'],
-  hsn: ['hsn', 'hsn code', 'hsn/sac', 'hsn/sac code', 'hsn sac'],
-  gstRate: ['gst rate', 'gst %', 'tax rate', 'gst', 'tax %', 'igst %', 'tax category'],
+  unit: ['unit', 'uom', 'units', 'main unit', 'base unit', 'uqc', 'per'],
+  hsn: ['hsn', 'hsn code', 'hsn/sac', 'hsn/sac code', 'hsn sac', 'sac', 'sac code', 'hsn no', 'hsn/sac no'],
+  gstRate: ['gst rate', 'gst %', 'gst rate %', 'tax rate', 'gst', 'tax %', 'rate of tax', 'gst percentage', 'tax rate %', 'tax percentage', 'igst %', 'igst rate', 'tax category', 'rate %', 'igst'],
   openingQty: ['opening quantity', 'opening qty', 'op qty', 'opening stock', 'op stock', 'op stock qty', 'quantity', 'qty'],
   openingRate: ['opening rate', 'op rate', 'opening price', 'rate'],
   openingValue: ['opening value', 'op value', 'opening amount', 'op stock value', 'opening stock value', 'value', 'amount'],
   saleRate: ['sale price', 'sales price', 'sale rate', 'selling price', 'sales rate'],
   purchaseRate: ['purchase price', 'purchase rate', 'cost price', 'buying price'],
-  date: ['date', 'voucher date', 'vch date', 'entry date', 'bill date', 'invoice date'],
+  date: ['date', 'voucher date', 'vch date', 'entry date', 'bill date', 'invoice date', 'inv date', 'purchase date', 'sale date', 'sales date', 'supplier invoice date', 'document date', 'order date'],
   type: ['type', 'voucher type', 'vch type', 'vch/bill type', 'entry type'],
-  number: ['number', 'voucher no', 'vch no', 'voucher number', 'vch/bill no', 'vch bill no', 'bill no', 'entry no', 'invoice no'],
+  number: ['number', 'voucher no', 'vch no', 'voucher number', 'vch/bill no', 'vch bill no', 'bill no', 'entry no', 'invoice no', 'invoice number', 'bill number', 'inv no', 'invoice', 'supplier invoice no', 'supplier invoice number', 'supplier bill no', 'document no', 'document number'],
   account: ['account', 'account name', 'ledger', 'ledger name', 'particulars', 'party name', 'name'],
   debit: ['debit', 'debit amount', 'dr', 'debit (rs)', 'dr amount', 'debit rs'],
   credit: ['credit', 'credit amount', 'cr', 'credit (rs)', 'cr amount', 'credit rs'],
   amount: ['amount', 'amt', 'value'],
   side: ['dr/cr', 'dr cr', 'side', 'd/c'],
   narration: ['narration', 'short narration', 'long narration', 'remarks', 'description', 'notes'],
-  reference: ['reference', 'ref no', 'reference no', 'cheque no', 'supplier invoice no'],
+  reference: ['reference', 'ref no', 'reference no', 'cheque no', 'supplier invoice no', 'po no', 'po number', 'purchase order no', 'order no', 'customer po'],
+  // sales and purchases
+  party: ['party', 'party name', 'customer', 'customer name', 'supplier', 'supplier name', 'buyer', 'buyer name', 'vendor', 'vendor name', 'client', 'client name', 'name of customer', 'name of supplier', 'name of recipient', 'receiver name', 'recipient name', 'trade/legal name', 'bill to', 'sold to', 'name'],
+  item: ['item', 'item name', 'product', 'product name', 'item/service', 'product/service', 'goods', 'description of goods', 'name of item', 'stock item', 'item description', 'particulars', 'service', 'sku', 'product title'],
+  description: ['description', 'details', 'item details', 'product description', 'line description'],
+  quantity: ['quantity', 'qty', 'nos', 'item quantity', 'total quantity', 'billed qty', 'billed quantity'],
+  rate: ['rate', 'price', 'unit price', 'unit rate', 'rate per unit', 'price per unit', 'item rate', 'basic rate', 'selling price'],
+  discountPercent: ['discount %', 'disc %', 'discount percent', 'discount percentage', 'disc percent'],
+  discount: ['discount', 'discount amount', 'disc', 'disc amount', 'trade discount'],
+  taxable: ['taxable value', 'taxable amount', 'taxable', 'total taxable value', 'assessable value', 'value before tax', 'amount before tax', 'basic amount', 'sub total', 'net value', 'amount', 'value'],
+  igst: ['igst', 'igst amount', 'igst amt', 'integrated tax', 'integrated tax amount', 'integrated tax paid'],
+  cgst: ['cgst', 'cgst amount', 'cgst amt', 'central tax', 'central tax amount', 'central tax paid'],
+  sgst: ['sgst', 'sgst amount', 'sgst amt', 'sgst/utgst', 'sgst/utgst amount', 'utgst', 'utgst amount', 'state/ut tax', 'state/ut tax amount', 'state/ut tax paid', 'state tax'],
+  cess: ['cess', 'cess amount', 'cess amt', 'gst cess', 'compensation cess', 'cess paid'],
+  lineTotal: ['line total', 'total', 'total amount', 'item total', 'amount with tax', 'amount including tax', 'net amount', 'total value', 'total price'],
+  documentTotal: ['invoice value', 'invoice total', 'bill total', 'bill amount', 'invoice amount', 'bill value', 'total invoice value', 'grand total', 'note value', 'document total'],
+  dueDate: ['due date', 'payment due date', 'due on'],
+  notes: ['notes', 'remarks', 'remark', 'narration', 'comments', 'memo'],
+  reverseCharge: ['reverse charge', 'rcm', 'reverse charge applicable', 'under reverse charge', 'reverse charge y/n'],
+  // online shops
+  kind: ['transaction type', 'type', 'event sub type', 'event type', 'document type', 'sale or return', 'order type', 'status'],
+  noteDate: ['credit note date', 'return date', 'cancel return date', 'refund date', 'note date'],
+  noteNumber: ['credit note no', 'credit note number', 'note number', 'note no', 'refund invoice no'],
+  orderId: ['order id', 'order no', 'order number', 'sub order no', 'suborder no', 'sub order num', 'order item id', 'shipment id'],
 };
-const WORD_RANK = new Map(Object.entries(WORDS).map(([field, words]) => [field, new Map(words.map((w, i) => [squash(w), i]))]));
+/** `GST %` and `GST` are different columns, so the sign counts as a word. */
+const title = (s: string): string => squash(s.replace(/%/g, ' percent '));
+const WORD_RANK = new Map(Object.entries(WORDS).map(([field, words]) => [field, new Map(words.map((w, i) => [title(w), i] as const).reverse())]));
 
 // ---------------------------------------------------------------- raw cells
 
@@ -121,7 +146,7 @@ export function parseCsv(input: string): string[][] {
   return rows;
 }
 
-async function loadSheets(files: SheetFile[]): Promise<RawSheet[]> {
+export async function loadSheets(files: SheetFile[]): Promise<RawSheet[]> {
   const out: RawSheet[] = [];
   let total = 0;
   for (const [index, file] of files.entries()) {
@@ -157,12 +182,15 @@ async function loadSheets(files: SheetFile[]): Promise<RawSheet[]> {
 
 // ---------------------------------------------------------------- recognising columns
 
+/** A purchase list may carry both the entry's own number and the supplier's: the supplier's is the bill number. */
+const SUPPLIER_NUMBER = /^\s*(supplier|vendor|party)('s)? (invoice|bill|inv)\.? ?(no|number|num)\b/i;
+
 function matchColumns(header: string[], kind: ImportSheetKind): Record<string, number> {
-  const cells = header.map(squash);
+  const cells = header.map(title);
   const candidates: Array<{ field: string; col: number; rank: number }> = [];
   for (const field of IMPORT_SHEET_FIELDS[kind]) {
     cells.forEach((c, col) => {
-      const rank = c === '' ? undefined : WORD_RANK.get(field)!.get(c);
+      const rank = c === '' ? undefined : kind === 'purchases' && field === 'number' && SUPPLIER_NUMBER.test(header[col]!) ? -1 : WORD_RANK.get(field)!.get(c);
       if (rank !== undefined) candidates.push({ field, col, rank });
     });
   }
@@ -185,16 +213,25 @@ export function missingFields(kind: ImportSheetKind, columns: Record<string, num
   return missing;
 }
 
-function guess(sheet: RawSheet): ImportSheetMapping {
+/** What the titles, the sheet and the file are called says which side of the business a sheet is about. */
+const SIDE_WORDS = { sales: /sales?\b|outward|customer|buyer|client|recipient|sold to|bill to/i, purchases: /purchase|inward|supplier|vendor|\bbills?\b/i } as const;
+function sideScore(sheet: RawSheet, header: string[], kind: ImportSheetKind): number {
+  if (kind !== 'sales' && kind !== 'purchases') return 0;
+  const named = SIDE_WORDS[kind].test(sheet.sheetName) ? 4 : SIDE_WORDS[kind].test(sheet.fileName) ? 3 : 0;
+  return named + (SIDE_WORDS[kind].test(header.join(' | ')) ? 2 : 0) + (kind === 'sales' ? 0.5 : 0);
+}
+
+function guess(sheet: RawSheet, kinds: readonly ImportSheetKind[]): ImportSheetMapping {
   let best: { kind: ImportSheetKind; headerRow: number; columns: Record<string, number>; score: number } | null = null;
   sheet.rows.slice(0, HEADER_SCAN).forEach((row, i) => {
-    for (const kind of ['entries', 'items', 'accounts'] as const) {
+    for (const kind of kinds) {
+      if (kind === 'skip') continue;
       const columns = matchColumns(row, kind);
       const found = Object.keys(columns).length;
       if (found < 2) continue;
       // An item list and an account list both have a name: units, HSN or stock say which one it is.
       if (kind === 'items' && !['unit', 'hsn', 'openingQty'].some((f) => columns[f] !== undefined)) continue;
-      const score = found - missingFields(kind, columns).length * 3;
+      const score = found - missingFields(kind, columns).length * 3 + sideScore(sheet, row, kind);
       if (!best || score > best.score) best = { kind, headerRow: i + 1, columns, score };
     }
   });
@@ -328,35 +365,54 @@ function readEntries(rows: string[][], at: (row: string[], field: string) => str
   }
 }
 
-export async function readSheetFiles(files: SheetFile[], chosen: ImportSheetMapping[]): Promise<{ books: SourceBooks; sheets: BookImportSheetView[] }> {
-  const books = emptyBooks();
-  const views: BookImportSheetView[] = [];
+export interface MappedSheet {
+  view: BookImportSheetView;
+  /** Rows under the titles. */
+  body: string[][];
+  at: (row: string[], field: string) => string;
+}
+
+/** Each sheet with something in it, its columns recognised or as the person chose them. */
+export async function mapSheets(files: SheetFile[], chosen: ImportSheetMapping[], kinds: readonly ImportSheetKind[]): Promise<MappedSheet[]> {
+  const out: MappedSheet[] = [];
   for (const sheet of await loadSheets(files)) {
     if (!sheet.rows.some((r) => r.some((c) => c !== ''))) continue;
-    const mapping = chosen.find((m) => m.sheet === sheet.id) ?? guess(sheet);
+    const answer = chosen.find((m) => m.sheet === sheet.id);
+    const mapping = answer && kinds.includes(answer.kind) ? answer : guess(sheet, kinds);
     const allowed = new Set<string>(IMPORT_SHEET_FIELDS[mapping.kind]);
     // No columns chosen (the person changed what the sheet holds, or its title row): recognise them again.
     const wanted = Object.keys(mapping.columns).length > 0 ? mapping.columns : matchColumns(sheet.rows[mapping.headerRow - 1] ?? [], mapping.kind);
     const columns = Object.fromEntries(Object.entries(wanted).filter(([f]) => allowed.has(f)));
     const body = sheet.rows.slice(mapping.headerRow);
     const missing = missingFields(mapping.kind, columns);
-    views.push({
-      sheet: sheet.id,
-      fileName: sheet.fileName,
-      sheetName: sheet.sheetName,
-      kind: mapping.kind,
-      headerRow: mapping.headerRow,
-      columns,
-      headers: (sheet.rows[mapping.headerRow - 1] ?? []).slice(0, 60),
-      sample: body.slice(0, 4).map((r) => r.slice(0, 60).map((c) => c.slice(0, 80))),
-      rowCount: body.filter((r) => r.some((c) => c !== '')).length,
-      missing,
+    out.push({
+      view: {
+        sheet: sheet.id,
+        fileName: sheet.fileName,
+        sheetName: sheet.sheetName,
+        kind: mapping.kind,
+        headerRow: mapping.headerRow,
+        columns,
+        headers: (sheet.rows[mapping.headerRow - 1] ?? []).slice(0, 60),
+        sample: body.slice(0, 4).map((r) => r.slice(0, 60).map((c) => c.slice(0, 80))),
+        rowCount: body.filter((r) => r.some((c) => c !== '')).length,
+        missing,
+      },
+      body,
+      at: (row, field) => (columns[field] === undefined ? '' : (row[columns[field]] ?? '').trim()),
     });
-    if (mapping.kind === 'skip' || missing.length > 0) continue;
-    const at = (row: string[], field: string): string => (columns[field] === undefined ? '' : (row[columns[field]] ?? '').trim());
-    if (mapping.kind === 'accounts') readAccounts(body, at, columns, books);
-    else if (mapping.kind === 'items') readItems(body, at, books);
+  }
+  return out;
+}
+
+export async function readSheetFiles(files: SheetFile[], chosen: ImportSheetMapping[]): Promise<{ books: SourceBooks; sheets: BookImportSheetView[] }> {
+  const books = emptyBooks();
+  const mapped = await mapSheets(files, chosen, ['entries', 'items', 'accounts', 'skip']);
+  for (const { view, body, at } of mapped) {
+    if (view.kind === 'skip' || view.missing.length > 0) continue;
+    if (view.kind === 'accounts') readAccounts(body, at, view.columns, books);
+    else if (view.kind === 'items') readItems(body, at, books);
     else readEntries(body, at, books);
   }
-  return { books, sheets: views };
+  return { books, sheets: mapped.map((m) => m.view) };
 }

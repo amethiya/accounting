@@ -348,6 +348,38 @@ export async function markVoided(client: PoolClient, companyId: string, id: stri
   );
 }
 
+/** K3: takes an imported invoice back. It was never issued here, so its number is free again and no return counts it. */
+export async function markWithdrawn(client: PoolClient, companyId: string, id: string, userId: string, reason: string): Promise<void> {
+  await client.query(
+    `UPDATE sales_documents
+        SET status = 'voided', withdrawn = true, voided_by = $3, voided_at = now(), void_reason = $4, version = version + 1, updated_by = $3, updated_at = now()
+      WHERE company_id = $1 AND id = $2`,
+    [companyId, id, userId, reason],
+  );
+}
+
+export interface NumberInUse {
+  number: string;
+  date: string;
+  total: string;
+  live: boolean;
+}
+
+/** K3: which of these numbers an invoice or credit note already carries. A cancelled one keeps its number. */
+export async function findNumbersInUse(client: PoolClient, companyId: string, numbers: string[]): Promise<NumberInUse[]> {
+  const { rows } = await client.query<NumberInUse>(
+    `SELECT number, date::text AS date, grand_total::text AS total, (status IN ('draft','posted') AND doc_type = 'sales_invoice') AS live FROM sales_documents
+      WHERE company_id = $1 AND doc_type IN ('sales_invoice','credit_note') AND NOT withdrawn AND lower(number) = ANY($2::text[])`,
+    [companyId, numbers.map((n) => n.toLowerCase())],
+  );
+  return rows;
+}
+
+export async function findLiveIds(client: PoolClient, companyId: string, ids: string[]): Promise<Set<string>> {
+  const { rows } = await client.query<{ id: string }>(`SELECT id FROM sales_documents WHERE company_id = $1 AND id = ANY($2::uuid[]) AND status IN ('draft','posted')`, [companyId, ids]);
+  return new Set(rows.map((r) => r.id));
+}
+
 export async function findByIdempotencyKey(client: PoolClient, companyId: string, key: string): Promise<HeaderRow | null> {
   const { rows } = await client.query(`SELECT ${headerSelect('h')} FROM sales_documents h WHERE h.company_id = $1 AND h.idempotency_key = $2`, [companyId, key]);
   return rows[0] ? mapRow<HeaderRow>(rows[0]) : null;

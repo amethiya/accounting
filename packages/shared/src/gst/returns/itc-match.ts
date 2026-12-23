@@ -100,6 +100,8 @@ export const itcMatchRow = z.object({
   books: itcBooksView.nullable(),
   differences: itcDifferences.nullable(),
   decision: itcDecisionView.nullable(),
+  /** `portal_only`: a bill with this supplier and number is already waiting as a draft. */
+  draftBillId: z.string().uuid().nullable().optional(),
 });
 export type ItcMatchRow = z.infer<typeof itcMatchRow>;
 
@@ -136,3 +138,25 @@ export type ItcCandidateQuery = z.infer<typeof itcCandidateQuery>;
 export const itcCandidate = itcBooksView;
 export type ItcCandidate = ItcBooksView;
 export const itcCandidatesResponse = z.object({ items: z.array(itcCandidate) });
+
+/**
+ * K2: a bill the supplier reported but nobody entered becomes a draft. The GST file has no items, so the draft holds one
+ * line with the reported value and tax; a person checks it before it is posted.
+ */
+export const DRAFT_BILLS_MAX = 200;
+export const makeDraftBillsBody = z.object({
+  period: monthPeriod,
+  /** Left out = every bill of the month that is not entered, up to the limit. */
+  rowKeys: z.array(z.string().min(1).max(200)).min(1).max(DRAFT_BILLS_MAX).optional(),
+});
+export type MakeDraftBillsBody = z.infer<typeof makeDraftBillsBody>;
+export const DRAFT_BILL_SKIP_REASONS = ['already_entered', 'not_waiting', 'not_an_invoice', 'supplier_inactive', 'refused'] as const;
+export type DraftBillSkipReason = (typeof DRAFT_BILL_SKIP_REASONS)[number];
+export const makeDraftBillsResponse = z.object({
+  created: z.array(z.object({ rowKey: z.string(), billId: z.string().uuid(), number: z.string(), supplierName: z.string(), /** More than one GST rate on the bill, or none that fits: the line's rate must be put right. */ checkRate: z.boolean() })),
+  skipped: z.array(z.object({ rowKey: z.string(), number: z.string(), supplierName: z.string(), reason: z.enum(DRAFT_BILL_SKIP_REASONS) })),
+  newSuppliers: z.number().int(),
+  /** Bills beyond the limit, for another go. */
+  left: z.number().int(),
+});
+export type MakeDraftBillsResponse = z.infer<typeof makeDraftBillsResponse>;

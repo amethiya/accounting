@@ -4,6 +4,7 @@ import {
   type Gstr1B2csRow,
   type Gstr1DocRow,
   type Gstr1DocsRow,
+  type Gstr1EcoRow,
   type Gstr1HsnRow,
   type Gstr1Item,
   type Gstr1NilRow,
@@ -15,13 +16,17 @@ import {
 } from '@books/shared';
 import { Decimal } from 'decimal.js';
 
-import type { OutwardDocument, OutwardLine } from '../sales/sales.gst.service.js';
+import type { ShopRef } from '../online-sales/online-sales.gst.service.js';
+import type { OutwardDocument as SalesDocument, OutwardLine } from '../sales/sales.gst.service.js';
 
 /**
  * T-1902 D2-D7, D9 - the pure GSTR-1 computation. No I/O: everything it needs is in `Gstr1Input`. Money is
  * `decimal.js`, strings out, 2 dp, half-up. Statutory numbers come from `ruleAsOf` (effective-dated data), never from
  * constants (HANDOFF section 9 rule 5).
  */
+
+/** An invoice or credit note of the app's own, or one an online shop issued for the company. */
+export type OutwardDocument = SalesDocument & { shop?: ShopRef };
 
 export type OutwardKind = 'b2b' | 'b2cl' | 'b2cs' | 'exp';
 
@@ -56,6 +61,7 @@ export interface Gstr1Working {
     nil: Gstr1NilRow[];
     hsn: Gstr1HsnRow[];
     docs: Gstr1DocsRow[];
+    eco: Gstr1EcoRow[];
   };
   sections: Gstr1SectionTotals[];
   totals: { taxable: string; igst: string; cgst: string; sgst: string; cess: string };
@@ -173,6 +179,7 @@ function docRow(doc: OutwardDocument, taxable: OutwardLine[], subType: Gstr1DocR
     sgst: money(total.sgst),
     cess: money(total.cess),
     ...(doc.docType === 'credit_note' && doc.original ? { original: { number: doc.original.number, date: doc.original.date } } : {}),
+    ...(doc.shop ? { viaShop: true } : {}),
     ...(subType ? { subType } : {}),
   };
 }
@@ -191,7 +198,7 @@ export function computeGstr1(input: Gstr1Input): Gstr1Working {
   const { range } = input;
   const posted = input.documents.filter((d) => d.status === 'posted');
 
-  const rows: Gstr1Working['rows'] = { b2b: [], b2cl: [], b2cs: [], cdnr: [], cdnur: [], exp: [], nil: [], hsn: [], docs: [] };
+  const rows: Gstr1Working['rows'] = { b2b: [], b2cl: [], b2cs: [], cdnr: [], cdnur: [], exp: [], nil: [], hsn: [], docs: [], eco: [] };
   const acc = Object.fromEntries(GSTR1_SECTIONS.map((s) => [s, new SectionAcc()])) as Record<Gstr1Section, SectionAcc>;
 
   const b2cs = new Map<string, { pos: string; supply: 'INTRA' | 'INTER'; rate: string; sums: Sums }>();
@@ -238,6 +245,8 @@ export function computeGstr1(input: Gstr1Input): Gstr1Working {
     a.cess = a.cess.plus(row.cess);
   };
 
+  const shops = new Map<string, { shop: ShopRef; sums: Sums }>();
+
   const hsnSplitFrom = input.ruleAsOf('hsn_b2b_b2c_split_from', range.to);
   const hsnSplit = range.months[0]! >= hsnSplitFrom;
   const hsn = new Map<string, { split: 'b2b' | 'b2c' | null; hsn: string; uqc: string; rate: string; qty: Decimal; total: Decimal; sums: Sums }>();
@@ -259,6 +268,15 @@ export function computeGstr1(input: Gstr1Input): Gstr1Working {
       }
     }
     if (!counted) continue;
+
+    // Table 14(a): the same sales once more, by the shop that collected tax at source on them.
+    if (doc.shop) {
+      const e = shops.get(doc.shop.id) ?? { shop: doc.shop, sums: new Sums() };
+      for (const l of doc.lines) e.sums.addLine(l, sign);
+      shops.set(doc.shop.id, e);
+      for (const l of doc.lines) acc.eco.addLine(l, sign);
+      acc.eco.addDoc(doc.id, new Decimal(doc.grandTotal).times(sign));
+    }
 
     const zero = doc.lines.filter(isZeroLine);
     const taxable = doc.lines.filter((l) => !isZeroLine(l));
@@ -396,6 +414,11 @@ export function computeGstr1(input: Gstr1Input): Gstr1Working {
         netIssued: e.docs.length - cancelled,
       };
     });
+  rows.eco = [...shops.values()]
+    .sort((a, b) => a.shop.name.localeCompare(b.shop.name))
+    .map(({ shop, sums }) => ({
+      shopId: shop.id, shopName: shop.name, shopGstin: shop.gstin, taxable: money(sums.taxable), igst: money(sums.igst), cgst: money(sums.cgst), sgst: money(sums.sgst), cess: money(sums.cess),
+    }));
   acc.docs.count = rows.docs.reduce((n, r) => n + r.netIssued, 0);
 
   const sections: Gstr1SectionTotals[] = GSTR1_SECTIONS.map((section) => {

@@ -704,6 +704,12 @@ export async function findImportState(client: PoolClient, companyId: string, pre
   return { hasVouchers: any.rows[0]?.yes === true, usedNumbers: rows.map((r) => r.number) };
 }
 
+/** K3: whether a voucher, voided ones included, already carries this number. */
+export async function isNumberUsed(client: PoolClient, companyId: string, number: string): Promise<boolean> {
+  const { rows } = await client.query(`SELECT 1 FROM vouchers WHERE company_id = $1 AND number = $2`, [companyId, number]);
+  return rows.length > 0;
+}
+
 /** M15: posted debit less credit per ledger before `date` (and from `since` on, when given). */
 export async function sumLedgersBefore(client: PoolClient, companyId: string, date: string, since: string | null): Promise<Map<string, string>> {
   const { rows } = await client.query<{ ledger_id: string; net: string }>(
