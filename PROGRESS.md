@@ -42,6 +42,7 @@ Full history: `docs/progress-history.md` · Ticket-level events: `docs/build-log
 - M45/M46 Platform staff page and support access with the company's consent are built with tests (`docs/features/admin-portal-core/v2.md`). Left in M46: tax library and provider settings.
 - Nothing else building. Architect tickets for step 20 (T-2001–T-2013, year-end + ITR) are written but uncommitted.
 - Step 22 (M26 plans, trials, limits, bills, test payments; T-2201–T-2204) is built with tests on `claude/project-thread-e88n3i`, waiting for the combined pull request. Reviewed once: five findings, all fixed with tests; no second review round. Q-PLAN-12/13/14 are pending sync to the PO artifact.
+- M28–M36 specialist features (fixed assets, sales leads, loans, payroll, foreign currency, projects, procurement, shop billing, manufacturing): built with API, permission and screen tests on `claude/project-thread-aq1fq9`, migrations 0058–0066, for the combined pull request. Each is off until turned on under Settings, Features. No reviewer verdict, no browser check. As built and limits: `v2.md` in each folder under `docs/features/`. An accountant should check the PF and ESI rates and the export entries in GSTR-1.
 
 ## Phase 2 (deferred by PO, 2026-10-29)
 - T-1915 web practice GST status board: built 2026-12-23 (`/practice/gst`), awaiting review. Other remaining GST extras stay in Phase 2.

@@ -1626,3 +1626,29 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - Tests · The `/companies/:id/memberships` tests are replaced by tests of `/companies/:id/members`, which replaced those addresses in T-0702.
 - Tests · Undoing an old migration is tested in a throwaway database that stops at that migration — later migrations build on it, so it can no longer be undone in the full one.
 - Tests · `TEST_DATABASE_NAME` and `TEST_REDIS_DB` pick the test database — demo users allow one session each, so a parallel run (`vitest run --shard=1/4`) needs one seeded copy per part.
+
+## Specialist features (M28–M36)
+- All · Each feature is off by default and answers 409 while off — most companies need none of them.
+- All · Posting from these features follows the company's review rule for journals — no way round a review.
+- All · Internal codes (assets, loans, leads, orders) come from `module_counters`, not the invoice number series — they are not statutory numbers.
+- M28 · Adding an asset posts nothing — its purchase bill already did.
+- M28 · Opening accumulated depreciation is taken as at the previous year end; income tax blocks are a calculation only.
+- M30 · The payment plan is worked out, not stored, and the EMI is rounded up to the rupee — one source, and the loan always clears.
+- M30 · Personal loans never post; overdrafts are left out; only the latest payment can be undone, and not after a rate change.
+- M29 · Default stages are made on first use; leads are visible to all with a "mine" filter; one follow-up per lead; no public web form.
+- M31 · Earned pay is rounded to the rupee; extra pay is outside PF and ESI wages; the wage rule defaults to the labour code.
+- M31 · Government dues are paid in full once a month; professional tax and income tax are typed per employee; advances are credited to Salary Advances.
+- M31 · Leave, gratuity, bonus provisions and statutory filing are left out of this version.
+- M33 · People on projects are separate from sign-ins — many workers never sign in.
+- M33 · Income and cost are tagged by whole entry or a share; time is a management figure and is not posted; billing costs on is left out.
+- M34 · Receiving too much is limited by a tolerance; order approval by value reuses the approval rules; no supplier portal.
+- M34 · Orders with no receipt go back to stock moving with the bill when the feature is turned off.
+- M36 · One active recipe per item, and an order keeps a copy — later recipe changes never alter an order.
+- M36 · Steps are undone newest first; failed units' cost falls on the good ones; a material with no stock cost uses the recipe or buying price.
+- M35 · One receipt number per way of paying; the item code doubles as the barcode.
+- M35 · Selling offline, bills on hold, and warnings on large cash sales are left out.
+- M32 · Currencies are a fixed list and rates are typed by hand — no paid rate feed.
+- M32 · Realised and unrealised gains use separate ledgers; revaluation reverses the next day, and only the latest can be undone.
+- M32 · IGST on an export is billed to the customer in their currency; the foreign balance follows the rupee balance.
+- M32 · `putVoucherSettlements` can be told which module owns a voucher, so a foreign payment can match its own invoice.
+- M12 · Exports with no tax go to GSTR-1 Table 6A as "without payment" (credit notes as EXPWOP), not nil-rated; imports are left out of GSTR-3B Table 5.
