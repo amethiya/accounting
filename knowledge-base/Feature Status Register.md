@@ -17,8 +17,8 @@ The single answer to "how many features do we have, which are finished end to en
 | Status | Count | IDs |
 |---|---|---|
 | Done (E2E) | 29 | UX (step 40), SEARCH (step 41), M0.1, M0.2, M0.3, M0.4, M0.5, M0.6, M1, M2, M2.1, M3, M4, M5, M6, M7, M8, M9, M10, M12, M14, M27, M38, M39, M40, M41, M42, M45, M49 |
-| Built, not merged (combined pull request, 2026-12-23) | 29 | M11, M13, M15, M16, M17, M19, M20, M21, M22, M23, M24, M25, M26, M28, M29, M30, M31, M32, M33, M34, M35, M36, M37, M43, M44, M46, M47, M48, M50. Some leave out parts of the plan: see "What is pending" in each row |
-| Planned (queued) | 1 | M18 |
+| Built, not merged (combined pull request, 2026-12-23) | 30 | M11, M13, M15, M16, M17, M18, M19, M20, M21, M22, M23, M24, M25, M26, M28, M29, M30, M31, M32, M33, M34, M35, M36, M37, M43, M44, M46, M47, M48, M50. Some leave out parts of the plan: see "What is pending" in each row |
+| Planned (queued) | 0 | |
 | Excluded | 7 | X1–X7 |
 
 Headline (2026-10-29): **29 of 57 in-scope features are done end to end** (M0.4 Audit log viewer built 2026-10-29, step 47; M10 Dashboard built 2026-10-29, step 27; M27 Branding built 2026-10-29; M9 Reports completed 2026-10-29 with the cash flow statement; M12 GST working data built 2026-10-29, practice board web screen deferred to Phase 2), 0 are partly built, and 30 are queued (step 17 built Payment tracking and all of Reports except cash flow; step 18 built the Client portal). The professional redesign of both portals (step 40) and feature search with in-app guides (step 41) are done.
@@ -55,7 +55,7 @@ Uncommitted work (T-0901, T-0902, T-1001, T-1002 backend; T-0807, T-0705, T-0706
 | M15 | Imports and exports (Tally, BUSY, Miracle, backups) [[Integrations]] | T2 | **Partial** | Whole books in (Tally XML, spreadsheets) with preview and undo; out to Tally XML and Excel; nightly encrypted backups with restore; statement CSV/XLSX export | Tally Connector, GSTR-1 sales import | M3, M9 | T-2101 to T-2105 |
 | M16 | Notifications and reminders [[Notifications]] | T2 | **Partial** | T-2601: `modules/notifications` (alerts, choices, daily due check, email copies through the local transport; migration 0045); web bell, `/notifications`, Choose alerts | Reviewer verdict; real mail provider | M40, M5 | — |
 | M17 | Document vault and document requests [[Document Vault]] | T2 | **In progress** | `modules/documents` (file store, migration 0051); web Files page; document requests via M42 | Review of T-2601; turning a received file into a bill, expense or statement upload | M3, M42 | — |
-| M18 | CA Workspace [[CA Workspace]] | T2 | **Planned** | Practice clients/team pages (from M39) | Multi-client dashboard, bulk runs | M39, M41, M19 | — |
+| M18 | CA Workspace [[CA Workspace]] | T2 | **Built, not merged** | Client overview table, bank statements for many clients, export of one client (T-2621 to T-2623) | Reviewer pass, browser check | M39, M41, M19 | — |
 | M19 | Tasks and compliance calendar [[Tasks]] | T2 | **In progress** | Firm tasks, repeating work, every-client list (API + web), not reviewed | Reminders (M16), company-side tasks | M0.3 | — |
 | M20 | Approval rules (multi-level, value bands) [[Approval Rules]] | T3 | **Done (code), browser check pending** | Rules, chain on the review engine, Settings screen | Rules for voids, reversals and statement posting | M40 | T-5301 |
 | M21 | Budgets and cost centres [[Budgets and Cost Centres]] | T4 | **Done (code), browser check pending** | Budgets, budget against actual, cost centre master, tags on manual entries and expenses | Tags on sales invoices and purchase bills, report export | M3, M9 | T-5302 |
@@ -118,7 +118,7 @@ The product owner's stated priorities, mapped to features.
 
 ### Analytics
 - [[Dashboard]] (M10): **Done** (step 27, 2026-10-29). Business dashboard with KPIs, trends, ageing, top lists, alerts and a read-only GST card; client-home KPI strip; practice dashboard (review SLA, client health); admin platform analytics with no revenue figures.
-- [[AI Assistant]] (M24) and [[CA Workspace]] (M18): Planned.
+- [[AI Assistant]] (M24) and [[CA Workspace]] (M18): built 2026-12-23, not merged.
 
 ### Reports
 - [[Reports]] (M9): **Done.** Built: books, P&L, balance sheet, cash flow statement (Q-RPT-03 A, PO answer pending), registers, stock reports, banking exports, party statement, export/print, favourites.
