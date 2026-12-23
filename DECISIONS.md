@@ -1670,3 +1670,10 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-5402 · The palette is worked out in the browser and saved as full values, so the server, emails and PDFs need no change.
 - T-5402 · Status colours do not follow the theme colour — paid must look paid and overdue must look overdue in every theme.
 - T-5402 · Plain words instead of software words on screens (review time limit for SLA, choose columns for column mapping, stop working with client for end engagement) — accountants should not need to learn the product's own terms.
+
+## M46 (admin portal: customers, income and use)
+- M46 · `modules/platform-admin` reads other modules' tables directly, read-only — one list joins firms, plans, people and use; changes still go through the owning module.
+- M46 · Use is counted after each answer, in memory, and written every 30 seconds — no request waits for it; a crash loses at most half a minute of counts.
+- M46 · Counted in our own table, no outside analytics service — customer activity stays in our database.
+- M46 · A firm is "quiet" after 14 days without use — long enough to skip a holiday week.
+- M46 · The home page's area cards show only to people who see no numbers — they repeat the menu.

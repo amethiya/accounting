@@ -495,6 +495,13 @@
     {
       "idx": 70,
       "version": "7",
+      "when": 1787483700075,
+      "tag": "0075_usage_daily",
+      "breakpoints": true
+    },
+    {
+      "idx": 71,
+      "version": "7",
       "when": 1787483700084,
       "tag": "0084_dashboard_layouts",
       "breakpoints": true

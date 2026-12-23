@@ -17,12 +17,14 @@ export const ADMIN_FEATURES: FeatureEntry[] = [
     text: {
       en: {
         title: 'Platform overview',
-        description: 'Platform size, growth and activity at a glance, plus system health.',
-        synonyms: ['admin dashboard', 'platform dashboard', 'home', 'system health', 'status overview', 'platform analytics', 'usage', 'platform usage', 'how many companies', 'how many users', 'partner leaderboard', 'growth', 'sign-ins', 'active users', 'tenant statistics'],
+        description: 'What needs your attention, what the platform earns, and its size, growth and health.',
+        synonyms: ['admin dashboard', 'platform dashboard', 'home', 'system health', 'status overview', 'platform analytics', 'platform usage', 'how many companies', 'how many users', 'partner leaderboard', 'growth', 'sign-ins', 'active users', 'tenant statistics'],
         keywords: ['health', 'modules', 'summary', 'analytics', 'counts'],
         guide: {
           steps: [
-            'Read the counts for partners, CA firms, companies and users at the top.',
+            'Start with Needs your attention. Each line opens the list that deals with it.',
+            'Check the monthly income, paying customers and overdue bills.',
+            'Read the counts for partners, CA firms, companies and users.',
             'Change the time window to 30 days, 90 days or 12 months to see growth and sign-ins.',
             'Open the top partners table to see which partners are largest.',
             'Check the health card to confirm the API and database are up.',
@@ -32,17 +34,181 @@ export const ADMIN_FEATURES: FeatureEntry[] = [
       },
       hi: {
         title: 'प्लेटफ़ॉर्म अवलोकन',
-        description: 'प्लेटफ़ॉर्म का आकार, वृद्धि और गतिविधि एक नज़र में, साथ में सिस्टम स्वास्थ्य।',
-        synonyms: ['एडमिन डैशबोर्ड', 'प्लेटफ़ॉर्म डैशबोर्ड', 'admin home', 'होम', 'system status', 'प्लेटफ़ॉर्म आँकड़े', 'कितनी कंपनियाँ', 'उपयोग'],
+        description: 'क्या आपका ध्यान चाहता है, प्लेटफ़ॉर्म की कमाई, और उसका आकार, वृद्धि और स्वास्थ्य।',
+        synonyms: ['एडमिन डैशबोर्ड', 'प्लेटफ़ॉर्म डैशबोर्ड', 'admin home', 'होम', 'system status', 'प्लेटफ़ॉर्म आँकड़े', 'कितनी कंपनियाँ'],
         keywords: ['स्वास्थ्य', 'मॉड्यूल', 'सारांश'],
         guide: {
           steps: [
-            'ऊपर पार्टनर, सीए फर्म, कंपनियों और उपयोगकर्ताओं की गिनती देखें।',
+            'सबसे पहले आपका ध्यान चाहिए देखें। हर पंक्ति वही सूची खोलती है जहाँ काम निपटता है।',
+            'मासिक आय, भुगतान करने वाले ग्राहक और बकाया बिल देखें।',
+            'पार्टनर, सीए फर्म, कंपनियों और उपयोगकर्ताओं की गिनती देखें।',
             'वृद्धि और साइन-इन देखने के लिए 30 दिन, 90 दिन या 12 महीने चुनें।',
             'सबसे बड़े पार्टनर देखने के लिए शीर्ष पार्टनर तालिका खोलें।',
             'हेल्थ कार्ड में देखें कि API और डेटाबेस चालू हैं।',
           ],
           tips: ['पार्टनर एडमिन को यही पेज सिर्फ़ अपने पार्टनर के लिए दिखता है।'],
+        },
+      },
+    },
+  },
+  {
+    id: 'admin.customers.firms',
+    portal: 'admin',
+    kind: 'screen',
+    category: 'customers',
+    status: 'available',
+    route: '/firms',
+    mode: 'any',
+    allOf: ['company.view'],
+    suggested: true,
+    text: {
+      en: {
+        title: 'Accounting firms',
+        description: 'Every accounting firm with its size, plan and last use. Open one to see its team, clients and what it uses, or to stop it.',
+        synonyms: ['accountants', 'CA firms', 'accountant list', 'manage accountants', 'firm health', 'stop a firm', 'suspend accountant', 'inactive firms', 'quiet firms', 'practice list'],
+        guide: {
+          steps: [
+            'Open Accounting firms.',
+            'Choose Quiet or Not started to find firms that need a call.',
+            'Open a firm to see its plan, team, clients and the parts of the app it uses.',
+            'Choose Stop this firm to keep its accountants out, or Allow this firm again.',
+          ],
+          tips: ['Quiet means nobody in the firm used the app for 14 days.', 'Stopping a firm deletes nothing.'],
+        },
+      },
+      hi: {
+        title: 'अकाउंटिंग फर्म',
+        description: 'हर अकाउंटिंग फर्म, उसका आकार, प्लान और आखिरी उपयोग। टीम, क्लाइंट और उपयोग देखने या रोकने के लिए फर्म खोलें।',
+        synonyms: ['अकाउंटेंट', 'सीए फर्म', 'फर्म सूची', 'फर्म रोकें', 'accounting firms', 'CA firms', 'manage accountants'],
+        guide: {
+          steps: [
+            'अकाउंटिंग फर्म खोलें।',
+            'जिन फर्मों को फ़ोन करना है उन्हें खोजने के लिए शांत या शुरू नहीं किया चुनें।',
+            'प्लान, टीम, क्लाइंट और उपयोग देखने के लिए फर्म खोलें।',
+            'अकाउंटेंट को बाहर रखने के लिए यह फर्म रोकें, या इस फर्म को फिर चालू करें चुनें।',
+          ],
+          tips: ['शांत का मतलब है कि 14 दिनों से फर्म में किसी ने ऐप इस्तेमाल नहीं किया।', 'फर्म रोकने से कुछ मिटता नहीं है।'],
+        },
+      },
+    },
+  },
+  {
+    id: 'admin.customers.businesses',
+    portal: 'admin',
+    kind: 'screen',
+    category: 'customers',
+    status: 'available',
+    route: '/businesses',
+    mode: 'any',
+    allOf: ['company.view'],
+    suggested: true,
+    text: {
+      en: {
+        title: 'Businesses',
+        description: 'Every business on the platform and the accountant who looks after it.',
+        synonyms: ['companies', 'all companies', 'clients', 'customer list', 'which accountant', 'businesses without accountant', 'company list'],
+        guide: {
+          steps: [
+            'Open Businesses.',
+            'Search by name, or choose Without an accountant.',
+            'Choose the accountant\'s name to open that firm.',
+          ],
+          tips: ['To look inside a business\'s books, ask for its approval under Support access.'],
+        },
+      },
+      hi: {
+        title: 'बिज़नेस',
+        description: 'प्लेटफ़ॉर्म का हर बिज़नेस और उसे संभालने वाला अकाउंटेंट।',
+        synonyms: ['कंपनियाँ', 'सभी कंपनियाँ', 'क्लाइंट', 'ग्राहक सूची', 'companies', 'businesses', 'customer list'],
+        guide: {
+          steps: [
+            'बिज़नेस खोलें।',
+            'नाम से खोजें, या बिना अकाउंटेंट चुनें।',
+            'फर्म खोलने के लिए अकाउंटेंट का नाम चुनें।',
+          ],
+          tips: ['किसी बिज़नेस की किताबें देखने के लिए सहायता पहुँच में उसकी मंज़ूरी माँगें।'],
+        },
+      },
+    },
+  },
+  {
+    id: 'admin.customers.users',
+    portal: 'admin',
+    kind: 'screen',
+    category: 'customers',
+    status: 'available',
+    route: '/users',
+    mode: 'any',
+    allOf: ['users.view'],
+    suggested: true,
+    text: {
+      en: {
+        title: 'All users',
+        description: 'Find anyone with a sign-in, see where they work, and stop, allow or unlock their sign-in.',
+        synonyms: ['user data', 'find a user', 'search people', 'block user', 'unlock account', 'locked out', 'cannot sign in', 'sign out everywhere', 'suspend user', 'user list'],
+        guide: {
+          steps: [
+            'Open All users.',
+            'Search by name, email or phone.',
+            'Open the person to see where they work and when they last signed in.',
+            'Choose Unlock, Stop sign-in, Allow sign-in or Sign out everywhere.',
+          ],
+          tips: ['You cannot stop your own sign-in.', 'Every action is kept in the audit log.'],
+        },
+      },
+      hi: {
+        title: 'सभी उपयोगकर्ता',
+        description: 'साइन-इन वाले किसी भी व्यक्ति को खोजें, देखें वे कहाँ काम करते हैं, और साइन-इन रोकें, चालू या अनलॉक करें।',
+        synonyms: ['उपयोगकर्ता डेटा', 'उपयोगकर्ता खोजें', 'खाता अनलॉक', 'साइन-इन रोकें', 'find user', 'unlock account', 'block user'],
+        guide: {
+          steps: [
+            'सभी उपयोगकर्ता खोलें।',
+            'नाम, ईमेल या फ़ोन से खोजें।',
+            'व्यक्ति को खोलकर देखें वे कहाँ काम करते हैं और आखिरी साइन-इन कब था।',
+            'अनलॉक करें, साइन-इन रोकें, साइन-इन चालू करें या हर जगह से साइन आउट करें चुनें।',
+          ],
+          tips: ['आप अपना साइन-इन नहीं रोक सकते।', 'हर काम ऑडिट लॉग में रहता है।'],
+        },
+      },
+    },
+  },
+  {
+    id: 'admin.customers.usage',
+    portal: 'admin',
+    kind: 'screen',
+    category: 'customers',
+    status: 'available',
+    route: '/usage',
+    mode: 'any',
+    allOf: ['audit.view'],
+    suggested: true,
+    text: {
+      en: {
+        title: 'What people use',
+        description: 'Which parts of the app people work in, how that changes, and what to improve first.',
+        synonyms: ['usage', 'analytics', 'improve the app', 'feature usage', 'most used', 'unused features', 'adoption', 'errors', 'accountant portal usage', 'insights'],
+        guide: {
+          steps: [
+            'Open What people use.',
+            'Choose Accountants, Businesses or Everyone, and a period.',
+            'Read What to improve first. Each line says what is wrong and what to do.',
+            'Check Not used at all to see features people may not know about.',
+          ],
+          tips: ['These are counts only. Nothing comes from anyone\'s books.'],
+        },
+      },
+      hi: {
+        title: 'लोग क्या इस्तेमाल करते हैं',
+        description: 'लोग ऐप के किन हिस्सों में काम करते हैं, यह कैसे बदल रहा है, और पहले क्या सुधारना है।',
+        synonyms: ['उपयोग', 'विश्लेषण', 'ऐप सुधारें', 'सबसे ज़्यादा इस्तेमाल', 'usage', 'analytics', 'feature usage'],
+        guide: {
+          steps: [
+            'लोग क्या इस्तेमाल करते हैं खोलें।',
+            'अकाउंटेंट, बिज़नेस या सभी चुनें, और अवधि चुनें।',
+            'पहले क्या सुधारें पढ़ें। हर पंक्ति बताती है कि क्या गलत है और क्या करना है।',
+            'जिन सुविधाओं का लोगों को पता न हो, उन्हें बिल्कुल इस्तेमाल नहीं हुए में देखें।',
+          ],
+          tips: ['ये सिर्फ़ गिनतियाँ हैं। किसी की किताबों से कुछ नहीं आता।'],
         },
       },
     },

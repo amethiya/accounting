@@ -111,6 +111,8 @@ export const isPartnerOnboardingRoute = (r: EnumeratedRoute): boolean =>
 /** `rbac-matrix-platform-staff.test.ts` — M45/M46: the platform's own staff, and support access with consent. */
 export const isPlatformStaffOrSupportRoute = (r: EnumeratedRoute): boolean =>
   /^\/api\/v1\/platform\/(members|invitations|assignable-roles)(\/|$)/.test(r.url) || r.url.includes('/support-access');
+/** `rbac-matrix-platform-admin.test.ts` — M46: customers, people, money and use in the admin portal. */
+export const isPlatformAdminRoute = (r: EnumeratedRoute): boolean => /^\/api\/v1\/admin\/(home|firms|businesses|users|usage)(\/|$)/.test(r.url);
 /** `rbac-matrix-website-leads.test.ts` — T-5002, the public demo form and the platform list. */
 export const isWebsiteLeadsRoute = (r: EnumeratedRoute): boolean => r.url.includes('/website-leads');
 
@@ -235,6 +237,7 @@ export const ALL_ROUTE_PARTITIONS: RoutePartition[] = [
   { name: 'masters-d (hsn-codes/expense-categories)', predicate: isMastersHsnCodesOrExpenseCategoriesRoute },
   { name: 'partners (onboarding/people/bulk clients)', predicate: isPartnerOnboardingRoute },
   { name: 'platform staff and support access', predicate: isPlatformStaffOrSupportRoute },
+  { name: 'platform admin (firms/businesses/users/usage)', predicate: isPlatformAdminRoute },
   { name: 'billing-a (plans/subscriptions)', predicate: isPlansAndSubscriptionsRoute },
   { name: 'billing-b (bills/settings/own billing)', predicate: isBillingRoute },
   { name: 'fixed-assets', predicate: isFixedAssetsRoute },

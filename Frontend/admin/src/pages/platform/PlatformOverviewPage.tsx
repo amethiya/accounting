@@ -7,14 +7,17 @@ import { Link, useSearchParams } from 'react-router-dom';
 
 import {
   ActivityTrendCard,
+  AttentionCard,
   CardError,
   GrowthTrendCard,
   isForbidden,
+  MoneyCards,
   OverviewStats,
   TenantMixCard,
   TopPartnersCard,
   WindowSelect,
 } from './overview/index.js';
+import { useAdminHome } from '../../entities/customer/index.js';
 import { getAnalyticsOverview, getAnalyticsTrends, getHealth, listPartnerOptions } from '../../shared/api/index.js';
 import { useSession } from '../../shared/hooks/useSession.js';
 import { translateApiError, useAppTranslation } from '../../shared/i18n/index.js';
@@ -35,10 +38,9 @@ const HEALTH_CHECKS: HealthKey[] = ['db', 'redis', 'parser'];
 const DEFAULT_WINDOW: PlatformAnalyticsWindow = '90d';
 
 /**
- * Platform Overview, the admin landing page (T-4005 D6, T-2721). Real counts, growth, tenant mix, sign-in activity and
- * top partners from `GET /platform/analytics/*`; counts only, nothing about revenue, plans or subscriptions (Phase 2).
- * A partner admin sees the same page for their own partner. The health card shows the live `GET /health` result; the module cards link to every
- * admin area, from the same nav tree as the sidebar.
+ * Platform Overview, the admin landing page (T-4005 D6, T-2721, M46). For the platform's own people: what needs them and
+ * what the platform earns (`GET /admin/home`). Then counts, growth, tenant mix, sign-ins and top partners from
+ * `GET /platform/analytics/*`; a partner admin sees that part for their own partner. The health card shows `GET /health`.
  */
 export function PlatformOverviewPage() {
   const { t } = useAppTranslation(['dashboard', 'common', 'shell']);
@@ -48,6 +50,7 @@ export function PlatformOverviewPage() {
     retry: false,
   });
   const { defaultScope } = useSession();
+  const home = useAdminHome(defaultScope?.scopeType === 'platform');
   const [params, setParams] = useSearchParams();
   const parsedWindow = platformAnalyticsWindow.safeParse(params.get('window'));
   const window: PlatformAnalyticsWindow = parsedWindow.success ? parsedWindow.data : DEFAULT_WINDOW;
@@ -101,6 +104,11 @@ export function PlatformOverviewPage() {
         description={partnerScope ? partnerName ? t('dashboard:subtitlePartner', { name: partnerName }) : t('dashboard:subtitlePartnerFallback') : t('dashboard:subtitle')}
       />
 
+      {home.isError ? <CardError error={home.error} onRetry={() => void home.refetch()} /> : null}
+      {home.isLoading ? <Skeleton className="h-40 w-full" /> : null}
+      {home.data ? <AttentionCard items={home.data.attention} /> : null}
+      {home.data?.money ? <MoneyCards money={home.data.money} /> : null}
+
       {hideAnalytics ? null : (
         <>
           {overview.isError && !isForbidden(overview.error) ? (
@@ -123,6 +131,53 @@ export function PlatformOverviewPage() {
 
           {overview.data?.topPartners ? <TopPartnersCard partners={overview.data.topPartners} /> : null}
         </>
+      )}
+
+      {/* The cards repeat the menu, so they are only for people who see no numbers above. */}
+      {!hideAnalytics ? null : (
+        <section aria-labelledby="overview-modules" className="flex flex-col gap-3">
+          <div>
+            <h2 id="overview-modules" className="text-lg font-semibold text-text">
+              {t('dashboard:modules.title')}
+            </h2>
+            <p className="text-sm text-text-muted">{t('dashboard:modules.description')}</p>
+          </div>
+          {sections.length === 0 ? (
+            <EmptyState variant="inline" title={t('dashboard:modules.empty')} />
+          ) : (
+            <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+              {sections.map((section) => {
+                const Icon = section.icon;
+                return (
+                  <li key={section.id} className="flex flex-col gap-3 rounded-lg border border-border bg-surface p-5 shadow-card">
+                    <div className="flex items-start gap-3">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary-subtle text-primary">
+                        <Icon className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                      <div className="min-w-0">
+                        <h3 className="text-md font-semibold text-text">{t(`shell:nav.sections.${section.id}.label`)}</h3>
+                        <p className="text-sm text-text-muted">{t(`shell:nav.sections.${section.id}.description`)}</p>
+                      </div>
+                    </div>
+                    <ul className="flex flex-col gap-1 border-t border-border pt-3">
+                      {section.items.map((leaf) => (
+                        <li key={leaf.id}>
+                          <Link
+                            to={leaf.path}
+                            className="group flex min-h-9 items-center justify-between gap-2 rounded-md px-2 text-sm font-medium text-text transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                          >
+                            <span className="truncate">{t(`shell:nav.items.${leaf.id}`)}</span>
+                            <ArrowRight className="h-4 w-4 shrink-0 text-text-subtle transition-colors group-hover:text-primary" aria-hidden="true" />
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </section>
       )}
 
       <SectionCard title={t('dashboard:system.title')} description={t('dashboard:system.description')}>
@@ -168,50 +223,6 @@ export function PlatformOverviewPage() {
           </ul>
         ) : null}
       </SectionCard>
-
-      <section aria-labelledby="overview-modules" className="flex flex-col gap-3">
-        <div>
-          <h2 id="overview-modules" className="text-lg font-semibold text-text">
-            {t('dashboard:modules.title')}
-          </h2>
-          <p className="text-sm text-text-muted">{t('dashboard:modules.description')}</p>
-        </div>
-        {sections.length === 0 ? (
-          <EmptyState variant="inline" title={t('dashboard:modules.empty')} />
-        ) : (
-          <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {sections.map((section) => {
-              const Icon = section.icon;
-              return (
-                <li key={section.id} className="flex flex-col gap-3 rounded-lg border border-border bg-surface p-5 shadow-card">
-                  <div className="flex items-start gap-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary-subtle text-primary">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                    <div className="min-w-0">
-                      <h3 className="text-md font-semibold text-text">{t(`shell:nav.sections.${section.id}.label`)}</h3>
-                      <p className="text-sm text-text-muted">{t(`shell:nav.sections.${section.id}.description`)}</p>
-                    </div>
-                  </div>
-                  <ul className="flex flex-col gap-1 border-t border-border pt-3">
-                    {section.items.map((leaf) => (
-                      <li key={leaf.id}>
-                        <Link
-                          to={leaf.path}
-                          className="group flex min-h-9 items-center justify-between gap-2 rounded-md px-2 text-sm font-medium text-text transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                        >
-                          <span className="truncate">{t(`shell:nav.items.${leaf.id}`)}</span>
-                          <ArrowRight className="h-4 w-4 shrink-0 text-text-subtle transition-colors group-hover:text-primary" aria-hidden="true" />
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </li>
-              );
-            })}
-          </ul>
-        )}
-      </section>
     </PageContainer>
   );
 }
