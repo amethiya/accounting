@@ -88,7 +88,8 @@ export function PortalHome({ home }: { home: ClientHomeView }) {
         </Suspense>
         <TopListsCard period="thisFy" />
       </div>
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+      {/* The third chart takes the whole row. */}
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:[&>:last-child:nth-child(odd)]:col-span-2">
         {CHARTS.map((key) => (
           <DashboardChart key={key} chart={key} period="thisFy" />
         ))}
