@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 
-import type { NavFeatureGate } from './navTree.js';
+import type { NavFeatureGate, SpecialistGate } from './navTree.js';
+import { useDocumentDefaults } from '../../entities/company-settings/index.js';
 import { useExpenseDefaults } from '../../entities/expense/index.js';
 import { usePurchaseDefaults } from '../../entities/purchase-document/index.js';
 import { useSalesDefaults } from '../../entities/sales-document/index.js';
@@ -15,7 +16,7 @@ import { useSessionStore } from '../../shared/model/session.store.js';
  * A query only runs when the session holds that module's view permission, so a role without it never
  * fires a request the server would refuse.
  */
-export function useNavFeatureGates(): Record<NavFeatureGate, boolean> {
+export function useNavFeatureGates(): Partial<Record<NavFeatureGate, boolean>> {
   const permissions = useSessionStore((state) => state.permissions);
   // Company mode only: at firm / partner / platform level there is no company, and the server refuses these routes (403).
   const ready = useSessionStore(
@@ -32,6 +33,10 @@ export function useNavFeatureGates(): Record<NavFeatureGate, boolean> {
   const purchase = usePurchaseDefaults(undefined, has('purchase.view'));
   const expenses = useExpenseDefaults(undefined, has('expenses.view'));
   const inventory = useInventorySummary(ready && has('inventory.view'));
+  const switches = useDocumentDefaults(ready);
+
+  const specialist: Partial<Record<SpecialistGate, boolean>> = {};
+  for (const feature of switches.data?.features ?? []) specialist[`module.${feature.key}` as SpecialistGate] = feature.enabled;
 
   const salesFeatures = has('sales.view') ? sales.data?.features : undefined;
   const purchaseFeatures = has('purchase.view') ? purchase.data?.features : undefined;
@@ -39,6 +44,7 @@ export function useNavFeatureGates(): Record<NavFeatureGate, boolean> {
   const inventoryData = has('inventory.view') ? inventory.data : undefined;
 
   return {
+    ...specialist,
     'sales.quotations': salesFeatures?.quotations === true,
     'sales.salesOrders': salesFeatures?.salesOrders === true,
     'sales.deliveryChallans': salesFeatures?.deliveryChallans === true,
@@ -70,6 +76,7 @@ export function useCompanyFeatureMap(): (key: string) => boolean | undefined {
   const purchase = usePurchaseDefaults(undefined, has('purchase.view'));
   const expenses = useExpenseDefaults(undefined, has('expenses.view'));
   const inventory = useInventorySummary(ready && has('inventory.view'));
+  const switches = useDocumentDefaults(ready).data?.features;
 
   const salesF = has('sales.view') ? sales.data?.features : undefined;
   const purchaseF = has('purchase.view') ? purchase.data?.features : undefined;
@@ -87,6 +94,8 @@ export function useCompanyFeatureMap(): (key: string) => boolean | undefined {
 
   return useMemo(() => {
     const map: Record<string, boolean | undefined> = {
+      // Every switch as the server reports it; the module answers below win where one exists.
+      ...Object.fromEntries((switches ?? []).map((f) => [f.key, f.enabled])),
       quotations,
       sales_orders: salesOrders,
       delivery_challans: deliveryChallans,
@@ -97,5 +106,5 @@ export function useCompanyFeatureMap(): (key: string) => boolean | undefined {
       multi_godown: inventoryEnabled === undefined ? undefined : inventoryEnabled && multiGodown === true,
     };
     return (key: string) => map[key];
-  }, [quotations, salesOrders, deliveryChallans, recurringInvoices, purchaseOrders, recurringExpenses, inventoryEnabled, multiGodown]);
+  }, [switches, quotations, salesOrders, deliveryChallans, recurringInvoices, purchaseOrders, recurringExpenses, inventoryEnabled, multiGodown]);
 }

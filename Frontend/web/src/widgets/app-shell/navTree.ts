@@ -1,4 +1,5 @@
 import { PROFIT_FIGURE_KEYS, REVIEW_DOCUMENT_TYPES } from '@books/shared';
+import type { CompanyFeatureKey } from '@books/shared';
 import {
   BadgeIndianRupee,
   BarChart3,
@@ -92,6 +93,9 @@ export type NavLeafId =
   | 'practiceTeam'
   | 'settings';
 
+/** A specialist feature, gated straight on its company switch (`GET /settings/document-defaults`). */
+export type SpecialistGate = `module.${CompanyFeatureKey}`;
+
 /**
  * A feature a company switches on or off. A leaf carrying one is shown only once the same query its
  * section layout reads says the feature is on; unknown or loading means hidden (fail closed, D3).
@@ -104,7 +108,8 @@ export type NavFeatureGate =
   | 'purchase.purchaseOrders'
   | 'expenses.recurringExpenses'
   | 'inventory.enabled'
-  | 'inventory.multiGodown';
+  | 'inventory.multiGodown'
+  | SpecialistGate;
 
 export interface NavLeaf {
   id: NavLeafId;

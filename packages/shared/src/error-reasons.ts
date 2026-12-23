@@ -540,6 +540,12 @@ export const ERROR_REASONS = [
   'AUDIT_ENTRY_NOT_FOUND',
   'AUDIT_EXPORT_NOT_CONFIRMED',
   'AUDIT_EXPORT_TOO_LARGE',
+  // Specialist features (fixed assets, loans, leads, payroll, projects, procurement, manufacturing, shop billing, foreign currency): shared refusals
+  'MODULE_FEATURE_DISABLED',
+  'MODULE_RECORD_NOT_FOUND',
+  'MODULE_VERSION_CONFLICT',
+  'MODULE_STATE_INVALID',
+  'MODULE_NAME_TAKEN',
 ] as const;
 
 export type ErrorReason = (typeof ERROR_REASONS)[number];
@@ -760,6 +766,8 @@ export interface ReasonsWithParams {
   BRAND_FIELD_FORBIDDEN: { field: string };
   BRAND_ASSET_TOO_LARGE: { maxBytes: number };
   AUDIT_EXPORT_TOO_LARGE: { rows: number; limit: number };
+  MODULE_VERSION_CONFLICT: { current: number };
+  MODULE_NAME_TAKEN: { name: string };
 }
 
 /** Compile-time guard: every key above must be a real reason. */

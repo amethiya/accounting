@@ -11,6 +11,10 @@ export interface LedgerDefaultDef {
   /** `system_key` of the ledger group the ledger belongs under. */
   groupKey: string;
   name: string;
+  /** Created on first use only, never for every new company (a specialist feature's ledger). */
+  onDemand?: boolean;
+  /** Marks the created ledger as a non-cash expense (depreciation). */
+  isNonCashExpense?: boolean;
 }
 
 export const LEDGER_DEFAULT_KEYS = [

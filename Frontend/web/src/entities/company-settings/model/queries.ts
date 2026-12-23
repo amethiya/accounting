@@ -27,13 +27,13 @@ export function useCompanySettings() {
  * What a document form needs and nothing more (`company.view`, which every company role holds),
  * so document entry never depends on settings access. Document forms (M5+) read this hook (D8).
  */
-export function useDocumentDefaults() {
+export function useDocumentDefaults(enabled = true) {
   const companyKey = useCompanyKey();
   const allowed = usePermission('company.view');
   return useQuery({
     queryKey: settingsKeys.documentDefaults(companyKey),
     queryFn: ({ signal }) => getDocumentDefaults(signal),
-    enabled: allowed && companyKey !== '',
+    enabled: enabled && allowed && companyKey !== '',
     staleTime: 60_000,
   });
 }

@@ -17,6 +17,11 @@
     "INTERNAL": "Something went wrong on our side. Please try again."
   },
   "reason": {
+    "MODULE_FEATURE_DISABLED": "यह सुविधा इस कंपनी के लिए बंद है। इसे Settings में Features से चालू करें।",
+    "MODULE_RECORD_NOT_FOUND": "यह रिकॉर्ड अब मौजूद नहीं है।",
+    "MODULE_VERSION_CONFLICT": "यह रिकॉर्ड किसी और ने बदल दिया है। दोबारा लोड करके फिर कोशिश करें।",
+    "MODULE_STATE_INVALID": "रिकॉर्ड की मौजूदा स्थिति में यह काम नहीं हो सकता।",
+    "MODULE_NAME_TAKEN": "\"{{name}}\" पहले से किसी दूसरे रिकॉर्ड में है।",
     "REQUEST_VALIDATION_FAILED": "Some of the information entered isn't valid. Check the highlighted fields.",
     "REQUEST_BODY_INVALID_JSON": "We couldn't read that request. Please try again.",
     "REQUEST_SORT_FIELD_INVALID": "That list can't be sorted by this column.",

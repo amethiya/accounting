@@ -17,6 +17,11 @@
     "INTERNAL": "Something went wrong on our side. Please try again."
   },
   "reason": {
+    "MODULE_FEATURE_DISABLED": "This feature is switched off for this company. Turn it on under Settings, Features.",
+    "MODULE_RECORD_NOT_FOUND": "This record no longer exists.",
+    "MODULE_VERSION_CONFLICT": "Someone else changed this record. Reload it and try again.",
+    "MODULE_STATE_INVALID": "This action is not possible in the record's current status.",
+    "MODULE_NAME_TAKEN": "\"{{name}}\" is already used by another record.",
     "REQUEST_VALIDATION_FAILED": "Some of the information entered isn't valid. Check the highlighted fields.",
     "REQUEST_BODY_INVALID_JSON": "We couldn't read that request. Please try again.",
     "REQUEST_SORT_FIELD_INVALID": "That list can't be sorted by this column.",
