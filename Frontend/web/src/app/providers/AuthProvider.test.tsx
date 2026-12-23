@@ -13,7 +13,7 @@ import {
 } from '../../shared/testing/sessionTestUtils.js';
 
 /**
- * T-0208 ticket test list — "Bootstrap": with a stored refresh token, exactly
+ * T-0208 ticket test list — "Bootstrap": with a stored session, exactly
  * one `/auth/refresh` call and an authenticated end state; with none, straight
  * to anonymous with zero network calls; with a rejected refresh, anonymous and
  * storage cleared. Plus the "malformed stored blob rehydrates as anonymous"
@@ -40,8 +40,8 @@ describe('AuthProvider bootstrap', () => {
     return fetchMock;
   }
 
-  it('with a stored refresh token, makes exactly one /auth/refresh call and ends with the permissions the server gives', async () => {
-    seedStoredSession({ refreshToken: 'stored-refresh-token', permissions: ['sales.create'] });
+  it('with a stored session, makes exactly one /auth/refresh call and ends with the permissions the server gives', async () => {
+    seedStoredSession({ permissions: ['sales.create'] });
     const fetchMock = stubApi(() => jsonResponse(200, { scope: null, companyId: null, via: null, permissions: ['sales.view'] }));
 
     render(
@@ -60,7 +60,7 @@ describe('AuthProvider bootstrap', () => {
   });
 
   it('keeps the stored permissions when the server cannot be asked', async () => {
-    seedStoredSession({ refreshToken: 'stored-refresh-token', permissions: ['sales.create'] });
+    seedStoredSession({ permissions: ['sales.create'] });
     const fetchMock = stubApi(() => errorResponse(500, 'INTERNAL', 'Something went wrong.'));
 
     render(
@@ -74,7 +74,7 @@ describe('AuthProvider bootstrap', () => {
     expect(useSessionStore.getState().permissions).toEqual(['sales.create']);
   });
 
-  it('with no stored refresh token, goes straight to anonymous with zero network calls', async () => {
+  it('with no stored session, goes straight to anonymous with zero network calls', async () => {
     const fetchMock = vi.fn();
     vi.stubGlobal('fetch', fetchMock);
 
@@ -89,7 +89,7 @@ describe('AuthProvider bootstrap', () => {
   });
 
   it('with a rejected refresh, ends anonymous and clears storage', async () => {
-    seedStoredSession({ refreshToken: 'expired-refresh-token' });
+    seedStoredSession();
     const fetchMock = vi
       .fn()
       .mockResolvedValue(errorResponse(401, 'UNAUTHENTICATED', 'Refresh token is invalid or expired.'));
