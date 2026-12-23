@@ -17,6 +17,15 @@
     "INTERNAL": "Something went wrong on our side. Please try again."
   },
   "reason": {
+    "FX_PARTY_NOT_ABROAD": "{{name}} को विदेश में नहीं दिखाया गया है। पहले उनका राज्य Foreign Country चुनें।",
+    "FX_LUT_MISSING": "{{date}} के लिए कोई लेटर ऑफ़ अंडरटेकिंग नहीं है। उसे जोड़ें, या IGST लगाएँ।",
+    "FX_ZERO_RATE_MISSING": "इस कंपनी में 0% की कोई चालू GST दर नहीं है। Tax rates में जोड़ें।",
+    "FX_OVER_OPEN": "सिर्फ़ {{open}} बाकी है।",
+    "FX_PAID_FIRST": "इस पर पैसा दर्ज है। पहले उन भुगतानों को वापस लें।",
+    "FX_RATE_MISSING": "{{date}} या उससे पहले की {{currency}} दर नहीं है। पहले उसे जोड़ें।",
+    "FX_RATE_IN_USE": "यह उपयोग में है, इसलिए रहेगा।",
+    "FX_NOTHING_TO_REVALUE": "इस तारीख पर लिखने के लिए कोई अंतर नहीं है।",
+    "FX_REVALUED_LATER": "{{date}} का मूल्य पहले से लिखा है। पहले उसे वापस लें।",
     "POS_SHIFT_REQUIRED": "बिक्री से पहले अपनी शिफ़्ट शुरू करें।",
     "POS_SHIFT_OPEN": "आपकी एक शिफ़्ट पहले से खुली है। पहले उसे बंद करें।",
     "POS_NOT_READY": "पहले दुकान की सेटिंग में काउंटर का नकद खाता चुनें।",

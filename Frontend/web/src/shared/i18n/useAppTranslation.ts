@@ -296,3 +296,13 @@ export type PosT = TFunction<typeof POS_NAMESPACES>;
 export function usePosTranslation() {
   return useTranslation(POS_NAMESPACES);
 }
+
+/** Namespaces the Fx screens read: their own strings, enum labels, generic actions, field-error codes and error reasons. */
+export const MULTICURRENCY_NAMESPACES = ['multicurrency', 'enums', 'common', 'validation', 'errors'] as const;
+
+/** `t` as the Fx screens receive it. Keys are written with the namespace prefix. */
+export type FxT = TFunction<typeof MULTICURRENCY_NAMESPACES>;
+
+export function useFxTranslation() {
+  return useTranslation(MULTICURRENCY_NAMESPACES);
+}

@@ -279,6 +279,14 @@ export function computeGstr1(input: Gstr1Input): Gstr1Working {
       hsn.set(key, e);
     }
 
+    // An export with no tax at all (under a letter of undertaking) is zero-rated, not nil-rated: Table 6A or 9B, "without payment".
+    if (taxable.length === 0 && zero.length > 0 && (isCn ? target === 'cdnur_exp' : doc.placeOfSupply === '96')) {
+      const row = docRow(doc, zero, isCn ? 'EXPWOP' : 'WOPAY');
+      rows[isCn ? 'cdnur' : 'exp'].push(row);
+      sectionAdd(isCn ? 'cdnur' : 'exp', row);
+      continue;
+    }
+
     // Table 8 (D3): 0 % lines never go to the document's section.
     addNil(doc, zero, sign);
     if (taxable.length === 0) continue;

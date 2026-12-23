@@ -61,6 +61,10 @@ export const LEDGER_DEFAULT_KEYS = [
   { key: 'salary_advances', groupKey: 'loans_advances_asset', name: 'Salary Advances', onDemand: true },
   // Shop billing
   { key: 'cash_difference', groupKey: 'indirect_expenses', name: 'Cash Short and Excess', onDemand: true },
+  // Foreign currency
+  { key: 'fx_realised', groupKey: 'indirect_income', name: 'Exchange Gain and Loss', onDemand: true },
+  { key: 'fx_unrealised', groupKey: 'indirect_income', name: 'Unrealised Exchange Gain and Loss', onDemand: true },
+  { key: 'fx_bank_charges', groupKey: 'indirect_expenses', name: 'Bank Charges', onDemand: true },
 ] as const satisfies readonly LedgerDefaultDef[];
 
 export type LedgerDefaultKey = (typeof LEDGER_DEFAULT_KEYS)[number]['key'];

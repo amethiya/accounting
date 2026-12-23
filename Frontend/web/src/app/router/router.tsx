@@ -96,6 +96,7 @@ const loadProjects = () => import('../../pages/projects/index.js');
 const loadProcurement = () => import('../../pages/procurement/index.js');
 const loadManufacturing = () => import('../../pages/manufacturing/index.js');
 const loadPos = () => import('../../pages/pos/index.js');
+const loadFx = () => import('../../pages/multicurrency/index.js');
 const loadStatement = () => import('../../pages/statement/index.js');
 const loadFiles = () => import('../../pages/files/index.js');
 const loadRequests = () => import('../../pages/requests/index.js');
@@ -161,6 +162,14 @@ const ShiftsPage = page(loadPos, 'ShiftsPage');
 const ShiftPage = page(loadPos, 'ShiftPage');
 const PosReportPage = page(loadPos, 'PosReportPage');
 const PosSettingsPage = page(loadPos, 'PosSettingsPage');
+const FxLayout = page(loadFx, 'FxLayout');
+const FxDocumentsPage = page(loadFx, 'FxDocumentsPage');
+const FxDocumentFormPage = page(loadFx, 'FxDocumentFormPage');
+const FxDocumentPage = page(loadFx, 'FxDocumentPage');
+const FxOutstandingPage = page(loadFx, 'FxOutstandingPage');
+const FxGainsPage = page(loadFx, 'FxGainsPage');
+const FxExportsPage = page(loadFx, 'FxExportsPage');
+const FxRatesPage = page(loadFx, 'FxRatesPage');
 const ReportsCentrePage = page(loadReports, 'ReportsCentrePage');
 const OutstandingLayout = page(loadReports, 'OutstandingLayout');
 const OutstandingIndexRedirect = page(loadReports, 'OutstandingIndexRedirect');
@@ -1263,6 +1272,45 @@ const router = createBrowserRouter([
               </RequirePermission>
             ),
           },
+        ],
+      },
+      {
+        path: 'multicurrency',
+        element: (
+          <RequirePermission permission="multicurrency.view">
+            <FxLayout />
+          </RequirePermission>
+        ),
+        children: [
+          { index: true, element: <Navigate to="/multicurrency/documents" replace /> },
+          { path: 'documents', element: <FxDocumentsPage /> },
+          {
+            path: 'documents/new/:kind',
+            element: (
+              <RequirePermission permission="multicurrency.create">
+                <FxDocumentFormPage />
+              </RequirePermission>
+            ),
+          },
+          { path: 'documents/:id', element: <FxDocumentPage /> },
+          { path: 'outstanding', element: <FxOutstandingPage /> },
+          {
+            path: 'gains',
+            element: (
+              <RequirePermission permission="multicurrency.export">
+                <FxGainsPage />
+              </RequirePermission>
+            ),
+          },
+          {
+            path: 'exports',
+            element: (
+              <RequirePermission permission="multicurrency.export">
+                <FxExportsPage />
+              </RequirePermission>
+            ),
+          },
+          { path: 'rates', element: <FxRatesPage /> },
         ],
       },
       {

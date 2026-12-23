@@ -17,6 +17,15 @@
     "INTERNAL": "Something went wrong on our side. Please try again."
   },
   "reason": {
+    "FX_PARTY_NOT_ABROAD": "{{name}} is not marked as abroad. Set their state to Foreign Country first.",
+    "FX_LUT_MISSING": "No letter of undertaking covers {{date}}. Add it, or charge IGST.",
+    "FX_ZERO_RATE_MISSING": "This company has no active 0% GST rate. Add one under Tax rates.",
+    "FX_OVER_OPEN": "Only {{open}} is still open.",
+    "FX_PAID_FIRST": "Money is already recorded against it. Undo those payments first.",
+    "FX_RATE_MISSING": "There is no {{currency}} rate for {{date}} or before. Add one first.",
+    "FX_RATE_IN_USE": "This is already in use, so it stays.",
+    "FX_NOTHING_TO_REVALUE": "There is no difference to write on this date.",
+    "FX_REVALUED_LATER": "A value for {{date}} is already written. Undo it first.",
     "POS_SHIFT_REQUIRED": "Start your shift before you make a sale.",
     "POS_SHIFT_OPEN": "You already have a shift open. Close it first.",
     "POS_NOT_READY": "Choose the counter's cash account in the shop settings first.",

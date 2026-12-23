@@ -61,7 +61,7 @@ export function computeGstr3b(input: Gstr3bInput): Gstr3bCore {
 
   // ---- 3.1 (D1)
   const cdnurB2cl = gstr1.rows.cdnur.filter((r) => r.subType === 'B2CL');
-  const cdnurExp = gstr1.rows.cdnur.filter((r) => r.subType === 'EXPWP');
+  const cdnurExp = gstr1.rows.cdnur.filter((r) => r.subType === 'EXPWP' || r.subType === 'EXPWOP');
   const sumRows = (rows: Array<{ taxable: string; igst: string; cgst: string; sgst: string; cess: string }>): Taxable =>
     rows.reduce((acc, r) => addTaxable(acc, new Decimal(r.taxable), parse(r)), zeroTaxable());
 
@@ -102,8 +102,8 @@ export function computeGstr3b(input: Gstr3bInput): Gstr3bCore {
       } else if (eligible) {
         booksEligibleForward = add(booksEligibleForward, heads);
       }
-      // Table 5: 0 % lines with a tax rate on file. A line with no rate is not classified and is left out (Q-GST-13 A).
-      if (l.taxRateId !== null && new Decimal(l.taxRate).isZero() && new Decimal(l.cessRate).isZero()) {
+      // Table 5: supplies within India only, so an import is left out. 0 % lines with a tax rate on file. A line with no rate is not classified and is left out (Q-GST-13 A).
+      if (doc.supplierStateCode !== OTHER_COUNTRY && l.taxRateId !== null && new Decimal(l.taxRate).isZero() && new Decimal(l.cessRate).isZero()) {
         const value = new Decimal(l.taxable).times(sign);
         const kind = classifications.get(l.taxRateId) === 'non_gst' ? 'nonGst' : 'exemptNil';
         const dir = doc.taxRegime === 'inter' ? 'inter' : 'intra';
