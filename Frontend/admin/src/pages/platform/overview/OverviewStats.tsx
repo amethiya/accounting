@@ -22,7 +22,7 @@ export function OverviewStats({ data }: Props) {
   return (
     <section aria-label={t('stats.label')} className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
       {loading || data.partners !== null ? (
-        <StatCard
+        <StatCard tone="primary"
           label={t('stats.partners.label')}
           icon={Handshake}
           loading={loading}
@@ -30,14 +30,14 @@ export function OverviewStats({ data }: Props) {
           description={data?.partners ? t('stats.partners.sub', { active: n(data.partners.active) }) : ''}
         />
       ) : null}
-      <StatCard
+      <StatCard tone="info"
         label={t('stats.caFirms.label')}
         icon={Landmark}
         loading={loading}
         value={data ? n(data.caFirms.total) : dash}
         description={data ? t('stats.caFirms.sub', { active: n(data.caFirms.active) }) : ''}
       />
-      <StatCard
+      <StatCard tone="success"
         label={t('stats.companies.label')}
         icon={Building2}
         loading={loading}
@@ -46,7 +46,7 @@ export function OverviewStats({ data }: Props) {
           data ? t('stats.companies.sub', { active: n(data.companies.active), suspended: n(data.companies.suspended), closed: n(data.companies.closed) }) : ''
         }
       />
-      <StatCard
+      <StatCard tone="warning"
         label={t('stats.users.label')}
         icon={Users}
         loading={loading}

@@ -2,7 +2,7 @@ import type { AssignableRole } from '@books/shared';
 
 import type { UsersScope } from '../../../shared/api/users.js';
 import { useUsersTranslation } from '../../../shared/i18n/index.js';
-import { Alert, Checkbox, Skeleton } from '../../../shared/ui/index.js';
+import { Alert, MultiSelect, Skeleton } from '../../../shared/ui/index.js';
 import { useAssignableRoles } from '../model/queries.js';
 
 export interface RolePickerProps {
@@ -34,35 +34,22 @@ export function RolePicker({ scope, value, onChange, disabled, ...aria }: RolePi
     return <Alert tone="danger" title={t('users:roles.loadError')} />;
   }
   const roles: AssignableRole[] = query.data;
-  const selected = new Set(value);
-  function toggle(roleId: string, on: boolean) {
-    const next = new Set(selected);
-    if (on) next.add(roleId);
-    else next.delete(roleId);
-    onChange([...next]);
-  }
   return (
-    <ul className="flex flex-col divide-y divide-border rounded-lg border border-border bg-surface" {...aria}>
-      {roles.map((role) => {
-        const blocked = !role.assignable;
-        return (
-          <li key={role.roleId} className={selected.has(role.roleId) ? 'bg-primary-subtle px-4 py-3' : 'px-4 py-3'}>
-            <Checkbox
-              checked={selected.has(role.roleId)}
-              disabled={disabled || (blocked && !selected.has(role.roleId))}
-              onChange={(e) => toggle(role.roleId, e.target.checked)}
-              label={role.name}
-              hint={
-                blocked
-                  ? role.reason === 'NOT_OFFERED'
-                    ? t('users:roles.notOffered')
-                    : t('users:roles.exceeds')
-                  : (role.description ?? undefined)
-              }
-            />
-          </li>
-        );
-      })}
-    </ul>
+    <MultiSelect
+      {...aria}
+      aria-label={t('users:roles.label')}
+      addLabel={t('users:roles.add')}
+      value={value}
+      onValueChange={onChange}
+      disabled={disabled ?? false}
+      options={roles.map((role) => ({
+        value: role.roleId,
+        label: role.name,
+        description: role.assignable
+          ? (role.description ?? undefined)
+          : t(role.reason === 'NOT_OFFERED' ? 'users:roles.notOffered' : 'users:roles.exceeds'),
+        disabled: !role.assignable,
+      }))}
+    />
   );
 }

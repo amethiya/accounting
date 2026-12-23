@@ -317,7 +317,7 @@ export function DataTable<T>({
         {chooser}
         <div
           ref={scrollRef}
-          className="w-full overflow-auto"
+          className="w-full overflow-auto rounded-lg border border-border bg-surface shadow-card"
           style={
             maxHeight === "none"
               ? undefined
@@ -339,7 +339,7 @@ export function DataTable<T>({
                     <th
                       scope="col"
                       className={cn(
-                        "sticky top-0 border-b border-border bg-surface-muted",
+                        "sticky top-0 bg-header",
                         headH,
                         padX,
                         SELECT_COL,
@@ -369,7 +369,7 @@ export function DataTable<T>({
                         scope="col"
                         aria-sort={ariaSortFor(sort, sortKey)}
                         className={cn(
-                          "sticky top-0 whitespace-nowrap border-b border-border bg-surface-muted text-xs font-medium uppercase tracking-wide text-text-muted",
+                          "sticky top-0 whitespace-nowrap bg-header text-sm font-semibold text-header-foreground",
                           headH,
                           padX,
                           align,
@@ -383,7 +383,7 @@ export function DataTable<T>({
                               onSortChange(nextSort(sort, sortKey))
                             }
                             className={cn(
-                              "inline-flex items-center gap-1 uppercase tracking-wide focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+                              "inline-flex items-center gap-1 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-header-foreground",
                               alignment === "right" && "flex-row-reverse",
                             )}
                           >
@@ -406,7 +406,7 @@ export function DataTable<T>({
                             ) : (
                               <ChevronsUpDown
                                 aria-hidden="true"
-                                className="h-3.5 w-3.5 text-text-subtle"
+                                className="h-3.5 w-3.5 opacity-70"
                               />
                             )}
                           </button>
@@ -423,7 +423,7 @@ export function DataTable<T>({
                     <th
                       scope="col"
                       className={cn(
-                        "sticky top-0 z-20 w-10 border-b border-border bg-surface-muted px-2",
+                        "sticky top-0 z-20 w-10 bg-header px-2",
                         headH,
                       )}
                     >
@@ -433,7 +433,7 @@ export function DataTable<T>({
                 </tr>
               ))}
             </thead>
-            <tbody>
+            <tbody className="[&>tr:last-child>td]:border-b-0">
               {loading ? (
                 Array.from({ length: SKELETON_ROWS }).map((_, i) => (
                   <tr key={i} className={rowH}>
@@ -473,7 +473,7 @@ export function DataTable<T>({
                         rowH,
                         selected
                           ? "bg-primary-subtle"
-                          : "bg-surface hover:bg-surface-muted",
+                          : "bg-surface even:bg-background hover:bg-surface-muted",
                         onRowClick &&
                           "cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
                         rowClassName?.(row.original),
@@ -537,7 +537,7 @@ export function DataTable<T>({
                   {selection ? (
                     <td
                       className={cn(
-                        "sticky bottom-0 z-10 border-t border-border-strong bg-surface-muted",
+                        "sticky bottom-0 z-10 border-t-2 border-primary bg-surface-muted",
                         padX,
                         stickyFirstColumn && "left-0 z-20",
                       )}
@@ -552,7 +552,7 @@ export function DataTable<T>({
                       <td
                         key={col.id}
                         className={cn(
-                          "sticky bottom-0 border-t border-border-strong bg-surface-muted",
+                          "sticky bottom-0 border-t-2 border-primary bg-surface-muted",
                           padY,
                           padX,
                           cellKindClass(col.columnDef.meta),
@@ -564,7 +564,7 @@ export function DataTable<T>({
                     );
                   })}
                   {rowActions ? (
-                    <td className="sticky bottom-0 z-10 border-t border-border-strong bg-surface-muted" />
+                    <td className="sticky bottom-0 z-10 border-t-2 border-primary bg-surface-muted" />
                   ) : null}
                 </tr>
               </tfoot>

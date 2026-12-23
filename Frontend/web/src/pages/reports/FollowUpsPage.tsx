@@ -209,7 +209,7 @@ export function FollowUpsPage() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[44rem] text-left">
               <caption className="sr-only">{t('followUps.caption')}</caption>
-              <thead className="bg-surface-muted text-xs uppercase tracking-wide text-text-muted">
+              <thead className="bg-header text-xs font-semibold text-header-foreground">
                 <tr>
                   <th scope="col" className="px-3 py-2 font-medium">{t('followUps.col.party')}</th>
                   <th scope="col" className="px-3 py-2 font-medium">{t('followUps.col.side')}</th>

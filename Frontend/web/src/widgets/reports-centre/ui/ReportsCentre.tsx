@@ -113,7 +113,7 @@ export function ReportsCentre() {
         <div ref={gridRef} onKeyDown={onKeyDown} className="flex flex-col gap-8">
           {sections.favourites.length > 0 ? (
             <section aria-labelledby="reports-favourites" className="flex flex-col gap-3">
-              <h2 id="reports-favourites" className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-text-muted">
+              <h2 id="reports-favourites" className="flex items-center gap-2 text-sm font-semibold text-text-muted">
                 <Star aria-hidden="true" className="h-4 w-4 fill-current text-warning" />
                 {t('centre.favourites')}
               </h2>
@@ -126,7 +126,7 @@ export function ReportsCentre() {
           ) : null}
           {sections.visible.map((section) => (
             <section key={section.group} aria-labelledby={`reports-group-${section.group}`} className="flex flex-col gap-3">
-              <h2 id={`reports-group-${section.group}`} className="text-sm font-semibold uppercase tracking-wide text-text-muted">
+              <h2 id={`reports-group-${section.group}`} className="text-sm font-semibold text-text-muted">
                 {t(`groups.${section.group}`)}
               </h2>
               {section.group === 'tax_filing' ? <p className="-mt-2 text-sm text-text-muted">{t('centre.taxFilingHint')}</p> : null}

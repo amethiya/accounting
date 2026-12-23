@@ -48,8 +48,6 @@ export function DayBookPage() {
   return (
     <div className="flex flex-col gap-4">
       <ReportHeader
-        title={t('accounting:dayBook.title')}
-        description={t('accounting:dayBook.description')}
         meta={<ReportPeriodMeta from={range.dateFrom} to={range.dateTo} />}
         actions={
           <ReportActions

@@ -29,7 +29,9 @@
     "more": "+{{n}}",
     "loadError": "Couldn't load the roles.",
     "exceeds": "You can't give this role, because it grants more than you hold.",
-    "notOffered": "This role is not available in your company any more."
+    "notOffered": "This role is not available in your company any more.",
+    "label": "Roles",
+    "add": "Add role"
   },
   "members": {
     "you": "You",

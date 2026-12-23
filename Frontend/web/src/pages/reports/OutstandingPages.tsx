@@ -178,7 +178,7 @@ function BucketStrip({ basis, amounts, active, onSelect }: BucketStripProps) {
       {keys.map((key) => {
         const body = (
           <>
-            <span className="text-xs font-medium uppercase tracking-wide text-text-muted">{t(`ageing.buckets.${key}`)}</span>
+            <span className="text-xs font-medium text-text-muted">{t(`ageing.buckets.${key}`)}</span>
             <span className="text-base font-semibold tabular-nums text-text">{formatMoney(amounts[key])}</span>
           </>
         );

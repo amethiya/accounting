@@ -9,7 +9,11 @@ import { COLOR_TOKENS, colorVarName, toKebabCase } from './tokens/semantic.js';
 /** Every semantic colour token, as a Tailwind colour keyed by its kebab-case name and
  * resolving to the CSS variable of the same token — generated from `COLOR_TOKENS` so
  * the two can never drift (T-0311: 40 tokens, `bg-surface-elevated`, `text-text-subtle`, …). */
-const colors = Object.fromEntries(COLOR_TOKENS.map((token) => [toKebabCase(token), `var(${colorVarName(token)})`]));
+const colors = {
+  ...Object.fromEntries(COLOR_TOKENS.map((token) => [toKebabCase(token), `var(${colorVarName(token)})`])),
+  // The page-title band, derived per brand in `generateCssVars`.
+  ...Object.fromEntries(['header', 'header-foreground', 'header-hover', 'header-border'].map((name) => [name, `var(--color-${name})`])),
+};
 
 const cssVarMap = (prefix: string, values: Record<string, string>) =>
   Object.fromEntries(Object.entries(values).map(([key, value]) => [`--motion-${prefix}-${key}`, value]));

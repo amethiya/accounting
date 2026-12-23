@@ -1,5 +1,5 @@
 import type { AssetListQuery, AssetView } from '@books/shared';
-import { Plus } from 'lucide-react';
+import { Layers, Plus, Receipt, TrendingDown, Wallet } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
@@ -30,15 +30,15 @@ export function AssetsPage() {
   return (
     <div className="flex flex-col gap-4">
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard label={t('assets:summary.count')} value={String(s?.activeCount ?? 0)} loading={summary.isLoading} />
-        <StatCard label={t('assets:summary.cost')} value={formatMoney(s?.cost ?? '0')} loading={summary.isLoading} />
-        <StatCard
+        <StatCard tone="primary" icon={Layers} label={t('assets:summary.count')} value={String(s?.activeCount ?? 0)} loading={summary.isLoading} />
+        <StatCard tone="warning" icon={Receipt} label={t('assets:summary.cost')} value={formatMoney(s?.cost ?? '0')} loading={summary.isLoading} />
+        <StatCard tone="warning" icon={TrendingDown}
           label={t('assets:summary.accumulated')}
           value={formatMoney(s?.accumulated ?? '0')}
           loading={summary.isLoading}
           description={s?.lastRunTo ? t('assets:summary.lastRun', { date: formatDate(s.lastRunTo) }) : t('assets:summary.neverRun')}
         />
-        <StatCard label={t('assets:summary.book')} value={formatMoney(s?.bookValue ?? '0')} loading={summary.isLoading} />
+        <StatCard tone="success" icon={Wallet} label={t('assets:summary.book')} value={formatMoney(s?.bookValue ?? '0')} loading={summary.isLoading} />
       </div>
       <FilterBar
         search={{ value: list.searchInput, onChange: list.setSearchInput, placeholder: t('assets:list.search') }}

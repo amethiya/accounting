@@ -23,12 +23,14 @@
     "clear": "Clear search"
   },
   "pagination": {
-    "label": "Pagination",
-    "previous": "Previous page",
-    "next": "Next page",
-    "rowsPerPage": "Rows per page",
-    "summary": "Showing {{from}}–{{to}} of {{total}}",
-    "pageOf": "Page {{page}} of {{totalPages}}"
+    "label": "पेज बदलें",
+    "previous": "पिछला पेज",
+    "next": "अगला पेज",
+    "previousShort": "पिछला",
+    "nextShort": "अगला",
+    "rowsPerPage": "हर पेज पर पंक्तियाँ",
+    "summary": "{{total}} में से {{from}}–{{to}}",
+    "pageOf": "पेज {{page}} / {{totalPages}}"
   },
   "dataTable": {
     "selectPage": "Select all rows on this page",
@@ -54,8 +56,9 @@
     "filters": "फ़िल्टर",
     "clearAll": "सभी साफ़ करें",
     "activeFilters": "फ़िल्टर, {{count}} सक्रिय",
-    "apply": "लागू करें",
-    "removeFilter": "फ़िल्टर हटाएँ"
+    "apply": "फ़िल्टर लागू करें",
+    "removeFilter": "यह फ़िल्टर हटाएँ",
+    "clearTags": "फ़िल्टर हटाएँ"
   },
   "emptyState": {
     "clearFilters": "फ़िल्टर साफ़ करें"
@@ -100,14 +103,9 @@
     "since": "{{date}} से",
     "until": "{{date}} तक",
     "pickStart": "पहला दिन चुनें, फिर आखिरी दिन।",
-    "pickEnd": "अब आखिरी दिन चुनें।",
-    "presets": {
-      "today": "आज",
-      "thisMonth": "यह महीना",
-      "lastMonth": "पिछला महीना",
-      "thisQuarter": "यह तिमाही",
-      "thisYear": "यह वित्तीय वर्ष",
-      "lastYear": "पिछला वित्तीय वर्ष"
-    }
+    "pickEnd": "अब आखिरी दिन चुनें।"
+  },
+  "multiSelect": {
+    "remove": "{{label}} हटाएँ"
   }
 }

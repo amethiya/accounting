@@ -14,7 +14,7 @@ import { useExpensesTranslation } from '../../../shared/i18n/index.js';
 import { formatDate, formatDateTime } from '../../../shared/lib/dates.js';
 import { formatMoney } from '../../../shared/lib/money.js';
 import { useSessionStore } from '../../../shared/model/session.store.js';
-import { Button, Can, DataTable, EmptyState, FadeIn, FilterBar, Input, Pagination, ReportErrorState, SegmentedControl, Select, Skeleton, rowChangedClass } from '../../../shared/ui/index.js';
+import { Button, Can, DataTable, DateRangePicker, EmptyState, FadeIn, FilterBar, Pagination, ReportErrorState, rowChangedClass, SegmentedControl, Select, Skeleton } from '../../../shared/ui/index.js';
 import type { FilterChip } from '../../../shared/ui/index.js';
 
 const LINKED_VALUES = ['unlinked', 'used', 'all'] as const;
@@ -277,13 +277,12 @@ export function ExpenseReceiptInbox() {
           className="w-full md:w-52"
         />
         <Select aria-label={t('expenses:receipts.inbox.filter.status')} options={statusOptions} value={status ?? ALL} onValueChange={(v) => params.setFilter('receiptStatus', v === ALL ? null : v)} className="w-full md:w-40" />
-        <div className="flex items-center gap-2">
-          <Input type="date" aria-label={t('expenses:receipts.inbox.filter.from')} value={from ?? ''} onChange={(e) => params.setFilter('dateFrom', e.target.value || null)} className="w-full md:w-40" />
-          <span aria-hidden="true" className="text-text-muted">
-            –
-          </span>
-          <Input type="date" aria-label={t('expenses:receipts.inbox.filter.to')} value={to ?? ''} onChange={(e) => params.setFilter('dateTo', e.target.value || null)} className="w-full md:w-40" />
-        </div>
+        <DateRangePicker
+          label={t('expenses:receipts.inbox.filter.dates')}
+          from={from ?? null}
+          to={to ?? null}
+          onChange={(range) => params.setFilters({ dateFrom: range.from, dateTo: range.to })}
+        />
       </FilterBar>
 
       {query.error ? (

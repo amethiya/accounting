@@ -61,8 +61,7 @@ import {
   Select,
   Skeleton,
   Textarea,
-  toast,
-} from "../../../shared/ui/index.js";
+  toast, SaveTip } from "../../../shared/ui/index.js";
 
 /**
  * Contra entry (T-1613 D2): move money between two cash or bank accounts in one short form. From (credited) and To (debited) are
@@ -661,7 +660,8 @@ export function ContraEntry({
           end={
             <>
               {draftAllowed ? (
-                <Button
+                <SaveTip action="draft">
+<Button
                   type="button"
                   variant={postAllowed || submitAllowed ? "outline" : "primary"}
                   loading={busy}
@@ -671,9 +671,11 @@ export function ContraEntry({
                     ? t("banking:entry.saveCorrection")
                     : t("banking:entry.saveDraft")}
                 </Button>
+</SaveTip>
               ) : null}
               {submitAllowed ? (
-                <Button
+                <SaveTip action="submit">
+<Button
                   type="button"
                   variant={postAllowed ? "outline" : "primary"}
                   loading={busy}
@@ -681,15 +683,18 @@ export function ContraEntry({
                 >
                   {t("banking:entry.saveAndSubmit")}
                 </Button>
+</SaveTip>
               ) : null}
               {postAllowed ? (
-                <Button
+                <SaveTip action="post">
+<Button
                   type="button"
                   loading={busy}
                   onClick={() => void saveAndPost()}
                 >
                   {t("banking:entry.saveAndPost")}
                 </Button>
+</SaveTip>
               ) : null}
             </>
           }

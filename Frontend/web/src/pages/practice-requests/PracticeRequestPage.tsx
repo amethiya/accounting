@@ -123,7 +123,7 @@ function RequestScreen({ companyId, requestId }: { companyId: string; requestId:
         <div className="flex min-w-0 items-center gap-3">
           <Building2 aria-hidden="true" className="h-5 w-5 shrink-0 text-primary" />
           <div className="min-w-0">
-            <div className="text-xs font-medium uppercase tracking-wide text-text-muted">{t('requests:practice.page.client')}</div>
+            <div className="text-xs font-medium text-text-muted">{t('requests:practice.page.client')}</div>
             <div className="truncate text-base font-semibold text-text" title={clientName}>
               {clientName}
             </div>

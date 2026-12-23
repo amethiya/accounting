@@ -383,7 +383,7 @@ function Details({ voucher }: { voucher: VoucherDetailView }) {
             <p className="text-sm tabular-nums text-text-muted">{formatDate(voucher.date)}</p>
           </div>
           <div className="flex flex-col items-start gap-1 sm:items-end">
-            <span className="text-xs font-medium uppercase tracking-wide text-text-muted">{t('accounting:viewer.field.amount')}</span>
+            <span className="text-xs font-medium text-text-muted">{t('accounting:viewer.field.amount')}</span>
             <span className="text-2xl font-semibold tabular-nums text-text" data-testid="viewer-amount">
               {formatMoney(voucher.amount)}
             </span>

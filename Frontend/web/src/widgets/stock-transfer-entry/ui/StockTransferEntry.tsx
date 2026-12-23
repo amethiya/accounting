@@ -26,7 +26,7 @@ import { translateApiError, useFieldErrorText, useInventoryTranslation } from '.
 import { todayIso } from '../../../shared/lib/dates.js';
 import { compareMoney } from '../../../shared/lib/money.js';
 import { withDefined } from '../../../shared/lib/optional-props.js';
-import { Alert, Button, FormActions, FormGrid, FormSection, Input, QuantityField, Select } from '../../../shared/ui/index.js';
+import { Alert, Button, FormActions, FormGrid, FormSection, Input, QuantityField, Select, SaveTip } from '../../../shared/ui/index.js';
 
 const DOCUMENT_TYPE = 'stock_transfer';
 const COLUMNS = 'lg:grid-cols-[2rem_minmax(12rem,2.4fr)_9rem_minmax(8rem,1.6fr)_2rem]';
@@ -291,7 +291,7 @@ export function StockTransferEntry({ mode, role = 'author', companyId, doc, dire
         <FormSection title={t('inventory:docs.entry.section.items.title')} description={t('inventory:docs.entry.section.items.description')}>
         <div className="overflow-hidden rounded-lg border border-border bg-surface shadow-card">
           <div role="table" aria-label={t('inventory:docs.entry.grid.label')} className="flex flex-col" onKeyDown={onGridKeyDown}>
-            <div role="row" className={`hidden gap-2 border-b border-border bg-surface-muted px-3 py-2 text-xs font-medium text-text-muted lg:grid ${COLUMNS}`}>
+            <div role="row" className={`hidden gap-2 rounded-t-md bg-header px-3 py-2 text-sm font-semibold text-header-foreground lg:grid ${COLUMNS}`}>
               <span role="columnheader" className="text-center">
                 {t('inventory:docs.entry.grid.number')}
               </span>
@@ -413,19 +413,25 @@ export function StockTransferEntry({ mode, role = 'author', companyId, doc, dire
           end={
             <>
           {draftAllowed ? (
-            <Button type="button" variant={postAllowed || submitAllowed ? 'outline' : 'primary'} loading={busy} onClick={() => void saveDraft()}>
+            <SaveTip action="draft">
+<Button type="button" variant={postAllowed || submitAllowed ? 'outline' : 'primary'} loading={busy} onClick={() => void saveDraft()}>
               {reviewer ? t('inventory:docs.entry.saveCorrection') : t('inventory:docs.entry.saveDraft')}
             </Button>
+</SaveTip>
           ) : null}
           {postAllowed ? (
-            <Button type="button" loading={busy} onClick={() => void saveAndPost()}>
+            <SaveTip action="post">
+<Button type="button" loading={busy} onClick={() => void saveAndPost()}>
               {t('inventory:docs.entry.saveAndPost')}
             </Button>
+</SaveTip>
           ) : null}
           {submitAllowed ? (
-            <Button type="button" loading={busy} onClick={() => void saveAndSubmit()}>
+            <SaveTip action="submit">
+<Button type="button" loading={busy} onClick={() => void saveAndSubmit()}>
               {t('inventory:docs.entry.saveAndSubmit')}
             </Button>
+</SaveTip>
           ) : null}
             </>
           }

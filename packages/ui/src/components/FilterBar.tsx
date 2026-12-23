@@ -1,9 +1,11 @@
 import { SlidersHorizontal, X } from 'lucide-react';
-import { useState } from 'react';
-import type { ReactNode } from 'react';
+import { Children, Fragment, isValidElement, useState } from 'react';
+import type { ReactElement, ReactNode } from 'react';
 
 import { Button } from './Button.js';
+import { Popover, PopoverContent, PopoverTrigger } from './Popover.js';
 import { SearchInput } from './SearchInput.js';
+import { SegmentedControl } from './SegmentedControl.js';
 import {
   Sheet,
   SheetBody,
@@ -26,8 +28,13 @@ export interface FilterChip {
 
 export interface FilterBarProps {
   search?: { value: string; onChange: (value: string) => void; placeholder?: string };
-  /** Filter controls. At md and above they sit in the row; below md they live in a Sheet. */
+  /**
+   * Filter controls. They live behind one Filters button: a panel under it from md, a Sheet below. Each control's
+   * `aria-label` is shown above it. A `SegmentedControl` stays in the row, since it switches the list like tabs do.
+   */
   children?: ReactNode;
+  /** Other controls that stay in the row. */
+  quick?: ReactNode;
   chips?: FilterChip[];
   onClearAll?: () => void;
   /** Already formatted by the caller, e.g. "128 invoices". */
@@ -37,10 +44,26 @@ export interface FilterBarProps {
   className?: string;
 }
 
-/** The one filter pattern: search, filters, removable chips, clear all, result count (design system section 10). */
+/** The filters one by one, whether or not the caller grouped them in fragments. */
+function flatten(children: ReactNode): ReactNode[] {
+  return Children.toArray(children).flatMap((child) =>
+    isValidElement<{ children?: ReactNode }>(child) && child.type === Fragment ? flatten(child.props.children) : [child],
+  );
+}
+
+const isSwitch = (child: ReactNode) => isValidElement(child) && child.type === SegmentedControl;
+
+function labelOf(child: ReactNode): string | undefined {
+  const props = isValidElement(child) ? (child as ReactElement<{ 'aria-label'?: string; label?: unknown }>).props : undefined;
+  // A date range names itself inside its own box.
+  return props?.label === undefined ? props?.['aria-label'] : undefined;
+}
+
+/** The one filter pattern: search, one Filters button, a removable tag per filter in use, clear all (design system section 10). */
 export function FilterBar({
   search,
   children,
+  quick,
   chips = [],
   onClearAll,
   resultCount,
@@ -49,8 +72,11 @@ export function FilterBar({
 }: FilterBarProps) {
   const text = useUiText();
   const isDesktop = useMediaQuery(BREAKPOINTS.md);
-  const [sheetOpen, setSheetOpen] = useState(false);
+  const [open, setOpen] = useState(false);
   const count = chips.length;
+  const controls = flatten(children);
+  const switches = controls.filter(isSwitch);
+  const fields = controls.filter((child) => !isSwitch(child));
 
   const searchBox = search ? (
     <SearchInput
@@ -61,46 +87,73 @@ export function FilterBar({
     />
   ) : null;
 
+  const trigger = (
+    <Button
+      variant="outline"
+      aria-label={count ? text.filterBar.activeFilters({ count }) : text.filterBar.filters}
+    >
+      <SlidersHorizontal aria-hidden="true" className="h-4 w-4" />
+      {text.filterBar.filters}
+      {count ? (
+        <span className="ml-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-xs font-medium text-primary-foreground">
+          {count}
+        </span>
+      ) : null}
+    </Button>
+  );
+  const fieldList = fields.map((field, index) => {
+    const label = labelOf(field);
+    return (
+      <div key={index} className="flex min-w-0 flex-col justify-end gap-1.5 [&>*]:w-full">
+        {label ? (
+          <span aria-hidden="true" className="text-sm font-medium text-text">
+            {label}
+          </span>
+        ) : null}
+        {field}
+      </div>
+    );
+  });
+  const footer = (
+    <>
+      {onClearAll ? (
+        <Button variant="outline" onClick={onClearAll} disabled={!count}>
+          {text.filterBar.clearAll}
+        </Button>
+      ) : null}
+      <Button onClick={() => setOpen(false)}>{text.filterBar.apply}</Button>
+    </>
+  );
+
   return (
     <div className={cn('flex flex-col gap-3', className)}>
       <div className="flex flex-wrap items-center gap-2">
         {searchBox ? <div className="min-w-0 flex-1 md:flex-none">{searchBox}</div> : null}
-        {isDesktop ? (
-          children
-        ) : children ? (
-          <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
-            <SheetTrigger asChild>
-              <Button
-                variant="outline"
-                className="relative"
-                aria-label={count ? text.filterBar.activeFilters({ count }) : text.filterBar.filters}
-              >
-                <SlidersHorizontal aria-hidden="true" className="h-4 w-4" />
-                {text.filterBar.filters}
-                {count ? (
-                  <span className="ml-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-xs font-medium text-primary-foreground">
-                    {count}
-                  </span>
-                ) : null}
-              </Button>
-            </SheetTrigger>
+        {fields.length === 0 ? null : isDesktop ? (
+          <Popover open={open} onOpenChange={setOpen}>
+            <PopoverTrigger asChild>{trigger}</PopoverTrigger>
+            <PopoverContent aria-label={text.filterBar.filters} className="w-auto max-w-[calc(100vw-2rem)] p-4">
+              <div className={cn('grid gap-4', fields.length === 1 ? 'w-72' : fields.length < 5 ? 'w-[34rem] grid-cols-2' : 'w-[48rem] max-w-full grid-cols-2 lg:grid-cols-3')}>
+                {fieldList}
+              </div>
+              <div className="mt-4 flex justify-end gap-2 border-t border-border pt-3">{footer}</div>
+            </PopoverContent>
+          </Popover>
+        ) : (
+          <Sheet open={open} onOpenChange={setOpen}>
+            <SheetTrigger asChild>{trigger}</SheetTrigger>
             <SheetContent>
               <SheetHeader>
                 <SheetTitle>{text.filterBar.filters}</SheetTitle>
                 <SheetDescription className="sr-only">{text.filterBar.filters}</SheetDescription>
               </SheetHeader>
-              <SheetBody className="flex flex-col gap-4">{children}</SheetBody>
-              <SheetFooter>
-                {onClearAll ? (
-                  <Button variant="outline" onClick={onClearAll} disabled={!count}>
-                    {text.filterBar.clearAll}
-                  </Button>
-                ) : null}
-                <Button onClick={() => setSheetOpen(false)}>{text.filterBar.apply}</Button>
-              </SheetFooter>
+              <SheetBody className="flex flex-col gap-4">{fieldList}</SheetBody>
+              <SheetFooter>{footer}</SheetFooter>
             </SheetContent>
           </Sheet>
-        ) : null}
+        )}
+        {switches}
+        {quick}
         {resultCount || actions ? (
           <div className="ml-auto flex items-center gap-3">
             {resultCount ? (
@@ -117,14 +170,14 @@ export function FilterBar({
           {chips.map((chip) => (
             <li
               key={chip.key}
-              className="inline-flex items-center gap-1 rounded-md bg-primary-subtle py-1 pl-2.5 pr-1 text-sm font-medium text-primary"
+              className="inline-flex items-center gap-1 rounded-full bg-primary-subtle py-1 pl-3 pr-1.5 text-sm font-medium text-primary"
             >
               {chip.label}
               <button
                 type="button"
                 onClick={chip.onRemove}
                 aria-label={text.filterBar.removeFilter}
-                className="rounded-sm p-1 hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="rounded-full p-1 hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <X aria-hidden="true" className="h-3.5 w-3.5" />
               </button>
@@ -135,9 +188,9 @@ export function FilterBar({
               <button
                 type="button"
                 onClick={onClearAll}
-                className="rounded-sm px-2 py-1 text-sm font-medium text-text-muted underline-offset-2 hover:text-text hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="rounded-sm px-2 py-1 text-sm font-medium text-primary underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                {text.filterBar.clearAll}
+                {text.filterBar.clearTags}
               </button>
             </li>
           ) : null}

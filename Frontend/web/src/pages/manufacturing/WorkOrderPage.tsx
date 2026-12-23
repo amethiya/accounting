@@ -1,4 +1,5 @@
 import type { ProductionMoveView, WorkOrderDetail } from '@books/shared';
+import { ClipboardList, Hourglass, Package, Receipt, Tag } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 
@@ -75,11 +76,11 @@ export function WorkOrderPage() {
       </SectionCard>
       {w.cost ? (
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
-          <StatCard label={t('manufacturing:order.plannedCost')} value={formatMoney(w.cost.planned)} />
-          <StatCard label={t('manufacturing:order.materialCost')} value={formatMoney(w.cost.materials)} />
-          <StatCard label={t('manufacturing:order.otherCost')} value={formatMoney(w.cost.extra)} />
-          <StatCard label={t('manufacturing:order.inProgress')} value={formatMoney(w.cost.inProgress)} />
-          <StatCard label={t('manufacturing:field.unitCost')} value={w.cost.perUnit === null ? '—' : formatMoney(w.cost.perUnit)} />
+          <StatCard tone="info" icon={ClipboardList} label={t('manufacturing:order.plannedCost')} value={formatMoney(w.cost.planned)} />
+          <StatCard tone="warning" icon={Package} label={t('manufacturing:order.materialCost')} value={formatMoney(w.cost.materials)} />
+          <StatCard tone="warning" icon={Receipt} label={t('manufacturing:order.otherCost')} value={formatMoney(w.cost.extra)} />
+          <StatCard tone="primary" icon={Hourglass} label={t('manufacturing:order.inProgress')} value={formatMoney(w.cost.inProgress)} />
+          <StatCard tone="success" icon={Tag} label={t('manufacturing:field.unitCost')} value={w.cost.perUnit === null ? '—' : formatMoney(w.cost.perUnit)} />
         </div>
       ) : null}
       <SectionCard

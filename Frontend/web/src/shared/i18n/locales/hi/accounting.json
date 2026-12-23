@@ -68,7 +68,8 @@
       "type": "Type",
       "allTypes": "All types",
       "from": "From date",
-      "to": "To date"
+      "to": "To date",
+      "dates": "वाउचर की तारीख"
     },
     "column": {
       "date": "Date",

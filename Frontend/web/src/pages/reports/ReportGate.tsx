@@ -6,6 +6,7 @@ import { Link } from 'react-router-dom';
 import { useReportCatalog, useReportCatalogItem } from '../../entities/report/index.js';
 import { useAppTranslation } from '../../shared/i18n/index.js';
 import { EmptyState, ReportErrorState, TableSkeleton } from '../../shared/ui/index.js';
+import { OwnReportPageContext } from '../../widgets/report-viewer/index.js';
 
 /**
  * Wraps a report page (T-1722 D1): the route already needs `reports.view`; this also needs the report to be in
@@ -31,11 +32,11 @@ export function ReportGate({ reportKey, children }: { reportKey: ReportKey; chil
   if (catalog.error) body = <ReportErrorState error={catalog.error} onRetry={() => void catalog.refetch()} what={t('centre.what')} />;
   else if (catalog.isLoading) body = <TableSkeleton rows={6} columns={4} />;
   else if (!item) body = <EmptyState title={t('viewer.noAccess.title')} description={t('viewer.noAccess.body')} />;
-  else body = children;
+  else body = <OwnReportPageContext.Provider value>{children}</OwnReportPageContext.Provider>;
 
   return (
     <div className="flex flex-col gap-3">
-      {back}
+      {item ? null : back}
       {body}
     </div>
   );

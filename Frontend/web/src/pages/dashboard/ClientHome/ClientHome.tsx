@@ -48,7 +48,7 @@ export function ClientHome({ home }: { home: ClientHomeView }) {
           <AccountantCard firmName={model.firmName} reviewPolicy={home.context.reviewPolicy} />
         </div>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:col-span-8">
-          <StatCard
+          <StatCard tone="warning"
             label={t('client.stats.needsYou.label')}
             icon={ListChecks}
             description={t('client.stats.needsYou.hint')}
@@ -56,14 +56,14 @@ export function ClientHome({ home }: { home: ClientHomeView }) {
             className={cn((model.needsYou ?? 0) > 0 && 'border-warning bg-warning-subtle')}
             {...linkProps(needsHref)}
           />
-          <StatCard
+          <StatCard tone="info"
             label={t('client.stats.withAccountant.label')}
             icon={Clock}
             description={t('client.stats.withAccountant.hint', { firm: model.firmName })}
             value={fmt(model.withAccountant)}
             {...linkProps(hasSubmissions ? SUBMITTED_HREF : undefined)}
           />
-          <StatCard
+          <StatCard tone="success"
             label={t('client.stats.posted.label')}
             icon={ShieldCheck}
             description={t('client.stats.posted.hint')}

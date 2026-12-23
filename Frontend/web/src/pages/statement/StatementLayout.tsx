@@ -7,6 +7,7 @@ import { useStatementSummary } from '../../entities/statement-txn/index.js';
 import { UploadStatementSheet } from '../../features/upload-statement/index.js';
 import { useStatementTranslation } from '../../shared/i18n/index.js';
 import { formatCount } from '../../shared/lib/format-count.js';
+import { usePageCopy } from '../../shared/lib/page-copy.js';
 import { Alert, Button, Can, PageHeader, TabNav, TabNavItem } from '../../shared/ui/index.js';
 
 const STATEMENT_TABS = [
@@ -30,6 +31,7 @@ const LINK_CLASS =
  */
 export function StatementLayout() {
   const { t } = useStatementTranslation();
+  const page = usePageCopy({ title: t('statement:nav.title'), description: t('statement:nav.description') });
   const location = useLocation();
   const [uploadOpen, setUploadOpen] = useState(false);
   const summary = useStatementSummary().data;
@@ -43,8 +45,8 @@ export function StatementLayout() {
       <div className="flex flex-col gap-2">
         <PageHeader
           icon={Landmark}
-          title={t('statement:nav.title')}
-          description={t('statement:nav.description')}
+          title={page.title}
+          description={page.description}
           meta={
             summary ? (
           <p aria-live="polite" className="text-sm tabular-nums text-text-muted">

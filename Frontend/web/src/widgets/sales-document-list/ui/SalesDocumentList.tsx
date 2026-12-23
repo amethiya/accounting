@@ -28,23 +28,10 @@ import { PrintSalesDocument } from '../../../features/print-sales-document/index
 import type { SalesSegmentType } from '../../../shared/api/sales.js';
 import { useListQueryParams } from '../../../shared/hooks/useListQueryParams.js';
 import { usePermission } from '../../../shared/hooks/usePermission.js';
-import { enumLabel, useBankingTranslation, useSalesTranslation } from '../../../shared/i18n/index.js';
+import { enumLabel, stateName, useBankingTranslation, useSalesTranslation } from '../../../shared/i18n/index.js';
 import { formatDate, todayIso } from '../../../shared/lib/dates.js';
 import { formatMoney, sumMoney } from '../../../shared/lib/money.js';
-import {
-  Button,
-  DataTable,
-  EmptyState,
-  FadeIn,
-  FilterBar,
-  Input,
-  Pagination,
-  ReportErrorState,
-  Select,
-  StatusChip,
-  rowChangedClass,
-  rowSettledClass,
-} from '../../../shared/ui/index.js';
+import { Button, DataTable, DateRangePicker, EmptyState, FadeIn, FilterBar, Pagination, ReportErrorState, rowChangedClass, rowSettledClass, Select, StatusChip } from '../../../shared/ui/index.js';
 import type { FilterChip } from '../../../shared/ui/index.js';
 
 const ALL = 'all';
@@ -187,7 +174,7 @@ export function SalesDocumentList({ type = 'sales_invoice' }: SalesDocumentListP
         id: 'placeOfSupply',
         header: t('sales:list.col.placeOfSupply'),
         accessorFn: (row) => row.placeOfSupply,
-        cell: ({ row }) => <span className="tabular-nums">{row.original.placeOfSupply}</span>,
+        cell: ({ row }) => stateName(t, row.original.placeOfSupply),
         meta: { kind: 'text', label: t('sales:list.col.placeOfSupply'), mobile: 'hidden' },
       },
       {
@@ -302,13 +289,12 @@ export function SalesDocumentList({ type = 'sales_invoice' }: SalesDocumentListP
           clearable
           className="w-full md:w-56"
         />
-        <div className="flex items-center gap-2">
-          <Input type="date" aria-label={t('sales:list.filter.from')} value={dateFrom ?? ''} onChange={(e) => params.setFilter('dateFrom', e.target.value || null)} className="w-full md:w-40" />
-          <span aria-hidden="true" className="text-text-muted">
-            –
-          </span>
-          <Input type="date" aria-label={t('sales:list.filter.to')} value={dateTo ?? ''} onChange={(e) => params.setFilter('dateTo', e.target.value || null)} className="w-full md:w-40" />
-        </div>
+        <DateRangePicker
+          label={t('sales:list.filter.dates')}
+          from={dateFrom ?? null}
+          to={dateTo ?? null}
+          onChange={(range) => params.setFilters({ dateFrom: range.from, dateTo: range.to })}
+        />
         {invoice ? (
           <Button type="button" variant={overdue ? 'secondary' : 'outline'} aria-pressed={overdue} onClick={() => params.setFilter('overdue', overdue ? null : 'true')}>
             {t('sales:list.filter.overdue')}

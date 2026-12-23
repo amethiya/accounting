@@ -1,13 +1,18 @@
 import type { ReportKey, ReportWarning } from '@books/shared';
 import { Building2 } from 'lucide-react';
+import { createContext, useContext } from 'react';
 import type { ReactNode } from 'react';
 
 import { ReportActions } from './ReportActions.js';
 import { useCompanyProfile } from '../../../entities/company/index.js';
 import type { ReportFilterSummaryLine } from '../../../features/export-report/index.js';
+import { ReportHeader } from '../../../features/pick-report-range/index.js';
 import { useAppTranslation } from '../../../shared/i18n/index.js';
 import { useSessionStore } from '../../../shared/model/session.store.js';
-import { Alert, ReportErrorState, TableSkeleton } from '../../../shared/ui/index.js';
+import { Alert, PageHeader, ReportErrorState, TableSkeleton } from '../../../shared/ui/index.js';
+
+/** True where the report is the whole page and draws the title band itself; false inside a section, whose layout has it. */
+export const OwnReportPageContext = createContext(false);
 
 export interface ReportViewerProps {
   reportKey: ReportKey;
@@ -34,29 +39,32 @@ export interface ReportViewerProps {
  */
 export function ReportViewer({ reportKey, subtitle, params, summary, filters, warnings, isLoading, error, onRetry, children }: ReportViewerProps) {
   const { t } = useAppTranslation('reports');
+  const ownPage = useContext(OwnReportPageContext);
   const companyId = useSessionStore((state) => state.activeCompanyId);
   const profile = useCompanyProfile(companyId);
   const companyName = profile.data?.name;
   const title = t(`items.${reportKey}.title`);
 
+  const actions = <ReportActions reportKey={reportKey} params={params} summary={summary} />;
+  const facts = (
+    <>
+      {subtitle}
+      {companyName ? (
+        <span className="inline-flex items-center gap-1 text-sm text-text-muted">
+          <Building2 aria-hidden="true" className="h-4 w-4" />
+          {companyName}
+        </span>
+      ) : null}
+    </>
+  );
+
   return (
     <div className="flex flex-col gap-4">
-      <header className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-        <div className="flex min-w-0 flex-col gap-1">
-          <h2 className="text-xl font-semibold tracking-tight text-text">{title}</h2>
-          <p className="text-sm text-text-muted">{t(`items.${reportKey}.description`)}</p>
-          <div className="flex flex-wrap items-center gap-2 pt-1">
-            {subtitle}
-            {companyName ? (
-              <span className="inline-flex items-center gap-1 text-sm text-text-muted">
-                <Building2 aria-hidden="true" className="h-4 w-4" />
-                {companyName}
-              </span>
-            ) : null}
-          </div>
-        </div>
-        <ReportActions reportKey={reportKey} params={params} summary={summary} />
-      </header>
+      {ownPage ? (
+        <PageHeader title={title} description={t(`items.${reportKey}.description`)} secondaryActions={actions} meta={facts} />
+      ) : (
+        <ReportHeader meta={facts} actions={actions} />
+      )}
       {filters}
       {warnings?.map((w) => (
         <Alert key={w.code} tone="warning" title={t(`warnings.${w.code}` as 'warnings.REPORTS_ROWS_TRUNCATED', { defaultValue: w.code, ...(w.params ?? {}) })} />

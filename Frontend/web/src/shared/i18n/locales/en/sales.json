@@ -38,7 +38,8 @@
       "to": "To date",
       "overdue": "Overdue",
       "allStatuses": "All statuses",
-      "allReview": "Any review state"
+      "allReview": "Any review status",
+      "dates": "Document date"
     },
     "empty": {
       "title": "No invoices yet",
@@ -120,7 +121,7 @@
       "discountPercent": "%",
       "discountAmount": "₹",
       "gstOf": "GST rate, line {{n}}",
-      "pickRate": "Choose",
+      "pickRate": "Choose a GST rate",
       "gstRequired": "Choose a GST rate",
       "descriptionOf": "Description, line {{n}}",
       "hsnOf": "HSN or SAC, line {{n}}",

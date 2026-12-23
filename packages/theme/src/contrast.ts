@@ -60,6 +60,8 @@ export const PAIRS: Pair[] = [
   { fg: 'primaryForeground', bg: 'primaryHover', min: 4.5 },
   { fg: 'primary', bg: 'surface', min: 4.5 },
   { fg: 'primary', bg: 'primarySubtle', min: 4.5 },
+  // The page-title band in dark mode.
+  { fg: 'text', bg: 'primarySubtle', min: 4.5 },
   { fg: 'ring', bg: 'surface', min: 3 },
   { fg: 'ring', bg: 'background', min: 3 },
   { fg: 'success', bg: 'surface', min: 4.5 },

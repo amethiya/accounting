@@ -88,8 +88,7 @@ import {
   Select,
   Skeleton,
   Textarea,
-  toast,
-} from "../../../shared/ui/index.js";
+  toast, SaveTip } from "../../../shared/ui/index.js";
 
 export type BankingEntryOutcome = "draft" | "edited" | "posted" | "submitted";
 
@@ -1002,7 +1001,8 @@ function ReceiptPaymentEntry({
         end={
           <>
             {draftAllowed ? (
-              <Button
+              <SaveTip action="draft">
+<Button
                 type="button"
                 variant={
                   postAllowedBase || submitAllowed ? "outline" : "primary"
@@ -1014,9 +1014,11 @@ function ReceiptPaymentEntry({
                   ? t("banking:entry.saveCorrection")
                   : t("banking:entry.saveDraft")}
               </Button>
+</SaveTip>
             ) : null}
             {submitAllowed ? (
-              <Button
+              <SaveTip action="submit">
+<Button
                 type="button"
                 variant={postAllowedBase ? "outline" : "primary"}
                 loading={busy}
@@ -1024,6 +1026,7 @@ function ReceiptPaymentEntry({
               >
                 {t("banking:entry.saveAndSubmit")}
               </Button>
+</SaveTip>
             ) : null}
             {postAllowedBase ? (
               <DisabledReason
@@ -1035,7 +1038,8 @@ function ReceiptPaymentEntry({
                     : undefined
                 }
               >
-                <Button
+                <SaveTip action="post">
+<Button
                   type="button"
                   loading={busy}
                   disabled={postDated}
@@ -1043,6 +1047,7 @@ function ReceiptPaymentEntry({
                 >
                   {t("banking:entry.saveAndPost")}
                 </Button>
+</SaveTip>
               </DisabledReason>
             ) : null}
           </>

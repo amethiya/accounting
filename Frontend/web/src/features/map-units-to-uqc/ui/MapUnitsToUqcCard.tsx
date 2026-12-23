@@ -78,7 +78,7 @@ export function MapUnitsToUqcCard({ canEdit }: { canEdit: boolean }) {
           ) : null}
           {applied ? <p className="text-sm text-text-muted" aria-live="polite">{t('gst:settings.applied')}</p> : null}
           <div role="table" aria-label={t('gst:settings.units.title')}>
-            <div role="row" className={`${ROW} hidden border-b border-border text-xs font-semibold uppercase tracking-wide text-text-muted sm:grid`}>
+            <div role="row" className={`${ROW} hidden border-b border-border text-xs font-semibold text-text-muted sm:grid`}>
               <span role="columnheader">{t('gst:settings.units.unit')}</span>
               <span role="columnheader" className="text-right">{t('gst:settings.units.items')}</span>
               <span role="columnheader">{t('gst:settings.units.uqc')}</span>

@@ -37,7 +37,7 @@ export function BankingSummaryCard({
     <Card className="flex flex-col gap-5 p-5 shadow-card lg:flex-row lg:items-start lg:justify-between">
       <div className="flex min-w-0 flex-col gap-4">
         <div className="min-w-0">
-          <p className="text-xs font-medium uppercase tracking-wide text-text-muted">
+          <p className="text-xs font-medium text-text-muted">
             {partyLabel}
           </p>
           <p
@@ -50,7 +50,7 @@ export function BankingSummaryCard({
         <dl className="flex flex-wrap gap-x-8 gap-y-3">
           {facts.map((fact) => (
             <div key={fact.label} className="flex flex-col gap-0.5">
-              <dt className="text-xs font-medium uppercase tracking-wide text-text-muted">
+              <dt className="text-xs font-medium text-text-muted">
                 {fact.label}
               </dt>
               <dd className="text-sm text-text">{fact.value}</dd>
@@ -59,7 +59,7 @@ export function BankingSummaryCard({
         </dl>
       </div>
       <div className="flex shrink-0 flex-col gap-1 lg:items-end lg:text-right">
-        <p className="text-xs font-medium uppercase tracking-wide text-text-muted">
+        <p className="text-xs font-medium text-text-muted">
           {amountLabel}
         </p>
         <p className="text-2xl font-semibold tabular-nums text-text">

@@ -14,7 +14,7 @@ interface ReviewTileProps {
 export function WaitingReviewTile({ review }: ReviewTileProps) {
   const { t } = useAppTranslation('dashboard');
   return (
-    <StatCard
+    <StatCard tone="info"
       label={t('practice.dash.tiles.review.label')}
       icon={ClipboardCheck}
       description={review ? t('practice.dash.tiles.review.total', { amount: formatMoney(review.totalAmount) }) : t('practice.dash.tiles.review.hint')}
@@ -31,7 +31,7 @@ export function OverSlaTile({ review }: ReviewTileProps) {
   const { t } = useAppTranslation('dashboard');
   const breached = review !== undefined && review.overSla > 0;
   return (
-    <StatCard
+    <StatCard tone="danger"
       label={t('practice.dash.tiles.overSla.label')}
       icon={AlertTriangle}
       description={review ? t('practice.dash.tiles.overSla.slaHint', { hours: review.slaHours }) : t('practice.dash.tiles.overSla.hint')}

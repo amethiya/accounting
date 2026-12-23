@@ -1,4 +1,4 @@
-import { LayoutGrid, LogOut } from 'lucide-react';
+import { ChevronDown, LayoutGrid, LogOut } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
 import { LanguageMenuItems } from '../../features/switch-language/index.js';
@@ -53,9 +53,20 @@ export function UserMenu() {
         <button
           type="button"
           aria-label={user ? t('userMenu.openFor', { name: user.fullName }) : t('userMenu.account')}
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-subtle text-sm font-semibold text-primary outline-none transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-        >
-          <span aria-hidden="true">{initialsOf(user?.fullName, user?.email)}</span>
+          className="flex h-10 shrink-0 items-center gap-2.5 rounded-full outline-none transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background lg:rounded-md lg:border lg:border-border lg:px-2"
+          >
+            <span
+              aria-hidden="true"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-subtle text-sm font-semibold text-primary lg:h-7 lg:w-7 lg:text-xs"
+            >
+              {initialsOf(user?.fullName, user?.email)}
+            </span>
+            {user ? (
+              <span aria-hidden="true" className="hidden max-w-40 truncate text-sm font-medium text-text lg:block">
+                {user.fullName}
+              </span>
+            ) : null}
+            <ChevronDown aria-hidden="true" className="hidden h-3.5 w-3.5 shrink-0 text-text-muted lg:block" />
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-64">

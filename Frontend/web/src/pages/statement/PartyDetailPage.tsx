@@ -129,25 +129,25 @@ function PartyBody({ party }: { party: StatementPartyResponse }) {
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard
+        <StatCard tone="info"
           icon={ListChecks}
           label={t('statement:parties.detail.stat.lines')}
           value={formatCount(party.assignedCount + party.unassignedCount)}
           description={t('statement:parties.detail.stat.linesHint')}
         />
-        <StatCard
+        <StatCard tone="success"
           icon={CheckCircle2}
           label={t('statement:parties.detail.stat.assigned')}
           value={formatCount(party.assignedCount)}
           description={t('statement:parties.detail.stat.assignedHint', { n: formatCount(party.unassignedCount) })}
         />
-        <StatCard
+        <StatCard tone="warning"
           icon={ArrowUpFromLine}
           label={t('statement:parties.detail.stat.purchase')}
           value={formatMoney(party.purchaseTotal)}
           description={t('statement:parties.detail.stat.totalHint')}
         />
-        <StatCard
+        <StatCard tone="success"
           icon={ArrowDownToLine}
           label={t('statement:parties.detail.stat.sales')}
           value={formatMoney(party.salesTotal)}

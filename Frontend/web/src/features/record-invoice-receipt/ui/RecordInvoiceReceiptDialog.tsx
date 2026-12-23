@@ -29,7 +29,7 @@ import { enumLabel, translateApiError, useBankingTranslation, useFieldErrorText 
 import { todayIso } from '../../../shared/lib/dates.js';
 import { newIdempotencyKey } from '../../../shared/lib/idempotency.js';
 import { compareMoney } from '../../../shared/lib/money.js';
-import { Alert, Button, DecimalField, Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, Input, Select, Skeleton, toast } from '../../../shared/ui/index.js';
+import { Alert, Button, DecimalField, Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, Input, Select, Skeleton, toast, SaveTip } from '../../../shared/ui/index.js';
 
 export interface RecordInvoiceReceiptDialogProps {
   open: boolean;
@@ -330,12 +330,16 @@ export function RecordInvoiceReceiptDialog({ open, onOpenChange, invoice, draft:
           <Button type="button" variant="ghost" disabled={busy} onClick={() => onOpenChange(false)}>
             {t('common:actions.cancel')}
           </Button>
-          <Button type="button" variant="outline" disabled={busy || loading} onClick={() => void saveDraft()}>
+          <SaveTip action="draft">
+<Button type="button" variant="outline" disabled={busy || loading} onClick={() => void saveDraft()}>
             {t('banking:entry.saveDraft')}
           </Button>
-          <Button type="button" disabled={busy || loading} onClick={() => void saveAndSubmit()}>
+</SaveTip>
+          <SaveTip action="submit">
+<Button type="button" disabled={busy || loading} onClick={() => void saveAndSubmit()}>
             {t('banking:entry.saveAndSubmit')}
           </Button>
+</SaveTip>
         </DialogFooter>
       </DialogContent>
     </Dialog>

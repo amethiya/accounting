@@ -1,9 +1,10 @@
 import { CalendarDays, ChevronDown } from 'lucide-react';
 import { useState } from 'react';
 
+import { Button } from './Button.js';
 import { Calendar } from './Calendar.js';
 import { Popover, PopoverContent, PopoverTrigger } from './Popover.js';
-import { RANGE_PRESET_ORDER, partsOf, rangePreset, todayIsoLocal } from '../lib/calendarDates.js';
+import { partsOf } from '../lib/calendarDates.js';
 import { cn } from '../lib/cn.js';
 import { useUiText } from '../text/useUiText.js';
 
@@ -14,15 +15,12 @@ export interface DateRangePickerProps {
   onChange: (range: { from: string | null; to: string | null }) => void;
   /** What the dates are, e.g. "Invoice date". Shown before the range and read out. */
   label: string;
-  /** The financial year's first month (1-12). */
-  startMonth?: number;
   className?: string;
 }
 
-/** Two dates in one control: shortcuts on the left, a calendar on the right. */
-export function DateRangePicker({ from, to, onChange, label, startMonth = 4, className }: DateRangePickerProps) {
+/** A start and an end date in one control, picked across two months. */
+export function DateRangePicker({ from, to, onChange, label, className }: DateRangePickerProps) {
   const text = useUiText().calendar;
-  const today = todayIsoLocal();
   const [open, setOpen] = useState(false);
   /** The first day clicked, until the second one finishes the range. */
   const [start, setStart] = useState<string | null>(null);
@@ -43,7 +41,6 @@ export function DateRangePicker({ from, to, onChange, label, startMonth = 4, cla
     else finish(iso < start ? { from: iso, to: start } : { from: start, to: iso });
   }
 
-  const item = 'rounded-md px-3 py-2 text-left text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
   return (
     <Popover
       open={open}
@@ -65,28 +62,17 @@ export function DateRangePicker({ from, to, onChange, label, startMonth = 4, cla
         <span className="truncate font-medium tabular-nums">{shown}</span>
         <ChevronDown aria-hidden="true" className="ml-auto h-4 w-4 shrink-0 text-text-muted" />
       </PopoverTrigger>
-      <PopoverContent aria-label={label} className="flex w-auto flex-col gap-3 p-3 sm:flex-row">
-        <div className="grid grid-cols-2 content-start gap-1 sm:w-40 sm:grid-cols-1">
-          {RANGE_PRESET_ORDER.map((preset) => {
-            const range = rangePreset(preset, today, startMonth);
-            const on = !start && range.from === from && range.to === to;
-            return (
-              <button key={preset} type="button" aria-pressed={on} onClick={() => finish(range)} className={cn(item, on ? 'bg-primary-subtle font-semibold text-primary' : 'hover:bg-surface-muted')}>
-                {text.presets[preset]}
-              </button>
-            );
-          })}
-          {from || to ? (
-            <button type="button" onClick={() => finish({ from: null, to: null })} className={cn(item, 'font-medium text-text-muted hover:bg-surface-muted')}>
-              {text.clear}
-            </button>
-          ) : null}
-        </div>
-        <div>
-          <Calendar from={start ?? from ?? to ?? undefined} to={start ? undefined : (to ?? undefined)} onPick={pick} />
-          <p aria-live="polite" className="pt-2 text-xs text-text-muted">
+      <PopoverContent aria-label={label} className="w-auto p-3">
+        <Calendar months={2} from={start ?? from ?? to ?? undefined} to={start ? undefined : (to ?? undefined)} onPick={pick} />
+        <div className="mt-2 flex min-h-8 items-center justify-between gap-3 border-t border-border pt-2">
+          <p aria-live="polite" className="text-sm text-text-muted">
             {start ? text.pickEnd : text.pickStart}
           </p>
+          {from || to ? (
+            <Button variant="ghost" size="sm" onClick={() => finish({ from: null, to: null })}>
+              {text.clear}
+            </Button>
+          ) : null}
         </div>
       </PopoverContent>
     </Popover>

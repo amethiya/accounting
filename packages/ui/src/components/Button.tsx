@@ -3,6 +3,7 @@ import { forwardRef } from 'react';
 import type { ButtonHTMLAttributes } from 'react';
 
 import { Spinner } from './Spinner.js';
+import { AutoTooltip } from './Tooltip.js';
 import { cn } from '../lib/cn.js';
 import { isDev } from '../lib/isDev.js';
 
@@ -59,11 +60,12 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     }
 
     const Comp = asChild ? Slot : 'button';
-    return (
+    const button = (
       <Comp
         ref={ref}
         disabled={disabled || loading}
         aria-busy={loading || undefined}
+        data-variant={variant}
         className={cn(
           'inline-flex items-center justify-center rounded-md font-medium',
           'transition-[color,background-color,border-color,opacity,transform] duration-fast ease-standard',
@@ -89,6 +91,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         )}
       </Comp>
     );
+    return size === 'icon' ? <AutoTooltip label={props['aria-label']}>{button}</AutoTooltip> : button;
   },
 );
 Button.displayName = 'Button';

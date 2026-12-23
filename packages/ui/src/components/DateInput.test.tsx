@@ -5,7 +5,6 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { DateRangePicker } from './DateRangePicker.js';
 import { Input } from './Input.js';
-import { rangePreset, todayIsoLocal } from '../lib/calendarDates.js';
 import { renderWithText } from '../testing/renderWithText.js';
 
 function Field({ onValue, ...rest }: { onValue: (v: string) => void; min?: string }) {
@@ -60,12 +59,14 @@ describe('Input type="date"', () => {
 });
 
 describe('DateRangePicker', () => {
-  it('applies a shortcut', async () => {
+  it('shows the month before beside this one, and clears', async () => {
     const onChange = vi.fn();
-    renderWithText(<DateRangePicker label="Invoice date" from={null} to={null} onChange={onChange} />);
-    await userEvent.click(screen.getByRole('button', { name: /Invoice date: ?Any date/ }));
-    await userEvent.click(screen.getByRole('button', { name: 'This financial year' }));
-    expect(onChange).toHaveBeenCalledExactlyOnceWith(rangePreset('thisYear', todayIsoLocal()));
+    renderWithText(<DateRangePicker label="Invoice date" from="2026-12-01" to={null} onChange={onChange} />);
+    await userEvent.click(screen.getByRole('button', { name: /Invoice date/ }));
+    expect(screen.getByText('December 2026')).toBeInTheDocument();
+    expect(screen.getByText('January 2027')).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Clear dates' }));
+    expect(onChange).toHaveBeenCalledExactlyOnceWith({ from: null, to: null });
   });
 
   it('takes two clicks in either order', async () => {

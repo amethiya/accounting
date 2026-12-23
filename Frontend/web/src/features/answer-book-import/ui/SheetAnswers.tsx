@@ -81,7 +81,7 @@ export function SheetAnswers({ saved, value, onChange, disabled }: SheetAnswersP
           <div className="overflow-x-auto rounded-md border border-border">
             <table className="w-full text-left text-xs">
               <caption className="sr-only">{t('bookImport:sheet.sample', { name: label })}</caption>
-              <thead className="bg-surface-muted text-text-muted">
+              <thead className="bg-header font-semibold text-header-foreground">
                 <tr>
                   {saved.headers.map((h, i) => (
                     <th key={i} scope="col" className="whitespace-nowrap px-2 py-1.5 font-medium">

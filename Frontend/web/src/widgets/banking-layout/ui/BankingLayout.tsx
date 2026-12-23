@@ -12,6 +12,7 @@ import {
 import { BANKING_ON_ACCOUNT_PATH } from "../../../entities/banking-on-account/index.js";
 import { BANKING_RECONCILIATION_PATH } from "../../../entities/recon-match/index.js";
 import { useBankingTranslation } from "../../../shared/i18n/index.js";
+import { usePageCopy } from '../../../shared/lib/page-copy.js';
 import {
   Button,
   Can,
@@ -44,6 +45,7 @@ const PRIMARY = {
  */
 export function BankingLayout() {
   const { t } = useBankingTranslation();
+  const page = usePageCopy({ title: t("banking:layout.title"), description: t("banking:layout.description") });
   const { pathname } = useLocation();
   if (pathname === BANKING_PATH || pathname === `${BANKING_PATH}/`)
     return <Navigate to={BANKING_RECEIPTS_PATH} replace />;
@@ -56,8 +58,8 @@ export function BankingLayout() {
     <div className="flex flex-col gap-6">
       <PageHeader
         icon={Landmark}
-        title={t("banking:layout.title")}
-        description={t("banking:layout.description")}
+        title={page.title}
+        description={page.description}
         {...(primary
           ? {
               primaryAction: (

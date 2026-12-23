@@ -1,4 +1,5 @@
 import type { FxExports } from '@books/shared';
+import { AlertTriangle, Percent, Receipt } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
 import { DateRange } from './DateRange.js';
@@ -22,9 +23,9 @@ export function FxExportsPage() {
     <div className="flex flex-col gap-4">
       <DateRange range={range} onChange={setRange} />
       <div className="grid gap-4 sm:grid-cols-3">
-        <StatCard label={t('multicurrency:exports.taxable')} value={formatMoney(e?.taxable ?? '0')} loading={query.isLoading} />
-        <StatCard label={t('multicurrency:exports.igst')} value={formatMoney(e?.igst ?? '0')} loading={query.isLoading} />
-        <StatCard label={t('multicurrency:exports.missing')} value={String(e?.missingShipping ?? 0)} loading={query.isLoading} />
+        <StatCard tone="primary" icon={Receipt} label={t('multicurrency:exports.taxable')} value={formatMoney(e?.taxable ?? '0')} loading={query.isLoading} />
+        <StatCard tone="info" icon={Percent} label={t('multicurrency:exports.igst')} value={formatMoney(e?.igst ?? '0')} loading={query.isLoading} />
+        <StatCard tone="danger" icon={AlertTriangle} label={t('multicurrency:exports.missing')} value={String(e?.missingShipping ?? 0)} loading={query.isLoading} />
       </div>
       <PlainTable<FxExports['rows'][number]>
         tableId="multicurrency.exports"

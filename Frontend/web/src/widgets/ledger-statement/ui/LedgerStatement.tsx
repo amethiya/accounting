@@ -55,7 +55,7 @@ export function LedgerStatement({ ledgerId, params, onPageChange, onPageSizeChan
     <FadeIn className="flex flex-col gap-3">
       <div className="grid gap-4 rounded-lg border border-border bg-surface p-5 shadow-card sm:grid-cols-3">
         <div className="flex min-w-0 flex-col gap-1">
-          <span className="text-xs font-medium uppercase tracking-wide text-text-muted">{t('accounting:ledgerStatement.ledger')}</span>
+          <span className="text-xs font-medium text-text-muted">{t('accounting:ledgerStatement.ledger')}</span>
           <span className="truncate text-lg font-semibold text-text">{ledger.name}</span>
           <span className="flex flex-wrap items-center gap-2 text-sm text-text-muted">
             {ledger.groupName}
@@ -65,13 +65,13 @@ export function LedgerStatement({ ledgerId, params, onPageChange, onPageSizeChan
           </span>
         </div>
         <div className="flex flex-col gap-1 sm:border-l sm:border-border sm:pl-4">
-          <span className="text-xs font-medium uppercase tracking-wide text-text-muted">{t('accounting:ledgerStatement.opening')}</span>
+          <span className="text-xs font-medium text-text-muted">{t('accounting:ledgerStatement.opening')}</span>
           <span className="text-xl font-semibold tabular-nums text-text" data-testid="statement-opening">
             {balanceText(opening)}
           </span>
         </div>
         <div className="flex flex-col gap-1 sm:border-l sm:border-border sm:pl-4">
-          <span className="text-xs font-medium uppercase tracking-wide text-text-muted">{t('accounting:ledgerStatement.closing')}</span>
+          <span className="text-xs font-medium text-text-muted">{t('accounting:ledgerStatement.closing')}</span>
           <span className="text-xl font-semibold tabular-nums text-text" data-testid="statement-closing">
             {balanceText(closing)}
           </span>

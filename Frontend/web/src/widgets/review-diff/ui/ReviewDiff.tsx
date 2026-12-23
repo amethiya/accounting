@@ -39,7 +39,7 @@ function TableDiff({ table, documentType }: { table: TableChange; documentType?:
       <h4 className="text-sm font-semibold text-text">{snapshotLabel(t, table.labelKey)}</h4>
       <div className="overflow-x-auto rounded-md border border-border bg-surface">
         <table className="w-full min-w-[30rem] border-collapse text-sm">
-          <thead className="bg-surface-muted text-xs uppercase tracking-wide text-text-muted">
+          <thead className="bg-header text-xs font-semibold text-header-foreground">
             <tr>
               <th scope="col" className="w-24 px-3 py-2 text-left font-medium">
                 {t('review:diff.column.change')}

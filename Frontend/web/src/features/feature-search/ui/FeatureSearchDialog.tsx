@@ -13,7 +13,10 @@ import type { FeatureAccess, FeatureAccessContext } from '../lib/resolveFeatureA
 import { pushRecentFeatureId, readRecentFeatureIds } from '../model/recentFeatures.js';
 import { useFeatureRegistry } from '../model/useFeatureRegistry.js';
 import { useFeatureSearch } from '../model/useFeatureSearch.js';
+import { useRecordSearch } from '../model/useRecordSearch.js';
 
+/** A record's row id is this and the address it opens. */
+const RECORD_PREFIX = 'record:';
 const SHOW_ALL_ID = '__showAll';
 const THIS_PAGE_GUIDE_ID = '__thisPageGuide';
 const SETTINGS_FEATURES_ROUTE = '/settings/features';
@@ -34,7 +37,7 @@ export interface FeatureSearchDialogProps {
   onOpenGuide: (featureId: string) => void;
 }
 
-/** The one command palette of the user portal (T-4104 D9): feature search over the registry. */
+/** "Find anything", the one command palette of the user portal (T-4104 D9): pages and actions from the registry, then the company's records. */
 export function FeatureSearchDialog({
   open,
   onOpenChange,
@@ -117,6 +120,18 @@ export function FeatureSearchDialog({
     [textOf, iconOf, chipsFor],
   );
 
+  const records = useRecordSearch(query, open, access);
+  const recordGroups: CommandGroup[] = records.map((group) => ({
+    id: `records-${group.kind}`,
+    label: t(`records.${group.kind}`),
+    items: group.records.map((record) => ({
+      id: `${RECORD_PREFIX}${record.to}`,
+      title: record.title ?? t('records.draft'),
+      description: record.detail,
+      icon: group.icon,
+    })),
+  }));
+
   const groups: CommandGroup[] = useMemo(() => {
     if (!registry) return [];
     const trimmed = query.trim();
@@ -187,6 +202,11 @@ export function FeatureSearchDialog({
   };
 
   const onSelect = (id: string) => {
+    if (id.startsWith(RECORD_PREFIX)) {
+      close();
+      void navigate(id.slice(RECORD_PREFIX.length));
+      return;
+    }
     // The rows on screen belong to the previous keystroke while the deferred search catches up.
     if (pending) return;
     if (id === SHOW_ALL_ID) {
@@ -297,7 +317,7 @@ export function FeatureSearchDialog({
       onOpenChange={onOpenChange}
       query={query}
       onQueryChange={setQuery}
-      groups={groups}
+      groups={[...groups, ...recordGroups]}
       onSelect={onSelect}
       onSecondary={onSecondary}
       secondaryLabel={t('howToUse')}

@@ -1,4 +1,5 @@
 import type { ProductionReport } from '@books/shared';
+import { Hourglass } from 'lucide-react';
 import { useState } from 'react';
 
 import { getProductionReport } from '../../shared/api/manufacturing.js';
@@ -27,7 +28,7 @@ export function ProductionReportPage() {
           </FormField>
         ))}
       </div>
-      {query.data && query.data.inProgress !== null ? <StatCard label={t('manufacturing:report.inProgress')} value={formatMoney(query.data.inProgress)} /> : null}
+      {query.data && query.data.inProgress !== null ? <StatCard tone="primary" icon={Hourglass} label={t('manufacturing:report.inProgress')} value={formatMoney(query.data.inProgress)} /> : null}
       <SectionCard title={t('manufacturing:report.made')}>
         <PlainTable<ProductionReport['made'][number]>
           tableId="manufacturing.report.made"

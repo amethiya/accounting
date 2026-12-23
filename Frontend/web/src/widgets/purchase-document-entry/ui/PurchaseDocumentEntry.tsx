@@ -43,7 +43,7 @@ import { encodeFieldIssue, enumLabel, stateName, translateApiError, useFieldErro
 import { addDaysIso, todayIso } from '../../../shared/lib/dates.js';
 import { newIdempotencyKey } from '../../../shared/lib/idempotency.js';
 import { compareMoney, formatMoney } from '../../../shared/lib/money.js';
-import { Alert, Button, DecimalField, Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, FormActions, Input, SectionCard, Select, Textarea, toast } from '../../../shared/ui/index.js';
+import { Alert, Button, DecimalField, Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, FormActions, Input, SectionCard, Select, Textarea, toast, SaveTip } from '../../../shared/ui/index.js';
 
 export type PurchaseEntryOutcome = 'draft' | 'edited' | 'posted' | 'issued' | 'submitted';
 
@@ -782,7 +782,7 @@ export function PurchaseDocumentEntry({
         <SectionCard title={t('purchase:entry.section.items')} className="overflow-hidden" bodyClassName="p-0">
           <div className="overflow-x-auto">
           <div role="table" aria-label={order ? t('purchase:order.entry.grid') : t('purchase:entry.grid.label')} className="flex flex-col xl:min-w-[62rem]" onKeyDown={onGridKeyDown}>
-            <div role="row" className={`hidden gap-2 border-b border-border bg-surface-muted px-3 py-2 text-xs font-medium uppercase tracking-wide text-text-muted xl:grid ${COLUMNS}`}>
+            <div role="row" className={`hidden gap-2 rounded-t-md bg-header px-3 py-2 text-sm font-semibold text-header-foreground xl:grid ${COLUMNS}`}>
               <span role="columnheader" className="text-center">
                 {t('purchase:entry.grid.number')}
               </span>
@@ -1104,14 +1104,18 @@ export function PurchaseDocumentEntry({
           end={
             <>
               {draftAllowed ? (
-                <Button type="button" variant={postAllowed || submitAllowed || issueAllowed ? 'outline' : 'primary'} loading={busy} onClick={() => void saveDraft()}>
+                <SaveTip action="draft">
+<Button type="button" variant={postAllowed || submitAllowed || issueAllowed ? 'outline' : 'primary'} loading={busy} onClick={() => void saveDraft()}>
                   {reviewer ? t('purchase:entry.saveCorrection') : t('purchase:entry.saveDraft')}
                 </Button>
+</SaveTip>
               ) : null}
               {submitAllowed ? (
-                <Button type="button" variant={postAllowed || issueAllowed ? 'outline' : 'primary'} loading={busy} onClick={() => void saveAndSubmit()}>
+                <SaveTip action="submit">
+<Button type="button" variant={postAllowed || issueAllowed ? 'outline' : 'primary'} loading={busy} onClick={() => void saveAndSubmit()}>
                   {submissionRequired ? t('purchase:entry.submitForReview') : t('purchase:entry.saveAndSubmit')}
                 </Button>
+</SaveTip>
               ) : null}
               {issueAllowed ? (
                 <Button type="button" loading={busy} onClick={() => void saveAndIssue()}>
@@ -1119,9 +1123,11 @@ export function PurchaseDocumentEntry({
                 </Button>
               ) : null}
               {postAllowed ? (
-                <Button type="button" loading={busy} onClick={() => void saveAndPost()}>
+                <SaveTip action="post">
+<Button type="button" loading={busy} onClick={() => void saveAndPost()}>
                   {t('purchase:entry.saveAndPost')}
                 </Button>
+</SaveTip>
               ) : null}
             </>
           }

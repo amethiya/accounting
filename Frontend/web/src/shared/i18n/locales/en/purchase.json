@@ -47,12 +47,13 @@
       "status": "Status",
       "allStatuses": "All statuses",
       "review": "Review",
-      "allReview": "Any review state",
+      "allReview": "Any review status",
       "supplier": "Supplier",
       "supplierActive": "Selected supplier",
       "from": "From date",
       "to": "To date",
-      "overdue": "Overdue"
+      "overdue": "Overdue",
+      "dates": "Document date"
     },
     "empty": {
       "title": "No bills yet",
@@ -139,7 +140,7 @@
       "discountPercent": "%",
       "discountAmount": "₹",
       "gstOf": "GST rate, line {{n}}",
-      "pickRate": "Choose",
+      "pickRate": "Choose a GST rate",
       "gstRequired": "Choose a GST rate",
       "itcOf": "Input tax credit, line {{n}}",
       "itcNoGstin": "Needs a company GSTIN",
@@ -397,7 +398,7 @@
       },
       "filter": {
         "billing": "Billing",
-        "allBilling": "Any billing state"
+        "allBilling": "Any billing status"
       },
       "empty": {
         "title": "No purchase orders yet",

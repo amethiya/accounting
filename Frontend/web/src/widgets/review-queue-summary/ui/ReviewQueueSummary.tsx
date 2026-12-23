@@ -27,7 +27,7 @@ export function ReviewQueueSummary({ summary, loading }: ReviewQueueSummaryProps
   return (
     <section aria-label={t('review:inbox.summary.label')} className="flex flex-col gap-3">
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard
+        <StatCard tone="info"
           icon={Inbox}
           label={t('review:inbox.summary.waiting')}
           loading={busy}
@@ -40,7 +40,7 @@ export function ReviewQueueSummary({ summary, loading }: ReviewQueueSummaryProps
               : ''
           }
         />
-        <StatCard
+        <StatCard tone="danger"
           icon={Clock}
           label={t('review:inbox.summary.overSla')}
           loading={busy}
@@ -48,14 +48,14 @@ export function ReviewQueueSummary({ summary, loading }: ReviewQueueSummaryProps
           description={summary ? t('review:inbox.summary.overSlaHint', { hours: summary.slaHours }) : ''}
           {...(overdueTrend ? { trend: overdueTrend } : {})}
         />
-        <StatCard
+        <StatCard tone="warning"
           icon={Undo2}
           label={t('review:inbox.summary.returned')}
           loading={busy}
           value={summary ? summary.returned.count : dash}
           description={t('review:inbox.summary.returnedHint')}
         />
-        <StatCard
+        <StatCard tone="success"
           icon={CheckCheck}
           label={t('review:inbox.summary.clean')}
           loading={busy}

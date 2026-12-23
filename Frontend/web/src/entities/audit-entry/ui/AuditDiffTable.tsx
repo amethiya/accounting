@@ -22,7 +22,7 @@ export function AuditDiffTable({ rows }: AuditDiffTableProps) {
     <div className="overflow-x-auto rounded-md border border-border">
       <table className="w-full table-fixed border-collapse text-sm">
         <caption className="sr-only">{t('diff.caption')}</caption>
-        <thead className="bg-surface-muted text-left text-xs font-medium uppercase tracking-wide text-text-muted">
+        <thead className="bg-header text-left text-xs font-semibold text-header-foreground">
           <tr>
             <th scope="col" className="w-1/3 px-3 py-2">{t('diff.field')}</th>
             <th scope="col" className="w-1/3 px-3 py-2">{t('diff.before')}</th>

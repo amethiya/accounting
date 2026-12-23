@@ -164,7 +164,7 @@
     "due": "To pay",
     "search": "Search customers or plans",
     "stateFilter": "State",
-    "anyState": "Any state",
+    "anyState": "Any status",
     "empty": "No customer has a plan yet",
     "emptyHint": "Customers without a plan can use everything and are not billed.",
     "noMatch": "No customer matches",

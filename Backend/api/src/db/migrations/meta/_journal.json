@@ -472,10 +472,10 @@
       "breakpoints": true
     },
     {
-      "idx": 70,
+      "idx": 71,
       "version": "7",
-      "when": 1787483700070,
-      "tag": "0070_product_name_vitta",
+      "when": 1787483700071,
+      "tag": "0071_vitta_name_and_look",
       "breakpoints": true
     }
   ]

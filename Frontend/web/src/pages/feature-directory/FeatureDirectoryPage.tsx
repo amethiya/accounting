@@ -284,7 +284,7 @@ function DirectoryBody({ onRetry }: { onRetry: () => void }) {
       ) : (
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[13rem_minmax(0,1fr)]">
           <nav aria-label={t('directory.categoriesNav')} className="min-w-0 lg:sticky lg:top-0 lg:self-start">
-            <p className="mb-2 hidden text-xs font-semibold uppercase tracking-wide text-text-subtle lg:block">
+            <p className="mb-2 hidden text-xs font-semibold text-text-subtle lg:block">
               {t('directory.categoriesLabel')}
             </p>
             <ul className="flex gap-2 overflow-x-auto pb-1 lg:flex-col lg:gap-0.5 lg:overflow-visible lg:pb-0">
@@ -336,7 +336,7 @@ function DirectoryBody({ onRetry }: { onRetry: () => void }) {
                 >
                   {actions.length > 0 ? (
                     <div className="flex flex-col gap-2">
-                      <h4 className="text-xs font-semibold uppercase tracking-wide text-text-subtle">
+                      <h4 className="text-xs font-semibold text-text-subtle">
                         {t('directory.quickActions')}
                       </h4>
                       <div className="flex flex-wrap gap-2">

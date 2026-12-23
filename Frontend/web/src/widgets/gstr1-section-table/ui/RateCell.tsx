@@ -23,7 +23,7 @@ export function RateCell({ items, t }: { items: Gstr1Item[]; t: GstT }) {
         </button>
       </PopoverTrigger>
       <PopoverContent align="end" className="w-[min(32rem,calc(100vw-1rem))] p-3">
-        <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-text-muted">{t('gst:gstr1.rates.title')}</p>
+        <p className="mb-2 text-xs font-semibold text-text-muted">{t('gst:gstr1.rates.title')}</p>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>

@@ -1,5 +1,6 @@
 import { LEAD_SOURCES } from '@books/shared';
 import type { LeadReport } from '@books/shared';
+import { Banknote, Percent, Trophy, UserPlus } from 'lucide-react';
 import { useState } from 'react';
 
 import { getLeadReport } from '../../shared/api/crm.js';
@@ -55,10 +56,10 @@ export function LeadReportPage() {
       {r && !query.isError ? (
         <>
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            <StatCard label={t('leads:report.leads')} value={String(r.total.leads)} />
-            <StatCard label={t('leads:report.won')} value={String(r.total.won)} />
-            <StatCard label={t('leads:report.wonValue')} value={formatMoney(r.total.wonValue)} />
-            <StatCard label={t('leads:report.winRate')} value={rate(r.total)} />
+            <StatCard tone="info" icon={UserPlus} label={t('leads:report.leads')} value={String(r.total.leads)} />
+            <StatCard tone="success" icon={Trophy} label={t('leads:report.won')} value={String(r.total.won)} />
+            <StatCard tone="primary" icon={Banknote} label={t('leads:report.wonValue')} value={formatMoney(r.total.wonValue)} />
+            <StatCard tone="warning" icon={Percent} label={t('leads:report.winRate')} value={rate(r.total)} />
           </div>
           <SectionCard title={t('leads:report.funnel')}>
             <PlainTable<LeadReport['funnel'][number]>

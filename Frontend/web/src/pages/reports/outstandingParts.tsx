@@ -90,8 +90,8 @@ export function SortHeader({ label, active, onSelect }: SortHeaderProps) {
       aria-pressed={active}
       aria-label={t('outstanding.sortBy', { column: label })}
       className={cn(
-        'inline-flex items-center gap-1 rounded-sm uppercase tracking-wide hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-        active && 'text-text',
+        'inline-flex items-center gap-1 rounded-sm font-semibold hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+        active && 'underline underline-offset-4',
       )}
     >
       {label}

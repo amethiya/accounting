@@ -4,6 +4,7 @@ import { Link, Navigate, Outlet, useLocation } from 'react-router-dom';
 import { useInventorySummary } from '../../entities/stock/index.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { useInventoryTranslation } from '../../shared/i18n/index.js';
+import { usePageCopy } from '../../shared/lib/page-copy.js';
 import { Button, Can, EmptyState, PageHeader, Skeleton, TabNav, TabNavItem } from '../../shared/ui/index.js';
 
 /**
@@ -15,6 +16,7 @@ import { Button, Can, EmptyState, PageHeader, Skeleton, TabNav, TabNavItem } fro
  */
 export function InventoryLayout() {
   const { t } = useInventoryTranslation();
+  const page = usePageCopy({ title: t('inventory:page.title'), description: t('inventory:page.description') });
   const { pathname } = useLocation();
   const summary = useInventorySummary();
   const canEditSettings = usePermission('settings.edit');
@@ -78,8 +80,8 @@ export function InventoryLayout() {
     <div className="flex flex-col gap-6">
       <PageHeader
         icon={Boxes}
-        title={t('inventory:page.title')}
-        description={t('inventory:page.description')}
+        title={page.title}
+        description={page.description}
         {...(primary
           ? {
               primaryAction: (

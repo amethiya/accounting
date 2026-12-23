@@ -52,7 +52,7 @@ function StockMovement({ snapshot, documentType }: { snapshot: ReviewSnapshot | 
       {lines && lines.rows.length > 0 ? (
         <div className="overflow-x-auto rounded-md border border-border bg-surface">
           <table className="w-full min-w-[20rem] border-collapse text-sm">
-            <thead className="bg-surface-muted text-xs uppercase tracking-wide text-text-muted">
+            <thead className="bg-header text-xs font-semibold text-header-foreground">
               <tr>
                 {lines.columns
                   .filter((c) => shown(c.key))
@@ -110,7 +110,7 @@ export function WillPost({ preview, validation, snapshot = null, documentType }:
           </p>
           <div className="overflow-x-auto rounded-md border border-border bg-surface">
             <table className="w-full min-w-[22rem] border-collapse text-sm">
-              <thead className="bg-surface-muted text-xs uppercase tracking-wide text-text-muted">
+              <thead className="bg-header text-xs font-semibold text-header-foreground">
                 <tr>
                   <th scope="col" className="px-3 py-1.5 text-left font-medium">
                     {t('review:reviewScreen.willPost.ledger')}

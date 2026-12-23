@@ -75,9 +75,7 @@ export function SettingsLayout() {
 
   return (
     <div className="flex flex-col gap-6">
-      {desktop ? (
-        <PageHeader title={t('settings.title')} description={t('settings.description')} />
-      ) : (
+      {desktop ? null : (
         <Link to="/settings" className="inline-flex w-fit items-center gap-1 text-sm font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
           <ChevronLeft aria-hidden="true" className="h-4 w-4" />
           {t('settings.title')}

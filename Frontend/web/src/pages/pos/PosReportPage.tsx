@@ -1,4 +1,5 @@
 import type { PosReport } from '@books/shared';
+import { AlertTriangle, Hourglass, ShoppingCart, Undo2 } from 'lucide-react';
 import { useState } from 'react';
 
 import { getPosReport } from '../../shared/api/pos.js';
@@ -29,10 +30,10 @@ export function PosReportPage() {
       </div>
       {r ? (
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          <StatCard label={t('pos:report.sales', { count: r.sales })} value={formatMoney(r.salesTotal)} />
-          <StatCard label={t('pos:report.returns', { count: r.returns })} value={formatMoney(r.returnsTotal)} />
-          <StatCard label={t('pos:report.onAccount')} value={formatMoney(r.onAccount)} />
-          <StatCard label={t('pos:report.open', { count: r.openDifferences.count })} value={formatMoney(r.openDifferences.total)} />
+          <StatCard tone="success" icon={ShoppingCart} label={t('pos:report.sales', { count: r.sales })} value={formatMoney(r.salesTotal)} />
+          <StatCard tone="warning" icon={Undo2} label={t('pos:report.returns', { count: r.returns })} value={formatMoney(r.returnsTotal)} />
+          <StatCard tone="info" icon={Hourglass} label={t('pos:report.onAccount')} value={formatMoney(r.onAccount)} />
+          <StatCard tone="danger" icon={AlertTriangle} label={t('pos:report.open', { count: r.openDifferences.count })} value={formatMoney(r.openDifferences.total)} />
         </div>
       ) : null}
       <SectionCard title={t('pos:report.byMethod')}>

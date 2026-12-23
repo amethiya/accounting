@@ -51,8 +51,6 @@ export function LedgerStatementPage() {
         {t('accounting:ledgerStatement.back')}
       </Link>
       <ReportHeader
-        title={t('accounting:ledgerStatement.title')}
-        description={t('accounting:ledgerStatement.description')}
         meta={<ReportPeriodMeta from={range.dateFrom} to={range.dateTo} />}
         actions={
           ledgerId ? (

@@ -1,7 +1,6 @@
 import { Menu } from 'lucide-react';
 import { lazy, Suspense, type ReactNode } from 'react';
 
-import { AppBreadcrumbs } from './AppBreadcrumbs.js';
 import { BrandMark } from './BrandMark.js';
 import { HeaderSearch } from './HeaderSearch.js';
 import { NotificationBell } from './NotificationBell.js';
@@ -23,9 +22,9 @@ export interface TopbarProps {
 }
 
 /**
- * The 56px topbar (T-4004 D7). Left: hamburger and logo below `lg`, breadcrumbs from `lg`. Next to
- * it the header search trigger, then on the right the scope switcher, the alerts bell and the user menu. At 360px the
- * row shows the hamburger, logo, search icon, switcher, bell and avatar and never scrolls sideways. Brand
+ * The 56px topbar (T-4004 D7). Left: hamburger and logo below `lg`, then the one dropdown that says whose books are
+ * open, then "Find anything". Right: page help, the alerts bell and the profile. The page's path sits in its header.
+ * At 360px the row shows the hamburger, logo, switcher, search icon, bell and avatar and never scrolls sideways. Brand
  * name and logo come from the resolved brand, never a literal.
  */
 export function Topbar({ onOpenNav, help, currentFeature }: TopbarProps) {
@@ -45,15 +44,14 @@ export function Topbar({ onOpenNav, help, currentFeature }: TopbarProps) {
         </Button>
         <BrandMark onInk logoOnly />
       </div>
-      <div className="hidden min-w-0 flex-1 lg:block">
-        <AppBreadcrumbs />
-      </div>
-      <div className="ml-auto flex min-w-0 items-center gap-2 sm:gap-3">
-        <HeaderSearch currentFeature={currentFeature} />
+      <Suspense fallback={<span className="h-9 w-36 shrink" />}>
+        <ActingContextSwitcher />
+      </Suspense>
+      <div className="ml-auto flex min-w-0 items-center gap-2 sm:gap-3 md:ml-0 md:flex-1">
+        <div className="min-w-0 md:mr-auto">
+          <HeaderSearch currentFeature={currentFeature} />
+        </div>
         {help}
-        <Suspense fallback={null}>
-          <ActingContextSwitcher />
-        </Suspense>
         {/* Its texts load on their own: the rest of the bar never waits for them. */}
         <Suspense fallback={<span className="h-9 w-9 shrink-0" />}>
           <NotificationBell />

@@ -16,6 +16,7 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
+  RemovableTag,
   SearchInput,
   Skeleton,
   cn,
@@ -96,6 +97,12 @@ function AssignStaffBody({ engagement, onClose }: { engagement: Engagement; onCl
   }
 
   const showSkeleton = members.isPending;
+  const nameOf = (userId: string) =>
+    rows.find((m) => m.userId === userId)?.fullName ?? engagement.staff.find((s) => s.userId === userId)?.fullName;
+  const tags = selected.flatMap((userId) => {
+    const label = nameOf(userId);
+    return label ? [{ userId, label }] : [];
+  });
 
   return (
     <>
@@ -106,6 +113,13 @@ function AssignStaffBody({ engagement, onClose }: { engagement: Engagement; onCl
         </DialogDescription>
       </DialogHeader>
       {banner ? <Alert tone="danger" title={banner} /> : null}
+      {tags.length > 0 ? (
+        <div className="flex flex-wrap gap-1.5">
+          {tags.map((tag) => (
+            <RemovableTag key={tag.userId} label={tag.label} onRemove={() => toggle(tag.userId, false)} />
+          ))}
+        </div>
+      ) : null}
       <SearchInput
         value={searchInput}
         onChange={setSearchInput}

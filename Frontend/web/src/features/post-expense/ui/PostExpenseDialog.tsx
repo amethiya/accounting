@@ -143,7 +143,7 @@ export function PostExpenseDialog({ open, onOpenChange, expense, warnings, onCon
             <p className="text-sm font-medium text-text">{t('expenses:confirmPost.voucherTitle', { type: enumLabel(t, 'voucherType', preview.type as never) })}</p>
             <div className="overflow-x-auto rounded-md border border-border bg-surface">
               <table className="w-full border-collapse text-sm">
-                <thead className="bg-surface-muted text-xs text-text-muted">
+                <thead className="bg-header text-xs font-semibold text-header-foreground">
                   <tr>
                     <th scope="col" className="px-2 py-1 text-left font-medium">
                       {t('expenses:confirmPost.side')}

@@ -147,7 +147,7 @@ export function UserGuidesTab({ registry, uiLanguage }: { registry: ReferenceReg
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[13rem_minmax(0,1fr)]">
         <nav aria-label={t('directory.categoriesNav')} className="min-w-0 lg:sticky lg:top-0 lg:self-start">
-          <p className="mb-2 hidden text-xs font-semibold uppercase tracking-wide text-text-subtle lg:block">
+          <p className="mb-2 hidden text-xs font-semibold text-text-subtle lg:block">
             {t('directory.categoriesLabel')}
           </p>
           <ul className="flex gap-2 overflow-x-auto pb-1 lg:flex-col lg:gap-0.5 lg:overflow-visible lg:pb-0">
@@ -222,7 +222,7 @@ export function UserGuidesTab({ registry, uiLanguage }: { registry: ReferenceReg
                     </span>
                     <span className="line-clamp-2 text-sm text-text-muted">{text.description}</span>
                     <span className="flex flex-col gap-1">
-                      <span className="text-xs font-semibold uppercase tracking-wide text-text-subtle">
+                      <span className="text-xs font-semibold text-text-subtle">
                         {t('userGuides.whoCanOpen')}
                       </span>
                       <WhoCanOpen entry={entry} />
@@ -293,26 +293,26 @@ function GuideBody({
       <dl className="flex flex-col gap-4 rounded-md border border-border p-4 text-sm">
         {interim ? (
           <div className="flex flex-col gap-1">
-            <dt className="text-xs font-semibold uppercase tracking-wide text-text-subtle">{t('userGuides.interim')}</dt>
+            <dt className="text-xs font-semibold text-text-subtle">{t('userGuides.interim')}</dt>
             <dd className="text-text">{interim.text[language].title}</dd>
           </div>
         ) : null}
         {entry.reportKey ? (
           <div className="flex flex-col gap-1">
-            <dt className="text-xs font-semibold uppercase tracking-wide text-text-subtle">{t('userGuides.reportKey')}</dt>
+            <dt className="text-xs font-semibold text-text-subtle">{t('userGuides.reportKey')}</dt>
             <dd>
               <KeyChip>{entry.reportKey}</KeyChip>
             </dd>
           </div>
         ) : null}
         <div className="flex flex-col gap-1">
-          <dt className="text-xs font-semibold uppercase tracking-wide text-text-subtle">{t('userGuides.whoCanOpen')}</dt>
+          <dt className="text-xs font-semibold text-text-subtle">{t('userGuides.whoCanOpen')}</dt>
           <dd>
             <WhoCanOpen entry={entry} />
           </dd>
         </div>
         <div className="flex flex-col gap-1">
-          <dt className="text-xs font-semibold uppercase tracking-wide text-text-subtle">{t('userGuides.route')}</dt>
+          <dt className="text-xs font-semibold text-text-subtle">{t('userGuides.route')}</dt>
           <dd className="flex flex-col items-start gap-1">
             {entry.route ? <KeyChip>{entry.route}</KeyChip> : <span className="text-text-muted">{t('userGuides.noRoute')}</span>}
             <span className="text-xs text-text-muted">{t('userGuides.routeNote')}</span>
@@ -320,7 +320,7 @@ function GuideBody({
         </div>
         {LANGUAGES.map((lng) => (
           <div key={lng} className="flex flex-col gap-1">
-            <dt className="text-xs font-semibold uppercase tracking-wide text-text-subtle">
+            <dt className="text-xs font-semibold text-text-subtle">
               {t('userGuides.synonyms')} · {t(lng === 'en' ? 'userGuides.synonymsEn' : 'userGuides.synonymsHi')}
             </dt>
             <dd className="flex flex-wrap gap-1.5">

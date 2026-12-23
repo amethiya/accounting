@@ -44,7 +44,8 @@
       "partyActive": "चुना हुआ विक्रेता",
       "from": "शुरू तारीख",
       "to": "अंतिम तारीख",
-      "hasReceipt": "रसीद है"
+      "hasReceipt": "रसीद है",
+      "dates": "खर्च की तारीख"
     },
     "empty": {
       "title": "अभी कोई खर्च नहीं",
@@ -442,7 +443,8 @@
         "anyone": "कोई भी",
         "me": "मैं",
         "uploaderChip": "अपलोड करने वाला: {{name}}",
-        "uploaderOption": "{{name}} ({{count}})"
+        "uploaderOption": "{{name}} ({{count}})",
+        "dates": "जोड़ने की तारीख"
       },
       "empty": {
         "title": "कोई रसीद इंतज़ार में नहीं",

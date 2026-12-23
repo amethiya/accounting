@@ -56,8 +56,7 @@ import {
   SectionCard,
   Select,
   Textarea,
-  toast,
-} from '../../../shared/ui/index.js';
+  toast, SaveTip } from '../../../shared/ui/index.js';
 
 export type SalesEntryOutcome = 'draft' | 'edited' | 'posted' | 'issued' | 'submitted';
 
@@ -712,7 +711,7 @@ export function SalesDocumentEntry({
         <SectionCard title={t('sales:entry.section.items')} className="overflow-hidden" bodyClassName="p-0">
           <div className="overflow-x-auto">
           <div role="table" aria-label={t(`sales:entry.grid.labelOf.${type}`)} className="flex flex-col lg:min-w-[60rem]" onKeyDown={onGridKeyDown}>
-            <div role="row" className={`hidden gap-2 border-b border-border bg-surface-muted px-3 py-2 text-xs font-medium uppercase tracking-wide text-text-muted lg:grid ${COLUMNS}`}>
+            <div role="row" className={`hidden gap-2 rounded-t-md bg-header px-3 py-2 text-sm font-semibold text-header-foreground lg:grid ${COLUMNS}`}>
               <span role="columnheader" className="text-center">
                 {t('sales:entry.grid.number')}
               </span>
@@ -999,19 +998,25 @@ export function SalesDocumentEntry({
             end={
               <>
             {draftAllowed ? (
-              <Button type="button" variant={postAllowed || submitAllowed ? 'outline' : 'primary'} loading={busy} onClick={() => void saveDraft()}>
+              <SaveTip action="draft">
+<Button type="button" variant={postAllowed || submitAllowed ? 'outline' : 'primary'} loading={busy} onClick={() => void saveDraft()}>
                 {reviewer ? t('sales:entry.saveCorrection') : t('sales:entry.saveDraft')}
               </Button>
+</SaveTip>
             ) : null}
             {submitAllowed ? (
-              <Button type="button" variant={postAllowed ? 'outline' : 'primary'} loading={busy} onClick={() => void saveAndSubmit()}>
+              <SaveTip action="submit">
+<Button type="button" variant={postAllowed ? 'outline' : 'primary'} loading={busy} onClick={() => void saveAndSubmit()}>
                 {t('sales:entry.saveAndSubmit')}
               </Button>
+</SaveTip>
             ) : null}
             {postAllowed ? (
-              <Button type="button" loading={busy} onClick={() => void saveAndPost()}>
+              <SaveTip action="post">
+<Button type="button" loading={busy} onClick={() => void saveAndPost()}>
                 {invoice ? t('sales:entry.saveAndPost') : t('sales:entry.saveAndIssue')}
               </Button>
+</SaveTip>
             ) : null}
               </>
             }

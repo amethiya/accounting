@@ -120,7 +120,7 @@ export function BrsSummary({ brs }: { brs: BrsStatement }) {
   return (
     <div className="flex flex-col gap-4">
       <div className="grid gap-4 md:grid-cols-3">
-        <StatCard
+        <StatCard tone="primary"
           icon={BookOpen}
           label={t("banking:brs.bookBalance")}
           value={
@@ -129,7 +129,7 @@ export function BrsSummary({ brs }: { brs: BrsStatement }) {
             </span>
           }
         />
-        <StatCard
+        <StatCard tone="info"
           icon={Landmark}
           label={t("banking:brs.statementClosing")}
           value={
@@ -150,7 +150,7 @@ export function BrsSummary({ brs }: { brs: BrsStatement }) {
             ? { description: t("banking:brs.unknown") }
             : {})}
         />
-        <StatCard
+        <StatCard tone="warning"
           icon={Scale}
           label={t("banking:brs.difference")}
           value={

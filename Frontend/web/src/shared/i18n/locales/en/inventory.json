@@ -263,7 +263,8 @@
         "to": "To date",
         "item": "Filter by item",
         "itemActive": "Selected item",
-        "clearItem": "Clear item"
+        "clearItem": "Clear item",
+        "dates": "Document date"
       },
       "empty": {
         "noMatch": "No documents match",

@@ -69,6 +69,7 @@
     "radius": "Corner radius",
     "radiusHint": "How rounded buttons, cards and inputs are.",
     "fonts": {
+      "figtree": "Figtree",
       "inter": "Inter",
       "system": "System font"
     }

@@ -33,7 +33,7 @@
       "status": "Status",
       "allStatuses": "All statuses",
       "review": "Review",
-      "allReview": "Any review state",
+      "allReview": "Any review status",
       "payment": "Payment",
       "allPayments": "Any payment",
       "category": "Category",
@@ -44,7 +44,8 @@
       "partyActive": "Selected vendor",
       "from": "From date",
       "to": "To date",
-      "hasReceipt": "Has receipt"
+      "hasReceipt": "Has receipt",
+      "dates": "Expense date"
     },
     "empty": {
       "title": "No expenses yet",
@@ -442,7 +443,8 @@
         "anyone": "Anyone",
         "me": "Me",
         "uploaderChip": "Uploaded by: {{name}}",
-        "uploaderOption": "{{name}} ({{count}})"
+        "uploaderOption": "{{name}} ({{count}})",
+        "dates": "Date added"
       },
       "empty": {
         "title": "No receipts waiting",

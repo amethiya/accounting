@@ -1,12 +1,12 @@
 {
   "trigger": {
-    "placeholder": "Search features…",
-    "label": "Search features"
+    "placeholder": "Find anything or jump to a page",
+    "label": "Find anything"
   },
   "palette": {
-    "ariaLabel": "Search features",
-    "placeholder": "Search features, e.g. “stock listing” or “record payment”",
-    "description": "Type to find a screen or action, then press Enter to open it."
+    "ariaLabel": "Find anything",
+    "placeholder": "Type a customer, an invoice number, a page or an action",
+    "description": "Type to find a customer, supplier, item, invoice, bill, page or action, then press Enter to open it."
   },
   "groups": {
     "bestMatch": "Best match",
@@ -28,10 +28,10 @@
     "useForNow": "Use {{title}} for now"
   },
   "empty": {
-    "title": "No feature matches “{{query}}”",
+    "title": "Nothing matches “{{query}}”",
     "tips": "Check the spelling, or try a different word (for example “bill” instead of “invoice”).",
     "practiceTip": "Many features appear only inside a client's books. Switch to a client from the top bar.",
-    "start": "Type to search every screen and action."
+    "start": "Type a name, a number, a page or what you want to do."
   },
   "error": {
     "unavailable": "Search is unavailable. Reload the page."
@@ -84,5 +84,13 @@
     "retry": "Try again",
     "browseAll": "Browse all features",
     "emptyAll": "No features are available for this view yet."
+  },
+  "records": {
+    "customers": "Customers",
+    "suppliers": "Suppliers",
+    "items": "Items",
+    "invoices": "Sales invoices",
+    "bills": "Purchase bills",
+    "draft": "Draft"
   }
 }

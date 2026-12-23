@@ -1,6 +1,6 @@
 import { loanBody } from '@books/shared';
 import type { LoanListQuery, LoanView } from '@books/shared';
-import { Plus } from 'lucide-react';
+import { AlertTriangle, CalendarClock, Landmark, Layers, Plus } from 'lucide-react';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
@@ -35,10 +35,10 @@ export function LoansPage() {
   return (
     <div className="flex flex-col gap-4">
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard label={t('loans:summary.count')} value={String(s?.activeCount ?? 0)} loading={summary.isLoading} />
-        <StatCard label={t('loans:summary.outstanding')} value={formatMoney(s?.outstanding ?? '0')} loading={summary.isLoading} />
-        <StatCard label={t('loans:summary.due')} value={formatMoney(s?.dueIn30Days ?? '0')} loading={summary.isLoading} />
-        <StatCard label={t('loans:summary.overdue')} value={String(s?.overdueCount ?? 0)} loading={summary.isLoading} />
+        <StatCard tone="primary" icon={Layers} label={t('loans:summary.count')} value={String(s?.activeCount ?? 0)} loading={summary.isLoading} />
+        <StatCard tone="info" icon={Landmark} label={t('loans:summary.outstanding')} value={formatMoney(s?.outstanding ?? '0')} loading={summary.isLoading} />
+        <StatCard tone="warning" icon={CalendarClock} label={t('loans:summary.due')} value={formatMoney(s?.dueIn30Days ?? '0')} loading={summary.isLoading} />
+        <StatCard tone="danger" icon={AlertTriangle} label={t('loans:summary.overdue')} value={String(s?.overdueCount ?? 0)} loading={summary.isLoading} />
       </div>
       <FilterBar
         search={{ value: list.searchInput, onChange: list.setSearchInput, placeholder: t('loans:list.search') }}
