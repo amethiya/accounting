@@ -24,7 +24,8 @@
     "expense_receipts": "खर्च की रसीदें",
     "bank_statements": "बैंक स्टेटमेंट",
     "gst_2b": "GSTR-2B डाउनलोड",
-    "request_files": "अनुरोध और जवाब"
+    "request_files": "अनुरोध और जवाब",
+    "customer_uploads": "ग्राहक के भेजे कागज़ात"
   },
   "size": {
     "b": "{{value}} B",

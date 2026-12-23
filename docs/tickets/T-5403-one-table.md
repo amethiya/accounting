@@ -5,13 +5,13 @@
 ## What it does
 
 1. `packages/ui/src/table`: small parts, and `DataTable` that puts them together. Its README is the guide.
-2. Lists in both portals, reports, previews and small tables use it. The old `reportTable` classes and `ReportScroll` are gone.
+2. Lists in both portals, reports, previews and small tables use it. The old `reportTable` classes and `ReportScroll` are gone, and so is `FilterBar`.
 3. Filters take effect on Apply, not on each pick. Everything stays in the page's address.
 
 ## Left for other work
 
 - The grids inside entry forms (invoice, bill, voucher and similar) and the budget form belong to the shared form work.
-- The admin Customers and Bills lists, still on `FilterBar`, are moved by the admin portal work; then `FilterBar` can go.
+- The customer portal's small month grid (`PapersByMonth`) came in at the same time and still draws its own table.
 - `ReviewQueueTable` draws only the rows in view and keeps its own table for now.
 
 ## Checks

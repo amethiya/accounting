@@ -75,7 +75,11 @@
       "practice_gst_due_one": "{{returnType}} की देय तिथि {{dueOn}} है: {{count}} क्लाइंट का रिटर्न दाखिल के रूप में दर्ज नहीं है",
       "practice_gst_due_other": "{{returnType}} की देय तिथि {{dueOn}} है: {{count}} क्लाइंट के रिटर्न दाखिल के रूप में दर्ज नहीं हैं",
       "practice_gst_overdue_one": "{{returnType}} की देय तिथि {{dueOn}} थी: {{count}} क्लाइंट का रिटर्न दाखिल के रूप में दर्ज नहीं है",
-      "practice_gst_overdue_other": "{{returnType}} की देय तिथि {{dueOn}} थी: {{count}} क्लाइंट के रिटर्न दाखिल के रूप में दर्ज नहीं हैं"
+      "practice_gst_overdue_other": "{{returnType}} की देय तिथि {{dueOn}} थी: {{count}} क्लाइंट के रिटर्न दाखिल के रूप में दर्ज नहीं हैं",
+      "papers_sent_one": "आपके ग्राहक से {{count}} नया कागज़ आया है",
+      "papers_sent_other": "आपके ग्राहक से {{count}} नए कागज़ आए हैं",
+      "papers_resend_one": "आपके अकाउंटेंट ने {{count}} कागज़ फिर से भेजने को कहा है",
+      "papers_resend_other": "आपके अकाउंटेंट ने {{count}} कागज़ फिर से भेजने को कहा है"
     }
   },
   "invoiceShare": {

@@ -1,5 +1,5 @@
 /**
- * The permission key space and the 16 system roles (HANDOFF §5.2, §5.3).
+ * The permission key space and the 17 system roles (HANDOFF §5.2, §5.3).
  *
  * ─────────────────────────────────────────────────────────────────────────────
  * Reconciled against PRD §2.4 (v1.2) by T-0602. Every grant line below names
@@ -41,6 +41,8 @@ export const MODULES = [
   'einvoice',
   'ewaybill',
   'reports',
+  /** The customer portal: papers a customer sends its accountant, and the logins the accountant gives out (`portal.share`). */
+  'portal',
   'tasks',
   'imports',
   'exports',
@@ -114,6 +116,7 @@ export const SYSTEM_ROLES: RoleDefinition[] = [
   { slug: 'sales-user', name: 'Sales User', scopeType: 'company', description: 'Sells: quotations, invoices and customers. No purchase, banking, GST or financial statements.' },
   { slug: 'store-user', name: 'Store / Inventory User', scopeType: 'company', description: 'Moves stock. No monetary screens.' },
   { slug: 'data-entry-operator', name: 'Data-Entry Operator', scopeType: 'company', description: 'Enters transactions. No delete, no export, no profit figures.' },
+  { slug: 'portal-customer', name: 'Portal Customer', scopeType: 'company', description: 'A customer of an accountant: sends papers, keeps simple bills and stock, sees sales and reports.' },
   { slug: 'auditor', name: 'Auditor', scopeType: 'company', description: 'Reads and exports everything; changes nothing.' },
 ];
 
@@ -222,6 +225,7 @@ export const ROLE_GRANTS: Record<string, Grant[]> = {
     { kind: 'modules', modules: ['audit'], actions: VIEW_EXPORT_PRINT }, // §2.4 view audit log: Y
     // No plans / branding (§2.4 "—"; "manages client subscriptions" lands with M26).
     { kind: 'modules', modules: SPECIALIST, actions: FULL }, // specialist features: same standing as the books
+    { kind: 'modules', modules: ['portal'], actions: FULL }, // customer portal: papers, and `share` = give customers a login
   ],
 
   'ca-manager': [
@@ -234,6 +238,7 @@ export const ROLE_GRANTS: Record<string, Grant[]> = {
     { kind: 'modules', modules: ['tasks'], actions: FULL }, // §2.2 derived, unchanged
     // No settings (§2.4 "—"; §2.2 "cannot change firm settings").
     { kind: 'modules', modules: SPECIALIST, actions: FULL }, // specialist features: same standing as the books
+    { kind: 'modules', modules: ['portal'], actions: FULL }, // customer portal, logins included
   ],
 
   // Delete is deferred (Q-ROLE-09 A): see DEFERRED_SCOPED_GRANTS.
@@ -248,6 +253,7 @@ export const ROLE_GRANTS: Record<string, Grant[]> = {
     { kind: 'modules', modules: ['tasks'], actions: ENTRY }, // §2.2 derived, unchanged
     { kind: 'modules', modules: SPECIALIST_NO_PAYROLL, actions: [...CAPABILITY, 'export'] }, // specialist features: enter and export, never delete or approve
     { kind: 'modules', modules: ['payroll'], actions: ENTRY }, // prepares payroll; no export of salaries
+    { kind: 'modules', modules: ['portal'], actions: ['view', 'create', 'edit', 'approve'] }, // customer portal: works through the papers; does not give out logins
   ],
 
   // R7: an "S" is submit-for-review only: entry keys, no share, delete, approve or export (Q-ROLE-08 A).
@@ -258,6 +264,7 @@ export const ROLE_GRANTS: Record<string, Grant[]> = {
     { kind: 'modules', modules: ['reports'], actions: ['view'] }, // Q-RPT-01 A: books reports only; the report access table withholds profit figures
     // gst / einvoice / ewaybill: none (§2.4 "—").
     { kind: 'modules', modules: ['fixedassets', 'loans', 'procurement'], actions: ENTRY }, // specialist features: entry only, no payroll
+    { kind: 'modules', modules: ['portal'], actions: ['view', 'create'] }, // customer portal: reads the papers it enters from
   ],
 
   // ---- Company ------------------------------------------------------------
@@ -272,6 +279,7 @@ export const ROLE_GRANTS: Record<string, Grant[]> = {
     { kind: 'modules', modules: ['users', 'roles', 'settings', 'tasks'], actions: FULL }, // §2.4 manage users & roles / settings: Y
     { kind: 'modules', modules: ['audit'], actions: VIEW_EXPORT_PRINT }, // §2.4 view audit log: Y
     { kind: 'modules', modules: SPECIALIST, actions: FULL }, // specialist features: same standing as the books
+    { kind: 'modules', modules: ['portal'], actions: FULL }, // customer portal: sends papers to the accountant
   ],
 
   // §2.4 "—" on company settings and audit log.
@@ -284,6 +292,7 @@ export const ROLE_GRANTS: Record<string, Grant[]> = {
     { kind: 'modules', modules: ['company'], actions: ['view'] }, // R5
     { kind: 'modules', modules: ['tasks'], actions: FULL }, // §2.2 derived, unchanged
     { kind: 'modules', modules: SPECIALIST, actions: FULL }, // specialist features: same standing as the books
+    { kind: 'modules', modules: ['portal'], actions: FULL }, // customer portal: sends papers to the accountant
   ],
 
   // Deferred: einvoice / ewaybill (own invoices only), receipts (Q-ROLE-10 A).
@@ -314,6 +323,18 @@ export const ROLE_GRANTS: Record<string, Grant[]> = {
     { kind: 'modules', modules: ['company'], actions: ['view'] }, // R5
     { kind: 'modules', modules: ['tasks'], actions: VIEW_PRINT }, // §2.2 derived, unchanged
     { kind: 'modules', modules: ['pos', 'procurement', 'crm', 'projects', 'fixedassets', 'loans'], actions: ENTRY }, // specialist features: entry only, no payroll
+    { kind: 'modules', modules: ['portal'], actions: ['view', 'create'] }, // customer portal: sends papers to the accountant
+  ],
+
+  // The customer portal. Everything entered is a draft for the accountant (review policy); no vouchers, banking, GST or settings.
+  // `accounting.view` + `reports.export` is what shows a business its own profit (PROFIT_FIGURE_KEYS).
+  'portal-customer': [
+    { kind: 'modules', modules: ['portal'], actions: VIEW_CREATE_EDIT },
+    { kind: 'modules', modules: ['sales'], actions: CAPABILITY },
+    { kind: 'modules', modules: ['purchase', 'inventory'], actions: ENTRY },
+    { kind: 'modules', modules: ['masters', 'expenses', 'tasks'], actions: VIEW_CREATE_EDIT },
+    { kind: 'modules', modules: ['accounting', 'company'], actions: ['view'] },
+    { kind: 'modules', modules: ['reports'], actions: ['view', 'export'] },
   ],
 
   // §2.4 export: Y (#4). Not books-editing, so no users, roles, plans, branding, settings or imports.
@@ -324,6 +345,7 @@ export const ROLE_GRANTS: Record<string, Grant[]> = {
     { kind: 'modules', modules: ['company'], actions: ['view'] }, // R5
     { kind: 'modules', modules: ['tasks'], actions: VIEW_PRINT }, // §2.2 derived, unchanged
     { kind: 'modules', modules: SPECIALIST, actions: VIEW_EXPORT_PRINT }, // specialist features: read-only
+    { kind: 'modules', modules: ['portal'], actions: ['view'] }, // customer portal: sees what was sent
   ],
 };
 

@@ -52,7 +52,7 @@ describe('LoginPage — real login contract', () => {
 
     expect(screen.queryByLabelText('Authentication code')).not.toBeInTheDocument();
 
-    await user.type(screen.getByLabelText('Email'), 'demo@booksERP.dev');
+    await user.type(screen.getByLabelText('Email or mobile number'), 'demo@booksERP.dev');
     await user.type(screen.getByLabelText('Password'), 'Demo@1234');
     await user.click(screen.getByRole('button', { name: 'Sign in' }));
 
@@ -89,7 +89,7 @@ describe('LoginPage — real login contract', () => {
 
     renderLoginPage();
 
-    await user.type(screen.getByLabelText('Email'), 'demo@booksERP.dev');
+    await user.type(screen.getByLabelText('Email or mobile number'), 'demo@booksERP.dev');
     await user.type(screen.getByLabelText('Password'), 'Demo@1234');
     await user.click(screen.getByRole('button', { name: 'Sign in' }));
 
@@ -107,7 +107,7 @@ describe('LoginPage — real login contract', () => {
 
     renderLoginPage();
 
-    await user.type(screen.getByLabelText('Email'), 'demo@booksERP.dev');
+    await user.type(screen.getByLabelText('Email or mobile number'), 'demo@booksERP.dev');
     await user.type(screen.getByLabelText('Password'), 'wrong-password');
     await user.click(screen.getByRole('button', { name: 'Sign in' }));
 
@@ -122,11 +122,49 @@ describe('LoginPage — real login contract', () => {
 
     renderLoginPage();
 
-    await user.type(screen.getByLabelText('Email'), 'demo@booksERP.dev');
+    await user.type(screen.getByLabelText('Email or mobile number'), 'demo@booksERP.dev');
     await user.type(screen.getByLabelText('Password'), 'wrong-password');
     await user.click(screen.getByRole('button', { name: 'Sign in' }));
 
     expect(await screen.findByText(WRONG_PASSWORD)).toBeInTheDocument();
     expect(screen.queryByText(LOCKED)).not.toBeInTheDocument();
+  });
+
+  it('signs in with a mobile number, asking for an own password in place of the first one', async () => {
+    const user = userEvent.setup();
+    const fetchMock = vi.fn();
+    fetchMock.mockResolvedValueOnce(errorResponse(403, 'FORBIDDEN', 'Choose your own password.', 'AUTH_PASSWORD_CHANGE_REQUIRED'));
+    fetchMock.mockResolvedValueOnce(jsonResponse(200, testAuthSuccess()));
+    vi.stubGlobal('fetch', fetchMock);
+    renderLoginPage();
+
+    await user.type(screen.getByLabelText('Email or mobile number'), '98765 43210');
+    await user.type(screen.getByLabelText('Password'), 'abcd-efgh-2345');
+    await user.click(screen.getByRole('button', { name: 'Sign in' }));
+
+    await user.type(await screen.findByLabelText('New password'), 'my own password');
+    await user.type(screen.getByLabelText('New password again'), 'something else');
+    await user.click(screen.getByRole('button', { name: 'Save and sign in' }));
+    expect(await screen.findByText('The two passwords are not the same')).toBeInTheDocument();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+
+    await user.clear(screen.getByLabelText('New password again'));
+    await user.type(screen.getByLabelText('New password again'), 'my own password');
+    await user.click(screen.getByRole('button', { name: 'Save and sign in' }));
+    await waitFor(() => expect(useSessionStore.getState().status).toBe('authenticated'));
+    const body = JSON.parse((fetchMock.mock.calls[1]?.[1] as RequestInit).body as string) as Record<string, unknown>;
+    expect(body).toMatchObject({ email: '98765 43210', password: 'abcd-efgh-2345', newPassword: 'my own password' });
+  });
+
+  it('refuses something that is neither an email nor a mobile number before asking the server', async () => {
+    const user = userEvent.setup();
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+    renderLoginPage();
+    await user.type(screen.getByLabelText('Email or mobile number'), '12345');
+    await user.type(screen.getByLabelText('Password'), 'whatever');
+    await user.click(screen.getByRole('button', { name: 'Sign in' }));
+    expect(await screen.findByText('Enter a valid email address or a 10-digit mobile number')).toBeInTheDocument();
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 });

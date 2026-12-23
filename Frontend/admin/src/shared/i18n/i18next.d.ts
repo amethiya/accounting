@@ -5,6 +5,7 @@ import type auth from './locales/en/auth.json';
 import type brand from './locales/en/brand.json';
 import type branding from './locales/en/branding.json';
 import type common from './locales/en/common.json';
+import type customers from './locales/en/customers.json';
 import type dashboard from './locales/en/dashboard.json';
 import type enums from './locales/en/enums.json';
 import type featureSearch from './locales/en/featureSearch.json';
@@ -42,6 +43,7 @@ declare module 'i18next' {
       plans: typeof plans;
       audit: typeof audit;
       auth: typeof auth;
+      customers: typeof customers;
       dashboard: typeof dashboard;
       featureSearch: typeof featureSearch;
       websiteLeads: typeof websiteLeads;
