@@ -741,6 +741,16 @@ export const ERROR_REASONS = [
   'POS_PAYMENT_OVER',
   'POS_DISCOUNT_LIMIT',
   'POS_PRICE_MISSING',
+  // Foreign currency
+  'FX_PARTY_NOT_ABROAD',
+  'FX_LUT_MISSING',
+  'FX_ZERO_RATE_MISSING',
+  'FX_OVER_OPEN',
+  'FX_PAID_FIRST',
+  'FX_RATE_MISSING',
+  'FX_RATE_IN_USE',
+  'FX_NOTHING_TO_REVALUE',
+  'FX_REVALUED_LATER',
 ] as const;
 
 export type ErrorReason = (typeof ERROR_REASONS)[number];
@@ -1020,6 +1030,11 @@ export interface ReasonsWithParams {
   POS_PAYMENT_SHORT: { amount: string };
   POS_DISCOUNT_LIMIT: { item: string; percent: string };
   POS_PRICE_MISSING: { item: string };
+  FX_PARTY_NOT_ABROAD: { name: string };
+  FX_LUT_MISSING: { date: string };
+  FX_OVER_OPEN: { open: string };
+  FX_RATE_MISSING: { currency: string; date: string };
+  FX_REVALUED_LATER: { date: string };
 }
 
 /** Compile-time guard: every key above must be a real reason. */

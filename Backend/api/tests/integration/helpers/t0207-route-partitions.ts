@@ -210,6 +210,8 @@ export const isGstRoute = (r: EnumeratedRoute): boolean => under(r, '/gst');
 export const isPlatformRulesRoute = (r: EnumeratedRoute): boolean => !isWebsiteLeadsRoute(r) && !isPlatformStaffOrSupportRoute(r) && under(r, '/platform');
 /** `rbac-matrix-branding.test.ts`: brand settings and the public brand lookup. */
 export const isBrandingRoute = (r: EnumeratedRoute): boolean => under(r, '/branding', '/public/brand', '/public/brands');
+/** `rbac-matrix-multicurrency.test.ts` — foreign currency. */
+export const isMulticurrencyRoute = specialistPrefix('multicurrency');
 
 /**
  * Every partition, in one place — this array IS the coverage contract.
@@ -273,4 +275,5 @@ export const ALL_ROUTE_PARTITIONS: RoutePartition[] = [
   { name: 'procurement', predicate: isProcurementRoute },
   { name: 'manufacturing', predicate: isManufacturingRoute },
   { name: 'pos', predicate: isPosRoute },
+  { name: 'multicurrency', predicate: isMulticurrencyRoute },
 ];

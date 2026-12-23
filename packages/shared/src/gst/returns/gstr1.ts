@@ -64,7 +64,7 @@ export const gstr1DocRow = z.object({
   sgst: money,
   cess: money,
   original: z.object({ number: z.string(), date: z.string() }).optional(),
-  subType: z.enum(['B2CL', 'EXPWP', 'WPAY', 'R']).optional(),
+  subType: z.enum(['B2CL', 'EXPWP', 'EXPWOP', 'WPAY', 'WOPAY', 'R']).optional(),
 });
 export type Gstr1DocRow = z.infer<typeof gstr1DocRow>;
 

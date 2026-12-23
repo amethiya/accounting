@@ -76,7 +76,7 @@ export const COMPANY_FEATURES = [
   { key: 'procurement', module: 'procurement', default: false, available: true },
   { key: 'manufacturing', module: 'manufacturing', default: false, available: true },
   { key: 'pos', module: 'pos', default: false, available: true },
-  { key: 'multi_currency', module: 'multicurrency', default: false, available: false },
+  { key: 'multi_currency', module: 'multicurrency', default: false, available: true },
 ] as const satisfies readonly CompanyFeatureDef[];
 
 export type CompanyFeatureKey = (typeof COMPANY_FEATURES)[number]['key'];

@@ -1462,6 +1462,16 @@ export const ERROR_CATALOG = {
   POS_PAYMENT_OVER: { code: C.CONFLICT, status: 409, en: "Card and UPI payments are more than the total. Only cash can be given back as change." },
   POS_DISCOUNT_LIMIT: { code: C.CONFLICT, status: 409, en: "You can take at most {{percent}}% off {{item}}. Ask a manager for more." },
   POS_PRICE_MISSING: { code: C.CONFLICT, status: 409, en: "{{item}} has no selling price. Type one." },
+  // Foreign currency
+  FX_PARTY_NOT_ABROAD: { code: C.CONFLICT, status: 409, en: "{{name}} is not marked as abroad. Set their state to Foreign Country first." },
+  FX_LUT_MISSING: { code: C.CONFLICT, status: 409, en: "No letter of undertaking covers {{date}}. Add it, or charge IGST." },
+  FX_ZERO_RATE_MISSING: { code: C.CONFLICT, status: 409, en: "This company has no active 0% GST rate. Add one under Tax rates." },
+  FX_OVER_OPEN: { code: C.CONFLICT, status: 409, en: "Only {{open}} is still open." },
+  FX_PAID_FIRST: { code: C.CONFLICT, status: 409, en: "Money is already recorded against it. Undo those payments first." },
+  FX_RATE_MISSING: { code: C.CONFLICT, status: 409, en: "There is no {{currency}} rate for {{date}} or before. Add one first." },
+  FX_RATE_IN_USE: { code: C.CONFLICT, status: 409, en: "This is already in use, so it stays." },
+  FX_NOTHING_TO_REVALUE: { code: C.CONFLICT, status: 409, en: "There is no difference to write on this date." },
+  FX_REVALUED_LATER: { code: C.CONFLICT, status: 409, en: "A value for {{date}} is already written. Undo it first." },
 } as const satisfies { [R in ErrorReason]: CatalogEntry };
 
 export type { ErrorReasonParams };

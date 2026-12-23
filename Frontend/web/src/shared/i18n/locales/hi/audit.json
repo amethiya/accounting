@@ -127,7 +127,8 @@
     "projects": "प्रोजेक्ट लागत",
     "procurement": "खरीद प्रबंधन",
     "manufacturing": "उत्पादन",
-    "pos": "दुकान बिलिंग"
+    "pos": "दुकान बिलिंग",
+    "multicurrency": "विदेशी मुद्रा"
   },
   "entity": {
     "company": "कंपनी",
@@ -186,7 +187,12 @@
     "work_order": "कार्य आदेश",
     "pos_shift": "काउंटर शिफ़्ट",
     "pos_sale": "काउंटर बिक्री",
-    "pos_settings": "दुकान की सेटिंग"
+    "pos_settings": "दुकान की सेटिंग",
+    "fx_document": "विदेशी इनवॉइस या बिल",
+    "fx_settlement": "विदेशी भुगतान",
+    "fx_revaluation": "अवधि के अंत का मूल्य",
+    "fx_rate": "विनिमय दर",
+    "fx_lut": "लेटर ऑफ़ अंडरटेकिंग"
   },
   "action": {
     "auth_login": "साइन इन किया",
