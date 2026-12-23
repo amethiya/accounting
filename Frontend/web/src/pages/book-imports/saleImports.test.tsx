@@ -258,7 +258,7 @@ describe('online shop sales', () => {
 
   it('keeps the import on screen when one of its repeated reads fails', async () => {
     serve({
-      [`GET ${ONE}`]: (n) => (n === 1 ? shopImport({ status: 'importing' }) : n === 2 ? jsonResponse(429, { error: { code: 'RATE_LIMITED', message: 'x' } }) : shopImport({ status: 'importing' })),
+      [`GET ${ONE}`]: (n: number) => (n === 1 ? shopImport({ status: 'importing' }) : n === 2 ? jsonResponse(429, { error: { code: 'RATE_LIMITED', message: 'x' } }) : shopImport({ status: 'importing' })),
     });
     open(`/online-sales/${TEST_IMPORT_ID}`);
     await screen.findByRole('heading', { name: 'Online shop sales' });
