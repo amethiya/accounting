@@ -1690,3 +1690,14 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-2731 · The client home shows the business charts too, without the second row of tiles — before, an owner whose accountant keeps the books saw no charts.
 - T-2732 · The choice of cards belongs to the person and is the same for every company — an accountant with many clients sets it once.
 - T-2733 · Admin income by month is money received (bills paid), and busy firms are ranked by what they saved in 30 days, never by person.
+
+## Batches and job work (T-5801, T-5802)
+- T-5801 · With no batch picked, the batch that expires first is used; expired stock is skipped — the usual shop rule, and the user can still pick another.
+- T-5801 · Expired goods cannot be sold, sent or used, but can be returned or written off — selling them is an offence for medicine and food.
+- T-5801 · A missing batch is a warning, not an error — a bill must never wait for a batch number; the goods stay listed under Without a batch.
+- T-5801 · Batches do not change the value of stock — the valuation method stays the company's one choice (Q-INV-07).
+- T-5801 · Goods made here take the job or work order number as their batch when no expiry date is kept — one less thing to type.
+- T-5802 · Material at a workshop stays in stock, in a hidden store "With job workers" — it is still owned by the company and belongs in its stock value.
+- T-5802 · Job work posts no journal; bills and invoices are entered as usual — the same choice as manufacturing (Q-MFG-01).
+- T-5802 · Job work uses the manufacturing permissions — the same people do both, and no role has to be set up again.
+- T-5802 · Return-by date is one year for goods; tools and moulds (three years) are left out — few small businesses send them, and they need their own record.
