@@ -80,7 +80,12 @@ export function BillCards({ bills, actions }: { bills: BillingInvoiceView[]; act
             </p>
           </div>
           <div className="flex items-center gap-3">
-            <span className="font-semibold tabular-nums text-text">{formatMoney(bill.total)}</span>
+            <span className="flex flex-col items-end tabular-nums">
+              <span className="font-semibold text-text">{formatMoney(bill.payable)}</span>
+              {Number(bill.creditApplied) > 0 ? (
+                <span className="text-xs text-text-muted">{t('bills.afterCredit', { total: formatMoney(bill.total), credit: formatMoney(bill.creditApplied) })}</span>
+              ) : null}
+            </span>
             {actions?.(bill)}
           </div>
         </li>

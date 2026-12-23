@@ -220,6 +220,7 @@
       "audit": "Audit log",
       "approvals": "Approval rules",
       "billing": "Plan and billing",
+      "refer": "Refer and earn",
       "roles": "Roles"
     },
     "description": "Everything about how your company is set up.",
@@ -237,6 +238,7 @@
       "audit": "Who changed what, and when",
       "approvals": "Who must approve, by amount",
       "billing": "Your plan, what you use and your bills",
+      "refer": "Your code, and money off your bills",
       "roles": "What each role lets people do"
     }
   },

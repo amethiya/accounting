@@ -6,7 +6,7 @@ import { BrandEditorPage, BrandListPage, NewBrandPage } from '../../pages/brandi
 import { BusinessesPage, FirmPage, FirmsPage, UsagePage, UsersPage } from '../../pages/customers/index.js';
 import { FeatureDirectoryPage } from '../../pages/feature-directory/index.js';
 import { NewPartnerPage, PartnerDetailPage, PartnerListPage } from '../../pages/partners/index.js';
-import { BillingSettingsPage, BillsPage, CustomerDetailPage, CustomersPage, MyPlanPage, PlanEditorPage, PlanListPage } from '../../pages/plans/index.js';
+import { BillingSettingsPage, BillsPage, CustomerDetailPage, CustomersPage, MyPlanPage, PlanEditorPage, PlanListPage, ReferPage } from '../../pages/plans/index.js';
 import { AuditLogPage } from '../../pages/platform/AuditLogPage.js';
 import { DataRetentionPage } from '../../pages/platform/DataRetentionPage.js';
 import { GstRulesPage } from '../../pages/platform/GstRulesPage.js';
@@ -43,6 +43,7 @@ const router = createBrowserRouter([
       { path: 'plans/customers', element: <CustomersPage /> },
       { path: 'plans/customers/:subscriptionId', element: <CustomerDetailPage /> },
       { path: 'plans/bills', element: <BillsPage /> },
+      { path: 'plans/refer', element: <ReferPage /> },
       { path: 'plans/settings', element: <BillingSettingsPage /> },
       { path: 'plans/:planId', element: <PlanEditorPage /> },
       { path: 'partners', element: <PartnerListPage /> },

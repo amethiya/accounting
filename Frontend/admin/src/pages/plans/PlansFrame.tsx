@@ -8,7 +8,7 @@ import { translateApiError, useAppTranslation } from '../../shared/i18n/index.js
 import { useSessionStore } from '../../shared/model/session.store.js';
 import { Alert, Button, EmptyState, PageContainer, PageHeader, Skeleton, TabNav, TabNavItem } from '../../shared/ui/index.js';
 
-const TABS = { plans: '/plans', customers: '/plans/customers', bills: '/plans/bills', settings: '/plans/settings', mine: '/plans/mine' } as const;
+const TABS = { plans: '/plans', customers: '/plans/customers', bills: '/plans/bills', refer: '/plans/refer', settings: '/plans/settings', mine: '/plans/mine' } as const;
 
 /** Who is selling here: the platform, a partner to its own clients (M43), or nobody. */
 export function useSeller(): 'platform' | 'partner' | null {

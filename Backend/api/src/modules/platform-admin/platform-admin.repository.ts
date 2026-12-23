@@ -247,9 +247,9 @@ export async function revenueByPlan(client: PoolClient): Promise<{ plan_id: stri
 export async function moneyTotals(client: PoolClient): Promise<{ trials: number; overdue_amount: string; overdue_bills: number; collected: string }> {
   const { rows } = await client.query<{ trials: number; overdue_amount: string; overdue_bills: number; collected: string }>(
     `SELECT (SELECT count(*)::int FROM subscriptions WHERE issuer_type = 'platform' AND ended_at IS NULL AND status = 'trialing' AND trial_ends_at > now()) AS trials,
-            COALESCE(sum(total) FILTER (WHERE status = 'open' AND due_on < ${TODAY}), 0)::numeric(18,2)::text AS overdue_amount,
+            COALESCE(sum(total - credit_applied) FILTER (WHERE status = 'open' AND due_on < ${TODAY}), 0)::numeric(18,2)::text AS overdue_amount,
             (count(*) FILTER (WHERE status = 'open' AND due_on < ${TODAY}))::int AS overdue_bills,
-            COALESCE(sum(total) FILTER (WHERE status = 'paid' AND paid_on >= date_trunc('month', ${TODAY})), 0)::numeric(18,2)::text AS collected
+            COALESCE(sum(total - credit_applied) FILTER (WHERE status = 'paid' AND paid_on >= date_trunc('month', ${TODAY})), 0)::numeric(18,2)::text AS collected
        FROM billing_invoices WHERE issuer_type = 'platform'`,
   );
   return rows[0]!;

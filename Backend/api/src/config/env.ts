@@ -41,6 +41,8 @@ const envSchema = z.object({
   MAIL_FROM: z.string().min(1, 'MAIL_FROM is required').email('MAIL_FROM must be an email address'),
   /** The web app's public origin: the base of the link in an invitation email (D5). */
   WEB_APP_URL: z.string().url('WEB_APP_URL must be a valid URL'),
+  /** The public website's address. Referral links open its contact page; without it customers share only their code. */
+  WEBSITE_URL: z.string().url('WEBSITE_URL must be a valid URL').optional(),
   /** T-2302 D1: the platform's base domain. `<partner-slug>.<this>` selects that partner's brand (Q-WL-01 A). `*.localhost` resolves to 127.0.0.1 in Chrome and Firefox. */
   PLATFORM_BASE_DOMAIN: z.string().trim().min(1).default('localhost'),
   /** T-2302 D1: the API's public origin; T-2303 uses it for absolute image URLs in email. */
@@ -101,5 +103,7 @@ export const FILE_STORAGE_ROOT = isAbsolute(env.FILE_STORAGE_PATH)
   ? resolve(env.FILE_STORAGE_PATH)
   : resolve(REPO_ROOT, env.FILE_STORAGE_PATH);
 
+/** The website's address without a trailing slash, or null when it is not set. */
+export const WEBSITE_URL = env.WEBSITE_URL?.replace(/\/+$/, '') ?? null;
 /** T-2302 D1: the API's public origin (no trailing slash). */
 export const API_PUBLIC_URL = (env.API_PUBLIC_URL ?? `http://localhost:${env.PORT}`).replace(/\/+$/, '');

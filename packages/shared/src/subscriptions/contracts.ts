@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 import { PLAN_FEATURE_KEYS, PLAN_LIMIT_KEYS } from './keys.js';
+import { referralCode } from './referrals.js';
 import { listQuery, paginated } from '../pagination.js';
 
 /** T-2201..T-2204: wire contracts for plans, subscriptions, bills and payments (M26). Money is a decimal string, a day is YYYY-MM-DD. */
@@ -149,9 +150,13 @@ export const billingInvoiceView = z.object({
   taxRate: z.string().nullable(),
   taxAmount: z.string(),
   total: z.string(),
+  /** The part of `total` paid with referral money off, and what is left to pay. */
+  creditApplied: z.string(),
+  payable: z.string(),
   currency: z.string(),
   paidOn: day.nullable(),
-  paidVia: z.enum(['gateway', 'manual']).nullable(),
+  /** `credit` = referral money off covered all of it. */
+  paidVia: z.enum(['gateway', 'manual', 'credit']).nullable(),
   paymentReference: z.string().nullable(),
   voidReason: z.string().nullable(),
   seller: z.object({ name: z.string().nullable(), address: z.string().nullable(), taxId: z.string().nullable() }),
@@ -206,6 +211,8 @@ export const subscriptionCreateRequest = z.object({
   planId: uuid,
   /** `trial` uses the plan's trial days; `bill_now` starts today and issues the first bill. */
   start: z.enum(['trial', 'bill_now']),
+  /** The code of the customer who recommended us. Platform customers only. */
+  referralCode: referralCode.optional(),
 });
 export type SubscriptionCreateRequest = z.infer<typeof subscriptionCreateRequest>;
 

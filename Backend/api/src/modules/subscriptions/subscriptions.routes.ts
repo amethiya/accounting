@@ -1,6 +1,6 @@
 import {
   billingCheckoutResponse, billingChoosePlanRequest, billingIdParams, billingInvoiceListQuery, billingInvoiceListResponse, billingInvoiceView, billingMarkPaidRequest, billingOverview, billingSettingsRequest,
-  billingSettingsView, billingVoidRequest, clientFeeInvoicesRequest, clientFeeInvoicesResponse, clientFeeListQuery, clientFeeListResponse, entitlementsView, planCreateRequest, planListQuery, planListResponse, planStatusRequest, planUpdateRequest, planView, subscriptionBulkCreateRequest, subscriptionBulkCreateResponse, subscriptionCandidateQuery,
+  billingSettingsView, billingVoidRequest, clientFeeInvoicesRequest, clientFeeInvoicesResponse, clientFeeListQuery, clientFeeListResponse, entitlementsView, planCreateRequest, planListQuery, planListResponse, planStatusRequest, planUpdateRequest, planView, referralDeclineRequest, referralListQuery, referralListResponse, referralOverview, referralSettingsRequest, referralSettingsView, referralUseCodeRequest, referralView, subscriptionBulkCreateRequest, subscriptionBulkCreateResponse, subscriptionCandidateQuery,
   subscriptionCandidateResponse, subscriptionChangePlanRequest, subscriptionCreateRequest, subscriptionDetail, subscriptionExtendTrialRequest, subscriptionListQuery, subscriptionListResponse,
   subscriptionVersionRequest,
 } from '@books/shared';
@@ -51,6 +51,12 @@ export const subscriptionsRoutes: FastifyPluginAsyncZod = async (app) => {
   app.get('/admin/billing/settings', { config: view, schema: { tags, summary: 'Seller details, tax and payment terms', response: { 200: billingSettingsView } } }, c.getSettings);
   app.put('/admin/billing/settings', { config: money, schema: { tags, summary: 'Change billing settings', body: billingSettingsRequest, response: { 200: billingSettingsView } } }, c.updateSettings);
 
+  // ---- refer and earn, platform only
+  app.get('/admin/referrals', { config: view, schema: { tags, summary: 'Who brought in whom', querystring: referralListQuery, response: { 200: referralListResponse } } }, c.listReferrals);
+  app.post('/admin/referrals/:id/decline', { config: money, schema: { tags, summary: 'Refuse the reward for a referral', params, body: referralDeclineRequest, response: { 200: referralView } } }, c.declineReferral);
+  app.get('/admin/referrals/settings', { config: view, schema: { tags, summary: 'Refer and earn rules', response: { 200: referralSettingsView } } }, c.getReferralSettings);
+  app.put('/admin/referrals/settings', { config: money, schema: { tags, summary: 'Change the refer and earn rules', body: referralSettingsRequest, response: { 200: referralSettingsView } } }, c.updateReferralSettings);
+
   // ---- a partner's own company (M43): the GST invoices for what it billed its clients. Sales keys, because they are sales invoices.
   app.get('/billing/client-fees', { config: { requiredPermission: 'sales.view' }, schema: { tags, summary: 'Bills to clients, with or without a GST invoice', querystring: clientFeeListQuery, response: { 200: clientFeeListResponse } } }, c.listClientFees);
   app.post('/billing/client-fees/invoices', { config: { requiredPermission: 'sales.create' }, schema: { tags, summary: 'Make draft sales invoices for bills', body: clientFeeInvoicesRequest, response: { 201: clientFeeInvoicesResponse } } }, c.invoiceClientFees);
@@ -68,5 +74,7 @@ export const subscriptionsRoutes: FastifyPluginAsyncZod = async (app) => {
     app.post(`${base}/cancel`, { config: changing, schema: { tags, summary: 'Cancel at the end of the period', body: subscriptionVersionRequest, response: { 200: billingOverview } } }, h.cancel);
     app.get(`${base}/invoices/:id`, { config: seeing, schema: { tags, summary: 'One of my bills', params, response: { 200: billingInvoiceView } } }, h.bill);
     app.post(`${base}/invoices/:id/checkout`, { config: changing, schema: { tags, summary: 'Pay a bill online', params, response: { 200: billingCheckoutResponse } } }, h.checkout);
+    app.get(`${base}/referral`, { config: seeing, schema: { tags, summary: 'My referral code, who joined and my money off', response: { 200: referralOverview } } }, h.referral);
+    app.post(`${base}/referral/use-code`, { config: changing, schema: { tags, summary: 'Use the code of the customer who recommended us', body: referralUseCodeRequest, response: { 200: referralOverview } } }, h.useReferralCode);
   }
 };

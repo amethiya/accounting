@@ -67,6 +67,15 @@ describe('demo form', () => {
     });
   });
 
+  it('passes on the code of the customer whose link was opened', async () => {
+    fetchMock.mockResolvedValue(reply(201, { received: true }));
+    const page = await open('/contact?ref=ABCD2345');
+    await fill(page);
+    await send(page);
+    await screen.findByRole('heading', { name: page.t('contact.form.doneTitle') });
+    expect(JSON.parse(fetchMock.mock.calls[0]![1].body as string)).toMatchObject({ referralCode: 'ABCD2345' });
+  });
+
   it('points at the first problem and sends nothing', async () => {
     const page = await open();
     await send(page);

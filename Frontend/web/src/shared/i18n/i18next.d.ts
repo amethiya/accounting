@@ -10,6 +10,7 @@ import type roles from './locales/en/roles.json';
 import type groupReports from './locales/en/groupReports.json';
 import type bookImport from './locales/en/bookImport.json';
 import type billing from './locales/en/billing.json';
+import type referral from './locales/en/referral.json';
 import type brand from './locales/en/brand.json';
 import type company from './locales/en/company.json';
 import type clientOverview from './locales/en/clientOverview.json';
@@ -80,6 +81,7 @@ declare module 'i18next' {
       purchase: typeof purchase;
       banking: typeof banking;
       billing: typeof billing;
+      referral: typeof referral;
       featureSearch: typeof featureSearch;
       reports: typeof reports;
       gst: typeof gst;

@@ -9,6 +9,8 @@ status: in-review
 
 **As built (2026-12-23, T-2201 to T-2204):** plans with a fixed price plus a price per client, trials, limits, bills, nightly renewals and a mock gateway. Checks run in `plugins/entitlement.plugin.ts` after [[RBAC]]; posting is checked in [[Accounting]], GST figures in the GST routes. A customer with no plan is not limited. Details: `docs/features/subscriptions-entitlements/v2.md`. The text below is the PRD background.
 
+**Refer and earn (T-5601, 2026-12-23):** a customer shares a code; both sides get money off their platform bills, set by staff in [[Admin Portal Core]]. Clients of a partner do not take part. Rules: `docs/tickets/T-5601-refer-and-earn.md`.
+
 **Purpose (PRD §4.17, "plans decide which features and limits each company gets"):** Plans, feature flags, usage limits per company/partner. Two separate gates apply together: the **plan** decides which features a company has at all; the **role** decides which of those features a given user may touch (PRD §2.6, see [[RBAC]]). If a plan doesn't include Inventory, nobody sees it — not even the Owner.
 
 ## How plan-based features work (PRD §4.17)

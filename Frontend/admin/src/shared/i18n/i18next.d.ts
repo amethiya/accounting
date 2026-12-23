@@ -14,6 +14,7 @@ import type gstRules from './locales/en/gstRules.json';
 import type partners from './locales/en/partners.json';
 import type people from './locales/en/people.json';
 import type plans from './locales/en/plans.json';
+import type referral from './locales/en/referral.json';
 import type retention from './locales/en/retention.json';
 import type shell from './locales/en/shell.json';
 import type support from './locales/en/support.json';
@@ -41,6 +42,7 @@ declare module 'i18next' {
       retention: typeof retention;
       gstRules: typeof gstRules;
       plans: typeof plans;
+      referral: typeof referral;
       audit: typeof audit;
       auth: typeof auth;
       customers: typeof customers;

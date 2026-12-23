@@ -23,8 +23,8 @@ export async function startCheckout(ctx: BillingCtx, subject: Subject, billId: s
     const gateway = activeGateway();
     // A partner collects from its own clients itself: the platform's gateway would pay the wrong party.
     if (!gateway || bill.issuer_type !== 'platform') throw new AppError('BILLING_ONLINE_PAYMENT_OFF');
-    const checkout = await gateway.createCheckout({ amount: bill.total, currency: bill.currency, billNumber: bill.number });
-    await repo.insertAttempt(ctx.client, { billId, gateway: gateway.name, ref: checkout.ref, amount: bill.total, userId: ctx.actor.userId });
+    const checkout = await gateway.createCheckout({ amount: bill.payable, currency: bill.currency, billNumber: bill.number });
+    await repo.insertAttempt(ctx.client, { billId, gateway: gateway.name, ref: checkout.ref, amount: bill.payable, userId: ctx.actor.userId });
     return { checkoutUrl: checkout.url };
   });
 }

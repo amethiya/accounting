@@ -6,6 +6,10 @@ import {
   billingSettingsView,
   planListResponse,
   planView,
+  referralListResponse,
+  referralOverview,
+  referralSettingsView,
+  referralView,
   subscriptionBulkCreateResponse,
   subscriptionCandidateResponse,
   subscriptionDetail,
@@ -22,6 +26,12 @@ import type {
   PlanCreateRequest,
   PlanUpdateRequest,
   PlanView,
+  ReferralListResponse,
+  ReferralOverview,
+  ReferralSettingsRequest,
+  ReferralSettingsView,
+  ReferralStatus,
+  ReferralView,
   SubscriptionBulkCreateRequest,
   SubscriptionCandidateResponse,
   SubscriptionChangePlanRequest,
@@ -114,6 +124,27 @@ export async function getBillingSettings(signal?: AbortSignal): Promise<BillingS
 }
 export async function saveBillingSettings(body: BillingSettingsRequest): Promise<BillingSettingsView> {
   return billingSettingsView.parse(await apiFetch<unknown>('/admin/billing/settings', { method: 'PUT', body }));
+}
+
+/** Refer and earn, for platform staff: the rules, and every referral. */
+export async function getReferralSettings(signal?: AbortSignal): Promise<ReferralSettingsView> {
+  return referralSettingsView.parse(await get('/admin/referrals/settings', signal));
+}
+export async function saveReferralSettings(body: ReferralSettingsRequest): Promise<ReferralSettingsView> {
+  return referralSettingsView.parse(await apiFetch<unknown>('/admin/referrals/settings', { method: 'PUT', body }));
+}
+export async function listReferrals(params: PageParams & { status?: ReferralStatus }, signal?: AbortSignal): Promise<ReferralListResponse> {
+  return referralListResponse.parse(await get(`/admin/referrals?${queryOf({ ...params })}`, signal));
+}
+export async function declineReferral(id: string, reason: string): Promise<ReferralView> {
+  return referralView.parse(await post(`/admin/referrals/${id}/decline`, { reason }));
+}
+/** The partner's own code, money off and who joined with the code. */
+export async function getMyReferral(signal?: AbortSignal): Promise<ReferralOverview> {
+  return referralOverview.parse(await get('/partner/billing/referral', signal));
+}
+export async function applyMyReferralCode(code: string): Promise<ReferralOverview> {
+  return referralOverview.parse(await post('/partner/billing/referral/use-code', { code }));
 }
 
 /** The partner's own plan: what it pays the platform. */

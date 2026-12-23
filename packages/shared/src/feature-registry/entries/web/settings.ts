@@ -440,6 +440,41 @@ export const settingsEntries: FeatureEntry[] = [
     },
   }),
   e({
+    id: 'web.settings.refer',
+    route: '/settings/refer',
+    allOf: SV,
+    clientSideOnly: true,
+    related: ['web.settings.billing'],
+    en: {
+      title: 'Refer and earn',
+      description: 'Share your code with another business. You both get money off your bills.',
+      synonyms: ['referral', 'referral code', 'invite a friend', 'refer a friend', 'discount on my bill', 'money off', 'reward', 'recommend', 'promo code'],
+      guide: {
+        steps: [
+          'Open Settings, then Refer and earn.',
+          'Copy your code, or choose Share on WhatsApp.',
+          'When the new customer pays their first bill, you get money off your next bill.',
+          'New here yourself? Enter the code of the one who told you, before your first payment.',
+        ],
+        tips: ['It is money off your bills only, never cash.', 'The page is there while the offer is running and you pay us directly.'],
+      },
+    },
+    hi: {
+      title: 'रेफ़र करें और कमाएँ',
+      description: 'अपना कोड दूसरे व्यापार को दें। आप दोनों को बिल पर छूट मिलती है।',
+      synonyms: ['रेफ़रल', 'रेफ़रल कोड', 'दोस्त को बुलाएँ', 'बिल पर छूट', 'इनाम', 'referral', 'refer a friend', 'promo code'],
+      guide: {
+        steps: [
+          'सेटिंग्स खोलें, फिर रेफ़र करें और कमाएँ।',
+          'अपना कोड कॉपी करें, या WhatsApp पर भेजें चुनें।',
+          'नया ग्राहक पहला बिल चुकाएगा तो आपके अगले बिल पर छूट मिलेगी।',
+          'आप खुद नए हैं? पहले भुगतान से पहले बताने वाले का कोड डालें।',
+        ],
+        tips: ['यह सिर्फ़ बिल पर छूट है, नकद नहीं।', 'यह पेज तब दिखता है जब ऑफ़र चालू हो और आप हमें सीधे भुगतान करते हों।'],
+      },
+    },
+  }),
+  e({
     id: 'web.settings.billing',
     route: '/settings/billing',
     allOf: SV,

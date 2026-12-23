@@ -45,7 +45,7 @@ const SUB_FROM = `
     LEFT JOIN partners pt ON pt.id = s.partner_id
     LEFT JOIN companies co ON co.id = s.company_id
     CROSS JOIN LATERAL (
-      SELECT min(i.due_on) FILTER (WHERE i.kind = 'period') AS oldest_due, COALESCE(sum(i.total), 0)::numeric(18,2) AS amount_due
+      SELECT min(i.due_on) FILTER (WHERE i.kind = 'period') AS oldest_due, COALESCE(sum(i.total - i.credit_applied), 0)::numeric(18,2) AS amount_due
         FROM billing_invoices i WHERE i.subscription_id = s.id AND i.status = 'open') d
     CROSS JOIN LATERAL (
       SELECT COALESCE((SELECT b.grace_days FROM billing_settings b WHERE b.issuer_type = s.issuer_type AND b.issuer_id IS NOT DISTINCT FROM s.issuer_id), 30) AS grace_days) g
@@ -274,9 +274,12 @@ export interface BillRow {
   tax_rate: string | null;
   tax_amount: string;
   total: string;
+  credit_applied: string;
+  /** `total` less the credit: what the customer pays. */
+  payable: string;
   currency: string;
   paid_on: string | null;
-  paid_via: 'gateway' | 'manual' | null;
+  paid_via: 'gateway' | 'manual' | 'credit' | null;
   payment_reference: string | null;
   void_reason: string | null;
   seller_name: string | null;
@@ -287,7 +290,7 @@ export interface BillRow {
 const BILL_SELECT = `
   SELECT i.id, i.issuer_type, i.issuer_id, i.number, i.subscription_id, s.subject_type, COALESCE(s.partner_id, s.company_id) AS subject_id, i.subject_name,
          i.plan_id, i.plan_name, i.billing_cycle, i.kind, i.status, i.issued_on::text, i.due_on::text, i.period_start::text, i.period_end::text,
-         i.base_price::text, i.price_per_client::text, i.client_count, i.subtotal::text, i.tax_label, i.tax_rate::text, i.tax_amount::text, i.total::text,
+         i.base_price::text, i.price_per_client::text, i.client_count, i.subtotal::text, i.tax_label, i.tax_rate::text, i.tax_amount::text, i.total::text, i.credit_applied::text, (i.total - i.credit_applied)::text AS payable,
          i.currency, i.paid_on::text, i.paid_via, i.payment_reference, i.void_reason, i.seller_name, i.seller_address, i.seller_tax_id
     FROM billing_invoices i JOIN subscriptions s ON s.id = i.subscription_id`;
 
@@ -354,12 +357,16 @@ export async function insertBill(client: PoolClient, b: NewBill): Promise<string
   return rows[0]!.id;
 }
 
-export async function markBillPaid(client: PoolClient, id: string, p: { paidOn: string; via: 'gateway' | 'manual'; reference: string; period: { start: string; end: string } | null }, userId: string | null): Promise<void> {
+export async function markBillPaid(client: PoolClient, id: string, p: { paidOn: string; via: 'gateway' | 'manual' | 'credit'; reference: string; period: { start: string; end: string } | null }, userId: string | null): Promise<void> {
   await client.query(
     `UPDATE billing_invoices SET status = 'paid', paid_on = $2, paid_via = $3, payment_reference = $4, period_start = COALESCE(period_start, $5), period_end = COALESCE(period_end, $6),
             updated_by = $7, updated_at = now() WHERE id = $1`,
     [id, p.paidOn, p.via, p.reference, p.period?.start ?? null, p.period?.end ?? null, userId],
   );
+}
+
+export async function setCredit(client: PoolClient, id: string, amount: string): Promise<void> {
+  await client.query('UPDATE billing_invoices SET credit_applied = $2 WHERE id = $1', [id, amount]);
 }
 
 export async function voidBill(client: PoolClient, id: string, reason: string, userId: string | null): Promise<void> {

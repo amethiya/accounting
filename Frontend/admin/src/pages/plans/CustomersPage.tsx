@@ -1,3 +1,4 @@
+import { normalizeReferralCode, REFERRAL_CODE_PATTERN } from '@books/shared';
 import type { PlanAudience, SubscriptionState, SubscriptionSummary } from '@books/shared';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Plus, SearchX, Users } from 'lucide-react';
@@ -15,7 +16,7 @@ import { translateApiError, useAppTranslation } from '../../shared/i18n/index.js
 import { formatDate } from '../../shared/lib/dates.js';
 import { formatMoney } from '../../shared/lib/money.js';
 import {
-  Alert, Button, Combobox, DataTable, Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, EmptyState, FormField, RadioCards, Select, toast,
+  Alert, Button, Combobox, DataTable, Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, EmptyState, FormField, Input, RadioCards, Select, toast,
 } from '../../shared/ui/index.js';
 import type { DataTableProps } from '../../shared/ui/index.js';
 
@@ -117,6 +118,7 @@ export function GivePlanDialog({ onClose }: { onClose: () => void }) {
   const [planId, setPlanId] = useState('');
   const [start, setStart] = useState<'trial' | 'bill_now'>('trial');
   const [search, setSearch] = useState('');
+  const [codeText, setCodeText] = useState('');
   const [tried, setTried] = useState(false);
   const q = useDeferredValue(search.trim());
   const customers = useQuery({ queryKey: [...BILLING_KEY, 'candidates', kind, q], queryFn: ({ signal }) => listPlanCandidates(kind, q, signal), placeholderData: (previous) => previous });
@@ -126,8 +128,11 @@ export function GivePlanDialog({ onClose }: { onClose: () => void }) {
   const hasTrial = plan === undefined || plan.trialDays > 0;
   const startWith = hasTrial ? start : 'bill_now';
 
+  const code = normalizeReferralCode(codeText);
+  const codeOk = code === '' || REFERRAL_CODE_PATTERN.test(code);
+
   const create = useMutation({
-    mutationFn: () => createSubscription({ subjectType: kind, subjectId: customer!, planId, start: startWith }),
+    mutationFn: () => createSubscription({ subjectType: kind, subjectId: customer!, planId, start: startWith, ...(code === '' ? {} : { referralCode: code }) }),
     onSuccess: (subscription) => {
       void queryClient.invalidateQueries({ queryKey: BILLING_KEY });
       toast({ tone: 'success', title: t('plans:customers.given') });
@@ -178,6 +183,9 @@ export function GivePlanDialog({ onClose }: { onClose: () => void }) {
             { value: 'bill_now', label: t('plans:customers.startBill'), description: t('plans:customers.startBillHint') },
           ]}
         />
+        <FormField label={t('plans:customers.code')} hint={t('plans:customers.codeHint')} {...(tried && !codeOk ? { error: t('plans:customers.codeError') } : {})}>
+          <Input value={codeText} maxLength={20} autoComplete="off" onChange={(e) => setCodeText(e.target.value)} />
+        </FormField>
         <DialogFooter>
           <Button variant="secondary" onClick={onClose} disabled={create.isPending}>
             {t('common:actions.cancel')}
@@ -186,7 +194,7 @@ export function GivePlanDialog({ onClose }: { onClose: () => void }) {
             loading={create.isPending}
             onClick={() => {
               setTried(true);
-              if (customer && planId) create.mutate();
+              if (customer && planId && codeOk) create.mutate();
             }}
           >
             {t('plans:customers.give')}
