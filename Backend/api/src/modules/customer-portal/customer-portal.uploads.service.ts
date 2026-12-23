@@ -188,6 +188,7 @@ export async function commitUpload(ctx: PortalCtx, fields: PortalUploadFields, u
     if (ctx.via.scopeType === 'company') emitPortalEvent(ctx.client, { kind: 'papers_sent', companyId: ctx.companyId, actorId: ctx.actor.userId, count: kept.length, period: fields.period });
   }
   const rows = await repo.findMany(ctx.client, { companyId: ctx.companyId }, kept);
+  rows.sort((a, b) => kept.indexOf(a.id) - kept.indexOf(b.id));
   return { response: { files: await viewsOf(ctx, rows), duplicates }, drop };
 }
 

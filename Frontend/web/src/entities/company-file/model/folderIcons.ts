@@ -4,6 +4,7 @@ import {
   ChartNoAxesCombined,
   Folder,
   Handshake,
+  Inbox,
   Landmark,
   MessagesSquare,
   Percent,
@@ -28,4 +29,5 @@ export const FOLDER_ICONS: Record<FileFolder, LucideIcon> = {
   bank_statements: ReceiptIndianRupee,
   gst_2b: Percent,
   request_files: MessagesSquare,
+  customer_uploads: Inbox,
 };

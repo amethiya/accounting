@@ -1,4 +1,5 @@
 import {
+  canReceiveEmail,
   NOTIFICATION_DEFAULTS,
   NOTIFICATION_KIND_TOPIC,
   NOTIFICATION_TOPICS,
@@ -194,7 +195,8 @@ export async function deliverEmail(pool: Pool, ids: string[], send: (message: Ma
       { companyIds: rows.flatMap((r) => r.companyId ?? []), firmIds: rows.flatMap((r) => r.caFirmId ?? []) },
       { userId: null, scopeType: 'platform', companyId: null, partnerId: null, caFirmId: null },
     );
-    const open = to?.active
+    // Someone who signs in with a mobile number has no mailbox; their alerts stay in the app.
+    const open = to?.active && canReceiveEmail(to.email)
       ? rows.filter((r) => r.userId === first.userId && (!r.companyId || reach.companyIds.includes(r.companyId)) && (!r.caFirmId || reach.firmIds.includes(r.caFirmId)))
       : [];
     if (to && open.length > 0) {

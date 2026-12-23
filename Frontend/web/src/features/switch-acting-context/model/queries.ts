@@ -1,6 +1,8 @@
 import type { MyScopeEntry } from '@books/shared';
 import { keepPreviousData, useInfiniteQuery, useQuery } from '@tanstack/react-query';
 
+import { usualPeriod } from '../../../entities/customer-paper/index.js';
+import { listPortalCustomers } from '../../../shared/api/customerPortal.js';
 import { discoverCompanies, getCompanyWithVia, listMyScopes } from '../../../shared/api/practice.js';
 
 /** Rows per page of the switcher's company list (T-0603 D5). */
@@ -13,6 +15,7 @@ export const SWITCHER_PAGE_SIZE = 20;
 export const switcherKeys = {
   scopes: ['switcher', 'scopes'] as const,
   company: (id: string) => ['switcher', 'company', id] as const,
+  newPapers: (firmId: string) => ['switcher', 'new-papers', firmId] as const,
   companies: (search: string) => ['switcher', 'companies', search] as const,
 };
 
@@ -61,5 +64,16 @@ export function useCompanySearch(search: string, enabled: boolean) {
     placeholderData: keepPreviousData,
     refetchOnMount: 'always',
     staleTime: 0,
+  });
+}
+
+/** The firm's customers with the most new papers waiting. A role that may not see papers simply gets no such group. */
+export function useCustomersWithNewPapers(firmId: string | null, count: number, enabled: boolean) {
+  return useQuery({
+    queryKey: switcherKeys.newPapers(firmId ?? ''),
+    queryFn: ({ signal }) => listPortalCustomers(firmId ?? '', { period: usualPeriod(), show: 'new_papers', sort: 'most_new', pageSize: count }, signal),
+    enabled: enabled && firmId !== null,
+    retry: false,
+    staleTime: 30_000,
   });
 }
