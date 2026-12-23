@@ -12,6 +12,7 @@ import './reports.stock.definitions.js';
 import './reports.banking.definitions.js';
 import './reports.party.definitions.js';
 import './reports.tax-filing.definitions.js';
+import './reports.ca-format.definitions.js';
 
 export function ensureDefinitionsLoaded(): void {
   // Nothing to do: the imports above ran when this module was first evaluated.

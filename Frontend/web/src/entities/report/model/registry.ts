@@ -28,6 +28,7 @@ export const REPORT_REGISTRY: Partial<Record<ReportKey, ReportRegistryEntry>> = 
   entry('journal_register', '/reports/journal-register'),
   entry('profit_and_loss', '/reports/profit-and-loss'),
   entry('balance_sheet', '/reports/balance-sheet'),
+  entry('balance_sheet_ca', '/reports/balance-sheet-ca'),
   entry('cash_flow', '/reports/cash-flow'),
   entry('sales_register', '/reports/sales-register'),
   entry('sales_returns_register', '/reports/sales-returns'),

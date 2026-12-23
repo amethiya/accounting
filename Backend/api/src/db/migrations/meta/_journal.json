@@ -486,6 +486,13 @@
       "breakpoints": true
     },
     {
+      "idx": 91,
+      "version": "7",
+      "when": 1787483700091,
+      "tag": "0091_ca_balance_sheet",
+      "breakpoints": true
+    },
+    {
       "idx": 92,
       "version": "7",
       "when": 1787483700092,

@@ -48,6 +48,7 @@ export const REPORT_ACCESS: Record<ReportKey, Row> = {
   trial_balance: profit,
   profit_and_loss: profit,
   balance_sheet: profit,
+  balance_sheet_ca: profit,
   cash_flow: profit,
   party_statement: profit,
   balance_confirmation: profit,

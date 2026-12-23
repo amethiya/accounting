@@ -5,6 +5,7 @@ export * from './SalesRegisterPages.js';
 export * from './PurchaseRegisterPages.js';
 export * from './ExpenseRegisterPages.js';
 export * from './FinancialStatementPages.js';
+export * from './CaBalanceSheetPage.js';
 export * from './OutstandingLayout.js';
 export * from './OutstandingPages.js';
 export * from './DueDatesPage.js';

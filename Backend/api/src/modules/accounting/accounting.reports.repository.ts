@@ -608,3 +608,32 @@ export async function listPostedLinesByLedger(
   }
   return out;
 }
+
+// ------------------------------------------------- T-5801: balance sheet in the CA format
+
+export interface MovementWithContraRow {
+  ledgerId: string;
+  debit: string;
+  credit: string;
+  sourceType: string | null;
+  contraLedgerIds: string[];
+}
+
+/** Every posted line of some ledgers in a range, with the ledgers on the other side of its voucher. */
+export async function listMovementsWithContra(
+  client: PoolClient,
+  companyId: string,
+  q: { from: string; to: string; ledgerIds: string[] },
+): Promise<MovementWithContraRow[]> {
+  const { rows } = await client.query<{ ledger_id: string; debit: string; credit: string; source_type: string | null; contra: string[] }>(
+    `SELECT p.ledger_id, p.debit::text, p.credit::text, v.source_type,
+            ARRAY(SELECT DISTINCT o.ledger_id FROM posted_voucher_lines o
+                   WHERE o.company_id = p.company_id AND o.voucher_id = p.voucher_id
+                     AND (CASE WHEN p.debit > 0 THEN o.credit ELSE o.debit END) > 0)::text[] AS contra
+       FROM posted_voucher_lines p JOIN vouchers v ON v.company_id = p.company_id AND v.id = p.voucher_id
+      WHERE p.company_id = $1 AND p.ledger_id = ANY($4::uuid[]) AND p.voucher_date BETWEEN $2::date AND $3::date
+      ORDER BY p.voucher_date, p.voucher_id, p.line_no`,
+    [companyId, q.from, q.to, q.ledgerIds],
+  );
+  return rows.map((r) => ({ ledgerId: r.ledger_id, debit: r.debit, credit: r.credit, sourceType: r.source_type, contraLedgerIds: r.contra }));
+}

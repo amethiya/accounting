@@ -1272,6 +1272,9 @@ export const ERROR_CATALOG = {
   FIRM_FEE_SETTINGS_MISSING: { code: C.CONFLICT, status: 409, en: "Choose the firm's own company and the service to bill first." },
   FIRM_FEE_VERSION_CONFLICT: { code: C.CONFLICT, status: 409, en: 'Someone else changed this just now. Refresh and try again.' },
   FIRM_FEE_MONTH_NOT_STARTED: { code: C.VALIDATION_FAILED, status: 422, en: 'This month has not started yet, so it cannot be billed.' },
+  // ------------------------------------------------------------- balance sheet in the CA format (T-5801)
+  CA_FORMAT_LEDGER_INVALID: { code: C.VALIDATION_FAILED, status: 422, en: 'Only ledgers of the balance sheet can be moved to another line.' },
+  CA_FORMAT_NOTE_CONFLICT: { code: C.CONFLICT, status: 409, en: 'Someone else changed this note. Refresh and try again.' },
   TASK_RULE_NOT_FOUND: { code: C.NOT_FOUND, status: 404, en: 'Repeating work not found.' },
   TASK_RULE_NOT_ALLOWED: { code: C.FORBIDDEN, status: 403, en: 'Only the firm owner can set up repeating work, because it creates tasks for every client.' },
   TASK_RULE_LIMIT: { code: C.CONFLICT, status: 409, en: 'A firm can have at most {{max}} kinds of repeating work. Delete one you no longer use.' },

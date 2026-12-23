@@ -133,6 +133,10 @@
       "title": "Balance sheet",
       "description": "Assets, liabilities and capital as on a date."
     },
+    "balance_sheet_ca": {
+      "title": "Balance sheet (CA format)",
+      "description": "The layout ICAI advises for shops and partnerships, with notes and last year beside it."
+    },
     "cash_flow": {
       "title": "Cash flow",
       "description": "Where cash came from and where it went in a period."
@@ -1172,5 +1176,146 @@
     "received": "Interest received",
     "receivedTotal": "Total received",
     "noLedgers": "No ledger here."
+  },
+  "caFormat": {
+    "side": {
+      "liability": "I. Owners' funds and liabilities",
+      "asset": "II. Assets"
+    },
+    "section": {
+      "owners_funds": "1. Owners' funds",
+      "non_current_liabilities": "2. Non-current liabilities",
+      "current_liabilities": "3. Current liabilities",
+      "non_current_assets": "1. Non-current assets",
+      "current_assets": "2. Current assets"
+    },
+    "sectionTotal": {
+      "owners_funds": "Total owners' funds",
+      "non_current_liabilities": "Total non-current liabilities",
+      "current_liabilities": "Total current liabilities",
+      "non_current_assets": "Total non-current assets",
+      "current_assets": "Total current assets"
+    },
+    "head": {
+      "owners_capital": "Owners' capital account",
+      "owners_current": "Owners' current account",
+      "reserves_surplus": "Reserves and surplus",
+      "long_term_borrowings": "Long-term borrowings",
+      "deferred_tax_liability": "Deferred tax liabilities (net)",
+      "other_long_term_liabilities": "Other long-term liabilities",
+      "long_term_provisions": "Long-term provisions",
+      "short_term_borrowings": "Short-term borrowings",
+      "trade_payables": "Trade payables",
+      "other_current_liabilities": "Other current liabilities",
+      "short_term_provisions": "Short-term provisions",
+      "property_plant_equipment": "Property, plant and equipment",
+      "intangible_assets": "Intangible assets",
+      "capital_work_in_progress": "Capital work-in-progress",
+      "intangibles_under_development": "Intangible assets under development",
+      "non_current_investments": "Non-current investments",
+      "deferred_tax_asset": "Deferred tax assets (net)",
+      "long_term_loans_advances": "Long-term loans and advances",
+      "other_non_current_assets": "Other non-current assets",
+      "current_investments": "Current investments",
+      "inventories": "Inventories",
+      "trade_receivables": "Trade receivables",
+      "cash_bank": "Cash and bank balances",
+      "short_term_loans_advances": "Short-term loans and advances",
+      "other_current_assets": "Other current assets"
+    },
+    "text": {
+      "policies": "Accounting policies",
+      "borrowings": "Terms of borrowings",
+      "msme": "Dues to micro and small businesses (MSME)",
+      "contingent": "Contingent liabilities and commitments",
+      "other": "Other information"
+    },
+    "row": {
+      "total": "Total",
+      "notes": "Notes to the balance sheet",
+      "opening": "Opening balance",
+      "closing": "Closing balance",
+      "introduced": "Capital introduced",
+      "interest": "Interest on capital",
+      "remuneration": "Remuneration",
+      "withdrawals": "Withdrawals",
+      "share": "Share of profit or loss",
+      "additions": "Additions",
+      "deductions": "Disposals and other deductions",
+      "depreciation": "Depreciation",
+      "closing_stock": "Closing stock",
+      "profit_previous": "Profit and loss, previous years",
+      "profit_current": "Profit and loss for the year",
+      "profit_transferred": "Transferred to owners or reserves",
+      "opening_difference": "Difference in opening balances",
+      "cash_in_hand": "Cash in hand",
+      "banks": "Balances with banks",
+      "secured": "Secured",
+      "unsecured": "Unsecured",
+      "others": "Others",
+      "payables": "Dues to suppliers",
+      "receivables": "Dues from customers",
+      "receivables_over_six_months": "Due for more than six months",
+      "receivables_other": "Others"
+    },
+    "col": {
+      "particulars": "Particulars",
+      "note": "Note"
+    },
+    "year": "Financial year",
+    "noYear": "There is no financial year to show yet.",
+    "empty": "There are no balances in this year yet.",
+    "openNote": "Go to note {{no}}",
+    "carried": "Carried forward from {{year}}. Save it here to change it for this year only.",
+    "footnote": "Laid out as the Institute of Chartered Accountants of India (ICAI) advises for businesses that are not companies. Balances on the other side of a line, such as an advance from a customer, are shown as what they are, so the total can be higher than in the ordinary balance sheet. Have a Chartered Accountant check it before use.",
+    "checks": {
+      "title": "What your CA should check",
+      "none": "Nothing stands out. A CA should still check it before use.",
+      "more_one": " and {{count}} more",
+      "more_other": " and {{count}} more"
+    },
+    "check": {
+      "entity_company": "This business is a company. Companies must use the format in Schedule III of the Companies Act, not this one.",
+      "entity_llp": "This business is an LLP. ICAI has separate guidance for LLPs, so the headings and notes may differ.",
+      "entity_missing": "The type of business is not set in the company profile. This format is for proprietors and partnerships.",
+      "opening_difference": "The opening balances do not add up. The difference is shown as its own line until they are corrected.",
+      "suspense": "There is money in a suspense account that should be moved to the right ledger.",
+      "profit_not_transferred": "The year's profit or loss has not been handed to the owners yet. Close the year to share it between them.",
+      "year_not_over": "The year is not over, so these figures will still change.",
+      "previous_from_openings": "Last year's figures are the opening balances entered here, so they have no movements. Compare them with last year's signed accounts.",
+      "capital_unclear": "Some entries in the owners' accounts could not be told apart. Check what is shown as introduced and withdrawn.",
+      "negative_line": "These lines are negative. A ledger may belong on another line.",
+      "other_side": "These balances are on the opposite side from usual, so they are shown on the other side of the balance sheet.",
+      "receivables_age_unknown": "Money due for more than six months cannot be shown, because some receipts are not set against invoices.",
+      "policies_missing": "The accounting policies are not written.",
+      "borrowings_missing": "The security, repayment terms and guarantees of the loans are not written.",
+      "msme_missing": "What is owed to micro and small businesses is not written.",
+      "contingent_missing": "Contingent liabilities (possible dues such as guarantees or tax disputes) are not written. Write 'None' if there are none."
+    },
+    "move": {
+      "title": "Move a ledger",
+      "description": "Choose the line of the balance sheet a ledger should appear on. The books do not change, and it stays there every year.",
+      "ledger": "Ledger",
+      "line": "Show it under",
+      "liability": "liabilities",
+      "asset": "assets",
+      "submit": "Move",
+      "done": "Ledger moved",
+      "moved": "Ledgers you moved",
+      "back": "Put back",
+      "backOf": "Put {{name}} back"
+    },
+    "write": {
+      "title": "Write notes",
+      "description": "For {{year}}. What the books cannot say on their own.",
+      "done": "Notes saved",
+      "hint": {
+        "policies": "How the accounts are kept: basis of accounting, stock, depreciation, income.",
+        "borrowings": "For each loan: security given, how it is repaid, and who guaranteed it.",
+        "msme": "How much is owed to micro and small businesses, and any interest due to them.",
+        "contingent": "Guarantees, disputed tax and claims, and capital commitments. Write 'None' if there are none.",
+        "other": "Anything else a reader should know."
+      }
+    }
   }
 }

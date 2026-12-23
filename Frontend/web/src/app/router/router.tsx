@@ -201,6 +201,7 @@ const InterestChargesSummaryPage = page(loadReports, 'InterestChargesSummaryPage
 const ItrPackPage = page(loadReports, 'ItrPackPage');
 const ProfitAndLossPage = page(loadReports, 'ProfitAndLossPage');
 const BalanceSheetPage = page(loadReports, 'BalanceSheetPage');
+const CaBalanceSheetPage = page(loadReports, 'CaBalanceSheetPage');
 const CashFlowPage = page(loadReports, 'CashFlowPage');
 const AccountingLayout = page(loadAccounting, 'AccountingLayout');
 const AccountingSettingsPage = page(loadAccounting, 'AccountingSettingsPage');
@@ -867,6 +868,14 @@ const router = createBrowserRouter([
         element: (
           <RequirePermission permission="reports.view" allOf={PROFIT_FIGURE_KEYS}>
             <BalanceSheetPage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'reports/balance-sheet-ca',
+        element: (
+          <RequirePermission permission="reports.view" allOf={PROFIT_FIGURE_KEYS}>
+            <CaBalanceSheetPage />
           </RequirePermission>
         ),
       },

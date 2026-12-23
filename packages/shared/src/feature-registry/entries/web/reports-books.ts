@@ -213,6 +213,49 @@ export const reportsBooksEntries: FeatureEntry[] = [
   },
   {
     ...webEntry({
+      id: 'web.reports.balance_sheet_ca',
+      category: 'reports',
+      route: '/reports/balance-sheet-ca',
+      allOf: PROFIT,
+      related: ['web.reports.balance_sheet', 'web.reports.profit_and_loss'],
+      en: {
+        title: 'Balance sheet (CA format)',
+        description: 'The balance sheet in the layout ICAI advises for proprietors and partnerships, with notes and last year beside it.',
+        synonyms: ['CA format balance sheet', 'ICAI format', 'notes to accounts', 'non-corporate financial statements', 'partnership balance sheet', 'proprietor balance sheet'],
+        guide: {
+          steps: [
+            'Open Reports, then Balance sheet (CA format).',
+            'Pick the financial year.',
+            'Read what your CA should check at the top.',
+            'If a ledger is on the wrong line, press Move a ledger and choose the right one.',
+            'Press Write notes for the accounting policies, loan terms and other notes the books cannot fill in.',
+            'Use Export or Print. The file holds the statement and all its notes.',
+          ],
+          tips: ['Moving a ledger changes only this statement, never the books.', 'Have a Chartered Accountant check it before you use it.'],
+        },
+      },
+      hi: {
+        title: 'बैलेंस शीट (CA प्रारूप)',
+        description: 'एकल स्वामी और साझेदारी के लिए ICAI के सुझाए प्रारूप में बैलेंस शीट, टिप्पणियों और पिछले वर्ष के साथ।',
+        synonyms: ['CA प्रारूप', 'ICAI प्रारूप', 'खातों की टिप्पणियाँ', 'saajhedari balance sheet', 'CA format wali balance sheet'],
+        guide: {
+          steps: [
+            'Reports खोलें, फिर बैलेंस शीट (CA प्रारूप)।',
+            'वित्तीय वर्ष चुनें।',
+            'सबसे ऊपर पढ़ें कि आपके CA को क्या जाँचना चाहिए।',
+            'कोई लेजर गलत मद में हो तो लेजर बदलें दबाकर सही मद चुनें।',
+            'लेखांकन नीतियाँ, ऋण की शर्तें और अन्य टिप्पणियाँ भरने के लिए टिप्पणियाँ लिखें दबाएँ।',
+            'Export या Print दबाएँ। फ़ाइल में बैलेंस शीट और सभी टिप्पणियाँ होती हैं।',
+          ],
+          tips: ['लेजर बदलने से केवल यह बैलेंस शीट बदलती है, बहीखाते नहीं।', 'उपयोग से पहले चार्टर्ड अकाउंटेंट से जाँच कराएँ।'],
+        },
+      },
+    }),
+    kind: 'report',
+    reportKey: 'balance_sheet_ca',
+  },
+  {
+    ...webEntry({
       id: 'web.reports.cash_flow',
       category: 'reports',
       route: '/reports/cash-flow',

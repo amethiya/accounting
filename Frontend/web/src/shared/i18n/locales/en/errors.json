@@ -654,6 +654,8 @@
     "FIRM_FEE_SETTINGS_MISSING": "Choose the firm's own company and the service to bill first.",
     "FIRM_FEE_VERSION_CONFLICT": "Someone else changed this just now. Refresh and try again.",
     "FIRM_FEE_MONTH_NOT_STARTED": "This month has not started yet, so it cannot be billed.",
+    "CA_FORMAT_LEDGER_INVALID": "Only ledgers of the balance sheet can be moved to another line.",
+    "CA_FORMAT_NOTE_CONFLICT": "Someone else changed this note. Refresh and try again.",
     "TASK_RULE_NOT_FOUND": "Repeating work not found.",
     "TASK_RULE_NOT_ALLOWED": "Only the firm owner can set up repeating work, because it creates tasks for every client.",
     "TASK_RULE_LIMIT": "A firm can have at most {{max}} kinds of repeating work. Delete one you no longer use.",
