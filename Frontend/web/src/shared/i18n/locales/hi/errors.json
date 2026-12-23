@@ -578,7 +578,12 @@
     "BILLING_PAID_ON_INVALID": "भुगतान की तारीख भविष्य की या बिल की तारीख से पहले की नहीं हो सकती।",
     "BILLING_SETTINGS_VERSION_CONFLICT": "किसी और ने बिलिंग सेटिंग बदली है। पेज दोबारा खोलकर कोशिश करें।",
     "BILLING_ONLINE_PAYMENT_OFF": "ऑनलाइन भुगतान चालू नहीं है। बिल पर दिए भुगतान विवरण इस्तेमाल करें।",
-    "BILLING_WEBHOOK_INVALID": "भुगतान की सूचना मान्य नहीं है।"
+    "BILLING_WEBHOOK_INVALID": "भुगतान की सूचना मान्य नहीं है।",
+    "PLAN_FEATURE_NOT_OWNED": "इनमें से एक सुविधा आपके अपने प्लान में नहीं है, इसलिए आप उसे बेच नहीं सकते।",
+    "PLAN_LIMIT_NOT_OWNED": "आपका अपना प्लान यहाँ {{max}} तक की अनुमति देता है, इसलिए क्लाइंट का प्लान इससे ज़्यादा नहीं दे सकता।",
+    "BILLING_HOUSE_COMPANY_INVALID": "अपनी किसी चालू कंपनी को चुनें।",
+    "BILLING_FEE_ALREADY_INVOICED": "बिल {{number}} का इनवॉइस पहले से है। सूची फिर से लोड करें।",
+    "BILLING_FEE_CLIENT_STATE_MISSING": "{{client}} का राज्य नहीं भरा है। उस कंपनी की प्रोफ़ाइल में भरें: GST निकालने के लिए यह ज़रूरी है।"
   },
   "param": {
     "linkedKind": {

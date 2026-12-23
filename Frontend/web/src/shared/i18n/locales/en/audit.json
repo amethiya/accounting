@@ -209,7 +209,8 @@
     "plans_bill_issued": "Plan bill made",
     "plans_bill_paid": "Plan bill paid",
     "plans_bill_voided": "Plan bill cancelled",
-    "plans_bill_payment_unapplied": "Payment received but not matched to a bill"
+    "plans_bill_payment_unapplied": "Payment received but not matched to a bill",
+    "plans_bill_fee_invoiced": "GST invoice drafted for a client's bill"
   },
   "field": {
     "gstin": "GSTIN",

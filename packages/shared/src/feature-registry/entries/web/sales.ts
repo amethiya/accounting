@@ -346,6 +346,41 @@ export const salesEntries: FeatureEntry[] = [
     },
   }),
   webEntry({
+    id: 'web.sales.client_fees',
+    category: 'sales',
+    route: '/sales/client-fees',
+    allOf: VIEW,
+    related: ['web.sales.invoices'],
+    en: {
+      title: 'Client fees',
+      description: 'For accounting firms: turn the fees you bill your clients into GST invoices in your own books.',
+      synonyms: ['invoice my clients', 'firm fees', 'bill clients', 'subscription fee invoice', 'plan fee invoice', 'GST invoice for fees'],
+      guide: {
+        steps: [
+          'Open your own firm\'s company, then Sales, then Client fees.',
+          'Tick the bills to invoice.',
+          'Choose the Service item for your fee. Its GST rate is used.',
+          'Choose Make draft invoices, then check and post each draft.',
+        ],
+        tips: ['The tab appears only in the company chosen under Plans, Billing settings in the admin portal.', 'Nothing is posted for you: every invoice starts as a draft.'],
+      },
+    },
+    hi: {
+      title: 'क्लाइंट फ़ीस',
+      description: 'अकाउंटिंग फर्म के लिए: क्लाइंट को भेजे फ़ीस बिल को अपनी किताबों में GST इनवॉइस बनाएँ।',
+      synonyms: ['क्लाइंट की फ़ीस', 'फर्म की फ़ीस', 'फ़ीस का इनवॉइस', 'client fee invoice', 'bill clients'],
+      guide: {
+        steps: [
+          'अपनी फर्म की कंपनी खोलें, फिर Sales, फिर Client fees।',
+          'जिन बिलों का इनवॉइस बनाना है उन्हें चुनें।',
+          'अपनी फ़ीस का सर्विस आइटम चुनें। उसी की GST दर लगेगी।',
+          'ड्राफ़्ट इनवॉइस बनाएँ, फिर हर ड्राफ़्ट जाँचकर पोस्ट करें।',
+        ],
+        tips: ['यह टैब सिर्फ़ उस कंपनी में दिखता है जो एडमिन पोर्टल की बिलिंग सेटिंग्स में चुनी गई है।', 'कुछ भी अपने आप पोस्ट नहीं होता: हर इनवॉइस पहले ड्राफ़्ट होता है।'],
+      },
+    },
+  }),
+  webEntry({
     id: 'web.sales.recurring',
     category: 'sales',
     route: '/sales/recurring',

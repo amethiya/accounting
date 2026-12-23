@@ -578,7 +578,12 @@
     "BILLING_PAID_ON_INVALID": "The payment date can't be in the future or before the bill date.",
     "BILLING_SETTINGS_VERSION_CONFLICT": "Someone else changed the billing settings. Reload and try again.",
     "BILLING_ONLINE_PAYMENT_OFF": "Online payment is not switched on. Use the payment details on the bill.",
-    "BILLING_WEBHOOK_INVALID": "The payment notification is not valid."
+    "BILLING_WEBHOOK_INVALID": "The payment notification is not valid.",
+    "PLAN_FEATURE_NOT_OWNED": "Your own plan doesn't include one of these features, so you can't sell it.",
+    "PLAN_LIMIT_NOT_OWNED": "Your own plan allows {{max}} here, so a client's plan can't allow more.",
+    "BILLING_HOUSE_COMPANY_INVALID": "Choose one of your own active companies.",
+    "BILLING_FEE_ALREADY_INVOICED": "Bill {{number}} already has an invoice. Reload the list.",
+    "BILLING_FEE_CLIENT_STATE_MISSING": "The state of {{client}} isn't filled in. Add it in that company's profile: the invoice needs it to work out the GST."
   },
   "param": {
     "linkedKind": {

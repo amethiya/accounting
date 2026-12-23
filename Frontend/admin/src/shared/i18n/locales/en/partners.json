@@ -44,13 +44,15 @@
       "firm": "The firm",
       "address": "Address and name",
       "owner": "The owner",
-      "review": "Check and create"
+      "review": "Check and create",
+      "plan": "Plan"
     },
     "stepHint": {
       "firm": "The accounting firm that will offer the product to its clients.",
       "address": "Where the firm's clients sign in, and the product name they see.",
       "owner": "This person gets an email with a link to join. They run the partner and its firm.",
-      "review": "This creates the firm and emails the owner."
+      "review": "This creates the firm and emails the owner.",
+      "plan": "What the firm pays you. You can also decide later."
     },
     "name": "Firm's name",
     "registration": "Registration number",
@@ -72,6 +74,18 @@
       "next": "Next, add the firm's logo and colours. The owner can also do this after joining.",
       "brand": "Add logo and colours",
       "open": "Open the partner"
+    },
+    "plan": {
+      "label": "Plan",
+      "hint": "Only plans on sale for accounting firms are listed.",
+      "none": "No plan yet: nothing is limited or billed",
+      "nothing": "No plan for accounting firms is on sale yet. You can add the firm now and give it a plan later.",
+      "start": "Start with",
+      "trial_one": "Free trial, {{count}} day",
+      "trial_other": "Free trial, {{count}} days",
+      "trialHint": "The first bill comes when the firm chooses to pay.",
+      "bill": "Paid from today",
+      "billHint": "The first bill is made now."
     }
   },
   "setup": {

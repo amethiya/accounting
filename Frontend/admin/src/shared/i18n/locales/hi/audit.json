@@ -226,7 +226,8 @@
     "plans_bill_paid": "प्लान के बिल का भुगतान हुआ",
     "plans_bill_voided": "प्लान का बिल रद्द हुआ",
     "plans_bill_payment_unapplied": "भुगतान मिला पर किसी बिल से मेल नहीं खाया",
-    "plans_settings_updated": "बिलिंग सेटिंग्स बदलीं"
+    "plans_settings_updated": "बिलिंग सेटिंग्स बदलीं",
+    "plans_bill_fee_invoiced": "क्लाइंट के बिल का GST इनवॉइस ड्राफ़्ट बना"
   },
   "field": {
     "gstin": "GSTIN",

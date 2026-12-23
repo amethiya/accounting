@@ -60,8 +60,8 @@ export const ADMIN_FEATURES: FeatureEntry[] = [
     text: {
       en: {
         title: 'Plans',
-        description: 'What you sell: prices, free trials, features and limits. Partners see their own plan and bills here.',
-        synonyms: ['subscription plans', 'pricing', 'packages', 'tiers', 'set price', 'free trial', 'plan limits', 'my plan'],
+        description: 'What you sell: prices, free trials, features and limits. Partners sell their own plans to their clients here.',
+        synonyms: ['subscription plans', 'pricing', 'packages', 'tiers', 'set price', 'free trial', 'plan limits', 'sell plans to clients'],
         guide: {
           steps: [
             'Open Plans.',
@@ -69,12 +69,12 @@ export const ADMIN_FEATURES: FeatureEntry[] = [
             'Set the price, trial days, features and limits, then save.',
             'Choose Put on sale. Only plans on sale can be given to customers.',
           ],
-          tips: ['A new price applies from each customer\'s next bill.'],
+          tips: ['A new price applies from each customer\'s next bill.', 'A partner can only sell features that are in its own plan.'],
         },
       },
       hi: {
         title: 'प्लान',
-        description: 'आप क्या बेचते हैं: कीमत, मुफ़्त ट्रायल, सुविधाएँ और सीमाएँ। पार्टनर यहाँ अपना प्लान और बिल देखते हैं।',
+        description: 'आप क्या बेचते हैं: कीमत, मुफ़्त ट्रायल, सुविधाएँ और सीमाएँ। पार्टनर यहाँ अपने क्लाइंट को अपने प्लान बेचते हैं।',
         synonyms: ['सदस्यता योजना', 'प्लान', 'कीमत तय करें', 'मुफ़्त ट्रायल', 'pricing plan', 'subscription plan'],
         guide: {
           steps: [
@@ -83,7 +83,37 @@ export const ADMIN_FEATURES: FeatureEntry[] = [
             'कीमत, ट्रायल के दिन, सुविधाएँ और सीमाएँ डालकर सहेजें।',
             'बिक्री पर डालें। सिर्फ़ बिक्री वाले प्लान ग्राहकों को दिए जा सकते हैं।',
           ],
-          tips: ['नई कीमत हर ग्राहक के अगले बिल से लागू होती है।'],
+          tips: ['नई कीमत हर ग्राहक के अगले बिल से लागू होती है।', 'पार्टनर वही सुविधाएँ बेच सकता है जो उसके अपने प्लान में हैं।'],
+        },
+      },
+    },
+  },
+  {
+    id: 'admin.commercial.my_plan',
+    portal: 'admin',
+    kind: 'screen',
+    category: 'commercial',
+    status: 'available',
+    route: '/plans/mine',
+    mode: 'any',
+    allOf: ['plans.view'],
+    text: {
+      en: {
+        title: 'What we pay',
+        description: 'For partners: your own plan, how much of it you use, and your bills.',
+        synonyms: ['my plan', 'our subscription', 'my bills', 'pay our bill', 'plan usage', 'choose a plan'],
+        guide: {
+          steps: ['Open Plans, then What we pay.', 'Check your plan, what is used and any unpaid bill.', 'Choose another plan, or pay a bill, from the same page.'],
+          tips: ['Only partner firms have this page. What you charge your clients is on the other tabs.'],
+        },
+      },
+      hi: {
+        title: 'हम क्या चुकाते हैं',
+        description: 'पार्टनर के लिए: आपका अपना प्लान, उसका इस्तेमाल और आपके बिल।',
+        synonyms: ['मेरा प्लान', 'हमारा बिल', 'प्लान का इस्तेमाल', 'my plan', 'my bills'],
+        guide: {
+          steps: ['प्लान खोलें, फिर हम क्या चुकाते हैं।', 'अपना प्लान, इस्तेमाल और बकाया बिल देखें।', 'यहीं से दूसरा प्लान चुनें या बिल चुकाएँ।'],
+          tips: ['यह पेज सिर्फ़ पार्टनर फर्म के लिए है। क्लाइंट से आप क्या लेते हैं, वह दूसरे टैब पर है।'],
         },
       },
     },
@@ -101,27 +131,27 @@ export const ADMIN_FEATURES: FeatureEntry[] = [
       en: {
         title: 'Customers and their plans',
         description: 'Who has which plan, trials, usage, plan changes and cancellations.',
-        synonyms: ['subscriptions', 'give a plan', 'assign plan', 'extend trial', 'change plan', 'cancel subscription', 'subscribers'],
+        synonyms: ['subscriptions', 'give a plan', 'assign plan', 'extend trial', 'change plan', 'cancel subscription', 'subscribers', 'give plan to many clients', 'bulk plan'],
         guide: {
           steps: [
             'Open Plans, then Customers.',
             'Choose Give a plan and pick the customer, the plan and how it starts.',
             'Open a customer to change the plan, extend the trial or cancel.',
           ],
-          tips: ['Customers without a plan can use everything and are not billed.'],
+          tips: ['Customers without a plan can use everything and are not billed.', 'A partner can tick up to 100 clients and give them one plan together.'],
         },
       },
       hi: {
         title: 'ग्राहक और उनके प्लान',
         description: 'किसके पास कौन सा प्लान है, ट्रायल, इस्तेमाल, प्लान बदलना और रद्द करना।',
-        synonyms: ['सब्सक्रिप्शन', 'प्लान दें', 'ट्रायल बढ़ाएँ', 'प्लान बदलें', 'subscriptions', 'assign plan'],
+        synonyms: ['सब्सक्रिप्शन', 'प्लान दें', 'ट्रायल बढ़ाएँ', 'प्लान बदलें', 'कई क्लाइंट को प्लान', 'subscriptions', 'assign plan'],
         guide: {
           steps: [
             'प्लान खोलें, फिर ग्राहक।',
             'प्लान दें चुनकर ग्राहक, प्लान और शुरुआत चुनें।',
             'प्लान बदलने, ट्रायल बढ़ाने या रद्द करने के लिए ग्राहक खोलें।',
           ],
-          tips: ['बिना प्लान वाले ग्राहक सब कुछ इस्तेमाल कर सकते हैं और उनका बिल नहीं बनता।'],
+          tips: ['बिना प्लान वाले ग्राहक सब कुछ इस्तेमाल कर सकते हैं और उनका बिल नहीं बनता।', 'पार्टनर एक साथ 100 तक क्लाइंट चुनकर एक ही प्लान दे सकता है।'],
         },
       },
     },
@@ -185,7 +215,7 @@ export const ADMIN_FEATURES: FeatureEntry[] = [
             'Enter the tax name and rate your accountant gave you.',
             'Set the days to pay and write how customers can pay, then save.',
           ],
-          tips: ['Changes apply to new bills only.'],
+          tips: ['Changes apply to new bills only.', 'A partner can choose its own company here, so its fees can become GST invoices.'],
         },
       },
       hi: {
@@ -199,7 +229,7 @@ export const ADMIN_FEATURES: FeatureEntry[] = [
             'अपने अकाउंटेंट का बताया टैक्स का नाम और दर डालें।',
             'भुगतान के दिन और तरीका लिखकर सहेजें।',
           ],
-          tips: ['बदलाव सिर्फ़ नए बिलों पर लागू होते हैं।'],
+          tips: ['बदलाव सिर्फ़ नए बिलों पर लागू होते हैं।', 'पार्टनर यहाँ अपनी कंपनी चुन सकता है, ताकि उसकी फ़ीस के GST इनवॉइस बनें।'],
         },
       },
     },

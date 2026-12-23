@@ -3,34 +3,27 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Wallet } from 'lucide-react';
 import { useState } from 'react';
 
-import { CardsLoading, LoadFailed } from './PlansFrame.js';
-import { BILLING_KEY, BillCards, StateChip, SubscriptionFacts, UsageList, usePlanText } from '../../entities/billing/index.js';
+import { CardsLoading, LoadFailed, PlansFrame, useSeller } from './PlansFrame.js';
+import { MY_BILLING_KEY, BillCards, StateChip, SubscriptionFacts, UsageList, usePlanText } from '../../entities/billing/index.js';
 import { cancelMyPlan, chooseMyPlan, getMyBilling, payMyBill } from '../../shared/api/index.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { translateApiError, useAppTranslation } from '../../shared/i18n/index.js';
-import { Alert, Button, ConfirmDialog, EmptyState, PageContainer, PageHeader, SectionCard, StatusChip, toast } from '../../shared/ui/index.js';
+import { Alert, Button, ConfirmDialog, EmptyState, SectionCard, StatusChip, toast } from '../../shared/ui/index.js';
 
-const KEY = [...BILLING_KEY, 'mine'];
+const KEY = MY_BILLING_KEY;
 
-/** `/plans` for a partner: its own plan, use and bills. Selling plans to its clients comes with partner billing (M43). */
+/** `/plans/mine`, partners only: what the partner pays the platform. What it sells to its clients is on the other tabs (M43). */
 export function MyPlanPage() {
   const { t } = useAppTranslation('plans');
-  const allowed = usePermission('plans.view');
+  const canView = usePermission('plans.view');
+  const allowed = useSeller() === 'partner' && canView;
   // The payment page opens in another tab, so what it changed is fetched when this one is looked at again.
   const query = useQuery({ queryKey: KEY, queryFn: ({ signal }) => getMyBilling(signal), enabled: allowed, refetchOnWindowFocus: 'always' });
   return (
-    <PageContainer width="wide">
-      <PageHeader icon={Wallet} title={t('mine.title')} description={t('mine.description')} />
-      {!allowed ? (
-        <EmptyState title={t('noAccess.title')} description={t('noAccess.description')} />
-      ) : query.data ? (
-        <MyPlan overview={query.data} />
-      ) : query.isError ? (
-        <LoadFailed query={query} />
-      ) : (
-        <CardsLoading />
-      )}
-    </PageContainer>
+    <PlansFrame tab="mine">
+      <h2 className="text-lg font-semibold text-text">{t('mine.title')}</h2>
+      {query.data ? <MyPlan overview={query.data} /> : query.isError ? <LoadFailed query={query} /> : <CardsLoading />}
+    </PlansFrame>
   );
 }
 
