@@ -1417,3 +1417,9 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-4712 · Removed the synonym "activity log" (en, hi) from `web.settings.audit` — it is the title of `web.practice.activity` and the registry rejects ambiguous phrases; also dropped "edit log" from the history entry for the same reason.
 - T-4712 · "Open in Audit log" uses `range=custom` with no dates (all time) — the default 30-day window would hide older document history.
 - T-4712 · Activity log uses April as the financial-year start for its "This financial year" preset — a firm has no single company settings.
+
+## T-5201
+- T-5201 · `Frontend/mobile` is its own pnpm root linking the shared packages — as a workspace member its React 19 types broke the web portals' typecheck.
+- T-5201 · Wording, formats and brand defaults are read from `Frontend/web/src` through one file (`src/shared/webShared.ts`) — avoids a second copy of every error and status text.
+- T-5201 · First version is approvals, bills and bill photos only, not all of PRD §6 — that is what the PO asked for.
+- T-5201 · Phone tests use jest-expo, not Vitest — React Native's own test kit supports only Jest.
