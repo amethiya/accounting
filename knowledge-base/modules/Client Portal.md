@@ -21,3 +21,7 @@ updated: 2026-10-26
 **Gaps:** no notifications or email (M16); company-wide vault and file-to-bill conversion wait for M17; partner branding waits for M27/M44. Q-CP-01 (clients may ask the firm) and Q-CP-02 (removed files kept) are BIG decisions built on recommendation.
 
 **Feature record:** `docs/features/client-portal/v2.md`. Plan: `docs/product-plan.md`. Roadmap: [[Module Roadmap]].
+
+## Papers and logins (T-5501, 2026-12-23)
+
+The accountant gives a customer a login (mobile or email). The customer sends papers by type and month; the firm works from one inbox. A paper can become a [[Statement Engine]] upload or an [[Expenses]] receipt. See `docs/features/client-portal/v3.md`.

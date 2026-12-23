@@ -198,21 +198,7 @@
     "CLIENT_ROLE_ALWAYS_OFFERED": "The role \"{{role}}\" must stay available, because every company needs someone who manages its users.",
     "AUTH_PASSWORD_CHANGE_REQUIRED": "Choose your own password to sign in.",
     "AUTH_PASSWORD_EXPIRED": "This first password has expired. Ask the person who gave it to you for a new one.",
-    "AUTH_PASSWORD_SAME": "Choose a password that is different from the one you were given.",
-    "PORTAL_UPLOAD_NOT_FOUND": "This paper no longer exists.",
-    "PORTAL_UPLOAD_MULTIPART_INVALID": "The files couldn't be read. Please choose them again.",
-    "PORTAL_UPLOAD_TYPE_UNSUPPORTED": "{{fileName}} is a type we can't take. Send a photo, PDF, Excel, CSV, Word or ZIP file.",
-    "PORTAL_UPLOAD_TOO_LARGE": "{{fileName}} is too large.",
-    "PORTAL_UPLOAD_EMPTY": "{{fileName}} is empty.",
-    "PORTAL_UPLOAD_REMOVE_NOT_ALLOWED": "This paper can't be removed any more, because it has been checked or someone else sent it.",
-    "PORTAL_UPLOAD_ALREADY_USED": "This paper is already used in the books.",
-    "PORTAL_DOWNLOAD_TOO_LARGE": "These papers are too large for one ZIP. Choose fewer.",
-    "PORTAL_CUSTOMER_NOT_FOUND": "This customer is not one of yours.",
-    "PORTAL_LOGIN_NOT_FOUND": "This login no longer exists.",
-    "PORTAL_LOGIN_TAKEN": "Someone else already uses this mobile number or email. Use another one.",
-    "PORTAL_LOGIN_EXISTS": "This person already has a login for this customer.",
-    "PORTAL_LOGIN_HAS_OWNER": "This company already has an owner, who gives full access to others.",
-    "PORTAL_LOGIN_NOT_YOURS": "This person manages their own password."
+    "AUTH_PASSWORD_SAME": "Choose a password that is different from the one you were given."
   },
   "client": {
     "unknown": "Something went wrong. Please try again.",
