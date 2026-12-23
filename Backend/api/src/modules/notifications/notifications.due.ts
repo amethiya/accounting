@@ -1,14 +1,17 @@
-import type { GstReturnType, OutstandingSide } from '@books/shared';
+import type { GstReturnType, NotificationKind, NotificationLink, NotificationParams, OutstandingSide } from '@books/shared';
 import type { Pool, PoolClient } from 'pg';
 
 import { addDays } from './notifications.dates.js';
 import { requestDraft } from './notifications.events.js';
 import * as recipients from './notifications.recipients.js';
 import type { AlertDraft } from './notifications.types.js';
+import * as cashPlan from '../cash-plan/cash-plan.service.js';
 import * as requestsService from '../client-requests/client-requests.service.js';
 import * as gstAlerts from '../gst/gst.alerts.service.js';
+import * as notices from '../notices/notices.service.js';
 import * as followUps from '../reports/reports.followups.service.js';
 import * as outstanding from '../reports/reports.outstanding.service.js';
+import * as smallSuppliers from '../small-suppliers/small-suppliers.service.js';
 import * as tenancyService from '../tenancy/tenancy.service.js';
 import { setSessionVars } from '../tenancy/tenancy.session.js';
 
@@ -20,6 +23,10 @@ import { setSessionVars } from '../tenancy/tenancy.session.js';
 
 /** GST returns are announced this many days ahead, and once more when they are late. */
 export const GST_LEAD_DAYS = 3;
+/** A small supplier's bill is announced this many days before its last day, and once more when it is late. */
+export const SMALL_SUPPLIER_LEAD_DAYS = 3;
+/** A tax notice is announced a week before its reply date, again two days before, and once more when it is late. */
+export const NOTICE_LEAD_DAYS = [2, 7] as const;
 /** A check that did not run for a few days still picks these up; anything older is on the lists already. */
 const CATCH_UP_DAYS = 3;
 
@@ -54,6 +61,19 @@ export class FirmGstTally {
   }
 }
 
+/** The Monday of a day's week: money running short is told at most once a week. */
+function weekOf(day: string): string {
+  const weekday = new Date(`${day}T00:00:00Z`).getUTCDay();
+  return addDays(day, -((weekday + 6) % 7));
+}
+
+/** The first of the lead times that has begun, or `late`; null while the date is still far off. */
+function noticeStage(today: string, replyBy: string): string | null {
+  if (replyBy < today) return 'late';
+  const lead = NOTICE_LEAD_DAYS.find((days) => replyBy <= addDays(today, days));
+  return lead === undefined ? null : `soon${lead}`;
+}
+
 async function billCount(client: PoolClient, companyId: string, side: OutstandingSide, from: string, to: string): Promise<{ date: string; count: number }[]> {
   // The outstanding report's own figures, so the alert and the due-dates screen always agree.
   const res = await outstanding.dueDates({ client, companyId, actor: { userId: '' } }, { side, from, to, includeOverdue: false });
@@ -71,8 +91,13 @@ export async function companyDueAlerts(client: PoolClient, companyId: string, to
   const toPay = await billCount(client, companyId, 'payable', today, tomorrow);
   const late = await billCount(client, companyId, 'receivable', yesterday, yesterday);
   const returns = (await gstAlerts.unfiledReturns(client, companyId, today)).filter((r) => r.dueOn <= addDays(today, GST_LEAD_DAYS));
+  const system = { client, companyId, actor: { userId: '' } };
+  const lastDays = await smallSuppliers.lastDays(system, today, from, addDays(today, SMALL_SUPPLIER_LEAD_DAYS));
+  const replies = await notices.dueBetween(system, from, addDays(today, Math.max(...NOTICE_LEAD_DAYS)));
+  // No one is asking, so the plan is worked out with no permissions at all: it only reads.
+  const lowOn = await cashPlan.firstLowDay({ ...system, via: { scopeType: 'company', scopeId: companyId }, permissions: new Set() });
   await tenancyService.openJobPlatformSession(client);
-  if (requests.length + calls.length + toPay.length + late.length + returns.length === 0) return [];
+  if (requests.length + calls.length + toPay.length + late.length + returns.length + lastDays.length + replies.length === 0 && lowOn === null) return [];
 
   const people = await tenancyService.listCompanyPeople(client, companyId);
   const own = recipients.clientSide(people);
@@ -133,6 +158,36 @@ export async function companyDueAlerts(client: PoolClient, companyId: string, to
       firms.add(p.userId, p.via.scopeId, r.returnType, r.dueOn, isLate);
     }
   }
+
+  const tell = (to: { userId: string }[], kind: NotificationKind, entityId: string | null, params: NotificationParams, link: NotificationLink, dedupeKey: string): void => {
+    for (const p of to) drafts.push({ userId: p.userId, companyId, caFirmId: null, kind, entityId, params, link, dedupeKey });
+  };
+  for (const d of lastDays) {
+    const isLate = d.payBy < today;
+    tell(
+      recipients.workersOn(people, 'purchase.view', 'purchase.share'),
+      isLate ? 'small_supplier_late' : 'small_supplier_due',
+      null,
+      { count: d.count, dueOn: d.payBy },
+      { to: 'smallSuppliers', companyId },
+      `small-supplier:${companyId}:${d.payBy}:${isLate ? 'late' : 'soon'}`,
+    );
+  }
+  for (const n of replies) {
+    const stage = noticeStage(today, n.replyBy);
+    if (stage === null) continue;
+    const able = recipients.workersOn(people, 'gst.view', 'gst.edit');
+    const handler = people.filter((p) => p.userId === n.handlerId);
+    tell(
+      handler.length > 0 ? handler : able,
+      stage === 'late' ? 'notice_late' : 'notice_due',
+      n.id,
+      { ref: n.code, title: n.subject, dueOn: n.replyBy },
+      { to: 'notice', companyId, noticeId: n.id },
+      `notice:${n.id}:${n.replyBy}:${stage}`,
+    );
+  }
+  if (lowOn !== null) tell(recipients.workersOn(people, 'banking.view', 'banking.share'), 'cash_low', null, { dueOn: lowOn }, { to: 'cashPlan', companyId }, `cash-low:${companyId}:${weekOf(today)}`);
   return drafts;
 }
 

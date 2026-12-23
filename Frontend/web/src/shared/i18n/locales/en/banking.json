@@ -8,6 +8,7 @@
       "contras": "Contra",
       "cheques": "Cheques",
       "reconciliation": "Reconciliation",
+      "cashPlan": "Next 90 days",
       "onAccount": "On account"
     },
     "receivePayment": "Receive payment",

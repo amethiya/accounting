@@ -75,7 +75,14 @@
       "practice_gst_due_one": "{{returnType}} की देय तिथि {{dueOn}} है: {{count}} क्लाइंट का रिटर्न दाखिल के रूप में दर्ज नहीं है",
       "practice_gst_due_other": "{{returnType}} की देय तिथि {{dueOn}} है: {{count}} क्लाइंट के रिटर्न दाखिल के रूप में दर्ज नहीं हैं",
       "practice_gst_overdue_one": "{{returnType}} की देय तिथि {{dueOn}} थी: {{count}} क्लाइंट का रिटर्न दाखिल के रूप में दर्ज नहीं है",
-      "practice_gst_overdue_other": "{{returnType}} की देय तिथि {{dueOn}} थी: {{count}} क्लाइंट के रिटर्न दाखिल के रूप में दर्ज नहीं हैं"
+      "practice_gst_overdue_other": "{{returnType}} की देय तिथि {{dueOn}} थी: {{count}} क्लाइंट के रिटर्न दाखिल के रूप में दर्ज नहीं हैं",
+      "small_supplier_due_one": "छोटे सप्लायर के {{count}} बिल का भुगतान {{dueOn}} तक करना है",
+      "small_supplier_due_other": "छोटे सप्लायरों के {{count}} बिलों का भुगतान {{dueOn}} तक करना है",
+      "small_supplier_late_one": "छोटे सप्लायर के {{count}} बिल का भुगतान {{dueOn}} तक करना था और वह बाकी है",
+      "small_supplier_late_other": "छोटे सप्लायरों के {{count}} बिलों का भुगतान {{dueOn}} तक करना था और वे बाकी हैं",
+      "notice_due": "टैक्स नोटिस {{ref}} का जवाब {{dueOn}} तक दें: {{title}}",
+      "notice_late": "टैक्स नोटिस {{ref}} का जवाब {{dueOn}} तक देना था: {{title}}",
+      "cash_low": "{{dueOn}} को पैसा आपकी सीमा से नीचे जा सकता है"
     }
   },
   "invoiceShare": {

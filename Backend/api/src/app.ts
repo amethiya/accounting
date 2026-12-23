@@ -27,7 +27,10 @@ import { gstRoutes } from './modules/gst/gst.routes.js';
 import { healthRoutes } from './modules/health/health.routes.js';
 import { importsRoutes } from './modules/imports/imports.routes.js';
 import { inventoryRoutes } from './modules/inventory/inventory.routes.js';
+import { cashPlanRoutes } from './modules/cash-plan/cash-plan.routes.js';
 import { loansRoutes } from './modules/loans/loans.routes.js';
+import { noticesRoutes } from './modules/notices/notices.routes.js';
+import { smallSuppliersRoutes } from './modules/small-suppliers/small-suppliers.routes.js';
 import { manufacturingRoutes } from './modules/manufacturing/manufacturing.routes.js';
 import { mastersRoutes } from './modules/masters/masters.routes.js';
 import { multicurrencyRoutes } from './modules/multicurrency/multicurrency.routes.js';
@@ -154,6 +157,9 @@ export function buildApp(): FastifyInstance {
   // Specialist features: each answers 409 until the company switches it on.
   void app.register(fixedAssetsRoutes, { prefix: API_PREFIX });
   void app.register(loansRoutes, { prefix: API_PREFIX });
+  void app.register(smallSuppliersRoutes, { prefix: API_PREFIX });
+  void app.register(noticesRoutes, { prefix: API_PREFIX });
+  void app.register(cashPlanRoutes, { prefix: API_PREFIX });
   void app.register(crmRoutes, { prefix: API_PREFIX });
   void app.register(payrollRoutes, { prefix: API_PREFIX });
   void app.register(projectsRoutes, { prefix: API_PREFIX });

@@ -60,7 +60,7 @@
       },
       "due": {
         "label": "Something is due",
-        "hint": "Requests, payment follow-ups, bills, unpaid invoices and GST returns. Checked every morning."
+        "hint": "Requests, payment follow-ups, bills, unpaid invoices, GST returns, small suppliers' bills, tax notices and low cash. Checked every morning."
       }
     }
   },
@@ -105,6 +105,13 @@
     "practice_gst_due_one": "{{returnType}} is due on {{dueOn}}: {{count}} client is not marked as filed",
     "practice_gst_due_other": "{{returnType}} is due on {{dueOn}}: {{count}} clients are not marked as filed",
     "practice_gst_overdue_one": "{{returnType}} was due on {{dueOn}}: {{count}} client is not marked as filed",
-    "practice_gst_overdue_other": "{{returnType}} was due on {{dueOn}}: {{count}} clients are not marked as filed"
+    "practice_gst_overdue_other": "{{returnType}} was due on {{dueOn}}: {{count}} clients are not marked as filed",
+    "small_supplier_due_one": "{{count}} bill of a small supplier must be paid by {{dueOn}}",
+    "small_supplier_due_other": "{{count}} bills of small suppliers must be paid by {{dueOn}}",
+    "small_supplier_late_one": "{{count}} bill of a small supplier had to be paid by {{dueOn}} and is unpaid",
+    "small_supplier_late_other": "{{count}} bills of small suppliers had to be paid by {{dueOn}} and are unpaid",
+    "notice_due": "Reply to tax notice {{ref}} by {{dueOn}}: {{title}}",
+    "notice_late": "The reply to tax notice {{ref}} was due on {{dueOn}}: {{title}}",
+    "cash_low": "Cash may go below your limit on {{dueOn}}"
   }
 }

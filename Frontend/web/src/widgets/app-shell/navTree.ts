@@ -15,6 +15,7 @@ import {
   Landmark,
   LayoutList,
   ListTodo,
+  MailWarning,
   MessagesSquare,
   Package,
   Scissors,
@@ -119,6 +120,10 @@ export type NavLeafId =
   | 'practiceRoles'
   | 'fixedAssets'
   | 'loans'
+  | 'smallSuppliers'
+  | 'cashPlan'
+  | 'notices'
+  | 'practiceNotices'
   | 'leads'
   | 'payRuns'
   | 'employees'
@@ -257,6 +262,7 @@ export const NAV_SECTIONS: NavSection[] = [
       { id: 'purchaseOrders', path: '/purchase/orders', permission: 'purchase.view', feature: 'purchase.purchaseOrders' },
       { id: 'procurement', path: '/procurement/requests', permission: 'procurement.view', feature: 'module.procurement', matchPrefixes: ['/procurement'] },
       { id: 'debitNotes', path: '/purchase/debit-notes', permission: 'purchase.view' },
+      { id: 'smallSuppliers', path: '/purchase/small-suppliers', permission: 'purchase.view' },
       { id: 'suppliers', path: '/masters/suppliers', permission: 'masters.view' },
     ],
   },
@@ -281,6 +287,7 @@ export const NAV_SECTIONS: NavSection[] = [
       { id: 'contras', path: '/banking/contras', permission: 'banking.view' },
       { id: 'cheques', path: '/banking/cheques', permission: 'banking.view' },
       { id: 'reconciliation', path: '/banking/reconciliation', permission: 'banking.view' },
+      { id: 'cashPlan', path: '/banking/cash-plan', permission: 'banking.view' },
       { id: 'bankStatements', path: '/statement', permission: 'statement.view' },
       { id: 'bankAccounts', path: '/masters/bank-accounts', permission: 'masters.view' },
       { id: 'loans', path: '/loans/list', permission: 'loans.view', feature: 'module.loans', matchPrefixes: ['/loans'] },
@@ -357,6 +364,7 @@ export const NAV_SECTIONS: NavSection[] = [
       { id: 'gstGstr3b', path: '/gst/gstr3b', permission: 'gst.view' },
       { id: 'gstHsnSummary', path: '/gst/hsn-summary', permission: 'gst.view' },
       { id: 'gstGstr2b', path: '/gst/gstr2b', permission: 'gst.view' },
+      { id: 'notices', path: '/notices', icon: MailWarning, permission: 'gst.view' },
       { id: 'gstSettings', path: '/gst/settings', icon: Settings2, permission: 'gst.view' },
     ],
   },
@@ -379,6 +387,7 @@ export const NAV_SECTIONS: NavSection[] = [
       { id: 'practiceClients', path: '/practice/clients', permission: 'company.view' },
       { id: 'practiceReview', path: '/practice/review', permission: 'company.view', badge: 'reviewCount' },
       { id: 'practiceGst', path: '/practice/gst', icon: BadgeIndianRupee, permission: 'company.view' },
+      { id: 'practiceNotices', path: '/practice/notices', icon: MailWarning, permission: 'gst.view' },
       { id: 'practiceRequests', path: '/practice/requests', icon: MessagesSquare, permission: 'tasks.view', badge: 'practiceRequestCount' },
       { id: 'practiceYearEnd', path: '/practice/year-end', icon: CalendarCheck, permission: 'company.view' },
       { id: 'practiceTasks', path: '/practice/tasks', icon: ListTodo, permission: 'tasks.view' },

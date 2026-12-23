@@ -9,6 +9,7 @@ import { homeEntries } from './home.js';
 import { inventoryEntries } from './inventory.js';
 import { leadsEntries } from './leads.js';
 import { loansEntries } from './loans.js';
+import { moneyWatchEntries } from './money-watch.js';
 import { manufacturingEntries } from './manufacturing.js';
 import { mastersEntries } from './masters.js';
 import { multicurrencyEntries } from './multicurrency.js';
@@ -43,6 +44,7 @@ export const WEB_FEATURES: FeatureEntry[] = [
   ...settingsEntries,
   ...fixedAssetsEntries,
   ...loansEntries,
+  ...moneyWatchEntries,
   ...leadsEntries,
   ...payrollEntries,
   ...projectsEntries,

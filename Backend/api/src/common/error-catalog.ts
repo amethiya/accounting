@@ -1424,6 +1424,8 @@ export const ERROR_CATALOG = {
   // Loans
   LOAN_PAYMENT_TOO_LARGE: { code: C.CONFLICT, status: 409, en: "Only {{outstanding}} is left to pay on this loan." },
   LOAN_REPAYMENT_NOT_LATEST: { code: C.CONFLICT, status: 409, en: "Only the latest repayment can be undone, and not after the interest rate was changed." },
+  // Tax notices
+  NOTICE_FILES_FULL: { code: C.CONFLICT, status: 409, en: "A notice can hold up to {{max}} papers. Remove one first." },
   // Sales leads
   LEAD_STAGE_IN_USE: { code: C.CONFLICT, status: 409, en: "This stage is still needed: it has leads on it, or it is the won or lost stage." },
   LEAD_HAS_NO_ITEMS: { code: C.CONFLICT, status: 409, en: "Add the items the lead wants before starting a quotation." },

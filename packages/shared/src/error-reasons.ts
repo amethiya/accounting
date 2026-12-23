@@ -703,6 +703,8 @@ export const ERROR_REASONS = [
   // Loans
   'LOAN_PAYMENT_TOO_LARGE',
   'LOAN_REPAYMENT_NOT_LATEST',
+  // Tax notices
+  'NOTICE_FILES_FULL',
   // Sales leads
   'LEAD_STAGE_IN_USE',
   'LEAD_HAS_NO_ITEMS',
@@ -1020,6 +1022,7 @@ export interface ReasonsWithParams {
   SUBSCRIPTION_READ_ONLY: { state: string };
   SUBSCRIPTION_STATE_INVALID: { state: string };
   BILLING_INVOICE_STATE_INVALID: { status: string };
+  NOTICE_FILES_FULL: { max: number };
   LOAN_PAYMENT_TOO_LARGE: { outstanding: string };
   PAYROLL_MONTH_EXISTS: { month: string };
   PAYROLL_NET_NEGATIVE: { name: string };

@@ -21,6 +21,9 @@ export interface TestCompany {
   post(path: string, body?: object): Promise<Reply>;
   put(path: string, body: object): Promise<Reply>;
   patch(path: string, body: object): Promise<Reply>;
+  del(path: string): Promise<Reply>;
+  /** A multipart upload: the text fields, then each file under `file`. */
+  upload(path: string, fields: Record<string, string>, files: { name: string; content: Buffer }[]): Promise<Reply>;
   /** Fails with the server's answer when the status is not a 2xx one. */
   ok(reply: Promise<Reply>): Promise<Reply['body']>;
   /** Signed movement (debit positive) of a ledger over posted entries, by ledger name. */
@@ -36,7 +39,9 @@ export interface Harness {
   app: FastifyInstance;
   company(features: string[], stateCode?: string): Promise<TestCompany>;
   /** The same calls as a demo-company user of one role. */
-  as(role: string): Promise<Pick<TestCompany, 'get' | 'post' | 'put' | 'patch'>>;
+  as(role: string): Promise<Pick<TestCompany, 'get' | 'post' | 'put' | 'patch' | 'del' | 'upload'>>;
+  /** The same calls inside the accounting firm of one role. */
+  asFirm(role: string): Promise<Pick<TestCompany, 'get' | 'post' | 'put' | 'patch' | 'del' | 'upload'>>;
   close(): Promise<void>;
 }
 
@@ -53,12 +58,13 @@ export async function startHarness(): Promise<Harness> {
     if (res.status !== 200) throw new Error(`login as ${role} failed: ${res.status} ${JSON.stringify(res.body)}`);
     return (res.body as { accessToken: string }).accessToken;
   }
-  const calls = (token: string, companyId: string | null) => {
-    const send = async (method: 'get' | 'post' | 'put' | 'patch', path: string, body?: object): Promise<Reply> => {
+  const calls = (token: string, companyId: string | null, firmId: string | null = null) => {
+    const send = async (method: 'get' | 'post' | 'put' | 'patch' | 'delete', path: string, body?: object): Promise<Reply> => {
       const req = request(app.server)[method](`/api/v1${path}`).set('Authorization', `Bearer ${token}`);
       if (companyId) void req.set('X-Company-Id', companyId);
+      if (firmId) void req.set('X-Scope', `ca_firm:${firmId}`);
       if (method === 'post') void req.set('Idempotency-Key', randomUUID());
-      const res = await (method === 'get' ? req : req.send(body ?? {}));
+      const res = await (method === 'get' || method === 'delete' ? req : req.send(body ?? {}));
       return { status: res.status, body: res.body };
     };
     return {
@@ -66,6 +72,15 @@ export async function startHarness(): Promise<Harness> {
       post: (path: string, body?: object) => send('post', path, body),
       put: (path: string, body: object) => send('put', path, body),
       patch: (path: string, body: object) => send('patch', path, body),
+      del: (path: string) => send('delete', path),
+      upload: async (path: string, fields: Record<string, string>, files: { name: string; content: Buffer }[]): Promise<Reply> => {
+        const req = request(app.server).post(`/api/v1${path}`).set('Authorization', `Bearer ${token}`).set('Idempotency-Key', randomUUID());
+        if (companyId) void req.set('X-Company-Id', companyId);
+        for (const [key, value] of Object.entries(fields)) void req.field(key, value);
+        for (const f of files) void req.attach('file', f.content, f.name);
+        const res = await req;
+        return { status: res.status, body: res.body };
+      },
     };
   };
   const ok = async (reply: Promise<Reply>): Promise<Reply['body']> => {
@@ -124,6 +139,13 @@ export async function startHarness(): Promise<Harness> {
       const roleToken = await login(role);
       const companies = await calls(roleToken, null).get('/companies');
       return calls(roleToken, (companies.body.data?.[0]?.id as string | undefined) ?? null);
+    },
+    async asFirm(role) {
+      const { rows } = await admin.query<{ scope_id: string }>(
+        `SELECT a.scope_id FROM user_role_assignments a JOIN users u ON u.id = a.user_id WHERE u.email = $1 AND a.scope_type = 'ca_firm' LIMIT 1`,
+        [demoEmail(role)],
+      );
+      return calls(await login(role), null, rows[0]!.scope_id);
     },
     async close() {
       await app.close();

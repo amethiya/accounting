@@ -1492,6 +1492,13 @@ export async function balanceSheet(ctx: AccountingCtx, query: BalanceSheetQuery)
   };
 }
 
+/** Everything in the cash and bank ledgers (an overdraft counts against it) at the end of `asOf`. */
+export async function moneyBalanceAsOf(ctx: AccountingCtx, asOf: string): Promise<string> {
+  const ids = (await Promise.all([moneyLedgers(ctx, 'cash'), moneyLedgers(ctx, 'bank')])).flat().map((l) => l.id);
+  const balances = await ledgerBalancesAsOf(ctx, [...new Set(ids)], asOf);
+  return [...balances.values()].reduce((sum, v) => sum.plus(v), ZERO).toFixed(2);
+}
+
 /**
  * T-1710 D2: the signed balance (debit positive, as a 2-place decimal string) of each ledger as at `asOf`, with the
  * same financial-year and Masters-opening rules as the ledger statement. Ledgers that do not exist are absent.

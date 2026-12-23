@@ -93,6 +93,12 @@ const specialistPrefix = (prefix: string) => (r: EnumeratedRoute): boolean => r.
 export const isFixedAssetsRoute = specialistPrefix('fixed-assets');
 /** `rbac-matrix-loans.test.ts` — loans. */
 export const isLoansRoute = specialistPrefix('loans');
+/** `rbac-matrix-small-suppliers.test.ts` — paying small suppliers in time. */
+export const isSmallSuppliersRoute = specialistPrefix('small-suppliers');
+/** `rbac-matrix-notices.test.ts` — tax notices, and the firm's list of them. */
+export const isNoticesRoute = (r: EnumeratedRoute): boolean => specialistPrefix('notices')(r) || specialistPrefix('practice/notices')(r);
+/** `rbac-matrix-cash-plan.test.ts` — cash in the next 90 days. */
+export const isCashPlanRoute = specialistPrefix('cash-plan');
 /** `rbac-matrix-crm.test.ts` — sales leads. */
 export const isCrmRoute = specialistPrefix('crm');
 /** `rbac-matrix-notifications.test.ts` — the signed-in user's own alerts and choices (T-2601). */
@@ -237,6 +243,9 @@ export const ALL_ROUTE_PARTITIONS: RoutePartition[] = [
   { name: 'billing-b (bills/settings/own billing)', predicate: isBillingRoute },
   { name: 'fixed-assets', predicate: isFixedAssetsRoute },
   { name: 'loans', predicate: isLoansRoute },
+  { name: 'small-suppliers', predicate: isSmallSuppliersRoute },
+  { name: 'notices', predicate: isNoticesRoute },
+  { name: 'cash-plan', predicate: isCashPlanRoute },
   { name: 'crm', predicate: isCrmRoute },
   { name: 'files (company file store)', predicate: isFilesRoute },
   { name: 'firm-tasks (practice/tasks)', predicate: isFirmTasksRoute },
