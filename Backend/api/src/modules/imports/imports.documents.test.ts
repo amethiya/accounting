@@ -1,4 +1,4 @@
-import { DEFAULT_BOOK_IMPORT_MAPPING, type ImportIssueCode } from '@books/shared';
+import { DEFAULT_BOOK_IMPORT_MAPPING, IMPORT_SAMPLES, type ImportIssueCode } from '@books/shared';
 import { Decimal } from 'decimal.js';
 import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -209,5 +209,17 @@ describe('the figures behind a line', () => {
       ['INV/25-26/9', { key: 'import.inv/25-26/#', seq: 9 }], ['INV/25-26/10', { key: 'import.inv/25-26/#', seq: 10 }], ['7', { key: 'import.#', seq: 7 }], ['A', { key: 'import.a', seq: 0 }],
     ]);
     expect(seriesOf(['1/25-26', '2/25-26']).get('2/25-26')).toEqual({ key: 'import.#/25-26', seq: 2 });
+  });
+});
+
+describe('the sample sheets a person can download', () => {
+  it('are read without a question, and make invoices and a bill', async () => {
+    const over = { booksStart: '2026-04-01', today: '2026-12-01' };
+    for (const [kind, made] of [['sales', ['INV-101', 'INV-102']], ['purchases', ['KM/2201']]] as const) {
+      const p = await plan(`\uFEFF${IMPORT_SAMPLES[kind]}`, over, `sample-${kind}.csv`);
+      expect(p.analysis.blockers, kind).toEqual([]);
+      expect(p.analysis.sheets[0]).toMatchObject({ kind, missing: [] });
+      expect(docs(p).map((r) => [r.title, r.issues.filter((i) => i.severity === 'error')])).toEqual(made.map((m) => [m, []]));
+    }
   });
 });

@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { problemCount, useConfirmBookImport } from '../../../entities/book-import/index.js';
 import { usePermission } from '../../../shared/hooks/usePermission.js';
 import { translateApiError, useBookImportTranslation } from '../../../shared/i18n/index.js';
-import { Alert, Button, Checkbox, SectionCard } from '../../../shared/ui/index.js';
+import { Alert, Button, Checkbox, RadioCards, SectionCard } from '../../../shared/ui/index.js';
 
 /** The last step (`accounting.approve`). Rows with problems stop it until the person chooses to leave them out. */
 export function ConfirmBookImport({ view }: { view: BookImportView }) {
@@ -12,7 +12,8 @@ export function ConfirmBookImport({ view }: { view: BookImportView }) {
   const canApprove = usePermission('accounting.approve');
   const confirm = useConfirmBookImport(view.id);
   const [leaveOut, setLeaveOut] = useState(false);
-  const { analysis } = view;
+  const [asDrafts, setAsDrafts] = useState(view.mapping.asDrafts);
+  const { analysis, purpose } = view;
   if (!analysis) return null;
   const problems = problemCount(analysis);
   const blocked = analysis.blockers.length > 0;
@@ -32,9 +33,21 @@ export function ConfirmBookImport({ view }: { view: BookImportView }) {
           }
         />
       ) : null}
-      {analysis.counts.entry.total > 0 ? <p className="text-sm text-text-muted">{t('bookImport:confirm.gst')}</p> : null}
+      {purpose === 'documents' && !blocked ? (
+        <RadioCards
+          aria-label={t('bookImport:confirm.how')}
+          columns={2}
+          value={asDrafts ? 'drafts' : 'post'}
+          onValueChange={(next) => setAsDrafts(next === 'drafts')}
+          options={[
+            { value: 'post', label: t('bookImport:confirm.post'), description: t('bookImport:confirm.postHint') },
+            { value: 'drafts', label: t('bookImport:confirm.drafts'), description: t('bookImport:confirm.draftsHint') },
+          ]}
+        />
+      ) : null}
+      {(purpose !== 'books' || analysis.counts.entry.total > 0) && !asDrafts ? <p className="text-sm text-text-muted">{t(`bookImport:purpose.${purpose}.confirmNote`)}</p> : null}
       {problems > 0 && !blocked ? (
-        <Checkbox label={t('bookImport:confirm.leaveOut', { count: problems })} hint={t('bookImport:confirm.leaveOutHint')} checked={leaveOut} onChange={(e) => setLeaveOut(e.target.checked)} />
+        <Checkbox label={t('bookImport:confirm.leaveOut', { count: problems })} hint={t(`bookImport:purpose.${purpose}.leaveOutHint`)} checked={leaveOut} onChange={(e) => setLeaveOut(e.target.checked)} />
       ) : null}
       {confirm.isError ? <Alert tone="danger" title={translateApiError(confirm.error)} /> : null}
       {canApprove ? (
@@ -43,9 +56,9 @@ export function ConfirmBookImport({ view }: { view: BookImportView }) {
           className="self-start"
           loading={confirm.isPending}
           disabled={blocked || (problems > 0 && !leaveOut)}
-          onClick={() => confirm.mutate({ expectedVersion: view.version, leaveOutProblems: problems > 0 && leaveOut })}
+          onClick={() => confirm.mutate({ expectedVersion: view.version, leaveOutProblems: problems > 0 && leaveOut, asDrafts })}
         >
-          {t('bookImport:confirm.action')}
+          {asDrafts ? t('bookImport:confirm.actionDrafts') : t(`bookImport:purpose.${purpose}.action`)}
         </Button>
       ) : (
         <p className="text-sm text-text-muted">{t('bookImport:confirm.noPermission')}</p>

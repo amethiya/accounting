@@ -3,7 +3,8 @@ import type { BookImportMapping, BookImportView } from '@books/shared';
 import { useId, useState } from 'react';
 
 import { SheetAnswers } from './SheetAnswers.js';
-import { answersLeft, draftFrom, needsAnswers, useSaveBookImportAnswers } from '../../../entities/book-import/index.js';
+import { ShopAnswer } from './ShopAnswer.js';
+import { answersLeft, draftFrom, needsAnswers, shopIsReady, useSaveBookImportAnswers } from '../../../entities/book-import/index.js';
 import { usePermission } from '../../../shared/hooks/usePermission.js';
 import { enumLabel, translateApiError, useBookImportTranslation } from '../../../shared/i18n/index.js';
 import { formatCount } from '../../../shared/lib/format-count.js';
@@ -70,6 +71,11 @@ export function AnswerBookImport({ view }: { view: BookImportView }) {
   const left = answersLeft(view, draft);
   const changed = JSON.stringify(draft) !== JSON.stringify(saved);
   const groupOptions = IMPORT_GROUP_KEYS.map((k) => ({ value: k, label: t(`bookImport:group.${k}`) }));
+  const books = view.purpose === 'books';
+  // The columns of a shop file the app knows are not asked about.
+  const sheets = analysis.shop?.recognised ? [] : analysis.sheets;
+  const ready = view.purpose !== 'shops' || shopIsReady(draft.shop);
+  if (!books && view.purpose !== 'shops' && sheets.length === 0) return null;
   const typeOptions = importVoucherType.options.map((v) => ({ value: v, label: enumLabel(t, 'voucherType', v) }));
 
   return (
@@ -77,16 +83,19 @@ export function AnswerBookImport({ view }: { view: BookImportView }) {
       className="flex flex-col gap-6"
       onSubmit={(event) => {
         event.preventDefault();
-        if (changed && !disabled) save.mutate({ mapping: draft, expectedVersion: view.version });
+        if (changed && ready && !disabled) save.mutate({ mapping: draft, expectedVersion: view.version });
       }}
     >
-      {analysis.sheets.length > 0 ? (
+      {view.purpose === 'shops' ? <ShopAnswer value={draft.shop} disabled={disabled} onChange={(shop) => set({ shop })} /> : null}
+
+      {sheets.length > 0 ? (
         <SectionCard title={t('bookImport:sheet.title')} description={t('bookImport:sheet.description')} bodyClassName="flex flex-col gap-4">
-          {analysis.sheets.map((sheet) => {
+          {sheets.map((sheet) => {
             const value = draft.sheets.find((s) => s.sheet === sheet.sheet);
             return value ? (
               <SheetAnswers
                 key={sheet.sheet}
+                purpose={view.purpose}
                 saved={sheet}
                 value={value}
                 disabled={disabled}
@@ -129,6 +138,7 @@ export function AnswerBookImport({ view }: { view: BookImportView }) {
         </SectionCard>
       ) : null}
 
+      {books ? (
       <SectionCard title={t('bookImport:options.title')} bodyClassName="flex flex-col gap-4">
         <div className="flex flex-wrap gap-x-6 gap-y-2">
           <Checkbox label={t('bookImport:options.openings')} checked={draft.includeOpenings} disabled={disabled} onChange={(e) => set({ includeOpenings: e.target.checked })} />
@@ -141,12 +151,13 @@ export function AnswerBookImport({ view }: { view: BookImportView }) {
           </FormField>
         ) : null}
       </SectionCard>
+      ) : null}
 
       {save.isError ? <Alert tone="danger" title={translateApiError(save.error)} /> : null}
       {canEdit && (asking || changed) ? (
         <div className="flex flex-wrap items-center gap-3">
-          <Button type="submit" loading={save.isPending} disabled={!changed}>
-            {asking ? t('bookImport:match.save') : t('bookImport:options.save')}
+          <Button type="submit" loading={save.isPending} disabled={!changed || !ready}>
+            {view.purpose === 'shops' && sheets.length === 0 ? t('bookImport:shop.save') : asking ? t('bookImport:match.save') : t('bookImport:options.save')}
           </Button>
           {left > 0 ? <span className="text-sm text-text-muted">{t('bookImport:match.left', { count: left, n: formatCount(left) })}</span> : null}
         </div>

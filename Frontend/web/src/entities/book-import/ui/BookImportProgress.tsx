@@ -5,7 +5,7 @@ import { formatCount } from '../../../shared/lib/format-count.js';
 import { Spinner, cn } from '../../../shared/ui/index.js';
 
 /** What the server is doing now, with a count once there is one. */
-export function BookImportProgress({ view }: { view: Pick<BookImportView, 'status' | 'progressDone' | 'progressTotal'> }) {
+export function BookImportProgress({ view }: { view: Pick<BookImportView, 'purpose' | 'status' | 'progressDone' | 'progressTotal'> }) {
   const { t } = useBookImportTranslation();
   const stage = view.status === 'queued' || view.status === 'reading' ? 'reading' : view.status === 'undo_queued' || view.status === 'undoing' ? 'undoing' : 'importing';
   const counted = view.progressTotal > 0;
@@ -14,7 +14,7 @@ export function BookImportProgress({ view }: { view: Pick<BookImportView, 'statu
     <div aria-live="polite" className="flex flex-col gap-3 rounded-lg border border-border bg-surface p-6">
       <div className="flex items-center gap-2 text-base font-medium text-text">
         <Spinner className="size-4" />
-        {t(`bookImport:progress.${stage}`)}
+        {stage === 'importing' ? t(`bookImport:purpose.${view.purpose}.importing`) : t(`bookImport:progress.${stage}`)}
       </div>
       <div
         role="progressbar"
@@ -31,7 +31,7 @@ export function BookImportProgress({ view }: { view: Pick<BookImportView, 'statu
           {t('bookImport:progress.count', { done: formatCount(view.progressDone), total: formatCount(view.progressTotal) })}
         </p>
       ) : null}
-      <p className="text-sm text-text-muted">{t('bookImport:progress.leave')}</p>
+      <p className="text-sm text-text-muted">{t(`bookImport:purpose.${view.purpose}.leave`)}</p>
     </div>
   );
 }

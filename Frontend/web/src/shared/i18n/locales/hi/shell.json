@@ -149,7 +149,9 @@
       "counter": "दुकान बिलिंग",
       "foreignCurrency": "विदेशी मुद्रा",
       "papers": "कागज़ात",
-      "practicePapers": "ग्राहकों के कागज़ात"
+      "practicePapers": "ग्राहकों के कागज़ात",
+      "importDocuments": "Excel से बिक्री और खरीद",
+      "onlineSales": "ऑनलाइन दुकान की बिक्री"
     },
     "followUpsDue_one": "{{count}} फॉलो-अप देय",
     "followUpsDue_other": "{{count}} फॉलो-अप देय",

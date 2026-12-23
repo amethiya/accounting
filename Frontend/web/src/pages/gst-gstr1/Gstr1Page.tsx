@@ -39,8 +39,8 @@ const PAGE_SIZE_DEFAULT = 50;
 const HSN_PAGE_SIZE = 200;
 /** Sections whose rows are documents, so the search box applies (the server searches number and party). */
 const SEARCHABLE: ReadonlySet<Gstr1Section> = new Set(['b2b', 'b2cl', 'cdnr', 'cdnur', 'exp']);
-/** The whole-section totals bar makes no sense for the nil split or the documents-issued ranges. */
-const NO_TOTALS_BAR: ReadonlySet<Gstr1Section> = new Set(['nil', 'docs']);
+/** The whole-section totals bar makes no sense for the nil split, the documents-issued ranges or the list of online shops. */
+const NO_TOTALS_BAR: ReadonlySet<Gstr1Section> = new Set(['nil', 'docs', 'eco']);
 
 function parseSection(raw: string | null): Gstr1Section {
   return (GSTR1_SECTIONS as readonly string[]).includes(raw ?? '') ? (raw as Gstr1Section) : 'b2b';

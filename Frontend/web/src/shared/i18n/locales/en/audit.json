@@ -118,7 +118,7 @@
     "fixedassets": "Fixed assets",
     "tds": "TDS and TCS",
     "budget": "Budgets",
-    "imports": "Bringing in books",
+    "imports": "Bringing in data",
     "exports": "Taking books out",
     "loans": "Loans",
     "crm": "Sales leads",
@@ -129,7 +129,8 @@
     "manufacturing": "Manufacturing",
     "pos": "Shop billing",
     "multicurrency": "Foreign currency",
-    "portal": "Customer papers"
+    "portal": "Customer papers",
+    "online_sales": "Online shop sales"
   },
   "entity": {
     "company": "Company",
@@ -171,7 +172,7 @@
     "tds_settings": "TDS settings",
     "budget": "Budget",
     "cost_centre": "Cost centre",
-    "book_import": "Old books import",
+    "book_import": "Import",
     "loan": "Loan",
     "lead": "Lead",
     "lead_stage": "Lead stage",
@@ -195,7 +196,8 @@
     "fx_rate": "Exchange rate",
     "fx_lut": "Letter of undertaking",
     "customer_upload": "Customer paper",
-    "portal_login": "Customer login"
+    "portal_login": "Customer login",
+    "online_shop": "Online shop"
   },
   "action": {
     "auth_login": "Signed in",
@@ -298,10 +300,10 @@
     "budget_created": "Budget added",
     "budget_updated": "Budget edited",
     "budget_deleted": "Budget deleted",
-    "imports_books_uploaded": "Old books uploaded",
+    "imports_books_uploaded": "Import files uploaded",
     "imports_books_mapped": "Import answers changed",
     "imports_books_confirmed": "Import started",
-    "imports_books_completed": "Old books brought in",
+    "imports_books_completed": "Import finished",
     "imports_books_discarded": "Import discarded",
     "imports_books_undone": "Import undone",
     "exports_books_exported": "Books downloaded",
@@ -321,7 +323,10 @@
     "portal_login_created": "Customer login made",
     "portal_login_reset": "Customer password reset",
     "portal_login_turned_off": "Customer login turned off",
-    "portal_login_turned_on": "Customer login turned on"
+    "portal_login_turned_on": "Customer login turned on",
+    "online_sales_shop_created": "Online shop added",
+    "online_sales_shop_updated": "Online shop changed",
+    "gst_draft_bills_made": "Draft bills made from GSTR-2B"
   },
   "field": {
     "gstin": "GSTIN",

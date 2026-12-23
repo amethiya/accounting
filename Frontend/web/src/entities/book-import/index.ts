@@ -1,3 +1,4 @@
+export * from './model/areas.js';
 export * from './model/draft.js';
 export * from './model/files.js';
 export * from './model/queries.js';

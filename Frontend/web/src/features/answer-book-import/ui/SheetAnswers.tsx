@@ -1,5 +1,5 @@
-import { IMPORT_SHEET_KINDS } from '@books/shared';
-import type { BookImportSheetView, ImportSheetField, ImportSheetKind, ImportSheetMapping } from '@books/shared';
+import { IMPORT_SHEET_KINDS_OF } from '@books/shared';
+import type { BookImportSheetView, ImportPurpose, ImportSheetField, ImportSheetKind, ImportSheetMapping } from '@books/shared';
 
 import { missingSheetFields, sheetFields, sheetNeedsReread, withColumn, withHeaderRow, withSheetKind } from '../../../entities/book-import/index.js';
 import { useBookImportTranslation } from '../../../shared/i18n/index.js';
@@ -8,6 +8,7 @@ import { FormField, Input, Select } from '../../../shared/ui/index.js';
 const NONE = 'none';
 
 export interface SheetAnswersProps {
+  purpose: ImportPurpose;
   saved: BookImportSheetView;
   value: ImportSheetMapping;
   onChange: (next: ImportSheetMapping) => void;
@@ -15,7 +16,7 @@ export interface SheetAnswersProps {
 }
 
 /** What one sheet holds and which column is which, beside its first rows. */
-export function SheetAnswers({ saved, value, onChange, disabled }: SheetAnswersProps) {
+export function SheetAnswers({ purpose, saved, value, onChange, disabled }: SheetAnswersProps) {
   const { t } = useBookImportTranslation();
   const reread = sheetNeedsReread(value, saved);
   const missing = reread ? [] : missingSheetFields(value);
@@ -38,7 +39,7 @@ export function SheetAnswers({ saved, value, onChange, disabled }: SheetAnswersP
             disabled={disabled}
             value={value.kind}
             onValueChange={(kind) => onChange(withSheetKind(value, kind as ImportSheetKind))}
-            options={IMPORT_SHEET_KINDS.map((k) => ({ value: k, label: t(`bookImport:sheet.kind.${k}`) }))}
+            options={IMPORT_SHEET_KINDS_OF[purpose].map((k) => ({ value: k, label: t(`bookImport:sheet.kind.${k}`) }))}
           />
         </FormField>
         {value.kind === 'skip' ? null : (
