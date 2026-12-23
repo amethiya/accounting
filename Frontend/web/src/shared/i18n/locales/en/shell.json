@@ -45,6 +45,10 @@
         "label": "GST",
         "description": "GST summaries and return-ready figures"
       },
+      "tds": {
+        "label": "TDS and TCS",
+        "description": "Tax deducted on payments and collected on sales"
+      },
       "practice": {
         "label": "Practice",
         "description": "Your clients, review queue and team"
@@ -119,7 +123,10 @@
       "itrPack": "ITR working papers",
       "practiceYearEnd": "Year-end status",
       "practiceTasks": "Tasks",
-      "fixedAssets": "Fixed assets"
+      "fixedAssets": "Fixed assets",
+      "tdsOverview": "This quarter",
+      "tdsParties": "Parties and types",
+      "tdsSettings": "TDS settings"
     },
     "followUpsDue_one": "{{count}} follow-up due",
     "followUpsDue_other": "{{count}} follow-ups due",

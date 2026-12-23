@@ -43,6 +43,10 @@ export const LEDGER_DEFAULT_KEYS = [
   { key: 'accumulated_depreciation', groupKey: 'fixed_assets', name: 'Accumulated Depreciation', onDemand: true },
   { key: 'asset_sale_gain', groupKey: 'indirect_income', name: 'Profit on Sale of Assets', onDemand: true },
   { key: 'asset_sale_loss', groupKey: 'indirect_expenses', name: 'Loss on Sale of Assets', onDemand: true },
+  // T-4901 (M13): tax deducted from suppliers and collected from customers, owed to the government until the challan is paid.
+  { key: 'tds_payable', groupKey: 'duties_taxes', name: 'TDS Payable' },
+  { key: 'tcs_payable', groupKey: 'duties_taxes', name: 'TCS Payable' },
+  { key: 'tds_interest', groupKey: 'indirect_expenses', name: 'Interest and Late Fees on TDS/TCS' },
 ] as const satisfies readonly LedgerDefaultDef[];
 
 export type LedgerDefaultKey = (typeof LEDGER_DEFAULT_KEYS)[number]['key'];

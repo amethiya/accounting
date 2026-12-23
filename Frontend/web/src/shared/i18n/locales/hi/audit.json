@@ -114,7 +114,8 @@
     "reports": "रिपोर्ट",
     "expense": "खर्च",
     "firm_task": "कार्य",
-    "fixedassets": "स्थायी संपत्तियाँ"
+    "fixedassets": "स्थायी संपत्तियाँ",
+    "tds": "TDS और TCS"
   },
   "entity": {
     "company": "कंपनी",
@@ -145,7 +146,12 @@
     "firm_task_rule": "दोहराया जाने वाला काम",
     "fixed_asset": "स्थायी संपत्ति",
     "asset_category": "संपत्ति श्रेणी",
-    "depreciation_run": "मूल्यह्रास"
+    "depreciation_run": "मूल्यह्रास",
+    "tds_entry": "टैक्स प्रविष्टि",
+    "tds_deposit": "टैक्स भुगतान",
+    "tds_party": "पार्टी का टैक्स प्रकार",
+    "tds_document": "दस्तावेज़",
+    "tds_settings": "TDS सेटिंग"
   },
   "action": {
     "documents_file_added": "फ़ाइल जोड़ी गई",
@@ -216,7 +222,17 @@
     "firm_task_deleted": "कार्य हटाया गया",
     "firm_task_rule_created": "दोहराया जाने वाला काम जोड़ा गया",
     "firm_task_rule_updated": "दोहराया जाने वाला काम बदला गया",
-    "firm_task_rule_deleted": "दोहराया जाने वाला काम हटाया गया"
+    "firm_task_rule_deleted": "दोहराया जाने वाला काम हटाया गया",
+    "tds_settings_updated": "TDS सेटिंग बदली गई",
+    "tds_party_section_set": "पार्टी का टैक्स प्रकार तय हुआ",
+    "tds_document_excluded": "दस्तावेज़ पर टैक्स नहीं माना गया",
+    "tds_document_included": "दस्तावेज़ टैक्स सूची में लौटा",
+    "tds_entry_recorded": "टैक्स दर्ज हुआ",
+    "tds_entry_cancelled": "टैक्स प्रविष्टि रद्द हुई",
+    "tds_deposit_recorded": "टैक्स भुगतान दर्ज हुआ",
+    "tds_deposit_challan_set": "चालान नंबर सहेजे गए",
+    "tds_deposit_cancelled": "टैक्स भुगतान रद्द हुआ",
+    "tds_working_exported": "टैक्स कार्य-फ़ाइल डाउनलोड हुई"
   },
   "field": {
     "gstin": "GSTIN",

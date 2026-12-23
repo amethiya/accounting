@@ -13,6 +13,7 @@ import { reportsEntries } from './reports.js';
 import { salesEntries } from './sales.js';
 import { settingsEntries } from './settings.js';
 import { statementEntries } from './statement.js';
+import { tdsEntries } from './tds.js';
 import type { FeatureEntry, RouteExclusion } from '../../types.js';
 
 export const WEB_FEATURES: FeatureEntry[] = [
@@ -27,6 +28,7 @@ export const WEB_FEATURES: FeatureEntry[] = [
   ...mastersEntries,
   ...reportsEntries,
   ...gstEntries,
+  ...tdsEntries,
   ...practiceEntries,
   ...settingsEntries,
   ...fixedAssetsEntries,

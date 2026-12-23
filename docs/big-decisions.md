@@ -926,3 +926,25 @@ Small and medium decisions are in `DECISIONS.md`. Full option wording for each I
 - **Why it is big:** a document the accountant hands to clients and uses for returns.
 - **Status:** `built-on-recommendation`
 - **Affects:** T-2005, T-2012. Isolated in `reports.itr-pack.sections.ts`.
+
+## TDS and TCS (M13)
+
+### 74. Q-TDS-01 · Which rates and yearly limits does the app use for tax deducted and collected?
+
+- A. The rates and limits of the Income-tax Act 2025 as published on the department's site, stored as dated rows; an accountant checks them before real use **(recommended)**
+- B. Each company types its own rates
+
+- **Recommendation:** A.
+- **Why it is big:** a wrong rate means wrong tax paid for customers.
+- **Status:** `built-on-recommendation`
+- **Affects:** T-4901. Isolated in the `tds_sections` rows of migration 0049.
+
+### 75. Q-TDS-02 · Does the app file the returns or pay the tax?
+
+- A. No. It keeps the figures and prepares an Excel working file **(recommended)**
+- B. Yes, through a government-approved provider
+
+- **Recommendation:** A. Same stance as GST.
+- **Why it is big:** filing needs a paid provider, credentials and legal responsibility.
+- **Status:** `built-on-recommendation`
+- **Affects:** T-4901, T-4902.

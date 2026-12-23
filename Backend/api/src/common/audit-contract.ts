@@ -304,6 +304,17 @@ export const AUDIT_ACTIONS = {
   GST_RETURN_REOPENED: 'gst_return.reopened',
   // T-1909 - entity `gst_return_period`, id = period row id; summary carries period, kind (setoff or payment), voucherId and cashTotal. Never ledger balances.
   GST_SETOFF_DRAFTED: 'gst.setoff_drafted',
+  // T-4901 (M13) - entity `tds_entry` / `tds_deposit` / `tds_party` / `tds_document` / `tds_settings`. Summary carries kind, section code, amounts and voucher id; never a PAN.
+  TDS_SETTINGS_UPDATED: 'tds.settings.updated',
+  TDS_PARTY_SECTION_SET: 'tds.party_section.set',
+  TDS_DOCUMENT_EXCLUDED: 'tds.document.excluded',
+  TDS_DOCUMENT_INCLUDED: 'tds.document.included',
+  TDS_ENTRY_RECORDED: 'tds.entry.recorded',
+  TDS_ENTRY_CANCELLED: 'tds.entry.cancelled',
+  TDS_DEPOSIT_RECORDED: 'tds.deposit.recorded',
+  TDS_DEPOSIT_CHALLAN_SET: 'tds.deposit.challan_set',
+  TDS_DEPOSIT_CANCELLED: 'tds.deposit.cancelled',
+  TDS_WORKING_EXPORTED: 'tds.working.exported',
   // T-2301 - brands (white-label). Entity `brand`. Scope = the acting scope (platform or partner). Summaries carry changed field and token NAMES, never full values or file content.
   BRAND_CREATED: 'branding.brand.created',
   BRAND_UPDATED: 'branding.brand.updated',

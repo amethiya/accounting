@@ -107,6 +107,10 @@ export const isPartnerOnboardingRoute = (r: EnumeratedRoute): boolean =>
 /** `rbac-matrix-website-leads.test.ts` — T-5002, the public demo form and the platform list. */
 export const isWebsiteLeadsRoute = (r: EnumeratedRoute): boolean => r.url.includes('/website-leads');
 
+/** T-4901 - `rbac-matrix-tds-reads.test.ts` and `rbac-matrix-tds-writes.test.ts`, split for the same rate-limit reason. */
+export const isTdsReadRoute = (r: EnumeratedRoute): boolean => r.url.startsWith('/api/v1/tds/') && r.method === 'GET';
+export const isTdsWriteRoute = (r: EnumeratedRoute): boolean => r.url.startsWith('/api/v1/tds/') && r.method !== 'GET';
+
 /**
  * Every partition, in one place — this array IS the coverage contract.
  * Adding a ninth matrix file means adding its predicate here too, or the
@@ -130,4 +134,6 @@ export const ALL_ROUTE_PARTITIONS: RoutePartition[] = [
   { name: 'firm-tasks (practice/tasks)', predicate: isFirmTasksRoute },
   { name: 'partners (onboarding/people/bulk clients)', predicate: isPartnerOnboardingRoute },
   { name: 'website-leads', predicate: isWebsiteLeadsRoute },
+  { name: 'tds-reads', predicate: isTdsReadRoute },
+  { name: 'tds-writes', predicate: isTdsWriteRoute },
 ];

@@ -258,6 +258,17 @@ export async function getCompanyTaxProfile(client: PoolClient, companyId: string
   return { gstin: company.gstin, stateCode: company.stateCode, name: company.name };
 }
 
+/** T-4901: name, PAN and address of the caller's own company, for the tax deduction working paper. The PAN falls back to the GSTIN's. */
+export async function getCompanyDeductorProfile(client: PoolClient, companyId: string): Promise<{ name: string; pan: string | null; address: string }> {
+  const company = await repo.findCompanyById(client, companyId);
+  if (!company) throw companyForbidden();
+  return {
+    name: company.name,
+    pan: company.pan ?? company.gstin?.slice(2, 12) ?? null,
+    address: [company.addressLine1, company.addressLine2, company.city, company.pincode].filter(Boolean).join(', '),
+  };
+}
+
 /**
  * T-4701 D6: company names for a set of ids, in one read, for the audit viewer's platform view. RLS scopes the
  * read (platform scope sees every company, anyone else only their own); an id that does not resolve is absent.

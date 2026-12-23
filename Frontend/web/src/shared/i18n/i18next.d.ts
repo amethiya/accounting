@@ -16,6 +16,7 @@ import type notifications from './locales/en/notifications.json';
 import type practice from './locales/en/practice.json';
 import type files from './locales/en/files.json';
 import type gst from './locales/en/gst.json';
+import type tds from './locales/en/tds.json';
 import type featureSearch from './locales/en/featureSearch.json';
 import type expenses from './locales/en/expenses.json';
 import type purchase from './locales/en/purchase.json';
@@ -66,6 +67,7 @@ declare module 'i18next' {
       reports: typeof reports;
       gst: typeof gst;
       files: typeof files;
+      tds: typeof tds;
       requests: typeof requests;
       audit: typeof audit;
       yearEnd: typeof yearEnd;

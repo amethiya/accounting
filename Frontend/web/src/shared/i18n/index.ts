@@ -28,6 +28,7 @@ export {
   useCompanyTranslation,
   useFilesTranslation,
   useGstTranslation,
+  useTdsTranslation,
   useInventoryTranslation,
   useAppTranslation,
   useMastersTranslation,

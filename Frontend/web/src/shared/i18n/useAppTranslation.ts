@@ -182,3 +182,10 @@ export type AssetsT = TFunction<typeof ASSETS_NAMESPACES>;
 export function useAssetsTranslation() {
   return useTranslation(ASSETS_NAMESPACES);
 }
+
+/** Namespaces the TDS and TCS screens read (T-4902): their own strings, generic actions and error reasons. */
+export const TDS_NAMESPACES = ['tds', 'common', 'errors'] as const;
+
+export function useTdsTranslation() {
+  return useTranslation(TDS_NAMESPACES);
+}

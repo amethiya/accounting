@@ -37,6 +37,7 @@ export * from './review.ts';
 export * from './sales.ts';
 export * from './settings.ts';
 export * from './statement.ts';
+export * from './tds.ts';
 export * from './tenancy.ts';
 export * from './users.ts';
 export * from './reports.ts';

@@ -114,7 +114,8 @@
     "firm_task": "Tasks",
     "reports": "Reports",
     "expense": "Expenses",
-    "fixedassets": "Fixed assets"
+    "fixedassets": "Fixed assets",
+    "tds": "TDS and TCS"
   },
   "entity": {
     "company": "Company",
@@ -145,7 +146,12 @@
     "firm_task_rule": "Repeating work",
     "fixed_asset": "Fixed asset",
     "asset_category": "Asset category",
-    "depreciation_run": "Depreciation run"
+    "depreciation_run": "Depreciation run",
+    "tds_entry": "Tax entry",
+    "tds_deposit": "Tax payment",
+    "tds_party": "Party tax type",
+    "tds_document": "Document",
+    "tds_settings": "TDS settings"
   },
   "action": {
     "documents_file_added": "File added",
@@ -216,7 +222,17 @@
     "firm_task_deleted": "Task deleted",
     "firm_task_rule_created": "Repeating work added",
     "firm_task_rule_updated": "Repeating work changed",
-    "firm_task_rule_deleted": "Repeating work deleted"
+    "firm_task_rule_deleted": "Repeating work deleted",
+    "tds_settings_updated": "TDS settings changed",
+    "tds_party_section_set": "Party tax type set",
+    "tds_document_excluded": "Document marked as no tax",
+    "tds_document_included": "Document brought back for tax",
+    "tds_entry_recorded": "Tax recorded",
+    "tds_entry_cancelled": "Tax entry cancelled",
+    "tds_deposit_recorded": "Tax payment recorded",
+    "tds_deposit_challan_set": "Challan numbers saved",
+    "tds_deposit_cancelled": "Tax payment cancelled",
+    "tds_working_exported": "Tax working file downloaded"
   },
   "field": {
     "gstin": "GSTIN",
