@@ -304,10 +304,21 @@ export const AUDIT_ACTIONS = {
   PORTAL_PAPER_REMOVED: 'portal.paper_removed',
   PORTAL_PAPERS_MARKED: 'portal.papers_marked',
   PORTAL_PAPER_USED: 'portal.paper_used',
+  PORTAL_PAPERS_MOVED: 'portal.papers_moved',
+  // Entity `paper_list` (id = the firm or the company) and `paper_month`; the summary has the kinds, the due day, the month and what was said.
+  PORTAL_LIST_CHANGED: 'portal.list_changed',
+  PORTAL_MONTH_MARKED: 'portal.month_marked',
+  PORTAL_MONTH_REMINDED: 'portal.month_reminded',
   PORTAL_LOGIN_CREATED: 'portal.login_created',
   PORTAL_LOGIN_RESET: 'portal.login_reset',
   PORTAL_LOGIN_TURNED_OFF: 'portal.login_turned_off',
   PORTAL_LOGIN_TURNED_ON: 'portal.login_turned_on',
+  // Entity `sign_off`; the summary has what it is about and the hash of the figures, never the figures.
+  SIGN_OFF_ASKED: 'sign_off.asked',
+  SIGN_OFF_APPROVED: 'sign_off.approved',
+  SIGN_OFF_CHANGES_ASKED: 'sign_off.changes_asked',
+  SIGN_OFF_CANCELLED: 'sign_off.cancelled',
+  SIGN_OFF_OUTDATED: 'sign_off.outdated',
 
   DOCUMENT_FILE_ADDED: 'documents.file_added',
   DOCUMENT_FILE_UPDATED: 'documents.file_updated',

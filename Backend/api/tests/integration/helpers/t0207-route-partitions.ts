@@ -200,6 +200,9 @@ export const isClientWorkRoute = (r: EnumeratedRoute): boolean =>
   under(r, '/practice/dashboard', '/practice/client-requests', '/practice/clients', '/practice/gst', '/client-requests', '/client-portal');
 /** `rbac-matrix-customer-portal.test.ts`: a customer's papers and the accountant's inbox, sizes and logins. */
 export const isCustomerPortalRoute = (r: EnumeratedRoute): boolean => under(r, '/portal', '/practice/portal');
+/** `rbac-matrix-sign-offs.test.ts`: figures a customer approves, and the address WhatsApp calls. */
+export const isSignOffsRoute = (r: EnumeratedRoute): boolean => under(r, '/sign-offs', '/practice/sign-offs');
+export const isWhatsAppRoute = (r: EnumeratedRoute): boolean => under(r, '/whatsapp');
 /** `rbac-matrix-inventory.test.ts`: godowns, stock, transfers and adjustments. */
 export const isInventoryRoute = (r: EnumeratedRoute): boolean => under(r, '/inventory');
 /** `rbac-matrix-sales.test.ts`: invoices, quotations, orders, challans, credit notes and recurring invoices. */
@@ -275,6 +278,8 @@ export const ALL_ROUTE_PARTITIONS: RoutePartition[] = [
   { name: 'review', predicate: isReviewRoute },
   { name: 'client-work', predicate: isClientWorkRoute },
   { name: 'customer-portal', predicate: isCustomerPortalRoute },
+  { name: 'sign-offs', predicate: isSignOffsRoute },
+  { name: 'whatsapp', predicate: isWhatsAppRoute },
   { name: 'inventory', predicate: isInventoryRoute },
   { name: 'sales', predicate: isSalesRoute },
   { name: 'purchase', predicate: isPurchaseRoute },

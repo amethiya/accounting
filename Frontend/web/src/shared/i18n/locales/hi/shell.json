@@ -155,7 +155,10 @@
       "papers": "कागज़ात",
       "practicePapers": "ग्राहकों के कागज़ात",
       "proformas": "प्रोफॉर्मा",
-      "agents": "एजेंट"
+      "agents": "एजेंट",
+      "signOffs": "आँकड़ों की मंज़ूरी",
+      "practiceSignOffs": "आँकड़ों की मंज़ूरी",
+      "months": "हर महीने के कागज़ात"
     },
     "followUpsDue_one": "{{count}} फॉलो-अप देय",
     "followUpsDue_other": "{{count}} फॉलो-अप देय",
@@ -166,7 +169,9 @@
     "papersNew_one": "{{count}} नया कागज़",
     "papersNew_other": "{{count}} नए कागज़ात",
     "papersResend_one": "{{count}} कागज़ फिर से भेजना है",
-    "papersResend_other": "{{count}} कागज़ात फिर से भेजने हैं"
+    "papersResend_other": "{{count}} कागज़ात फिर से भेजने हैं",
+    "signOffsWaiting_one": "{{count}} आँकड़े मंज़ूरी के लिए",
+    "signOffsWaiting_other": "{{count}} आँकड़े मंज़ूरी के लिए"
   },
   "sidebar": {
     "collapse": "Collapse",

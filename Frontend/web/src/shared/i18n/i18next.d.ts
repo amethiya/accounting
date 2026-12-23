@@ -33,6 +33,7 @@ import type requests from './locales/en/requests.json';
 import type review from './locales/en/review.json';
 import type sales from './locales/en/sales.json';
 import type settings from './locales/en/settings.json';
+import type signOff from './locales/en/signOff.json';
 import type shell from './locales/en/shell.json';
 import type statement from './locales/en/statement.json';
 import type tasks from './locales/en/tasks.json';
@@ -71,6 +72,7 @@ declare module 'i18next' {
       masters: typeof masters;
       notifications: typeof notifications;
       portal: typeof portal;
+      signOff: typeof signOff;
       practice: typeof practice;
       clientOverview: typeof clientOverview;
       statement: typeof statement;

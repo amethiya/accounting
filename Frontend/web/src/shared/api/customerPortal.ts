@@ -4,24 +4,34 @@ import {
   customerLoginSecret,
   customerLoginView,
   customerSizeResponse,
+  firmMonthListView,
+  portalMonthsView,
   portalStatusResponse,
   portalSummaryView,
   portalUploadListResponse,
   portalUploadResponse,
   portalUploadView,
+  portalWhatsAppView,
   practiceCustomerListResponse,
+  practiceMonthListResponse,
   practiceUploadListResponse,
+  remindMonthResponse,
 } from '@books/shared';
 import type {
   BulkCustomerLoginInput,
+  CompanyMonthListBody,
   CreateCustomerLoginInput,
   CustomerSizeBody,
+  FirmMonthList,
+  MarkMonthBody,
   PortalStatusBody,
   PortalUploadFields,
   PortalUploadListQuery,
   PortalUseBody,
   PracticeCustomerListQuery,
+  PracticeMonthListQuery,
   PracticeUploadListQuery,
+  RemindMonthBody,
 } from '@books/shared';
 import type { z } from 'zod';
 
@@ -129,4 +139,43 @@ export async function resetCustomerPassword(firmId: string, id: string) {
 
 export async function turnCustomerLogin(firmId: string, id: string, to: 'on' | 'off') {
   return checked(customerLoginView, await apiFetch<unknown>(`/practice/portal/logins/${encodeURIComponent(id)}/turn-${to}`, { method: 'POST', acting: inFirm(firmId) }), `POST turn-${to}`);
+}
+
+// ---------------------------------------------------------------- the monthly paper list
+
+export async function getMonths(companyId: string, signal?: AbortSignal) {
+  return checked(portalMonthsView, await apiFetch<unknown>('/portal/months', { companyId, signal }), 'GET /portal/months');
+}
+
+export async function markMonth(companyId: string, body: MarkMonthBody) {
+  return checked(portalMonthsView, await apiFetch<unknown>('/portal/months/mark', { method: 'POST', body, companyId }), 'POST /portal/months/mark');
+}
+
+export async function setCompanyMonthList(companyId: string, body: CompanyMonthListBody) {
+  return checked(portalMonthsView, await apiFetch<unknown>('/portal/month-list', { method: 'PUT', body, companyId }), 'PUT /portal/month-list');
+}
+
+export async function listFirmMonths(firmId: string, query: Partial<PracticeMonthListQuery> & Pick<PracticeMonthListQuery, 'period'>, signal?: AbortSignal) {
+  return checked(practiceMonthListResponse, await apiFetch<unknown>(withQuery('/practice/portal/months', query), { acting: inFirm(firmId), signal }), 'GET /practice/portal/months');
+}
+
+export async function remindCustomers(firmId: string, body: RemindMonthBody) {
+  return checked(remindMonthResponse, await apiFetch<unknown>('/practice/portal/months/remind', { method: 'POST', body, acting: inFirm(firmId) }), 'POST /practice/portal/months/remind');
+}
+
+export async function getFirmMonthList(firmId: string, signal?: AbortSignal) {
+  return checked(firmMonthListView, await apiFetch<unknown>('/practice/portal/month-list', { acting: inFirm(firmId), signal }), 'GET /practice/portal/month-list');
+}
+
+export async function setFirmMonthList(firmId: string, body: FirmMonthList) {
+  return checked(firmMonthListView, await apiFetch<unknown>('/practice/portal/month-list', { method: 'PUT', body, acting: inFirm(firmId) }), 'PUT /practice/portal/month-list');
+}
+
+/** The number customers can send photos to by WhatsApp; null when none is connected. */
+export async function getWhatsApp(from: { companyId: string } | { firmId: string }, signal?: AbortSignal) {
+  const raw =
+    'firmId' in from
+      ? await apiFetch<unknown>('/practice/portal/whatsapp', { acting: inFirm(from.firmId), signal })
+      : await apiFetch<unknown>('/portal/whatsapp', { companyId: from.companyId, signal });
+  return checked(portalWhatsAppView, raw, 'GET whatsapp');
 }

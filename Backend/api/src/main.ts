@@ -14,6 +14,7 @@ import { startMailWorker } from './jobs/workers/mail.worker.js';
 import { startNotificationsWorker } from './jobs/workers/notifications.worker.js';
 import { startParseStatementWorker } from './jobs/workers/parse-statement.worker.js';
 import { startSalesRecurringWorker } from './jobs/workers/sales-recurring.worker.js';
+import { startWhatsAppWorker } from './jobs/workers/whatsapp.worker.js';
 
 async function main(): Promise<void> {
   const app = buildApp();
@@ -29,6 +30,7 @@ async function main(): Promise<void> {
   const bookImportWorker = startBookImportWorker();
   const backupWorker = startBackupWorker();
   const billingRenewalsWorker = startBillingRenewalsWorker();
+  const whatsappWorker = startWhatsAppWorker();
 
   try {
     await app.listen({ port: env.PORT, host: '0.0.0.0' });
@@ -55,6 +57,7 @@ async function main(): Promise<void> {
     await bookImportWorker.close();
     await backupWorker?.close();
     await billingRenewalsWorker.close();
+    await whatsappWorker?.close();
     await redisConnection.quit().catch(() => redisConnection.disconnect());
     await pool.end();
     await sidePool.end();

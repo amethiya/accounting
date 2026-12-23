@@ -18,8 +18,8 @@ import { clientRequestsRoutes } from './modules/client-requests/client-requests.
 import { consolidationRoutes } from './modules/consolidation/consolidation.routes.js';
 import { crmRoutes } from './modules/crm/crm.routes.js';
 import { customRolesRoutes } from './modules/custom-roles/custom-roles.routes.js';
-import { dashboardRoutes } from './modules/dashboard/dashboard.routes.js';
 import { customerPortalRoutes } from './modules/customer-portal/customer-portal.routes.js';
+import { dashboardRoutes } from './modules/dashboard/dashboard.routes.js';
 import { documentsRoutes } from './modules/documents/documents.routes.js';
 import { expensesRoutes } from './modules/expenses/expenses.routes.js';
 import { exportsRoutes } from './modules/exports/exports.routes.js';
@@ -54,6 +54,7 @@ import { reviewRoutes } from './modules/review/review.routes.js';
 import { salesRoutes } from './modules/sales/sales.routes.js';
 import { settingsRoutes } from './modules/settings/settings.routes.js';
 import { smallSuppliersRoutes } from './modules/small-suppliers/small-suppliers.routes.js';
+import { signOffRoutes } from './modules/sign-offs/sign-offs.routes.js';
 import { statementRoutes } from './modules/statement/statement.routes.js';
 import { billingPublicRoutes } from './modules/subscriptions/billing.public.routes.js';
 import { subscriptionsRoutes } from './modules/subscriptions/subscriptions.routes.js';
@@ -64,6 +65,7 @@ import { tenancyEngagementRoutes } from './modules/tenancy/tenancy.engagements.r
 import { tenancyRoutes } from './modules/tenancy/tenancy.routes.js';
 import { usersRoutes } from './modules/users/users.routes.js';
 import { websiteLeadsRoutes } from './modules/website-leads/website-leads.routes.js';
+import { whatsappPublicRoutes, whatsappRoutes } from './modules/whatsapp/whatsapp.routes.js';
 import { auditPlugin } from './plugins/audit.plugin.js';
 import { authPlugin } from './plugins/auth.plugin.js';
 import { entitlementPlugin } from './plugins/entitlement.plugin.js';
@@ -145,6 +147,9 @@ export function buildApp(): FastifyInstance {
   void app.register(tasksRoutes, { prefix: API_PREFIX });
   void app.register(clientPortalRoutes, { prefix: API_PREFIX });
   void app.register(customerPortalRoutes, { prefix: API_PREFIX });
+  void app.register(signOffRoutes, { prefix: API_PREFIX });
+  void app.register(whatsappRoutes, { prefix: API_PREFIX });
+  void app.register(whatsappPublicRoutes, { prefix: API_PREFIX });
   void app.register(documentsRoutes, { prefix: API_PREFIX });
   void app.register(gstRoutes, { prefix: API_PREFIX });
   void app.register(gstPlatformRoutes, { prefix: API_PREFIX });

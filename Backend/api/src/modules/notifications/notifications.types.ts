@@ -3,6 +3,7 @@ import type { NotificationKind, NotificationLink, NotificationParams } from '@bo
 import type { ClientRequestDomainEvent } from '../client-requests/client-requests.types.js';
 import type { PortalEvent } from '../customer-portal/customer-portal.events.js';
 import type { ReviewDomainEvent } from '../review/review.types.js';
+import type { SignOffEvent } from '../sign-offs/sign-offs.events.js';
 
 /** One alert for one user, before their choices are applied. Exactly one of the two scope ids may be null, never both. */
 export interface AlertDraft {
@@ -24,6 +25,7 @@ export type AlertJobData =
   | { kind: 'review'; event: ReviewDomainEvent }
   | { kind: 'request'; event: ClientRequestDomainEvent; at: string }
   | { kind: 'papers'; event: PortalEvent; at: string }
+  | { kind: 'sign_off'; event: SignOffEvent }
   | { kind: 'due_scan' };
 
 export interface AlertRow {

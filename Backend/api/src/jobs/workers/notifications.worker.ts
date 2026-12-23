@@ -7,6 +7,7 @@ import { hourIst } from '../../modules/notifications/notifications.dates.js';
 import * as notifications from '../../modules/notifications/notifications.service.js';
 import type { AlertJobData } from '../../modules/notifications/notifications.types.js';
 import { onReviewEvent } from '../../modules/review/review.hooks.js';
+import { signOffEvents } from '../../modules/sign-offs/sign-offs.events.js';
 import { mailQueue, notificationsQueue, QUEUE_NAMES, redisConnection } from '../queues.js';
 
 /**
@@ -47,6 +48,7 @@ export function startNotificationsWorker(): Worker<AlertJobData> {
   onReviewEvent((event) => enqueue({ kind: 'review', event }));
   onClientRequestEvent((event) => enqueue({ kind: 'request', event, at: new Date().toISOString() }));
   onPortalEvent((event) => enqueue({ kind: 'papers', event, at: new Date().toISOString() }));
+  signOffEvents.on((event) => enqueue({ kind: 'sign_off', event }));
   void registerSchedule().catch((err: unknown) => {
     console.error(`notifications: could not register the schedule: ${err instanceof Error ? err.name : 'error'}`);
   });

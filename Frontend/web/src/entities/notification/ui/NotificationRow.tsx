@@ -1,6 +1,6 @@
 import { NOTIFICATION_KIND_TOPIC } from '@books/shared';
 import type { NotificationTopic, NotificationView } from '@books/shared';
-import { CalendarClock, CheckCircle2, ClipboardCheck, Files, Inbox, MessageSquare, Reply, RotateCcw, Undo2 } from 'lucide-react';
+import { CalendarClock, CheckCircle2, ClipboardCheck, Files, Inbox, MessageSquare, Reply, RotateCcw, Signature, Undo2 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
 import { useAppTranslation } from '../../../shared/i18n/index.js';
@@ -18,6 +18,7 @@ const LOOK: Record<NotificationTopic, { icon: LucideIcon; tone: string }> = {
   request_reply: { icon: Reply, tone: 'bg-info-subtle text-info' },
   papers_new: { icon: Files, tone: 'bg-info-subtle text-info' },
   papers_resend: { icon: RotateCcw, tone: 'bg-warning-subtle text-warning' },
+  sign_off: { icon: Signature, tone: 'bg-primary-subtle text-primary' },
   due: { icon: CalendarClock, tone: 'bg-warning-subtle text-warning' },
 };
 

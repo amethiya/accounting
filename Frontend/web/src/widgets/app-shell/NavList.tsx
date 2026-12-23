@@ -11,6 +11,7 @@ import { useFirmPapersWaiting, usePapersSummary } from '../../entities/customer-
 import { useFollowUpBadgeCount } from '../../entities/payment-tracking/index.js';
 import { useAwaitingMeCount } from '../../entities/review-item/index.js';
 import { useFirmId, useSubmittedCount } from '../../entities/review-queue/index.js';
+import { useSignOffsWaiting } from '../../entities/sign-off/index.js';
 import { useInventorySummary } from '../../entities/stock/index.js';
 import { useAppTranslation } from '../../shared/i18n/index.js';
 import { readExpandedSections, writeExpandedSections } from '../../shared/lib/nav-prefs.js';
@@ -121,6 +122,20 @@ function FirmPapersBadge() {
   );
 }
 
+/** Figures that wait for this customer's approval; the accountant, who sent them, has nothing to do there. */
+function SignOffBadge() {
+  const { t } = useAppTranslation('shell');
+  const customer = useSessionStore((s) => s.via?.scopeType === 'company');
+  const count = useSignOffsWaiting(useSessionStore((s) => s.activeCompanyId) ?? '', customer);
+  if (count === 0) return null;
+  return (
+    <Badge variant="info" className="ml-auto tabular-nums" data-testid="sign-off-nav-count">
+      <span aria-hidden="true">{count > 99 ? '99+' : count}</span>
+      <span className="sr-only">{t('nav.signOffsWaiting', { count })}</span>
+    </Badge>
+  );
+}
+
 /** Inside one company: what the customer must send again, or what is new for the accountant. */
 function PapersBadge() {
   const { t } = useAppTranslation('shell');
@@ -142,6 +157,7 @@ function LeafBadge({ leaf }: { leaf: NavLeaf }) {
   if (leaf.badge === 'lowStockCount') return <LowStockBadge />;
   if (leaf.badge === 'followUpCount') return <FollowUpBadge />;
   if (leaf.badge === 'requestCount') return <RequestCountBadge />;
+  if (leaf.badge === 'signOffCount') return <SignOffBadge />;
   if (leaf.badge === 'papersCount') return <PapersBadge />;
   if (leaf.badge === 'newPapersCount') return <FirmPapersBadge />;
   if (leaf.badge === 'practiceRequestCount') return <PracticeRequestCountBadge />;

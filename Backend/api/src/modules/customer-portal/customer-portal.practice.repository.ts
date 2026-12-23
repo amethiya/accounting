@@ -103,6 +103,11 @@ export async function reachable(client: PoolClient, s: FirmScope, companyIds: st
   return new Set(rows.map((r) => r.company_id));
 }
 
+export async function listReach(client: PoolClient, s: FirmScope): Promise<string[]> {
+  const { rows } = await client.query<{ company_id: string }>(REACH, reachOf(s));
+  return rows.map((r) => r.company_id);
+}
+
 export async function setSize(client: PoolClient, firmId: string, companyIds: string[], size: CustomerSize | null): Promise<number> {
   const { rowCount } = await client.query(
     `UPDATE ca_firm_clients SET size = $3 WHERE ca_firm_id = $1 AND company_id = ANY($2::uuid[]) AND status = 'active'`,

@@ -17,6 +17,7 @@ export const paper = (n: number, patch: Partial<PortalUploadView> = {}): PortalU
   statusReason: null,
   statusAt: null,
   used: null,
+  source: 'app',
   uploadedBy: { id: ID(90), name: 'Ramesh Patel', kind: 'person' },
   createdAt: '2026-12-02T08:00:00.000Z',
   canRemove: true,

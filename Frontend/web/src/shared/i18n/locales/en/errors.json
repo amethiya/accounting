@@ -768,7 +768,18 @@
     "SALES_PACKING_LINE_INVALID": "Box {{box}} holds something that is not goods on this document.",
     "SALES_PACKING_BOX_OVERLAP": "Box number {{box}} is used twice.",
     "SALES_PACKING_EXCEEDS_QUANTITY": "Line {{lineNo}} has a quantity of {{quantity}}, but {{packed}} is packed.",
-    "SALES_PACKING_EMPTY": "Save the packing list before printing it."
+    "SALES_PACKING_EMPTY": "Save the packing list before printing it.",
+    "PORTAL_MONTH_NOT_ASKED": "Your accountant does not ask for this paper in this month.",
+    "PORTAL_MONTH_NOTHING_SENT": "No papers of this kind were sent for this month yet. Send them first, or say there is nothing this month.",
+    "PORTAL_LIST_PRACTICE_ONLY": "Only the accounting firm can change what it asks for.",
+    "SIGN_OFF_NOT_FOUND": "This sign-off was not found.",
+    "SIGN_OFF_PRACTICE_ONLY": "Only the accounting firm can send figures for approval.",
+    "SIGN_OFF_CLIENT_ONLY": "Only the customer can approve these figures. Nobody at the accounting firm can do it for them.",
+    "SIGN_OFF_ALREADY_ASKED": "These figures were already sent for approval.",
+    "SIGN_OFF_STATE_INVALID": "This was already answered or cancelled. Open it again to see how it stands.",
+    "SIGN_OFF_FIGURES_CHANGED": "The figures changed after they were sent, so they cannot be approved. Your accountant will send the new ones.",
+    "SIGN_OFF_PERIOD_INVALID": "Choose a year or month that has ended.",
+    "WHATSAPP_SIGNATURE_INVALID": "This message did not come from WhatsApp."
   },
   "param": {
     "linkedKind": {
