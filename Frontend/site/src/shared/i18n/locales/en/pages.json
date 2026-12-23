@@ -4,7 +4,7 @@
     "features": { "title": "Features | {{productName}}", "description": "Bank statements, sales, purchases, expenses, stock, GST workings and reports in one set of books." },
     "how": { "title": "How it works | {{productName}}", "description": "Five steps from a raw bank statement to books your accountant has checked." },
     "accountants": { "title": "For accountants and CA firms | {{productName}}", "description": "One review queue across all your clients, with your own name and colours on the product." },
-    "pricing": { "title": "Pricing | {{productName}}", "description": "Silver, Gold and Diamond plans, with prices per month." },
+    "pricing": { "title": "Pricing | {{productName}}", "description": "Silver and Gold plans, with prices per month." },
     "about": { "title": "About | {{productName}}", "description": "Why {{productName}} starts from the bank statement." },
     "contact": { "title": "Ask for a demo | {{productName}}", "description": "Tell us who you are and we will arrange a demo of {{productName}}." },
     "privacy": { "title": "Privacy | {{productName}}", "description": "What this website collects, why, and when it is deleted." },
@@ -97,13 +97,12 @@
     }
   },
   "pricing": {
-    "title": "Three plans",
+    "title": "Two plans",
     "lead": "Tell us about your work and we will help you pick one.",
     "ask": "Ask for a demo",
     "plans": {
       "silver": "Silver",
-      "gold": "Gold",
-      "diamond": "Diamond"
+      "gold": "Gold"
     },
     "period": {
       "month": "per month",
