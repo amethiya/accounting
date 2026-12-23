@@ -448,7 +448,7 @@
     },
     "topCustomers": {
       "title": "Top five customers",
-      "hint": "Who bought the most, beside what they bought in the period before.",
+      "hint": "Who bought the most, GST included, beside what they bought in the period before.",
       "empty": "No sales to customers in this period.",
       "link": "Open customer summary"
     },
