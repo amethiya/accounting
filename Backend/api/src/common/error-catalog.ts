@@ -1377,6 +1377,11 @@ export const ERROR_CATALOG = {
   PAYROLL_PAID_OUT: { code: C.CONFLICT, status: 409, en: "Undo the payments of this month before reopening it." },
   PAYROLL_NOTHING_DUE: { code: C.CONFLICT, status: 409, en: "There is nothing left to pay here." },
   PAYROLL_MONTH_CLOSED: { code: C.CONFLICT, status: 409, en: "{{month}} is already approved. Choose a later date, or reopen that month first." },
+  // Job costing
+  PROJECT_TIME_BILLED: { code: C.CONFLICT, status: 409, en: "This time is already on an invoice. Discard or void that invoice first." },
+  PROJECT_NO_CUSTOMER: { code: C.CONFLICT, status: 409, en: "Choose the customer of this project before invoicing it." },
+  PROJECT_CLOSED: { code: C.CONFLICT, status: 409, en: "This project is finished. Set it back to active to add to it." },
+  PROJECT_ENTRY_NOT_USABLE: { code: C.CONFLICT, status: 409, en: "Only a posted entry with income or expenses can be added to a project." },
 } as const satisfies { [R in ErrorReason]: CatalogEntry };
 
 export type { ErrorReasonParams };

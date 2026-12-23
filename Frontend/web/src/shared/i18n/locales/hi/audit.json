@@ -121,7 +121,8 @@
     "budget": "बजट",
     "imports": "बहीखाते लाना",
     "exports": "बहीखाते बाहर ले जाना",
-    "payroll": "वेतन"
+    "payroll": "वेतन",
+    "projects": "प्रोजेक्ट लागत"
   },
   "entity": {
     "company": "कंपनी",
@@ -166,7 +167,9 @@
     "book_import": "पुराने बहीखातों का इम्पोर्ट",
     "employee": "कर्मचारी",
     "payroll_run": "वेतन रन",
-    "payroll_settings": "वेतन सेटिंग"
+    "payroll_settings": "वेतन सेटिंग",
+    "project": "प्रोजेक्ट",
+    "project_person": "प्रोजेक्ट का व्यक्ति"
   },
   "action": {
     "auth_login": "साइन इन किया",

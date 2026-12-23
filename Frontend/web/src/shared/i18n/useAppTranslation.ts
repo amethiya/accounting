@@ -236,3 +236,13 @@ export type PayrollT = TFunction<typeof PAYROLL_NAMESPACES>;
 export function usePayrollTranslation() {
   return useTranslation(PAYROLL_NAMESPACES);
 }
+
+/** Namespaces the Projects screens read: their own strings, enum labels, generic actions, field-error codes and error reasons. */
+export const PROJECTS_NAMESPACES = ['projects', 'enums', 'common', 'validation', 'errors'] as const;
+
+/** `t` as the Projects screens receive it. Keys are written with the namespace prefix. */
+export type ProjectsT = TFunction<typeof PROJECTS_NAMESPACES>;
+
+export function useProjectsTranslation() {
+  return useTranslation(PROJECTS_NAMESPACES);
+}

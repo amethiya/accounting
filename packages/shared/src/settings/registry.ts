@@ -72,7 +72,7 @@ export const COMPANY_FEATURES = [
   { key: 'loans', module: 'loans', default: false, available: true },
   { key: 'crm', module: 'crm', default: false, available: true },
   { key: 'payroll', module: 'payroll', default: false, available: true },
-  { key: 'projects', module: 'projects', default: false, available: false },
+  { key: 'projects', module: 'projects', default: false, available: true },
   { key: 'procurement', module: 'procurement', default: false, available: false },
   { key: 'manufacturing', module: 'manufacturing', default: false, available: false },
   { key: 'pos', module: 'pos', default: false, available: false },

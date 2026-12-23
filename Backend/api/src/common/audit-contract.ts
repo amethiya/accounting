@@ -364,4 +364,12 @@ export const AUDIT_ACTIONS = {
   PAYROLL_RUN_REOPENED: 'payroll.run_reopened',
   PAYROLL_PAID: 'payroll.paid',
   PAYROLL_PAYMENT_UNDONE: 'payroll.payment_undone',
+  // Job costing - entities `project`, `project_person`; summaries carry code, name and hours, never cost rates.
+  PROJECT_SAVED: 'projects.project_saved',
+  PROJECT_PERSON_SAVED: 'projects.person_saved',
+  PROJECT_TIME_SAVED: 'projects.time_saved',
+  PROJECT_TIME_REMOVED: 'projects.time_removed',
+  PROJECT_ENTRY_ADDED: 'projects.entry_added',
+  PROJECT_ENTRY_REMOVED: 'projects.entry_removed',
+  PROJECT_INVOICED: 'projects.invoiced',
 } as const;

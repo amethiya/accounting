@@ -116,6 +116,7 @@ export type NavLeafId =
   | 'leads'
   | 'payRuns'
   | 'employees'
+  | 'projects'
   | 'settings';
 
 /** A specialist feature, gated straight on its company switch (`GET /settings/document-defaults`). */
@@ -231,6 +232,7 @@ export const NAV_SECTIONS: NavSection[] = [
       { id: 'creditNotes', path: '/sales/credit-notes', permission: 'sales.view' },
       { id: 'recurringInvoices', path: '/sales/recurring', permission: 'sales.view', feature: 'sales.recurringInvoices' },
       { id: 'leads', path: '/leads/board', permission: 'crm.view', feature: 'module.crm', matchPrefixes: ['/leads'] },
+      { id: 'projects', path: '/projects/list', permission: 'projects.view', feature: 'module.projects', matchPrefixes: ['/projects'] },
       { id: 'customers', path: '/masters/customers', permission: 'masters.view' },
     ],
   },

@@ -138,7 +138,8 @@
       "importBooks": "Bring in old books",
       "exportBooks": "Take books out",
       "payRuns": "Pay runs",
-      "employees": "Employees"
+      "employees": "Employees",
+      "projects": "Projects"
     },
     "followUpsDue_one": "{{count}} follow-up due",
     "followUpsDue_other": "{{count}} follow-ups due",

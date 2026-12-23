@@ -659,6 +659,11 @@ export const ERROR_REASONS = [
   'PAYROLL_PAID_OUT',
   'PAYROLL_NOTHING_DUE',
   'PAYROLL_MONTH_CLOSED',
+  // Job costing
+  'PROJECT_TIME_BILLED',
+  'PROJECT_NO_CUSTOMER',
+  'PROJECT_CLOSED',
+  'PROJECT_ENTRY_NOT_USABLE',
 ] as const;
 
 export type ErrorReason = (typeof ERROR_REASONS)[number];

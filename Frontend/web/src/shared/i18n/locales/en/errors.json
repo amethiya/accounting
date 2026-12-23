@@ -17,6 +17,10 @@
     "INTERNAL": "Something went wrong on our side. Please try again."
   },
   "reason": {
+    "PROJECT_TIME_BILLED": "This time is already on an invoice. Discard or void that invoice first.",
+    "PROJECT_NO_CUSTOMER": "Choose the customer of this project before invoicing it.",
+    "PROJECT_CLOSED": "This project is finished. Set it back to active to add to it.",
+    "PROJECT_ENTRY_NOT_USABLE": "Only a posted entry with income or expenses can be added to a project.",
     "PAYROLL_MONTH_EXISTS": "{{month}} already has a pay run.",
     "PAYROLL_NOBODY_TO_PAY": "No employee has a salary set for this month. Add employees and their pay first.",
     "PAYROLL_NET_NEGATIVE": "The deductions of {{name}} are more than the pay. Lower them before approving.",

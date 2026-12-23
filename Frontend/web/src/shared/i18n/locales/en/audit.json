@@ -121,7 +121,8 @@
     "budget": "Budgets",
     "imports": "Bringing in books",
     "exports": "Taking books out",
-    "payroll": "Payroll"
+    "payroll": "Payroll",
+    "projects": "Job costing"
   },
   "entity": {
     "company": "Company",
@@ -166,7 +167,9 @@
     "book_import": "Old books import",
     "employee": "Employee",
     "payroll_run": "Pay run",
-    "payroll_settings": "Payroll settings"
+    "payroll_settings": "Payroll settings",
+    "project": "Project",
+    "project_person": "Project person"
   },
   "action": {
     "auth_login": "Signed in",
