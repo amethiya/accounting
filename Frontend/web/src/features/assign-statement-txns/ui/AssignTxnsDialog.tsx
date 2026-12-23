@@ -1,5 +1,5 @@
-import { defaultMastersPartyType } from '@books/shared';
-import type { AssignTxnsBody, StatementTxnResponse, TxnSelection } from '@books/shared';
+import { BANK_RULE_TEXT_MAX, bankRuleText, defaultMastersPartyType, suggestBankRuleText } from '@books/shared';
+import type { AssignTxnsBody, BankRuleDirection, StatementTxnResponse, TxnSelection } from '@books/shared';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Trans } from 'react-i18next';
@@ -38,6 +38,7 @@ import { withDefined } from '../../../shared/lib/optional-props.js';
 import {
   Alert,
   Button,
+  Checkbox,
   Dialog,
   DialogContent,
   DialogDescription,
@@ -45,6 +46,7 @@ import {
   DialogHeader,
   DialogTitle,
   FormField,
+  Input,
   RadioCards,
   Skeleton,
   toast,
@@ -129,7 +131,15 @@ interface FormErrors {
   link?: FieldError;
   ledger?: FieldError;
   stateCode?: FieldError;
+  words?: FieldError;
   banner?: Banner | undefined;
+}
+
+/** One direction when every row moves the same way, else both. In filter mode the rows are not here, so both. */
+function directionOf(rows: StatementTxnResponse[]): BankRuleDirection {
+  if (rows.length === 0) return 'any';
+  if (rows.every((r) => r.debit !== null)) return 'debit';
+  return rows.every((r) => r.credit !== null) ? 'credit' : 'any';
 }
 
 /**
@@ -164,6 +174,8 @@ export function AssignTxnsDialog({
   const [ledgerTarget, setLedgerTarget] = useState<LedgerOption | null>(null);
   const [typeOverride, setTypeOverride] = useState<MastersPartyKind | null>(null);
   const [stateOverride, setStateOverride] = useState<string | null>(null);
+  const [remember, setRemember] = useState(false);
+  const [words, setWords] = useState(() => suggestBankRuleText(rows.map((r) => ({ narration: r.narration, reference: r.reference, partyRaw: r.detectedPartyRaw }))));
   const [errors, setErrors] = useState<FormErrors>({});
   /** A party created by a first attempt whose assign then failed: reused on retry so the name doesn't 409. */
   const createdParty = useRef<{ name: string; id: string } | null>(null);
@@ -248,6 +260,8 @@ export function AssignTxnsDialog({
           createdMasters = partyType;
         }
       }
+      // The next statement fills itself in (T-5501). Saved by the server together with this choice.
+      if (remember) body.remember = { matchText: words.trim(), direction: directionOf(rows) };
       const result = await assignStatementTxns(body);
       return { count: result.count, partyId, createdMasters, name };
     },
@@ -262,6 +276,7 @@ export function AssignTxnsDialog({
       else if (mode === 'ledger' && !ledgerTarget) next.ledger = LOCAL;
       else if (mode === 'create' && !stateCode) next.stateCode = LOCAL;
     }
+    if (remember && !bankRuleText.safeParse(words).success) next.words = LOCAL;
     setErrors(next);
     return Object.keys(next).length === 0;
   }
@@ -292,8 +307,8 @@ export function AssignTxnsDialog({
         return;
       }
       const fields = error.fields ?? {};
-      // These two carry their own explanation (which ledger rule, which kind of link): show it whole.
-      const explained = error.reason === 'STATEMENT_SETTLE_LEDGER_NOT_ALLOWED' || error.reason === 'STATEMENT_PARTY_ALREADY_LINKED';
+      // These carry their own explanation (which ledger rule, which kind of link, which bank rule): show it whole.
+      const explained = error.reason === 'STATEMENT_SETTLE_LEDGER_NOT_ALLOWED' || error.reason === 'STATEMENT_PARTY_ALREADY_LINKED' || error.reason === 'STATEMENT_RULE_EXISTS';
       if (explained) {
         setErrors({ banner: { kind: 'api', error } });
         return;
@@ -340,7 +355,7 @@ export function AssignTxnsDialog({
 
   const loadingParty = existingId !== null && partyQuery.isLoading;
 
-  const errorText = (value: FieldError, key: 'party' | 'masters' | 'link' | 'ledger' | 'stateCode'): string | undefined =>
+  const errorText = (value: FieldError, key: 'party' | 'masters' | 'link' | 'ledger' | 'stateCode' | 'words'): string | undefined =>
     value === undefined ? undefined : value === LOCAL ? t(`statement:txns.assign.error.${key}`) : fieldError(value);
   const mastersError = errorText(errors.masters, 'masters');
   const banner = errors.banner;
@@ -526,6 +541,22 @@ export function AssignTxnsDialog({
                   </div>
                 ) : null}
               </div>
+            ) : null}
+          </section>
+        ) : null}
+
+        {choice ? (
+          <section className="flex flex-col gap-3 border-t border-border pt-4">
+            <Checkbox checked={remember} onChange={(e) => setRemember(e.target.checked)} label={t('statement:txns.assign.remember.label')} />
+            {remember ? (
+              <FormField
+                label={t('statement:rules.words.label')}
+                required
+                hint={t('statement:rules.words.hint')}
+                {...withDefined('error', errorText(errors.words, 'words'))}
+              >
+                <Input value={words} maxLength={BANK_RULE_TEXT_MAX} onChange={(e) => setWords(e.target.value)} />
+              </FormField>
             ) : null}
           </section>
         ) : null}

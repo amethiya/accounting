@@ -120,3 +120,28 @@ export const bankReconMatchEntries = pgTable('bank_recon_match_entries', {
   amount: money('amount').notNull(),
   live: boolean('live').notNull().default(true),
 });
+
+/** T-5503. Typing only: constraints, RLS and grants are hand-written in 0090_small_balance_write_offs.sql. */
+export const smallBalanceWriteOffs = pgTable('small_balance_write_offs', {
+  id: uuid('id').primaryKey(),
+  companyId: uuid('company_id').notNull().references(() => companies.id),
+  clientRef: uuid('client_ref').notNull(),
+  side: text('side').notNull(),
+  partyId: uuid('party_id').notNull(),
+  partyName: text('party_name').notNull(),
+  writtenOn: date('written_on').notNull(),
+  ledgerId: uuid('ledger_id').notNull(),
+  amount: money('amount').notNull(),
+  voucherId: uuid('voucher_id').notNull(),
+  createdBy: uuid('created_by').notNull().references(() => users.id),
+  createdAt: ts('created_at').notNull().defaultNow(),
+});
+
+export const smallBalanceWriteOffItems = pgTable('small_balance_write_off_items', {
+  companyId: uuid('company_id').notNull().references(() => companies.id),
+  writeOffId: uuid('write_off_id').notNull(),
+  targetType: bankingAllocTarget('target_type').notNull(),
+  targetId: uuid('target_id').notNull(),
+  targetNumber: text('target_number').notNull(),
+  amount: money('amount').notNull(),
+});

@@ -29,6 +29,8 @@ export interface TxnFilterFields {
   bankAccountId?: string | undefined;
   uploadId?: string | undefined;
   flags?: TxnFlagFilter | undefined;
+  /** Lines that a bank rule filled in (T-5501). */
+  filledBy?: 'rule' | undefined;
 }
 
 export const TXN_FILTER_FIELD_KEYS = [
@@ -39,6 +41,7 @@ export const TXN_FILTER_FIELD_KEYS = [
   'bankAccountId',
   'uploadId',
   'flags',
+  'filledBy',
 ] as const satisfies ReadonlyArray<keyof TxnFilterFields>;
 
 export const TXN_SORT_KEYS = ['txnDate', 'amount', 'confidence'] as const;
@@ -68,6 +71,7 @@ function readFields(params: URLSearchParams): TxnFilterFields {
     bankAccountId: bank && UUID.test(bank) ? bank : undefined,
     uploadId: upload && UUID.test(upload) ? upload : undefined,
     flags: pick(params.get('flags'), FLAGS),
+    filledBy: pick(params.get('filledBy'), ['rule']),
   };
 }
 

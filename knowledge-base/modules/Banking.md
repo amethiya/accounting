@@ -37,3 +37,4 @@ BRS (reconciliation statement) · Cheque register · Statement category summary 
 
 **Portal:** User Portal
 
+**Small balances (T-5503):** `/banking/small-balances` clears many partly paid [[Sales]], [[Purchase]] and [[Expenses]] documents together, one journal per party, with undo. Built, not merged. Ticket: `docs/tickets/T-5503-small-balances.md`.

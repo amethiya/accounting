@@ -109,6 +109,17 @@ function FilterFields({ draft, onChange, unidentifiedCount }: FieldsProps) {
           onValueChange={(next) => onChange({ ...draft, flags: next === ANY ? undefined : (next as TxnFlagFilter) })}
         />
       </FormField>
+      <FormField label={t('statement:txns.filter.filledBy.label')}>
+        <Select
+          aria-label={t('statement:txns.filter.filledBy.label')}
+          options={[
+            { value: ANY, label: t('statement:txns.filter.any') },
+            { value: 'rule', label: t('statement:txns.filter.filledBy.rule') },
+          ]}
+          value={draft.filledBy ?? ANY}
+          onValueChange={(next) => onChange({ ...draft, filledBy: next === 'rule' ? 'rule' : undefined })}
+        />
+      </FormField>
       <FormField label={t('statement:txns.filter.dateFrom.label')} {...withDefined('error', inverted ? t('statement:txns.filter.dateFrom.invalid') : undefined)}>
         <Input
           type="date"
@@ -217,6 +228,7 @@ export function StatementFilterBar({ fields, onApply, searchInput, onSearchChang
           },
         ]
       : []),
+    ...(fields.filledBy ? [{ key: 'filledBy', label: t('statement:txns.filter.filledBy.chip'), onRemove: without('filledBy') }] : []),
     ...(fields.dateFrom || fields.dateTo
       ? [
           {

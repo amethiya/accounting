@@ -158,7 +158,8 @@
       "agents": "एजेंट",
       "signOffs": "आँकड़ों की मंज़ूरी",
       "practiceSignOffs": "आँकड़ों की मंज़ूरी",
-      "months": "हर महीने के कागज़ात"
+      "months": "हर महीने के कागज़ात",
+      "tdsHeldBack": "ग्राहकों का काटा टैक्स"
     },
     "followUpsDue_one": "{{count}} फॉलो-अप देय",
     "followUpsDue_other": "{{count}} फॉलो-अप देय",

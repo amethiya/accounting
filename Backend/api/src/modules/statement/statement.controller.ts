@@ -7,6 +7,7 @@ import * as exportService from './statement.export.service.js';
 import * as partiesService from './statement.parties.service.js';
 import * as postingService from './statement.posting.service.js';
 import * as reviewService from './statement.review.service.js';
+import * as rulesService from './statement.rules.service.js';
 import type {
   AssignTxnsBody,
   CreateMastersPartyBody,
@@ -21,6 +22,9 @@ import type {
   SettleLedgerBody,
   PostPreviewBody,
   PostTxnsBody,
+  PreviewBankRuleBody,
+  SaveBankRuleBody,
+  SetBankRuleStatusBody,
   RetryStatementUploadBody,
   StatementSummaryQuery,
   SubmitColumnMappingBody,
@@ -346,4 +350,41 @@ export async function unpostTxns(request: FastifyRequest, reply: FastifyReply): 
   const ctx = requireCompanyScope(request);
   await requireKey(ctx, 'accounting.delete');
   await reply.status(HTTP_STATUS.OK).send(await postingService.unpostTxns(ctx.pg, ctx.companyId, actorFrom(request), request.body as UnpostTxnsBody, ctx.tenancy.via));
+}
+
+// ------------------------------------------------------------------- T-5501 bank rules
+
+export async function listRules(request: FastifyRequest, reply: FastifyReply): Promise<void> {
+  const ctx = requireCompanyScope(request);
+  await reply.status(HTTP_STATUS.OK).send(await rulesService.listRules(ctx.pg, ctx.companyId));
+}
+
+export async function createRule(request: FastifyRequest, reply: FastifyReply): Promise<void> {
+  const ctx = requireCompanyScope(request);
+  await reply.status(HTTP_STATUS.CREATED).send(await rulesService.createRule(ctx.pg, ctx.companyId, actorFrom(request), request.body as SaveBankRuleBody));
+}
+
+export async function previewRule(request: FastifyRequest, reply: FastifyReply): Promise<void> {
+  const ctx = requireCompanyScope(request);
+  await reply.status(HTTP_STATUS.OK).send(await rulesService.previewRule(ctx.pg, ctx.companyId, request.body as PreviewBankRuleBody));
+}
+
+export async function applyRules(request: FastifyRequest, reply: FastifyReply): Promise<void> {
+  const ctx = requireCompanyScope(request);
+  await reply.status(HTTP_STATUS.OK).send(await rulesService.applyRules(ctx.pg, ctx.companyId, actorFrom(request)));
+}
+
+export async function updateRule(request: FastifyRequest, reply: FastifyReply): Promise<void> {
+  const ctx = requireCompanyScope(request);
+  await reply.status(HTTP_STATUS.OK).send(await rulesService.updateRule(ctx.pg, ctx.companyId, actorFrom(request), (request.params as IdParams).id, request.body as SaveBankRuleBody));
+}
+
+export async function setRuleStatus(request: FastifyRequest, reply: FastifyReply): Promise<void> {
+  const ctx = requireCompanyScope(request);
+  await reply.status(HTTP_STATUS.OK).send(await rulesService.setStatus(ctx.pg, ctx.companyId, actorFrom(request), (request.params as IdParams).id, (request.body as SetBankRuleStatusBody).status));
+}
+
+export async function removeRule(request: FastifyRequest, reply: FastifyReply): Promise<void> {
+  const ctx = requireCompanyScope(request);
+  await reply.status(HTTP_STATUS.OK).send(await rulesService.removeRule(ctx.pg, ctx.companyId, actorFrom(request), (request.params as IdParams).id));
 }

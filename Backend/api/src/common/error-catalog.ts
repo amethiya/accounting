@@ -906,6 +906,23 @@ export const ERROR_CATALOG = {
     en: 'Transaction {{txnId}} could not be posted ({{reason}}). Nothing was posted.',
   },
   // ------------------------------------------------------------- T-0804
+  // ------------------------------------------------------------- T-5501
+  STATEMENT_RULE_NOT_FOUND: { code: C.NOT_FOUND, status: 404, en: 'This bank rule was not found.' },
+  STATEMENT_RULE_EXISTS: { code: C.CONFLICT, status: 409, en: 'You already have a rule for "{{matchText}}". It sends lines to {{goesTo}}. Change that rule instead.' },
+  STATEMENT_RULE_PARTY_NOT_LINKED: {
+    code: C.VALIDATION_FAILED,
+    status: 422,
+    en: '{{partyName}} is not linked to a customer, a supplier or an account yet. Link it first.',
+  },
+  // ------------------------------------------------------------- T-5502
+  TDS_HELD_EXCEEDS_INVOICE: { code: C.VALIDATION_FAILED, status: 422, en: 'Only {{unpaid}} is unpaid on this invoice. The tax cannot be more than that.' },
+  // ------------------------------------------------------------- T-5503
+  SMALL_BALANCE_CHANGED: { code: C.CONFLICT, status: 409, en: 'The balance of {{number}} has changed. Refresh the list and try again.' },
+  SMALL_BALANCE_PERMISSION: { code: C.FORBIDDEN, status: 403, en: 'You need permission to make vouchers to do this.' },
+  SMALL_BALANCE_LEDGER_INVALID: { code: C.VALIDATION_FAILED, status: 422, en: 'Choose an active income or expense account.' },
+  SMALL_BALANCE_NOT_FOUND: { code: C.NOT_FOUND, status: 404, en: 'This write-off was not found.' },
+  SMALL_BALANCE_STATE_INVALID: { code: C.CONFLICT, status: 409, en: 'This write-off has already been undone or is not in the books yet.' },
+  SMALL_BALANCE_VOUCHER_LINKED: { code: C.CONFLICT, status: 409, en: 'This voucher cleared small balances. Undo it from Small balances instead.' },
   STATEMENT_SETTLE_LEDGER_NOT_ALLOWED: {
     code: C.VALIDATION_FAILED,
     status: 422,

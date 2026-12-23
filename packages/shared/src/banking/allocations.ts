@@ -157,6 +157,8 @@ export interface SettlementBaseFilter {
   partyId?: string | undefined;
   ids?: string[] | undefined;
   status?: 'posted' | undefined;
+  /** For reading every document in steps of `SETTLEMENT_BASE_LIMIT`. */
+  offset?: number | undefined;
 }
 
 export const SETTLEMENT_BASE_LIMIT = 1000;

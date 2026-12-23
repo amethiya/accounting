@@ -24,6 +24,7 @@ export interface TestCompany {
   del(path: string): Promise<Reply>;
   /** A multipart upload: the text fields, then each file under `file`. */
   upload(path: string, fields: Record<string, string>, files: { name: string; content: Buffer }[]): Promise<Reply>;
+  delete(path: string): Promise<Reply>;
   /** Fails with the server's answer when the status is not a 2xx one. */
   ok(reply: Promise<Reply>): Promise<Reply['body']>;
   /** Signed movement (debit positive) of a ledger over posted entries, by ledger name. */
@@ -81,6 +82,7 @@ export async function startHarness(): Promise<Harness> {
         const res = await req;
         return { status: res.status, body: res.body };
       },
+      delete: (path: string) => send('delete', path),
     };
   };
   const ok = async (reply: Promise<Reply>): Promise<Reply['body']> => {

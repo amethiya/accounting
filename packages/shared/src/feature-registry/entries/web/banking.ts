@@ -233,6 +233,41 @@ export const bankingEntries: FeatureEntry[] = [
     },
   }),
   webEntry({
+    id: 'web.banking.smallBalances',
+    category: 'banking',
+    route: '/banking/small-balances',
+    allOf: VIEW,
+    related: ['web.banking.onAccount', 'web.sales.invoices', 'web.purchases.bills'],
+    en: {
+      title: 'Small balances',
+      description: 'Clear many leftovers of a few rupees on invoices and bills in one go.',
+      synonyms: ['small balance write off', 'write off', 'kasar together', 'round off balance', 'bulk write off', 'leftover balance', 'clear small dues', 'discount allowed', 'rounding difference'],
+      guide: {
+        steps: [
+          'Open Banking from the left menu, then the Small balances tab.',
+          'Choose customers or suppliers and the largest amount to show.',
+          'Tick the documents to clear and choose Clear.',
+          'Check the total and the date, then confirm.',
+        ],
+        tips: ['Only documents that are already partly paid are listed.', 'GST does not change. To reduce GST as well, use Settle balance on the document.', 'Use Undo under Cleared recently to bring a balance back.'],
+      },
+    },
+    hi: {
+      title: 'छोटे बैलेंस',
+      description: 'इनवॉइस और बिलों में बचे कुछ रुपये एक साथ बंद करें।',
+      synonyms: ['कसर एक साथ', 'छोटा बैलेंस', 'बैलेंस बंद करें', 'kasar ek saath', 'chhota balance hatao', 'write off karo'],
+      guide: {
+        steps: [
+          'बाएँ मेन्यू से बैंकिंग खोलें, फिर छोटे बैलेंस टैब।',
+          'ग्राहक या सप्लायर और सबसे बड़ी राशि चुनें।',
+          'जिन दस्तावेज़ों को बंद करना है उन्हें चुनें और बंद करें दबाएँ।',
+          'कुल राशि और तारीख जाँचकर पुष्टि करें।',
+        ],
+        tips: ['केवल वे दस्तावेज़ दिखते हैं जिनका कुछ भुगतान हो चुका है।', 'GST नहीं बदलता। GST भी घटाना हो तो दस्तावेज़ पर बैलेंस सेटल करें चुनें।'],
+      },
+    },
+  }),
+  webEntry({
     id: 'web.banking.onAccount',
     category: 'banking',
     route: '/banking/on-account',

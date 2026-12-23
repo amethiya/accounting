@@ -97,6 +97,43 @@ export const statementEntries: FeatureEntry[] = [
     },
   }),
   webEntry({
+    id: 'web.statement.rules',
+    category: 'banking',
+    route: '/statement/rules',
+    allOf: VIEW,
+    related: ['web.statement.transactions', 'web.statement.uploads'],
+    en: {
+      title: 'Bank rules',
+      description: 'Say once where a bank line goes. The next statement fills those lines in for you.',
+      synonyms: ['bank rule', 'remember bank entries', 'auto fill bank lines', 'automatic bank entries', 'repeat bank transactions', 'bank narration rule', 'same entry every month', 'UPI rent rule'],
+      guide: {
+        steps: [
+          'Open Bank statements from Banking in the left menu, then the Rules tab.',
+          'Choose Add rule and type the words on the bank line, such as UPI RAMESH.',
+          'Choose the account, customer or supplier the money goes to.',
+          'Check the waiting lines shown, then choose Save rule.',
+          'When you add a bank line against a party, you can also tick Remember this for next time.',
+        ],
+        tips: ['A rule never posts to the books. You still check the lines and post them.', 'If two rules disagree about a line, it is left for you.', 'Pause a rule to stop it without losing it.'],
+      },
+    },
+    hi: {
+      title: 'बैंक नियम',
+      description: 'एक बार बताएँ कि बैंक की लाइन कहाँ जाती है। अगला स्टेटमेंट वे लाइनें अपने आप भर देगा।',
+      synonyms: ['बैंक नियम', 'बैंक लाइन याद रखें', 'अपने आप भरें', 'bank rule banao', 'bank entry apne aap', 'har mahine wali entry'],
+      guide: {
+        steps: [
+          'बाएँ मेन्यू में बैंकिंग के नीचे बैंक स्टेटमेंट खोलें, फिर नियम टैब।',
+          'नियम जोड़ें दबाएँ और बैंक लाइन के शब्द लिखें, जैसे UPI RAMESH।',
+          'वह खाता, ग्राहक या सप्लायर चुनें जहाँ पैसा जाता है।',
+          'दिखाई गई बाकी लाइनें जाँचें, फिर नियम सहेजें।',
+          'बैंक लाइन को पार्टी में डालते समय भी अगली बार के लिए याद रखें चुन सकते हैं।',
+        ],
+        tips: ['नियम कभी बहियों में पोस्ट नहीं करता। लाइनें जाँचकर आप ही पोस्ट करते हैं।', 'दो नियम अलग बात कहें तो लाइन आपके लिए छोड़ दी जाती है।'],
+      },
+    },
+  }),
+  webEntry({
     id: 'web.statement.parties',
     category: 'banking',
     route: '/statement/parties',

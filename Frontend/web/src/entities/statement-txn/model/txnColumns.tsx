@@ -10,6 +10,7 @@ import { formatMoney } from '../../../shared/lib/money.js';
 import { Badge } from '../../../shared/ui/index.js';
 import { SideBadge } from '../ui/SideBadge.js';
 import { TxnFlags } from '../ui/TxnFlags.js';
+import { TxnRuleChip } from '../ui/TxnRuleChip.js';
 import { TxnStatusChip } from '../ui/TxnStatusChip.js';
 import { TxnVoucherChip } from '../ui/TxnVoucherChip.js';
 
@@ -60,6 +61,7 @@ function buildTxnColumns(t: StatementT, showAssignedTo: boolean): ColumnDef<Stat
           {row.original.reference ? <span className="truncate text-xs text-text-muted">{row.original.reference}</span> : null}
           {/* Flags live with the narration so they are always in view, never scrolled off to the right (AC 14). */}
           <TxnFlags txn={row.original} />
+          <TxnRuleChip txn={row.original} />
           {/* The voucher chip shares the same always-visible spot (T-0807 D5). */}
           <TxnVoucherChip txn={row.original} />
         </span>

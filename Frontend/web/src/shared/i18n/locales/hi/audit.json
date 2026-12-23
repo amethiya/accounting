@@ -203,7 +203,10 @@
     "sales_agent": "एजेंट",
     "paper_list": "कागज़ों की मासिक सूची",
     "paper_month": "एक महीने के कागज़",
-    "sign_off": "मंज़ूरी"
+    "sign_off": "मंज़ूरी",
+    "statement_rule": "बैंक नियम",
+    "tds_held_back": "ग्राहक का काटा टैक्स",
+    "small_balance_write_off": "छोटे बैलेंस"
   },
   "action": {
     "auth_login": "साइन इन किया",
@@ -342,7 +345,19 @@
     "sign_off_approved": "आँकड़े मंज़ूर किए गए",
     "sign_off_changes_asked": "ग्राहक ने बदलाव माँगे",
     "sign_off_cancelled": "मंज़ूरी का अनुरोध रद्द किया गया",
-    "sign_off_outdated": "मंज़ूरी अब मान्य नहीं: आँकड़े बदल गए"
+    "sign_off_outdated": "मंज़ूरी अब मान्य नहीं: आँकड़े बदल गए",
+    "statement_rule_created": "बैंक नियम जोड़ा",
+    "statement_rule_updated": "बैंक नियम बदला",
+    "statement_rule_paused": "बैंक नियम रोका",
+    "statement_rule_resumed": "बैंक नियम चालू किया",
+    "statement_rule_removed": "बैंक नियम हटाया",
+    "statement_rule_applied": "नियम से बैंक लाइनें भरी गईं",
+    "tds_held_recorded": "ग्राहक का काटा टैक्स दर्ज हुआ",
+    "tds_held_proof_set": "काटे गए टैक्स का प्रमाण सहेजा गया",
+    "tds_held_cancelled": "काटे गए टैक्स की प्रविष्टि रद्द हुई",
+    "tds_held_exported": "काटे गए टैक्स की सूची डाउनलोड हुई",
+    "banking_small_balance_written_off": "छोटे बैलेंस बंद किए",
+    "banking_small_balance_cancelled": "छोटे बैलेंस बंद करना वापस लिया"
   },
   "field": {
     "gstin": "GSTIN",

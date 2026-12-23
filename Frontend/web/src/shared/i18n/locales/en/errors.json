@@ -779,7 +779,17 @@
     "SIGN_OFF_STATE_INVALID": "This was already answered or cancelled. Open it again to see how it stands.",
     "SIGN_OFF_FIGURES_CHANGED": "The figures changed after they were sent, so they cannot be approved. Your accountant will send the new ones.",
     "SIGN_OFF_PERIOD_INVALID": "Choose a year or month that has ended.",
-    "WHATSAPP_SIGNATURE_INVALID": "This message did not come from WhatsApp."
+    "WHATSAPP_SIGNATURE_INVALID": "This message did not come from WhatsApp.",
+    "STATEMENT_RULE_NOT_FOUND": "This bank rule no longer exists.",
+    "STATEMENT_RULE_EXISTS": "A rule for “{{matchText}}” already sends lines to {{goesTo}}. Change that rule instead.",
+    "STATEMENT_RULE_PARTY_NOT_LINKED": "{{partyName}} is not linked to an account, customer or supplier yet.",
+    "TDS_HELD_EXCEEDS_INVOICE": "Only {{unpaid}} is unpaid on this invoice.",
+    "SMALL_BALANCE_CHANGED": "The balance of {{number}} has changed. Refresh the list and try again.",
+    "SMALL_BALANCE_PERMISSION": "You need permission to make vouchers to do this.",
+    "SMALL_BALANCE_LEDGER_INVALID": "Choose an active income or expense account.",
+    "SMALL_BALANCE_NOT_FOUND": "This cleared balance was not found.",
+    "SMALL_BALANCE_STATE_INVALID": "This has already been undone or is not in the books yet.",
+    "SMALL_BALANCE_VOUCHER_LINKED": "This voucher cleared small balances. Undo it from Small balances instead."
   },
   "param": {
     "linkedKind": {

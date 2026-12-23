@@ -13,6 +13,7 @@ import { Alert, Button, Can, PageHeader, TabNav, TabNavItem } from '../../shared
 const STATEMENT_TABS = [
   { path: '/statement/transactions', key: 'transactions' },
   { path: '/statement/parties', key: 'parties' },
+  { path: '/statement/rules', key: 'rules' },
   { path: '/statement/uploads', key: 'uploads' },
 ] as const;
 

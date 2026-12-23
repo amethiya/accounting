@@ -1,4 +1,5 @@
 import {
+  bankRuleMatcher,
   columnMapping as columnMappingSchema,
   ERROR_CODES,
   type ColumnMapping,
@@ -15,6 +16,7 @@ import { checkRunningBalance } from './statement.balance.js';
 import { MastersNameIndex, PartyResolver } from './statement.detection.js';
 import { failureMessageFor } from './statement.messages.js';
 import * as partiesRepo from './statement.parties.repository.js';
+import { loadUsableRules } from './statement.rules.service.js';
 import * as txnsRepo from './statement.txns.repository.js';
 import { sourceKindFor, STATEMENT_UPLOAD_ENTITY, UploadNotVisibleError, type ParseStatementJobData } from './statement.types.js';
 import * as uploadsRepo from './statement.uploads.repository.js';
@@ -353,10 +355,14 @@ async function ingest(
   const mastersIndex = new MastersNameIndex(mastersParties);
   const linkedMastersIds = new Set(registerParties.map((party) => party.partyId).filter((id): id is string => id !== null));
 
+  // T-5501: bank rules add matching lines against their party. Nothing is posted; a person still checks and posts.
+  const ruleFor = bankRuleMatcher(await loadUsableRules(client, companyId));
+
   let newParties = 0;
   let autoLinked = 0;
   let duplicates = 0;
   let lowConfidence = 0;
+  let filledByRule = 0;
   const lowThreshold = new Decimal(STATEMENT_LOW_CONFIDENCE);
 
   const txns: txnsRepo.NewTxn[] = [];
@@ -415,6 +421,13 @@ async function ingest(
     const duplicateOfTxnId = fingerprint === null ? null : (duplicateOf.get(fingerprint) ?? null);
     if (duplicateOfTxnId !== null) duplicates += 1;
 
+    const partyRaw = row.counterpartyName ?? row.counterpartyVpa;
+    const rule =
+      duplicateOfTxnId === null
+        ? ruleFor({ bankAccountId, narration: row.narration, reference: row.reference, partyRaw, debit: row.debit, credit: row.credit })
+        : null;
+    if (rule) filledByRule += 1;
+
     const confidence = new Decimal(row.confidence);
     if (confidence.lt(lowThreshold)) lowConfidence += 1;
 
@@ -433,7 +446,7 @@ async function ingest(
       confidence: confidence.toFixed(4),
       balanceMismatch: balance.mismatches[index] ?? false,
       channel: row.channel,
-      detectedPartyRaw: row.counterpartyName ?? row.counterpartyVpa,
+      detectedPartyRaw: partyRaw,
       detectedPartyVpa: row.counterpartyVpa,
       detectedPartyId,
       detectionScore,
@@ -441,6 +454,7 @@ async function ingest(
       side: row.debit !== null ? 'purchase' : 'sales',
       duplicateOfTxnId,
       fingerprint,
+      filledBy: rule ? { ruleId: rule.id, statementPartyId: rule.statementPartyId, userId: data.uploadedBy } : null,
     });
   }
 
@@ -505,6 +519,7 @@ async function ingest(
     autoLinked,
     duplicates,
     lowConfidence,
+    filledByRule,
     balanceCheck: balance.check,
     balanceMismatches: balance.mismatchCount,
     ...(claimed.rememberedMappingSkipped ? { rememberedMappingSkipped: true } : {}),

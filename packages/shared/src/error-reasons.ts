@@ -256,6 +256,10 @@ export const ERROR_REASONS = [
   'STATEMENT_POST_ROW_FAILED',
   // T-0804
   'STATEMENT_SETTLE_LEDGER_NOT_ALLOWED',
+  // T-5501
+  'STATEMENT_RULE_NOT_FOUND',
+  'STATEMENT_RULE_EXISTS',
+  'STATEMENT_RULE_PARTY_NOT_LINKED',
   // T-0902
   'NUMBERING_SERIES_KEY_UNKNOWN',
   'NUMBERING_SERIES_IN_USE',
@@ -663,6 +667,15 @@ export const ERROR_REASONS = [
   'TDS_SOURCE_HAS_ENTRY',
   'TDS_SETTINGS_VERSION_CONFLICT',
   'TDS_EXPORT_CONFIRM_REQUIRED',
+  // T-5502
+  'TDS_HELD_EXCEEDS_INVOICE',
+  // T-5503
+  'SMALL_BALANCE_CHANGED',
+  'SMALL_BALANCE_PERMISSION',
+  'SMALL_BALANCE_LEDGER_INVALID',
+  'SMALL_BALANCE_NOT_FOUND',
+  'SMALL_BALANCE_STATE_INVALID',
+  'SMALL_BALANCE_VOUCHER_LINKED',
   'BRAND_NOT_FOUND',
   'WEBSITE_LEAD_NOT_FOUND',
   'BRAND_INVALID',
@@ -863,6 +876,8 @@ export interface ReasonsWithParams {
   STATEMENT_POST_ROW_FAILED: { txnId: string; reason: string };
   /** `why`: 'party_control' | 'duties_taxes' | 'inactive'. */
   STATEMENT_SETTLE_LEDGER_NOT_ALLOWED: { why: string };
+  STATEMENT_RULE_EXISTS: { matchText: string; goesTo: string };
+  STATEMENT_RULE_PARTY_NOT_LINKED: { partyName: string };
   /** `kind`: what the party is already linked to: 'party' (a Masters party) or 'ledger'. */
   STATEMENT_PARTY_ALREADY_LINKED: { kind: string };
   ACCOUNTING_RANGE_SPANS_FY: { fyLabel: string };
@@ -1036,6 +1051,8 @@ export interface ReasonsWithParams {
   TDS_ENTRY_STATE_INVALID: { state: string };
   TDS_DEPOSIT_ENTRIES_INVALID: { count: number };
   TDS_DEPOSIT_DATE_INVALID: { from: string };
+  TDS_HELD_EXCEEDS_INVOICE: { unpaid: string };
+  SMALL_BALANCE_CHANGED: { number: string };
   BRAND_INVALID: { detail: string };
   BRAND_COLOR_INVALID: { token: string; mode: string };
   BRAND_CONTRAST_FAILED: { count: number };

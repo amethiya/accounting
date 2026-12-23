@@ -31,7 +31,7 @@ export async function companyGuard(request: FastifyRequest): Promise<void> {
   if (request.tenancy.companyId === null) throw new AppError('TENANCY_COMPANY_REQUIRED');
 }
 
-async function ctxOf(request: FastifyRequest): Promise<TdsCtx> {
+export async function ctxOf(request: FastifyRequest): Promise<TdsCtx> {
   await companyGuard(request);
   return reviewService.buildReviewCtx({
     client: request.pg!,
@@ -43,10 +43,10 @@ async function ctxOf(request: FastifyRequest): Promise<TdsCtx> {
   });
 }
 
-const ok = async (reply: FastifyReply, body: unknown, status: number = HTTP_STATUS.OK): Promise<void> => {
+export const ok = async (reply: FastifyReply, body: unknown, status: number = HTTP_STATUS.OK): Promise<void> => {
   await reply.status(status).send(body);
 };
-const idOf = (request: FastifyRequest): string => (request.params as { id: string }).id;
+export const idOf = (request: FastifyRequest): string => (request.params as { id: string }).id;
 
 export async function getSections(request: FastifyRequest, reply: FastifyReply): Promise<void> {
   const ctx = await ctxOf(request);
@@ -124,7 +124,10 @@ export async function cancelDeposit(request: FastifyRequest, reply: FastifyReply
 }
 
 export async function exportQuarter(request: FastifyRequest, reply: FastifyReply): Promise<void> {
-  const file = await exporter.exportQuarter(await ctxOf(request), request.query as TdsExportQuery);
+  await sendFile(reply, await exporter.exportQuarter(await ctxOf(request), request.query as TdsExportQuery));
+}
+
+export async function sendFile(reply: FastifyReply, file: exporter.TdsFile): Promise<void> {
   await reply
     .status(HTTP_STATUS.OK)
     .header('Content-Type', file.contentType)

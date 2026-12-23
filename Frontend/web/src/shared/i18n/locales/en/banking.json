@@ -9,7 +9,8 @@
       "cheques": "Cheques",
       "reconciliation": "Reconciliation",
       "cashPlan": "Next 90 days",
-      "onAccount": "On account"
+      "onAccount": "On account",
+      "smallBalances": "Small balances"
     },
     "receivePayment": "Receive payment",
     "makePayment": "Make payment",
@@ -790,5 +791,88 @@
     "remainingVerbReceive": "receive",
     "remainingVerbPay": "pay",
     "remainingAction": "Settle the remaining {{amount}}"
+  },
+  "smallBalances": {
+    "what": "small balances",
+    "side": {
+      "label": "Customers or suppliers",
+      "customers": "Customers owe us",
+      "suppliers": "We owe suppliers"
+    },
+    "limit": "Show balances up to",
+    "limitError": "Enter an amount from 0.01 to {{max}}.",
+    "list": {
+      "title": "Almost fully paid",
+      "description": "Documents with only a little left to pay. Tick the ones to clear."
+    },
+    "col": {
+      "party": "Party",
+      "document": "Document",
+      "date": "Date",
+      "total": "Document total",
+      "balance": "Left to pay",
+      "sum": "Total",
+      "documents": "Cleared",
+      "amount": "Amount",
+      "voucher": "Voucher",
+      "state": "Status"
+    },
+    "clear": "Clear chosen",
+    "clearChosen_one": "Clear {{count}} balance ({{total}})",
+    "clearChosen_other": "Clear {{count}} balances ({{total}})",
+    "tooMany": "Clear at most {{max}} at a time. Untick some.",
+    "empty": "No small balances",
+    "emptyHint": "Nothing is left over up to this amount. Raise the amount to see more.",
+    "confirm": {
+      "title_one": "Clear {{count}} small balance?",
+      "title_other": "Clear {{count}} small balances?",
+      "description": {
+        "customers": "These invoices will show as fully paid, and the amount becomes your cost.",
+        "suppliers": "These bills will show as fully paid, and the amount becomes your income."
+      },
+      "total": "Total to clear",
+      "parties_one": "One voucher, for {{count}} party",
+      "parties_other": "{{count}} vouchers, one for each party",
+      "date": "Date",
+      "dateError": "Choose a date from {{from}} to today.",
+      "ledger": "Account for the difference (optional)",
+      "ledgerHint": {
+        "customers": "Leave empty to use Discount Allowed.",
+        "suppliers": "Leave empty to use Discount Received."
+      },
+      "gst": "GST does not change. To reduce GST too, use Settle balance on the document.",
+      "clear": "Clear balances",
+      "draft": "Save as drafts"
+    },
+    "done_one": "{{count}} balance cleared, {{total}}",
+    "done_other": "{{count}} balances cleared, {{total}}",
+    "draftDone_one": "Draft saved for {{count}} balance, {{total}}",
+    "draftDone_other": "Drafts saved for {{count}} balances, {{total}}",
+    "draftNext": "They clear once the vouchers are approved.",
+    "recent": {
+      "title": "Cleared recently",
+      "description": "You can undo any of these.",
+      "empty": "Nothing cleared yet"
+    },
+    "state": {
+      "draft": "Draft",
+      "waiting": "Not yet taken off",
+      "done": "Cleared",
+      "cancelled": "Undone"
+    },
+    "match": {
+      "button": "Take off documents",
+      "done": "The documents now show as paid",
+      "none": "Some of these documents were paid in another way, so not all of it could be taken off"
+    },
+    "undo": {
+      "button": "Undo",
+      "title": "Undo this clearing?",
+      "description": "The voucher for {{party}}, {{amount}}, is taken out of the books and the documents show as unpaid by that much again.",
+      "reason": "Reason",
+      "confirm": "Undo it",
+      "keep": "Keep it",
+      "done": "Undone"
+    }
   }
 }

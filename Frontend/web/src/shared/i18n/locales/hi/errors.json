@@ -779,7 +779,17 @@
     "SIGN_OFF_STATE_INVALID": "इसका जवाब पहले ही दिया जा चुका है या इसे रद्द किया जा चुका है। मौजूदा स्थिति देखने के लिए इसे फिर खोलें।",
     "SIGN_OFF_FIGURES_CHANGED": "भेजे जाने के बाद आँकड़े बदल गए, इसलिए इन्हें मंज़ूर नहीं किया जा सकता। आपका अकाउंटेंट नए आँकड़े भेजेगा।",
     "SIGN_OFF_PERIOD_INVALID": "ऐसा साल या महीना चुनें जो पूरा हो चुका हो।",
-    "WHATSAPP_SIGNATURE_INVALID": "यह संदेश WhatsApp से नहीं आया है।"
+    "WHATSAPP_SIGNATURE_INVALID": "यह संदेश WhatsApp से नहीं आया है।",
+    "STATEMENT_RULE_NOT_FOUND": "यह बैंक नियम अब मौजूद नहीं है।",
+    "STATEMENT_RULE_EXISTS": "“{{matchText}}” का नियम पहले से लाइनें {{goesTo}} में भेजता है। उसी नियम को बदलें।",
+    "STATEMENT_RULE_PARTY_NOT_LINKED": "{{partyName}} अभी किसी खाते, ग्राहक या सप्लायर से नहीं जुड़ा है।",
+    "TDS_HELD_EXCEEDS_INVOICE": "इस इनवॉइस पर केवल {{unpaid}} बाकी है।",
+    "SMALL_BALANCE_CHANGED": "{{number}} का बैलेंस बदल गया है। सूची रिफ़्रेश करके फिर कोशिश करें।",
+    "SMALL_BALANCE_PERMISSION": "इसके लिए आपके पास वाउचर बनाने की अनुमति होनी चाहिए।",
+    "SMALL_BALANCE_LEDGER_INVALID": "आय या खर्च का चालू खाता चुनें।",
+    "SMALL_BALANCE_NOT_FOUND": "यह बंद किया बैलेंस नहीं मिला।",
+    "SMALL_BALANCE_STATE_INVALID": "यह पहले ही वापस लिया जा चुका है या अभी बहियों में नहीं है।",
+    "SMALL_BALANCE_VOUCHER_LINKED": "इस वाउचर ने छोटे बैलेंस बंद किए हैं। इसे छोटे बैलेंस पेज से वापस लें।"
   },
   "param": {
     "linkedKind": {

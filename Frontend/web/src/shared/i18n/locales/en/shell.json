@@ -158,7 +158,8 @@
       "agents": "Agents",
       "signOffs": "Sign-off",
       "practiceSignOffs": "Sign-off",
-      "months": "Monthly papers"
+      "months": "Monthly papers",
+      "tdsHeldBack": "Tax customers held back"
     },
     "followUpsDue_one": "{{count}} follow-up due",
     "followUpsDue_other": "{{count}} follow-ups due",

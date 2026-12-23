@@ -6,6 +6,7 @@ import { bankingOnAccountRoutes } from './banking.on-account.routes.js';
 import { bankingReconciliationRoutes } from './banking.reconciliation.routes.js';
 import { bankingSalesReceiptsRoutes } from './banking.sales-receipts.routes.js';
 import { bankingSettlementsRoutes } from './banking.settlements.routes.js';
+import { bankingSmallBalancesRoutes } from './banking.small-balances.routes.js';
 import './banking.year-end-check.js';
 import type { FastifyPluginAsyncZod } from '../../common/http.js';
 
@@ -22,5 +23,6 @@ export const bankingRoutes: FastifyPluginAsyncZod = async (app) => {
   await app.register(bankingContraRoutes);
   await app.register(bankingSalesReceiptsRoutes);
   await app.register(bankingOnAccountRoutes);
+  await app.register(bankingSmallBalancesRoutes);
   await app.register(bankingDocumentsRoutes);
 };

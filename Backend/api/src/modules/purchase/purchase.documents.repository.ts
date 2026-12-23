@@ -664,8 +664,8 @@ export async function listBillSettlementBases(client: PoolClient, companyId: str
                        WHERE c.company_id = d.company_id AND c.original_bill_id = d.id AND c.doc_type = 'debit_note' AND c.status = 'posted'), 0)::text AS adjustments
        FROM purchase_documents d
       WHERE ${where.join(' AND ')}
-      ORDER BY d.due_date NULLS LAST, d.date, d.number
-      LIMIT ${SETTLEMENT_BASE_LIMIT}`,
+      ORDER BY d.due_date NULLS LAST, d.date, d.number, d.id
+      LIMIT ${SETTLEMENT_BASE_LIMIT} OFFSET ${Number(f.offset ?? 0)}`,
     args,
   );
   return rows.map((r) => ({

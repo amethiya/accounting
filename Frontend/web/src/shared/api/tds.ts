@@ -3,6 +3,9 @@ import {
   tdsDepositsResponse,
   tdsEntriesResponse,
   tdsEntryResult,
+  tdsHeldInvoicesResponse,
+  tdsHeldResponse,
+  tdsHeldResult,
   tdsPartiesResponse,
   tdsPendingResponse,
   tdsSectionsResponse,
@@ -12,13 +15,18 @@ import {
 import type {
   CreateTdsDepositBody,
   CreateTdsEntryBody,
+  CreateTdsHeldBody,
   SetTdsChallanBody,
+  SetTdsHeldProofBody,
   SetTdsPartySectionBody,
   TdsDepositView,
   TdsEntryResult,
   TdsEntryView,
   TdsExclusionBody,
   TdsExclusionParams,
+  TdsHeldEntry,
+  TdsHeldInvoice,
+  TdsHeldResponse,
   TdsKind,
   TdsPartyRow,
   TdsPendingResponse,
@@ -126,10 +134,35 @@ export function exportTdsQuarter(p: TdsPeriod): Promise<BlobDownload> {
   return apiFetchBlob('/tds/export', { kind: p.kind, taxYear: String(p.taxYear), quarter: p.quarter, confirmed: 'true' });
 }
 
+// Tax that customers held back before paying us (T-5502).
+
+export async function getTdsHeld(taxYear: number, signal?: AbortSignal): Promise<TdsHeldResponse> {
+  return checked(tdsHeldResponse, await apiFetch<unknown>(`/tds/held-back?taxYear=${taxYear}`, { signal }), 'GET /tds/held-back');
+}
+
+export async function getTdsHeldInvoices(partyId: string, signal?: AbortSignal): Promise<TdsHeldInvoice[]> {
+  return checked(tdsHeldInvoicesResponse, await apiFetch<unknown>(`/tds/held-back/invoices?partyId=${partyId}`, { signal }), 'GET /tds/held-back/invoices').items;
+}
+
+const held = async (method: 'POST' | 'PUT', path: string, body?: unknown): Promise<TdsHeldEntry> =>
+  checked(tdsHeldResult, await apiFetch<unknown>(`/tds/held-back${path}`, { method, body }), `${method} /tds/held-back${path}`).entry;
+
+export const createTdsHeld = (body: CreateTdsHeldBody) => held('POST', '', body);
+export const putTdsHeldProof = (id: string, body: SetTdsHeldProofBody) => held('PUT', `/${id}/proof`, body);
+export const matchTdsHeld = (id: string) => held('POST', `/${id}/match`);
+export const cancelTdsHeld = (id: string, reason: string) => held('POST', `/${id}/cancel`, { reason });
+
+/** `confirmed=true` is sent because the UI calls this only from the confirm dialog (HANDOFF section 9.4). */
+export function exportTdsHeld(taxYear: number): Promise<BlobDownload> {
+  return apiFetchBlob('/tds/held-back/export', { taxYear: String(taxYear), confirmed: 'true' });
+}
+
 export const tdsKeys = {
   company: (companyKey: string) => ['tds', companyKey] as const,
   sections: (companyKey: string) => ['tds', companyKey, 'sections'] as const,
   settings: (companyKey: string) => ['tds', companyKey, 'settings'] as const,
+  held: (companyKey: string, taxYear: number) => ['tds', companyKey, 'held', taxYear] as const,
+  heldInvoices: (companyKey: string, partyId: string) => ['tds', companyKey, 'held-invoices', partyId] as const,
   parties: (companyKey: string, kind: TdsKind, taxYear: number) => ['tds', companyKey, 'parties', kind, taxYear] as const,
   period: (companyKey: string, what: 'summary' | 'pending' | 'entries' | 'deposits', p: TdsPeriod) => ['tds', companyKey, what, p.kind, p.taxYear, p.quarter] as const,
 };

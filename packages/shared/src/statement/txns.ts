@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { rememberBankRule } from './bank-rule-match.js';
 import { listQuery, paginated } from '../pagination.js';
 import { isoDate, statementChannel } from '../parser-contract.js';
 import { statementSide, money } from './common.js';
@@ -39,6 +40,8 @@ export const statementTxnResponse = z.object({
   /** `{ id, name }` of the user who assigned the row. */
   assignedBy: partyRef.nullable(),
   assignedAt: z.string().nullable(),
+  /** T-5501: the bank rule that filled this line in, while nobody has changed it since. */
+  filledByRule: z.object({ id: uuid, matchText: z.string() }).nullable(),
   side: statementSide,
   sideSource: z.enum(['auto', 'user']),
   duplicateOf: z.object({ txnId: uuid, uploadId: uuid }).nullable(),
@@ -64,6 +67,8 @@ export const statementTxnFilter = z.object({
   flags: z.enum(['low_confidence', 'balance_mismatch', 'duplicate']).optional(),
   /** T-0803. Absent = `all`, so existing callers (and their filter types) see no change. */
   posting: z.enum(['unposted', 'posted', 'all']).optional(),
+  /** T-5501: `rule` = only lines a bank rule filled in, to check them before posting. */
+  filledBy: z.enum(['rule']).optional(),
   /** Narration, reference and detected raw name (ILIKE, `%`/`_` matched literally). */
   search: z.string().trim().min(1).max(100).optional(),
 });
@@ -114,6 +119,8 @@ export const assignTxnsBody = z.object({
   link: statementLinkChoice.optional(),
   /** Alias of `link` for one release (T-0804 D4): the T-0411 UI sends this. Send one of the two. */
   mastersParty: mastersPartyChoice.optional(),
+  /** T-5501: also make a bank rule, so lines like these fill themselves in next time. */
+  remember: rememberBankRule.optional(),
 });
 export type AssignTxnsBody = z.infer<typeof assignTxnsBody>;
 

@@ -285,5 +285,86 @@
     "button": "Take off bill",
     "done": "The bill now shows only what is left to pay",
     "none": "This bill has nothing left to pay, so there is nothing to take off"
+  },
+  "held": {
+    "title": "Tax customers held back",
+    "description": "Some customers deduct tax (TDS) before they pay you. Track it here so you can claim it.",
+    "what": "tax held back",
+    "notFiled": "This page keeps track only. You claim the tax in your income tax return, outside this app.",
+    "stat": {
+      "total": "Held back this year",
+      "waiting": "No certificate yet",
+      "certificate": "Certificate received",
+      "confirmed": "Ready to claim"
+    },
+    "statHint": {
+      "total": "All tax recorded in the books",
+      "waiting": "Ask these customers for it",
+      "certificate": "Not yet seen in your yearly tax statement",
+      "confirmed": "Shows in your yearly tax statement"
+    },
+    "proof": {
+      "waiting": "No certificate yet",
+      "certificate": "Certificate received",
+      "confirmed": "Ready to claim",
+      "button": "Add proof",
+      "title": "Proof of the tax",
+      "description": "{{party}} held back {{tax}}. Add what you have; the rest can come later.",
+      "number": "Certificate number",
+      "numberHint": "On Form {{form}} from the customer (Form 16A earlier).",
+      "date": "Certificate date",
+      "tan": "Customer's TAN",
+      "tanHint": "10 characters, on the certificate.",
+      "inStatement": "It shows in my yearly tax statement, Form {{form}} (26AS earlier)",
+      "save": "Save proof",
+      "saved": "Proof saved"
+    },
+    "col": {
+      "customer": "Customer",
+      "invoice": "Invoice",
+      "unpaid": "Still unpaid",
+      "looksLike": "Looks like",
+      "tax": "Tax held back",
+      "certificate": "Certificate"
+    },
+    "suggest": {
+      "title": "Paid short, maybe because of tax",
+      "description": "What is unpaid on these invoices matches a tax rate. Record it only if the customer says they deducted tax."
+    },
+    "entries": {
+      "title": "Tax recorded",
+      "description": "Each amount, and whether you have the proof to claim it.",
+      "empty": "No tax recorded for this year yet",
+      "emptyHint": "When a customer pays you less because of TDS, record it here."
+    },
+    "record": {
+      "button": "Record tax held back",
+      "title": "Record tax a customer held back",
+      "description": "For a payment that came in short because the customer deducted TDS.",
+      "chooseInvoice": "Choose the invoice",
+      "invoiceOption": "{{number}}, {{date}}, {{unpaid}} unpaid",
+      "noInvoice": "No invoice here, such as an advance",
+      "date": "Date held back",
+      "dateHint": "Usually the day they paid you.",
+      "effect": "The customer owes you this much less, and it becomes tax you can claim."
+    },
+    "match": {
+      "button": "Take off invoice",
+      "done": "The invoice now shows only what is left to pay",
+      "none": "This invoice has nothing left to pay, so there is nothing to take off"
+    },
+    "cancelHint": "Its voucher is taken out of the books and the invoice shows as unpaid by this much again.",
+    "export": {
+      "button": "Download list",
+      "title": "Tax held back in {{year}}",
+      "description": "An Excel file of every amount and its proof, for whoever prepares your income tax return. Drafts are left out."
+    },
+    "error": {
+      "party": "Choose a customer",
+      "invoice": "Choose an invoice, or say there is none",
+      "tooMuch": "Only {{unpaid}} is unpaid on this invoice",
+      "future": "The date cannot be in the future",
+      "tan": "A TAN has 4 letters, 5 digits and 1 letter"
+    }
   }
 }

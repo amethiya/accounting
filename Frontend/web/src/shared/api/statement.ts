@@ -1,8 +1,13 @@
 import {
+  applyBankRulesResult,
+  bankRuleResponse,
+  bankRulesResponse,
   bulkTxnResult,
   paginated,
   postPreview,
   postResult,
+  previewBankRuleResult,
+  saveBankRuleResult,
   statementPartyResponse,
   statementSummaryResponse,
   statementTxnListResponse,
@@ -12,7 +17,9 @@ import {
   unpostResult,
 } from '@books/shared';
 import type {
+  ApplyBankRulesResult,
   AssignTxnsBody,
+  BankRuleResponse,
   BulkTxnResult,
   CreateMastersPartyBody,
   CreateStatementPartyBody,
@@ -25,7 +32,11 @@ import type {
   PostPreviewBody,
   PostResult,
   PostTxnsBody,
+  PreviewBankRuleBody,
+  PreviewBankRuleResult,
   RetryStatementUploadBody,
+  SaveBankRuleBody,
+  SaveBankRuleResult,
   StatementPartyResponse,
   StatementSide,
   StatementSummaryResponse,
@@ -86,7 +97,7 @@ async function get<T>(path: string, schema: z.ZodTypeAny): Promise<T> {
 }
 
 async function send<T>(
-  method: 'POST' | 'PATCH' | 'PUT',
+  method: 'POST' | 'PATCH' | 'PUT' | 'DELETE',
   path: string,
   body: unknown,
   schema: z.ZodTypeAny,
@@ -230,6 +241,34 @@ export function settleStatementPartyLedger(id: string, ledgerId: string | null):
   return send('PUT', `/statement/parties/${id}/ledger`, { ledgerId }, statementPartyResponse);
 }
 
+// ---------------------------------------------------------------- bank rules (T-5501)
+
+export async function listBankRules(): Promise<BankRuleResponse[]> {
+  return (await get<{ items: BankRuleResponse[] }>('/statement/rules', bankRulesResponse)).items;
+}
+
+/** Creates a rule, or changes the one named by `id`. */
+export function saveBankRule(id: string | null, body: SaveBankRuleBody): Promise<SaveBankRuleResult> {
+  return id === null ? send('POST', '/statement/rules', body, saveBankRuleResult) : send('PUT', `/statement/rules/${id}`, body, saveBankRuleResult);
+}
+
+/** Which waiting lines these words would catch. Writes nothing. */
+export function previewBankRule(body: PreviewBankRuleBody): Promise<PreviewBankRuleResult> {
+  return send('POST', '/statement/rules/preview', body, previewBankRuleResult);
+}
+
+export function applyBankRules(): Promise<ApplyBankRulesResult> {
+  return send('POST', '/statement/rules/apply', undefined, applyBankRulesResult);
+}
+
+export function setBankRuleStatus(id: string, status: BankRuleResponse['status']): Promise<BankRuleResponse> {
+  return send('PATCH', `/statement/rules/${id}`, { status }, bankRuleResponse);
+}
+
+export function removeBankRule(id: string): Promise<BankRuleResponse> {
+  return send('DELETE', `/statement/rules/${id}`, undefined, bankRuleResponse);
+}
+
 // ------------------------------------------------------------------ keys
 
 /**
@@ -247,6 +286,8 @@ export const statementKeys = {
   txn: (companyKey: string, id: string) => ['statement', companyKey, 'txn', id] as const,
   parties: (companyKey: string, query: StatementPartiesQuery) => ['statement', companyKey, 'parties', query] as const,
   party: (companyKey: string, id: string) => ['statement', companyKey, 'party', id] as const,
+  rules: (companyKey: string) => ['statement', companyKey, 'rules'] as const,
+  rulePreview: (companyKey: string, body: PreviewBankRuleBody | null) => ['statement', companyKey, 'rule-preview', body] as const,
   postPreview: (companyKey: string, body: PostPreviewBody) => ['statement', companyKey, 'post-preview', body] as const,
   summary: (companyKey: string, bankAccountId?: string) =>
     ['statement', companyKey, 'summary', bankAccountId ?? 'all'] as const,
