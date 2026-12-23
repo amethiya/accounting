@@ -24,6 +24,7 @@ export const godowns = pgTable('godowns', {
   code: text('code'),
   address: text('address'),
   isDefault: boolean('is_default').notNull().default(false),
+  jobWork: boolean('job_work').notNull().default(false),
   status: masterStatus('status').notNull().default('active'),
   createdBy: uuid('created_by').references(() => users.id),
   updatedBy: uuid('updated_by').references(() => users.id),

@@ -423,6 +423,12 @@ export const AUDIT_ACTIONS = {
   WORK_ORDER_CANCELLED: 'manufacturing.work_order_cancelled',
   PRODUCTION_MOVED: 'manufacturing.production_moved',
   PRODUCTION_UNDONE: 'manufacturing.production_undone',
+  // Job work - entity `job_order`; summaries carry quantities, never costs.
+  JOB_ORDER_SAVED: 'job_work.order_saved',
+  JOB_ORDER_CANCELLED: 'job_work.order_cancelled',
+  JOB_ORDER_CLOSED: 'job_work.order_closed',
+  JOB_GOODS_MOVED: 'job_work.goods_moved',
+  JOB_STEP_UNDONE: 'job_work.step_undone',
   // Shop billing - entities `pos_shift`, `pos_sale`, `pos_settings`; summaries carry totals and ways of paying, never references.
   POS_SETTINGS_SAVED: 'pos.settings_saved',
   POS_SHIFT_OPENED: 'pos.shift_opened',

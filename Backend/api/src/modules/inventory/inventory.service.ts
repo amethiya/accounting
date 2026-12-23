@@ -19,10 +19,18 @@ export async function getDefaultGodown(ctx: GodownCtx): Promise<GodownRef | null
   return inventoryRepo.findDefaultGodown(ctx.client, ctx.companyId);
 }
 
+/** The store that holds our goods while job workers have them. `create` makes it the first time goods are sent. */
+export async function getJobWorkGodown(ctx: GodownCtx, create: boolean): Promise<string | null> {
+  const id = await inventoryRepo.findJobWorkGodown(ctx.client, ctx.companyId);
+  if (id || !create) return id;
+  await inventoryRepo.insertJobWorkGodown(ctx.client, ctx.companyId, 'With job workers', ctx.actor.userId);
+  return inventoryRepo.findJobWorkGodown(ctx.client, ctx.companyId);
+}
+
 export { previewMovements, quantityOnHand, recordMovements, voidMovements } from './inventory.ledger.js';
 // Batches and serial numbers: `cleanLots` is what a document runs on the picks typed on its lines.
 export { carryLots, lotsLabel } from './inventory.lots.rules.js';
-export { cleanLots, lotsEnabled } from './inventory.lots.service.js';
+export { cleanLots, lotsEnabled, lotsOfMade } from './inventory.lots.service.js';
 export { DEFAULT_GODOWN_NAME, provisionCompanyDefaults } from './inventory.provisioning.js';
 export { registerStockSource } from './inventory.sources.js';
 export type {

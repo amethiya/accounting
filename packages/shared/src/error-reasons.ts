@@ -747,6 +747,8 @@ export const ERROR_REASONS = [
   'RECIPE_EXISTS',
   'WORK_ORDER_STARTED',
   'PRODUCTION_UNDO_LATEST_ONLY',
+  'JOB_MORE_THAN_OUT',
+  'JOB_GOODS_STILL_OUT',
   // Shop billing
   'POS_SHIFT_REQUIRED',
   'POS_SHIFT_OPEN',
@@ -885,6 +887,7 @@ export interface ReasonsWithParams {
   INVENTORY_DOCUMENT_STATE_INVALID: { status: string; action: string };
   INVENTORY_VERSION_CONFLICT: { expected: number; current: number };
   INVENTORY_METHOD_LOCKED: { reason: string };
+  JOB_MORE_THAN_OUT: { item: string; available: string };
   INVENTORY_LOT_NOT_TRACKED: { item: string };
   INVENTORY_LOT_QUANTITY: { item: string };
   INVENTORY_LOT_REPEATED: { item: string; lot: string };

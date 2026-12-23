@@ -117,7 +117,8 @@ export async function getCounter(ctx: ModuleCtx): Promise<PosCounter> {
 }
 export async function listItems(ctx: ModuleCtx, search: string | undefined): Promise<PosItemList> {
   const rows = await repo.listItems(ctx, search || undefined);
-  return { items: rows.map(({ exact: _exact, ...i }) => i), exact: rows.find((r) => r.exact)?.id ?? null };
+  const lots = await inventory.lotsEnabled(ctx);
+  return { items: rows.map(({ exact: _exact, ...i }) => ({ ...i, tracking: lots ? i.tracking : ('none' as const) })), exact: rows.find((r) => r.exact)?.id ?? null };
 }
 /** A UPI code for the amount due, when the company has a UPI ID. It records nothing. */
 export async function getUpiCode(ctx: ModuleCtx, amount: string): Promise<PosUpiCode> {

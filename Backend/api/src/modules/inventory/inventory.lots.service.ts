@@ -104,6 +104,14 @@ export async function cleanLots(ctx: InventoryCtx, lines: ReadonlyArray<{ itemId
   });
 }
 
+/** The batch or serial numbers of goods just made. A batch nobody named takes the number of the order that made it. */
+export async function lotsOfMade(ctx: InventoryCtx, made: { itemId: string; quantity: string; lots?: readonly LotPick[] | undefined }, orderCode: string): Promise<LotPickView[]> {
+  const [lots = []] = await cleanLots(ctx, [made]);
+  if (lots.length > 0 || !(await lotsEnabled(ctx))) return lots;
+  const [item] = await mastersService.getStockItems(ctx.client, ctx.companyId, [made.itemId]);
+  return item?.tracking === 'batch' && !item.tracksExpiry ? [{ code: orderCode, expiryOn: null, quantity: made.quantity }] : [];
+}
+
 // ------------------------------------------------------------------ screens
 
 const daysBetween = (from: string, to: string): number => Math.round((Date.parse(to) - Date.parse(from)) / 86_400_000);

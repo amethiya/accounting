@@ -1468,6 +1468,8 @@ export const ERROR_CATALOG = {
   RECIPE_EXISTS: { code: C.CONFLICT, status: 409, en: "{{item}} already has a recipe in use. Change that one, or switch it off first." },
   WORK_ORDER_STARTED: { code: C.CONFLICT, status: 409, en: "This order has already started. Undo its steps first." },
   PRODUCTION_UNDO_LATEST_ONLY: { code: C.CONFLICT, status: 409, en: "Only the newest step can be undone. Undo the later ones first." },
+  JOB_MORE_THAN_OUT: { code: C.CONFLICT, status: 409, en: 'Only {{available}} of "{{item}}" is left on this job.' },
+  JOB_GOODS_STILL_OUT: { code: C.CONFLICT, status: 409, en: 'Goods are still out on this job. Record what came back, was used or was lost first.' },
   // Shop billing
   POS_SHIFT_REQUIRED: { code: C.CONFLICT, status: 409, en: "Start your shift before you make a sale." },
   POS_SHIFT_OPEN: { code: C.CONFLICT, status: 409, en: "You already have a shift open. Close it first." },
