@@ -43,6 +43,8 @@ export interface Harness {
 export async function startHarness(): Promise<Harness> {
   const admin = new pg.Client({ connectionString: process.env['DATABASE_MIGRATION_URL'] });
   await admin.connect();
+  // One suite sends more than the default number of requests a minute from one address.
+  process.env['RATE_LIMIT_MAX'] = '100000';
   const { buildApp } = await import('../../../src/app.js');
   const app = await readyTestApp(buildApp());
 
