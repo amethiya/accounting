@@ -184,7 +184,8 @@
       "features": "Features",
       "language": "Language",
       "inventory": "Inventory",
-      "audit": "Audit log"
+      "audit": "Audit log",
+      "approvals": "Approval rules"
     },
     "description": "Everything about how your company is set up.",
     "desc": {
@@ -198,7 +199,8 @@
       "features": "Switch optional features on or off",
       "inventory": "Stock valuation method per year",
       "language": "Language for documents and new members",
-      "audit": "Who changed what, and when"
+      "audit": "Who changed what, and when",
+      "approvals": "Who must approve, by amount"
     }
   },
   "crumb": {

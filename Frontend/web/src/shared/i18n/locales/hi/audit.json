@@ -137,7 +137,8 @@
     "audit_log": "ऑडिट लॉग",
     "ca_firm": "CA फ़र्म",
     "expense_receipt": "खर्च की रसीद",
-    "document_file": "फ़ाइल"
+    "document_file": "फ़ाइल",
+    "approval_rule": "मंज़ूरी नियम"
   },
   "action": {
     "documents_file_added": "फ़ाइल जोड़ी गई",
@@ -196,7 +197,11 @@
     "review_returned": "समीक्षा लौटाई",
     "statement_exported": "स्टेटमेंट एक्सपोर्ट किया",
     "statement_txns_posted": "स्टेटमेंट प्रविष्टियाँ पोस्ट कीं",
-    "inventory_valuation_method_set": "स्टॉक मूल्यांकन विधि तय की"
+    "inventory_valuation_method_set": "स्टॉक मूल्यांकन विधि तय की",
+    "review_level_approved": "एक स्तर की मंज़ूरी दी गई",
+    "approval_rule_created": "मंज़ूरी नियम जोड़ा गया",
+    "approval_rule_updated": "मंज़ूरी नियम बदला गया",
+    "approval_rule_deleted": "मंज़ूरी नियम हटाया गया"
   },
   "field": {
     "gstin": "GSTIN",

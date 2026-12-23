@@ -2,7 +2,7 @@ import { useCompanySettings } from '../../entities/company-settings/index.js';
 import { useActingContext } from '../../shared/hooks/useActingContext.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 
-export type SettingsSectionKey = 'company' | 'users' | 'access' | 'documents' | 'printing' | 'review' | 'numbering' | 'features' | 'inventory' | 'language' | 'audit';
+export type SettingsSectionKey = 'company' | 'users' | 'access' | 'documents' | 'printing' | 'review' | 'approvals' | 'numbering' | 'features' | 'inventory' | 'language' | 'audit';
 
 export interface SettingsSection {
   path: string;
@@ -31,6 +31,7 @@ export function useSettingsSections(): readonly SettingsSection[] {
     { path: '/settings/documents', key: 'documents', show: canSettings },
     { path: '/settings/printing', key: 'printing', show: canSettings },
     { path: '/settings/review', key: 'review', show: canSettings },
+    { path: '/settings/approval-rules', key: 'approvals', show: canSettings },
     { path: '/settings/numbering', key: 'numbering', show: canSettings },
     { path: '/settings/features', key: 'features', show: canSettings && hasFeatures },
     { path: '/settings/inventory', key: 'inventory', show: canInventory && inventoryOn },

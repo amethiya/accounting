@@ -182,6 +182,7 @@ export async function createVoucher(request: FastifyRequest, reply: FastifyReply
   const result = body.post
     ? await service.postVoucherTracked(ctx, input, { approvedBy: rc.auth.userId })
     : await service.createDraftVoucherTracked(ctx, input);
+  if (body.post && !result.replayed) await review.assertNoApprovalRule(policyCtxOf(rc), result.voucher.id);
   await reply
     .status(result.replayed ? HTTP_STATUS.OK : HTTP_STATUS.CREATED)
     .send(await reports.writeView(ctx, result.voucher));
@@ -209,6 +210,7 @@ export async function updateVoucher(request: FastifyRequest, reply: FastifyReply
       expectedVersion: body.expectedVersion,
       ...(body.reason !== undefined ? { reason: body.reason } : {}),
     });
+    await review.assertNoApprovalRule(policyCtxOf(rc), id);
   } else {
     voucher = await review.updateDraft(await reviewCtxOf(request, rc), id, input, body.expectedVersion);
   }
@@ -222,6 +224,7 @@ export async function postDraft(request: FastifyRequest, reply: FastifyReply): P
   // T-1002 D5/D3: a draft under review posts only through `/review/items/:id/approve`; otherwise the direct-post gate applies.
   await review.assertNotUnderReview(await reviewCtxOf(request, rc), id);
   await review.assertDirectPostAllowed(policyCtxOf(rc));
+  await review.assertNoApprovalRule(policyCtxOf(rc), id);
   const voucher = await service.postDraftVoucher(ctx, id, { expectedVersion, approvedBy: rc.auth.userId });
   await reply.status(HTTP_STATUS.OK).send(await reports.writeView(ctx, voucher));
 }

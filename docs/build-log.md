@@ -1000,3 +1000,5 @@ Append with: `echo "$(date '+%Y-%m-%d %H:%M') | T-XXXX | backend-dev | build-sta
 2026-12-23 | T-2601 | orchestrator | build-done | web Files page; lint/typecheck/build/i18n:check/registry and the page's own tests pass; no browser check (PO rule 2026-10-29); no reviewer verdict yet
 2026-12-23 | T-2601 | orchestrator | big-decisions-pending-sync | Q-VLT-01 (#74)
 2026-12-23 13:24 | T-2601 | orchestrator | tests-done | server: files-t2601 (20), rbac-matrix-files (96), file-signature (11); web: FilesPage + file rules (22); all pass on a scratch stack
+2026-12-23 | T-5301 | main-session | build-done | migration 0053; API run live on scratch data (levels, bands, direct-post block, bulk, return); web lint/typecheck/i18n:check/registry; no browser check (PO rule); tests: approval-rules.test.ts (13), ManageApprovalRules.test.tsx (5), pendingLevel.test.ts (2)
+2026-12-23 | M20 | main-session | big-decisions-pending-sync | Q-APR-01

@@ -1439,3 +1439,11 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-2601 · `sniffAttachment` moved from client-requests to `lib/file-signature.ts` — both uploads need the same content check.
 - T-2601 · An upload with one bad or duplicate file is refused whole — a half-finished upload is hard to notice.
 - T-2601 · No Word files — same allowed types as request files.
+## T-5301
+- T-5301 · Amount bands include the minimum and exclude the maximum — bands placed end to end leave no gap and no overlap.
+- T-5301 · Best rule wins: exact type, then highest minimum, then longest chain, then oldest — the most specific and strictest rule applies, and the order is deterministic.
+- T-5301 · The chain is copied to the document at submission — changing a rule never moves documents already waiting.
+- T-5301 · One person gives one approval per document; an owner may stand in for a level unless a later level names a role they hold — two approvals always mean two people, and a missing manager does not block the books.
+- T-5301 · A reviewer's edit restarts the chain — earlier approvals were for different figures.
+- T-5301 · Rules block direct posting and edits of posted vouchers into a band — otherwise a rule could be avoided by posting first.
+- T-5301 · Voids, reversals and statement posting are outside rules — they carry no comparable single amount today.

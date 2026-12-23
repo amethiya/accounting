@@ -22,6 +22,11 @@ export async function assertDirectPostAllowed(ctx: PolicyCtx): Promise<void> {
   await reviewService.assertDirectPostAllowed(ctx, TYPE);
 }
 
+/** M20: a direct post, or an edit of a posted voucher, never steps around an approval rule. Runs in the same transaction, so a refusal undoes the write. */
+export async function assertNoApprovalRule(ctx: PolicyCtx, voucherId: string): Promise<void> {
+  await reviewService.assertNoApprovalRule(ctx, TYPE, voucherId);
+}
+
 /** D4: before editing a POSTED manual voucher, voiding it or reversing it. */
 export async function assertPostedChangeAllowed(ctx: PolicyCtx): Promise<void> {
   await reviewService.assertPostedChangeAllowed(ctx, TYPE);

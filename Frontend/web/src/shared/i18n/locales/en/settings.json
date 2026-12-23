@@ -182,5 +182,65 @@
       "expenses_expense": "Expense"
     }
   },
-  "unsaved": "Unsaved changes"
+  "unsaved": "Unsaved changes",
+  "approvals": {
+    "title": "Approval rules",
+    "description": "Ask for one or more approvals, in order, before a document posts.",
+    "what": "the approval rules",
+    "intro": "A rule covers an amount range. Matching documents are held until every level has approved, and each level needs a different person.",
+    "new": "New rule",
+    "empty": {
+      "title": "No approval rules yet",
+      "body": "Without a rule, documents follow the review policy and need at most one approval."
+    },
+    "inactive": "Off",
+    "level": "Level {{level}}",
+    "allTypes": "All documents",
+    "band": {
+      "range": "{{min}} up to, but not including, {{max}}",
+      "from": "{{min}} and above",
+      "any": "Any amount"
+    },
+    "route": {
+      "company": "Approved inside the company",
+      "practice": "Approved by the accounting firm"
+    },
+    "noFirm": "No accounting firm looks after this company, so this rule has no effect now.",
+    "form": {
+      "create": "New approval rule",
+      "edit": "Edit approval rule"
+    },
+    "field": {
+      "name": "Rule name",
+      "namePlaceholder": "Payments above 1 lakh",
+      "route": "Who approves",
+      "documentType": "Document type",
+      "min": "From amount",
+      "max": "Below amount",
+      "maxHint": "Leave empty for no upper limit.",
+      "levels": "Approval levels",
+      "levelsHint": "Level 1 approves first. Each level needs a different person.",
+      "role": "Choose a role",
+      "active": "Rule is on"
+    },
+    "addLevel": "Add level",
+    "removeLevel": "Remove level {{level}}",
+    "inFlight": "Documents already waiting keep the levels they were submitted with.",
+    "error": {
+      "name": "Enter a name.",
+      "amount": "Enter an amount.",
+      "band": "This must be greater than the lower amount.",
+      "levels": "Choose a role for every level."
+    },
+    "toast": {
+      "created": "Rule added",
+      "updated": "Rule saved",
+      "deleted": "Rule deleted"
+    },
+    "delete": {
+      "action": "Delete",
+      "title": "Delete \"{{name}}\"?",
+      "body": "New documents will no longer need these approvals. Documents already waiting are not changed."
+    }
+  }
 }

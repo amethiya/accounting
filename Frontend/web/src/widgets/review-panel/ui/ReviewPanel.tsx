@@ -2,6 +2,7 @@ import type { ReviewItemSummaryView, ReviewStatusView } from '@books/shared';
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 
+import { ApprovalSteps } from './ApprovalSteps.js';
 import { ReviewActorName, ReviewStateBadge, useReviewComments, useReviewerName } from '../../../entities/review-item/index.js';
 import { RaiseRequestAction, raiseLinkLabel } from '../../../features/raise-client-request/index.js';
 import { useReviewTranslation } from '../../../shared/i18n/index.js';
@@ -123,6 +124,7 @@ export function ReviewPanel({ status, timeline, comments: commentsTab, focusComm
             {item.reviewStartedAt ? t('review:panel.beingReviewed', { reviewer }) : t('review:panel.waiting', { reviewer })}
           </p>
         ) : null}
+        {item.approval ? <ApprovalSteps approval={item.approval} waiting={item.state === 'submitted'} /> : null}
         {item.routeFallback ? <Alert tone="info" title={t('review:panel.fallback')} /> : null}
         {item.state === 'returned' ? (
           <Alert

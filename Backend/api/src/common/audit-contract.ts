@@ -158,6 +158,7 @@ export const AUDIT_ACTIONS = {
   REVIEW_SUBMITTED: 'review.submitted',
   REVIEW_WITHDRAWN: 'review.withdrawn',
   REVIEW_APPROVED: 'review.approved',
+  REVIEW_LEVEL_APPROVED: 'review.level_approved',
   REVIEW_RETURNED: 'review.returned',
   REVIEW_DISCARDED: 'review.discarded',
   REVIEW_VOIDED: 'review.voided',
@@ -168,6 +169,10 @@ export const AUDIT_ACTIONS = {
   REVIEW_BULK_APPROVED: 'review.bulk_approved',
   // T-1101 — entity `review_firm_settings`, id = firm id. Summary: from/to slaHours, version.
   REVIEW_FIRM_SETTINGS_CHANGED: 'review.firm_settings_changed',
+  // M20 - entity `approval_rule`. Summary: name, route, type, band, role slugs, active.
+  APPROVAL_RULE_CREATED: 'approval_rule.created',
+  APPROVAL_RULE_UPDATED: 'approval_rule.updated',
+  APPROVAL_RULE_DELETED: 'approval_rule.deleted',
   // T-1301 - sales. Entity `sales_document`: summary carries type, number, date, customer id, totals and line count, never line detail, notes or addresses.
   SALES_DOCUMENT_CREATED: 'sales.document.created',
   SALES_DOCUMENT_UPDATED: 'sales.document.updated',

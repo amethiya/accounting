@@ -220,6 +220,40 @@ export const settingsEntries: FeatureEntry[] = [
     },
   }),
   e({
+    id: 'web.settings.approvalRules',
+    route: '/settings/approval-rules',
+    allOf: SV,
+    related: ['web.settings.review', 'web.home.approvals'],
+    en: {
+      title: 'Approval rules',
+      description: 'Ask for one or more approvals, by amount and document type, before a document posts.',
+      synonyms: ['approval levels', 'two level approval', 'approval limit', 'approval chain', 'payment approval limit'],
+      guide: {
+        steps: [
+          'Open Settings, then Approval rules.',
+          'Choose New rule and give it a name.',
+          'Pick the document type and the amounts it covers.',
+          'Add one role per level, in the order they approve, then save.',
+        ],
+        tips: ['Each level needs a different person.', 'Documents already waiting keep the levels they were submitted with.'],
+      },
+    },
+    hi: {
+      title: 'मंज़ूरी नियम',
+      description: 'दस्तावेज़ पोस्ट होने से पहले राशि और प्रकार के अनुसार एक या अधिक मंज़ूरियाँ माँगें।',
+      synonyms: ['मंज़ूरी के स्तर', 'approval level', 'do level ki manzoori', 'approval limit'],
+      guide: {
+        steps: [
+          'सेटिंग खोलें, फिर मंज़ूरी नियम।',
+          'नया नियम चुनें और उसे नाम दें।',
+          'दस्तावेज़ प्रकार और राशि सीमा चुनें।',
+          'हर स्तर के लिए क्रम से एक भूमिका जोड़ें, फिर सहेजें।',
+        ],
+        tips: ['हर स्तर पर अलग व्यक्ति चाहिए।', 'पहले से प्रतीक्षा में दस्तावेज़ अपने पुराने स्तर रखते हैं।'],
+      },
+    },
+  }),
+  e({
     id: 'web.settings.numbering',
     route: '/settings/numbering',
     allOf: SV,

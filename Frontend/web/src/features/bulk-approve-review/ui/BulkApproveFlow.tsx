@@ -66,6 +66,7 @@ export function BulkApproveFlow({ rows, onClose, onApproved }: BulkApproveFlowPr
   function outcomeText(outcome: DocumentOutcome): string {
     switch (outcome.kind) {
       case 'approved':
+        if (outcome.awaitingNext) return t('review:bulk.result.awaitingNext');
         return outcome.number ? t('review:bulk.result.posted', { number: outcome.number }) : t('review:bulk.result.approved');
       case 'failed':
       case 'skipped':

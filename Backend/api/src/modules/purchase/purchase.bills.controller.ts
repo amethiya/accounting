@@ -39,6 +39,7 @@ export async function create(request: FastifyRequest, reply: FastifyReply): Prom
     await reply.status(HTTP_STATUS.OK).send({ document, warnings: document.issues.warnings });
     return;
   }
+  if (shouldPost) await reviewService.assertNoApprovalRule(policyCtxOf(ctx), TYPE, created.id);
   const warnings = shouldPost ? (await bills.post(ctx, created.id, { expectedVersion: 1 })).warnings : undefined;
   const document = await core.getDetail(ctx, bills.BILL_SPEC, created.id);
   await reply.status(HTTP_STATUS.CREATED).send({ document, warnings: warnings ?? document.issues.warnings });
@@ -50,6 +51,7 @@ export async function post(request: FastifyRequest, reply: FastifyReply): Promis
   const { id } = request.params as IdParams;
   await purchaseReview.assertNotUnderReview(ctx, bills.BILL_SPEC, id);
   await reviewService.assertDirectPostAllowed(policyCtxOf(ctx), TYPE);
+  await reviewService.assertNoApprovalRule(policyCtxOf(ctx), TYPE, id);
   const { expectedVersion } = request.body as PurchasePostBody;
   const { warnings } = await bills.post(ctx, id, { expectedVersion });
   await reply.status(HTTP_STATUS.OK).send({ document: await core.getDetail(ctx, bills.BILL_SPEC, id), warnings });
