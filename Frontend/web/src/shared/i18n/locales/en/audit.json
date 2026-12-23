@@ -124,7 +124,9 @@
     "crm": "Sales leads",
     "company_group": "Group reports",
     "payroll": "Payroll",
-    "projects": "Job costing"
+    "projects": "Job costing",
+    "procurement": "Procurement",
+    "manufacturing": "Manufacturing"
   },
   "entity": {
     "company": "Company",
@@ -175,7 +177,12 @@
     "payroll_run": "Pay run",
     "payroll_settings": "Payroll settings",
     "project": "Project",
-    "project_person": "Project person"
+    "project_person": "Project person",
+    "purchase_requisition": "Request to buy",
+    "goods_receipt": "Goods receipt",
+    "procurement_settings": "Procurement settings",
+    "recipe": "Recipe",
+    "work_order": "Work order"
   },
   "action": {
     "auth_login": "Signed in",

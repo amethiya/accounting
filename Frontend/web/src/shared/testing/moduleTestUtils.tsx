@@ -1,4 +1,4 @@
-import type { ItemResponse } from '@books/shared';
+import type { ItemResponse, PartyResponse } from '@books/shared';
 import { render, waitFor } from '@testing-library/react';
 import { Suspense } from 'react';
 import type { ReactElement } from 'react';
@@ -109,6 +109,33 @@ export const testItem = (id: string, name: string, over: Partial<ItemResponse> =
   openingStockRate: null,
   reorderLevel: '0',
   ratesVisible: { cost: true, sale: true },
+  status: 'active',
+  isSystem: false,
+  createdAt: '2026-01-01T00:00:00.000Z',
+  updatedAt: '2026-01-01T00:00:00.000Z',
+  ...over,
+});
+
+/** A customer or supplier as `GET /masters/parties` answers it. */
+export const testParty = (id: string, name: string, over: Partial<PartyResponse> = {}): PartyResponse => ({
+  id,
+  name,
+  partyType: 'both',
+  legalName: null,
+  gstin: null,
+  pan: null,
+  stateCode: '27',
+  phone: null,
+  email: null,
+  addressLine1: null,
+  addressLine2: null,
+  city: null,
+  pincode: null,
+  openingBalance: '0',
+  openingDrCr: 'dr',
+  creditDays: null,
+  creditLimit: null,
+  ledgerId: null,
   status: 'active',
   isSystem: false,
   createdAt: '2026-01-01T00:00:00.000Z',

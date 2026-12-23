@@ -4,6 +4,7 @@ import * as repo from './purchase.documents.repository.js';
 import * as core from './purchase.documents.service.js';
 import { dependentsError } from './purchase.errors.js';
 import * as ordersRepo from './purchase.orders.repository.js';
+import { goodsReceipts } from './purchase.receipts.js';
 import type { PurchaseCtx, PurchaseTypeSpec } from './purchase.types.js';
 import { AppError } from '../../common/errors.js';
 import * as accountingService from '../accounting/accounting.service.js';
@@ -58,6 +59,7 @@ export async function issue(ctx: PurchaseCtx, id: string, body: { expectedVersio
     approvedBy: ctx.actor.userId,
     updatedBy: ctx.actor.userId,
   });
+  await goodsReceipts().orderIssued(ctx, id);
   await core.audit(ctx, 'issued', { ...header, number: assigned.number }, lines.length);
   return { warnings: issues.warnings };
 }
@@ -71,6 +73,7 @@ export async function voidOrder(ctx: PurchaseCtx, id: string, body: PurchaseVoid
   core.assertState(header, 'issued', 'voided', body.expectedVersion);
   const live = await ordersRepo.listLiveBillNumbers(ctx.client, ctx.companyId, id);
   if (live.length > 0) throw dependentsError('purchase_bill', live);
+  await goodsReceipts().orderVoiding(ctx, id);
   await repo.markVoided(ctx.client, ctx.companyId, id, ctx.actor.userId, body.reason);
   if (await reviewService.getReviewHead(ctx.client, ctx.companyId, 'purchase_order', id)) {
     await reviewService.markVoided(ctx, 'purchase_order' as Parameters<typeof reviewService.markVoided>[1], id, body.reason);

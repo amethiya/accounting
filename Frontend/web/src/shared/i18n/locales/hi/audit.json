@@ -124,7 +124,9 @@
     "crm": "लीड",
     "company_group": "समूह रिपोर्ट",
     "payroll": "वेतन",
-    "projects": "प्रोजेक्ट लागत"
+    "projects": "प्रोजेक्ट लागत",
+    "procurement": "खरीद प्रबंधन",
+    "manufacturing": "उत्पादन"
   },
   "entity": {
     "company": "कंपनी",
@@ -175,7 +177,12 @@
     "payroll_run": "वेतन रन",
     "payroll_settings": "वेतन सेटिंग",
     "project": "प्रोजेक्ट",
-    "project_person": "प्रोजेक्ट का व्यक्ति"
+    "project_person": "प्रोजेक्ट का व्यक्ति",
+    "purchase_requisition": "खरीद की मांग",
+    "goods_receipt": "माल प्राप्ति",
+    "procurement_settings": "खरीद प्रबंधन सेटिंग",
+    "recipe": "रेसिपी",
+    "work_order": "कार्य आदेश"
   },
   "action": {
     "auth_login": "साइन इन किया",

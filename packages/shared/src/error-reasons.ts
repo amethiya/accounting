@@ -718,6 +718,19 @@ export const ERROR_REASONS = [
   'PROJECT_NO_CUSTOMER',
   'PROJECT_CLOSED',
   'PROJECT_ENTRY_NOT_USABLE',
+  // Procurement
+  'REQUISITION_OWN_APPROVAL',
+  'REQUISITION_ALREADY_ORDERED',
+  'RECEIPT_ORDER_NOT_OPEN',
+  'RECEIPT_ORDER_BILLED',
+  'RECEIPT_ORDER_HAS_GOODS',
+  'BILL_MATCH_DIFFERENCE',
+  'NOTHING_TO_BILL',
+  // Manufacturing
+  'RECIPE_LOOP',
+  'RECIPE_EXISTS',
+  'WORK_ORDER_STARTED',
+  'PRODUCTION_UNDO_LATEST_ONLY',
 ] as const;
 
 export type ErrorReason = (typeof ERROR_REASONS)[number];
@@ -990,6 +1003,8 @@ export interface ReasonsWithParams {
   PAYROLL_MONTH_EXISTS: { month: string };
   PAYROLL_NET_NEGATIVE: { name: string };
   PAYROLL_MONTH_CLOSED: { month: string };
+  RECIPE_LOOP: { item: string };
+  RECIPE_EXISTS: { item: string };
 }
 
 /** Compile-time guard: every key above must be a real reason. */

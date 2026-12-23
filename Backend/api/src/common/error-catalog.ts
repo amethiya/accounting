@@ -1439,6 +1439,19 @@ export const ERROR_CATALOG = {
   PROJECT_NO_CUSTOMER: { code: C.CONFLICT, status: 409, en: "Choose the customer of this project before invoicing it." },
   PROJECT_CLOSED: { code: C.CONFLICT, status: 409, en: "This project is finished. Set it back to active to add to it." },
   PROJECT_ENTRY_NOT_USABLE: { code: C.CONFLICT, status: 409, en: "Only a posted entry with income or expenses can be added to a project." },
+  // Procurement
+  REQUISITION_OWN_APPROVAL: { code: C.CONFLICT, status: 409, en: "Someone else has to approve your own request." },
+  REQUISITION_ALREADY_ORDERED: { code: C.CONFLICT, status: 409, en: "These items are already on a purchase order." },
+  RECEIPT_ORDER_NOT_OPEN: { code: C.CONFLICT, status: 409, en: "Goods can be received only against an issued purchase order that is still open." },
+  RECEIPT_ORDER_BILLED: { code: C.CONFLICT, status: 409, en: "The goods of this order entered stock with its bill, so they cannot be received again." },
+  RECEIPT_ORDER_HAS_GOODS: { code: C.CONFLICT, status: 409, en: "Goods were received against this order. Undo those receipts first." },
+  BILL_MATCH_DIFFERENCE: { code: C.CONFLICT, status: 409, en: "This bill differs from its order or from the goods received. Accept the difference in Bill check, or correct the bill." },
+  NOTHING_TO_BILL: { code: C.CONFLICT, status: 409, en: "Everything received on this order is already billed." },
+  // Manufacturing
+  RECIPE_LOOP: { code: C.CONFLICT, status: 409, en: "{{item}} would end up being made from itself. Remove it from the materials." },
+  RECIPE_EXISTS: { code: C.CONFLICT, status: 409, en: "{{item}} already has a recipe in use. Change that one, or switch it off first." },
+  WORK_ORDER_STARTED: { code: C.CONFLICT, status: 409, en: "This order has already started. Undo its steps first." },
+  PRODUCTION_UNDO_LATEST_ONLY: { code: C.CONFLICT, status: 409, en: "Only the newest step can be undone. Undo the later ones first." },
 } as const satisfies { [R in ErrorReason]: CatalogEntry };
 
 export type { ErrorReasonParams };

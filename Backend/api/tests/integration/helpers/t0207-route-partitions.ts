@@ -138,6 +138,10 @@ export const isTaxPapersRoute = (r: EnumeratedRoute): boolean =>
 export const isPayrollRoute = specialistPrefix('payroll');
 /** `rbac-matrix-projects.test.ts` — job costing. */
 export const isProjectsRoute = specialistPrefix('projects');
+/** `rbac-matrix-procurement.test.ts` — procurement. */
+export const isProcurementRoute = specialistPrefix('procurement');
+/** `rbac-matrix-manufacturing.test.ts` — manufacturing. */
+export const isManufacturingRoute = specialistPrefix('manufacturing');
 
 /** `rbac-matrix-billing-a.test.ts` (T-2201..T-2204): the seller's side, plans and subscriptions. */
 export const isPlansAndSubscriptionsRoute = (r: EnumeratedRoute): boolean =>
@@ -264,4 +268,6 @@ export const ALL_ROUTE_PARTITIONS: RoutePartition[] = [
   { name: 'branding', predicate: isBrandingRoute },
   { name: 'payroll', predicate: isPayrollRoute },
   { name: 'projects', predicate: isProjectsRoute },
+  { name: 'procurement', predicate: isProcurementRoute },
+  { name: 'manufacturing', predicate: isManufacturingRoute },
 ];

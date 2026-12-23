@@ -1,0 +1,116 @@
+{
+  "page": {
+    "title": "Manufacturing",
+    "description": "Turn materials into finished goods and see what each one costs to make."
+  },
+  "tab": {
+    "orders": "Work orders",
+    "recipes": "Recipes",
+    "report": "Report"
+  },
+  "field": {
+    "item": "What is made",
+    "makes": "Units made in one batch",
+    "extraCost": "Other cost of one batch",
+    "materials": "Materials",
+    "waste": "Waste (%)",
+    "notes": "Notes",
+    "note": "Note",
+    "active": "In use",
+    "unitCost": "Cost per unit",
+    "cost": "Cost",
+    "quantity": "Quantity",
+    "code": "Code",
+    "status": "Status",
+    "dueOn": "Due on",
+    "recipe": "Recipe",
+    "from": "Take materials from",
+    "to": "Keep finished goods in",
+    "made": "Made",
+    "date": "Date",
+    "scrapped": "Failed units"
+  },
+  "status": {
+    "open": "Open",
+    "planned": "Planned",
+    "in_progress": "In progress",
+    "done": "Finished",
+    "cancelled": "Cancelled",
+    "all": "All"
+  },
+  "recipe": {
+    "new": "Add recipe",
+    "edit": "Change recipe",
+    "back": "All recipes",
+    "search": "Search by item",
+    "emptyTitle": "No recipes yet",
+    "emptyBody": "A recipe lists the materials that go into something you make.",
+    "extraHint": "Labour, power and anything else for one batch.",
+    "costMissing": "Some materials have no price yet, so the real cost is higher.",
+    "inactive": "Not in use",
+    "madeHere": "Made here",
+    "make": "Make this",
+    "changeNote": "Orders already made keep the old recipe."
+  },
+  "order": {
+    "new": "New work order",
+    "edit": "Change",
+    "back": "All work orders",
+    "search": "Search by code or item",
+    "emptyTitle": "No work orders here",
+    "emptyBody": "A work order plans how many units to make and tracks the materials used.",
+    "late": "Late",
+    "cancel": "Cancel order",
+    "plannedCost": "Expected cost",
+    "materialCost": "Materials used",
+    "otherCost": "Other cost",
+    "inProgress": "In unfinished goods",
+    "pickRecipe": "Search recipes",
+    "default": "Main store",
+    "progress": "{{made}} of {{total}} made"
+  },
+  "material": {
+    "title": "Materials",
+    "planned": "Planned",
+    "used": "Used",
+    "onHand": "In stock",
+    "short": "Short",
+    "issue": "Take materials",
+    "issueBody": "Starts from what is still needed. The goods leave stock now.",
+    "return": "Put back",
+    "returnBody": "Unused materials go back into stock."
+  },
+  "finish": {
+    "action": "Finish goods",
+    "body": "Good units go into stock at what they cost to make.",
+    "good": "Good units made",
+    "scrappedHint": "Their cost falls on the good units.",
+    "extraHint": "Labour, power and anything else for these units.",
+    "take": "Take the materials still needed out of stock",
+    "last": "Nothing more will be made on this order",
+    "keepScrap": "Some scrap is worth keeping",
+    "scrapItem": "Scrap item",
+    "scrapQuantity": "Scrap quantity",
+    "scrapRate": "Worth per unit"
+  },
+  "step": {
+    "title": "Steps so far",
+    "empty": "Nothing has happened yet",
+    "issue": "Materials taken",
+    "return": "Materials put back",
+    "finish": "Goods finished",
+    "undo": "Undo",
+    "undoBody": "The stock this step moved goes back.",
+    "failed": "{{count}} failed"
+  },
+  "report": {
+    "from": "From",
+    "to": "To",
+    "made": "What was made",
+    "materials": "Materials on finished orders, against the recipe",
+    "extra": "More than planned",
+    "extraCost": "Cost of the difference",
+    "inProgress": "Material cost in unfinished orders now",
+    "empty": "Nothing was finished in these dates"
+  }
+}

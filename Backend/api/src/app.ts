@@ -27,12 +27,14 @@ import { healthRoutes } from './modules/health/health.routes.js';
 import { importsRoutes } from './modules/imports/imports.routes.js';
 import { inventoryRoutes } from './modules/inventory/inventory.routes.js';
 import { loansRoutes } from './modules/loans/loans.routes.js';
+import { manufacturingRoutes } from './modules/manufacturing/manufacturing.routes.js';
 import { mastersRoutes } from './modules/masters/masters.routes.js';
 import { notificationsRoutes } from './modules/notifications/notifications.routes.js';
 import { numberingRoutes } from './modules/numbering/numbering.routes.js';
 import { partnersRoutes } from './modules/partners/partners.routes.js';
 import { payrollRoutes } from './modules/payroll/payroll.routes.js';
 import { platformAnalyticsRoutes } from './modules/platform-analytics/platform-analytics.routes.js';
+import { procurementRoutes } from './modules/procurement/procurement.routes.js';
 import { projectsRoutes } from './modules/projects/projects.routes.js';
 import { purchaseRoutes } from './modules/purchase/purchase.routes.js';
 import { rbacRoutes } from './modules/rbac/rbac.routes.js';
@@ -151,6 +153,8 @@ export function buildApp(): FastifyInstance {
   void app.register(crmRoutes, { prefix: API_PREFIX });
   void app.register(payrollRoutes, { prefix: API_PREFIX });
   void app.register(projectsRoutes, { prefix: API_PREFIX });
+  void app.register(procurementRoutes, { prefix: API_PREFIX });
+  void app.register(manufacturingRoutes, { prefix: API_PREFIX });
 
   return app;
 }

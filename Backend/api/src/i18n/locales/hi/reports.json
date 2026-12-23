@@ -378,7 +378,9 @@
     "challan_out": "डिलीवरी चालान",
     "sales_return_in": "बिक्री वापसी",
     "purchase_in": "खरीद",
-    "purchase_return_out": "खरीद वापसी"
+    "purchase_return_out": "खरीद वापसी",
+    "production_out": "उत्पादन में लगा",
+    "production_in": "उत्पादन से मिला"
   },
   "creditNoteKind": {
     "return": "बिक्री वापसी",

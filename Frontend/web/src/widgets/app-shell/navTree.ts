@@ -121,6 +121,8 @@ export type NavLeafId =
   | 'payRuns'
   | 'employees'
   | 'projects'
+  | 'procurement'
+  | 'manufacturing'
   | 'settings';
 
 /** A specialist feature, gated straight on its company switch (`GET /settings/document-defaults`). */
@@ -248,6 +250,7 @@ export const NAV_SECTIONS: NavSection[] = [
     items: [
       { id: 'bills', path: '/purchase/bills', permission: 'purchase.view' },
       { id: 'purchaseOrders', path: '/purchase/orders', permission: 'purchase.view', feature: 'purchase.purchaseOrders' },
+      { id: 'procurement', path: '/procurement/requests', permission: 'procurement.view', feature: 'module.procurement', matchPrefixes: ['/procurement'] },
       { id: 'debitNotes', path: '/purchase/debit-notes', permission: 'purchase.view' },
       { id: 'suppliers', path: '/masters/suppliers', permission: 'masters.view' },
     ],
@@ -292,6 +295,7 @@ export const NAV_SECTIONS: NavSection[] = [
       { id: 'stock', path: '/inventory/stock', permission: 'inventory.view', badge: 'lowStockCount', feature: 'inventory.enabled' },
       { id: 'transfers', path: '/inventory/transfers', permission: 'inventory.view', feature: 'inventory.multiGodown' },
       { id: 'adjustments', path: '/inventory/adjustments', permission: 'inventory.view', feature: 'inventory.enabled' },
+      { id: 'manufacturing', path: '/manufacturing/orders', permission: 'manufacturing.view', feature: 'module.manufacturing', matchPrefixes: ['/manufacturing'] },
       { id: 'godowns', path: '/inventory/godowns', permission: 'inventory.view', feature: 'inventory.multiGodown' },
       { id: 'items', path: '/masters/items', permission: 'masters.view', matchPrefixes: ['/inventory/items'] },
     ],

@@ -712,7 +712,18 @@
     "CUSTOM_ROLE_INVITED": "An open invitation gives this role. Cancel the invitation first.",
     "CUSTOM_ROLE_NEEDED_BY_RULE": "The approval rule \"{{rule}}\" needs this role to approve. Change the rule, or finish the documents waiting on it, first.",
     "CUSTOM_ROLE_LIMIT": "You can have at most {{max}} roles of your own.",
-    "CLIENT_ROLE_ALWAYS_OFFERED": "The role \"{{role}}\" must stay available, because every company needs someone who manages its users."
+    "CLIENT_ROLE_ALWAYS_OFFERED": "The role \"{{role}}\" must stay available, because every company needs someone who manages its users.",
+    "RECIPE_LOOP": "{{item}} would end up being made from itself. Remove it from the materials.",
+    "RECIPE_EXISTS": "{{item}} already has a recipe in use. Change that one, or switch it off first.",
+    "WORK_ORDER_STARTED": "This order has already started. Undo its steps first.",
+    "PRODUCTION_UNDO_LATEST_ONLY": "Only the newest step can be undone. Undo the later ones first.",
+    "REQUISITION_OWN_APPROVAL": "Someone else has to approve your own request.",
+    "REQUISITION_ALREADY_ORDERED": "These items are already on a purchase order.",
+    "RECEIPT_ORDER_NOT_OPEN": "Goods can be received only against an issued purchase order that is still open.",
+    "RECEIPT_ORDER_BILLED": "The goods of this order entered stock with its bill, so they cannot be received again.",
+    "RECEIPT_ORDER_HAS_GOODS": "Goods were received against this order. Undo those receipts first.",
+    "BILL_MATCH_DIFFERENCE": "This bill differs from its order or from the goods received. Accept the difference in Bill check, or correct the bill.",
+    "NOTHING_TO_BILL": "Everything received on this order is already billed."
   },
   "param": {
     "linkedKind": {

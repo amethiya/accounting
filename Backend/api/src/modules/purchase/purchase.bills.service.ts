@@ -4,6 +4,7 @@ import * as repo from './purchase.documents.repository.js';
 import * as core from './purchase.documents.service.js';
 import { dependentsError } from './purchase.errors.js';
 import { lockSourceDocuments } from './purchase.links.js';
+import { goodsReceipts } from './purchase.receipts.js';
 import type { PurchaseCtx, PurchaseTypeSpec } from './purchase.types.js';
 import { AppError } from '../../common/errors.js';
 import * as accountingService from '../accounting/accounting.service.js';
@@ -48,6 +49,7 @@ export async function post(ctx: PurchaseCtx, id: string, body: { expectedVersion
   const env = await core.loadEnvironment(ctx);
   const issues = await core.validate(ctx, BILL_SPEC, header, lines, 'post', env);
   core.throwFirstBlocking(issues);
+  const receivedApart = await goodsReceipts().billPosting(ctx, id, [...new Set(lines.flatMap((l) => l.sourceDocumentId ?? []))]);
 
   const { financialYear } = await accountingService.assertDocumentDate(ctx, header.date);
   const assigned = await core.allocateNumber(ctx, BILL_SPEC, header, financialYear);
@@ -69,7 +71,7 @@ export async function post(ctx: PurchaseCtx, id: string, body: { expectedVersion
 
   const warnings: PurchaseIssue[] = [...issues.warnings.filter((w) => w.code !== 'STOCK_GOES_NEGATIVE')];
   if (env.inventoryEnabled) {
-    const movement = await core.stockLinesOf(ctx, BILL_SPEC, header, lines);
+    const movement = await core.stockLinesOf(ctx, BILL_SPEC, header, lines.filter((l) => !l.sourceDocumentId || !receivedApart.has(l.sourceDocumentId)));
     if (movement.length > 0) {
       const recorded = await inventoryService.recordMovements(ctx, SOURCE(id), { date: header.date, lines: movement });
       for (const w of recorded.warnings) warnings.push({ code: w.code, params: w.params });

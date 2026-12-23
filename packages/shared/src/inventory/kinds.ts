@@ -10,7 +10,7 @@ import { VALIDATION_CODES } from '../validation-codes.js';
 export const stockDirection = z.enum(['in', 'out']);
 export type StockDirection = z.infer<typeof stockDirection>;
 
-export const STOCK_MOVEMENT_KINDS = ['transfer_out', 'transfer_in', 'adjustment_in', 'adjustment_out', 'sale_out', 'challan_out', 'sales_return_in', 'purchase_in', 'purchase_return_out'] as const;
+export const STOCK_MOVEMENT_KINDS = ['transfer_out', 'transfer_in', 'adjustment_in', 'adjustment_out', 'sale_out', 'challan_out', 'sales_return_in', 'purchase_in', 'purchase_return_out', 'production_out', 'production_in'] as const;
 export const stockMovementKind = z.enum(STOCK_MOVEMENT_KINDS);
 export type StockMovementKind = z.infer<typeof stockMovementKind>;
 
@@ -32,6 +32,9 @@ export const KIND_META = {
   // T-1401 D13 (M6). purchase_in carries the bill's unit cost; purchase_return_out is valued by the engine at the current cost (Q-PUR-13 A).
   purchase_in: { direction: 'in', valued: true },
   purchase_return_out: { direction: 'out', valued: true },
+  // Manufacturing. production_in carries the cost of the units made (or of the materials put back); production_out is valued by the engine.
+  production_out: { direction: 'out', valued: true },
+  production_in: { direction: 'in', valued: true },
 } as const satisfies Record<StockMovementKind, StockKindMeta>;
 
 export const inventoryDocStatus = z.enum(['draft', 'posted', 'discarded', 'voided']);
