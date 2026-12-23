@@ -80,7 +80,7 @@ export async function renderModulePage(
           <MemoryRouter initialEntries={[path]}>
             <Routes>
               <Route path={route} element={element} />
-              <Route path="*" element={<div data-testid="elsewhere" />} />
+              <Route path="*" element={<div data-testid="elsewhere">elsewhere</div>} />
             </Routes>
           </MemoryRouter>
         </Suspense>

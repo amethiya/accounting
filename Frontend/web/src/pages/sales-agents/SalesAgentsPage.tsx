@@ -8,6 +8,7 @@ import { createSalesAgent, updateSalesAgent } from '../../shared/api/salesAgents
 import { useModuleMutation } from '../../shared/hooks/useModuleData.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { useSalesTranslation } from '../../shared/i18n/index.js';
+import { formatPercent } from '../../shared/lib/money.js';
 import { ApiErrorState, Button, Can, Drawer, PlainTable, RecordForm, SearchInput, SectionCard, Skeleton, StatusChip, col, toast } from '../../shared/ui/index.js';
 
 function AgentForm({ agent, onDone }: { agent: AgentView | null; onDone: () => void }) {
@@ -66,8 +67,7 @@ export function SalesAgentsPage() {
   const rows = (agents.data ?? []).filter((a) => a.name.toLocaleLowerCase().includes(wanted) || (a.phone ?? '').includes(wanted));
   return (
     <SectionCard
-      title={t('sales:agents.title')}
-      description={t('sales:agents.body')}
+      title={t('sales:agents.list')}
       actions={
         <Can permission="reports.view">
           <Button asChild variant="outline">
@@ -89,7 +89,7 @@ export function SalesAgentsPage() {
           columns={[
             col('name', t('sales:agents.name'), (a) => a.name, { mobile: 'title' }),
             col('phone', t('sales:agents.phone'), (a) => a.phone ?? '—'),
-            col('commission', t('sales:agents.usualCommission'), (a) => t('sales:agent.percent', { percent: a.commissionPercent }), { kind: 'number' }),
+            col('commission', t('sales:agents.usualCommission'), (a) => formatPercent(a.commissionPercent), { kind: 'number' }),
             col('invoices', t('sales:agents.invoices'), (a) => a.invoiceCount, { kind: 'number' }),
             col('status', t('sales:agents.status'), (a) => <StatusChip tone={a.status === 'active' ? 'success' : 'neutral'}>{t(`sales:agents.statusOf.${a.status}`)}</StatusChip>),
           ]}

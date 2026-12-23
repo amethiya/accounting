@@ -37,7 +37,7 @@ function AgentSummaryBody() {
         header: t('registers.col.agent'),
         render: ({ data }) =>
           data.agentId ? (
-            <DrillLink to={`/reports/agent-sales?${new URLSearchParams({ from: dateFrom, to: dateTo, agentId: data.agentId }).toString()}`} permission="reports.view">
+            <DrillLink to={`/reports/agent-sales?${new URLSearchParams({ dateFrom, dateTo, agentId: data.agentId }).toString()}`} permission="reports.view">
               {data.name}
             </DrillLink>
           ) : (
