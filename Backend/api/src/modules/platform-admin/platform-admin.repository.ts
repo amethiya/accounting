@@ -255,6 +255,28 @@ export async function moneyTotals(client: PoolClient): Promise<{ trials: number;
   return rows[0]!;
 }
 
+/** One row per month, empty ones included; the last is this month. */
+export async function receivedByMonth(client: PoolClient, months: number): Promise<{ month: string; amount: string }[]> {
+  const { rows } = await client.query<{ month: string; amount: string }>(
+    `SELECT to_char(m.start, 'YYYY-MM') AS month, COALESCE(sum(i.total - i.credit_applied), 0)::numeric(18,2)::text AS amount
+       FROM generate_series(date_trunc('month', ${TODAY}::timestamp) - make_interval(months => $1::int - 1), date_trunc('month', ${TODAY}::timestamp), interval '1 month') AS m(start)
+       LEFT JOIN billing_invoices i ON i.issuer_type = 'platform' AND i.status = 'paid' AND i.paid_on >= m.start::date AND i.paid_on < (m.start + interval '1 month')::date
+      GROUP BY m.start ORDER BY m.start`,
+    [months],
+  );
+  return rows;
+}
+
+/** Accounting firms by what their people saved, never by person. */
+export async function busiestFirms(client: PoolClient, days: number, limit: number): Promise<{ id: string; name: string; changes: number }[]> {
+  const { rows } = await client.query<{ id: string; name: string; changes: number }>(
+    `SELECT f.id, f.name, sum(u.changes)::int AS changes FROM usage_daily u JOIN ca_firms f ON f.id = u.ca_firm_id
+      WHERE u.day > ${TODAY} - $1::int GROUP BY f.id HAVING sum(u.changes) > 0 ORDER BY 3 DESC, f.name, f.id LIMIT $2`,
+    [days, limit],
+  );
+  return rows;
+}
+
 // ---------------------------------------------------------------------- usage
 
 export interface AreaRow {

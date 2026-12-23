@@ -147,9 +147,13 @@ export const adminHome = z.object({
       overdueAmount: money,
       overdueBills: count,
       collectedThisMonth: money,
+      /** Payments on the platform's bills in each of the last twelve months, oldest first; the last one is this month so far. */
+      receivedByMonth: z.array(z.object({ month: z.string(), amount: money })),
       byPlan: z.array(z.object({ planId: z.string().uuid(), planName: z.string(), customers: count, monthlyRevenue: money })),
     })
     .nullable(),
+  /** The accounting firms that saved the most in the last 30 days, counts only; null without `audit.view`. */
+  busiestFirms: z.array(z.object({ id: z.string().uuid(), name: z.string(), changes: count })).nullable(),
 });
 export type AdminHome = z.infer<typeof adminHome>;
 

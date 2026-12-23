@@ -147,14 +147,20 @@
       "procurement": "Procurement",
       "manufacturing": "Manufacturing",
       "counter": "Shop billing",
-      "foreignCurrency": "Foreign currency"
+      "foreignCurrency": "Foreign currency",
+      "papers": "Papers",
+      "practicePapers": "Customer papers"
     },
     "followUpsDue_one": "{{count}} follow-up due",
     "followUpsDue_other": "{{count}} follow-ups due",
     "requestsWaiting_one": "{{count}} request waiting for you",
     "requestsWaiting_other": "{{count}} requests waiting for you",
     "practiceRequestsAnswered_one": "{{count}} client request answered",
-    "practiceRequestsAnswered_other": "{{count}} client requests answered"
+    "practiceRequestsAnswered_other": "{{count}} client requests answered",
+    "papersNew_one": "{{count}} new paper",
+    "papersNew_other": "{{count}} new papers",
+    "papersResend_one": "{{count}} paper to send again",
+    "papersResend_other": "{{count}} papers to send again"
   },
   "sidebar": {
     "collapse": "Collapse",
@@ -185,7 +191,11 @@
     "modePractice": "Practice",
     "myCompaniesHeading": "My companies",
     "clientsHeading": "Clients",
-    "firmsHeading": "Firms"
+    "firmsHeading": "Firms",
+    "recentHeading": "Opened last",
+    "papersHeading": "New papers waiting",
+    "newPapers_one": "{{count}} new",
+    "newPapers_other": "{{count}} new"
   },
   "userMenu": {
     "account": "Account",

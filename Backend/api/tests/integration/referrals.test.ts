@@ -1,4 +1,4 @@
-import type { BillingInvoiceView, BillingOverview, PlanView, ReferralListResponse, ReferralOverview, ReferralSettingsView, ReferralView, SubscriptionDetail } from '@books/shared';
+import type { AdminHome, BillingInvoiceView, BillingOverview, PlanView, ReferralListResponse, ReferralOverview, ReferralSettingsView, ReferralView, SubscriptionDetail } from '@books/shared';
 import type { FastifyInstance } from 'fastify';
 import { createHmac } from 'node:crypto';
 import { Client, type Pool } from 'pg';
@@ -170,7 +170,14 @@ describe('from a shared code to money off', () => {
     expect(waiting.friends).toMatchObject([{ name: 'For•••', status: 'joined', reward: '500.00' }]);
     expect(JSON.stringify(waiting)).not.toContain(friend.foreignCompanyId);
 
+    // The platform's income counts the money that arrived, not the part paid with credit.
+    const income = async () => {
+      const { money } = await ok<AdminHome>(call(platformAdmin, 'get', '/admin/home'));
+      return [money!.collectedThisMonth, money!.receivedByMonth.at(-1)!.amount].map(Number);
+    };
+    const [collected, received] = await income();
     await pay(bill);
+    expect(await income()).toEqual([collected! + 1860, received! + 1860]);
     expect(await page(a.w.business)).toMatchObject({ balance: '500.00', earnedTotal: '500.00', usedTotal: '0.00', friends: [{ status: 'earned' }] });
     expect(await page(friend.business)).toMatchObject({ balance: '0.00', earnedTotal: '500.00', usedTotal: '500.00', canUseCode: false });
 

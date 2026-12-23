@@ -15,7 +15,7 @@ import * as rbacService from '../rbac/rbac.service.js';
  * from the client; ca_firm / platform scope has none and is refused. Tile permissions are resolved against the
  * admitting assignment, fail-closed.
  */
-function scoped(request: FastifyRequest): { auth: AuthContext; tenancy: TenancyContext; ctx: DashboardCtx } {
+export function scoped(request: FastifyRequest): { auth: AuthContext; tenancy: TenancyContext; ctx: DashboardCtx } {
   if (!request.pg || !request.auth || !request.tenancy) throw new AppError('TENANCY_SCOPE_REQUIRED');
   if (request.tenancy.companyId === null) throw new AppError('TENANCY_COMPANY_REQUIRED');
   return {
@@ -30,7 +30,7 @@ function scoped(request: FastifyRequest): { auth: AuthContext; tenancy: TenancyC
   };
 }
 
-async function callerOf(auth: AuthContext, tenancy: TenancyContext): Promise<DashboardCaller> {
+export async function callerOf(auth: AuthContext, tenancy: TenancyContext): Promise<DashboardCaller> {
   const keys = await rbacService.getRequestPermissions(auth.userId, tenancy);
   return { userId: auth.userId, permissions: new Set(keys) };
 }

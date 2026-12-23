@@ -7,12 +7,14 @@ import type { NavLeaf } from './navTree.js';
 import { useNavSyncing, useVisibleNav } from './useVisibleNav.js';
 import type { VisibleNavSection } from './useVisibleNav.js';
 import { useClientRequestCounts, usePracticeClientRequestSummary } from '../../entities/client-request/index.js';
+import { useFirmPapersWaiting, usePapersSummary } from '../../entities/customer-paper/index.js';
 import { useFollowUpBadgeCount } from '../../entities/payment-tracking/index.js';
 import { useAwaitingMeCount } from '../../entities/review-item/index.js';
-import { useSubmittedCount } from '../../entities/review-queue/index.js';
+import { useFirmId, useSubmittedCount } from '../../entities/review-queue/index.js';
 import { useInventorySummary } from '../../entities/stock/index.js';
 import { useAppTranslation } from '../../shared/i18n/index.js';
 import { readExpandedSections, writeExpandedSections } from '../../shared/lib/nav-prefs.js';
+import { useSessionStore } from '../../shared/model/session.store.js';
 import { Badge, Popover, PopoverContent, PopoverTrigger, Skeleton, Tooltip, cn } from '../../shared/ui/index.js';
 
 export interface NavListProps {
@@ -106,12 +108,42 @@ function PracticeRequestCountBadge() {
   );
 }
 
+/** Papers across every customer that nobody has dealt with yet, beside the practice "Customer papers". */
+function FirmPapersBadge() {
+  const { t } = useAppTranslation('shell');
+  const count = useFirmPapersWaiting(useFirmId());
+  if (count === 0) return null;
+  return (
+    <Badge variant="info" className="ml-auto tabular-nums" data-testid="firm-papers-nav-count">
+      <span aria-hidden="true">{count > 99 ? '99+' : count}</span>
+      <span className="sr-only">{t('nav.papersNew', { count })}</span>
+    </Badge>
+  );
+}
+
+/** Inside one company: what the customer must send again, or what is new for the accountant. */
+function PapersBadge() {
+  const { t } = useAppTranslation('shell');
+  const forCustomer = useSessionStore((state) => state.via?.scopeType === 'company');
+  const counts = usePapersSummary().data?.counts;
+  const count = (forCustomer ? counts?.resend : counts?.new) ?? 0;
+  if (count === 0) return null;
+  return (
+    <Badge variant={forCustomer ? 'warning' : 'info'} className="ml-auto tabular-nums" data-testid="papers-nav-count">
+      <span aria-hidden="true">{count > 99 ? '99+' : count}</span>
+      <span className="sr-only">{t(forCustomer ? 'nav.papersResend' : 'nav.papersNew', { count })}</span>
+    </Badge>
+  );
+}
+
 function LeafBadge({ leaf }: { leaf: NavLeaf }) {
   if (leaf.badge === 'reviewCount') return <ReviewCountBadge />;
   if (leaf.badge === 'approvalCount') return <ApprovalCountBadge />;
   if (leaf.badge === 'lowStockCount') return <LowStockBadge />;
   if (leaf.badge === 'followUpCount') return <FollowUpBadge />;
   if (leaf.badge === 'requestCount') return <RequestCountBadge />;
+  if (leaf.badge === 'papersCount') return <PapersBadge />;
+  if (leaf.badge === 'newPapersCount') return <FirmPapersBadge />;
   if (leaf.badge === 'practiceRequestCount') return <PracticeRequestCountBadge />;
   return null;
 }

@@ -30,6 +30,8 @@ export const users = pgTable(
     fullName: text('full_name').notNull(),
     phone: text('phone'),
     status: userStatus('status').notNull().default('invited'),
+    /** Set while the password was made by someone else: it must be replaced at the next sign-in and stops working after this time. */
+    passwordExpiresAt: timestamp('password_expires_at', { withTimezone: true }),
     /** T-0702: the user's language (validated by Zod `localeCode`). Null = follow the company or brand default. */
     locale: text('locale'),
     mfaEnabled: boolean('mfa_enabled').notNull().default(false),

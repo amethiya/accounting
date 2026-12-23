@@ -27,6 +27,8 @@ export interface AdminCtx {
 
 const USAGE_DAYS_ON_FIRM = 30;
 const PLACES_SHOWN = 20;
+const INCOME_MONTHS = 12;
+const BUSIEST_FIRMS = 5;
 
 const likeOf = (search: string | undefined): string | null => (search ? `%${escapeLike(search)}%` : null);
 const offsetOf = (q: { page: number; pageSize: number }): number => (q.page - 1) * q.pageSize;
@@ -206,11 +208,14 @@ export async function getHome(ctx: AdminCtx): Promise<AdminHome> {
     const count = await repo.attentionCount(ctx.client, kind);
     if (count > 0) attention.push({ kind, count });
   }
-  if (!visibleTo(ctx).plans) return { attention, money: null };
+  const see = visibleTo(ctx);
+  const busiestFirms = see.activity ? await repo.busiestFirms(ctx.client, USAGE_DAYS_ON_FIRM, BUSIEST_FIRMS) : null;
+  if (!see.plans) return { attention, money: null, busiestFirms };
   const plans = await repo.revenueByPlan(ctx.client);
   const totals = await repo.moneyTotals(ctx.client);
   return {
     attention,
+    busiestFirms,
     money: {
       currency: 'INR',
       monthlyRevenue: plans.reduce((sum, p) => sum.plus(p.monthly), new Decimal(0)).toFixed(2),
@@ -219,6 +224,7 @@ export async function getHome(ctx: AdminCtx): Promise<AdminHome> {
       overdueAmount: totals.overdue_amount,
       overdueBills: totals.overdue_bills,
       collectedThisMonth: totals.collected,
+      receivedByMonth: await repo.receivedByMonth(ctx.client, INCOME_MONTHS),
       byPlan: plans.map((p) => ({ planId: p.plan_id, planName: p.plan_name, customers: p.customers, monthlyRevenue: p.monthly })),
     },
   };

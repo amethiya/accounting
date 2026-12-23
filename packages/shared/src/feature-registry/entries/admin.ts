@@ -18,12 +18,12 @@ export const ADMIN_FEATURES: FeatureEntry[] = [
       en: {
         title: 'Platform overview',
         description: 'What needs your attention, what the platform earns, and its size, growth and health.',
-        synonyms: ['admin dashboard', 'platform dashboard', 'home', 'system health', 'status overview', 'platform analytics', 'platform usage', 'how many companies', 'how many users', 'partner leaderboard', 'growth', 'sign-ins', 'active users', 'tenant statistics'],
+        synonyms: ['admin dashboard', 'platform dashboard', 'home', 'system health', 'status overview', 'platform analytics', 'platform usage', 'how many companies', 'how many users', 'partner leaderboard', 'growth', 'sign-ins', 'active users', 'tenant statistics', 'income by month', 'busiest firms'],
         keywords: ['health', 'modules', 'summary', 'analytics', 'counts'],
         guide: {
           steps: [
             'Start with Needs your attention. Each line opens the list that deals with it.',
-            'Check the monthly income, paying customers and overdue bills.',
+            'Check the monthly income, paying customers and overdue bills, the income of the last 12 months, and the accounting firms that use the product most.',
             'Read the counts for partners, CA firms, companies and users.',
             'Change the time window to 30 days, 90 days or 12 months to see growth and sign-ins.',
             'Open the top partners table to see which partners are largest.',
@@ -40,7 +40,7 @@ export const ADMIN_FEATURES: FeatureEntry[] = [
         guide: {
           steps: [
             'सबसे पहले आपका ध्यान चाहिए देखें। हर पंक्ति वही सूची खोलती है जहाँ काम निपटता है।',
-            'मासिक आय, भुगतान करने वाले ग्राहक और बकाया बिल देखें।',
+            'मासिक आय, भुगतान करने वाले ग्राहक, बकाया बिल, पिछले 12 महीनों की आय और सबसे सक्रिय अकाउंटिंग फर्म देखें।',
             'पार्टनर, सीए फर्म, कंपनियों और उपयोगकर्ताओं की गिनती देखें।',
             'वृद्धि और साइन-इन देखने के लिए 30 दिन, 90 दिन या 12 महीने चुनें।',
             'सबसे बड़े पार्टनर देखने के लिए शीर्ष पार्टनर तालिका खोलें।',

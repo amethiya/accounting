@@ -130,7 +130,8 @@
     "numbering": "Numbering",
     "reports": "Reports",
     "plans": "Plans and billing",
-    "tds": "TDS and TCS"
+    "tds": "TDS and TCS",
+    "portal": "Customer papers"
   },
   "entity": {
     "company": "Company",
@@ -166,7 +167,9 @@
     "referral": "Referral",
     "referral_settings": "Refer and earn rules",
     "billing_settings": "Billing settings",
-    "website_lead": "Website request"
+    "website_lead": "Website request",
+    "customer_upload": "Customer paper",
+    "portal_login": "Customer login"
   },
   "action": {
     "auth_login": "Signed in",
@@ -245,7 +248,15 @@
     "rbac_custom_role_created": "Role made",
     "rbac_custom_role_updated": "Role changed",
     "rbac_custom_role_deleted": "Role deleted",
-    "rbac_partner_client_roles_changed": "Roles offered to clients changed"
+    "rbac_partner_client_roles_changed": "Roles offered to clients changed",
+    "portal_papers_sent": "Papers sent",
+    "portal_paper_removed": "Paper removed",
+    "portal_papers_marked": "Papers marked",
+    "portal_paper_used": "Paper used in the books",
+    "portal_login_created": "Customer login made",
+    "portal_login_reset": "Customer password reset",
+    "portal_login_turned_off": "Customer login turned off",
+    "portal_login_turned_on": "Customer login turned on"
   },
   "field": {
     "gstin": "GSTIN",

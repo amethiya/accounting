@@ -21,6 +21,7 @@ import type errors from './locales/en/errors.json';
 import type inventory from './locales/en/inventory.json';
 import type masters from './locales/en/masters.json';
 import type notifications from './locales/en/notifications.json';
+import type portal from './locales/en/portal.json';
 import type practice from './locales/en/practice.json';
 import type files from './locales/en/files.json';
 import type gst from './locales/en/gst.json';
@@ -67,6 +68,7 @@ declare module 'i18next' {
       dashboard: typeof dashboard;
       masters: typeof masters;
       notifications: typeof notifications;
+      portal: typeof portal;
       practice: typeof practice;
       clientOverview: typeof clientOverview;
       statement: typeof statement;
