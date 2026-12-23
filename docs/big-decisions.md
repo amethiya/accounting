@@ -345,6 +345,7 @@ Small and medium decisions are in `DECISIONS.md`. Full option wording for each I
 - **Recommendation:** A. Lets M26 be built before prices are final.
 - **Why it is big:** Pricing.
 - **Status:** `built-on-recommendation` (was blocked; unblocked 2026-10-24 evening)
+- **PO answer in part (2026-12-23):** three plans, Silver ₹1,000, Gold ₹2,500, Diamond ₹5,000. Still open: month or year, before or with GST, who buys them, and what each includes.
 - **Affects:** M26 seed (step 22)
 
 ### 31. Q-PLAN-02 · Wholesale pricing metric (platform to partner).

@@ -350,15 +350,21 @@ LANGUAGE sql VOLATILE SET app.scope_type = 'platform' AS $$
 $$;
 --> statement-breakpoint
 
--- Example plans (Q-PLAN-01 A) as drafts with no price: finance sets the price and publishes. A draft cannot be given to anyone.
+-- Example plans for accounting firms (Q-PLAN-01 A) as drafts with no price: finance sets the price and publishes. A draft cannot be given to anyone.
 INSERT INTO plans (owner_type, code, name, description, audience, billing_cycle, trial_days, is_public, sort_order) VALUES
   ('platform', 'ca-free', 'CA Free', 'For an accounting firm starting out. Prepare work for any number of clients; posting needs a paid plan.', 'partner', 'month', 0, true, 10),
   ('platform', 'practice-100', 'Practice 100', 'An accounting firm with up to 100 client companies.', 'partner', 'year', 14, true, 20),
   ('platform', 'practice-500', 'Practice 500', 'An accounting firm with up to 500 client companies, under its own brand.', 'partner', 'year', 14, true, 30),
   ('platform', 'practice-1000', 'Practice 1000', 'An accounting firm with up to 1,000 client companies, under its own brand.', 'partner', 'year', 14, true, 40),
-  ('platform', 'statement-converter', 'Statement Converter', 'Turn bank statements into clean entries and export them.', 'partner', 'year', 14, true, 50),
-  ('platform', 'silver', 'Silver', 'GST billing and accounting for one business.', 'company', 'year', 14, true, 60),
-  ('platform', 'gold', 'Gold', 'Everything in Silver, plus stock and bank statements.', 'company', 'year', 14, true, 70);
+  ('platform', 'statement-converter', 'Statement Converter', 'Turn bank statements into clean entries and export them.', 'partner', 'year', 14, true, 50);
+--> statement-breakpoint
+
+-- The three plans for a business. Names and prices are the PO's (2026-12-23): per month, before tax. Drafts until the PO
+-- says what each one includes; until then Diamond holds the same features as Gold.
+INSERT INTO plans (owner_type, code, name, description, audience, billing_cycle, base_price, trial_days, is_public, sort_order) VALUES
+  ('platform', 'silver', 'Silver', 'GST billing and accounting for one business.', 'company', 'month', 1000, 14, true, 60),
+  ('platform', 'gold', 'Gold', 'Everything in Silver, plus stock and bank statements.', 'company', 'month', 2500, 14, true, 70),
+  ('platform', 'diamond', 'Diamond', NULL, 'company', 'month', 5000, 14, true, 80);
 --> statement-breakpoint
 INSERT INTO plan_entitlements (plan_id, key, kind)
 SELECT p.id, f.key, 'feature' FROM plans p
@@ -369,7 +375,8 @@ SELECT p.id, f.key, 'feature' FROM plans p
     ('practice-1000', ARRAY['feature.sales','feature.purchase','feature.expenses','feature.banking','feature.statement','feature.inventory','feature.gst_working','feature.posting','feature.white_label','feature.custom_roles']),
     ('statement-converter', ARRAY['feature.statement','feature.banking']),
     ('silver', ARRAY['feature.sales','feature.purchase','feature.expenses','feature.banking','feature.gst_working','feature.posting']),
-    ('gold', ARRAY['feature.sales','feature.purchase','feature.expenses','feature.banking','feature.gst_working','feature.posting','feature.inventory','feature.statement'])
+    ('gold', ARRAY['feature.sales','feature.purchase','feature.expenses','feature.banking','feature.gst_working','feature.posting','feature.inventory','feature.statement']),
+    ('diamond', ARRAY['feature.sales','feature.purchase','feature.expenses','feature.banking','feature.gst_working','feature.posting','feature.inventory','feature.statement'])
   ) AS x(code, keys) ON x.code = p.code
   CROSS JOIN LATERAL unnest(x.keys) AS f(key);
 --> statement-breakpoint
