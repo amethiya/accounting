@@ -1,5 +1,5 @@
 import { PROFIT_FIGURE_KEYS } from '@books/shared';
-import { lazy } from 'react';
+import { lazy, Suspense } from 'react';
 import type { ComponentType, LazyExoticComponent } from 'react';
 import { createBrowserRouter, Navigate, Outlet, RouterProvider } from 'react-router-dom';
 
@@ -26,8 +26,12 @@ function page<M extends Record<string, unknown>, K extends keyof M & string>(
   return lazy(() => load().then((m) => ({ default: m[key] as never })));
 }
 const loadAccounting = () => import('../../pages/accounting/index.js');
+const loadNotifications = () => import('../../pages/notifications/index.js');
 const loadApprovals = () => import('../../pages/approvals/index.js');
 const loadApprovalsItem = () => import('../../pages/approvals-item/index.js');
+const loadAssistant = () => import('../../pages/assistant/index.js');
+const loadBudgets = () => import('../../pages/budgets/index.js');
+const loadGroupReports = () => import('../../pages/group-reports/index.js');
 const loadBankingCheques = () => import('../../pages/banking-cheques/index.js');
 const loadBankingContras = () => import('../../pages/banking-contras/index.js');
 const loadBankingDocument = () => import('../../pages/banking-document/index.js');
@@ -45,9 +49,12 @@ const loadFeatureDirectory = () => import('../../pages/feature-directory/index.j
 const loadInventory = () => import('../../pages/inventory/index.js');
 const loadMasters = () => import('../../pages/masters/index.js');
 const loadPracticeClients = () => import('../../pages/practice-clients/index.js');
+const loadPracticeGst = () => import('../../pages/practice-gst/index.js');
 const loadPracticeReview = () => import('../../pages/practice-review/index.js');
 const loadPracticeRequests = () => import('../../pages/practice-requests/index.js');
 const loadPracticeReviewItem = () => import('../../pages/practice-review-item/index.js');
+const loadPracticeYearEnd = () => import('../../pages/practice-year-end/index.js');
+const loadPracticeTasks = () => import('../../pages/practice-tasks/index.js');
 const loadPracticeTeam = () => import('../../pages/practice-team/index.js');
 const loadPracticeActivity = () => import('../../pages/practice-activity/index.js');
 const loadPurchaseBill = () => import('../../pages/purchase-bill/index.js');
@@ -58,6 +65,7 @@ const loadPurchaseOrder = () => import('../../pages/purchase-order/index.js');
 const loadPurchaseOrders = () => import('../../pages/purchase-orders/index.js');
 const loadReports = () => import('../../pages/reports/index.js');
 const loadSalesClientFees = () => import('../../pages/sales-client-fees/index.js');
+const loadSharedInvoice = () => import('../../pages/shared-invoice/index.js');
 const loadSalesCreditNote = () => import('../../pages/sales-credit-note/index.js');
 const loadSalesCreditNotes = () => import('../../pages/sales-credit-notes/index.js');
 const loadSalesDocuments = () => import('../../pages/sales-documents/index.js');
@@ -67,6 +75,9 @@ const loadSalesRecurring = () => import('../../pages/sales-recurring/index.js');
 const loadSettings = () => import('../../pages/settings/index.js');
 const loadSettingsAccess = () => import('../../pages/settings-access/index.js');
 const loadSettingsAudit = () => import('../../pages/settings-audit/index.js');
+const loadTds = () => import('../../pages/tds/index.js');
+const loadBookImports = () => import('../../pages/book-imports/index.js');
+const loadBooksExport = () => import('../../pages/books-export/index.js');
 const loadGst = () => import('../../pages/gst/index.js');
 const loadGstGstr1 = () => import('../../pages/gst-gstr1/index.js');
 const loadGstGstr3b = () => import('../../pages/gst-gstr3b/index.js');
@@ -75,13 +86,35 @@ const loadGstHsnSummary = () => import('../../pages/gst-hsn-summary/index.js');
 const loadSettingsBilling = () => import('../../pages/settings-billing/index.js');
 const loadSettingsCompany = () => import('../../pages/settings-company/index.js');
 const loadSettingsUsers = () => import('../../pages/settings-users/index.js');
+const loadFixedAssets = () => import('../../pages/fixed-assets/index.js');
+const loadLoans = () => import('../../pages/loans/index.js');
+const loadLeads = () => import('../../pages/leads/index.js');
 const loadStatement = () => import('../../pages/statement/index.js');
+const loadFiles = () => import('../../pages/files/index.js');
 const loadRequests = () => import('../../pages/requests/index.js');
 const loadSubmissions = () => import('../../pages/submissions/index.js');
 const loadBankingLayout = () => import('../../widgets/banking-layout/index.js');
 const loadExpensesLayout = () => import('../../widgets/expenses-layout/index.js');
 const loadPurchaseLayout = () => import('../../widgets/purchase-layout/index.js');
 const loadSalesLayout = () => import('../../widgets/sales-layout/index.js');
+const FixedAssetsLayout = page(loadFixedAssets, 'FixedAssetsLayout');
+const AssetsPage = page(loadFixedAssets, 'AssetsPage');
+const AssetPage = page(loadFixedAssets, 'AssetPage');
+const DepreciationPage = page(loadFixedAssets, 'DepreciationPage');
+const AssetCategoriesPage = page(loadFixedAssets, 'AssetCategoriesPage');
+const AssetTaxPage = page(loadFixedAssets, 'AssetTaxPage');
+const LoansLayout = page(loadLoans, 'LoansLayout');
+const LoansPage = page(loadLoans, 'LoansPage');
+const LoanPage = page(loadLoans, 'LoanPage');
+const LoansDuePage = page(loadLoans, 'LoansDuePage');
+const LoanInterestPage = page(loadLoans, 'LoanInterestPage');
+const LeadsLayout = page(loadLeads, 'LeadsLayout');
+const LeadBoardPage = page(loadLeads, 'LeadBoardPage');
+const LeadsPage = page(loadLeads, 'LeadsPage');
+const LeadPage = page(loadLeads, 'LeadPage');
+const LeadFollowUpsPage = page(loadLeads, 'LeadFollowUpsPage');
+const LeadReportPage = page(loadLeads, 'LeadReportPage');
+const LeadStagesPage = page(loadLeads, 'LeadStagesPage');
 const ReportsCentrePage = page(loadReports, 'ReportsCentrePage');
 const OutstandingLayout = page(loadReports, 'OutstandingLayout');
 const OutstandingIndexRedirect = page(loadReports, 'OutstandingIndexRedirect');
@@ -104,6 +137,9 @@ const ItemWisePurchasesPage = page(loadReports, 'ItemWisePurchasesPage');
 const SupplierSummaryPage = page(loadReports, 'SupplierSummaryPage');
 const ExpenseRegisterPage = page(loadReports, 'ExpenseRegisterPage');
 const ExpenseCategorySummaryPage = page(loadReports, 'ExpenseCategorySummaryPage');
+const StatementCategorySummaryPage = page(loadReports, 'StatementCategorySummaryPage');
+const InterestChargesSummaryPage = page(loadReports, 'InterestChargesSummaryPage');
+const ItrPackPage = page(loadReports, 'ItrPackPage');
 const ProfitAndLossPage = page(loadReports, 'ProfitAndLossPage');
 const BalanceSheetPage = page(loadReports, 'BalanceSheetPage');
 const CashFlowPage = page(loadReports, 'CashFlowPage');
@@ -116,8 +152,19 @@ const TrialBalancePage = page(loadAccounting, 'TrialBalancePage');
 const VoucherEntryPage = page(loadAccounting, 'VoucherEntryPage');
 const VoucherPage = page(loadAccounting, 'VoucherPage');
 const VouchersPage = page(loadAccounting, 'VouchersPage');
+const YearEndListPage = page(loadAccounting, 'YearEndListPage');
+const YearEndPage = page(loadAccounting, 'YearEndPage');
 const ApprovalsPage = page(loadApprovals, 'ApprovalsPage');
 const ApprovalsItemPage = page(loadApprovalsItem, 'ApprovalsItemPage');
+const GroupReportsPage = page(loadGroupReports, 'GroupReportsPage');
+const GroupFormPage = page(loadGroupReports, 'GroupFormPage');
+const GroupReportPage = page(loadGroupReports, 'GroupReportPage');
+const AssistantPage = page(loadAssistant, 'AssistantPage');
+const BudgetsLayout = page(loadBudgets, 'BudgetsLayout');
+const BudgetsPage = page(loadBudgets, 'BudgetsPage');
+const BudgetFormPage = page(loadBudgets, 'BudgetFormPage');
+const BudgetReportPage = page(loadBudgets, 'BudgetReportPage');
+const CostCentreSummaryPage = page(loadBudgets, 'CostCentreSummaryPage');
 const BankingChequesPage = page(loadBankingCheques, 'BankingChequesPage');
 const BankingContrasPage = page(loadBankingContras, 'BankingContrasPage');
 const BankingDocumentPage = page(loadBankingDocument, 'BankingDocumentPage');
@@ -131,6 +178,7 @@ const ExpenseReceiptsPage = page(loadExpenseReceipts, 'ExpenseReceiptsPage');
 const ExpenseRecurringPage = page(loadExpenseRecurring, 'ExpenseRecurringPage');
 const ExpenseRecurringListPage = page(loadExpenseRecurringList, 'ExpenseRecurringListPage');
 const ExpensesPage = page(loadExpenses, 'ExpensesPage');
+const NotificationsPage = page(loadNotifications, 'NotificationsPage');
 const FeatureDirectoryPage = page(loadFeatureDirectory, 'FeatureDirectoryPage');
 const AdjustmentPage = page(loadInventory, 'AdjustmentPage');
 const AdjustmentsPage = page(loadInventory, 'AdjustmentsPage');
@@ -144,6 +192,7 @@ const TransferPage = page(loadInventory, 'TransferPage');
 const TransfersPage = page(loadInventory, 'TransfersPage');
 const BankAccountsPage = page(loadMasters, 'BankAccountsPage');
 const CustomersPage = page(loadMasters, 'CustomersPage');
+const CostCentresPage = page(loadMasters, 'CostCentresPage');
 const ExpenseCategoriesPage = page(loadMasters, 'ExpenseCategoriesPage');
 const HsnCodesPage = page(loadMasters, 'HsnCodesPage');
 const ItemsPage = page(loadMasters, 'ItemsPage');
@@ -154,10 +203,16 @@ const MastersLayout = page(loadMasters, 'MastersLayout');
 const SuppliersPage = page(loadMasters, 'SuppliersPage');
 const TaxRatesPage = page(loadMasters, 'TaxRatesPage');
 const PracticeClientsPage = page(loadPracticeClients, 'PracticeClientsPage');
+const PracticeGstPage = page(loadPracticeGst, 'PracticeGstPage');
 const PracticeReviewPage = page(loadPracticeReview, 'PracticeReviewPage');
 const PracticeReviewItemPage = page(loadPracticeReviewItem, 'PracticeReviewItemPage');
 const PracticeRequestsPage = page(loadPracticeRequests, 'PracticeRequestsPage');
 const PracticeRequestPage = page(loadPracticeRequests, 'PracticeRequestPage');
+const PracticeYearEndPage = page(loadPracticeYearEnd, 'PracticeYearEndPage');
+const TasksLayout = page(loadPracticeTasks, 'TasksLayout');
+const TasksPage = page(loadPracticeTasks, 'TasksPage');
+const EveryClientPage = page(loadPracticeTasks, 'EveryClientPage');
+const RepeatingWorkPage = page(loadPracticeTasks, 'RepeatingWorkPage');
 const PracticeTeamPage = page(loadPracticeTeam, 'PracticeTeamPage');
 const PracticeActivityPage = page(loadPracticeActivity, 'PracticeActivityPage');
 const PurchaseBillPage = page(loadPurchaseBill, 'PurchaseBillPage');
@@ -179,6 +234,7 @@ const SalesInvoicePage = page(loadSalesInvoice, 'SalesInvoicePage');
 const SalesInvoicesPage = page(loadSalesInvoices, 'SalesInvoicesPage');
 const SalesRecurringListPage = page(loadSalesRecurring, 'SalesRecurringListPage');
 const SalesRecurringPage = page(loadSalesRecurring, 'SalesRecurringPage');
+const SettingsApprovalRulesPage = page(loadSettings, 'SettingsApprovalRulesPage');
 const SettingsDocumentsPage = page(loadSettings, 'SettingsDocumentsPage');
 const SettingsFeaturesPage = page(loadSettings, 'SettingsFeaturesPage');
 const SettingsInventoryPage = page(loadSettings, 'SettingsInventoryPage');
@@ -190,6 +246,12 @@ const SettingsReviewPage = page(loadSettings, 'SettingsReviewPage');
 const SettingsAccessPage = page(loadSettingsAccess, 'SettingsAccessPage');
 const SettingsBillingPage = page(loadSettingsBilling, 'SettingsBillingPage');
 const SettingsAuditPage = page(loadSettingsAudit, 'SettingsAuditPage');
+const TdsOverviewPage = page(loadTds, 'TdsOverviewPage');
+const TdsPartiesPage = page(loadTds, 'TdsPartiesPage');
+const TdsSettingsPage = page(loadTds, 'TdsSettingsPage');
+const BookImportPage = page(loadBookImports, 'BookImportPage');
+const BookImportsPage = page(loadBookImports, 'BookImportsPage');
+const BooksExportPage = page(loadBooksExport, 'BooksExportPage');
 const GstCentrePage = page(loadGst, 'GstCentrePage');
 const GstSettingsPage = page(loadGst, 'GstSettingsPage');
 const Gstr1Page = page(loadGstGstr1, 'Gstr1Page');
@@ -204,6 +266,7 @@ const StatementLayout = page(loadStatement, 'StatementLayout');
 const TransactionsPage = page(loadStatement, 'TransactionsPage');
 const UploadsPage = page(loadStatement, 'UploadsPage');
 const SubmissionsPage = page(loadSubmissions, 'SubmissionsPage');
+const FilesPage = page(loadFiles, 'FilesPage');
 const RequestsPage = page(loadRequests, 'RequestsPage');
 const RequestPage = page(loadRequests, 'RequestPage');
 const BankingLayout = page(loadBankingLayout, 'BankingLayout');
@@ -244,6 +307,8 @@ const DesignShowcasePage = import.meta.env.DEV && import.meta.env.MODE !== 'prod
   ? lazy(() => import('../../pages/dev-design/index.js').then((module) => ({ default: module.DesignShowcasePage })))
   : null;
 
+const SharedInvoicePage = page(loadSharedInvoice, 'SharedInvoicePage');
+
 const router = createBrowserRouter([
   {
     path: '/login',
@@ -252,6 +317,14 @@ const router = createBrowserRouter([
   {
     path: '/accept-invite',
     element: <AcceptInvitePage />,
+  },
+  {
+    path: '/shared/invoice',
+    element: (
+      <Suspense fallback={null}>
+        <SharedInvoicePage />
+      </Suspense>
+    ),
   },
   {
     path: '/',
@@ -517,6 +590,8 @@ const router = createBrowserRouter([
                   </RequirePermission>
                 ),
               },
+              { path: 'year-end', element: <YearEndListPage /> },
+              { path: 'year-end/:fyId', element: <YearEndPage /> },
               { path: 'settings', element: <AccountingSettingsPage /> },
             ],
           },
@@ -557,6 +632,59 @@ const router = createBrowserRouter([
           { path: 'tax-rates', element: <TaxRatesPage /> },
           { path: 'hsn-codes', element: <HsnCodesPage /> },
           { path: 'expense-categories', element: <ExpenseCategoriesPage /> },
+          { path: 'cost-centres', element: <CostCentresPage /> },
+        ],
+      },
+      {
+        path: 'group-reports',
+        element: (
+          <RequirePermission permission="reports.view" allOf={PROFIT_FIGURE_KEYS}>
+            <RequireMode mode="company">
+              <Outlet />
+            </RequireMode>
+          </RequirePermission>
+        ),
+        children: [
+          { index: true, element: <GroupReportsPage /> },
+          { path: 'new', element: <GroupFormPage /> },
+          { path: ':id', element: <GroupReportPage /> },
+          { path: ':id/edit', element: <GroupFormPage /> },
+        ],
+      },
+      {
+        path: 'budgets',
+        element: (
+          <RequirePermission permission="budgets.view">
+            <RequireMode mode="company">
+              <Outlet />
+            </RequireMode>
+          </RequirePermission>
+        ),
+        children: [
+          {
+            element: <BudgetsLayout />,
+            children: [
+              { index: true, element: <BudgetsPage /> },
+              { path: 'cost-centres', element: <CostCentreSummaryPage /> },
+            ],
+          },
+          {
+            path: 'new',
+            element: (
+              <RequirePermission permission="budgets.create">
+                <BudgetFormPage />
+              </RequirePermission>
+            ),
+          },
+          { path: ':id', element: <BudgetReportPage /> },
+          {
+            path: ':id/edit',
+            element: (
+              <RequirePermission permission="budgets.edit">
+                <BudgetFormPage />
+              </RequirePermission>
+            ),
+          },
         ],
       },
       {
@@ -582,6 +710,16 @@ const router = createBrowserRouter([
           { index: true, element: <RequestsPage /> },
           { path: ':id', element: <RequestPage /> },
         ],
+      },
+      {
+        path: 'files',
+        element: (
+          <RequireMode mode="company">
+            <RequirePermission permission="accounting.view">
+              <FilesPage />
+            </RequirePermission>
+          </RequireMode>
+        ),
       },
       {
         path: 'approvals',
@@ -614,7 +752,7 @@ const router = createBrowserRouter([
               { path: 'receivables', element: <ReceivablesPage /> },
               { path: 'payables', element: <PayablesPage /> },
               { path: 'due-dates', element: <DueDatesPage /> },
-              { path: 'follow-ups', element: <FollowUpsPage /> },
+              { path: 'follow-ups', element: <LeadFollowUpsPage /> },
             ],
           },
         ],
@@ -772,6 +910,94 @@ const router = createBrowserRouter([
         ),
       },
       {
+        path: 'reports/statement-category-summary',
+        element: (
+          <RequirePermission permission="reports.view" allOf={['statement.view']}>
+            <StatementCategorySummaryPage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'reports/interest-charges-summary',
+        element: (
+          <RequirePermission permission="reports.view" allOf={PROFIT_FIGURE_KEYS}>
+            <InterestChargesSummaryPage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'reports/itr-pack',
+        element: (
+          <RequirePermission permission="reports.export" allOf={PROFIT_FIGURE_KEYS}>
+            <ItrPackPage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'gst',
+        element: (
+          <RequirePermission permission="gst.view">
+            <GstCentrePage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'tds',
+        element: (
+          <RequirePermission permission="tds.view">
+            <TdsOverviewPage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'tds/parties',
+        element: (
+          <RequirePermission permission="tds.view">
+            <TdsPartiesPage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'tds/settings',
+        element: (
+          <RequirePermission permission="tds.view">
+            <TdsSettingsPage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'gst',
+        element: (
+          <RequirePermission permission="gst.view">
+            <GstCentrePage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'import-books',
+        element: (
+          <RequirePermission permission="imports.view">
+            <RequireMode mode="company">
+              <Outlet />
+            </RequireMode>
+          </RequirePermission>
+        ),
+        children: [
+          { index: true, element: <BookImportsPage /> },
+          { path: ':id', element: <BookImportPage /> },
+        ],
+      },
+      {
+        path: 'export-books',
+        element: (
+          <RequirePermission permission="exports.export">
+            <RequireMode mode="company">
+              <BooksExportPage />
+            </RequireMode>
+          </RequirePermission>
+        ),
+      },
+      {
         path: 'gst',
         element: (
           <RequirePermission permission="gst.view">
@@ -818,6 +1044,54 @@ const router = createBrowserRouter([
             <GstSettingsPage />
           </RequirePermission>
         ),
+      },
+      {
+        path: 'fixed-assets',
+        element: (
+          <RequirePermission permission="fixedassets.view">
+            <FixedAssetsLayout />
+          </RequirePermission>
+        ),
+        children: [
+          { index: true, element: <Navigate to="/fixed-assets/register" replace /> },
+          { path: 'register', element: <AssetsPage /> },
+          { path: 'register/:id', element: <AssetPage /> },
+          { path: 'depreciation', element: <DepreciationPage /> },
+          { path: 'categories', element: <AssetCategoriesPage /> },
+          { path: 'income-tax', element: <AssetTaxPage /> },
+        ],
+      },
+      {
+        path: 'loans',
+        element: (
+          <RequirePermission permission="loans.view">
+            <LoansLayout />
+          </RequirePermission>
+        ),
+        children: [
+          { index: true, element: <Navigate to="/loans/list" replace /> },
+          { path: 'list', element: <LoansPage /> },
+          { path: 'list/:id', element: <LoanPage /> },
+          { path: 'due', element: <LoansDuePage /> },
+          { path: 'interest', element: <LoanInterestPage /> },
+        ],
+      },
+      {
+        path: 'leads',
+        element: (
+          <RequirePermission permission="crm.view">
+            <LeadsLayout />
+          </RequirePermission>
+        ),
+        children: [
+          { index: true, element: <Navigate to="/leads/board" replace /> },
+          { path: 'board', element: <LeadBoardPage /> },
+          { path: 'list', element: <LeadsPage /> },
+          { path: 'list/:id', element: <LeadPage /> },
+          { path: 'follow-ups', element: <FollowUpsPage /> },
+          { path: 'report', element: <LeadReportPage /> },
+          { path: 'stages', element: <LeadStagesPage /> },
+        ],
       },
       {
         path: 'inventory',
@@ -882,6 +1156,16 @@ const router = createBrowserRouter([
         ],
       },
       {
+        path: 'practice/gst',
+        element: (
+          <RequirePermission permission="company.view">
+            <RequireMode mode="practice">
+              <PracticeGstPage />
+            </RequireMode>
+          </RequirePermission>
+        ),
+      },
+      {
         path: 'practice/requests',
         element: (
           <RequirePermission permission="tasks.view">
@@ -893,6 +1177,31 @@ const router = createBrowserRouter([
         children: [
           { index: true, element: <PracticeRequestsPage /> },
           { path: ':companyId/:requestId', element: <PracticeRequestPage /> },
+        ],
+      },
+      {
+        path: 'practice/year-end',
+        element: (
+          <RequirePermission permission="company.view">
+            <RequireMode mode="practice">
+              <PracticeYearEndPage />
+            </RequireMode>
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'practice/tasks',
+        element: (
+          <RequirePermission permission="tasks.view">
+            <RequireMode mode="practice">
+              <TasksLayout />
+            </RequireMode>
+          </RequirePermission>
+        ),
+        children: [
+          { index: true, element: <TasksPage /> },
+          { path: 'clients', element: <EveryClientPage /> },
+          { path: 'repeating', element: <RepeatingWorkPage /> },
         ],
       },
       {
@@ -972,6 +1281,14 @@ const router = createBrowserRouter([
             ),
           },
           {
+            path: 'approval-rules',
+            element: (
+              <RequirePermission permission="settings.view">
+                <SettingsApprovalRulesPage />
+              </RequirePermission>
+            ),
+          },
+          {
             path: 'numbering',
             element: (
               <RequirePermission permission="settings.view">
@@ -1021,8 +1338,12 @@ const router = createBrowserRouter([
           },
         ],
       },
+      // The user's own alerts, from every company: login only, any mode (T-2601).
+      { path: 'notifications', element: <NotificationsPage /> },
       // The All features directory: login only, any mode (T-4106 D1).
       { path: 'features', element: <FeatureDirectoryPage /> },
+      // The helper (T-5304): login only, any mode; what it answers is limited by permission on the server.
+      { path: 'ask', element: <AssistantPage /> },
       // Any other address: "not found" inside the shell (T-4006 D6). A signed-out visitor is sent to sign in first.
       { path: '*', element: <NotFoundPage /> },
     ],

@@ -67,6 +67,9 @@ table.breakup td { border: 1px solid var(--color-border); padding: 2px 4px; text
 .words strong { color: var(--color-text); }
 .pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 .bottom { display: grid; grid-template-columns: 1.3fr 1fr; gap: 10px; margin-top: 8px; break-inside: avoid; }
+.scan-to-pay { display: flex; gap: 8px; align-items: center; break-inside: avoid; }
+.scan-to-pay .qr { width: ${small ? '26mm' : '32mm'}; height: ${small ? '26mm' : '32mm'}; flex-shrink: 0; }
+.scan-to-pay .amount { font-size: ${small ? '10pt' : '12pt'}; font-weight: 700; }
 .signature { text-align: right; padding-top: 6px; }
 .signature .space { height: ${small ? '34px' : '48px'}; }
 .signature .line { border-top: 1px solid var(--color-border-strong); padding-top: 3px; }

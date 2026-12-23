@@ -6,6 +6,7 @@
       "dayBook": "Day book",
       "ledgers": "Ledgers",
       "trialBalance": "Trial balance",
+      "yearEnd": "वर्ष समापन",
       "settings": "Settings"
     }
   },
@@ -135,7 +136,11 @@
       "narrationOf": "Narration, line {{n}}",
       "removeLine": "Remove line {{n}}",
       "add": "Add line",
-      "hint": "Tab moves between cells. Press ? for all shortcuts."
+      "hint": "Tab moves between cells. Press ? for all shortcuts.",
+      "costCentre": "लागत केंद्र",
+      "costCentreOf": "लागत केंद्र, लाइन {{n}}",
+      "noCostCentre": "कोई नहीं",
+      "inactiveCostCentre": "निष्क्रिय लागत केंद्र"
     },
     "totals": {
       "debit": "Total {{side}}",
@@ -288,7 +293,8 @@
     "lines": {
       "caption": "Voucher lines",
       "total": "Total",
-      "title": "पंक्तियाँ"
+      "title": "पंक्तियाँ",
+      "costCentre": "लागत केंद्र: {{name}}"
     },
     "source": {
       "title": "Created from {{module}}",

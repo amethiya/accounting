@@ -49,7 +49,7 @@ export async function peekLedgerDefaults<K extends LedgerDefaultKey>(ctx: Pick<A
 /** Provisions every default for a company (new company signup, demo seed). Idempotent. */
 export async function provisionLedgerDefaults(client: PoolClient, companyId: string, actor: AccountingActor | null): Promise<void> {
   // Iterates the registry so a module adding a key (T-1401: purchase and input tax) never edits this function.
-  const keys: readonly LedgerDefaultKey[] = LEDGER_DEFAULT_KEYS.map((d) => d.key);
+  const keys: readonly LedgerDefaultKey[] = LEDGER_DEFAULT_KEYS.filter((d: LedgerDefaultDef) => !d.onDemand).map((d) => d.key);
   await resolveWith(client, companyId, keys, actor);
 }
 
@@ -103,7 +103,7 @@ async function provisionOne(client: PoolClient, companyId: string, def: LedgerDe
     ledgerId = existing.id;
     how = 'adopted';
   } else {
-    const created = await mastersService.createLedger(client, companyId, { name: def.name, groupId }, masterActor, { isSystem: true });
+    const created = await mastersService.createLedger(client, companyId, { name: def.name, groupId, ...(def.isNonCashExpense ? { isNonCashExpense: true } : {}) }, masterActor, { isSystem: true });
     ledgerId = created.id;
     how = 'created';
   }

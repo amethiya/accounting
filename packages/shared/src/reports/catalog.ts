@@ -4,7 +4,7 @@ import { z } from 'zod';
  * T-1701 - the report catalogue contract (D4). The key list is fixed; adding a key is additive. A key shows
  * up in the catalogue only once the backend has registered a definition for it. The web maps keys to routes.
  */
-export const REPORT_GROUPS = ['books', 'financial', 'party', 'registers', 'inventory', 'banking'] as const;
+export const REPORT_GROUPS = ['books', 'financial', 'party', 'registers', 'inventory', 'banking', 'tax_filing'] as const;
 export type ReportGroup = (typeof REPORT_GROUPS)[number];
 
 /** Keys per group, in catalogue order (D4). */
@@ -26,7 +26,8 @@ export const REPORT_KEYS_BY_GROUP = {
     'expense_category_summary',
   ],
   inventory: ['stock_summary', 'godown_stock', 'stock_movement', 'stock_valuation', 'low_stock'],
-  banking: ['brs', 'cheque_register'],
+  banking: ['brs', 'cheque_register', 'statement_category_summary'],
+  tax_filing: ['interest_charges_summary'],
 } as const satisfies Record<ReportGroup, readonly string[]>;
 
 export const REPORT_KEYS = [
@@ -36,6 +37,7 @@ export const REPORT_KEYS = [
   ...REPORT_KEYS_BY_GROUP.registers,
   ...REPORT_KEYS_BY_GROUP.inventory,
   ...REPORT_KEYS_BY_GROUP.banking,
+  ...REPORT_KEYS_BY_GROUP.tax_filing,
 ] as const;
 
 export type ReportKey = (typeof REPORT_KEYS)[number];

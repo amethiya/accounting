@@ -1,9 +1,9 @@
-import { Handshake, HardDrive, Landmark, LayoutDashboard, LifeBuoy, Palette, ScrollText, Server, Users, Wallet } from 'lucide-react';
+import { Handshake, HardDrive, Inbox, Landmark, LayoutDashboard, LifeBuoy, Palette, ScrollText, Server, Users, Wallet } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
 /** The admin nav as a tree of purpose-grouped sections (T-4005 D1). Items hold ids; labels come from the `shell` namespace. */
 export type NavSectionId = 'overview' | 'commercial' | 'brand' | 'platform';
-export type NavLeafId = 'overview' | 'plans' | 'partners' | 'branding' | 'platformUsers' | 'supportAccess' | 'audit' | 'dataRetention' | 'gstRules';
+export type NavLeafId = 'overview' | 'plans' | 'partners' | 'websiteLeads' | 'branding' | 'platformUsers' | 'supportAccess' | 'audit' | 'dataRetention' | 'gstRules';
 
 export interface NavLeaf {
   id: NavLeafId;
@@ -40,6 +40,7 @@ export const NAV_TREE: NavSection[] = [
     items: [
       { id: 'plans', path: '/plans', icon: Wallet, permission: 'plans.view' },
       { id: 'partners', path: '/partners', icon: Handshake, permission: 'company.view' },
+      { id: 'websiteLeads', path: '/website-leads', icon: Inbox, permission: 'tasks.view' },
     ],
   },
   {

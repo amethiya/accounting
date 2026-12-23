@@ -460,6 +460,12 @@ function Details({ doc }: { doc: ExpenseDetail }) {
 
       <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_22rem]">
         <div className="flex flex-col gap-3 text-sm">
+          {doc.costCentre ? (
+            <div>
+              <p className="font-medium text-text">{t('expenses:entry.costCentre')}</p>
+              <p className="text-text-muted">{doc.costCentre.name}</p>
+            </div>
+          ) : null}
           {doc.notes ? (
             <div>
               <p className="font-medium text-text">{t('expenses:entry.notes')}</p>

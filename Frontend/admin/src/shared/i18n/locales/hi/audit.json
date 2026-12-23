@@ -129,7 +129,8 @@
     "statement": "स्टेटमेंट",
     "numbering": "नंबरिंग",
     "reports": "रिपोर्ट",
-    "plans": "प्लान और बिलिंग"
+    "plans": "प्लान और बिलिंग",
+    "tds": "TDS और TCS"
   },
   "entity": {
     "company": "कंपनी",
@@ -162,7 +163,8 @@
     "plan": "प्लान",
     "subscription": "सब्सक्रिप्शन",
     "billing_invoice": "प्लान का बिल",
-    "billing_settings": "बिलिंग सेटिंग्स"
+    "billing_settings": "बिलिंग सेटिंग्स",
+    "website_lead": "वेबसाइट अनुरोध"
   },
   "action": {
     "auth_login": "साइन इन किया",
@@ -227,7 +229,9 @@
     "plans_bill_voided": "प्लान का बिल रद्द हुआ",
     "plans_bill_payment_unapplied": "भुगतान मिला पर किसी बिल से मेल नहीं खाया",
     "plans_settings_updated": "बिलिंग सेटिंग्स बदलीं",
-    "plans_bill_fee_invoiced": "क्लाइंट के बिल का GST इनवॉइस ड्राफ़्ट बना"
+    "plans_bill_fee_invoiced": "क्लाइंट के बिल का GST इनवॉइस ड्राफ़्ट बना",
+    "website_lead_status_changed": "वेबसाइट अनुरोध की स्थिति बदली",
+    "website_lead_deleted": "वेबसाइट अनुरोध हटाया गया"
   },
   "field": {
     "gstin": "GSTIN",

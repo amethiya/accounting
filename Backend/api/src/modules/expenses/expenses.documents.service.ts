@@ -128,6 +128,11 @@ export async function prepare(ctx: ExpensesCtx, body: ExpenseSaveBody, env: Envi
   const pricesIncludeTax = body.pricesIncludeTax ?? true;
   const roundOffEnabled = body.roundOffEnabled ?? false;
 
+  if (body.costCentreId) {
+    const [centre] = await mastersService.getCostCentresByIds(ctx.client, ctx.companyId, [body.costCentreId]);
+    if (centre?.status !== 'active') throw new AppError('ACCOUNTING_COST_CENTRE_INVALID', undefined, { fieldIssues: { costCentreId: [{ code: 'NOT_FOUND' }] } });
+  }
+
   // Party and vendor snapshot (D2, T-1501 D3).
   const party = body.partyId ? await loadSupplier(ctx, body.partyId) : null;
   if (body.paymentMode === 'payable' && !party) throw new AppError('EXPENSE_PARTY_REQUIRED');
@@ -276,6 +281,7 @@ export async function prepare(ctx: ExpensesCtx, body: ExpenseSaveBody, env: Envi
     roundOffEnabled,
     reference: body.reference?.length ? body.reference : null,
     notes: body.notes?.length ? body.notes : null,
+    costCentreId: body.costCentreId ?? null,
     grossTotal: t.grossTotal,
     taxableTotal: t.taxableTotal,
     cgstTotal: t.cgstTotal,
@@ -620,7 +626,7 @@ export async function ledgersFor(ctx: ExpensesCtx, header: repo.HeaderRow, lines
 
 export function voucherFor(header: repo.HeaderRow, lines: repo.LineRow[], ledgers: ExpenseVoucherLedgers) {
   try {
-    return buildExpenseVoucher({ date: header.date, paymentMode: header.paymentMode, grandTotal: header.grandTotal, roundOff: header.roundOff }, lines, ledgers);
+    return buildExpenseVoucher({ date: header.date, paymentMode: header.paymentMode, grandTotal: header.grandTotal, roundOff: header.roundOff, costCentreId: header.costCentreId }, lines, ledgers);
   } catch (err) {
     if (err instanceof ExpenseVoucherBuildError) throw new AppError('EXPENSE_ROUND_OFF_LEDGER_MISSING');
     throw err;
@@ -737,6 +743,7 @@ export async function getDetail(ctx: ExpensesCtx, id: string, opts: { issues?: E
   const voucherRef = header.voucherId ? (await accountingService.getVoucherRefs(ctx.client, ctx.companyId, [header.voucherId]))[0] : undefined;
   const receiptRows = await repo.listReceipts(ctx.client, ctx.companyId, [id]);
   const uploaderNames = await repo.listUserNames(ctx.client, receiptRows.map((r) => r.uploadedBy));
+  const [costCentre] = header.costCentreId ? await mastersService.getCostCentresByIds(ctx.client, ctx.companyId, [header.costCentreId]) : [];
   const recurringName = header.recurringProfileId ? await repo.recurringProfileName(ctx.client, ctx.companyId, header.recurringProfileId) : null;
 
   const issues = opts.issues ?? (header.status === 'draft' ? await validateHeader(ctx, header, lines, 'draft', env) : { blocking: [], warnings: [] });
@@ -799,6 +806,7 @@ export async function getDetail(ctx: ExpensesCtx, id: string, opts: { issues?: E
     roundOffEnabled: header.roundOffEnabled,
     reference: header.reference,
     notes: header.notes,
+    costCentre: costCentre ? { id: costCentre.id, name: costCentre.name } : null,
     lines: lineViews,
     totals: {
       grossTotal: header.grossTotal,

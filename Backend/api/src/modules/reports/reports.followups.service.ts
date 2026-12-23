@@ -185,3 +185,15 @@ export async function summary(ctx: ReportCtx, caller: ReportCaller): Promise<Fol
   const today = await reportsRepository.today(ctx.client);
   return repository.summary(ctx.client, ctx.companyId, sides, caller.userId, today);
 }
+
+/** T-2601: open follow-ups due in `from`..`to` with the party's name, for the daily due-date check (no caller, company session). */
+export async function listDueForAlert(
+  client: ReportCtx['client'],
+  companyId: string,
+  from: string,
+  to: string,
+): Promise<{ id: string; dueOn: string; assignedTo: string; partyName: string }[]> {
+  const rows = await repository.listOpenDueBetween(client, companyId, from, to);
+  const names = await partyNames(client, companyId, rows.map((r) => r.partyId));
+  return rows.map((r) => ({ id: r.id, dueOn: r.dueOn, assignedTo: r.assignedTo, partyName: names.get(r.partyId) ?? '' }));
+}

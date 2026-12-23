@@ -1,8 +1,9 @@
 import { z } from 'zod';
 
-import { VALIDATION_CODES } from '../validation-codes.js';
 import { effectiveReviewPolicy, reviewPolicy } from './registry.js';
+import { UPI_ID_PATTERN } from '../sales/upi.js';
 import { localeCode } from '../users/index.js';
+import { VALIDATION_CODES } from '../validation-codes.js';
 
 /** T-0901 — request and response schemas for the company settings API. */
 
@@ -47,6 +48,8 @@ export const putPrintBody = z
     terms: optionalText(2000),
     footer: optionalText(500),
     watermarkPendingReview: z.boolean(),
+    /** M22: the UPI ID printed as a payment code on invoices; null prints none. Optional so an older client leaves it as it is. */
+    upiId: z.string().trim().regex(UPI_ID_PATTERN, VALIDATION_CODES.FORMAT_INVALID).nullable().optional(),
   })
   .strict();
 export type PutPrintBody = z.infer<typeof putPrintBody>;
@@ -98,6 +101,7 @@ export const printView = z.object({
   terms: z.string().nullable(),
   footer: z.string().nullable(),
   watermarkPendingReview: z.boolean(),
+  upiId: z.string().nullable(),
 });
 export type PrintView = z.infer<typeof printView>;
 

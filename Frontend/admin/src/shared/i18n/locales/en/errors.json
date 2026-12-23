@@ -193,7 +193,8 @@
     "PLAN_LIMIT_NOT_OWNED": "Your own plan allows {{max}} here, so a client's plan can't allow more.",
     "BILLING_HOUSE_COMPANY_INVALID": "Choose one of your own active companies.",
     "BILLING_FEE_ALREADY_INVOICED": "Bill {{number}} already has an invoice. Reload the list.",
-    "BILLING_FEE_CLIENT_STATE_MISSING": "The state of {{client}} isn't filled in. Add it in that company's profile: the invoice needs it to work out the GST."
+    "BILLING_FEE_CLIENT_STATE_MISSING": "The state of {{client}} isn't filled in. Add it in that company's profile: the invoice needs it to work out the GST.",
+    "WEBSITE_LEAD_NOT_FOUND": "This request no longer exists."
   },
   "client": {
     "unknown": "Something went wrong. Please try again.",

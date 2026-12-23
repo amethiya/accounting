@@ -81,11 +81,11 @@ Status re-verified against the code on 2026-10-22 (M14, M5, M6, M7 updated 2026-
 | M10 | [Dashboard and KPIs](dashboard/v2.md) | T2 | Done (E2E in code; web verified by AC walk) | M9, M12, M40, M41 | — |
 | M11 | [Year-end closing and carry-forward](year-end-closing/v1.md) | T1 | Planned | M3, M9 | M47 |
 | M12 | [GST tax engine and return working data](gst-working-data/v2.md) | T1 | Done (E2E; practice board web screen T-1915 deferred to Phase 2) | M5, M6, M7 | M13, M32, M35, M37 |
-| M13 | [TDS / TCS](tds-tcs/v1.md) | T3 | Planned | M6, M8, M12 | M31 |
+| M13 | [TDS / TCS](tds-tcs/v2.md) | T3 | Built, not merged | M6, M8, M12 | M31 |
 | M14 | [Inventory — godowns, stock ledger, transfers, valuation](inventory/v2.md) | T1 | Done (core; T-1206 stock value in books pending) | M1, M3, M4, M40 | M5, M6, M9, M34, M35, M36 |
-| M15 | [Imports and exports — Tally, BUSY, Miracle, smart import, backups](imports-exports/v1.md) | T2 | Planned | M3, M9 | — |
+| M15 | [Imports and exports — Tally, BUSY, Miracle, smart import, backups](imports-exports/v2.md) | T2 | Partial | M3, M9 | — |
 | M16 | [Notifications and reminders](notifications/v1.md) | T2 | Planned | M40, M41, M5 | M23 |
-| M17 | [Document vault and document requests](document-vault/v1.md) | T2 | Planned | M3 | M42 |
+| M17 | [Document vault and document requests](document-vault/v2.md) | T2 | In progress (T-2601 built) | M3 | M42 |
 | M18 | [CA Workspace — multi-client control room](ca-workspace/v1.md) | T2 | Planned | M39, M41, M19 | — |
 | M19 | [Tasks and compliance calendar](tasks/v1.md) | T2 | Planned | M0.3 | M18, M33 |
 | M20 | [Approval rules — multi-level and value bands](approval-rules/v1.md) | T3 | Planned | M40 | — |
@@ -111,7 +111,7 @@ Status re-verified against the code on 2026-10-22 (M14, M5, M6, M7 updated 2026-
 | M40 | [Review pipeline — submit, review, post](review-pipeline/v1.md) | T1 | In progress (T-1001/T-1002 built, unreviewed) | M0.4, M3, M4, M39, M45 | M2, M5, M6, M7, M8, M14, M16, M20, M37, M41, M42 |
 | M41 | [Practice review queue](practice-review-queue/v1.md) | T1 | Planned (T-1101–T-1103) | M3, M39, M40 | M16, M18, M37, M42 |
 | M42 | [Client portal experience](client-portal/v2.md) | T2 | Done (E2E) | M4, M40, M41, M39, M17 | — |
-| M43 | [Partner → client billing](partner-client-billing/v1.md) | T2 | Planned | M26 | — |
+| M43 | [Partner → client billing](partner-client-billing/v2.md) | T2 | Built, in review | M26 | — |
 | M44 | [White-label partner onboarding](partner-onboarding/v2.md) | T2 | In progress | M27, M26, M39 | — |
 | M45 | [Company and user management](company-user-management/v1.md) | T1 | In progress (T-0705/T-0706 web) | M0.1, M0.2, M0.3, M38, M39 | M3, M5, M11, M18, M26, M40, M42, M44, M46 |
 | M46 | [Admin portal core](admin-portal-core/v2.md) | T2 | In progress | M26 | — |

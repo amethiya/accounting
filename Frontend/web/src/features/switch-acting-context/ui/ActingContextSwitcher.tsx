@@ -211,7 +211,7 @@ export function ActingContextSwitcher() {
           aria-label={t('companySwitcher.trigger')}
           title={triggerLabel}
           aria-busy={switching}
-          className="flex h-9 max-w-[9.5rem] items-center gap-2 rounded-md border border-border bg-surface px-2.5 text-sm text-text outline-none transition-colors duration-fast ease-standard hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:max-w-[18rem]"
+          className="flex h-9 min-w-0 max-w-[9.5rem] items-center gap-2 rounded-md border border-border bg-surface px-2.5 text-sm text-text outline-none transition-colors duration-fast ease-standard hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:max-w-[18rem]"
         >
           <TriggerIcon className="h-4 w-4 shrink-0 text-text-muted" aria-hidden="true" />
           <span className="truncate font-medium">{switching ? t('companySwitcher.switching') : triggerLabel}</span>

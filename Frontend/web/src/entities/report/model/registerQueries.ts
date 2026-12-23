@@ -5,6 +5,7 @@ import {
   getCustomerSummary,
   getExpenseCategorySummary,
   getExpenseRegister,
+  getInterestChargesSummary,
   getItemWisePurchases,
   getItemWiseSales,
   getPurchaseRegister,
@@ -12,6 +13,7 @@ import {
   getQuotationRegister,
   getSalesRegister,
   getSalesReturnsRegister,
+  getStatementCategorySummary,
   getSupplierSummary,
   registerReportKeys,
 } from '../../../shared/api/registerReports.js';
@@ -54,3 +56,7 @@ export const useExpenseRegister = (p: P<typeof getExpenseRegister>, enabled = tr
   useRegister('expense-register', p, getExpenseRegister, enabled);
 export const useExpenseCategorySummary = (p: P<typeof getExpenseCategorySummary>, enabled = true) =>
   useRegister('expense-category-summary', p, getExpenseCategorySummary, enabled);
+export const useStatementCategorySummary = (p: P<typeof getStatementCategorySummary>, enabled = true) =>
+  useRegister('statement-category-summary', p, getStatementCategorySummary, enabled);
+export const useInterestChargesSummary = (p: P<typeof getInterestChargesSummary>, enabled = true) =>
+  useRegister('interest-charges-summary', p, getInterestChargesSummary, enabled);

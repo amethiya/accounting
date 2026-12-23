@@ -98,10 +98,14 @@ export async function status(ctx: PracticeGstCtx, q: PracticeGstStatusQuery): Pr
   if (q.status) {
     const f = q.status;
     rows = rows.filter((r) => {
+      if (f === 'not_registered') return !r.registered;
       const cs = cells(r);
       if (cs.length === 0) return false;
       if (f === 'pending') return cs.some((c) => c.status === 'open');
       if (f === 'prepared') return cs.some((c) => c.status === 'prepared');
+      if (f === 'unfiled') return cs.some((c) => c.status !== 'filed');
+      if (f === 'gstr1_filed') return r.gstr1?.status === 'filed';
+      if (f === 'gstr3b_filed') return r.gstr3b?.status === 'filed';
       if (f === 'filed') return cs.every((c) => c.status === 'filed');
       return cs.some((c) => c.overdue);
     });

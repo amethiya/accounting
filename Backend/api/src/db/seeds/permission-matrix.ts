@@ -36,6 +36,8 @@ export const MODULES = [
   'inventory',
   'expenses',
   'gst',
+  // T-4901 (M13): its own key (Q-ROLE-05 A).
+  'tds',
   'einvoice',
   'ewaybill',
   'reports',
@@ -46,6 +48,18 @@ export const MODULES = [
   'branding',
   'audit',
   'settings',
+  // Specialist features, each behind a company switch that is off by default.
+  'fixedassets',
+  'loans',
+  'crm',
+  'payroll',
+  'projects',
+  'procurement',
+  'manufacturing',
+  'pos',
+  'multicurrency',
+  // M21 (HANDOFF §5.2 amendment, Q-ROLE-05): kept last so earlier keys keep their order.
+  'budgets',
 ] as const;
 
 export type Module = (typeof MODULES)[number];
@@ -134,6 +148,7 @@ const BOOKS: readonly Module[] = [
   'inventory',
   'expenses',
   'gst',
+  'tds',
   'einvoice',
   'ewaybill',
 ];
@@ -143,6 +158,14 @@ export const SUPPORT_VIEW_KEYS: readonly PermissionKey[] = [...BOOKS, 'reports' 
 
 /** What Article and Data-Entry Operator may enter: no GST, e-invoice or e-way bill. */
 const ENTRY_BOOKS: readonly Module[] = ['masters', 'sales', 'purchase', 'banking', 'statement', 'accounting', 'inventory', 'expenses'];
+
+/**
+ * The specialist features. Kept out of `BOOKS` on purpose: that list also feeds the deferred-delete rows
+ * below, and payroll holds salaries, so each role is granted these modules explicitly.
+ */
+const SPECIALIST: readonly Module[] = ['fixedassets', 'loans', 'crm', 'payroll', 'projects', 'procurement', 'manufacturing', 'pos', 'multicurrency'];
+/** Everything except payroll, for roles that must not see salaries. */
+const SPECIALIST_NO_PAYROLL: readonly Module[] = SPECIALIST.filter((m) => m !== 'payroll');
 
 export const ROLE_GRANTS: Record<string, Grant[]> = {
   // ---- Platform -----------------------------------------------------------
@@ -188,6 +211,7 @@ export const ROLE_GRANTS: Record<string, Grant[]> = {
 
   // ---- CA firm ------------------------------------------------------------
   'ca-owner': [
+    { kind: 'modules', modules: ['budgets'], actions: FULL }, // M21: only roles that already see profit figures
     { kind: 'modules', modules: BOOKS, actions: FULL }, // §2.4 capability rows + approve / delete / export: Y
     { kind: 'modules', modules: ['reports'], actions: VIEW_EXPORT_PRINT }, // §2.4 view financial reports / export: Y
     { kind: 'modules', modules: ['imports'], actions: VIEW_CREATE_EDIT }, // §2.2 derived: can enter books
@@ -197,9 +221,11 @@ export const ROLE_GRANTS: Record<string, Grant[]> = {
     { kind: 'modules', modules: ['settings'], actions: VIEW_CREATE_EDIT }, // §2.4 company settings: Y
     { kind: 'modules', modules: ['audit'], actions: VIEW_EXPORT_PRINT }, // §2.4 view audit log: Y
     // No plans / branding (§2.4 "—"; "manages client subscriptions" lands with M26).
+    { kind: 'modules', modules: SPECIALIST, actions: FULL }, // specialist features: same standing as the books
   ],
 
   'ca-manager': [
+    { kind: 'modules', modules: ['budgets'], actions: FULL }, // M21: only roles that already see profit figures
     { kind: 'modules', modules: BOOKS, actions: FULL }, // §2.4 capability rows + approve: Y
     { kind: 'modules', modules: ['reports'], actions: VIEW_EXPORT_PRINT }, // §2.4 reports / export: Y
     { kind: 'modules', modules: ['imports'], actions: VIEW_CREATE_EDIT }, // §2.2 derived
@@ -207,10 +233,12 @@ export const ROLE_GRANTS: Record<string, Grant[]> = {
     { kind: 'modules', modules: ['company', 'users', 'roles', 'audit'], actions: ['view'] }, // §2.4 manage users & roles / audit: S (view)
     { kind: 'modules', modules: ['tasks'], actions: FULL }, // §2.2 derived, unchanged
     // No settings (§2.4 "—"; §2.2 "cannot change firm settings").
+    { kind: 'modules', modules: SPECIALIST, actions: FULL }, // specialist features: same standing as the books
   ],
 
   // Delete is deferred (Q-ROLE-09 A): see DEFERRED_SCOPED_GRANTS.
   'ca-staff': [
+    { kind: 'modules', modules: ['budgets'], actions: ENTRY }, // M21: only roles that already see profit figures
     { kind: 'modules', modules: BOOKS, actions: [...CAPABILITY, 'export'] }, // §2.4 capability rows (V C E P S) + export: Y
     { kind: 'modules', modules: ['statement'], actions: ['approve'] }, // §2.4 group & post: Y (#3); nothing uses it until T-0803
     { kind: 'modules', modules: ['reports'], actions: VIEW_EXPORT_PRINT }, // §2.4 reports / export: Y
@@ -218,6 +246,8 @@ export const ROLE_GRANTS: Record<string, Grant[]> = {
     { kind: 'modules', modules: ['exports'], actions: ['view', 'create', 'export', 'print'] }, // §2.4 export: Y
     { kind: 'modules', modules: ['company'], actions: ['view'] }, // R5
     { kind: 'modules', modules: ['tasks'], actions: ENTRY }, // §2.2 derived, unchanged
+    { kind: 'modules', modules: SPECIALIST_NO_PAYROLL, actions: [...CAPABILITY, 'export'] }, // specialist features: enter and export, never delete or approve
+    { kind: 'modules', modules: ['payroll'], actions: ENTRY }, // prepares payroll; no export of salaries
   ],
 
   // R7: an "S" is submit-for-review only: entry keys, no share, delete, approve or export (Q-ROLE-08 A).
@@ -227,10 +257,12 @@ export const ROLE_GRANTS: Record<string, Grant[]> = {
     { kind: 'modules', modules: ['tasks'], actions: ENTRY }, // §2.2 derived, unchanged
     { kind: 'modules', modules: ['reports'], actions: ['view'] }, // Q-RPT-01 A: books reports only; the report access table withholds profit figures
     // gst / einvoice / ewaybill: none (§2.4 "—").
+    { kind: 'modules', modules: ['fixedassets', 'loans', 'procurement'], actions: ENTRY }, // specialist features: entry only, no payroll
   ],
 
   // ---- Company ------------------------------------------------------------
   'business-owner': [
+    { kind: 'modules', modules: ['budgets'], actions: FULL }, // M21: only roles that already see profit figures
     { kind: 'modules', modules: BOOKS, actions: FULL }, // §2.4 capability rows + approve / delete / export: Y
     { kind: 'modules', modules: ['reports'], actions: VIEW_EXPORT_PRINT }, // §2.4 reports / export: Y
     { kind: 'modules', modules: ['imports'], actions: VIEW_CREATE_EDIT }, // §2.2 derived
@@ -239,16 +271,19 @@ export const ROLE_GRANTS: Record<string, Grant[]> = {
     { kind: 'modules', modules: ['company'], actions: VIEW_CREATE_EDIT }, // §2.4 create companies: S; company settings: Y
     { kind: 'modules', modules: ['users', 'roles', 'settings', 'tasks'], actions: FULL }, // §2.4 manage users & roles / settings: Y
     { kind: 'modules', modules: ['audit'], actions: VIEW_EXPORT_PRINT }, // §2.4 view audit log: Y
+    { kind: 'modules', modules: SPECIALIST, actions: FULL }, // specialist features: same standing as the books
   ],
 
   // §2.4 "—" on company settings and audit log.
   'accountant-manager': [
+    { kind: 'modules', modules: ['budgets'], actions: FULL }, // M21: only roles that already see profit figures
     { kind: 'modules', modules: BOOKS, actions: FULL }, // §2.4 capability rows + approve / delete / export: Y
     { kind: 'modules', modules: ['reports'], actions: VIEW_EXPORT_PRINT }, // §2.4 reports / export: Y
     { kind: 'modules', modules: ['imports'], actions: VIEW_CREATE_EDIT }, // §2.2 derived
     { kind: 'modules', modules: ['exports'], actions: ['view', 'create', 'export', 'print'] }, // §2.4 export: Y
     { kind: 'modules', modules: ['company'], actions: ['view'] }, // R5
     { kind: 'modules', modules: ['tasks'], actions: FULL }, // §2.2 derived, unchanged
+    { kind: 'modules', modules: SPECIALIST, actions: FULL }, // specialist features: same standing as the books
   ],
 
   // Deferred: einvoice / ewaybill (own invoices only), receipts (Q-ROLE-10 A).
@@ -258,6 +293,8 @@ export const ROLE_GRANTS: Record<string, Grant[]> = {
     { kind: 'modules', modules: ['reports'], actions: ['view', 'export'] }, // Q-RPT-01 A: sales and receivables reports only (report access table)
     { kind: 'modules', modules: ['company'], actions: ['view'] }, // R5
     { kind: 'modules', modules: ['tasks'], actions: VIEW_PRINT }, // §2.2 derived, unchanged
+    { kind: 'modules', modules: ['crm'], actions: CAPABILITY }, // leads are sales work
+    { kind: 'modules', modules: ['pos'], actions: ENTRY }, // runs the shop counter
   ],
 
   // Item editing runs through inventory.create/edit (T-1209: /inventory/items, rates hidden).
@@ -266,6 +303,7 @@ export const ROLE_GRANTS: Record<string, Grant[]> = {
     { kind: 'modules', modules: ['masters'], actions: ['view'] }, // §2.2 derived
     { kind: 'modules', modules: ['reports'], actions: ['view', 'export'] }, // Q-RPT-01 A: stock reports run on the inventory keys (report access table)
     { kind: 'modules', modules: ['company'], actions: ['view'] }, // R5
+    { kind: 'modules', modules: ['manufacturing', 'procurement'], actions: ENTRY }, // moves stock; costs stay hidden (`canSeeCost`)
   ],
 
   // #48(a): "Add against party" is grouping (PRD §3.1 step 6, §3.2), so no statement.edit. 
@@ -275,14 +313,17 @@ export const ROLE_GRANTS: Record<string, Grant[]> = {
     { kind: 'modules', modules: ['reports'], actions: ['view'] }, // Q-RPT-01 A: books reports, no profit figures (report access table; no reports.export)
     { kind: 'modules', modules: ['company'], actions: ['view'] }, // R5
     { kind: 'modules', modules: ['tasks'], actions: VIEW_PRINT }, // §2.2 derived, unchanged
+    { kind: 'modules', modules: ['pos', 'procurement', 'crm', 'projects', 'fixedassets', 'loans'], actions: ENTRY }, // specialist features: entry only, no payroll
   ],
 
   // §2.4 export: Y (#4). Not books-editing, so no users, roles, plans, branding, settings or imports.
   auditor: [
+    { kind: 'modules', modules: ['budgets'], actions: VIEW_EXPORT_PRINT }, // M21: only roles that already see profit figures
     { kind: 'modules', modules: BOOKS, actions: VIEW_EXPORT_PRINT }, // §2.4 read-only Y; export: Y
     { kind: 'modules', modules: ['reports', 'audit', 'exports'], actions: VIEW_EXPORT_PRINT }, // §2.4 reports / audit log / export: Y
     { kind: 'modules', modules: ['company'], actions: ['view'] }, // R5
     { kind: 'modules', modules: ['tasks'], actions: VIEW_PRINT }, // §2.2 derived, unchanged
+    { kind: 'modules', modules: SPECIALIST, actions: VIEW_EXPORT_PRINT }, // specialist features: read-only
   ],
 };
 

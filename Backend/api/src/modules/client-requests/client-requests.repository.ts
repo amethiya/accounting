@@ -429,3 +429,13 @@ export async function recentSharedEntries(
     at: r.created_at.toISOString(),
   }));
 }
+
+/** T-2601: open requests due in `from`..`to` (inclusive). */
+export async function listOpenDueBetween(client: PoolClient, companyId: string, from: string, to: string): Promise<ClientRequestRow[]> {
+  const { rows } = await client.query<RequestDbRow>(
+    `SELECT ${COLUMNS} FROM client_requests r
+      WHERE r.company_id = $1 AND r.status = 'open' AND r.due_on BETWEEN $2::date AND $3::date ORDER BY r.due_on, r.seq`,
+    [companyId, from, to],
+  );
+  return rows.map(toRequest);
+}

@@ -46,16 +46,16 @@ async function withPlatformRead<T>(client: PoolClient, restore: RestoreVars, fn:
 }
 
 /**
- * SQL fragment: user `$1` has firm-wide reach on the firm whose id is the
+ * SQL fragment: user `$1` (or the column `userIdExpr`) has firm-wide reach on the firm whose id is the
  * column expression `firmIdExpr` (exact ca_firm scope, `company.create`).
  */
-function firmWideSql(firmIdExpr: string): string {
+function firmWideSql(firmIdExpr: string, userIdExpr = '$1'): string {
   return `EXISTS (
     SELECT 1
       FROM user_role_assignments fw
       JOIN role_permissions fwrp ON fwrp.role_id = fw.role_id
       JOIN permissions fwp ON fwp.id = fwrp.permission_id
-     WHERE fw.user_id = $1 AND fw.scope_type = 'ca_firm' AND fw.scope_id = ${firmIdExpr}
+     WHERE fw.user_id = ${userIdExpr} AND fw.scope_type = 'ca_firm' AND fw.scope_id = ${firmIdExpr}
        AND fwp.key = 'company.create'
   )`;
 }
@@ -67,6 +67,39 @@ function firmWideSql(firmIdExpr: string): string {
 export async function hasFirmWideReach(client: PoolClient, userId: string, firmId: string): Promise<boolean> {
   const { rows } = await client.query<{ wide: boolean }>(`SELECT ${firmWideSql('$2::uuid')} AS wide`, [userId, firmId]);
   return rows[0]?.wide === true;
+}
+
+export interface FirmPerson {
+  userId: string;
+  fullName: string;
+  /** Reaches every client of the firm; otherwise only the clients in `companyIds`. */
+  firmWide: boolean;
+  companyIds: string[];
+}
+
+/**
+ * T-2601: the people of a firm who hold `permission` there, and which clients each can reach. The same reach rule as
+ * admission (firm-wide = `company.create` at the firm, else a staff row on an active engagement).
+ */
+export async function listFirmPeople(client: PoolClient, firmId: string, permission: string): Promise<FirmPerson[]> {
+  const { rows } = await client.query<{ user_id: string; full_name: string; firm_wide: boolean; company_ids: string[] }>(
+    `SELECT u.id AS user_id, u.full_name,
+            bool_or(p.key = 'company.create') AS firm_wide,
+            ARRAY(SELECT st.company_id::text
+                    FROM ca_firm_client_staff st
+                    JOIN ca_firm_clients e ON e.id = st.engagement_id AND e.status = 'active'
+                   WHERE st.ca_firm_id = $1::uuid AND st.user_id = u.id) AS company_ids
+       FROM user_role_assignments a
+       JOIN users u ON u.id = a.user_id AND u.status = 'active'
+       JOIN role_permissions rp ON rp.role_id = a.role_id
+       JOIN permissions p ON p.id = rp.permission_id
+      WHERE a.scope_type = 'ca_firm' AND a.scope_id = $1::uuid AND p.key IN ('company.create', $2)
+      GROUP BY u.id, u.full_name
+     HAVING bool_or(p.key = $2)
+      ORDER BY u.full_name, u.id`,
+    [firmId, permission],
+  );
+  return rows.map((r) => ({ userId: r.user_id, fullName: r.full_name, firmWide: r.firm_wide, companyIds: r.company_ids }));
 }
 
 export interface Admission {
@@ -112,6 +145,85 @@ export async function resolveCompanyAdmission(
     const row = rows[0];
     if (!row) return null;
     return { via: { scopeType: row.scope_type, scopeId: row.scope_id } };
+  });
+}
+
+/** One person who may open a company's books, through the assignment admission would pick for them. */
+export interface CompanyPerson {
+  userId: string;
+  via: { scopeType: 'company' | 'ca_firm'; scopeId: string };
+  /** A firm's staff member put on this client by name (as opposed to firm-wide reach alone). */
+  assigned: boolean;
+  /** The admitting scope's permission keys. */
+  keys: ReadonlySet<string>;
+}
+
+/**
+ * T-2601: the reverse of `resolveCompanyAdmission`: every ACTIVE user on the client side or in an engaged firm who
+ * reaches `companyId`, with the same precedence and reach rule. Partner and platform people are left out: alerts are
+ * for those who work on the books. Needs a PLATFORM session (background jobs only).
+ */
+export async function listCompanyPeople(client: PoolClient, companyId: string): Promise<CompanyPerson[]> {
+  const { rows } = await client.query<{ user_id: string; scope_type: 'company' | 'ca_firm'; scope_id: string; assigned: boolean; keys: string[] }>(
+    `WITH cand AS (
+       SELECT a.user_id, 1 AS prec, 'company'::text AS scope_type, a.scope_id, false AS assigned
+         FROM user_role_assignments a
+        WHERE a.scope_type = 'company' AND a.scope_id = $1
+       UNION ALL
+       SELECT a.user_id, 2, 'ca_firm', f.id, s.user_id IS NOT NULL
+         FROM ca_firm_clients e
+         JOIN ca_firms f ON f.id = e.ca_firm_id AND f.status = 'active'
+         JOIN user_role_assignments a ON a.scope_type = 'ca_firm' AND a.scope_id = f.id
+         LEFT JOIN ca_firm_client_staff s ON s.engagement_id = e.id AND s.user_id = a.user_id
+        WHERE e.company_id = $1 AND e.status = 'active'
+          AND (s.user_id IS NOT NULL OR ${firmWideSql('f.id', 'a.user_id')})
+     ),
+     best AS (
+       SELECT DISTINCT ON (user_id) user_id, scope_type, scope_id, assigned FROM cand ORDER BY user_id, prec, scope_id
+     )
+     SELECT b.user_id, b.scope_type, b.scope_id, b.assigned,
+            (SELECT coalesce(array_agg(DISTINCT p.key), '{}')
+               FROM user_role_assignments a
+               JOIN role_permissions rp ON rp.role_id = a.role_id
+               JOIN permissions p ON p.id = rp.permission_id
+              WHERE a.user_id = b.user_id AND a.scope_type::text = b.scope_type AND a.scope_id = b.scope_id) AS keys
+       FROM best b
+       JOIN users u ON u.id = b.user_id AND u.status = 'active'`,
+    [companyId],
+  );
+  return rows.map((r) => ({ userId: r.user_id, via: { scopeType: r.scope_type, scopeId: r.scope_id }, assigned: r.assigned, keys: new Set(r.keys) }));
+}
+
+/**
+ * T-2601: of these companies and firms, the ones `userId` can still work in today, as the client side or through a firm
+ * (the first two admission tiers). One set-based query, so an alert list never asks per row.
+ */
+export async function filterReachable(
+  client: PoolClient,
+  userId: string,
+  ids: { companyIds: string[]; firmIds: string[] },
+  restore: RestoreVars,
+): Promise<{ companyIds: string[]; firmIds: string[] }> {
+  if (ids.companyIds.length === 0 && ids.firmIds.length === 0) return { companyIds: [], firmIds: [] };
+  return withPlatformRead(client, restore, async () => {
+    const { rows } = await client.query<{ kind: 'company' | 'firm'; id: string }>(
+      `WITH myfirms AS (
+         SELECT DISTINCT f.id FROM user_role_assignments a
+           JOIN ca_firms f ON f.id = a.scope_id AND f.status = 'active'
+          WHERE a.user_id = $1 AND a.scope_type = 'ca_firm'
+       )
+       SELECT 'firm' AS kind, id FROM myfirms WHERE id = ANY($3::uuid[])
+       UNION ALL
+       SELECT 'company', c.id FROM unnest($2::uuid[]) AS c(id)
+        WHERE EXISTS (SELECT 1 FROM user_role_assignments a WHERE a.user_id = $1 AND a.scope_type = 'company' AND a.scope_id = c.id)
+           OR EXISTS (
+             SELECT 1 FROM ca_firm_clients e JOIN myfirms f ON f.id = e.ca_firm_id
+              WHERE e.company_id = c.id AND e.status = 'active'
+                AND (${firmWideSql('f.id')}
+                     OR EXISTS (SELECT 1 FROM ca_firm_client_staff s WHERE s.engagement_id = e.id AND s.user_id = $1)))`,
+      [userId, ids.companyIds, ids.firmIds],
+    );
+    return { companyIds: rows.filter((r) => r.kind === 'company').map((r) => r.id), firmIds: rows.filter((r) => r.kind === 'firm').map((r) => r.id) };
   });
 }
 

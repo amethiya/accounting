@@ -143,6 +143,17 @@ ${m.watermark ? html`<div class="watermark">${m.watermark}</div>` : ''}
       ${m.bank
         ? html`<div class="box" style="margin-top:8px"><h3>${t('bank.title')}</h3><table class="meta"><tbody>${m.bank.map((r) => html`<tr><td>${r.label}</td><td>${r.value}</td></tr>`)}</tbody></table></div>`
         : ''}
+      ${m.scanToPay
+        ? html`<div class="box scan-to-pay" style="margin-top:8px">
+            <img class="qr" alt="" src="${m.scanToPay.qr}">
+            <div>
+              <h3>${t('scanToPay.title')}</h3>
+              <div class="amount">${m.scanToPay.amount}</div>
+              <div>${t('scanToPay.hint')}</div>
+              <div class="muted">${t('scanToPay.upiId')}: ${m.scanToPay.upiId}</div>
+            </div>
+          </div>`
+        : ''}
     </div>
     ${m.signature
       ? html`<div class="signature"><div>${m.signature.forCompany}</div><div class="space"></div><div class="line">${m.signature.label}</div></div>`

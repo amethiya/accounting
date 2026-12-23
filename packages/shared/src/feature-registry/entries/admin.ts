@@ -101,7 +101,7 @@ export const ADMIN_FEATURES: FeatureEntry[] = [
       en: {
         title: 'What we pay',
         description: 'For partners: your own plan, how much of it you use, and your bills.',
-        synonyms: ['my plan', 'our subscription', 'my bills', 'pay our bill', 'plan usage', 'choose a plan'],
+        synonyms: ['plan we are on', 'our subscription', 'my bills', 'pay our bill', 'plan usage', 'choose a plan'],
         guide: {
           steps: ['Open Plans, then What we pay.', 'Check your plan, what is used and any unpaid bill.', 'Choose another plan, or pay a bill, from the same page.'],
           tips: ['Only partner firms have this page. What you charge your clients is on the other tabs.'],
@@ -110,7 +110,7 @@ export const ADMIN_FEATURES: FeatureEntry[] = [
       hi: {
         title: 'हम क्या चुकाते हैं',
         description: 'पार्टनर के लिए: आपका अपना प्लान, उसका इस्तेमाल और आपके बिल।',
-        synonyms: ['मेरा प्लान', 'हमारा बिल', 'प्लान का इस्तेमाल', 'my plan', 'my bills'],
+        synonyms: ['मेरा प्लान', 'हमारा बिल', 'प्लान का इस्तेमाल', 'plan we are on', 'my bills'],
         guide: {
           steps: ['प्लान खोलें, फिर हम क्या चुकाते हैं।', 'अपना प्लान, इस्तेमाल और बकाया बिल देखें।', 'यहीं से दूसरा प्लान चुनें या बिल चुकाएँ।'],
           tips: ['यह पेज सिर्फ़ पार्टनर फर्म के लिए है। क्लाइंट से आप क्या लेते हैं, वह दूसरे टैब पर है।'],
@@ -319,6 +319,48 @@ export const ADMIN_FEATURES: FeatureEntry[] = [
             'जानकारी जाँचें और पार्टनर बनाएँ पर क्लिक करें। मालिक को जुड़ने का ईमेल मिलेगा।',
           ],
           tips: ['केवल सुपर एडमिन पार्टनर जोड़ सकता है।', 'वेब पता बाद में बदला नहीं जा सकता।'],
+        },
+      },
+    },
+  },
+  {
+    id: 'admin.commercial.websiteLeads',
+    portal: 'admin',
+    kind: 'screen',
+    category: 'commercial',
+    status: 'available',
+    route: '/website-leads',
+    mode: 'any',
+    allOf: ['tasks.view'],
+    text: {
+      en: {
+        title: 'Website requests',
+        description: 'People who asked for a demo on the public website, and where each request stands.',
+        synonyms: ['demo requests', 'leads', 'website leads', 'enquiries', 'contact form', 'sales leads', 'people who want a demo'],
+        keywords: ['prospects', 'follow up', 'contacted'],
+        guide: {
+          steps: [
+            'Open Website requests from the menu. The newest request is at the top.',
+            'Click a request to read the message and see the email and phone number.',
+            'After you reply, change its status to Contacted, then to Closed when it is finished.',
+            'If someone asks you to remove their details, click Delete request.',
+          ],
+          tips: ['Requests are deleted automatically after 12 months.'],
+        },
+      },
+      hi: {
+        title: 'वेबसाइट अनुरोध',
+        description: 'जिन लोगों ने वेबसाइट पर डेमो माँगा, और हर अनुरोध की स्थिति।',
+        synonyms: ['डेमो अनुरोध', 'लीड', 'पूछताछ', 'website leads', 'demo requests', 'संपर्क फ़ॉर्म'],
+        keywords: ['संभावित ग्राहक', 'फ़ॉलो अप'],
+        guide: {
+          steps: [
+            'मेनू से वेबसाइट अनुरोध खोलें। सबसे नया अनुरोध सबसे ऊपर है।',
+            'संदेश, ईमेल और फ़ोन नंबर देखने के लिए अनुरोध पर क्लिक करें।',
+            'जवाब देने के बाद स्थिति को संपर्क किया करें, और काम पूरा होने पर बंद करें।',
+            'कोई अपना विवरण हटवाना चाहे तो अनुरोध हटाएँ पर क्लिक करें।',
+          ],
+          tips: ['अनुरोध 12 महीने बाद अपने आप हट जाते हैं।'],
         },
       },
     },

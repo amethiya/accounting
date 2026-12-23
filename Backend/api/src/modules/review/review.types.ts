@@ -27,6 +27,23 @@ export interface ReviewCtx {
   via: AdmissionVia;
   /** The admitting assignment's permission set (T-0601 D4). */
   permissions: ReadonlySet<PermissionKey>;
+  /** M20: the caller's roles at the admitting scope. Absent = no role, so a level that names one is refused (fail-closed). */
+  approver?: Approver;
+}
+
+/** M20 */
+export interface Approver {
+  roleIds: string[];
+  /** Business Owner or CA Owner: may stand in for any one level. */
+  isOwner: boolean;
+}
+
+/** M20: one level of the chain captured at submit. */
+export interface ApprovalStep {
+  level: number;
+  roleId: string;
+  roleName: string;
+  approvedAt: string | null;
 }
 
 /** The part of a context the policy gates need: no permissions, no actor. */
@@ -159,6 +176,11 @@ export interface ReviewItemRow {
   warningCodes: string[];
   commentCount: number;
   internalCommentCount: number;
+  /** M20: empty chain = one approval is enough. */
+  approvalRuleName: string | null;
+  approvalChain: ApprovalStep[];
+  approvalsDone: number;
+  approvalUserIds: string[];
 }
 
 export interface ReviewHead {

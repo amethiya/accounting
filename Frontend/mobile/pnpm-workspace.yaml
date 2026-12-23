@@ -1,0 +1,8 @@
+# The phone app is its own pnpm root, on purpose: Expo needs React 19 while the two web portals are on
+# React 18, and one shared lockfile lets React 19's types leak into them. Run `pnpm install` here as well
+# as at the repo root (the root install gives packages/* their own dependencies).
+packages:
+  - '.'
+nodeLinker: hoisted
+onlyBuiltDependencies:
+  - esbuild

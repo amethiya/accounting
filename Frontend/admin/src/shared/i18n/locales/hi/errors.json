@@ -193,7 +193,8 @@
     "PLAN_LIMIT_NOT_OWNED": "आपका अपना प्लान यहाँ {{max}} तक की अनुमति देता है, इसलिए क्लाइंट का प्लान इससे ज़्यादा नहीं दे सकता।",
     "BILLING_HOUSE_COMPANY_INVALID": "अपनी किसी चालू कंपनी को चुनें।",
     "BILLING_FEE_ALREADY_INVOICED": "बिल {{number}} का इनवॉइस पहले से है। सूची फिर से लोड करें।",
-    "BILLING_FEE_CLIENT_STATE_MISSING": "{{client}} का राज्य नहीं भरा है। उस कंपनी की प्रोफ़ाइल में भरें: GST निकालने के लिए यह ज़रूरी है।"
+    "BILLING_FEE_CLIENT_STATE_MISSING": "{{client}} का राज्य नहीं भरा है। उस कंपनी की प्रोफ़ाइल में भरें: GST निकालने के लिए यह ज़रूरी है।",
+    "WEBSITE_LEAD_NOT_FOUND": "यह अनुरोध अब मौजूद नहीं है।"
   },
   "client": {
     "unknown": "कुछ गड़बड़ हुई। कृपया फिर कोशिश करें।",

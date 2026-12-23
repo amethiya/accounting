@@ -57,6 +57,7 @@ export async function entryFromLine(request: FastifyRequest, reply: FastifyReply
   let warnings;
   if (shouldPost) {
     await reviewService.assertDirectPostAllowed(policyCtxOf(ctx), created.docType);
+    await reviewService.assertNoApprovalRule(policyCtxOf(ctx), created.docType, created.id);
     warnings = (await docService.post(ctx, created.docType, created.id, { expectedVersion: 1 })).warnings;
   }
   const document = await docService.getDetail(ctx, created.id, created.docType);

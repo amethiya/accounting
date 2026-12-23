@@ -40,6 +40,9 @@ export const REPORT_REGISTRY: Partial<Record<ReportKey, ReportRegistryEntry>> = 
   entry('supplier_summary', '/reports/supplier-summary'),
   entry('expense_register', '/reports/expense-register'),
   entry('expense_category_summary', '/reports/expense-category-summary'),
+  // T-2012 D1: tax-filing support.
+  entry('statement_category_summary', '/reports/statement-category-summary'),
+  entry('interest_charges_summary', '/reports/interest-charges-summary'),
   // T-1725 D1: payment tracking has its own section (Outstanding), one tab per report.
   entry('receivables', '/outstanding/receivables'),
   entry('payables', '/outstanding/payables'),

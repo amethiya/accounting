@@ -13,7 +13,8 @@
       "searchHint": "कोई दूसरा शब्द आज़माएँ, जैसे बही या रजिस्टर का नाम।",
       "none": "कोई रिपोर्ट उपलब्ध नहीं",
       "noneHint": "आपकी भूमिका के लिए अभी कोई रिपोर्ट नहीं है। ज़रूरत हो तो कंपनी मालिक से पूछें।"
-    }
+    },
+    "taxFilingHint": "आयकर रिटर्न के लिए अकाउंटेंट को जो चाहिए।"
   },
   "viewer": {
     "actions": "रिपोर्ट क्रियाएँ",
@@ -92,7 +93,8 @@
     "party": "पार्टी और बकाया",
     "registers": "बिक्री, खरीद और खर्च रजिस्टर",
     "inventory": "इन्वेंटरी",
-    "banking": "बैंकिंग"
+    "banking": "बैंकिंग",
+    "tax_filing": "टैक्स फ़ाइलिंग में मदद"
   },
   "items": {
     "day_book": {
@@ -226,6 +228,14 @@
     "cheque_register": {
       "title": "चेक रजिस्टर",
       "description": "जारी और प्राप्त चेक, उनकी स्थिति के साथ।"
+    },
+    "statement_category_summary": {
+      "title": "स्टेटमेंट श्रेणी सारांश",
+      "description": "आपके चुने समूह के अनुसार बैंक लेनदेन का कुल।"
+    },
+    "interest_charges_summary": {
+      "title": "ब्याज और शुल्क सारांश",
+      "description": "दिया गया ब्याज और बैंक शुल्क, और मिला ब्याज।"
     }
   },
   "cashBook": {
@@ -310,7 +320,9 @@
       "profitLossPriorYears": "पिछले वर्ष",
       "profitLossCurrentPeriod": "वर्तमान अवधि",
       "openingDifference": "प्रारंभिक शेष का अंतर",
-      "stockChange": "स्टॉक में परिवर्तन"
+      "stockChange": "स्टॉक में परिवर्तन",
+      "profitLossTransferred": "पूंजी / रिज़र्व में ट्रांसफ़र",
+      "profitLossAppropriation": "Profit & Loss Appropriation A/c"
     }
   },
   "pnl": {
@@ -1025,5 +1037,140 @@
     "classification": "वर्गीकरण: मानक (Q-RPT-03 A)",
     "helpLabel": "नकद की गणना कैसे होती है",
     "help": "नकद का अर्थ है हाथ में नकद और बैंक शेष, घटाकर बैंक ओवरड्राफ्ट या कैश क्रेडिट। नकद और बैंक के बीच धन का स्थानांतरण नकद प्रवाह नहीं माना जाता।"
+  },
+  "itrPack": {
+    "title": "ITR वर्किंग पेपर",
+    "description": "आयकर रिटर्न तैयार करने के लिए साल की वर्कबुक डाउनलोड करें। फ़ाइलिंग Income Tax पोर्टल पर होती है।",
+    "tile": "साल की एक Excel वर्कबुक: अंतिम खाते, अनुसूचियाँ, लेजर और सारांश।",
+    "what": "ITR वर्किंग पेपर",
+    "year": "वित्त वर्ष",
+    "assessmentYear": "AY {{year}}",
+    "books": "बही",
+    "sheets": "शीट",
+    "final": "अंतिम",
+    "provisional": "अनंतिम",
+    "finalBanner": "अंतिम: {{date}} को {{name}} ने वर्ष बंद किया",
+    "provisionalBanner": "अनंतिम: यह वर्ष बंद नहीं है",
+    "provisionalHint": "वर्कबुक पर PROVISIONAL लिखा होगा।",
+    "closeYear": "वर्ष बंद करें",
+    "noYear": "अभी कोई वित्त वर्ष नहीं",
+    "noYearHint": "पहला वाउचर पोस्ट करते ही पहला वर्ष यहाँ दिखेगा।",
+    "sheetsTitle": "वर्कबुक की शीट",
+    "rows_one": "{{formatted}} पंक्ति",
+    "rows_other": "{{formatted}} पंक्तियाँ",
+    "always": "हमेशा शामिल",
+    "reason": {
+      "no_access": "आपको इस डेटा की पहुँच नहीं है।",
+      "no_data": "इस वर्ष के लिए दिखाने को कुछ नहीं।",
+      "too_large": "एंट्री बहुत ज़्यादा हैं, इसलिए सिर्फ़ कुल शामिल होगा।"
+    },
+    "interestTitle": "ब्याज और शुल्क के लेजर",
+    "interestHint": "ये लेजर ब्याज और शुल्क की शीट में जाएँगे।",
+    "interestWhyLabel": "यही क्यों?",
+    "interestWhy": "नाम से चुने गए, जैसे ब्याज, बैंक शुल्क या प्रोसेसिंग फ़ीस। कोई भी लेजर जोड़ें या हटाएँ।",
+    "interestNone": "कोई लेजर नहीं चुना, इसलिए यह शीट नहीं जुड़ेगी।",
+    "download": "वर्कबुक डाउनलोड करें",
+    "pickOne": "डाउनलोड के लिए कम से कम एक शीट चुनें।",
+    "confirmTitle": "ITR वर्किंग पेपर डाउनलोड करें?",
+    "confirmBody": "इस फ़ाइल में {{company}} की पूरे साल की बही है। इसे सिर्फ़ उन्हीं के साथ साझा करें जिन्हें यह देखनी चाहिए।",
+    "downloaded": "वर्कबुक डाउनलोड हो गई",
+    "recentTitle": "हाल के डाउनलोड",
+    "recentEmpty": "इस वर्ष की वर्कबुक अभी किसी ने डाउनलोड नहीं की।",
+    "section": {
+      "cover": {
+        "title": "मुख पृष्ठ",
+        "description": "व्यवसाय का विवरण, वर्ष और सूची।"
+      },
+      "profit_and_loss": {
+        "title": "लाभ और हानि",
+        "description": "वर्ष का व्यापार और लाभ-हानि खाता।"
+      },
+      "balance_sheet": {
+        "title": "बैलेंस शीट",
+        "description": "आखिरी दिन की संपत्ति और देनदारी।"
+      },
+      "trial_balance": {
+        "title": "ट्रायल बैलेंस",
+        "description": "हर लेजर का शुरुआती, बदलाव और अंतिम शेष।"
+      },
+      "schedules": {
+        "title": "अनुसूचियाँ",
+        "description": "बैलेंस शीट के हर समूह के लेजर।"
+      },
+      "capital_accounts": {
+        "title": "पूंजी खाते",
+        "description": "लगाई गई पूंजी, लाभ का हिस्सा और आहरण।"
+      },
+      "debtors": {
+        "title": "देनदार",
+        "description": "वर्ष के अंत में जिन ग्राहकों पर बकाया है।"
+      },
+      "creditors": {
+        "title": "लेनदार",
+        "description": "वर्ष के अंत में जिन सप्लायर को देना है।"
+      },
+      "expense_summary": {
+        "title": "खर्च",
+        "description": "श्रेणी के अनुसार खर्च।"
+      },
+      "interest_charges": {
+        "title": "ब्याज और शुल्क",
+        "description": "दिया गया ब्याज और बैंक शुल्क, मिला ब्याज।"
+      },
+      "statement_summary": {
+        "title": "बैंक स्टेटमेंट सारांश",
+        "description": "समूह के अनुसार बैंक लेनदेन।"
+      },
+      "ledger_entries": {
+        "title": "लेजर एंट्री",
+        "description": "वर्ष की हर एंट्री, लेजर के अनुसार।"
+      },
+      "year_end_record": {
+        "title": "वर्ष-समाप्ति रिकॉर्ड",
+        "description": "वर्ष कैसे बंद हुआ, या क्या बाकी है।"
+      }
+    }
+  },
+  "ledgerSelect": {
+    "add": "लेजर जोड़ें",
+    "empty": "कोई और लेजर नहीं मिला",
+    "remove": "{{name}} हटाएँ",
+    "reset": "सुझाए गए रखें"
+  },
+  "taxFiling": {
+    "bankAccount": "बैंक खाता",
+    "allBankAccounts": "सभी बैंक खाते",
+    "col": {
+      "group": "समूह",
+      "linkedTo": "किससे जुड़ा",
+      "transactions": "लेनदेन",
+      "posted": "पोस्ट हुए",
+      "payments": "भुगतान",
+      "receipts": "प्राप्तियाँ",
+      "net": "शुद्ध",
+      "ledger": "लेजर",
+      "ledgerGroup": "लेजर समूह",
+      "debit": "डेबिट",
+      "credit": "क्रेडिट"
+    },
+    "side": {
+      "purchase": "पैसा बाहर",
+      "sales": "पैसा अंदर"
+    },
+    "notLinked": "जुड़ा नहीं",
+    "notGrouped": "समूह में नहीं",
+    "total": "कुल",
+    "statementEmpty": "इस अवधि में कोई बैंक लेनदेन नहीं",
+    "ledgers": "शामिल लेजर",
+    "ledgersSuggested": "नाम से सुझाए गए",
+    "ledgersChosen_one": "{{count}} चुना गया",
+    "ledgersChosen_other": "{{count}} चुने गए",
+    "byName": "लेजर नाम से चुने गए हैं। जो सही न हो उसे बदलें।",
+    "byChoice": "आपके चुने हुए लेजर दिख रहे हैं।",
+    "paid": "दिया गया ब्याज और शुल्क",
+    "paidTotal": "कुल दिया",
+    "received": "मिला ब्याज",
+    "receivedTotal": "कुल मिला",
+    "noLedgers": "यहाँ कोई लेजर नहीं।"
   }
 }

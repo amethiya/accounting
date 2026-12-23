@@ -1,5 +1,6 @@
 import {
   bankAccountResponse,
+  costCentreResponse,
   expenseCategoryResponse,
   hsnCodeResponse,
   itemResponse,
@@ -11,7 +12,9 @@ import {
 } from '@books/shared';
 import type {
   BankAccountResponse,
+  CostCentreResponse,
   CreateBankAccountBody,
+  CreateCostCentreBody,
   CreateExpenseCategoryBody,
   CreateHsnCodeBody,
   CreateItemBody,
@@ -25,6 +28,7 @@ import type {
   LedgerGroupResponse,
   LedgerResponse,
   ListBankAccountsQuery,
+  ListCostCentresQuery,
   ListExpenseCategoriesQuery,
   ListHsnCodesQuery,
   ListItemsQuery,
@@ -36,6 +40,7 @@ import type {
   PartyResponse,
   TaxRateResponse,
   UpdateBankAccountBody,
+  UpdateCostCentreBody,
   UpdateExpenseCategoryBody,
   UpdateHsnCodeBody,
   UpdateItemBody,
@@ -60,7 +65,8 @@ export type MasterResource =
   | 'bank-accounts'
   | 'tax-rates'
   | 'hsn-codes'
-  | 'expense-categories';
+  | 'expense-categories'
+  | 'cost-centres';
 
 /**
  * `row`/`create`/`update`/`listQuery` per resource, built from `@books/shared`'s
@@ -118,6 +124,12 @@ interface MasterTypeMap {
     update: UpdateExpenseCategoryBody;
     listQuery: ListExpenseCategoriesQuery;
   };
+  'cost-centres': {
+    row: CostCentreResponse;
+    create: CreateCostCentreBody;
+    update: UpdateCostCentreBody;
+    listQuery: ListCostCentresQuery;
+  };
 }
 
 export type MasterRow<R extends MasterResource> = MasterTypeMap[R]['row'];
@@ -135,6 +147,7 @@ const RESPONSE_SCHEMA: { [R in MasterResource]: z.ZodTypeAny } = {
   'tax-rates': taxRateResponse,
   'hsn-codes': hsnCodeResponse,
   'expense-categories': expenseCategoryResponse,
+  'cost-centres': costCentreResponse,
 };
 
 /**

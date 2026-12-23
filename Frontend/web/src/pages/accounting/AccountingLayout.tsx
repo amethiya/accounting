@@ -36,6 +36,7 @@ export function AccountingLayout() {
     { path: '/accounting/day-book', key: 'dayBook', show: canReports },
     { path: '/accounting/ledgers', key: 'ledgers', show: canReports && canProfitFigures },
     { path: '/accounting/trial-balance', key: 'trialBalance', show: canReports && canProfitFigures },
+    { path: '/accounting/year-end', key: 'yearEnd', show: true },
     { path: '/accounting/settings', key: 'settings', show: true },
   ] as const;
 

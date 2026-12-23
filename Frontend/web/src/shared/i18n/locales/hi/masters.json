@@ -13,7 +13,8 @@
       "bankAccounts": "Bank Accounts",
       "taxRates": "Tax Rates",
       "hsnCodes": "HSN / SAC",
-      "expenseCategories": "Expense Categories"
+      "expenseCategories": "Expense Categories",
+      "costCentres": "लागत केंद्र"
     },
     "filter": {
       "all": "All",
@@ -95,6 +96,10 @@
       "expenseCategories": {
         "title": "व्यय श्रेणियाँ",
         "description": "वे मद जिनके अंतर्गत आप रोज़मर्रा के खर्च दर्ज करते हैं।"
+      },
+      "costCentres": {
+        "title": "लागत केंद्र",
+        "description": "शाखाएँ, विभाग या प्रोजेक्ट जिन्हें आप अलग देखना चाहते हैं।"
       }
     }
   },
@@ -528,6 +533,33 @@
       "banking": "बैंकिंग",
       "accounting": "लेखा",
       "expenses": "खर्च"
+    }
+  },
+  "costCentre": {
+    "form": {
+      "title": "लागत केंद्र",
+      "titleCreate": "नया लागत केंद्र",
+      "titleEdit": "लागत केंद्र बदलें"
+    },
+    "action": {
+      "new": "नया लागत केंद्र"
+    },
+    "list": {
+      "searchPlaceholder": "लागत केंद्र खोजें…",
+      "resourcePlural": "लागत केंद्र",
+      "empty": {
+        "title": "अभी कोई लागत केंद्र नहीं"
+      }
+    },
+    "field": {
+      "name": {
+        "label": "नाम",
+        "hint": "जैसे पुणे शाखा या मार्केटिंग।"
+      },
+      "code": {
+        "label": "छोटा कोड",
+        "hint": "वैकल्पिक।"
+      }
     }
   }
 }

@@ -116,6 +116,7 @@ export async function createTransfer(request: FastifyRequest, reply: FastifyRepl
     await reviewService.assertDirectPostAllowed(policyCtxOf(rc), TRANSFER);
   }
   const result = await transfers.createTransfer(ctx, body, { valuesVisible: await valuesVisibleTo(rc) });
+  if (body.post) await reviewService.assertNoApprovalRule(policyCtxOf(rc), TRANSFER, result.transfer.id);
   await reply.status(HTTP_STATUS.CREATED).send(result);
 }
 
@@ -132,6 +133,7 @@ export async function postTransfer(request: FastifyRequest, reply: FastifyReply)
   const { expectedVersion } = request.body as InventoryExpectedVersionBody;
   await review.assertNotUnderReview(await reviewCtxOf(request, rc), TRANSFER, (request.params as IdParams).id);
   await reviewService.assertDirectPostAllowed(policyCtxOf(rc), TRANSFER);
+  await reviewService.assertNoApprovalRule(policyCtxOf(rc), TRANSFER, (request.params as IdParams).id);
   const result = await transfers.postTransfer(ctx, (request.params as IdParams).id, {
     expectedVersion,
     approvedBy: rc.auth.userId,
@@ -178,6 +180,7 @@ export async function createAdjustment(request: FastifyRequest, reply: FastifyRe
     await reviewService.assertDirectPostAllowed(policyCtxOf(rc), ADJUSTMENT);
   }
   const result = await adjustments.createAdjustment(ctx, body, { valuesVisible: await valuesVisibleTo(rc) });
+  if (body.post) await reviewService.assertNoApprovalRule(policyCtxOf(rc), ADJUSTMENT, result.adjustment.id);
   await reply.status(HTTP_STATUS.CREATED).send(result);
 }
 
@@ -194,6 +197,7 @@ export async function postAdjustment(request: FastifyRequest, reply: FastifyRepl
   const { expectedVersion } = request.body as InventoryExpectedVersionBody;
   await review.assertNotUnderReview(await reviewCtxOf(request, rc), ADJUSTMENT, (request.params as IdParams).id);
   await reviewService.assertDirectPostAllowed(policyCtxOf(rc), ADJUSTMENT);
+  await reviewService.assertNoApprovalRule(policyCtxOf(rc), ADJUSTMENT, (request.params as IdParams).id);
   const result = await adjustments.postAdjustment(ctx, (request.params as IdParams).id, {
     expectedVersion,
     approvedBy: rc.auth.userId,

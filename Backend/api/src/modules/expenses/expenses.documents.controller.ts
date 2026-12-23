@@ -92,6 +92,7 @@ export async function create(request: FastifyRequest, reply: FastifyReply): Prom
     await reply.status(HTTP_STATUS.OK).send({ expense, warnings: expense.issues.warnings });
     return;
   }
+  if (shouldPost) await reviewService.assertNoApprovalRule(policyCtxOf(ctx), TYPE, created.id);
   const warnings = shouldPost ? (await core.post(ctx, created.id, { expectedVersion: 1 })).warnings : undefined;
   const expense = await core.getDetail(ctx, created.id);
   await reply.status(HTTP_STATUS.CREATED).send({ expense, warnings: warnings ?? expense.issues.warnings });
@@ -115,6 +116,7 @@ export async function post(request: FastifyRequest, reply: FastifyReply): Promis
   if (confirmed !== true) throw new AppError('REVIEW_NOT_CONFIRMED');
   await expensesReview.assertNotUnderReview(ctx, id);
   await reviewService.assertDirectPostAllowed(policyCtxOf(ctx), TYPE);
+  await reviewService.assertNoApprovalRule(policyCtxOf(ctx), TYPE, id);
   const { warnings } = await core.post(ctx, id, { expectedVersion });
   await reply.status(HTTP_STATUS.OK).send({ expense: await core.getDetail(ctx, id), warnings });
 }

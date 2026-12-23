@@ -18,6 +18,7 @@ import type shell from './locales/en/shell.json';
 import type support from './locales/en/support.json';
 import type ui from './locales/en/ui.json';
 import type validation from './locales/en/validation.json';
+import type websiteLeads from './locales/en/websiteLeads.json';
 
 /** Typed keys (T-0501 B): `t('shell:nav.mastres')` fails typecheck. Type-only imports, so
  * no JSON ships from here; the files themselves load lazily through `init.ts`. */
@@ -43,6 +44,7 @@ declare module 'i18next' {
       auth: typeof auth;
       dashboard: typeof dashboard;
       featureSearch: typeof featureSearch;
+      websiteLeads: typeof websiteLeads;
     };
   }
 }

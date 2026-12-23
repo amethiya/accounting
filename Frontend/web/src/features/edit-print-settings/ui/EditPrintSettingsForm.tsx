@@ -1,4 +1,4 @@
-import { paperSize } from '@books/shared';
+import { UPI_ID_MAX, UPI_ID_PATTERN, paperSize } from '@books/shared';
 import type { PaperSize, SettingsView } from '@books/shared';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useMemo, useState } from 'react';
@@ -34,6 +34,7 @@ interface Values {
   signatoryLabel: string;
   terms: string;
   footer: string;
+  upiId: string;
   watermarkPendingReview: boolean;
 }
 
@@ -48,11 +49,12 @@ function toValues(settings: SettingsView): Values {
     signatoryLabel: p.signatoryLabel ?? '',
     terms: p.terms ?? '',
     footer: p.footer ?? '',
+    upiId: p.upiId ?? '',
     watermarkPendingReview: p.watermarkPendingReview,
   };
 }
 
-const FIELDS = ['paperSize', 'bankAccountId', 'signatoryLabel', 'terms', 'footer'] as const;
+const FIELDS = ['paperSize', 'bankAccountId', 'signatoryLabel', 'terms', 'footer', 'upiId'] as const;
 const BANK_REASONS = ['SETTINGS_BANK_ACCOUNT_INVALID'] as const;
 
 /** Characters left, announced politely; turns to the error colour past the limit. */
@@ -106,12 +108,14 @@ export function EditPrintSettingsForm({ settings, canEdit }: EditPrintSettingsFo
   };
 
   const tooLong = values.terms.length > TERMS_MAX || values.footer.length > FOOTER_MAX || values.signatoryLabel.length > LABEL_MAX;
+  const upiId = values.upiId.trim();
+  const upiInvalid = upiId !== '' && !UPI_ID_PATTERN.test(upiId);
   const banner = bannerError(saver.error, BANK_REASONS, FIELDS);
   const paperOptions = paperSize.options.map((value) => ({ value, label: enumLabel(t, 'paperSize', value) }));
 
   async function submit(event: FormEvent) {
     event.preventDefault();
-    if (tooLong) return;
+    if (tooLong || upiInvalid) return;
     await saver.save({
       expectedVersion: settings.version,
       paperSize: values.paperSize,
@@ -122,6 +126,7 @@ export function EditPrintSettingsForm({ settings, canEdit }: EditPrintSettingsFo
       signatoryLabel: values.signatoryLabel.trim() === '' ? null : values.signatoryLabel,
       terms: values.terms.trim() === '' ? null : values.terms,
       footer: values.footer.trim() === '' ? null : values.footer,
+      upiId: upiId === '' ? null : upiId,
       watermarkPendingReview: values.watermarkPendingReview,
     });
   }
@@ -138,7 +143,7 @@ export function EditPrintSettingsForm({ settings, canEdit }: EditPrintSettingsFo
           {banner ? <Alert tone="danger" title={translateApiError(banner)} /> : null}
         </>
       }
-      footer={<SectionFooter busy={saver.busy} readOnly={!canEdit} disabled={tooLong} dirty={dirty} />}
+      footer={<SectionFooter busy={saver.busy} readOnly={!canEdit} disabled={tooLong || upiInvalid} dirty={dirty} />}
     >
 
       <FormSection title={t('settings:print.section.layout')}>
@@ -194,6 +199,28 @@ export function EditPrintSettingsForm({ settings, canEdit }: EditPrintSettingsFo
           </FormField>
         ) : null}
       </fieldset>
+      </FormSection>
+
+      <FormSection title={t('settings:print.section.payment')}>
+        <fieldset className="flex flex-col gap-4" disabled={!canEdit}>
+          <FormField
+            id="settings-upiId"
+            label={t('settings:print.upiId.label')}
+            hint={t('settings:print.upiId.hint')}
+            className="max-w-md"
+            {...withDefined('error', upiInvalid ? t('settings:print.upiId.invalid') : serverFieldText(saver.error, ['upiId']))}
+          >
+            <Input
+              value={values.upiId}
+              maxLength={UPI_ID_MAX}
+              autoCapitalize="none"
+              autoComplete="off"
+              spellCheck={false}
+              placeholder={t('settings:print.upiId.placeholder')}
+              onChange={(e) => set('upiId', e.target.value)}
+            />
+          </FormField>
+        </fieldset>
       </FormSection>
 
       <FormSection title={t('settings:print.section.text')}>

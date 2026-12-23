@@ -1,7 +1,7 @@
 import { type CompanyWithVia, type DiscoverCompaniesQuery, type DiscoveredCompany, type ListQuery, type MyScopeEntry, type Paginated } from '@books/shared';
 import type { PoolClient } from 'pg';
 
-import { hasFirmWideReach as firmWideReach, listReachableCompanies, nameOfVia, resolveCompanyAdmission, type RestoreVars } from './tenancy.admission.js';
+import { filterReachable, hasFirmWideReach as firmWideReach, listCompanyPeople, listFirmPeople as firmPeople, listReachableCompanies, nameOfVia, resolveCompanyAdmission, type FirmPerson, type RestoreVars } from './tenancy.admission.js';
 import { withCompanyDbErrors } from './tenancy.errors.js';
 import * as repo from './tenancy.repository.js';
 import { setSessionVars } from './tenancy.session.js';
@@ -238,6 +238,29 @@ async function loadAdmittedCompany(
   return { company, via: { ...via, name: await nameOfVia(client, via, restore) } };
 }
 
+/**
+ * T-5303: runs `fn` inside another company the caller may open, for a read over several companies. Admission is the same
+ * one every request goes through, and the admitting assignment itself must hold every key in `keys`. Null when it does
+ * not. The request's own scope is restored afterwards.
+ */
+export async function readInCompany<T>(
+  client: PoolClient,
+  userId: string,
+  currentTenancy: TenancyContext,
+  companyId: string,
+  keys: readonly string[],
+  fn: (company: { id: string; name: string }) => Promise<T>,
+): Promise<T | null> {
+  const admission = await resolveCompanyAdmission(client, userId, companyId, restoreVarsOf(userId, currentTenancy));
+  if (!admission) return null;
+  const held: readonly string[] = await rbacService.getEffectivePermissions(userId, admission.via.scopeType, admission.via.scopeId);
+  if (!keys.every((key) => held.includes(key))) return null;
+  return withTemporaryScope(client, userId, currentTenancy, { scopeType: 'company', companyId, partnerId: null }, async () => {
+    const company = await repo.findCompanyById(client, companyId);
+    return company ? fn({ id: company.id, name: company.name }) : null;
+  });
+}
+
 /** `GET /companies/:id`. */
 export async function getCompanyWithVia(
   client: PoolClient,
@@ -257,6 +280,17 @@ export async function getCompanyTaxProfile(client: PoolClient, companyId: string
   const company = await repo.findCompanyById(client, companyId);
   if (!company) throw companyForbidden();
   return { gstin: company.gstin, stateCode: company.stateCode, name: company.name };
+}
+
+/** T-4901: name, PAN and address of the caller's own company, for the tax deduction working paper. The PAN falls back to the GSTIN's. */
+export async function getCompanyDeductorProfile(client: PoolClient, companyId: string): Promise<{ name: string; pan: string | null; address: string }> {
+  const company = await repo.findCompanyById(client, companyId);
+  if (!company) throw companyForbidden();
+  return {
+    name: company.name,
+    pan: company.pan ?? company.gstin?.slice(2, 12) ?? null,
+    address: [company.addressLine1, company.addressLine2, company.city, company.pincode].filter(Boolean).join(', '),
+  };
 }
 
 /**
@@ -307,9 +341,23 @@ export async function openJobCompanySession(client: PoolClient, userId: string, 
   return { scopeType: 'company', scopeId: companyId, companyId, partnerId: company.partnerId, caFirmId: null, via: admission?.via ?? null };
 }
 
+/** T-2602: for a background job acting inside one CA firm (no request, no user). The caller's transaction ends it. */
+export async function openJobFirmSession(client: PoolClient, firmId: string): Promise<void> {
+  await setSessionVars(client, { userId: null, scopeType: 'ca_firm', companyId: null, partnerId: null, caFirmId: firmId });
+}
+
 /** T-1306: a platform-scope read for a background job's scan (ids only). The caller's transaction ends it. */
 export async function openJobPlatformSession(client: PoolClient): Promise<void> {
   await setSessionVars(client, { userId: null, scopeType: 'platform', companyId: null, partnerId: null, caFirmId: null });
+}
+
+/** T-2601: who works on a company's books (alert recipients), and which companies and firms a user can still open. */
+export { filterReachable, listCompanyPeople };
+export type { CompanyPerson } from './tenancy.admission.js';
+
+/** T-2601: ids of every active company, for a background scan under `openJobPlatformSession`. */
+export async function listActiveCompanyIds(client: PoolClient): Promise<string[]> {
+  return repo.listActiveCompanyIds(client);
 }
 
 /** Internal reads (e.g. the statement export header): the company only. */
@@ -900,3 +948,9 @@ export async function getManagingEngagement(
 export async function hasFirmWideReach(client: PoolClient, userId: string, firmId: string): Promise<boolean> {
   return firmWideReach(client, userId, firmId);
 }
+
+/** T-2601: the people of a firm who hold `permission`, with the clients each can reach. Read-only. */
+export async function listFirmPeople(client: PoolClient, firmId: string, permission: string): Promise<FirmPerson[]> {
+  return firmPeople(client, firmId, permission);
+}
+export type { FirmPerson };

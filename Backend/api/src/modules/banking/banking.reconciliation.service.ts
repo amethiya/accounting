@@ -39,6 +39,9 @@ import type { ReconStatementLine } from '../statement/statement.service.js';
  * The post hook that reconciles an entry on posting is in `banking.reconciliation.hook.ts`.
  */
 
+/** What the reads below need; the year-end checklist has no review context to offer. */
+type BankReadCtx = Pick<BankingCtx, 'client' | 'companyId' | 'actor'>;
+
 const LIST_CAP = 2000;
 const ZERO = new Decimal(0);
 const money = (v: string | Decimal): string => new Decimal(v).toFixed(2);
@@ -62,7 +65,7 @@ interface Account {
 const accountInvalid = (): AppError => new AppError('BANKING_RECON_ACCOUNT_INVALID');
 
 /** An active bank account of THIS company that has a ledger; anything else (unknown, another company's, inactive) is `BANKING_RECON_ACCOUNT_INVALID`. */
-export async function resolveAccount(ctx: BankingCtx, bankAccountId: string): Promise<Account> {
+export async function resolveAccount(ctx: BankReadCtx, bankAccountId: string): Promise<Account> {
   let row;
   try {
     row = await mastersService.getBankAccount(ctx.client, ctx.companyId, bankAccountId);
@@ -93,7 +96,7 @@ interface State {
   implicit: Map<string, string>;
 }
 
-async function loadState(ctx: BankingCtx, account: Account, asOf: string): Promise<State> {
+async function loadState(ctx: BankReadCtx, account: Account, asOf: string): Promise<State> {
   const nets = await accountingService.listLedgerVoucherNets(ctx, account.ledgerId, { to: asOf });
   const lines = await statementService.listTxnsForReconciliation(ctx.client, ctx.companyId, account.id, { to: asOf });
   const entries = await repo.listLiveEntries(ctx.client, ctx.companyId, account.id);
@@ -357,6 +360,24 @@ export async function listAccounts(ctx: BankingCtx): Promise<{ items: ReconAccou
     items.push(accountRow(account, state, latest.get(a.id) ?? null, cleared.get(a.id) ?? null));
   }
   return { items };
+}
+
+/**
+ * T-2003: book entries and statement lines dated in the range that are still unmatched today, over every active account
+ * with a ledger. An entry of March that cleared in April is matched, so it does not count.
+ */
+export async function unreconciledInRange(ctx: BankReadCtx, from: string, to: string): Promise<{ count: number; amount: string }> {
+  const page = await mastersService.listBankAccounts(ctx.client, ctx.companyId, { status: 'active', page: 1, pageSize: 200, sort: 'name:asc' });
+  const today = await docRepo.today(ctx.client);
+  let count = 0;
+  let amount = ZERO;
+  for (const a of page.data.filter((x) => x.ledgerId !== null)) {
+    const state = await loadState(ctx, await resolveAccount(ctx, a.id), today);
+    const open = [...state.unmatchedBook, ...state.unmatchedStatement].filter((x) => x.date >= from && x.date <= to);
+    count += open.length;
+    amount = open.reduce((s, x) => s.plus(new Decimal(x.amount).abs()), amount);
+  }
+  return { count, amount: money(amount) };
 }
 
 // ---------------------------------------------------- #3 auto-match proposal

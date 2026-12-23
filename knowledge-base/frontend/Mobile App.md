@@ -1,6 +1,6 @@
 ---
 tags: [frontend, mobile]
-status: not-started
+status: in-progress
 ---
 
 # Mobile App
@@ -26,11 +26,11 @@ status: not-started
 
 **Device features used (PRD §7.3):** camera (bill capture), push notifications, share sheet (WhatsApp) — "the reasons mobile exists: capture, alerts, share."
 
-**Lives in:** not yet created — `apps/mobile` per HANDOFF §3.3's original monorepo layout; given the later `Backend/{api,parser}` / `Frontend/{web,admin}` restructuring (see `PROGRESS.md`'s decisions log), the actual folder name/location for mobile when Phase 8 starts should follow the same `Frontend/mobile` (or a root-level `Mobile/`) convention — an `architect` call at that time, not decided yet.
+**Lives in:** `Frontend/mobile` (T-5201), with its own pnpm lockfile (see `Frontend/mobile/README.md`).
 
 **Depends on:** the same `Backend/api` REST contract as [[Theme System]] and [[Permission-Aware UI]] consume on web — no separate mobile API.
 
-**Status:** Not started — PRD M6 / Phase 8, explicitly "do not start early" per HANDOFF §2.5. PRD §9's Milestone M6 ("Mobile, Plans & White-Label") ships this alongside the admin portal, [[Subscriptions]]' plan/feature-flag engine, [[Branding]]'s partner roles, the custom-role builder, and backups (see [[Integrations]]) — 9–11 weeks indicative, the largest single milestone in the plan. Confirms mobile isn't scheduled in isolation; it's the last of a cluster of platform-maturity features, not just "port the web app."
+**Status:** In progress. T-5201 built sign-in, home figures, approvals, bills and invoices, and adding a bill by photo; not yet tried on a real phone. As built: `docs/features/mobile-app/v2.md`. Still to do from the table above: creating invoices, recording payments, statement upload, reports, tasks, e-way bill, assistant, push notifications. Original plan: PRD M6 / Phase 8, explicitly "do not start early" per HANDOFF §2.5. PRD §9's Milestone M6 ("Mobile, Plans & White-Label") ships this alongside the admin portal, [[Subscriptions]]' plan/feature-flag engine, [[Branding]]'s partner roles, the custom-role builder, and backups (see [[Integrations]]) — 9–11 weeks indicative, the largest single milestone in the plan. Confirms mobile isn't scheduled in isolation; it's the last of a cluster of platform-maturity features, not just "port the web app."
 
 **Portal:** User Portal (third client) *(judgment call)* — a React Native client of user-portal scope (PRD §6 v1 subset), not a page inside `Frontend/web`; no admin mobile app.
 

@@ -12,6 +12,7 @@ import { GstRulesPage } from '../../pages/platform/GstRulesPage.js';
 import { PlatformOverviewPage } from '../../pages/platform/PlatformOverviewPage.js';
 import { PlatformStaffPage } from '../../pages/platform/PlatformStaffPage.js';
 import { SupportAccessPage } from '../../pages/platform/SupportAccessPage.js';
+import { WebsiteLeadsPage } from '../../pages/platform/WebsiteLeadsPage.js';
 import { AppShell } from '../../widgets/app-shell/AppShell.js';
 
 const router = createBrowserRouter([
@@ -41,6 +42,7 @@ const router = createBrowserRouter([
       { path: 'partners', element: <PartnerListPage /> },
       { path: 'partners/new', element: <NewPartnerPage /> },
       { path: 'partners/:partnerId', element: <PartnerDetailPage /> },
+      { path: 'website-leads', element: <WebsiteLeadsPage /> },
       { path: 'branding', element: <BrandListPage /> },
       { path: 'branding/new', element: <NewBrandPage /> },
       { path: 'branding/:brandId', element: <BrandEditorPage /> },

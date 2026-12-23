@@ -33,6 +33,7 @@ export const companySettings = pgTable('company_settings', {
   printTerms: text('print_terms'),
   printFooter: text('print_footer'),
   printWatermarkPendingReview: boolean('print_watermark_pending_review').notNull().default(false),
+  upiId: text('upi_id'),
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
   updatedBy: uuid('updated_by').references(() => users.id),
 });

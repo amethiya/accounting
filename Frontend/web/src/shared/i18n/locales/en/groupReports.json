@@ -1,0 +1,109 @@
+{
+  "page": {
+    "title": "Group reports",
+    "description": "Read several companies together as one business."
+  },
+  "list": {
+    "what": "your company groups",
+    "new": "New group",
+    "companies": "Companies in this group",
+    "noAccess": "A company you cannot open",
+    "empty": {
+      "title": "No groups yet",
+      "body": "Make a group of companies to see their combined profit and loss, balance sheet and trial balance."
+    }
+  },
+  "form": {
+    "create": "New group",
+    "edit": "Edit group",
+    "description": "Only you can see your groups. You need full report access in every company you add.",
+    "name": "Name",
+    "namePlaceholder": "For example, All my companies",
+    "addCompany": "Add a company",
+    "search": "Search by company name",
+    "noCompany": "No company found",
+    "companiesHint": "Add 2 to 20 companies. Their financial years must start in the same month.",
+    "remove": "Remove {{name}}",
+    "saved": "{{name}} saved",
+    "missing": "This company group no longer exists.",
+    "error": {
+      "nameRequired": "Enter a name.",
+      "nameTaken": "You already have a group with this name.",
+      "tooFew": "Add at least two companies."
+    }
+  },
+  "tab": {
+    "label": "Group report views",
+    "profit_and_loss": "Profit and loss",
+    "balance_sheet": "Balance sheet",
+    "trial_balance": "Trial balance",
+    "adjustments": "Adjustments"
+  },
+  "col": {
+    "account": "Account group",
+    "total": "Total",
+    "group": "Group total"
+  },
+  "section": {
+    "direct_income": "Direct income",
+    "direct_expense": "Direct expenses",
+    "indirect_income": "Other income",
+    "indirect_expense": "Other expenses",
+    "liabilities": "Liabilities",
+    "assets": "Assets",
+    "accounts": "Accounts"
+  },
+  "result": {
+    "gross_profit": "Gross profit",
+    "net_profit": "Net profit",
+    "total_debit": "Total debit",
+    "total_credit": "Total credit"
+  },
+  "report": {
+    "what": "the group report",
+    "empty": "No figures in this period",
+    "notBalanced": "The two sides do not match. Check each company on its own first."
+  },
+  "nature": {
+    "asset": "Asset",
+    "liability": "Liability",
+    "income": "Income",
+    "expense": "Expense"
+  },
+  "adjust": {
+    "what": "the adjustments",
+    "new": "New adjustment",
+    "hint": "Take out sales, loans or balances between companies in this group, so they are not counted twice. Adjustments change these group reports only, never a company's books.",
+    "date": "Date",
+    "dateHint": "Counts from this date until the end of its financial year.",
+    "description": "Description",
+    "placeholder": "For example, sales from one company to the other",
+    "account": "Account group",
+    "accountOf": "Account group, line {{n}}",
+    "debit": "Debit",
+    "credit": "Credit",
+    "debitOf": "Debit {{amount}}",
+    "creditOf": "Credit {{amount}}",
+    "addLine": "Add line",
+    "save": "Save adjustment",
+    "saved": "Adjustment saved",
+    "empty": "No adjustments yet",
+    "delete": "Delete {{name}}",
+    "deleteTitle": "Delete this adjustment?",
+    "deleteBody": "The group reports will show the figures without it.",
+    "error": {
+      "required": "Enter a date and a description.",
+      "lines": "Use at least two lines. Each needs an account group and either a debit or a credit.",
+      "unbalanced": "Total debit and total credit must be equal."
+    },
+    "debitLine": "Debit, line {{n}}",
+    "creditLine": "Credit, line {{n}}",
+    "deleteAction": "Delete adjustment"
+  },
+  "delete": {
+    "action": "Delete group",
+    "title": "Delete {{name}}?",
+    "body": "This removes the group and its adjustments. The companies and their books stay as they are.",
+    "done": "Group deleted"
+  }
+}

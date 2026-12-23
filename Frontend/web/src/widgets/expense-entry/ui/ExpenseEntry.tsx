@@ -6,6 +6,7 @@ import type { KeyboardEvent, ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 
 import { ExpenseEntryShortcutSheet } from './ExpenseEntryShortcutSheet.js';
+import { useCostCentreOptions } from '../../../entities/cost-centre/index.js';
 import {
   ExpenseIssuesBanner,
   ExpensePartyCombobox,
@@ -201,6 +202,8 @@ export function ExpenseEntry({
   const [roundTouched, setRoundTouched] = useState(seeded);
   const [reference, setReference] = useState(doc?.reference ?? templateSeed?.reference ?? '');
   const [notes, setNotes] = useState(doc?.notes ?? templateSeed?.notes ?? '');
+  const costCentres = useCostCentreOptions(companyId);
+  const [costCentreId, setCostCentreId] = useState(doc?.costCentre?.id ?? templateSeed?.costCentreId ?? '');
   const [lines, setLines] = useState<ExpenseLineState[]>(() =>
     doc ? expenseLinesFromDetail(doc) : templateSeed && templateSeed.lines.length > 0 ? templateSeed.lines : [newExpenseLine()],
   );
@@ -473,6 +476,7 @@ export function ExpenseEntry({
     roundOffEnabled,
     reference,
     notes,
+    costCentreId,
     recipientRegistered,
     lines,
   });
@@ -1234,6 +1238,27 @@ export function ExpenseEntry({
           <Field label={t('expenses:entry.notes')} id={`${baseId}-notes`}>
             <Textarea id={`${baseId}-notes`} value={notes} maxLength={2000} rows={3} disabled={disabled} onChange={(e) => setNotes(e.target.value)} />
           </Field>
+          {costCentres.length > 0 || costCentreId ? (
+            <Field label={t('expenses:entry.costCentre')} id={`${baseId}-centre`} {...(errors['costCentreId'] ? { error: fieldError(errors['costCentreId']) } : {})}>
+              <Select
+                id={`${baseId}-centre`}
+                value={costCentreId || 'none'}
+                disabled={disabled}
+                onValueChange={(v) => {
+                  setCostCentreId(v === 'none' ? '' : v);
+                  setErrors((prev) => ({ ...prev, costCentreId: '' }));
+                }}
+                options={[
+                  { value: 'none', label: t('expenses:entry.noCostCentre') },
+                  ...(costCentreId && !costCentres.some((c) => c.id === costCentreId)
+                    ? [{ value: costCentreId, label: doc?.costCentre?.name ?? t('expenses:entry.inactiveCostCentre') }]
+                    : []),
+                  ...costCentres.map((c) => ({ value: c.id, label: c.name })),
+                ]}
+              />
+              <span className="text-xs text-text-muted">{t('expenses:entry.costCentreHint')}</span>
+            </Field>
+          ) : null}
         
         </div>
       </SectionCard>

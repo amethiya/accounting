@@ -1,0 +1,150 @@
+{
+  "page": {
+    "title": "Fixed assets",
+    "description": "What the business owns and uses for years, and the depreciation charged on it."
+  },
+  "tab": {
+    "register": "Assets",
+    "depreciation": "Depreciation",
+    "categories": "Categories",
+    "tax": "Income-tax working"
+  },
+  "method": {
+    "slm": "Straight line (same amount each year)",
+    "wdv": "Written down value (percentage of what is left)"
+  },
+  "status": {
+    "active": "In use",
+    "disposed": "Disposed",
+    "all": "All",
+    "posted": "Posted",
+    "voided": "Undone"
+  },
+  "summary": {
+    "count": "Assets in use",
+    "cost": "Total cost",
+    "accumulated": "Depreciation so far",
+    "book": "Value in the books",
+    "lastRun": "Last charged up to {{date}}",
+    "neverRun": "Depreciation not charged yet"
+  },
+  "field": {
+    "name": "Name",
+    "code": "Code",
+    "category": "Category",
+    "purchaseDate": "Bought on",
+    "putToUseDate": "In use from",
+    "cost": "Cost",
+    "residualValue": "Value at the end of its life",
+    "method": "Depreciation method",
+    "lifeYears": "Useful life (years)",
+    "residualPercent": "Value left at the end (%)",
+    "wdvRate": "Yearly rate (%)",
+    "taxRate": "Income-tax rate (%)",
+    "assetLedger": "Account for the cost",
+    "openingAccumulated": "Depreciation already charged",
+    "openingAsOf": "Charged up to",
+    "supplier": "Bought from",
+    "location": "Where it is kept",
+    "serialNumber": "Serial number",
+    "notes": "Notes",
+    "accumulated": "Depreciation so far",
+    "bookValue": "Value now",
+    "status": "Status",
+    "depreciatedUpTo": "Charged up to"
+  },
+  "hint": {
+    "cost": "Enter it without GST you can claim back.",
+    "wdvRate": "Leave blank to work it out from the life and end value.",
+    "taxRate": "Leave blank to keep it out of the income-tax working.",
+    "assetLedger": "Leave blank to create an account with the category name.",
+    "opening": "Only for an asset you already had before starting here. Enter the figure as at a year end.",
+    "template": "Fills in the usual life and rates. Check them with your accountant."
+  },
+  "list": {
+    "new": "Add asset",
+    "search": "Search by name, code or serial number",
+    "emptyTitle": "No assets yet",
+    "emptyBody": "Add things like vehicles, computers and furniture to track their value.",
+    "needCategory": "Add a category first. It sets how the asset loses value.",
+    "openCategories": "Open categories",
+    "costNote": "Adding an asset here does not make an accounting entry. Record the purchase as a bill or journal in the account of its category."
+  },
+  "detail": {
+    "back": "All assets",
+    "edit": "Edit",
+    "history": "Depreciation charged",
+    "noHistory": "No depreciation charged yet",
+    "locked": "Cost, dates and method are fixed because depreciation is already posted.",
+    "from": "From",
+    "to": "To",
+    "amount": "Amount",
+    "valueAfter": "Value after"
+  },
+  "dispose": {
+    "action": "Sell or scrap",
+    "title": "Sell or scrap this asset",
+    "body": "Depreciation is charged up to this date, the asset leaves the books, and the profit or loss is recorded.",
+    "date": "Date",
+    "saleAmount": "Sold for (without GST)",
+    "saleHint": "Leave at zero if it was scrapped.",
+    "proceeds": "Money received in",
+    "proceedsHint": "The cash or bank account. If you raised an invoice for the sale, pick the account that invoice used.",
+    "reason": "Reason",
+    "done": "Asset removed from the books",
+    "disposedOn": "Disposed on",
+    "soldFor": "Sold for",
+    "gain": "Profit",
+    "loss": "Loss",
+    "undo": "Undo the disposal",
+    "undoBody": "The entry is cancelled and the asset is back in use.",
+    "undone": "Asset is back in use"
+  },
+  "run": {
+    "to": "Charge up to",
+    "preview": "Depreciation due",
+    "post": "Post depreciation",
+    "confirmTitle": "Post depreciation of {{amount}}?",
+    "confirmBody": "One journal entry is made for {{count}} assets, dated {{date}}.",
+    "posted": "Depreciation posted",
+    "none": "Nothing is due up to this date",
+    "past": "Earlier runs",
+    "nonePast": "No runs yet",
+    "assets": "Assets",
+    "total": "Total",
+    "undo": "Undo",
+    "undoTitle": "Undo this depreciation",
+    "undoBody": "The journal entry is cancelled and the assets get their value back.",
+    "undone": "Depreciation undone",
+    "valueBefore": "Value before"
+  },
+  "category": {
+    "new": "Add category",
+    "edit": "Edit category",
+    "template": "Start from",
+    "emptyTitle": "No categories yet",
+    "emptyBody": "A category sets the life, method and account for similar assets.",
+    "life": "Life",
+    "years": "{{count}} years",
+    "count": "Assets",
+    "what": "asset categories"
+  },
+  "tax": {
+    "intro": "A working sheet for your income-tax return. It makes no accounting entry. Check it with your accountant before filing.",
+    "year": "Year",
+    "rate": "Rate",
+    "opening": "Opening value",
+    "additionsFull": "Added, used 180 days or more",
+    "additionsHalf": "Added, used under 180 days",
+    "sales": "Sale money",
+    "depreciation": "Depreciation",
+    "closing": "Closing value",
+    "excess": "Capital gain",
+    "empty": "Nothing to work out for this year",
+    "emptyBody": "Give your categories an income-tax rate, or enter an opening value.",
+    "setOpening": "Enter opening value",
+    "openingHint": "The value from your last income-tax return for this rate.",
+    "total": "Total"
+  },
+  "what": "fixed assets"
+}

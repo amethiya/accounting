@@ -129,7 +129,8 @@
     "statement": "Statements",
     "numbering": "Numbering",
     "reports": "Reports",
-    "plans": "Plans and billing"
+    "plans": "Plans and billing",
+    "tds": "TDS and TCS"
   },
   "entity": {
     "company": "Company",
@@ -162,7 +163,8 @@
     "plan": "Plan",
     "subscription": "Subscription",
     "billing_invoice": "Plan bill",
-    "billing_settings": "Billing settings"
+    "billing_settings": "Billing settings",
+    "website_lead": "Website request"
   },
   "action": {
     "auth_login": "Signed in",
@@ -227,7 +229,9 @@
     "plans_bill_voided": "Plan bill cancelled",
     "plans_bill_payment_unapplied": "Payment received but not matched to a bill",
     "plans_settings_updated": "Billing settings edited",
-    "plans_bill_fee_invoiced": "GST invoice drafted for a client's bill"
+    "plans_bill_fee_invoiced": "GST invoice drafted for a client's bill",
+    "website_lead_status_changed": "Website request status changed",
+    "website_lead_deleted": "Website request deleted"
   },
   "field": {
     "gstin": "GSTIN",

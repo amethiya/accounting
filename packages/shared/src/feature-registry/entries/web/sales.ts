@@ -16,13 +16,14 @@ export const salesEntries: FeatureEntry[] = [
     en: {
       title: 'Sales invoices',
       description: 'All tax invoices raised to your customers, with status, dues and totals.',
-      synonyms: ['invoices', 'tax invoice', 'sales bills', 'sales voucher', 'bills to customers', 'invoice list', 'sales register list', 'customer invoices'],
+      synonyms: ['invoices', 'tax invoice', 'sales bills', 'sales voucher', 'bills to customers', 'invoice list', 'sales register list', 'customer invoices', 'share invoice', 'whatsapp invoice', 'send invoice on whatsapp', 'email invoice'],
       guide: {
         steps: [
           'Open Sales from the left menu. Invoices is the first tab.',
           'Search by number or customer, or filter by status, review state, customer and dates.',
           'Turn on Overdue to see invoices past their due date.',
           'Open an invoice to view, copy, edit a draft, post it or cancel it.',
+          'On an invoice, choose Share to send it on WhatsApp or by email, or to copy a link.',
           'Choose New invoice to raise another one.',
         ],
         tips: ['A posted invoice cannot be edited. Cancel it or raise a credit note.', 'The Page total row sums only what is shown on this page.'],
@@ -31,13 +32,14 @@ export const salesEntries: FeatureEntry[] = [
     hi: {
       title: 'बिक्री इनवॉइस',
       description: 'ग्राहकों को बनाए सभी टैक्स इनवॉइस, स्थिति, बकाया और कुल रकम के साथ।',
-      synonyms: ['बिक्री बिल', 'बीजक', 'बिक्री इनवॉइस', 'bikri bill', 'sales bill', 'invoice list'],
+      synonyms: ['बिक्री बिल', 'बीजक', 'बिक्री इनवॉइस', 'bikri bill', 'sales bill', 'invoice list', 'share invoice', 'whatsapp par bill bhejo', 'इनवॉइस भेजें'],
       guide: {
         steps: [
           'बाएँ मेन्यू से Sales खोलें। Invoices पहला टैब है।',
           'नंबर या ग्राहक से खोजें, या स्थिति, ग्राहक और तारीख से फ़िल्टर करें।',
           'Overdue चालू करके देय तारीख निकल चुके इनवॉइस देखें।',
           'इनवॉइस खोलकर देखें, कॉपी करें, ड्राफ़्ट बदलें, Post करें या रद्द करें।',
+          'इनवॉइस पर शेयर करें दबाकर उसे WhatsApp या ईमेल से भेजें, या लिंक कॉपी करें।',
           'नया इनवॉइस बनाने के लिए New invoice दबाएँ।',
         ],
         tips: ['पोस्ट हुआ इनवॉइस बदला नहीं जा सकता। उसे रद्द करें या क्रेडिट नोट बनाएँ।'],

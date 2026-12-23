@@ -91,6 +91,7 @@ async function printOf(client: PoolClient, companyId: string, s: SettingsRow): P
     terms: s.printTerms,
     footer: s.printFooter,
     watermarkPendingReview: s.printWatermarkPendingReview,
+    upiId: s.upiId,
   };
 }
 
@@ -307,6 +308,7 @@ export async function putPrint(ctx: SettingsCtx, body: PutPrintBody): Promise<Se
       throw new AppError('SETTINGS_BANK_ACCOUNT_INVALID', undefined, { fieldIssues: { bankAccountId: [{ code: 'INVALID' }] } });
     }
   }
+  const upiId = body.upiId === undefined ? before.upiId : body.upiId;
   await repo.updatePrint(ctx.client, ctx.companyId, ctx.actor.userId, {
     paperSize: body.paperSize,
     showLogo: body.showLogo,
@@ -317,8 +319,9 @@ export async function putPrint(ctx: SettingsCtx, body: PutPrintBody): Promise<Se
     terms: body.terms,
     footer: body.footer,
     watermarkPendingReview: body.watermarkPendingReview,
+    upiId,
   });
-  // No free text in the audit log: terms, footer and the signatory label appear only as "changed".
+  // No free text in the audit log: terms, footer, the signatory label and the UPI ID (often a phone number) appear only as "changed".
   await audit(ctx, AUDIT_ACTIONS.SETTINGS_PRINT_CHANGED, {
     from: {
       paperSize: before.printPaperSize,
@@ -339,6 +342,7 @@ export async function putPrint(ctx: SettingsCtx, body: PutPrintBody): Promise<Se
     signatoryLabelChanged: before.printSignatoryLabel !== body.signatoryLabel,
     termsChanged: before.printTerms !== body.terms,
     footerChanged: before.printFooter !== body.footer,
+    upiIdChanged: before.upiId !== upiId,
     version: before.version + 1,
   });
   return viewOf(ctx.client, ctx.companyId);
