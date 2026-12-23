@@ -17,6 +17,7 @@ import { clientRequestsRoutes } from './modules/client-requests/client-requests.
 import { consolidationRoutes } from './modules/consolidation/consolidation.routes.js';
 import { crmRoutes } from './modules/crm/crm.routes.js';
 import { customRolesRoutes } from './modules/custom-roles/custom-roles.routes.js';
+import { customerPortalRoutes } from './modules/customer-portal/customer-portal.routes.js';
 import { dashboardRoutes } from './modules/dashboard/dashboard.routes.js';
 import { documentsRoutes } from './modules/documents/documents.routes.js';
 import { expensesRoutes } from './modules/expenses/expenses.routes.js';
@@ -35,6 +36,7 @@ import { notificationsRoutes } from './modules/notifications/notifications.route
 import { numberingRoutes } from './modules/numbering/numbering.routes.js';
 import { partnersRoutes } from './modules/partners/partners.routes.js';
 import { payrollRoutes } from './modules/payroll/payroll.routes.js';
+import { platformAdminRoutes } from './modules/platform-admin/platform-admin.routes.js';
 import { platformAnalyticsRoutes } from './modules/platform-analytics/platform-analytics.routes.js';
 import { posRoutes } from './modules/pos/pos.routes.js';
 import { procurementRoutes } from './modules/procurement/procurement.routes.js';
@@ -67,6 +69,7 @@ import { rbacPlugin } from './plugins/rbac.plugin.js';
 import { securityPlugin } from './plugins/security.plugin.js';
 import { swaggerPlugin } from './plugins/swagger.plugin.js';
 import { tenancyPlugin } from './plugins/tenancy.plugin.js';
+import { usagePlugin } from './plugins/usage.plugin.js';
 
 /**
  * Builds (but does not start listening on) a fully-configured Fastify
@@ -103,6 +106,7 @@ export function buildApp(): FastifyInstance {
   void app.register(tenancyPlugin);
   void app.register(rbacPlugin);
   void app.register(entitlementPlugin);
+  void app.register(usagePlugin);
 
   void app.register(healthRoutes, { prefix: API_PREFIX });
   void app.register(authRoutes, { prefix: API_PREFIX });
@@ -137,6 +141,7 @@ export function buildApp(): FastifyInstance {
   void app.register(caWorkspaceRoutes, { prefix: API_PREFIX });
   void app.register(tasksRoutes, { prefix: API_PREFIX });
   void app.register(clientPortalRoutes, { prefix: API_PREFIX });
+  void app.register(customerPortalRoutes, { prefix: API_PREFIX });
   void app.register(documentsRoutes, { prefix: API_PREFIX });
   void app.register(gstRoutes, { prefix: API_PREFIX });
   void app.register(gstPlatformRoutes, { prefix: API_PREFIX });
@@ -146,6 +151,7 @@ export function buildApp(): FastifyInstance {
   void app.register(brandingRoutes, { prefix: API_PREFIX });
   void app.register(brandingPublicRoutes, { prefix: API_PREFIX });
   void app.register(platformAnalyticsRoutes, { prefix: API_PREFIX });
+  void app.register(platformAdminRoutes, { prefix: API_PREFIX });
   void app.register(partnersRoutes, { prefix: API_PREFIX });
   void app.register(supportAccessRoutes, { prefix: API_PREFIX });
   void app.register(subscriptionsRoutes, { prefix: API_PREFIX });

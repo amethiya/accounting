@@ -103,7 +103,7 @@ export async function resetFailedLogin(userId: string): Promise<void> {
 }
 
 export async function setPasswordHash(userId: string, passwordHash: string): Promise<void> {
-  await db.update(users).set({ passwordHash, updatedAt: new Date() }).where(eq(users.id, userId));
+  await db.update(users).set({ passwordHash, passwordExpiresAt: null, updatedAt: new Date() }).where(eq(users.id, userId));
 }
 
 export async function setMfaSecret(userId: string, encryptedSecret: string): Promise<void> {
@@ -441,4 +441,52 @@ export async function setInitialPassword(client: PoolClient, userId: string, pas
     [userId, passwordHash, fullName],
   );
   return rowCount === 1;
+}
+
+/**
+ * An account whose first password was made by someone else, on the caller's transaction. Null when the email is already
+ * used; the existing account is never touched.
+ */
+export async function insertSharedAccount(
+  client: PoolClient,
+  input: { email: string; fullName: string; phone: string | null; passwordHash: string; expiresAt: Date },
+): Promise<string | null> {
+  const { rows } = await client.query<{ id: string }>(
+    `INSERT INTO users (email, full_name, phone, status, password_hash, password_expires_at)
+     VALUES ($1, $2, $3, 'active', $4, $5)
+     ON CONFLICT DO NOTHING
+     RETURNING id`,
+    [input.email, input.fullName, input.phone, input.passwordHash, input.expiresAt],
+  );
+  return rows[0]?.id ?? null;
+}
+
+/** Replaces the password by a starting password, and lifts a lock-out. */
+export async function setStartingPassword(client: PoolClient, userId: string, passwordHash: string, expiresAt: Date): Promise<void> {
+  await client.query(
+    `UPDATE users SET password_hash = $2, password_expires_at = $3, failed_login_count = 0, locked_until = NULL, updated_at = now() WHERE id = $1`,
+    [userId, passwordHash, expiresAt],
+  );
+}
+
+/** On the caller's transaction, so an account made a moment ago in it is found too. */
+export async function findUserIdByEmail(client: PoolClient, email: string): Promise<string | null> {
+  const { rows } = await client.query<{ id: string }>('SELECT id FROM users WHERE lower(email) = lower($1)', [email]);
+  return rows[0]?.id ?? null;
+}
+
+/** M46: `suspended` = the platform stopped this person's sign-in. Somebody who never set a password goes back to `invited`. */
+export async function setSignInAllowed(client: PoolClient, userId: string, allowed: boolean): Promise<boolean> {
+  const { rowCount } = await client.query(
+    allowed
+      ? `UPDATE users SET status = CASE WHEN password_hash IS NULL THEN 'invited' ELSE 'active' END::user_status, updated_at = now() WHERE id = $1 AND status IN ('suspended', 'disabled')`
+      : `UPDATE users SET status = 'suspended', updated_at = now() WHERE id = $1 AND status IN ('active', 'invited')`,
+    [userId],
+  );
+  return (rowCount ?? 0) > 0;
+}
+
+export async function unlockAccount(client: PoolClient, userId: string): Promise<boolean> {
+  const { rowCount } = await client.query('UPDATE users SET locked_until = NULL, failed_login_count = 0, updated_at = now() WHERE id = $1 AND locked_until > now()', [userId]);
+  return (rowCount ?? 0) > 0;
 }

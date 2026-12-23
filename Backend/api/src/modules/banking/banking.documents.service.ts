@@ -945,3 +945,8 @@ async function validateHeaderWarnings(ctx: BankingCtx, id: string): Promise<{ wa
   if (!h || h.counterpartyKind !== 'party' || !new Decimal(h.onAccountAmount).gt(ZERO)) return { warnings: [] };
   return { warnings: [{ code: h.docType === 'receipt' ? 'BANKING_ADVANCE_NO_GST' : 'BANKING_ON_ACCOUNT', params: { amount: h.onAccountAmount } }] };
 }
+
+/** T-2731: how customers paid in a period (cash, UPI, bank transfer...), for the dashboard. */
+export async function receiptsByInstrument(ctx: { client: BankingCtx['client']; companyId: string }, q: { dateFrom: string; dateTo: string }) {
+  return repo.receiptsByInstrument(ctx.client, ctx.companyId, q.dateFrom, q.dateTo);
+}

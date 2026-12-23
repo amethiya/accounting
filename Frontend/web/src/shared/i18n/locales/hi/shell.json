@@ -148,6 +148,8 @@
       "manufacturing": "उत्पादन",
       "counter": "दुकान बिलिंग",
       "foreignCurrency": "विदेशी मुद्रा",
+      "papers": "कागज़ात",
+      "practicePapers": "ग्राहकों के कागज़ात",
       "tdsHeldBack": "ग्राहकों का काटा टैक्स"
     },
     "followUpsDue_one": "{{count}} फॉलो-अप देय",
@@ -155,7 +157,11 @@
     "requestsWaiting_one": "{{count}} अनुरोध आपकी प्रतीक्षा में",
     "requestsWaiting_other": "{{count}} अनुरोध आपकी प्रतीक्षा में",
     "practiceRequestsAnswered_one": "{{count}} क्लाइंट अनुरोध का जवाब आया",
-    "practiceRequestsAnswered_other": "{{count}} क्लाइंट अनुरोधों के जवाब आए"
+    "practiceRequestsAnswered_other": "{{count}} क्लाइंट अनुरोधों के जवाब आए",
+    "papersNew_one": "{{count}} नया कागज़",
+    "papersNew_other": "{{count}} नए कागज़ात",
+    "papersResend_one": "{{count}} कागज़ फिर से भेजना है",
+    "papersResend_other": "{{count}} कागज़ात फिर से भेजने हैं"
   },
   "sidebar": {
     "collapse": "Collapse",
@@ -186,7 +192,11 @@
     "modePractice": "प्रैक्टिस",
     "myCompaniesHeading": "मेरी कंपनियां",
     "clientsHeading": "क्लाइंट",
-    "firmsHeading": "फर्म"
+    "firmsHeading": "फर्म",
+    "recentHeading": "पिछली बार खोले",
+    "papersHeading": "नए कागज़ात",
+    "newPapers_one": "{{count}} नया",
+    "newPapers_other": "{{count}} नए"
   },
   "userMenu": {
     "account": "Account",

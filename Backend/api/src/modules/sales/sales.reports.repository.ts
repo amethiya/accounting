@@ -364,6 +364,27 @@ export async function customerTotals(client: PoolClient, f: CustomerFilter): Pro
   return rows[0] ?? { count: ZERO, invoice_count: ZERO, taxable: ZERO, tax: ZERO, total: ZERO, returns_total: ZERO, net_total: ZERO };
 }
 
+/** T-2731: posted net totals (invoices less credit notes) of these customers only, for the customer comparison chart. */
+export async function customerNetTotals(client: PoolClient, f: RangeArgs, customerIds: string[]): Promise<{ customer_id: string; net_total: string }[]> {
+  const { rows } = await client.query<{ customer_id: string; net_total: string }>(
+    `${CUSTOMER_CTE} SELECT customer_id, (total - returns_total)::text AS net_total FROM per_customer WHERE customer_id = ANY($4::uuid[])`,
+    [f.companyId, f.dateFrom, f.dateTo, customerIds],
+  );
+  return rows;
+}
+
+/** T-2731: posted invoice value before GST per place of supply, largest first. */
+export async function salesByPlaceOfSupply(client: PoolClient, f: RangeArgs): Promise<{ state_code: string; taxable: string }[]> {
+  const { rows } = await client.query<{ state_code: string; taxable: string }>(
+    `SELECT d.place_of_supply AS state_code, SUM(d.taxable_total)::text AS taxable
+       FROM sales_documents d
+      WHERE d.company_id = $1 AND d.doc_type = 'sales_invoice' AND d.status = 'posted' AND d.date BETWEEN $2::date AND $3::date
+      GROUP BY 1 ORDER BY SUM(d.taxable_total) DESC, 1`,
+    [f.companyId, f.dateFrom, f.dateTo],
+  );
+  return rows;
+}
+
 // ------------------------------------------------------------ quotation register
 
 export interface QuotationRowRecord {

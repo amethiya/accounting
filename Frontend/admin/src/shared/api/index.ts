@@ -12,3 +12,4 @@ export * from './people.js';
 export * from './supportAccess.js';
 export * from './websiteLeads.js';
 export * from './plans.js';
+export * from './customers.js';

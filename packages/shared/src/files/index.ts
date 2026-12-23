@@ -14,9 +14,9 @@ import { reviewActor } from '../review/read.js';
 /** Folders a person files a paper into. */
 export const FILE_STORE_FOLDERS = ['registration', 'tax_returns', 'financials', 'agreements', 'loans', 'insurance', 'other'] as const;
 /** Folders that fill themselves from the rest of the app. */
-export const FILE_AUTO_FOLDERS = ['purchase_papers', 'expense_receipts', 'bank_statements', 'gst_2b', 'request_files'] as const;
+export const FILE_AUTO_FOLDERS = ['purchase_papers', 'expense_receipts', 'bank_statements', 'gst_2b', 'request_files', 'customer_uploads'] as const;
 export const FILE_FOLDERS = [...FILE_STORE_FOLDERS, ...FILE_AUTO_FOLDERS] as const;
-export const FILE_SOURCES = ['store', 'purchase', 'expense', 'statement', 'gst', 'request'] as const;
+export const FILE_SOURCES = ['store', 'purchase', 'expense', 'statement', 'gst', 'request', 'portal'] as const;
 
 /** Papers in these folders show profit figures, so they follow the same keys as the profit reports. */
 export const FILE_PROFIT_FOLDERS: readonly FileStoreFolder[] = ['tax_returns', 'financials'];

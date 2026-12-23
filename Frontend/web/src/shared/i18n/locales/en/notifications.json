@@ -61,6 +61,14 @@
       "due": {
         "label": "Something is due",
         "hint": "Requests, payment follow-ups, bills, unpaid invoices and GST returns. Checked every morning."
+      },
+      "papers_new": {
+        "label": "A customer sends papers",
+        "hint": "New bills, statements or documents are waiting in your papers inbox."
+      },
+      "papers_resend": {
+        "label": "A paper is needed again",
+        "hint": "Your accountant could not use a paper you sent."
       }
     }
   },
@@ -105,6 +113,10 @@
     "practice_gst_due_one": "{{returnType}} is due on {{dueOn}}: {{count}} client is not marked as filed",
     "practice_gst_due_other": "{{returnType}} is due on {{dueOn}}: {{count}} clients are not marked as filed",
     "practice_gst_overdue_one": "{{returnType}} was due on {{dueOn}}: {{count}} client is not marked as filed",
-    "practice_gst_overdue_other": "{{returnType}} was due on {{dueOn}}: {{count}} clients are not marked as filed"
+    "practice_gst_overdue_other": "{{returnType}} was due on {{dueOn}}: {{count}} clients are not marked as filed",
+    "papers_sent_one": "{{count}} new paper from your customer",
+    "papers_sent_other": "{{count}} new papers from your customer",
+    "papers_resend_one": "Your accountant asks you to send {{count}} paper again",
+    "papers_resend_other": "Your accountant asks you to send {{count}} papers again"
   }
 }

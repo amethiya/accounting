@@ -1677,3 +1677,23 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-5502 · Certificate and tax statement are ticked by hand — reading them from the government needs outside access (phase 2).
 - T-5503 · Only partly paid documents count as small balances, and one journal per party — matches how the existing one-by-one write-off is matched.
 - T-5502 · Recording tax and tax payments now respects approval limits by amount, as other vouchers do; it saves a draft when a limit applies — it used to post past the limit.
+- T-5501 · A mobile number is a login name kept as an address under a reserved domain — sign-in, lockout and audit stay one path, and no mail goes to it.
+- T-5501 · The first password lasts 14 days and must be replaced at the first sign-in — it travels over WhatsApp.
+- T-5501 · Sending the same file twice leaves it out and says so — customers resend whole folders.
+- T-5501 · The side menu folds while a paper is open beside a bill — both need the room on a laptop.
+
+## M46 (admin portal: customers, income and use)
+- M46 · `modules/platform-admin` reads other modules' tables directly, read-only — one list joins firms, plans, people and use; changes still go through the owning module.
+- M46 · Use is counted after each answer, in memory, and written every 30 seconds — no request waits for it; a crash loses at most half a minute of counts.
+- M46 · Counted in our own table, no outside analytics service — customer activity stays in our database.
+- M46 · A firm is "quiet" after 14 days without use — long enough to skip a holiday week.
+- M46 · The home page's area cards show only to people who see no numbers — they repeat the menu.
+
+## Dashboard charts (T-2731 to T-2733)
+- T-2731 · One answer shape and one component for every chart — a new chart is a loader and a line, not a new screen.
+- T-2731 · Six company charts are on at first and four are off (GST by month, sales by state, ways to pay, stock) — a first look stays readable; the rest are one tick away.
+- T-2731 · Money moved between a company's own accounts counts as neither money in nor money out — otherwise a transfer looks like income.
+- T-2731 · "Open work by person" only for those who may manage the firm's tasks — staff do not see how much colleagues have.
+- T-2731 · The client home shows the business charts too, without the second row of tiles — before, an owner whose accountant keeps the books saw no charts.
+- T-2732 · The choice of cards belongs to the person and is the same for every company — an accountant with many clients sets it once.
+- T-2733 · Admin income by month is money received (bills paid), and busy firms are ranked by what they saved in 30 days, never by person.

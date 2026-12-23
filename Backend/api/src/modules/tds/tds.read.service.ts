@@ -26,7 +26,6 @@ import { Decimal } from 'decimal.js';
 
 import * as repo from './tds.repository.js';
 import type { TdsCtx } from './tds.types.js';
-import { AppError } from '../../common/errors.js';
 import * as accountingService from '../accounting/accounting.service.js';
 import * as journal from '../banking/banking.journal.service.js';
 import * as onAccount from '../banking/banking.on-account.service.js';

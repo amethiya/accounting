@@ -507,3 +507,15 @@ export async function listDraftsInRange(client: PoolClient, companyId: string, d
   );
   return rows.map((r) => ({ docType: r.doc_type, id: r.id }));
 }
+
+/** T-2731: posted receipts from customers and other parties, by how they were paid, largest first. */
+export async function receiptsByInstrument(client: PoolClient, companyId: string, from: string, to: string): Promise<{ instrument: BankingInstrument; amount: string }[]> {
+  const { rows } = await client.query<{ instrument: BankingInstrument; amount: string }>(
+    `SELECT instrument, SUM(amount)::text AS amount
+       FROM banking_documents
+      WHERE company_id = $1 AND doc_type = 'receipt' AND status = 'posted' AND counterparty_kind = 'party' AND date BETWEEN $2::date AND $3::date
+      GROUP BY 1 ORDER BY SUM(amount) DESC, 1`,
+    [companyId, from, to],
+  );
+  return rows;
+}
