@@ -1,11 +1,13 @@
 ---
 tags: [module, backend, platform]
-status: not-started
+status: in-review
 ---
 
 # Subscriptions
 
 **Re-plan 2026-10-21:** now in scope (M26, step 22): wholesale plans (platform → partner) and retail plans (partner → clients, see [[Partner Client Billing]]), entitlement plugin after RBAC, limits, trials, and a mock payment gateway behind an interface. See `docs/product-plan.md` §5.
+
+**As built (2026-12-23, T-2201 to T-2204):** plans with a fixed price plus a price per client, trials, limits, bills, nightly renewals and a mock gateway. Checks run in `plugins/entitlement.plugin.ts` after [[RBAC]]; posting is checked in [[Accounting]], GST figures in the GST routes. A customer with no plan is not limited. Details: `docs/features/subscriptions-entitlements/v2.md`. The text below is the PRD background.
 
 **Purpose (PRD §4.17, "plans decide which features and limits each company gets"):** Plans, feature flags, usage limits per company/partner. Two separate gates apply together: the **plan** decides which features a company has at all; the **role** decides which of those features a given user may touch (PRD §2.6, see [[RBAC]]). If a plan doesn't include Inventory, nobody sees it — not even the Owner.
 
@@ -47,7 +49,7 @@ Admin can also: create/edit plans, set plan-based features and limits (companies
 
 **Admin Portal capabilities named alongside plans (PRD §4.17):** the same "Admin CAN" list that covers plan CRUD also names "manage global settings (invoice series defaults, tax library, GSP credentials, WhatsApp/SMTP keys — encrypted) · platform-wide usage & audit · support access with consent." These aren't plan-management per se and don't map cleanly onto any module in HANDOFF §3.2's list (not `plans`, not `branding`) — flagged as a real gap in `docs/open-questions.md`, worth an `architect` call before Phase 8 ticket-writing splits this section into tickets.
 
-**Status:** Not started — PRD M6 / Phase 8. Structure and mechanism are now known (above); final tier names, exact prices, and precise gated-feature lists per tier are still open (`docs/open-questions.md` #2). What "limited access" means for a CA on a free client (§2.7) is also unspecified — see the open question below.
+**Status:** Built, review pending. Structure and mechanism are now known (above); final tier names, exact prices, and precise gated-feature lists per tier are still open (`docs/open-questions.md` #2). What "limited access" means for a CA on a free client (§2.7) is also unspecified — see the open question below.
 
 **Portal:** Admin Portal — plan CRUD, feature flags and limits are platform administration (HANDOFF §4.3 lists `plans`); the user portal only *reads* plan state via [[Permission-Aware UI]]'s lock-with-upgrade-prompt. One wrinkle: PRD §4.12's CA "manage client subscriptions" surface lives in web and calls this admin-owned service.
 

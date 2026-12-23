@@ -118,7 +118,8 @@
     "tds": "TDS और TCS",
     "budget": "बजट",
     "imports": "बहीखाते लाना",
-    "exports": "बहीखाते बाहर ले जाना"
+    "exports": "बहीखाते बाहर ले जाना",
+    "plans": "प्लान और बिलिंग"
   },
   "entity": {
     "company": "कंपनी",
@@ -157,7 +158,9 @@
     "tds_settings": "TDS सेटिंग",
     "budget": "बजट",
     "cost_centre": "लागत केंद्र",
-    "book_import": "पुराने बहीखातों का इम्पोर्ट"
+    "book_import": "पुराने बहीखातों का इम्पोर्ट",
+    "subscription": "सब्सक्रिप्शन",
+    "billing_invoice": "प्लान का बिल"
   },
   "action": {
     "documents_file_added": "फ़ाइल जोड़ी गई",
@@ -248,7 +251,14 @@
     "imports_books_completed": "पुराने बहीखाते लाए गए",
     "imports_books_discarded": "इम्पोर्ट हटाया",
     "imports_books_undone": "इम्पोर्ट वापस लिया",
-    "exports_books_exported": "बहीखाते डाउनलोड किए"
+    "exports_books_exported": "बहीखाते डाउनलोड किए",
+    "plans_subscription_created": "ग्राहक को प्लान दिया",
+    "plans_subscription_changed": "ग्राहक का प्लान बदला",
+    "plans_subscription_ended": "ग्राहक से प्लान हटाया",
+    "plans_bill_issued": "प्लान का बिल बना",
+    "plans_bill_paid": "प्लान के बिल का भुगतान हुआ",
+    "plans_bill_voided": "प्लान का बिल रद्द हुआ",
+    "plans_bill_payment_unapplied": "भुगतान मिला पर किसी बिल से मेल नहीं खाया"
   },
   "field": {
     "gstin": "GSTIN",

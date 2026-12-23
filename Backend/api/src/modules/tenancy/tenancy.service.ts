@@ -51,6 +51,7 @@ import * as inventoryProvisioning from '../inventory/inventory.provisioning.js';
 import * as mastersService from '../masters/masters.service.js';
 import * as rbacService from '../rbac/rbac.service.js';
 import * as settingsProvisioning from '../settings/settings.provisioning.js';
+import { assertCanAddCompany, assertCanReactivateCompany } from '../subscriptions/subscriptions.entitlements.js';
 
 /**
  * Who performed a mutating tenancy call, for the audit entry (B6, T-0205).
@@ -395,6 +396,7 @@ export async function insertCompanyWithDefaults(
   audit: { scopeType: TenancyContext['scopeType']; scopeId: string | null },
   actor: Actor,
 ): Promise<repo.CompanyRow> {
+  await assertCanAddCompany(client, input.partnerId ?? null);
   const company = await repo.insertCompany(client, input);
   await setSessionVars(client, { userId, ...vars, companyId: company.id, caFirmId: null });
   await recordOn(
@@ -542,6 +544,7 @@ export async function updateCompany(
   }
 
   if (currentTenancy.companyId === companyId) {
+    if (patch.status === 'active') await assertCanReactivateCompany(client, companyId);
     updated = await withCompanyDbErrors(() => repo.updateCompany(client, companyId, patch));
     auditScope = { scopeType: 'company', scopeId: companyId };
   } else {
@@ -549,6 +552,8 @@ export async function updateCompany(
     // separate allow/deny branch on `myAdminScope`.
     const adminScope = await actingAdminScope(client, userId, currentTenancy);
     if (!adminScope) throw companyForbidden();
+    // After the reach check, and only for the partner's own company: the update below refuses any other without a reason.
+    if (patch.status === 'active') await assertCanReactivateCompany(client, companyId, adminScope.scopeType === 'partner' ? adminScope.partnerId : undefined);
     const vars =
       adminScope.scopeType === 'platform'
         ? { scopeType: 'platform' as const, companyId: null, partnerId: null }

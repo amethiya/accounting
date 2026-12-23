@@ -1,3 +1,4 @@
+import { planFeatureForPath } from '@books/shared';
 import type { FeatureEntry } from '@books/shared/feature-registry';
 
 export type FeatureAccess = 'open' | 'turnedOff' | 'locked' | 'planned' | 'hidden';
@@ -33,6 +34,7 @@ export function resolveFeatureAccess(entry: FeatureEntry, ctx: FeatureAccessCont
     if (enabled === undefined) return 'hidden';
     if (!enabled) return ctx.canEditFeatures ? 'turnedOff' : 'hidden';
   }
-  if (entry.entitlementKey && !ctx.entitled(entry.entitlementKey)) return 'locked';
+  const planFeature = entry.entitlementKey ?? (entry.route ? planFeatureForPath(entry.route) : null);
+  if (planFeature && !ctx.entitled(planFeature)) return 'locked';
   return 'open';
 }

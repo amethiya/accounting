@@ -459,6 +459,39 @@ Small and medium decisions are in `DECISIONS.md`. Full option wording for each I
 - **Status:** `built-on-recommendation` (was blocked; unblocked 2026-10-24 evening)
 - **Affects:** M26 seat counting
 
+### 40a. Q-PLAN-12 · What happens to a customer without a plan?
+
+- A. Nothing is limited and nothing is billed; our team gives the first plan **(recommended)**
+- B. Read-only until a plan is chosen
+- C. Everyone starts on a trial automatically
+
+- **Recommendation:** A. Existing customers keep working on the day this goes live.
+- **Why it is big:** Revenue; until a plan is given, use is free.
+- **Status:** `built-on-recommendation` (2026-12-23, artifact sync pending)
+- **Affects:** T-2202, T-2203
+
+### 40b. Q-PLAN-13 · An accounting firm does not pay. What about its clients?
+
+- A. The firm's people can only read; the clients' own users carry on **(recommended)**
+- B. The firm and all its clients can only read
+- C. Only a warning
+
+- **Recommendation:** A. A business should not lose its books because its accountant is late.
+- **Why it is big:** Pricing and access.
+- **Status:** `built-on-recommendation` (2026-12-23, artifact sync pending)
+- **Affects:** T-2202
+
+### 40c. Q-PLAN-14 · Price when a plan changes in the middle of a paid period.
+
+- A. No part-period sums: the new price starts with the next bill **(recommended)**
+- B. Charge or credit the difference for the remaining days
+
+- **Recommendation:** A. Easy to explain, and no credit notes.
+- **Why it is big:** Pricing.
+- **Status:** `built-on-recommendation` (2026-12-23, artifact sync pending)
+- **As built:** a free plan has no paid time, so an upgrade from it starts as soon as its bill is paid.
+- **Affects:** T-2203
+
 ## White-label (M27, M44)
 
 ### 41. Q-WL-01 · Partner domains.

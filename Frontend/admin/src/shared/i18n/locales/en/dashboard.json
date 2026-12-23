@@ -49,12 +49,6 @@
     "title": "Admin areas",
     "description": "Every area of the admin portal and what it is for.",
     "empty": "No admin areas available.",
-    "plans": {
-      "description": "Define subscription plans and decide which features each plan includes.",
-      "bullet1": "Create plans with a price, billing period and limits",
-      "bullet2": "Switch features on or off for each plan",
-      "bullet3": "See which companies and partners are on which plan"
-    },
     "branding": {
       "description": "Control how the product looks for each partner: logo, colours and wording.",
       "bullet1": "Upload a logo and pick brand colours for a partner",
