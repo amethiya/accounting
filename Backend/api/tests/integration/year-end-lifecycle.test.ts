@@ -162,6 +162,16 @@ describe('closing', () => {
     expect(res.body).toMatchObject({ matches: true, differences: [] });
   });
 
+  it('hides the profit and the carry-forward figures from a role without them', async () => {
+    const operator = await loginAs(app, 'data-entry-operator');
+    const seen = await call('get', `${year()}/year-end`, operator);
+    expect(seen.status).toBe(200);
+    expect(yearEndOverview.parse(seen.body)).toMatchObject({ result: null, closing: { netProfit: null, closingStock: null } });
+    const proof = await call('get', `${year()}/carry-forward`, operator);
+    expect(proof.status).toBe(403);
+    expect(reason(proof)).toBe('RBAC_PERMISSION_MISSING');
+  });
+
   it('exports a final workbook only after confirmation, and records it', async () => {
     const refused = await call('post', '/reports/itr-pack/export').send({ financialYearId: fyId });
     expect(refused.status).toBe(400);
