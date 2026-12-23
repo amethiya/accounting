@@ -108,6 +108,49 @@
     "clients": "Clients",
     "clientCounts": "{{active}} active, {{closed}} closed"
   },
+  "domain": {
+    "title": "Own web address",
+    "description": "Let this firm's people and clients open the app at the firm's own address, such as books.sharma.in.",
+    "default": "Always works:",
+    "none": "No own address yet.",
+    "field": "Web address",
+    "hint": "Use a part in front of the firm's domain, such as books.sharma.in, so its website keeps working.",
+    "placeholder": "books.sharma.in",
+    "invalid": "Enter an address such as books.sharma.in.",
+    "save": "Save address",
+    "notReady": "The app is not online yet",
+    "notReadyHint": "A firm's own address can be connected once the app has its public web address.",
+    "status": {
+      "waiting": "Waiting for the records",
+      "connected": "Connected",
+      "problem": "Needs attention"
+    },
+    "statusHint": {
+      "waiting": "Add these two records where the domain was bought, then press Check now. It can take a few hours before they are visible.",
+      "connected": "People see the firm's look at this address, and links in emails use it. Keep both records in place.",
+      "problem": "A record was missing at the last check. Put it back within three days, or links go back to the address that always works."
+    },
+    "record": {
+      "route": "Record 1: sends visitors to the app",
+      "owner": "Record 2: proves the domain is the firm's",
+      "type": "Type",
+      "name": "Name",
+      "value": "Value",
+      "found": "Found",
+      "missing": "Not found yet"
+    },
+    "copy": "Copy {{what}}",
+    "copied": "Copied",
+    "copyFailed": "Could not copy. Select the text and copy it yourself.",
+    "check": "Check now",
+    "lastChecked": "Last checked {{when}}",
+    "nowConnected": "The address is connected",
+    "notYet": "Not all records are visible yet. Try again later.",
+    "remove": "Remove address",
+    "removeTitle": "Remove {{hostname}}?",
+    "removeBody": "People can no longer open the app there. They use {{url}} instead.",
+    "removed": "Address removed"
+  },
   "firms": {
     "title": "Firm and clients",
     "description": "The accounting firm that keeps the clients' books.",

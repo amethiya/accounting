@@ -20,6 +20,7 @@ export type Params = Record<string, string | number>;
 export type T = (key: AppKey, params?: Params) => string;
 
 const i18n = i18next.createInstance();
+let productName: string = brandFile.name;
 
 export function initI18n(language: string | null | undefined): void {
   if (i18n.isInitialized) return;
@@ -30,9 +31,18 @@ export function initI18n(language: string | null | undefined): void {
     defaultNS: 'app',
     resources: { en: { app: en, ...webWording.en }, hi: { app: hi, ...webWording.hi } },
     initAsync: false,
-    interpolation: { escapeValue: false, defaultVariables: { productName: brandFile.name } },
+    interpolation: { escapeValue: false, defaultVariables: { productName } },
     react: { useSuspense: false },
   });
+}
+
+/** The name the app calls itself by. Text on screen follows at once. */
+export function setProductName(name: string): void {
+  productName = name;
+  const { interpolation } = i18n.options;
+  if (!interpolation) return;
+  interpolation.defaultVariables = { ...interpolation.defaultVariables, productName: name };
+  i18n.emit('languageChanged', i18n.language);
 }
 
 export const setLanguage = (language: Language): Promise<unknown> => i18n.changeLanguage(language);

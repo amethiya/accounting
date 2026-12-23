@@ -6,6 +6,8 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vites
 import './helpers/files-env.js';
 import { demoEmail, DEMO_PASSWORD } from './helpers/live-env.js';
 import { readyTestApp } from './helpers/test-app.js';
+import type * as DbClient from '../../src/db/client.js';
+import type * as BrandingDomains from '../../src/modules/branding/branding.domains.service.js';
 
 /** T-5601: a partner's own web address, and the partner's brand after signing in. DNS answers come from `records`. */
 process.env['PLATFORM_BASE_DOMAIN'] = 'app.test';
@@ -15,8 +17,8 @@ process.env['PARTNER_DOMAIN_TARGET'] = 'connect.app.test';
 let app: FastifyInstance;
 let db: Client;
 let superToken: string;
-let branding: typeof import('../../src/modules/branding/branding.domains.service.js');
-let pool: typeof import('../../src/db/client.js').pool;
+let branding: typeof BrandingDomains;
+let pool: typeof DbClient.pool;
 
 const run = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`;
 const PASSWORD = 'Partner@Owner98765';

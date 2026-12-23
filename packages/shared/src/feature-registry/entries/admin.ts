@@ -445,6 +445,49 @@ export const ADMIN_FEATURES: FeatureEntry[] = [
     },
   },
   {
+    id: 'admin.brand.own_address',
+    portal: 'admin',
+    kind: 'action',
+    category: 'brand',
+    status: 'available',
+    route: '/partners',
+    mode: 'any',
+    allOf: ['company.view', 'branding.view'],
+    related: ['admin.commercial.partners', 'admin.brand.branding'],
+    text: {
+      en: {
+        title: 'Own web address',
+        description: "Let a firm's people and clients open the app at the firm's own address, such as books.sharma.in.",
+        synonyms: ['own domain', 'custom domain', 'own web address', 'firm website address', 'connect domain', 'DNS records', 'CNAME', 'white label domain', 'use my own domain'],
+        keywords: ['domain', 'url', 'TXT record', 'hosting'],
+        guide: {
+          steps: [
+            'Open Partners and click the firm.',
+            'Under Own web address, type the address and click Save address.',
+            'Copy the two records shown and add them where the domain was bought.',
+            'Come back later and click Check now. The address works once both records are found.',
+          ],
+          tips: ['New records can take a few hours to be visible.', 'The address the firm already has keeps working too.'],
+        },
+      },
+      hi: {
+        title: 'अपना वेब पता',
+        description: 'फर्म के लोग और क्लाइंट ऐप को फर्म के अपने पते पर खोल सकें, जैसे books.sharma.in।',
+        synonyms: ['अपना डोमेन', 'कस्टम डोमेन', 'अपना वेब पता', 'डोमेन जोड़ें', 'DNS रिकॉर्ड', 'own domain', 'custom domain'],
+        keywords: ['डोमेन', 'यूआरएल'],
+        guide: {
+          steps: [
+            'पार्टनर खोलें और फर्म पर क्लिक करें।',
+            'अपना वेब पता में पता लिखें और पता सहेजें पर क्लिक करें।',
+            'दिखाए गए दो रिकॉर्ड कॉपी करें और वहाँ जोड़ें जहाँ से डोमेन खरीदा था।',
+            'बाद में लौटकर अभी जाँचें पर क्लिक करें। दोनों रिकॉर्ड मिलते ही पता चलने लगता है।',
+          ],
+          tips: ['नए रिकॉर्ड दिखने में कुछ घंटे लग सकते हैं।', 'फर्म का पहले वाला पता भी चलता रहता है।'],
+        },
+      },
+    },
+  },
+  {
     id: 'admin.commercial.partner_create',
     portal: 'admin',
     kind: 'action',
