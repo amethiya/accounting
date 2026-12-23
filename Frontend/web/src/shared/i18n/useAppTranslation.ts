@@ -181,3 +181,4 @@ export type AssetsT = TFunction<typeof ASSETS_NAMESPACES>;
 
 export function useAssetsTranslation() {
   return useTranslation(ASSETS_NAMESPACES);
+}
