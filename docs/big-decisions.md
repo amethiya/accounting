@@ -1096,3 +1096,23 @@ Small and medium decisions are in `DECISIONS.md`. Full option wording for each I
 - **Why it is big:** an owner can change who has access to the books, the firm included.
 - **Status:** `built-on-recommendation`
 - **Affects:** M4, M39.
+
+### 95. Q-CAF-01 · Which layout does the CA format balance sheet follow?
+
+- A. ICAI's guidance note for non-corporate entities (August 2023), for proprietors and partnerships; companies and LLPs see a warning **(recommended)**
+- B. Separate layouts for companies (Schedule III) and LLPs as well
+
+- **Recommendation:** A, as the PO asked. B is a second and third layout on the same figures.
+- **Why it is big:** the statement goes to banks and tax offices. A CA must check it.
+- **Status:** `built-on-recommendation`
+- **Affects:** M9, M11, M47.
+
+### 96. Q-FEE-01 · Who in an accounting firm sees what clients pay?
+
+- A. Only the firm's owner **(recommended)**
+- B. Managers too
+
+- **Recommendation:** A.
+- **Why it is big:** fees are the firm's private business.
+- **Status:** `built-on-recommendation`
+- **Affects:** M18, M43.

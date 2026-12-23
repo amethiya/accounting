@@ -1690,3 +1690,16 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-2731 · The client home shows the business charts too, without the second row of tiles — before, an owner whose accountant keeps the books saw no charts.
 - T-2732 · The choice of cards belongs to the person and is the same for every company — an accountant with many clients sets it once.
 - T-2733 · Admin income by month is money received (bills paid), and busy firms are ranked by what they saved in 30 days, never by person.
+
+## Tools for accounting firms (T-5801 to T-5804)
+- T-5801 · The CA format places the ordinary balance sheet's own figures, it does not compute any — the two reports can never disagree.
+- T-5801 · Last year's column is the opening balances in the first year of the books — they are last year's closing figures.
+- T-5801 · A customer advance or an overdrawn bank moves to the other side instead of showing as negative — ICAI's layout has no negative assets; the total may be higher than in the ordinary report.
+- T-5801 · Interest and remuneration of owners are recognised by the name of the expense ledger; unclear entries are named, not guessed.
+- T-5801 · Accounting policies and other written notes start empty — we do not invent wording for an accountant.
+- T-5802 · Only the firm's owner sees fees, and the firm's log carries no amounts.
+- T-5802 · Fee invoices are drafts unless "Finish them now" is chosen; nothing is sent to clients.
+- T-5802 · One client that cannot be billed is skipped and named; the others go through.
+- T-5803 · GSTR-9 need comes from sales by PAN against the year's limits in `gst_rules`; the board shows over or under, not the figure.
+- T-5803 · Marking a yearly return as filed needs `gst.approve`, like the monthly ones.
+- T-5804 · A step is a name and a tick; no alert on comments; repeating work does not carry steps.

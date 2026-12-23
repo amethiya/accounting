@@ -51,3 +51,5 @@ So Auditor gets full view + export everywhere (matches HANDOFF §5.3's "view + e
 **Web:** Reports centre at `/reports`, pages under `/reports/*` and `/inventory/reports/*`.
 
 **Build sequence:** Core set lands with Phase 3 (Books through Sales/Purchase); GST reports with Phase 5; Inventory reports with Phase 7 (HANDOFF §8) — roadmap §4.1 doesn't consolidate this module into one phase.
+
+**CA format (2026-12-23, not reviewed):** the balance sheet in ICAI's layout for non-corporate entities, built from the figures of the ordinary one ([[Accounting]]). `docs/features/reports/v4.md`.

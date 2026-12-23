@@ -49,3 +49,5 @@ Multi-client dashboard, CA firm roles & client assignment, [[Tasks]] & to-do, do
 **Portal:** User Portal — a tenant workspace (HANDOFF §4.3 lists `ca-workspace` under `apps/web`), not platform administration.
 
 **Build sequence:** Phase 6 (HANDOFF §8 / roadmap §4.1); gates Project & Job Costing's 6.5 slot and Loan & EMI Tracker's personal-loan view follow-on.
+
+**Tools added 2026-12-23 (not reviewed):** monthly fees billed in one press ([[Sales]] makes the invoices in the firm's own company), yearly GST return tracker ([[GST]]), steps and comments on tasks ([[Tasks]]). `docs/features/ca-workspace/v3.md`.
