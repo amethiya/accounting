@@ -111,6 +111,8 @@ export type NavLeafId =
   | 'practiceTasks'
   | 'practiceTeam'
   | 'fixedAssets'
+  | 'loans'
+  | 'leads'
   | 'settings';
 
 /** A specialist feature, gated straight on its company switch (`GET /settings/document-defaults`). */
@@ -225,6 +227,7 @@ export const NAV_SECTIONS: NavSection[] = [
       { id: 'challans', path: '/sales/challans', permission: 'sales.view', feature: 'sales.deliveryChallans' },
       { id: 'creditNotes', path: '/sales/credit-notes', permission: 'sales.view' },
       { id: 'recurringInvoices', path: '/sales/recurring', permission: 'sales.view', feature: 'sales.recurringInvoices' },
+      { id: 'leads', path: '/leads/board', permission: 'crm.view', feature: 'module.crm', matchPrefixes: ['/leads'] },
       { id: 'customers', path: '/masters/customers', permission: 'masters.view' },
     ],
   },
@@ -262,6 +265,7 @@ export const NAV_SECTIONS: NavSection[] = [
       { id: 'reconciliation', path: '/banking/reconciliation', permission: 'banking.view' },
       { id: 'bankStatements', path: '/statement', permission: 'statement.view' },
       { id: 'bankAccounts', path: '/masters/bank-accounts', permission: 'masters.view' },
+      { id: 'loans', path: '/loans/list', permission: 'loans.view', feature: 'module.loans', matchPrefixes: ['/loans'] },
     ],
   },
   {

@@ -1,0 +1,124 @@
+{
+  "page": {
+    "title": "Sales leads",
+    "description": "People who may buy from you, and what to do next for each."
+  },
+  "tab": {
+    "board": "Board",
+    "list": "All leads",
+    "followUps": "Follow-ups",
+    "report": "Results",
+    "stages": "Stages"
+  },
+  "status": {
+    "open": "Open",
+    "won": "Won",
+    "lost": "Lost",
+    "all": "All"
+  },
+  "source": {
+    "referral": "Referral",
+    "website": "Website",
+    "walk_in": "Walk-in",
+    "phone": "Phone call",
+    "advert": "Advert",
+    "social": "Social media",
+    "event": "Event",
+    "other": "Other"
+  },
+  "activityKind": {
+    "note": "Note",
+    "call": "Call",
+    "meeting": "Meeting",
+    "message": "Message",
+    "follow_up": "Follow-up"
+  },
+  "field": {
+    "name": "Name of person or business",
+    "contactName": "Contact person",
+    "phone": "Phone",
+    "email": "Email",
+    "city": "City",
+    "source": "How they found you",
+    "owner": "Handled by",
+    "expectedValue": "Likely value",
+    "expectedOn": "Likely to buy by",
+    "notes": "Notes",
+    "stage": "Stage",
+    "next": "Next follow-up",
+    "status": "Status",
+    "code": "Code",
+    "customer": "Customer",
+    "lostReason": "Why was it lost?",
+    "items": "What they want"
+  },
+  "list": {
+    "new": "Add lead",
+    "search": "Search by name, phone or email",
+    "mine": "Only mine",
+    "emptyTitle": "No leads here",
+    "emptyBody": "Add someone who asked about your products or services."
+  },
+  "board": {
+    "move": "Move {{name}} to",
+    "empty": "Nothing here"
+  },
+  "detail": {
+    "back": "All leads",
+    "edit": "Edit",
+    "move": "Change stage",
+    "activity": "What happened",
+    "addActivity": "Add",
+    "noActivity": "Nothing noted yet",
+    "note": "What was said or agreed",
+    "kind": "Type",
+    "dueOn": "Do it on",
+    "done": "Mark done",
+    "doneOn": "Done {{date}}",
+    "history": "Stage history",
+    "quotation": "Open quotation",
+    "by": "{{name}}, {{date}}"
+  },
+  "convert": {
+    "action": "Won: make customer",
+    "title": "Turn this lead into a customer",
+    "body": "The lead is marked won and its details become a customer record.",
+    "existing": "Existing customer",
+    "existingHint": "Leave blank to create a new customer from this lead.",
+    "gstin": "GSTIN, if they have one",
+    "quotation": "Also start a draft quotation with the items above",
+    "done": "Customer ready"
+  },
+  "followUps": {
+    "empty": "No follow-ups waiting",
+    "overdue": "Late",
+    "done": "Done"
+  },
+  "stages": {
+    "new": "Add stage",
+    "edit": "Edit stage",
+    "name": "Stage name",
+    "position": "Place in the order",
+    "active": "In use",
+    "leads": "Leads",
+    "hidden": "Not used"
+  },
+  "report": {
+    "from": "From",
+    "to": "To",
+    "leads": "New leads",
+    "won": "Won",
+    "lost": "Lost",
+    "wonValue": "Value won",
+    "winRate": "Share won",
+    "funnel": "How far leads got",
+    "reached": "Leads that reached it",
+    "bySource": "By where they came from",
+    "byOwner": "By person",
+    "lostReasons": "Why leads were lost",
+    "reason": "Reason",
+    "nobody": "Nobody",
+    "empty": "No leads in this period"
+  },
+  "what": "leads"
+}

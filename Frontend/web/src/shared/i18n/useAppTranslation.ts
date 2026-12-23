@@ -190,6 +190,26 @@ export function useAssetsTranslation() {
   return useTranslation(ASSETS_NAMESPACES);
 }
 
+/** Namespaces the Loans screens read: their own strings, enum labels, generic actions, field-error codes and error reasons. */
+export const LOANS_NAMESPACES = ['loans', 'enums', 'common', 'validation', 'errors'] as const;
+
+/** `t` as the Loans screens receive it. Keys are written with the namespace prefix. */
+export type LoansT = TFunction<typeof LOANS_NAMESPACES>;
+
+export function useLoansTranslation() {
+  return useTranslation(LOANS_NAMESPACES);
+}
+
+/** Namespaces the Leads screens read: their own strings, enum labels, generic actions, field-error codes and error reasons. */
+export const LEADS_NAMESPACES = ['leads', 'enums', 'common', 'validation', 'errors'] as const;
+
+/** `t` as the Leads screens receive it. Keys are written with the namespace prefix. */
+export type LeadsT = TFunction<typeof LEADS_NAMESPACES>;
+
+export function useLeadsTranslation() {
+  return useTranslation(LEADS_NAMESPACES);
+}
+
 /** Namespaces the TDS and TCS screens read (T-4902): their own strings, generic actions and error reasons. */
 export const TDS_NAMESPACES = ['tds', 'common', 'errors'] as const;
 

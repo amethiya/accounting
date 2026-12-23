@@ -84,6 +84,8 @@ const loadSettingsBilling = () => import('../../pages/settings-billing/index.js'
 const loadSettingsCompany = () => import('../../pages/settings-company/index.js');
 const loadSettingsUsers = () => import('../../pages/settings-users/index.js');
 const loadFixedAssets = () => import('../../pages/fixed-assets/index.js');
+const loadLoans = () => import('../../pages/loans/index.js');
+const loadLeads = () => import('../../pages/leads/index.js');
 const loadStatement = () => import('../../pages/statement/index.js');
 const loadFiles = () => import('../../pages/files/index.js');
 const loadRequests = () => import('../../pages/requests/index.js');
@@ -98,6 +100,18 @@ const AssetPage = page(loadFixedAssets, 'AssetPage');
 const DepreciationPage = page(loadFixedAssets, 'DepreciationPage');
 const AssetCategoriesPage = page(loadFixedAssets, 'AssetCategoriesPage');
 const AssetTaxPage = page(loadFixedAssets, 'AssetTaxPage');
+const LoansLayout = page(loadLoans, 'LoansLayout');
+const LoansPage = page(loadLoans, 'LoansPage');
+const LoanPage = page(loadLoans, 'LoanPage');
+const LoansDuePage = page(loadLoans, 'LoansDuePage');
+const LoanInterestPage = page(loadLoans, 'LoanInterestPage');
+const LeadsLayout = page(loadLeads, 'LeadsLayout');
+const LeadBoardPage = page(loadLeads, 'LeadBoardPage');
+const LeadsPage = page(loadLeads, 'LeadsPage');
+const LeadPage = page(loadLeads, 'LeadPage');
+const LeadFollowUpsPage = page(loadLeads, 'LeadFollowUpsPage');
+const LeadReportPage = page(loadLeads, 'LeadReportPage');
+const LeadStagesPage = page(loadLeads, 'LeadStagesPage');
 const ReportsCentrePage = page(loadReports, 'ReportsCentrePage');
 const OutstandingLayout = page(loadReports, 'OutstandingLayout');
 const OutstandingIndexRedirect = page(loadReports, 'OutstandingIndexRedirect');
@@ -713,7 +727,7 @@ const router = createBrowserRouter([
               { path: 'receivables', element: <ReceivablesPage /> },
               { path: 'payables', element: <PayablesPage /> },
               { path: 'due-dates', element: <DueDatesPage /> },
-              { path: 'follow-ups', element: <FollowUpsPage /> },
+              { path: 'follow-ups', element: <LeadFollowUpsPage /> },
             ],
           },
         ],
@@ -1020,6 +1034,38 @@ const router = createBrowserRouter([
           { path: 'depreciation', element: <DepreciationPage /> },
           { path: 'categories', element: <AssetCategoriesPage /> },
           { path: 'income-tax', element: <AssetTaxPage /> },
+        ],
+      },
+      {
+        path: 'loans',
+        element: (
+          <RequirePermission permission="loans.view">
+            <LoansLayout />
+          </RequirePermission>
+        ),
+        children: [
+          { index: true, element: <Navigate to="/loans/list" replace /> },
+          { path: 'list', element: <LoansPage /> },
+          { path: 'list/:id', element: <LoanPage /> },
+          { path: 'due', element: <LoansDuePage /> },
+          { path: 'interest', element: <LoanInterestPage /> },
+        ],
+      },
+      {
+        path: 'leads',
+        element: (
+          <RequirePermission permission="crm.view">
+            <LeadsLayout />
+          </RequirePermission>
+        ),
+        children: [
+          { index: true, element: <Navigate to="/leads/board" replace /> },
+          { path: 'board', element: <LeadBoardPage /> },
+          { path: 'list', element: <LeadsPage /> },
+          { path: 'list/:id', element: <LeadPage /> },
+          { path: 'follow-ups', element: <FollowUpsPage /> },
+          { path: 'report', element: <LeadReportPage /> },
+          { path: 'stages', element: <LeadStagesPage /> },
         ],
       },
       {

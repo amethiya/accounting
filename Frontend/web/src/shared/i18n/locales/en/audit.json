@@ -119,7 +119,9 @@
     "budget": "Budgets",
     "imports": "Bringing in books",
     "exports": "Taking books out",
-    "plans": "Plans and billing"
+    "plans": "Plans and billing",
+    "loans": "Loans",
+    "crm": "Sales leads"
   },
   "entity": {
     "company": "Company",
@@ -160,7 +162,10 @@
     "cost_centre": "Cost centre",
     "book_import": "Old books import",
     "subscription": "Subscription",
-    "billing_invoice": "Plan bill"
+    "billing_invoice": "Plan bill",
+    "loan": "Loan",
+    "lead": "Lead",
+    "lead_stage": "Lead stage"
   },
   "action": {
     "documents_file_added": "File added",

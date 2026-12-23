@@ -45,10 +45,6 @@
         "label": "जीएसटी",
         "description": "जीएसटी सारांश और रिटर्न के लिए तैयार आंकड़े"
       },
-      "tds": {
-        "label": "TDS और TCS",
-        "description": "भुगतान पर काटा और बिक्री पर वसूला गया टैक्स"
-      },
       "practice": {
         "label": "प्रैक्टिस",
         "description": "आपके क्लाइंट, समीक्षा कतार और टीम"
@@ -60,6 +56,10 @@
       "outstanding": {
         "label": "बकाया",
         "description": "प्राप्य, देय और जो देय होने वाला है"
+      },
+      "tds": {
+        "label": "TDS और TCS",
+        "description": "भुगतान पर काटा और बिक्री पर वसूला गया टैक्स"
       }
     },
     "items": {
@@ -112,18 +112,20 @@
       "gstSettings": "GST सेटिंग्स",
       "practiceClients": "क्लाइंट",
       "practiceReview": "समीक्षा कतार",
-      "practiceGst": "GST स्थिति",
       "practiceRequests": "क्लाइंट अनुरोध",
       "practiceTeam": "टीम",
       "practiceActivity": "गतिविधि लॉग",
       "settings": "सेटिंग्स",
       "outstanding": "बकाया",
+      "fixedAssets": "स्थायी संपत्तियाँ",
+      "loans": "लोन",
+      "leads": "सेल्स लीड",
+      "practiceGst": "GST स्थिति",
       "files": "फ़ाइलें",
       "yearEnd": "वर्ष समापन",
       "itrPack": "ITR वर्किंग पेपर",
       "practiceYearEnd": "वर्ष समापन की स्थिति",
       "practiceTasks": "कार्य",
-      "fixedAssets": "स्थायी संपत्तियाँ",
       "tdsOverview": "यह तिमाही",
       "tdsParties": "पार्टियाँ और प्रकार",
       "tdsSettings": "TDS सेटिंग",

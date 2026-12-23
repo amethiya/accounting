@@ -670,6 +670,12 @@ export const ERROR_REASONS = [
   'BILLING_SETTINGS_VERSION_CONFLICT',
   'BILLING_ONLINE_PAYMENT_OFF',
   'BILLING_WEBHOOK_INVALID',
+  // Loans
+  'LOAN_PAYMENT_TOO_LARGE',
+  'LOAN_REPAYMENT_NOT_LATEST',
+  // Sales leads
+  'LEAD_STAGE_IN_USE',
+  'LEAD_HAS_NO_ITEMS',
 ] as const;
 
 export type ErrorReason = (typeof ERROR_REASONS)[number];
@@ -929,6 +935,7 @@ export interface ReasonsWithParams {
   SUBSCRIPTION_READ_ONLY: { state: string };
   SUBSCRIPTION_STATE_INVALID: { state: string };
   BILLING_INVOICE_STATE_INVALID: { status: string };
+  LOAN_PAYMENT_TOO_LARGE: { outstanding: string };
 }
 
 /** Compile-time guard: every key above must be a real reason. */

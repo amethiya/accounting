@@ -667,7 +667,11 @@
     "BILLING_PAID_ON_INVALID": "The payment date can't be in the future or before the bill date.",
     "BILLING_SETTINGS_VERSION_CONFLICT": "Someone else changed the billing settings. Reload and try again.",
     "BILLING_ONLINE_PAYMENT_OFF": "Online payment is not switched on. Use the payment details on the bill.",
-    "BILLING_WEBHOOK_INVALID": "The payment notification is not valid."
+    "BILLING_WEBHOOK_INVALID": "The payment notification is not valid.",
+    "LEAD_STAGE_IN_USE": "This stage is still needed: it has leads on it, or it is the won or lost stage.",
+    "LEAD_HAS_NO_ITEMS": "Add the items the lead wants before starting a quotation.",
+    "LOAN_PAYMENT_TOO_LARGE": "Only {{outstanding}} is left to pay on this loan.",
+    "LOAN_REPAYMENT_NOT_LATEST": "Only the latest repayment can be undone, and not after the interest rate was changed."
   },
   "param": {
     "linkedKind": {

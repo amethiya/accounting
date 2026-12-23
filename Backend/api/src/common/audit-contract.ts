@@ -358,4 +358,14 @@ export const AUDIT_ACTIONS = {
   BILLING_INVOICE_VOIDED: 'plans.bill.voided',
   BILLING_PAYMENT_UNAPPLIED: 'plans.bill.payment_unapplied',
   BILLING_SETTINGS_UPDATED: 'plans.settings.updated',
+  // Loans - entity `loan`; summaries carry code, name, date and amounts.
+  LOAN_SAVED: 'loans.saved',
+  LOAN_REPAID: 'loans.repaid',
+  LOAN_REPAYMENT_UNDONE: 'loans.repayment_undone',
+  LOAN_RATE_CHANGED: 'loans.rate_changed',
+  // Sales leads - entities `lead`, `lead_stage`; summaries carry code, name and stage names, never phone or email.
+  LEAD_SAVED: 'crm.lead_saved',
+  LEAD_STAGE_CHANGED: 'crm.stage_changed',
+  LEAD_CONVERTED: 'crm.lead_converted',
+  LEAD_STAGE_SAVED: 'crm.stage_saved',
 } as const;

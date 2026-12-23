@@ -381,6 +381,20 @@
       "breakpoints": true
     },
     {
+      "idx": 59,
+      "version": "7",
+      "when": 1787483700059,
+      "tag": "0059_loans",
+      "breakpoints": true
+    },
+    {
+      "idx": 60,
+      "version": "7",
+      "when": 1787483700060,
+      "tag": "0060_crm",
+      "breakpoints": true
+    },
+    {
       "idx": 67,
       "version": "7",
       "when": 1787483700067,

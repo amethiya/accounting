@@ -667,7 +667,11 @@
     "BILLING_PAID_ON_INVALID": "भुगतान की तारीख भविष्य की या बिल की तारीख से पहले की नहीं हो सकती।",
     "BILLING_SETTINGS_VERSION_CONFLICT": "किसी और ने बिलिंग सेटिंग बदली है। पेज दोबारा खोलकर कोशिश करें।",
     "BILLING_ONLINE_PAYMENT_OFF": "ऑनलाइन भुगतान चालू नहीं है। बिल पर दिए भुगतान विवरण इस्तेमाल करें।",
-    "BILLING_WEBHOOK_INVALID": "भुगतान की सूचना मान्य नहीं है।"
+    "BILLING_WEBHOOK_INVALID": "भुगतान की सूचना मान्य नहीं है।",
+    "LEAD_STAGE_IN_USE": "यह चरण अभी ज़रूरी है: इस पर लीड हैं, या यह जीत या हार का चरण है।",
+    "LEAD_HAS_NO_ITEMS": "कोटेशन शुरू करने से पहले लीड को चाहिए आइटम जोड़ें।",
+    "LOAN_PAYMENT_TOO_LARGE": "इस लोन पर सिर्फ़ {{outstanding}} बाकी है।",
+    "LOAN_REPAYMENT_NOT_LATEST": "सिर्फ़ सबसे नया भुगतान वापस हो सकता है, और ब्याज दर बदलने के बाद नहीं।"
   },
   "param": {
     "linkedKind": {
