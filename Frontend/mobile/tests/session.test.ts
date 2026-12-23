@@ -1,7 +1,7 @@
 import * as SecureStore from 'expo-secure-store';
 
 import { api, ApiError, buildHeaders, query, toApiError } from '../src/shared/api/client';
-import { resolveApiUrl } from '../src/shared/config';
+import { parseServerAddress, resolveApiUrl } from '../src/shared/config';
 import { resumeSession } from '../src/shared/session/start';
 import { useSession } from '../src/shared/session/store';
 import { parseStoredSession } from '../src/shared/session/types';
@@ -101,4 +101,16 @@ describe('server address', () => {
     expect(resolveApiUrl('https://x.test/api/v1/', undefined, false)).toBe('https://x.test/api/v1');
     expect(() => resolveApiUrl(undefined, undefined, false)).toThrow('EXPO_PUBLIC_API_URL');
   });
+});
+
+describe('server address in a test build', () => {
+  it.each([
+    ['192.168.1.5', 'http://192.168.1.5:3200/api/v1'],
+    [' 192.168.1.5:4000/ ', 'http://192.168.1.5:4000/api/v1'],
+    ['http://192.168.1.5', 'http://192.168.1.5/api/v1'],
+    ['Books.example.com', 'https://books.example.com/api/v1'],
+    ['https://books.example.com/other/v1/', 'https://books.example.com/other/v1'],
+  ])('reads %s', (typed, url) => expect(parseServerAddress(typed)).toBe(url));
+
+  it.each(['', '   ', 'my computer', 'ftp://x.test'])('refuses %p', (typed) => expect(parseServerAddress(typed)).toBeNull());
 });
