@@ -397,6 +397,67 @@ export async function assignRole(
   return assignment;
 }
 
+/** Every role a person holds, anywhere, on the caller's transaction. */
+export async function listAssignmentsOf(client: PoolClient, userId: string): Promise<{ scopeType: ScopeType; scopeId: string | null; slug: string }[]> {
+  return rbacRepository.listAssignmentsOf(client, userId);
+}
+
+/** The only roles an accounting firm may hand out at a customer, and what the firm's person must hold to do so. */
+const FIRM_GIVEN_ROLES: Record<string, readonly PermissionKey[]> = {
+  'portal-customer': ['portal.share'],
+  'business-owner': ['portal.share', 'users.create'],
+};
+
+/**
+ * Gives a customer's person access, or takes it back, on behalf of the accounting firm that looks after the company.
+ * This is the one path where authority comes from another scope (the firm) than the assignment's own, so it is limited to
+ * two system roles, and an owner can only be named where the company has nobody who manages its users. The caller has
+ * already checked that the firm actively serves the company and that this person may work on it.
+ */
+export async function changeFirmGivenRole(
+  client: PoolClient,
+  input: { firmId: string; companyId: string; userId: string; roleSlug: string; give: boolean },
+  actor: Actor,
+): Promise<{ roleId: string }> {
+  const needed = FIRM_GIVEN_ROLES[input.roleSlug];
+  if (!needed || !actor.userId) throw new AppError('RBAC_ACTOR_REQUIRED');
+  const authority = await rbacRepository.authorityKeys(client, actor.userId, 'ca_firm', input.firmId);
+  for (const key of needed) if (!authority.has(key)) throw new AppError('RBAC_AUTHORITY_MISSING', { key });
+
+  const role = (await rbacRepository.listRoles()).find((r) => r.isSystem && r.slug === input.roleSlug);
+  if (!role) throw new AppError('RBAC_ROLE_NOT_FOUND');
+  const company = { scopeType: 'company' as const, scopeId: input.companyId };
+  await rbacRepository.shareLockRole(client, role.id);
+  const existing = await rbacRepository.findAssignment(client, input.userId, role.id, 'company', input.companyId);
+  let assignmentId: string;
+  if (input.give) {
+    if (existing) throw new AppError('PORTAL_LOGIN_EXISTS');
+    if (input.roleSlug === 'business-owner') {
+      await client.query('SELECT pg_advisory_xact_lock(hashtext($1))', [`firm-given-owner:${input.companyId}`]);
+      if (await hasAdministratorAt(client, company)) throw new AppError('PORTAL_LOGIN_HAS_OWNER');
+    }
+    assignmentId = (await rbacRepository.insertAssignment(client, { userId: input.userId, roleId: role.id, ...company, createdBy: actor.userId })).id;
+  } else {
+    if (!existing) return { roleId: role.id };
+    assignmentId = existing.id;
+    await rbacRepository.deleteAssignment(client, assignmentId);
+  }
+  invalidateCacheForScopesAfterCommit(client, [{ userId: input.userId, ...company }]);
+  await auditInRequest(
+    client,
+    {
+      action: input.give ? AUDIT_ACTIONS.ROLE_ASSIGNED : AUDIT_ACTIONS.ROLE_REVOKED,
+      ...company,
+      companyId: input.companyId,
+      entityType: 'user_role_assignment',
+      entityId: assignmentId,
+      summary: { userId: input.userId, roleId: role.id, roleSlug: role.slug, byFirmId: input.firmId },
+    },
+    actor,
+  );
+  return { roleId: role.id };
+}
+
 export async function revokeAssignment(
   client: PoolClient,
   userId: string,

@@ -1,9 +1,11 @@
-import { Handshake, HardDrive, Inbox, Landmark, LayoutDashboard, LifeBuoy, Palette, ScrollText, Server, Users, Wallet } from 'lucide-react';
+import {
+  BookUser, Building2, ChartNoAxesColumn, Handshake, HardDrive, Inbox, Landmark, LayoutDashboard, LifeBuoy, Palette, ScrollText, Server, UserSearch, Users, Wallet,
+} from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
 /** The admin nav as a tree of purpose-grouped sections (T-4005 D1). Items hold ids; labels come from the `shell` namespace. */
-export type NavSectionId = 'overview' | 'commercial' | 'brand' | 'platform';
-export type NavLeafId = 'overview' | 'plans' | 'partners' | 'websiteLeads' | 'branding' | 'platformUsers' | 'supportAccess' | 'audit' | 'dataRetention' | 'gstRules';
+export type NavSectionId = 'overview' | 'customers' | 'commercial' | 'brand' | 'platform';
+export type NavLeafId = 'overview' | 'firms' | 'businesses' | 'users' | 'usage' | 'plans' | 'partners' | 'websiteLeads' | 'branding' | 'platformUsers' | 'supportAccess' | 'audit' | 'dataRetention' | 'gstRules';
 
 export interface NavLeaf {
   id: NavLeafId;
@@ -33,6 +35,16 @@ export const NAV_TREE: NavSection[] = [
     icon: LayoutDashboard,
     flat: true,
     items: [{ id: 'overview', path: '/', icon: LayoutDashboard }],
+  },
+  {
+    id: 'customers',
+    icon: BookUser,
+    items: [
+      { id: 'firms', path: '/firms', icon: BookUser, permission: 'company.view', platformOnly: true },
+      { id: 'businesses', path: '/businesses', icon: Building2, permission: 'company.view', platformOnly: true },
+      { id: 'users', path: '/users', icon: UserSearch, permission: 'users.view', platformOnly: true },
+      { id: 'usage', path: '/usage', icon: ChartNoAxesColumn, permission: 'audit.view', platformOnly: true },
+    ],
   },
   {
     id: 'commercial',

@@ -4,6 +4,7 @@ import * as recipients from './notifications.recipients.js';
 import type { AlertDraft } from './notifications.types.js';
 import * as requestsService from '../client-requests/client-requests.service.js';
 import type { ClientRequestDomainEvent } from '../client-requests/client-requests.types.js';
+import type { PortalEvent } from '../customer-portal/customer-portal.events.js';
 import * as reviewService from '../review/review.service.js';
 import type { ReviewDomainEvent, ReviewItemRow } from '../review/review.types.js';
 import * as tenancyService from '../tenancy/tenancy.service.js';
@@ -121,4 +122,28 @@ export async function requestAlerts(client: PoolClient, event: ClientRequestDoma
       dedupeKey: `request:${event.kind}:${row.id}:${at}`,
       ...(event.kind === 'replied' ? { collapse: true } : {}),
     }));
+}
+
+/** Papers in the customer portal: new ones for the accountants who work through them, ones to send again for the customer. */
+export async function paperAlerts(client: PoolClient, event: PortalEvent, at: string): Promise<AlertDraft[]> {
+  const people = (await tenancyService.listCompanyPeople(client, event.companyId)).filter((p) => p.userId !== event.actorId);
+  const told =
+    event.kind === 'papers_sent'
+      ? recipients.preferAssigned(recipients.firmSide(recipients.holding(people, 'portal.approve')))
+      : recipients.clientSide(recipients.holding(people, 'portal.create'));
+  return told.map((p) => {
+    const firmId = p.via.scopeType === 'ca_firm' ? p.via.scopeId : null;
+    return {
+      userId: p.userId,
+      companyId: event.companyId,
+      caFirmId: firmId,
+      entityId: event.companyId,
+      params: { count: event.count },
+      kind: event.kind,
+      link: firmId ? { to: 'practicePapers' as const, firmId, companyId: event.companyId } : { to: 'papers' as const, companyId: event.companyId },
+      dedupeKey: `papers:${event.kind}:${event.companyId}:${at}`,
+      // Twenty photos sent in four goes are one thing to look at.
+      collapse: event.kind === 'papers_sent',
+    };
+  });
 }

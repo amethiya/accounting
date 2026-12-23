@@ -383,3 +383,11 @@ export async function reactivateMember(
   const view = await mustLoadMember(client, scope, actorUserId, userId);
   return { ...view, skippedRoleIds: skipped };
 }
+
+/** The company's own list of people, after its accounting firm gave someone access or took it back. Runs in the company's session. */
+export async function recordFirmGivenMember(client: PoolClient, companyId: string, userId: string, active: boolean, actorUserId: string, roleId: string): Promise<void> {
+  if (active) return repo.markActive(client, 'company', companyId, userId);
+  // Someone who also has another role here stays a member.
+  if ((await rbacService.listAssignmentsAt(client, { scopeType: 'company', scopeId: companyId }, userId)).length > 0) return;
+  await repo.markDeactivated(client, 'company', companyId, userId, actorUserId, [roleId]);
+}
