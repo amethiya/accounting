@@ -37,7 +37,7 @@ interface Reply {
   body: { error?: { reason?: string; params?: Record<string, unknown> } } & Record<string, unknown>;
 }
 
-async function call(token: string, method: 'get' | 'post' | 'put' | 'patch', path: string, body?: unknown, headers: Record<string, string> = {}): Promise<Reply> {
+async function call(token: string, method: 'get' | 'post' | 'put' | 'patch' | 'delete', path: string, body?: unknown, headers: Record<string, string> = {}): Promise<Reply> {
   const req = request(app.server)[method](`/api/v1${path}`).set('authorization', `Bearer ${token}`).set(headers);
   const res = body === undefined ? await req : await req.send(body as object);
   return { status: res.status, body: res.body as Reply['body'] };
@@ -159,14 +159,14 @@ afterAll(async () => {
 });
 
 describe('plans', () => {
-  it('ships Silver, Gold and Diamond at the agreed monthly prices, each with every feature of the one before', async () => {
+  it('ships Silver and Gold as drafts at the agreed monthly prices, with the larger-business extras in Gold only', async () => {
     const { rows } = await owner.query<{ code: string; base_price: string; billing_cycle: string; keys: string[] }>(
       `SELECT p.code, p.base_price::text, p.billing_cycle, array_agg(e.key ORDER BY e.key) AS keys FROM plans p JOIN plan_entitlements e ON e.plan_id = p.id
         WHERE p.owner_type = 'platform' AND p.code IN ('silver', 'gold', 'diamond') GROUP BY p.id ORDER BY p.base_price`,
     );
-    expect(rows.map((r) => [r.code, r.base_price, r.billing_cycle])).toEqual([['silver', '1000.00', 'month'], ['gold', '2500.00', 'month'], ['diamond', '5000.00', 'month']]);
-    expect(rows[1]!.keys).toEqual(expect.arrayContaining(rows[0]!.keys));
-    expect(rows[2]!.keys).toEqual(expect.arrayContaining(rows[1]!.keys));
+    expect(rows.map((r) => [r.code, r.base_price, r.billing_cycle])).toEqual([['silver', '2000.00', 'month'], ['gold', '5000.00', 'month']]);
+    expect(rows[0]!.keys).toEqual([...ALL].sort());
+    expect(rows[1]!.keys).toEqual([...ALL, 'feature.approval_levels', 'feature.assistant', 'feature.budgets', 'feature.custom_roles', 'feature.group_reports'].sort());
   });
 
   it('lets finance create, change, publish and archive a plan, and guards against lost updates', async () => {
@@ -235,6 +235,27 @@ describe('what a plan allows', () => {
     expect(view).toMatchObject({ hasPlan: true, planName: null, managedBy: 'partner', usage: [] });
     expect(view.lockedFeatures).toContain('feature.sales');
     expect(view.lockedFeatures).not.toContain('feature.purchase');
+  });
+
+  it('keeps budgets, approval levels, group reports and the helper to plans that include them', async () => {
+    const extras: Array<['get' | 'post', string, unknown, string]> = [
+      ['post', '/budgets', {}, 'feature.budgets'],
+      ['post', '/settings/approval-rules', {}, 'feature.approval_levels'],
+      ['get', '/company-groups', undefined, 'feature.group_reports'],
+      ['post', '/assistant/ask', { question: 'How do I add a customer?' }, 'feature.assistant'],
+    ];
+    const [without, withAll] = [await newWorld(), await newWorld()];
+    const company = { audience: 'company', pricePerClient: '0' };
+    await assign('company', without.foreignCompanyId, (await newPlan(company)).id);
+    await assign('company', withAll.foreignCompanyId, (await newPlan({ ...company, features: [...ALL, ...extras.map((e) => e[3])] })).id);
+    for (const [method, path, body, feature] of extras) {
+      const r = await refused(call(without.business, method, path, body), 403, 'PLAN_FEATURE_NOT_INCLUDED');
+      expect(r.body.error?.params).toEqual({ feature });
+      expect((await call(withAll.business, method, path, body)).body.error?.reason, path).not.toBe('PLAN_FEATURE_NOT_INCLUDED');
+    }
+    // Rules made on an earlier plan stay in force, so they can always be seen and removed.
+    expect((await call(without.business, 'get', '/settings/approval-rules')).status).toBe(200);
+    expect((await call(without.business, 'delete', '/settings/approval-rules/00000000-0000-4000-8000-000000000000')).body.error?.reason).not.toBe('PLAN_FEATURE_NOT_INCLUDED');
   });
 
   it('refuses posting on a plan that only lets people prepare work', async () => {

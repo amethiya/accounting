@@ -1569,7 +1569,9 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 
 ## T-2201 to T-2204
 - T-2201 · Plan edits reach customers already on the plan: features and limits at once, the price from the next bill — one plan, one meaning; make a new plan to keep old customers on old terms.
-- T-2201 · Silver ₹1,000, Gold ₹2,500 and Diamond ₹5,000 are the PO's names and prices (2026-12-23); "per month", "before tax" and "for a business" are assumed, and all three stay drafts until the PO says what each includes (Diamond copies Gold for now).
+- T-2201 · Two business plans at the PO's prices (2026-12-23, replacing three): Silver ₹2,000 and Gold ₹5,000. Names, contents, "per month", "before tax" and "for a business" are assumed, so both stay drafts.
+- T-2202 · Budgets, approval levels, group reports and the helper became plan features — Gold must differ from Silver. Rules made on an earlier plan stay in force and can still be removed.
+- T-2202 · A stopped plan also blocks changes to TDS, fixed assets, loans, leads and budgets — they are books like the rest.
 - T-2201 · The example plans for firms are seeded as drafts at price 0 — final prices are the PO's, and a draft cannot be given to anyone.
 - T-2202 · Without a feature, old records stay readable and exportable; only GST figures close — no plan change may hide a customer's own books.
 - T-2202 · GST settings, rate classifications, unit mappings and rules are in every plan — each invoice needs them.

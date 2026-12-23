@@ -10,7 +10,7 @@ import type { FastifyPluginAsyncZod } from '../../common/http.js';
 export const assistantRoutes: FastifyPluginAsyncZod = async (app) => {
   app.post(
     '/assistant/ask',
-    { config: { selfService: true, rateLimit: { max: 20, timeWindow: '1 minute' } }, schema: { tags: ['assistant'], body: askAssistantBody, response: { 200: assistantAnswer } } },
+    { config: { selfService: true, requiredFeature: 'feature.assistant', rateLimit: { max: 20, timeWindow: '1 minute' } }, schema: { tags: ['assistant'], body: askAssistantBody, response: { 200: assistantAnswer } } },
     controller.ask,
   );
 };

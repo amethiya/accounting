@@ -26,6 +26,11 @@ export const PLAN_FEATURES = [
   /** Posting into the books. A free client's accountant can prepare work but not post it (Q-PLAN-10 A). Checked in the one posting path. */
   { key: 'feature.posting', modules: [], blocksReading: false, paths: [], built: true },
   { key: 'feature.white_label', modules: ['branding'], blocksReading: false, paths: [], built: true },
+  // The extras for larger businesses, sold in Gold (Q-PLAN-01).
+  { key: 'feature.budgets', modules: ['budgets'], blocksReading: false, paths: ['/budgets'], built: true },
+  { key: 'feature.approval_levels', modules: [], blocksReading: false, paths: ['/settings/approval-rules'], built: true },
+  { key: 'feature.group_reports', modules: [], blocksReading: true, paths: ['/group-reports'], built: true },
+  { key: 'feature.assistant', modules: [], blocksReading: true, paths: ['/ask'], built: true },
   { key: 'feature.custom_roles', modules: [], blocksReading: false, paths: [], built: false },
   { key: 'feature.itr_papers', modules: [], blocksReading: false, paths: [], built: false },
   { key: 'feature.einvoice', modules: ['einvoice', 'ewaybill'], blocksReading: false, paths: [], built: false },

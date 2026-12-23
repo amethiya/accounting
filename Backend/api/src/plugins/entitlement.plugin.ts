@@ -19,7 +19,8 @@ const READING_ACTIONS: ReadonlySet<string> = new Set(['view', 'export', 'print']
 const READING_METHODS: ReadonlySet<string> = new Set(['GET', 'HEAD', 'OPTIONS']);
 /** Paying, users, roles, settings and the company profile keep working on a stopped plan. */
 const STOPS_WHEN_READ_ONLY: ReadonlySet<string> = new Set([
-  'masters', 'sales', 'purchase', 'banking', 'statement', 'accounting', 'inventory', 'expenses', 'gst', 'einvoice', 'ewaybill', 'imports', 'branding',
+  'masters', 'sales', 'purchase', 'banking', 'statement', 'accounting', 'inventory', 'expenses', 'gst', 'tds', 'einvoice', 'ewaybill', 'imports', 'branding',
+  'fixedassets', 'loans', 'crm', 'budgets',
 ]);
 
 declare module 'fastify' {
