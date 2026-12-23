@@ -1,3 +1,4 @@
+import { API_URL } from './apiUrl.js';
 import { apiFetch } from './client.js';
 import type { SignOutReason } from './session-refresh.js';
 import { useSessionStore } from '../model/session.store.js';
@@ -11,8 +12,6 @@ import { useSessionStore } from '../model/session.store.js';
  * The next-request fallback (a 401 `SESSION_REVOKED`, T-0208) stays as the safety net, so this
  * only has to be fast, not perfect.
  */
-
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3200/api/v1';
 
 export const RECONNECT_FIRST_MS = 1_000;
 export const RECONNECT_MAX_MS = 30_000;

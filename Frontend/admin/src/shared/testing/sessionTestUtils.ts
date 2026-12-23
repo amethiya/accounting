@@ -45,7 +45,6 @@ export const TEST_USER = {
 /** Writes a schema-valid stored session directly to storage, as `signIn` would leave behind. */
 export function seedStoredSession(overrides: Partial<StoredSession> = {}): StoredSession {
   const session: StoredSession = {
-    refreshToken: 'stored-refresh-token',
     user: TEST_USER,
     defaultScope: null,
     permissions: [],
@@ -73,8 +72,6 @@ export function testAuthSuccess(overrides: Partial<AuthSuccess> = {}): AuthSucce
   return {
     accessToken: 'access-token-1',
     accessTokenExpiresInSeconds: 900,
-    refreshToken: 'refresh-token-1',
-    refreshTokenExpiresInSeconds: 86400,
     user: TEST_USER,
     defaultScope: null,
     permissions: [],
@@ -86,8 +83,6 @@ export function refreshResultBody(overrides: Record<string, unknown> = {}): Reco
   return {
     accessToken: 'access-token-2',
     accessTokenExpiresInSeconds: 900,
-    refreshToken: 'refresh-token-2',
-    refreshTokenExpiresInSeconds: 86400,
     ...overrides,
   };
 }

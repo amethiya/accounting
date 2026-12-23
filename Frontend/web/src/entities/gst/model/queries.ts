@@ -1,6 +1,7 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 
 import {
+  getAllGstr1HsnRows,
   getGstReadiness,
   getGstSettings,
   getGstr1Section,
@@ -91,6 +92,19 @@ export function useGstr1Section(section: string, period: string | null, params: 
   return useQuery({
     queryKey: gstKeys.gstr1Section(companyKey, period ?? '', section, params),
     queryFn: ({ signal }) => getGstr1Section(section, period ?? '', params, signal),
+    enabled: allowed && enabled && companyKey !== '' && period !== null,
+    staleTime: 0,
+    placeholderData: keepPreviousData,
+  });
+}
+
+/** Every HSN summary row for a period, however many there are. */
+export function useGstr1Hsn(period: string | null, enabled = true) {
+  const companyKey = useCompanyKey();
+  const allowed = usePermission('gst.view');
+  return useQuery({
+    queryKey: gstKeys.gstr1Hsn(companyKey, period ?? ''),
+    queryFn: ({ signal }) => getAllGstr1HsnRows(period ?? '', signal),
     enabled: allowed && enabled && companyKey !== '' && period !== null,
     staleTime: 0,
     placeholderData: keepPreviousData,

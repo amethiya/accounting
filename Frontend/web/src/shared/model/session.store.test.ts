@@ -4,8 +4,8 @@ import { useSessionStore } from './session.store.js';
 import { resetSessionForTest, SESSION_STORAGE_KEY, testAuthSuccess } from '../testing/sessionTestUtils.js';
 
 /**
- * T-0208 ticket test list — "Token storage": `signIn` persists the refresh
- * token and the snapshot but never the access token (asserted directly
+ * T-0208 ticket test list — "Token storage": `signIn` persists the
+ * snapshot but never a token (asserted directly
  * against `localStorage`); `signOut` removes the storage key entirely.
  */
 describe('session store — token storage', () => {
@@ -13,20 +13,20 @@ describe('session store — token storage', () => {
     resetSessionForTest();
   });
 
-  it('signIn persists the refresh token and the snapshot, but never the access token', () => {
+  it('signIn persists the snapshot, but never a token', () => {
     const result = testAuthSuccess({
       accessToken: 'super-secret-access-token',
-      refreshToken: 'the-refresh-token',
       permissions: ['sales.create', 'sales.view'],
     });
 
-    useSessionStore.getState().signIn(result);
+    // Even an answer that carries a refresh token must not leave it in storage, where page scripts can read it.
+    useSessionStore.getState().signIn({ ...result, refreshToken: 'the-refresh-token' } as typeof result);
 
     const raw = window.localStorage.getItem(SESSION_STORAGE_KEY);
     expect(raw).not.toBeNull();
     const stored = JSON.parse(raw as string) as Record<string, unknown>;
 
-    expect(stored.refreshToken).toBe('the-refresh-token');
+    expect(raw).not.toContain('the-refresh-token');
     expect(stored.permissions).toEqual(['sales.create', 'sales.view']);
     expect(stored.user).toMatchObject({ id: result.user.id, email: result.user.email });
 
