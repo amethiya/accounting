@@ -159,6 +159,16 @@ afterAll(async () => {
 });
 
 describe('plans', () => {
+  it('ships Silver, Gold and Diamond at the agreed monthly prices, each with every feature of the one before', async () => {
+    const { rows } = await owner.query<{ code: string; base_price: string; billing_cycle: string; keys: string[] }>(
+      `SELECT p.code, p.base_price::text, p.billing_cycle, array_agg(e.key ORDER BY e.key) AS keys FROM plans p JOIN plan_entitlements e ON e.plan_id = p.id
+        WHERE p.owner_type = 'platform' AND p.code IN ('silver', 'gold', 'diamond') GROUP BY p.id ORDER BY p.base_price`,
+    );
+    expect(rows.map((r) => [r.code, r.base_price, r.billing_cycle])).toEqual([['silver', '1000.00', 'month'], ['gold', '2500.00', 'month'], ['diamond', '5000.00', 'month']]);
+    expect(rows[1]!.keys).toEqual(expect.arrayContaining(rows[0]!.keys));
+    expect(rows[2]!.keys).toEqual(expect.arrayContaining(rows[1]!.keys));
+  });
+
   it('lets finance create, change, publish and archive a plan, and guards against lost updates', async () => {
     const draft = await newPlan({ limits: [{ key: 'limit.companies', value: 100 }] }, false);
     expect(draft).toMatchObject({ status: 'draft', basePrice: '1000.00', pricePerClient: '50.00', subscriberCount: 0, limits: [{ key: 'limit.companies', value: 100 }] });
