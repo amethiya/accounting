@@ -996,3 +996,4 @@ Append with: `echo "$(date '+%Y-%m-%d %H:%M') | T-XXXX | backend-dev | build-sta
 2026-12-23 | T-2601 | orchestrator | build-done | migration 0051, modules/documents; lint/typecheck ok; scripts/dev/company-files.sh passes on a scratch stack; client-request files re-checked after moving sniffAttachment
 2026-12-23 | T-2601 | orchestrator | build-done | web Files page; lint/typecheck/build/i18n:check/registry and the page's own tests pass; no browser check (PO rule 2026-10-29); no reviewer verdict yet
 2026-12-23 | T-2601 | orchestrator | big-decisions-pending-sync | Q-VLT-01 (#74)
+2026-12-23 13:24 | T-2601 | orchestrator | tests-done | server: files-t2601 (20), rbac-matrix-files (96), file-signature (11); web: FilesPage + file rules (22); all pass on a scratch stack

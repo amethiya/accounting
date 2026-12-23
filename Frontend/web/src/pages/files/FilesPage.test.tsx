@@ -19,6 +19,8 @@ vi.mock('../../shared/api/files.js', async (original) => ({
   listFiles: vi.fn(),
   getFileFolders: vi.fn(),
   uploadFiles: vi.fn(),
+  updateFile: vi.fn(),
+  removeFile: vi.fn(),
   fetchFileContent: vi.fn(),
 }));
 
@@ -129,5 +131,65 @@ describe('FilesPage', () => {
     fireEvent.change(input, { target: { files: [lease] } });
     await userEvent.click(await screen.findByRole('button', { name: 'Save 1 file' }));
     await waitFor(() => expect(vi.mocked(api.uploadFiles).mock.lastCall?.[0]).toEqual({ folder: 'agreements', note: '', files: [lease] }));
+  });
+
+  it('keeps the dialog open and says why when the server refuses the upload', async () => {
+    vi.mocked(api.uploadFiles).mockRejectedValue(new Error('offline'));
+    renderPage('/files?folder=agreements');
+    await userEvent.click(await screen.findByRole('button', { name: 'Add files' }));
+    fireEvent.change(await screen.findByTestId('add-files-input'), { target: { files: [new File(['%PDF-1.4'], 'lease.pdf', { type: 'application/pdf' })] } });
+    await userEvent.click(await screen.findByRole('button', { name: 'Save 1 file' }));
+    const dialog = await screen.findByRole('dialog');
+    expect(await within(dialog).findByRole('alert')).toBeInTheDocument();
+    expect(within(dialog).getByText('lease.pdf')).toBeInTheDocument();
+  });
+
+  it('asks for a folder before uploading, and refuses empty and oversized files', async () => {
+    renderPage();
+    await userEvent.click(await screen.findByRole('button', { name: 'Add files' }));
+    const input = await screen.findByTestId('add-files-input');
+    fireEvent.change(input, { target: { files: [new File([], 'blank.pdf')] } });
+    expect(await screen.findByText('blank.pdf is empty.')).toBeInTheDocument();
+    const big = new File(['x'], 'big.pdf');
+    Object.defineProperty(big, 'size', { value: 10 * 1024 * 1024 + 1 });
+    fireEvent.change(input, { target: { files: [big] } });
+    expect(await screen.findByText('big.pdf is larger than 10 MB.')).toBeInTheDocument();
+    fireEvent.change(input, { target: { files: [new File(['x'], 'ok.pdf')] } });
+    await userEvent.click(await screen.findByRole('button', { name: 'Save 1 file' }));
+    expect(await screen.findByText('Choose a folder.')).toBeInTheDocument();
+    expect(api.uploadFiles).not.toHaveBeenCalled();
+  });
+
+  async function openRowAction(name: string) {
+    vi.stubGlobal('matchMedia', () => ({ matches: true, addEventListener: () => undefined, removeEventListener: () => undefined }));
+    renderPage();
+    await userEvent.click(await screen.findByRole('button', { name: 'Actions for paper-1.pdf' }));
+    await userEvent.click(await screen.findByRole('menuitem', { name }));
+  }
+
+  it('sends only what changed when a file is renamed', async () => {
+    vi.mocked(api.updateFile).mockResolvedValue(ROWS[0]!);
+    await openRowAction('Edit details');
+    const name = await screen.findByDisplayValue('paper-1.pdf');
+    await userEvent.clear(name);
+    expect(screen.getByRole('button', { name: 'Save changes' })).toBeDisabled();
+    await userEvent.type(name, 'Shop lease.pdf');
+    await userEvent.click(screen.getByRole('button', { name: 'Save changes' }));
+    await waitFor(() => expect(api.updateFile).toHaveBeenCalledWith(`${ID}1`, { fileName: 'Shop lease.pdf' }));
+  });
+
+  it('removes a file only after the person confirms', async () => {
+    vi.mocked(api.removeFile).mockResolvedValue(undefined);
+    await openRowAction('Remove');
+    const confirm = await screen.findByRole('button', { name: 'Remove file' });
+    expect(api.removeFile).not.toHaveBeenCalled();
+    await userEvent.click(confirm);
+    await waitFor(() => expect(api.removeFile).toHaveBeenCalledWith(`${ID}1`));
+  });
+
+  it('explains an empty store', async () => {
+    vi.mocked(api.listFiles).mockResolvedValue({ data: [], page: 1, pageSize: 50, total: 0, totalPages: 1 });
+    renderPage();
+    expect((await screen.findAllByText('No files yet.')).length).toBeGreaterThan(0);
   });
 });
