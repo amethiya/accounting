@@ -36,13 +36,13 @@ export type OwnerScope = MemberScope & { kind: 'company' | 'ca_firm' };
 const OWNER_KEY = 'users.edit';
 const refOf = (scope: OwnerScope) => ({ scopeType: scope.kind, scopeId: scope.id });
 
-/** Any action on a module needs its page, so `view` comes along whenever the person may give it. */
+/** Opening a company at all needs this: without it the person signs in to a home page where nothing loads. */
+const HOME_KEY = 'company.view';
+
+/** Any action on a module needs its page, so `view` comes along whenever the person may give it. So does `HOME_KEY`. */
 function withViewKeys(keys: readonly string[], grantable: ReadonlySet<string>): PermissionKey[] {
   const out = new Set(keys);
-  for (const key of keys) {
-    const view = `${key.split('.')[0]}.view`;
-    if (grantable.has(view)) out.add(view);
-  }
+  for (const view of [HOME_KEY, ...keys.map((key) => `${key.split('.')[0]}.view`)]) if (grantable.has(view)) out.add(view);
   return [...out].sort() as PermissionKey[];
 }
 

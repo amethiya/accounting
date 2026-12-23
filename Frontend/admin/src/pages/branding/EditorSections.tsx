@@ -94,7 +94,7 @@ export function LoginCopySection({ draft, update }: Pick<SectionProps, 'draft' |
             />
           </FormField>
         ))}
-        <p className="text-xs text-text-muted">{t('copy.placeholderNote')}</p>
+        <p className="text-xs text-text-muted">{t('copy.placeholderNote', { productName: '{{productName}}' })}</p>
       </div>
     </SectionCard>
   );
