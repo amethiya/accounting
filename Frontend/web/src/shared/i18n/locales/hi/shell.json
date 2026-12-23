@@ -141,7 +141,8 @@
       "employees": "कर्मचारी",
       "projects": "प्रोजेक्ट",
       "procurement": "खरीद प्रबंधन",
-      "manufacturing": "उत्पादन"
+      "manufacturing": "उत्पादन",
+      "counter": "दुकान बिलिंग"
     },
     "followUpsDue_one": "{{count}} फॉलो-अप देय",
     "followUpsDue_other": "{{count}} फॉलो-अप देय",

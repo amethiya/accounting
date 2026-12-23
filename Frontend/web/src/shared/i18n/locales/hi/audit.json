@@ -124,7 +124,8 @@
     "payroll": "वेतन",
     "projects": "प्रोजेक्ट लागत",
     "procurement": "खरीद प्रबंधन",
-    "manufacturing": "उत्पादन"
+    "manufacturing": "उत्पादन",
+    "pos": "दुकान बिलिंग"
   },
   "entity": {
     "company": "कंपनी",
@@ -176,7 +177,10 @@
     "goods_receipt": "माल प्राप्ति",
     "procurement_settings": "खरीद प्रबंधन सेटिंग",
     "recipe": "रेसिपी",
-    "work_order": "कार्य आदेश"
+    "work_order": "कार्य आदेश",
+    "pos_shift": "काउंटर शिफ़्ट",
+    "pos_sale": "काउंटर बिक्री",
+    "pos_settings": "दुकान की सेटिंग"
   },
   "action": {
     "auth_login": "साइन इन किया",

@@ -677,6 +677,16 @@ export const ERROR_REASONS = [
   'RECIPE_EXISTS',
   'WORK_ORDER_STARTED',
   'PRODUCTION_UNDO_LATEST_ONLY',
+  // Shop billing
+  'POS_SHIFT_REQUIRED',
+  'POS_SHIFT_OPEN',
+  'POS_NOT_READY',
+  'POS_METHOD_OFF',
+  'POS_TOTAL_CHANGED',
+  'POS_PAYMENT_SHORT',
+  'POS_PAYMENT_OVER',
+  'POS_DISCOUNT_LIMIT',
+  'POS_PRICE_MISSING',
 ] as const;
 
 export type ErrorReason = (typeof ERROR_REASONS)[number];
@@ -933,6 +943,11 @@ export interface ReasonsWithParams {
   PAYROLL_MONTH_CLOSED: { month: string };
   RECIPE_LOOP: { item: string };
   RECIPE_EXISTS: { item: string };
+  POS_METHOD_OFF: { method: string };
+  POS_TOTAL_CHANGED: { total: string };
+  POS_PAYMENT_SHORT: { amount: string };
+  POS_DISCOUNT_LIMIT: { item: string; percent: string };
+  POS_PRICE_MISSING: { item: string };
 }
 
 /** Compile-time guard: every key above must be a real reason. */

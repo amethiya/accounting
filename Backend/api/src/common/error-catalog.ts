@@ -1395,6 +1395,16 @@ export const ERROR_CATALOG = {
   RECIPE_EXISTS: { code: C.CONFLICT, status: 409, en: "{{item}} already has a recipe in use. Change that one, or switch it off first." },
   WORK_ORDER_STARTED: { code: C.CONFLICT, status: 409, en: "This order has already started. Undo its steps first." },
   PRODUCTION_UNDO_LATEST_ONLY: { code: C.CONFLICT, status: 409, en: "Only the newest step can be undone. Undo the later ones first." },
+  // Shop billing
+  POS_SHIFT_REQUIRED: { code: C.CONFLICT, status: 409, en: "Start your shift before you make a sale." },
+  POS_SHIFT_OPEN: { code: C.CONFLICT, status: 409, en: "You already have a shift open. Close it first." },
+  POS_NOT_READY: { code: C.CONFLICT, status: 409, en: "Choose the counter's cash account in the shop settings first." },
+  POS_METHOD_OFF: { code: C.CONFLICT, status: 409, en: "This way of paying has no bank account yet. Choose one in the shop settings." },
+  POS_TOTAL_CHANGED: { code: C.CONFLICT, status: 409, en: "The total is now {{total}}. Tell the customer and try again." },
+  POS_PAYMENT_SHORT: { code: C.CONFLICT, status: 409, en: "{{amount}} is still to be paid." },
+  POS_PAYMENT_OVER: { code: C.CONFLICT, status: 409, en: "Card and UPI payments are more than the total. Only cash can be given back as change." },
+  POS_DISCOUNT_LIMIT: { code: C.CONFLICT, status: 409, en: "You can take at most {{percent}}% off {{item}}. Ask a manager for more." },
+  POS_PRICE_MISSING: { code: C.CONFLICT, status: 409, en: "{{item}} has no selling price. Type one." },
 } as const satisfies { [R in ErrorReason]: CatalogEntry };
 
 export type { ErrorReasonParams };

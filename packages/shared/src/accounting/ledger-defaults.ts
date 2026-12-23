@@ -59,6 +59,8 @@ export const LEDGER_DEFAULT_KEYS = [
   { key: 'professional_tax_payable', groupKey: 'duties_taxes', name: 'Professional Tax Payable', onDemand: true },
   { key: 'salary_tax_payable', groupKey: 'duties_taxes', name: 'Income Tax on Salaries Payable', onDemand: true },
   { key: 'salary_advances', groupKey: 'loans_advances_asset', name: 'Salary Advances', onDemand: true },
+  // Shop billing
+  { key: 'cash_difference', groupKey: 'indirect_expenses', name: 'Cash Short and Excess', onDemand: true },
 ] as const satisfies readonly LedgerDefaultDef[];
 
 export type LedgerDefaultKey = (typeof LEDGER_DEFAULT_KEYS)[number]['key'];

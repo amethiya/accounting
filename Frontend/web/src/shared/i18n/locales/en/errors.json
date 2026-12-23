@@ -17,6 +17,15 @@
     "INTERNAL": "Something went wrong on our side. Please try again."
   },
   "reason": {
+    "POS_SHIFT_REQUIRED": "Start your shift before you make a sale.",
+    "POS_SHIFT_OPEN": "You already have a shift open. Close it first.",
+    "POS_NOT_READY": "Choose the counter's cash account in the shop settings first.",
+    "POS_METHOD_OFF": "This way of paying has no bank account yet. Choose one in the shop settings.",
+    "POS_TOTAL_CHANGED": "The total is now {{total}}. Tell the customer and try again.",
+    "POS_PAYMENT_SHORT": "{{amount}} is still to be paid.",
+    "POS_PAYMENT_OVER": "Card and UPI payments are more than the total. Only cash can be given back as change.",
+    "POS_DISCOUNT_LIMIT": "You can take at most {{percent}}% off {{item}}. Ask a manager for more.",
+    "POS_PRICE_MISSING": "{{item}} has no selling price. Type one.",
     "RECIPE_LOOP": "{{item}} would end up being made from itself. Remove it from the materials.",
     "RECIPE_EXISTS": "{{item}} already has a recipe in use. Change that one, or switch it off first.",
     "WORK_ORDER_STARTED": "This order has already started. Undo its steps first.",

@@ -89,6 +89,7 @@ const loadPayroll = () => import('../../pages/payroll/index.js');
 const loadProjects = () => import('../../pages/projects/index.js');
 const loadProcurement = () => import('../../pages/procurement/index.js');
 const loadManufacturing = () => import('../../pages/manufacturing/index.js');
+const loadPos = () => import('../../pages/pos/index.js');
 const loadStatement = () => import('../../pages/statement/index.js');
 const loadFiles = () => import('../../pages/files/index.js');
 const loadRequests = () => import('../../pages/requests/index.js');
@@ -146,6 +147,14 @@ const WorkOrderPage = page(loadManufacturing, 'WorkOrderPage');
 const RecipesPage = page(loadManufacturing, 'RecipesPage');
 const RecipePage = page(loadManufacturing, 'RecipePage');
 const ProductionReportPage = page(loadManufacturing, 'ProductionReportPage');
+const PosLayout = page(loadPos, 'PosLayout');
+const CounterPage = page(loadPos, 'CounterPage');
+const PosSalesPage = page(loadPos, 'PosSalesPage');
+const PosSalePage = page(loadPos, 'PosSalePage');
+const ShiftsPage = page(loadPos, 'ShiftsPage');
+const ShiftPage = page(loadPos, 'ShiftPage');
+const PosReportPage = page(loadPos, 'PosReportPage');
+const PosSettingsPage = page(loadPos, 'PosSettingsPage');
 const ReportsCentrePage = page(loadReports, 'ReportsCentrePage');
 const OutstandingLayout = page(loadReports, 'OutstandingLayout');
 const OutstandingIndexRedirect = page(loadReports, 'OutstandingIndexRedirect');
@@ -1184,6 +1193,45 @@ const router = createBrowserRouter([
           { path: 'recipes', element: <RecipesPage /> },
           { path: 'recipes/:id', element: <RecipePage /> },
           { path: 'report', element: <ProductionReportPage /> },
+        ],
+      },
+      {
+        path: 'pos',
+        element: (
+          <RequirePermission permission="pos.view">
+            <PosLayout />
+          </RequirePermission>
+        ),
+        children: [
+          { index: true, element: <Navigate to="/pos/counter" replace /> },
+          {
+            path: 'counter',
+            element: (
+              <RequirePermission permission="pos.create">
+                <CounterPage />
+              </RequirePermission>
+            ),
+          },
+          { path: 'sales', element: <PosSalesPage /> },
+          { path: 'sales/:id', element: <PosSalePage /> },
+          { path: 'shifts', element: <ShiftsPage /> },
+          { path: 'shifts/:id', element: <ShiftPage /> },
+          {
+            path: 'report',
+            element: (
+              <RequirePermission permission="pos.export">
+                <PosReportPage />
+              </RequirePermission>
+            ),
+          },
+          {
+            path: 'settings',
+            element: (
+              <RequirePermission permission="pos.approve">
+                <PosSettingsPage />
+              </RequirePermission>
+            ),
+          },
         ],
       },
       {

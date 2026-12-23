@@ -124,7 +124,8 @@
     "payroll": "Payroll",
     "projects": "Job costing",
     "procurement": "Procurement",
-    "manufacturing": "Manufacturing"
+    "manufacturing": "Manufacturing",
+    "pos": "Shop billing"
   },
   "entity": {
     "company": "Company",
@@ -176,7 +177,10 @@
     "goods_receipt": "Goods receipt",
     "procurement_settings": "Procurement settings",
     "recipe": "Recipe",
-    "work_order": "Work order"
+    "work_order": "Work order",
+    "pos_shift": "Counter shift",
+    "pos_sale": "Counter sale",
+    "pos_settings": "Shop settings"
   },
   "action": {
     "auth_login": "Signed in",

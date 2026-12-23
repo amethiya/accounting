@@ -388,4 +388,13 @@ export const AUDIT_ACTIONS = {
   WORK_ORDER_CANCELLED: 'manufacturing.work_order_cancelled',
   PRODUCTION_MOVED: 'manufacturing.production_moved',
   PRODUCTION_UNDONE: 'manufacturing.production_undone',
+  // Shop billing - entities `pos_shift`, `pos_sale`, `pos_settings`; summaries carry totals and ways of paying, never references.
+  POS_SETTINGS_SAVED: 'pos.settings_saved',
+  POS_SHIFT_OPENED: 'pos.shift_opened',
+  POS_SHIFT_CLOSED: 'pos.shift_closed',
+  POS_SHIFT_SETTLED: 'pos.shift_settled',
+  POS_CASH_MOVED: 'pos.cash_moved',
+  POS_SALE_MADE: 'pos.sale_made',
+  POS_SALE_RETURNED: 'pos.sale_returned',
+  POS_SALE_UNDONE: 'pos.sale_undone',
 } as const;
