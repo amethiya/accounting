@@ -17,8 +17,8 @@ The single answer to "how many features do we have, which are finished end to en
 | Status | Count | IDs |
 |---|---|---|
 | Done (E2E) | 29 | UX (step 40), SEARCH (step 41), M0.1, M0.2, M0.3, M0.4, M0.5, M0.6, M1, M2, M2.1, M3, M4, M5, M6, M7, M8, M9, M10, M12, M14, M27, M38, M39, M40, M41, M42, M45, M49 |
-| Partial | 0 | — (M0.4 completed 2026-10-29) |
-| Planned (queued) | 30 | M11, M13, M15, M16, M17, M18, M19, M20, M21, M22, M23, M24, M25, M26, M28, M29, M30, M31, M32, M33, M34, M35, M36, M37, M43, M44, M46, M47, M48, M50 |
+| Partial | 1 | M26 (built 2026-12-23, reviewer run and merge pending) |
+| Planned (queued) | 29 | M11, M13, M15, M16, M17, M18, M19, M20, M21, M22, M23, M24, M25, M28, M29, M30, M31, M32, M33, M34, M35, M36, M37, M43, M44, M46, M47, M48, M50 |
 | Excluded | 7 | X1–X7 |
 
 Headline (2026-10-29): **29 of 57 in-scope features are done end to end** (M0.4 Audit log viewer built 2026-10-29, step 47; M10 Dashboard built 2026-10-29, step 27; M27 Branding built 2026-10-29; M9 Reports completed 2026-10-29 with the cash flow statement; M12 GST working data built 2026-10-29, practice board web screen deferred to Phase 2), 0 are partly built, and 30 are queued (step 17 built Payment tracking and all of Reports except cash flow; step 18 built the Client portal). The professional redesign of both portals (step 40) and feature search with in-app guides (step 41) are done.
@@ -63,7 +63,7 @@ Uncommitted work (T-0901, T-0902, T-1001, T-1002 backend; T-0807, T-0705, T-0706
 | M23 | WhatsApp link and email sharing [[Integrations]] | T3 | **Planned** | Nothing | Everything | M5, M16 | — |
 | M24 | AI assistant [[AI Assistant]] | T3 | **Planned** | Nothing | Everything | M9 | — |
 | M25 | Multi-company consolidation [[Consolidation]] | T4 | **Planned** | Nothing | Everything | M9 | — |
-| M26 | Subscriptions and entitlements [[Subscriptions]] | T2 | **Planned** | Nothing: no plan/entitlement tables, plugin, or `FEATURE_NOT_IN_PLAN`; admin `/plans` is ComingSoon | Plans, entitlement keys, limits, trials, mock gateway, admin screens | M0.3, M4, M39 | — |
+| M26 | Subscriptions and entitlements [[Subscriptions]] | T2 | **Partial** | Plans, entitlement plugin, limits, trials, bills, renewals, mock gateway; admin `/plans*`, web `/settings/billing`; API and screen tests (T-2201–T-2204, migration 0044) | Reviewer run, PO test round, real gateway (deferred), downgrade role mapping (M48) | M0.3, M4, M39 | — |
 | M27 | Branding and white-label [[Branding]] | T2 | **Done (E2E)** | `brands` table (migrations 0024, 0039); `modules/branding` (management API `/branding/brands`, public `GET /public/brand` and logo/favicon, host resolution, Powered-by helper, branded invitation emails and PDF footers); web and admin runtime brand by host; admin `/branding` list, create and editor with live preview. Reviewer PASS T-2301, T-2302, T-2303, T-2311, T-2312, T-2313 | Custom domains and SSL (infrastructure); partner onboarding wizard (M44); Q-WL-08/09/10 PO answers | M0.5 | T-0101 (theme), T-2301–T-2303, T-2311–T-2313 |
 | M28 | Fixed assets [[Fixed Assets]] | T4 | **Planned** | Nothing | Everything | M3 | — |
 | M29 | CRM lead pipeline [[CRM - Lead and Customer Pipeline]] | T4 | **Planned** | Nothing | Everything | M1, M5 | — |
@@ -101,7 +101,7 @@ Uncommitted work (T-0901, T-0902, T-1001, T-1002 backend; T-0807, T-0705, T-0706
 The product owner's stated priorities, mapped to features.
 
 ### Subscription model and entitlements
-- [[Subscriptions]] (M26): **Planned, nothing built.** No plan, subscription or usage tables, no entitlement plugin, no `FEATURE_NOT_IN_PLAN`. Design is in `docs/product-plan.md` §5 (plans, entitlement keys, 80%/100% limits, trials, mock gateway only).
+- [[Subscriptions]] (M26): **Built 2026-12-23, not yet reviewed or merged.** Plans, plan checks, limits, trials, bills and a test payment gateway. As built: `docs/features/subscriptions-entitlements/v2.md`.
 - [[Partner Client Billing]] (M43) and [[Admin Portal Core]] (M46, plan screens): Planned. Admin `/plans` is a ComingSoon page.
 - Gap: the web shows no locked-with-upgrade state yet ([[Permission-Aware UI]] only does role-hidden).
 

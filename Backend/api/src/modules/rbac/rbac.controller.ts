@@ -12,6 +12,7 @@ import * as rbacService from './rbac.service.js';
 import { permissionScopeOf } from '../../common/context.js';
 import { AppError } from '../../common/errors.js';
 import { HTTP_STATUS } from '../../common/http.js';
+import { assertCanAddUser } from '../subscriptions/subscriptions.entitlements.js';
 import * as tenancyService from '../tenancy/tenancy.service.js';
 
 /** Translates HTTP ↔ service (HANDOFF §3.1) — no business logic here. */
@@ -57,16 +58,13 @@ export async function assignRole(request: FastifyRequest<{ Params: UserParams; B
   if (!request.pg) {
     throw new AppError('TENANCY_SCOPE_REQUIRED');
   }
-  const assignment = await rbacService.assignRole(
-    request.pg,
-    request.params.userId,
-    {
-      roleId: request.body.roleId,
-      scopeType: request.body.scopeType,
-      scopeId: request.body.scopeId ?? null,
-    },
-    actorFrom(request),
-  );
+  const { roleId, scopeType, scopeId = null } = request.body;
+  // This route can bring someone new into a company or firm, so it counts against the plan like an invitation does.
+  if ((scopeType === 'company' || scopeType === 'ca_firm') && scopeId) {
+    const held = await rbacService.listAssignmentsAt(request.pg, { scopeType, scopeId }, request.params.userId);
+    if (held.length === 0) await assertCanAddUser(request.pg, { kind: scopeType, id: scopeId });
+  }
+  const assignment = await rbacService.assignRole(request.pg, request.params.userId, { roleId, scopeType, scopeId }, actorFrom(request));
   return reply.status(HTTP_STATUS.CREATED).send(assignment);
 }
 

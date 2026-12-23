@@ -4,8 +4,6 @@ import type { LucideIcon } from 'lucide-react';
 /** The admin nav as a tree of purpose-grouped sections (T-4005 D1). Items hold ids; labels come from the `shell` namespace. */
 export type NavSectionId = 'overview' | 'commercial' | 'brand' | 'platform';
 export type NavLeafId = 'overview' | 'plans' | 'partners' | 'branding' | 'platformUsers' | 'supportAccess' | 'audit' | 'dataRetention' | 'gstRules';
-/** The placeholder modules (each has `dashboard:modules.<id>.*` copy). */
-export type PlaceholderModule = Exclude<NavLeafId, 'overview' | 'dataRetention' | 'gstRules' | 'branding' | 'audit' | 'partners' | 'platformUsers' | 'supportAccess'>;
 
 export interface NavLeaf {
   id: NavLeafId;
@@ -40,7 +38,7 @@ export const NAV_TREE: NavSection[] = [
     id: 'commercial',
     icon: Wallet,
     items: [
-      { id: 'plans', path: '/plans', icon: Wallet },
+      { id: 'plans', path: '/plans', icon: Wallet, permission: 'plans.view' },
       { id: 'partners', path: '/partners', icon: Handshake, permission: 'company.view' },
     ],
   },

@@ -39,6 +39,7 @@ import { AppError } from '../../common/errors.js';
 import { recordOn } from '../audit/audit.service.js';
 import * as mastersService from '../masters/masters.service.js';
 import * as numberingService from '../numbering/numbering.service.js';
+import { assertPostingAllowed } from '../subscriptions/subscriptions.entitlements.js';
 
 export { registerVoucherSource, registerVoucherVoidGuard, registerVoucherChangeGuard } from './accounting.sources.js';
 export { cashFlow } from './accounting.cash-flow.service.js';
@@ -434,6 +435,7 @@ async function findReplay(ctx: AccountingCtx, idempotency: VoucherInput['idempot
 async function postNew(ctx: AccountingCtx, input: VoucherInput, opts: PostOptions, extras: PostNewExtras): Promise<WriteResult> {
   const replay = await findReplay(ctx, input.idempotency);
   if (replay) return { voucher: replay, replayed: true };
+  await assertPostingAllowed(ctx.client, ctx.companyId);
 
   const env = await environment(ctx);
   const prepared = await prepare(ctx, env, input, { full: true, dryRun: false });
@@ -579,6 +581,7 @@ export async function postDraftVoucher(
   assertStatus(current, 'draft', 'posted');
   assertNotOwnedBySource(current.sourceType, opts.viaSourceModule);
   assertVersion(current, opts.expectedVersion);
+  await assertPostingAllowed(ctx.client, ctx.companyId);
   const storedLines = await repo.listCurrentLines(ctx.client, ctx.companyId, id);
   const input: VoucherInput = {
     type: current.type,

@@ -71,6 +71,7 @@ const loadGstGstr1 = () => import('../../pages/gst-gstr1/index.js');
 const loadGstGstr3b = () => import('../../pages/gst-gstr3b/index.js');
 const loadGstGstr2b = () => import('../../pages/gst-gstr2b/index.js');
 const loadGstHsnSummary = () => import('../../pages/gst-hsn-summary/index.js');
+const loadSettingsBilling = () => import('../../pages/settings-billing/index.js');
 const loadSettingsCompany = () => import('../../pages/settings-company/index.js');
 const loadSettingsUsers = () => import('../../pages/settings-users/index.js');
 const loadStatement = () => import('../../pages/statement/index.js');
@@ -185,6 +186,7 @@ const SettingsNumberingPage = page(loadSettings, 'SettingsNumberingPage');
 const SettingsPrintPage = page(loadSettings, 'SettingsPrintPage');
 const SettingsReviewPage = page(loadSettings, 'SettingsReviewPage');
 const SettingsAccessPage = page(loadSettingsAccess, 'SettingsAccessPage');
+const SettingsBillingPage = page(loadSettingsBilling, 'SettingsBillingPage');
 const SettingsAuditPage = page(loadSettingsAudit, 'SettingsAuditPage');
 const GstCentrePage = page(loadGst, 'GstCentrePage');
 const GstSettingsPage = page(loadGst, 'GstSettingsPage');
@@ -995,6 +997,14 @@ const router = createBrowserRouter([
             element: (
               <RequirePermission permission="settings.view">
                 <SettingsLanguagePage />
+              </RequirePermission>
+            ),
+          },
+          {
+            path: 'billing',
+            element: (
+              <RequirePermission permission="settings.view">
+                <SettingsBillingPage />
               </RequirePermission>
             ),
           },

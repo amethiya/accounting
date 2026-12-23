@@ -12,6 +12,8 @@ export interface WebEntryInput {
   mode?: FeatureMode;
   allOf: string[];
   anyOf?: string[];
+  /** Only for users of the client itself, never a firm working in its books. */
+  clientSideOnly?: boolean;
   featureGate?: CompanyFeatureKey;
   suggested?: boolean;
   related?: string[];

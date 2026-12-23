@@ -39,6 +39,7 @@ import { FileTooLargeError, removeStorageKey, writeStreamToStorage } from '../..
 import { registerVoucherSource } from '../accounting/accounting.service.js';
 import { recordOn } from '../audit/audit.service.js';
 import * as mastersService from '../masters/masters.service.js';
+import { assertStatementPagesLeft } from '../subscriptions/subscriptions.entitlements.js';
 
 /**
  * Upload, retry, discard, mapping submission and upload reads (T-0402). All
@@ -327,6 +328,8 @@ export async function uploadStatement(
   if (bankAccount.status !== 'active') {
     throw new AppError('STATEMENT_BANK_ACCOUNT_INACTIVE', undefined, { fieldIssues: { bankAccountId: [{ code: 'INACTIVE' }] } });
   }
+
+  await assertStatementPagesLeft(client, companyId);
 
   // 3. Stream to `<key>.part`, hashing as it goes; rename on success.
   const uploadId = randomUUID();

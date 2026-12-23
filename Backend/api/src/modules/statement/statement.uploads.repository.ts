@@ -374,6 +374,12 @@ export interface ParsedUploadUpdate {
   columnMappingOrigin: StatementMappingOrigin | null;
 }
 
+/** `page_count` is only ever set by a successful read, and survives a re-read. */
+export async function wasReadBefore(client: PoolClient, companyId: string, id: string): Promise<boolean> {
+  const { rowCount } = await client.query('SELECT 1 FROM statement_uploads WHERE id = $1 AND company_id = $2 AND page_count IS NOT NULL', [id, companyId]);
+  return (rowCount ?? 0) > 0;
+}
+
 export async function markParsed(client: PoolClient, companyId: string, id: string, update: ParsedUploadUpdate): Promise<void> {
   await client.query(
     `UPDATE statement_uploads SET

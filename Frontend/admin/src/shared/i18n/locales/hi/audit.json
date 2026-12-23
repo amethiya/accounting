@@ -128,7 +128,8 @@
     "review": "समीक्षा",
     "statement": "स्टेटमेंट",
     "numbering": "नंबरिंग",
-    "reports": "रिपोर्ट"
+    "reports": "रिपोर्ट",
+    "plans": "प्लान और बिलिंग"
   },
   "entity": {
     "company": "कंपनी",
@@ -157,7 +158,11 @@
     "statement_txn": "स्टेटमेंट प्रविष्टि",
     "review_item": "समीक्षा आइटम",
     "godown": "गोदाम",
-    "support_access": "सहायता पहुँच"
+    "support_access": "सहायता पहुँच",
+    "plan": "प्लान",
+    "subscription": "सब्सक्रिप्शन",
+    "billing_invoice": "प्लान का बिल",
+    "billing_settings": "बिलिंग सेटिंग्स"
   },
   "action": {
     "auth_login": "साइन इन किया",
@@ -210,7 +215,18 @@
     "support_access_declined": "सहायता पहुँच से मना किया गया",
     "support_access_withdrawn": "सहायता अनुरोध वापस लिया गया",
     "support_access_ended": "सहायता पहुँच समाप्त हुई",
-    "support_books_viewed": "सहायता टीम ने बही-खाते देखे"
+    "support_books_viewed": "सहायता टीम ने बही-खाते देखे",
+    "plans_plan_created": "प्लान बना",
+    "plans_plan_updated": "प्लान बदला",
+    "plans_plan_status_changed": "प्लान बिक्री पर डाला या आर्काइव किया",
+    "plans_subscription_created": "ग्राहक को प्लान दिया",
+    "plans_subscription_changed": "ग्राहक का प्लान बदला",
+    "plans_subscription_ended": "ग्राहक से प्लान हटाया",
+    "plans_bill_issued": "प्लान का बिल बना",
+    "plans_bill_paid": "प्लान के बिल का भुगतान हुआ",
+    "plans_bill_voided": "प्लान का बिल रद्द हुआ",
+    "plans_bill_payment_unapplied": "भुगतान मिला पर किसी बिल से मेल नहीं खाया",
+    "plans_settings_updated": "बिलिंग सेटिंग्स बदलीं"
   },
   "field": {
     "gstin": "GSTIN",

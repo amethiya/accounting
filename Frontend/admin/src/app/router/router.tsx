@@ -5,7 +5,7 @@ import { LoginPage } from '../../pages/auth/LoginPage.js';
 import { BrandEditorPage, BrandListPage, NewBrandPage } from '../../pages/branding/index.js';
 import { FeatureDirectoryPage } from '../../pages/feature-directory/index.js';
 import { NewPartnerPage, PartnerDetailPage, PartnerListPage } from '../../pages/partners/index.js';
-import { ComingSoonPage } from '../../pages/placeholder/ComingSoonPage.js';
+import { BillingSettingsPage, BillsPage, CustomerDetailPage, CustomersPage, PlanEditorPage, PlansPage } from '../../pages/plans/index.js';
 import { AuditLogPage } from '../../pages/platform/AuditLogPage.js';
 import { DataRetentionPage } from '../../pages/platform/DataRetentionPage.js';
 import { GstRulesPage } from '../../pages/platform/GstRulesPage.js';
@@ -30,12 +30,13 @@ const router = createBrowserRouter([
     children: [
       { index: true, element: <PlatformOverviewPage /> },
       { path: 'features', element: <FeatureDirectoryPage /> },
-      {
-        path: 'plans',
-        element: (
-          <ComingSoonPage module="plans" />
-        ),
-      },
+      { path: 'plans', element: <PlansPage /> },
+      { path: 'plans/new', element: <PlanEditorPage /> },
+      { path: 'plans/customers', element: <CustomersPage /> },
+      { path: 'plans/customers/:subscriptionId', element: <CustomerDetailPage /> },
+      { path: 'plans/bills', element: <BillsPage /> },
+      { path: 'plans/settings', element: <BillingSettingsPage /> },
+      { path: 'plans/:planId', element: <PlanEditorPage /> },
       { path: 'partners', element: <PartnerListPage /> },
       { path: 'partners/new', element: <NewPartnerPage /> },
       { path: 'partners/:partnerId', element: <PartnerDetailPage /> },

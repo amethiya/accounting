@@ -1,0 +1,74 @@
+import type { UseQueryResult } from '@tanstack/react-query';
+import { Wallet } from 'lucide-react';
+import type { ReactNode } from 'react';
+import { Link } from 'react-router-dom';
+
+import { usePermission } from '../../shared/hooks/usePermission.js';
+import { translateApiError, useAppTranslation } from '../../shared/i18n/index.js';
+import { useSessionStore } from '../../shared/model/session.store.js';
+import { Alert, Button, EmptyState, PageContainer, PageHeader, Skeleton, TabNav, TabNavItem } from '../../shared/ui/index.js';
+
+const TABS = { plans: '/plans', customers: '/plans/customers', bills: '/plans/bills', settings: '/plans/settings' } as const;
+
+/** Header, tabs and the access check shared by every seller screen. The server refuses anyone else too. */
+export function PlansFrame({ tab, title, action, children }: { tab: keyof typeof TABS; title?: string; action?: ReactNode; children: ReactNode }) {
+  const { t } = useAppTranslation('plans');
+  const allowed = usePermission('plans.view');
+  const isPlatform = useSessionStore((s) => s.defaultScope?.scopeType === 'platform');
+  const header = (
+    <PageHeader
+      icon={Wallet}
+      title={title ?? t('title')}
+      {...(title ? {} : { description: t('description') })}
+      {...(action ? { primaryAction: action } : {})}
+      tabs={
+        <TabNav role="navigation" aria-label={t('tabs.label')}>
+          {(Object.keys(TABS) as (keyof typeof TABS)[]).map((key) => (
+            <TabNavItem key={key} asChild active={key === tab}>
+              <Link to={TABS[key]}>{t(`tabs.${key}`)}</Link>
+            </TabNavItem>
+          ))}
+        </TabNav>
+      }
+    />
+  );
+  if (!allowed || !isPlatform) {
+    return (
+      <PageContainer width="wide">
+        <PageHeader icon={Wallet} title={t('title')} />
+        <EmptyState title={t('noAccess.title')} description={t('noAccess.description')} />
+      </PageContainer>
+    );
+  }
+  return (
+    <PageContainer width="wide">
+      {header}
+      {children}
+    </PageContainer>
+  );
+}
+
+export function LoadFailed({ query }: { query: UseQueryResult<unknown> }) {
+  const { t } = useAppTranslation('plans');
+  return (
+    <>
+      <Alert tone="danger" title={t('loadFailed')} description={translateApiError(query.error)} />
+      <div>
+        <Button variant="secondary" onClick={() => void query.refetch()}>
+          {t('retry')}
+        </Button>
+      </div>
+    </>
+  );
+}
+
+export function CardsLoading() {
+  const { t } = useAppTranslation('common');
+  return (
+    <div role="status" aria-busy="true" className="flex flex-col gap-4">
+      <span className="sr-only">{t('state.loading')}</span>
+      <Skeleton className="h-48 w-full" />
+      <Skeleton className="h-64 w-full" />
+    </div>
+  );
+}

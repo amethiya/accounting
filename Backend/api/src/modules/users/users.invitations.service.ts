@@ -15,6 +15,7 @@ import { recordOn } from '../audit/audit.service.js';
 import * as authService from '../auth/auth.service.js';
 import * as brandingService from '../branding/branding.service.js';
 import * as rbacService from '../rbac/rbac.service.js';
+import { assertCanAddUser } from '../subscriptions/subscriptions.entitlements.js';
 import { describeScope } from '../tenancy/tenancy.service.js';
 import { parseSort, toPaginated } from '../tenancy/tenancy.service.js';
 
@@ -159,6 +160,7 @@ export async function createInvitation(
   if (!user.created && (await rbacService.listAssignmentsAt(client, scope.ref, user.id)).length > 0) {
     throw new AppError('USERS_ALREADY_MEMBER');
   }
+  await assertCanAddUser(client, scope);
 
   const token = generateInvitationToken();
   const row = await repo.insertInvitation(client, {
@@ -220,6 +222,9 @@ export async function resendInvitation(client: PoolClient, scope: MemberScope, a
   if (locked.sendCount >= MAX_SENDS) throw new AppError('USERS_INVITATION_SEND_LIMIT', { max: MAX_SENDS });
   // Whoever resends must be able to grant these roles too (fail closed).
   await checkRoles(client, scope, actorUserId, locked.roleIds, INVITE_KEY);
+
+  // An expired invitation gave its seat back; sending it again takes one.
+  if (locked.status === 'pending' && locked.isExpired) await assertCanAddUser(client, scope);
 
   const token = generateInvitationToken();
   const row = await repo.rotateToken(client, locked.id, hashToken(token), env.INVITE_TTL_HOURS);

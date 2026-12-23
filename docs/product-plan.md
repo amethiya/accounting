@@ -269,7 +269,7 @@ Status verified against `Backend/api/src/modules`, `Frontend/web/src`, `Frontend
 | M23 | WhatsApp and email sharing (wa.me deep link and email only; Business API excluded) | T3 | Not started | M5, M16 |
 | M24 | AI assistant (LLM behind an interface, mocked locally) | T3 | Not started | M9 |
 | M25 | Multi-company consolidation | T4 | Not started | M9 |
-| M26 | Subscriptions and entitlements (plans, flags, limits, trials, mock gateway) | T2 | Not started | M0, M39 |
+| M26 | Subscriptions and entitlements (plans, flags, limits, trials, mock gateway) | T2 | Built, review pending | M0, M39 |
 | M27 | Branding and white-label (DB brands, domain/host resolution, branded PDFs/emails) | T2 | **Partial** (per-portal file brands only) | M0.5 |
 | M28 | Fixed assets | T4 | Not started | M3 |
 | M29 | CRM — lead pipeline | T4 | Not started | M1, M5 |

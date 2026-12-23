@@ -26,6 +26,7 @@ export const QUEUE_NAMES = {
   expensesRecurring: 'expenses-recurring',
   fileRetention: 'file-retention',
   gst2bImport: 'gst-2b-import',
+  billingRenewals: 'billing-renewals',
 } as const;
 
 /**
@@ -154,6 +155,17 @@ export const expensesRecurringQueue = new Queue(QUEUE_NAMES.expensesRecurring, {
  * start-up. The payload only says what triggered the run; nothing about a company or a file travels through Redis.
  */
 export const fileRetentionQueue = new Queue<{ trigger: 'schedule' | 'startup' }>(QUEUE_NAMES.fileRetention, {
+  connection: redisConnection,
+  defaultJobOptions: {
+    attempts: 2,
+    backoff: { type: 'exponential', delay: 5000 },
+    removeOnComplete: true,
+    removeOnFail: true,
+  },
+});
+
+/** BullMQ queue for subscription renewals (T-2203): daily and once at start-up. Consumed by `workers/billing-renewals.worker.ts`. */
+export const billingRenewalsQueue = new Queue<{ trigger: 'schedule' | 'startup' }>(QUEUE_NAMES.billingRenewals, {
   connection: redisConnection,
   defaultJobOptions: {
     attempts: 2,

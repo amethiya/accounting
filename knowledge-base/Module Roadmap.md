@@ -93,7 +93,7 @@ Rules in force: one module at a time, no PO stop between modules (decision 2026-
 | M17 | [[Document Vault]] — Document vault and document requests | Planned | 26 | M3 |
 | M18 | [[CA Workspace]] — CA Workspace — multi-client control room | Planned | 26 | M39, M41, M19 |
 | M19 | [[Tasks]] — Tasks and compliance calendar | Planned | 26 | M0.3 |
-| M26 | [[Subscriptions]] — Subscriptions and entitlements | Planned | 22 | M0.3, M39 |
+| M26 | [[Subscriptions]] — Subscriptions and entitlements | Built, review pending | 22 | M0.3, M39 |
 | M27 | [[Branding]] — Branding and white-label | Done (E2E) | 23 | M0.5 |
 | M42 | [[Client Portal]] — Client portal experience | Done | 18 | M40, M39, M17 |
 | M43 | [[Partner Client Billing]] — Partner → client billing | Planned | 24 | M26 |

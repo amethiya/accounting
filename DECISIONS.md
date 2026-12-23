@@ -1436,3 +1436,18 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - M46 · A company's accounting firm may answer only while nobody at the company can manage users. A partner and the platform never can, whatever permissions they hold, and nobody answers their own request.
 - M46 · Every request read under a window is one audit row in the company's own log, with the path and no query string (it may hold a searched name).
 - M46 · A Super Admin still holds every permission by role (PRD 2.2) and does not need a window. Not changed here.
+## T-2201 to T-2204
+- T-2201 · Plan edits reach customers already on the plan: features and limits at once, the price from the next bill — one plan, one meaning; make a new plan to keep old customers on old terms.
+- T-2201 · The example plans are seeded as drafts at price 0 — final prices are the PO's, and a draft cannot be given to anyone.
+- T-2202 · Without a feature, old records stay readable and exportable; only GST figures close — no plan change may hide a customer's own books.
+- T-2202 · GST settings, rate classifications, unit mappings and rules are in every plan — each invoice needs them.
+- T-2202 · Subscription state is worked out from dates in SQL, not stored — a stored state goes stale when a job does not run.
+- T-2202 · The web portal treats an unknown plan as open — the server is what refuses, and a failed read must not lock anyone out.
+- T-2202 · Limits warn on screen at 80%, without emails — emails belong to the alerts feature.
+- T-2203 · Bills say "bill", not "tax invoice", and add tax only from a name and rate finance enters — the platform's own GST invoicing needs an accountant's advice.
+- T-2203 · Clients are counted on the day the bill is made — the simplest rule a firm can check for itself.
+- T-2203 · A stopped subscription that is paid later starts a new period that day; the stopped time is not billed.
+- T-2203 · Only unpaid bills can be cancelled, and their numbers are never reused.
+- T-2204 · A payment for the wrong amount or an already paid bill is kept as "unapplied" and logged — money is never dropped or guessed onto a bill.
+- T-2204 · A bad payment signature answers 400 — the address is public, so it is a malformed notification, not a permission problem.
+- T-2204 · Screens for customers exist in both portals (web for a company, admin for a partner) with their own copies of the small billing components — the portals share only primitives.

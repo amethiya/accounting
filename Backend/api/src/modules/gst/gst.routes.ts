@@ -31,23 +31,23 @@ export const gstRoutes: FastifyPluginAsyncZod = async (app) => {
 
   app.get(
     '/gst/settings',
-    { config: { requiredPermission: 'gst.view' }, preValidation, schema: { tags, response: { 200: gstSettingsView } } },
+    { config: { requiredPermission: 'gst.view', requiredFeature: null }, preValidation, schema: { tags, response: { 200: gstSettingsView } } },
     controller.getSettings,
   );
   app.put(
     '/gst/settings',
-    { config: { requiredPermission: 'gst.edit' }, preValidation, schema: { tags, body: updateGstSettingsBody, response: { 200: gstSettingsView } } },
+    { config: { requiredPermission: 'gst.edit', requiredFeature: null }, preValidation, schema: { tags, body: updateGstSettingsBody, response: { 200: gstSettingsView } } },
     controller.putSettings,
   );
   app.get(
     '/gst/rate-classifications',
-    { config: { requiredPermission: 'gst.view' }, preValidation, schema: { tags, response: { 200: gstRateClassificationsResponse } } },
+    { config: { requiredPermission: 'gst.view', requiredFeature: null }, preValidation, schema: { tags, response: { 200: gstRateClassificationsResponse } } },
     controller.getRateClassifications,
   );
   app.put(
     '/gst/rate-classifications',
     {
-      config: { requiredPermission: 'gst.edit' },
+      config: { requiredPermission: 'gst.edit', requiredFeature: null },
       preValidation,
       schema: { tags, body: setRateClassificationsBody, response: { 200: gstRateClassificationsResponse } },
     },
@@ -55,22 +55,22 @@ export const gstRoutes: FastifyPluginAsyncZod = async (app) => {
   );
   app.get(
     '/gst/unit-mappings',
-    { config: { requiredPermission: 'gst.view' }, preValidation, schema: { tags, response: { 200: gstUnitMappingsResponse } } },
+    { config: { requiredPermission: 'gst.view', requiredFeature: null }, preValidation, schema: { tags, response: { 200: gstUnitMappingsResponse } } },
     controller.getUnitMappings,
   );
   app.put(
     '/gst/unit-mappings',
-    { config: { requiredPermission: 'gst.edit' }, preValidation, schema: { tags, body: setUnitMappingsBody, response: { 200: gstUnitMappingsResponse } } },
+    { config: { requiredPermission: 'gst.edit', requiredFeature: null }, preValidation, schema: { tags, body: setUnitMappingsBody, response: { 200: gstUnitMappingsResponse } } },
     controller.putUnitMappings,
   );
   app.get(
     '/gst/uqc-codes',
-    { config: { requiredPermission: 'gst.view' }, preValidation, schema: { tags, response: { 200: gstUqcCodesResponse } } },
+    { config: { requiredPermission: 'gst.view', requiredFeature: null }, preValidation, schema: { tags, response: { 200: gstUqcCodesResponse } } },
     controller.getUqcCodes,
   );
   app.get(
     '/gst/rules',
-    { config: { requiredPermission: 'gst.view' }, preValidation, schema: { tags, querystring: gstRulesAsOfQuery, response: { 200: gstRulesAsOfResponse } } },
+    { config: { requiredPermission: 'gst.view', requiredFeature: null }, preValidation, schema: { tags, querystring: gstRulesAsOfQuery, response: { 200: gstRulesAsOfResponse } } },
     controller.getRules,
   );
 
