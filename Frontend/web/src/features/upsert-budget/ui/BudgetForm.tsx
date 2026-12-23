@@ -7,8 +7,24 @@ import { useCostCentreOptions } from '../../../entities/cost-centre/index.js';
 import { translateApiError, useBudgetsTranslation } from '../../../shared/i18n/index.js';
 import { formatMoney } from '../../../shared/lib/money.js';
 import { withDefined } from '../../../shared/lib/optional-props.js';
-import { REPORT_NUM, REPORT_TABLE, REPORT_TH, REPORT_TH_STICKY, REPORT_THEAD, REPORT_WRAP } from '../../../shared/lib/reportTable.js';
-import { Alert, Button, Combobox, EmptyState, FormActions, FormField, FormGrid, Input, Select, toast } from '../../../shared/ui/index.js';
+import {
+  Alert,
+  Button,
+  Combobox,
+  EmptyState,
+  FormActions,
+  FormField,
+  FormGrid,
+  Input,
+  Select,
+  Table,
+  TableBody,
+  TableCell,
+  TableColumn,
+  TableHeader,
+  TableRow,
+  toast,
+} from '../../../shared/ui/index.js';
 import {
   budgetPayload,
   budgetToForm,
@@ -133,72 +149,70 @@ export function BudgetForm({ budget, options, defaultYearStart, onSaved, onCance
         {state.lines.length === 0 ? (
           <EmptyState variant="inline" title={t('budgets:form.emptyLines')} />
         ) : (
-          <div className={REPORT_WRAP}>
-            <table className={`${REPORT_TABLE} min-w-[84rem]`}>
-              <caption className="sr-only">{t('budgets:form.lines')}</caption>
-              <thead className={REPORT_THEAD}>
-                <tr>
-                  <th scope="col" className={`${REPORT_TH_STICKY} min-w-48 text-left`}>
-                    {t('budgets:col.ledger')}
-                  </th>
-                  {months.map((m) => (
-                    <th key={m} scope="col" className={`${REPORT_TH} text-right`}>
-                      {monthLabel(m, i18n.language)}
-                    </th>
-                  ))}
-                  <th scope="col" className={`${REPORT_TH} text-right`}>
-                    {t('budgets:col.total')}
-                  </th>
-                  <th scope="col" className={REPORT_TH}>
-                    <span className="sr-only">{t('budgets:col.actions')}</span>
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {state.lines.map((line, row) => (
-                  <tr key={line.ledger.id} className="border-t border-border">
-                    <th scope="row" className="sticky left-0 z-[1] bg-surface px-3 py-2 text-left font-medium">
-                      {line.ledger.name}
-                      <span className="block text-xs font-normal text-text-subtle">{t(`budgets:nature.${line.ledger.nature}`)}</span>
-                    </th>
-                    {line.amounts.map((amount, col) => (
-                      <td key={months[col]} className="px-1 py-1.5">
-                        <Input
-                          value={amount}
-                          inputMode="decimal"
-                          autoComplete="off"
-                          maxLength={17}
-                          className="h-8 min-w-20 px-2 py-1 text-right text-sm tabular-nums"
-                          aria-label={t('budgets:form.amountOf', { ledger: line.ledger.name, month: monthLabel(months[col] ?? '', i18n.language) })}
-                          aria-invalid={isValidAmount(amount) ? undefined : true}
-                          onChange={(e) => setLine(row, { ...line, amounts: line.amounts.map((a, i) => (i === col ? e.target.value : a)) })}
-                        />
-                      </td>
-                    ))}
-                    <td className={REPORT_NUM}>{formatMoney(lineTotal(line))}</td>
-                    <td className="px-2 py-1.5">
-                      <div className="flex items-center gap-1">
-                        <Button type="button" size="sm" variant="ghost" className="whitespace-nowrap" onClick={() => setLine(row, fillYear(line))}>
-                          {t('budgets:form.fill')}
-                          <span className="sr-only"> {line.ledger.name}</span>
-                        </Button>
-                        <Button
-                          type="button"
-                          size="sm"
-                          variant="ghost"
-                          className="h-8 w-8 p-0"
-                          aria-label={t('budgets:form.remove', { ledger: line.ledger.name })}
-                          onClick={() => patch({ lines: state.lines.filter((_, i) => i !== row) })}
-                        >
-                          <Trash2 aria-hidden="true" className="h-4 w-4" />
-                        </Button>
-                      </div>
-                    </td>
-                  </tr>
+          <Table maxHeight="none" className="min-w-[84rem]">
+            <caption className="sr-only">{t('budgets:form.lines')}</caption>
+            <TableHeader>
+              <tr>
+                <TableColumn sticky="first" className="min-w-48">
+                  {t('budgets:col.ledger')}
+                </TableColumn>
+                {months.map((m) => (
+                  <TableColumn key={m} align="right">
+                    {monthLabel(m, i18n.language)}
+                  </TableColumn>
                 ))}
-              </tbody>
-            </table>
-          </div>
+                <TableColumn align="right">
+                  {t('budgets:col.total')}
+                </TableColumn>
+                <TableColumn>
+                  <span className="sr-only">{t('budgets:col.actions')}</span>
+                </TableColumn>
+              </tr>
+            </TableHeader>
+            <TableBody>
+              {state.lines.map((line, row) => (
+                <TableRow key={line.ledger.id}>
+                  <TableCell sticky="first" rowHeader className="font-medium">
+                    {line.ledger.name}
+                    <span className="block text-xs font-normal text-text-subtle">{t(`budgets:nature.${line.ledger.nature}`)}</span>
+                  </TableCell>
+                  {line.amounts.map((amount, col) => (
+                    <TableCell key={months[col]}>
+                      <Input
+                        value={amount}
+                        inputMode="decimal"
+                        autoComplete="off"
+                        maxLength={17}
+                        className="h-8 min-w-20 px-2 py-1 text-right text-sm tabular-nums"
+                        aria-label={t('budgets:form.amountOf', { ledger: line.ledger.name, month: monthLabel(months[col] ?? '', i18n.language) })}
+                        aria-invalid={isValidAmount(amount) ? undefined : true}
+                        onChange={(e) => setLine(row, { ...line, amounts: line.amounts.map((a, i) => (i === col ? e.target.value : a)) })}
+                      />
+                    </TableCell>
+                  ))}
+                  <TableCell kind="money">{formatMoney(lineTotal(line))}</TableCell>
+                  <TableCell>
+                    <div className="flex items-center gap-1">
+                      <Button type="button" size="sm" variant="ghost" className="whitespace-nowrap" onClick={() => setLine(row, fillYear(line))}>
+                        {t('budgets:form.fill')}
+                        <span className="sr-only"> {line.ledger.name}</span>
+                      </Button>
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="ghost"
+                        className="h-8 w-8 p-0"
+                        aria-label={t('budgets:form.remove', { ledger: line.ledger.name })}
+                        onClick={() => patch({ lines: state.lines.filter((_, i) => i !== row) })}
+                      >
+                        <Trash2 aria-hidden="true" className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
         )}
         {state.lines.length > 0 ? (
           <p className="text-sm tabular-nums text-text-muted" aria-live="polite">

@@ -11,19 +11,19 @@ import {
   BarChart,
   Button,
   ChartCard,
+  cn,
   ConfirmDialog,
   DataTable,
   DensityProvider,
   DescriptionList,
-  Drawer,
   DonutChart,
+  Drawer,
   EmptyState,
-  FilterBar,
   FormActions,
+  FormField,
   FormGrid,
   FormSection,
   Input,
-  FormField,
   Kbd,
   LineChart,
   PageHeader,
@@ -34,8 +34,8 @@ import {
   StatCard,
   StatusChip,
   TableSkeleton,
+  TableToolbar,
   toast,
-  cn,
 } from '../../shared/ui/index.js';
 import type { SortState, StatusChipTone } from '../../shared/ui/index.js';
 
@@ -231,23 +231,27 @@ export function DesignShowcasePage() {
       </Block>
 
       <Block title="Filter bar">
-        <FilterBar
+        <TableToolbar
           search={{ value: '', onChange: () => undefined, placeholder: 'Search invoices' }}
-          chips={[{ key: 'status', label: 'Status: Overdue', onRemove: () => undefined }]}
-          onClearAll={() => undefined}
+          filters={{
+            fields: [{ type: 'select', name: 'status', label: 'Status', options: [{ value: 'overdue', label: 'Overdue' }] }],
+            values: { status: 'overdue' },
+            onApply: () => undefined,
+          }}
           resultCount="128 invoices"
-        >
-          <SegmentedControl
-            aria-label="Status"
-            options={[
-              { value: 'all', label: 'All' },
-              { value: 'open', label: 'Open' },
-              { value: 'paid', label: 'Paid' },
-            ]}
-            value={segment}
-            onValueChange={setSegment}
-          />
-        </FilterBar>
+          start={
+            <SegmentedControl
+              aria-label="Status"
+              options={[
+                { value: 'all', label: 'All' },
+                { value: 'open', label: 'Open' },
+                { value: 'paid', label: 'Paid' },
+              ]}
+              value={segment}
+              onValueChange={setSegment}
+            />
+          }
+        />
       </Block>
 
       <div className="grid gap-4 lg:grid-cols-2">

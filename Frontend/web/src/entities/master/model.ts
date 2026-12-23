@@ -24,9 +24,10 @@ function useCompanyKey(): string {
 }
 
 /** A paginated list for one resource. `placeholderData: keepPreviousData` so paging/sorting never flashes a skeleton (T-0311 WP-E1). */
-export function useMasterList<R extends MasterResource>(resource: R, query: MasterListQueryFor<R>) {
+export function useMasterList<R extends MasterResource>(resource: R, query: MasterListQueryFor<R>, { enabled = true }: { enabled?: boolean } = {}) {
   const companyKey = useCompanyKey();
   return useQuery({
+    enabled,
     queryKey: mastersKeys.list(companyKey, resource, query),
     queryFn: () => listMasters(resource, query),
     placeholderData: keepPreviousData,

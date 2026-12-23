@@ -11,7 +11,8 @@ import { useActingContext } from '../../shared/hooks/useActingContext.js';
 import { useListQueryParams } from '../../shared/hooks/useListQueryParams.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { translateApiError, useAppTranslation } from '../../shared/i18n/index.js';
-import { ApiErrorState, Button, Can, EmptyState, FilterBar, PageContainer, PageHeader, Pagination, Select, StatCard, cn, toast } from '../../shared/ui/index.js';
+import { ApiErrorState, Button, Can, EmptyState, PageContainer, PageHeader, StatCard, tablePages, toast } from '../../shared/ui/index.js';
+import type { FilterField } from '../../shared/ui/index.js';
 import { ClientBooksExportSheet } from '../../widgets/client-books-export/index.js';
 import { PracticeClientTable } from '../../widgets/practice-client-table/index.js';
 
@@ -24,7 +25,6 @@ const TILES: { filter: PracticeClientFilter; icon: LucideIcon; tone: 'danger' | 
   { filter: 'requests', icon: MessagesSquare, tone: 'info' },
   { filter: 'statements_attention', icon: FileWarning, tone: 'warning' },
 ];
-const ALL = 'all';
 
 export function PracticeOverviewPage() {
   const { t } = useAppTranslation(['clientOverview', 'practice']);
@@ -112,6 +112,23 @@ function Overview({ firmId }: { firmId: string }) {
       />
     );
 
+  const filterFields: FilterField[] = [
+    {
+      type: 'select',
+      name: 'show',
+      label: t('clientOverview:filterLabel'),
+      placeholder: t('clientOverview:show.all'),
+      options: PRACTICE_CLIENT_FILTERS.filter(visible).map((value) => ({ value, label: t(`clientOverview:show.${value}`) })),
+    },
+    {
+      type: 'select',
+      name: 'order',
+      label: t('clientOverview:orderLabel'),
+      placeholder: t('clientOverview:order.urgency'),
+      options: [{ value: 'name', label: t('clientOverview:order.name') }],
+    },
+  ];
+
   return (
     <PageContainer width="wide">
       <PageHeader
@@ -153,64 +170,21 @@ function Overview({ firmId }: { firmId: string }) {
             })}
           </div>
 
-          <FilterBar
+          <PracticeClientTable
+            rows={rows}
+            refreshing={query.isPlaceholderData}
             search={{ value: params.searchInput, onChange: params.setSearchInput, placeholder: t('clientOverview:search') }}
-            chips={show ? [{ key: 'show', label: t(`clientOverview:show.${show}`), onRemove: () => setShow(null) }] : []}
-            onClearAll={params.clearFilters}
+            filters={{ fields: filterFields, values: params.filters, onApply: params.setFilters, onClear: params.clearFilters }}
             resultCount={data ? t('clientOverview:results', { count: data.total }) : undefined}
-          >
-            <div className="w-full md:w-60">
-              <Select
-                aria-label={t('clientOverview:filterLabel')}
-                value={show ?? ALL}
-                onValueChange={(next) => setShow(PRACTICE_CLIENT_FILTERS.find((x) => x === next) ?? null)}
-                options={[
-                  { value: ALL, label: t('clientOverview:show.all') },
-                  ...PRACTICE_CLIENT_FILTERS.filter(visible).map((value) => ({ value, label: t(`clientOverview:show.${value}`) })),
-                ]}
-              />
-            </div>
-            <div className="w-full md:w-52">
-              <Select
-                aria-label={t('clientOverview:orderLabel')}
-                value={byName ? 'name' : 'urgency'}
-                onValueChange={(next) => params.setFilter('order', next === 'name' ? 'name' : null)}
-                options={[
-                  { value: 'urgency', label: t('clientOverview:order.urgency') },
-                  { value: 'name', label: t('clientOverview:order.name') },
-                ]}
-              />
-            </div>
-          </FilterBar>
-
-          <div
-            className={cn(
-              'transition-opacity duration-fast ease-standard',
-              query.isPlaceholderData && 'opacity-60',
-            )}
-            aria-busy={query.isPlaceholderData}
-          >
-            <PracticeClientTable
-              rows={rows}
-              loading={query.isPending}
-              busy={openingId !== null || contextStatus === 'syncing'}
-              openingId={openingId}
-              onOpen={onOpen}
-              onExport={canExport ? setExporting : undefined}
-              emptyState={emptyState}
-            />
-          </div>
+            pagination={tablePages(data, params)}
+            loading={query.isPending}
+            busy={openingId !== null || contextStatus === 'syncing'}
+            openingId={openingId}
+            onOpen={onOpen}
+            onExport={canExport ? setExporting : undefined}
+            emptyState={emptyState}
+          />
           {data?.visibility === 'assigned' && rows.length > 0 ? <p className="text-sm text-text-muted">{t('clientOverview:assignedOnly')}</p> : null}
-          {rows.length > 0 && data ? (
-            <Pagination
-              page={data.page}
-              pageSize={data.pageSize}
-              total={data.total}
-              totalPages={data.totalPages}
-              onPageChange={params.setPage}
-              onPageSizeChange={params.setPageSize}
-            />
-          ) : null}
         </>
       )}
       <ClientBooksExportSheet client={exporting} onClose={() => setExporting(null)} />

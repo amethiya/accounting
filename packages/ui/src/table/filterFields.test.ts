@@ -32,6 +32,14 @@ describe('toApply', () => {
   });
 });
 
+describe('a hidden field', () => {
+  it('is neither tagged nor cleared by the panel', () => {
+    const fields: FilterField[] = [STATUS, { type: 'checkbox', name: 'mine', label: 'Mine', hidden: true }];
+    expect(filterTags(fields, { mine: 'true' }, range)).toEqual([]);
+    expect(toApply(fields, { status: 'draft', mine: 'true' }, { mine: 'true' })).toEqual({ status: 'draft' });
+  });
+});
+
 describe('filterTags', () => {
   it('words each filter in use and skips the rest', () => {
     const fields: FilterField[] = [

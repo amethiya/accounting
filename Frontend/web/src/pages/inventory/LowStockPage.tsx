@@ -3,11 +3,11 @@ import type { ColumnDef } from '@tanstack/react-table';
 import { useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 
-import { GodownSelect } from '../../entities/godown/index.js';
+import { useGodownOptions } from '../../entities/godown/index.js';
 import { QuantityCell, useInventorySummary, useLowStock } from '../../entities/stock/index.js';
 import { useAppTranslation, useInventoryTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
-import { DataTable, EmptyState, FilterBar, Label, StatusChip } from '../../shared/ui/index.js';
+import { DataTable, EmptyState, StatusChip, TableToolbar } from '../../shared/ui/index.js';
 import { ReportViewer } from '../../widgets/report-viewer/index.js';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -23,6 +23,7 @@ export function LowStockPage() {
   const { t } = useInventoryTranslation();
   const { t: tr } = useAppTranslation('reports');
   const summary = useInventorySummary();
+  const godowns = useGodownOptions();
   const multiGodown = summary.data?.multiGodown === true;
   const [params, setParams] = useSearchParams();
   const godownParam = params.get('godownId');
@@ -85,22 +86,28 @@ export function LowStockPage() {
       onRetry={() => void query.refetch()}
       filters={
         multiGodown ? (
-          <FilterBar chips={[]} resultCount={t('inventory:docs.list.resultCount', { count: total })}>
-            <div className="flex flex-col gap-1 md:w-48">
-              <Label className="md:sr-only">{t('inventory:godown.select')}</Label>
-              <GodownSelect
-                value={godownId}
-                onChange={(id) =>
-                  setParams((prev) => {
-                    const next = new URLSearchParams(prev);
-                    if (id) next.set('godownId', id);
-                    else next.delete('godownId');
-                    return next;
-                  })
-                }
-              />
-            </div>
-          </FilterBar>
+          <TableToolbar
+            filters={{
+              fields: [
+                {
+                  type: 'select',
+                  name: 'godownId',
+                  label: t('inventory:godown.select'),
+                  placeholder: t('inventory:godown.all'),
+                  options: (godowns.data?.data ?? []).map((g) => ({ value: g.id, label: g.name })),
+                },
+              ],
+              values: { godownId },
+              onApply: ({ godownId: id }) =>
+                setParams((prev) => {
+                  const next = new URLSearchParams(prev);
+                  if (id) next.set('godownId', id);
+                  else next.delete('godownId');
+                  return next;
+                }),
+            }}
+            resultCount={t('inventory:docs.list.resultCount', { count: total })}
+          />
         ) : undefined
       }
     >
@@ -110,8 +117,6 @@ export function LowStockPage() {
         columns={columns}
         data={data?.rows ?? []}
         loading={query.isLoading}
-        sort={null}
-        onSortChange={() => undefined}
         getRowId={(row) => `${row.godownId ?? ''}:${row.itemId}`}
         emptyState={<EmptyState title={t('inventory:reports.lowEmpty.title')} description={t('inventory:reports.lowEmpty.body')} />}
       />

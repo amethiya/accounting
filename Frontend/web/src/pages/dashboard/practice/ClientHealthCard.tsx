@@ -166,8 +166,6 @@ export function ClientHealthCard({ clients, showRequests, isError, onRetry }: Cl
         density="compact"
         columns={columns}
         data={clients.rows}
-        sort={null}
-        onSortChange={() => undefined}
         getRowId={(row) => row.company.id}
         maxHeight="none"
       />

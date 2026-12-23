@@ -2,7 +2,6 @@ import type { PracticeGstStatusRow } from '@books/shared';
 import type { ColumnDef } from '@tanstack/react-table';
 import { MoreVertical } from 'lucide-react';
 import { useMemo } from 'react';
-import type { ReactNode } from 'react';
 
 import { PracticeGstReturn, formatGstPeriod } from '../../entities/gst/index.js';
 import { htmlLang, useGstTranslation } from '../../shared/i18n/index.js';
@@ -18,22 +17,22 @@ import {
   DropdownMenuTrigger,
   useMediaQuery,
 } from '../../shared/ui/index.js';
+import type { TableControls } from '../../shared/ui/index.js';
 
 /** Where a row action lands inside the client's books. */
 export type PracticeGstTarget = 'home' | 'gst' | 'gstr1' | 'gstr3b';
 
-export interface PracticeGstTableProps {
+export interface PracticeGstTableProps extends TableControls {
   rows: PracticeGstStatusRow[];
   loading: boolean;
   /** A client is being opened: every row action waits for it. */
   busy: boolean;
   openingId: string | null;
   onOpen: (row: PracticeGstStatusRow, target: PracticeGstTarget) => void;
-  emptyState: ReactNode;
 }
 
 /** The board's rows (T-1915 D2): one client per row with both returns. A row click opens the client's GST page for that period. */
-export function PracticeGstTable({ rows, loading, busy, openingId, onOpen, emptyState }: PracticeGstTableProps) {
+export function PracticeGstTable({ rows, loading, busy, openingId, onOpen, ...controls }: PracticeGstTableProps) {
   const { t, i18n } = useGstTranslation();
   const language = htmlLang(i18n.language);
 
@@ -97,17 +96,15 @@ export function PracticeGstTable({ rows, loading, busy, openingId, onOpen, empty
 
   return (
     <DataTable
+      {...controls}
       tableId="practice.gst"
       columnChooser
       density="compact"
       columns={columns}
       data={rows}
       loading={loading}
-      sort={null}
-      onSortChange={() => undefined}
       getRowId={(row) => row.company.id}
       onRowClick={(row) => onOpen(row, row.registered ? 'gst' : 'home')}
-      emptyState={emptyState}
       rowActions={(row) => <RowActions row={row} busy={busy} opening={openingId === row.company.id} onOpen={onOpen} />}
     />
   );

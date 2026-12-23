@@ -1,27 +1,14 @@
 import { z } from 'zod';
 
 /**
- * The only module in this app that touches `localStorage` (T-0208, decision
- * #1). Holds a single namespaced JSON blob: the refresh token plus an
- * *advisory* snapshot of the session (`user`, `defaultScope`, `permissions`,
- * `activeCompanyId`). The snapshot exists because `POST /auth/refresh`
- * returns tokens only and `GET /auth/me` returns no scope/permissions — so a
- * reloaded page has no other way to know the caller's effective permissions
- * without also holding `roles.view`, which most roles don't (T-0208, decision
- * #2). It is advisory only: the server remains the authority (HANDOFF §4.4).
- * A stale snapshot can make the UI offer an action the API then refuses —
- * that is the correct failure, not a bug in this file.
+ * The only module in this app that touches `localStorage` for the session (T-0208). It holds an *advisory* snapshot
+ * (`user`, `defaultScope`, `permissions`, the acting context) and no token: the refresh token is in an httpOnly cookie
+ * that page scripts cannot read (the API's `common/session-tokens.ts`), and the access token is in memory only
+ * (shared/model/session.store.ts).
  *
- * The access token is deliberately NOT stored here — it lives in memory only
- * (shared/model/session.store.ts) and is re-derived via `/auth/refresh`.
- *
- * Migration note (T-0208, decision #1, open question #3): a refresh token in
- * `localStorage` is readable by any successful XSS. The accepted mitigation
- * today is the backend's single-active-session registry (revoke-on-relogin
- * + push logout on `SESSION_REVOKED`). The clean fix is an httpOnly,
- * `SameSite=Strict` refresh cookie — a backend ticket adding
- * `@fastify/cookie` and changing the `/auth/refresh` contract. When that
- * lands, this file is the only one that should need to change.
+ * The snapshot exists because `POST /auth/refresh` returns tokens only and `GET /auth/me` returns no scope or
+ * permissions, so a reloaded page has no other way to know who is signed in. The server remains the authority
+ * (HANDOFF §4.4): a stale snapshot can make the UI offer an action the API then refuses, which is the correct failure.
  */
 
 /** Exported only so the cross-tab `storage` listener can match the event's key (T-0605 D9). */
@@ -31,7 +18,6 @@ const STORAGE_KEY = SESSION_STORAGE_KEY;
 const scopeTypeSchema = z.enum(['platform', 'partner', 'ca_firm', 'company']);
 
 const storedSessionSchema = z.object({
-  refreshToken: z.string().min(1),
   user: z.object({
     id: z.string(),
     email: z.string(),

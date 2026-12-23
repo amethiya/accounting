@@ -1,7 +1,7 @@
 import { CLIENT_REQUEST_KINDS } from '@books/shared';
 import type { ClientRequestKind, ClientRequestSummaryView } from '@books/shared';
 import type { ColumnDef } from '@tanstack/react-table';
-import { ChevronDown, MessagesSquare, Paperclip } from 'lucide-react';
+import { MessagesSquare, Paperclip } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 
@@ -24,47 +24,18 @@ import { formatRelative } from '../../shared/lib/relativeTime.js';
 import {
   ApiErrorState,
   Button,
-  Checkbox,
   DataTable,
   EmptyState,
-  FilterBar,
   PageContainer,
   PageHeader,
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
   SegmentedControl,
   StatusChip,
 } from '../../shared/ui/index.js';
+import type { FilterField } from '../../shared/ui/index.js';
 
 type Tab = 'mine' | 'theirs' | 'resolved' | 'all';
 const TABS: readonly Tab[] = ['mine', 'theirs', 'resolved', 'all'];
 const SEARCH_MIN = 2;
-
-/** The kind filter: a popover of checkboxes (a request has one kind, so any ticked kind matches). */
-function KindFilter({ value, onChange }: { value: readonly ClientRequestKind[]; onChange: (next: ClientRequestKind[]) => void }) {
-  const { t } = useRequestsTranslation();
-  return (
-    <Popover>
-      <PopoverTrigger asChild>
-        <Button type="button" variant="outline" aria-label={t('requests:filters.kind')}>
-          {value.length > 0 ? t('requests:filters.kindCount', { count: value.length }) : t('requests:filters.kind')}
-          <ChevronDown aria-hidden="true" className="h-4 w-4" />
-        </Button>
-      </PopoverTrigger>
-      <PopoverContent align="start" className="flex w-60 flex-col gap-1 p-2">
-        {CLIENT_REQUEST_KINDS.map((kind) => (
-          <Checkbox
-            key={kind}
-            checked={value.includes(kind)}
-            onChange={(e) => onChange(e.target.checked ? [...value, kind] : value.filter((k) => k !== kind))}
-            label={enumLabel(t, 'clientRequestKind', kind)}
-          />
-        ))}
-      </PopoverContent>
-    </Popover>
-  );
-}
 
 /**
  * `/requests` (T-1811 D2/D3): what the accountant is waiting for (client side) or what the client still owes (practice
@@ -151,14 +122,6 @@ export function RequestsPage() {
       next.delete('overdue');
     });
   };
-  const chips = [
-    ...kinds.map((kind) => ({
-      key: `kind-${kind}`,
-      label: enumLabel(t, 'clientRequestKind', kind),
-      onRemove: () => patch((next) => (kinds.length > 1 ? next.set('kind', kinds.filter((k) => k !== kind).join(',')) : next.delete('kind'))),
-    })),
-    ...(overdue ? [{ key: 'overdue', label: t('requests:filters.overdue'), onRemove: () => patch((next) => next.delete('overdue')) }] : []),
-  ];
 
   const columns = useMemo<ColumnDef<ClientRequestSummaryView, unknown>[]>(
     () => [
@@ -236,6 +199,23 @@ export function RequestsPage() {
     <EmptyState icon={MessagesSquare} title={t(`requests:empty.${tab}.${side}`)} />
   );
 
+  const filterFields: FilterField[] = [
+    {
+      type: 'multiselect',
+      name: 'kind',
+      label: t('requests:filters.kind'),
+      options: CLIENT_REQUEST_KINDS.map((kind) => ({ value: kind, label: enumLabel(t, 'clientRequestKind', kind) })),
+    },
+    { type: 'checkbox', name: 'overdue', on: '1', label: t('requests:filters.overdue') },
+  ];
+  const applyFilters = (values: Record<string, string | null>) =>
+    patch((next) => {
+      for (const [name, value] of Object.entries(values)) {
+        if (value) next.set(name, value);
+        else next.delete(name);
+      }
+    });
+
   return (
     <PageContainer width="wide">
       <PageHeader
@@ -252,48 +232,39 @@ export function RequestsPage() {
         }
       />
       <SegmentedControl aria-label={t('requests:tabs.label')} options={options} value={tab} onValueChange={(value) => patch((next) => next.set('tab', value))} />
-      <FilterBar
-        search={{ value: searchText, onChange: setSearchText, placeholder: t('requests:filters.searchPlaceholder') }}
-        chips={chips}
-        onClearAll={clearAll}
-        resultCount={!loading && !list.error ? t('requests:filters.results', { count: list.total }) : undefined}
-      >
-        <KindFilter value={kinds} onChange={(next) => patch((p) => (next.length > 0 ? p.set('kind', next.join(',')) : p.delete('kind')))} />
-        <Checkbox checked={overdue} onChange={(e) => patch((p) => (e.target.checked ? p.set('overdue', '1') : p.delete('overdue')))} label={t('requests:filters.overdue')} />
-      </FilterBar>
-
-      {list.error ? (
-        <ApiErrorState error={list.error} onRetry={() => void list.refetch()} what={t('requests:what')} />
-      ) : (
-        <div className="flex flex-col gap-2">
-          <div>
-            <DataTable
-              tableId="requests.list"
-              density="compact"
-              columns={columns}
-              data={list.rows}
-              loading={loading}
-              sort={null}
-              onSortChange={() => undefined}
-              getRowId={(row) => row.id}
-              onRowClick={(row) => void navigate(requestRoute(row.id))}
-              emptyState={empty}
-            />
+      <div className="flex flex-col gap-2">
+        <DataTable
+          tableId="requests.list"
+          density="compact"
+          columns={columns}
+          data={list.rows}
+          loading={loading}
+          getRowId={(row) => row.id}
+          onRowClick={(row) => void navigate(requestRoute(row.id))}
+          error={list.error ? <ApiErrorState error={list.error} onRetry={() => void list.refetch()} what={t('requests:what')} /> : undefined}
+          search={{ value: searchText, onChange: setSearchText, placeholder: t('requests:filters.searchPlaceholder') }}
+          filters={{
+            fields: filterFields,
+            values: { kind: kinds.join(','), overdue: overdue ? '1' : undefined },
+            onApply: applyFilters,
+            onClear: clearAll,
+          }}
+          resultCount={!loading && !list.error ? t('requests:filters.results', { count: list.total }) : undefined}
+          emptyState={empty}
+        />
+        {!loading && !list.error && list.rows.length > 0 ? (
+          <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-text-muted">
+            <span aria-live="polite">{t('requests:table.loaded', { count: list.rows.length })}</span>
+            {list.hasNextPage ? (
+              <Button type="button" variant="outline" size="sm" loading={list.isFetchingNextPage} onClick={() => void list.fetchNextPage()}>
+                {t('requests:table.loadMore')}
+              </Button>
+            ) : (
+              <span>{t('requests:table.end')}</span>
+            )}
           </div>
-          {!loading && list.rows.length > 0 ? (
-            <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-text-muted">
-              <span aria-live="polite">{t('requests:table.loaded', { count: list.rows.length })}</span>
-              {list.hasNextPage ? (
-                <Button type="button" variant="outline" size="sm" loading={list.isFetchingNextPage} onClick={() => void list.fetchNextPage()}>
-                  {t('requests:table.loadMore')}
-                </Button>
-              ) : (
-                <span>{t('requests:table.end')}</span>
-              )}
-            </div>
-          ) : null}
-        </div>
-      )}
+        ) : null}
+      </div>
     </PageContainer>
   );
 }

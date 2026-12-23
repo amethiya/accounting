@@ -2,6 +2,7 @@ import type { SalesTaxBreakupRow, SalesTotalsView } from '@books/shared';
 
 import { useSalesTranslation } from '../../../shared/i18n/index.js';
 import { formatMoney, formatPercent } from '../../../shared/lib/money.js';
+import { Table, TableBody, TableCell, TableColumn, TableHeader, TableRow } from '../../../shared/ui/index.js';
 
 export interface SalesTotalsPanelProps {
   totals: SalesTotalsView;
@@ -59,52 +60,52 @@ export function SalesTotalsPanel({ totals, regime, stateHalfLabel, breakup, live
         <details className="text-sm">
           <summary className="cursor-pointer rounded-sm text-text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{t('sales:totals.breakup')}</summary>
           <div className="mt-2 overflow-x-auto">
-            <table className="w-full border-collapse text-xs">
-              <thead className="text-text-muted">
+            <Table bare density="compact" maxHeight="none">
+              <TableHeader>
                 <tr>
-                  <th scope="col" className="py-1 pr-2 text-left font-medium">
+                  <TableColumn>
                     {t('sales:totals.rate')}
-                  </th>
-                  <th scope="col" className="px-2 py-1 text-right font-medium">
+                  </TableColumn>
+                  <TableColumn align="right">
                     {t('sales:totals.taxable')}
-                  </th>
+                  </TableColumn>
                   {regime === 'inter' ? (
-                    <th scope="col" className="px-2 py-1 text-right font-medium">
+                    <TableColumn align="right">
                       {t('sales:totals.igst')}
-                    </th>
+                    </TableColumn>
                   ) : (
                     <>
-                      <th scope="col" className="px-2 py-1 text-right font-medium">
+                      <TableColumn align="right">
                         {t('sales:totals.cgst')}
-                      </th>
-                      <th scope="col" className="px-2 py-1 text-right font-medium">
+                      </TableColumn>
+                      <TableColumn align="right">
                         {t(stateHalfLabel === 'UTGST' ? 'sales:totals.utgst' : 'sales:totals.sgst')}
-                      </th>
+                      </TableColumn>
                     </>
                   )}
-                  <th scope="col" className="py-1 pl-2 text-right font-medium">
+                  <TableColumn align="right">
                     {t('sales:totals.cess')}
-                  </th>
+                  </TableColumn>
                 </tr>
-              </thead>
-              <tbody>
+              </TableHeader>
+              <TableBody>
                 {breakup.map((b) => (
-                  <tr key={`${b.taxRate}-${b.cessRate}`} className="border-t border-border">
-                    <td className="py-1 pr-2 tabular-nums">{formatPercent(b.taxRate)}</td>
-                    <td className="px-2 py-1 text-right tabular-nums">{formatMoney(b.taxable)}</td>
+                  <TableRow key={`${b.taxRate}-${b.cessRate}`}>
+                    <TableCell className="tabular-nums">{formatPercent(b.taxRate)}</TableCell>
+                    <TableCell kind="money">{formatMoney(b.taxable)}</TableCell>
                     {regime === 'inter' ? (
-                      <td className="px-2 py-1 text-right tabular-nums">{formatMoney(b.igst)}</td>
+                      <TableCell kind="money">{formatMoney(b.igst)}</TableCell>
                     ) : (
                       <>
-                        <td className="px-2 py-1 text-right tabular-nums">{formatMoney(b.cgst)}</td>
-                        <td className="px-2 py-1 text-right tabular-nums">{formatMoney(b.sgst)}</td>
+                        <TableCell kind="money">{formatMoney(b.cgst)}</TableCell>
+                        <TableCell kind="money">{formatMoney(b.sgst)}</TableCell>
                       </>
                     )}
-                    <td className="py-1 pl-2 text-right tabular-nums">{formatMoney(b.cess)}</td>
-                  </tr>
+                    <TableCell kind="money">{formatMoney(b.cess)}</TableCell>
+                  </TableRow>
                 ))}
-              </tbody>
-            </table>
+              </TableBody>
+            </Table>
           </div>
         </details>
       ) : null}

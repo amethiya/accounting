@@ -16,8 +16,8 @@ import { formatDate } from '../../shared/lib/dates.js';
 import {
   Alert,
   ApiErrorState,
-  BREAKPOINTS,
   Badge,
+  BREAKPOINTS,
   Button,
   Can,
   DataTable,
@@ -28,11 +28,9 @@ import {
   EmptyState,
   PageContainer,
   PageHeader,
-  Pagination,
-  SearchInput,
   SegmentedControl,
   StatusChip,
-  cn,
+  tablePages,
   toast,
   useMediaQuery,
 } from '../../shared/ui/index.js';
@@ -164,8 +162,6 @@ export function PracticeClientList({ firmId, firmName }: PracticeClientListProps
 
   const rows = query.data?.data ?? [];
   const visibilityAssigned = query.data?.visibility === 'assigned';
-  const hasActiveFilters = params.search !== '' || params.filters.status !== undefined;
-  const refining = query.isPlaceholderData;
 
   const emptyState = (() => {
     if (params.search) {
@@ -181,7 +177,7 @@ export function PracticeClientList({ firmId, firmName }: PracticeClientListProps
         />
       );
     }
-    if (hasActiveFilters) {
+    if (params.isFiltered) {
       return (
         <EmptyState
           title={t('practice:clients.empty.noFilterResultsTitle')}
@@ -233,33 +229,28 @@ export function PracticeClientList({ firmId, firmName }: PracticeClientListProps
 
       {visibilityAssigned ? <Alert tone="info" title={t('practice:clients.assignedNote')} /> : null}
 
-      <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
-        <SearchInput
-          value={params.searchInput}
-          onChange={params.setSearchInput}
-          placeholder={t('practice:clients.search')}
-          aria-label={t('practice:clients.search')}
-          className="w-full sm:w-72"
-        />
-        <SegmentedControl
-          aria-label={t('practice:clients.statusLabel')}
-          options={STATUS_FILTERS.map((value) => ({ value, label: t(`practice:clients.filter.${value}`) }))}
-          value={status}
-          onValueChange={(value) => params.setFilter('status', value === DEFAULT_STATUS ? null : value)}
-        />
-      </div>
-
-      {query.isError && !query.data ? (
-        <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('practice:clients.loadError')} />
-      ) : (
-        <>
-          <div className={cn('transition-opacity duration-fast ease-standard', refining && 'opacity-60')} aria-busy={refining}>
             <DataTable
               tableId="practice.clients"
               columnChooser
               density="compact"
               columns={columns}
               data={rows}
+              refreshing={query.isPlaceholderData}
+              error={
+                query.isError && !query.data ? (
+                  <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('practice:clients.loadError')} />
+                ) : undefined
+              }
+              search={{ value: params.searchInput, onChange: params.setSearchInput, placeholder: t('practice:clients.search') }}
+              toolbarStart={
+                <SegmentedControl
+                  aria-label={t('practice:clients.statusLabel')}
+                  options={STATUS_FILTERS.map((value) => ({ value, label: t(`practice:clients.filter.${value}`) }))}
+                  value={status}
+                  onValueChange={(value) => params.setFilter('status', value === DEFAULT_STATUS ? null : value)}
+                />
+              }
+              pagination={tablePages(query.data, params)}
               loading={query.isPending}
               sort={params.sort}
               onSortChange={params.setSort}
@@ -279,19 +270,6 @@ export function PracticeClientList({ firmId, firmName }: PracticeClientListProps
                 />
               )}
             />
-          </div>
-          {rows.length > 0 && query.data ? (
-            <Pagination
-              page={query.data.page}
-              pageSize={query.data.pageSize}
-              total={query.data.total}
-              totalPages={query.data.totalPages}
-              onPageChange={params.setPage}
-              onPageSizeChange={params.setPageSize}
-            />
-          ) : null}
-        </>
-      )}
 
       {canAdd ? (
         <AddClientSheet

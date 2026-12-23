@@ -6,9 +6,21 @@ import type { LedgerStatementParams } from '../../../shared/api/accountingReport
 import { enumLabel, useAccountingTranslation } from '../../../shared/i18n/index.js';
 import { formatDate } from '../../../shared/lib/dates.js';
 import { formatDrCr, formatMoney, isPositiveMoney } from '../../../shared/lib/money.js';
-import { ReportScroll } from '../../../shared/lib/ReportScroll.js';
-import { REPORT_BALANCE_ROW, REPORT_NUM, REPORT_ROW, REPORT_TABLE, REPORT_TFOOT, REPORT_TH, REPORT_TH_STICKY, REPORT_THEAD } from '../../../shared/lib/reportTable.js';
-import { ReportErrorState, EmptyState, FadeIn, Pagination, Skeleton, StatusChip } from '../../../shared/ui/index.js';
+import {
+  EmptyState,
+  FadeIn,
+  Pagination,
+  ReportErrorState,
+  Skeleton,
+  StatusChip,
+  Table,
+  TableBody,
+  TableCell,
+  TableColumn,
+  TableFooter,
+  TableHeader,
+  TableRow,
+} from '../../../shared/ui/index.js';
 
 export interface LedgerStatementProps {
   ledgerId: string;
@@ -81,78 +93,76 @@ export function LedgerStatement({ ledgerId, params, onPageChange, onPageSizeChan
       {data.length === 0 && page === 1 ? (
         <EmptyState title={t('accounting:ledgerStatement.empty.title')} description={t('accounting:ledgerStatement.empty.body')} />
       ) : (
-        <ReportScroll>
-          <table className={`${REPORT_TABLE} min-w-[46rem]`}>
-            <caption className="sr-only">{t('accounting:ledgerStatement.caption', { name: ledger.name })}</caption>
-            <thead className={REPORT_THEAD}>
-              <tr>
-                <th scope="col" className={`${REPORT_TH_STICKY} w-28 text-left`}>
-                  {t('accounting:dayBook.col.date')}
-                </th>
-                <th scope="col" className={`${REPORT_TH} text-left`}>
-                  {t('accounting:ledgerStatement.col.voucher')}
-                </th>
-                <th scope="col" className={`${REPORT_TH} text-left`}>
-                  {t('accounting:ledgerStatement.col.particulars')}
-                </th>
-                <th scope="col" className={`${REPORT_TH} w-32 text-right`}>
-                  {enumLabel(t, 'drCr', 'dr')}
-                </th>
-                <th scope="col" className={`${REPORT_TH} w-32 text-right`}>
-                  {enumLabel(t, 'drCr', 'cr')}
-                </th>
-                <th scope="col" className={`${REPORT_TH} w-40 text-right`}>
-                  {t('accounting:ledgerStatement.col.balance')}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr className={`${REPORT_BALANCE_ROW} text-text-muted`}>
-                <th scope="row" colSpan={5} className="sticky left-0 z-[1] bg-surface-muted px-3 py-2 text-left font-medium">
-                  {page === 1 ? t('accounting:ledgerStatement.openingRow') : t('accounting:ledgerStatement.broughtForward')}
-                </th>
-                <td className={REPORT_NUM} data-testid="statement-page-opening">
-                  {balanceText(pageOpening)}
-                </td>
-              </tr>
-              {data.map((row, index) => {
-                const shown = row.counterLedgers.slice(0, 2).map((l) => l.name);
-                const more = row.counterLedgerCount - shown.length;
-                return (
-                  <tr key={`${row.voucherId}-${index}`} className={REPORT_ROW}>
-                    <td className="sticky left-0 z-[1] bg-surface px-3 py-2 tabular-nums">{formatDate(row.date)}</td>
-                    <td className="px-3 py-2">
-                      <span className="flex flex-wrap items-center gap-2">
-                        <Link to={`/accounting/vouchers/${row.voucherId}`} className={LINK_CLASS}>
-                          {row.number ?? t('accounting:voucher.noNumber')}
-                        </Link>
-                        <VoucherTypeBadge type={row.type} />
-                      </span>
-                    </td>
-                    <td className="px-3 py-2">
-                      <span>{shown.join(', ')}</span>
-                      {more > 0 ? <span className="ml-1 text-text-muted">{t('accounting:ledgerStatement.more', { count: more })}</span> : null}
-                      {row.narration ? <span className="block text-xs text-text-subtle">{row.narration}</span> : null}
-                    </td>
-                    <td className={REPORT_NUM}>{isPositiveMoney(row.debit) ? formatMoney(row.debit) : ''}</td>
-                    <td className={REPORT_NUM}>{isPositiveMoney(row.credit) ? formatMoney(row.credit) : ''}</td>
-                    <td className={`${REPORT_NUM} font-medium`}>{balanceText(row.balance)}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-            <tfoot className={REPORT_TFOOT}>
-              <tr>
-                <th scope="row" colSpan={3} className="sticky left-0 z-[1] bg-surface-muted px-3 py-2 text-left">
-                  {t('accounting:ledgerStatement.totals')}
-                </th>
-                <td className={REPORT_NUM}>{formatMoney(totals.debit)}</td>
-                <td className={REPORT_NUM}>{formatMoney(totals.credit)}</td>
-                <td className={REPORT_NUM}>{balanceText(closing)}</td>
-              </tr>
-            </tfoot>
-          </table>
-        </ReportScroll>
+        <Table maxHeight="fit" className="min-w-[46rem]">
+          <caption className="sr-only">{t('accounting:ledgerStatement.caption', { name: ledger.name })}</caption>
+          <TableHeader>
+            <tr>
+              <TableColumn sticky="first" className="w-28">
+                {t('accounting:dayBook.col.date')}
+              </TableColumn>
+              <TableColumn>
+                {t('accounting:ledgerStatement.col.voucher')}
+              </TableColumn>
+              <TableColumn>
+                {t('accounting:ledgerStatement.col.particulars')}
+              </TableColumn>
+              <TableColumn align="right" className="w-32">
+                {enumLabel(t, 'drCr', 'dr')}
+              </TableColumn>
+              <TableColumn align="right" className="w-32">
+                {enumLabel(t, 'drCr', 'cr')}
+              </TableColumn>
+              <TableColumn align="right" className="w-40">
+                {t('accounting:ledgerStatement.col.balance')}
+              </TableColumn>
+            </tr>
+          </TableHeader>
+          <TableBody>
+            <tr className="bg-surface-muted font-medium text-text-muted">
+              <TableCell sticky="first" rowHeader colSpan={5} className="font-medium">
+                {page === 1 ? t('accounting:ledgerStatement.openingRow') : t('accounting:ledgerStatement.broughtForward')}
+              </TableCell>
+              <TableCell kind="money" data-testid="statement-page-opening">
+                {balanceText(pageOpening)}
+              </TableCell>
+            </tr>
+            {data.map((row, index) => {
+              const shown = row.counterLedgers.slice(0, 2).map((l) => l.name);
+              const more = row.counterLedgerCount - shown.length;
+              return (
+                <TableRow key={`${row.voucherId}-${index}`}>
+                  <TableCell sticky="first" kind="date">{formatDate(row.date)}</TableCell>
+                  <TableCell>
+                    <span className="flex flex-wrap items-center gap-2">
+                      <Link to={`/accounting/vouchers/${row.voucherId}`} className={LINK_CLASS}>
+                        {row.number ?? t('accounting:voucher.noNumber')}
+                      </Link>
+                      <VoucherTypeBadge type={row.type} />
+                    </span>
+                  </TableCell>
+                  <TableCell>
+                    <span>{shown.join(', ')}</span>
+                    {more > 0 ? <span className="ml-1 text-text-muted">{t('accounting:ledgerStatement.more', { count: more })}</span> : null}
+                    {row.narration ? <span className="block text-xs text-text-subtle">{row.narration}</span> : null}
+                  </TableCell>
+                  <TableCell kind="money">{isPositiveMoney(row.debit) ? formatMoney(row.debit) : ''}</TableCell>
+                  <TableCell kind="money">{isPositiveMoney(row.credit) ? formatMoney(row.credit) : ''}</TableCell>
+                  <TableCell kind="money" className="font-medium">{balanceText(row.balance)}</TableCell>
+                </TableRow>
+              );
+            })}
+          </TableBody>
+          <TableFooter>
+            <tr>
+              <TableCell sticky="first" rowHeader colSpan={3}>
+                {t('accounting:ledgerStatement.totals')}
+              </TableCell>
+              <TableCell kind="money">{formatMoney(totals.debit)}</TableCell>
+              <TableCell kind="money">{formatMoney(totals.credit)}</TableCell>
+              <TableCell kind="money">{balanceText(closing)}</TableCell>
+            </tr>
+          </TableFooter>
+        </Table>
       )}
 
       <Pagination

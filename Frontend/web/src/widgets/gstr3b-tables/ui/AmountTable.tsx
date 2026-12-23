@@ -1,7 +1,7 @@
 import { Info } from 'lucide-react';
 
 import { formatMoney } from '../../../shared/lib/money.js';
-import { SectionCard, Tooltip, cn } from '../../../shared/ui/index.js';
+import { cn, SectionCard, Table, TableBody, TableCell, TableColumn, TableHeader, TableRow, Tooltip } from '../../../shared/ui/index.js';
 
 export interface AmountRow {
   key: string;
@@ -36,31 +36,31 @@ export function AmountTable({ title, description, columns, rows, footnote, capti
   return (
     <SectionCard title={title} {...(description ? { description } : {})} bodyClassName="p-0">
       <div className="hidden md:block">
-        <table className="w-full table-fixed text-sm">
+        <Table bare maxHeight="none" className="table-fixed">
           <caption className="sr-only">{caption}</caption>
-          <thead className="bg-header text-xs font-semibold text-header-foreground">
+          <TableHeader>
             <tr>
-              <th scope="col" className="w-[34%] px-4 py-2 text-left font-medium">
+              <TableColumn className="w-[34%]">
                 <span className="sr-only">{title}</span>
-              </th>
+              </TableColumn>
               {columns.map((c) => (
-                <th key={c} scope="col" className="px-3 py-2 text-right font-medium">
+                <TableColumn key={c} align="right">
                   {c}
-                </th>
+                </TableColumn>
               ))}
             </tr>
-          </thead>
-          <tbody className="divide-y divide-border">
+          </TableHeader>
+          <TableBody>
             {rows.map((row) =>
               row.heading ? (
                 <tr key={row.key} className="bg-surface-muted">
-                  <th scope="colgroup" colSpan={columns.length + 1} className="px-4 py-1.5 text-left text-xs font-semibold text-text-muted">
+                  <TableCell rowHeader scope="colgroup" colSpan={columns.length + 1} className="text-xs font-semibold text-text-muted">
                     {row.label}
-                  </th>
+                  </TableCell>
                 </tr>
               ) : (
-              <tr key={row.key} className={cn(row.emphasis && 'bg-surface-muted font-semibold')}>
-                <th scope="row" className="px-4 py-2 text-left font-normal text-text">
+              <TableRow key={row.key} tone={row.emphasis ? 'muted' : undefined} className={cn(row.emphasis && 'font-semibold')}>
+                <TableCell rowHeader>
                   <span className="flex items-start gap-1.5">
                     <span className={cn(row.emphasis && 'font-semibold')}>{row.label}</span>
                     {row.hint ? (
@@ -75,17 +75,17 @@ export function AmountTable({ title, description, columns, rows, footnote, capti
                       </Tooltip>
                     ) : null}
                   </span>
-                </th>
+                </TableCell>
                 {row.cells.map((value, i) => (
-                  <td key={columns[i] ?? i} className={cn('px-3 py-2 text-right tabular-nums', value === null && 'text-text-muted')}>
+                  <TableCell key={columns[i] ?? i} kind="money" className={cn(value === null && 'text-text-muted')}>
                     {cell(value)}
-                  </td>
+                  </TableCell>
                 ))}
-              </tr>
+              </TableRow>
               ),
             )}
-          </tbody>
-        </table>
+          </TableBody>
+        </Table>
       </div>
 
       <ul className="divide-y divide-border md:hidden">

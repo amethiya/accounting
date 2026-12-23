@@ -8,17 +8,14 @@ import {
   formatGstPeriod,
   periodRoute,
   useGstPage,
-  useGstr1Section,
+  useGstr1Hsn,
   useGstr1Summary,
 } from '../../entities/gst/index.js';
 import { ExportGstReturnMenu } from '../../features/export-gst-return/index.js';
 import { htmlLang, useGstTranslation } from '../../shared/i18n/index.js';
-import { ApiErrorState, FadeIn, FilterBar, PageHeader, Skeleton } from '../../shared/ui/index.js';
+import { ApiErrorState, FadeIn, PageHeader, Skeleton, TableToolbar } from '../../shared/ui/index.js';
 import { Gstr1SectionTable, HsnSplitToggle, filterHsnRows } from '../../widgets/gstr1-section-table/index.js';
 import type { HsnSplitFilter } from '../../widgets/gstr1-section-table/index.js';
-
-/** The API's largest page; the HSN table is filtered in the browser, so it needs every row. */
-const HSN_PAGE_SIZE = 200;
 
 /**
  * `/gst/hsn-summary?period=` (T-1912 D4): the HSN section on its own page (Table 12), with an HSN-starts-with filter and the
@@ -28,7 +25,7 @@ export function HsnSummaryPage() {
   const { t, i18n } = useGstTranslation();
   const { settings, period, setPeriod, readiness, registered, notRegistered } = useGstPage();
   const summary = useGstr1Summary(period, registered);
-  const query = useGstr1Section('hsn', period, { page: 1, pageSize: HSN_PAGE_SIZE }, registered);
+  const query = useGstr1Hsn(period, registered);
   const [prefix, setPrefix] = useState('');
   const [split, setSplit] = useState<HsnSplitFilter>('all');
   useEffect(() => {
@@ -93,12 +90,11 @@ export function HsnSummaryPage() {
                 {t('gst:hsn.openInGstr1')}
               </Link>
             </p>
-            <FilterBar
+            <TableToolbar
               search={{ value: prefix, onChange: (v) => setPrefix(v.replace(/\D/g, '')), placeholder: t('gst:hsn.filter') }}
-              {...(data ? { resultCount: t('gst:hsn.count', { count: filterHsnRows(data.rows, split, prefix).length }) } : {})}
-            >
-              {showSplit ? <HsnSplitToggle value={split} onChange={setSplit} /> : null}
-            </FilterBar>
+              start={showSplit ? <HsnSplitToggle value={split} onChange={setSplit} /> : null}
+              resultCount={data ? t('gst:hsn.count', { count: filterHsnRows(data.rows, split, prefix).length }) : undefined}
+            />
             {query.isError ? (
               <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('gst:what')} />
             ) : (

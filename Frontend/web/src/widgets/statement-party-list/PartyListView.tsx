@@ -1,170 +1,90 @@
-import type { StatementPartyResponse } from '@books/shared';
+import type { Paginated, StatementPartyResponse } from '@books/shared';
+import type { UseQueryResult } from '@tanstack/react-query';
+import type { ReactNode } from 'react';
 
 import { useStatementPartyColumns } from '../../entities/statement-party/index.js';
-import type { ListSort } from '../../shared/hooks/useListQueryParams.js';
+import type { UseListQueryParamsResult } from '../../shared/hooks/useListQueryParams.js';
 import { useStatementTranslation } from '../../shared/i18n/index.js';
 import { formatCount } from '../../shared/lib/format-count.js';
-import {
-  ApiErrorState,
-  Button,
-  DataTable,
-  EmptyState,
-  FilterBar,
-  Pagination,
-  Select,
-} from '../../shared/ui/index.js';
-
-const ANY = 'any';
+import { ApiErrorState, Button, DataTable, EmptyState, tablePages } from '../../shared/ui/index.js';
+import type { FilterField } from '../../shared/ui/index.js';
 
 export interface PartyListViewProps {
-  rows: StatementPartyResponse[];
-  loading: boolean;
-  error: unknown;
-  onRetry: () => void;
-  sort: ListSort | null;
-  onSortChange: (sort: ListSort | null) => void;
-  page: number;
-  pageSize: number;
-  total: number;
-  totalPages: number;
-  onPageChange: (page: number) => void;
-  onPageSizeChange: (pageSize: number) => void;
-  searchInput: string;
-  onSearchChange: (value: string) => void;
-  hasUnassigned: string | undefined;
-  hasAssigned: string | undefined;
-  linked: string | undefined;
-  onFilterChange: (key: 'hasUnassigned' | 'hasAssigned' | 'linked', value: string | null) => void;
-  hasActiveFilters: boolean;
-  onClearFilters: () => void;
+  /** The request behind the list. */
+  list: Pick<UseQueryResult<Paginated<StatementPartyResponse>>, 'data' | 'isLoading' | 'error' | 'refetch'>;
+  /** Search, sort, filters and page, from the address bar. */
+  params: UseListQueryParamsResult;
   onRowClick: (row: StatementPartyResponse) => void;
-  /** Buttons for the toolbar's right edge (the Export button lands here in WP-E). */
-  toolbarActions?: React.ReactNode;
+  /** Buttons for the toolbar's right edge, such as Export. */
+  toolbarActions?: ReactNode;
 }
 
-/** The parties list (T-0411 WP-D): search, three filters, the table, pagination. */
-export function PartyListView({
-  rows,
-  loading,
-  error,
-  onRetry,
-  sort,
-  onSortChange,
-  page,
-  pageSize,
-  total,
-  totalPages,
-  onPageChange,
-  onPageSizeChange,
-  searchInput,
-  onSearchChange,
-  hasUnassigned,
-  hasAssigned,
-  linked,
-  onFilterChange,
-  hasActiveFilters,
-  onClearFilters,
-  onRowClick,
-  toolbarActions,
-}: PartyListViewProps) {
+/** The parties list (T-0411 WP-D). */
+export function PartyListView({ list, params, onRowClick, toolbarActions }: PartyListViewProps) {
   const { t } = useStatementTranslation();
   const columns = useStatementPartyColumns();
-  const unassignedOptions = [
-    { value: ANY, label: t('statement:parties.filter.unassigned.any') },
-    { value: 'true', label: t('statement:parties.filter.unassigned.some') },
-  ];
-  const assignedOptions = [
-    { value: ANY, label: t('statement:parties.filter.assigned.any') },
-    { value: 'true', label: t('statement:parties.filter.assigned.some') },
-  ];
-  const linkedOptions = [
-    { value: ANY, label: t('statement:parties.filter.linked.any') },
-    { value: 'true', label: t('statement:parties.filter.linked.yes') },
-    { value: 'false', label: t('statement:parties.filter.linked.no') },
-  ];
+  const total = list.data?.total ?? 0;
 
-  if (error) {
-    return <ApiErrorState error={error} onRetry={onRetry} what={t('statement:parties.what')} />;
-  }
+  const filterFields: FilterField[] = [
+    {
+      type: 'select',
+      name: 'hasUnassigned',
+      label: t('statement:parties.filter.unassigned.label'),
+      placeholder: t('statement:parties.filter.unassigned.any'),
+      options: [{ value: 'true', label: t('statement:parties.filter.unassigned.some') }],
+    },
+    {
+      type: 'select',
+      name: 'hasAssigned',
+      label: t('statement:parties.filter.assigned.label'),
+      placeholder: t('statement:parties.filter.assigned.any'),
+      options: [{ value: 'true', label: t('statement:parties.filter.assigned.some') }],
+    },
+    {
+      type: 'select',
+      name: 'linked',
+      label: t('statement:parties.filter.linked.label'),
+      placeholder: t('statement:parties.filter.linked.any'),
+      options: [
+        { value: 'true', label: t('statement:parties.filter.linked.yes') },
+        { value: 'false', label: t('statement:parties.filter.linked.no') },
+      ],
+    },
+  ];
 
   return (
-    <div className="flex flex-col gap-4">
-      <FilterBar
-        search={{
-          value: searchInput,
-          onChange: onSearchChange,
-          placeholder: t('statement:parties.filter.search.placeholder'),
-        }}
-        chips={[
-          ...(hasUnassigned ? [{ key: 'hasUnassigned', label: t('statement:parties.filter.unassigned.some'), onRemove: () => onFilterChange('hasUnassigned', null) }] : []),
-          ...(hasAssigned ? [{ key: 'hasAssigned', label: t('statement:parties.filter.assigned.some'), onRemove: () => onFilterChange('hasAssigned', null) }] : []),
-          ...(linked
-            ? [{ key: 'linked', label: linked === 'true' ? t('statement:parties.filter.linked.yes') : t('statement:parties.filter.linked.no'), onRemove: () => onFilterChange('linked', null) }]
-            : []),
-        ]}
-        onClearAll={onClearFilters}
-        resultCount={t('statement:parties.resultCount', { count: total, n: formatCount(total) })}
-        actions={toolbarActions}
-      >
-        <Select
-          aria-label={t('statement:parties.filter.unassigned.label')}
-          className="w-full md:w-48"
-          options={unassignedOptions}
-          value={hasUnassigned ?? ANY}
-          onValueChange={(v) => onFilterChange('hasUnassigned', v === ANY ? null : v)}
-        />
-        <Select
-          aria-label={t('statement:parties.filter.assigned.label')}
-          className="w-full md:w-48"
-          options={assignedOptions}
-          value={hasAssigned ?? ANY}
-          onValueChange={(v) => onFilterChange('hasAssigned', v === ANY ? null : v)}
-        />
-        <Select
-          aria-label={t('statement:parties.filter.linked.label')}
-          className="w-full md:w-48"
-          options={linkedOptions}
-          value={linked ?? ANY}
-          onValueChange={(v) => onFilterChange('linked', v === ANY ? null : v)}
-        />
-      </FilterBar>
-
-      <DataTable
-        tableId="statement.parties"
-        density="compact"
-        columns={columns}
-        data={rows}
-        loading={loading}
-        sort={sort}
-        onSortChange={onSortChange}
-        onRowClick={onRowClick}
-        getRowId={(row) => row.id}
-        emptyState={
-          hasActiveFilters ? (
-            <EmptyState
-              title={t('statement:parties.empty.filtered')}
-              action={
-                <Button variant="secondary" onClick={onClearFilters}>
-                  {t('common:actions.clearFilters')}
-                </Button>
-              }
-            />
-          ) : (
-            <EmptyState title={t('statement:parties.empty.none')} />
-          )
-        }
-      />
-
-      {rows.length > 0 || loading ? (
-        <Pagination
-          page={page}
-          pageSize={pageSize}
-          total={total}
-          totalPages={totalPages}
-          onPageChange={onPageChange}
-          onPageSizeChange={onPageSizeChange}
-        />
-      ) : null}
-    </div>
+    <DataTable
+      tableId="statement.parties"
+      density="compact"
+      columns={columns}
+      data={list.data?.data ?? []}
+      loading={list.isLoading}
+      error={
+        list.error ? <ApiErrorState error={list.error} onRetry={() => void list.refetch()} what={t('statement:parties.what')} /> : undefined
+      }
+      search={{ value: params.searchInput, onChange: params.setSearchInput, placeholder: t('statement:parties.filter.search.placeholder') }}
+      filters={{ fields: filterFields, values: params.filters, onApply: params.setFilters, onClear: params.clearFilters }}
+      resultCount={t('statement:parties.resultCount', { count: total, n: formatCount(total) })}
+      toolbarEnd={toolbarActions}
+      sort={params.sort}
+      onSortChange={params.setSort}
+      pagination={tablePages(list.data, params)}
+      onRowClick={onRowClick}
+      getRowId={(row) => row.id}
+      emptyState={
+        params.isFiltered ? (
+          <EmptyState
+            title={t('statement:parties.empty.filtered')}
+            action={
+              <Button variant="secondary" onClick={params.clearFilters}>
+                {t('common:actions.clearFilters')}
+              </Button>
+            }
+          />
+        ) : (
+          <EmptyState title={t('statement:parties.empty.none')} />
+        )
+      }
+    />
   );
 }
