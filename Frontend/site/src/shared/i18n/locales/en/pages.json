@@ -112,7 +112,20 @@
       "excluded": "GST is added to this price",
       "included": "GST is included in this price"
     },
-    "note": "Not sure which plan has what you need? Ask us before you choose.",
+    "includes": {
+      "books": "Sales, purchases, expenses and bank",
+      "gst": "GST workings",
+      "stock": "Stock",
+      "statements": "Reading bank statements",
+      "silver": "Everything in Silver",
+      "budgets": "Budgets",
+      "approvals": "Several levels of approval",
+      "groups": "Combined reports for a group of companies",
+      "help": "A helper that answers how-to questions",
+      "roles": "Your own staff roles"
+    },
+    "soon": "coming soon",
+    "note": "Running an accounting firm, or want to resell? Ask us for a price.",
     "usesTitle": "What it does for you",
     "uses": {
       "business": {

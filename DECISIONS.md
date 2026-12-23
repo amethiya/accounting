@@ -1530,7 +1530,8 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-5201 · Phone tests use jest-expo, not Vitest — React Native's own test kit supports only Jest.
 ## T-5001 to T-5004 (M50 public website)
 - T-5001 · Pages are finished HTML files made at build time, not rendered in the browser or on a server — search engines read them and any static host works.
-- T-5001 · Pricing shows two plans, ₹2,000 and ₹5,000 (PO, 2026-12-23, replacing three; now Q-WEB-02 A). The names Silver and Gold, per month and before GST are assumptions to confirm (`PLAN_PERIOD`, `PLAN_TAX` in `plans.ts`). What each plan includes is undecided, so the page does not list it.
+- T-5001 · Pricing shows Silver ₹2,000 and Gold ₹5,000, per month before GST, with what each includes — confirmed by the PO on 2026-12-23 (now Q-WEB-02 A).
+- T-5001 · Custom roles shows "coming soon" until it is built (`COMING_SOON` in `plans.ts`), and the Gold helper is described as answering how-to questions, not as AI — T-5304 matches guides and has no model connected.
 - T-5001 · Privacy and Terms are published as visible drafts — a lawyer has not checked them.
 - T-5002 · Reused `tasks.view` / `tasks.edit` limited to platform scope instead of new keys — platform staff and support already hold them.
 - T-5002 · Requests are kept 12 months, then deleted — the shortest period that still covers a yearly sales cycle; change `WEBSITE_LEAD_RETENTION_MONTHS` and the Privacy text together.

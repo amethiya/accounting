@@ -1,7 +1,7 @@
 import { Check } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import { PLAN_PERIOD, PLAN_TAX, PLANS } from '../shared/config/plans.js';
+import { COMING_SOON, PLAN_PERIOD, PLAN_TAX, PLANS } from '../shared/config/plans.js';
 import { useLocale } from '../shared/lib/useLocale.js';
 import { ButtonLink } from '../shared/ui/ButtonLink.js';
 import { PageIntro } from '../shared/ui/PageIntro.js';
@@ -30,7 +30,18 @@ export function PricingPage() {
                 <span className="text-h1 font-semibold tabular-nums">{rupees.format(plan.rupees)}</span>
                 <span className="text-md text-text-muted">{t(`pricing.period.${PLAN_PERIOD}`)}</span>
               </p>
-              <p className="mb-8 mt-1 text-md text-text-muted">{t(`pricing.tax.${PLAN_TAX}`)}</p>
+              <p className="mt-1 text-md text-text-muted">{t(`pricing.tax.${PLAN_TAX}`)}</p>
+              <ul className="mb-8 mt-6 flex flex-col gap-3">
+                {plan.includes.map((feature) => (
+                  <li key={feature} className="flex gap-3 text-md">
+                    <Check className="mt-0.5 h-5 w-5 shrink-0 text-success" aria-hidden="true" />
+                    <span>
+                      {t(`pricing.includes.${feature}`)}
+                      {COMING_SOON.includes(feature) ? <span className="text-text-muted">{` (${t('pricing.soon')})`}</span> : null}
+                    </span>
+                  </li>
+                ))}
+              </ul>
               <ButtonLink to={to('contact')} tone="secondary" className="mt-auto">
                 {t('pricing.ask')}
               </ButtonLink>

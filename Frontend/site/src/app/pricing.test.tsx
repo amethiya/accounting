@@ -14,4 +14,14 @@ describe('pricing page', () => {
     for (const plan of plans) expect(body).toContain(plan);
     expect(body.split(tax)).toHaveLength(plans.length + 1);
   });
+
+  it('lists what each plan includes, and marks what is not built yet', async () => {
+    const [, silver = '', gold = ''] = text((await render('/pricing')).body).split(/Silver ₹|Gold ₹/);
+    expect(silver).toContain('Reading bank statements');
+    expect(silver).not.toContain('Budgets');
+    expect(gold).toContain('Everything in Silver');
+    expect(gold).toContain('Budgets');
+    expect(gold.match(/coming soon/g)).toHaveLength(1);
+    expect(gold).toContain('Your own staff roles (coming soon)');
+  });
 });

@@ -1,12 +1,15 @@
 /**
- * The plans on the pricing page (Q-WEB-02 A, two prices chosen by the PO on 2026-12-23; the names are assumed). Typed in here because no public
- * endpoint lists plans: when a price changes in the app's plan catalogue (M26), change it here too.
+ * The plans on the pricing page (Q-WEB-02 A), confirmed by the PO on 2026-12-23: names, prices, per month, GST on top, and
+ * what each includes. Typed in here because no public endpoint lists plans: when the app's plan catalogue (M26) changes,
+ * change it here too.
  */
 export const PLANS = [
-  { id: 'silver', rupees: 2000 },
-  { id: 'gold', rupees: 5000 },
+  { id: 'silver', rupees: 2000, includes: ['books', 'gst', 'stock', 'statements'] },
+  { id: 'gold', rupees: 5000, includes: ['silver', 'budgets', 'approvals', 'groups', 'help', 'roles'] },
 ] as const;
 
-/** How every price above is meant. Both are assumptions until the PO confirms them; the page's wording follows them. */
+/** Sold in a plan but not in the app yet: shown as "coming soon". Take a feature out of here once it is built. */
+export const COMING_SOON: readonly string[] = ['roles'];
+
 export const PLAN_PERIOD: 'month' | 'year' = 'month';
 export const PLAN_TAX: 'excluded' | 'included' = 'excluded';
