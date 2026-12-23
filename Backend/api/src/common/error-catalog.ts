@@ -243,6 +243,7 @@ export const ERROR_CATALOG = {
 
   // -------------------------------------------------------------- users
   USERS_MEMBER_NOT_FOUND: { code: C.NOT_FOUND, status: 404, en: 'Member not found.' },
+  USERS_PLATFORM_STAFF_ELSEWHERE: { code: C.CONFLICT, status: 409, en: 'This person is on the platform team. Change their access under Platform users.' },
   USERS_MANAGED_BY_CLIENT: {
     code: C.FORBIDDEN,
     status: 403,

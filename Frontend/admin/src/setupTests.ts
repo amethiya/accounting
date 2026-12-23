@@ -8,3 +8,13 @@ import { afterEach } from 'vitest';
 // trees accumulate across tests in a file and queries like getByRole fail with
 // "Found multiple elements".
 afterEach(cleanup);
+
+// jsdom has no layout, so charts and overflow checks get an observer that never fires.
+if (typeof window !== 'undefined' && typeof window.ResizeObserver === 'undefined') {
+  class ResizeObserverStub {
+    observe(): void {}
+    unobserve(): void {}
+    disconnect(): void {}
+  }
+  window.ResizeObserver = ResizeObserverStub as unknown as typeof ResizeObserver;
+}

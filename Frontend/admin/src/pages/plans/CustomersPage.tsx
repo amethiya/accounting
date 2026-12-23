@@ -2,7 +2,7 @@ import type { PlanAudience, SubscriptionState, SubscriptionSummary } from '@book
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Plus, SearchX, Users } from 'lucide-react';
 import { useDeferredValue, useMemo, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 
 import { GivePlanToClientsDialog } from './GivePlanToClientsDialog.js';
 import { LoadFailed, PlansFrame, useSeller } from './PlansFrame.js';
@@ -27,7 +27,9 @@ export function CustomersPage() {
   const isPartner = useSeller() === 'partner';
   const canAssign = usePermission('plans.edit');
   const [search, setSearch] = useState('');
-  const [state, setState] = useState<SubscriptionState | typeof ANY>(ANY);
+  // The home page links here with a filter already set.
+  const [linked] = useSearchParams();
+  const [state, setState] = useState<SubscriptionState | typeof ANY>(STATES.find((s) => s === linked.get('state')) ?? ANY);
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(50);
   const [giving, setGiving] = useState(false);

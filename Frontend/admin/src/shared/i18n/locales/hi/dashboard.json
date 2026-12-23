@@ -1,6 +1,6 @@
 {
   "title": "प्लेटफ़ॉर्म अवलोकन",
-  "subtitle": "पूरे प्लेटफ़ॉर्म की स्थिति। किसी एक कंपनी तक सीमित नहीं।",
+  "subtitle": "आज क्या आपका ध्यान चाहता है, प्लेटफ़ॉर्म क्या कमाता है, और कैसे बढ़ रहा है।",
   "stats": {
     "label": "मुख्य आँकड़े",
     "partners": {
@@ -112,5 +112,46 @@
       "users": "उपयोगकर्ता",
       "empty": "अभी कोई पार्टनर नहीं।"
     }
+  },
+  "attention": {
+    "title": "आपका ध्यान चाहिए",
+    "description": "निपटाने के लिए किसी पंक्ति को खोलें।",
+    "none": "अभी कुछ बाकी नहीं",
+    "bills_overdue_one": "{{count}} बिल की तारीख निकल गई",
+    "bills_overdue_other": "{{count}} बिलों की तारीख निकल गई",
+    "trials_ending_one": "{{count}} मुफ़्त ट्रायल जल्द खत्म होगा",
+    "trials_ending_other": "{{count}} मुफ़्त ट्रायल जल्द खत्म होंगे",
+    "trials_ended_one": "{{count}} ट्रायल बिना प्लान खत्म हुआ",
+    "trials_ended_other": "{{count}} ट्रायल बिना प्लान खत्म हुए",
+    "website_requests_one": "{{count}} वेबसाइट अनुरोध का जवाब देना है",
+    "website_requests_other": "{{count}} वेबसाइट अनुरोधों का जवाब देना है",
+    "support_waiting_one": "{{count}} सहायता अनुरोध ग्राहक की मंज़ूरी का इंतज़ार कर रहा है",
+    "support_waiting_other": "{{count}} सहायता अनुरोध ग्राहक की मंज़ूरी का इंतज़ार कर रहे हैं",
+    "firms_not_started_one": "{{count}} अकाउंटिंग फर्म ने शुरू नहीं किया",
+    "firms_not_started_other": "{{count}} अकाउंटिंग फर्मों ने शुरू नहीं किया",
+    "firms_quiet_one": "{{count}} अकाउंटिंग फर्म शांत है",
+    "firms_quiet_other": "{{count}} अकाउंटिंग फर्म शांत हैं",
+    "invitations_expired_one": "{{count}} निमंत्रण बिना उपयोग खत्म हुआ",
+    "invitations_expired_other": "{{count}} निमंत्रण बिना उपयोग खत्म हुए",
+    "users_locked_one": "{{count}} व्यक्ति लॉक है",
+    "users_locked_other": "{{count}} लोग लॉक हैं"
+  },
+  "money": {
+    "title": "पैसा",
+    "monthly": "मासिक आय",
+    "monthlyHint": "जिन प्लान का भुगतान हो रहा है, कर से पहले",
+    "collected": "इस महीने मिला",
+    "collectedHint": "1 तारीख से आपके बिलों पर भुगतान",
+    "customers": "भुगतान करने वाले ग्राहक",
+    "trials_one": "और {{count}} मुफ़्त ट्रायल पर",
+    "trials_other": "और {{count}} मुफ़्त ट्रायल पर",
+    "overdue": "बकाया",
+    "overdueBills_one": "{{count}} बिल पर",
+    "overdueBills_other": "{{count}} बिलों पर",
+    "byPlan": "प्लान के हिसाब से ग्राहक",
+    "byPlanHint": "हर प्लान पर भुगतान करने वाले ग्राहक, और उनसे आय।",
+    "noPlans": "अभी कोई प्लान का भुगतान नहीं कर रहा",
+    "planLine_one": "{{count}} ग्राहक, {{amount}} प्रति माह",
+    "planLine_other": "{{count}} ग्राहक, {{amount}} प्रति माह"
   }
 }

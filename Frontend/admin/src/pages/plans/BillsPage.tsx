@@ -2,6 +2,7 @@ import type { BillingInvoiceView } from '@books/shared';
 import { useQuery } from '@tanstack/react-query';
 import { ReceiptText, SearchX } from 'lucide-react';
 import { useDeferredValue, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 
 import { BillActions } from './BillActions.js';
 import { LoadFailed, PlansFrame } from './PlansFrame.js';
@@ -20,7 +21,9 @@ const FILTERS: BillFilter[] = ['open', 'overdue', 'paid', 'void'];
 export function BillsPage() {
   const { t } = useAppTranslation('plans');
   const [search, setSearch] = useState('');
-  const [status, setStatus] = useState<BillFilter | 'all'>('all');
+  // The home page links here with a filter already set.
+  const [linked] = useSearchParams();
+  const [status, setStatus] = useState<BillFilter | 'all'>(FILTERS.find((f) => f === linked.get('status')) ?? 'all');
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(50);
   const [openId, setOpenId] = useState<string | null>(null);

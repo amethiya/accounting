@@ -1667,3 +1667,10 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-5401 · "Find anything" searches customers, suppliers, items, invoices and bills through the existing lists, only where the user may read them; no new server address.
 - T-5401 · Quick create and detail panels open in the centre; only the how-to guide stays at the side, because it is read next to the page.
 - T-5401 · Migration 0071 changes the platform brand only where it still has the shipped values.
+
+## M46 (admin portal: customers, income and use)
+- M46 · `modules/platform-admin` reads other modules' tables directly, read-only — one list joins firms, plans, people and use; changes still go through the owning module.
+- M46 · Use is counted after each answer, in memory, and written every 30 seconds — no request waits for it; a crash loses at most half a minute of counts.
+- M46 · Counted in our own table, no outside analytics service — customer activity stays in our database.
+- M46 · A firm is "quiet" after 14 days without use — long enough to skip a holiday week.
+- M46 · The home page's area cards show only to people who see no numbers — they repeat the menu.

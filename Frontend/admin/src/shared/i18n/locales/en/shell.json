@@ -10,6 +10,10 @@
         "label": "Overview",
         "description": "Platform status at a glance"
       },
+      "customers": {
+        "label": "Customers",
+        "description": "Accounting firms, businesses, their people and what they use"
+      },
       "commercial": {
         "label": "Commercial",
         "description": "Subscription plans and the partners who resell the product"
@@ -33,7 +37,11 @@
       "supportAccess": "Support access",
       "audit": "Audit log",
       "dataRetention": "Data retention",
-      "gstRules": "GST rules"
+      "gstRules": "GST rules",
+      "firms": "Accounting firms",
+      "businesses": "Businesses",
+      "users": "All users",
+      "usage": "What people use"
     }
   },
   "sidebar": {
