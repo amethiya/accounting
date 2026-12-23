@@ -87,6 +87,7 @@ const loadLoans = () => import('../../pages/loans/index.js');
 const loadLeads = () => import('../../pages/leads/index.js');
 const loadPayroll = () => import('../../pages/payroll/index.js');
 const loadProjects = () => import('../../pages/projects/index.js');
+const loadProcurement = () => import('../../pages/procurement/index.js');
 const loadStatement = () => import('../../pages/statement/index.js');
 const loadFiles = () => import('../../pages/files/index.js');
 const loadRequests = () => import('../../pages/requests/index.js');
@@ -128,6 +129,16 @@ const ProjectTimePage = page(loadProjects, 'ProjectTimePage');
 const ProjectPeoplePage = page(loadProjects, 'ProjectPeoplePage');
 const ProjectProfitPage = page(loadProjects, 'ProjectProfitPage');
 const ProjectHoursPage = page(loadProjects, 'ProjectHoursPage');
+const ProcurementLayout = page(loadProcurement, 'ProcurementLayout');
+const RequisitionsPage = page(loadProcurement, 'RequisitionsPage');
+const RequisitionPage = page(loadProcurement, 'RequisitionPage');
+const OpenOrdersPage = page(loadProcurement, 'OpenOrdersPage');
+const ReceiveOrderPage = page(loadProcurement, 'ReceiveOrderPage');
+const GoodsReceiptsPage = page(loadProcurement, 'GoodsReceiptsPage');
+const GoodsReceiptPage = page(loadProcurement, 'GoodsReceiptPage');
+const BillCheckPage = page(loadProcurement, 'BillCheckPage');
+const SupplierScoresPage = page(loadProcurement, 'SupplierScoresPage');
+const ProcurementSettingsPage = page(loadProcurement, 'ProcurementSettingsPage');
 const ReportsCentrePage = page(loadReports, 'ReportsCentrePage');
 const OutstandingLayout = page(loadReports, 'OutstandingLayout');
 const OutstandingIndexRedirect = page(loadReports, 'OutstandingIndexRedirect');
@@ -1116,6 +1127,40 @@ const router = createBrowserRouter([
           { path: 'people', element: <ProjectPeoplePage /> },
           { path: 'profit', element: <ProjectProfitPage /> },
           { path: 'hours', element: <ProjectHoursPage /> },
+        ],
+      },
+      {
+        path: 'procurement',
+        element: (
+          <RequirePermission permission="procurement.view">
+            <ProcurementLayout />
+          </RequirePermission>
+        ),
+        children: [
+          { index: true, element: <Navigate to="/procurement/requests" replace /> },
+          { path: 'requests', element: <RequisitionsPage /> },
+          { path: 'requests/:id', element: <RequisitionPage /> },
+          { path: 'receive', element: <OpenOrdersPage /> },
+          { path: 'receive/:id', element: <ReceiveOrderPage /> },
+          { path: 'receipts', element: <GoodsReceiptsPage /> },
+          { path: 'receipts/:id', element: <GoodsReceiptPage /> },
+          {
+            path: 'bills',
+            element: (
+              <RequirePermission permission="purchase.view">
+                <BillCheckPage />
+              </RequirePermission>
+            ),
+          },
+          { path: 'suppliers', element: <SupplierScoresPage /> },
+          {
+            path: 'settings',
+            element: (
+              <RequirePermission permission="procurement.approve">
+                <ProcurementSettingsPage />
+              </RequirePermission>
+            ),
+          },
         ],
       },
       {

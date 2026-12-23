@@ -122,7 +122,8 @@
     "imports": "Bringing in books",
     "exports": "Taking books out",
     "payroll": "Payroll",
-    "projects": "Job costing"
+    "projects": "Job costing",
+    "procurement": "Procurement"
   },
   "entity": {
     "company": "Company",
@@ -169,7 +170,10 @@
     "payroll_run": "Pay run",
     "payroll_settings": "Payroll settings",
     "project": "Project",
-    "project_person": "Project person"
+    "project_person": "Project person",
+    "purchase_requisition": "Request to buy",
+    "goods_receipt": "Goods receipt",
+    "procurement_settings": "Procurement settings"
   },
   "action": {
     "auth_login": "Signed in",

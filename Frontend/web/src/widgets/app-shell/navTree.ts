@@ -117,6 +117,7 @@ export type NavLeafId =
   | 'payRuns'
   | 'employees'
   | 'projects'
+  | 'procurement'
   | 'settings';
 
 /** A specialist feature, gated straight on its company switch (`GET /settings/document-defaults`). */
@@ -243,6 +244,7 @@ export const NAV_SECTIONS: NavSection[] = [
     items: [
       { id: 'bills', path: '/purchase/bills', permission: 'purchase.view' },
       { id: 'purchaseOrders', path: '/purchase/orders', permission: 'purchase.view', feature: 'purchase.purchaseOrders' },
+      { id: 'procurement', path: '/procurement/requests', permission: 'procurement.view', feature: 'module.procurement', matchPrefixes: ['/procurement'] },
       { id: 'debitNotes', path: '/purchase/debit-notes', permission: 'purchase.view' },
       { id: 'suppliers', path: '/masters/suppliers', permission: 'masters.view' },
     ],

@@ -17,6 +17,13 @@
     "INTERNAL": "Something went wrong on our side. Please try again."
   },
   "reason": {
+    "REQUISITION_OWN_APPROVAL": "Someone else has to approve your own request.",
+    "REQUISITION_ALREADY_ORDERED": "These items are already on a purchase order.",
+    "RECEIPT_ORDER_NOT_OPEN": "Goods can be received only against an issued purchase order that is still open.",
+    "RECEIPT_ORDER_BILLED": "The goods of this order entered stock with its bill, so they cannot be received again.",
+    "RECEIPT_ORDER_HAS_GOODS": "Goods were received against this order. Undo those receipts first.",
+    "BILL_MATCH_DIFFERENCE": "This bill differs from its order or from the goods received. Accept the difference in Bill check, or correct the bill.",
+    "NOTHING_TO_BILL": "Everything received on this order is already billed.",
     "PROJECT_TIME_BILLED": "This time is already on an invoice. Discard or void that invoice first.",
     "PROJECT_NO_CUSTOMER": "Choose the customer of this project before invoicing it.",
     "PROJECT_CLOSED": "This project is finished. Set it back to active to add to it.",

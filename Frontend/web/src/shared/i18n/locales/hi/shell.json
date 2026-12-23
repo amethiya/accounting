@@ -139,7 +139,8 @@
       "exportBooks": "बहीखाते बाहर ले जाएँ",
       "payRuns": "वेतन रन",
       "employees": "कर्मचारी",
-      "projects": "प्रोजेक्ट"
+      "projects": "प्रोजेक्ट",
+      "procurement": "खरीद प्रबंधन"
     },
     "followUpsDue_one": "{{count}} फॉलो-अप देय",
     "followUpsDue_other": "{{count}} फॉलो-अप देय",

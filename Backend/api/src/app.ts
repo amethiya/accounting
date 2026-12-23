@@ -15,6 +15,7 @@ import { clientRequestsRoutes } from './modules/client-requests/client-requests.
 import { crmRoutes } from './modules/crm/crm.routes.js';
 import { payrollRoutes } from './modules/payroll/payroll.routes.js';
 import { projectsRoutes } from './modules/projects/projects.routes.js';
+import { procurementRoutes } from './modules/procurement/procurement.routes.js';
 import { dashboardRoutes } from './modules/dashboard/dashboard.routes.js';
 import { documentsRoutes } from './modules/documents/documents.routes.js';
 import { expensesRoutes } from './modules/expenses/expenses.routes.js';
@@ -137,6 +138,7 @@ export function buildApp(): FastifyInstance {
   void app.register(crmRoutes, { prefix: API_PREFIX });
   void app.register(payrollRoutes, { prefix: API_PREFIX });
   void app.register(projectsRoutes, { prefix: API_PREFIX });
+  void app.register(procurementRoutes, { prefix: API_PREFIX });
 
   return app;
 }

@@ -139,6 +139,8 @@ export const isTaxPapersRoute = (r: EnumeratedRoute): boolean =>
 export const isPayrollRoute = specialistPrefix('payroll');
 /** `rbac-matrix-projects.test.ts` — job costing. */
 export const isProjectsRoute = specialistPrefix('projects');
+/** `rbac-matrix-procurement.test.ts` — procurement. */
+export const isProcurementRoute = specialistPrefix('procurement');
 
 /**
  * Every partition, in one place — this array IS the coverage contract.
@@ -174,4 +176,5 @@ export const ALL_ROUTE_PARTITIONS: RoutePartition[] = [
   { name: 'tax-papers (ITR pack/reports/practice board)', predicate: isTaxPapersRoute },
   { name: 'payroll', predicate: isPayrollRoute },
   { name: 'projects', predicate: isProjectsRoute },
+  { name: 'procurement', predicate: isProcurementRoute },
 ];
