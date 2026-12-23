@@ -151,8 +151,7 @@
       "papers": "Papers",
       "practicePapers": "Customer papers",
       "signOffs": "Sign-off",
-      "practiceSignOffs": "Sign-off",
-      "months": "Monthly papers"
+      "practiceSignOffs": "Sign-off"
     },
     "followUpsDue_one": "{{count}} follow-up due",
     "followUpsDue_other": "{{count}} follow-ups due",
