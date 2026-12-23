@@ -1,6 +1,18 @@
-import type { CreateTaskBody, CreateTaskRuleBody, TaskClientsQuery, TaskListQuery, TaskPeopleQuery, UpdateTaskBody, UpdateTaskRuleBody } from '@books/shared';
+import type {
+  CreateTaskBody,
+  CreateTaskRuleBody,
+  CreateTaskStepBody,
+  TaskClientsQuery,
+  TaskCommentBody,
+  TaskListQuery,
+  TaskPeopleQuery,
+  UpdateTaskBody,
+  UpdateTaskRuleBody,
+  UpdateTaskStepBody,
+} from '@books/shared';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 
+import * as discussions from './tasks.discussion.service.js';
 import * as rules from './tasks.rules.service.js';
 import * as service from './tasks.service.js';
 import type { TasksCtx } from './tasks.types.js';
@@ -58,4 +70,30 @@ export async function updateRule(request: FastifyRequest, reply: FastifyReply): 
 export async function removeRule(request: FastifyRequest, reply: FastifyReply): Promise<void> {
   await rules.remove(await ctxOf(request), idOf(request));
   await reply.status(HTTP_STATUS.NO_CONTENT).send();
+}
+
+export async function discussion(request: FastifyRequest, reply: FastifyReply): Promise<void> {
+  await reply.status(HTTP_STATUS.OK).send(await discussions.get(await ctxOf(request), idOf(request)));
+}
+export async function addStep(request: FastifyRequest, reply: FastifyReply): Promise<void> {
+  await reply.status(HTTP_STATUS.OK).send(await discussions.addStep(await ctxOf(request), idOf(request), (request.body as CreateTaskStepBody).title));
+}
+export async function updateStep(request: FastifyRequest, reply: FastifyReply): Promise<void> {
+  const { stepId } = request.params as { stepId: string };
+  await reply.status(HTTP_STATUS.OK).send(await discussions.updateStep(await ctxOf(request), idOf(request), stepId, request.body as UpdateTaskStepBody));
+}
+export async function removeStep(request: FastifyRequest, reply: FastifyReply): Promise<void> {
+  const { stepId } = request.params as { stepId: string };
+  await reply.status(HTTP_STATUS.OK).send(await discussions.removeStep(await ctxOf(request), idOf(request), stepId));
+}
+export async function addComment(request: FastifyRequest, reply: FastifyReply): Promise<void> {
+  await reply.status(HTTP_STATUS.OK).send(await discussions.addComment(await ctxOf(request), idOf(request), (request.body as TaskCommentBody).body));
+}
+export async function updateComment(request: FastifyRequest, reply: FastifyReply): Promise<void> {
+  const { commentId } = request.params as { commentId: string };
+  await reply.status(HTTP_STATUS.OK).send(await discussions.updateComment(await ctxOf(request), idOf(request), commentId, (request.body as TaskCommentBody).body));
+}
+export async function removeComment(request: FastifyRequest, reply: FastifyReply): Promise<void> {
+  const { commentId } = request.params as { commentId: string };
+  await reply.status(HTTP_STATUS.OK).send(await discussions.removeComment(await ctxOf(request), idOf(request), commentId));
 }

@@ -70,3 +70,33 @@ export const firmTasks = pgTable(
   },
   (t) => [unique('firm_tasks_firm_seq').on(t.caFirmId, t.seq), unique('firm_tasks_rule_period').on(t.ruleId, t.companyId, t.periodStart)],
 );
+
+/** T-5804 - `0094_firm_task_steps_comments.sql` is the source of truth. */
+export const firmTaskSteps = pgTable('firm_task_steps', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  taskId: uuid('task_id').notNull(),
+  caFirmId: uuid('ca_firm_id').notNull(),
+  position: integer('position').notNull(),
+  title: text('title').notNull(),
+  doneAt: timestamp('done_at', { withTimezone: true }),
+  doneBy: uuid('done_by').references(() => users.id),
+  createdBy: uuid('created_by')
+    .notNull()
+    .references(() => users.id),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  deletedAt: timestamp('deleted_at', { withTimezone: true }),
+});
+
+export const firmTaskComments = pgTable('firm_task_comments', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  taskId: uuid('task_id').notNull(),
+  caFirmId: uuid('ca_firm_id').notNull(),
+  body: text('body').notNull(),
+  authorId: uuid('author_id')
+    .notNull()
+    .references(() => users.id),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  editedAt: timestamp('edited_at', { withTimezone: true }),
+  deletedAt: timestamp('deleted_at', { withTimezone: true }),
+  deletedBy: uuid('deleted_by').references(() => users.id),
+});

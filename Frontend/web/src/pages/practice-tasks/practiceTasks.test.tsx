@@ -1,4 +1,4 @@
-import type { TaskClientRow, TaskRuleView, TaskSummaryView, TaskView } from '@books/shared';
+import type { TaskClientRow, TaskDiscussionView, TaskRuleView, TaskSummaryView, TaskView } from '@books/shared';
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Suspense } from 'react';
@@ -37,6 +37,8 @@ const task = (over: Partial<TaskView> = {}): TaskView => ({
   createdBy: COLLEAGUE,
   createdAt: '2026-01-01T10:00:00.000Z',
   completedAt: null,
+  steps: { total: 0, done: 0 },
+  comments: 0,
   version: 4,
   can: { edit: true, changeStatus: true, assign: true, claim: true, delete: true },
   ...over,
@@ -81,6 +83,7 @@ interface Sent {
 }
 let sent: Sent[];
 let tasks: TaskView[];
+let discussion: TaskDiscussionView;
 let can: TaskSummaryView['can'];
 let refuse: { method: string; status: number; reason: string } | null;
 
@@ -100,6 +103,7 @@ function respond(method: string, path: string, query: URLSearchParams): unknown 
     const status = query.get('status');
     return paged(tasks.filter((x) => (status ? x.status === status : x.status !== 'done')));
   }
+  if (/\/(discussion|steps|comments)(\/|$)/.test(path)) return discussion;
   if (path.includes('/tasks/')) return tasks.find((x) => path.endsWith(x.id));
   return paged([]);
 }
@@ -142,6 +146,7 @@ beforeEach(() => {
     actingContext: { kind: 'scope', scopeType: 'ca_firm', scopeId: FIRM },
   });
   sent = [];
+  discussion = { steps: [], comments: [], can: { steps: true, comment: true } };
   tasks = [task(), task({ id: uuid(11), title: 'File papers', status: 'done', overdue: false, assignee: COLLEAGUE })];
   can = { create: true, assign: true, manageRepeating: true };
   refuse = null;
@@ -234,6 +239,59 @@ describe('Tasks tab', () => {
     await user.type(await within(form).findByRole('textbox', { name: /Notes/ }), 'Call first');
     await user.click(within(form).getByRole('button', { name: 'Save' }));
     expect(await within(form).findByText(/Only the person this task is assigned to/)).toBeInTheDocument();
+  });
+});
+
+describe('steps and comments of a task', () => {
+  const step = { id: uuid(40), title: 'Match purchases', done: false, doneBy: null, doneAt: null };
+  const comment = { id: uuid(41), body: 'Bank papers are late', author: COLLEAGUE, createdAt: '2026-01-02T10:00:00.000Z', editedAt: null, can: { edit: false, delete: false } };
+  const open = async () => {
+    const user = renderAt(`/practice/tasks?task=${uuid(10)}`);
+    await screen.findByDisplayValue('Collect bank papers');
+    return { user, drawer: screen.getByRole('dialog', { name: 'Task' }) };
+  };
+
+  it('shows how far the steps are on the card', async () => {
+    tasks = [task({ steps: { total: 3, done: 1 }, comments: 2 })];
+    renderAt('/practice/tasks');
+    expect(await screen.findByTitle('1 of 3 done')).toHaveTextContent('1/3');
+    expect(screen.getByTitle('Comments')).toHaveTextContent('2');
+  });
+
+  it('adds and ticks a step at once, without saving the form', async () => {
+    discussion = { steps: [step], comments: [], can: { steps: true, comment: true } };
+    const { user, drawer } = await open();
+    await user.type(await within(drawer).findByRole('textbox', { name: 'New step' }), 'Check the tax{Enter}');
+    await waitFor(() => expect(lastWrite()).toMatchObject({ method: 'POST', body: { title: 'Check the tax' } }));
+    await waitFor(() => expect(within(drawer).getByRole('textbox', { name: 'New step' })).toHaveValue(''));
+    await user.click(within(drawer).getByRole('checkbox', { name: 'Match purchases' }));
+    await waitFor(() => expect(lastWrite()).toMatchObject({ method: 'PUT', body: { done: true } }));
+    expect(lastWrite()?.path).toMatch(new RegExp(`/tasks/${uuid(10)}/steps/${step.id}$`));
+  });
+
+  it('someone who only follows the task can comment but not tick', async () => {
+    discussion = { steps: [step], comments: [comment], can: { steps: false, comment: true } };
+    const { user, drawer } = await open();
+    expect(await within(drawer).findByRole('checkbox', { name: 'Match purchases' })).toBeDisabled();
+    expect(within(drawer).queryByRole('textbox', { name: 'New step' })).not.toBeInTheDocument();
+    expect(within(drawer).queryByRole('button', { name: 'Edit' })).not.toBeInTheDocument();
+    const add = within(drawer).getByRole('button', { name: 'Add comment' });
+    expect(add).toBeDisabled();
+    await user.type(within(drawer).getByRole('textbox', { name: 'New comment' }), 'I will call them');
+    await user.click(add);
+    await waitFor(() => expect(lastWrite()).toMatchObject({ method: 'POST', body: { body: 'I will call them' } }));
+  });
+
+  it('keeps the words and says why when a comment is refused', async () => {
+    discussion = { steps: [], comments: [{ ...comment, can: { edit: true, delete: true } }], can: { steps: true, comment: true } };
+    refuse = { method: 'PUT', status: 404, reason: 'TASK_COMMENT_NOT_FOUND' };
+    const { user, drawer } = await open();
+    await user.click(await within(drawer).findByRole('button', { name: 'Edit' }));
+    const box = within(drawer).getByRole('textbox', { name: 'Edit your comment' });
+    await user.type(box, ' again');
+    await user.click(within(drawer).getByRole('button', { name: 'Save comment' }));
+    expect(await within(drawer).findByText(/This comment was removed/)).toBeInTheDocument();
+    expect(box).toHaveValue('Bank papers are late again');
   });
 });
 

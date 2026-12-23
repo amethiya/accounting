@@ -12,7 +12,8 @@
     "task": "this task",
     "tasks": "tasks",
     "clients": "clients",
-    "rules": "repeating work"
+    "rules": "repeating work",
+    "discussion": "the steps and comments"
   },
   "status": {
     "pending": "To do",
@@ -305,5 +306,27 @@
       "assign": "Who does it",
       "next": "Next due"
     }
+  },
+  "steps": {
+    "title": "Steps",
+    "progress": "{{done}} of {{total}} done",
+    "empty": "Break this task into smaller steps and tick them off as you go.",
+    "new": "New step",
+    "placeholder": "For example, check the GST numbers",
+    "add": "Add step",
+    "remove": "Remove {{title}}",
+    "doneBy": "Done by {{name}} on {{when}}"
+  },
+  "comments": {
+    "title": "Comments",
+    "empty": "No comments yet. Only people in your firm can read them.",
+    "new": "New comment",
+    "placeholder": "Write to your team. Do not write passwords here.",
+    "add": "Add comment",
+    "edit": "Edit",
+    "editLabel": "Edit your comment",
+    "save": "Save comment",
+    "remove": "Remove",
+    "edited": "edited"
   }
 }

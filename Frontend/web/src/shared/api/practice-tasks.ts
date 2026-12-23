@@ -1,5 +1,6 @@
 import {
   taskClientsResponse,
+  taskDiscussionView,
   taskListResponse,
   taskPeopleResponse,
   taskRuleListResponse,
@@ -12,6 +13,7 @@ import type {
   CreateTaskRuleBody,
   TaskClientsQuery,
   TaskClientsResponse,
+  TaskDiscussionView,
   TaskListQuery,
   TaskListResponse,
   TaskPeopleResponse,
@@ -21,6 +23,7 @@ import type {
   TaskView,
   UpdateTaskBody,
   UpdateTaskRuleBody,
+  UpdateTaskStepBody,
 } from '@books/shared';
 import type { z } from 'zod';
 
@@ -63,6 +66,7 @@ export const practiceTaskKeys = {
   all: (firmId: string) => ['practice', 'tasks', firmId] as const,
   list: (firmId: string, params: object) => ['practice', 'tasks', firmId, 'list', params] as const,
   one: (firmId: string, id: string) => ['practice', 'tasks', firmId, 'one', id] as const,
+  discussion: (firmId: string, id: string) => ['practice', 'tasks', firmId, 'discussion', id] as const,
   summary: (firmId: string) => ['practice', 'tasks', firmId, 'summary'] as const,
   people: (firmId: string, companyId: string | null) => ['practice', 'tasks', firmId, 'people', companyId] as const,
   clients: (firmId: string, params: object) => ['practice', 'tasks', firmId, 'clients', params] as const,
@@ -123,3 +127,16 @@ export async function updateTaskRule(firmId: string, id: string, body: UpdateTas
 export async function deleteTaskRule(firmId: string, id: string): Promise<void> {
   await apiFetch<unknown>(`${BASE}/rules/${id}`, { acting: firmActing(firmId), method: 'DELETE' });
 }
+
+/** Steps and comments (T-5804). Every write answers with the whole list again. */
+async function discussionCall(firmId: string, id: string, path: string, method: 'GET' | 'POST' | 'PUT' | 'DELETE', body?: object, signal?: AbortSignal): Promise<TaskDiscussionView> {
+  const raw = await apiFetch<unknown>(`${BASE}/${id}/${path}`, { acting: firmActing(firmId), method, ...(body ? { body } : {}), signal });
+  return checked(taskDiscussionView, raw, `${method} /practice/tasks/:id/${path}`);
+}
+export const getTaskDiscussion = (firmId: string, id: string, signal?: AbortSignal) => discussionCall(firmId, id, 'discussion', 'GET', undefined, signal);
+export const addTaskStep = (firmId: string, id: string, title: string) => discussionCall(firmId, id, 'steps', 'POST', { title });
+export const updateTaskStep = (firmId: string, id: string, stepId: string, body: UpdateTaskStepBody) => discussionCall(firmId, id, `steps/${stepId}`, 'PUT', body);
+export const removeTaskStep = (firmId: string, id: string, stepId: string) => discussionCall(firmId, id, `steps/${stepId}`, 'DELETE');
+export const addTaskComment = (firmId: string, id: string, body: string) => discussionCall(firmId, id, 'comments', 'POST', { body });
+export const updateTaskComment = (firmId: string, id: string, commentId: string, body: string) => discussionCall(firmId, id, `comments/${commentId}`, 'PUT', { body });
+export const removeTaskComment = (firmId: string, id: string, commentId: string) => discussionCall(firmId, id, `comments/${commentId}`, 'DELETE');

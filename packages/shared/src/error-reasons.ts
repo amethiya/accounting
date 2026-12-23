@@ -550,6 +550,11 @@ export const ERROR_REASONS = [
   'TASK_CLIENT_INVALID',
   'TASK_ASSIGNEE_INVALID',
   'TASK_ASSIGN_NOT_ALLOWED',
+  'TASK_STEP_NOT_FOUND',
+  'TASK_STEP_LIMIT',
+  'TASK_COMMENT_NOT_FOUND',
+  'TASK_COMMENT_NOT_ALLOWED',
+  'TASK_COMMENT_LIMIT',
   'TASK_RULE_NOT_FOUND',
   'TASK_RULE_NOT_ALLOWED',
   'TASK_RULE_LIMIT',
@@ -971,6 +976,8 @@ export interface ReasonsWithParams {
   DOCUMENT_FILE_EMPTY: { fileName: string };
   DOCUMENT_FILE_DUPLICATE: { fileName: string };
   TASK_RULE_LIMIT: { max: number };
+  TASK_STEP_LIMIT: { max: number };
+  TASK_COMMENT_LIMIT: { max: number };
   GST_RATE_NOT_ZERO: { taxRateId: string };
   GST_UQC_UNKNOWN: { uqc: string };
   GST_RULE_VALUE_INVALID: { key: string; kind: string };

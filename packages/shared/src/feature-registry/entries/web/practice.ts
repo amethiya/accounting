@@ -269,7 +269,7 @@ export const practiceEntries: FeatureEntry[] = [
     en: {
       title: 'Firm tasks',
       description: 'Your firm\'s work and due dates: who does what, for which client and by when. Clients never see it.',
-      synonyms: ['tasks', 'to do list', 'assign work', 'my work', 'task board', 'work allocation', 'staff tasks', 'overdue tasks'],
+      synonyms: ['tasks', 'to do list', 'assign work', 'my work', 'task board', 'work allocation', 'staff tasks', 'overdue tasks', 'sub-tasks', 'subtasks checklist', 'task steps', 'comment on a task'],
       guide: {
         steps: [
           'Open Tasks from the left menu in practice mode.',
@@ -277,6 +277,7 @@ export const practiceEntries: FeatureEntry[] = [
           'Use Start and Mark done on a card as the work moves on.',
           'Press a card at the top to see only your own, overdue, due soon or unassigned tasks.',
           'Switch between Board and List, and narrow by client, person or priority.',
+          'Open a task to split it into steps, tick them off, and leave comments for your team.',
         ],
         tips: ['Only a manager can give work to someone else. Anyone can take an unassigned task.', 'Leave the client empty for your firm\'s own work.'],
       },
@@ -284,7 +285,7 @@ export const practiceEntries: FeatureEntry[] = [
     hi: {
       title: 'फ़र्म के कार्य',
       description: 'आपकी फ़र्म का काम और नियत तारीख़ें: कौन, किस क्लाइंट के लिए, कब तक करेगा। क्लाइंट को यह नहीं दिखता।',
-      synonyms: ['कार्य', 'काम सौंपें', 'kaam ki list', 'staff ko kaam do', 'मेरे काम'],
+      synonyms: ['कार्य', 'काम सौंपें', 'kaam ki list', 'staff ko kaam do', 'मेरे काम', 'कार्य के चरण', 'कार्य पर टिप्पणी'],
       guide: {
         steps: [
           'प्रैक्टिस मोड में बाएँ मेन्यू से Tasks खोलें।',
@@ -292,6 +293,7 @@ export const practiceEntries: FeatureEntry[] = [
           'काम आगे बढ़ने पर कार्ड पर Start और Mark done दबाएँ।',
           'ऊपर के कार्ड से केवल अपने, समय बीते, जल्द करने वाले या बिना सौंपे कार्य देखें।',
           'Board और List के बीच बदलें, और क्लाइंट, व्यक्ति या प्राथमिकता से छाँटें।',
+          'कार्य खोलकर उसे चरणों में बाँटें, पूरे होने पर निशान लगाएँ और टीम के लिए टिप्पणी लिखें।',
         ],
         tips: ['किसी और को काम केवल मैनेजर सौंप सकता है। बिना सौंपा कार्य कोई भी ले सकता है।', 'फ़र्म के अपने काम के लिए क्लाइंट खाली छोड़ें।'],
       },

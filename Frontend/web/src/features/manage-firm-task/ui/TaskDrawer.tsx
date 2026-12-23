@@ -2,6 +2,7 @@ import { TASK_NOTES_MAX, TASK_PRIORITIES, TASK_STATUSES, TASK_TITLE_MAX, TASK_TI
 import type { TaskPriority, TaskStatus, TaskView } from '@books/shared';
 import { useState } from 'react';
 
+import { TaskDiscussion } from './TaskDiscussion.js';
 import { ClientPicker } from '../../../entities/engagement/index.js';
 import type { PickedClient } from '../../../entities/engagement/index.js';
 import { taskPeriodLabel, useTask, useTaskFirmId, useTaskPeople } from '../../../entities/firm-task/index.js';
@@ -263,6 +264,7 @@ function TaskForm({ task, initialClient, canAssign, onClose }: TaskFormProps) {
             {task.completedAt ? ` ${t('tasks:form.completed', { when: formatDateTime(task.completedAt) })}` : ''}
           </p>
         ) : null}
+        {task ? <TaskDiscussion taskId={task.id} /> : null}
       </div>
 
       <ConfirmDialog

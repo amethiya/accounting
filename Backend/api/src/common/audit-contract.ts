@@ -298,6 +298,13 @@ export const AUDIT_ACTIONS = {
   FIRM_TASK_CREATED: 'firm_task.created',
   FIRM_TASK_UPDATED: 'firm_task.updated',
   FIRM_TASK_DELETED: 'firm_task.deleted',
+  // T-5804 - steps and comments. Entity `firm_task`; the summary carries the step's words, never a comment's.
+  FIRM_TASK_STEP_ADDED: 'firm_task.step_added',
+  FIRM_TASK_STEP_UPDATED: 'firm_task.step_updated',
+  FIRM_TASK_STEP_DELETED: 'firm_task.step_deleted',
+  FIRM_TASK_COMMENT_ADDED: 'firm_task.comment_added',
+  FIRM_TASK_COMMENT_UPDATED: 'firm_task.comment_updated',
+  FIRM_TASK_COMMENT_DELETED: 'firm_task.comment_deleted',
   FIRM_TASK_RULE_CREATED: 'firm_task.rule_created',
   FIRM_TASK_RULE_UPDATED: 'firm_task.rule_updated',
   FIRM_TASK_RULE_DELETED: 'firm_task.rule_deleted',
