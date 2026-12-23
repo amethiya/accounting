@@ -129,8 +129,8 @@
     "statement": "Statements",
     "numbering": "Numbering",
     "reports": "Reports",
-    "tds": "TDS and TCS",
-    "plans": "Plans and billing"
+    "plans": "Plans and billing",
+    "tds": "TDS and TCS"
   },
   "entity": {
     "company": "Company",
@@ -139,7 +139,6 @@
     "ca_firm": "CA firm",
     "ca_firm_client": "CA firm client",
     "brand": "Brand",
-    "website_lead": "Website request",
     "user": "User",
     "user_invitation": "Invitation",
     "user_role_assignment": "Role assignment",
@@ -160,10 +159,12 @@
     "statement_txn": "Statement entry",
     "review_item": "Review item",
     "godown": "Godown",
+    "support_access": "Support access",
     "plan": "Plan",
     "subscription": "Subscription",
     "billing_invoice": "Plan bill",
-    "billing_settings": "Billing settings"
+    "billing_settings": "Billing settings",
+    "website_lead": "Website request"
   },
   "action": {
     "auth_login": "Signed in",
@@ -211,8 +212,12 @@
     "users_member_deactivated": "User deactivated",
     "users_member_reactivated": "User reactivated",
     "gst_rule_added": "GST rule added",
-    "website_lead_status_changed": "Website request status changed",
-    "website_lead_deleted": "Website request deleted",
+    "support_access_requested": "Support asked to see the books",
+    "support_access_approved": "Support access approved",
+    "support_access_declined": "Support access declined",
+    "support_access_withdrawn": "Support request withdrawn",
+    "support_access_ended": "Support access ended",
+    "support_books_viewed": "Support looked at the books",
     "plans_plan_created": "Plan created",
     "plans_plan_updated": "Plan edited",
     "plans_plan_status_changed": "Plan put on sale or archived",
@@ -223,7 +228,10 @@
     "plans_bill_paid": "Plan bill paid",
     "plans_bill_voided": "Plan bill cancelled",
     "plans_bill_payment_unapplied": "Payment received but not matched to a bill",
-    "plans_settings_updated": "Billing settings edited"
+    "plans_settings_updated": "Billing settings edited",
+    "plans_bill_fee_invoiced": "GST invoice drafted for a client's bill",
+    "website_lead_status_changed": "Website request status changed",
+    "website_lead_deleted": "Website request deleted"
   },
   "field": {
     "gstin": "GSTIN",

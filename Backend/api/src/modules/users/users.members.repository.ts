@@ -2,19 +2,23 @@ import type { PoolClient } from 'pg';
 
 /**
  * Data access for the per-scope membership records this module owns
- * (`company_memberships`, `ca_firm_memberships`, `partner_memberships`). No business rules, and no
+ * (`company_memberships`, `ca_firm_memberships`, `partner_memberships`, `platform_memberships`). No business rules, and no
  * assignment or user queries: those tables belong to rbac and auth (rule 12).
  *
- * The tables share a shape, so one set of functions serves all three. The table
+ * The tables share a shape, so one set of functions serves all four. The table
  * and column names come from the fixed map below, never from input.
  */
 
-export type MembershipKind = 'company' | 'ca_firm' | 'partner';
+export type MembershipKind = 'company' | 'ca_firm' | 'partner' | 'platform';
+
+/** The platform is one scope with no id; its rows carry the constant scope type instead. */
+export const PLATFORM_SCOPE_KEY = 'platform';
 
 const TARGET: Record<MembershipKind, { table: string; scopeColumn: string; conflict: string }> = {
   company: { table: 'company_memberships', scopeColumn: 'company_id', conflict: 'user_id, company_id' },
   ca_firm: { table: 'ca_firm_memberships', scopeColumn: 'ca_firm_id', conflict: 'ca_firm_id, user_id' },
   partner: { table: 'partner_memberships', scopeColumn: 'partner_id', conflict: 'partner_id, user_id' },
+  platform: { table: 'platform_memberships', scopeColumn: 'scope_type', conflict: 'scope_type, user_id' },
 };
 
 export interface MembershipRow {

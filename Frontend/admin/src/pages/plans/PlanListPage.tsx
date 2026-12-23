@@ -4,7 +4,7 @@ import { Plus, Wallet } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
-import { LoadFailed, PlansFrame } from './PlansFrame.js';
+import { LoadFailed, PlansFrame, useSeller } from './PlansFrame.js';
 import { BILLING_KEY, usePlanText } from '../../entities/billing/index.js';
 import { listPlans } from '../../shared/api/index.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
@@ -14,11 +14,12 @@ import type { DataTableProps, StatusChipTone } from '../../shared/ui/index.js';
 
 const PLAN_TONE: Record<PlanStatus, StatusChipTone> = { draft: 'warning', active: 'success', archived: 'neutral' };
 
-/** `/plans`: everything the platform sells, drafts included. */
+/** `/plans`: everything this seller sells, drafts included. */
 export function PlanListPage() {
   const { t } = useAppTranslation('plans');
   const text = usePlanText();
   const navigate = useNavigate();
+  const isPartner = useSeller() === 'partner';
   const canCreate = usePermission('plans.create');
   const [status, setStatus] = useState<PlanStatus | 'all'>('all');
   const query = useQuery({ queryKey: [...BILLING_KEY, 'plans'], queryFn: ({ signal }) => listPlans(signal) });
@@ -36,7 +37,7 @@ export function PlanListPage() {
           </Link>
         ),
       },
-      { id: 'for', header: t('list.for'), meta: { mobile: 'subtitle' }, cell: ({ row }) => t(`audiences.${row.original.audience}`) },
+      ...(isPartner ? [] : [{ id: 'for', header: t('list.for'), meta: { mobile: 'subtitle' }, cell: ({ row }) => t(`audiences.${row.original.audience}`) } satisfies DataTableProps<PlanView>['columns'][number]]),
       { id: 'price', header: t('list.price'), meta: { mobile: 'detail' }, cell: ({ row }) => <span className="tabular-nums">{text.price(row.original)}</span> },
       { id: 'trial', header: t('list.trial'), meta: { mobile: 'detail' }, cell: ({ row }) => (row.original.trialDays === 0 ? t('list.noTrial') : t('list.days', { count: row.original.trialDays })) },
       { id: 'customers', header: t('list.customers'), meta: { mobile: 'detail' }, cell: ({ row }) => <span className="tabular-nums">{row.original.subscriberCount}</span> },
@@ -49,7 +50,7 @@ export function PlanListPage() {
     ],
     // `text` only depends on the language, which also changes `t`.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [t],
+    [t, isPartner],
   );
 
   return (
@@ -88,7 +89,7 @@ export function PlanListPage() {
           getRowId={(p) => p.id}
           onRowClick={(p) => navigate(`/plans/${p.id}`)}
           maxHeight="none"
-          emptyState={<EmptyState variant="inline" icon={Wallet} title={t('list.empty')} description={t('list.emptyHint')} />}
+          emptyState={<EmptyState variant="inline" icon={Wallet} title={t('list.empty')} description={t(isPartner ? 'list.partnerEmptyHint' : 'list.emptyHint')} />}
         />
       )}
     </PlansFrame>

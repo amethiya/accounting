@@ -4,8 +4,8 @@ import { UserPlus } from 'lucide-react';
 import { useState } from 'react';
 
 import { PersonDrawer } from './PersonDrawer.js';
-import { useInvalidatePartners, usePartnerInvitations, usePartnerMembers } from '../../entities/partner/index.js';
-import { deactivatePartnerMember, reactivatePartnerMember, resendPartnerInvitation, revokePartnerInvitation } from '../../shared/api/index.js';
+import { useInvalidatePeople, usePendingInvitations, useTeamMembers } from '../../entities/person/index.js';
+import { deactivateMember, reactivateMember, resendInvitation, revokeInvitation } from '../../shared/api/index.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { translateApiError, useAppTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
@@ -15,14 +15,27 @@ type Confirming = { kind: 'deactivate'; member: Member } | { kind: 'revoke'; inv
 
 const roleNames = (roles: { name: string }[]) => roles.map((role) => role.name).join(', ');
 
-/** Who works at the partner, and who was invited but has not joined yet (M44). */
-export function PartnerPeopleCard({ partnerId, partnerName }: { partnerId: string; partnerName: string }) {
-  const { t } = useAppTranslation(['partners', 'common']);
+export interface PeopleCardProps {
+  /** Whose people: see `shared/api/people.ts`. */
+  team: string;
+  title: string;
+  description: string;
+  /** What losing access means here, asked before removing someone. */
+  removeBody: string;
+  /** Nobody changes their own roles in this team (the platform's rule). */
+  ownRolesLocked?: boolean;
+  /** Something outside this card depends on the team (a partner's set-up steps). */
+  onChanged?: () => void;
+}
+
+/** Who works in a team, and who was invited but has not joined yet: a partner's people (M44) or the platform's staff (M45). */
+export function PeopleCard({ team, title, description, removeBody, ownRolesLocked = false, onChanged }: PeopleCardProps) {
+  const { t } = useAppTranslation(['people', 'common']);
   const canInvite = usePermission('users.create');
   const canEdit = usePermission('users.edit');
-  const members = usePartnerMembers(partnerId);
-  const invitations = usePartnerInvitations(partnerId);
-  const invalidate = useInvalidatePartners();
+  const members = useTeamMembers(team);
+  const invitations = usePendingInvitations(team);
+  const invalidate = useInvalidatePeople();
   const [drawer, setDrawer] = useState<{ member?: Member } | null>(null);
   const [confirming, setConfirming] = useState<Confirming | null>(null);
 
@@ -36,30 +49,31 @@ export function PartnerPeopleCard({ partnerId, partnerName }: { partnerId: strin
     onSettled: () => {
       setConfirming(null);
       void invalidate();
+      onChanged?.();
     },
   });
 
   const confirm = () => {
     if (confirming?.kind === 'deactivate') {
       const { userId, fullName } = confirming.member;
-      act.mutate({ run: () => deactivatePartnerMember(partnerId, userId), done: t('partners:people.deactivated', { name: fullName }) });
+      act.mutate({ run: () => deactivateMember(team, userId), done: t('people:deactivated', { name: fullName }) });
     } else if (confirming) {
       const { id } = confirming.invitation;
-      act.mutate({ run: () => revokePartnerInvitation(partnerId, id), done: t('partners:people.revoked') });
+      act.mutate({ run: () => revokeInvitation(team, id), done: t('people:revoked') });
     }
   };
 
   const loadError = members.error ?? invitations.error;
   return (
     <SectionCard
-      title={t('partners:people.title')}
-      description={t('partners:people.description')}
+      title={title}
+      description={description}
       {...(canInvite
         ? {
             actions: (
               <Button type="button" size="sm" onClick={() => setDrawer({})}>
                 <UserPlus className="h-4 w-4" aria-hidden="true" />
-                {t('partners:people.invite')}
+                {t('people:invite')}
               </Button>
             ),
           }
@@ -67,7 +81,7 @@ export function PartnerPeopleCard({ partnerId, partnerName }: { partnerId: strin
     >
       {loadError ? <Alert tone="danger" title={translateApiError(loadError)} /> : null}
       {members.isPending || invitations.isPending ? <Skeleton className="h-20 w-full" /> : null}
-      {members.data?.length === 0 && invitations.data?.length === 0 ? <p className="text-sm text-text-muted">{t('partners:people.empty')}</p> : null}
+      {members.data?.length === 0 && invitations.data?.length === 0 ? <p className="text-sm text-text-muted">{t('people:empty')}</p> : null}
       <ul className="flex flex-col divide-y divide-border">
         {(members.data ?? []).map((member) => {
           const active = member.memberStatus === 'active';
@@ -76,22 +90,22 @@ export function PartnerPeopleCard({ partnerId, partnerName }: { partnerId: strin
               <div className="min-w-0">
                 <p className="flex flex-wrap items-center gap-2 text-sm font-medium text-text">
                   {member.fullName}
-                  {member.isSelf ? <StatusChip size="sm" tone="info">{t('partners:people.you')}</StatusChip> : null}
-                  {active ? null : <StatusChip size="sm" tone="neutral">{t('partners:people.noAccess')}</StatusChip>}
+                  {member.isSelf ? <StatusChip size="sm" tone="info">{t('people:you')}</StatusChip> : null}
+                  {active ? null : <StatusChip size="sm" tone="neutral">{t('people:noAccess')}</StatusChip>}
                 </p>
                 <p className="break-all text-xs text-text-muted">{member.email}</p>
                 {active ? <p className="text-xs text-text-muted">{roleNames(member.roles)}</p> : null}
               </div>
               {canEdit ? (
                 <div className="flex flex-wrap gap-2">
-                  {active ? (
+                  {active && !(ownRolesLocked && member.isSelf) ? (
                     <Button type="button" size="sm" variant="secondary" onClick={() => setDrawer({ member })}>
-                      {t('partners:people.changeRoles')}
+                      {t('people:changeRoles')}
                     </Button>
                   ) : null}
                   {active && !member.isSelf ? (
                     <Button type="button" size="sm" variant="outline" onClick={() => setConfirming({ kind: 'deactivate', member })}>
-                      {t('partners:people.deactivate')}
+                      {t('people:deactivate')}
                     </Button>
                   ) : null}
                   {active ? null : (
@@ -100,9 +114,9 @@ export function PartnerPeopleCard({ partnerId, partnerName }: { partnerId: strin
                       size="sm"
                       variant="secondary"
                       disabled={act.isPending}
-                      onClick={() => act.mutate({ run: () => reactivatePartnerMember(partnerId, member.userId), done: t('partners:people.reactivated', { name: member.fullName }) })}
+                      onClick={() => act.mutate({ run: () => reactivateMember(team, member.userId), done: t('people:reactivated', { name: member.fullName }) })}
                     >
-                      {t('partners:people.reactivate')}
+                      {t('people:reactivate')}
                     </Button>
                   )}
                 </div>
@@ -116,11 +130,11 @@ export function PartnerPeopleCard({ partnerId, partnerName }: { partnerId: strin
               <p className="flex flex-wrap items-center gap-2 text-sm font-medium text-text">
                 {invitation.fullName}
                 <StatusChip size="sm" tone="warning">
-                  {invitation.status === 'expired' ? t('partners:people.expired') : t('partners:people.waiting')}
+                  {invitation.status === 'expired' ? t('people:expired') : t('people:waiting')}
                 </StatusChip>
               </p>
               <p className="break-all text-xs text-text-muted">{invitation.email}</p>
-              <p className="text-xs text-text-muted">{t('partners:people.sent', { date: formatDate(invitation.lastSentAt), roles: roleNames(invitation.roles) })}</p>
+              <p className="text-xs text-text-muted">{t('people:sent', { date: formatDate(invitation.lastSentAt), roles: roleNames(invitation.roles) })}</p>
             </div>
             <div className="flex flex-wrap gap-2">
               {canInvite ? (
@@ -129,32 +143,32 @@ export function PartnerPeopleCard({ partnerId, partnerName }: { partnerId: strin
                   size="sm"
                   variant="secondary"
                   disabled={act.isPending}
-                  onClick={() => act.mutate({ run: () => resendPartnerInvitation(partnerId, invitation.id), done: t('partners:people.resent') })}
+                  onClick={() => act.mutate({ run: () => resendInvitation(team, invitation.id), done: t('people:resent') })}
                 >
-                  {t('partners:people.resend')}
+                  {t('people:resend')}
                 </Button>
               ) : null}
               {canEdit ? (
                 <Button type="button" size="sm" variant="outline" onClick={() => setConfirming({ kind: 'revoke', invitation })}>
-                  {t('partners:people.revoke')}
+                  {t('people:revoke')}
                 </Button>
               ) : null}
             </div>
           </li>
         ))}
       </ul>
-      {drawer ? <PersonDrawer partnerId={partnerId} {...drawer} onClose={() => setDrawer(null)} /> : null}
+      {drawer ? <PersonDrawer team={team} {...drawer} {...(onChanged ? { onChanged } : {})} onClose={() => setDrawer(null)} /> : null}
       <ConfirmDialog
         open={confirming !== null}
         onOpenChange={(open) => !open && setConfirming(null)}
         tone="danger"
         title={
           confirming?.kind === 'revoke'
-            ? t('partners:people.revokeTitle', { email: confirming.invitation.email })
-            : t('partners:people.deactivateTitle', { name: confirming?.member.fullName ?? '' })
+            ? t('people:revokeTitle', { email: confirming.invitation.email })
+            : t('people:deactivateTitle', { name: confirming?.member.fullName ?? '' })
         }
-        description={confirming?.kind === 'revoke' ? t('partners:people.revokeBody') : t('partners:people.deactivateBody', { partner: partnerName })}
-        confirmLabel={confirming?.kind === 'revoke' ? t('partners:people.revoke') : t('partners:people.deactivate')}
+        description={confirming?.kind === 'revoke' ? t('people:revokeBody') : removeBody}
+        confirmLabel={confirming?.kind === 'revoke' ? t('people:revoke') : t('people:deactivate')}
         cancelLabel={t('common:actions.cancel')}
         pending={act.isPending}
         onConfirm={confirm}

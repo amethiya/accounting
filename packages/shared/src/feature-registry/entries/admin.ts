@@ -60,8 +60,8 @@ export const ADMIN_FEATURES: FeatureEntry[] = [
     text: {
       en: {
         title: 'Plans',
-        description: 'What you sell: prices, free trials, features and limits. Partners see their own plan and bills here.',
-        synonyms: ['subscription plans', 'pricing', 'packages', 'tiers', 'set price', 'free trial', 'plan limits', 'my plan'],
+        description: 'What you sell: prices, free trials, features and limits. Partners sell their own plans to their clients here.',
+        synonyms: ['subscription plans', 'pricing', 'packages', 'tiers', 'set price', 'free trial', 'plan limits', 'sell plans to clients'],
         guide: {
           steps: [
             'Open Plans.',
@@ -69,12 +69,12 @@ export const ADMIN_FEATURES: FeatureEntry[] = [
             'Set the price, trial days, features and limits, then save.',
             'Choose Put on sale. Only plans on sale can be given to customers.',
           ],
-          tips: ['A new price applies from each customer\'s next bill.'],
+          tips: ['A new price applies from each customer\'s next bill.', 'A partner can only sell features that are in its own plan.'],
         },
       },
       hi: {
         title: 'प्लान',
-        description: 'आप क्या बेचते हैं: कीमत, मुफ़्त ट्रायल, सुविधाएँ और सीमाएँ। पार्टनर यहाँ अपना प्लान और बिल देखते हैं।',
+        description: 'आप क्या बेचते हैं: कीमत, मुफ़्त ट्रायल, सुविधाएँ और सीमाएँ। पार्टनर यहाँ अपने क्लाइंट को अपने प्लान बेचते हैं।',
         synonyms: ['सदस्यता योजना', 'प्लान', 'कीमत तय करें', 'मुफ़्त ट्रायल', 'pricing plan', 'subscription plan'],
         guide: {
           steps: [
@@ -83,7 +83,37 @@ export const ADMIN_FEATURES: FeatureEntry[] = [
             'कीमत, ट्रायल के दिन, सुविधाएँ और सीमाएँ डालकर सहेजें।',
             'बिक्री पर डालें। सिर्फ़ बिक्री वाले प्लान ग्राहकों को दिए जा सकते हैं।',
           ],
-          tips: ['नई कीमत हर ग्राहक के अगले बिल से लागू होती है।'],
+          tips: ['नई कीमत हर ग्राहक के अगले बिल से लागू होती है।', 'पार्टनर वही सुविधाएँ बेच सकता है जो उसके अपने प्लान में हैं।'],
+        },
+      },
+    },
+  },
+  {
+    id: 'admin.commercial.my_plan',
+    portal: 'admin',
+    kind: 'screen',
+    category: 'commercial',
+    status: 'available',
+    route: '/plans/mine',
+    mode: 'any',
+    allOf: ['plans.view'],
+    text: {
+      en: {
+        title: 'What we pay',
+        description: 'For partners: your own plan, how much of it you use, and your bills.',
+        synonyms: ['plan we are on', 'our subscription', 'my bills', 'pay our bill', 'plan usage', 'choose a plan'],
+        guide: {
+          steps: ['Open Plans, then What we pay.', 'Check your plan, what is used and any unpaid bill.', 'Choose another plan, or pay a bill, from the same page.'],
+          tips: ['Only partner firms have this page. What you charge your clients is on the other tabs.'],
+        },
+      },
+      hi: {
+        title: 'हम क्या चुकाते हैं',
+        description: 'पार्टनर के लिए: आपका अपना प्लान, उसका इस्तेमाल और आपके बिल।',
+        synonyms: ['मेरा प्लान', 'हमारा बिल', 'प्लान का इस्तेमाल', 'plan we are on', 'my bills'],
+        guide: {
+          steps: ['प्लान खोलें, फिर हम क्या चुकाते हैं।', 'अपना प्लान, इस्तेमाल और बकाया बिल देखें।', 'यहीं से दूसरा प्लान चुनें या बिल चुकाएँ।'],
+          tips: ['यह पेज सिर्फ़ पार्टनर फर्म के लिए है। क्लाइंट से आप क्या लेते हैं, वह दूसरे टैब पर है।'],
         },
       },
     },
@@ -101,27 +131,27 @@ export const ADMIN_FEATURES: FeatureEntry[] = [
       en: {
         title: 'Customers and their plans',
         description: 'Who has which plan, trials, usage, plan changes and cancellations.',
-        synonyms: ['subscriptions', 'give a plan', 'assign plan', 'extend trial', 'change plan', 'cancel subscription', 'subscribers'],
+        synonyms: ['subscriptions', 'give a plan', 'assign plan', 'extend trial', 'change plan', 'cancel subscription', 'subscribers', 'give plan to many clients', 'bulk plan'],
         guide: {
           steps: [
             'Open Plans, then Customers.',
             'Choose Give a plan and pick the customer, the plan and how it starts.',
             'Open a customer to change the plan, extend the trial or cancel.',
           ],
-          tips: ['Customers without a plan can use everything and are not billed.'],
+          tips: ['Customers without a plan can use everything and are not billed.', 'A partner can tick up to 100 clients and give them one plan together.'],
         },
       },
       hi: {
         title: 'ग्राहक और उनके प्लान',
         description: 'किसके पास कौन सा प्लान है, ट्रायल, इस्तेमाल, प्लान बदलना और रद्द करना।',
-        synonyms: ['सब्सक्रिप्शन', 'प्लान दें', 'ट्रायल बढ़ाएँ', 'प्लान बदलें', 'subscriptions', 'assign plan'],
+        synonyms: ['सब्सक्रिप्शन', 'प्लान दें', 'ट्रायल बढ़ाएँ', 'प्लान बदलें', 'कई क्लाइंट को प्लान', 'subscriptions', 'assign plan'],
         guide: {
           steps: [
             'प्लान खोलें, फिर ग्राहक।',
             'प्लान दें चुनकर ग्राहक, प्लान और शुरुआत चुनें।',
             'प्लान बदलने, ट्रायल बढ़ाने या रद्द करने के लिए ग्राहक खोलें।',
           ],
-          tips: ['बिना प्लान वाले ग्राहक सब कुछ इस्तेमाल कर सकते हैं और उनका बिल नहीं बनता।'],
+          tips: ['बिना प्लान वाले ग्राहक सब कुछ इस्तेमाल कर सकते हैं और उनका बिल नहीं बनता।', 'पार्टनर एक साथ 100 तक क्लाइंट चुनकर एक ही प्लान दे सकता है।'],
         },
       },
     },
@@ -185,7 +215,7 @@ export const ADMIN_FEATURES: FeatureEntry[] = [
             'Enter the tax name and rate your accountant gave you.',
             'Set the days to pay and write how customers can pay, then save.',
           ],
-          tips: ['Changes apply to new bills only.'],
+          tips: ['Changes apply to new bills only.', 'A partner can choose its own company here, so its fees can become GST invoices.'],
         },
       },
       hi: {
@@ -199,7 +229,7 @@ export const ADMIN_FEATURES: FeatureEntry[] = [
             'अपने अकाउंटेंट का बताया टैक्स का नाम और दर डालें।',
             'भुगतान के दिन और तरीका लिखकर सहेजें।',
           ],
-          tips: ['बदलाव सिर्फ़ नए बिलों पर लागू होते हैं।'],
+          tips: ['बदलाव सिर्फ़ नए बिलों पर लागू होते हैं।', 'पार्टनर यहाँ अपनी कंपनी चुन सकता है, ताकि उसकी फ़ीस के GST इनवॉइस बनें।'],
         },
       },
     },
@@ -441,24 +471,88 @@ export const ADMIN_FEATURES: FeatureEntry[] = [
     portal: 'admin',
     kind: 'screen',
     category: 'platform',
-    status: 'planned',
+    status: 'available',
     route: '/platform-users',
     mode: 'any',
-    allOf: [],
+    allOf: ['users.view'],
+    related: ['admin.platform.support_access'],
     text: {
       en: {
         title: 'Platform users',
-        description: 'Platform staff accounts and what each can do.',
-        synonyms: ['admin users', 'staff accounts', 'platform team', 'support staff'],
-        keywords: ['roles', 'invite'],
-        plannedNote: 'Platform staff management arrives with the Admin Portal Core module (M46).',
+        description: 'The people who run the platform: invite them, choose what each may do, and remove access.',
+        synonyms: ['admin users', 'staff accounts', 'platform team', 'support staff', 'invite staff', 'add admin', 'remove admin', 'change staff role', 'deactivate staff'],
+        keywords: ['roles', 'invite', 'super admin'],
+        guide: {
+          steps: [
+            'Open Platform users from the menu.',
+            "Click Invite and enter the person's name, email and mobile number.",
+            'Tick what they may do and click Send invitation.',
+            'Click Change roles on a person to change what they may do.',
+            'Click Remove access when someone leaves. Give access back brings them back.',
+          ],
+          tips: ["You can't change your own roles.", "You can't give anyone more than you can do yourself."],
+        },
       },
       hi: {
         title: 'प्लेटफ़ॉर्म उपयोगकर्ता',
-        description: 'प्लेटफ़ॉर्म स्टाफ के खाते और हर एक की अनुमतियाँ।',
-        synonyms: ['एडमिन उपयोगकर्ता', 'स्टाफ खाते', 'admin users', 'platform team'],
-        keywords: ['भूमिका'],
-        plannedNote: 'स्टाफ प्रबंधन एडमिन पोर्टल कोर मॉड्यूल (M46) के साथ आएगा।',
+        description: 'प्लेटफ़ॉर्म चलाने वाले लोग: उन्हें आमंत्रित करें, तय करें कौन क्या कर सकता है, और पहुँच हटाएँ।',
+        synonyms: ['एडमिन उपयोगकर्ता', 'स्टाफ खाते', 'admin users', 'platform team', 'स्टाफ जोड़ें', 'एडमिन हटाएँ'],
+        keywords: ['भूमिका', 'आमंत्रण'],
+        guide: {
+          steps: [
+            'मेनू से प्लेटफ़ॉर्म उपयोगकर्ता खोलें।',
+            'आमंत्रित करें पर क्लिक करें और व्यक्ति का नाम, ईमेल और मोबाइल नंबर लिखें।',
+            'वे क्या कर सकते हैं चुनें और आमंत्रण भेजें पर क्लिक करें।',
+            'अधिकार बदलने के लिए व्यक्ति के आगे भूमिकाएँ बदलें पर क्लिक करें।',
+            'जब कोई टीम छोड़े तो पहुँच हटाएँ। बाद में वापस दे सकते हैं।',
+          ],
+          tips: ['आप अपनी भूमिकाएँ खुद नहीं बदल सकते।', 'आप किसी को अपने से ज़्यादा अधिकार नहीं दे सकते।'],
+        },
+      },
+    },
+  },
+  {
+    id: 'admin.platform.support_access',
+    portal: 'admin',
+    kind: 'screen',
+    category: 'platform',
+    status: 'available',
+    route: '/support-access',
+    mode: 'any',
+    allOf: ['tasks.view'],
+    related: ['admin.platform.users', 'admin.platform.audit'],
+    text: {
+      en: {
+        title: 'Support access',
+        description: "Look at a customer's books to help them, only after they say yes. Reading only, for 24 hours.",
+        synonyms: ['view customer books', 'open client company', 'ask for access', 'customer consent', 'support session', 'login as customer', 'see customer data', 'impersonate'],
+        keywords: ['consent', 'read only', '24 hours'],
+        guide: {
+          steps: [
+            'Open Support access from the menu and click Ask a company.',
+            'Choose the company and write why you need to look. The customer sees this.',
+            'Wait for their answer. The status changes to Open when they say yes.',
+            'Sign in to the main app with your own account and open that company.',
+            "Click I'm done when you have finished.",
+          ],
+          tips: ['You can read but not change anything.', "Everything you open is listed in the customer's audit log."],
+        },
+      },
+      hi: {
+        title: 'सहायता पहुँच',
+        description: 'ग्राहक की मदद के लिए उनके बही-खाते देखें, केवल उनकी हाँ के बाद। सिर्फ़ पढ़ने के लिए, 24 घंटे तक।',
+        synonyms: ['ग्राहक के बही-खाते देखें', 'पहुँच माँगें', 'support access', 'customer consent', 'ग्राहक की अनुमति'],
+        keywords: ['अनुमति', '24 घंटे'],
+        guide: {
+          steps: [
+            'मेनू से सहायता पहुँच खोलें और कंपनी से पूछें पर क्लिक करें।',
+            'कंपनी चुनें और लिखें कि देखने की ज़रूरत क्यों है। यह ग्राहक को दिखता है।',
+            'जवाब का इंतज़ार करें। हाँ कहने पर स्थिति खुली हो जाती है।',
+            'मुख्य ऐप में अपने खाते से साइन इन करें और वह कंपनी खोलें।',
+            'काम पूरा होने पर मेरा काम हो गया पर क्लिक करें।',
+          ],
+          tips: ['आप पढ़ सकते हैं, कुछ बदल नहीं सकते।', 'आप जो भी खोलते हैं वह ग्राहक के ऑडिट लॉग में दिखता है।'],
+        },
       },
     },
   },

@@ -4,7 +4,7 @@ import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { demoEmail, DEMO_PASSWORD } from './helpers/live-env.js';
-import { createBareUser, loadDemoIds, type DemoIds } from './helpers/t0209-fixtures.js';
+import { createScopedUser, loadDemoIds, type DemoIds } from './helpers/t0209-fixtures.js';
 import { readyTestApp } from './helpers/test-app.js';
 
 /**
@@ -34,7 +34,7 @@ beforeAll(async () => {
 
   // 5 extra partners, all platform-visible, with a unique tag in both name
   // and slug so this file's pagination arithmetic is unaffected by any
-  // other suite's fixture partners/ca-firms/memberships.
+  // other suite's fixture partners/ca-firms/members.
   for (let i = 0; i < 5; i += 1) {
     await adminClient.query(`INSERT INTO partners (name, slug) VALUES ($1, $2)`, [`${TAG} Partner ${i}`, `${TAG}-partner-${i}`]);
   }
@@ -42,8 +42,7 @@ beforeAll(async () => {
     await adminClient.query(`INSERT INTO ca_firms (name, partner_id) VALUES ($1, $2)`, [`${TAG} CA Firm ${i}`, demo.partnerId]);
   }
   for (let i = 0; i < 5; i += 1) {
-    const u = await createBareUser(adminClient, `${TAG}-member-${i}`);
-    await adminClient.query(`INSERT INTO company_memberships (user_id, company_id) VALUES ($1, $2)`, [u.userId, demo.companyAId]);
+    await createScopedUser(adminClient, { tag: `${TAG}-member-${i}`, roleSlug: 'sales-user', scopeType: 'company', scopeId: demo.companyAId });
   }
 
   const { buildApp } = await import('../../src/app.js');
@@ -164,25 +163,23 @@ describe('T-0209 pagination — GET /ca-firms', () => {
   });
 });
 
-describe('T-0209 pagination — GET /companies/:id/memberships', () => {
+describe('T-0209 pagination — GET /companies/:id/members', () => {
   it('page boundaries and total/totalPages arithmetic', async () => {
     const { accessToken } = await login(demoEmail('business-owner'));
     const page1 = await request(app.server)
-      .get(`/api/v1/companies/${demo.companyAId}/memberships`)
-      .query({ page: 1, pageSize: 3 })
+      .get(`/api/v1/companies/${demo.companyAId}/members`)
+      .query({ page: 1, pageSize: 3, search: TAG })
       .set('Authorization', `Bearer ${accessToken}`);
     expect(page1.status).toBe(200);
-    // At least the 5 fixture memberships this file added, on top of
-    // whatever else exists — pageSize=3 with >=5 rows means at least 2 pages.
-    expect(page1.body.total).toBeGreaterThanOrEqual(5);
+    expect(page1.body.total).toBe(5);
     expect(page1.body.data).toHaveLength(3);
-    expect(page1.body.totalPages).toBeGreaterThanOrEqual(2);
+    expect(page1.body.totalPages).toBe(2);
   });
 
   it('an unlisted sort field is rejected with 400 VALIDATION_FAILED', async () => {
     const { accessToken } = await login(demoEmail('business-owner'));
     const res = await request(app.server)
-      .get(`/api/v1/companies/${demo.companyAId}/memberships`)
+      .get(`/api/v1/companies/${demo.companyAId}/members`)
       .query({ sort: 'notAField:asc' })
       .set('Authorization', `Bearer ${accessToken}`);
     expect(res.status).toBe(400);

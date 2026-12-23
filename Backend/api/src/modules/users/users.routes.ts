@@ -24,6 +24,8 @@ import {
   partnerInvitationParams,
   partnerMemberParams,
   partnerMemberUserParams,
+  platformInvitationIdParams,
+  platformMemberUserParams,
   reactivateMemberBody,
   reactivatedCaFirmMember,
   reactivatedMember,
@@ -249,6 +251,54 @@ export const usersRoutes: FastifyPluginAsyncZod = async (app) => {
     controller.listAssignableRoles,
   );
 
+  // ---------------------------------------------------------- platform staff (M45)
+  app.get(
+    '/platform/members',
+    {
+      config: { requiredPermission: 'users.view' },
+      schema: { tags: ['users'], summary: "The platform's own staff, with their roles", querystring: memberListQuery, response: { 200: memberList } },
+    },
+    controller.listMembers,
+  );
+  app.put(
+    '/platform/members/:userId/roles',
+    {
+      config: { requiredPermission: 'users.edit' },
+      schema: { tags: ['users'], summary: "Replace a staff member's roles (never your own)", params: platformMemberUserParams, body: setMemberRolesBody, response: { 200: member } },
+    },
+    controller.setMemberRoles,
+  );
+  app.post(
+    '/platform/members/:userId/deactivate',
+    {
+      config: { requiredPermission: 'users.edit' },
+      schema: { tags: ['users'], summary: "End a person's access to the platform", params: platformMemberUserParams, response: { 200: member } },
+    },
+    controller.deactivateMember,
+  );
+  app.post(
+    '/platform/members/:userId/reactivate',
+    {
+      config: { requiredPermission: 'users.edit' },
+      schema: {
+        tags: ['users'],
+        summary: 'Bring a deactivated staff member back',
+        params: platformMemberUserParams,
+        body: reactivateMemberBody,
+        response: { 200: reactivatedMember },
+      },
+    },
+    controller.reactivateMember,
+  );
+  app.get(
+    '/platform/assignable-roles',
+    {
+      config: { requiredPermission: 'users.view' },
+      schema: { tags: ['users'], summary: 'Roles that exist for platform staff, each flagged with whether you can assign it', response: { 200: assignableRoleList } },
+    },
+    controller.listAssignableRoles,
+  );
+
   // ------------------------------------------------ invitations (T-0703)
   const RESEND_LIMIT = {
     max: 5,
@@ -261,6 +311,7 @@ export const usersRoutes: FastifyPluginAsyncZod = async (app) => {
     { prefix: '/companies/:id', params: companyInvitationParams, idParams: companyInvitationIdParams, label: 'company' },
     { prefix: '/ca-firms/:firmId', params: caFirmInvitationParams, idParams: caFirmInvitationIdParams, label: 'CA firm' },
     { prefix: '/partners/:partnerId', params: partnerInvitationParams, idParams: partnerInvitationIdParams, label: 'partner' },
+    { prefix: '/platform', params: undefined, idParams: platformInvitationIdParams, label: 'platform staff' },
   ] as const) {
     app.post(
       `${family.prefix}/invitations`,
@@ -269,7 +320,7 @@ export const usersRoutes: FastifyPluginAsyncZod = async (app) => {
         schema: {
           tags: ['users'],
           summary: `Invite a person to the ${family.label} by e-mail with one or more roles (no more than you can assign)`,
-          params: family.params,
+          ...(family.params ? { params: family.params } : {}),
           body: createInvitationBody,
           response: { 201: invitation },
         },
@@ -280,7 +331,7 @@ export const usersRoutes: FastifyPluginAsyncZod = async (app) => {
       `${family.prefix}/invitations`,
       {
         config: { requiredPermission: 'users.view' },
-        schema: { tags: ['users'], summary: `Invitations to the ${family.label}`, params: family.params, querystring: invitationListQuery, response: { 200: invitationList } },
+        schema: { tags: ['users'], summary: `Invitations to the ${family.label}`, ...(family.params ? { params: family.params } : {}), querystring: invitationListQuery, response: { 200: invitationList } },
       },
       invitations.listInvitations as never,
     );

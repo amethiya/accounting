@@ -1513,6 +1513,16 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - M44 · A duplicate client is looked for only among the firm's own clients, so one firm can never learn another firm's client list.
 - M44 · The admin portal sends `X-Scope` on every call and finds the scope itself when login returns none (an owner holds two roles). An account with no platform or partner role is refused and signed out.
 - M44 · For a CA firm or company scope the partner list is empty and one partner is 404, the same as `/partners`; no existence is disclosed.
+
+## M45/M46 platform staff and support access (2026-12-23)
+- M45 · Platform staff use the same member and invitation code as companies, firms and partners, as a fourth scope with no id. Nobody can change their own platform roles: only a Super Admin can manage a Super Admin, so the last one stepping down would lock everyone out.
+- M46 · Support asks first and names a reason; the company approves one named person, not "support" in general. The narrowest reading of Q-ROLE-11 A.
+- M46 · The 24 hours are also a database CHECK, and the window is looked up on every request, never cached, so ending it bites on the next request.
+- M46 · The window adds `*.view` keys for the books, reports and audit log, honoured on GET only. Exports stay closed, and so do profit figures (they need `reports.export`).
+- M46 · A company's accounting firm may answer only while nobody at the company can manage users. A partner and the platform never can, whatever permissions they hold, and nobody answers their own request.
+- M46 · Every request read under a window is one audit row in the company's own log, with the path and no query string (it may hold a searched name).
+- M46 · A Super Admin still holds every permission by role (PRD 2.2) and does not need a window. Not changed here.
+
 ## T-5201
 - T-5201 · `Frontend/mobile` is its own pnpm root linking the shared packages — as a workspace member its React 19 types broke the web portals' typecheck.
 - T-5201 · Wording, formats and brand defaults are read from `Frontend/web/src` through one file (`src/shared/webShared.ts`) — avoids a second copy of every error and status text.
@@ -1520,7 +1530,7 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-5201 · Phone tests use jest-expo, not Vitest — React Native's own test kit supports only Jest.
 ## T-5001 to T-5004 (M50 public website)
 - T-5001 · Pages are finished HTML files made at build time, not rendered in the browser or on a server — search engines read them and any static host works.
-- T-5001 · Pricing shows Silver ₹1,000, Gold ₹2,500 and Diamond ₹5,000 (PO, 2026-12-23; now Q-WEB-02 A). Per month and before GST are assumptions to confirm (`PLAN_PERIOD`, `PLAN_TAX` in `plans.ts`). What each plan includes is undecided, so the page does not list it.
+- T-5001 · Pricing shows two plans, ₹2,000 and ₹5,000 (PO, 2026-12-23, replacing three; now Q-WEB-02 A). The names Silver and Gold, per month and before GST are assumptions to confirm (`PLAN_PERIOD`, `PLAN_TAX` in `plans.ts`). What each plan includes is undecided, so the page does not list it.
 - T-5001 · Privacy and Terms are published as visible drafts — a lawyer has not checked them.
 - T-5002 · Reused `tasks.view` / `tasks.edit` limited to platform scope instead of new keys — platform staff and support already hold them.
 - T-5002 · Requests are kept 12 months, then deleted — the shortest period that still covers a yearly sales cycle; change `WEBSITE_LEAD_RETENTION_MONTHS` and the Privacy text together.
@@ -1567,6 +1577,15 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-2105 · Own file format on Node's AES-256-GCM (numbered chunks, scrypt key) — no new dependency, and a cut-short or reordered file is refused.
 - T-2105 · The outgoing mail folder is left out of backups — it holds one-time sign-in links. Restore refuses a database or folder that is not empty.
 
+## M43 partner to client billing (2026-12-23)
+- M43 · One set of plan, subscription and bill code with the acting scope as seller, instead of separate `/partner/plans` routes — one behaviour to test, and a partner sees only what it owns.
+- M43 · A partner may sell only features and limits that are in its own plan; plans made earlier stay valid and editable — a smaller own plan must not break clients already sold to.
+- M43 · Fees become draft invoices only, with GST from the service item the user picks — no tax rate is assumed and nothing is posted unseen.
+- M43 · Giving a plan to many clients is all or nothing, 100 at most — a half-done list is hard to notice.
+- M43 · The partner's own company is left out of the client list, and cannot be both a client and the company that invoices — a firm does not bill itself.
+- M43 · An unpaid first bill for an upgrade is not invoiced — the change starts only when it is paid.
+- M43 · The Client fees tab shows only in the partner's own company; the page opened elsewhere explains itself — the menu stays short for everyone else.
+
 ## T-2201 to T-2204
 - T-2201 · Plan edits reach customers already on the plan: features and limits at once, the price from the next bill — one plan, one meaning; make a new plan to keep old customers on old terms.
 - T-2201 · Two business plans at the PO's prices (2026-12-23, replacing three): Silver ₹2,000 and Gold ₹5,000. Names, contents, "per month", "before tax" and "for a business" are assumed, so both stay drafts.
@@ -1595,3 +1614,9 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-5304 · Word matching over the feature registry instead of pgvector — about 115 short guides, and no embedding model to run locally.
 - T-5304 · Steps are always copied from the guide, never written by the model — a wrong step in accounts is worse than no answer.
 - T-5304 · No permission key for asking — the answers are already limited by the person's own keys.
+
+## Old failing tests
+- Tests · Two sets of ten database connections: one held by each request, one for the short permission, session and audit reads made meanwhile — with a single set, ten requests at once waited on each other and failed with 500s. The API can now open up to 20 connections.
+- Tests · The `/companies/:id/memberships` tests are replaced by tests of `/companies/:id/members`, which replaced those addresses in T-0702.
+- Tests · Undoing an old migration is tested in a throwaway database that stops at that migration — later migrations build on it, so it can no longer be undone in the full one.
+- Tests · `TEST_DATABASE_NAME` and `TEST_REDIS_DB` pick the test database — demo users allow one session each, so a parallel run (`vitest run --shard=1/4`) needs one seeded copy per part.

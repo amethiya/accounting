@@ -4,15 +4,15 @@ import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { Link, useParams } from 'react-router-dom';
 
-import { PartnerStatusChip, usePartnerDetail } from '../../entities/partner/index.js';
+import { PartnerStatusChip, useInvalidatePartners, usePartnerDetail } from '../../entities/partner/index.js';
 import { BulkAddClientsDrawer } from '../../features/bulk-add-clients/index.js';
 import { PartnerStatusButton, RenamePartnerDialog } from '../../features/edit-partner/index.js';
-import { ApiError } from '../../shared/api/index.js';
+import { ApiError, partnerTeam } from '../../shared/api/index.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { translateApiError, useAppTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
 import { Alert, Button, DescriptionList, EmptyState, PageContainer, PageHeader, SectionCard, Skeleton } from '../../shared/ui/index.js';
-import { PartnerPeopleCard } from '../../widgets/partner-people/index.js';
+import { PeopleCard } from '../../widgets/people/index.js';
 
 function SetupStep({ done, title, hint, action }: { done: boolean; title: string; hint: string; action?: ReactNode }) {
   const { t } = useAppTranslation('partners');
@@ -35,6 +35,7 @@ function PartnerView({ partner }: { partner: PartnerDetail }) {
   const canSeeBrand = usePermission('branding.view');
   const canSeePeople = usePermission('users.view');
   const canAddClients = usePermission('company.create') && partner.status === 'active';
+  const invalidate = useInvalidatePartners();
   const [renaming, setRenaming] = useState(false);
   const [adding, setAdding] = useState(false);
   const firms = partner.firms.filter((firm) => firm.status === 'active');
@@ -105,7 +106,15 @@ function PartnerView({ partner }: { partner: PartnerDetail }) {
         />
       </SectionCard>
 
-      {canSeePeople ? <PartnerPeopleCard partnerId={partner.id} partnerName={partner.name} /> : null}
+      {canSeePeople ? (
+        <PeopleCard
+          team={partnerTeam(partner.id)}
+          title={t('people.title')}
+          description={t('people.description')}
+          removeBody={t('people.removeBody', { partner: partner.name })}
+          onChanged={() => void invalidate()}
+        />
+      ) : null}
 
       <SectionCard title={t('firms.title')} description={t('firms.description')} {...(addButton ? { actions: addButton } : {})}>
         {partner.firms.length === 0 ? <p className="text-sm text-text-muted">{t('firms.empty')}</p> : null}

@@ -3,7 +3,9 @@ import fp from 'fastify-plugin';
 
 import { permissionScopeOf } from '../common/context.js';
 import { AppError } from '../common/errors.js';
-import { getEffectivePermissions, holdsKeyInAnyScope, isKnownPermissionKey } from '../modules/rbac/rbac.service.js';
+import { SUPPORT_VIEW_KEYS } from '../db/seeds/permission-matrix.js';
+import { getEffectivePermissions, getRequestPermissions, holdsKeyInAnyScope, isKnownPermissionKey } from '../modules/rbac/rbac.service.js';
+import { recordSupportView } from '../modules/support-access/support-access.service.js';
 
 /**
  * Fail-closed permission enforcement on every route (HANDOFF §5.4, T-0203).
@@ -90,11 +92,25 @@ export const rbacPlugin: FastifyPluginAsync = fp(async (app) => {
       return;
     }
 
+    const { supportAccess } = request.tenancy;
+    // M46: an approved support window opens reads only. For anything else the caller has their own role and no more.
+    const reading = request.method === 'GET' || request.method === 'HEAD';
     const permissionScope = permissionScopeOf(request.tenancy);
-    const effective = await getEffectivePermissions(request.auth.userId, permissionScope.scopeType, permissionScope.scopeId);
+    const effective =
+      supportAccess && reading
+        ? await getRequestPermissions(request.auth.userId, request.tenancy)
+        : await getEffectivePermissions(request.auth.userId, permissionScope.scopeType, permissionScope.scopeId);
 
     if (!effective.includes(requiredPermission)) {
       throw new AppError('RBAC_PERMISSION_MISSING', { permission: requiredPermission });
+    }
+
+    if (supportAccess && reading && request.pg && (SUPPORT_VIEW_KEYS as readonly string[]).includes(requiredPermission)) {
+      await recordSupportView(request.pg, supportAccess.id, request.tenancy.companyId as string, request.url, {
+        userId: request.auth.userId,
+        ip: request.ip,
+        requestId: request.id,
+      });
     }
   });
 });

@@ -1,0 +1,55 @@
+import { render } from '@testing-library/react';
+import type { RenderResult } from '@testing-library/react';
+import type { ReactElement } from 'react';
+
+import type { UiText } from '../text/UiText.js';
+import { UiTextProvider } from '../text/UiTextProvider.js';
+
+/** Test-only English dictionary, standing in for the one each portal builds from its `ui` translations. */
+export const ENGLISH_TEXT: UiText = {
+  dialog: { close: 'Close' },
+  toast: { dismiss: 'Dismiss', region: ({ hotkey }) => `Notifications (${hotkey})` },
+  spinner: { loading: 'Loading' },
+  select: { placeholder: 'Select…' },
+  combobox: { placeholder: 'Search…', loading: 'Loading…', clearSelection: 'Clear selection', noResults: 'No results' },
+  search: { placeholder: 'Search…', clear: 'Clear search' },
+  pagination: {
+    label: 'Pagination',
+    previous: 'Previous page',
+    next: 'Next page',
+    rowsPerPage: 'Rows per page',
+    summary: ({ from, to, total }) => `Showing ${from}–${to} of ${total}`,
+    pageOf: ({ page, totalPages }) => `Page ${page} of ${totalPages}`,
+  },
+  dataTable: {
+    selectPage: 'Select all rows on this page',
+    actions: 'Actions',
+    moreActions: ({ title }) => (title ? `More actions for ${title}` : 'More actions'),
+    empty: 'No results',
+    columns: 'Columns',
+    columnsReset: 'Reset columns',
+    totals: 'Total',
+  },
+  filterBar: {
+    filters: 'Filters',
+    clearAll: 'Clear all',
+    activeFilters: ({ count }) => `Filters, ${count} active`,
+    apply: 'Apply',
+    removeFilter: 'Remove filter',
+  },
+  emptyState: { clearFilters: 'Clear filters' },
+  skeleton: { loading: 'Loading' },
+  statCard: { open: ({ label }) => `Open ${label}` },
+  confirmDialog: { confirm: 'Confirm', cancel: 'Cancel', typeToConfirm: ({ text }) => `Type "${text}" to confirm`, working: 'Working' },
+  chart: { noData: 'No data to show', dataTable: 'Chart data' },
+  breadcrumbs: { label: 'Breadcrumb', back: ({ label }) => label },
+  drawer: { close: 'Close panel' },
+  statusBadge: { active: 'Active', inactive: 'Inactive' },
+  commandPalette: { navigate: 'Navigate', select: 'Open', secondary: 'How to use', close: 'Close' },
+  guide: { steps: 'Steps', tips: 'Tips', related: 'Related features' },
+};
+
+/** `render`, inside the text provider every portal mounts. Without it, components show their key paths on purpose. */
+export function renderWithText(ui: ReactElement): RenderResult {
+  return render(ui, { wrapper: ({ children }) => <UiTextProvider value={ENGLISH_TEXT}>{children}</UiTextProvider> });
+}

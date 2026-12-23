@@ -187,13 +187,15 @@ describe('plans', () => {
     await refused(call(finance, 'post', '/admin/plans', { code: `t-${run}-x`, name: 'X', audience: 'company', billingCycle: 'year', basePrice: '1', pricePerClient: '1', trialDays: 0, isPublic: false, sortOrder: 0, features: [], limits: [] }), 422, 'PLAN_PRICE_NOT_ALLOWED');
   });
 
-  it('keeps prices with finance and the seller side away from partners', async () => {
+  it('keeps prices with finance, and the platform\'s plans away from partners', async () => {
     const plan = await newPlan();
     expect((await call(platformAdmin, 'post', '/admin/plans', {})).status).toBe(403);
     expect((await call(platformAdmin, 'post', `/admin/plans/${plan.id}/status`, { version: 1, status: 'archived' })).status).toBe(403);
     const w = await newWorld();
-    await refused(call(w.partner, 'get', '/admin/plans'), 403, 'TENANCY_SCOPE_FORBIDDEN');
-    await refused(call(w.partner, 'get', '/admin/subscriptions'), 403, 'TENANCY_SCOPE_FORBIDDEN');
+    // A partner sells its own plans on the same routes (M43, `partner-client-billing.test.ts`): it sees none of these.
+    expect((await okBody<{ items: unknown[] }>(call(w.partner, 'get', '/admin/plans'))).items).toEqual([]);
+    await refused(call(w.partner, 'get', `/admin/plans/${plan.id}`), 404, 'PLAN_NOT_FOUND');
+    await refused(call(w.firmOwner, 'get', '/admin/plans'), 403, 'RBAC_PERMISSION_MISSING');
     expect((await call(w.business, 'get', '/admin/plans')).status).toBe(403);
   });
 });

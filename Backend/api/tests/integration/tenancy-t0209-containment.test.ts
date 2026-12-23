@@ -232,10 +232,10 @@ describe('T-0209 cross-tenant isolation — list routes and both :id getters', (
     expect(res.status).toBe(404);
   });
 
-  it('GET /companies/:id/memberships: Company A\'s Business Owner cannot read the foreign company\'s memberships', async () => {
+  it('GET /companies/:id/members: Company A\'s Business Owner cannot read the foreign company\'s members', async () => {
     const { accessToken } = await login(demoEmail('business-owner'), DEMO_PASSWORD);
     const res = await request(app.server)
-      .get(`/api/v1/companies/${foreign.foreignCompanyId}/memberships`)
+      .get(`/api/v1/companies/${foreign.foreignCompanyId}/members`)
       .set('Authorization', `Bearer ${accessToken}`)
       .set('X-Company-Id', foreign.foreignCompanyId);
     // Denied at the bootstrap `X-Company-Id` check (tenancy.plugin.ts) before
@@ -244,7 +244,7 @@ describe('T-0209 cross-tenant isolation — list routes and both :id getters', (
     expect(res.status).toBe(403);
   });
 
-  it('GET /companies/:id/memberships: path :id different from X-Company-Id is 403 COMPANY_FORBIDDEN before any query runs (AC 6)', async () => {
+  it('GET /companies/:id/members: path :id different from X-Company-Id is 403 COMPANY_FORBIDDEN before any query runs (AC 6)', async () => {
     // A caller genuinely assigned to BOTH Company A and Company B, so
     // `tenancy.plugin.ts`'s bootstrap `X-Company-Id` check (isCompanyAssigned)
     // passes for whichever one is in the header — this isolates the route's
@@ -260,7 +260,7 @@ describe('T-0209 cross-tenant isolation — list routes and both :id getters', (
 
     const { accessToken } = await login(own.email, FIXTURE_PASSWORD);
     const res = await request(app.server)
-      .get(`/api/v1/companies/${demo.companyAId}/memberships`)
+      .get(`/api/v1/companies/${demo.companyAId}/members`)
       .set('Authorization', `Bearer ${accessToken}`)
       .set('X-Company-Id', demo.companyBId); // active company is B, path names A
     expect(res.status).toBe(403);

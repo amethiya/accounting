@@ -153,6 +153,9 @@ const BOOKS: readonly Module[] = [
   'ewaybill',
 ];
 
+/** M46, Q-ROLE-11 A: what an approved support window adds for its 24 hours. Never part of a role; see `getRequestPermissions`. */
+export const SUPPORT_VIEW_KEYS: readonly PermissionKey[] = [...BOOKS, 'reports' as const, 'audit' as const].map((module) => `${module}.view` as const);
+
 /** What Article and Data-Entry Operator may enter: no GST, e-invoice or e-way bill. */
 const ENTRY_BOOKS: readonly Module[] = ['masters', 'sales', 'purchase', 'banking', 'statement', 'accounting', 'inventory', 'expenses'];
 
@@ -176,7 +179,7 @@ export const ROLE_GRANTS: Record<string, Grant[]> = {
     { kind: 'modules', modules: ['audit'], actions: VIEW_EXPORT_PRINT }, // §2.4 view audit log: Y
   ],
 
-  // Support's view of a customer's data needs consent (M46, Q-ROLE-11): none until then (R9).
+  // Support's view of a customer's data needs the company's consent, so it is not a grant: SUPPORT_VIEW_KEYS below (M46, Q-ROLE-11).
   'support-agent': [
     { kind: 'modules', modules: ['company', 'users'], actions: ['view'] }, // §2.2 support: find the account
     { kind: 'modules', modules: ['tasks'], actions: VIEW_CREATE_EDIT }, // §2.2 support tickets
@@ -357,7 +360,6 @@ export const DEFERRED_SCOPED_GRANTS: DeferredScopedGrant[] = [
   { role: 'ca-staff', keys: ['statement.delete'], limit: 'Void only their own unposted drafts (Q-ROLE-09 A); discard in the next Statement ticket', owner: 'Next Statement ticket' },
   { role: 'sales-user', keys: ['einvoice.view', 'einvoice.create', 'einvoice.print', 'ewaybill.view', 'ewaybill.create', 'ewaybill.print'], limit: 'Own invoices only; the APIs are excluded (X1-X3)', owner: 'M5' },
   { role: 'partner-admin', keys: ['settings.view', 'settings.edit'], limit: 'Partner-level settings only', owner: 'M4 / M27' },
-  { role: 'support-agent', keys: 'books view (B), reports.view, audit.view', limit: 'Consent window (Q-ROLE-11 A)', owner: 'M46' },
   { role: 'platform-admin', keys: 'tax and HSN library', limit: 'Ownership is still open (#19, #37)', owner: 'M46' },
 ];
 

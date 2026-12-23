@@ -23,7 +23,7 @@ import './helpers/live-env.js';
 let app: FastifyInstance;
 let adminClient: Client;
 let demo: DemoIds;
-let token: string;
+let token: string; // Requests act in Demo Company B: Company A's seeded period lock rightly refuses new opening balances.
 
 beforeAll(async () => {
   const pg = await import('pg');
@@ -110,14 +110,14 @@ describe('T-0301 — money/rate round-trip: no float drift near the precision ce
     const group = await request(app.server)
       .post('/api/v1/masters/ledger-groups')
       .set('Authorization', `Bearer ${token}`)
-      .set('X-Company-Id', demo.companyAId)
+      .set('X-Company-Id', demo.companyBId)
       .send({ name: `Money Precision Group ${Date.now()}`, nature: 'asset' });
     expect(group.status).toBe(201);
 
     const created = await request(app.server)
       .post('/api/v1/masters/ledgers')
       .set('Authorization', `Bearer ${token}`)
-      .set('X-Company-Id', demo.companyAId)
+      .set('X-Company-Id', demo.companyBId)
       .send({ name: `Money Precision Ledger ${Date.now()}`, groupId: group.body.id, openingBalance: value });
     expect(created.status, JSON.stringify(created.body)).toBe(201);
     expect(created.body.openingBalance).toBe(value);
@@ -125,7 +125,7 @@ describe('T-0301 — money/rate round-trip: no float drift near the precision ce
     const fetched = await request(app.server)
       .get(`/api/v1/masters/ledgers/${created.body.id}`)
       .set('Authorization', `Bearer ${token}`)
-      .set('X-Company-Id', demo.companyAId);
+      .set('X-Company-Id', demo.companyBId);
     expect(fetched.status).toBe(200);
     expect(fetched.body.openingBalance).toBe(value);
   });
@@ -135,7 +135,7 @@ describe('T-0301 — money/rate round-trip: no float drift near the precision ce
     const created = await request(app.server)
       .post('/api/v1/masters/items')
       .set('Authorization', `Bearer ${token}`)
-      .set('X-Company-Id', demo.companyAId)
+      .set('X-Company-Id', demo.companyBId)
       .send({ name: `Money Precision Item ${Date.now()}`, unit: 'PCS', hsnCode: '1234', saleRate: value });
     expect(created.status, JSON.stringify(created.body)).toBe(201);
     expect(created.body.saleRate).toBe(value);
@@ -143,7 +143,7 @@ describe('T-0301 — money/rate round-trip: no float drift near the precision ce
     const fetched = await request(app.server)
       .get(`/api/v1/masters/items/${created.body.id}`)
       .set('Authorization', `Bearer ${token}`)
-      .set('X-Company-Id', demo.companyAId);
+      .set('X-Company-Id', demo.companyBId);
     expect(fetched.status).toBe(200);
     expect(fetched.body.saleRate).toBe(value);
   });
@@ -167,7 +167,7 @@ describe('T-0301 addendum (2026-08-27) — party opening balance lives on the co
     return request(app.server)
       .post('/api/v1/masters/parties')
       .set('Authorization', `Bearer ${token}`)
-      .set('X-Company-Id', demo.companyAId)
+      .set('X-Company-Id', demo.companyBId)
       .send(body);
   }
 
@@ -175,7 +175,7 @@ describe('T-0301 addendum (2026-08-27) — party opening balance lives on the co
     return request(app.server)
       .patch(`/api/v1/masters/parties/${id}`)
       .set('Authorization', `Bearer ${token}`)
-      .set('X-Company-Id', demo.companyAId)
+      .set('X-Company-Id', demo.companyBId)
       .send(body);
   }
 
@@ -183,14 +183,14 @@ describe('T-0301 addendum (2026-08-27) — party opening balance lives on the co
     return request(app.server)
       .get(`/api/v1/masters/ledgers/${id}`)
       .set('Authorization', `Bearer ${token}`)
-      .set('X-Company-Id', demo.companyAId);
+      .set('X-Company-Id', demo.companyBId);
   }
 
   function patchLedger(id: string, body: Record<string, unknown>) {
     return request(app.server)
       .patch(`/api/v1/masters/ledgers/${id}`)
       .set('Authorization', `Bearer ${token}`)
-      .set('X-Company-Id', demo.companyAId)
+      .set('X-Company-Id', demo.companyBId)
       .send(body);
   }
 
@@ -198,7 +198,7 @@ describe('T-0301 addendum (2026-08-27) — party opening balance lives on the co
     return request(app.server)
       .get(`/api/v1/masters/parties/${id}`)
       .set('Authorization', `Bearer ${token}`)
-      .set('X-Company-Id', demo.companyAId);
+      .set('X-Company-Id', demo.companyBId);
   }
 
   it('POST /masters/parties with openingBalance "5000.00" — party response AND GET /masters/ledgers/:controlLedgerId both "5000.00"', async () => {

@@ -16,15 +16,11 @@ import type { buildApp as BuildAppFn } from '../../src/app.js';
 
 /**
  * Regression test for the platform-scope cache-invalidation fix
- * (rbac.service.ts / rbac.cache.ts): `assignRole`, `revokeAssignment`, and
- * `invalidateCacheForRole` (used by `updateRolePermissions`) now call
- * `invalidateAllCacheForUser` (SCAN+DEL over `perms:{userId}:*`) instead of a
- * single-key delete whenever the assignment/role being changed is
- * platform-scoped. A platform-scoped assignment contributes permissions to
- * every scope a user might query under (`reachableScopeCondition`,
- * rbac.repository.ts:128-135), so invalidating only the platform cache key
- * used to leave every other cached scope key stale for up to
- * CACHE_TTL_SECONDS (5 minutes, rbac.cache.ts).
+ * (rbac.service.ts / rbac.cache.ts): changing a
+ * platform-scoped assignment or role clears every cached scope of that user
+ * (`invalidateAllCacheForUser`, SCAN+DEL over `perms:{userId}:*`), and changing
+ * a company-scoped one clears that company's entry, instead of leaving either
+ * stale for up to CACHE_TTL_SECONDS (5 minutes).
  *
  * Both tests below follow the same shape: grant a role → read effective
  * permissions in a scope (priming the cache for that scope) → revoke the
@@ -35,7 +31,7 @@ import type { buildApp as BuildAppFn } from '../../src/app.js';
  * Runs against the real, locally-running Postgres/Redis (docker-compose),
  * exactly like security-regressions.test.ts and tenancy.rls.test.ts.
  *
- * Actor is `demo-platform-admin`, deliberately NOT `demo-super-admin`: that
+ * The platform test acts as `demo-platform-admin`, deliberately NOT `demo-super-admin`: that
  * account is also used by security-regressions.test.ts (see
  * tenancy.rls.test.ts's own header comment for the exact hazard) — login
  * enforces a single active session per user (docs/open-questions.md #9), so
@@ -110,7 +106,7 @@ afterAll(async () => {
 });
 
 describe('RBAC cache invalidation — revoke is reflected immediately, not after CACHE_TTL_SECONDS', () => {
-  it('revoking a platform-scoped assignment invalidates every OTHER cached scope for that user too', async () => {
+  it('revoking a platform-scoped assignment is reflected immediately at every scope that was already cached', async () => {
     const { accessToken } = await login(demoEmail('platform-admin'));
 
     // Grant support-agent (platform scope) to the scratch user.
@@ -121,37 +117,34 @@ describe('RBAC cache invalidation — revoke is reflected immediately, not after
     expect(assignRes.status).toBe(201);
     const assignmentId = assignRes.body.id as string;
 
-    // Prime the cache for a DIFFERENT scope (company) — exactly the scope
-    // reachableScopeCondition says a platform grant also reaches into.
-    const primeRes = await request(app.server)
-      .get(`/api/v1/users/${scratchUserId}/effective-permissions`)
-      .query({ scopeType: 'company', scopeId: companyAId })
-      .set('Authorization', `Bearer ${accessToken}`);
-    expect(primeRes.status).toBe(200);
-    // support-agent grants read-only (view, print) on every module, including company.
-    expect(primeRes.body.permissions).toContain('company.view');
+    const readScope = async (query: { scopeType: string; scopeId?: string }) => {
+      const res = await request(app.server)
+        .get(`/api/v1/users/${scratchUserId}/effective-permissions`)
+        .query(query)
+        .set('Authorization', `Bearer ${accessToken}`);
+      expect(res.status, JSON.stringify(res.body)).toBe(200);
+      return res.body.permissions as string[];
+    };
+    const company = { scopeType: 'company', scopeId: companyAId };
 
-    // Revoke the platform assignment.
+    // Read both scopes once so that both are cached. Permissions are exact to
+    // their scope (T-0601 D4): a platform role adds nothing at a company.
+    expect(await readScope({ scopeType: 'platform' })).toContain('company.view');
+    expect(await readScope(company)).toEqual([]);
+
     const revokeRes = await request(app.server)
       .delete(`/api/v1/users/${scratchUserId}/role-assignments/${assignmentId}`)
       .set('Authorization', `Bearer ${accessToken}`);
     expect(revokeRes.status).toBe(204);
 
-    // Immediately re-read the SAME company scope primed above — no wait, no
-    // TTL expiry. Before the fix, only `perms:{userId}:platform:null` was
-    // invalidated, so this would incorrectly still return company.view from
-    // the stale `perms:{userId}:company:{companyAId}` cache entry for up to
-    // 5 minutes.
-    const afterRes = await request(app.server)
-      .get(`/api/v1/users/${scratchUserId}/effective-permissions`)
-      .query({ scopeType: 'company', scopeId: companyAId })
-      .set('Authorization', `Bearer ${accessToken}`);
-    expect(afterRes.status).toBe(200);
-    expect(afterRes.body.permissions).toEqual([]);
+    // No wait and no expiry: the very next read must already be without it.
+    expect(await readScope({ scopeType: 'platform' })).toEqual([]);
+    expect(await readScope(company)).toEqual([]);
   });
 
   it('revoking a company-scoped assignment invalidates that scope\'s own cache entry immediately', async () => {
-    const { accessToken } = await login(demoEmail('platform-admin'));
+    // Giving out a company role needs authority at that company (T-0701), which a platform role does not carry.
+    const { accessToken } = await login(demoEmail('business-owner'));
 
     const assignRes = await request(app.server)
       .post(`/api/v1/users/${scratchUserId}/role-assignments`)

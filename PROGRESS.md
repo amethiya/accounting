@@ -36,7 +36,9 @@ Full history: `docs/progress-history.md` · Ticket-level events: `docs/build-log
 - The other feature items are being built in parallel branches. Migration numbers are reserved per feature: 0042 belongs to step 20.
 
 - M19 Tasks and due dates, step 26: built on a feature branch, not yet reviewed or looked at in a browser (T-2601 to T-2613; migration 0047). As built: `docs/features/tasks/v2.md`.
-- M44 White-label partner onboarding: onboarding, partner admin pages, partner people and bulk client add are built with tests (`docs/features/partner-onboarding/v2.md`). Left: the plan step (needs M26), custom domains.
+- M44 White-label partner onboarding: onboarding, partner admin pages, partner people and bulk client add are built with tests (`docs/features/partner-onboarding/v2.md`). The plan step is built too. Left: custom domains.
+- M43 Partner to client billing, step 24: partners sell plans to clients, bill them, and draft GST invoices in their own company (`docs/features/partner-client-billing/v2.md`, migration 0069). Built with tests, not reviewed, no browser check.
+- M45/M46 Platform staff page and support access with the company's consent are built with tests (`docs/features/admin-portal-core/v2.md`). Left in M46: tax library and provider settings.
 - Nothing else building. Architect tickets for step 20 (T-2001–T-2013, year-end + ITR) are written but uncommitted.
 - Step 22 (M26 plans, trials, limits, bills, test payments; T-2201–T-2204) is built with tests on `claude/project-thread-e88n3i`, waiting for the combined pull request. Reviewed once: five findings, all fixed with tests; no second review round. Q-PLAN-12/13/14 are pending sync to the PO artifact.
 

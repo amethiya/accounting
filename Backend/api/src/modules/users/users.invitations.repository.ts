@@ -1,5 +1,6 @@
 import type { PoolClient } from 'pg';
 
+import { PLATFORM_SCOPE_KEY } from './users.members.repository.js';
 import type { MembershipKind } from './users.members.repository.js';
 
 /**
@@ -74,7 +75,7 @@ function toRow(row: InvitationSqlRow): InvitationRow {
   return {
     id: row.id,
     scopeType: row.scope_type,
-    scopeId: { company: row.company_id, ca_firm: row.ca_firm_id, partner: row.partner_id }[row.scope_type] as string,
+    scopeId: { company: row.company_id, ca_firm: row.ca_firm_id, partner: row.partner_id, platform: PLATFORM_SCOPE_KEY }[row.scope_type] as string,
     email: row.email,
     fullName: row.full_name,
     phone: row.phone,
@@ -95,7 +96,7 @@ function toRow(row: InvitationSqlRow): InvitationRow {
   };
 }
 
-const SCOPE_COLUMN: Record<MembershipKind, string> = { company: 'company_id', ca_firm: 'ca_firm_id', partner: 'partner_id' };
+const SCOPE_COLUMN: Record<MembershipKind, string> = { company: 'company_id', ca_firm: 'ca_firm_id', partner: 'partner_id', platform: 'scope_type' };
 
 export interface InsertInvitationInput {
   kind: MembershipKind;

@@ -4,9 +4,9 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 
-import { CardsLoading, LoadFailed, PlansFrame } from './PlansFrame.js';
-import { BILLING_KEY, usePlanText } from '../../entities/billing/index.js';
-import { createPlan, getPlan, setPlanStatus, updatePlan } from '../../shared/api/index.js';
+import { CardsLoading, LoadFailed, PlansFrame, useSeller } from './PlansFrame.js';
+import { BILLING_KEY, MY_BILLING_KEY, usePlanText } from '../../entities/billing/index.js';
+import { createPlan, getMyBilling, getPlan, setPlanStatus, updatePlan } from '../../shared/api/index.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { translateApiError, useAppTranslation } from '../../shared/i18n/index.js';
 import { Alert, Button, Checkbox, ConfirmDialog, FormActions, FormField, FormGrid, Input, RadioCards, SectionCard, StatusChip, Textarea, toast } from '../../shared/ui/index.js';
@@ -57,9 +57,14 @@ function Editor({ plan }: { plan: PlanView | null }) {
   const text = usePlanText();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
+  const isPartner = useSeller() === 'partner';
+  // M43: a partner sells only what its own plan includes. Without a plan of its own nothing is held back.
+  const own = useQuery({ queryKey: MY_BILLING_KEY, queryFn: ({ signal }) => getMyBilling(signal), enabled: isPartner });
+  const ownFeatures = own.data?.subscription?.features;
+  const notOwned = (key: string) => ownFeatures !== undefined && !ownFeatures.includes(key) && !plan?.features.includes(key);
   const canEdit = usePermission('plans.create');
   const canPublish = usePermission('plans.delete');
-  const [draft, setDraft] = useState<Draft>(() => (plan ? toDraft(plan) : NEW));
+  const [draft, setDraft] = useState<Draft>(() => (plan ? toDraft(plan) : isPartner ? { ...NEW, audience: 'company' } : NEW));
   const [errors, setErrors] = useState<FieldErrors>({});
   const [confirming, setConfirming] = useState<'active' | 'archived' | null>(null);
   const locked = !canEdit || plan?.status === 'archived';
@@ -81,7 +86,7 @@ function Editor({ plan }: { plan: PlanView | null }) {
         trialDays: Number(draft.trialDays),
         isPublic: draft.isPublic,
         sortOrder: draft.sortOrder,
-        features: [...draft.features] as PlanFeatureKey[],
+        features: [...draft.features].filter((key) => !notOwned(key)) as PlanFeatureKey[],
         limits: limits.flatMap((l) => (draft.limits[l.key]?.trim() ? [{ key: l.key as PlanLimitKey, value: Number(draft.limits[l.key]) }] : [])),
       };
       return plan ? updatePlan(plan.id, { ...body, version: plan.version }) : createPlan({ ...body, code: draft.code.trim(), audience: draft.audience });
@@ -150,7 +155,7 @@ function Editor({ plan }: { plan: PlanView | null }) {
         <fieldset disabled={locked} className="contents">
           <SectionCard title={t('plans:editor.basics')}>
             <div className="flex flex-col gap-4">
-              {plan ? null : (
+              {plan || isPartner ? null : (
                 <RadioCards
                   aria-label={t('plans:editor.audience')}
                   value={draft.audience}
@@ -206,8 +211,8 @@ function Editor({ plan }: { plan: PlanView | null }) {
                 <li key={f.key}>
                   <label className="flex items-center gap-3 text-sm text-text">
                     <Checkbox
-                      checked={draft.features.has(f.key)}
-                      disabled={locked}
+                      checked={draft.features.has(f.key) && !notOwned(f.key)}
+                      disabled={locked || notOwned(f.key)}
                       onChange={(e) => {
                         const next = new Set(draft.features);
                         if (e.target.checked) next.add(f.key);
@@ -216,7 +221,7 @@ function Editor({ plan }: { plan: PlanView | null }) {
                       }}
                     />
                     {text.feature(f.key)}
-                    {f.built ? null : <StatusChip tone="neutral">{t('plans:editor.comingSoon')}</StatusChip>}
+                    {!f.built ? <StatusChip tone="neutral">{t('plans:editor.comingSoon')}</StatusChip> : notOwned(f.key) ? <StatusChip tone="neutral">{t('plans:editor.notOwned')}</StatusChip> : null}
                   </label>
                 </li>
               ))}
