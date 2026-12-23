@@ -1,4 +1,5 @@
 import type { FastifyInstance } from 'fastify';
+import { randomUUID } from 'node:crypto';
 import pg from 'pg';
 import request from 'supertest';
 
@@ -54,6 +55,7 @@ export async function startHarness(): Promise<Harness> {
     const send = async (method: 'get' | 'post' | 'put' | 'patch', path: string, body?: object): Promise<Reply> => {
       const req = request(app.server)[method](`/api/v1${path}`).set('Authorization', `Bearer ${token}`);
       if (companyId) void req.set('X-Company-Id', companyId);
+      if (method === 'post') void req.set('Idempotency-Key', randomUUID());
       const res = await (method === 'get' ? req : req.send(body ?? {}));
       return { status: res.status, body: res.body };
     };
@@ -80,6 +82,7 @@ export async function startHarness(): Promise<Harness> {
       const sql = async <T extends pg.QueryResultRow>(text: string, params: unknown[] = []) => (await admin.query<T>(text, params)).rows;
       await ok(api.get('/accounting/settings'));
       await sql(`UPDATE accounting_settings SET books_start_date = '2025-04-01' WHERE company_id = $1`, [id]);
+      if (stateCode === '27') await sql(`UPDATE companies SET gstin = '27AAPFU0939F1ZV' WHERE id = $1`, [id]);
       const settings = await ok(api.get('/settings'));
       await ok(api.put('/settings/features', { expectedVersion: settings.version, features: features.map((key) => ({ key, enabled: true })) }));
       return {

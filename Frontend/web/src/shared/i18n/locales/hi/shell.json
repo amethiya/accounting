@@ -60,6 +60,10 @@
       "tds": {
         "label": "TDS और TCS",
         "description": "भुगतान पर काटा और बिक्री पर वसूला गया टैक्स"
+      },
+      "payroll": {
+        "label": "वेतन",
+        "description": "कर्मचारी और उनका वेतन"
       }
     },
     "items": {
@@ -134,7 +138,10 @@
       "importBooks": "पुराने बहीखाते लाएँ",
       "exportBooks": "बहीखाते बाहर ले जाएँ",
       "groupReports": "समूह रिपोर्ट",
-      "assistant": "मदद पूछें"
+      "assistant": "मदद पूछें",
+      "payRuns": "वेतन रन",
+      "employees": "कर्मचारी",
+      "projects": "प्रोजेक्ट"
     },
     "followUpsDue_one": "{{count}} फॉलो-अप देय",
     "followUpsDue_other": "{{count}} फॉलो-अप देय",

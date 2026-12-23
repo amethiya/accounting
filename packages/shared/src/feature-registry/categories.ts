@@ -21,6 +21,7 @@ export const FEATURE_CATEGORIES: readonly FeatureCategory[] = [
   { id: 'practice', portal: 'web', order: 10, label: { en: 'Practice', hi: 'प्रैक्टिस' }, description: { en: 'Client companies, reviews and approvals for accountants.', hi: 'अकाउंटेंट के लिए क्लाइंट कंपनियाँ, समीक्षा और अनुमोदन।' } },
   { id: 'settings', portal: 'web', order: 11, label: { en: 'Settings', hi: 'सेटिंग' }, description: { en: 'Company, users, roles and preferences.', hi: 'कंपनी, उपयोगकर्ता, भूमिकाएँ और पसंद।' } },
   { id: 'help', portal: 'web', order: 12, label: { en: 'Help', hi: 'सहायता' }, description: { en: 'Find features and learn how to use them.', hi: 'सुविधाएँ खोजें और उनका उपयोग सीखें।' } },
+  { id: 'payroll', portal: 'web', order: 13, label: { en: 'Payroll', hi: 'वेतन' }, description: { en: 'Employees, salaries, PF, ESI and payslips.', hi: 'कर्मचारी, वेतन, PF, ESI और वेतन पर्ची।' } },
   { id: 'overview', portal: 'admin', order: 1, label: { en: 'Overview', hi: 'अवलोकन' }, description: { en: 'Platform health and module status.', hi: 'प्लेटफ़ॉर्म की स्थिति और मॉड्यूल की प्रगति।' } },
   { id: 'commercial', portal: 'admin', order: 2, label: { en: 'Commercial', hi: 'व्यावसायिक' }, description: { en: 'Plans, subscriptions and partners.', hi: 'प्लान, सदस्यताएँ और पार्टनर।' } },
   { id: 'brand', portal: 'admin', order: 3, label: { en: 'Brand', hi: 'ब्रांड' }, description: { en: 'Logo, colours and white-label look.', hi: 'लोगो, रंग और व्हाइट-लेबल रूप।' } },

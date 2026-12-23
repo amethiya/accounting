@@ -4,6 +4,8 @@ import { booksTransferEntries } from './books-transfer.js';
 import { expensesEntries } from './expenses.js';
 import { fixedAssetsEntries } from './fixed-assets.js';
 import { gstEntries } from './gst.js';
+import { payrollEntries } from './payroll.js';
+import { projectsEntries } from './projects.js';
 import { helpEntries } from './help.js';
 import { homeEntries } from './home.js';
 import { inventoryEntries } from './inventory.js';
@@ -38,6 +40,8 @@ export const WEB_FEATURES: FeatureEntry[] = [
   ...fixedAssetsEntries,
   ...loansEntries,
   ...leadsEntries,
+  ...payrollEntries,
+  ...projectsEntries,
   ...helpEntries,
 ];
 

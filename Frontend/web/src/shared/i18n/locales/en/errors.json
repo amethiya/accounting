@@ -694,7 +694,17 @@
     "GROUP_YEAR_DIFFERS": "The companies in this group start their financial year in different months, so their figures cannot be combined.",
     "GROUP_ADJUSTMENT_NOT_FOUND": "This adjustment no longer exists.",
     "GROUP_ADJUSTMENT_UNBALANCED": "The debits and credits of an adjustment must be equal and above zero.",
-    "GROUP_ADJUSTMENT_LINE_INVALID": "Each adjustment line needs a standard account group and either a debit or a credit."
+    "GROUP_ADJUSTMENT_LINE_INVALID": "Each adjustment line needs a standard account group and either a debit or a credit.",
+    "PROJECT_TIME_BILLED": "This time is already on an invoice. Discard or void that invoice first.",
+    "PROJECT_NO_CUSTOMER": "Choose the customer of this project before invoicing it.",
+    "PROJECT_CLOSED": "This project is finished. Set it back to active to add to it.",
+    "PROJECT_ENTRY_NOT_USABLE": "Only a posted entry with income or expenses can be added to a project.",
+    "PAYROLL_MONTH_EXISTS": "{{month}} already has a pay run.",
+    "PAYROLL_NOBODY_TO_PAY": "No employee has a salary set for this month. Add employees and their pay first.",
+    "PAYROLL_NET_NEGATIVE": "The deductions of {{name}} are more than the pay. Lower them before approving.",
+    "PAYROLL_PAID_OUT": "Undo the payments of this month before reopening it.",
+    "PAYROLL_NOTHING_DUE": "There is nothing left to pay here.",
+    "PAYROLL_MONTH_CLOSED": "{{month}} is already approved. Choose a later date, or reopen that month first."
   },
   "param": {
     "linkedKind": {

@@ -111,6 +111,7 @@
     "rate": "Rate",
     "state": "State",
     "pickState": "Choose a state",
-    "total": "Total"
+    "total": "Total",
+    "print": "Print"
   }
 }
