@@ -80,7 +80,7 @@ export const PERMISSION_AREAS = [
   { key: 'money', modules: ['banking', 'statement', 'loans', 'multicurrency'] },
   { key: 'books', modules: ['accounting', 'reports', 'budgets', 'fixedassets', 'imports', 'exports'] },
   { key: 'tax', modules: ['gst', 'tds', 'einvoice', 'ewaybill'] },
-  { key: 'work', modules: ['tasks', 'projects', 'manufacturing', 'payroll'] },
+  { key: 'work', modules: ['tasks', 'portal', 'projects', 'manufacturing', 'payroll'] },
   { key: 'setup', modules: ['company', 'users', 'roles', 'settings', 'branding', 'plans', 'audit'] },
 ] as const;
 export type PermissionAreaKey = (typeof PERMISSION_AREAS)[number]['key'];

@@ -1,4 +1,5 @@
-import { Compass, MessagesSquare } from 'lucide-react';
+import { hasPortalLook } from '@books/shared';
+import { Compass, Inbox, MessagesSquare } from 'lucide-react';
 import { lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 
@@ -9,10 +10,13 @@ import { HomeCashBank } from './HomeCashBank.js';
 import { HomeHeader } from './HomeHeader.js';
 import { visibleLeafIds } from './homeModel.js';
 import { NeedsAttention } from './NeedsAttention.js';
+import { PortalHome } from './portal/PortalHome.js';
 import { useClientHomeQuery } from '../../entities/client-request/index.js';
+import { PAPERS_PATH, usePapersSummary } from '../../entities/customer-paper/index.js';
 import { useActingContext } from '../../shared/hooks/useActingContext.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { useAppTranslation } from '../../shared/i18n/index.js';
+import { useSessionStore } from '../../shared/model/session.store.js';
 import { EmptyState, PageHeader, PageSkeleton, StatCard } from '../../shared/ui/index.js';
 import { useVisibleNav } from '../../widgets/app-shell/index.js';
 
@@ -21,22 +25,34 @@ import { useVisibleNav } from '../../widgets/app-shell/index.js';
  * area. A practice user inside a client also gets the count of open requests to this client (T-1814 D1).
  */
 function StandardHome({ openRequestsToClient }: { openRequestsToClient: number | null }) {
-  const { t } = useAppTranslation('dashboard');
+  const { t } = useAppTranslation(['dashboard', 'portal']);
   const sections = useVisibleNav();
   const visible = visibleLeafIds(sections);
+  const papers = usePapersSummary(openRequestsToClient !== null && visible.has('papers')).data;
   return (
     <>
       <HomeHeader visibleLeaves={visible} />
       {openRequestsToClient !== null ? (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <StatCard
-            label={t('client.practiceCard.label')}
+            label={t('dashboard:client.practiceCard.label')}
             icon={MessagesSquare}
-            description={t('client.practiceCard.hint')}
+            description={t('dashboard:client.practiceCard.hint')}
             value={openRequestsToClient}
             href="/requests"
             linkComponent={Link}
           />
+          {papers ? (
+            <StatCard
+              tone="info"
+              label={t('portal:home.newPapers')}
+              icon={Inbox}
+              description={t('portal:home.newPapersHint')}
+              value={papers.counts.new}
+              href={`${PAPERS_PATH}?show=new`}
+              linkComponent={Link}
+            />
+          ) : null}
         </div>
       ) : null}
       <BusinessDashboard />
@@ -49,15 +65,16 @@ function StandardHome({ openRequestsToClient }: { openRequestsToClient: number |
 
 /**
  * Company mode (T-1814 D1): the client home when the signed-in person is on the client side of a firm-managed company,
- * otherwise the existing home unchanged. The home read is skipped without `company.view` (fail closed), and a failed
+ * the simple portal home when that person is a customer who does not keep the books, otherwise the existing home unchanged. The home read is skipped without `company.view` (fail closed), and a failed
  * read falls back to the existing home, which needs nothing from it.
  */
 function CompanyHome() {
   const canViewCompany = usePermission('company.view');
+  const portal = useSessionStore((state) => hasPortalLook((key) => state.permissions.includes(key)));
   const home = useClientHomeQuery({ enabled: canViewCompany });
   if (canViewCompany && home.isLoading) return <PageSkeleton variant="detail" />;
   const data = home.data;
-  if (data && data.context.viewerSide === 'client' && data.context.managingFirm !== null) return <ClientHome home={data} />;
+  if (data && data.context.viewerSide === 'client' && data.context.managingFirm !== null) return portal ? <PortalHome home={data} /> : <ClientHome home={data} />;
   const openRequests = data && data.context.viewerSide === 'practice' && data.requests ? data.requests.counts.waitingOnOther : null;
   return <StandardHome openRequestsToClient={openRequests} />;
 }

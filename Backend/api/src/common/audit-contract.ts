@@ -291,6 +291,15 @@ export const AUDIT_ACTIONS = {
   CLIENT_REQUEST_FILE_ADDED: 'client_request.file_added',
   CLIENT_REQUEST_FILE_REMOVED: 'client_request.file_removed',
   // T-2601 - entity `document_file`, id = file id; summary carries folder, file name, size and content type (and what changed), never content.
+  PORTAL_PAPERS_SENT: 'portal.papers_sent',
+  PORTAL_PAPER_REMOVED: 'portal.paper_removed',
+  PORTAL_PAPERS_MARKED: 'portal.papers_marked',
+  PORTAL_PAPER_USED: 'portal.paper_used',
+  PORTAL_LOGIN_CREATED: 'portal.login_created',
+  PORTAL_LOGIN_RESET: 'portal.login_reset',
+  PORTAL_LOGIN_TURNED_OFF: 'portal.login_turned_off',
+  PORTAL_LOGIN_TURNED_ON: 'portal.login_turned_on',
+
   DOCUMENT_FILE_ADDED: 'documents.file_added',
   DOCUMENT_FILE_UPDATED: 'documents.file_updated',
   DOCUMENT_FILE_REMOVED: 'documents.file_removed',

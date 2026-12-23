@@ -12,6 +12,7 @@ import { Topbar } from './Topbar.js';
 import { useFeatureAccessContext } from './useFeatureAccessContext.js';
 import { HowToUseButton, useCurrentFeature, useGuideStore } from '../../features/feature-guide/index.js';
 import { resolveFeatureAccess, useFeatureRegistry } from '../../features/feature-search/index.js';
+import { usePaperBesideStore } from '../../features/paper-beside/index.js';
 import { useActingContext } from '../../shared/hooks/useActingContext.js';
 import { useAppTranslation } from '../../shared/i18n/index.js';
 import { requestFeatureSearch } from '../../shared/lib/feature-search-bus.js';
@@ -32,6 +33,8 @@ const GuideDrawer = lazy(() =>
   import('../../features/feature-guide/ui/GuideDrawer.js').then((m) => ({ default: m.GuideDrawer })),
 );
 
+const PaperBeside = lazy(() => import('../../features/paper-beside/PaperBeside.js').then((m) => ({ default: m.PaperBeside })));
+
 export function AppShell() {
   const location = useLocation();
   const { t } = useAppTranslation('common');
@@ -40,6 +43,7 @@ export function AppShell() {
   const navigationType = useNavigationType();
   const { mode } = useActingContext();
   const syncing = useSessionStore((state) => state.contextStatus !== 'ready');
+  const paperBeside = usePaperBesideStore((state) => state.paper !== null);
   const [collapsed, setCollapsed] = useState(() => readSidebarCollapsed());
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
@@ -141,6 +145,11 @@ export function AppShell() {
               </div>
             </main>
           </div>
+          {paperBeside && !syncing ? (
+            <Suspense fallback={null}>
+              <PaperBeside />
+            </Suspense>
+          ) : null}
         </div>
         {guideLoaded || openGuideId !== null ? (
           <Suspense fallback={null}>

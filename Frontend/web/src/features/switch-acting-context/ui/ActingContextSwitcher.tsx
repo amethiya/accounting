@@ -1,12 +1,14 @@
-import { Briefcase, Building2, Check, ChevronDown } from 'lucide-react';
+import { Briefcase, Building2, Check, ChevronDown, History, Inbox } from 'lucide-react';
 import { useEffect, useId, useMemo, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 
+import { PAPERS_PATH } from '../../../entities/customer-paper/index.js';
 import { ViaBadge } from '../../../entities/engagement/index.js';
 import { useActingContext } from '../../../shared/hooks/useActingContext.js';
 import type { ScopeTarget } from '../../../shared/hooks/useActingContext.js';
 import { useDebouncedValue } from '../../../shared/hooks/useDebouncedValue.js';
 import { translateApiError, useAppTranslation } from '../../../shared/i18n/index.js';
+import { useSessionStore } from '../../../shared/model/session.store.js';
 import {
   Button,
   Popover,
@@ -17,13 +19,19 @@ import {
   cn,
   toast,
 } from '../../../shared/ui/index.js';
-import { useCompanyName, useCompanySearch, useMyScopes } from '../model/queries.js';
+import { useCompanyName, useCompanySearch, useCustomersWithNewPapers, useMyScopes } from '../model/queries.js';
 import type { PracticeScope } from '../model/queries.js';
+import { forgetCompany, readRecentCompanies, rememberCompany } from '../model/recentCompanies.js';
 
 /** Typing settles for this long before a request goes out (T-0603 D5). */
 const SEARCH_DEBOUNCE_MS = 250;
 
+/** How many shortcuts each group on top shows. */
+const SHORTCUTS = 5;
+
 type Item =
+  | { kind: 'recent'; key: string; id: string; name: string }
+  | { kind: 'papers'; key: string; id: string; name: string; count: number }
   | { kind: 'scope'; key: string; scope: PracticeScope }
   | { kind: 'company'; key: string; id: string; name: string; gstin: string | null; via: { scopeType: 'platform' | 'partner' | 'ca_firm' | 'company'; name: string } };
 
@@ -37,6 +45,9 @@ function scopeKey(scope: { scopeType: string; scopeId: string | null }): string 
  * reach, each labelled with HOW (`ViaBadge`). Search and "Load more" are server-side, so it
  * stays fast with a thousand clients. Choosing a row is one action (`useActingContext`): the
  * shell shows skeletons until the new context's permissions arrive.
+ *
+ * With a long list and nothing typed, two short groups come first: the companies opened last, and the
+ * customers whose new papers are waiting (choosing one opens those papers).
  *
  * Keyboard: the search box owns focus (ARIA combobox). Arrow keys move the highlight, Enter
  * chooses, Escape closes.
@@ -56,6 +67,16 @@ export function ActingContextSwitcher() {
   const activeCompanyId = context?.kind === 'company' ? context.companyId : null;
   const companyName = useCompanyName(activeCompanyId);
 
+  const userId = useSessionStore((state) => state.user?.id ?? '');
+  const name = companyName.data;
+  // However the company was opened (here, a link, an alert), it counts as opened last.
+  useEffect(() => {
+    if (userId !== '' && activeCompanyId !== null && name !== undefined) rememberCompany(userId, { id: activeCompanyId, name });
+  }, [userId, activeCompanyId, name]);
+  const firmId = (scopes.data ?? []).find((scope) => scope.scopeType === 'ca_firm')?.scopeId ?? null;
+  const long = (companies.data?.pages[0]?.total ?? 0) > 8;
+  const withPapers = useCustomersWithNewPapers(firmId, SHORTCUTS, open && long);
+
   const needle = searchInput.trim().toLowerCase();
   const items = useMemo<Item[]>(() => {
     const scopeItems: Item[] = (scopes.data ?? [])
@@ -74,10 +95,20 @@ export function ActingContextSwitcher() {
     // Render order is the keyboard order: firms, then the user's own companies, then clients reached through a practice.
     const own = companyItems.filter((item) => item.kind === 'company' && item.via.scopeType === 'company');
     const clients = companyItems.filter((item) => !(item.kind === 'company' && item.via.scopeType === 'company'));
-    return [...scopeItems, ...own, ...clients];
-  }, [scopes.data, companies.data, needle]);
+    if (!long || needle !== '') return [...scopeItems, ...own, ...clients];
+    const recent: Item[] = readRecentCompanies(userId)
+      .filter((c) => c.id !== activeCompanyId)
+      .slice(0, SHORTCUTS)
+      .map((c) => ({ kind: 'recent', key: `recent:${c.id}`, id: c.id, name: c.name }));
+    const papers: Item[] = (withPapers.data?.data ?? []).map((c) => ({ kind: 'papers', key: `papers:${c.id}`, id: c.id, name: c.name, count: c.newPapers }));
+    return [...scopeItems, ...recent, ...papers, ...own, ...clients];
+    // `open`: the shortcuts are read again each time the list opens.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [scopes.data, companies.data, needle, long, userId, activeCompanyId, withPapers.data, open]);
 
   const scopeItems = items.filter((item) => item.kind === 'scope');
+  const recentItems = items.filter((item) => item.kind === 'recent');
+  const paperItems = items.filter((item) => item.kind === 'papers');
   const ownCompanyItems = items.filter((item) => item.kind === 'company' && item.via.scopeType === 'company');
   const clientItems = items.filter((item) => item.kind === 'company' && item.via.scopeType !== 'company');
   const companyItems = [...ownCompanyItems, ...clientItems];
@@ -124,14 +155,17 @@ export function ActingContextSwitcher() {
     }
     setPending(item.key);
     try {
-      if (item.kind === 'company') {
+      if (item.kind === 'company' || item.kind === 'recent') {
         await switchToCompany(item.id);
+      } else if (item.kind === 'papers') {
+        await switchToCompany(item.id, `${PAPERS_PATH}?show=new`);
       } else {
         const target: ScopeTarget = { kind: 'scope', scopeType: item.scope.scopeType, scopeId: item.scope.scopeId };
         await switchToScope(target);
       }
       setOpen(false);
     } catch (error) {
+      if (item.kind === 'recent') forgetCompany(userId, item.id);
       toast({ tone: 'danger', title: t('companySwitcher.switchFailed'), description: translateApiError(error) });
     } finally {
       setPending(null);
@@ -188,6 +222,14 @@ export function ActingContextSwitcher() {
               <span className="truncate font-medium">{item.scope.name}</span>
               <PracticeScopeType type={item.scope.scopeType} />
             </span>
+          </>
+        ) : item.kind === 'recent' || item.kind === 'papers' ? (
+          <>
+            {item.kind === 'recent' ? <History className="h-4 w-4 shrink-0 text-text-muted" aria-hidden="true" /> : <Inbox className="h-4 w-4 shrink-0 text-info" aria-hidden="true" />}
+            <span className="min-w-0 flex-1 truncate font-medium">{item.name}</span>
+            {item.kind === 'papers' ? (
+              <span className="shrink-0 rounded-full bg-info-subtle px-2 py-0.5 text-xs font-medium tabular-nums text-info">{t('companySwitcher.newPapers', { count: item.count })}</span>
+            ) : null}
           </>
         ) : (
           <>
@@ -273,6 +315,19 @@ export function ActingContextSwitcher() {
                   {scopeItems.map(renderOption)}
                 </div>
               ) : null}
+              {[
+                { label: t('companySwitcher.recentHeading'), rows: recentItems },
+                { label: t('companySwitcher.papersHeading'), rows: paperItems },
+              ].map(({ label, rows }) =>
+                rows.length > 0 ? (
+                  <div key={label} role="group" aria-label={label}>
+                    <p className="px-2 pb-1 pt-2 text-xs font-medium text-text-muted" aria-hidden="true">
+                      {label}
+                    </p>
+                    {rows.map(renderOption)}
+                  </div>
+                ) : null,
+              )}
               {companies.isError ? (
                 <div className="flex flex-col items-start gap-2 p-3 text-sm">
                   <p className="text-danger">{t('companySwitcher.loadError')}</p>
