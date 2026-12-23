@@ -36,8 +36,8 @@ function requestMeta(request: FastifyRequest): { userAgent: string | null; ipAdd
 }
 
 export async function login(request: FastifyRequest<{ Body: LoginBody }>, reply: FastifyReply) {
-  const { email, password, mfaCode } = request.body;
-  const result = await authService.login(email, password, mfaCode, requestMeta(request));
+  const { email, password, mfaCode, newPassword } = request.body;
+  const result = await authService.login(email, password, mfaCode, requestMeta(request), newPassword);
 
   const accessToken = await reply.jwtSign(result.accessTokenPayload, { expiresIn: ACCESS_TOKEN_TTL_SECONDS });
 

@@ -16,6 +16,8 @@ describe('usageAreaOf', () => {
     ['/api/v1/sales/invoices/:id', 'GET', 'sales'],
     ['/api/v1/practice/tasks', 'GET', 'firm_tasks'],
     ['/api/v1/practice/clients', 'GET', 'client_overview'],
+    ['/api/v1/practice/portal/uploads', 'GET', null],
+    ['/api/v1/portal/uploads/:id/use', 'POST', 'client_portal'],
     ['/api/v1/ca-firms/:firmId/members', 'GET', 'team'],
     ['/api/v1/reports/itr-pack', 'GET', 'year_end'],
     ['/api/v1/reports/trial-balance', 'GET', 'reports'],

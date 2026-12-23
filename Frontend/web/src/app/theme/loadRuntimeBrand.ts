@@ -74,7 +74,7 @@ function toRuntimeBrand(payload: PublicBrand, source: string): RuntimeBrand {
 async function show(): Promise<BrandLoadStatus> {
   if (!hostBrand) return 'unchanged';
   const next = pickUiBrand(hostBrand, contextBrand);
-  if (current && current.brandId === next.brandId && current.version === next.version) return 'unchanged';
+  if (current && current.brandId === next.brandId && current.version === next.version && current.meta.appUrl === next.meta.appUrl) return 'unchanged';
   current = next;
   applyBrandVisuals(next);
   await i18nReady;
@@ -108,7 +108,9 @@ async function loadContextBrand(): Promise<void> {
   const source = contextSource;
   if (!source || hostBrand?.isPartner) return;
   try {
-    const next = toRuntimeBrand(await source(), 'signed-in');
+    const payload = await source();
+    const next = toRuntimeBrand(payload, 'signed-in');
+    next.meta.appUrl = payload.appUrl;
     // Another firm was opened, or the person signed out, while this was on its way.
     if (contextSource !== source) return;
     contextBrand = next;
