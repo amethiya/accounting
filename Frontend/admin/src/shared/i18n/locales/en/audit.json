@@ -128,7 +128,8 @@
     "review": "Review",
     "statement": "Statements",
     "numbering": "Numbering",
-    "reports": "Reports"
+    "reports": "Reports",
+    "plans": "Plans and billing"
   },
   "entity": {
     "company": "Company",
@@ -156,7 +157,11 @@
     "statement_upload": "Statement upload",
     "statement_txn": "Statement entry",
     "review_item": "Review item",
-    "godown": "Godown"
+    "godown": "Godown",
+    "plan": "Plan",
+    "subscription": "Subscription",
+    "billing_invoice": "Plan bill",
+    "billing_settings": "Billing settings"
   },
   "action": {
     "auth_login": "Signed in",
@@ -202,7 +207,18 @@
     "users_invitation_accepted": "Invitation accepted",
     "users_member_deactivated": "User deactivated",
     "users_member_reactivated": "User reactivated",
-    "gst_rule_added": "GST rule added"
+    "gst_rule_added": "GST rule added",
+    "plans_plan_created": "Plan created",
+    "plans_plan_updated": "Plan edited",
+    "plans_plan_status_changed": "Plan put on sale or archived",
+    "plans_subscription_created": "Plan given to a customer",
+    "plans_subscription_changed": "Customer's plan changed",
+    "plans_subscription_ended": "Plan removed from a customer",
+    "plans_bill_issued": "Plan bill made",
+    "plans_bill_paid": "Plan bill paid",
+    "plans_bill_voided": "Plan bill cancelled",
+    "plans_bill_payment_unapplied": "Payment received but not matched to a bill",
+    "plans_settings_updated": "Billing settings edited"
   },
   "field": {
     "gstin": "GSTIN",

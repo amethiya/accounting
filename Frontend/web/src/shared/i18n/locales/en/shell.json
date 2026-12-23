@@ -182,6 +182,7 @@
       "features": "Features",
       "language": "Language",
       "inventory": "Inventory",
+      "billing": "Plan and billing",
       "audit": "Audit log"
     },
     "description": "Everything about how your company is set up.",
@@ -196,10 +197,24 @@
       "features": "Switch optional features on or off",
       "inventory": "Stock valuation method per year",
       "language": "Language for documents and new members",
+      "billing": "Your plan, what you use and your bills",
       "audit": "Who changed what, and when"
     }
   },
   "crumb": {
     "new": "New"
+  },
+  "plan": {
+    "title": "This is not in your plan",
+    "body": "Your data is safe. Upgrade the plan to use this part again.",
+    "readOnly": "You can read and export everything, but not change anything until the plan is paid for.",
+    "notIncluded": "This part is not in your plan. You can read and export what is here, but not add or change it.",
+    "trialEnds": "Your free trial ends on {{date}}.",
+    "paymentLate": "A bill for your plan is overdue. If it stays unpaid, changes stop on {{date}}.",
+    "nearLimit": "You are close to a limit of your plan.",
+    "atLimit": "You have reached a limit of your plan.",
+    "open": "See plan and billing",
+    "askPartner": "Your accountant manages this plan. Ask them to change it.",
+    "askOwner": "Ask the person who manages your plan."
   }
 }

@@ -8,6 +8,8 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { DEMO_PASSWORD, demoEmail } from './helpers/live-env.js';
 import { createForeignFixtures, createScopedUser, FIXTURE_PASSWORD, type ForeignFixtures } from './helpers/t0209-fixtures.js';
 import { readyTestApp } from './helpers/test-app.js';
+import type * as BillingModule from '../../src/modules/subscriptions/billing.service.js';
+import type * as EntitlementsModule from '../../src/modules/subscriptions/subscriptions.entitlements.js';
 
 /**
  * T-2201..T-2204 (M26) against a real database: plans, what a plan allows, bills, payments and renewals.
@@ -24,8 +26,8 @@ let owner: Client;
 let pool: Pool;
 let finance: string;
 let platformAdmin: string;
-let entitlements: typeof import('../../src/modules/subscriptions/subscriptions.entitlements.js');
-let billing: typeof import('../../src/modules/subscriptions/billing.service.js');
+let entitlements: typeof EntitlementsModule;
+let billing: typeof BillingModule;
 let settingsBefore: Record<string, unknown>;
 let seq = 0;
 const run = Date.now().toString(36);
@@ -156,8 +158,7 @@ describe('plans', () => {
   it('lets finance create, change, publish and archive a plan, and guards against lost updates', async () => {
     const draft = await newPlan({ limits: [{ key: 'limit.companies', value: 100 }] }, false);
     expect(draft).toMatchObject({ status: 'draft', basePrice: '1000.00', pricePerClient: '50.00', subscriberCount: 0, limits: [{ key: 'limit.companies', value: 100 }] });
-    const { code, audience, status, ...rest } = draft;
-    void audience, status;
+    const { code, audience: _audience, status: _status, ...rest } = draft;
     const edit = { ...rest, basePrice: '1200.50', limits: [] };
     const changed = await okBody<PlanView>(call(finance, 'put', `/admin/plans/${draft.id}`, edit));
     expect(changed).toMatchObject({ basePrice: '1200.50', limits: [], version: draft.version + 1 });
@@ -290,7 +291,7 @@ describe('from trial to paid', () => {
     expect(page.status).toBe(200);
     expect(page.text).toContain('1239.00');
 
-    expect(await notify({ ref, outcome: 'succeeded', amount: '1239.00' }, 'wrong-secret-wrong-secret')).toBe(403);
+    expect(await notify({ ref, outcome: 'succeeded', amount: '1239.00' }, 'wrong-secret-wrong-secret')).toBe(400);
     expect((await reload(id)).state).toBe('trial_ended');
     expect(await notify({ ref, outcome: 'failed', amount: '1239.00' })).toBe(204);
     expect((await reload(id)).state).toBe('trial_ended');

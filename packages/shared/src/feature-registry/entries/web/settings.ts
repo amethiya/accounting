@@ -402,6 +402,41 @@ export const settingsEntries: FeatureEntry[] = [
     },
   }),
   e({
+    id: 'web.settings.billing',
+    route: '/settings/billing',
+    allOf: SV,
+    clientSideOnly: true,
+    related: ['web.settings.users'],
+    en: {
+      title: 'Plan and billing',
+      description: 'Your plan, how much of it you use, and the bills for it.',
+      synonyms: ['my plan', 'subscription', 'upgrade plan', 'pay for the app', 'free trial', 'subscription bill', 'plan limits', 'cancel subscription'],
+      guide: {
+        steps: [
+          'Open Settings, then Plan and billing.',
+          'See your plan, how long it runs and what you have used this month.',
+          'To change plan, choose one under Plans you can choose.',
+          'Pay an open bill with the bank details shown, or with Pay now when it is there.',
+        ],
+        tips: ['If the plan stops, you can still read and export everything.'],
+      },
+    },
+    hi: {
+      title: 'प्लान और बिलिंग',
+      description: 'आपका प्लान, उसका कितना इस्तेमाल हुआ, और उसके बिल।',
+      synonyms: ['मेरा प्लान', 'सब्सक्रिप्शन', 'प्लान बढ़ाएँ', 'मुफ़्त ट्रायल', 'subscription', 'upgrade plan'],
+      guide: {
+        steps: [
+          'सेटिंग्स खोलें, फिर प्लान और बिलिंग।',
+          'अपना प्लान, उसकी अवधि और इस महीने का इस्तेमाल देखें।',
+          'प्लान बदलने के लिए "प्लान जो आप चुन सकते हैं" में से एक चुनें।',
+          'दिखाई गई बैंक जानकारी से खुला बिल चुकाएँ, या Pay now हो तो उससे।',
+        ],
+        tips: ['प्लान रुक जाए तब भी आप सब कुछ देख और एक्सपोर्ट कर सकते हैं।'],
+      },
+    },
+  }),
+  e({
     id: 'web.settings.audit',
     route: '/settings/audit',
     allOf: ['audit.view'],

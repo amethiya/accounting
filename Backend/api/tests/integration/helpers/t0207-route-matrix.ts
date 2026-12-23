@@ -137,7 +137,12 @@ function sendRequest(server: FastifyInstance['server'], method: string, path: st
   }
 }
 
-export function runRouteMatrix(opts: { getApp: () => FastifyInstance; routes: EnumeratedRoute[] }): void {
+export function runRouteMatrix(opts: {
+  getApp: () => FastifyInstance;
+  routes: EnumeratedRoute[];
+  /** `FORBIDDEN` reasons these routes' own handlers give AFTER the permission check passed, such as "platform staff only". */
+  handlerForbiddenReasons?: readonly string[];
+}): void {
   const tokenCache = new Map<string, string>();
 
   async function login(slug: string): Promise<string> {
@@ -279,7 +284,8 @@ export function runRouteMatrix(opts: { getApp: () => FastifyInstance; routes: En
           // likewise fine.
           expect(deniedByPermissionLayer, `${slug} holds "${key}" and must clear the permission layer (may still fail downstream for an unrelated reason); got ${res.status} ${JSON.stringify(res.body)}`).toBe(false);
           expect(res.status, `${slug} holds "${key}" and must not be rejected as unauthenticated; got 401 ${JSON.stringify(res.body)}`).not.toBe(401);
-          const deniedByAuthLayerGenerically = res.status === 403 && res.body?.error?.code === 'FORBIDDEN';
+          const deniedByAuthLayerGenerically =
+            res.status === 403 && res.body?.error?.code === 'FORBIDDEN' && !opts.handlerForbiddenReasons?.includes(res.body?.error?.reason as string);
           expect(
             deniedByAuthLayerGenerically,
             `${slug} holds "${key}" and must not be denied by rbac.plugin's generic FORBIDDEN family (a domain-specific 403 like COMPANY_FORBIDDEN is fine — this is specifically about the auth/permission layer); got ${res.status} ${JSON.stringify(res.body)}`,

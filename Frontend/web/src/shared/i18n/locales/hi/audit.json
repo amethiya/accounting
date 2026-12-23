@@ -112,7 +112,8 @@
     "expenses": "खर्च",
     "gst": "GST",
     "reports": "रिपोर्ट",
-    "expense": "खर्च"
+    "expense": "खर्च",
+    "plans": "प्लान और बिलिंग"
   },
   "entity": {
     "company": "कंपनी",
@@ -136,7 +137,9 @@
     "user_session": "सत्र",
     "audit_log": "ऑडिट लॉग",
     "ca_firm": "CA फ़र्म",
-    "expense_receipt": "खर्च की रसीद"
+    "expense_receipt": "खर्च की रसीद",
+    "subscription": "सब्सक्रिप्शन",
+    "billing_invoice": "प्लान का बिल"
   },
   "action": {
     "auth_login": "साइन इन किया",
@@ -192,7 +195,14 @@
     "review_returned": "समीक्षा लौटाई",
     "statement_exported": "स्टेटमेंट एक्सपोर्ट किया",
     "statement_txns_posted": "स्टेटमेंट प्रविष्टियाँ पोस्ट कीं",
-    "inventory_valuation_method_set": "स्टॉक मूल्यांकन विधि तय की"
+    "inventory_valuation_method_set": "स्टॉक मूल्यांकन विधि तय की",
+    "plans_subscription_created": "ग्राहक को प्लान दिया",
+    "plans_subscription_changed": "ग्राहक का प्लान बदला",
+    "plans_subscription_ended": "ग्राहक से प्लान हटाया",
+    "plans_bill_issued": "प्लान का बिल बना",
+    "plans_bill_paid": "प्लान के बिल का भुगतान हुआ",
+    "plans_bill_voided": "प्लान का बिल रद्द हुआ",
+    "plans_bill_payment_unapplied": "भुगतान मिला पर किसी बिल से मेल नहीं खाया"
   },
   "field": {
     "gstin": "GSTIN",

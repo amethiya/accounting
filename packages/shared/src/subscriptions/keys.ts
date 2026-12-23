@@ -66,6 +66,8 @@ export function planFeatureDefinition(key: string): PlanFeatureDefinition | unde
 
 /** The plan feature a web page belongs to, or null when the page is part of every plan. */
 export function planFeatureForPath(path: string): PlanFeatureKey | null {
+  // GST setup drives the tax on every invoice, so it is part of every plan (as are its API routes).
+  if (path === '/gst/settings') return null;
   const hit = FEATURE_LIST.find((f) => f.paths.some((p) => path === p || path.startsWith(`${p}/`)));
   return (hit?.key as PlanFeatureKey | undefined) ?? null;
 }

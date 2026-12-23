@@ -6,3 +6,4 @@ export * from './gstRules.js';
 export * from './brands.js';
 export * from './analytics.js';
 export * from './audit.js';
+export * from './plans.js';

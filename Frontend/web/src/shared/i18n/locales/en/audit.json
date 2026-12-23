@@ -112,7 +112,8 @@
     "expenses": "Expenses",
     "gst": "GST",
     "reports": "Reports",
-    "expense": "Expenses"
+    "expense": "Expenses",
+    "plans": "Plans and billing"
   },
   "entity": {
     "company": "Company",
@@ -136,7 +137,9 @@
     "user_session": "Session",
     "audit_log": "Audit log",
     "ca_firm": "CA firm",
-    "expense_receipt": "Expense receipt"
+    "expense_receipt": "Expense receipt",
+    "subscription": "Subscription",
+    "billing_invoice": "Plan bill"
   },
   "action": {
     "auth_login": "Signed in",
@@ -192,7 +195,14 @@
     "review_returned": "Review returned",
     "statement_exported": "Statement exported",
     "statement_txns_posted": "Statement entries posted",
-    "inventory_valuation_method_set": "Stock valuation method set"
+    "inventory_valuation_method_set": "Stock valuation method set",
+    "plans_subscription_created": "Plan given to a customer",
+    "plans_subscription_changed": "Customer's plan changed",
+    "plans_subscription_ended": "Plan removed from a customer",
+    "plans_bill_issued": "Plan bill made",
+    "plans_bill_paid": "Plan bill paid",
+    "plans_bill_voided": "Plan bill cancelled",
+    "plans_bill_payment_unapplied": "Payment received but not matched to a bill"
   },
   "field": {
     "gstin": "GSTIN",

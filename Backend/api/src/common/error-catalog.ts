@@ -1278,7 +1278,7 @@ export const ERROR_CATALOG = {
   BILLING_PAID_ON_INVALID: { code: C.VALIDATION_FAILED, status: 422, en: 'The payment date must not be in the future or before the bill date.' },
   BILLING_SETTINGS_VERSION_CONFLICT: { code: C.CONFLICT, status: 409, en: 'The billing settings were changed by someone else. Reload and try again.' },
   BILLING_ONLINE_PAYMENT_OFF: { code: C.CONFLICT, status: 409, en: 'Online payment is not switched on.' },
-  BILLING_WEBHOOK_INVALID: { code: C.FORBIDDEN, status: 403, en: 'The payment notification is not valid.' },
+  BILLING_WEBHOOK_INVALID: { code: C.VALIDATION_FAILED, status: 400, en: 'The payment notification is not valid.' },
 } as const satisfies { [R in ErrorReason]: CatalogEntry };
 
 export type { ErrorReasonParams };

@@ -10,6 +10,7 @@ import type enums from './locales/en/enums.json';
 import type featureSearch from './locales/en/featureSearch.json';
 import type errors from './locales/en/errors.json';
 import type gstRules from './locales/en/gstRules.json';
+import type plans from './locales/en/plans.json';
 import type retention from './locales/en/retention.json';
 import type shell from './locales/en/shell.json';
 import type ui from './locales/en/ui.json';
@@ -31,6 +32,7 @@ declare module 'i18next' {
       shell: typeof shell;
       retention: typeof retention;
       gstRules: typeof gstRules;
+      plans: typeof plans;
       audit: typeof audit;
       auth: typeof auth;
       dashboard: typeof dashboard;
