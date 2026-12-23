@@ -1071,7 +1071,8 @@
     "search": "Search by name or phone",
     "empty": "No agents yet. Add the people who bring you sales.",
     "noMatch": "No agents match",
-    "report": "Sales by agent"
+    "report": "Sales by agent",
+    "list": "Your agents"
   },
   "packing": {
     "open": "Packing list",
@@ -1120,9 +1121,10 @@
     "length": "Length (cm)",
     "width": "Width (cm)",
     "height": "Height (cm)",
-    "netOne": "Net weight of one (kg)",
-    "grossOne": "Gross weight of one (kg)",
+    "netOne": "Net weight (kg)",
+    "grossOne": "Gross weight (kg)",
     "marks": "Marks on the box",
-    "marksHint": "For example the buyer's name and port."
+    "marksHint": "For example the buyer's name and port.",
+    "sizeOf": "Size and weight of one box"
   }
 }

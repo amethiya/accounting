@@ -85,7 +85,7 @@
       "invalid": "Enter a UPI ID like yourshop@bank."
     },
     "design": {
-      "body": "Choose how invoices, quotations, proforma invoices and other sales papers look. The page beside shows your choices before you save.",
+      "body": "Choose how invoices, quotations, proforma invoices and other sales papers look. The preview shows your choices before you save.",
       "layout": "Layout",
       "layouts": {
         "classic": "Classic",

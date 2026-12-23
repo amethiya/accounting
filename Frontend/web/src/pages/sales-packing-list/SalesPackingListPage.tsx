@@ -299,8 +299,11 @@ function BoxCard({ box, index, lines, readOnly, errorOf, onChange, onRemove }: B
             },
           ]}
         />
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
-          {SIZE_FIELDS.map(([key, name]) => field(key, t(`sales:packing.${name}`)))}
+        <div className="flex flex-col gap-2">
+          <p className="text-sm font-medium text-text">{t('sales:packing.sizeOf')}</p>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+            {SIZE_FIELDS.map(([key, name]) => field(key, t(`sales:packing.${name}`)))}
+          </div>
         </div>
         <FormField label={t('sales:packing.marks')}>
           <Input value={box.marks} maxLength={200} disabled={readOnly} autoComplete="off" placeholder={t('sales:packing.marksHint')} onChange={(e) => onChange({ marks: e.target.value })} />

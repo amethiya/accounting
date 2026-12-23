@@ -1706,3 +1706,15 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-5703 · Late customer invoices are shown but not counted — nobody knows when they will be paid, and a plan that is too hopeful is worse than none.
 - T-5703 · Overdue bills count today; personal loans are left out — the bill can be asked for any day, and personal loans are not the company's money.
 - T-5703 · The low cash alert is off until turned on, and comes at most once a week.
+
+## Proforma, packing list, invoice designer, agents (T-1321 to T-1323)
+- T-1321 · A proforma is one more kind of sales document, not a flag on a quotation — numbers, review, printing and conversion work unchanged.
+- T-1321 · A proforma comes from a quotation or is new, and becomes only an invoice — a longer chain adds choices nobody asked for.
+- T-1321 · The packing list belongs to a document that has its number, has no switch of its own, and covers goods lines only — before that the quantities can still change.
+- T-1321 · A packing list never shows prices — it travels with the goods.
+- T-1322 · Parts GST law asks for are not on the list of parts to leave out — nobody can print an invoice that is not valid by mistake.
+- T-1322 · The preview is drawn by the same code as the PDF and shown in a frame that runs no scripts — what is seen is what prints.
+- T-1323 · The agent is not printed, and commission is never posted — it is the company's own matter; the reports show it.
+- T-1323 · Commission is on the amount before GST, worked out per document — GST is not income.
+- T-1323 · The agent of a posted invoice can be changed — it touches no amount.
+- T-1323 · Links in the register reports now work for everyone who may open the target — they showed as plain text because an empty extra list was read as "not allowed".

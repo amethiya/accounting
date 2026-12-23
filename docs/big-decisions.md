@@ -1096,3 +1096,14 @@ Small and medium decisions are in `DECISIONS.md`. Full option wording for each I
 - **Why it is big:** an owner can change who has access to the books, the firm included.
 - **Status:** `built-on-recommendation`
 - **Affects:** M4, M39.
+
+### 95. Q-SAL-AGT-01 · Is agent commission worked out before or after GST, and does it go into the books?
+
+- A. Before GST, less returns, shown in reports only **(recommended)**
+- B. After GST
+- C. Posted to the books as an expense and an amount owed to the agent
+
+- **Recommendation:** A. GST is not the company's income, and commission is often settled by hand. Tax may need to be deducted when commission is paid, so posting should come with that.
+- **Why it is big:** it decides what agents are told they are owed.
+- **Status:** `built-on-recommendation`
+- **Affects:** M5, M9.
