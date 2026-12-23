@@ -163,6 +163,48 @@ export const ADMIN_FEATURES: FeatureEntry[] = [
     },
   },
   {
+    id: 'admin.commercial.websiteLeads',
+    portal: 'admin',
+    kind: 'screen',
+    category: 'commercial',
+    status: 'available',
+    route: '/website-leads',
+    mode: 'any',
+    allOf: ['tasks.view'],
+    text: {
+      en: {
+        title: 'Website requests',
+        description: 'People who asked for a demo on the public website, and where each request stands.',
+        synonyms: ['demo requests', 'leads', 'website leads', 'enquiries', 'contact form', 'sales leads', 'people who want a demo'],
+        keywords: ['prospects', 'follow up', 'contacted'],
+        guide: {
+          steps: [
+            'Open Website requests from the menu. The newest request is at the top.',
+            'Click a request to read the message and see the email and phone number.',
+            'After you reply, change its status to Contacted, then to Closed when it is finished.',
+            'If someone asks you to remove their details, click Delete request.',
+          ],
+          tips: ['Requests are deleted automatically after 12 months.'],
+        },
+      },
+      hi: {
+        title: 'वेबसाइट अनुरोध',
+        description: 'जिन लोगों ने वेबसाइट पर डेमो माँगा, और हर अनुरोध की स्थिति।',
+        synonyms: ['डेमो अनुरोध', 'लीड', 'पूछताछ', 'website leads', 'demo requests', 'संपर्क फ़ॉर्म'],
+        keywords: ['संभावित ग्राहक', 'फ़ॉलो अप'],
+        guide: {
+          steps: [
+            'मेनू से वेबसाइट अनुरोध खोलें। सबसे नया अनुरोध सबसे ऊपर है।',
+            'संदेश, ईमेल और फ़ोन नंबर देखने के लिए अनुरोध पर क्लिक करें।',
+            'जवाब देने के बाद स्थिति को संपर्क किया करें, और काम पूरा होने पर बंद करें।',
+            'कोई अपना विवरण हटवाना चाहे तो अनुरोध हटाएँ पर क्लिक करें।',
+          ],
+          tips: ['अनुरोध 12 महीने बाद अपने आप हट जाते हैं।'],
+        },
+      },
+    },
+  },
+  {
     id: 'admin.brand.branding',
     portal: 'admin',
     kind: 'screen',

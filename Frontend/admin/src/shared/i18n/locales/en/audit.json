@@ -137,6 +137,7 @@
     "ca_firm": "CA firm",
     "ca_firm_client": "CA firm client",
     "brand": "Brand",
+    "website_lead": "Website request",
     "user": "User",
     "user_invitation": "Invitation",
     "user_role_assignment": "Role assignment",
@@ -203,7 +204,9 @@
     "users_invitation_accepted": "Invitation accepted",
     "users_member_deactivated": "User deactivated",
     "users_member_reactivated": "User reactivated",
-    "gst_rule_added": "GST rule added"
+    "gst_rule_added": "GST rule added",
+    "website_lead_status_changed": "Website request status changed",
+    "website_lead_deleted": "Website request deleted"
   },
   "field": {
     "gstin": "GSTIN",

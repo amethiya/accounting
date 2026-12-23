@@ -312,4 +312,7 @@ export const AUDIT_ACTIONS = {
   BRAND_RESTORED: 'branding.brand.restored',
   BRAND_ASSET_UPLOADED: 'branding.brand.asset_uploaded',
   BRAND_ASSET_REMOVED: 'branding.brand.asset_removed',
+  // T-5002 — website demo requests. Entity type `website_lead`. Summaries never hold the visitor's details.
+  WEBSITE_LEAD_STATUS_CHANGED: 'website.lead.status_changed',
+  WEBSITE_LEAD_DELETED: 'website.lead.deleted',
 } as const;

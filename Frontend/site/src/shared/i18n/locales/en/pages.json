@@ -1,0 +1,157 @@
+{
+  "meta": {
+    "home": { "title": "{{productName}}: from bank statement to finished books", "description": "Upload a bank statement and {{productName}} sorts every payment by party. Your accountant checks it, and your books, GST workings and reports are ready." },
+    "features": { "title": "Features | {{productName}}", "description": "Bank statements, sales, purchases, expenses, stock, GST workings and reports in one set of books." },
+    "how": { "title": "How it works | {{productName}}", "description": "Five steps from a raw bank statement to books your accountant has checked." },
+    "accountants": { "title": "For accountants and CA firms | {{productName}}", "description": "One review queue across all your clients, with your own name and colours on the product." },
+    "pricing": { "title": "Pricing | {{productName}}", "description": "Options for businesses, accounting firms and resellers." },
+    "about": { "title": "About | {{productName}}", "description": "Why {{productName}} starts from the bank statement." },
+    "contact": { "title": "Ask for a demo | {{productName}}", "description": "Tell us who you are and we will arrange a demo of {{productName}}." },
+    "privacy": { "title": "Privacy | {{productName}}", "description": "What this website collects, why, and when it is deleted." },
+    "terms": { "title": "Terms | {{productName}}", "description": "The terms for using this website." }
+  },
+  "home": {
+    "title": "Upload a bank statement. Get your books.",
+    "lead": "{{productName}} reads the statement, puts every payment under the right party, and hands it to your accountant to check.",
+    "sceneAlt": "A traditional account book opened upwards, with the {{productName}} dashboard on its upper page",
+    "sort": {
+      "title": "Bank lines in. Names out.",
+      "body": "Banks write in code. {{productName}} works out who each line belongs to. Anything it cannot place waits for you.",
+      "bank": "What the bank writes",
+      "books": "What your books show",
+      "customer": "Customer",
+      "supplier": "Supplier",
+      "charges": "Bank charges",
+      "ask": "Waiting for you",
+      "askName": "Not recognised"
+    },
+    "two": {
+      "title": "You add. Your accountant checks.",
+      "body": "Both of you work in the same books, so nothing is sent back and forth.",
+      "owner": "What the owner sees",
+      "ownerAlt": "Owner's dashboard with sales, purchases, money owed and cash in bank",
+      "accountant": "What the accountant sees",
+      "accountantAlt": "Accountant's review queue listing documents from every client"
+    },
+    "inside": {
+      "title": "Everything a small business keeps in books",
+      "all": "See all features",
+      "bank": "Bank statements",
+      "sales": "Sales and invoices",
+      "purchase": "Purchases and bills",
+      "expenses": "Expenses",
+      "stock": "Stock",
+      "gst": "GST workings",
+      "owed": "Who owes you",
+      "reports": "Reports"
+    },
+    "honest": {
+      "title": "What it does not do",
+      "body": "{{productName}} prepares your GST figures and the file to upload. You or your accountant file the return on the GST portal."
+    }
+  },
+  "features": {
+    "title": "One set of books, from the bank line to the balance sheet",
+    "lead": "Each part feeds the next, so you enter things once.",
+    "statement": { "title": "Bank statements", "body": "Upload a PDF, Excel or CSV statement. Payments are grouped by customer and supplier, and duplicates are flagged.", "alt": "Parties found in a bank statement with purchase and sales totals" },
+    "sales": { "title": "Sales", "body": "Quotations, orders, delivery challans, GST invoices and credit notes. Repeat invoices can run on a schedule.", "alt": "List of sales invoices with payment status" },
+    "purchase": { "title": "Purchases and expenses", "body": "Record bills, purchase orders and returns. Photograph a receipt and its details are read for you to confirm.", "alt": "List of purchase bills" },
+    "stock": { "title": "Stock", "body": "See quantity and value by item and by warehouse. Get a list of what is running low.", "alt": "Stock page with quantity, cost and value for each item" },
+    "owed": { "title": "Money owed", "body": "See who owes you, how late they are, and send a reminder.", "alt": "Receivables page showing overdue amounts by age" },
+    "gst": { "title": "GST workings", "body": "GSTR-1 and GSTR-3B figures come from your approved books. Match purchase credit against GSTR-2B before you claim it.", "alt": "GST overview for a month with GSTR-1, GSTR-3B and GSTR-2B" },
+    "reports": { "title": "Reports", "body": "Profit and loss, balance sheet, cash flow, day book, registers and more. Save any of them as Excel or PDF.", "alt": "Profit and loss report" },
+    "control": { "title": "Control", "body": "Give each person a role that limits what they see and do. Every change is recorded with who made it and when.", "alt": "Audit log listing changes with user and time" }
+  },
+  "how": {
+    "title": "From bank statement to checked books in five steps",
+    "lead": "Nothing reaches your books until a person confirms it.",
+    "owner": "Business owner",
+    "app": "{{productName}}",
+    "accountant": "Accountant",
+    "steps": {
+      "upload": { "title": "Upload the statement", "body": "Download it from your bank as PDF, Excel or CSV, and upload it." },
+      "sort": { "title": "Payments are sorted", "body": "Each line is matched to a customer, supplier or bank charge." },
+      "confirm": { "title": "You settle the rest", "body": "Lines the app could not place wait in a short list. Pick the right name once." },
+      "review": { "title": "Your accountant checks", "body": "They approve, or send it back to you with a question." },
+      "books": { "title": "The books are ready", "body": "Ledgers, GST workings and reports are updated from what was approved." }
+    },
+    "queueAlt": "Accountant's review queue with waiting, returned and clean documents",
+    "resultAlt": "Profit and loss report made from approved entries"
+  },
+  "accountants": {
+    "title": "All your clients' work in one queue",
+    "lead": "Clients upload and enter. You review, approve and ask questions without opening a new set of files for each one.",
+    "queue": { "title": "Review the oldest first", "body": "Documents from every client arrive in one list. Approve clean ones together and return the rest with a note.", "alt": "Review queue with documents from several clients" },
+    "health": { "title": "See who needs a call", "body": "The practice dashboard shows which clients have overdue returns or work waiting.", "alt": "Practice dashboard with client health and queue age" },
+    "team": { "title": "Give staff only their clients", "body": "Managers, staff and article assistants each get their own access.", "alt": "Client list with assigned staff" },
+    "brand": {
+      "title": "Put your own name on it",
+      "body": "Resell the product under your brand. Your logo and colours appear in the app, on emails and on printed invoices.",
+      "note": "Try it: pick a colour",
+      "sampleName": "Your firm",
+      "sampleLine": "Books for your clients",
+      "sampleButton": "New invoice",
+      "colour": "Colour {{n}}",
+      "invoice": "Invoice",
+      "total": "Total"
+    }
+  },
+  "pricing": {
+    "title": "Pick the option that fits you",
+    "lead": "Prices are not published yet. Tell us your size and we will send you a price.",
+    "ask": "Ask for a price",
+    "plans": {
+      "business": { "name": "For a business", "for": "You run one or more companies and want your books kept up to date.", "a": "Bank statements, sales, purchases and expenses", "b": "Stock, GST workings and reports", "c": "Your own accountant can join and review" },
+      "practice": { "name": "For an accounting firm", "for": "You look after the books of many clients.", "a": "One review queue across all clients", "b": "Staff access by client", "c": "Client requests and questions in one place" },
+      "partner": { "name": "For a reseller", "for": "You want to offer the product under your own name.", "a": "Your logo, colours and web address", "b": "Your name on emails and printed documents", "c": "Your own clients and firms, kept separate" }
+    }
+  },
+  "about": {
+    "title": "Bookkeeping should start with what already happened",
+    "p1": "Every payment a business makes or receives is already in its bank statement. Yet most bookkeeping begins by typing it all in again.",
+    "p2": "{{productName}} starts from the statement. It does the sorting, a person confirms the result, and the accountant has the final say.",
+    "p3": "It is built for India: GST, lakh and crore amounts, April to March years, and screens in English and Hindi.",
+    "believe": "What we hold to",
+    "v1": { "title": "A person confirms", "body": "The app suggests. It never posts bank entries on its own." },
+    "v2": { "title": "Nothing disappears", "body": "Entries in the books are cancelled or reversed, not erased, and every change is recorded." },
+    "v3": { "title": "Your data stays yours", "body": "Each company's books are kept apart from every other company's." }
+  },
+  "contact": {
+    "title": "Ask for a demo",
+    "lead": "Tell us a little about you. A person will reply by email.",
+    "next": "What happens next",
+    "n1": "We read your message.",
+    "n2": "We email you to agree a time.",
+    "n3": "We show you the app with sample books.",
+    "form": {
+      "audience": "I am",
+      "business": "A business owner",
+      "accountant": "An accountant or CA firm",
+      "partner": "Interested in reselling",
+      "name": "Your name",
+      "email": "Email",
+      "phone": "Phone",
+      "organisation": "Business or firm name",
+      "message": "What would you like to see?",
+      "optional": "optional",
+      "consent": "You may use these details to reply to my request.",
+      "privacy": "How we handle your details",
+      "send": "Send request",
+      "sending": "Sending",
+      "trap": "Leave this empty",
+      "fix": "Please check the marked fields.",
+      "limited": "Too many requests from your connection. Please wait 10 minutes and try again.",
+      "failed": "Your request was not sent. Check your connection and try again.",
+      "doneTitle": "Your request is in",
+      "doneBody": "We will reply to {{email}}.",
+      "error": {
+        "required": "Please fill this in.",
+        "email": "Enter an email like name@example.com.",
+        "phone": "Enter a phone number with 7 or more digits.",
+        "tooLong": "This is too long.",
+        "consent": "Please tick this so we may reply.",
+        "other": "Please check this field."
+      }
+    }
+  }
+}

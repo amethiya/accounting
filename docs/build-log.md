@@ -1018,3 +1018,4 @@ Append with: `echo "$(date '+%Y-%m-%d %H:%M') | T-XXXX | backend-dev | build-sta
 2026-12-23 | T-2601..T-2613 | project-thread | build-done | firm tasks, repeating work, every-client list, API + web; lint, typecheck, build, i18n:check, registry and new tests pass; no reviewer pass, no browser check
 2026-12-23 | M44 | project thread | build-done | onboarding, partner admin pages, partner people, bulk clients; migration 0048 applied, reverted and re-applied; API tests 233/233, admin 17/17, web 2/2 new tests pass; lint/typecheck/i18n:check/registry pass; no browser check
 2026-12-23 | T-5201 | build-done | typecheck/lint/i18n:check/tests (21, 7 of them live against a seeded API) and Android+iOS bundles pass; not run on a real phone; reviewer pass pending
+2026-12-23 | T-5001..T-5003 | build | build-done | site 34 tests, admin 5, API 34, shared 6 pass; lint/typecheck/build/i18n:check pass; browser check approved by PO for this site

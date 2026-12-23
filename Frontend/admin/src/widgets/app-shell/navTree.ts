@@ -1,11 +1,12 @@
-import { Handshake, HardDrive, Landmark, LayoutDashboard, Palette, ScrollText, Server, Users, Wallet } from 'lucide-react';
+import { Handshake, HardDrive, Inbox, Landmark, LayoutDashboard, Palette, ScrollText, Server, Users, Wallet } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
 /** The admin nav as a tree of purpose-grouped sections (T-4005 D1). Items hold ids; labels come from the `shell` namespace. */
 export type NavSectionId = 'overview' | 'commercial' | 'brand' | 'platform';
-export type NavLeafId = 'overview' | 'plans' | 'partners' | 'branding' | 'platformUsers' | 'audit' | 'dataRetention' | 'gstRules';
+export type NavLeafId = 'overview' | 'plans' | 'partners' | 'websiteLeads' | 'branding' | 'platformUsers' | 'audit' | 'dataRetention' | 'gstRules';
 /** The placeholder modules (each has `dashboard:modules.<id>.*` copy). */
 export type PlaceholderModule = Exclude<NavLeafId, 'overview' | 'dataRetention' | 'gstRules' | 'branding' | 'audit' | 'partners'>;
+export type PlaceholderModule = Exclude<NavLeafId, 'overview' | 'websiteLeads' | 'dataRetention' | 'gstRules' | 'branding' | 'audit'>;
 
 export interface NavLeaf {
   id: NavLeafId;
@@ -40,6 +41,8 @@ export const NAV_TREE: NavSection[] = [
     items: [
       { id: 'plans', path: '/plans', icon: Wallet },
       { id: 'partners', path: '/partners', icon: Handshake, permission: 'company.view' },
+      { id: 'partners', path: '/partners', icon: Handshake },
+      { id: 'websiteLeads', path: '/website-leads', icon: Inbox, permission: 'tasks.view' },
     ],
   },
   {

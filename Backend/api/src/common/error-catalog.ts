@@ -1272,6 +1272,7 @@ export const ERROR_CATALOG = {
   GST_SETOFF_BANK_LEDGER_INVALID: { code: C.VALIDATION_FAILED, status: 422, en: 'Choose a cash or bank account to pay the GST from.' },
   GST_SETOFF_ACCOUNTING_PERMISSION: { code: C.FORBIDDEN, status: 403, en: 'You need permission to create accounting vouchers to book GST entries.' },
   BRAND_NOT_FOUND: { code: C.NOT_FOUND, status: 404, en: 'Brand not found.' },
+  WEBSITE_LEAD_NOT_FOUND: { code: C.NOT_FOUND, status: 404, en: 'This request no longer exists.' },
   BRAND_INVALID: { code: C.VALIDATION_FAILED, status: 422, en: 'The brand is not valid: {{detail}}' },
   BRAND_COLOR_INVALID: { code: C.VALIDATION_FAILED, status: 422, en: '"{{token}}" must be a #RRGGBB colour ({{mode}} mode); the overlay must be rgba().' },
   BRAND_FONT_NOT_ALLOWED: { code: C.VALIDATION_FAILED, status: 422, en: 'This font is not on the allowed list.' },

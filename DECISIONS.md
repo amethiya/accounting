@@ -1518,3 +1518,11 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-5201 · Wording, formats and brand defaults are read from `Frontend/web/src` through one file (`src/shared/webShared.ts`) — avoids a second copy of every error and status text.
 - T-5201 · First version is approvals, bills and bill photos only, not all of PRD §6 — that is what the PO asked for.
 - T-5201 · Phone tests use jest-expo, not Vitest — React Native's own test kit supports only Jest.
+## T-5001 to T-5004 (M50 public website)
+- T-5001 · Pages are finished HTML files made at build time, not rendered in the browser or on a server — search engines read them and any static host works.
+- T-5001 · Plans show no prices until the M26 catalogue has them (`PLAN_CARDS`) — Q-WEB-02 B.
+- T-5001 · Privacy and Terms are published as visible drafts — a lawyer has not checked them.
+- T-5002 · Reused `tasks.view` / `tasks.edit` limited to platform scope instead of new keys — platform staff and support already hold them.
+- T-5002 · Requests are kept 12 months, then deleted — the shortest period that still covers a yearly sales cycle; change `WEBSITE_LEAD_RETENTION_MONTHS` and the Privacy text together.
+- T-5002 · A delete really removes the row, unlike books data — these are visitors' personal details.
+- T-5004 · The 3D ledger loads only on wide screens without reduced motion or data saving — phones get a still picture.

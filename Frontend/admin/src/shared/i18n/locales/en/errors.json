@@ -140,7 +140,8 @@
     "BRAND_ASSET_NOT_FOUND": "This brand has no uploaded file of that kind.",
     "AUDIT_ENTRY_NOT_FOUND": "That audit entry was not found.",
     "AUDIT_EXPORT_NOT_CONFIRMED": "Confirm the export before downloading the audit log.",
-    "AUDIT_EXPORT_TOO_LARGE": "This export has {{rows}} rows; the limit is {{limit}}. Narrow the filters and try again."
+    "AUDIT_EXPORT_TOO_LARGE": "This export has {{rows}} rows; the limit is {{limit}}. Narrow the filters and try again.",
+    "WEBSITE_LEAD_NOT_FOUND": "This request no longer exists."
   },
   "client": {
     "unknown": "Something went wrong. Please try again.",

@@ -1,0 +1,31 @@
+{
+  "nav": {
+    "label": "Main",
+    "features": "Features",
+    "how": "How it works",
+    "accountants": "For accountants",
+    "pricing": "Pricing",
+    "menu": "Menu",
+    "login": "Log in",
+    "home": "{{productName}} home"
+  },
+  "cta": { "demo": "Ask for a demo", "how": "See how it works" },
+  "skip": "Skip to content",
+  "theme": { "toDark": "Switch to dark colours", "toLight": "Switch to light colours" },
+  "language": { "label": "Language", "en": "English", "hi": "हिन्दी" },
+  "footer": {
+    "line": "Accounting for Indian businesses and the accountants who look after them.",
+    "product": "Product",
+    "company": "Company",
+    "about": "About",
+    "contact": "Contact",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "screens": "Pictures on this site show the real app with sample data."
+  },
+  "closing": {
+    "title": "Bring one bank statement. We will show you the books.",
+    "body": "Tell us who you are and we will arrange a demo."
+  },
+  "notFound": { "title": "This page does not exist", "body": "The link may be old, or the address may have a typing mistake.", "home": "Go to the home page" }
+}
