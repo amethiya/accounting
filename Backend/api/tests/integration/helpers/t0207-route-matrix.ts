@@ -3,7 +3,7 @@ import request from 'supertest';
 import { describe, expect, it } from 'vitest';
 
 import { demoEmail, DEMO_PASSWORD } from './live-env.js';
-import { permissionsForRole, SYSTEM_ROLES } from '../../../src/db/seeds/permission-matrix.js';
+import { permissionsForRole, SYSTEM_ROLES, type PermissionKey } from '../../../src/db/seeds/permission-matrix.js';
 import { isKnownPermissionKey } from '../../../src/modules/rbac/rbac.service.js';
 
 /**
@@ -137,7 +137,12 @@ function sendRequest(server: FastifyInstance['server'], method: string, path: st
   }
 }
 
-export function runRouteMatrix(opts: { getApp: () => FastifyInstance; routes: EnumeratedRoute[] }): void {
+export function runRouteMatrix(opts: {
+  getApp: () => FastifyInstance;
+  routes: EnumeratedRoute[];
+  /** `METHOD /url` -> keys the handler needs on top of the declared one. A role without them must be refused, but only it knows how far it gets. */
+  extraKeys?: Readonly<Record<string, readonly PermissionKey[]>>;
+}): void {
   const tokenCache = new Map<string, string>();
 
   async function login(slug: string): Promise<string> {
@@ -242,6 +247,7 @@ export function runRouteMatrix(opts: { getApp: () => FastifyInstance; routes: En
     describe(`T-0207 matrix — ${route.method} ${route.url} (requiredPermission: ${key})`, () => {
       it.each(SYSTEM_ROLES.map((r) => [r.slug, r.name] as const))('%s (%s)', async (slug) => {
         const holdsKey = permissionsForRole(slug).includes(key as never);
+        const missingExtra = (opts.extraKeys?.[`${route.method} ${route.url}`] ?? []).filter((k) => !permissionsForRole(slug).includes(k));
         const res = await requestAs(slug, route.method, path);
 
         const deniedByPermissionLayer =
@@ -249,6 +255,8 @@ export function runRouteMatrix(opts: { getApp: () => FastifyInstance; routes: En
 
         if (!holdsKey) {
           expect(deniedByPermissionLayer, `${slug} does not hold "${key}" and must be denied by the permission layer specifically; got ${res.status} ${JSON.stringify(res.body)}`).toBe(true);
+        } else if (missingExtra.length > 0) {
+          expect([400, 403], `${slug} lacks "${missingExtra.join('", "')}" and must be refused; got ${res.status} ${JSON.stringify(res.body)}`).toContain(res.status);
         } else {
           // T-0207 finding 2 fix: `deniedByPermissionLayer === false` alone was
           // too weak — it only rules out THIS EXACT denial shape (403 + the

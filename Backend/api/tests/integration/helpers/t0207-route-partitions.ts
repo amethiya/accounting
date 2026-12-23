@@ -118,6 +118,16 @@ export const isBooksTransferRoute = (r: EnumeratedRoute): boolean => r.url.start
 export const isSalesShareRoute = (r: EnumeratedRoute): boolean =>
   r.url === '/api/v1/sales/invoices/:id/share' || r.url.startsWith('/api/v1/sales/invoices/:id/share/') || r.url.startsWith('/api/v1/public/shared-invoice/');
 
+/** `rbac-matrix-year-end.test.ts` — T-2001..T-2003: the closing checklist, close, reopen and carry-forward. */
+export const isYearEndRoute = (r: EnumeratedRoute): boolean => r.url.startsWith('/api/v1/accounting/financial-years');
+
+/** `rbac-matrix-tax-papers.test.ts` — T-2004..T-2006: the ITR workbook, its two reports and the practice year-end board. */
+export const isTaxPapersRoute = (r: EnumeratedRoute): boolean =>
+  r.url.startsWith('/api/v1/reports/itr-pack') ||
+  r.url.startsWith('/api/v1/reports/interest-charges-summary') ||
+  r.url.startsWith('/api/v1/reports/statement-category-summary') ||
+  r.url === '/api/v1/practice/year-end/status';
+
 /**
  * Every partition, in one place — this array IS the coverage contract.
  * Adding a ninth matrix file means adding its predicate here too, or the
@@ -145,4 +155,6 @@ export const ALL_ROUTE_PARTITIONS: RoutePartition[] = [
   { name: 'tds-writes', predicate: isTdsWriteRoute },
   { name: 'books-transfer (imports/exports of whole books)', predicate: isBooksTransferRoute },
   { name: 'sales-share (share/public shared invoice)', predicate: isSalesShareRoute },
+  { name: 'year-end (financial years)', predicate: isYearEndRoute },
+  { name: 'tax-papers (ITR pack/reports/practice board)', predicate: isTaxPapersRoute },
 ];
