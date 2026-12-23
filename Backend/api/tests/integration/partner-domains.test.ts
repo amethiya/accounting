@@ -122,6 +122,8 @@ describe('connecting an address', () => {
     expect((await call('get', `/public/brand/domain-check?domain=${host}`)).status).toBe(204);
     expect((await call('get', `/admin/partners/${sharma.partnerId}`, superToken)).body.portalUrl).toBe(`https://${host}`);
     expect((await call('get', '/branding/current', sharma.token, asPartner(sharma))).body.appUrl).toBe(`https://${host}`);
+    expect((await call('get', '/public/brand/domain-check?domain=app.test')).status).toBe(204);
+    expect((await call('get', '/public/brand/domain-check?domain=stranger.test')).status).toBe(404);
     // The old address keeps working.
     expect(await brandAt(`${sharma.slug}.app.test`)).toBe(sharma.name);
 

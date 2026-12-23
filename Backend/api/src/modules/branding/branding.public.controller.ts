@@ -3,10 +3,11 @@ import type { FastifyReply, FastifyRequest } from 'fastify';
 import { createReadStream } from 'node:fs';
 import type { PoolClient } from 'pg';
 
-import { resolveBrandForHost } from './branding.resolve.js';
+import { normalizeHost, resolveBrandForHost } from './branding.resolve.js';
 import * as service from './branding.service.js';
 import { AppError } from '../../common/errors.js';
 import { HTTP_STATUS } from '../../common/http.js';
+import { env } from '../../config/env.js';
 import { pool } from '../../db/client.js';
 import { resolveStorageKey } from '../../lib/file-storage.js';
 
@@ -42,11 +43,11 @@ export async function getBrand(request: FastifyRequest, reply: FastifyReply): Pr
   await reply.status(HTTP_STATUS.OK).send(payload);
 }
 
-/** T-5601: 204 when this host belongs to an active partner, else 404. The web server then may ask for a certificate for it. */
+/** T-5601: 204 when this host is the platform's own or belongs to an active partner, else 404. The web server then may ask for a certificate for it. */
 export async function checkDomain(request: FastifyRequest, reply: FastifyReply): Promise<void> {
   const { domain } = request.query as DomainCheckQuery;
-  const { source } = await readOnly((client) => resolveBrandForHost(client, domain));
-  if (source !== 'host') throw new AppError('BRAND_DOMAIN_NOT_SET');
+  const ours = [new URL(env.WEB_APP_URL).hostname, normalizeHost(env.PLATFORM_BASE_DOMAIN)].includes(normalizeHost(domain));
+  if (!ours && (await readOnly((client) => resolveBrandForHost(client, domain))).source !== 'host') throw new AppError('BRAND_DOMAIN_NOT_SET');
   await reply.status(HTTP_STATUS.NO_CONTENT).send();
 }
 
