@@ -365,6 +365,12 @@ export async function findActivePartnerIdBySlug(client: PoolClient, slug: string
   return rows[0]?.id ?? null;
 }
 
+/** T-5601. Partners carry no RLS: the caller decides who may ask. */
+export async function findPartnerSlug(client: PoolClient, partnerId: string): Promise<string | null> {
+  const { rows } = await client.query<{ slug: string }>('SELECT slug FROM partners WHERE id = $1', [partnerId]);
+  return rows[0]?.slug ?? null;
+}
+
 export async function partnerSlugExists(client: PoolClient, slug: string): Promise<boolean> {
   const { rows } = await client.query('SELECT 1 FROM partners WHERE slug = $1', [slug]);
   return rows.length > 0;

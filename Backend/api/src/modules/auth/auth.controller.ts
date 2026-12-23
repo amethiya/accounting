@@ -16,6 +16,7 @@ import type { SessionEvent } from '../../lib/session-events.js';
 import { subscribeSessionEvents, unsubscribeSessionEvents } from '../../lib/session-events.js';
 import { ACCESS_TOKEN_TTL_SECONDS, REFRESH_TOKEN_TTL_SECONDS } from '../../lib/tokens.js';
 import { finalizeRequestTransaction } from '../../plugins/tenancy.plugin.js';
+import * as brandingService from '../branding/branding.service.js';
 
 /**
  * Translates HTTP ↔ service (HANDOFF §3.1) — no business logic here. Signing
@@ -81,8 +82,9 @@ export async function changePassword(request: FastifyRequest<{ Body: ChangePassw
 
 export async function enrollMfa(request: FastifyRequest, reply: FastifyReply) {
   const auth = request.auth;
-  if (!auth) return reply.status(HTTP_STATUS.UNAUTHORIZED).send();
-  const result = await authService.enrollMfa(auth.userId, auth.email);
+  if (!auth || !request.pg || !request.tenancy) return reply.status(HTTP_STATUS.UNAUTHORIZED).send();
+  const appName = await brandingService.getShownBrandName(request.pg, request.headers.origin, request.tenancy);
+  const result = await authService.enrollMfa(auth.userId, auth.email, appName);
   return reply.status(HTTP_STATUS.OK).send(result);
 }
 

@@ -1,5 +1,7 @@
-import { publicBrand } from '@books/shared';
-import type { PublicBrand } from '@books/shared';
+import { currentBrand, publicBrand } from '@books/shared';
+import type { CurrentBrand, PublicBrand } from '@books/shared';
+
+import { apiFetch } from './client.js';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3200/api/v1';
 
@@ -20,6 +22,11 @@ export async function getPublicBrand(host: string, timeoutMs: number): Promise<P
   } finally {
     clearTimeout(timer);
   }
+}
+
+/** `GET /branding/current` (T-5601): the brand of the firm or company the person is working in, and its own address. */
+export async function getCurrentBrand(signal?: AbortSignal): Promise<CurrentBrand> {
+  return currentBrand.parse(await apiFetch<unknown>('/branding/current', signal ? { signal } : {}));
 }
 
 /** A path starting with `/api/` lives on the API: resolve it against the API origin (T-2312 D5). Other paths stay portal-relative. */

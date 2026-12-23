@@ -1,5 +1,6 @@
 import type { PoolClient } from 'pg';
 
+import * as domainsRepo from './branding.domains.repository.js';
 import * as repo from './branding.repository.js';
 import { env } from '../../config/env.js';
 import * as tenancyService from '../tenancy/tenancy.service.js';
@@ -9,7 +10,7 @@ import * as tenancyService from '../tenancy/tenancy.service.js';
  * unknown input (a guessed slug must reveal nothing):
  *   - `resolveBrandForHost`: a browser's host. `<label>.PLATFORM_BASE_DOMAIN` -> that active partner's active brand.
  *   - `resolveBrandForScope`: server output with no host (emails, PDFs). Company/firm -> its partner's brand.
- * Custom domains (Q-WL-01 A: later) plug in at `partnerIdForHost` only.
+ *     A partner's own connected domain (T-5601) works the same way.
  */
 export interface ResolvedBrand {
   row: repo.BrandRow;
@@ -52,8 +53,9 @@ async function activePartnerBrand(client: PoolClient, partnerId: string): Promis
 
 export async function resolveBrandForHost(client: PoolClient, rawHost: string): Promise<ResolvedBrand> {
   const platformDefault = await platformDefaultOf(client);
-  const label = partnerLabelOf(normalizeHost(rawHost));
-  const partnerId = label ? await tenancyService.findActivePartnerIdBySlug(client, label) : null;
+  const host = normalizeHost(rawHost);
+  const label = partnerLabelOf(host);
+  const partnerId = label ? await tenancyService.findActivePartnerIdBySlug(client, label) : await domainsRepo.findActivePartnerIdByHost(client, host);
   const row = partnerId ? await activePartnerBrand(client, partnerId) : null;
   return row ? { row, platformDefault, source: 'host' } : { row: platformDefault, platformDefault, source: 'default' };
 }

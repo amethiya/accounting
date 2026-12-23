@@ -1,8 +1,9 @@
-import type { BrandAssetKind, PublicAssetQuery, PublicBrandQuery } from '@books/shared';
+import type { BrandAssetKind, DomainCheckQuery, PublicAssetQuery, PublicBrandQuery } from '@books/shared';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 import { createReadStream } from 'node:fs';
 import type { PoolClient } from 'pg';
 
+import { resolveBrandForHost } from './branding.resolve.js';
 import * as service from './branding.service.js';
 import { AppError } from '../../common/errors.js';
 import { HTTP_STATUS } from '../../common/http.js';
@@ -39,6 +40,14 @@ export async function getBrand(request: FastifyRequest, reply: FastifyReply): Pr
     return;
   }
   await reply.status(HTTP_STATUS.OK).send(payload);
+}
+
+/** T-5601: 204 when this host belongs to an active partner, else 404. The web server then may ask for a certificate for it. */
+export async function checkDomain(request: FastifyRequest, reply: FastifyReply): Promise<void> {
+  const { domain } = request.query as DomainCheckQuery;
+  const { source } = await readOnly((client) => resolveBrandForHost(client, domain));
+  if (source !== 'host') throw new AppError('BRAND_DOMAIN_NOT_SET');
+  await reply.status(HTTP_STATUS.NO_CONTENT).send();
 }
 
 function matchesEtag(header: string | undefined, etag: string): boolean {

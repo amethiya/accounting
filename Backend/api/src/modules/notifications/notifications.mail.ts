@@ -1,12 +1,11 @@
 import type { NotificationParams } from '@books/shared';
 
 import type { AlertRow } from './notifications.types.js';
-import { env } from '../../config/env.js';
 import { translatorFor } from '../../i18n/index.js';
 import { escapeHtml } from '../../lib/html.js';
 import type { MailMessage } from '../../lib/mailer.js';
-import { brandedAppUrl } from '../branding/branding.app-url.js';
-import { wrapEmail } from '../branding/branding.email-layout.js';
+import { appUrlOf } from '../branding/branding.app-url.js';
+import { replyToOf, wrapEmail } from '../branding/branding.email-layout.js';
 import type { DocumentBrand } from '../branding/branding.service.js';
 
 /**
@@ -44,7 +43,7 @@ export function alertSentence(row: Pick<AlertRow, 'kind' | 'params'>, locale: st
 
 export function renderAlertMail(input: AlertMailInput): MailMessage {
   const { t, locale } = translatorFor(input.locale);
-  const base = `${brandedAppUrl(env.WEB_APP_URL.replace(/\/+$/, ''), input.brand.partnerSlug)}/notifications`;
+  const base = `${appUrlOf(input.brand)}/notifications`;
   const lines = input.alerts.map((a) => ({
     text: a.companyName ? `${a.companyName}: ${alertSentence(a.row, locale)}` : alertSentence(a.row, locale),
     url: `${base}?open=${a.row.id}`,
@@ -70,5 +69,6 @@ export function renderAlertMail(input: AlertMailInput): MailMessage {
     text: wrapped.text,
     html: wrapped.html,
     fromName: input.brand.emailSenderName ?? input.brand.name,
+    ...replyToOf(input.brand),
   };
 }

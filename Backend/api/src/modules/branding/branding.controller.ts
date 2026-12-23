@@ -1,7 +1,9 @@
 import type { BrandAssetKind, BrandAssignRequest, BrandCreateRequest, BrandListQuery, BrandUpdateRequest, BrandVersionRequest } from '@books/shared';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 
+import * as domains from './branding.domains.service.js';
 import * as service from './branding.manage.service.js';
+import * as brandService from './branding.service.js';
 import { AppError } from '../../common/errors.js';
 import { HTTP_STATUS } from '../../common/http.js';
 
@@ -53,6 +55,30 @@ export async function archive(request: FastifyRequest, reply: FastifyReply): Pro
 
 export async function restore(request: FastifyRequest, reply: FastifyReply): Promise<void> {
   await reply.status(HTTP_STATUS.OK).send(await service.restore(ctxOf(request), (request.params as IdParams).id, (request.body as BrandVersionRequest).version));
+}
+
+/** T-5601: any signed-in person, for the place they are working in. */
+export async function current(request: FastifyRequest, reply: FastifyReply): Promise<void> {
+  if (!request.pg || !request.tenancy) throw new AppError('TENANCY_SCOPE_REQUIRED');
+  await reply.status(HTTP_STATUS.OK).send(await brandService.getCurrentBrand(request.pg, request.tenancy));
+}
+
+const partnerIdOf = (request: FastifyRequest): string => (request.params as { partnerId: string }).partnerId;
+
+export async function getDomain(request: FastifyRequest, reply: FastifyReply): Promise<void> {
+  await reply.status(HTTP_STATUS.OK).send(await domains.get(ctxOf(request), partnerIdOf(request)));
+}
+
+export async function setDomain(request: FastifyRequest, reply: FastifyReply): Promise<void> {
+  await reply.status(HTTP_STATUS.OK).send(await domains.set(ctxOf(request), partnerIdOf(request), (request.body as { hostname: string }).hostname));
+}
+
+export async function checkDomain(request: FastifyRequest, reply: FastifyReply): Promise<void> {
+  await reply.status(HTTP_STATUS.OK).send(await domains.check(ctxOf(request), partnerIdOf(request)));
+}
+
+export async function removeDomain(request: FastifyRequest, reply: FastifyReply): Promise<void> {
+  await reply.status(HTTP_STATUS.OK).send(await domains.remove(ctxOf(request), partnerIdOf(request)));
 }
 
 const fileRequired = () => new AppError('REQUEST_VALIDATION_FAILED', undefined, { fieldIssues: { file: [{ code: 'FILE_REQUIRED' }] } });

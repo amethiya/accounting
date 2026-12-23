@@ -623,6 +623,11 @@ function slugTaken(): AppError {
   return new AppError('TENANCY_PARTNER_SLUG_TAKEN', undefined, { fieldIssues: { slug: [{ code: 'ALREADY_EXISTS' }] } });
 }
 
+/** T-5601: null when there is no such partner. The caller has already checked that the user may see it. */
+export async function getPartnerSlug(client: PoolClient, partnerId: string): Promise<string | null> {
+  return repo.findPartnerSlug(client, partnerId);
+}
+
 /** M44: can a new partner use this web address? */
 export async function isPartnerSlugFree(client: PoolClient, slug: string): Promise<boolean> {
   return !RESERVED_PARTNER_SLUGS.has(slug) && !(await repo.partnerSlugExists(client, slug));

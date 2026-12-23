@@ -1,8 +1,8 @@
+import type { CurrentBrand, PublicBrand } from '@books/shared';
 import { assertBrand } from '@books/theme';
-import type { Brand } from '@books/theme';
 
 import { applyBrandCopy, applyBrandVisuals, withAbsoluteAssets } from './applyRuntimeBrand.js';
-import { readCachedBrand, writeCachedBrand } from './brandCache.js';
+import { CONTEXT_KEY, readCachedBrand, writeCachedBrand } from './brandCache.js';
 import { pickUiBrand } from './pickUiBrand.js';
 import { resolveBrand } from './resolveBrand.js';
 import type { RuntimeBrand } from './runtimeBrand.js';
@@ -19,11 +19,15 @@ export function brandHost(): string {
   return override || window.location.hostname;
 }
 
-/** Step 1 of boot: the cached brand for this host, else the bundled file brand. Synchronous. */
+/** What the address says, and what the signed-in person's workplace says; `pickUiBrand` decides between them. */
+let hostBrand: RuntimeBrand | null = null;
+let contextBrand: RuntimeBrand | null = null;
+
+/** Step 1 of boot: the cached brands, else the bundled file brand. Synchronous. */
 export function initialRuntimeBrand(host: string): RuntimeBrand {
-  const cached = readCachedBrand(host);
-  if (cached) return withAbsoluteAssets(cached);
-  return { brandId: null, version: null, brand: resolveBrand(), meta: EMPTY_META };
+  hostBrand = readCachedBrand(host) ?? { brandId: null, version: null, isPartner: false, brand: resolveBrand(), meta: EMPTY_META };
+  contextBrand = readCachedBrand(CONTEXT_KEY);
+  return withAbsoluteAssets(pickUiBrand(hostBrand, contextBrand));
 }
 
 type Listener = (value: RuntimeBrand) => void;
@@ -55,6 +59,32 @@ export function signalI18nReady(): void {
 
 export type BrandLoadStatus = 'applied' | 'unchanged' | 'failed';
 
+function toRuntimeBrand(payload: PublicBrand, source: string): RuntimeBrand {
+  assertBrand(payload.brand, source);
+  return withAbsoluteAssets({
+    brandId: payload.brandId,
+    version: payload.version,
+    isPartner: payload.source === 'host',
+    brand: payload.brand,
+    meta: { support: payload.support, poweredBy: payload.poweredBy, faviconUrl: payload.faviconUrl },
+  });
+}
+
+/** Shows the brand `pickUiBrand` chooses now, in place, if it is not on screen already. */
+async function show(): Promise<BrandLoadStatus> {
+  if (!hostBrand) return 'unchanged';
+  const next = pickUiBrand(hostBrand, contextBrand);
+  if (current && current.brandId === next.brandId && current.version === next.version) return 'unchanged';
+  current = next;
+  applyBrandVisuals(next);
+  await i18nReady;
+  // A newer change may have arrived while the translations were loading.
+  if (current !== next) return 'unchanged';
+  applyBrandCopy(next);
+  listeners.forEach((listener) => listener(next));
+  return 'applied';
+}
+
 /**
  * Fetch the host brand; if it differs from what is installed, validate and apply it in place.
  * 'failed' (timeout, network, invalid payload) leaves what is installed untouched.
@@ -62,28 +92,40 @@ export type BrandLoadStatus = 'applied' | 'unchanged' | 'failed';
 export async function loadRuntimeBrand(host: string, timeoutMs = BRAND_TIMEOUT_MS): Promise<BrandLoadStatus> {
   lastCheck = Date.now();
   try {
-    const payload = await getPublicBrand(host, timeoutMs);
-    if (current && current.brandId === payload.brandId && current.version === payload.version) return 'unchanged';
-    assertBrand(payload.brand, `host:${host}`);
-    const brand: Brand = payload.brand;
-    const next = pickUiBrand(
-      withAbsoluteAssets({
-        brandId: payload.brandId,
-        version: payload.version,
-        brand,
-        meta: { support: payload.support, poweredBy: payload.poweredBy, faviconUrl: payload.faviconUrl },
-      }),
-    );
+    const next = toRuntimeBrand(await getPublicBrand(host, timeoutMs), `host:${host}`);
     writeCachedBrand(host, next);
-    current = next;
-    applyBrandVisuals(next);
-    await i18nReady;
-    applyBrandCopy(next);
-    listeners.forEach((listener) => listener(next));
-    return 'applied';
+    hostBrand = next;
+    return await show();
   } catch {
     return 'failed';
   }
+}
+
+type ContextBrandSource = () => Promise<CurrentBrand>;
+let contextSource: ContextBrandSource | null = null;
+
+async function loadContextBrand(): Promise<void> {
+  const source = contextSource;
+  if (!source || hostBrand?.isPartner) return;
+  try {
+    const next = toRuntimeBrand(await source(), 'signed-in');
+    // Another firm was opened, or the person signed out, while this was on its way.
+    if (contextSource !== source) return;
+    contextBrand = next;
+    writeCachedBrand(CONTEXT_KEY, next.isPartner ? next : null);
+    await show();
+  } catch {
+    // The look stays as it is; the next check tries again.
+  }
+}
+
+/** T-5601: follow the brand of the place the person works in (`source` asks the API), or with null forget it: they signed out. */
+export async function followContextBrand(source: ContextBrandSource | null): Promise<void> {
+  contextSource = source;
+  if (source) return loadContextBrand();
+  contextBrand = null;
+  writeCachedBrand(CONTEXT_KEY, null);
+  await show();
 }
 
 /** D3: re-check every 5 minutes and on window focus (at most once a minute); hidden tabs skip. Returns a stop function. */
@@ -91,6 +133,7 @@ export function startBrandRefresh(host: string): () => void {
   const check = () => {
     if (document.visibilityState === 'hidden') return;
     void loadRuntimeBrand(host);
+    void loadContextBrand();
   };
   const onFocus = () => {
     if (Date.now() - lastCheck >= FOCUS_MIN_GAP_MS) check();

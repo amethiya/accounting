@@ -17,14 +17,13 @@ import { afterCommit } from '../../../common/after-commit.js';
 import { AUDIT_ACTIONS } from '../../../common/audit-contract.js';
 import type { TenancyContext } from '../../../common/context.js';
 import { AppError } from '../../../common/errors.js';
-import { env } from '../../../config/env.js';
 import { translatorFor } from '../../../i18n/index.js';
 import { mailQueue, type SalesShareMailJobData } from '../../../jobs/queues.js';
 import { formatDate, formatRupees } from '../../../lib/format.js';
 import { escapeHtml } from '../../../lib/html.js';
 import { generateShareToken, hashToken } from '../../../lib/tokens.js';
 import { recordOn } from '../../audit/audit.service.js';
-import { brandedAppUrl } from '../../branding/branding.app-url.js';
+import { appUrlOf } from '../../branding/branding.app-url.js';
 import { wrapEmail } from '../../branding/branding.email-layout.js';
 import * as brandingService from '../../branding/branding.service.js';
 import * as mastersService from '../../masters/masters.service.js';
@@ -95,7 +94,7 @@ async function createLink(ctx: SalesCtx, id: string, channel: InvoiceShareChanne
   await audit(ctx, AUDIT_ACTIONS.SALES_DOCUMENT_SHARED, id, { channel, ...(recipientCount !== undefined ? { recipientCount } : {}) });
   const brand = await brandingService.getDocumentBrand(ctx.client, ctx.companyId);
   // The token sits in the fragment, so no server log or Referer header ever holds it (as the invitation link).
-  const url = `${brandedAppUrl(env.WEB_APP_URL.replace(/\/+$/, ''), brand.partnerSlug)}/shared/invoice#token=${token}`;
+  const url = `${appUrlOf(brand)}/shared/invoice#token=${token}`;
   return { id: row.id, url, expiresAt: row.expiresAt.toISOString(), brand };
 }
 

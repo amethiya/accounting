@@ -1,7 +1,6 @@
-import { env } from '../../config/env.js';
 import { translatorFor } from '../../i18n/index.js';
-import { brandedAppUrl } from '../branding/branding.app-url.js';
-import { wrapEmail } from '../branding/branding.email-layout.js';
+import { appUrlOf, type BrandAddress } from '../branding/branding.app-url.js';
+import { replyToOf, wrapEmail } from '../branding/branding.email-layout.js';
 import type { DocumentBrand } from '../branding/branding.service.js';
 
 /**
@@ -26,15 +25,15 @@ function escapeHtml(value: string): string {
   return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
-export function acceptLink(token: string, partnerSlug: string | null = null): string {
-  return `${brandedAppUrl(env.WEB_APP_URL.replace(/\/+$/, ''), partnerSlug)}/accept-invite#token=${encodeURIComponent(token)}`;
+export function acceptLink(token: string, address: BrandAddress): string {
+  return `${appUrlOf(address)}/accept-invite#token=${encodeURIComponent(token)}`;
 }
 
-export function renderInvitationEmail(input: InvitationMailInput): { to: string; subject: string; text: string; html: string; fromName: string } {
+export function renderInvitationEmail(input: InvitationMailInput): { to: string; subject: string; text: string; html: string; fromName: string; replyTo?: string } {
   const { t, locale } = translatorFor(input.locale);
   const expiresAt = new Intl.DateTimeFormat(locale === 'hi' ? 'hi-IN' : 'en-GB', { dateStyle: 'long', timeStyle: 'short', timeZone: 'UTC' }).format(input.expiresAt) + ' UTC';
   const values = { fullName: input.fullName, inviterName: input.inviterName, scopeName: input.scopeName, roles: input.roleNames.join(', '), expiresAt };
-  const link = acceptLink(input.token, input.brand.partnerSlug);
+  const link = acceptLink(input.token, input.brand);
 
   const subject = t('invitation.subject', values);
   const bodyText = [t('invitation.greeting', values), '', t('invitation.body', values), '', t('invitation.action', values), link, '', t('invitation.expiry', values), '', t('invitation.ignore', values), ''].join('\n');
@@ -49,5 +48,5 @@ export function renderInvitationEmail(input: InvitationMailInput): { to: string;
     '<p>' + t('invitation.ignore', safe) + '</p>',
   ].join('\n');
   const wrapped = wrapEmail({ brand: input.brand, bodyHtml, bodyText, locale, showLogo: true });
-  return { to: input.to, subject, text: wrapped.text, html: wrapped.html, fromName: input.brand.emailSenderName ?? input.brand.name };
+  return { to: input.to, subject, text: wrapped.text, html: wrapped.html, fromName: input.brand.emailSenderName ?? input.brand.name, ...replyToOf(input.brand) };
 }

@@ -32,6 +32,7 @@ export const QUEUE_NAMES = {
   bookImport: 'book-import',
   backup: 'backup',
   billingRenewals: 'billing-renewals',
+  partnerDomains: 'partner-domains',
 } as const;
 
 /**
@@ -277,4 +278,10 @@ export async function enqueueBookImport(data: BookImportJobData, round: number):
 export const backupQueue = new Queue(QUEUE_NAMES.backup, {
   connection: redisConnection,
   defaultJobOptions: { attempts: 3, backoff: { type: 'fixed', delay: 30 * 60_000 }, removeOnComplete: true, removeOnFail: true },
+});
+
+/** T-5601: the hourly look at partners' own web addresses. The payload is empty; a missed hour is made up by the next one. */
+export const partnerDomainsQueue = new Queue(QUEUE_NAMES.partnerDomains, {
+  connection: redisConnection,
+  defaultJobOptions: { attempts: 1, removeOnComplete: true, removeOnFail: true },
 });
