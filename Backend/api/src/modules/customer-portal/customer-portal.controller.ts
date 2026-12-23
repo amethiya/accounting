@@ -95,8 +95,8 @@ export async function upload(request: FastifyRequest, reply: FastifyReply): Prom
     }
     if (fields === null) throw invalid();
     const { response, drop } = await uploads.commitUpload(ctx, fields, stored);
-    await reply.status(HTTP_STATUS.CREATED).send(response);
     await uploads.removeStored(drop, (m) => request.log.warn(m));
+    await reply.status(HTTP_STATUS.CREATED).send(response);
   } catch (error) {
     await uploads.removeStored(stored.map((s) => s.storageKey), (m) => request.log.warn(m));
     if (error instanceof AppError) throw error;
