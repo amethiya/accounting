@@ -1,5 +1,5 @@
-import { useEffect, useId, useRef, useState } from 'react';
-import type { FormEvent, ReactNode } from 'react';
+import { useEffect, useId, useImperativeHandle, useRef, useState } from 'react';
+import type { FormEvent, ReactNode, Ref } from 'react';
 
 import { checkField } from './checkField.js';
 import { FormFieldRow } from './FormFieldRow.js';
@@ -48,6 +48,12 @@ export interface SubmitDetails<V extends object> {
   changed: (keyof V & string)[];
 }
 
+/** What a page can ask of the form from outside it, through `handle`. */
+export interface FormHandle {
+  /** The same as pressing Cancel. For the X and the Escape key of the window around the form. */
+  cancel: () => void;
+}
+
 export interface FormProps<V extends object, B> {
   /** What every input holds when the form opens. To show another record, give the form a new `key`. */
   initialValues: V;
@@ -64,6 +70,8 @@ export interface FormProps<V extends object, B> {
   onCancel?: (() => void) | undefined;
   /** Fills in other values when one changes: gets the change, answers the change to make. */
   derive?: ((patch: Partial<V>, values: V) => Partial<V>) | undefined;
+  /** Lets the window around the form cancel it: `const form = useRef<FormHandle>(null)`, then `handle={form}`. */
+  handle?: Ref<FormHandle> | undefined;
 
   columns?: 1 | 2 | 3 | undefined;
   submitLabel?: string | undefined;
@@ -96,6 +104,7 @@ export function Form<V extends object, B = RequestBody>({
   onSubmit,
   onCancel,
   derive,
+  handle,
   columns = 2,
   submitLabel,
   actions = 'inline',
@@ -219,8 +228,15 @@ export function Form<V extends object, B = RequestBody>({
     </FormGrid>
   );
 
+  function requestCancel() {
+    if (busy) return;
+    if (tools.dirty) setAskDiscard(true);
+    else onCancel?.();
+  }
+  useImperativeHandle(handle, () => ({ cancel: requestCancel }));
+
   const cancel = onCancel ? (
-    <Button type="button" variant="secondary" disabled={busy} onClick={() => (tools.dirty ? setAskDiscard(true) : onCancel())}>
+    <Button type="button" variant="secondary" disabled={busy} onClick={requestCancel}>
       {words.cancel}
     </Button>
   ) : null;

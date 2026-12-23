@@ -1,19 +1,12 @@
 import { REVIEW_DOCUMENT_TYPES, reviewPolicy } from '@books/shared';
-import type { EffectiveReviewPolicy, ReviewPolicy, SettingsView } from '@books/shared';
-import { useEffect, useMemo, useState } from 'react';
-import type { FormEvent } from 'react';
+import type { EffectiveReviewPolicy, PutReviewPolicyBody, ReviewPolicy, SettingsView } from '@books/shared';
+import { useState } from 'react';
 
-import {
-  SectionFooter,
-  SettingsFormCard,
-  SettingsConflictNotice,
-  bannerError,
-  useSectionSave,
-} from '../../../entities/company-settings/index.js';
+import { SettingsForm, useSectionSave } from '../../../entities/company-settings/index.js';
 import { putReviewPolicy } from '../../../shared/api/settings.js';
-import { enumLabel, translateApiError, useSettingsTranslation } from '../../../shared/i18n/index.js';
+import { enumLabel, useSettingsTranslation } from '../../../shared/i18n/index.js';
 import type { SettingsT } from '../../../shared/i18n/index.js';
-import { Alert, ConfirmDialog, FormSection, RadioCards, Select } from '../../../shared/ui/index.js';
+import { ConfirmDialog, Select } from '../../../shared/ui/index.js';
 
 const INHERIT = 'inherit';
 type OverrideChoice = typeof INHERIT | EffectiveReviewPolicy;
@@ -51,7 +44,19 @@ function effectiveFor(settings: SettingsView, key: string): { policy: EffectiveR
   return { policy: settings.review.managingFirm ? 'practice' : 'none', source: 'auto' };
 }
 
-const FIELD_NAMES = ['policy', 'overrides'] as const;
+/** What the change is, one line for each setting that differs. Listed before it is saved. */
+function describeChanges(t: SettingsT, from: Values, to: Values): string[] {
+  const company =
+    from.policy === to.policy ? [] : [t('settings:review.change.company', { from: policyLabel(t, from.policy), to: policyLabel(t, to.policy) })];
+  const types = ROWS.filter((row) => from.overrides[row.key] !== to.overrides[row.key]).map((row) =>
+    t('settings:review.change.type', {
+      type: enumLabel(t, 'reviewDocumentType', row.key),
+      from: policyLabel(t, from.overrides[row.key] ?? INHERIT),
+      to: policyLabel(t, to.overrides[row.key] ?? INHERIT),
+    }),
+  );
+  return [...company, ...types];
+}
 
 export interface EditReviewPolicyFormProps {
   settings: SettingsView;
@@ -61,53 +66,22 @@ export interface EditReviewPolicyFormProps {
 /** T-0903 D3: is review required before entries post, and by whom. A change is confirmed, with what changes listed. */
 export function EditReviewPolicyForm({ settings, canEdit }: EditReviewPolicyFormProps) {
   const { t } = useSettingsTranslation();
-  const [values, setValues] = useState<Values>(() => toValues(settings));
-  const [confirming, setConfirming] = useState(false);
-  const saver = useSectionSave(putReviewPolicy, t('settings:toast.saved'));
+  const section = useSectionSave(putReviewPolicy);
+  /** The changes the person is asked to confirm, and how to give the form their answer. */
+  const [asking, setAsking] = useState<{ changes: string[]; answer: (yes: boolean) => void } | null>(null);
   const firm = settings.review.managingFirm;
+  const saved = toValues(settings);
 
-  useEffect(() => {
-    setValues(toValues(settings));
-  }, [settings]);
+  async function confirmAndSave(body: PutReviewPolicyBody, { values }: { values: Values }) {
+    const yes = await new Promise<boolean>((answer) => setAsking({ changes: describeChanges(t, saved, values), answer }));
+    if (yes) await section.save(body);
+  }
 
-  const saved = useMemo(() => toValues(settings), [settings]);
-
-  const changes = useMemo(() => {
-    const lines: string[] = [];
-    if (values.policy !== saved.policy) {
-      lines.push(t('settings:review.change.company', { from: policyLabel(t, saved.policy), to: policyLabel(t, values.policy) }));
-    }
-    for (const row of ROWS) {
-      const from = saved.overrides[row.key] ?? INHERIT;
-      const to = values.overrides[row.key] ?? INHERIT;
-      if (from !== to) {
-        lines.push(
-          t('settings:review.change.type', {
-            type: enumLabel(t, 'reviewDocumentType', row.key),
-            from: policyLabel(t, from),
-            to: policyLabel(t, to),
-          }),
-        );
-      }
-    }
-    return lines;
-  }, [values, saved, t]);
-
-  const autoText = firm ? t('settings:review.option.auto.engaged', { firm: firm.name }) : t('settings:review.option.auto.selfManaged');
-  const policyOptions = reviewPolicy.options.map((value) => ({
-    value,
-    label: enumLabel(t, 'reviewPolicy', value),
-    description:
-      value === 'auto'
-        ? autoText
-        : value === 'practice'
-          ? firm
-            ? t('settings:review.option.practice.firm', { firm: firm.name })
-            : t('settings:review.option.practice.noFirm')
-          : t(`settings:review.option.${value}`),
-    // "By our accountant" needs an engaged accountant; a policy already saved stays selectable so it can be changed away from.
-    disabled: !canEdit || (value === 'practice' && !firm && saved.policy !== 'practice'),
-  }));
+  function explain(value: ReviewPolicy): string {
+    if (value === 'auto') return firm ? t('settings:review.option.auto.engaged', { firm: firm.name }) : t('settings:review.option.auto.selfManaged');
+    if (value === 'practice') return firm ? t('settings:review.option.practice.firm', { firm: firm.name }) : t('settings:review.option.practice.noFirm');
+    return t(`settings:review.option.${value}`);
+  }
 
   const overrideOptions = (current: OverrideChoice) => [
     { value: INHERIT, label: t('settings:review.inherit') },
@@ -116,96 +90,98 @@ export function EditReviewPolicyForm({ settings, canEdit }: EditReviewPolicyForm
       .map((value) => ({ value, label: enumLabel(t, 'reviewPolicy', value) })),
   ];
 
-  const banner = bannerError(saver.error, [], FIELD_NAMES);
-
-  function submit(event: FormEvent) {
-    event.preventDefault();
-    if (changes.length > 0) setConfirming(true);
-  }
-
-  async function confirm() {
-    await saver.save({
-      expectedVersion: settings.version,
-      policy: values.policy,
-      overrides: ROWS.flatMap((row) => {
-        const choice = values.overrides[row.key] ?? INHERIT;
-        return choice === INHERIT ? [] : [{ documentType: row.key, policy: choice }];
-      }),
-    });
-  }
-
   return (
-    <SettingsFormCard
-      onSubmit={submit}
-      notices={
-        <>
-          {saver.conflict ? <SettingsConflictNotice onReload={() => void saver.reload()} reloading={saver.reloading} /> : null}
-          {banner ? <Alert tone="danger" title={translateApiError(banner)} /> : null}
-        </>
-      }
-      footer={<SectionFooter busy={saver.busy} readOnly={!canEdit} disabled={changes.length === 0} dirty={changes.length > 0} />}
-    >
-      <FormSection title={t('settings:review.company.heading')}>
-        <RadioCards
-          aria-label={t('settings:review.company.heading')}
-          options={policyOptions}
-          columns={2}
-          value={values.policy}
-          onValueChange={(v) => {
-            saver.clearError();
-            setValues((current) => ({ ...current, policy: v as ReviewPolicy }));
-          }}
-        />
-        {values.policy === 'internal' ? <p className="text-sm text-text-muted">{t('settings:review.internalNote')}</p> : null}
-      </FormSection>
-
-      <FormSection title={t('settings:review.types.heading')} description={t('settings:review.types.description')}>
-        <div className="hidden grid-cols-[minmax(0,1fr)_12rem_13rem] gap-3 px-4 text-xs text-text-subtle md:grid" aria-hidden="true">
-          <span>{t('settings:review.types.documentType')}</span>
-          <span>{t('settings:review.types.policy')}</span>
-          <span>{t('settings:review.types.effective')}</span>
-        </div>
-        <ul className="flex flex-col divide-y divide-border rounded-lg border border-border bg-surface">
-          {ROWS.map((row) => {
-            const effective = effectiveFor(settings, row.key);
+    <>
+      <SettingsForm
+        key={settings.version}
+        canEdit={canEdit}
+        initialValues={saved}
+        toBody={(values) => ({
+          expectedVersion: settings.version,
+          policy: values.policy,
+          overrides: ROWS.flatMap((row) => {
             const choice = values.overrides[row.key] ?? INHERIT;
-            const label = enumLabel(t, 'reviewDocumentType', row.key);
-            return (
-              <li key={row.key} className="grid grid-cols-1 gap-3 p-4 md:grid-cols-[minmax(0,1fr)_12rem_13rem] md:items-center">
-                <span className="text-sm font-medium text-text">{label}</span>
-                <Select
-                  options={overrideOptions(choice)}
-                  value={choice}
-                  disabled={!canEdit}
-                  aria-label={t('settings:review.types.policyFor', { type: label })}
-                  onValueChange={(v) => {
-                    saver.clearError();
-                    setValues((current) => ({ ...current, overrides: { ...current.overrides, [row.key]: v as OverrideChoice } }));
-                  }}
-                />
-                <span className="flex flex-col text-sm">
-                  <span className="text-xs text-text-subtle md:hidden">{t('settings:review.types.effective')}</span>
-                  <span className="text-text">
-                    {t('settings:review.effectiveValue', {
-                      policy: enumLabel(t, 'reviewPolicy', effective.policy),
-                      source: t(`settings:review.source.${effective.source}`),
-                    })}
-                  </span>
-                </span>
-              </li>
-            );
-          })}
-        </ul>
-      </FormSection>
-
+            return choice === INHERIT ? [] : [{ documentType: row.key, policy: choice }];
+          }),
+        })}
+        onSubmit={confirmAndSave}
+        notice={section.notice}
+        sections={[
+          {
+            title: t('settings:review.company.heading'),
+            fields: [
+              {
+                name: 'policy',
+                type: 'radioCards',
+                label: t('settings:review.company.label'),
+                wide: true,
+                columns: 2,
+                hint: (values) => (values.policy === 'internal' ? t('settings:review.internalNote') : undefined),
+                options: reviewPolicy.options.map((value) => ({
+                  value,
+                  label: enumLabel(t, 'reviewPolicy', value),
+                  description: explain(value),
+                  // "By our accountant" needs an engaged accountant; a policy already saved stays selectable so it can be changed away from.
+                  disabled: value === 'practice' && !firm && saved.policy !== 'practice',
+                })),
+              },
+            ],
+          },
+          {
+            title: t('settings:review.types.heading'),
+            description: t('settings:review.types.description'),
+            fields: [],
+            content: ({ values, set }) => (
+              <div className="flex flex-col gap-2">
+                <div className="hidden grid-cols-[minmax(0,1fr)_12rem_13rem] gap-3 px-4 text-xs text-text-subtle md:grid" aria-hidden="true">
+                  <span>{t('settings:review.types.documentType')}</span>
+                  <span>{t('settings:review.types.policy')}</span>
+                  <span>{t('settings:review.types.effective')}</span>
+                </div>
+                <ul className="flex flex-col divide-y divide-border rounded-lg border border-border bg-surface">
+                  {ROWS.map((row) => {
+                    const effective = effectiveFor(settings, row.key);
+                    const choice = values.overrides[row.key] ?? INHERIT;
+                    const label = enumLabel(t, 'reviewDocumentType', row.key);
+                    return (
+                      <li key={row.key} className="grid grid-cols-1 gap-3 p-4 md:grid-cols-[minmax(0,1fr)_12rem_13rem] md:items-center">
+                        <span className="text-sm font-medium text-text">{label}</span>
+                        <Select
+                          options={overrideOptions(choice)}
+                          value={choice}
+                          aria-label={t('settings:review.types.policyFor', { type: label })}
+                          onValueChange={(v) => set({ overrides: { ...values.overrides, [row.key]: v as OverrideChoice } })}
+                        />
+                        <span className="flex flex-col text-sm">
+                          <span className="text-xs text-text-subtle md:hidden">{t('settings:review.types.effective')}</span>
+                          <span className="text-text">
+                            {t('settings:review.effectiveValue', {
+                              policy: enumLabel(t, 'reviewPolicy', effective.policy),
+                              source: t(`settings:review.source.${effective.source}`),
+                            })}
+                          </span>
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ),
+          },
+        ]}
+      />
       <ConfirmDialog
-        open={confirming}
-        onOpenChange={setConfirming}
+        open={asking !== null}
+        onOpenChange={(open) => {
+          if (open) return;
+          asking?.answer(false);
+          setAsking(null);
+        }}
         title={t('settings:review.confirm.title')}
         description={
           <span className="flex flex-col gap-2">
             <span>{t('settings:review.confirm.description')}</span>
-            {changes.map((line) => (
+            {asking?.changes.map((line) => (
               <span key={line} className="font-medium text-text">
                 {line}
               </span>
@@ -213,9 +189,8 @@ export function EditReviewPolicyForm({ settings, canEdit }: EditReviewPolicyForm
           </span>
         }
         confirmLabel={t('settings:review.confirm.action')}
-        cancelLabel={t('common:actions.cancel')}
-        onConfirm={confirm}
+        onConfirm={() => asking?.answer(true)}
       />
-    </SettingsFormCard>
+    </>
   );
 }
