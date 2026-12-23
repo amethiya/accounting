@@ -1545,6 +1545,11 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-5302 · The `cost_centres` settings toggle stays unused; the field appears once a cost centre exists — one less switch, and companies that do not use it never see it.
 - T-5302 · The voucher-line foreign key is added NOT VALID — old lines could hold any id, new ones are checked.
 
+## T-5303
+- T-5303 · A report is refused when one company of the group is closed to the person — leaving it out would give a wrong total.
+- T-5303 · Adjustments are made on standard account groups, not ledgers — ledgers differ per company, standard groups do not.
+- T-5303 · Companies whose financial years start in different months cannot be grouped — their yearly figures cover different periods.
+- T-5303 · No new permission — reading a group is reading each company's reports, so the same keys apply in each.
 ## T-2101 to T-2105
 - T-2101 · Spreadsheets are read in the Node worker with `exceljs`, not in the Python parser — the library is already there and the parser is built for bank statements.
 - T-2101 · Unknown groups are kept as the company's own groups under the app group the person picks — old report headings stay recognisable.
@@ -1561,3 +1566,29 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-2105 · Backups are for whoever runs the server, set in `.env`, not a company screen — one file holds every company. Off until `BACKUP_PATH` and `BACKUP_KEY` are set.
 - T-2105 · Own file format on Node's AES-256-GCM (numbered chunks, scrypt key) — no new dependency, and a cut-short or reordered file is refused.
 - T-2105 · The outgoing mail folder is left out of backups — it holds one-time sign-in links. Restore refuses a database or folder that is not empty.
+
+## T-2201 to T-2204
+- T-2201 · Plan edits reach customers already on the plan: features and limits at once, the price from the next bill — one plan, one meaning; make a new plan to keep old customers on old terms.
+- T-2201 · The example plans are seeded as drafts at price 0 — final prices are the PO's, and a draft cannot be given to anyone.
+- T-2202 · Without a feature, old records stay readable and exportable; only GST figures close — no plan change may hide a customer's own books.
+- T-2202 · GST settings, rate classifications, unit mappings and rules are in every plan — each invoice needs them.
+- T-2202 · Subscription state is worked out from dates in SQL, not stored — a stored state goes stale when a job does not run.
+- T-2202 · The web portal treats an unknown plan as open — the server is what refuses, and a failed read must not lock anyone out.
+- T-2202 · Limits warn on screen at 80%, without emails — emails belong to the alerts feature.
+- T-2203 · Bills say "bill", not "tax invoice", and add tax only from a name and rate finance enters — the platform's own GST invoicing needs an accountant's advice.
+- T-2203 · Clients are counted on the day the bill is made — the simplest rule a firm can check for itself.
+- T-2203 · A stopped subscription that is paid later starts a new period that day; the stopped time is not billed.
+- T-2203 · Only unpaid bills can be cancelled, and their numbers are never reused.
+- T-2204 · A payment for the wrong amount or an already paid bill is kept as "unapplied" and logged — money is never dropped or guessed onto a bill.
+- T-2204 · A bad payment signature answers 400 — the address is public, so it is a malformed notification, not a permission problem.
+- T-2204 · Screens for customers exist in both portals (web for a company, admin for a partner) with their own copies of the small billing components — the portals share only primitives.
+- T-2202 · Review decisions and repeating drafts check the plan too, in the service — their routes carry only `company.view` or no route at all.
+- T-2202 · A stopped plan skips repeating profiles without pausing them — paying is enough to carry on.
+- T-2203 · An accountant in a client's books cannot see or cancel the client's own plan — what a client pays is its own business.
+- T-2203 · An upgrade from a free plan starts when its bill is paid, not at the next renewal — no paid time is lost; an unpaid upgrade bill never stops the free plan.
+- T-5301 · An alert goes to the people holding the waiting level's role; an owner who could stand in is told only when nobody holds it — owners would otherwise be told about every level.
+
+## T-5304
+- T-5304 · Word matching over the feature registry instead of pgvector — about 115 short guides, and no embedding model to run locally.
+- T-5304 · Steps are always copied from the guide, never written by the model — a wrong step in accounts is worse than no answer.
+- T-5304 · No permission key for asking — the answers are already limited by the person's own keys.

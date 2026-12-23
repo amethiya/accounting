@@ -29,7 +29,7 @@ describe('fixed assets', () => {
   it('refuses every call while the company has the feature off', async () => {
     const off = await h.company([]);
     const res = await off.get('/fixed-assets/assets');
-    expect([res.status, res.body.error.reason]).toEqual([403, 'MODULE_FEATURE_DISABLED']);
+    expect([res.status, res.body.error.reason]).toEqual([409, 'MODULE_FEATURE_DISABLED']);
   });
 
   it('creates a category from a template and its ledger under Fixed Assets', async () => {

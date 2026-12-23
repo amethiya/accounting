@@ -142,6 +142,8 @@ export function runRouteMatrix(opts: {
   routes: EnumeratedRoute[];
   /** `METHOD /url` -> keys the handler needs on top of the declared one. A role without them must be refused, but only it knows how far it gets. */
   extraKeys?: Readonly<Record<string, readonly PermissionKey[]>>;
+  /** `FORBIDDEN` reasons these routes' own handlers give AFTER the permission check passed, such as "platform staff only". */
+  handlerForbiddenReasons?: readonly string[];
 }): void {
   const tokenCache = new Map<string, string>();
 
@@ -287,7 +289,8 @@ export function runRouteMatrix(opts: {
           // likewise fine.
           expect(deniedByPermissionLayer, `${slug} holds "${key}" and must clear the permission layer (may still fail downstream for an unrelated reason); got ${res.status} ${JSON.stringify(res.body)}`).toBe(false);
           expect(res.status, `${slug} holds "${key}" and must not be rejected as unauthenticated; got 401 ${JSON.stringify(res.body)}`).not.toBe(401);
-          const deniedByAuthLayerGenerically = res.status === 403 && res.body?.error?.code === 'FORBIDDEN';
+          const deniedByAuthLayerGenerically =
+            res.status === 403 && res.body?.error?.code === 'FORBIDDEN' && !opts.handlerForbiddenReasons?.includes(res.body?.error?.reason as string);
           expect(
             deniedByAuthLayerGenerically,
             `${slug} holds "${key}" and must not be denied by rbac.plugin's generic FORBIDDEN family (a domain-specific 403 like COMPANY_FORBIDDEN is fine — this is specifically about the auth/permission layer); got ${res.status} ${JSON.stringify(res.body)}`,

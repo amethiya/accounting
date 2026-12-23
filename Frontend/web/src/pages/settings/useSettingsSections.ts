@@ -2,7 +2,7 @@ import { useCompanySettings } from '../../entities/company-settings/index.js';
 import { useActingContext } from '../../shared/hooks/useActingContext.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 
-export type SettingsSectionKey = 'company' | 'users' | 'access' | 'documents' | 'printing' | 'review' | 'approvals' | 'numbering' | 'features' | 'inventory' | 'language' | 'audit';
+export type SettingsSectionKey = 'company' | 'users' | 'access' | 'documents' | 'printing' | 'review' | 'approvals' | 'numbering' | 'features' | 'inventory' | 'language' | 'billing' | 'audit';
 
 export interface SettingsSection {
   path: string;
@@ -36,6 +36,8 @@ export function useSettingsSections(): readonly SettingsSection[] {
     { path: '/settings/features', key: 'features', show: canSettings && hasFeatures },
     { path: '/settings/inventory', key: 'inventory', show: canInventory && inventoryOn },
     { path: '/settings/language', key: 'language', show: canSettings },
+    // A firm working in the client's books neither sees nor picks what the client pays for.
+    { path: '/settings/billing', key: 'billing', show: canSettings && clientSide },
     { path: '/settings/audit', key: 'audit', show: canAudit },
   ];
 }

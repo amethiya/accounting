@@ -118,7 +118,11 @@
     "tds": "TDS and TCS",
     "budget": "Budgets",
     "imports": "Bringing in books",
-    "exports": "Taking books out"
+    "exports": "Taking books out",
+    "plans": "Plans and billing",
+    "loans": "Loans",
+    "crm": "Sales leads",
+    "company_group": "Group reports"
   },
   "entity": {
     "company": "Company",
@@ -157,7 +161,13 @@
     "tds_settings": "TDS settings",
     "budget": "Budget",
     "cost_centre": "Cost centre",
-    "book_import": "Old books import"
+    "book_import": "Old books import",
+    "subscription": "Subscription",
+    "billing_invoice": "Plan bill",
+    "loan": "Loan",
+    "lead": "Lead",
+    "lead_stage": "Lead stage",
+    "company_group": "Company group"
   },
   "action": {
     "documents_file_added": "File added",
@@ -248,7 +258,19 @@
     "imports_books_completed": "Old books brought in",
     "imports_books_discarded": "Import discarded",
     "imports_books_undone": "Import undone",
-    "exports_books_exported": "Books downloaded"
+    "exports_books_exported": "Books downloaded",
+    "plans_subscription_created": "Plan given to a customer",
+    "plans_subscription_changed": "Customer's plan changed",
+    "plans_subscription_ended": "Plan removed from a customer",
+    "plans_bill_issued": "Plan bill made",
+    "plans_bill_paid": "Plan bill paid",
+    "plans_bill_voided": "Plan bill cancelled",
+    "plans_bill_payment_unapplied": "Payment received but not matched to a bill",
+    "company_group_created": "Company group added",
+    "company_group_updated": "Company group edited",
+    "company_group_deleted": "Company group deleted",
+    "company_group_adjustment_created": "Group adjustment added",
+    "company_group_adjustment_deleted": "Group adjustment deleted"
   },
   "field": {
     "gstin": "GSTIN",

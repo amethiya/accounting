@@ -1,10 +1,12 @@
-import type { CompanyFeatureKey, Paginated } from '@books/shared';
+import type { CompanyFeatureKey, Paginated, ValidationCode } from '@books/shared';
 import { Decimal } from 'decimal.js';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 
 import type { AUDIT_ACTIONS } from './audit-contract.js';
 import { AppError } from './errors.js';
 import { HTTP_STATUS } from './http.js';
+import type { PermissionKey } from '../db/seeds/permission-matrix.js';
+import * as accounting from '../modules/accounting/accounting.service.js';
 import type { VoucherInput, VoucherLineInput } from '../modules/accounting/accounting.types.js';
 import { recordOn } from '../modules/audit/audit.service.js';
 import { requireCompanyScope } from '../modules/masters/masters.controller.js';
@@ -149,6 +151,52 @@ export async function assertMayPost(ctx: ModuleCtx): Promise<void> {
 
 export async function assertMayVoid(ctx: ModuleCtx): Promise<void> {
   await reviewService.assertPostedChangeAllowed(ctx, 'manual_voucher');
+}
+
+/** Undoes an entry this module posted. Nothing happens when the record never posted one. */
+export async function undoVoucher(ctx: ModuleCtx, module: string, voucherId: string | null, reason: string): Promise<void> {
+  if (!voucherId) return;
+  const voucher = await accounting.getVoucher(ctx, voucherId);
+  await accounting.voidVoucher(ctx, voucherId, { expectedVersion: voucher.version, reason, viaSourceModule: module });
+}
+
+/** For a call that does more than its route's permission covers, such as creating a record that also posts an entry. */
+export function requirePermission(ctx: Pick<ModuleCtx, 'permissions'>, permission: PermissionKey): void {
+  if (!ctx.permissions.has(permission)) throw new AppError('RBAC_PERMISSION_MISSING', { permission });
+}
+
+/** Points a refusal at one field of the request. */
+export const fieldError = (path: string, code: ValidationCode): AppError => new AppError('REQUEST_VALIDATION_FAILED', undefined, { fieldIssues: { [path]: [{ code }] } });
+
+type Db = Pick<ModuleCtx, 'client' | 'companyId'>;
+/** Rows of a query, camelCased by its own column aliases. */
+export async function many<T>(db: Pick<ModuleCtx, 'client'>, sql: string, params: unknown[]): Promise<T[]> {
+  return (await db.client.query(sql, params)).rows as T[];
+}
+export async function one<T>(db: Pick<ModuleCtx, 'client'>, sql: string, params: unknown[]): Promise<T | null> {
+  return (await many<T>(db, sql, params))[0] ?? null;
+}
+/** Inserts one company row. Table and column names come from the module's own code, never from a request. */
+export async function insertRow(db: Db, table: string, values: Record<string, unknown>): Promise<string> {
+  const cols = Object.keys(values);
+  const row = await one<{ id: string }>(
+    db,
+    `INSERT INTO ${table} (company_id, ${cols.join(', ')}) VALUES ($1, ${cols.map((_, i) => `$${i + 2}`).join(', ')}) RETURNING id`,
+    [db.companyId, ...Object.values(values)],
+  );
+  return row!.id;
+}
+/** Updates one company row and moves its version on. */
+export async function updateRow(db: Db, table: string, id: string, values: Record<string, unknown>): Promise<void> {
+  const cols = Object.keys(values);
+  await db.client.query(
+    `UPDATE ${table} SET ${[...cols.map((c, i) => `${c} = $${i + 3}`), 'version = version + 1', 'updated_at = now()'].join(', ')} WHERE company_id = $1 AND id = $2`,
+    [db.companyId, id, ...Object.values(values)],
+  );
+}
+/** Serialises work that reads and then writes the same record or register. */
+export async function lockOn(db: Db, what: string): Promise<void> {
+  await db.client.query('SELECT pg_advisory_xact_lock(hashtext($1))', [`${what}:${db.companyId}`]);
 }
 
 export type { VoucherInput };

@@ -4,6 +4,7 @@ import { serializerCompiler, validatorCompiler, type ZodTypeProvider } from 'fas
 import { API_PREFIX } from './config/constants.js';
 import { env } from './config/env.js';
 import { accountingRoutes } from './modules/accounting/accounting.routes.js';
+import { assistantRoutes } from './modules/assistant/assistant.routes.js';
 import { auditRoutes } from './modules/audit/audit.routes.js';
 import { authRoutes } from './modules/auth/auth.routes.js';
 import { bankingRoutes } from './modules/banking/banking.routes.js';
@@ -12,6 +13,8 @@ import { brandingRoutes } from './modules/branding/branding.routes.js';
 import { budgetsRoutes } from './modules/budgets/budgets.routes.js';
 import { clientPortalRoutes } from './modules/client-portal/client-portal.routes.js';
 import { clientRequestsRoutes } from './modules/client-requests/client-requests.routes.js';
+import { consolidationRoutes } from './modules/consolidation/consolidation.routes.js';
+import { crmRoutes } from './modules/crm/crm.routes.js';
 import { dashboardRoutes } from './modules/dashboard/dashboard.routes.js';
 import { documentsRoutes } from './modules/documents/documents.routes.js';
 import { expensesRoutes } from './modules/expenses/expenses.routes.js';
@@ -22,6 +25,7 @@ import { gstRoutes } from './modules/gst/gst.routes.js';
 import { healthRoutes } from './modules/health/health.routes.js';
 import { importsRoutes } from './modules/imports/imports.routes.js';
 import { inventoryRoutes } from './modules/inventory/inventory.routes.js';
+import { loansRoutes } from './modules/loans/loans.routes.js';
 import { mastersRoutes } from './modules/masters/masters.routes.js';
 import { notificationsRoutes } from './modules/notifications/notifications.routes.js';
 import { numberingRoutes } from './modules/numbering/numbering.routes.js';
@@ -38,6 +42,8 @@ import { reviewRoutes } from './modules/review/review.routes.js';
 import { salesRoutes } from './modules/sales/sales.routes.js';
 import { settingsRoutes } from './modules/settings/settings.routes.js';
 import { statementRoutes } from './modules/statement/statement.routes.js';
+import { billingPublicRoutes } from './modules/subscriptions/billing.public.routes.js';
+import { subscriptionsRoutes } from './modules/subscriptions/subscriptions.routes.js';
 import { tasksRoutes } from './modules/tasks/tasks.routes.js';
 import { tdsRoutes } from './modules/tds/tds.routes.js';
 import { tenancyEngagementRoutes } from './modules/tenancy/tenancy.engagements.routes.js';
@@ -46,6 +52,7 @@ import { usersRoutes } from './modules/users/users.routes.js';
 import { websiteLeadsRoutes } from './modules/website-leads/website-leads.routes.js';
 import { auditPlugin } from './plugins/audit.plugin.js';
 import { authPlugin } from './plugins/auth.plugin.js';
+import { entitlementPlugin } from './plugins/entitlement.plugin.js';
 import { errorHandlerPlugin } from './plugins/error-handler.plugin.js';
 import { rbacPlugin } from './plugins/rbac.plugin.js';
 import { securityPlugin } from './plugins/security.plugin.js';
@@ -86,6 +93,7 @@ export function buildApp(): FastifyInstance {
   void app.register(authPlugin);
   void app.register(tenancyPlugin);
   void app.register(rbacPlugin);
+  void app.register(entitlementPlugin);
 
   void app.register(healthRoutes, { prefix: API_PREFIX });
   void app.register(authRoutes, { prefix: API_PREFIX });
@@ -101,7 +109,9 @@ export function buildApp(): FastifyInstance {
   void app.register(numberingRoutes, { prefix: API_PREFIX });
   void app.register(reviewRoutes, { prefix: API_PREFIX });
   void app.register(approvalRulesRoutes, { prefix: API_PREFIX });
+  void app.register(assistantRoutes, { prefix: API_PREFIX });
   void app.register(budgetsRoutes, { prefix: API_PREFIX });
+  void app.register(consolidationRoutes, { prefix: API_PREFIX });
   void app.register(reviewQueueRoutes, { prefix: API_PREFIX });
   void app.register(inventoryRoutes, { prefix: API_PREFIX });
   void app.register(salesRoutes, { prefix: API_PREFIX });
@@ -127,8 +137,12 @@ export function buildApp(): FastifyInstance {
   void app.register(platformAnalyticsRoutes, { prefix: API_PREFIX });
   void app.register(partnersRoutes, { prefix: API_PREFIX });
   void app.register(websiteLeadsRoutes, { prefix: API_PREFIX });
-  // Specialist features: each answers 403 until the company switches it on.
+  // Specialist features: each answers 409 until the company switches it on.
   void app.register(fixedAssetsRoutes, { prefix: API_PREFIX });
+  void app.register(subscriptionsRoutes, { prefix: API_PREFIX });
+  void app.register(billingPublicRoutes, { prefix: API_PREFIX });
+  void app.register(loansRoutes, { prefix: API_PREFIX });
+  void app.register(crmRoutes, { prefix: API_PREFIX });
 
   return app;
 }

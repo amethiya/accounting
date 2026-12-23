@@ -55,6 +55,10 @@ const envSchema = z.object({
   BACKUP_DATABASE_URL: z.string().min(1).optional(),
   /** T-2105: the folder with pg_dump and pg_restore, when they are not on the PATH. */
   PG_BIN_PATH: z.string().min(1).optional(),
+  /** T-2204: how customers pay the platform online. `mock` = a test page where no money moves; ignored in production. */
+  PAYMENT_GATEWAY: z.enum(['none', 'mock']).default('none'),
+  /** Signs payment notifications. Optional for `mock`, which otherwise makes its own secret at every start. */
+  PAYMENT_WEBHOOK_SECRET: z.string().min(16).optional(),
 }).refine((e) => (e.BACKUP_PATH === undefined) === (e.BACKUP_KEY === undefined), { path: ['BACKUP_KEY'], message: 'BACKUP_PATH and BACKUP_KEY must be set together' });
 
 export type Env = z.infer<typeof envSchema>;

@@ -42,7 +42,7 @@ function authorDraft(item: ReviewItemRow, person: CompanyPerson) {
 }
 
 export async function reviewAlerts(client: PoolClient, event: ReviewDomainEvent): Promise<AlertDraft[]> {
-  if (!['submitted', 'returned', 'approved', 'reviewer_edited', 'commented'].includes(event.kind)) return [];
+  if (!['submitted', 'level_approved', 'returned', 'approved', 'reviewer_edited', 'commented'].includes(event.kind)) return [];
   const item = await reviewService.findItemForAlert(client, event.companyId, event.itemId);
   if (!item) return [];
   const people = await tenancyService.listCompanyPeople(client, event.companyId);
@@ -52,14 +52,19 @@ export async function reviewAlerts(client: PoolClient, event: ReviewDomainEvent)
   const key = (what: string): string => `review:${what}:${item.id}:${event.at}`;
 
   switch (event.kind) {
-    case 'submitted': {
+    case 'submitted':
+    case 'level_approved': {
       if (item.state !== 'submitted') return []; // approved, withdrawn or posted straight away: nothing waits
       const managing = item.route === 'practice' ? await tenancyService.getManagingEngagement(client, item.companyId) : null;
       const firmId = managing && managing.caFirmId === item.caFirmId ? managing.caFirmId : null;
-      return recipients
-        .reviewersOf(people, item.module, [item.submittedBy, item.createdBy], firmId)
-        .filter(notActor)
-        .map((p) => ({ ...reviewerDraft(item, p), kind: 'review_submitted', dedupeKey: key('submitted') }));
+      const reviewers = (among: CompanyPerson[]) => recipients.reviewersOf(among, item.module, [item.submittedBy, item.createdBy], firmId).filter(notActor);
+      // M20: with approval levels only the level now waiting is told; an owner standing in only when nobody holds its role.
+      const level = await reviewService.levelApprovers(client, item, managing, people);
+      const holders = level ? reviewers(people.filter((p) => level.holders.has(p.userId))) : reviewers(people);
+      const told = level && holders.length === 0 ? reviewers(people.filter((p) => level.standIns.has(p.userId))) : holders;
+      // One key per level, so a late job never tells the same people twice about the same level.
+      const dedupeKey = level ? `review:level:${item.id}:${item.submissionCount}:${item.approvalsDone}` : key('submitted');
+      return told.map((p) => ({ ...reviewerDraft(item, p), kind: 'review_submitted', dedupeKey }));
     }
     case 'returned':
       return author.map((p) => ({ ...authorDraft(item, p), kind: 'review_returned', dedupeKey: key('returned') }));

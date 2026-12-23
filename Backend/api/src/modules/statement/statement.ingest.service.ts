@@ -25,6 +25,7 @@ import { pool } from '../../db/client.js';
 import { ParserRejectedError, extractStatement } from '../../lib/parser-client.js';
 import { recordOn } from '../audit/audit.service.js';
 import * as mastersService from '../masters/masters.service.js';
+import { countStatementPages } from '../subscriptions/subscriptions.entitlements.js';
 import { setSessionVars } from '../tenancy/tenancy.session.js';
 
 /**
@@ -471,6 +472,9 @@ async function ingest(
   const appliedMapping = meta.appliedMapping;
   const mappingOrigin: StatementMappingOrigin | null =
     sourceKind === null ? null : (claimed.mappingOrigin ?? 'auto');
+
+  // Reading the same file again with other columns is not billed twice against the plan.
+  if (!(await uploadsRepo.wasReadBefore(client, companyId, uploadId))) await countStatementPages(client, companyId, meta.pageCount);
 
   await uploadsRepo.markParsed(client, companyId, uploadId, {
     parserUsed: meta.parserUsed,

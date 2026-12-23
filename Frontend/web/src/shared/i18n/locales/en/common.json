@@ -104,6 +104,13 @@
     "actions": "Actions",
     "disabledTitle": "{{name}} is switched off",
     "disabledBody": "Turn it on under Settings, Features to start using it. Nothing is lost when it is off.",
-    "openFeatures": "Open Features"
+    "openFeatures": "Open Features",
+    "item": "Item",
+    "searchItem": "Search items",
+    "quantity": "Quantity",
+    "rate": "Rate",
+    "state": "State",
+    "pickState": "Choose a state",
+    "total": "Total"
   }
 }

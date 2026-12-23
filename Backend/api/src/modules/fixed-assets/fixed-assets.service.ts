@@ -21,7 +21,7 @@ import { depreciationDue, taxBlock } from './fixed-assets.compute.js';
 import * as repo from './fixed-assets.repository.js';
 import { AUDIT_ACTIONS } from '../../common/audit-contract.js';
 import { AppError } from '../../common/errors.js';
-import { assertMayPost, assertMayVoid, assertRecordVersion, assertState, auditModule, found, money, nextCode, uniqueName, voucherLines, type ModuleCtx } from '../../common/module-kit.js';
+import { assertMayPost, assertMayVoid, assertRecordVersion, assertState, auditModule, found, money, nextCode, undoVoucher, uniqueName, voucherLines, type ModuleCtx } from '../../common/module-kit.js';
 import { addDays, financialYearOf } from '../accounting/accounting.rules.js';
 import * as accounting from '../accounting/accounting.service.js';
 import * as masters from '../masters/masters.service.js';
@@ -190,12 +190,6 @@ export async function postRun(ctx: ModuleCtx, body: DepreciationRunBody): Promis
   return found(await repo.findRun(ctx, runId));
 }
 
-async function voidOwnVoucher(ctx: ModuleCtx, voucherId: string | null, reason: string): Promise<void> {
-  if (!voucherId) return;
-  const voucher = await accounting.getVoucher(ctx, voucherId);
-  await accounting.voidVoucher(ctx, voucherId, { expectedVersion: voucher.version, reason, viaSourceModule: MODULE });
-}
-
 export async function undoRun(ctx: ModuleCtx, id: string, body: ReasonBody): Promise<DepreciationRunView> {
   await assertMayVoid(ctx);
   await repo.lockRegister(ctx);
@@ -203,7 +197,7 @@ export async function undoRun(ctx: ModuleCtx, id: string, body: ReasonBody): Pro
   assertRecordVersion(run.version, body.version);
   assertState(run.status === 'posted');
   if (!run.canUndo) throw new AppError('ASSET_RUN_NOT_LATEST');
-  await voidOwnVoucher(ctx, run.voucherId, body.reason);
+  await undoVoucher(ctx, MODULE, run.voucherId, body.reason);
   await repo.voidRun(ctx, id, body.reason);
   await auditModule(ctx, AUDIT_ACTIONS.DEPRECIATION_UNDONE, 'depreciation_run', id, { to: run.toDate, amount: run.total, reason: body.reason });
   return found(await repo.findRun(ctx, id));
@@ -257,7 +251,7 @@ export async function undoDisposal(ctx: ModuleCtx, id: string, body: ReasonBody)
   const asset = found(await repo.findAsset(ctx, id));
   assertRecordVersion(asset.version, body.version);
   assertState(asset.status === 'disposed');
-  await voidOwnVoucher(ctx, asset.disposalVoucherId, body.reason);
+  await undoVoucher(ctx, MODULE, asset.disposalVoucherId, body.reason);
   await repo.clearDisposal(ctx, id, ctx.actor.userId);
   await auditModule(ctx, AUDIT_ACTIONS.ASSET_DISPOSAL_UNDONE, 'fixed_asset', id, { code: asset.code, reason: body.reason });
   return getAsset(ctx, id);

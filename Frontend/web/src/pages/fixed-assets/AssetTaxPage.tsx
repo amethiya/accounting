@@ -5,13 +5,9 @@ import { useState } from 'react';
 import { getTaxBlocks, setTaxOpening } from '../../shared/api/fixed-assets.js';
 import { useModuleMutation, useModuleQuery } from '../../shared/hooks/useModuleData.js';
 import { useAssetsTranslation } from '../../shared/i18n/index.js';
+import { yearOptions } from '../../shared/lib/financial-years.js';
 import { formatMoney } from '../../shared/lib/money.js';
 import { Alert, ApiErrorState, Button, Can, Drawer, PlainTable, RecordForm, Select, col, toast } from '../../shared/ui/index.js';
-
-const YEARS_BACK = 6;
-
-/** The same day of the year, `n` years earlier. */
-const yearsBefore = (iso: string, n: number): string => `${Number(iso.slice(0, 4)) - n}${iso.slice(4)}`;
 
 /** `/fixed-assets/income-tax`: the block-wise income-tax working of one year. Calculation only. */
 export function AssetTaxPage() {
@@ -22,16 +18,14 @@ export function AssetTaxPage() {
   const query = useModuleQuery(['assets', 'tax', year ?? 'current'], (signal) => getTaxBlocks(year, signal));
   const save = useModuleMutation(setTaxOpening);
   if (query.isError) return <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('assets:tab.tax')} />;
-  const start = current.data?.fyStart;
-  const label = (iso: string) => `${iso.slice(0, 4)}-${String((Number(iso.slice(0, 4)) + 1) % 100).padStart(2, '0')}`;
-  const years = start ? Array.from({ length: YEARS_BACK }, (_, i) => yearsBefore(start, i)) : [];
+  const years = yearOptions(current.data?.fyStart);
   const report = query.data;
 
   return (
     <div className="flex flex-col gap-4">
       <Alert tone="info" title={t('assets:tax.intro')} />
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <Select aria-label={t('assets:tax.year')} className="w-40" options={years.map((y) => ({ value: y, label: label(y) }))} value={report?.fyStart ?? ''} onValueChange={setYear} />
+        <Select aria-label={t('assets:tax.year')} className="w-40" options={years} value={report?.fyStart ?? ''} onValueChange={setYear} />
         <Can permission="fixedassets.edit">
           <Button variant="secondary" onClick={() => setEditing(true)}>
             {t('assets:tax.setOpening')}
@@ -69,7 +63,7 @@ export function AssetTaxPage() {
             setEditing(false);
           }}
           fields={[
-            { name: 'fyStart', label: t('assets:tax.year'), kind: 'select', required: true, options: years.map((y) => ({ value: y, label: label(y) })) },
+            { name: 'fyStart', label: t('assets:tax.year'), kind: 'select', required: true, options: years },
             { name: 'rate', label: t('assets:field.taxRate'), kind: 'text', required: true, maxLength: 8 },
             { name: 'opening', label: t('assets:tax.opening'), kind: 'money', required: true },
           ]}
