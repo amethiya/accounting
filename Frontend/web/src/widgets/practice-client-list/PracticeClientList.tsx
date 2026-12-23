@@ -253,7 +253,7 @@ export function PracticeClientList({ firmId, firmName }: PracticeClientListProps
         <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('practice:clients.loadError')} />
       ) : (
         <>
-          <div className={cn('overflow-hidden rounded-lg border border-border bg-surface shadow-card transition-opacity duration-fast ease-standard', refining && 'opacity-60')} aria-busy={refining}>
+          <div className={cn('transition-opacity duration-fast ease-standard', refining && 'opacity-60')} aria-busy={refining}>
             <DataTable
               tableId="practice.clients"
               columnChooser

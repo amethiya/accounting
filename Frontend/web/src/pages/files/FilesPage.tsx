@@ -199,7 +199,7 @@ export function FilesPage() {
         <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('files:what')} />
       ) : (
         <>
-          <div className="rounded-lg border border-border bg-surface shadow-card">
+          <div>
             <DataTable
               tableId="files.list"
               columnChooser

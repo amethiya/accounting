@@ -24,6 +24,7 @@ import {
   cn,
   toast,
 } from '../../shared/ui/index.js';
+import type { StatCardTone } from '../../shared/ui/index.js';
 import { PracticeGstTable } from '../../widgets/practice-gst-table/index.js';
 import type { PracticeGstTarget } from '../../widgets/practice-gst-table/index.js';
 
@@ -39,6 +40,7 @@ const TILES: { key: keyof Summary; filter: PracticeGstStatusFilter | null; icon:
   { key: 'clients', filter: null, icon: Users },
 ];
 const FILTER_ORDER: PracticeGstStatusFilter[] = ['overdue', 'unfiled', 'pending', 'prepared', 'filed', 'gstr1_filed', 'gstr3b_filed', 'not_registered'];
+const GST_TONE: Record<string, StatCardTone> = { overdue: 'danger', pending: 'warning', gstr1Filed: 'success', gstr3bFiled: 'success', notRegistered: 'info', clients: 'primary' };
 const ALL = 'all';
 
 const TARGET_PATH: Record<Exclude<PracticeGstTarget, 'home'>, string> = { gst: '/gst', gstr1: '/gst/gstr1', gstr3b: '/gst/gstr3b' };
@@ -141,13 +143,13 @@ export function PracticeGstPage() {
           <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
             {TILES.map(({ key, filter, icon }) => {
               const active = filter !== null && status === filter;
-              const danger = key === 'overdue' && summary !== undefined && summary.overdue > 0;
               return (
                 <StatCard
                   key={key}
                   label={t(`gst:practice.tile.${key}`)}
                   icon={icon}
-                  value={summary ? <span className={danger ? 'text-danger' : undefined}>{summary[key]}</span> : '—'}
+                  tone={GST_TONE[key]}
+                  value={summary ? summary[key] : '—'}
                   loading={!summary}
                   onClick={() => setStatus(active ? null : filter)}
                   className={active ? 'ring-2 ring-primary' : ''}

@@ -1,7 +1,8 @@
 import { PRACTICE_YEAR_END_FILTERS } from '@books/shared';
 import type { PracticeYearEndFilter, PracticeYearEndResponse, PracticeYearEndRow } from '@books/shared';
 import type { ColumnDef } from '@tanstack/react-table';
-import { CalendarCheck } from 'lucide-react';
+import { BookX, CalendarCheck, FileCheck2, FileClock, LockKeyhole, LockKeyholeOpen, Users } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 
@@ -31,12 +32,21 @@ import {
   toast,
   useMediaQuery,
 } from '../../shared/ui/index.js';
+import type { StatCardTone } from '../../shared/ui/index.js';
 
 const ALL = 'all';
 const PAGE_SIZE = 50;
 /** The year in progress and the five before it. */
 const YEARS_OFFERED = 6;
 
+const TILE_LOOK: Record<'clients' | PracticeYearEndFilter, { icon: LucideIcon; tone: StatCardTone }> = {
+  clients: { icon: Users, tone: 'primary' },
+  closed: { icon: LockKeyhole, tone: 'success' },
+  open: { icon: LockKeyholeOpen, tone: 'warning' },
+  exported: { icon: FileCheck2, tone: 'success' },
+  provisional_only: { icon: FileClock, tone: 'info' },
+  no_books: { icon: BookX, tone: 'warning' },
+} as Record<'clients' | PracticeYearEndFilter, { icon: LucideIcon; tone: StatCardTone }>;
 const TILES: readonly { key: 'clients' | PracticeYearEndFilter; filter: PracticeYearEndFilter | null; count: keyof PracticeYearEndResponse['summary'] }[] = [
   { key: 'clients', filter: null, count: 'clients' },
   { key: 'closed', filter: 'closed', count: 'closed' },
@@ -171,6 +181,7 @@ export function PracticeYearEndBoard({ firmId }: { firmId: string }) {
         {TILES.map((tile) => (
           <li key={tile.key} aria-current={status === tile.filter ? 'true' : undefined}>
             <StatCard
+              {...TILE_LOOK[tile.key]}
               label={t(`practice:yearEnd.tile.${tile.key as 'clients' | 'closed' | 'open' | 'exported' | 'provisional_only' | 'no_books'}`)}
               value={data ? data.summary[tile.count] : '—'}
               loading={query.isPending}

@@ -423,7 +423,7 @@ export function DataTable<T>({
                     <th
                       scope="col"
                       className={cn(
-                        "sticky top-0 z-20 w-10 bg-header px-2",
+                        "sticky top-0 z-20 w-10 bg-header px-2 text-header-foreground",
                         headH,
                       )}
                     >

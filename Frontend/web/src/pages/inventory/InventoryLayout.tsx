@@ -32,7 +32,8 @@ export function InventoryLayout() {
 
   if (summary.data && !summary.data.inventoryEnabled) {
     return (
-      <div className="flex min-h-[50vh] items-center justify-center">
+      <div className="flex flex-col gap-6">
+        <PageHeader icon={Boxes} title={page.title} description={page.description} />
         <EmptyState
           title={t('inventory:disabled.title')}
           description={t('inventory:disabled.body')}
@@ -63,6 +64,9 @@ export function InventoryLayout() {
   if ((pathname.startsWith('/inventory/godowns') || pathname.startsWith('/inventory/transfers')) && summary.data && !multiGodown) {
     return <Navigate to="/inventory/stock" replace />;
   }
+
+  // A document's own page draws its own title band.
+  if (/^\/inventory\/(adjustments|transfers)\/./.test(pathname)) return <Outlet />;
 
   // One primary action per view, by tab and permission (T-4012 D1); on the list pages only, not on an entry or detail page.
   const primary =

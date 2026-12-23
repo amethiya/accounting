@@ -1,6 +1,6 @@
 import { SlidersHorizontal, X } from 'lucide-react';
 import { Children, Fragment, isValidElement, useState } from 'react';
-import type { ReactElement, ReactNode } from 'react';
+import type { ReactElement, ReactNode, Ref } from 'react';
 
 import { Button } from './Button.js';
 import { Popover, PopoverContent, PopoverTrigger } from './Popover.js';
@@ -27,7 +27,7 @@ export interface FilterChip {
 }
 
 export interface FilterBarProps {
-  search?: { value: string; onChange: (value: string) => void; placeholder?: string };
+  search?: { value: string; onChange: (value: string) => void; placeholder?: string; label?: string; inputRef?: Ref<HTMLInputElement> };
   /**
    * Filter controls. They live behind one Filters button: a panel under it from md, a Sheet below. Each control's
    * `aria-label` is shown above it. A `SegmentedControl` stays in the row, since it switches the list like tabs do.
@@ -83,6 +83,8 @@ export function FilterBar({
       value={search.value}
       onChange={search.onChange}
       placeholder={search.placeholder}
+      {...(search.label ? { 'aria-label': search.label } : {})}
+      {...(search.inputRef ? { ref: search.inputRef } : {})}
       className="w-full md:w-72"
     />
   ) : null;

@@ -24,8 +24,8 @@ export function PlansFrame({ tab, title, action, children }: { tab: keyof typeof
   const header = (
     <PageHeader
       icon={Wallet}
-      title={title ?? t('title')}
-      {...(title ? {} : { description: t(seller === 'partner' ? 'partnerDescription' : 'description') })}
+      title={title ?? t(`page.${tab}.title`)}
+      {...(title ? {} : { description: t(`page.${tab}.description`) })}
       {...(action ? { primaryAction: action } : {})}
       tabs={
         <TabNav role="navigation" aria-label={t('tabs.label')}>

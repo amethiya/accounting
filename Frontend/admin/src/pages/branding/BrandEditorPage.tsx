@@ -196,7 +196,7 @@ function BrandEditor({ initial }: { initial: BrandDetail }) {
 
   const status = (
     <div className="flex flex-wrap items-center gap-2">
-      {base.isPlatformDefault ? <StatusChip tone="info" size="sm">{t('branding:list.platformDefault')}</StatusChip> : null}
+      {base.isPlatformDefault ? <StatusChip tone="info" size="sm" dot={false}>{t('branding:list.platformDefault')}</StatusChip> : null}
       <StatusChip tone={archived ? 'neutral' : 'success'} size="sm">
         {t(archived ? 'branding:status.archived' : 'branding:status.active')}
       </StatusChip>

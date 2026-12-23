@@ -136,7 +136,7 @@ export function RepeatingWorkPage() {
         </SectionCard>
       ) : null}
 
-      <div className="rounded-lg border border-border bg-surface shadow-card">
+      <div>
         <DataTable
           tableId="practice.tasks.rules"
           density="compact"

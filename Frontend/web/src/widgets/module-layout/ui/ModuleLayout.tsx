@@ -52,7 +52,8 @@ export function ModuleLayout({ feature, icon, title, description, tabs, actions 
   if (defaults.isPending) return <Skeleton className="h-24 w-full" />;
   if (defaults.data && defaults.data.features.find((f) => f.key === feature)?.enabled !== true) {
     return (
-      <div className="flex min-h-[50vh] items-center justify-center">
+      <div className="flex flex-col gap-6">
+        <PageHeader icon={icon} title={page.title} description={page.description} />
         <EmptyState
           icon={icon}
           title={t('record.disabledTitle', { name: title })}
