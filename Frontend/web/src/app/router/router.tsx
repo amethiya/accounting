@@ -101,6 +101,8 @@ const loadManufacturing = () => import('../../pages/manufacturing/index.js');
 const loadPos = () => import('../../pages/pos/index.js');
 const loadFx = () => import('../../pages/multicurrency/index.js');
 const loadStatement = () => import('../../pages/statement/index.js');
+const loadPapers = () => import('../../pages/papers/index.js');
+const loadPracticePapers = () => import('../../pages/practice-papers/index.js');
 const loadFiles = () => import('../../pages/files/index.js');
 const loadRequests = () => import('../../pages/requests/index.js');
 const loadSubmissions = () => import('../../pages/submissions/index.js');
@@ -336,6 +338,10 @@ const StatementLayout = page(loadStatement, 'StatementLayout');
 const TransactionsPage = page(loadStatement, 'TransactionsPage');
 const UploadsPage = page(loadStatement, 'UploadsPage');
 const SubmissionsPage = page(loadSubmissions, 'SubmissionsPage');
+const PapersPage = page(loadPapers, 'PapersPage');
+const PracticePapersLayout = page(loadPracticePapers, 'PracticePapersLayout');
+const PracticeInboxPage = page(loadPracticePapers, 'PracticeInboxPage');
+const PracticeCustomersPage = page(loadPracticePapers, 'PracticeCustomersPage');
 const FilesPage = page(loadFiles, 'FilesPage');
 const RequestsPage = page(loadRequests, 'RequestsPage');
 const RequestPage = page(loadRequests, 'RequestPage');
@@ -780,6 +786,16 @@ const router = createBrowserRouter([
           { index: true, element: <RequestsPage /> },
           { path: ':id', element: <RequestPage /> },
         ],
+      },
+      {
+        path: 'papers',
+        element: (
+          <RequireMode mode="company">
+            <RequirePermission permission="portal.view">
+              <PapersPage />
+            </RequirePermission>
+          </RequireMode>
+        ),
       },
       {
         path: 'files',
@@ -1411,6 +1427,20 @@ const router = createBrowserRouter([
             </RequireMode>
           </RequirePermission>
         ),
+      },
+      {
+        path: 'practice/papers',
+        element: (
+          <RequirePermission permission="portal.view">
+            <RequireMode mode="practice">
+              <PracticePapersLayout />
+            </RequireMode>
+          </RequirePermission>
+        ),
+        children: [
+          { index: true, element: <PracticeInboxPage /> },
+          { path: 'customers', element: <PracticeCustomersPage /> },
+        ],
       },
       {
         path: 'practice/review',

@@ -3,6 +3,7 @@ import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import { RequireAuth } from './RequireAuth.js';
 import { LoginPage } from '../../pages/auth/LoginPage.js';
 import { BrandEditorPage, BrandListPage, NewBrandPage } from '../../pages/branding/index.js';
+import { BusinessesPage, FirmPage, FirmsPage, UsagePage, UsersPage } from '../../pages/customers/index.js';
 import { FeatureDirectoryPage } from '../../pages/feature-directory/index.js';
 import { NewPartnerPage, PartnerDetailPage, PartnerListPage } from '../../pages/partners/index.js';
 import { BillingSettingsPage, BillsPage, CustomerDetailPage, CustomersPage, MyPlanPage, PlanEditorPage, PlanListPage } from '../../pages/plans/index.js';
@@ -30,6 +31,11 @@ const router = createBrowserRouter([
     ),
     children: [
       { index: true, element: <PlatformOverviewPage /> },
+      { path: 'firms', element: <FirmsPage /> },
+      { path: 'firms/:firmId', element: <FirmPage /> },
+      { path: 'businesses', element: <BusinessesPage /> },
+      { path: 'users', element: <UsersPage /> },
+      { path: 'usage', element: <UsagePage /> },
       { path: 'features', element: <FeatureDirectoryPage /> },
       { path: 'plans', element: <PlanListPage /> },
       { path: 'plans/mine', element: <MyPlanPage /> },

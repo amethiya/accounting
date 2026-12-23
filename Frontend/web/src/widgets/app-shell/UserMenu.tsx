@@ -1,3 +1,4 @@
+import { emailToLoginId } from '@books/shared';
 import { ChevronDown, LayoutGrid, LifeBuoy, LogOut, UserCog } from 'lucide-react';
 import { lazy, Suspense, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -84,7 +85,7 @@ export function UserMenu() {
         <DropdownMenuContent align="end" className="w-64">
           <div className="flex flex-col gap-0.5 px-2 py-2" data-testid="user-menu-header">
             <p className="truncate text-sm font-semibold text-text">{user?.fullName ?? t('userMenu.account')}</p>
-            {user ? <p className="truncate text-xs text-text-muted">{user.email}</p> : null}
+            {user ? <p className="truncate text-xs text-text-muted">{emailToLoginId(user.email)}</p> : null}
             {via ? <p className="truncate text-xs text-text-subtle">{t('userMenu.actingVia', { name: via.name })}</p> : null}
           </div>
           <DropdownMenuSeparator />

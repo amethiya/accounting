@@ -102,6 +102,8 @@ export const caFirmClients = pgTable(
     statusChangedBy: uuid('status_changed_by').references(() => users.id),
     createdBy: uuid('created_by').references(() => users.id),
     partnerId: uuid('partner_id').notNull(),
+    /** How big this customer is to the firm: small, medium or large. */
+    size: text('size'),
   },
   (table) => [
     uniqueIndex('ca_firm_clients_id_firm_company_key').on(table.id, table.caFirmId, table.companyId),

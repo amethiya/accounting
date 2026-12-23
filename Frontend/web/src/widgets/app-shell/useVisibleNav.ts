@@ -1,5 +1,7 @@
+import { hasPortalLook } from '@books/shared';
+
 import { useNavFeatureGates } from './navGates.js';
-import { NAV_SECTIONS } from './navTree.js';
+import { NAV_SECTIONS, PORTAL_LEAVES } from './navTree.js';
 import type { NavLeaf, NavSection } from './navTree.js';
 import { modeOf } from '../../shared/hooks/useActingContext.js';
 import { useSessionStore } from '../../shared/model/session.store.js';
@@ -26,8 +28,10 @@ export function useVisibleNav(): VisibleNavSection[] {
 
   if (status !== 'authenticated' || contextStatus !== 'ready') return [];
   const mode = modeOf(context);
+  const portal = mode === 'company' && hasPortalLook((key) => permissions.includes(key));
 
   const leafVisible = (section: NavSection, leaf: NavLeaf): boolean => {
+    if (portal && !PORTAL_LEAVES.has(leaf.id)) return false;
     const leafMode = leaf.mode ?? section.mode;
     if (leafMode !== 'any' && leafMode !== mode) return false;
     if (leaf.clientSideOnly && via?.scopeType !== 'company' && via?.scopeType !== 'platform') return false;

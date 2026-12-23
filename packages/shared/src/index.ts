@@ -7,6 +7,7 @@ export * from './consolidation/index.js';
 export * from './custom-roles/index.js';
 export * from './client-portal/index.js';
 export * from './company/index.js';
+export * from './customer-portal/index.js';
 export * from './dashboard/index.js';
 export * from './documents/settle-split.js';
 export * from './error-reasons.js';

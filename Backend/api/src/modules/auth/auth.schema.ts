@@ -1,4 +1,4 @@
-import { localeCode, passwordPolicy } from '@books/shared';
+import { localeCode, loginIdToEmail, passwordPolicy } from '@books/shared';
 import { z } from 'zod';
 
 /**
@@ -14,8 +14,11 @@ import { z } from 'zod';
 const passwordSchema = passwordPolicy;
 
 export const loginBody = z.object({
-  email: z.string().trim().toLowerCase().email(),
+  /** An email, or a mobile number for a customer who signs in with one. */
+  email: z.string().trim().min(1).max(254).transform(loginIdToEmail).pipe(z.string().email()),
   password: z.string().min(1),
+  /** The person's own password, sent with a starting password someone else made (`AUTH_PASSWORD_CHANGE_REQUIRED`). */
+  newPassword: passwordSchema.optional(),
   /** Present only when the account has MFA enabled; otherwise omitted. */
   mfaCode: z.string().trim().min(1).optional(),
 });

@@ -3,7 +3,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { DataTable } from './DataTable.js';
-import type { SortState } from './DataTable.js';
+import type { SortState } from './sorting.js';
 
 interface Customer {
   id: string;

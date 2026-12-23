@@ -271,6 +271,37 @@ export async function ageingByClient(client: PoolClient, scope: QueueScope): Pro
   }));
 }
 
+/** T-2731: documents a reviewer approved per month (India time) since `from`, under the same visibility predicate as `summarise`. */
+export async function approvedByMonth(client: PoolClient, scope: QueueScope, from: string): Promise<{ month: string; count: number }[]> {
+  const p = new Params();
+  const firm = p.add(scope.firmId);
+  const clauses = [
+    `review_items.state IN ('approved', 'posted', 'voided')`,
+    `review_items.decided_at >= ${p.add(from)}::date::timestamp AT TIME ZONE 'Asia/Kolkata'`,
+    ...scopeClauses(p, firm, scope),
+  ];
+  const { rows } = await client.query<{ month: string; count: number }>(
+    `SELECT to_char(review_items.decided_at AT TIME ZONE 'Asia/Kolkata', 'YYYY-MM') AS month, count(*)::int AS count
+       FROM review_items WHERE ${clauses.join(' AND ')} GROUP BY 1`,
+    p.values,
+  );
+  return rows;
+}
+
+/** T-2731: the clients that sent the most documents since `from`, under the same visibility predicate. */
+export async function submittedByClient(client: PoolClient, scope: QueueScope, from: string, limit: number): Promise<{ id: string; name: string; count: number }[]> {
+  const p = new Params();
+  const firm = p.add(scope.firmId);
+  const clauses = [`review_items.submitted_at >= ${p.add(from)}::date::timestamp AT TIME ZONE 'Asia/Kolkata'`, ...scopeClauses(p, firm, scope)];
+  const { rows } = await client.query<{ id: string; name: string; count: number }>(
+    `SELECT c.id, c.name, count(*)::int AS count
+       FROM review_items JOIN companies c ON c.id = review_items.company_id
+      WHERE ${clauses.join(' AND ')} GROUP BY c.id, c.name ORDER BY count(*) DESC, c.name, c.id LIMIT ${p.add(limit)}`,
+    p.values,
+  );
+  return rows;
+}
+
 export interface ClientFacetFilter {
   firmId: string;
   userId: string;
