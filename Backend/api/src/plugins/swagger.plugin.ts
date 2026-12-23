@@ -28,7 +28,7 @@ export const swaggerPlugin: FastifyPluginAsync = fp(async (app) => {
   await app.register(swagger, {
     openapi: {
       info: {
-        title: 'BooksERP API',
+        title: 'Vitta - Finance API',
         description: 'Multi-tenant accounting ERP backend (Phase 1 scaffolding).',
         version: API_VERSION,
       },

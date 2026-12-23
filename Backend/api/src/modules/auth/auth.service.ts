@@ -440,7 +440,7 @@ export interface MfaEnrollResult {
 export async function enrollMfa(userId: string, email: string): Promise<MfaEnrollResult> {
   const secret = authenticator.generateSecret();
   await repo.setMfaSecret(userId, encryptMfaSecret(secret));
-  const otpauthUrl = authenticator.keyuri(email, 'BooksERP', secret);
+  const otpauthUrl = authenticator.keyuri(email, (await repo.getPlatformBrandName()) ?? 'Vitta - Finance', secret);
   return { otpauthUrl, secret };
 }
 

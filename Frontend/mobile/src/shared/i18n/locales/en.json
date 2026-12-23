@@ -16,7 +16,7 @@
     }
   },
   "testBuild": {
-    "server": "Server address", "serverHelp": "Test version only. The address of the computer running BooksERP, for example 192.168.1.5.",
+    "server": "Server address", "serverHelp": "Test version only. The address of the computer running Vitta - Finance, for example 192.168.1.5.",
     "serverRequired": "Enter the server address, for example 192.168.1.5."
   },
   "workspace": {
