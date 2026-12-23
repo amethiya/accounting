@@ -3,6 +3,92 @@ import type { FeatureEntry } from '../../types.js';
 
 export const practiceEntries: FeatureEntry[] = [
   webEntry({
+    id: 'web.practice.overview',
+    category: 'practice',
+    mode: 'practice',
+    route: '/practice/overview',
+    allOf: ['company.view'],
+    related: ['web.practice.clients', 'web.practice.statements', 'web.practice.yearEnd'],
+    en: {
+      title: 'Client overview',
+      description: 'Every client in one table: reviews, requests, tasks, GST returns, bank statements and year end, the most urgent first.',
+      synonyms: [
+        'all clients at a glance',
+        'client status table',
+        'clients that need attention',
+        'client dashboard',
+        'ca workspace',
+        'client progress report',
+        'export client data',
+        'download client books',
+        'clients with no staff',
+      ],
+      guide: {
+        steps: [
+          'Open Client overview from the left menu in practice mode.',
+          'Choose a tile, such as Needs attention, to list only those clients. Choose it again to see everyone.',
+          'Choose a number in a row to see those reviews, requests or tasks for that client.',
+          'Choose Open books to work inside a client.',
+          "To take one client's data out, open the row menu and choose Export data. Pick the software and the dates, then Download.",
+        ],
+        tips: ['A dash means that part does not apply to the client, or your role does not include it.', 'You see the clients you are assigned to. The firm owner sees all of them.'],
+      },
+    },
+    hi: {
+      title: 'क्लाइंट ओवरव्यू',
+      description: 'हर क्लाइंट एक ही तालिका में: समीक्षा, अनुरोध, कार्य, GST रिटर्न, बैंक स्टेटमेंट और वर्ष समापन, सबसे ज़रूरी पहले।',
+      synonyms: ['सभी क्लाइंट की स्थिति', 'किस क्लाइंट पर ध्यान दें', 'sabhi client ek saath', 'client ka data export', 'क्लाइंट का डेटा डाउनलोड'],
+      guide: {
+        steps: [
+          'प्रैक्टिस मोड में बाएँ मेन्यू से क्लाइंट ओवरव्यू खोलें।',
+          'सिर्फ़ वही क्लाइंट देखने के लिए कोई टाइल चुनें, जैसे “ध्यान चाहिए”। सभी को देखने के लिए उसे फिर से चुनें।',
+          'पंक्ति में किसी संख्या को चुनकर उस क्लाइंट की समीक्षा, अनुरोध या कार्य देखें।',
+          'क्लाइंट में काम करने के लिए “बही खोलें” चुनें।',
+          'एक क्लाइंट का डेटा निकालने के लिए पंक्ति के मेन्यू से “डेटा एक्सपोर्ट करें” चुनें। सॉफ़्टवेयर और तारीखें चुनें, फिर डाउनलोड करें।',
+        ],
+        tips: ['डैश का मतलब है कि वह हिस्सा क्लाइंट पर लागू नहीं, या आपकी भूमिका में शामिल नहीं।', 'आपको सौंपे गए क्लाइंट दिखते हैं। फ़र्म के मालिक को सभी दिखते हैं।'],
+      },
+    },
+  }),
+  webEntry({
+    id: 'web.practice.statements',
+    category: 'practice',
+    mode: 'practice',
+    route: '/practice/statements',
+    allOf: ['statement.create'],
+    related: ['web.practice.overview'],
+    en: {
+      title: 'Bank statements for many clients',
+      description: 'Upload bank statements of several clients in one go and see which files need a look.',
+      synonyms: ['bulk upload bank statements', 'upload statements for all clients', 'many clients bank statement', 'multiple statements at once', 'batch statement upload', 'client bank statements'],
+      guide: {
+        steps: [
+          'Open Client overview, then choose Upload bank statements.',
+          'Drag in up to 50 files, or click to browse.',
+          'Check the client and bank account of each file. They are guessed from the file name when it holds the client name or the account number.',
+          'Type the password for a locked PDF, then choose Upload.',
+          'Watch the list below. Open a file in its client when it needs fixing.',
+        ],
+        tips: ['Name files with the client name and the last four digits of the account, and most will be matched for you.', 'One file that fails does not stop the others.'],
+      },
+    },
+    hi: {
+      title: 'कई क्लाइंट के बैंक स्टेटमेंट',
+      description: 'कई क्लाइंट के बैंक स्टेटमेंट एक साथ अपलोड करें और देखें किन फ़ाइलों को देखना है।',
+      synonyms: ['एक साथ बैंक स्टेटमेंट अपलोड', 'sabhi client ke statement upload', 'bulk statement upload', 'कई स्टेटमेंट एक साथ'],
+      guide: {
+        steps: [
+          'क्लाइंट ओवरव्यू खोलें, फिर “बैंक स्टेटमेंट अपलोड करें” चुनें।',
+          '50 फ़ाइलों तक खींचकर डालें, या चुनने के लिए क्लिक करें।',
+          'हर फ़ाइल का क्लाइंट और बैंक खाता जाँचें। फ़ाइल के नाम में क्लाइंट का नाम या खाता संख्या हो तो अनुमान लग जाता है।',
+          'लॉक PDF का पासवर्ड लिखें, फिर अपलोड करें।',
+          'नीचे की सूची देखें। जिस फ़ाइल को ठीक करना हो उसे क्लाइंट में खोलें।',
+        ],
+        tips: ['फ़ाइल के नाम में क्लाइंट का नाम और खाते के अंतिम चार अंक रखें, तो ज़्यादातर अपने आप मिल जाएँगी।', 'एक फ़ाइल रुकने से बाकी नहीं रुकतीं।'],
+      },
+    },
+  }),
+  webEntry({
     id: 'web.practice.clients',
     category: 'practice',
     mode: 'practice',

@@ -13,6 +13,7 @@ import {
   LayoutDashboard,
   MessageCircleQuestion,
   Landmark,
+  LayoutList,
   ListTodo,
   MessagesSquare,
   Package,
@@ -108,6 +109,7 @@ export type NavLeafId =
   | 'tdsOverview'
   | 'tdsParties'
   | 'tdsSettings'
+  | 'practiceOverview'
   | 'practiceClients'
   | 'practiceReview'
   | 'practiceGst'
@@ -371,6 +373,7 @@ export const NAV_SECTIONS: NavSection[] = [
     icon: Users,
     mode: 'practice',
     items: [
+      { id: 'practiceOverview', path: '/practice/overview', icon: LayoutList, permission: 'company.view', matchPrefixes: ['/practice/statements'] },
       { id: 'practiceClients', path: '/practice/clients', permission: 'company.view' },
       { id: 'practiceReview', path: '/practice/review', permission: 'company.view', badge: 'reviewCount' },
       { id: 'practiceGst', path: '/practice/gst', icon: BadgeIndianRupee, permission: 'company.view' },

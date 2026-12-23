@@ -12,6 +12,7 @@ import type bookImport from './locales/en/bookImport.json';
 import type billing from './locales/en/billing.json';
 import type brand from './locales/en/brand.json';
 import type company from './locales/en/company.json';
+import type clientOverview from './locales/en/clientOverview.json';
 import type common from './locales/en/common.json';
 import type dashboard from './locales/en/dashboard.json';
 import type enums from './locales/en/enums.json';
@@ -65,6 +66,7 @@ declare module 'i18next' {
       masters: typeof masters;
       notifications: typeof notifications;
       practice: typeof practice;
+      clientOverview: typeof clientOverview;
       statement: typeof statement;
       accounting: typeof accounting;
       users: typeof users;

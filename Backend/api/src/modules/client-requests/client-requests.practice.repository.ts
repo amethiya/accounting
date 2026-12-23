@@ -157,3 +157,17 @@ export async function clients(
   );
   return rows.map((r) => ({ companyId: r.company_id, name: r.name, waitingOnPractice: r.practice, waitingOnClient: r.client }));
 }
+
+/** Every client with an open request: how many are open, how many are past their date, and the latest activity. Not cut short. */
+export async function countsByClient(client: PoolClient, s: PracticeScope): Promise<{ companyId: string; open: number; overdue: number; lastActivityAt: string }[]> {
+  const p = new Params();
+  const where = [...visibility(p, s), `r.status = 'open'`].join(' AND ');
+  const { rows } = await client.query<{ company_id: string; open: number; overdue: number; last_activity: Date }>(
+    `SELECT r.company_id, count(*)::int AS open,
+            count(*) FILTER (WHERE r.due_on < ${TODAY_IST})::int AS overdue,
+            max(r.last_message_at) AS last_activity
+       FROM client_requests r WHERE ${where} GROUP BY r.company_id`,
+    p.values,
+  );
+  return rows.map((r) => ({ companyId: r.company_id, open: r.open, overdue: r.overdue, lastActivityAt: r.last_activity.toISOString() }));
+}

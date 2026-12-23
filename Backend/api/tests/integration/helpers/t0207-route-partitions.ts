@@ -187,9 +187,9 @@ export const isAccountingRoute = (r: EnumeratedRoute): boolean => !isYearEndRout
 export const isSettingsRoute = (r: EnumeratedRoute): boolean => !isPlanningRoute(r) && under(r, '/settings');
 /** `rbac-matrix-review.test.ts`: the review queue, in the company and across a firm's clients. */
 export const isReviewRoute = (r: EnumeratedRoute): boolean => under(r, '/review', '/practice/review-queue', '/practice/review-settings');
-/** `rbac-matrix-client-work.test.ts`: a firm's dashboard and requests, and the client's side of them. */
+/** `rbac-matrix-client-work.test.ts`: a firm's dashboard, client overview and requests, and the client's side of them. */
 export const isClientWorkRoute = (r: EnumeratedRoute): boolean =>
-  under(r, '/practice/dashboard', '/practice/client-requests', '/practice/gst', '/client-requests', '/client-portal');
+  under(r, '/practice/dashboard', '/practice/client-requests', '/practice/clients', '/practice/gst', '/client-requests', '/client-portal');
 /** `rbac-matrix-inventory.test.ts`: godowns, stock, transfers and adjustments. */
 export const isInventoryRoute = (r: EnumeratedRoute): boolean => under(r, '/inventory');
 /** `rbac-matrix-sales.test.ts`: invoices, quotations, orders, challans, credit notes and recurring invoices. */

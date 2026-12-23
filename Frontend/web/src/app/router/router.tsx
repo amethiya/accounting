@@ -49,6 +49,8 @@ const loadFeatureDirectory = () => import('../../pages/feature-directory/index.j
 const loadInventory = () => import('../../pages/inventory/index.js');
 const loadMasters = () => import('../../pages/masters/index.js');
 const loadPracticeClients = () => import('../../pages/practice-clients/index.js');
+const loadPracticeOverview = () => import('../../pages/practice-overview/index.js');
+const loadPracticeStatements = () => import('../../pages/practice-statements/index.js');
 const loadPracticeGst = () => import('../../pages/practice-gst/index.js');
 const loadPracticeReview = () => import('../../pages/practice-review/index.js');
 const loadPracticeRequests = () => import('../../pages/practice-requests/index.js');
@@ -249,6 +251,8 @@ const MastersLayout = page(loadMasters, 'MastersLayout');
 const SuppliersPage = page(loadMasters, 'SuppliersPage');
 const TaxRatesPage = page(loadMasters, 'TaxRatesPage');
 const PracticeClientsPage = page(loadPracticeClients, 'PracticeClientsPage');
+const PracticeOverviewPage = page(loadPracticeOverview, 'PracticeOverviewPage');
+const PracticeStatementsPage = page(loadPracticeStatements, 'PracticeStatementsPage');
 const PracticeGstPage = page(loadPracticeGst, 'PracticeGstPage');
 const PracticeReviewPage = page(loadPracticeReview, 'PracticeReviewPage');
 const PracticeReviewItemPage = page(loadPracticeReviewItem, 'PracticeReviewItemPage');
@@ -1302,6 +1306,26 @@ const router = createBrowserRouter([
           { path: 'items', element: <ItemsPage /> },
           { path: 'godowns', element: <GodownsPage /> },
         ],
+      },
+      {
+        path: 'practice/overview',
+        element: (
+          <RequirePermission permission="company.view">
+            <RequireMode mode="practice">
+              <PracticeOverviewPage />
+            </RequireMode>
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'practice/statements',
+        element: (
+          <RequirePermission permission="statement.create">
+            <RequireMode mode="practice">
+              <PracticeStatementsPage />
+            </RequireMode>
+          </RequirePermission>
+        ),
       },
       {
         path: 'practice/clients',
