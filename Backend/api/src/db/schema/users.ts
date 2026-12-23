@@ -2,7 +2,7 @@ import { char, index, integer, pgEnum, pgTable, text, timestamp, uniqueIndex, uu
 
 import { memberStatus, scopeType } from './enums.ts';
 import { users } from './identity.ts';
-import { caFirms, companies } from './tenancy.ts';
+import { caFirms, companies, partners } from './tenancy.ts';
 
 /**
  * Per-scope membership records, owned by the `users` module (T-0702 D1).
@@ -57,9 +57,34 @@ export const caFirmMemberships = pgTable(
   ],
 );
 
+/** M44: the people of a partner (migration 0048). Same record as `caFirmMemberships`. */
+export const partnerMemberships = pgTable(
+  'partner_memberships',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    partnerId: uuid('partner_id')
+      .notNull()
+      .references(() => partners.id, { onDelete: 'cascade' }),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    status: memberStatus('status').notNull().default('active'),
+    deactivatedAt: timestamp('deactivated_at', { withTimezone: true }),
+    deactivatedBy: uuid('deactivated_by').references(() => users.id),
+    previousRoleIds: uuid('previous_role_ids').array().notNull().default([]),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    uniqueIndex('partner_memberships_partner_user_key').on(table.partnerId, table.userId),
+    index('partner_memberships_user_idx').on(table.userId),
+  ],
+);
+
 /**
- * T-0703: an invitation to join ONE scope (a company or a CA firm) with 1-10
- * roles of that scope. Only `SHA-256(token)` is stored; a resend replaces it.
+ * T-0703: an invitation to join ONE scope (a company, a CA firm or, since M44, a partner) with 1-10
+ * roles of that scope. A partner owner's invitation also carries the CA firm created with the partner
+ * and the firm roles to grant there (`companion*`). Only `SHA-256(token)` is stored; a resend replaces it.
  * "Expired" is derived from `expiresAt`, never stored. See migration 0015 for
  * the CHECKs, the pending-uniqueness indexes and the RLS policy.
  */
@@ -72,6 +97,9 @@ export const userInvitations = pgTable(
     scopeType: scopeType('scope_type').notNull(),
     companyId: uuid('company_id').references(() => companies.id, { onDelete: 'cascade' }),
     caFirmId: uuid('ca_firm_id').references(() => caFirms.id, { onDelete: 'cascade' }),
+    partnerId: uuid('partner_id').references(() => partners.id, { onDelete: 'cascade' }),
+    companionCaFirmId: uuid('companion_ca_firm_id').references(() => caFirms.id, { onDelete: 'cascade' }),
+    companionRoleIds: uuid('companion_role_ids').array().notNull().default([]),
     email: text('email').notNull(),
     fullName: text('full_name').notNull(),
     phone: text('phone').notNull(),
@@ -98,5 +126,6 @@ export const userInvitations = pgTable(
     uniqueIndex('user_invitations_token_hash_key').on(table.tokenHash),
     index('user_invitations_company_idx').on(table.companyId, table.status),
     index('user_invitations_firm_idx').on(table.caFirmId, table.status),
+    index('user_invitations_partner_idx').on(table.partnerId, table.status),
   ],
 );

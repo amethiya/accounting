@@ -19,6 +19,7 @@ import { healthRoutes } from './modules/health/health.routes.js';
 import { inventoryRoutes } from './modules/inventory/inventory.routes.js';
 import { mastersRoutes } from './modules/masters/masters.routes.js';
 import { numberingRoutes } from './modules/numbering/numbering.routes.js';
+import { partnersRoutes } from './modules/partners/partners.routes.js';
 import { platformAnalyticsRoutes } from './modules/platform-analytics/platform-analytics.routes.js';
 import { purchaseRoutes } from './modules/purchase/purchase.routes.js';
 import { rbacRoutes } from './modules/rbac/rbac.routes.js';
@@ -106,6 +107,7 @@ export function buildApp(): FastifyInstance {
   void app.register(brandingRoutes, { prefix: API_PREFIX });
   void app.register(brandingPublicRoutes, { prefix: API_PREFIX });
   void app.register(platformAnalyticsRoutes, { prefix: API_PREFIX });
+  void app.register(partnersRoutes, { prefix: API_PREFIX });
 
   return app;
 }

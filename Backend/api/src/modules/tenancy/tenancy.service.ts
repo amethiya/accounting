@@ -562,6 +562,18 @@ export async function updateCompany(
 
 // ---------------------------------------------------------------- partners
 
+/** The slug is the partner's sub-domain (Q-WL-01 A), so names the platform needs for itself are never given out. */
+const RESERVED_PARTNER_SLUGS = new Set(['www', 'api', 'app', 'admin', 'mail', 'smtp', 'ftp', 'static', 'assets', 'cdn', 'status', 'support', 'help', 'docs', 'blog', 'login', 'auth', 'account', 'billing', 'platform']);
+
+function slugTaken(): AppError {
+  return new AppError('TENANCY_PARTNER_SLUG_TAKEN', undefined, { fieldIssues: { slug: [{ code: 'ALREADY_EXISTS' }] } });
+}
+
+/** M44: can a new partner use this web address? */
+export async function isPartnerSlugFree(client: PoolClient, slug: string): Promise<boolean> {
+  return !RESERVED_PARTNER_SLUGS.has(slug) && !(await repo.partnerSlugExists(client, slug));
+}
+
 /**
  * Filtered by the partner ids the caller actually *reaches*
  * (`rbacService.callerReachablePartnerIds`, reading their real
@@ -602,6 +614,17 @@ export async function getPartner(client: PoolClient, userId: string, id: string)
   return partner;
 }
 
+/**
+ * M44: the partner, when the request ACTS as platform or as exactly this partner; else 404. Stricter than `getPartner`
+ * (reachability alone): what is read or written next runs under the request's own RLS session.
+ */
+export async function getPartnerInScope(client: PoolClient, tenancy: TenancyContext, id: string): Promise<repo.PartnerRow> {
+  const allowed = tenancy.scopeType === 'platform' || (tenancy.scopeType === 'partner' && tenancy.scopeId === id);
+  const partner = allowed ? await repo.findPartnerById(client, id) : null;
+  if (!partner) throw new AppError('TENANCY_PARTNER_NOT_FOUND');
+  return partner;
+}
+
 export async function createPartner(
   client: PoolClient,
   userId: string,
@@ -610,7 +633,9 @@ export async function createPartner(
 ): Promise<repo.PartnerRow> {
   const reachable = await rbacService.callerReachesScope(userId, 'platform', null);
   if (!reachable) throw new AppError('TENANCY_PARTNER_CREATE_FORBIDDEN');
+  if (RESERVED_PARTNER_SLUGS.has(input.slug)) throw slugTaken();
   const created = await repo.insertPartner(client, input);
+  if (!created) throw slugTaken();
   await recordOn(
     client,
     {
@@ -638,6 +663,10 @@ export async function updatePartner(
   // call covers both rows of the ticket's permission table for this route.
   const reachable = await rbacService.callerReachesScope(userId, 'partner', partnerId);
   if (!reachable) throw new AppError('TENANCY_PARTNER_EDIT_FORBIDDEN');
+  // Suspending or reopening a partner is the platform's decision: a suspended partner must not be able to lift it.
+  if (patch.status !== undefined && !(await rbacService.callerReachesScope(userId, 'platform', null))) {
+    throw new AppError('TENANCY_PARTNER_STATUS_FORBIDDEN');
+  }
   const updated = await repo.updatePartner(client, partnerId, patch);
   if (!updated) throw new AppError('TENANCY_PARTNER_NOT_FOUND');
   await recordOn(
@@ -653,6 +682,16 @@ export async function updatePartner(
     actor,
   );
   return updated;
+}
+
+/** M44: counts for the partner list and page, read under the request's own session (RLS applies). */
+export async function getPartnerTrees(client: PoolClient, partnerIds: string[]): Promise<Map<string, repo.PartnerTree>> {
+  if (partnerIds.length === 0) return new Map();
+  return new Map((await repo.countPartnerTrees(client, partnerIds)).map((tree) => [tree.partnerId, tree]));
+}
+
+export async function listPartnerFirms(client: PoolClient, partnerId: string): Promise<(repo.CaFirmRow & { activeClientCount: number })[]> {
+  return repo.listPartnerFirms(client, partnerId);
 }
 
 // ---------------------------------------------------------------- ca_firms
@@ -827,16 +866,17 @@ export interface ScopeSummary {
 }
 
 /**
- * Name and active-ness of one company or CA firm, read on the caller's client
+ * Name and active-ness of one company, CA firm or partner (partners carry no RLS), read on the caller's client
  * under whatever session it holds (RLS applies: a scope the session cannot see
  * reads as `null`). Used by the invitations flow for the e-mail text, the
  * invitation lists, and the "is this scope still active" check at acceptance.
  */
 export async function describeScope(
   client: PoolClient,
-  scope: { scopeType: 'company' | 'ca_firm'; scopeId: string },
+  scope: { scopeType: 'company' | 'ca_firm' | 'partner'; scopeId: string },
 ): Promise<ScopeSummary | null> {
-  const row = scope.scopeType === 'company' ? await repo.findCompanyById(client, scope.scopeId) : await repo.findCaFirmById(client, scope.scopeId);
+  const find = { company: repo.findCompanyById, ca_firm: repo.findCaFirmById, partner: repo.findPartnerById }[scope.scopeType];
+  const row = await find(client, scope.scopeId);
   return row ? { name: row.name, active: row.status === 'active' } : null;
 }
 

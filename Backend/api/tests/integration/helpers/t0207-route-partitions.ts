@@ -91,6 +91,10 @@ export const isMastersBankAccountsOrTaxRatesRoute = (r: EnumeratedRoute): boolea
 export const isMastersHsnCodesOrExpenseCategoriesRoute = (r: EnumeratedRoute): boolean =>
   mastersResourcePrefix('hsn-codes')(r) || mastersResourcePrefix('expense-categories')(r);
 
+/** `rbac-matrix-partners.test.ts` — M44: partner onboarding, a partner's people and invitations, adding clients in bulk. */
+export const isPartnerOnboardingRoute = (r: EnumeratedRoute): boolean =>
+  r.url.startsWith('/api/v1/admin/partners') || r.url.startsWith('/api/v1/partners/:partnerId/') || r.url === '/api/v1/ca-firms/:firmId/clients/bulk';
+
 /**
  * Every partition, in one place — this array IS the coverage contract.
  * Adding a ninth matrix file means adding its predicate here too, or the
@@ -109,4 +113,5 @@ export const ALL_ROUTE_PARTITIONS: RoutePartition[] = [
   { name: 'masters-b (parties/items)', predicate: isMastersPartiesOrItemsRoute },
   { name: 'masters-c (bank-accounts/tax-rates)', predicate: isMastersBankAccountsOrTaxRatesRoute },
   { name: 'masters-d (hsn-codes/expense-categories)', predicate: isMastersHsnCodesOrExpenseCategoriesRoute },
+  { name: 'partners (onboarding/people/bulk clients)', predicate: isPartnerOnboardingRoute },
 ];

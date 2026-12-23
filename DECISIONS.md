@@ -1417,3 +1417,13 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-4712 · Removed the synonym "activity log" (en, hi) from `web.settings.audit` — it is the title of `web.practice.activity` and the registry rejects ambiguous phrases; also dropped "edit log" from the history entry for the same reason.
 - T-4712 · "Open in Audit log" uses `range=custom` with no dates (all time) — the default 30-day window would hide older document history.
 - T-4712 · Activity log uses April as the financial-year start for its "This financial year" preset — a firm has no single company settings.
+
+## M44 partner onboarding (2026-12-23)
+- M44 · Only someone holding every permission the new owner receives may onboard, so today that is a Super Admin; `GET /admin/partners` returns `canOnboard` and the page says why. The no-escalation rule is not loosened for one screen.
+- M44 · The owner gets one invitation that grants both roles (Partner Admin on the partner, CA Owner on its firm) through `companion_ca_firm_id` / `companion_role_ids` on the invitation: one e-mail, one acceptance.
+- M44 · Only platform staff change a partner's status (before, a partner could lift its own suspension). A partner can still rename itself.
+- M44 · The web address cannot be changed after onboarding: clients' links and e-mails contain it. Reserved words (`admin`, `www`, `api`, ...) are refused.
+- M44 · Clients are imported from pasted spreadsheet cells or a CSV file read in the browser, not from an uploaded .xlsx: no file is stored and problems show by row. At most 100 rows; the page sends them in groups of 25, each group all-or-none.
+- M44 · A duplicate client is looked for only among the firm's own clients, so one firm can never learn another firm's client list.
+- M44 · The admin portal sends `X-Scope` on every call and finds the scope itself when login returns none (an owner holds two roles). An account with no platform or partner role is refused and signed out.
+- M44 · For a CA firm or company scope the partner list is empty and one partner is 404, the same as `/partners`; no existence is disclosed.

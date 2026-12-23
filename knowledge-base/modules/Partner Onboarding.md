@@ -1,12 +1,12 @@
 ---
 tags: [module, backend]
-status: not-started
-updated: 2026-10-21
+status: in-progress
+updated: 2026-12-23
 ---
 
 # Partner Onboarding
 
-**M44 · Tier T2 · Build step 23 · Status: Planned**
+**M44 · Tier T2 · Build step 23 · Status: In progress**
 
 **Purpose:** A guided flow that provisions a partner and its CA firm together, the owner's two role assignments, the wholesale subscription, the brand and the host, and the first client companies.
 
@@ -14,7 +14,7 @@ updated: 2026-10-21
 
 **Used by:** —
 
-**Permission keys:** `company.create`, `branding.create`, `plans.edit` at platform scope
+**Permission keys:** `company.create`, `branding.create`, plus every key of the owner's two roles, at platform scope
 
-**Feature record:** `docs/features/partner-onboarding/v1.md`. Plan: `docs/product-plan.md`. Roadmap: [[Module Roadmap]].
+**Feature record:** `docs/features/partner-onboarding/v2.md`. Plan: `docs/product-plan.md`. Roadmap: [[Module Roadmap]].
 

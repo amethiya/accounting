@@ -112,7 +112,7 @@ Status re-verified against the code on 2026-10-22 (M14, M5, M6, M7 updated 2026-
 | M41 | [Practice review queue](practice-review-queue/v1.md) | T1 | Planned (T-1101–T-1103) | M3, M39, M40 | M16, M18, M37, M42 |
 | M42 | [Client portal experience](client-portal/v2.md) | T2 | Done (E2E) | M4, M40, M41, M39, M17 | — |
 | M43 | [Partner → client billing](partner-client-billing/v1.md) | T2 | Planned | M26 | — |
-| M44 | [White-label partner onboarding](partner-onboarding/v1.md) | T2 | Planned | M27, M26, M39 | — |
+| M44 | [White-label partner onboarding](partner-onboarding/v2.md) | T2 | In progress | M27, M26, M39 | — |
 | M45 | [Company and user management](company-user-management/v1.md) | T1 | In progress (T-0705/T-0706 web) | M0.1, M0.2, M0.3, M38, M39 | M3, M5, M11, M18, M26, M40, M42, M44, M46 |
 | M46 | [Admin portal core](admin-portal-core/v1.md) | T2 | Planned | M26 | — |
 | M47 | [ITR working papers](itr-working-papers/v1.md) | T1 | Planned | M9, M11, M2 | — |
