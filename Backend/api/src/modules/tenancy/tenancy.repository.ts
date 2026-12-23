@@ -604,3 +604,9 @@ export async function findManagingEngagement(client: PoolClient, companyId: stri
   const row = rows[0];
   return row ? { caFirmId: row.ca_firm_id, caFirmName: row.name, engagementId: row.engagement_id } : null;
 }
+
+/** T-2601: every active company's id. */
+export async function listActiveCompanyIds(client: PoolClient): Promise<string[]> {
+  const { rows } = await client.query<{ id: string }>(`SELECT id FROM companies WHERE status = 'active' ORDER BY id`);
+  return rows.map((r) => r.id);
+}

@@ -468,6 +468,7 @@
     "PAYMENT_FOLLOW_UP_ASSIGNEE_INVALID": "चुने गए व्यक्ति को इस कंपनी में फ़ॉलो-अप नहीं सौंपे जा सकते।",
     "PAYMENT_FOLLOW_UP_STATE_INVALID": "यह फ़ॉलो-अप पहले ही बंद हो चुका है और अब बदला नहीं जा सकता।",
     "PAYMENT_FOLLOW_UP_VERSION_CONFLICT": "किसी और ने इस फ़ॉलो-अप को बदल दिया है। रीफ़्रेश करके दोबारा कोशिश करें।",
+    "NOTIFICATION_NOT_FOUND": "यह सूचना अब उपलब्ध नहीं है।",
     "CLIENT_REQUEST_NOT_FOUND": "अनुरोध नहीं मिला।",
     "CLIENT_REQUEST_SIDE_INVALID": "आपकी पहुँच इस क्लाइंट अनुरोध पर यह कार्रवाई करने की अनुमति नहीं देती।",
     "CLIENT_REQUEST_KIND_NOT_ALLOWED": "{{side}} उपयोगकर्ता {{kind}} अनुरोध पर यह कार्रवाई नहीं कर सकता।",

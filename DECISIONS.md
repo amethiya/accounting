@@ -1417,3 +1417,12 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-4712 · Removed the synonym "activity log" (en, hi) from `web.settings.audit` — it is the title of `web.practice.activity` and the registry rejects ambiguous phrases; also dropped "edit log" from the history entry for the same reason.
 - T-4712 · "Open in Audit log" uses `range=custom` with no dates (all time) — the default 30-day window would hide older document history.
 - T-4712 · Activity log uses April as the financial-year start for its "This financial year" preset — a firm has no single company settings.
+
+## T-2601
+- T-2601 · Alerts belong to the user, not a company, and are fetched without a company header — one bell must cover every company; RLS is on `app.user_id`.
+- T-2601 · No SMTP client was added; email copies use the existing file transport — the choice of provider is open and real sending is infrastructure (HANDOFF).
+- T-2601 · Email is on by default only for returned work, new requests and due dates — these need the person to act.
+- T-2601 · Emails and alerts never carry amounts, comments or rejection reasons — mail gets forwarded.
+- T-2601 · Firm owners are told only when no staff member on the client can act — an owner of many clients would otherwise get everything.
+- T-2601 · The bell polls every 60 seconds — simplest thing that works; the count is one indexed query.
+- T-2601 · `notifications.kind` has no database CHECK — later modules add a kind without a migration.

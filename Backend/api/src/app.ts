@@ -18,6 +18,7 @@ import { gstRoutes } from './modules/gst/gst.routes.js';
 import { healthRoutes } from './modules/health/health.routes.js';
 import { inventoryRoutes } from './modules/inventory/inventory.routes.js';
 import { mastersRoutes } from './modules/masters/masters.routes.js';
+import { notificationsRoutes } from './modules/notifications/notifications.routes.js';
 import { numberingRoutes } from './modules/numbering/numbering.routes.js';
 import { platformAnalyticsRoutes } from './modules/platform-analytics/platform-analytics.routes.js';
 import { purchaseRoutes } from './modules/purchase/purchase.routes.js';
@@ -100,6 +101,7 @@ export function buildApp(): FastifyInstance {
   void app.register(dashboardRoutes, { prefix: API_PREFIX });
   void app.register(retentionRoutes, { prefix: API_PREFIX });
   void app.register(clientRequestsRoutes, { prefix: API_PREFIX });
+  void app.register(notificationsRoutes, { prefix: API_PREFIX });
   void app.register(clientPortalRoutes, { prefix: API_PREFIX });
   void app.register(gstRoutes, { prefix: API_PREFIX });
   void app.register(gstPlatformRoutes, { prefix: API_PREFIX });

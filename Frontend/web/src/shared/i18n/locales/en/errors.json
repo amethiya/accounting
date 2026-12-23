@@ -468,6 +468,7 @@
     "PAYMENT_FOLLOW_UP_ASSIGNEE_INVALID": "The person you chose cannot be assigned follow-ups in this company.",
     "PAYMENT_FOLLOW_UP_STATE_INVALID": "This follow-up is already closed and can no longer be changed.",
     "PAYMENT_FOLLOW_UP_VERSION_CONFLICT": "Someone else changed this follow-up. Refresh and try again.",
+    "NOTIFICATION_NOT_FOUND": "This alert is no longer available.",
     "CLIENT_REQUEST_NOT_FOUND": "Request not found.",
     "CLIENT_REQUEST_SIDE_INVALID": "Your access does not allow this action on client requests.",
     "CLIENT_REQUEST_KIND_NOT_ALLOWED": "A {{side}} user cannot do this on a {{kind}} request.",

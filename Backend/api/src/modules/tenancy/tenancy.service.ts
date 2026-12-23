@@ -1,7 +1,7 @@
 import { type CompanyWithVia, type DiscoverCompaniesQuery, type DiscoveredCompany, type ListQuery, type MyScopeEntry, type Paginated } from '@books/shared';
 import type { PoolClient } from 'pg';
 
-import { hasFirmWideReach as firmWideReach, listReachableCompanies, nameOfVia, resolveCompanyAdmission, type RestoreVars } from './tenancy.admission.js';
+import { filterReachable, hasFirmWideReach as firmWideReach, listCompanyPeople, listReachableCompanies, nameOfVia, resolveCompanyAdmission, type RestoreVars } from './tenancy.admission.js';
 import { withCompanyDbErrors } from './tenancy.errors.js';
 import * as repo from './tenancy.repository.js';
 import { setSessionVars } from './tenancy.session.js';
@@ -309,6 +309,15 @@ export async function openJobCompanySession(client: PoolClient, userId: string, 
 /** T-1306: a platform-scope read for a background job's scan (ids only). The caller's transaction ends it. */
 export async function openJobPlatformSession(client: PoolClient): Promise<void> {
   await setSessionVars(client, { userId: null, scopeType: 'platform', companyId: null, partnerId: null, caFirmId: null });
+}
+
+/** T-2601: who works on a company's books (alert recipients), and which companies and firms a user can still open. */
+export { filterReachable, listCompanyPeople };
+export type { CompanyPerson } from './tenancy.admission.js';
+
+/** T-2601: ids of every active company, for a background scan under `openJobPlatformSession`. */
+export async function listActiveCompanyIds(client: PoolClient): Promise<string[]> {
+  return repo.listActiveCompanyIds(client);
 }
 
 /** Internal reads (e.g. the statement export header): the company only. */

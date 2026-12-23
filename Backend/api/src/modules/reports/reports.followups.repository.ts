@@ -178,3 +178,12 @@ export async function earliestOpenByParty(
   );
   return new Map(rows.map((r) => [r.party_id, { id: r.id, dueOn: r.due_on }]));
 }
+
+/** T-2601: open follow-ups due in `from`..`to` (inclusive), for the daily due-date check. */
+export async function listOpenDueBetween(client: PoolClient, companyId: string, from: string, to: string): Promise<FollowUpRow[]> {
+  const { rows } = await client.query<Raw>(
+    `SELECT ${COLUMNS} FROM payment_follow_ups WHERE company_id = $1 AND status = 'open' AND due_on BETWEEN $2::date AND $3::date ORDER BY due_on, id`,
+    [companyId, from, to],
+  );
+  return rows.map(toRow);
+}

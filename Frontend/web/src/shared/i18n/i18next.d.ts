@@ -12,6 +12,7 @@ import type enums from './locales/en/enums.json';
 import type errors from './locales/en/errors.json';
 import type inventory from './locales/en/inventory.json';
 import type masters from './locales/en/masters.json';
+import type notifications from './locales/en/notifications.json';
 import type practice from './locales/en/practice.json';
 import type gst from './locales/en/gst.json';
 import type featureSearch from './locales/en/featureSearch.json';
@@ -44,6 +45,7 @@ declare module 'i18next' {
       auth: typeof auth;
       dashboard: typeof dashboard;
       masters: typeof masters;
+      notifications: typeof notifications;
       practice: typeof practice;
       statement: typeof statement;
       accounting: typeof accounting;

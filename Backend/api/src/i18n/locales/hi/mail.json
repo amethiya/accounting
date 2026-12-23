@@ -27,5 +27,55 @@
   "email": {
     "needHelp": "सहायता चाहिए?",
     "poweredBy": "{{platformName}} द्वारा संचालित"
+  },
+  "notification": {
+    "greeting": "नमस्ते {{fullName}},",
+    "intro": "इन पर आपको ध्यान देना है:",
+    "open": "ऐप में खोलें",
+    "why": "कौन सी सूचनाएँ ईमेल से मिलें, यह आप ऐप में सूचनाएँ के अंदर चुन सकते हैं।",
+    "digestSubject": "{{count}} सूचनाओं पर ध्यान दें",
+    "document": {
+      "manual_voucher": "वाउचर",
+      "statement_batch": "स्टेटमेंट पोस्टिंग",
+      "sales_invoice": "बिक्री इनवॉइस",
+      "credit_note": "क्रेडिट नोट",
+      "quotation": "कोटेशन",
+      "sales_order": "सेल्स ऑर्डर",
+      "delivery_challan": "डिलीवरी चालान",
+      "purchase_order": "परचेज़ ऑर्डर",
+      "purchase_bill": "खरीद बिल",
+      "debit_note": "डेबिट नोट",
+      "expense": "खर्च",
+      "stock_transfer": "स्टॉक ट्रांसफ़र",
+      "stock_adjustment": "स्टॉक समायोजन",
+      "receipt": "रसीद",
+      "payment": "भुगतान",
+      "contra": "कॉन्ट्रा एंट्री",
+      "other": "दस्तावेज़"
+    },
+    "text": {
+      "review_submitted": "{{document}} आपकी समीक्षा की प्रतीक्षा में है",
+      "review_returned": "{{document}} बदलाव के लिए आपको वापस भेजा गया है",
+      "review_approved": "{{document}} स्वीकृत हो गया है",
+      "review_edited": "समीक्षक ने {{document}} में बदलाव किया है",
+      "review_commented": "{{document}} पर नई टिप्पणी",
+      "request_raised": "नया अनुरोध {{ref}}: {{title}}",
+      "request_reopened": "अनुरोध {{ref}} फिर से खोला गया: {{title}}",
+      "request_replied": "{{ref}} पर नया जवाब: {{title}}",
+      "request_resolved": "अनुरोध {{ref}} हल हो गया: {{title}}",
+      "request_cancelled": "अनुरोध {{ref}} रद्द हो गया: {{title}}",
+      "request_due": "अनुरोध {{ref}} की देय तिथि {{dueOn}} है: {{title}}",
+      "follow_up_due": "{{party}} से भुगतान फ़ॉलो-अप की तिथि {{dueOn}} है",
+      "bills_to_pay_one": "{{count}} बिल का भुगतान {{dueOn}} को देय है",
+      "bills_to_pay_other": "{{count}} बिलों का भुगतान {{dueOn}} को देय है",
+      "payments_overdue_one": "{{count}} ग्राहक इनवॉइस {{dueOn}} को देय था और बकाया है",
+      "payments_overdue_other": "{{count}} ग्राहक इनवॉइस {{dueOn}} को देय थे और बकाया हैं",
+      "gst_due": "{{returnType}} की देय तिथि {{dueOn}} है और यह दाखिल के रूप में दर्ज नहीं है",
+      "gst_overdue": "{{returnType}} की देय तिथि {{dueOn}} थी और यह दाखिल के रूप में दर्ज नहीं है",
+      "practice_gst_due_one": "{{returnType}} की देय तिथि {{dueOn}} है: {{count}} क्लाइंट का रिटर्न दाखिल के रूप में दर्ज नहीं है",
+      "practice_gst_due_other": "{{returnType}} की देय तिथि {{dueOn}} है: {{count}} क्लाइंट के रिटर्न दाखिल के रूप में दर्ज नहीं हैं",
+      "practice_gst_overdue_one": "{{returnType}} की देय तिथि {{dueOn}} थी: {{count}} क्लाइंट का रिटर्न दाखिल के रूप में दर्ज नहीं है",
+      "practice_gst_overdue_other": "{{returnType}} की देय तिथि {{dueOn}} थी: {{count}} क्लाइंट के रिटर्न दाखिल के रूप में दर्ज नहीं हैं"
+    }
   }
 }

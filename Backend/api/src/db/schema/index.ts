@@ -26,6 +26,7 @@ export * from './gst.ts';
 export * from './identity.ts';
 export * from './inventory.ts';
 export * from './masters.ts';
+export * from './notifications.ts';
 export * from './numbering.ts';
 export * from './purchase.ts';
 export * from './rbac.ts';

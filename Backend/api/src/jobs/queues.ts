@@ -2,6 +2,7 @@ import { Queue } from 'bullmq';
 import { Redis } from 'ioredis';
 
 import { env } from '../config/env.js';
+import type { AlertJobData } from '../modules/notifications/notifications.types.js';
 
 /**
  * Single shared Redis connection for every BullMQ queue/worker in the process.
@@ -26,6 +27,7 @@ export const QUEUE_NAMES = {
   expensesRecurring: 'expenses-recurring',
   fileRetention: 'file-retention',
   gst2bImport: 'gst-2b-import',
+  notifications: 'notifications',
 } as const;
 
 /**
@@ -73,8 +75,14 @@ export interface PaymentReminderMailJobData {
   message: MailJobMessage;
 }
 
-/** What the mail worker delivers (T-0703 D8; T-1712 adds the payment reminder). */
-export type MailJobData = InvitationMailJobData | PaymentReminderMailJobData;
+/** T-2601: the email copy of one person's alerts. Ids only: the worker reads and words them when it sends. */
+export interface NotificationMailJobData {
+  kind: 'notification';
+  notificationIds: string[];
+}
+
+/** What the mail worker delivers (T-0703 D8; T-1712 adds the payment reminder, T-2601 alerts). */
+export type MailJobData = InvitationMailJobData | PaymentReminderMailJobData | NotificationMailJobData;
 
 /**
  * BullMQ queue for outgoing mail (T-0703 D8). The payload carries the rendered
@@ -188,3 +196,17 @@ export const gst2bImportQueue = new Queue<Gst2bImportJobData>(QUEUE_NAMES.gst2bI
 export async function enqueueGst2bImport(data: Gst2bImportJobData, round: number | string): Promise<void> {
   await gst2bImportQueue.add('import', data, { jobId: `gst2b:${data.uploadId}:${round}` });
 }
+
+/**
+ * BullMQ queue for alerts (T-2601): one job per review or client-request event, and the daily due-date check (08:00
+ * Asia/Kolkata). Payloads carry ids and codes only. Every alert has a dedupe key, so a retry never repeats one.
+ */
+export const notificationsQueue = new Queue<AlertJobData>(QUEUE_NAMES.notifications, {
+  connection: redisConnection,
+  defaultJobOptions: {
+    attempts: 3,
+    backoff: { type: 'exponential', delay: 2000 },
+    removeOnComplete: true,
+    removeOnFail: true,
+  },
+});

@@ -156,6 +156,11 @@ export function isReviewerWith(ctx: Pick<ReviewCtx, 'via'>, item: ReviewItemRow,
   return true;
 }
 
+/** T-2601: the item row for the alert job (its own company session, no caller). Never returned to a client as is. */
+export async function findItemForAlert(client: PoolClient, companyId: string, itemId: string): Promise<ReviewItemRow | null> {
+  return repo.findById(client, companyId, itemId);
+}
+
 async function isReviewer(ctx: ReviewCtx, item: ReviewItemRow): Promise<boolean> {
   if (!isReviewSide(ctx)) return false;
   const managing = item.route === 'practice' ? await tenancyService.getManagingEngagement(ctx.client, ctx.companyId) : null;
