@@ -287,4 +287,17 @@ export const AUDIT_ACTIONS = {
   BRAND_RESTORED: 'branding.brand.restored',
   BRAND_ASSET_UPLOADED: 'branding.brand.asset_uploaded',
   BRAND_ASSET_REMOVED: 'branding.brand.asset_removed',
+  // T-2201 - plans and billing. Entities `plan`, `subscription`, `billing_invoice`, `billing_settings`. Scope = who acted; a payment
+  // confirmed by the gateway is recorded in platform scope. Summaries carry ids, plan names, prices and states of the subscription only.
+  PLAN_CREATED: 'plans.plan.created',
+  PLAN_UPDATED: 'plans.plan.updated',
+  PLAN_STATUS_CHANGED: 'plans.plan.status_changed',
+  SUBSCRIPTION_CREATED: 'plans.subscription.created',
+  SUBSCRIPTION_CHANGED: 'plans.subscription.changed',
+  SUBSCRIPTION_ENDED: 'plans.subscription.ended',
+  BILLING_INVOICE_ISSUED: 'plans.bill.issued',
+  BILLING_INVOICE_PAID: 'plans.bill.paid',
+  BILLING_INVOICE_VOIDED: 'plans.bill.voided',
+  BILLING_PAYMENT_UNAPPLIED: 'plans.bill.payment_unapplied',
+  BILLING_SETTINGS_UPDATED: 'plans.settings.updated',
 } as const;

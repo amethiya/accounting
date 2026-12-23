@@ -30,11 +30,14 @@ import { reviewRoutes } from './modules/review/review.routes.js';
 import { salesRoutes } from './modules/sales/sales.routes.js';
 import { settingsRoutes } from './modules/settings/settings.routes.js';
 import { statementRoutes } from './modules/statement/statement.routes.js';
+import { billingPublicRoutes } from './modules/subscriptions/billing.public.routes.js';
+import { subscriptionsRoutes } from './modules/subscriptions/subscriptions.routes.js';
 import { tenancyEngagementRoutes } from './modules/tenancy/tenancy.engagements.routes.js';
 import { tenancyRoutes } from './modules/tenancy/tenancy.routes.js';
 import { usersRoutes } from './modules/users/users.routes.js';
 import { auditPlugin } from './plugins/audit.plugin.js';
 import { authPlugin } from './plugins/auth.plugin.js';
+import { entitlementPlugin } from './plugins/entitlement.plugin.js';
 import { errorHandlerPlugin } from './plugins/error-handler.plugin.js';
 import { rbacPlugin } from './plugins/rbac.plugin.js';
 import { securityPlugin } from './plugins/security.plugin.js';
@@ -75,6 +78,7 @@ export function buildApp(): FastifyInstance {
   void app.register(authPlugin);
   void app.register(tenancyPlugin);
   void app.register(rbacPlugin);
+  void app.register(entitlementPlugin);
 
   void app.register(healthRoutes, { prefix: API_PREFIX });
   void app.register(authRoutes, { prefix: API_PREFIX });
@@ -106,6 +110,8 @@ export function buildApp(): FastifyInstance {
   void app.register(brandingRoutes, { prefix: API_PREFIX });
   void app.register(brandingPublicRoutes, { prefix: API_PREFIX });
   void app.register(platformAnalyticsRoutes, { prefix: API_PREFIX });
+  void app.register(subscriptionsRoutes, { prefix: API_PREFIX });
+  void app.register(billingPublicRoutes, { prefix: API_PREFIX });
 
   return app;
 }

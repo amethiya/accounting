@@ -4,8 +4,8 @@ import { i18n } from './instance.js';
 import { ApiError } from '../api/client.js';
 import type errorsEn from './locales/en/errors.json';
 
-/** The reasons this portal can receive: the request, internal, auth, session, tenancy, RBAC, GST (platform GST rules, T-1916), BRAND (T-2301) and AUDIT (T-4701, used by T-4721) groups. */
-type PortalErrorReason = Extract<ErrorReason, `${'REQUEST' | 'INTERNAL' | 'AUTH' | 'SESSION' | 'TENANCY' | 'RBAC' | 'GST' | 'BRAND' | 'AUDIT'}_${string}`>;
+/** The reasons this portal can receive: the request, internal, auth, session, tenancy, RBAC, GST (platform GST rules, T-1916), BRAND (T-2301), AUDIT (T-4701, used by T-4721) and PLAN / SUBSCRIPTION / BILLING (T-2201) groups. */
+type PortalErrorReason = Extract<ErrorReason, `${'REQUEST' | 'INTERNAL' | 'AUTH' | 'SESSION' | 'TENANCY' | 'RBAC' | 'GST' | 'BRAND' | 'AUDIT' | 'PLAN' | 'SUBSCRIPTION' | 'BILLING'}_${string}`>;
 
 /** `errors:reason.*` carries exactly one entry per portal reason. A missing entry, or one left
  * behind for a removed reason, fails typecheck. */

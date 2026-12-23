@@ -19,6 +19,7 @@ import { recordOn } from '../audit/audit.service.js';
 import * as authService from '../auth/auth.service.js';
 import * as rbacService from '../rbac/rbac.service.js';
 import type { MemberAssignment, ScopeRef } from '../rbac/rbac.service.js';
+import { assertCanAddUser } from '../subscriptions/subscriptions.entitlements.js';
 import { resolveFirmReach } from '../tenancy/tenancy.engagements.service.js';
 import { parseSort, toPaginated } from '../tenancy/tenancy.service.js';
 
@@ -334,6 +335,7 @@ export async function reactivateMember(
   if (Object.keys(issues).length > 0) rejectRoles(issues);
   // Nothing left to restore would leave a member with no role, which is no membership at all.
   if (restore.length === 0) rejectRoles({ roleIds: [{ code: 'NOT_FOUND' }] });
+  await assertCanAddUser(client, scope);
 
   for (const roleId of restore) {
     await rbacService.assignRole(client, userId, { roleId, scopeType: scope.ref.scopeType, scopeId: scope.ref.scopeId }, actor, MANAGING_KEY);

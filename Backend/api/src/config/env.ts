@@ -45,6 +45,10 @@ const envSchema = z.object({
   PLATFORM_BASE_DOMAIN: z.string().trim().min(1).default('localhost'),
   /** T-2302 D1: the API's public origin; T-2303 uses it for absolute image URLs in email. */
   API_PUBLIC_URL: z.string().url().optional(),
+  /** T-2204: how customers pay the platform online. `mock` = a test page where no money moves; ignored in production. */
+  PAYMENT_GATEWAY: z.enum(['none', 'mock']).default('none'),
+  /** Signs payment notifications. Optional for `mock`, which otherwise makes its own secret at every start. */
+  PAYMENT_WEBHOOK_SECRET: z.string().min(16).optional(),
 });
 
 export type Env = z.infer<typeof envSchema>;
