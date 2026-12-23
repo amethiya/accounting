@@ -1,11 +1,13 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { UserMenu } from './UserMenu.js';
 import { useSessionStore } from '../../shared/model/session.store.js';
+import { loadTestStrings } from '../../shared/testing/loadTestStrings.js';
 import { errorResponse, resetSessionForTest, seedStoredSession, SESSION_STORAGE_KEY } from '../../shared/testing/sessionTestUtils.js';
+import { TranslatedTestProviders } from '../../shared/testing/TranslatedTestProviders.js';
 
 /**
  * T-0208 ticket test list — "Logout": calls `POST /auth/logout`, clears store
@@ -13,6 +15,8 @@ import { errorResponse, resetSessionForTest, seedStoredSession, SESSION_STORAGE_
  * logout call itself errors.
  */
 describe('UserMenu — logout', () => {
+  beforeAll(() => loadTestStrings());
+
   beforeEach(() => {
     resetSessionForTest();
     seedStoredSession();
@@ -29,12 +33,14 @@ describe('UserMenu — logout', () => {
 
   function renderUserMenu() {
     render(
-      <MemoryRouter initialEntries={['/dashboard']}>
-        <Routes>
-          <Route path="/dashboard" element={<UserMenu />} />
-          <Route path="/login" element={<div>Login page</div>} />
-        </Routes>
-      </MemoryRouter>,
+      <TranslatedTestProviders>
+        <MemoryRouter initialEntries={['/dashboard']}>
+          <Routes>
+            <Route path="/dashboard" element={<UserMenu />} />
+            <Route path="/login" element={<div>Login page</div>} />
+          </Routes>
+        </MemoryRouter>
+      </TranslatedTestProviders>,
     );
   }
 

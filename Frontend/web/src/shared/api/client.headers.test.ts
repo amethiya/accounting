@@ -7,7 +7,7 @@ import { jsonResponse, resetSessionForTest } from '../testing/sessionTestUtils.j
 /**
  * T-0208 ticket test list — "Header attachment": `Authorization` present when
  * a token is held, absent when not; `X-Company-Id` sent from
- * `activeCompanyId` by default and overridable per call.
+ * the store's acting context by default and overridable per call (T-0603 D1).
  */
 describe('apiFetch — header attachment', () => {
   beforeEach(() => {
@@ -43,8 +43,8 @@ describe('apiFetch — header attachment', () => {
     expect(headersFromLastCall(fetchMock).has('Authorization')).toBe(false);
   });
 
-  it('sends X-Company-Id from activeCompanyId by default', async () => {
-    useSessionStore.setState({ activeCompanyId: 'company-42' });
+  it('sends X-Company-Id from the acting company by default', async () => {
+    useSessionStore.getState().setActingContext({ kind: 'company', companyId: 'company-42' });
     const fetchMock = vi.fn().mockResolvedValue(jsonResponse(200, { ok: true }));
     vi.stubGlobal('fetch', fetchMock);
 
@@ -54,7 +54,7 @@ describe('apiFetch — header attachment', () => {
   });
 
   it('omits X-Company-Id when no company is active', async () => {
-    useSessionStore.setState({ activeCompanyId: null });
+    useSessionStore.getState().setActingContext(null);
     const fetchMock = vi.fn().mockResolvedValue(jsonResponse(200, { ok: true }));
     vi.stubGlobal('fetch', fetchMock);
 
@@ -63,8 +63,19 @@ describe('apiFetch — header attachment', () => {
     expect(headersFromLastCall(fetchMock).has('X-Company-Id')).toBe(false);
   });
 
-  it('lets an explicit options.companyId override activeCompanyId for a single call', async () => {
-    useSessionStore.setState({ activeCompanyId: 'company-42' });
+  it('sends X-Scope, and no company, when acting for a firm', async () => {
+    useSessionStore.getState().setActingContext({ kind: 'scope', scopeType: 'ca_firm', scopeId: 'firm-7' });
+    const fetchMock = vi.fn().mockResolvedValue(jsonResponse(200, { ok: true }));
+    vi.stubGlobal('fetch', fetchMock);
+
+    await apiFetch('/practice/clients');
+
+    expect(headersFromLastCall(fetchMock).get('X-Scope')).toBe('ca_firm:firm-7');
+    expect(headersFromLastCall(fetchMock).has('X-Company-Id')).toBe(false);
+  });
+
+  it('lets an explicit options.companyId override the acting company for a single call', async () => {
+    useSessionStore.getState().setActingContext({ kind: 'company', companyId: 'company-42' });
     const fetchMock = vi.fn().mockResolvedValue(jsonResponse(200, { ok: true }));
     vi.stubGlobal('fetch', fetchMock);
 
