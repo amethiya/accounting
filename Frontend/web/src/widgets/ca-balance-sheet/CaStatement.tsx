@@ -3,6 +3,7 @@ import type { CaBalanceSheetResponse } from '@books/shared';
 
 import { CaTable, CaRow } from './CaTable.js';
 import { useAppTranslation } from '../../shared/i18n/index.js';
+import { TableBody } from '../../shared/ui/index.js';
 
 const SIDES = ['liability', 'asset'] as const;
 
@@ -12,7 +13,7 @@ export function CaStatement({ data }: { data: CaBalanceSheetResponse }) {
   return (
     <CaTable caption={t('items.balance_sheet_ca.title')} columns={data.columns}>
       {SIDES.map((side) => (
-        <tbody key={side}>
+        <TableBody key={side}>
           <CaRow tone="section" label={t(`caFormat.side.${side}`)} columns={data.columns.length} />
           {CA_FORMAT_SECTIONS.filter((s) => s.side === side).map((s) => {
             const lines = data.lines.filter((l) => (s.heads as readonly string[]).includes(l.head));
@@ -36,7 +37,7 @@ export function CaStatement({ data }: { data: CaBalanceSheetResponse }) {
             ];
           })}
           <CaRow tone="total" label={t('caFormat.row.total')} amounts={side === 'asset' ? data.totals.assets : data.totals.liabilities} />
-        </tbody>
+        </TableBody>
       ))}
     </CaTable>
   );

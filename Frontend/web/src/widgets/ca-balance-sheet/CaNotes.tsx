@@ -2,6 +2,7 @@ import type { CaBalanceSheetResponse, CaFormatNoteRow } from '@books/shared';
 
 import { CaRow, CaTable } from './CaTable.js';
 import { useAppTranslation } from '../../shared/i18n/index.js';
+import { TableBody, TableCell, TableRow } from '../../shared/ui/index.js';
 
 const TONE_OF = { heading: 'heading', row: 'row', total: 'heading' } as const;
 
@@ -14,7 +15,7 @@ export function CaNotes({ data }: { data: CaBalanceSheetResponse }) {
       {data.notes.map((n) => {
         const written = n.textKey ? data.texts.find((x) => x.key === n.textKey) : undefined;
         return (
-          <tbody key={n.no}>
+          <TableBody key={n.no}>
             <CaRow id={`ca-note-${n.no}`} tone="section" label={n.head ? t(`caFormat.head.${n.head}`) : t(`caFormat.text.${n.textKey ?? 'other'}`)} note={n.no} columns={data.columns.length} />
             {n.rows.map((r, i) => (
               <CaRow
@@ -27,14 +28,14 @@ export function CaNotes({ data }: { data: CaBalanceSheetResponse }) {
               />
             ))}
             {written ? (
-              <tr className="border-t border-border">
-                <td colSpan={2 + data.columns.length} className="whitespace-pre-line px-7 py-3 text-text">
+              <TableRow>
+                <TableCell colSpan={2 + data.columns.length} className="whitespace-pre-line pl-8 text-text">
                   {written.text}
                   {written.carriedFrom ? <span className="mt-1 block text-xs text-text-muted">{t('caFormat.carried', { year: written.carriedFrom })}</span> : null}
-                </td>
-              </tr>
+                </TableCell>
+              </TableRow>
             ) : null}
-          </tbody>
+          </TableBody>
         );
       })}
     </CaTable>

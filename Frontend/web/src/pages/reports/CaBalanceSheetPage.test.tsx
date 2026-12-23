@@ -86,7 +86,8 @@ beforeEach(() => {
 describe('CaBalanceSheetPage', () => {
   it('opens on the year that ended last, with last year beside it and every note reachable', async () => {
     renderPage();
-    const sheet = await screen.findByRole('table', { name: 'Balance sheet (CA format)' });
+    // The first page of the file also waits for the words to load.
+    const sheet = await screen.findByRole('table', { name: 'Balance sheet (CA format)' }, { timeout: 10_000 });
     expect(read).toHaveBeenCalledWith('2026-03-31');
     expect(within(sheet).getByRole('columnheader', { name: '31-03-2025' })).toBeInTheDocument();
     expect(within(sheet).getByRole('link', { name: 'Go to note 2' })).toHaveAttribute('href', '#ca-note-2');

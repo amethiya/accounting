@@ -21,17 +21,15 @@ import {
   DataTable,
   DropdownMenuItem,
   EmptyState,
-  FilterBar,
   PageContainer,
   PageHeader,
-  Pagination,
   Select,
   StatCard,
   StatusChip,
-  cn,
+  tablePages,
   useMediaQuery,
 } from '../../shared/ui/index.js';
-import type { StatCardTone } from '../../shared/ui/index.js';
+import type { FilterField, StatCardTone } from '../../shared/ui/index.js';
 
 type Summary = PracticeGstAnnualResponse['summary'];
 
@@ -159,6 +157,9 @@ export function PracticeGstAnnualPage() {
   const setStatus = (next: PracticeGstAnnualFilter | null) => params.setFilter('status', next);
   const filtering = status !== null || params.search !== '';
   const year = fyLabelOf(fy);
+  const filterFields: FilterField[] = [
+    { type: 'select', name: 'status', label: t('gst:annual.column.status'), options: PRACTICE_GST_ANNUAL_FILTERS.map((value) => ({ value, label: t(`gst:annual.filter.${value}`) })) },
+  ];
 
   return (
     <PageContainer width="wide">
@@ -198,73 +199,65 @@ export function PracticeGstAnnualPage() {
             </div>
           ) : null}
 
-          <FilterBar
+          <DataTable
+            tableId="practice.gstAnnual"
+            columnChooser
             search={{ value: params.searchInput, onChange: params.setSearchInput, placeholder: t('gst:practice.search') }}
-            chips={status ? [{ key: 'status', label: t(`gst:annual.filter.${status}`), onRemove: () => setStatus(null) }] : []}
-            onClearAll={params.clearFilters}
+            filters={{ fields: filterFields, values: params.filters, onApply: params.setFilters, onClear: params.clearFilters }}
             resultCount={data ? t('gst:practice.results', { count: data.total }) : undefined}
-          >
-            <div className="w-full md:w-48">
-              <Select
-                aria-label={t('gst:annual.year')}
-                value={String(fy)}
-                options={years.map((y) => ({ value: String(y), label: t('gst:annual.yearOption', { year: fyLabelOf(y) }) }))}
-                onValueChange={(next) => params.setFilter('fy', next === String(lastYear) ? null : next)}
-              />
-            </div>
-          </FilterBar>
-
-          <div className={cn('transition-opacity duration-fast ease-standard', query.isPlaceholderData && 'opacity-60')} aria-busy={query.isPlaceholderData}>
-            <DataTable
-              tableId="practice.gstAnnual"
-              columnChooser
-              density="compact"
-              columns={columns}
-              data={rows}
-              loading={query.isPending}
-              sort={null}
-              onSortChange={() => undefined}
-              getRowId={(row) => row.company.id}
-              {...(can.edit ? { onRowClick: (row: PracticeGstAnnualRow) => (mayUpdate(row) ? setEditing(row) : undefined) } : {})}
-              rowActions={(row) => {
-                if (!mayUpdate(row)) return null;
-                return isDesktop ? (
-                  <Button type="button" size="sm" variant="outline" aria-label={t('gst:annual.updateNamed', { name: row.company.name })} onClick={() => setEditing(row)}>
-                    {t('gst:annual.update')}
-                  </Button>
-                ) : (
-                  <DropdownMenuItem onSelect={() => setEditing(row)}>{t('gst:annual.update')}</DropdownMenuItem>
-                );
-              }}
-              emptyState={
-                filtering ? (
-                  <EmptyState
-                    variant="search"
-                    title={t('gst:practice.empty.filtered')}
-                    action={
-                      <Button type="button" variant="outline" onClick={params.clearFilters}>
-                        {t('common:actions.clearFilters')}
-                      </Button>
-                    }
-                  />
-                ) : (
-                  <EmptyState
-                    icon={Users}
-                    title={t('gst:practice.empty.title')}
-                    description={t('gst:practice.empty.description')}
-                    action={
-                      <Button asChild>
-                        <Link to="/practice/clients">{t('gst:practice.empty.action')}</Link>
-                      </Button>
-                    }
-                  />
-                )
-              }
-            />
-          </div>
-          {rows.length > 0 && data ? (
-            <Pagination page={data.page} pageSize={data.pageSize} total={data.total} totalPages={data.totalPages} onPageChange={params.setPage} onPageSizeChange={params.setPageSize} />
-          ) : null}
+            toolbarStart={
+              <div className="w-full md:w-48">
+                <Select
+                  aria-label={t('gst:annual.year')}
+                  value={String(fy)}
+                  options={years.map((y) => ({ value: String(y), label: t('gst:annual.yearOption', { year: fyLabelOf(y) }) }))}
+                  onValueChange={(next) => params.setFilter('fy', next === String(lastYear) ? null : next)}
+                />
+              </div>
+            }
+            refreshing={query.isPlaceholderData}
+            pagination={tablePages(data, params)}
+            density="compact"
+            columns={columns}
+            data={rows}
+            loading={query.isPending}
+            getRowId={(row) => row.company.id}
+            {...(can.edit ? { onRowClick: (row: PracticeGstAnnualRow) => (mayUpdate(row) ? setEditing(row) : undefined) } : {})}
+            rowActions={(row) => {
+              if (!mayUpdate(row)) return null;
+              return isDesktop ? (
+                <Button type="button" size="sm" variant="outline" aria-label={t('gst:annual.updateNamed', { name: row.company.name })} onClick={() => setEditing(row)}>
+                  {t('gst:annual.update')}
+                </Button>
+              ) : (
+                <DropdownMenuItem onSelect={() => setEditing(row)}>{t('gst:annual.update')}</DropdownMenuItem>
+              );
+            }}
+            emptyState={
+              filtering ? (
+                <EmptyState
+                  variant="search"
+                  title={t('gst:practice.empty.filtered')}
+                  action={
+                    <Button type="button" variant="outline" onClick={params.clearFilters}>
+                      {t('common:actions.clearFilters')}
+                    </Button>
+                  }
+                />
+              ) : (
+                <EmptyState
+                  icon={Users}
+                  title={t('gst:practice.empty.title')}
+                  description={t('gst:practice.empty.description')}
+                  action={
+                    <Button asChild>
+                      <Link to="/practice/clients">{t('gst:practice.empty.action')}</Link>
+                    </Button>
+                  }
+                />
+              )
+            }
+          />
         </>
       )}
       {editing ? <AnnualReturnDrawer row={editing} fy={fy} yearLabel={year} can={can} onClose={() => setEditing(null)} /> : null}

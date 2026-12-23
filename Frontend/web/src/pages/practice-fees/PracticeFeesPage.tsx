@@ -25,18 +25,16 @@ import {
   DataTable,
   DropdownMenuItem,
   EmptyState,
-  FilterBar,
   PageContainer,
   PageHeader,
-  Pagination,
   RowActionsMenu,
   Select,
   StatCard,
   StatusChip,
-  cn,
+  tablePages,
   toast,
 } from '../../shared/ui/index.js';
-import type { StatCardTone } from '../../shared/ui/index.js';
+import type { FilterField, StatCardTone } from '../../shared/ui/index.js';
 
 const TILES: { state: FirmFeeState; icon: LucideIcon; tone: StatCardTone }[] = [
   { state: 'to_bill', icon: Hourglass, tone: 'warning' },
@@ -158,6 +156,9 @@ export function PracticeFeesPage() {
       setResult(null);
       params.setFilter('month', next === now ? null : next);
     });
+  const filterFields: FilterField[] = [
+    { type: 'select', name: 'state', label: t('firmFees:column.state'), options: FIRM_FEE_STATES.map((value) => ({ value, label: t(`firmFees:state.${value}`) })) },
+  ];
   const canEdit = data?.can.edit === true;
   const waiting = data?.toBillIds.length ?? 0;
   const ready = own?.usable === true;
@@ -247,93 +248,84 @@ export function PracticeFeesPage() {
             })}
           </div>
 
-          <FilterBar
+          <DataTable
+            tableId="practice.fees"
+            columnChooser
             search={{ value: params.searchInput, onChange: params.setSearchInput, placeholder: t('firmFees:search') }}
-            chips={state ? [{ key: 'state', label: t(`firmFees:state.${state}`), onRemove: () => setState(null) }] : []}
-            onClearAll={() => change(params.clearFilters)}
+            filters={{ fields: filterFields, values: params.filters, onApply: (values) => change(() => params.setFilters(values)), onClear: () => change(params.clearFilters) }}
             resultCount={data ? t('firmFees:results', { count: data.total }) : undefined}
-          >
-            <div className="w-full md:w-48">
-              <Select aria-label={t('firmFees:month')} value={month} options={months.map((m) => ({ value: m, label: monthName(m) }))} onValueChange={setMonth} />
-            </div>
-          </FilterBar>
-
-          {chosen.length > 0 ? (
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-border bg-surface-muted p-3" role="region" aria-label={t('firmFees:selection.label')}>
-              <p role="status" className="text-sm font-medium text-text">
-                {t('firmFees:selection.count', { count: chosen.length })}
-              </p>
-              <Button type="button" size="sm" variant="outline" onClick={() => setEditing(chosen)}>
-                {t('firmFees:selection.set')}
-              </Button>
-            </div>
-          ) : null}
-
-          <div className={cn('transition-opacity duration-fast ease-standard', query.isPlaceholderData && 'opacity-60')} aria-busy={query.isPlaceholderData}>
-            <DataTable
-              tableId="practice.fees"
-              columnChooser
-              density="compact"
-              columns={columns}
-              data={rows}
-              loading={query.isPending}
-              sort={null}
-              onSortChange={() => undefined}
-              getRowId={(row) => row.company.id}
-              {...(canEdit
-                ? {
-                    onRowClick: (row: FirmFeeRow) => setEditing([row]),
-                    selection: { selectedIds: selected, onSelectedIdsChange: setSelected, getRowLabel: (row: FirmFeeRow) => t('firmFees:selection.row', { name: row.company.name }), selectAllLabel: t('firmFees:selection.all') },
+            toolbarStart={
+              <div className="w-full md:w-48">
+                <Select aria-label={t('firmFees:month')} value={month} options={months.map((m) => ({ value: m, label: monthName(m) }))} onValueChange={setMonth} />
+              </div>
+            }
+            notice={
+              chosen.length > 0 ? (
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-border bg-surface-muted p-3" role="region" aria-label={t('firmFees:selection.label')}>
+                  <p role="status" className="text-sm font-medium text-text">
+                    {t('firmFees:selection.count', { count: chosen.length })}
+                  </p>
+                  <Button type="button" size="sm" variant="outline" onClick={() => setEditing(chosen)}>
+                    {t('firmFees:selection.set')}
+                  </Button>
+                </div>
+              ) : null
+            }
+            refreshing={query.isPlaceholderData}
+            pagination={tablePages(data, {
+              page: params.page,
+              pageSize: params.pageSize,
+              setPage: (page) => change(() => params.setPage(page)),
+              setPageSize: (size) => change(() => params.setPageSize(size)),
+            })}
+            density="compact"
+            columns={columns}
+            data={rows}
+            loading={query.isPending}
+            getRowId={(row) => row.company.id}
+            {...(canEdit
+              ? {
+                  onRowClick: (row: FirmFeeRow) => setEditing([row]),
+                  selection: { selectedIds: selected, onSelectedIdsChange: setSelected, getRowLabel: (row: FirmFeeRow) => t('firmFees:selection.row', { name: row.company.name }), selectAllLabel: t('firmFees:selection.all') },
+                }
+              : {})}
+            rowActions={(row) => {
+              const { invoice } = row;
+              const items = [
+                canEdit ? (
+                  <DropdownMenuItem key="edit" onSelect={() => setEditing([row])}>
+                    {t(row.fee ? 'firmFees:action.change' : 'firmFees:action.set')}
+                  </DropdownMenuItem>
+                ) : null,
+                invoice?.id ? (
+                  <DropdownMenuItem key="open" onSelect={() => openOwn(invoicePath(invoice.id!))}>
+                    {t('firmFees:action.open')}
+                  </DropdownMenuItem>
+                ) : null,
+                canEdit && row.fee ? (
+                  <DropdownMenuItem key="remove" onSelect={() => setRemoving(row)}>
+                    {t('firmFees:action.remove')}
+                  </DropdownMenuItem>
+                ) : null,
+              ].filter(Boolean);
+              return items.length > 0 ? <RowActionsMenu label={t('firmFees:action.menu', { name: row.company.name })}>{items}</RowActionsMenu> : null;
+            }}
+            emptyState={
+              filtering ? (
+                <EmptyState
+                  variant="search"
+                  title={t('firmFees:empty.filtered')}
+                  action={
+                    <Button type="button" variant="outline" onClick={params.clearFilters}>
+                      {t('common:actions.clearFilters')}
+                    </Button>
                   }
-                : {})}
-              rowActions={(row) => {
-                const { invoice } = row;
-                const items = [
-                  canEdit ? (
-                    <DropdownMenuItem key="edit" onSelect={() => setEditing([row])}>
-                      {t(row.fee ? 'firmFees:action.change' : 'firmFees:action.set')}
-                    </DropdownMenuItem>
-                  ) : null,
-                  invoice?.id ? (
-                    <DropdownMenuItem key="open" onSelect={() => openOwn(invoicePath(invoice.id!))}>
-                      {t('firmFees:action.open')}
-                    </DropdownMenuItem>
-                  ) : null,
-                  canEdit && row.fee ? (
-                    <DropdownMenuItem key="remove" onSelect={() => setRemoving(row)}>
-                      {t('firmFees:action.remove')}
-                    </DropdownMenuItem>
-                  ) : null,
-                ].filter(Boolean);
-                return items.length > 0 ? <RowActionsMenu label={t('firmFees:action.menu', { name: row.company.name })}>{items}</RowActionsMenu> : null;
-              }}
-              emptyState={
-                filtering ? (
-                  <EmptyState
-                    variant="search"
-                    title={t('firmFees:empty.filtered')}
-                    action={
-                      <Button type="button" variant="outline" onClick={params.clearFilters}>
-                        {t('common:actions.clearFilters')}
-                      </Button>
-                    }
-                  />
-                ) : (
-                  <EmptyState icon={Users} title={t('firmFees:empty.title')} description={t('firmFees:empty.body')} />
-                )
-              }
-            />
-          </div>
-          {rows.length > 0 && data ? (
-            <Pagination
-              page={data.page}
-              pageSize={data.pageSize}
-              total={data.total}
-              totalPages={data.totalPages}
-              onPageChange={(page) => change(() => params.setPage(page))}
-              onPageSizeChange={(size) => change(() => params.setPageSize(size))}
-            />
-          ) : null}
+                />
+              ) : (
+                <EmptyState icon={Users} title={t('firmFees:empty.title')} description={t('firmFees:empty.body')} />
+              )
+            }
+          />
         </>
       )}
 
