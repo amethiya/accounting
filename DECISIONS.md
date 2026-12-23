@@ -1718,3 +1718,7 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-1323 · Commission is on the amount before GST, worked out per document — GST is not income.
 - T-1323 · The agent of a posted invoice can be changed — it touches no amount.
 - T-1323 · Links in the register reports now work for everyone who may open the target — they showed as plain text because an empty extra list was read as "not allowed".
+- M42 · A month of papers is complete when somebody says so, not when a file arrives — one bill does not mean all bills.
+- M42 · An approval is tied to a fingerprint of the figures and checked again when read — no change to the books can slip past it.
+- M42 · WhatsApp papers are taken only from the mobile number of a customer login — a stranger's photo never enters anyone's books.
+- M42 · One WhatsApp answer for a run of photos, sent a few seconds after the last — ten photos should not bring ten messages.

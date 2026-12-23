@@ -2,7 +2,6 @@ import type { SignOffDetailView } from '@books/shared';
 import { useMutation } from '@tanstack/react-query';
 import { CheckCircle2, MessageSquareWarning, RefreshCw, Signature } from 'lucide-react';
 import { useState } from 'react';
-import type { ReactNode } from 'react';
 
 import { SignOffFigures, SignOffStatusChip, useInvalidateSignOffs, useSignOff, useSignOffLabel } from '../../entities/sign-off/index.js';
 import { AskSignOffDialog } from '../../features/ask-sign-off/index.js';
@@ -10,12 +9,12 @@ import type { AskSignOffStart } from '../../features/ask-sign-off/index.js';
 import { approveSignOff, askSignOffChanges, cancelSignOff } from '../../shared/api/signOffs.js';
 import { translateApiError, useAppTranslation } from '../../shared/i18n/index.js';
 import { formatDate, formatDateTime } from '../../shared/lib/dates.js';
+import { usePageCrumb } from '../../shared/lib/page-crumb.js';
 import { Alert, ApiErrorState, Button, Checkbox, ConfirmDialog, PageHeader, ReasonDialog, SectionCard, Skeleton, toast } from '../../shared/ui/index.js';
 
 export interface SignOffDetailProps {
   companyId: string;
   id: string;
-  breadcrumbs: ReactNode;
   /** Opens the request that replaces this one. */
   onSent: (sent: SignOffDetailView) => void;
 }
@@ -35,7 +34,7 @@ function Outcome({ signOff: s }: { signOff: SignOffDetailView }) {
  * One set of figures and the answer to it. The customer ticks that they read them and approves, or says what is wrong.
  * The accountant sees the answer, and sends new figures when the old ones no longer count.
  */
-export function SignOffDetail({ companyId, id, breadcrumbs, onSent }: SignOffDetailProps) {
+export function SignOffDetail({ companyId, id, onSent }: SignOffDetailProps) {
   const { t } = useAppTranslation(['signOff', 'common']);
   const labelOf = useSignOffLabel();
   const query = useSignOff(companyId, id);
@@ -47,11 +46,12 @@ export function SignOffDetail({ companyId, id, breadcrumbs, onSent }: SignOffDet
   const approve = useMutation({ mutationFn: () => approveSignOff(companyId, id), onSettled: () => invalidate() });
   const cancel = useMutation({ mutationFn: () => cancelSignOff(companyId, id), onSettled: () => invalidate() });
   const s = query.data;
+  usePageCrumb(s ? labelOf(s) : null);
 
   if (!s) {
     return (
       <>
-        <PageHeader icon={Signature} breadcrumbs={breadcrumbs} title={t('signOff:title')} />
+        <PageHeader icon={Signature} title={t('signOff:title')} />
         {query.isError ? <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('signOff:what')} /> : <Skeleton className="h-96 w-full" />}
       </>
     );
@@ -79,7 +79,7 @@ export function SignOffDetail({ companyId, id, breadcrumbs, onSent }: SignOffDet
     <>
       <PageHeader
         icon={Signature}
-        breadcrumbs={breadcrumbs}
+       
         title={labelOf(s)}
         description={s.company.name}
         meta={<SignOffStatusChip status={s.status} />}

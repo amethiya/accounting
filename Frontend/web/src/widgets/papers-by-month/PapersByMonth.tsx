@@ -3,10 +3,10 @@ import type { PortalSummaryView, PortalUploadKind } from '@books/shared';
 import { Check, Plus } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
-import { PAPERS_PATH, PaperKindIcon } from '../../entities/customer-paper/index.js';
+import { MONTHS_PATH, PAPERS_PATH, PaperKindIcon } from '../../entities/customer-paper/index.js';
 import { useAppTranslation } from '../../shared/i18n/index.js';
 import { formatMonth } from '../../shared/lib/dates.js';
-import { SectionCard } from '../../shared/ui/index.js';
+import { Button, SectionCard } from '../../shared/ui/index.js';
 
 const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
 
@@ -14,7 +14,16 @@ const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:rin
 export function PapersByMonth({ months, onSend }: { months: PortalSummaryView['months']; onSend?: ((kind: PortalUploadKind, period: string) => void) | undefined }) {
   const { t, i18n } = useAppTranslation('portal');
   return (
-    <SectionCard title={t('byMonth.title')} description={t('byMonth.description')} bodyClassName="overflow-x-auto p-0">
+    <SectionCard
+      title={t('byMonth.title')}
+      description={t('byMonth.description')}
+      actions={
+        <Button asChild size="sm" variant="outline">
+          <Link to={MONTHS_PATH}>{t('months.title')}</Link>
+        </Button>
+      }
+      bodyClassName="overflow-x-auto p-0"
+    >
       <table className="w-full min-w-[36rem] text-sm">
         <thead>
           <tr className="border-b border-border text-left text-text-muted">

@@ -25,3 +25,7 @@ updated: 2026-10-26
 ## Papers and logins (T-5501, 2026-12-23)
 
 The accountant gives a customer a login (mobile or email). The customer sends papers by type and month; the firm works from one inbox. A paper can become a [[Statement Engine]] upload or an [[Expenses]] receipt. See `docs/features/client-portal/v3.md`.
+
+## Monthly list, sign-off, WhatsApp (T-5502 to T-5504, 2026-12-23)
+
+The firm says which papers it needs every month; customers are reminded by [[Notifications]] until a month is complete. Final figures from [[Accounting]] and [[GST]] go to the customer for approval, and an approval stops counting when the figures change. Papers can also arrive by WhatsApp. See `docs/features/client-portal/v4.md`.

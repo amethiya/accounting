@@ -299,7 +299,7 @@ Status verified against `Backend/api/src/modules`, `Frontend/web/src`, `Frontend
 | X3 | e-Way bill API generation | — | **Excluded** | — |
 | X4 | GSP connectivity (GSTR-2A/2B auto-fetch, GSTIN lookup API) | — | **Excluded** (uploaded portal JSON/Excel is in scope via M12/M15) | — |
 | X5 | ITR filing with the Income Tax Department | — | **Excluded** | — |
-| X6 | WhatsApp Business API (template messages) | — | **Excluded** | — |
+| X6 | WhatsApp Business API (template messages) | — | **Excluded** for messages we start. Receiving papers and answering them was approved by the PO on 2026-12-23 and is built (T-5504) | — |
 | X7 | Real payment gateway and Tally Connector desktop app | — | **Excluded for now** (interface and mock only) | — |
 
 **Counts:** 63 entries. **6 Done** (M0.1, M0.4, M0.5, M0.6, M1, M2.1) · **5 Partial** (M0.2, M0.3, M2, M10, M27) · **45 Planned / not started** · **7 Excluded** (X1–X7).

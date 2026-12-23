@@ -1,6 +1,5 @@
 {
   "title": "Sign-off",
-  "one": "Figures to approve",
   "what": "the sign-offs",
   "back": "Back to sign-off",
   "notFound": "This sign-off was not found",
@@ -19,7 +18,7 @@
     "gstr3b": "GSTR-3B"
   },
   "status": {
-    "waiting": "Waiting for the customer",
+    "waiting": "Waiting for an answer",
     "approved": "Approved",
     "changes_asked": "Changes asked for",
     "cancelled": "Taken back",
