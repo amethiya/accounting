@@ -206,7 +206,7 @@ describe('the lists on the shared table', () => {
     await user.click(await screen.findByRole('combobox', { name: /Sign-in/ }));
     await user.click(await screen.findByRole('option', { name: 'Locked' }));
     expect(asked('/admin/users').at(-1)).not.toContain('state=');
-    await user.click(screen.getByRole('button', { name: 'Apply' }));
+    await user.click(screen.getByRole('button', { name: 'Apply filters' }));
     await waitFor(() => expect(asked('/admin/users').at(-1)).toMatch(/page=1&.*state=locked/));
     expect(screen.getByTestId('where')).toHaveTextContent('/users?state=locked');
   });
