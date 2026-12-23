@@ -5,7 +5,7 @@ import { getPosSettings, savePosSettings } from '../../shared/api/pos.js';
 import { useModuleMutation, useModuleQuery } from '../../shared/hooks/useModuleData.js';
 import { usePosTranslation } from '../../shared/i18n/index.js';
 import { blankToNull } from '../../shared/lib/blank-to-null.js';
-import { ApiErrorState, RecordForm, SectionCard, Skeleton, toast } from '../../shared/ui/index.js';
+import { ApiErrorState, Form, SectionCard, Skeleton, toast } from '../../shared/ui/index.js';
 
 /** `/pos/settings`. */
 export function PosSettingsPage() {
@@ -18,20 +18,20 @@ export function PosSettingsPage() {
   const account = (value: unknown, onChange: (next: unknown) => void, optional: boolean) => <CashBankSelect value={value as string} onChange={onChange} optional={optional} />;
   return (
     <SectionCard title={t('pos:settings.title')}>
-      <RecordForm
+      <Form
         schema={posSettingsBody}
-        initial={{ cashLedgerId: s.cashLedgerId ?? '', upiLedgerId: s.upiLedgerId ?? '', cardLedgerId: s.cardLedgerId ?? '', maxDiscountPercent: s.maxDiscountPercent ?? '', receiptNote: s.receiptNote ?? '' }}
+        initialValues={{ cashLedgerId: s.cashLedgerId ?? '', upiLedgerId: s.upiLedgerId ?? '', cardLedgerId: s.cardLedgerId ?? '', maxDiscountPercent: s.maxDiscountPercent ?? '', receiptNote: s.receiptNote ?? '' }}
         toBody={(v) => blankToNull(v)}
         onSubmit={async (body) => {
           await save.mutateAsync(body);
           toast({ tone: 'success', title: t('common:record.saved') });
         }}
         fields={[
-          { name: 'cashLedgerId', label: t('pos:settings.cash'), kind: 'custom', required: true, render: (v, set) => account(v, set, false) },
-          { name: 'upiLedgerId', label: t('pos:settings.upi'), kind: 'custom', hint: t('pos:settings.methodHint'), render: (v, set) => account(v, set, true) },
-          { name: 'cardLedgerId', label: t('pos:settings.card'), kind: 'custom', hint: t('pos:settings.methodHint'), render: (v, set) => account(v, set, true) },
-          { name: 'maxDiscountPercent', label: t('pos:settings.maxDiscount'), kind: 'rate', hint: t('pos:settings.maxHint') },
-          { name: 'receiptNote', label: t('pos:settings.note'), kind: 'text', maxLength: 300, wide: true },
+          { name: 'cashLedgerId', label: t('pos:settings.cash'), type: 'custom', required: true, render: ({ value, onChange }) => account(value, onChange, false) },
+          { name: 'upiLedgerId', label: t('pos:settings.upi'), type: 'custom', hint: t('pos:settings.methodHint'), render: ({ value, onChange }) => account(value, onChange, true) },
+          { name: 'cardLedgerId', label: t('pos:settings.card'), type: 'custom', hint: t('pos:settings.methodHint'), render: ({ value, onChange }) => account(value, onChange, true) },
+          { name: 'maxDiscountPercent', label: t('pos:settings.maxDiscount'), type: 'rate', hint: t('pos:settings.maxHint') },
+          { name: 'receiptNote', label: t('pos:settings.note'), type: 'text', validation: { maxLength: 300 }, wide: true },
         ]}
       />
     </SectionCard>

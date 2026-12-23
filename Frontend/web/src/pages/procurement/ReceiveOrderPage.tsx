@@ -10,7 +10,7 @@ import { useProcurementTranslation } from '../../shared/i18n/index.js';
 import { blankToNull } from '../../shared/lib/blank-to-null.js';
 import { formatDate, todayIso } from '../../shared/lib/dates.js';
 import { formatQuantity } from '../../shared/lib/money.js';
-import { ApiErrorState, BackLink, Can, ConfirmAction, DescriptionList, Input, PlainTable, QuantityField, RecordForm, SectionCard, Skeleton, StatusChip, col, toast } from '../../shared/ui/index.js';
+import { ApiErrorState, BackLink, Can, ConfirmAction, DescriptionList, Input, PlainTable, QuantityField, Form, SectionCard, Skeleton, StatusChip, col, toast } from '../../shared/ui/index.js';
 
 const NONE = 'order';
 const LINES = 'lines';
@@ -24,10 +24,10 @@ function ReceiveForm({ order }: { order: ReceivableOrder }) {
   const open = order.lines.filter((l) => Number(l.remaining) > 0);
   if (open.length === 0) return <p className="text-sm text-text-muted">{t('procurement:receive.done')}</p>;
   return (
-    <RecordForm
+    <Form
       columns={3}
       schema={goodsReceiptBody}
-      initial={{ date: todayIso(), deliveryNote: '', godownId: NONE as string, notes: '', lines: open.map((l) => ({ orderLineId: l.id, received: l.remaining, rejected: '', reason: '' })) }}
+      initialValues={{ date: todayIso(), deliveryNote: '', godownId: NONE as string, notes: '', lines: open.map((l) => ({ orderLineId: l.id, received: l.remaining, rejected: '', reason: '' })) }}
       toBody={({ lines, godownId, ...v }) => ({ ...blankToNull(v), orderId: order.id, godownId: godownId === NONE ? null : godownId, lines: lines.map((l) => blankToNull(l)) })}
       submitLabel={t('procurement:receive.save')}
       onSubmit={async (body) => {
@@ -36,18 +36,18 @@ function ReceiveForm({ order }: { order: ReceivableOrder }) {
         navigate(`/procurement/receipts/${made.id}`);
       }}
       fields={[
-        { name: 'date', label: t('procurement:field.date'), kind: 'date', required: true },
-        { name: 'deliveryNote', label: t('procurement:field.deliveryNote'), kind: 'text', maxLength: 60 },
+        { name: 'date', label: t('procurement:field.date'), type: 'date', required: true },
+        { name: 'deliveryNote', label: t('procurement:field.deliveryNote'), type: 'text', validation: { maxLength: 60 } },
         {
           name: 'godownId',
           label: t('procurement:field.godown'),
-          kind: 'select',
+          type: 'select',
           options: [{ value: NONE, label: t('procurement:receive.asOrder') }, ...(godowns.data?.data ?? []).map((g) => ({ value: g.id, label: g.name }))],
         },
-        { name: 'notes', label: t('procurement:field.notes'), kind: 'textarea', maxLength: 1000 },
+        { name: 'notes', label: t('procurement:field.notes'), type: 'textarea', validation: { maxLength: 1000 } },
       ]}
     >
-      {(values, set, errorOf) => {
+      {({ values, set, errorOf }) => {
         const missing = errorOf(LINES);
         return (
           <div className="flex flex-col gap-3">
@@ -82,7 +82,7 @@ function ReceiveForm({ order }: { order: ReceivableOrder }) {
           </div>
         );
       }}
-    </RecordForm>
+    </Form>
   );
 }
 

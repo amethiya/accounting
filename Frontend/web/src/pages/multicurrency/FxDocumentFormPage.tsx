@@ -14,7 +14,7 @@ import { useFxTranslation } from '../../shared/i18n/index.js';
 import { blankToNull } from '../../shared/lib/blank-to-null.js';
 import { todayIso } from '../../shared/lib/dates.js';
 import { formatMoney } from '../../shared/lib/money.js';
-import { BackLink, LineEditor, QuantityField, PlainNumberField, RecordForm, SectionCard, toast } from '../../shared/ui/index.js';
+import { BackLink, LineEditor, QuantityField, PlainNumberField, Form, SectionCard, toast } from '../../shared/ui/index.js';
 
 interface Row {
   itemId: ItemOption | null;
@@ -32,10 +32,10 @@ function DocumentForm({ kind }: { kind: FxKind }) {
   const currencies = useCurrencyOptions();
   const isInvoice = kind === 'invoice';
   return (
-    <RecordForm
+    <Form
       columns={3}
       schema={fxDocumentBody}
-      initial={{
+      initialValues={{
         partyId: null as PartyOption | null,
         date: todayIso(),
         dueDate: '',
@@ -61,24 +61,24 @@ function DocumentForm({ kind }: { kind: FxKind }) {
         {
           name: 'partyId',
           label: t(isInvoice ? 'multicurrency:field.customer' : 'multicurrency:field.supplier'),
-          kind: 'custom',
+          type: 'custom',
           required: true,
           hint: t('multicurrency:form.partyHint'),
-          render: (value, onChange) => <PartySelect type={isInvoice ? 'customer' : 'supplier'} value={value as PartyOption | null} onChange={onChange} />,
+          render: ({ value, onChange }) => <PartySelect type={isInvoice ? 'customer' : 'supplier'} value={value as PartyOption | null} onChange={onChange} />,
         },
-        { name: 'date', label: t('multicurrency:field.date'), kind: 'date', required: true },
-        { name: 'dueDate', label: t('multicurrency:field.dueDate'), kind: 'date' },
-        { name: 'currency', label: t('multicurrency:field.currency'), kind: 'select', required: true, options: currencies },
-        { name: 'rate', label: t('multicurrency:field.rate'), kind: 'text', required: true, maxLength: 15 },
-        { name: 'treatment', label: t('multicurrency:field.treatment'), kind: 'select', required: true, options: FX_TREATMENTS_OF[kind].map((v) => ({ value: v, label: t(`multicurrency:treatment.${v}`) })) },
-        { name: 'supplierBillNumber', label: t('multicurrency:field.supplierBill'), kind: 'text', required: true, maxLength: 40, show: () => !isInvoice },
-        { name: 'country', label: t('multicurrency:field.country'), kind: 'text', maxLength: 60 },
-        { name: 'portCode', label: t('multicurrency:field.port'), kind: 'text', maxLength: 6, show: () => isInvoice },
-        { name: 'shippingBillNumber', label: t('multicurrency:field.shippingBill'), kind: 'text', maxLength: 20, show: () => isInvoice },
-        { name: 'shippingBillDate', label: t('multicurrency:field.shippingDate'), kind: 'date', show: () => isInvoice },
+        { name: 'date', label: t('multicurrency:field.date'), type: 'date', required: true },
+        { name: 'dueDate', label: t('multicurrency:field.dueDate'), type: 'date' },
+        { name: 'currency', label: t('multicurrency:field.currency'), type: 'select', required: true, options: currencies },
+        { name: 'rate', label: t('multicurrency:field.rate'), type: 'text', required: true, validation: { maxLength: 15 } },
+        { name: 'treatment', label: t('multicurrency:field.treatment'), type: 'select', required: true, options: FX_TREATMENTS_OF[kind].map((v) => ({ value: v, label: t(`multicurrency:treatment.${v}`) })) },
+        { name: 'supplierBillNumber', label: t('multicurrency:field.supplierBill'), type: 'text', required: true, validation: { maxLength: 40 }, show: () => !isInvoice },
+        { name: 'country', label: t('multicurrency:field.country'), type: 'text', validation: { maxLength: 60 } },
+        { name: 'portCode', label: t('multicurrency:field.port'), type: 'text', validation: { maxLength: 6 }, show: () => isInvoice },
+        { name: 'shippingBillNumber', label: t('multicurrency:field.shippingBill'), type: 'text', validation: { maxLength: 20 }, show: () => isInvoice },
+        { name: 'shippingBillDate', label: t('multicurrency:field.shippingDate'), type: 'date', show: () => isInvoice },
       ]}
     >
-      {(values, set, errorOf) => {
+      {({ values, set, errorOf }) => {
         const total = fxPreview(values.lines, values.rate);
         return (
           <div className="flex flex-col gap-4">
@@ -108,7 +108,7 @@ function DocumentForm({ kind }: { kind: FxKind }) {
           </div>
         );
       }}
-    </RecordForm>
+    </Form>
   );
 }
 

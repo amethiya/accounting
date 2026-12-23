@@ -79,4 +79,19 @@ export interface UiText {
     until: (values: { date: string }) => string;
   };
   guide: { steps: string; tips: string; related: string };
+  /** The reusable `Form` and its inputs. */
+  form: {
+    save: string;
+    cancel: string;
+    discard: string;
+    discardTitle: string;
+    discardBody: string;
+    checkFields: string;
+    optionsFailed: string;
+    tryAgain: string;
+    showPassword: string;
+    hidePassword: string;
+    chooseFile: string;
+    chooseFiles: string;
+  };
 }

@@ -13,7 +13,7 @@ import { usePermission } from '../../shared/hooks/usePermission.js';
 import { useProcurementTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
 import { formatMoney, formatQuantity } from '../../shared/lib/money.js';
-import { ApiErrorState, BackLink, Button, Can, Checkbox, ConfirmAction, DescriptionList, Drawer, PlainTable, ReasonAction, RecordForm, SectionCard, Skeleton, StatusChip, col, toast } from '../../shared/ui/index.js';
+import { ApiErrorState, BackLink, Button, Can, Checkbox, ConfirmAction, DescriptionList, Drawer, PlainTable, ReasonAction, Form, SectionCard, Skeleton, StatusChip, col, toast } from '../../shared/ui/index.js';
 
 type Line = RequisitionDetail['lines'][number];
 
@@ -123,10 +123,10 @@ export function RequisitionPage() {
         />
       </Drawer>
       <Drawer open={panel === 'order'} onOpenChange={(o) => (o ? undefined : close())} title={t('procurement:request.order')} description={t('procurement:request.orderBody')}>
-        <RecordForm
+        <Form
           columns={1}
           schema={requisitionOrderBody}
-          initial={{ supplierId: null as PartyOption | null, lineIds: waiting.map((l) => l.id) }}
+          initialValues={{ supplierId: null as PartyOption | null, lineIds: waiting.map((l) => l.id) }}
           submitLabel={t('procurement:request.order')}
           onCancel={close}
           onSubmit={async (body) => {
@@ -135,10 +135,10 @@ export function RequisitionPage() {
             navigate(`/purchase/orders/${made.id}`);
           }}
           fields={[
-            { name: 'supplierId', label: t('procurement:field.supplier'), kind: 'custom', required: true, render: (value, onChange) => <PartySelect type="supplier" value={value as PartyOption | null} onChange={onChange} /> },
+            { name: 'supplierId', label: t('procurement:field.supplier'), type: 'custom', required: true, render: ({ value, onChange }) => <PartySelect type="supplier" value={value as PartyOption | null} onChange={onChange} /> },
           ]}
         >
-          {(v, set) => (
+          {({ values: v, set }) => (
             <fieldset className="flex flex-col gap-2">
               <legend className="mb-2 text-sm font-semibold text-text">{t('procurement:request.toOrder')}</legend>
               {waiting.map((l) => (
@@ -154,7 +154,7 @@ export function RequisitionPage() {
               ))}
             </fieldset>
           )}
-        </RecordForm>
+        </Form>
       </Drawer>
     </div>
   );

@@ -8,7 +8,7 @@ import { useListQueryParams } from '../../shared/hooks/useListQueryParams.js';
 import { useModuleMutation, useModuleQuery } from '../../shared/hooks/useModuleData.js';
 import { useFxTranslation } from '../../shared/i18n/index.js';
 import { formatDate, todayIso } from '../../shared/lib/dates.js';
-import { Button, Can, ConfirmAction, Drawer, FormField, PlainTable, RecordForm, RecordTable, SectionCard, Select, col, toast } from '../../shared/ui/index.js';
+import { Button, Can, ConfirmAction, Drawer, FormField, PlainTable, Form, RecordTable, SectionCard, Select, col, toast } from '../../shared/ui/index.js';
 
 const ALL = 'all';
 
@@ -104,34 +104,34 @@ export function FxRatesPage() {
         />
       </SectionCard>
       <Drawer open={adding === 'rate'} onOpenChange={close} title={t('multicurrency:rates.add')}>
-        <RecordForm
+        <Form
           schema={fxRateBody}
-          initial={{ currency: currency === ALL ? 'USD' : currency, onDate: todayIso(), rate: '' }}
+          initialValues={{ currency: currency === ALL ? 'USD' : currency, onDate: todayIso(), rate: '' }}
           onCancel={close}
           onSubmit={async (body) => {
             await saveRate.mutateAsync(body);
             done();
           }}
           fields={[
-            { name: 'currency', label: t('multicurrency:field.currency'), kind: 'select', required: true, options: currencies },
-            { name: 'onDate', label: t('multicurrency:field.date'), kind: 'date', required: true },
-            { name: 'rate', label: t('multicurrency:field.rate'), kind: 'text', required: true, maxLength: 15 },
+            { name: 'currency', label: t('multicurrency:field.currency'), type: 'select', required: true, options: currencies },
+            { name: 'onDate', label: t('multicurrency:field.date'), type: 'date', required: true },
+            { name: 'rate', label: t('multicurrency:field.rate'), type: 'text', required: true, validation: { maxLength: 15 } },
           ]}
         />
       </Drawer>
       <Drawer open={adding === 'lut'} onOpenChange={close} title={t('multicurrency:lut.add')}>
-        <RecordForm
+        <Form
           schema={lutBody}
-          initial={{ number: '', validFrom: '', validTo: '' }}
+          initialValues={{ number: '', validFrom: '', validTo: '' }}
           onCancel={close}
           onSubmit={async (body) => {
             await saveLetter.mutateAsync(body);
             done();
           }}
           fields={[
-            { name: 'number', label: t('multicurrency:lut.number'), kind: 'text', required: true, maxLength: 40, wide: true },
-            { name: 'validFrom', label: t('multicurrency:lut.from'), kind: 'date', required: true },
-            { name: 'validTo', label: t('multicurrency:lut.to'), kind: 'date', required: true },
+            { name: 'number', label: t('multicurrency:lut.number'), type: 'text', required: true, validation: { maxLength: 40 }, wide: true },
+            { name: 'validFrom', label: t('multicurrency:lut.from'), type: 'date', required: true },
+            { name: 'validTo', label: t('multicurrency:lut.to'), type: 'date', required: true },
           ]}
         />
       </Drawer>

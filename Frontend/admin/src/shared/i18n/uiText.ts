@@ -84,5 +84,19 @@ export function buildUiText(t: TFunction<'ui'>): UiText {
       until: ({ date }) => t('calendar.until', { date }),
     },
     guide: { steps: t('guide.steps'), tips: t('guide.tips'), related: t('guide.related') },
+    form: {
+      save: t('form.save'),
+      cancel: t('form.cancel'),
+      discard: t('form.discard'),
+      discardTitle: t('form.discardTitle'),
+      discardBody: t('form.discardBody'),
+      checkFields: t('form.checkFields'),
+      optionsFailed: t('form.optionsFailed'),
+      tryAgain: t('form.tryAgain'),
+      showPassword: t('form.showPassword'),
+      hidePassword: t('form.hidePassword'),
+      chooseFile: t('form.chooseFile'),
+      chooseFiles: t('form.chooseFiles'),
+    },
   };
 }

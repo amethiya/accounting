@@ -21,7 +21,12 @@ export interface RadioCardsProps {
   value: string | null;
   onValueChange: (value: string) => void;
   name?: string;
+  id?: string;
+  /** Turns every choice off. */
+  disabled?: boolean;
   'aria-label': string;
+  'aria-invalid'?: boolean;
+  'aria-describedby'?: string;
   className?: string;
   /** Column count from `md` upward; stacks to one column below it. Defaults to the option count (max 4). */
   columns?: number;
@@ -36,7 +41,11 @@ export function RadioCards({
   value,
   onValueChange,
   name,
+  id,
+  disabled = false,
   'aria-label': ariaLabel,
+  'aria-invalid': ariaInvalid,
+  'aria-describedby': ariaDescribedby,
   className,
   columns,
 }: RadioCardsProps) {
@@ -46,8 +55,11 @@ export function RadioCards({
 
   return (
     <div
+      id={id}
       role="radiogroup"
       aria-label={ariaLabel}
+      aria-invalid={ariaInvalid}
+      aria-describedby={ariaDescribedby}
       className={cn('grid grid-cols-1 gap-2', MD_COLS[cols], className)}
     >
       {options.map((option) => {
@@ -60,7 +72,7 @@ export function RadioCards({
               checked
                 ? 'border-primary bg-primary-subtle text-text'
                 : 'border-border-strong bg-surface text-text hover:bg-surface-muted',
-              option.disabled && 'cursor-not-allowed opacity-50',
+              (disabled || option.disabled) && 'cursor-not-allowed opacity-50',
             )}
           >
             <input
@@ -68,7 +80,7 @@ export function RadioCards({
               name={groupName}
               value={option.value}
               checked={checked}
-              disabled={option.disabled}
+              disabled={disabled || option.disabled}
               onChange={() => onValueChange(option.value)}
               className={cn(
                 'absolute inset-0 h-full w-full cursor-pointer appearance-none rounded-md',

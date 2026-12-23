@@ -16,10 +16,15 @@ export interface DateRangePickerProps {
   /** What the dates are, e.g. "Invoice date". Shown before the range and read out. */
   label: string;
   className?: string;
+  /** Leave the label out of the button, when a form field already shows it above. It is still read out. */
+  hideLabel?: boolean;
+  id?: string;
+  disabled?: boolean;
+  'aria-describedby'?: string;
 }
 
 /** A start and an end date in one control, picked across two months. */
-export function DateRangePicker({ from, to, onChange, label, className }: DateRangePickerProps) {
+export function DateRangePicker({ from, to, onChange, label, className, hideLabel = false, id, disabled = false, 'aria-describedby': ariaDescribedby }: DateRangePickerProps) {
   const text = useUiText().calendar;
   const [open, setOpen] = useState(false);
   /** The first day clicked, until the second one finishes the range. */
@@ -51,14 +56,18 @@ export function DateRangePicker({ from, to, onChange, label, className }: DateRa
     >
       <PopoverTrigger
         type="button"
+        id={id}
+        disabled={disabled}
+        aria-label={hideLabel ? `${label}: ${shown}` : undefined}
+        aria-describedby={ariaDescribedby}
         className={cn(
           'flex h-10 items-center gap-2 whitespace-nowrap rounded-md border border-border-strong bg-surface px-3 text-base text-text',
-          'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+          'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50',
           className,
         )}
       >
         <CalendarDays aria-hidden="true" className="h-4 w-4 shrink-0 text-text-muted" />
-        <span className="text-text-muted">{label}:</span>
+        {hideLabel ? null : <span className="text-text-muted">{label}:</span>}
         <span className="truncate font-medium tabular-nums">{shown}</span>
         <ChevronDown aria-hidden="true" className="ml-auto h-4 w-4 shrink-0 text-text-muted" />
       </PopoverTrigger>

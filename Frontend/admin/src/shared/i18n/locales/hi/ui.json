@@ -107,5 +107,19 @@
   },
   "multiSelect": {
     "remove": "{{label}} हटाएँ"
+  },
+  "form": {
+    "save": "सहेजें",
+    "cancel": "रद्द करें",
+    "discard": "बदलाव छोड़ें",
+    "discardTitle": "बदलाव छोड़ दें?",
+    "discardBody": "आपके बदलाव सहेजे नहीं गए हैं। अभी बंद करने पर वे चले जाएँगे।",
+    "checkFields": "कृपया ये जानकारी जाँचें",
+    "optionsFailed": "सूची नहीं खुल सकी।",
+    "tryAgain": "फिर कोशिश करें",
+    "showPassword": "लिखा हुआ दिखाएँ",
+    "hidePassword": "लिखा हुआ छिपाएँ",
+    "chooseFile": "फ़ाइल चुनें",
+    "chooseFiles": "फ़ाइलें चुनें"
   }
 }

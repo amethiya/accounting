@@ -6,7 +6,7 @@ import { PartySelect } from '../../entities/party/index.js';
 import type { PartyOption } from '../../entities/party/index.js';
 import { useAssetsTranslation } from '../../shared/i18n/index.js';
 import { todayIso } from '../../shared/lib/dates.js';
-import { RecordForm } from '../../shared/ui/index.js';
+import { Form } from '../../shared/ui/index.js';
 
 export interface AssetFormProps {
   categories: AssetCategoryView[];
@@ -37,9 +37,9 @@ export function AssetForm({ categories, asset, onSubmit, onCancel }: AssetFormPr
     notes: asset?.notes ?? '',
   };
   return (
-    <RecordForm
+    <Form
       schema={assetBody}
-      initial={initial}
+      initialValues={initial}
       onSubmit={onSubmit}
       onCancel={onCancel}
       derive={(patch, values) => {
@@ -50,21 +50,21 @@ export function AssetForm({ categories, asset, onSubmit, onCancel }: AssetFormPr
         return patch.categoryId !== undefined || patch.cost !== undefined ? { ...filled, residualValue: residualOf(next.cost, category.residualPercent) } : filled;
       }}
       fields={[
-        { name: 'name', label: t('assets:field.name'), kind: 'text', required: true, maxLength: 160, wide: true },
-        { name: 'categoryId', label: t('assets:field.category'), kind: 'select', required: true, disabled: locked, options: categories.map((c) => ({ value: c.id, label: c.name })) },
-        { name: 'cost', label: t('assets:field.cost'), kind: 'money', required: true, disabled: locked, hint: t('assets:hint.cost') },
-        { name: 'purchaseDate', label: t('assets:field.purchaseDate'), kind: 'date', required: true, disabled: locked },
-        { name: 'putToUseDate', label: t('assets:field.putToUseDate'), kind: 'date', required: true, disabled: locked },
-        { name: 'method', label: t('assets:field.method'), kind: 'select', required: true, disabled: locked, options: [{ value: 'slm', label: t('assets:method.slm') }, { value: 'wdv', label: t('assets:method.wdv') }] },
-        { name: 'lifeYears', label: t('assets:field.lifeYears'), kind: 'text', required: true, disabled: locked, maxLength: 6 },
-        { name: 'residualValue', label: t('assets:field.residualValue'), kind: 'money', disabled: locked },
-        { name: 'wdvRate', label: t('assets:field.wdvRate'), kind: 'rate', disabled: locked, hint: t('assets:hint.wdvRate'), show: (v) => v.method === 'wdv' },
-        { name: 'openingAccumulated', label: t('assets:field.openingAccumulated'), kind: 'money', disabled: locked, hint: t('assets:hint.opening') },
-        { name: 'openingAsOf', label: t('assets:field.openingAsOf'), kind: 'date', disabled: locked },
-        { name: 'supplierId', label: t('assets:field.supplier'), kind: 'custom', render: (value, onChange) => <PartySelect type="supplier" value={value as PartyOption | null} onChange={onChange} /> },
-        { name: 'location', label: t('assets:field.location'), kind: 'text', maxLength: 120 },
-        { name: 'serialNumber', label: t('assets:field.serialNumber'), kind: 'text', maxLength: 80 },
-        { name: 'notes', label: t('assets:field.notes'), kind: 'textarea' },
+        { name: 'name', label: t('assets:field.name'), type: 'text', required: true, validation: { maxLength: 160 }, wide: true },
+        { name: 'categoryId', label: t('assets:field.category'), type: 'select', required: true, disabled: locked, options: categories.map((c) => ({ value: c.id, label: c.name })) },
+        { name: 'cost', label: t('assets:field.cost'), type: 'money', required: true, disabled: locked, hint: t('assets:hint.cost') },
+        { name: 'purchaseDate', label: t('assets:field.purchaseDate'), type: 'date', required: true, disabled: locked },
+        { name: 'putToUseDate', label: t('assets:field.putToUseDate'), type: 'date', required: true, disabled: locked },
+        { name: 'method', label: t('assets:field.method'), type: 'select', required: true, disabled: locked, options: [{ value: 'slm', label: t('assets:method.slm') }, { value: 'wdv', label: t('assets:method.wdv') }] },
+        { name: 'lifeYears', label: t('assets:field.lifeYears'), type: 'text', required: true, disabled: locked, validation: { maxLength: 6 } },
+        { name: 'residualValue', label: t('assets:field.residualValue'), type: 'money', disabled: locked },
+        { name: 'wdvRate', label: t('assets:field.wdvRate'), type: 'rate', disabled: locked, hint: t('assets:hint.wdvRate'), show: (v) => v.method === 'wdv' },
+        { name: 'openingAccumulated', label: t('assets:field.openingAccumulated'), type: 'money', disabled: locked, hint: t('assets:hint.opening') },
+        { name: 'openingAsOf', label: t('assets:field.openingAsOf'), type: 'date', disabled: locked },
+        { name: 'supplierId', label: t('assets:field.supplier'), type: 'custom', render: ({ value, onChange }) => <PartySelect type="supplier" value={value as PartyOption | null} onChange={onChange} /> },
+        { name: 'location', label: t('assets:field.location'), type: 'text', validation: { maxLength: 120 } },
+        { name: 'serialNumber', label: t('assets:field.serialNumber'), type: 'text', validation: { maxLength: 80 } },
+        { name: 'notes', label: t('assets:field.notes'), type: 'textarea' },
       ]}
     />
   );

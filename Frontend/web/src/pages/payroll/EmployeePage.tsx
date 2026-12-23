@@ -9,7 +9,7 @@ import { useModuleMutation, useModuleQuery } from '../../shared/hooks/useModuleD
 import { usePayrollTranslation } from '../../shared/i18n/index.js';
 import { formatDate, formatMonth, todayIso } from '../../shared/lib/dates.js';
 import { formatMoney, sumMoney } from '../../shared/lib/money.js';
-import { Alert, ApiErrorState, BackLink, Button, Can, DescriptionList, Drawer, PlainTable, RecordForm, SectionCard, Skeleton, StatusChip, col, toast } from '../../shared/ui/index.js';
+import { Alert, ApiErrorState, BackLink, Button, Can, DescriptionList, Drawer, PlainTable, Form, SectionCard, Skeleton, StatusChip, col, toast } from '../../shared/ui/index.js';
 
 /** `/payroll/employees/:id`: one person, their pay over time and their payslips. */
 export function EmployeePage() {
@@ -93,30 +93,30 @@ export function EmployeePage() {
         />
       </Drawer>
       <Drawer open={panel === 'pay'} onOpenChange={(o) => (o ? undefined : setPanel(null))} title={t('payroll:employee.setPay')} description={t('payroll:employee.payNote')}>
-        <RecordForm
+        <Form
           columns={1}
           schema={employeePayBody}
-          initial={{ effectiveFrom: latest ? todayIso() : e.joinedOn, basic: latest?.basic ?? '', hra: latest?.hra ?? '', conveyance: latest?.conveyance ?? '', special: latest?.special ?? '' }}
+          initialValues={{ effectiveFrom: latest ? todayIso() : e.joinedOn, basic: latest?.basic ?? '', hra: latest?.hra ?? '', conveyance: latest?.conveyance ?? '', special: latest?.special ?? '' }}
           onCancel={() => setPanel(null)}
           onSubmit={async (body) => {
             await pay.mutateAsync(body);
             saved();
           }}
           fields={[
-            { name: 'effectiveFrom', label: t('payroll:field.effectiveFrom'), kind: 'date', required: true },
-            { name: 'basic', label: t('payroll:field.basic'), kind: 'money', required: true },
-            { name: 'hra', label: t('payroll:field.hra'), kind: 'money' },
-            { name: 'conveyance', label: t('payroll:field.conveyance'), kind: 'money' },
-            { name: 'special', label: t('payroll:field.special'), kind: 'money' },
+            { name: 'effectiveFrom', label: t('payroll:field.effectiveFrom'), type: 'date', required: true },
+            { name: 'basic', label: t('payroll:field.basic'), type: 'money', required: true },
+            { name: 'hra', label: t('payroll:field.hra'), type: 'money' },
+            { name: 'conveyance', label: t('payroll:field.conveyance'), type: 'money' },
+            { name: 'special', label: t('payroll:field.special'), type: 'money' },
           ]}
         >
-          {(v) => (
+          {({ values: v }) => (
             <p className="flex justify-between border-t border-border pt-3 text-sm font-semibold">
               <span>{t('payroll:field.total')}</span>
               <span className="num">{formatMoney(sumMoney([v.basic, v.hra, v.conveyance, v.special].map((x) => (/^\d+(\.\d{1,2})?$/.test(x) ? x : '0'))))}</span>
             </p>
           )}
-        </RecordForm>
+        </Form>
       </Drawer>
     </div>
   );

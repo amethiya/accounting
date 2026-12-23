@@ -13,7 +13,7 @@ import { useLeadsTranslation } from '../../shared/i18n/index.js';
 import { formatDate, todayIso } from '../../shared/lib/dates.js';
 import { formatMoney } from '../../shared/lib/money.js';
 import { formatQuantity } from '../../shared/lib/quantity.js';
-import { ApiErrorState, Button, Can, DescriptionList, Drawer, EmptyState, RecordForm, SectionCard, Skeleton, StatusChip, toast } from '../../shared/ui/index.js';
+import { ApiErrorState, Button, Can, DescriptionList, Drawer, EmptyState, Form, SectionCard, Skeleton, StatusChip, toast } from '../../shared/ui/index.js';
 
 type Panel = 'edit' | 'stage' | 'convert' | 'activity' | null;
 
@@ -152,10 +152,10 @@ export function LeadPage() {
         />
       </Drawer>
       <Drawer open={panel === 'stage'} onOpenChange={(o) => (o ? undefined : close())} title={t('leads:detail.move')}>
-        <RecordForm
+        <Form
           columns={1}
           schema={leadStageMoveBody}
-          initial={{ stageId: lead.stage.id, lostReason: lead.lostReason ?? '', version: lead.version }}
+          initialValues={{ stageId: lead.stage.id, lostReason: lead.lostReason ?? '', version: lead.version }}
           onCancel={close}
           onSubmit={async (body) => {
             await move.mutateAsync(body);
@@ -165,19 +165,19 @@ export function LeadPage() {
             {
               name: 'stageId',
               label: t('leads:field.stage'),
-              kind: 'select',
+              type: 'select',
               required: true,
               options: (stages.data?.data ?? []).filter((s) => s.active || s.id === lead.stage.id).map((s) => ({ value: s.id, label: s.name })),
             },
-            { name: 'lostReason', label: t('leads:field.lostReason'), kind: 'textarea', required: true, maxLength: 300, show: (v) => v.stageId === lostStage },
+            { name: 'lostReason', label: t('leads:field.lostReason'), type: 'textarea', required: true, validation: { maxLength: 300 }, show: (v) => v.stageId === lostStage },
           ]}
         />
       </Drawer>
       <Drawer open={panel === 'convert'} onOpenChange={(o) => (o ? undefined : close())} title={t('leads:convert.title')} description={t('leads:convert.body')}>
-        <RecordForm
+        <Form
           columns={1}
           schema={leadConvertBody}
-          initial={{ customerId: null as PartyOption | null, stateCode: '', gstin: '', quotation: canQuote && lead.items.length > 0, version: lead.version }}
+          initialValues={{ customerId: null as PartyOption | null, stateCode: '', gstin: '', quotation: canQuote && lead.items.length > 0, version: lead.version }}
           derive={(patch, v) => (typeof patch.gstin === 'string' && patch.gstin.length === 15 && v.stateCode === '' ? { ...patch, stateCode: patch.gstin.slice(0, 2) } : patch)}
           submitLabel={t('leads:convert.action')}
           onCancel={close}
@@ -190,27 +190,27 @@ export function LeadPage() {
               name: 'customerId',
               label: t('leads:convert.existing'),
               hint: t('leads:convert.existingHint'),
-              kind: 'custom',
-              render: (value, onChange) => <PartySelect type="customer" value={value as PartyOption | null} onChange={onChange} />,
+              type: 'custom',
+              render: ({ value, onChange }) => <PartySelect type="customer" value={value as PartyOption | null} onChange={onChange} />,
             },
-            { name: 'gstin', label: t('leads:convert.gstin'), kind: 'text', maxLength: 15, show: (v) => v.customerId === null },
+            { name: 'gstin', label: t('leads:convert.gstin'), type: 'text', validation: { maxLength: 15 }, show: (v) => v.customerId === null },
             {
               name: 'stateCode',
               label: t('common:record.state'),
-              kind: 'custom',
+              type: 'custom',
               required: true,
               show: (v) => v.customerId === null,
-              render: (value, onChange) => <StateSelect value={value as string} onChange={onChange} />,
+              render: ({ value, onChange }) => <StateSelect value={value as string} onChange={onChange} />,
             },
-            { name: 'quotation', label: t('leads:convert.quotation'), kind: 'checkbox', show: () => canQuote && lead.items.length > 0 },
+            { name: 'quotation', label: t('leads:convert.quotation'), type: 'checkbox', show: () => canQuote && lead.items.length > 0 },
           ]}
         />
       </Drawer>
       <Drawer open={panel === 'activity'} onOpenChange={(o) => (o ? undefined : close())} title={t('leads:detail.activity')}>
-        <RecordForm
+        <Form
           columns={1}
           schema={leadActivityBody}
-          initial={{ kind: 'call' as string, note: '', dueOn: '' }}
+          initialValues={{ kind: 'call' as string, note: '', dueOn: '' }}
           derive={(patch) => (patch.kind === undefined ? patch : { ...patch, dueOn: patch.kind === 'follow_up' ? todayIso() : '' })}
           onCancel={close}
           onSubmit={async (body) => {
@@ -221,12 +221,12 @@ export function LeadPage() {
             {
               name: 'kind',
               label: t('leads:detail.kind'),
-              kind: 'select',
+              type: 'select',
               required: true,
               options: (['call', 'follow_up', 'meeting', 'message', 'note'] as const).map((k) => ({ value: k, label: t(`leads:activityKind.${k}`) })),
             },
-            { name: 'dueOn', label: t('leads:detail.dueOn'), kind: 'date', required: true, show: (v) => v.kind === 'follow_up' },
-            { name: 'note', label: t('leads:detail.note'), kind: 'textarea', required: true },
+            { name: 'dueOn', label: t('leads:detail.dueOn'), type: 'date', required: true, show: (v) => v.kind === 'follow_up' },
+            { name: 'note', label: t('leads:detail.note'), type: 'textarea', required: true },
           ]}
         />
       </Drawer>

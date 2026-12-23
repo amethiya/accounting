@@ -9,7 +9,7 @@ import { useModuleMutation, useModuleQuery } from '../../shared/hooks/useModuleD
 import { usePosTranslation } from '../../shared/i18n/index.js';
 import { newIdempotencyKey } from '../../shared/lib/idempotency.js';
 import { formatQuantity } from '../../shared/lib/money.js';
-import { Alert, ApiErrorState, BackLink, Button, Can, Drawer, FormField, QuantityField, ReasonAction, RecordForm, Skeleton, StatusChip, toast } from '../../shared/ui/index.js';
+import { Alert, ApiErrorState, BackLink, Button, Can, Drawer, FormField, QuantityField, ReasonAction, Form, Skeleton, StatusChip, toast } from '../../shared/ui/index.js';
 
 const LINES = 'lines';
 const LinesError = ({ message }: { message: string | undefined }) => (message ? <Alert tone="danger" title={message} /> : null);
@@ -20,20 +20,20 @@ function ReturnForm({ sale, onSubmit, onCancel }: { sale: PosSaleDetail; onSubmi
   const [clientRef] = useState(newIdempotencyKey);
   const lines = sale.lines.filter((l) => Number(l.returnable) > 0);
   return (
-    <RecordForm
+    <Form
       schema={posReturnBody}
-      initial={{ method: 'cash' as string, reference: '', reason: '', back: Object.fromEntries(lines.map((l) => [l.id, ''])) as Record<string, string> }}
+      initialValues={{ method: 'cash' as string, reference: '', reason: '', back: Object.fromEntries(lines.map((l) => [l.id, ''])) as Record<string, string> }}
       toBody={({ back, reference, ...v }) => ({ ...v, clientRef, reference: reference || null, lines: lines.filter((l) => Number(back[l.id]) > 0).map((l) => ({ lineId: l.id, quantity: back[l.id] })) })}
       submitLabel={t('pos:sale.return')}
       onSubmit={onSubmit}
       onCancel={onCancel}
       fields={[
-        { name: 'method', label: t('pos:sale.refundBy'), kind: 'select', required: true, options: (counter.data?.methods ?? (['cash'] as const)).map((m) => ({ value: m, label: t(`pos:method.${m}`) })) },
-        { name: 'reference', label: t('pos:field.reference'), kind: 'text', maxLength: 40, show: (v) => v.method !== 'cash' },
-        { name: 'reason', label: t('common:record.reason'), kind: 'text', required: true, wide: true, maxLength: 300 },
+        { name: 'method', label: t('pos:sale.refundBy'), type: 'select', required: true, options: (counter.data?.methods ?? (['cash'] as const)).map((m) => ({ value: m, label: t(`pos:method.${m}`) })) },
+        { name: 'reference', label: t('pos:field.reference'), type: 'text', validation: { maxLength: 40 }, show: (v) => v.method !== 'cash' },
+        { name: 'reason', label: t('common:record.reason'), type: 'text', required: true, wide: true, validation: { maxLength: 300 } },
       ]}
     >
-      {(values, set, errorOf) => (
+      {({ values, set, errorOf }) => (
         <div className="flex flex-col gap-3">
           <LinesError message={errorOf(LINES)} />
           {lines.map((l) => (
@@ -43,7 +43,7 @@ function ReturnForm({ sale, onSubmit, onCancel }: { sale: PosSaleDetail; onSubmi
           ))}
         </div>
       )}
-    </RecordForm>
+    </Form>
   );
 }
 

@@ -8,7 +8,7 @@ import { useModuleQuery } from '../../shared/hooks/useModuleData.js';
 import { useProjectsTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
 import { formatMoney, formatQuantity, sumMoney } from '../../shared/lib/money.js';
-import { Checkbox, RecordForm, Skeleton } from '../../shared/ui/index.js';
+import { Checkbox, Form, Skeleton } from '../../shared/ui/index.js';
 
 /** Bills time that is waiting, a fixed amount, or both. Everything unbilled starts ticked. */
 export function InvoiceForm({ project, onSubmit, onCancel }: { project: ProjectDetail; onSubmit: (body: ProjectInvoiceBody) => Promise<unknown>; onCancel: () => void }) {
@@ -18,20 +18,20 @@ export function InvoiceForm({ project, onSubmit, onCancel }: { project: ProjectD
   if (!query.data) return <Skeleton className="h-40 w-full" />;
   const rows = query.data.data;
   return (
-    <RecordForm
+    <Form
       columns={1}
       schema={projectInvoiceBody}
-      initial={{ itemId: null as ItemOption | null, fixedAmount: '', description: project.name, timeIds: project.billing === 'time' ? rows.map((r) => r.id) : ([] as string[]) }}
+      initialValues={{ itemId: null as ItemOption | null, fixedAmount: '', description: project.name, timeIds: project.billing === 'time' ? rows.map((r) => r.id) : ([] as string[]) }}
       submitLabel={t('projects:invoice.action')}
       onCancel={onCancel}
       onSubmit={onSubmit}
       fields={[
-        { name: 'itemId', label: t('projects:invoice.item'), kind: 'custom', required: true, hint: t('projects:invoice.itemHint'), render: (value, onChange) => <ItemPicker itemType="service" value={value as ItemOption | null} onChange={onChange} /> },
-        { name: 'description', label: t('projects:invoice.description'), kind: 'text', maxLength: 300 },
-        { name: 'fixedAmount', label: t('projects:invoice.fixed'), kind: 'money', hint: t('projects:invoice.fixedHint') },
+        { name: 'itemId', label: t('projects:invoice.item'), type: 'custom', required: true, hint: t('projects:invoice.itemHint'), render: ({ value, onChange }) => <ItemPicker itemType="service" value={value as ItemOption | null} onChange={onChange} /> },
+        { name: 'description', label: t('projects:invoice.description'), type: 'text', validation: { maxLength: 300 } },
+        { name: 'fixedAmount', label: t('projects:invoice.fixed'), type: 'money', hint: t('projects:invoice.fixedHint') },
       ]}
     >
-      {(v, set) => (
+      {({ values: v, set }) => (
         <fieldset className="flex flex-col gap-2">
           <legend className="mb-2 text-sm font-semibold text-text">{t('projects:invoice.time')}</legend>
           {rows.length === 0 ? <p className="text-sm text-text-muted">{t('projects:invoice.noTime')}</p> : null}
@@ -51,6 +51,6 @@ export function InvoiceForm({ project, onSubmit, onCancel }: { project: ProjectD
           </p>
         </fieldset>
       )}
-    </RecordForm>
+    </Form>
   );
 }

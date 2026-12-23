@@ -12,7 +12,7 @@ import { useModuleMutation, useModuleQuery } from '../../shared/hooks/useModuleD
 import { useLoansTranslation } from '../../shared/i18n/index.js';
 import { formatDate, todayIso } from '../../shared/lib/dates.js';
 import { formatMoney } from '../../shared/lib/money.js';
-import { Alert, ApiErrorState, Button, Can, DescriptionList, Drawer, PlainTable, ReasonDialog, RecordForm, SectionCard, Skeleton, StatusChip, VoucherLink, col, toast } from '../../shared/ui/index.js';
+import { Alert, ApiErrorState, Button, Can, DescriptionList, Drawer, PlainTable, ReasonDialog, Form, SectionCard, Skeleton, StatusChip, VoucherLink, col, toast } from '../../shared/ui/index.js';
 
 /** Records an instalment or an early payment. The split starts from the schedule and can follow the bank's own figures. */
 function RepaymentForm({ loan, kind, onDone }: { loan: LoanDetail; kind: RepaymentKind; onDone: () => void }) {
@@ -21,9 +21,9 @@ function RepaymentForm({ loan, kind, onDone }: { loan: LoanDetail; kind: Repayme
   const next = loan.upcoming[0];
   const emi = kind === 'emi';
   return (
-    <RecordForm
+    <Form
       schema={loanRepaymentBody}
-      initial={{
+      initialValues={{
         kind: kind as string,
         date: todayIso(),
         principal: emi ? (next?.principal ?? '') : '',
@@ -41,22 +41,22 @@ function RepaymentForm({ loan, kind, onDone }: { loan: LoanDetail; kind: Repayme
         onDone();
       }}
       fields={[
-        { name: 'date', label: t('loans:repay.date'), kind: 'date', required: true },
+        { name: 'date', label: t('loans:repay.date'), type: 'date', required: true },
         {
           name: 'paidFromLedgerId',
           label: t('loans:repay.from'),
-          kind: 'custom',
+          type: 'custom',
           required: true,
           show: () => loan.kind === 'business',
-          render: (value, onChange) => <CashBankSelect value={value as string} onChange={onChange} />,
+          render: ({ value, onChange }) => <CashBankSelect value={value as string} onChange={onChange} />,
         },
-        { name: 'principal', label: t('loans:repay.principal'), kind: 'money', required: true, hint: emi ? t('loans:repay.splitHint') : undefined },
-        { name: 'interest', label: t('loans:repay.interest'), kind: 'money' },
-        { name: 'charges', label: t('loans:repay.charges'), kind: 'money' },
+        { name: 'principal', label: t('loans:repay.principal'), type: 'money', required: true, hint: emi ? t('loans:repay.splitHint') : undefined },
+        { name: 'interest', label: t('loans:repay.interest'), type: 'money' },
+        { name: 'charges', label: t('loans:repay.charges'), type: 'money' },
         {
           name: 'afterPrepayment',
           label: t('loans:repay.after'),
-          kind: 'select',
+          type: 'select',
           show: () => !emi,
           options: (['shorter', 'smaller'] as const).map((v) => ({ value: v, label: t(`loans:repay.${v}`) })),
         },
@@ -201,28 +201,28 @@ export function LoanPage() {
         {panel === 'emi' || panel === 'prepayment' ? <RepaymentForm loan={loan} kind={panel} onDone={close} /> : null}
       </Drawer>
       <Drawer open={panel === 'edit'} onOpenChange={(o) => (o ? undefined : close())} title={t('loans:detail.edit')}>
-        <RecordForm
+        <Form
           columns={1}
           schema={loanUpdateBody}
-          initial={{ name: loan.name, lenderId: loan.lender as PartyOption | null, accountNumber: loan.accountNumber ?? '', notes: loan.notes ?? '', version: loan.version }}
+          initialValues={{ name: loan.name, lenderId: loan.lender as PartyOption | null, accountNumber: loan.accountNumber ?? '', notes: loan.notes ?? '', version: loan.version }}
           onCancel={close}
           onSubmit={async (body) => {
             await update.mutateAsync(body);
             saved();
           }}
           fields={[
-            { name: 'name', label: t('loans:field.name'), kind: 'text', required: true, maxLength: 120 },
-            { name: 'lenderId', label: t('loans:field.lender'), kind: 'custom', render: (value, onChange) => <PartySelect value={value as PartyOption | null} onChange={onChange} /> },
-            { name: 'accountNumber', label: t('loans:field.accountNumber'), kind: 'text', maxLength: 60 },
-            { name: 'notes', label: t('loans:field.notes'), kind: 'textarea' },
+            { name: 'name', label: t('loans:field.name'), type: 'text', required: true, validation: { maxLength: 120 } },
+            { name: 'lenderId', label: t('loans:field.lender'), type: 'custom', render: ({ value, onChange }) => <PartySelect value={value as PartyOption | null} onChange={onChange} /> },
+            { name: 'accountNumber', label: t('loans:field.accountNumber'), type: 'text', validation: { maxLength: 60 } },
+            { name: 'notes', label: t('loans:field.notes'), type: 'textarea' },
           ]}
         />
       </Drawer>
       <Drawer open={panel === 'rate'} onOpenChange={(o) => (o ? undefined : close())} title={t('loans:rate.title')}>
-        <RecordForm
+        <Form
           columns={1}
           schema={loanRateBody}
-          initial={{ effectiveOn: todayIso(), annualRate: '', emi: '', version: loan.version }}
+          initialValues={{ effectiveOn: todayIso(), annualRate: '', emi: '', version: loan.version }}
           onCancel={close}
           onSubmit={async (body) => {
             await rate.mutateAsync(body);
@@ -230,9 +230,9 @@ export function LoanPage() {
             close();
           }}
           fields={[
-            { name: 'effectiveOn', label: t('loans:rate.effectiveOn'), kind: 'date', required: true },
-            { name: 'annualRate', label: t('loans:field.annualRate'), kind: 'rate', required: true },
-            { name: 'emi', label: t('loans:col.newEmi'), kind: 'money', hint: t('loans:hint.emi') },
+            { name: 'effectiveOn', label: t('loans:rate.effectiveOn'), type: 'date', required: true },
+            { name: 'annualRate', label: t('loans:field.annualRate'), type: 'rate', required: true },
+            { name: 'emi', label: t('loans:col.newEmi'), type: 'money', hint: t('loans:hint.emi') },
           ]}
         />
       </Drawer>
