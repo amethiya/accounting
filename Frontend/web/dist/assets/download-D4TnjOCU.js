@@ -1,1 +1,0 @@
-function i(t){if(!t)return null;const n=/filename="?([^";]+)"?/i.exec(t)?.[1]?.trim();return n&&!/[\\/]/.test(n)?n:null}function l(t,o,n){const c=URL.createObjectURL(t),e=document.createElement("a");e.href=c,e.download=i(o)??n,e.style.display="none",document.body.appendChild(e),e.click(),e.remove(),window.setTimeout(()=>URL.revokeObjectURL(c),1e3)}export{l as s};

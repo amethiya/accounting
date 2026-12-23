@@ -10,6 +10,7 @@ import {
   GstPeriodPicker,
   formatGstPeriod,
   useGstPage,
+  useGstr1Hsn,
   useGstr1Section,
   useGstr1Summary,
 } from '../../entities/gst/index.js';
@@ -35,8 +36,6 @@ import { Gstr1SectionTable, HsnSplitToggle } from '../../widgets/gstr1-section-t
 import type { HsnSplitFilter } from '../../widgets/gstr1-section-table/index.js';
 
 const PAGE_SIZE_DEFAULT = 50;
-/** The HSN table is filtered in the browser (B2B/B2C), so it loads the largest page the API allows. */
-const HSN_PAGE_SIZE = 200;
 /** Sections whose rows are documents, so the search box applies (the server searches number and party). */
 const SEARCHABLE: ReadonlySet<Gstr1Section> = new Set(['b2b', 'b2cl', 'cdnr', 'cdnur', 'exp']);
 /** The whole-section totals bar makes no sense for the nil split or the documents-issued ranges. */
@@ -69,8 +68,7 @@ export function Gstr1Page() {
   const debounced = useDebouncedValue(searchInput.trim(), 300);
   const search = SEARCHABLE.has(section) && debounced.length >= 2 ? debounced : undefined;
   const [page, setPage] = useState(1);
-  const [pageSizeChoice, setPageSize] = useState(PAGE_SIZE_DEFAULT);
-  const pageSize = section === 'hsn' ? HSN_PAGE_SIZE : pageSizeChoice;
+  const [pageSize, setPageSize] = useState(PAGE_SIZE_DEFAULT);
   const [hsnSplit, setHsnSplit] = useState<HsnSplitFilter>('all');
   const [checklistOpen, setChecklistOpen] = useState(false);
   const [excludedOpen, setExcludedOpen] = useState(false);
@@ -86,7 +84,11 @@ export function Gstr1Page() {
     setSearchInput('');
   }, [section, period]);
 
-  const sectionQuery = useGstr1Section(section, period, { page, pageSize, ...(search ? { search } : {}) }, registered);
+  // The HSN table is filtered in the browser (B2B/B2C), so it loads every row; the other sections load a page at a time.
+  const isHsn = section === 'hsn';
+  const hsnQuery = useGstr1Hsn(period, registered && isHsn);
+  const pagedQuery = useGstr1Section(section, period, { page, pageSize, ...(search ? { search } : {}) }, registered && !isHsn);
+  const sectionQuery = isHsn ? hsnQuery : pagedQuery;
   const language = htmlLang(i18n.language);
   const periodLabel = period ? formatGstPeriod(period, language) : '';
 
@@ -206,7 +208,7 @@ export function Gstr1Page() {
               </dl>
             ) : null}
 
-            {section === 'hsn' && summary.data?.rulesUsed.hsnSplit ? <HsnSplitToggle value={hsnSplit} onChange={setHsnSplit} /> : null}
+            {isHsn && summary.data?.rulesUsed.hsnSplit ? <HsnSplitToggle value={hsnSplit} onChange={setHsnSplit} /> : null}
 
             {SEARCHABLE.has(section) ? (
               <SearchInput value={searchInput} onChange={setSearchInput} placeholder={t('gst:gstr1.search')} aria-label={t('gst:gstr1.search')} className="md:w-80" />
@@ -222,7 +224,7 @@ export function Gstr1Page() {
                   periodLabel={periodLabel}
                   hsnSplit={hsnSplit}
                 />
-                {sectionQuery.data && sectionQuery.data.total > pageSize ? (
+                {!isHsn && sectionQuery.data && sectionQuery.data.total > pageSize ? (
                   <Pagination
                     page={page}
                     pageSize={pageSize}

@@ -111,6 +111,11 @@ export async function registerSession(sid: string, entry: SessionRegistryEntry):
   await sessionRedis.set(sessionKey(sid), JSON.stringify(entry), 'EX', REFRESH_TOKEN_TTL_SECONDS);
 }
 
+/** `registerSession` for a session that is still registered. False, writing nothing, when it has been removed meanwhile. */
+export async function renewSession(sid: string, entry: SessionRegistryEntry): Promise<boolean> {
+  return (await sessionRedis.set(sessionKey(sid), JSON.stringify(entry), 'EX', REFRESH_TOKEN_TTL_SECONDS, 'XX')) === 'OK';
+}
+
 /**
  * Presence check for auth.plugin.ts. Returns the registered entry when the
  * session is live, or `null` when it is not. A Redis error is NOT caught here
