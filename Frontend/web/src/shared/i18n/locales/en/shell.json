@@ -144,7 +144,8 @@
       "projects": "Projects",
       "practiceRoles": "Roles",
       "procurement": "Procurement",
-      "manufacturing": "Manufacturing"
+      "manufacturing": "Manufacturing",
+      "counter": "Shop billing"
     },
     "followUpsDue_one": "{{count}} follow-up due",
     "followUpsDue_other": "{{count}} follow-ups due",

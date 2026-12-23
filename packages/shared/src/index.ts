@@ -19,6 +19,7 @@ export * from './payroll/index.js';
 export * from './projects/index.js';
 export * from './procurement/index.js';
 export * from './manufacturing/index.js';
+export * from './pos/index.js';
 export * from './loans/index.js';
 export * from './gst/index.js';
 export * from './health.js';

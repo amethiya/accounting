@@ -75,7 +75,7 @@ export const COMPANY_FEATURES = [
   { key: 'projects', module: 'projects', default: false, available: true },
   { key: 'procurement', module: 'procurement', default: false, available: true },
   { key: 'manufacturing', module: 'manufacturing', default: false, available: true },
-  { key: 'pos', module: 'pos', default: false, available: false },
+  { key: 'pos', module: 'pos', default: false, available: true },
   { key: 'multi_currency', module: 'multicurrency', default: false, available: false },
 ] as const satisfies readonly CompanyFeatureDef[];
 

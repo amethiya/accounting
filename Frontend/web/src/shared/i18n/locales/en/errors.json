@@ -723,7 +723,16 @@
     "RECEIPT_ORDER_BILLED": "The goods of this order entered stock with its bill, so they cannot be received again.",
     "RECEIPT_ORDER_HAS_GOODS": "Goods were received against this order. Undo those receipts first.",
     "BILL_MATCH_DIFFERENCE": "This bill differs from its order or from the goods received. Accept the difference in Bill check, or correct the bill.",
-    "NOTHING_TO_BILL": "Everything received on this order is already billed."
+    "NOTHING_TO_BILL": "Everything received on this order is already billed.",
+    "POS_SHIFT_REQUIRED": "Start your shift before you make a sale.",
+    "POS_SHIFT_OPEN": "You already have a shift open. Close it first.",
+    "POS_NOT_READY": "Choose the counter's cash account in the shop settings first.",
+    "POS_METHOD_OFF": "This way of paying has no bank account yet. Choose one in the shop settings.",
+    "POS_TOTAL_CHANGED": "The total is now {{total}}. Tell the customer and try again.",
+    "POS_PAYMENT_SHORT": "{{amount}} is still to be paid.",
+    "POS_PAYMENT_OVER": "Card and UPI payments are more than the total. Only cash can be given back as change.",
+    "POS_DISCOUNT_LIMIT": "You can take at most {{percent}}% off {{item}}. Ask a manager for more.",
+    "POS_PRICE_MISSING": "{{item}} has no selling price. Type one."
   },
   "param": {
     "linkedKind": {

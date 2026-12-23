@@ -34,6 +34,7 @@ import { numberingRoutes } from './modules/numbering/numbering.routes.js';
 import { partnersRoutes } from './modules/partners/partners.routes.js';
 import { payrollRoutes } from './modules/payroll/payroll.routes.js';
 import { platformAnalyticsRoutes } from './modules/platform-analytics/platform-analytics.routes.js';
+import { posRoutes } from './modules/pos/pos.routes.js';
 import { procurementRoutes } from './modules/procurement/procurement.routes.js';
 import { projectsRoutes } from './modules/projects/projects.routes.js';
 import { purchaseRoutes } from './modules/purchase/purchase.routes.js';
@@ -155,6 +156,7 @@ export function buildApp(): FastifyInstance {
   void app.register(projectsRoutes, { prefix: API_PREFIX });
   void app.register(procurementRoutes, { prefix: API_PREFIX });
   void app.register(manufacturingRoutes, { prefix: API_PREFIX });
+  void app.register(posRoutes, { prefix: API_PREFIX });
 
   return app;
 }

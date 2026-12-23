@@ -286,3 +286,13 @@ export type ManufacturingT = TFunction<typeof MANUFACTURING_NAMESPACES>;
 export function useManufacturingTranslation() {
   return useTranslation(MANUFACTURING_NAMESPACES);
 }
+
+/** Namespaces the Pos screens read: their own strings, enum labels, generic actions, field-error codes and error reasons. */
+export const POS_NAMESPACES = ['pos', 'enums', 'common', 'validation', 'errors'] as const;
+
+/** `t` as the Pos screens receive it. Keys are written with the namespace prefix. */
+export type PosT = TFunction<typeof POS_NAMESPACES>;
+
+export function usePosTranslation() {
+  return useTranslation(POS_NAMESPACES);
+}
