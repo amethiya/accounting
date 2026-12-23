@@ -144,6 +144,14 @@ describe('closing the drawer', () => {
 });
 
 describe('a company that reviews its invoices', () => {
+  it('is told so before the drawer opens, not at the first sale', async () => {
+    const other = await h.company(['pos']);
+    await other.sql(`UPDATE company_settings SET review_policy = 'internal' WHERE company_id = $1`, [other.id]);
+    const r = await other.post('/pos/shifts', { openingCash: '0' });
+    expect(r.status).toBe(409);
+    expect(r.body.error.reason).toBe('POS_REVIEW_ON');
+  });
+
   it('cannot post them from the counter', async () => {
     const other = await h.company(['pos']);
     const item = await other.item('Pen', { saleRate: '100' });
