@@ -21,7 +21,6 @@ describe('tokens.ts — readStoredSession', () => {
 
   it('round-trips a valid session written by writeStoredSession', () => {
     const session: StoredSession = {
-      refreshToken: 'a-refresh-token',
       user: TEST_USER,
       defaultScope: { scopeType: 'company', scopeId: 'company-1' },
       permissions: ['sales.create'],
@@ -42,17 +41,14 @@ describe('tokens.ts — readStoredSession', () => {
     expect(readStoredSession()).toBeNull();
   });
 
-  it('returns null when refreshToken is present but the rest of the shape is hand-edited away', () => {
-    window.localStorage.setItem(
-      SESSION_STORAGE_KEY,
-      JSON.stringify({ refreshToken: 'still-here', user: null, permissions: [], activeCompanyId: null }),
-    );
-    expect(readStoredSession()).toBeNull();
+  it('drops the refresh token an older version of the app stored here', () => {
+    const session: StoredSession = { user: TEST_USER, defaultScope: null, permissions: [], activeCompanyId: null };
+    window.localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify({ ...session, refreshToken: 'from-an-older-version' }));
+    expect(readStoredSession()).toEqual(session);
   });
 
   it('clearStoredSession removes the key entirely', () => {
     writeStoredSession({
-      refreshToken: 'a-refresh-token',
       user: TEST_USER,
       defaultScope: null,
       permissions: [],

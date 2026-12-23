@@ -27,8 +27,6 @@ const authUser = z.object({
 export const authSuccess = z.object({
   accessToken: z.string(),
   accessTokenExpiresInSeconds: z.number().int(),
-  refreshToken: z.string(),
-  refreshTokenExpiresInSeconds: z.number().int(),
   user: authUser,
   defaultScope: z.object({ scopeType: scopeTypeSchema, scopeId: z.string().uuid().nullable() }).nullable(),
   permissions: z.array(z.string()),
@@ -60,20 +58,19 @@ export async function login(body: LoginRequest, signal?: AbortSignal): Promise<L
 export const refreshResult = z.object({
   accessToken: z.string(),
   accessTokenExpiresInSeconds: z.number().int(),
-  refreshToken: z.string(),
-  refreshTokenExpiresInSeconds: z.number().int(),
 });
 export type RefreshResult = z.infer<typeof refreshResult>;
 
 export interface RefreshRequest {
-  refreshToken: string;
+  /** Whose session this tab holds. The cookie may meanwhile belong to someone who signed in from another tab. */
+  userId: string;
 }
 
 /**
  * `POST /api/v1/auth/refresh` — public, excluded from `client.ts`'s own
  * retry interceptor (intercepting the endpoint the interceptor itself calls
  * would recurse). No user, scope or permissions come back — tokens only
- * (T-0208 decision #2) — and the refresh token rotates on every call.
+ * (T-0208 decision #2). The refresh token travels in the httpOnly cookie and rotates on every call.
  */
 export async function refresh(body: RefreshRequest, signal?: AbortSignal): Promise<RefreshResult> {
   const raw = await apiFetch<unknown>('/auth/refresh', { method: 'POST', body, signal });

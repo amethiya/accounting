@@ -17,6 +17,7 @@ import {
   getSessionEntry,
   publishSessionRevoked,
   registerSession,
+  renewSession,
 } from '../../lib/session-events.js';
 import {
   generateRecoveryCode,
@@ -214,6 +215,10 @@ export async function startSession(
         issuedAt: new Date().toISOString(),
         deviceLabel,
       });
+      // Another sign-in may have ended this session between its COMMIT and the line above, which would have put the
+      // entry back. That sign-in's own cleanup covers the opposite order.
+      const stored = await repo.findSessionById(newSessionId, user.id);
+      if (stored?.revokedAt) await deleteSession(newSessionId);
       for (const sid of supersededIds) {
         await deleteSession(sid);
         await publishSessionRevoked(sid, 'superseded');
@@ -300,7 +305,7 @@ export interface RefreshLogger {
   info(obj: Record<string, unknown>, msg: string): void;
 }
 
-type RefreshRejectBranch = 'not_found' | 'revoked' | 'expired' | 'registry_missing' | 'grace_expired';
+type RefreshRejectBranch = 'no_token' | 'not_found' | 'other_user' | 'revoked' | 'expired' | 'registry_missing' | 'grace_expired';
 
 function rejectRefresh(
   log: RefreshLogger,
@@ -316,7 +321,8 @@ function rejectRefresh(
   throw new AppError(reason);
 }
 
-export async function refresh(presentedToken: string, log: RefreshLogger): Promise<RefreshResult> {
+export async function refresh(presentedToken: string | undefined, log: RefreshLogger, expectedUserId?: string): Promise<RefreshResult> {
+  if (!presentedToken) return rejectRefresh(log, 'no_token', 'SESSION_NOT_ACTIVE');
   const presentedHash = hashToken(presentedToken);
   const newRefreshToken = generateRefreshToken();
   const newHash = hashToken(newRefreshToken);
@@ -326,6 +332,9 @@ export async function refresh(presentedToken: string, log: RefreshLogger): Promi
   for (let attempt = 0; attempt < 2; attempt++) {
     if (!lookup) return rejectRefresh(log, 'not_found', 'SESSION_NOT_ACTIVE');
     const { session, matched } = lookup;
+    if (expectedUserId !== undefined && session.userId !== expectedUserId) {
+      return rejectRefresh(log, 'other_user', 'SESSION_NOT_ACTIVE', session);
+    }
 
     if (session.revokedAt) {
       // Design doc §3.4: a superseded device cannot silently mint a new access token.
@@ -365,7 +374,13 @@ export async function refresh(presentedToken: string, log: RefreshLogger): Promi
     if (rotated) {
       // Refresh the registry entry's TTL along with the token rotation, and its
       // issuedAt so a rotated token is not silently longer-lived than intended.
-      await registerSession(session.id, { ...entry, issuedAt: new Date().toISOString() });
+      // Only an entry that is still there: a login that ended this session since
+      // the check above has removed it, and it must stay removed.
+      const live = await renewSession(session.id, { ...entry, issuedAt: new Date().toISOString() });
+      if (!live) {
+        const ended = await repo.findSessionById(session.id, session.userId);
+        return rejectRefresh(log, 'revoked', ended?.revokedReason === 'superseded' ? 'SESSION_SUPERSEDED' : 'SESSION_NOT_ACTIVE', ended ?? session);
+      }
       return {
         accessTokenPayload: { sub: session.userId, sid: session.id },
         refreshToken: newRefreshToken,

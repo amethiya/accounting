@@ -26,7 +26,8 @@ export const scopeTypeSchema = z.enum(['platform', 'partner', 'ca_firm', 'compan
 export const loginResponse = z.object({
   accessToken: z.string(),
   accessTokenExpiresInSeconds: z.number().int(),
-  refreshToken: z.string(),
+  /** Not sent to a browser portal, which holds it in an httpOnly cookie (common/session-tokens.ts). */
+  refreshToken: z.string().optional(),
   refreshTokenExpiresInSeconds: z.number().int(),
   user: z.object({
     id: z.string().uuid(),
@@ -53,14 +54,17 @@ export const mfaRequiredResponse = z.object({
 });
 
 export const refreshBody = z.object({
-  refreshToken: z.string().min(1),
+  /** Sent by a client that keeps the token itself (the phone app). A browser portal's token comes in its cookie. */
+  refreshToken: z.string().min(1).optional(),
+  /** Whose session the caller expects: the cookie may meanwhile belong to someone who signed in from another tab. */
+  userId: z.string().uuid().optional(),
 });
 export type RefreshBody = z.infer<typeof refreshBody>;
 
 export const refreshResponse = z.object({
   accessToken: z.string(),
   accessTokenExpiresInSeconds: z.number().int(),
-  refreshToken: z.string(),
+  refreshToken: z.string().optional(),
   refreshTokenExpiresInSeconds: z.number().int(),
 });
 export type RefreshResponse = z.infer<typeof refreshResponse>;
