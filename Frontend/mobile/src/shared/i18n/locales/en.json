@@ -15,6 +15,10 @@
       "sessionEnded": "Your session has ended. Please sign in again."
     }
   },
+  "testBuild": {
+    "server": "Server address", "serverHelp": "Test version only. The address of the computer running BooksERP, for example 192.168.1.5.",
+    "serverRequired": "Enter the server address, for example 192.168.1.5."
+  },
   "workspace": {
     "title": "Choose what to open", "firm": "Your firm: all clients", "companies": "Companies", "search": "Search companies",
     "none": "This account has no company to open. Ask the person who invited you.", "pickCompany": "Choose a company to see its bills.", "choose": "Choose a company"
