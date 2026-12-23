@@ -3,7 +3,7 @@ import { Decimal } from 'decimal.js';
 /**
  * Scan to pay (M22): a UPI payment link (`upi://pay?...`, NPCI UPI Linking Specification 1.6) built from the company's own
  * UPI ID. No payment provider is involved: the customer's UPI app fills in the amount, the customer confirms it, and the
- * money goes straight to the company's bank. Nothing tells BooksERP that it was paid; the receipt is still recorded by hand.
+ * money goes straight to the company's bank. Nothing tells the app that it was paid; the receipt is still recorded by hand.
  */
 
 /** `name@handle`: letters, digits, dot, hyphen and underscore before the `@`; a letter-first handle with no dot after it (so an email address is refused). */

@@ -175,7 +175,7 @@ export function PracticeGstPage() {
           </FilterBar>
 
           <div
-            className={cn('overflow-hidden rounded-lg border border-border bg-surface shadow-card transition-opacity duration-fast ease-standard', refining && 'opacity-60')}
+            className={cn('transition-opacity duration-fast ease-standard', refining && 'opacity-60')}
             aria-busy={refining}
           >
             <PracticeGstTable

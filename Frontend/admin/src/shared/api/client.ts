@@ -261,7 +261,7 @@ async function performRequest<T>(path: string, options: ApiFetchOptions, isRetry
 }
 
 /**
- * Typed fetch client for the BooksERP API.
+ * Typed fetch client for the Vitta - Finance API.
  *
  * Attaches `Authorization: Bearer` when a token is held and `X-Company-Id`
  * when a company is active, maps the shared `{ error: { code, message,

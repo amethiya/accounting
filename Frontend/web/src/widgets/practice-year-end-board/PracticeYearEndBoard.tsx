@@ -222,7 +222,7 @@ export function PracticeYearEndBoard({ firmId }: { firmId: string }) {
         <>
           <div
             className={cn(
-              'overflow-hidden rounded-lg border border-border bg-surface shadow-card transition-opacity duration-fast ease-standard',
+              'transition-opacity duration-fast ease-standard',
               query.isPlaceholderData && 'opacity-60',
             )}
             aria-busy={query.isPlaceholderData}

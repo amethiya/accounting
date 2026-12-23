@@ -33,6 +33,9 @@ export function Pagination({
   const start = total === 0 ? 0 : (page - 1) * pageSize + 1;
   const end = Math.min(page * pageSize, total);
 
+  // A list may start with a size of its own; without it the box would be empty.
+  const sizes = [...new Set<number>([...PAGE_SIZE_OPTIONS, pageSize])].sort((a, b) => a - b);
+
   const canPrev = page > 1;
   const canNext = page < safeTotalPages;
 
@@ -58,7 +61,7 @@ export function Pagination({
               className="w-20"
               value={String(pageSize)}
               onValueChange={(v) => onPageSizeChange(Number(v))}
-              options={PAGE_SIZE_OPTIONS.map((size) => ({ value: String(size), label: String(size) }))}
+              options={sizes.map((size) => ({ value: String(size), label: String(size) }))}
             />
           </div>
         ) : null}
