@@ -503,6 +503,7 @@ Small and medium decisions are in `DECISIONS.md`. Full option wording for each I
 - **Recommendation:** A. Works locally now; custom domains need certificates and DNS the infra phase brings.
 - **Why it is big:** Public branding and domain.
 - **Status:** `built-on-recommendation` (was blocked; unblocked 2026-10-24 evening)
+- **Update 2026-12-23 (T-5601):** custom domains are built beside the sub-domain. They need hosting (`docs/white-label-hosting.md`).
 - **Affects:** M27 host-to-brand resolution, M44 domain step; built by T-2302
 
 ## White-label (M27)
@@ -818,6 +819,7 @@ Small and medium decisions are in `DECISIONS.md`. Full option wording for each I
 - **Recommendation:** A. Matches Q-WL-01 A and avoids a surprise re-skin; partners' clients use the partner sub-domain.
 - **Why it is big:** Public branding and what customers see.
 - **Status:** `built-on-recommendation`
+- **Update 2026-12-23 (T-5601):** changed to B on the platform's own address, because the PO asked for white labelling to be finished and a firm's people saw the platform's brand there. A firm's own address still always shows that firm. To go back, change `pickUiBrand` in both portals.
 - **Affects:** T-2302 D4 (public brand by host only), T-2311, T-2312 (`pickUiBrand` helper).
 
 ### 69. Q-WL-10 · What carries the partner brand in emails and documents?

@@ -8,6 +8,8 @@ export type { BrandMeta };
 export interface RuntimeBrand {
   brandId: string | null;
   version: number | null;
+  /** True when this is a partner's own brand, not the platform's. */
+  isPartner: boolean;
   brand: Brand;
   meta: BrandMeta;
 }

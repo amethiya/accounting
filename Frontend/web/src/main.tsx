@@ -5,6 +5,7 @@ import { createRoot } from 'react-dom/client';
 import { I18nFailure } from './app/I18nFailure.js';
 import { AuthProvider } from './app/providers/AuthProvider.js';
 import { CompanyLanguageSync } from './app/providers/CompanyLanguageSync.js';
+import { ContextBrandSync } from './app/providers/ContextBrandSync.js';
 import { I18nProvider } from './app/providers/I18nProvider.js';
 import { QueryProvider } from './app/providers/QueryProvider.js';
 import { ThemeProvider } from './app/providers/ThemeProvider.js';
@@ -79,6 +80,7 @@ initI18n({ brand: installed.brand })
                     anywhere, including query mutation callbacks below AuthProvider —
                     always has a mounted <ToastProvider/> to render into. */}
                 <CompanyLanguageSync />
+                <ContextBrandSync />
                 <ToastProvider>
                   {/* A namespace not preloaded (auth, dashboard, ...) suspends here on first use. */}
                   <Suspense fallback={null}>

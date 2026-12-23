@@ -9,6 +9,10 @@ import {
   brandValidateRequest,
   brandValidateResponse,
   brandVersionRequest,
+  currentBrand,
+  partnerDomainParams,
+  partnerDomainView,
+  setPartnerDomainBody,
 } from '@books/shared';
 
 import * as controller from './branding.controller.js';
@@ -35,6 +39,14 @@ export const brandingRoutes: FastifyPluginAsyncZod = async (app) => {
   app.post('/branding/brands/:id/assign', { config: { requiredPermission: 'branding.edit' }, schema: { tags, summary: 'Assign a brand to a partner (or unassign)', params, body: brandAssignRequest, response: { 200: brandDetail } } }, controller.assign);
   app.post('/branding/brands/:id/archive', { config: { requiredPermission: 'branding.delete' }, schema: { tags, summary: 'Archive an unassigned brand', params, body: brandVersionRequest, response: { 200: brandDetail } } }, controller.archive);
   app.post('/branding/brands/:id/restore', { config: { requiredPermission: 'branding.delete' }, schema: { tags, summary: 'Restore an archived brand', params, body: brandVersionRequest, response: { 200: brandDetail } } }, controller.restore);
+
+  app.get('/branding/current', { config: { selfService: true }, schema: { tags, summary: 'The brand of the firm or company the caller is working in', response: { 200: currentBrand } } }, controller.current);
+
+  const domain = { tags, params: partnerDomainParams, response: { 200: partnerDomainView } };
+  app.get('/branding/partners/:partnerId/domain', { config: { requiredPermission: 'branding.view' }, schema: { ...domain, summary: "A partner's own web address" } }, controller.getDomain);
+  app.put('/branding/partners/:partnerId/domain', { config: { requiredPermission: 'branding.edit' }, schema: { ...domain, summary: 'Set the web address', body: setPartnerDomainBody } }, controller.setDomain);
+  app.post('/branding/partners/:partnerId/domain/check', { config: { requiredPermission: 'branding.edit' }, schema: { ...domain, summary: 'Look for the DNS records now' } }, controller.checkDomain);
+  app.delete('/branding/partners/:partnerId/domain', { config: { requiredPermission: 'branding.edit' }, schema: { ...domain, summary: 'Stop using the web address' } }, controller.removeDomain);
 
   for (const kind of ['logo', 'favicon'] as const) {
     app.put(

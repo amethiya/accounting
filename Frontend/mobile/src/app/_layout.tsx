@@ -7,6 +7,7 @@ import { AppState, Platform, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { ApiError } from '../shared/api/client';
+import { refreshBrand } from '../shared/brand/store';
 import { isTestBuild, savedServer, saveServer } from '../shared/config';
 import { initI18n, useT } from '../shared/i18n';
 import { resumeSession } from '../shared/session/start';
@@ -51,6 +52,17 @@ function Offline() {
   );
 }
 
+/** The app wears the look of the firm that keeps the open books. */
+function BrandSync() {
+  const signedIn = useSession((s) => s.status === 'signedIn');
+  const workspaceId = useSession((s) => s.workspace?.id);
+  const epoch = useSession((s) => s.epoch);
+  useEffect(() => {
+    if (signedIn) void refreshBrand();
+  }, [signedIn, workspaceId, epoch]);
+  return null;
+}
+
 function Navigator() {
   const status = useSession((s) => s.status);
   const hasWorkspace = useSession((s) => s.workspace !== null);
@@ -93,6 +105,7 @@ export default function RootLayout() {
     <QueryClientProvider client={queryClient}>
       <SafeAreaProvider>
         <StatusBar style="auto" />
+        <BrandSync />
         <Navigator />
       </SafeAreaProvider>
     </QueryClientProvider>

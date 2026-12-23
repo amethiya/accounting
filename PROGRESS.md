@@ -42,7 +42,8 @@ Full history: `docs/progress-history.md` · Ticket-level events: `docs/build-log
 
 - M18 Client overview, step 26: built on a feature branch, no reviewer verdict, not looked at in a browser (T-2621 to T-2623; migration 0070). As built: `docs/features/ca-workspace/v2.md`.
 - M19 Tasks and due dates, step 26: built on a feature branch, not yet reviewed or looked at in a browser (T-2601 to T-2613; migration 0047). As built: `docs/features/tasks/v2.md`.
-- M44 White-label partner onboarding: onboarding, partner admin pages, partner people and bulk client add are built with tests (`docs/features/partner-onboarding/v2.md`). The plan step is built too. Left: custom domains.
+- M44 White-label partner onboarding: onboarding, partner admin pages, partner people and bulk client add are built with tests (`docs/features/partner-onboarding/v2.md`). The plan step is built too.
+- M27/M44 White labelling, T-5601: own web address, firm's look after sign-in in both portals and the phone app; built with tests 2026-12-23 (migration 0104), tried in a browser, awaiting review. Real addresses wait for hosting (`docs/white-label-hosting.md`).
 - M43 Partner to client billing, step 24: partners sell plans to clients, bill them, and draft GST invoices in their own company (`docs/features/partner-client-billing/v2.md`, migration 0069). Built with tests, not reviewed, no browser check.
 - M45/M46 Platform staff page and support access with the company's consent are built with tests (`docs/features/admin-portal-core/v2.md`). Left in M46: tax library and provider settings.
 - Nothing else building. Architect tickets for step 20 (T-2001–T-2013, year-end + ITR) are written but uncommitted.

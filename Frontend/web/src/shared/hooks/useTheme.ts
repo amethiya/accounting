@@ -15,6 +15,8 @@ export interface BrandMeta {
   support: { email: string | null; phone: string | null; url: string | null };
   poweredBy: { visible: boolean; platformName: string };
   faviconUrl: string | null;
+  /** The partner's own web address, when the look comes from the person's firm and not from the address (T-5601). */
+  appUrl?: string | undefined;
 }
 
 /** Default: no support contact, no "Powered by" (fail closed). */

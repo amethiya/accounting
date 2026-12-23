@@ -469,11 +469,11 @@ export interface MfaEnrollResult {
   secret: string;
 }
 
-/** Generates a new TOTP secret and stores it encrypted, but does NOT enable MFA yet — verify() does that. */
-export async function enrollMfa(userId: string, email: string): Promise<MfaEnrollResult> {
+/** Generates a new TOTP secret and stores it encrypted, but does NOT enable MFA yet — verify() does that. `appName` is what the authenticator app shows. */
+export async function enrollMfa(userId: string, email: string, appName: string): Promise<MfaEnrollResult> {
   const secret = authenticator.generateSecret();
   await repo.setMfaSecret(userId, encryptMfaSecret(secret));
-  const otpauthUrl = authenticator.keyuri(email, (await repo.getPlatformBrandName()) ?? 'Vitta - Finance', secret);
+  const otpauthUrl = authenticator.keyuri(email, appName, secret);
   return { otpauthUrl, secret };
 }
 

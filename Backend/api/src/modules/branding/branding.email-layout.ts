@@ -66,6 +66,9 @@ export function wrapEmail(input: WrapEmailInput): { html: string; text: string }
   return { html, text };
 }
 
+/** T-5601: a reply to the app's own mail goes to the brand's support address, not to the platform's mailbox. */
+export const replyToOf = (brand: DocumentBrand): { replyTo?: string } => (brand.supportEmail ? { replyTo: brand.supportEmail } : {});
+
 /** T-2303 D5: the left side of a PDF page footer: `pdfFooter` (one line, 120 chars max) and the Powered by rule. '' when neither. Plain text; the caller escapes. */
 export function pdfFooterText(brand: DocumentBrand, locale: string | null): string {
   const oneLine = brand.pdfFooter?.replace(/\s+/g, ' ').trim() ?? '';

@@ -1415,6 +1415,9 @@ export const ERROR_CATALOG = {
   BRAND_NOT_ARCHIVED: { code: C.CONFLICT, status: 409, en: 'This brand is not archived.' },
   BRAND_ASSET_TOO_LARGE: { code: C.VALIDATION_FAILED, status: 413, en: 'The image is larger than {{maxBytes}} bytes.' },
   BRAND_ASSET_TYPE: { code: C.VALIDATION_FAILED, status: 422, en: 'Upload a PNG, JPEG or WebP logo, or a PNG or ICO favicon. SVG is not accepted.' },
+  BRAND_DOMAIN_NOT_SET: { code: C.NOT_FOUND, status: 404, en: 'This firm has no own web address yet.' },
+  BRAND_DOMAIN_TAKEN: { code: C.CONFLICT, status: 409, en: 'Another firm already uses this web address.' },
+  BRAND_DOMAIN_NOT_ALLOWED: { code: C.VALIDATION_FAILED, status: 422, en: 'This address belongs to the app itself. Enter a domain the firm owns.' },
   BRAND_ASSET_NOT_FOUND: { code: C.NOT_FOUND, status: 404, en: 'This brand has no uploaded file of that kind.' },
   // ------------------------------------------------------------ audit (T-4701)
   AUDIT_ENTRY_NOT_FOUND: { code: C.NOT_FOUND, status: 404, en: 'Audit entry not found.' },

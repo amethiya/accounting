@@ -1696,6 +1696,12 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-5601 · A partner's clients do not take part — the platform sends them no bill to take money off.
 - T-5601 · The customer page is one component, copied in both portals like the bill cards — the portals share no app code.
 
+
+## T-5601 (white labelling)
+- T-5601 · One app for every firm, brand chosen by address or by the firm being worked in — a copy per firm would have to be updated one by one.
+- T-5601 · Two DNS records, one for ownership and one for the route — a firm can't claim a domain it does not own.
+- T-5601 · Three failed daily checks before an address is dropped — a short DNS fault must not break links.
+- T-5601 · The phone keeps the firm's look after sign-out, the web does not — a phone belongs to one person, a computer is often shared.
 ## Dashboard charts (T-2731 to T-2733)
 - T-2731 · One answer shape and one component for every chart — a new chart is a loader and a line, not a new screen.
 - T-2731 · Six company charts are on at first and four are off (GST by month, sales by state, ways to pay, stock) — a first look stays readable; the rest are one tick away.

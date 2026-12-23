@@ -45,6 +45,8 @@ const envSchema = z.object({
   WEBSITE_URL: z.string().url('WEBSITE_URL must be a valid URL').optional(),
   /** T-2302 D1: the platform's base domain. `<partner-slug>.<this>` selects that partner's brand (Q-WL-01 A). `*.localhost` resolves to 127.0.0.1 in Chrome and Firefox. */
   PLATFORM_BASE_DOMAIN: z.string().trim().min(1).default('localhost'),
+  /** T-5601: the host name a partner's own domain points to (CNAME). Defaults to PLATFORM_BASE_DOMAIN. */
+  PARTNER_DOMAIN_TARGET: z.string().trim().min(1).optional(),
   /** T-2302 D1: the API's public origin; T-2303 uses it for absolute image URLs in email. */
   API_PUBLIC_URL: z.string().url().optional(),
   /** T-2105: the folder nightly encrypted backups go to, best on another disk. Backups are off until this and BACKUP_KEY are set. */

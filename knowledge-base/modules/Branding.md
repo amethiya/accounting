@@ -42,9 +42,9 @@ Set brand name, logo, favicon, and colour theme; get a branded sub-domain (e.g. 
 **As built:**
 - `brands` table (migrations 0024, 0039): status active/archived, support contact, email sender name and footer, PDF footer, Powered-by flag, uploaded logo and favicon. A brand can be unassigned; a partner admin updates only their own row (RLS); no delete, archive instead.
 - Management API `/branding/brands` (list, validate, create as copy, update, assign, archive, restore, logo/favicon upload). Public `GET /public/brand?host=` and `/public/brands/:id/logo|favicon`.
-- UI brand is picked by host only and does not change after login (Q-WL-08 A). Emails and PDFs follow the company's partner: invitations carry the partner name, colours, logo and sub-domain link; PDFs get the footer line only, no partner logo (Q-WL-10 A). Powered-by is hidden on white-label plans.
+- UI brand is picked by host; on the platform's own address it follows the firm the signed-in person works with (T-5601, Q-WL-08 changed to B). Emails and PDFs follow the company's partner: invitations carry the partner name, colours, logo and sub-domain link; PDFs get the footer line only, no partner logo (Q-WL-10 A). Powered-by is hidden on white-label plans.
 - Web and admin load the brand at page load, refresh within a minute, and fall back to the bundled file brand if the API is down. Admin `/branding` screens give list, editor and live preview with contrast checks.
 
-**Not built / gaps:** custom domains and SSL (infrastructure); the partner allowed-roles list from PRD §2.5 (belongs to [[Custom Roles]]); the onboarding wizard ([[Partner Onboarding]], M44). Q-WL-08, Q-WL-09, Q-WL-10 are built on recommendation, pending PO answers.
+**Not built / gaps:** hosting for the firms' own web addresses (T-5601 built the rest, `docs/features/branding-white-label/v3.md`); the partner allowed-roles list from PRD §2.5 (belongs to [[Custom Roles]]); the onboarding wizard ([[Partner Onboarding]], M44). Q-WL-08, Q-WL-09, Q-WL-10 are built on recommendation, pending PO answers.
 
 **Portal:** Admin Portal for management; brand consumption in both portals ([[Theme System]]).

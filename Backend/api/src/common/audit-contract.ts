@@ -395,6 +395,10 @@ export const AUDIT_ACTIONS = {
   BRAND_RESTORED: 'branding.brand.restored',
   BRAND_ASSET_UPLOADED: 'branding.brand.asset_uploaded',
   BRAND_ASSET_REMOVED: 'branding.brand.asset_removed',
+  // T-5601 - a partner's own web address. Entity `partner_domain`, id = the partner.
+  BRAND_DOMAIN_SET: 'branding.domain.set',
+  BRAND_DOMAIN_CONNECTED: 'branding.domain.connected',
+  BRAND_DOMAIN_REMOVED: 'branding.domain.removed',
   // T-5002 — website demo requests. Entity type `website_lead`. Summaries never hold the visitor's details.
   WEBSITE_LEAD_STATUS_CHANGED: 'website.lead.status_changed',
   WEBSITE_LEAD_DELETED: 'website.lead.deleted',

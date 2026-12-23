@@ -5,8 +5,7 @@ import { isTestBuild, savedServer, saveServer } from '../shared/config';
 import { errorText, useT } from '../shared/i18n';
 import { enter } from '../shared/session/start';
 import { useSession } from '../shared/session/store';
-import { brand } from '../shared/theme';
-import { Button, Card, Field, Notice, Screen, Txt } from '../shared/ui';
+import { BrandMark, Button, Card, Field, Notice, Screen, Txt } from '../shared/ui';
 
 export default function SignIn() {
   const { t } = useT();
@@ -38,7 +37,7 @@ export default function SignIn() {
   }
 
   return (
-    <Screen title={brand.name}>
+    <Screen title={<BrandMark />}>
       {reason ? <Notice tone="info">{t(`signIn.ended.${reason}`)}</Notice> : null}
       <Card style={{ gap: 16 }}>
         <Txt as="heading">{t('signIn.title')}</Txt>

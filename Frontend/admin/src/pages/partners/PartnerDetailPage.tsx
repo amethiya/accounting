@@ -8,6 +8,7 @@ import { PartnerStatusChip, useInvalidatePartners, usePartnerDetail } from '../.
 import { BulkAddClientsDrawer } from '../../features/bulk-add-clients/index.js';
 import { ClientRolesCard } from '../../features/edit-client-roles/index.js';
 import { PartnerStatusButton, RenamePartnerDialog } from '../../features/edit-partner/index.js';
+import { PartnerDomainCard } from '../../features/partner-domain/index.js';
 import { ApiError, partnerTeam } from '../../shared/api/index.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { translateApiError, useAppTranslation } from '../../shared/i18n/index.js';
@@ -33,6 +34,7 @@ function SetupStep({ done, title, hint, action }: { done: boolean; title: string
 function PartnerView({ partner }: { partner: PartnerDetail }) {
   const { t } = useAppTranslation('partners');
   const canEdit = usePermission('company.edit');
+  const canEditBrand = usePermission('branding.edit');
   const canSeeBrand = usePermission('branding.view');
   const canSeePeople = usePermission('users.view');
   const canSeeRoles = usePermission('roles.view');
@@ -108,6 +110,7 @@ function PartnerView({ partner }: { partner: PartnerDetail }) {
         />
       </SectionCard>
 
+      {canSeeBrand ? <PartnerDomainCard partnerId={partner.id} canEdit={canEditBrand} /> : null}
       {canSeeRoles ? <ClientRolesCard partnerId={partner.id} /> : null}
       {canSeePeople ? (
         <PeopleCard

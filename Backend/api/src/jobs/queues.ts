@@ -33,6 +33,7 @@ export const QUEUE_NAMES = {
   backup: 'backup',
   billingRenewals: 'billing-renewals',
   whatsapp: 'whatsapp',
+  partnerDomains: 'partner-domains',
 } as const;
 
 /**
@@ -293,3 +294,8 @@ export async function enqueueWhatsApp(data: WhatsAppJobData): Promise<void> {
   if (data.kind === 'message') await whatsappQueue.add('message', data, { jobId: `message-${data.messageId}` });
   else await whatsappQueue.add('answer', data, { jobId: `answer-${data.userId}`, delay: ANSWER_AFTER_MS });
 }
+/** T-5601: the hourly look at partners' own web addresses. The payload is empty; a missed hour is made up by the next one. */
+export const partnerDomainsQueue = new Queue(QUEUE_NAMES.partnerDomains, {
+  connection: redisConnection,
+  defaultJobOptions: { attempts: 1, removeOnComplete: true, removeOnFail: true },
+});

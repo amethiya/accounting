@@ -12,9 +12,9 @@ import type { PoolClient } from 'pg';
 import { AUDIT_ACTIONS } from '../../common/audit-contract.js';
 import type { TenancyContext } from '../../common/context.js';
 import { AppError } from '../../common/errors.js';
-import { env } from '../../config/env.js';
 import { recordOn } from '../audit/audit.service.js';
-import { brandedAppUrl } from '../branding/branding.app-url.js';
+import { appUrlOf } from '../branding/branding.app-url.js';
+import { connectedHosts } from '../branding/branding.domains.service.js';
 import * as brandsService from '../branding/branding.manage.service.js';
 import * as rbacService from '../rbac/rbac.service.js';
 import { createSubscription } from '../subscriptions/billing.service.js';
@@ -39,7 +39,7 @@ const OWNER_FIRM_ROLE = 'ca-owner';
 /** Stands for "a partner / firm that does not exist yet": nobody holds a role there, so only platform authority counts. */
 const NOT_YET = '00000000-0000-0000-0000-000000000000';
 
-const portalUrl = (slug: string): string => brandedAppUrl(env.WEB_APP_URL.replace(/\/+$/, ''), slug);
+const portalUrl = (slug: string, customHost: string | null = null): string => appUrlOf({ partnerSlug: slug, customHost });
 
 function brandsCtx(ctx: PartnersCtx): brandsService.BrandsCtx {
   const scopeType = ctx.tenancy.scopeType === 'platform' ? 'platform' : 'partner';
@@ -72,6 +72,7 @@ type PartnerRow = Awaited<ReturnType<typeof tenancyService.getPartnerInScope>>;
 async function toSummaries(ctx: PartnersCtx, partners: PartnerRow[]): Promise<PartnerSummary[]> {
   const trees = await tenancyService.getPartnerTrees(ctx.client, partners.map((p) => p.id));
   const brands = (await brandsService.list(brandsCtx(ctx), { status: 'active' })).items;
+  const hosts = await connectedHosts(ctx.client, partners.map((p) => p.id));
   const brandOf = new Map(brands.flatMap((brand) => (brand.partner ? [[brand.partner.id, brand] as const] : [])));
   return partners.map((partner) => {
     const tree = trees.get(partner.id);
@@ -80,7 +81,7 @@ async function toSummaries(ctx: PartnersCtx, partners: PartnerRow[]): Promise<Pa
       id: partner.id,
       name: partner.name,
       slug: partner.slug,
-      portalUrl: portalUrl(partner.slug),
+      portalUrl: portalUrl(partner.slug, hosts.get(partner.id)),
       status: partner.status,
       firmCount: tree?.firmCount ?? 0,
       activeClientCount: tree?.activeClientCount ?? 0,

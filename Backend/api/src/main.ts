@@ -13,6 +13,7 @@ import { startGst2bImportWorker } from './jobs/workers/gst-2b-import.worker.js';
 import { startMailWorker } from './jobs/workers/mail.worker.js';
 import { startNotificationsWorker } from './jobs/workers/notifications.worker.js';
 import { startParseStatementWorker } from './jobs/workers/parse-statement.worker.js';
+import { startPartnerDomainsWorker } from './jobs/workers/partner-domains.worker.js';
 import { startSalesRecurringWorker } from './jobs/workers/sales-recurring.worker.js';
 import { startWhatsAppWorker } from './jobs/workers/whatsapp.worker.js';
 
@@ -31,6 +32,7 @@ async function main(): Promise<void> {
   const backupWorker = startBackupWorker();
   const billingRenewalsWorker = startBillingRenewalsWorker();
   const whatsappWorker = startWhatsAppWorker();
+  const partnerDomainsWorker = startPartnerDomainsWorker();
 
   try {
     await app.listen({ port: env.PORT, host: '0.0.0.0' });
@@ -58,6 +60,7 @@ async function main(): Promise<void> {
     await backupWorker?.close();
     await billingRenewalsWorker.close();
     await whatsappWorker?.close();
+    await partnerDomainsWorker.close();
     await redisConnection.quit().catch(() => redisConnection.disconnect());
     await pool.end();
     await sidePool.end();
