@@ -19,6 +19,7 @@ import {
   invalidColorTokens,
   isDraftDirty,
   modeViolations,
+  recolourDraft,
   toDraft,
   toUpdateBody,
   useBrandDetail,
@@ -27,7 +28,7 @@ import {
 import type { BrandDraft } from '../../entities/brand/index.js';
 import { ArchiveBrandCard } from '../../features/archive-brand/index.js';
 import { AssignPartnerCard } from '../../features/assign-brand-partner/index.js';
-import { ColorEditor } from '../../features/edit-brand-colors/index.js';
+import { ColorEditor, ThemeColorPicker } from '../../features/edit-brand-colors/index.js';
 import { ApiError, getBrand, updateBrand } from '../../shared/api/index.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { useBrandMeta } from '../../shared/hooks/useTheme.js';
@@ -242,6 +243,9 @@ function BrandEditor({ initial }: { initial: BrandDetail }) {
                 adopt(detail);
               }}
             />
+            <SectionCard title={t('branding:themeColor.title')} description={t('branding:themeColor.description')}>
+              <ThemeColorPicker value={draft.colors['primary'] ?? ''} onChange={(hex) => setDraft((d) => recolourDraft(d, hex))} />
+            </SectionCard>
             <SectionCard title={t('branding:colors.title')} description={t('branding:colors.description')}>
               <ColorEditor draft={draft} violations={violations} invalid={invalid} onChange={setColor} />
             </SectionCard>

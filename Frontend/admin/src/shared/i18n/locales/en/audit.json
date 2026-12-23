@@ -16,7 +16,7 @@
     "when": "When (IST)",
     "user": "User",
     "action": "Action",
-    "scope": "Scope",
+    "scope": "Where",
     "company": "Company",
     "record": "Record",
     "summary": "Summary"
@@ -44,7 +44,7 @@
     "email": "Email",
     "ip": "IP address",
     "requestId": "Request ID",
-    "scope": "Scope",
+    "scope": "Where",
     "company": "Company",
     "record": "Record"
   },
@@ -73,7 +73,7 @@
     "entityId": "Record ID",
     "dates": "Dates",
     "entityIdPlaceholder": "Paste a record ID",
-    "scope": "Scope",
+    "scope": "Where",
     "allScopes": "All scopes",
     "company": "Company",
     "companyChip": "Company {{id}}",
