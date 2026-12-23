@@ -112,7 +112,9 @@
     "expenses": "Expenses",
     "gst": "GST",
     "reports": "Reports",
-    "expense": "Expenses"
+    "expense": "Expenses",
+    "imports": "Bringing in books",
+    "exports": "Taking books out"
   },
   "entity": {
     "company": "Company",
@@ -136,7 +138,8 @@
     "user_session": "Session",
     "audit_log": "Audit log",
     "ca_firm": "CA firm",
-    "expense_receipt": "Expense receipt"
+    "expense_receipt": "Expense receipt",
+    "book_import": "Old books import"
   },
   "action": {
     "auth_login": "Signed in",
@@ -192,7 +195,14 @@
     "review_returned": "Review returned",
     "statement_exported": "Statement exported",
     "statement_txns_posted": "Statement entries posted",
-    "inventory_valuation_method_set": "Stock valuation method set"
+    "inventory_valuation_method_set": "Stock valuation method set",
+    "imports_books_uploaded": "Old books uploaded",
+    "imports_books_mapped": "Import answers changed",
+    "imports_books_confirmed": "Import started",
+    "imports_books_completed": "Old books brought in",
+    "imports_books_discarded": "Import discarded",
+    "imports_books_undone": "Import undone",
+    "exports_books_exported": "Books downloaded"
   },
   "field": {
     "gstin": "GSTIN",

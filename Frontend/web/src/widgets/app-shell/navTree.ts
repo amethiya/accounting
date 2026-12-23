@@ -79,6 +79,8 @@ export type NavLeafId =
   | 'ledgerMasters'
   | 'taxRates'
   | 'hsnCodes'
+  | 'importBooks'
+  | 'exportBooks'
   | 'accountingSettings'
   | 'reports'
   | 'gstOverview'
@@ -269,6 +271,8 @@ export const NAV_SECTIONS: NavSection[] = [
       { id: 'ledgerMasters', path: '/masters/ledgers', permission: 'masters.view' },
       { id: 'taxRates', path: '/masters/tax-rates', permission: 'masters.view' },
       { id: 'hsnCodes', path: '/masters/hsn-codes', permission: 'masters.view' },
+      { id: 'importBooks', path: '/import-books', permission: 'imports.view' },
+      { id: 'exportBooks', path: '/export-books', permission: 'exports.export' },
       { id: 'accountingSettings', path: '/accounting/settings', permission: 'accounting.view' },
     ],
   },

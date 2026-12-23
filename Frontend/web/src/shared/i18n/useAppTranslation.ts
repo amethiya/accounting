@@ -145,3 +145,13 @@ export type GstT = TFunction<typeof GST_NAMESPACES>;
 export function useGstTranslation() {
   return useTranslation(GST_NAMESPACES);
 }
+
+/** Namespaces the screens that move books in and out read (T-2103): their own strings, enum labels, generic actions and error reasons. */
+export const BOOK_IMPORT_NAMESPACES = ['bookImport', 'enums', 'common', 'errors'] as const;
+
+/** `t` as the book import screens receive it. Keys are written with the namespace prefix. */
+export type BookImportT = TFunction<typeof BOOK_IMPORT_NAMESPACES>;
+
+export function useBookImportTranslation() {
+  return useTranslation(BOOK_IMPORT_NAMESPACES);
+}

@@ -335,7 +335,9 @@ export async function readSheetFiles(files: SheetFile[], chosen: ImportSheetMapp
     if (!sheet.rows.some((r) => r.some((c) => c !== ''))) continue;
     const mapping = chosen.find((m) => m.sheet === sheet.id) ?? guess(sheet);
     const allowed = new Set<string>(IMPORT_SHEET_FIELDS[mapping.kind]);
-    const columns = Object.fromEntries(Object.entries(mapping.columns).filter(([f]) => allowed.has(f)));
+    // No columns chosen (the person changed what the sheet holds, or its title row): recognise them again.
+    const wanted = Object.keys(mapping.columns).length > 0 ? mapping.columns : matchColumns(sheet.rows[mapping.headerRow - 1] ?? [], mapping.kind);
+    const columns = Object.fromEntries(Object.entries(wanted).filter(([f]) => allowed.has(f)));
     const body = sheet.rows.slice(mapping.headerRow);
     const missing = missingFields(mapping.kind, columns);
     views.push({

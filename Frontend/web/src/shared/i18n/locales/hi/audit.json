@@ -112,7 +112,9 @@
     "expenses": "खर्च",
     "gst": "GST",
     "reports": "रिपोर्ट",
-    "expense": "खर्च"
+    "expense": "खर्च",
+    "imports": "बहीखाते लाना",
+    "exports": "बहीखाते बाहर ले जाना"
   },
   "entity": {
     "company": "कंपनी",
@@ -136,7 +138,8 @@
     "user_session": "सत्र",
     "audit_log": "ऑडिट लॉग",
     "ca_firm": "CA फ़र्म",
-    "expense_receipt": "खर्च की रसीद"
+    "expense_receipt": "खर्च की रसीद",
+    "book_import": "पुराने बहीखातों का इम्पोर्ट"
   },
   "action": {
     "auth_login": "साइन इन किया",
@@ -192,7 +195,14 @@
     "review_returned": "समीक्षा लौटाई",
     "statement_exported": "स्टेटमेंट एक्सपोर्ट किया",
     "statement_txns_posted": "स्टेटमेंट प्रविष्टियाँ पोस्ट कीं",
-    "inventory_valuation_method_set": "स्टॉक मूल्यांकन विधि तय की"
+    "inventory_valuation_method_set": "स्टॉक मूल्यांकन विधि तय की",
+    "imports_books_uploaded": "पुराने बहीखाते अपलोड किए",
+    "imports_books_mapped": "इम्पोर्ट के जवाब बदले",
+    "imports_books_confirmed": "इम्पोर्ट शुरू किया",
+    "imports_books_completed": "पुराने बहीखाते लाए गए",
+    "imports_books_discarded": "इम्पोर्ट हटाया",
+    "imports_books_undone": "इम्पोर्ट वापस लिया",
+    "exports_books_exported": "बहीखाते डाउनलोड किए"
   },
   "field": {
     "gstin": "GSTIN",
