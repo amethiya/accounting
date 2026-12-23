@@ -345,9 +345,25 @@ export const AUDIT_ACTIONS = {
   FIRM_TASK_CREATED: 'firm_task.created',
   FIRM_TASK_UPDATED: 'firm_task.updated',
   FIRM_TASK_DELETED: 'firm_task.deleted',
+  // T-5804 - steps and comments. Entity `firm_task`; the summary carries the step's words, never a comment's.
+  FIRM_TASK_STEP_ADDED: 'firm_task.step_added',
+  FIRM_TASK_STEP_UPDATED: 'firm_task.step_updated',
+  FIRM_TASK_STEP_DELETED: 'firm_task.step_deleted',
+  FIRM_TASK_COMMENT_ADDED: 'firm_task.comment_added',
+  FIRM_TASK_COMMENT_UPDATED: 'firm_task.comment_updated',
+  FIRM_TASK_COMMENT_DELETED: 'firm_task.comment_deleted',
   FIRM_TASK_RULE_CREATED: 'firm_task.rule_created',
   FIRM_TASK_RULE_UPDATED: 'firm_task.rule_updated',
   FIRM_TASK_RULE_DELETED: 'firm_task.rule_deleted',
+  // T-5802 - an accounting firm's fees. Entity `firm_client_fee`, id = client company (settings: the firm). The first three are in
+  // the firm's log and never carry an amount; BILLED is in the log of the company that made the invoice.
+  FIRM_FEE_SET: 'firm_fee.set',
+  FIRM_FEE_REMOVED: 'firm_fee.removed',
+  FIRM_FEE_SETTINGS_SAVED: 'firm_fee.settings_saved',
+  FIRM_FEE_BILLED: 'firm_fee.billed',
+  // T-5801 - balance sheet in the CA format. Entities `ledger` and `ca_format_note`; the text itself is not in the log.
+  CA_FORMAT_LEDGER_MOVED: 'ca_format.ledger_moved',
+  CA_FORMAT_NOTE_SAVED: 'ca_format.note_saved',
   // T-1901 - GST foundation. GST_SETTINGS_UPDATED: entity `gst_settings`, id = company id, summary carries the changed fields and new version. GST_RATE_CLASSIFICATION_SET: entity `gst_rate_classification`, id = tax rate id, summary carries rate name and category (null = removed). GST_UNIT_MAPPING_SET: entity `gst_unit_mapping`, id = company id, summary carries unit and UQC (null = removed). GST_RULE_ADDED: scope platform, entity `gst_rule`, summary carries key, effective_from and value.
   GST_SETTINGS_UPDATED: 'gst.settings.updated',
   GST_RATE_CLASSIFICATION_SET: 'gst.rate_classification.set',
@@ -382,6 +398,8 @@ export const AUDIT_ACTIONS = {
   GST_RETURN_FILED: 'gst_return.filed',
   GST_RETURN_REOPENED: 'gst_return.reopened',
   // T-1909 - entity `gst_return_period`, id = period row id; summary carries period, kind (setoff or payment), voucherId and cashTotal. Never ledger balances.
+  /** T-5803 - summary carries the year and the changed values. */
+  GST_ANNUAL_RETURN_SAVED: 'gst_return.annual_saved',
   GST_SETOFF_DRAFTED: 'gst.setoff_drafted',
   // T-4901 (M13) - entity `tds_entry` / `tds_deposit` / `tds_party` / `tds_document` / `tds_settings`. Summary carries kind, section code, amounts and voucher id; never a PAN.
   TDS_SETTINGS_UPDATED: 'tds.settings.updated',

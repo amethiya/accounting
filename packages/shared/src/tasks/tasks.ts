@@ -14,6 +14,10 @@ export const TASK_PRIORITIES = ['low', 'normal', 'high'] as const;
 export const TASK_TITLE_MIN = 3;
 export const TASK_TITLE_MAX = 150;
 export const TASK_NOTES_MAX = 2000;
+export const TASK_STEP_MAX = 200;
+export const TASK_STEPS_MAX = 50;
+export const TASK_COMMENT_MAX = 2000;
+export const TASK_COMMENTS_MAX = 500;
 /** "Due soon" everywhere means today up to this many days ahead. */
 export const TASK_DUE_SOON_DAYS = 7;
 export const TASK_RULE_LEAD_DAYS_DEFAULT = 15;
@@ -89,6 +93,8 @@ export const taskView = z.object({
   createdBy: taskPersonRef,
   createdAt: z.string(),
   completedAt: z.string().nullable(),
+  steps: z.object({ total: z.number().int(), done: z.number().int() }),
+  comments: z.number().int(),
   version: z.number().int(),
   can: z.object({
     /** Title, notes, priority and due date. */
@@ -102,6 +108,54 @@ export const taskView = z.object({
   }),
 });
 export type TaskView = z.infer<typeof taskView>;
+
+// ------------------------------------------------- steps and comments (T-5804)
+
+export const taskStepParams = z.object({ id: z.string().uuid(), stepId: z.string().uuid() });
+export const taskCommentParams = z.object({ id: z.string().uuid(), commentId: z.string().uuid() });
+
+const stepTitle = z.string().trim().min(1).max(TASK_STEP_MAX);
+export const createTaskStepBody = z.object({ title: stepTitle }).strict();
+export type CreateTaskStepBody = z.infer<typeof createTaskStepBody>;
+export const updateTaskStepBody = z
+  .object({ title: stepTitle.optional(), done: z.boolean().optional() })
+  .strict()
+  .refine((v) => Object.keys(v).length > 0, { message: VALIDATION_CODES.EMPTY_PATCH });
+export type UpdateTaskStepBody = z.infer<typeof updateTaskStepBody>;
+export const taskCommentBody = z.object({ body: z.string().trim().min(1).max(TASK_COMMENT_MAX) }).strict();
+export type TaskCommentBody = z.infer<typeof taskCommentBody>;
+
+export const taskStepView = z.object({
+  id: z.string().uuid(),
+  title: z.string(),
+  done: z.boolean(),
+  doneBy: taskPersonRef.nullable(),
+  doneAt: z.string().nullable(),
+});
+export type TaskStepView = z.infer<typeof taskStepView>;
+export const taskCommentView = z.object({
+  id: z.string().uuid(),
+  body: z.string(),
+  author: taskPersonRef,
+  createdAt: z.string(),
+  editedAt: z.string().nullable(),
+  can: z.object({ edit: z.boolean(), delete: z.boolean() }),
+});
+export type TaskCommentView = z.infer<typeof taskCommentView>;
+
+/** Everything under one task. Every write answers with it, so the screen never has to guess. */
+export const taskDiscussionView = z.object({
+  steps: z.array(taskStepView),
+  /** Oldest first. */
+  comments: z.array(taskCommentView),
+  can: z.object({
+    /** Add, tick, rename and remove steps: whoever may change the task's status. */
+    steps: z.boolean(),
+    /** Anyone who works on tasks and can see this one. */
+    comment: z.boolean(),
+  }),
+});
+export type TaskDiscussionView = z.infer<typeof taskDiscussionView>;
 
 export const TASK_SORTS = ['dueOn:asc', 'completedAt:desc'] as const;
 

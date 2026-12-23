@@ -67,7 +67,7 @@ export function toBalance(signed: Decimal): BalanceView {
   return { amount: signed.abs().toFixed(2), side: signed.isNegative() ? 'cr' : 'dr' };
 }
 
-function signedOpening(amount: string, drCr: 'dr' | 'cr'): Decimal {
+export function signedOpening(amount: string, drCr: 'dr' | 'cr'): Decimal {
   const value = new Decimal(amount);
   return drCr === 'dr' ? value : value.negated();
 }
@@ -887,7 +887,7 @@ export function groupInSubtree(groups: mastersService.ReportGroup[], groupId: st
 }
 
 /** T-2002 D6: the ledger the year-end close moves profit through; null until the first close. */
-async function appropriationLedgerId(ctx: AccountingCtx): Promise<string | null> {
+export async function appropriationLedgerId(ctx: AccountingCtx): Promise<string | null> {
   return (await peekLedgerDefaults(ctx, ['pnl_appropriation'])).pnl_appropriation?.id ?? null;
 }
 

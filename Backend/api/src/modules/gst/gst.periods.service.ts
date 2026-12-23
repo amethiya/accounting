@@ -181,8 +181,8 @@ async function audit(ctx: GstCtx, action: string, id: string, summary: Record<st
   );
 }
 
-function normaliseArn(raw: string | undefined): string | null {
-  if (raw === undefined || raw === '') return null;
+export function normaliseArn(raw: string | null | undefined): string | null {
+  if (raw === undefined || raw === null || raw === '') return null;
   const arn = raw.trim().toUpperCase();
   if (!GST_ARN_RE.test(arn)) throw new AppError('GST_RETURN_ARN_INVALID');
   return arn;

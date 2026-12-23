@@ -1,4 +1,4 @@
-import type { TaskRuleSavedResponse, TaskView } from '@books/shared';
+import type { TaskDiscussionView, TaskRuleSavedResponse, TaskView } from '@books/shared';
 import type { FastifyInstance } from 'fastify';
 import type { Client, Pool } from 'pg';
 import request from 'supertest';
@@ -128,9 +128,9 @@ afterAll(async () => {
 describe('every route', () => {
   it('needs a sign-in, and refuses someone from the client company', async () => {
     const ours = routes.filter(isFirmTasksRoute);
-    expect(ours.length).toBe(12);
+    expect(ours.length).toBe(19);
     for (const { method, url } of ours) {
-      const path = url.replace(':id', ids.owner);
+      const path = url.replace(/:\w+/g, ids.owner);
       const verb = method.toLowerCase() as 'get' | 'post' | 'put' | 'delete';
       expect([method, url, (await request(app.server)[verb](path)).status]).toEqual([method, url, 401]);
       const refused = await request(app.server)[verb](path).set('Authorization', `Bearer ${tokens.clientOwner}`).set('X-Scope', `ca_firm:${firmId}`).send(verb === 'get' ? undefined : {});
@@ -183,6 +183,76 @@ describe('tasks: who may do what', () => {
     const late = await call('manager', 'post', '', { title: 'Late already', dueOn: await day(-1) });
     expect([late.status, late.reason]).toEqual([422, 'TASK_DUE_DATE_PAST']);
     expect((await call('manager', 'post', '', { title: 'Bad date', dueOn: '2026-02-31' })).status).toBe(400);
+  });
+});
+
+describe('steps and comments', () => {
+  const talk = (who: Who, method: 'get' | 'post' | 'put' | 'delete', path: string, body?: object) => call<TaskDiscussionView>(who, method, path, body);
+
+  it('the person doing the task ticks its steps; a colleague may only comment', async () => {
+    const task = await newTask('manager', { title: 'File the return', companyId: company.a, assigneeId: ids.staff });
+    expect([task.steps, task.comments]).toEqual([{ total: 0, done: 0 }, 0]);
+    await talk('manager', 'post', `/${task.id}/steps`, { title: 'Match the purchases' });
+    const two = await talk('staff', 'post', `/${task.id}/steps`, { title: '  Check the tax  ' });
+    expect(two.body.steps.map((s) => s.title)).toEqual(['Match the purchases', 'Check the tax']);
+
+    const first = two.body.steps[0]!.id;
+    const ticked = await talk('staff', 'put', `/${task.id}/steps/${first}`, { done: true });
+    expect([ticked.body.steps[0]!.done, ticked.body.steps[0]!.doneBy?.id]).toEqual([true, ids.staff]);
+    // Ticking again does not hand the credit to someone else.
+    expect((await talk('manager', 'put', `/${task.id}/steps/${first}`, { done: true, title: 'Match all purchases' })).body.steps[0]!.doneBy?.id).toBe(ids.staff);
+
+    const refused = await talk('colleague', 'put', `/${task.id}/steps/${first}`, { done: false });
+    expect([refused.status, refused.reason]).toEqual([403, 'TASK_NOT_ALLOWED']);
+    expect((await talk('colleague', 'get', `/${task.id}/discussion`)).body.can).toEqual({ steps: false, comment: true });
+    expect((await talk('colleague', 'post', `/${task.id}/comments`, { body: 'The client sent two more bills.' })).status).toBe(200);
+
+    // The counts travel with the task, and its version has not moved, so an open form is still good.
+    const fresh = await call('staff', 'get', `/${task.id}`);
+    expect([fresh.body.steps, fresh.body.comments, fresh.body.version]).toEqual([{ total: 2, done: 1 }, 1, 1]);
+
+    const removed = await talk('staff', 'delete', `/${task.id}/steps/${first}`);
+    expect(removed.body.steps).toHaveLength(1);
+    const gone = await talk('staff', 'put', `/${task.id}/steps/${first}`, { done: false });
+    expect([gone.status, gone.reason]).toEqual([404, 'TASK_STEP_NOT_FOUND']);
+  });
+
+  it('only the author changes a comment; the author or a manager removes it', async () => {
+    const task = await newTask('manager', { title: 'Talk it over', companyId: company.a });
+    const said = await talk('staff', 'post', `/${task.id}/comments`, { body: 'Waiting for the bank papers' });
+    const id = said.body.comments[0]!.id;
+    expect(said.body.comments[0]!.can).toEqual({ edit: true, delete: true });
+    expect((await talk('manager', 'get', `/${task.id}/discussion`)).body.comments[0]!.can).toEqual({ edit: false, delete: true });
+
+    for (const [who, method] of [['manager', 'put'], ['colleague', 'put'], ['colleague', 'delete']] as const) {
+      const res = await talk(who, method, `/${task.id}/comments/${id}`, method === 'put' ? { body: 'Changed' } : undefined);
+      expect([who, method, res.status, res.reason]).toEqual([who, method, 403, 'TASK_COMMENT_NOT_ALLOWED']);
+    }
+    const edited = await talk('staff', 'put', `/${task.id}/comments/${id}`, { body: 'The papers came' });
+    expect([edited.body.comments[0]!.body, edited.body.comments[0]!.editedAt !== null]).toEqual(['The papers came', true]);
+    expect((await talk('manager', 'delete', `/${task.id}/comments/${id}`)).body.comments).toEqual([]);
+    expect((await talk('staff', 'put', `/${task.id}/comments/${id}`, { body: 'Back' })).reason).toBe('TASK_COMMENT_NOT_FOUND');
+  });
+
+  it('refuses empty words, a step from another task, and anyone who cannot see the task', async () => {
+    const task = await newTask('manager', { title: 'Hidden work', companyId: company.b });
+    const other = await newTask('manager', { title: 'Other work', companyId: company.b });
+    const step = (await talk('manager', 'post', `/${other.id}/steps`, { title: 'Theirs' })).body.steps[0]!.id;
+    expect((await talk('manager', 'put', `/${task.id}/steps/${step}`, { done: true })).reason).toBe('TASK_STEP_NOT_FOUND');
+    expect((await talk('manager', 'post', `/${task.id}/steps`, { title: '   ' })).status).toBe(400);
+    expect((await talk('manager', 'post', `/${task.id}/comments`, { body: '' })).status).toBe(400);
+    for (const who of ['staff', 'otherOwner'] as const) {
+      expect((await talk(who, 'get', `/${task.id}/discussion`)).status).toBe(404);
+      expect((await talk(who, 'post', `/${task.id}/comments`, { body: 'Hello' })).status).toBe(404);
+    }
+  });
+
+  it('the audit log says that someone commented, never what they wrote', async () => {
+    const task = await newTask('manager', { title: 'Audited talk', companyId: company.a });
+    await talk('staff', 'post', `/${task.id}/comments`, { body: 'Very private words' });
+    const { rows } = await db.query<{ action: string; summary: unknown }>(`SELECT action, summary FROM audit_log WHERE entity_id = $1 AND action = 'firm_task.comment_added'`, [task.id]);
+    expect(rows).toHaveLength(1);
+    expect(JSON.stringify(rows)).not.toContain('private');
   });
 });
 

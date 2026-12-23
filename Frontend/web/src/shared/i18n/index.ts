@@ -54,6 +54,7 @@ export {
   useBookImportTranslation,
   useCompanyTranslation,
   useFilesTranslation,
+  useFirmFeesTranslation,
   useGstTranslation,
   useTdsTranslation,
   useInventoryTranslation,

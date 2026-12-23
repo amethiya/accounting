@@ -48,6 +48,7 @@ import {
   voucherRegisterResponse,
 } from '@books/shared';
 
+import { reportsCaFormatRoutes } from './reports.ca-format.routes.js';
 import * as controller from './reports.controller.js';
 import { reportsFollowUpsRoutes } from './reports.followups.routes.js';
 import { reportsItrPackRoutes } from './reports.itr-pack.routes.js';
@@ -223,4 +224,5 @@ export const reportsRoutes: FastifyPluginAsyncZod = async (app) => {
   // T-1712: payment reminders and follow-ups (their own files; each route declares its keys literally).
   await app.register(reportsRemindersRoutes);
   await app.register(reportsFollowUpsRoutes);
+  await app.register(reportsCaFormatRoutes);
 };

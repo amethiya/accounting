@@ -30,7 +30,10 @@
     "gstr1_due_day_monthly": { "name": "GSTR-1 नियत दिन (मासिक)", "help": "अगले महीने का नियत दिन" },
     "gstr1_due_day_quarterly": { "name": "GSTR-1 नियत दिन (तिमाही)", "help": "तिमाही के बाद वाले महीने का नियत दिन" },
     "gstr3b_due_day_monthly": { "name": "GSTR-3B नियत दिन (मासिक)", "help": "अगले महीने का नियत दिन" },
-    "gstr3b_due_day_quarterly": { "name": "GSTR-3B नियत दिन (तिमाही)", "help": "तिमाही के बाद वाले महीने का नियत दिन" }
+    "gstr3b_due_day_quarterly": { "name": "GSTR-3B नियत दिन (तिमाही)", "help": "तिमाही के बाद वाले महीने का नियत दिन" },
+    "gstr9_due": { "name": "GSTR-9 नियत तारीख", "help": "वर्ष समाप्त होने के बाद का महीना और दिन (MM-DD)" },
+    "gstr9_turnover_limit": { "name": "GSTR-9 टर्नओवर सीमा", "help": "इस वार्षिक टर्नओवर तक के व्यवसायों को भरना ज़रूरी नहीं" },
+    "gstr9c_turnover_limit": { "name": "GSTR-9C टर्नओवर सीमा", "help": "इससे अधिक वार्षिक टर्नओवर वाले GSTR-9C भी भरते हैं" }
   },
   "uqc": {
     "title": "UQC कोड",

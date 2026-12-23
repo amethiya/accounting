@@ -170,6 +170,13 @@ export function useTasksTranslation() {
   return useTranslation(TASKS_NAMESPACES);
 }
 
+/** Namespaces the Client fees screen reads (T-5802): its own strings, generic actions, field-error codes and error reasons. */
+export const FIRM_FEES_NAMESPACES = ['firmFees', 'common', 'validation', 'errors'] as const;
+
+export function useFirmFeesTranslation() {
+  return useTranslation(FIRM_FEES_NAMESPACES);
+}
+
 /** Namespaces the GST screens read (T-1911): their own strings, enum labels, generic actions, field-error codes and error reasons. */
 export const GST_NAMESPACES = ['gst', 'enums', 'common', 'validation', 'errors'] as const;
 

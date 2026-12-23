@@ -5,8 +5,10 @@ import {
   BarChart3,
   BookOpen,
   CalendarCheck,
+  CalendarClock,
   FileCheck2,
   FolderOpen,
+  HandCoins,
   FileSpreadsheet,
   Home,
   Hourglass,
@@ -125,7 +127,9 @@ export type NavLeafId =
   | 'practiceClients'
   | 'practiceReview'
   | 'practiceGst'
+  | 'practiceGstAnnual'
   | 'practiceYearEnd'
+  | 'practiceFees'
   | 'practiceTasks'
   | 'practiceTeam'
   | 'practiceRoles'
@@ -414,9 +418,11 @@ export const NAV_SECTIONS: NavSection[] = [
       { id: 'practiceReview', path: '/practice/review', permission: 'company.view', badge: 'reviewCount' },
       { id: 'practiceGst', path: '/practice/gst', icon: BadgeIndianRupee, permission: 'company.view' },
       { id: 'practiceNotices', path: '/practice/notices', icon: MailWarning, permission: 'gst.view' },
+      { id: 'practiceGstAnnual', path: '/practice/gst-annual', icon: CalendarClock, permission: 'company.view' },
       { id: 'practiceRequests', path: '/practice/requests', icon: MessagesSquare, permission: 'tasks.view', badge: 'practiceRequestCount' },
       { id: 'practiceYearEnd', path: '/practice/year-end', icon: CalendarCheck, permission: 'company.view' },
       { id: 'practiceTasks', path: '/practice/tasks', icon: ListTodo, permission: 'tasks.view' },
+      { id: 'practiceFees', path: '/practice/fees', icon: HandCoins, permission: 'settings.view' },
       { id: 'practiceTeam', path: '/practice/team', permission: 'users.view' },
       { id: 'practiceRoles', path: '/practice/roles', permission: 'roles.view' },
       { id: 'practiceActivity', path: '/practice/activity', permission: 'audit.view' },

@@ -18,6 +18,7 @@ export interface BoardClient {
   gstin: string | null;
   stateCode: string | null;
   frequency: 'monthly' | 'quarterly';
+  aatoBand: 'upto_5cr' | 'above_5cr';
   lastActivityAt: string | null;
 }
 
@@ -29,9 +30,9 @@ export async function listClients(client: PoolClient, s: BoardScope): Promise<Bo
     staff = `AND c.id IN (SELECT st.company_id FROM ca_firm_client_staff st WHERE st.user_id = $2::uuid AND st.ca_firm_id = $1::uuid)`;
   }
   const { rows } = await client.query<{
-    id: string; name: string; gstin: string | null; state_code: string | null; return_frequency: 'monthly' | 'quarterly' | null; last_activity: Date | null;
+    id: string; name: string; gstin: string | null; state_code: string | null; return_frequency: 'monthly' | 'quarterly' | null; aato_band: 'upto_5cr' | 'above_5cr' | null; last_activity: Date | null;
   }>(
-    `SELECT c.id, c.name, c.gstin, c.state_code, s.return_frequency,
+    `SELECT c.id, c.name, c.gstin, c.state_code, s.return_frequency, s.aato_band,
             (SELECT max(p.updated_at) FROM gst_return_periods p WHERE p.company_id = c.id) AS last_activity
        FROM ca_firm_clients e
        JOIN companies c ON c.id = e.company_id
@@ -46,6 +47,7 @@ export async function listClients(client: PoolClient, s: BoardScope): Promise<Bo
     gstin: r.gstin,
     stateCode: r.state_code,
     frequency: r.return_frequency ?? 'monthly',
+    aatoBand: r.aato_band ?? 'upto_5cr',
     lastActivityAt: r.last_activity?.toISOString() ?? null,
   }));
 }

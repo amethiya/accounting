@@ -18,7 +18,7 @@ const id = (n: number) => `00000000-0000-4000-8000-00000000000${n}`;
 const ctx = { client: {} as PoolClient, userId: id(9), firmId: FIRM };
 
 const client = (n: number, name: string, over: Partial<repo.BoardClient> = {}): repo.BoardClient => ({
-  companyId: id(n), name, gstin: `27AAAPA000${n}A1Z5`, stateCode: '27', frequency: 'monthly', lastActivityAt: null, ...over,
+  companyId: id(n), name, gstin: `27AAAPA000${n}A1Z5`, stateCode: '27', frequency: 'monthly', aatoBand: 'upto_5cr', lastActivityAt: null, ...over,
 });
 const period = (n: number, returnType: 'gstr1' | 'gstr3b', st: 'prepared' | 'filed', p = '2026-11'): repo.BoardPeriodRow => ({
   companyId: id(n), returnType, period: p, status: st, filedOn: st === 'filed' ? '2026-12-10' : null,

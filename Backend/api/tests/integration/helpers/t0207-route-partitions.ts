@@ -197,7 +197,7 @@ export const isSettingsRoute = (r: EnumeratedRoute): boolean => !isPlanningRoute
 export const isReviewRoute = (r: EnumeratedRoute): boolean => under(r, '/review', '/practice/review-queue', '/practice/review-settings');
 /** `rbac-matrix-client-work.test.ts`: a firm's dashboard, client overview and requests, and the client's side of them. */
 export const isClientWorkRoute = (r: EnumeratedRoute): boolean =>
-  under(r, '/practice/dashboard', '/practice/client-requests', '/practice/clients', '/practice/gst', '/client-requests', '/client-portal');
+  under(r, '/practice/dashboard', '/practice/client-requests', '/practice/clients', '/practice/gst', '/practice/fees', '/firm-fees', '/client-requests', '/client-portal');
 /** `rbac-matrix-customer-portal.test.ts`: a customer's papers and the accountant's inbox, sizes and logins. */
 export const isCustomerPortalRoute = (r: EnumeratedRoute): boolean => under(r, '/portal', '/practice/portal');
 /** `rbac-matrix-sign-offs.test.ts`: figures a customer approves, and the address WhatsApp calls. */

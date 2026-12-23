@@ -212,6 +212,42 @@ export const practiceEntries: FeatureEntry[] = [
     },
   }),
   webEntry({
+    id: 'web.practice.gstAnnual',
+    category: 'practice',
+    mode: 'practice',
+    route: '/practice/gst-annual',
+    allOf: ['company.view'],
+    related: ['web.practice.gstStatus', 'web.practice.yearEnd'],
+    en: {
+      title: 'Yearly GST return',
+      description: 'Which clients need GSTR-9, the due date and whether it is done.',
+      synonyms: ['GSTR-9', 'GSTR-9 tracker', 'GSTR-9C', 'annual GST return', 'yearly return status', 'GSTR-9 due date', 'who needs GSTR-9'],
+      guide: {
+        steps: [
+          'Open Yearly GST return from the left menu in practice mode and pick the year.',
+          'Look at the clients marked Please check first: their books have no sales to go by.',
+          'Choose Update on a client to say whether it is needed and how far the work is.',
+          'File on the GST portal, then set the status to Filed with the date and the ARN.',
+        ],
+        tips: ['The turnover limit counts every GST registration on one PAN.', 'All GSTR-1 and GSTR-3B of the year must be filed first. The list shows how many are.'],
+      },
+    },
+    hi: {
+      title: 'सालाना GST रिटर्न',
+      description: 'किन क्लाइंट को GSTR-9 भरना है, नियत तारीख़ और हुआ या नहीं।',
+      synonyms: ['सालाना जीएसटी रिटर्न', 'GSTR-9 किसे भरना है', 'saalana gst return', 'वार्षिक जीएसटी रिटर्न'],
+      guide: {
+        steps: [
+          'प्रैक्टिस मोड में बाएँ मेन्यू से सालाना GST रिटर्न खोलें और वर्ष चुनें।',
+          'पहले “कृपया जाँचें” वाले क्लाइंट देखें: उनकी बही में बिक्री नहीं है।',
+          'क्लाइंट पर “बदलें” दबाकर बताएँ कि यह ज़रूरी है या नहीं और काम कहाँ तक पहुँचा।',
+          'GST पोर्टल पर रिटर्न भरें, फिर तारीख़ और ARN के साथ स्थिति “दाखिल” करें।',
+        ],
+        tips: ['टर्नओवर की सीमा में एक PAN के सभी GST पंजीकरण जुड़ते हैं।', 'पहले साल के सभी GSTR-1 और GSTR-3B दाखिल होने चाहिए। सूची बताती है कि कितने हुए।'],
+      },
+    },
+  }),
+  webEntry({
     id: 'web.practice.requests',
     category: 'practice',
     mode: 'practice',
@@ -269,7 +305,7 @@ export const practiceEntries: FeatureEntry[] = [
     en: {
       title: 'Firm tasks',
       description: 'Your firm\'s work and due dates: who does what, for which client and by when. Clients never see it.',
-      synonyms: ['tasks', 'to do list', 'assign work', 'my work', 'task board', 'work allocation', 'staff tasks', 'overdue tasks'],
+      synonyms: ['tasks', 'to do list', 'assign work', 'my work', 'task board', 'work allocation', 'staff tasks', 'overdue tasks', 'sub-tasks', 'subtasks checklist', 'task steps', 'comment on a task'],
       guide: {
         steps: [
           'Open Tasks from the left menu in practice mode.',
@@ -277,6 +313,7 @@ export const practiceEntries: FeatureEntry[] = [
           'Use Start and Mark done on a card as the work moves on.',
           'Press a card at the top to see only your own, overdue, due soon or unassigned tasks.',
           'Switch between Board and List, and narrow by client, person or priority.',
+          'Open a task to split it into steps, tick them off, and leave comments for your team.',
         ],
         tips: ['Only a manager can give work to someone else. Anyone can take an unassigned task.', 'Leave the client empty for your firm\'s own work.'],
       },
@@ -284,7 +321,7 @@ export const practiceEntries: FeatureEntry[] = [
     hi: {
       title: 'फ़र्म के कार्य',
       description: 'आपकी फ़र्म का काम और नियत तारीख़ें: कौन, किस क्लाइंट के लिए, कब तक करेगा। क्लाइंट को यह नहीं दिखता।',
-      synonyms: ['कार्य', 'काम सौंपें', 'kaam ki list', 'staff ko kaam do', 'मेरे काम'],
+      synonyms: ['कार्य', 'काम सौंपें', 'kaam ki list', 'staff ko kaam do', 'मेरे काम', 'कार्य के चरण', 'कार्य पर टिप्पणी'],
       guide: {
         steps: [
           'प्रैक्टिस मोड में बाएँ मेन्यू से Tasks खोलें।',
@@ -292,6 +329,7 @@ export const practiceEntries: FeatureEntry[] = [
           'काम आगे बढ़ने पर कार्ड पर Start और Mark done दबाएँ।',
           'ऊपर के कार्ड से केवल अपने, समय बीते, जल्द करने वाले या बिना सौंपे कार्य देखें।',
           'Board और List के बीच बदलें, और क्लाइंट, व्यक्ति या प्राथमिकता से छाँटें।',
+          'कार्य खोलकर उसे चरणों में बाँटें, पूरे होने पर निशान लगाएँ और टीम के लिए टिप्पणी लिखें।',
         ],
         tips: ['किसी और को काम केवल मैनेजर सौंप सकता है। बिना सौंपा कार्य कोई भी ले सकता है।', 'फ़र्म के अपने काम के लिए क्लाइंट खाली छोड़ें।'],
       },
@@ -468,6 +506,42 @@ export const practiceEntries: FeatureEntry[] = [
       guide: {
         steps: ['प्रैक्टिस मोड में बाएँ मेन्यू से वर्ष समापन की स्थिति खोलें।', 'वित्त वर्ष चुनें।', 'बाकी काम देखने के लिए “बही खुली” या “ITR पेपर एक्सपोर्ट नहीं हुए” चुनें।', 'वर्ष बंद करने या पेपर एक्सपोर्ट करने के लिए क्लाइंट खोलें।'],
         tips: ['यहाँ सिर्फ़ स्थिति दिखती है, क्लाइंट के आँकड़े नहीं।'],
+      },
+    },
+  }),
+  webEntry({
+    id: 'web.practice.fees',
+    category: 'practice',
+    mode: 'practice',
+    route: '/practice/fees',
+    allOf: ['settings.view'],
+    related: ['web.practice.clients', 'web.practice.tasks'],
+    en: {
+      title: 'Monthly fees',
+      description: 'Set what each client pays your firm and bill everyone for a month in one go.',
+      synonyms: ['bill every client', 'fee for each client', 'retainer', 'professional fees', 'fee invoice', 'accounting charges', 'who has not been billed'],
+      guide: {
+        steps: [
+          'In practice mode, open Monthly fees in the left menu.',
+          "Open Billing settings once: choose your firm's own company and the service your fees are for.",
+          'Tick clients that pay the same, choose Set the same fee, and enter the amount and how often.',
+          'Each month, choose Bill all clients, check the total, and make drafts or finish the invoices at once.',
+        ],
+        tips: ['Pressing the button twice never bills a client twice for the same month.', 'If you cancel an invoice, that client can be billed again for the month.'],
+      },
+    },
+    hi: {
+      title: 'मासिक फ़ीस',
+      description: 'तय करें कि हर क्लाइंट आपकी फ़र्म को क्या देता है और पूरे महीने का सबका बिल एक साथ बनाएँ।',
+      synonyms: ['सब क्लाइंट का बिल', 'fees ka bill', 'har mahine ki fees', 'मेहनताना', 'किसका बिल नहीं बना'],
+      guide: {
+        steps: [
+          'प्रैक्टिस मोड में बाएँ मेन्यू से मासिक फ़ीस खोलें।',
+          'एक बार बिल की सेटिंग खोलें: फ़र्म की अपनी कंपनी और फ़ीस वाली सेवा चुनें।',
+          'एक जैसी फ़ीस देने वाले क्लाइंट चुनें, एक जैसी फ़ीस तय करें दबाएँ, और राशि व कितनी बार भरें।',
+          'हर महीने सभी क्लाइंट का बिल बनाएँ दबाएँ, कुल राशि देखें, और ड्राफ़्ट बनाएँ या इनवॉइस तुरंत पूरे करें।',
+        ],
+        tips: ['बटन दो बार दबाने पर भी एक महीने का बिल दो बार नहीं बनता।', 'इनवॉइस रद्द करने पर उस महीने का बिल फिर बन सकता है।'],
       },
     },
   }),

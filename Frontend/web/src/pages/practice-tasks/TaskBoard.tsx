@@ -1,7 +1,7 @@
 import { TASK_STATUSES } from '@books/shared';
 import type { TaskStatus, TaskView } from '@books/shared';
 
-import { TaskDue, TaskPriorityChip, taskPeriodLabel, useTasks } from '../../entities/firm-task/index.js';
+import { TaskDue, TaskPriorityChip, TaskProgress, taskPeriodLabel, useTasks } from '../../entities/firm-task/index.js';
 import { TaskQuickActions } from '../../features/manage-firm-task/index.js';
 import type { TaskListParams } from '../../shared/api/practice-tasks.js';
 import { useTasksTranslation } from '../../shared/i18n/index.js';
@@ -73,6 +73,7 @@ function TaskCard({ task, onOpen }: { task: TaskView; onOpen: (id: string) => vo
       <div className="flex flex-wrap items-center gap-2 text-sm">
         <TaskDue dueOn={task.dueOn} overdue={task.overdue} dueSoon={task.dueSoon} />
         <TaskPriorityChip priority={task.priority} />
+        <TaskProgress task={task} />
       </div>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className={task.assignee ? 'truncate text-sm text-text' : 'text-sm text-text-subtle'}>{task.assignee?.name ?? t('tasks:unassigned')}</span>

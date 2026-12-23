@@ -4,7 +4,7 @@ import { useMemo } from 'react';
 import type { ReactNode } from 'react';
 
 import type { TaskFilters } from './TaskBoard.js';
-import { TaskDue, TaskPriorityChip, TaskStatusChip, taskPeriodLabel, useTasks } from '../../entities/firm-task/index.js';
+import { TaskDue, TaskPriorityChip, TaskProgress, TaskStatusChip, taskPeriodLabel, useTasks } from '../../entities/firm-task/index.js';
 import { useTasksTranslation } from '../../shared/i18n/index.js';
 import { ApiErrorState, Button, DataTable } from '../../shared/ui/index.js';
 
@@ -33,6 +33,7 @@ export function TaskTable({ filters, done, onOpen, emptyState }: TaskTableProps)
               {row.original.title}
             </div>
             {row.original.period ? <div className="truncate text-xs text-text-muted">{taskPeriodLabel(row.original.period.frequency, row.original.period.start, i18n.language)}</div> : null}
+            <TaskProgress task={row.original} />
           </div>
         ),
       },

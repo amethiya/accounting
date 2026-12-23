@@ -51,7 +51,9 @@ const loadMasters = () => import('../../pages/masters/index.js');
 const loadPracticeClients = () => import('../../pages/practice-clients/index.js');
 const loadPracticeOverview = () => import('../../pages/practice-overview/index.js');
 const loadPracticeStatements = () => import('../../pages/practice-statements/index.js');
+const loadPracticeFees = () => import('../../pages/practice-fees/index.js');
 const loadPracticeGst = () => import('../../pages/practice-gst/index.js');
+const loadPracticeGstAnnual = () => import('../../pages/practice-gst-annual/index.js');
 const loadPracticeReview = () => import('../../pages/practice-review/index.js');
 const loadPracticeRequests = () => import('../../pages/practice-requests/index.js');
 const loadPracticeReviewItem = () => import('../../pages/practice-review-item/index.js');
@@ -224,6 +226,7 @@ const InterestChargesSummaryPage = page(loadReports, 'InterestChargesSummaryPage
 const ItrPackPage = page(loadReports, 'ItrPackPage');
 const ProfitAndLossPage = page(loadReports, 'ProfitAndLossPage');
 const BalanceSheetPage = page(loadReports, 'BalanceSheetPage');
+const CaBalanceSheetPage = page(loadReports, 'CaBalanceSheetPage');
 const CashFlowPage = page(loadReports, 'CashFlowPage');
 const AccountingLayout = page(loadAccounting, 'AccountingLayout');
 const AccountingSettingsPage = page(loadAccounting, 'AccountingSettingsPage');
@@ -291,6 +294,8 @@ const PracticeClientsPage = page(loadPracticeClients, 'PracticeClientsPage');
 const PracticeOverviewPage = page(loadPracticeOverview, 'PracticeOverviewPage');
 const PracticeStatementsPage = page(loadPracticeStatements, 'PracticeStatementsPage');
 const PracticeGstPage = page(loadPracticeGst, 'PracticeGstPage');
+const PracticeFeesPage = page(loadPracticeFees, 'PracticeFeesPage');
+const PracticeGstAnnualPage = page(loadPracticeGstAnnual, 'PracticeGstAnnualPage');
 const PracticeReviewPage = page(loadPracticeReview, 'PracticeReviewPage');
 const PracticeReviewItemPage = page(loadPracticeReviewItem, 'PracticeReviewItemPage');
 const PracticeRequestsPage = page(loadPracticeRequests, 'PracticeRequestsPage');
@@ -953,6 +958,14 @@ const router = createBrowserRouter([
         element: (
           <RequirePermission permission="reports.view" allOf={PROFIT_FIGURE_KEYS}>
             <BalanceSheetPage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'reports/balance-sheet-ca',
+        element: (
+          <RequirePermission permission="reports.view" allOf={PROFIT_FIGURE_KEYS}>
+            <CaBalanceSheetPage />
           </RequirePermission>
         ),
       },
@@ -1621,6 +1634,26 @@ const router = createBrowserRouter([
           <RequirePermission permission="company.view">
             <RequireMode mode="practice">
               <PracticeGstPage />
+            </RequireMode>
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'practice/fees',
+        element: (
+          <RequirePermission permission="settings.view">
+            <RequireMode mode="practice">
+              <PracticeFeesPage />
+            </RequireMode>
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'practice/gst-annual',
+        element: (
+          <RequirePermission permission="company.view">
+            <RequireMode mode="practice">
+              <PracticeGstAnnualPage />
             </RequireMode>
           </RequirePermission>
         ),

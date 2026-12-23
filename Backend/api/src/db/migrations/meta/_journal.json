@@ -542,6 +542,34 @@
       "breakpoints": true
     },
     {
+      "idx": 91,
+      "version": "7",
+      "when": 1787483700091,
+      "tag": "0091_ca_balance_sheet",
+      "breakpoints": true
+    },
+    {
+      "idx": 92,
+      "version": "7",
+      "when": 1787483700092,
+      "tag": "0092_firm_client_fees",
+      "breakpoints": true
+    },
+    {
+      "idx": 93,
+      "version": "7",
+      "when": 1787483700093,
+      "tag": "0093_gst_annual_returns",
+      "breakpoints": true
+    },
+    {
+      "idx": 94,
+      "version": "7",
+      "when": 1787483700094,
+      "tag": "0094_firm_task_steps_comments",
+      "breakpoints": true
+    },
+    {
       "idx": 95,
       "version": "7",
       "when": 1787483700095,

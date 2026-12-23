@@ -967,6 +967,11 @@ export async function listSettleableVouchers(
 export const provisionCompanyDefaults = provisionDefaults;
 export { peekLedgerDefaults, resolveLedgerDefaults, type LedgerDefaultRef } from './accounting.ledger-defaults.js';
 
+/** T-5803: net sales of several companies for a range. The caller has already checked that the user may reach each of them. */
+export async function salesByCompany(client: AccountingCtx['client'], companyIds: string[], from: string, to: string): Promise<Map<string, string>> {
+  return reportsRepo.salesByCompany(client, companyIds, from, to);
+}
+
 /**
  * T-1907: Σ debit and Σ credit of posted vouchers dated in [from, to] on the given ledgers, in one grouped query.
  * A ledger with no movement is absent from the result. Company-scoped through `ctx`.

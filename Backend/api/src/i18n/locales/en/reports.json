@@ -37,7 +37,8 @@
     "statement_category_summary": "Bank Statement Summary by Group",
     "interest_charges_summary": "Interest & Charges Summary",
     "agent_summary": "Sales by Agent",
-    "agent_sales": "Agent Sales, Bill by Bill"
+    "agent_sales": "Agent Sales, Bill by Bill",
+    "balance_sheet_ca": "Balance Sheet (CA format)"
   },
   "col": {
     "date": "Date",
@@ -179,7 +180,10 @@
     "net": "Net",
     "agent": "Agent",
     "commission": "Commission",
-    "commissionPercent": "Commission %"
+    "commissionPercent": "Commission %",
+    "noteNumber": "Note",
+    "thisYear": "This year",
+    "previousYear": "Last year"
   },
   "row": {
     "opening": "Opening balance",
@@ -275,7 +279,8 @@
     "overdueOnly": "Overdue only",
     "bucket": "Ageing bucket",
     "minAmount": "Minimum amount",
-    "ledgersIncluded": "Ledgers included"
+    "ledgersIncluded": "Ledgers included",
+    "previousYear": "Last year as on"
   },
   "value": {
     "yes": "Included",
@@ -329,7 +334,9 @@
     "onAccountNote": "On account is the party ledger balance less the open documents: advances, receipts and payments not matched to a bill, and opening balances. It is not aged.",
     "asOfReallocated": "Settlements that were moved to another document are shown against their current document, not as they stood on this date.",
     "cashFlowUnclassified": "Some ledgers are in your own account groups and were counted as operating activities.",
-    "agentCommission": "Amounts are before GST. Commission uses the rate kept with each bill; a return takes back the commission of its invoice."
+    "agentCommission": "Amounts are before GST. Commission uses the rate kept with each bill; a return takes back the commission of its invoice.",
+    "caFormatNotes": "The notes are part of this balance sheet. Balances on the other side of a line, such as an advance from a customer, are shown as what they are, so the total can be higher than in the ordinary balance sheet.",
+    "caFormatReview": "Prepared from the books. Have a Chartered Accountant check it before use."
   },
   "header": {
     "gstin": "GSTIN",
@@ -557,5 +564,87 @@
   "agentBill": {
     "sales_invoice": "Invoice",
     "credit_note": "Return"
+  },
+  "caFormat": {
+    "side": {
+      "liability": "I. Owners' funds and liabilities",
+      "asset": "II. Assets"
+    },
+    "section": {
+      "owners_funds": "1. Owners' funds",
+      "non_current_liabilities": "2. Non-current liabilities",
+      "current_liabilities": "3. Current liabilities",
+      "non_current_assets": "1. Non-current assets",
+      "current_assets": "2. Current assets"
+    },
+    "sectionTotal": {
+      "owners_funds": "Total owners' funds",
+      "non_current_liabilities": "Total non-current liabilities",
+      "current_liabilities": "Total current liabilities",
+      "non_current_assets": "Total non-current assets",
+      "current_assets": "Total current assets"
+    },
+    "head": {
+      "owners_capital": "Owners' capital account",
+      "owners_current": "Owners' current account",
+      "reserves_surplus": "Reserves and surplus",
+      "long_term_borrowings": "Long-term borrowings",
+      "deferred_tax_liability": "Deferred tax liabilities (net)",
+      "other_long_term_liabilities": "Other long-term liabilities",
+      "long_term_provisions": "Long-term provisions",
+      "short_term_borrowings": "Short-term borrowings",
+      "trade_payables": "Trade payables",
+      "other_current_liabilities": "Other current liabilities",
+      "short_term_provisions": "Short-term provisions",
+      "property_plant_equipment": "Property, plant and equipment",
+      "intangible_assets": "Intangible assets",
+      "capital_work_in_progress": "Capital work-in-progress",
+      "intangibles_under_development": "Intangible assets under development",
+      "non_current_investments": "Non-current investments",
+      "deferred_tax_asset": "Deferred tax assets (net)",
+      "long_term_loans_advances": "Long-term loans and advances",
+      "other_non_current_assets": "Other non-current assets",
+      "current_investments": "Current investments",
+      "inventories": "Inventories",
+      "trade_receivables": "Trade receivables",
+      "cash_bank": "Cash and bank balances",
+      "short_term_loans_advances": "Short-term loans and advances",
+      "other_current_assets": "Other current assets"
+    },
+    "text": {
+      "policies": "Accounting policies",
+      "borrowings": "Terms of borrowings",
+      "msme": "Dues to micro and small businesses (MSME)",
+      "contingent": "Contingent liabilities and commitments",
+      "other": "Other information"
+    },
+    "row": {
+      "total": "Total",
+      "notes": "Notes to the balance sheet",
+      "opening": "Opening balance",
+      "closing": "Closing balance",
+      "introduced": "Capital introduced",
+      "interest": "Interest on capital",
+      "remuneration": "Remuneration",
+      "withdrawals": "Withdrawals",
+      "share": "Share of profit or loss",
+      "additions": "Additions",
+      "deductions": "Disposals and other deductions",
+      "depreciation": "Depreciation",
+      "closing_stock": "Closing stock",
+      "profit_previous": "Profit and loss, previous years",
+      "profit_current": "Profit and loss for the year",
+      "profit_transferred": "Transferred to owners or reserves",
+      "opening_difference": "Difference in opening balances",
+      "cash_in_hand": "Cash in hand",
+      "banks": "Balances with banks",
+      "secured": "Secured",
+      "unsecured": "Unsecured",
+      "others": "Others",
+      "payables": "Dues to suppliers",
+      "receivables": "Dues from customers",
+      "receivables_over_six_months": "Due for more than six months",
+      "receivables_other": "Others"
+    }
   }
 }

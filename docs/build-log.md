@@ -1052,5 +1052,9 @@ Append with: `echo "$(date '+%Y-%m-%d %H:%M') | T-XXXX | backend-dev | build-sta
 2026-12-23 | T-5701 | project thread | build-done | invoices and bills from a sheet; migration 0086; API, shared and web tests; tried in a browser; no reviewer verdict
 2026-12-23 | T-5702 | project thread | build-done | online shop sales into GSTR-1 (Table 14) and the books; migration 0087; tests; tried in a browser with made-up files only, real files needed; no reviewer verdict
 2026-12-23 | T-5703 | project thread | build-done | draft bills from GSTR-2B; tests; tried in a browser; no reviewer verdict
+2026-12-23 | T-5801 | project thread | build-done | balance sheet in ICAI's layout with notes and last year; migration 0091; layout, API and screen tests; needs a CA's check; no reviewer verdict
+2026-12-23 | T-5802 | project thread | build-done | monthly fees: a fee for each client, everyone billed in one press; migration 0092; API, shared and screen tests; no reviewer verdict
+2026-12-23 | T-5803 | project thread | build-done | yearly GST return tracker for firms; migration 0093; API, service and screen tests; no reviewer verdict
+2026-12-23 | T-5804 | project thread | build-done | steps and comments on a firm's tasks; migration 0094; API and screen tests; no reviewer verdict
 2026-12-23 | T-5601 | project thread | build-done | sign-in token in an httpOnly cookie for both portals, superseded sessions cannot come back, every HSN row loaded, generated and uploaded files out of git; no migration; not tried in a browser; no reviewer verdict
 2026-12-23 | T-5601 | project thread | build-done | sign-in tried in a browser on both portals: 17 of 17 checks pass (list in the ticket)

@@ -77,7 +77,7 @@ Status re-verified against the code on 2026-10-22 (M14, M5, M6, M7 updated 2026-
 | M6 | [Purchase — bills, debit notes and ITC](purchase/v4.md) | T1 | Done (E2E) | M3, M4, M40, M14 | M8, M9, M12, M13, M34, M49 |
 | M7 | [Expenses](expenses/v4.md) | T1 | Done (E2E, core; recurring web screen built) | M3, M4, M40, M2.1 | M9 |
 | M8 | [Banking — receipts, payments, contra, BRS, cheques](banking/v4.md) | T1 | Done (E2E; on-account matching built, T-4215 web UX open) | M3, M4, M2, M5, M6, M7, M40 | M9, M13, M22, M49 |
-| M9 | [Core reports](reports/v3.md) | T1 | Done (E2E; cash flow built on Q-RPT-03 A, PO answer pending) | M3, M5, M6, M7, M8, M14 | M10, M11, M15, M21, M24, M25, M37, M47, M49 |
+| M9 | [Core reports](reports/v4.md) | T1 | Done (E2E; cash flow built on Q-RPT-03 A, PO answer pending) | M3, M5, M6, M7, M8, M14 | M10, M11, M15, M21, M24, M25, M37, M47, M49 |
 | M10 | [Dashboard and KPIs](dashboard/v3.md) | T2 | Done (E2E in code; web verified by AC walk) | M9, M12, M40, M41 | — |
 | M11 | [Year-end closing and carry-forward](year-end-closing/v1.md) | T1 | Built in the combined pull request, not merged | M3, M9 | M47 |
 | M12 | [GST tax engine and return working data](gst-working-data/v2.md) | T1 | Done (E2E; practice board web screen T-1915 deferred to Phase 2) | M5, M6, M7 | M13, M32, M35, M37 |
@@ -86,7 +86,7 @@ Status re-verified against the code on 2026-10-22 (M14, M5, M6, M7 updated 2026-
 | M15 | [Imports and exports — Tally, BUSY, Miracle, smart import, backups](imports-exports/v2.md) | T2 | Built in the combined pull request, not merged | M3, M9 | — |
 | M16 | [Notifications and reminders](notifications/v2.md) | T2 | Built in the combined pull request, not merged | M40, M41, M5 | M23 |
 | M17 | [Document vault and document requests](document-vault/v2.md) | T2 | Built in the combined pull request, not merged | M3 | M42 |
-| M18 | [CA Workspace — multi-client control room](ca-workspace/v2.md) | T2 | Built in the combined pull request, not merged | M39, M41, M19 | — |
+| M18 | [CA Workspace — multi-client control room](ca-workspace/v3.md) | T2 | Built in the combined pull request, not merged | M39, M41, M19 | — |
 | M19 | [Tasks and compliance calendar](tasks/v2.md) | T2 | Built in the combined pull request, not merged | M0.3 | M18, M33 |
 | M20 | [Approval rules — multi-level and value bands](approval-rules/v2.md) | T3 | Built in the combined pull request, not merged | M40 | — |
 | M21 | [Budgets and cost centres](budgets-cost-centres/v2.md) | T4 | Built in the combined pull request, not merged | M3, M9 | — |

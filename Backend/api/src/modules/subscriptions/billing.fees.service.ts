@@ -46,8 +46,11 @@ export async function listClientFees(ctx: SalesCtx, q: ClientFeeListQuery): Prom
   });
 }
 
+/** What an invoice needs to know about client companies. Call with platform reach, and only for companies the caller may bill. */
+export const feeClients = repo.clients;
+
 /** The customer in the house company's books: the one used last time, the one with the same GSTIN, the one with the same name, or a new one. */
-async function customerFor(ctx: SalesCtx, client: repo.ClientRow, parties: mastersService.ReportParty[]): Promise<string> {
+export async function customerForClient(ctx: SalesCtx, client: repo.ClientRow, parties: mastersService.ReportParty[]): Promise<string> {
   // An inactive match is still the right customer: the draft then says it is inactive, instead of a second one being made.
   const known =
     parties.find((p) => p.id === client.last_customer_id) ??
@@ -94,7 +97,7 @@ export async function invoiceClientFees(ctx: SalesCtx, body: ClientFeeInvoicesRe
   for (const bill of bills) {
     let customerId = customers.get(bill.company_id);
     if (!customerId) {
-      customerId = await customerFor(ctx, clients.get(bill.company_id)!, parties);
+      customerId = await customerForClient(ctx, clients.get(bill.company_id)!, parties);
       customers.set(bill.company_id, customerId);
     }
     const period = bill.period_start && bill.period_end ? ` (${bill.period_start} to ${bill.period_end})` : '';

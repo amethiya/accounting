@@ -58,7 +58,7 @@ export const canManageRules = (ctx: TasksCtx): boolean => ctx.firmWide && has(ct
 
 // --------------------------------------------------------------- authority
 
-function rightsOn(ctx: TasksCtx, row: TaskRow): TaskView['can'] {
+export function rightsOn(ctx: TasksCtx, row: TaskRow): TaskView['can'] {
   const editKey = has(ctx, 'tasks.edit');
   const manager = editKey && has(ctx, 'tasks.approve');
   const mine = row.assignee?.id === ctx.userId;
@@ -137,7 +137,7 @@ export async function openByPerson(ctx: TasksCtx) {
   return has(ctx, 'tasks.approve') ? repo.openByPerson(ctx.client, scopeOf(ctx)) : null;
 }
 
-async function load(ctx: TasksCtx, id: string, forUpdate = false): Promise<TaskRow> {
+export async function load(ctx: TasksCtx, id: string, forUpdate = false): Promise<TaskRow> {
   const row = await repo.findVisible(ctx.client, scopeOf(ctx), id, forUpdate);
   if (!row) throw new AppError('TASK_NOT_FOUND');
   return row;

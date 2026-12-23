@@ -10,7 +10,7 @@ export type ReportGroup = (typeof REPORT_GROUPS)[number];
 /** Keys per group, in catalogue order (D4). */
 export const REPORT_KEYS_BY_GROUP = {
   books: ['day_book', 'cash_book', 'bank_book', 'ledger_statement', 'ledger_balances', 'journal_register'],
-  financial: ['trial_balance', 'profit_and_loss', 'balance_sheet', 'cash_flow'],
+  financial: ['trial_balance', 'profit_and_loss', 'balance_sheet', 'balance_sheet_ca', 'cash_flow'],
   party: ['party_statement', 'receivables', 'payables', 'due_dates', 'balance_confirmation'],
   registers: [
     'sales_register',
