@@ -1,3 +1,4 @@
+import { passwordPolicy } from '@books/shared';
 import { config } from 'dotenv';
 import { isAbsolute, resolve } from 'node:path';
 import { z } from 'zod';
@@ -33,6 +34,8 @@ const envSchema = z.object({
   DEFAULT_BRAND: z.string().min(1, 'DEFAULT_BRAND is required'),
   /** Global per-IP request limit per minute (@fastify/rate-limit). */
   RATE_LIMIT_MAX: z.coerce.number().int().min(1).default(100),
+  /** The addresses of the reverse proxy in front of the API (IP, CIDR, or `uniquelocal` for a private network). With it the rate limit and the audit log see the visitor's address, not the proxy's. Unset when browsers call the API directly: they could then make up their own address. */
+  TRUST_PROXY: z.string().trim().min(1).optional(),
   /** T-0703: how long an invitation link stays valid. 168 hours = 7 days (Q-USR-01 A). */
   INVITE_TTL_HOURS: z.coerce.number().int().min(1).max(24 * 90).default(168),
   /** T-0703 D7: `file` is the only transport (HANDOFF §0, §9.11): .eml files under FILE_STORAGE_PATH/mail-outbox. */
@@ -59,6 +62,9 @@ const envSchema = z.object({
   PAYMENT_GATEWAY: z.enum(['none', 'mock']).default('none'),
   /** Signs payment notifications. Optional for `mock`, which otherwise makes its own secret at every start. */
   PAYMENT_WEBHOOK_SECRET: z.string().min(16).optional(),
+  /** Read only by src/scripts/setup.ts: the first Super Admin of a new server, created only while there is none. */
+  FIRST_ADMIN_EMAIL: z.string().trim().email().or(z.literal('')).optional(),
+  FIRST_ADMIN_PASSWORD: passwordPolicy.or(z.literal('')).optional(),
 }).refine((e) => (e.BACKUP_PATH === undefined) === (e.BACKUP_KEY === undefined), { path: ['BACKUP_KEY'], message: 'BACKUP_PATH and BACKUP_KEY must be set together' });
 
 export type Env = z.infer<typeof envSchema>;

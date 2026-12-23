@@ -101,6 +101,9 @@ importers:
       qrcode:
         specifier: ^1.5.4
         version: 1.5.4
+      tsx:
+        specifier: ^4.19.2
+        version: 4.23.12
       zod:
         specifier: ^3.25.76
         version: 3.25.76
@@ -126,9 +129,6 @@ importers:
       supertest:
         specifier: ^7.0.0
         version: 7.2.2
-      tsx:
-        specifier: ^4.19.2
-        version: 4.23.12
       typescript:
         specifier: ^5.8.3
         version: 5.9.3

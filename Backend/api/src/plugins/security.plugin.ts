@@ -12,9 +12,10 @@ export const securityPlugin: FastifyPluginAsync = fp(async (app) => {
   await app.register(helmet);
 
   await app.register(cors, {
-    // TODO(lead): restrict to the real frontend and admin origins once
-    // they have fixed local ports/domains — open is fine for local dev only.
-    origin: true,
+    // Open for local dev, where the portals run on their own ports. In production
+    // the reverse proxy serves every portal and the API from the same address
+    // (docs/docker.md), so no other website has a reason to read the API.
+    origin: env.NODE_ENV !== 'production',
     // File downloads (T-0404 export) name the file here; the browser hides
     // non-safelisted headers from cross-origin JS unless they are exposed.
     exposedHeaders: ['Content-Disposition', 'Retry-After'],

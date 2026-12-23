@@ -1692,3 +1692,6 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-2731 · The client home shows the business charts too, without the second row of tiles — before, an owner whose accountant keeps the books saw no charts.
 - T-2732 · The choice of cards belongs to the person and is the same for every company — an accountant with many clients sets it once.
 - T-2733 · Admin income by month is money received (bills paid), and busy firms are ranked by what they saved in 30 days, never by person.
+- Docker · The person asked for containers on EC2 (2026-12-23), which replaces "local only, no infrastructure" in HANDOFF §0 — `docker-compose.yml` stays the coding setup; `docker-compose.prod.yml` runs everything.
+- Docker · Every front end shares its address with the API through the proxy — no cross-site calls, so CORS is off in production.
+- Docker · `db:setup` makes a server usable without `db:seed` — the demo logins share a published password.

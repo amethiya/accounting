@@ -22,7 +22,7 @@ import '../../modules/sales/sales.review-adapter.js';
 /**
  * T-1901 D2/D5: the platform GST rules and the UQC list. Idempotent (ON CONFLICT DO NOTHING on both primary keys),
  * so a re-run leaves the same row counts and never touches a value the platform team added through the admin page.
- * `created_by` is the seeded Super Admin. Runs on the owner connection (the rules table is platform data).
+ * `created_by` is the seeded Super Admin, or the one given (src/scripts/setup.ts, on a server without demo data). Runs on the owner connection (the rules table is platform data).
  */
 
 const PRODUCT = 'Product default; confirm against the current notification.';
@@ -58,8 +58,8 @@ const UQC: [string, string][] = [
   ['UGS', 'US GALLONS'], ['UNT', 'UNITS'], ['YDS', 'YARDS'],
 ];
 
-export async function seedGst(db: SeedDb, pool: Pool): Promise<{ rules: number; uqc: number }> {
-  const adminId = await userIdOf(db, 'super-admin');
+export async function seedGst(db: SeedDb, pool: Pool, createdBy?: string): Promise<{ rules: number; uqc: number }> {
+  const adminId = createdBy ?? (await userIdOf(db, 'super-admin'));
   const client = await pool.connect();
   try {
     await client.query('BEGIN');

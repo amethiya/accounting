@@ -1,0 +1,7 @@
+# Secrets. This repository is public: a real .env must never be committed.
+.env
+.env.*
+!.env.example
+!.env.docker.example
+
+node_modules/

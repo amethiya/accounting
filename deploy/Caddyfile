@@ -1,0 +1,36 @@
+# The public side: the only container the internet reaches.
+#
+# An address that is only a port (":80") is served over plain HTTP. An address that is a domain name
+# ("app.example.com") gets a free HTTPS certificate by itself, once that name points at this server.
+{
+	admin off
+}
+
+(portal) {
+	encode zstd gzip
+	header {
+		X-Content-Type-Options nosniff
+		X-Frame-Options SAMEORIGIN
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+	# The API shares each front end's address, so browsers never make cross-site calls.
+	handle /api/* {
+		reverse_proxy api:3000
+	}
+	handle {
+		reverse_proxy {args[0]}:8080
+	}
+}
+
+{$SITE_ADDRESS} {
+	import portal site
+}
+
+{$WEB_ADDRESS} {
+	import portal web
+}
+
+{$ADMIN_ADDRESS} {
+	import portal admin
+}

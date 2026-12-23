@@ -7,6 +7,7 @@ import { useBankingDefaults } from '../../../entities/banking-document/index.js'
 import { useCreateTdsDeposit } from '../../../entities/tds/index.js';
 import { translateApiError, useTdsTranslation } from '../../../shared/i18n/index.js';
 import { formatDate, todayIso } from '../../../shared/lib/dates.js';
+import { newIdempotencyKey } from '../../../shared/lib/idempotency.js';
 import { formatMoney, sumMoney } from '../../../shared/lib/money.js';
 import {
   Alert,
@@ -37,7 +38,7 @@ export function PayTdsDialog({ kind, entries, canPost, onClose }: PayTdsDialogPr
   const navigate = useNavigate();
   const create = useCreateTdsDeposit();
   const defaults = useBankingDefaults();
-  const clientRef = useRef(crypto.randomUUID());
+  const clientRef = useRef(newIdempotencyKey());
   const ledgers = defaults.data?.cashBankLedgers ?? [];
   const [ledgerId, setLedgerId] = useState('');
   const [date, setDate] = useState(todayIso());
