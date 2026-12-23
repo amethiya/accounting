@@ -5,12 +5,12 @@ import type { ReactNode } from 'react';
 import { createMemoryRouter, Outlet, RouterProvider } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { useActingContext } from './useActingContext.js';
-import { RequireMode } from '../../app/router/RequireMode.js';
-import { getMyPermissions, switchCompany } from '../api/practice.js';
-import { useSessionStore } from '../model/session.store.js';
+import { RequireMode } from './RequireMode.js';
+import { getMyPermissions, switchCompany } from '../../shared/api/practice.js';
+import { useActingContext } from '../../shared/hooks/useActingContext.js';
+import { useSessionStore } from '../../shared/model/session.store.js';
 
-vi.mock('../api/practice.js', () => ({ getMyPermissions: vi.fn(), switchCompany: vi.fn() }));
+vi.mock('../../shared/api/practice.js', () => ({ getMyPermissions: vi.fn(), switchCompany: vi.fn() }));
 
 const COMPANY = '11111111-1111-4111-8111-111111111111';
 

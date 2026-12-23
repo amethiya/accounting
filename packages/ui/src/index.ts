@@ -58,3 +58,4 @@ export * from './text/UiText.js';
 export * from './text/keyPathText.js';
 export * from './text/UiTextProvider.js';
 export * from './text/useUiText.js';
+export { reloadForNewVersion } from './lib/reloadForNewVersion.js';
