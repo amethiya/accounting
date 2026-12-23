@@ -29,8 +29,8 @@ describe('checks that compare amounts', () => {
     expect(settleAmountString.safeParse(value).success).toBe(false);
   });
 
-  it.each(['cost', 'residualValue', 'openingAccumulated'])('refuse an asset whose %s is not a number instead of throwing', (field) => {
-    const asset = { name: 'Van', cost: '1000.00', residualValue: '0.00', openingAccumulated: '0.00', purchaseDate: '2026-04-01', putToUseDate: '2026-04-01', [field]: 'Test' };
+  it.each(['cost', 'residualValue', 'openingAccumulated'].flatMap((field) => ['Test', '', ' '].map((bad) => [field, bad])))('refuse an asset whose %s is %j instead of throwing', (field, bad) => {
+    const asset = { name: 'Van', cost: '1000.00', residualValue: '0.00', openingAccumulated: '0.00', purchaseDate: '2026-04-01', putToUseDate: '2026-04-01', [field!]: bad };
     const result = assetBody.safeParse(asset);
     expect(result.success).toBe(false);
     expect(result.error?.issues.map((i) => i.path[0])).toContain(field);

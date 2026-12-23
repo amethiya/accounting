@@ -84,7 +84,7 @@ function checkAsset(v: AssetFields, ctx: z.RefinementCtx): void {
     ctx.addIssue({ code: z.ZodIssueCode.custom, path: [path], message, ...(params ? { params } : {}) });
   if (v.putToUseDate < v.purchaseDate) issue('putToUseDate', VALIDATION_CODES.DATE_RANGE_INVALID);
   // Zod still runs this check when a money field is not a number; that field already has its own message.
-  if ([v.cost, v.residualValue, v.openingAccumulated].some((amount) => Number.isNaN(Number(amount)))) return;
+  if ([v.cost, v.residualValue, v.openingAccumulated].some((amount) => !/^\d+(\.\d+)?$/.test(String(amount)))) return;
   if (new Decimal(v.residualValue).gt(v.cost)) issue('residualValue', VALIDATION_CODES.TOO_LARGE, { max: v.cost });
   if (new Decimal(v.openingAccumulated).plus(v.residualValue).gt(v.cost)) issue('openingAccumulated', VALIDATION_CODES.TOO_LARGE, { max: new Decimal(v.cost).minus(v.residualValue).toFixed(2) });
   if (Number(v.openingAccumulated) > 0 && v.openingAsOf === null) issue('openingAsOf', VALIDATION_CODES.REQUIRED);
