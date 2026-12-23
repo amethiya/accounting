@@ -193,3 +193,4 @@ export const accessEntry = z.object({
 export type AccessEntry = z.infer<typeof accessEntry>;
 export const accessList = paginated(accessEntry);
 export * from './year-end.js';
+export * from './overview.js';

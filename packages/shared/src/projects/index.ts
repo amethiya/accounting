@@ -90,7 +90,7 @@ export const projectTimeBody = z
     projectId: z.string({ invalid_type_error: VALIDATION_CODES.REQUIRED }).uuid(VALIDATION_CODES.REQUIRED),
     personId: z.string({ invalid_type_error: VALIDATION_CODES.REQUIRED }).uuid(VALIDATION_CODES.REQUIRED),
     date: isoDay,
-    hours: positiveQuantity.refine((v) => Number(v) <= 24, VALIDATION_CODES.TOO_LARGE),
+    hours: positiveQuantity.refine((v) => Number(v) <= 24, { message: VALIDATION_CODES.TOO_LARGE, params: { max: 24 } }),
     note: optionalText(300),
     billable: z.boolean().default(true),
   })

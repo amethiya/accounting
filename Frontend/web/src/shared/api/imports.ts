@@ -83,9 +83,9 @@ export interface BooksExportParams {
   masters: boolean;
 }
 
-/** `exports.export`: the file itself, named by the server. */
-export function downloadBooks(params: BooksExportParams): Promise<BlobDownload> {
-  return apiFetchBlob('/exports/books', { ...params, masters: String(params.masters) });
+/** `exports.export`: the file itself, named by the server. `companyId` = a client of the firm, instead of the open company (T-2623). */
+export function downloadBooks(params: BooksExportParams, companyId?: string): Promise<BlobDownload> {
+  return apiFetchBlob('/exports/books', { ...params, masters: String(params.masters) }, undefined, companyId);
 }
 
 export const bookImportKeys = {

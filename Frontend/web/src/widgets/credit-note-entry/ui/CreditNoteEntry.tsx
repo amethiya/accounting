@@ -338,7 +338,8 @@ export function CreditNoteEntry({ doc, mode, companyId, directActionsAllowed = t
                         value={row.qty}
                         onChange={(v) => {
                           const cut = clampToRemaining(v, rem.quantity ?? '0', 4);
-                          setClamped((c) => ({ ...c, [line.id]: cut.clamped }));
+                          // Leaving the field re-sends the capped figure; the note stays until the figure changes.
+                          setClamped((c) => ({ ...c, [line.id]: cut.clamped || (c[line.id] === true && Number(cut.value) === Number(row.qty)) }));
                           setErrors((e) => ({ ...e, [`return.${line.id}`]: '' }));
                           setReturn(line.id, { qty: cut.value });
                         }}

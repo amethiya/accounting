@@ -46,6 +46,7 @@ export async function buildCtx(input: { client: PoolClient; userId: string; tena
   };
 }
 
+const CLIENTS_ALL = 100_000;
 const has = (ctx: TasksCtx, key: PermissionKey): boolean => ctx.permissions.has(key);
 
 export function requireKey(ctx: TasksCtx, key: PermissionKey): void {
@@ -268,4 +269,10 @@ export async function clients(ctx: TasksCtx, tenancy: TenancyContext, q: TaskCli
     totalPages: pageOf(total, q.pageSize),
     totals,
   };
+}
+
+/** Task figures of every client the caller can reach, whatever the firm's size (T-2621). */
+export async function clientFigures(ctx: TasksCtx): Promise<repo.ClientTaskRow[]> {
+  requireKey(ctx, 'tasks.view');
+  return (await repo.listClients(ctx.client, scopeOf(ctx), { show: 'all', sort: 'name', page: 1, pageSize: CLIENTS_ALL })).rows;
 }

@@ -28,6 +28,18 @@ function isBodyParseError(error: unknown): boolean {
   return typeof code === 'string' && code.startsWith('FST_ERR_CTP_') && readStatusCode(error) === 400;
 }
 
+/**
+ * Postgres refusing a value the request sent, where the schema only checked its shape: an impossible date such as
+ * 2026-02-31, a number too large for its column (a page number included), or a null character in text. The caller can
+ * fix these, so they are a 400, not a 500.
+ */
+const UNSTORABLE_VALUE_SQLSTATES = new Set(['22003', '22007', '22008', '22021', '22P02', '22P05']);
+
+export function isUnstorableValueError(error: unknown): boolean {
+  const { code, severity } = error as { code?: unknown; severity?: unknown };
+  return severity === 'ERROR' && typeof code === 'string' && UNSTORABLE_VALUE_SQLSTATES.has(code);
+}
+
 export function envelopeFor(error: AppError): ErrorEnvelope {
   return {
     error: {
@@ -86,6 +98,17 @@ export const errorHandlerPlugin: FastifyPluginAsync = fp(async (app) => {
           code: ERROR_CODES.VALIDATION_FAILED,
           reason: 'REQUEST_BODY_INVALID_JSON',
           message: ERROR_CATALOG.REQUEST_BODY_INVALID_JSON.en,
+        },
+      } satisfies ErrorEnvelope);
+    }
+
+    if (isUnstorableValueError(error)) {
+      request.log.warn({ err: error }, 'The database refused a value from the request');
+      return reply.status(400).send({
+        error: {
+          code: ERROR_CODES.VALIDATION_FAILED,
+          reason: 'REQUEST_VALIDATION_FAILED',
+          message: ERROR_CATALOG.REQUEST_VALIDATION_FAILED.en,
         },
       } satisfies ErrorEnvelope);
     }

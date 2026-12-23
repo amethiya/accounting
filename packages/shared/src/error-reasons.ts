@@ -734,6 +734,7 @@ export const ERROR_REASONS = [
   // Shop billing
   'POS_SHIFT_REQUIRED',
   'POS_SHIFT_OPEN',
+  'POS_REVIEW_ON',
   'POS_NOT_READY',
   'POS_METHOD_OFF',
   'POS_TOTAL_CHANGED',

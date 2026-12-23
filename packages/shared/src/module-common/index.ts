@@ -33,7 +33,7 @@ export const quantityOrZero = unsignedRateString.nullable().default('0').transfo
 export const percentString = z
   .string({ invalid_type_error: VALIDATION_CODES.REQUIRED })
   .pipe(unsignedRateString)
-  .refine((v) => Number(v) <= 100, VALIDATION_CODES.TOO_LARGE);
+  .refine((v) => Number(v) <= 100, { message: VALIDATION_CODES.TOO_LARGE, params: { max: 100 } });
 export const optionalPercent = percentString.nullable().default(null);
 
 export const recordIdParams = z.object({ id: z.string().uuid() });

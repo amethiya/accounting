@@ -75,6 +75,7 @@ export function Combobox({
   const baseId = id ?? generatedId;
   const listboxId = `${baseId}-listbox`;
   const inputRef = useRef<HTMLInputElement>(null);
+  const anchorRef = useRef<HTMLDivElement>(null);
 
   const selectedOption = useMemo(
     () => options.find((o) => o.value === value) ?? null,
@@ -95,9 +96,10 @@ export function Combobox({
   const filteredOptions = useMemo(() => {
     if (isServerSearch) return options;
     const q = inputValue.trim().toLowerCase();
-    if (!q) return options;
+    // The chosen option's own name is not a search: reopening the list offers every option again.
+    if (!q || inputValue === selectedOption?.label) return options;
     return options.filter((o) => o.label.toLowerCase().includes(q));
-  }, [options, inputValue, isServerSearch]);
+  }, [options, inputValue, isServerSearch, selectedOption]);
 
   const activeOptionId =
     activeIndex >= 0 && activeIndex < filteredOptions.length
@@ -206,7 +208,7 @@ export function Combobox({
   return (
     <PopoverPrimitive.Root open={open} onOpenChange={setOpen}>
       <PopoverPrimitive.Anchor asChild>
-        <div className={cn('relative', className)}>
+        <div ref={anchorRef} className={cn('relative', className)}>
           <input
             ref={inputRef}
             id={baseId}
@@ -227,6 +229,7 @@ export function Combobox({
             placeholder={placeholder}
             onChange={(e) => handleInputChange(e.target.value)}
             onFocus={openOnFocus ? openList : undefined}
+            onClick={openList}
             onKeyDown={handleKeyDown}
             className={cn(
               'flex h-10 w-full rounded-md border border-border-strong bg-surface py-2 pl-3 text-base text-text',
@@ -263,6 +266,10 @@ export function Combobox({
           sideOffset={4}
           onOpenAutoFocus={(e) => e.preventDefault()}
           onCloseAutoFocus={(e) => e.preventDefault()}
+          // The input sits outside the popup, so without this the click that opens the list also closes it.
+          onInteractOutside={(e) => {
+            if (anchorRef.current?.contains(e.target as Node)) e.preventDefault();
+          }}
           className={cn(
             'z-50 max-h-64 w-[var(--radix-popover-trigger-width)] overflow-auto rounded-md border border-border bg-surface-elevated p-1 text-text shadow-md',
             POPUP_MOTION,

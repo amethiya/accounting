@@ -17,6 +17,8 @@ export const VALIDATION_CODES = {
   TOO_SHORT: 'TOO_SHORT',
   TOO_LONG: 'TOO_LONG',
   TOO_SMALL: 'TOO_SMALL',
+  /** Strictly more than zero: what `TOO_SMALL` becomes when no lower bound came with it. */
+  NOT_POSITIVE: 'NOT_POSITIVE',
   TOO_LARGE: 'TOO_LARGE',
   TOO_FEW: 'TOO_FEW',
   TOO_MANY: 'TOO_MANY',
@@ -128,7 +130,11 @@ function pickParams(raw: unknown): Record<string, string | number> | undefined {
 export function toFieldIssue(zodIssue: ZodIssue): FieldIssue {
   // A custom message that is itself a validation code wins, whatever the issue type.
   if (isValidationCode(zodIssue.message)) {
-    if (zodIssue.code === 'custom') return issue(zodIssue.message, pickParams(zodIssue.params));
+    if (zodIssue.code === 'custom') {
+      const params = pickParams(zodIssue.params);
+      if (zodIssue.message === VALIDATION_CODES.TOO_SMALL && params?.['min'] === undefined) return issue(VALIDATION_CODES.NOT_POSITIVE);
+      return issue(zodIssue.message, params);
+    }
     // `.max(n, TOO_LONG)` and friends: keep the bound the wording needs ({{max}}), when the
     // built-in mapping lands on the same code.
     const derived = fromIssueType(zodIssue);

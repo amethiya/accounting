@@ -58,11 +58,16 @@ function toRow(c: repo.YearEndClientRow, startYear: number, todayIso: string): P
   };
 }
 
-export async function status(ctx: PracticeYearEndCtx, q: PracticeYearEndQuery): Promise<PracticeYearEndResponse> {
-  if (q.fy < FY_MIN || q.fy > FY_MAX) throw new AppError('PRACTICE_YEAR_END_FY_INVALID');
+/** Every client the caller can reach, in name order, with the state of the year that starts in `fy`. */
+export async function board(ctx: PracticeYearEndCtx, fy: number): Promise<PracticeYearEndRow[]> {
+  if (fy < FY_MIN || fy > FY_MAX) throw new AppError('PRACTICE_YEAR_END_FY_INVALID');
   const wide = await tenancyService.hasFirmWideReach(ctx.client, ctx.userId, ctx.firmId);
   const todayIso = await today(ctx.client);
-  const all = (await repo.listClients(ctx.client, { firmId: ctx.firmId, userId: ctx.userId, staffOnly: !wide }, q.fy)).map((c) => toRow(c, q.fy, todayIso));
+  return (await repo.listClients(ctx.client, { firmId: ctx.firmId, userId: ctx.userId, staffOnly: !wide }, fy)).map((c) => toRow(c, fy, todayIso));
+}
+
+export async function status(ctx: PracticeYearEndCtx, q: PracticeYearEndQuery): Promise<PracticeYearEndResponse> {
+  const all = await board(ctx, q.fy);
 
   const needle = q.search?.toLowerCase();
   const rows = all
