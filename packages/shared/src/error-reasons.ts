@@ -706,6 +706,18 @@ export const ERROR_REASONS = [
   // Sales leads
   'LEAD_STAGE_IN_USE',
   'LEAD_HAS_NO_ITEMS',
+  // Payroll
+  'PAYROLL_MONTH_EXISTS',
+  'PAYROLL_NOBODY_TO_PAY',
+  'PAYROLL_NET_NEGATIVE',
+  'PAYROLL_PAID_OUT',
+  'PAYROLL_NOTHING_DUE',
+  'PAYROLL_MONTH_CLOSED',
+  // Job costing
+  'PROJECT_TIME_BILLED',
+  'PROJECT_NO_CUSTOMER',
+  'PROJECT_CLOSED',
+  'PROJECT_ENTRY_NOT_USABLE',
 ] as const;
 
 export type ErrorReason = (typeof ERROR_REASONS)[number];
@@ -975,6 +987,9 @@ export interface ReasonsWithParams {
   SUBSCRIPTION_STATE_INVALID: { state: string };
   BILLING_INVOICE_STATE_INVALID: { status: string };
   LOAN_PAYMENT_TOO_LARGE: { outstanding: string };
+  PAYROLL_MONTH_EXISTS: { month: string };
+  PAYROLL_NET_NEGATIVE: { name: string };
+  PAYROLL_MONTH_CLOSED: { month: string };
 }
 
 /** Compile-time guard: every key above must be a real reason. */

@@ -387,4 +387,21 @@ export const AUDIT_ACTIONS = {
   LEAD_STAGE_CHANGED: 'crm.stage_changed',
   LEAD_CONVERTED: 'crm.lead_converted',
   LEAD_STAGE_SAVED: 'crm.stage_saved',
+  // Payroll - entities `employee`, `payroll_run`, `payroll_settings`; summaries never carry pay, bank or identity numbers.
+  EMPLOYEE_SAVED: 'payroll.employee_saved',
+  EMPLOYEE_PAY_CHANGED: 'payroll.pay_changed',
+  PAYROLL_SETTINGS_SAVED: 'payroll.settings_saved',
+  PAYROLL_RUN_SAVED: 'payroll.run_saved',
+  PAYROLL_RUN_APPROVED: 'payroll.run_approved',
+  PAYROLL_RUN_REOPENED: 'payroll.run_reopened',
+  PAYROLL_PAID: 'payroll.paid',
+  PAYROLL_PAYMENT_UNDONE: 'payroll.payment_undone',
+  // Job costing - entities `project`, `project_person`; summaries carry code, name and hours, never cost rates.
+  PROJECT_SAVED: 'projects.project_saved',
+  PROJECT_PERSON_SAVED: 'projects.person_saved',
+  PROJECT_TIME_SAVED: 'projects.time_saved',
+  PROJECT_TIME_REMOVED: 'projects.time_removed',
+  PROJECT_ENTRY_ADDED: 'projects.entry_added',
+  PROJECT_ENTRY_REMOVED: 'projects.entry_removed',
+  PROJECT_INVOICED: 'projects.invoiced',
 } as const;

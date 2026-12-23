@@ -359,24 +359,22 @@ INSERT INTO plans (owner_type, code, name, description, audience, billing_cycle,
   ('platform', 'statement-converter', 'Statement Converter', 'Turn bank statements into clean entries and export them.', 'partner', 'year', 14, true, 50);
 --> statement-breakpoint
 
--- The three plans for a business. Names and prices are the PO's (2026-12-23): per month, before tax. Drafts until the PO
--- says what each one includes; until then Diamond holds the same features as Gold.
+-- The two plans for a business. The prices are the PO's (2026-12-23). Names, contents, "per month" and "before tax" are
+-- assumed, so both stay drafts until the PO confirms.
 INSERT INTO plans (owner_type, code, name, description, audience, billing_cycle, base_price, trial_days, is_public, sort_order) VALUES
-  ('platform', 'silver', 'Silver', 'GST billing and accounting for one business.', 'company', 'month', 1000, 14, true, 60),
-  ('platform', 'gold', 'Gold', 'Everything in Silver, plus stock and bank statements.', 'company', 'month', 2500, 14, true, 70),
-  ('platform', 'diamond', 'Diamond', NULL, 'company', 'month', 5000, 14, true, 80);
+  ('platform', 'silver', 'Silver', 'GST billing, accounting, stock and bank statements for one business.', 'company', 'month', 2000, 14, true, 60),
+  ('platform', 'gold', 'Gold', 'Everything in Silver, plus budgets, approval levels, group reports and the AI helper.', 'company', 'month', 5000, 14, true, 70);
 --> statement-breakpoint
 INSERT INTO plan_entitlements (plan_id, key, kind)
 SELECT p.id, f.key, 'feature' FROM plans p
   JOIN (VALUES
     ('ca-free', ARRAY['feature.sales','feature.purchase','feature.expenses','feature.banking','feature.statement','feature.inventory','feature.gst_working']),
-    ('practice-100', ARRAY['feature.sales','feature.purchase','feature.expenses','feature.banking','feature.statement','feature.inventory','feature.gst_working','feature.posting']),
-    ('practice-500', ARRAY['feature.sales','feature.purchase','feature.expenses','feature.banking','feature.statement','feature.inventory','feature.gst_working','feature.posting','feature.white_label','feature.custom_roles']),
-    ('practice-1000', ARRAY['feature.sales','feature.purchase','feature.expenses','feature.banking','feature.statement','feature.inventory','feature.gst_working','feature.posting','feature.white_label','feature.custom_roles']),
+    ('practice-100', ARRAY['feature.sales','feature.purchase','feature.expenses','feature.banking','feature.statement','feature.inventory','feature.gst_working','feature.posting','feature.budgets','feature.approval_levels','feature.group_reports','feature.assistant']),
+    ('practice-500', ARRAY['feature.sales','feature.purchase','feature.expenses','feature.banking','feature.statement','feature.inventory','feature.gst_working','feature.posting','feature.white_label','feature.custom_roles','feature.budgets','feature.approval_levels','feature.group_reports','feature.assistant']),
+    ('practice-1000', ARRAY['feature.sales','feature.purchase','feature.expenses','feature.banking','feature.statement','feature.inventory','feature.gst_working','feature.posting','feature.white_label','feature.custom_roles','feature.budgets','feature.approval_levels','feature.group_reports','feature.assistant']),
     ('statement-converter', ARRAY['feature.statement','feature.banking']),
-    ('silver', ARRAY['feature.sales','feature.purchase','feature.expenses','feature.banking','feature.gst_working','feature.posting']),
-    ('gold', ARRAY['feature.sales','feature.purchase','feature.expenses','feature.banking','feature.gst_working','feature.posting','feature.inventory','feature.statement']),
-    ('diamond', ARRAY['feature.sales','feature.purchase','feature.expenses','feature.banking','feature.gst_working','feature.posting','feature.inventory','feature.statement'])
+    ('silver', ARRAY['feature.sales','feature.purchase','feature.expenses','feature.banking','feature.statement','feature.inventory','feature.gst_working','feature.posting']),
+    ('gold', ARRAY['feature.sales','feature.purchase','feature.expenses','feature.banking','feature.statement','feature.inventory','feature.gst_working','feature.posting','feature.budgets','feature.approval_levels','feature.group_reports','feature.assistant','feature.custom_roles'])
   ) AS x(code, keys) ON x.code = p.code
   CROSS JOIN LATERAL unnest(x.keys) AS f(key);
 --> statement-breakpoint

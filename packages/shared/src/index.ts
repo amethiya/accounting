@@ -15,6 +15,8 @@ export * from './expenses/index.js';
 export * from './files/index.js';
 export * from './fixed-assets/index.js';
 export * from './crm/index.js';
+export * from './payroll/index.js';
+export * from './projects/index.js';
 export * from './loans/index.js';
 export * from './gst/index.js';
 export * from './health.js';

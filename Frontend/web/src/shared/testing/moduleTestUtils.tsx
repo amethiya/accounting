@@ -1,3 +1,4 @@
+import type { ItemResponse } from '@books/shared';
 import { render, waitFor } from '@testing-library/react';
 import { Suspense } from 'react';
 import type { ReactElement } from 'react';
@@ -89,3 +90,28 @@ export async function renderModulePage(
   await waitFor(() => expect(document.body.textContent).not.toBe(''));
   return { requests, sent: () => requests.filter((r) => r.method !== 'GET') };
 }
+
+/** One page of a list answer. */
+export const onePage = <T,>(data: T[]) => ({ data, page: 1, pageSize: 100, total: data.length, totalPages: 1 });
+
+/** An item as `GET /masters/items` answers it. */
+export const testItem = (id: string, name: string, over: Partial<ItemResponse> = {}): ItemResponse => ({
+  id,
+  name,
+  code: null,
+  itemType: 'goods',
+  unit: 'NOS',
+  hsnCode: null,
+  taxRateId: null,
+  saleRate: null,
+  purchaseRate: null,
+  openingStock: '0',
+  openingStockRate: null,
+  reorderLevel: '0',
+  ratesVisible: { cost: true, sale: true },
+  status: 'active',
+  isSystem: false,
+  createdAt: '2026-01-01T00:00:00.000Z',
+  updatedAt: '2026-01-01T00:00:00.000Z',
+  ...over,
+});

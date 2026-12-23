@@ -31,7 +31,9 @@ import { mastersRoutes } from './modules/masters/masters.routes.js';
 import { notificationsRoutes } from './modules/notifications/notifications.routes.js';
 import { numberingRoutes } from './modules/numbering/numbering.routes.js';
 import { partnersRoutes } from './modules/partners/partners.routes.js';
+import { payrollRoutes } from './modules/payroll/payroll.routes.js';
 import { platformAnalyticsRoutes } from './modules/platform-analytics/platform-analytics.routes.js';
+import { projectsRoutes } from './modules/projects/projects.routes.js';
 import { purchaseRoutes } from './modules/purchase/purchase.routes.js';
 import { rbacRoutes } from './modules/rbac/rbac.routes.js';
 import { reportsExportRoutes } from './modules/reports/reports.export.routes.js';
@@ -147,6 +149,8 @@ export function buildApp(): FastifyInstance {
   void app.register(fixedAssetsRoutes, { prefix: API_PREFIX });
   void app.register(loansRoutes, { prefix: API_PREFIX });
   void app.register(crmRoutes, { prefix: API_PREFIX });
+  void app.register(payrollRoutes, { prefix: API_PREFIX });
+  void app.register(projectsRoutes, { prefix: API_PREFIX });
 
   return app;
 }

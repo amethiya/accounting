@@ -64,6 +64,10 @@
     "gst_working": "GST return working",
     "posting": "Posting to the books",
     "white_label": "Own brand",
+    "budgets": "Budgets",
+    "approval_levels": "Approval levels",
+    "group_reports": "Group reports",
+    "assistant": "AI helper",
     "custom_roles": "Custom roles",
     "itr_papers": "Income tax working papers",
     "einvoice": "E-invoices and e-way bills"

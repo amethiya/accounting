@@ -122,7 +122,9 @@
     "exports": "Taking books out",
     "loans": "Loans",
     "crm": "Sales leads",
-    "company_group": "Group reports"
+    "company_group": "Group reports",
+    "payroll": "Payroll",
+    "projects": "Job costing"
   },
   "entity": {
     "company": "Company",
@@ -168,7 +170,12 @@
     "loan": "Loan",
     "lead": "Lead",
     "lead_stage": "Lead stage",
-    "company_group": "Company group"
+    "company_group": "Company group",
+    "employee": "Employee",
+    "payroll_run": "Pay run",
+    "payroll_settings": "Payroll settings",
+    "project": "Project",
+    "project_person": "Project person"
   },
   "action": {
     "auth_login": "Signed in",

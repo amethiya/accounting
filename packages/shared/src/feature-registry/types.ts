@@ -20,6 +20,7 @@ export type WebCategoryId =
   | 'accounting'
   | 'reports'
   | 'gst'
+  | 'payroll'
   | 'practice'
   | 'settings'
   | 'help';

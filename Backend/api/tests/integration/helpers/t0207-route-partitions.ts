@@ -134,6 +134,10 @@ export const isTaxPapersRoute = (r: EnumeratedRoute): boolean =>
   r.url.startsWith('/api/v1/reports/interest-charges-summary') ||
   r.url.startsWith('/api/v1/reports/statement-category-summary') ||
   r.url === '/api/v1/practice/year-end/status';
+/** `rbac-matrix-payroll.test.ts` — payroll. */
+export const isPayrollRoute = specialistPrefix('payroll');
+/** `rbac-matrix-projects.test.ts` — job costing. */
+export const isProjectsRoute = specialistPrefix('projects');
 
 /** `rbac-matrix-billing-a.test.ts` (T-2201..T-2204): the seller's side, plans and subscriptions. */
 export const isPlansAndSubscriptionsRoute = (r: EnumeratedRoute): boolean =>
@@ -258,4 +262,6 @@ export const ALL_ROUTE_PARTITIONS: RoutePartition[] = [
   { name: 'gst', predicate: isGstRoute },
   { name: 'platform-rules', predicate: isPlatformRulesRoute },
   { name: 'branding', predicate: isBrandingRoute },
+  { name: 'payroll', predicate: isPayrollRoute },
+  { name: 'projects', predicate: isProjectsRoute },
 ];

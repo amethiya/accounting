@@ -1,0 +1,124 @@
+{
+  "page": {
+    "title": "Projects",
+    "description": "See what each job earns and costs, and bill the time spent on it."
+  },
+  "tab": {
+    "list": "Projects",
+    "time": "Time",
+    "people": "People and rates",
+    "profit": "Profit by project",
+    "hours": "Hours by person"
+  },
+  "what": "projects",
+  "status": {
+    "active": "Active",
+    "on_hold": "On hold",
+    "done": "Finished",
+    "all": "All"
+  },
+  "billing": {
+    "time": "By the hour",
+    "fixed": "One agreed price"
+  },
+  "field": {
+    "name": "Project name",
+    "code": "Code",
+    "customer": "Customer",
+    "billing": "How you charge",
+    "status": "Status",
+    "startOn": "Starts on",
+    "endOn": "Ends on",
+    "contractValue": "Agreed price",
+    "budgetCost": "Planned cost",
+    "budgetHours": "Planned hours",
+    "notes": "Notes",
+    "hours": "Hours",
+    "unbilled": "Not billed yet",
+    "person": "Person",
+    "project": "Project",
+    "date": "Date",
+    "note": "What was done",
+    "billable": "Charge the customer for this",
+    "amount": "Amount",
+    "invoice": "Invoice"
+  },
+  "list": {
+    "new": "Add project",
+    "search": "Search by name, code or customer",
+    "emptyTitle": "No projects here",
+    "emptyBody": "Add a job to follow what it earns and costs."
+  },
+  "detail": {
+    "back": "All projects",
+    "edit": "Edit",
+    "revenue": "Earned",
+    "costs": "Spent",
+    "timeCost": "Cost of time",
+    "profit": "Profit",
+    "plan": "Plan against actual",
+    "planned": "Planned",
+    "actual": "So far",
+    "left": "Left",
+    "costLine": "Cost",
+    "hoursLine": "Hours"
+  },
+  "entries": {
+    "title": "Bills, expenses and invoices",
+    "body": "Entries from your books that belong to this project.",
+    "add": "Add from the books",
+    "empty": "Nothing added yet",
+    "number": "Entry",
+    "details": "Details",
+    "income": "Earned",
+    "expense": "Spent",
+    "share": "Share of the entry (%)",
+    "shareHint": "Use less than 100 when a bill covers more than one project.",
+    "remove": "Remove",
+    "removeBody": "The entry stays in your books. It only stops counting for this project.",
+    "draft": "Draft invoice, counted once posted",
+    "search": "Search by number or details",
+    "none": "No matching entry",
+    "choose": "Choose"
+  },
+  "time": {
+    "log": "Log time",
+    "edit": "Change time",
+    "unbilled": "Only not billed yet",
+    "empty": "No time logged",
+    "remove": "Remove",
+    "removeBody": "This time entry is deleted.",
+    "notCharged": "Not charged"
+  },
+  "people": {
+    "new": "Add person",
+    "edit": "Change rates",
+    "billRate": "Charged per hour",
+    "costRate": "Costs you per hour",
+    "active": "Working on projects",
+    "inactive": "Not used",
+    "emptyTitle": "No one added yet",
+    "emptyBody": "Add the people whose hours you want to track.",
+    "note": "New rates apply to time logged from now on."
+  },
+  "invoice": {
+    "action": "Make an invoice",
+    "item": "Bill it as",
+    "itemHint": "Pick a service item; it decides the GST rate.",
+    "fixed": "Fixed amount",
+    "fixedHint": "For an agreed price or a stage payment.",
+    "description": "Wording on the invoice",
+    "time": "Time to bill",
+    "noTime": "No time waiting to be billed",
+    "selected": "Selected",
+    "made": "Draft invoice made"
+  },
+  "report": {
+    "from": "From",
+    "to": "To",
+    "billable": "Charged hours",
+    "overBudget": "Over plan",
+    "empty": "Nothing to show",
+    "noAccess": "Only people who may see profit can open this."
+  }
+}

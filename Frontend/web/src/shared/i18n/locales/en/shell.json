@@ -60,6 +60,10 @@
       "tds": {
         "label": "TDS and TCS",
         "description": "Tax deducted on payments and collected on sales"
+      },
+      "payroll": {
+        "label": "Payroll",
+        "description": "Employees and their salaries"
       }
     },
     "items": {
@@ -135,6 +139,9 @@
       "exportBooks": "Take books out",
       "groupReports": "Group reports",
       "assistant": "Ask for help",
+      "payRuns": "Pay runs",
+      "employees": "Employees",
+      "projects": "Projects",
       "practiceRoles": "Roles"
     },
     "followUpsDue_one": "{{count}} follow-up due",

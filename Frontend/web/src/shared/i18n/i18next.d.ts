@@ -37,6 +37,8 @@ import type tasks from './locales/en/tasks.json';
 import type assets from './locales/en/assets.json';
 import type loans from './locales/en/loans.json';
 import type leads from './locales/en/leads.json';
+import type payroll from './locales/en/payroll.json';
+import type projects from './locales/en/projects.json';
 import type ui from './locales/en/ui.json';
 import type users from './locales/en/users.json';
 import type validation from './locales/en/validation.json';
@@ -84,6 +86,8 @@ declare module 'i18next' {
       roles: typeof roles;
       groupReports: typeof groupReports;
       audit: typeof audit;
+      projects: typeof projects;
+      payroll: typeof payroll;
       leads: typeof leads;
       loans: typeof loans;
       yearEnd: typeof yearEnd;
