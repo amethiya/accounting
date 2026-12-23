@@ -18,6 +18,8 @@ describe('notificationDestination', () => {
     [{ to: 'payables', companyId: 'c1' }, company, '/outstanding/payables'],
     [{ to: 'receivables', companyId: 'c1' }, company, '/outstanding/receivables'],
     [{ to: 'gst', companyId: 'c1' }, company, '/gst'],
+    [{ to: 'papers', companyId: 'c1' }, company, '/papers'],
+    [{ to: 'practicePapers', firmId: 'f1', companyId: 'c1' }, firm, '/practice/papers?customer=c1'],
     [{ to: 'smallSuppliers', companyId: 'c1' }, company, '/purchase/small-suppliers'],
     [{ to: 'notice', companyId: 'c1', noticeId: 'n1' }, company, '/notices/n1'],
     [{ to: 'cashPlan', companyId: 'c1' }, company, '/banking/cash-plan'],

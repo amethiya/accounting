@@ -34,6 +34,10 @@ export function notificationDestination(link: NotificationLink): NotificationDes
       return inCompany(link.companyId, '/outstanding/receivables');
     case 'gst':
       return inCompany(link.companyId, '/gst');
+    case 'papers':
+      return inCompany(link.companyId, '/papers');
+    case 'practicePapers':
+      return inFirm(link.firmId, `/practice/papers?customer=${link.companyId}`);
     case 'smallSuppliers':
       return inCompany(link.companyId, '/purchase/small-suppliers');
     case 'notice':

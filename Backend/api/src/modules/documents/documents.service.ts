@@ -59,6 +59,7 @@ const AUTO_FOLDER_KEY: Record<Exclude<FileFolder, FileStoreFolder>, PermissionKe
   bank_statements: 'statement.view',
   gst_2b: 'gst.view',
   request_files: 'tasks.view',
+  customer_uploads: 'portal.view',
 };
 
 /** Originals that no other screen lets a person download: taking them out needs the module's export key. */

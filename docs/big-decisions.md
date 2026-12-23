@@ -1066,3 +1066,33 @@ Small and medium decisions are in `DECISIONS.md`. Full option wording for each I
 - **Why it is big:** B changes the core of the books. A leaves out foreign-currency bank accounts.
 - **Status:** `built-on-recommendation`
 - **Affects:** M32, M3, M8.
+
+### 92. Q-CPT-01 · Who gives a customer their login?
+
+- A. The accountant makes it and shares the first password **(recommended)**
+- B. The customer gets an email invitation and sets it up alone
+
+- **Recommendation:** A, as the PO asked. The customer must choose a new password at the first sign-in.
+- **Why it is big:** the accountant knows the first password for a short time.
+- **Status:** `built-on-recommendation`
+- **Affects:** M1, M42.
+
+### 93. Q-CPT-02 · What can a customer with a simple login do?
+
+- A. Send papers, make sales and purchase bills, keep items and stock, read reports **(recommended)**
+- B. Send papers and read reports only
+
+- **Recommendation:** A, as the PO asked. They never approve, delete, or make accounting entries.
+- **Why it is big:** it decides what enters the books from the customer's side.
+- **Status:** `built-on-recommendation`
+- **Affects:** M42, M12, M13.
+
+### 94. Q-CPT-03 · May the firm make a customer the owner of the company?
+
+- A. Only a firm user who may add users, and only while the company has no owner **(recommended)**
+- B. Never; an owner is invited by platform or partner staff
+
+- **Recommendation:** A.
+- **Why it is big:** an owner can change who has access to the books, the firm included.
+- **Status:** `built-on-recommendation`
+- **Affects:** M4, M39.

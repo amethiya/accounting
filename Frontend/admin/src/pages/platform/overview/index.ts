@@ -7,3 +7,4 @@ export { TenantMixCard } from './TenantMixCard.js';
 export { TopPartnersCard } from './TopPartnersCard.js';
 export { WindowSelect } from './WindowSelect.js';
 export { AttentionCard, MoneyCards } from './HomeCards.js';
+export { HomeCharts } from './HomeCharts.js';

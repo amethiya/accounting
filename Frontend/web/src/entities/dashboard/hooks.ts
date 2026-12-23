@@ -1,7 +1,19 @@
-import type { DashboardPeriodKey } from '@books/shared';
-import { useQuery } from '@tanstack/react-query';
+import type { BusinessChartKey, DashboardChartKey, DashboardName, DashboardPeriodKey, PracticeChartKey, UpdateDashboardLayoutBody } from '@books/shared';
+import { PRACTICE_CHART_KEYS } from '@books/shared';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
-import { getBusinessAlerts, getBusinessGst, getBusinessSummary, getBusinessTop, getBusinessTrends, getPracticeDashboard } from './api.js';
+import {
+  getBusinessAlerts,
+  getBusinessChart,
+  getBusinessGst,
+  getBusinessSummary,
+  getBusinessTop,
+  getBusinessTrends,
+  getDashboardLayout,
+  getPracticeChart,
+  getPracticeDashboard,
+  saveDashboardLayout,
+} from './api.js';
 import { dashboardKeys } from './keys.js';
 import { useCompanyKey } from '../../shared/hooks/useCompanyKey.js';
 
@@ -75,5 +87,33 @@ export function usePracticeDashboard(firmId: string | null) {
     enabled: firmId !== null,
     staleTime: STALE_MS,
     retry: false,
+  });
+}
+
+const isPracticeChart = (key: DashboardChartKey): key is PracticeChartKey => (PRACTICE_CHART_KEYS as readonly string[]).includes(key);
+
+/** One dashboard chart. A company's charts follow the acting company; a firm's own charts need its `firmId`. */
+export function useDashboardChart(key: DashboardChartKey, { period, firmId = null }: { period: DashboardPeriodKey; firmId?: string | null | undefined }, enabled: boolean) {
+  const companyKey = useCompanyKey();
+  const forFirm = isPracticeChart(key);
+  return useQuery({
+    queryKey: forFirm ? dashboardKeys.practiceChart(firmId ?? '', key) : dashboardKeys.businessChart(companyKey, key as BusinessChartKey, period),
+    queryFn: () => (forFirm ? getPracticeChart(firmId as string, key) : getBusinessChart(key as BusinessChartKey, period)),
+    enabled: enabled && (forFirm ? firmId !== null : companyKey !== ''),
+    staleTime: STALE_MS,
+    retry: false,
+  });
+}
+
+/** Which cards this person sees on a dashboard, in their order. */
+export function useDashboardLayout(dashboard: DashboardName) {
+  return useQuery({ queryKey: dashboardKeys.layout(dashboard), queryFn: () => getDashboardLayout(dashboard), staleTime: STALE_MS, retry: false });
+}
+
+export function useSaveDashboardLayout(dashboard: DashboardName) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (body: UpdateDashboardLayoutBody) => saveDashboardLayout(dashboard, body),
+    onSuccess: (saved) => queryClient.setQueryData(dashboardKeys.layout(dashboard), saved),
   });
 }

@@ -15,6 +15,8 @@ export const NOTIFICATION_TOPICS = [
   'review_comment',
   'request_new',
   'request_reply',
+  'papers_new',
+  'papers_resend',
   'due',
 ] as const;
 export const notificationTopic = z.enum(NOTIFICATION_TOPICS);
@@ -32,6 +34,8 @@ export const NOTIFICATION_KIND_TOPIC = {
   request_replied: 'request_reply',
   request_resolved: 'request_reply',
   request_cancelled: 'request_reply',
+  papers_sent: 'papers_new',
+  papers_resend: 'papers_resend',
   request_due: 'due',
   follow_up_due: 'due',
   bills_to_pay: 'due',
@@ -63,6 +67,8 @@ export const NOTIFICATION_DEFAULTS: Record<NotificationTopic, NotificationChanne
   review_comment: { inApp: true, email: false },
   request_new: { inApp: true, email: true },
   request_reply: { inApp: true, email: false },
+  papers_new: { inApp: true, email: false },
+  papers_resend: { inApp: true, email: true },
   due: { inApp: true, email: true },
 };
 
@@ -79,6 +85,8 @@ export const notificationLink = z.discriminatedUnion('to', [
   z.object({ to: z.literal('receivables'), companyId: id }),
   z.object({ to: z.literal('gst'), companyId: id }),
   z.object({ to: z.literal('practiceClients'), firmId: id }),
+  z.object({ to: z.literal('papers'), companyId: id }),
+  z.object({ to: z.literal('practicePapers'), firmId: id, companyId: id }),
   z.object({ to: z.literal('smallSuppliers'), companyId: id }),
   z.object({ to: z.literal('notice'), companyId: id, noticeId: id }),
   z.object({ to: z.literal('cashPlan'), companyId: id }),

@@ -19,6 +19,7 @@ import { consolidationRoutes } from './modules/consolidation/consolidation.route
 import { crmRoutes } from './modules/crm/crm.routes.js';
 import { customRolesRoutes } from './modules/custom-roles/custom-roles.routes.js';
 import { dashboardRoutes } from './modules/dashboard/dashboard.routes.js';
+import { customerPortalRoutes } from './modules/customer-portal/customer-portal.routes.js';
 import { documentsRoutes } from './modules/documents/documents.routes.js';
 import { expensesRoutes } from './modules/expenses/expenses.routes.js';
 import { exportsRoutes } from './modules/exports/exports.routes.js';
@@ -143,6 +144,7 @@ export function buildApp(): FastifyInstance {
   void app.register(caWorkspaceRoutes, { prefix: API_PREFIX });
   void app.register(tasksRoutes, { prefix: API_PREFIX });
   void app.register(clientPortalRoutes, { prefix: API_PREFIX });
+  void app.register(customerPortalRoutes, { prefix: API_PREFIX });
   void app.register(documentsRoutes, { prefix: API_PREFIX });
   void app.register(gstRoutes, { prefix: API_PREFIX });
   void app.register(gstPlatformRoutes, { prefix: API_PREFIX });
