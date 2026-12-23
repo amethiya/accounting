@@ -1,6 +1,6 @@
 import { buildApp } from './app.js';
 import { env } from './config/env.js';
-import { pool } from './db/client.js';
+import { pool, sidePool } from './db/client.js';
 import { redisConnection } from './jobs/queues.js';
 import { startBackupWorker } from './jobs/workers/backup.worker.js';
 import { startBookImportWorker } from './jobs/workers/book-import.worker.js';
@@ -54,6 +54,7 @@ async function main(): Promise<void> {
     await backupWorker?.close();
     await redisConnection.quit().catch(() => redisConnection.disconnect());
     await pool.end();
+    await sidePool.end();
     process.exit(0);
   };
 

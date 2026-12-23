@@ -123,12 +123,12 @@ async function auditRowsFor(entityType: string, entityId: string, action: string
   return rows;
 }
 
-function post(path: string, body: Record<string, unknown>) {
-  return request(app.server).post(path).set('Authorization', `Bearer ${token}`).set('X-Company-Id', demo.companyAId).send(body);
+function post(path: string, body: Record<string, unknown>, companyId: string = demo.companyAId) {
+  return request(app.server).post(path).set('Authorization', `Bearer ${token}`).set('X-Company-Id', companyId).send(body);
 }
 
-function patch(path: string, body: Record<string, unknown>) {
-  return request(app.server).patch(path).set('Authorization', `Bearer ${token}`).set('X-Company-Id', demo.companyAId).send(body);
+function patch(path: string, body: Record<string, unknown>, companyId: string = demo.companyAId) {
+  return request(app.server).patch(path).set('Authorization', `Bearer ${token}`).set('X-Company-Id', companyId).send(body);
 }
 
 beforeAll(async () => {
@@ -497,15 +497,16 @@ describe('T-0301 AC 7 — update and status-change audit coverage, remaining sev
  */
 describe('T-0301 addendum (2026-08-27) — an opening-balance-only party PATCH writes exactly one masters.updated row (entityType party), patch in summary, actor_user_id asserted', () => {
   it('PATCH /masters/parties/:id with only openingBalance', async () => {
+    // Demo Company B: Company A's seeded period lock rightly refuses new opening balances.
     const created = await post('/api/v1/masters/parties', {
       name: `${TAG} Addendum Opening Balance`,
       partyType: 'customer',
       stateCode: '27',
       openingBalance: '1000.00',
-    });
+    }, demo.companyBId);
     expect(created.status, JSON.stringify(created.body)).toBe(201);
 
-    const res = await patch(`/api/v1/masters/parties/${created.body.id}`, { openingBalance: '9999.00' });
+    const res = await patch(`/api/v1/masters/parties/${created.body.id}`, { openingBalance: '9999.00' }, demo.companyBId);
     expect(res.status, JSON.stringify(res.body)).toBe(200);
     expect(res.body.openingBalance).toBe('9999.00');
 

@@ -25,6 +25,9 @@ import { AUDIT_ACTIONS } from '../../src/common/audit-contract.js';
  * caller (Partner Admin, creating a company under their own partner).
  */
 
+/** 20 base ledgers (cash, tax, rounding, ...: `BASE_LEDGER_DEFAULTS`) plus one per default expense category (25). */
+const DEFAULT_LEDGERS = 45;
+
 let app: FastifyInstance;
 let adminClient: Client;
 let partnerId: string;
@@ -70,7 +73,7 @@ describe('T-0301 AC 6 — POST /companies provisions defaults in the same transa
     companyId = res.body.id;
   });
 
-  it('26 ledger groups, 29 ledgers, 10 tax rates, 25 expense categories — every expense category has a non-null ledgerId', async () => {
+  it('26 ledger groups, 45 ledgers, 10 tax rates, 25 expense categories — every expense category has a non-null ledgerId', async () => {
     const token = await loginAs(app, 'super-admin');
     const headers = (path: string) =>
       request(app.server).get(path).query({ status: 'all', pageSize: 200 }).set('Authorization', `Bearer ${token}`).set('X-Company-Id', companyId);
@@ -82,7 +85,7 @@ describe('T-0301 AC 6 — POST /companies provisions defaults in the same transa
 
     const ledgers = await headers('/api/v1/masters/ledgers');
     expect(ledgers.status).toBe(200);
-    expect(ledgers.body.total).toBe(29);
+    expect(ledgers.body.total).toBe(DEFAULT_LEDGERS);
 
     const taxRates = await headers('/api/v1/masters/tax-rates');
     expect(taxRates.status).toBe(200);
@@ -110,7 +113,7 @@ describe('T-0301 AC 6 — POST /companies provisions defaults in the same transa
       await client.query('BEGIN');
       await setSessionVars(client, { userId: partnerAdminUserId, scopeType: 'platform', companyId, partnerId: null, caFirmId: null });
       const counts = await mastersService.provisionCompanyDefaults(client, companyId, { userId: partnerAdminUserId });
-      expect(counts).toEqual({ ledgerGroups: 26, ledgers: 29, taxRates: 10, expenseCategories: 25 });
+      expect(counts).toEqual({ ledgerGroups: 26, ledgers: DEFAULT_LEDGERS, taxRates: 10, expenseCategories: 25 });
       await client.query('COMMIT');
     } finally {
       client.release();
@@ -177,7 +180,7 @@ describe('T-0301 — FK-ordering regression (T-0210 shape): provisioning outside
       await client.query('BEGIN');
       await setSessionVars(client, { userId: partnerAdminUserId, scopeType: 'partner', companyId, partnerId, caFirmId: null });
       const counts = await mastersService.provisionCompanyDefaults(client, companyId, { userId: partnerAdminUserId });
-      expect(counts).toEqual({ ledgerGroups: 26, ledgers: 29, taxRates: 10, expenseCategories: 25 });
+      expect(counts).toEqual({ ledgerGroups: 26, ledgers: DEFAULT_LEDGERS, taxRates: 10, expenseCategories: 25 });
       await client.query('COMMIT');
     } finally {
       client.release();
@@ -291,7 +294,7 @@ describe('T-0301 reviewer finding 6 — a case-only rename of a system row survi
       await client.query('BEGIN');
       await setSessionVars(client, { userId: partnerAdminUserId, scopeType: 'platform', companyId, partnerId: null, caFirmId: null });
       const counts = await mastersService.provisionCompanyDefaults(client, companyId, { userId: partnerAdminUserId });
-      expect(counts).toEqual({ ledgerGroups: 26, ledgers: 29, taxRates: 10, expenseCategories: 25 });
+      expect(counts).toEqual({ ledgerGroups: 26, ledgers: DEFAULT_LEDGERS, taxRates: 10, expenseCategories: 25 });
       await client.query('COMMIT');
     } finally {
       client.release();

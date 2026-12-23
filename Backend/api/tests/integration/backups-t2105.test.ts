@@ -4,11 +4,11 @@ import { join } from 'node:path';
 import pg from 'pg';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
+// First, before anything that reads src/config/env.ts: see helpers/live-env.ts's doc comment.
+import './helpers/live-env.js';
 import { env } from '../../src/config/env.js';
 import { checkBackup, listBackups, restoreBackup, runBackup } from '../../src/modules/backups/backups.service.js';
 import type { BackupSettings } from '../../src/modules/backups/backups.service.js';
-// See helpers/live-env.ts's doc comment.
-import './helpers/live-env.js';
 
 /** T-2105: a real dump of the test database goes out encrypted and comes back into a new database, row for row. */
 const KEY = 'a-long-test-secret-that-is-not-real-0001';
