@@ -64,7 +64,7 @@ export const customerUploads = pgTable(
   (t) => [unique('customer_uploads_company_id_id_key').on(t.companyId, t.id)],
 );
 
-/** The monthly paper list. `0078_monthly_paper_list.sql` is the source of truth. */
+/** The monthly paper list. `0107_monthly_paper_list.sql` is the source of truth. */
 export const firmPaperLists = pgTable('firm_paper_lists', {
   caFirmId: uuid('ca_firm_id')
     .primaryKey()
@@ -111,7 +111,7 @@ export const paperMonths = pgTable(
   (t) => [primaryKey({ columns: [t.companyId, t.period, t.kind] })],
 );
 
-/** Messages received by WhatsApp. `0080_whatsapp_papers.sql` is the source of truth. */
+/** Messages received by WhatsApp. `0109_whatsapp_papers.sql` is the source of truth. */
 export const whatsappMessages = pgTable('whatsapp_messages', {
   id: uuid('id').primaryKey().defaultRandom(),
   providerId: text('provider_id').notNull().unique(),

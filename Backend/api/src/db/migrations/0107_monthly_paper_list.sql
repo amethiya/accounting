@@ -1,4 +1,4 @@
--- 0078_monthly_paper_list: what each customer must send every month, and how far they are.
+-- 0107_monthly_paper_list: what each customer must send every month, and how far they are.
 --
 --   * firm_paper_lists: the firm's usual list (which papers, by which day of the next month). It applies to every customer
 --     of the firm that has no list of its own. No row, or enabled = false: nothing is asked.

@@ -3,7 +3,7 @@ import { boolean, char, date, jsonb, pgTable, text, timestamp, uuid } from 'driz
 import { users } from './identity.ts';
 import { caFirms, companies } from './tenancy.ts';
 
-/** Figures a customer approves. `0079_sign_offs.sql` is the source of truth (checks, guard trigger, forced RLS). */
+/** Figures a customer approves. `0108_sign_offs.sql` is the source of truth (checks, guard trigger, forced RLS). */
 export const signOffs = pgTable('sign_offs', {
   id: uuid('id').primaryKey().defaultRandom(),
   companyId: uuid('company_id')

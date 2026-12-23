@@ -243,7 +243,10 @@ describe('a person with two companies', () => {
     expect(await papers(company.beta)).toEqual([]);
     const [saved] = await say(meena, text('2'));
     expect(saved).toContain('Received 2 papers for Beta Stores');
-    expect((await papers(company.beta)).map((p) => [p.kind, p.note])).toEqual([['sales_bill', 'sales'], ['other', null]]);
+    // Both are saved in one go, so either can come first.
+    const kinds = (await papers(company.beta)).map((p) => [p.kind, p.note]);
+    expect(kinds).toHaveLength(2);
+    expect(kinds).toEqual(expect.arrayContaining([['sales_bill', 'sales'], ['other', null]]));
     // The choice holds for the next photos, until it is changed.
     await say(meena, image('kharcha'));
     expect(await papers(company.beta)).toHaveLength(3);

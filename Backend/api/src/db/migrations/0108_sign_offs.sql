@@ -1,4 +1,4 @@
--- 0079_sign_offs: a customer reads the final figures and approves them before the accountant files.
+-- 0108_sign_offs: a customer reads the final figures and approves them before the accountant files.
 --
 --   Each request keeps its own copy of the figures (never changed afterwards) and a hash of what they were made from. When
 --   the books no longer give that hash, the request becomes 'outdated' and the approval no longer counts. Who approved,

@@ -1,4 +1,4 @@
--- 0080_whatsapp_papers: papers a customer sends to the WhatsApp number.
+-- 0109_whatsapp_papers: papers a customer sends to the WhatsApp number.
 --
 --   * customer_uploads.source: sent in the app, or by WhatsApp.
 --   * whatsapp_messages: one row per message received, so a repeated delivery is never saved twice and a stopped server picks
