@@ -153,7 +153,9 @@
       "counter": "दुकान बिलिंग",
       "foreignCurrency": "विदेशी मुद्रा",
       "papers": "कागज़ात",
-      "practicePapers": "ग्राहकों के कागज़ात"
+      "practicePapers": "ग्राहकों के कागज़ात",
+      "proformas": "प्रोफॉर्मा",
+      "agents": "एजेंट"
     },
     "followUpsDue_one": "{{count}} फॉलो-अप देय",
     "followUpsDue_other": "{{count}} फॉलो-अप देय",

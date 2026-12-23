@@ -18,6 +18,8 @@ export const REPORT_KEYS_BY_GROUP = {
     'item_wise_sales',
     'customer_summary',
     'quotation_register',
+    'agent_summary',
+    'agent_sales',
     'purchase_register',
     'purchase_returns_register',
     'item_wise_purchases',

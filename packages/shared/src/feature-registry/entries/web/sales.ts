@@ -16,7 +16,7 @@ export const salesEntries: FeatureEntry[] = [
     en: {
       title: 'Sales invoices',
       description: 'All tax invoices raised to your customers, with status, dues and totals.',
-      synonyms: ['invoices', 'tax invoice', 'sales bills', 'sales voucher', 'bills to customers', 'invoice list', 'sales register list', 'customer invoices', 'share invoice', 'whatsapp invoice', 'send invoice on whatsapp', 'email invoice'],
+      synonyms: ['invoices', 'tax invoice', 'sales bills', 'sales voucher', 'bills to customers', 'invoice list', 'sales register list', 'customer invoices', 'share invoice', 'whatsapp invoice', 'send invoice on whatsapp', 'email invoice', 'packing list', 'packing slip', 'box list', 'carton list', 'export packing list'],
       guide: {
         steps: [
           'Open Sales from the left menu. Invoices is the first tab.',
@@ -26,13 +26,13 @@ export const salesEntries: FeatureEntry[] = [
           'On an invoice, choose Share to send it on WhatsApp or by email, or to copy a link.',
           'Choose New invoice to raise another one.',
         ],
-        tips: ['A posted invoice cannot be edited. Cancel it or raise a credit note.', 'The Page total row sums only what is shown on this page.'],
+        tips: ['A posted invoice cannot be edited. Cancel it or raise a credit note.', 'The Page total row sums only what is shown on this page.', 'For transport or export, open a posted invoice and choose Packing list to write down the boxes and print the list.'],
       },
     },
     hi: {
       title: 'बिक्री इनवॉइस',
       description: 'ग्राहकों को बनाए सभी टैक्स इनवॉइस, स्थिति, बकाया और कुल रकम के साथ।',
-      synonyms: ['बिक्री बिल', 'बीजक', 'बिक्री इनवॉइस', 'bikri bill', 'sales bill', 'invoice list', 'share invoice', 'whatsapp par bill bhejo', 'इनवॉइस भेजें'],
+      synonyms: ['बिक्री बिल', 'बीजक', 'बिक्री इनवॉइस', 'bikri bill', 'sales bill', 'invoice list', 'share invoice', 'whatsapp par bill bhejo', 'इनवॉइस भेजें', 'पैकिंग लिस्ट', 'packing list'],
       guide: {
         steps: [
           'बाएँ मेन्यू से Sales खोलें। Invoices पहला टैब है।',
@@ -42,7 +42,7 @@ export const salesEntries: FeatureEntry[] = [
           'इनवॉइस पर शेयर करें दबाकर उसे WhatsApp या ईमेल से भेजें, या लिंक कॉपी करें।',
           'नया इनवॉइस बनाने के लिए New invoice दबाएँ।',
         ],
-        tips: ['पोस्ट हुआ इनवॉइस बदला नहीं जा सकता। उसे रद्द करें या क्रेडिट नोट बनाएँ।'],
+        tips: ['पोस्ट हुआ इनवॉइस बदला नहीं जा सकता। उसे रद्द करें या क्रेडिट नोट बनाएँ।', 'ढुलाई या निर्यात के लिए पोस्ट हुआ इनवॉइस खोलें और पैकिंग लिस्ट दबाएँ।'],
       },
     },
   }),
@@ -91,11 +91,11 @@ export const salesEntries: FeatureEntry[] = [
     route: '/sales/quotations',
     allOf: VIEW,
     featureGate: 'quotations',
-    related: ['web.sales.quotation.create', 'web.sales.orders'],
+    related: ['web.sales.quotation.create', 'web.sales.orders', 'web.sales.proformas'],
     en: {
       title: 'Quotations',
       description: 'Price offers sent to your customers. Convert an accepted one to an order or invoice.',
-      synonyms: ['quotation list', 'quotes', 'estimates', 'proforma', 'price offers', 'customer quotes', 'estimate list'],
+      synonyms: ['quotation list', 'quotes', 'estimates', 'price offers', 'customer quotes', 'estimate list'],
       guide: {
         steps: [
           'Open Sales from the left menu, then the Quotations tab.',
@@ -134,7 +134,7 @@ export const salesEntries: FeatureEntry[] = [
     en: {
       title: 'New quotation',
       description: 'Prepare a price offer for a customer. Valid until is optional.',
-      synonyms: ['create quotation', 'make quotation', 'new estimate', 'create quote', 'send quote', 'make proforma'],
+      synonyms: ['create quotation', 'make quotation', 'new estimate', 'create quote', 'send quote'],
       guide: {
         steps: [
           'Choose New quotation on the Quotations tab, or Create then New quotation on Home.',
@@ -159,6 +159,120 @@ export const salesEntries: FeatureEntry[] = [
           'Save draft दबाएँ, या नंबर देने के लिए Save and issue।',
         ],
         tips: ['कोटेशन बही में नहीं चढ़ता और स्टॉक नहीं बदलता।', REVIEW_TIP_HI],
+      },
+    },
+  }),
+  webEntry({
+    id: 'web.sales.proformas',
+    category: 'sales',
+    route: '/sales/proformas',
+    allOf: VIEW,
+    featureGate: 'proforma_invoices',
+    related: ['web.sales.proforma.create', 'web.sales.quotations', 'web.sales.invoices'],
+    en: {
+      title: 'Proforma invoices',
+      description: 'Bills sent before the sale, for approval, advance payment or customs papers.',
+      synonyms: ['proforma', 'pro forma', 'proforma list', 'PI', 'advance bill', 'export proforma', 'bill before sale', 'performa invoice', 'packing list for export'],
+      guide: {
+        steps: [
+          'Open Sales from the left menu, then the Proforma invoices tab.',
+          'Search or filter to find a proforma invoice.',
+          'Open it and choose Issue to give it a number, then print or download it.',
+          'For goods, choose Packing list to write down the boxes, sizes and weights.',
+          'When the sale happens, choose Create invoice. The items are filled in for you.',
+        ],
+        tips: ['A proforma invoice is not a tax invoice. It never posts to the books or moves stock.', 'This tab shows only when Proforma invoices is turned on in Settings, Features.'],
+      },
+    },
+    hi: {
+      title: 'प्रोफॉर्मा',
+      description: 'बिक्री से पहले भेजे गए बिल: मंज़ूरी, अग्रिम भुगतान या कस्टम के काग़ज़ों के लिए।',
+      synonyms: ['प्रोफॉर्मा', 'प्रोफॉर्मा इनवॉइस', 'proforma', 'performa bill', 'advance bill', 'bikri se pehle ka bill'],
+      guide: {
+        steps: [
+          'बाएँ मेन्यू से बिक्री खोलें, फिर प्रोफॉर्मा टैब।',
+          'प्रोफॉर्मा खोजने के लिए सर्च या फ़िल्टर इस्तेमाल करें।',
+          'उसे खोलकर जारी करें ताकि नंबर मिले, फिर प्रिंट या डाउनलोड करें।',
+          'बिक्री होने पर इनवॉइस बनाएँ दबाएँ। आइटम अपने आप भर जाते हैं।',
+        ],
+        tips: ['प्रोफॉर्मा टैक्स इनवॉइस नहीं है। यह बही में नहीं चढ़ता और स्टॉक नहीं बदलता।'],
+      },
+    },
+  }),
+  webEntry({
+    id: 'web.sales.proforma.create',
+    kind: 'action',
+    category: 'sales',
+    route: '/sales/proformas/new',
+    allOf: CREATE,
+    featureGate: 'proforma_invoices',
+    related: ['web.sales.proformas'],
+    en: {
+      title: 'New proforma invoice',
+      description: 'Prepare a bill before the sale, for approval or advance payment.',
+      synonyms: ['create proforma', 'make proforma', 'new PI', 'make performa invoice', 'bill for advance'],
+      guide: {
+        steps: [
+          'Choose New proforma invoice on the Proforma invoices tab. You can also start from an issued quotation.',
+          'Pick the Customer and check the date and Place of supply.',
+          'Optionally set Valid until.',
+          'Add the items with Qty, Rate, Discount and GST.',
+          'Choose Save draft, or Save and issue to give it a number.',
+        ],
+        tips: ['It has its own number series, separate from your tax invoices.', REVIEW_TIP_EN],
+      },
+    },
+    hi: {
+      title: 'नया प्रोफॉर्मा',
+      description: 'बिक्री से पहले मंज़ूरी या अग्रिम भुगतान के लिए बिल बनाएँ।',
+      synonyms: ['प्रोफॉर्मा बनाओ', 'नया प्रोफॉर्मा', 'proforma banao', 'performa invoice banao'],
+      guide: {
+        steps: [
+          'प्रोफॉर्मा टैब पर नया प्रोफॉर्मा दबाएँ। जारी कोटेशन से भी शुरू कर सकते हैं।',
+          'ग्राहक चुनें और तारीख व आपूर्ति का स्थान जाँचें।',
+          'चाहें तो मान्यता की तारीख तय करें।',
+          'मात्रा, दर, छूट और GST के साथ आइटम जोड़ें।',
+          'ड्राफ़्ट सहेजें, या नंबर देने के लिए सहेजकर जारी करें।',
+        ],
+        tips: ['इसकी नंबर श्रृंखला टैक्स इनवॉइस से अलग है।', REVIEW_TIP_HI],
+      },
+    },
+  }),
+  webEntry({
+    id: 'web.sales.agents',
+    category: 'sales',
+    route: '/sales/agents',
+    allOf: VIEW,
+    featureGate: 'sales_agents',
+    related: ['web.sales.invoice.create', 'web.reports.agent_summary', 'web.reports.agent_sales'],
+    en: {
+      title: 'Agents and brokers',
+      description: 'People who bring you sales, and the commission you usually give them.',
+      synonyms: ['agent', 'broker', 'dalal', 'commission agent', 'salesman', 'brokerage', 'sales person', 'referral commission'],
+      guide: {
+        steps: [
+          'Open Sales from the left menu, then the Agents tab.',
+          'Choose Add agent and type the name and usual commission.',
+          'On an invoice, open More and pick the Agent. The commission fills in and can be changed.',
+          'For an invoice already posted, open it and choose Set agent.',
+          'Open Agent summary in Reports to see sales and commission for each agent.',
+        ],
+        tips: ['Commission is for your report. It is not posted to the books or printed on the invoice.', 'This tab shows only when Agents and brokers is turned on in Settings, Features.'],
+      },
+    },
+    hi: {
+      title: 'एजेंट और दलाल',
+      description: 'जो लोग आपके लिए बिक्री लाते हैं, और उनका सामान्य कमीशन।',
+      synonyms: ['एजेंट', 'दलाल', 'कमीशन एजेंट', 'dalal', 'dalali', 'broker', 'salesman'],
+      guide: {
+        steps: [
+          'बाएँ मेन्यू से बिक्री खोलें, फिर एजेंट टैब।',
+          'एजेंट जोड़ें दबाएँ, नाम और सामान्य कमीशन लिखें।',
+          'इनवॉइस पर एजेंट चुनें। कमीशन भर जाता है और बदला जा सकता है।',
+          'पोस्ट हो चुके इनवॉइस को खोलकर एजेंट चुनें दबाएँ।',
+          'हर एजेंट की बिक्री और कमीशन देखने के लिए रिपोर्ट में एजेंट सारांश खोलें।',
+        ],
+        tips: ['कमीशन केवल रिपोर्ट के लिए है। यह बही में दर्ज नहीं होता और इनवॉइस पर नहीं छपता।'],
       },
     },
   }),

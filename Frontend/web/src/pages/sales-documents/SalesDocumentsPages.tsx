@@ -32,6 +32,20 @@ export function SalesQuotationPage() {
   return <SalesDocumentPage type="quotation" gate={(children) => <FeatureGate type="quotation">{children}</FeatureGate>} />;
 }
 
+/** `/sales/proformas`. */
+export function SalesProformasPage() {
+  return (
+    <FeatureGate type="proforma_invoice">
+      <SalesDocumentList type="proforma_invoice" />
+    </FeatureGate>
+  );
+}
+
+/** `/sales/proformas/new` and `/sales/proformas/:id`. */
+export function SalesProformaPage() {
+  return <SalesDocumentPage type="proforma_invoice" gate={(children) => <FeatureGate type="proforma_invoice">{children}</FeatureGate>} />;
+}
+
 /** `/sales/orders`. */
 export function SalesOrdersPage() {
   return (

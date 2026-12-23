@@ -663,7 +663,8 @@
         "body": {
           "quotation": "Approving issues the quotation and gives it its number. Nothing is posted to the books and no stock moves.",
           "sales_order": "Approving issues the order and gives it its number. Nothing is posted to the books and no stock moves.",
-          "purchase_order": "Approving issues the purchase order and gives it its number. Nothing is posted to the books and no stock moves."
+          "purchase_order": "Approving issues the purchase order and gives it its number. Nothing is posted to the books and no stock moves.",
+          "proforma_invoice": "Approving issues the proforma invoice and gives it its number. Nothing is posted to the books and no stock moves."
         }
       }
     },
@@ -1022,5 +1023,43 @@
     "openDocument": "Open document",
     "what": "this submission",
     "close": "Close"
+  },
+  "proforma_invoice": {
+    "field": {
+      "number": "Proforma invoice number",
+      "date": "Proforma invoice date",
+      "customer": "Customer",
+      "placeOfSupply": "Place of supply",
+      "pricesIncludeTax": "Prices include tax",
+      "customerReference": "Customer reference",
+      "notes": "Notes",
+      "validUntil": "Valid until"
+    },
+    "table": {
+      "lines": "Items"
+    },
+    "column": {
+      "item": "Item",
+      "hsn": "HSN/SAC",
+      "quantity": "Quantity",
+      "unit": "Unit",
+      "rate": "Rate",
+      "discount": "Discount",
+      "taxable": "Taxable value",
+      "gstRate": "GST rate (%)",
+      "tax": "GST",
+      "cess": "Cess",
+      "total": "Line total"
+    },
+    "total": {
+      "taxable": "Taxable value",
+      "cgst": "CGST",
+      "sgst": "SGST",
+      "utgst": "UTGST",
+      "igst": "IGST",
+      "cess": "Cess",
+      "roundOff": "Round off",
+      "grandTotal": "Total"
+    }
   }
 }

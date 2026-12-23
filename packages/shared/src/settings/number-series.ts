@@ -36,6 +36,7 @@ export const SERIES_KEYS = [
   { key: 'sales.credit_note', labelKey: 'settings:numberSeries.series.sales_credit_note', module: 'sales', gstDocument: true, defaultPrefix: 'CN', defaultPadWidth: 5 },
   { key: 'sales.delivery_challan', labelKey: 'settings:numberSeries.series.sales_delivery_challan', module: 'sales', gstDocument: true, defaultPrefix: 'DC', defaultPadWidth: 5 },
   { key: 'sales.quotation', labelKey: 'settings:numberSeries.series.sales_quotation', module: 'sales', gstDocument: false, defaultPrefix: 'QT', defaultPadWidth: 5 },
+  { key: 'sales.proforma_invoice', labelKey: 'settings:numberSeries.series.sales_proforma_invoice', module: 'sales', gstDocument: false, defaultPrefix: 'PI', defaultPadWidth: 5 },
   { key: 'sales.sales_order', labelKey: 'settings:numberSeries.series.sales_sales_order', module: 'sales', gstDocument: false, defaultPrefix: 'SO', defaultPadWidth: 5 },
   { key: 'purchase.order', labelKey: 'settings:numberSeries.series.purchase_order', module: 'purchase', gstDocument: false, defaultPrefix: 'PO', defaultPadWidth: 5 },
   { key: 'purchase.bill', labelKey: 'settings:numberSeries.series.purchase_bill', module: 'purchase', gstDocument: false, defaultPrefix: 'PB', defaultPadWidth: 5 },

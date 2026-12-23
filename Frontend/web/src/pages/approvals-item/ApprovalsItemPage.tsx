@@ -13,7 +13,7 @@ import { ExpenseReviewEditor } from './ExpenseReviewEditor.js';
 import { ManualVoucherEditor } from './ManualVoucherEditor.js';
 import { PurchaseBillReviewEditor, PurchaseOrderReviewEditor } from './PurchaseBillReviewEditor.js';
 import { SalesInvoiceReviewEditor } from './SalesInvoiceReviewEditor.js';
-import { ChallanReviewEditor, QuotationReviewEditor, SalesOrderReviewEditor } from './SalesOrderLikeReviewEditors.js';
+import { ChallanReviewEditor, ProformaReviewEditor, QuotationReviewEditor, SalesOrderReviewEditor } from './SalesOrderLikeReviewEditors.js';
 import { StockAdjustmentReviewEditor, StockTransferReviewEditor } from './StockReviewEditors.js';
 import { useCompanyProfile } from '../../entities/company/index.js';
 import {
@@ -194,6 +194,8 @@ function ApprovalScreen({ companyId, itemId }: { companyId: string; itemId: stri
             ? SalesInvoiceReviewEditor
             : item?.documentType === 'quotation'
               ? QuotationReviewEditor
+              : item?.documentType === 'proforma_invoice'
+                ? ProformaReviewEditor
               : item?.documentType === 'sales_order'
                 ? SalesOrderReviewEditor
                 : item?.documentType === 'delivery_challan'

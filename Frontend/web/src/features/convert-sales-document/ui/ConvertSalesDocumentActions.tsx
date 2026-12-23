@@ -11,21 +11,23 @@ import { Button, Can } from '../../../shared/ui/index.js';
 
 /** Which conversions each source type offers (T-1304 D8). */
 const OFFERS = {
-  quotation: ['sales_order', 'sales_invoice'],
+  quotation: ['sales_order', 'proforma_invoice', 'sales_invoice'],
+  proforma_invoice: ['sales_invoice'],
   sales_order: ['delivery_challan', 'sales_invoice'],
   delivery_challan: ['sales_invoice'],
 } as const satisfies Record<string, readonly ConversionTarget[]>;
 
 const ACTION_LABEL = {
   'quotation:sales_order': 'sales:convert.action.quotationToOrder',
+  'quotation:proforma_invoice': 'sales:convert.action.quotationToProforma',
+  'proforma_invoice:sales_invoice': 'sales:convert.action.proformaToInvoice',
   'quotation:sales_invoice': 'sales:convert.action.quotationToInvoice',
   'sales_order:delivery_challan': 'sales:convert.action.orderToChallan',
   'sales_order:sales_invoice': 'sales:convert.action.orderToInvoice',
   'delivery_challan:sales_invoice': 'sales:convert.action.challanToInvoice',
 } as const;
 
-const featureOf = (target: ConversionTarget): 'salesOrders' | 'deliveryChallans' | null =>
-  target === 'sales_order' ? SALES_TYPE_FEATURE_KEY.sales_order : target === 'delivery_challan' ? SALES_TYPE_FEATURE_KEY.delivery_challan : null;
+const featureOf = (target: ConversionTarget) => (target === 'sales_invoice' ? null : SALES_TYPE_FEATURE_KEY[target]);
 
 export interface ConvertSalesDocumentActionsProps {
   doc: SalesDocumentDetail;
@@ -34,8 +36,9 @@ export interface ConvertSalesDocumentActionsProps {
 
 /**
  * The conversion buttons of an issued quotation, order or challan (T-1312 D5; `sales.create`): Convert to sales order /
- * Convert to invoice; Create challan / Create invoice; Create invoice. A target whose feature is off is disabled with
- * the reason; a closed order or a declined quotation disables all of them (`SALES_CONVERSION_SOURCE_INVALID`), and
+ * Create proforma invoice /
+ * Convert to invoice; Create invoice; Create challan / Create invoice; Create invoice. A target whose feature is off is disabled with
+ * the reason (a proforma is not offered at all); a closed order or a declined quotation disables all of them (`SALES_CONVERSION_SOURCE_INVALID`), and
  * Reopen restores them.
  */
 export function ConvertSalesDocumentActions({ doc, onConverted }: ConvertSalesDocumentActionsProps) {
@@ -43,7 +46,7 @@ export function ConvertSalesDocumentActions({ doc, onConverted }: ConvertSalesDo
   const defaults = useSalesDefaults();
   const [target, setTarget] = useState<ConversionTarget | null>(null);
   if (doc.status !== 'issued' || !(doc.docType in OFFERS)) return null;
-  const offered = OFFERS[doc.docType as keyof typeof OFFERS];
+  const offered = OFFERS[doc.docType as keyof typeof OFFERS].filter((to) => to !== 'proforma_invoice' || defaults.data?.features.proformaInvoices === true);
   const closed = doc.docType === 'sales_order' && doc.closedAt !== null;
   const declined = doc.docType === 'quotation' && doc.quotationOutcome === 'declined';
   const blockedReason = closed ? t('sales:convert.blocked.closed') : declined ? t('sales:convert.blocked.declined') : null;

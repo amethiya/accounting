@@ -1,4 +1,4 @@
-import { PLACE_OF_SUPPLY_CODES, computeSalesTax } from '@books/shared';
+import { PLACE_OF_SUPPLY_CODES, agentCommissionPercent, computeSalesTax } from '@books/shared';
 import type {
   SalesDiscountKind,
   SalesInvoiceTemplate,
@@ -32,6 +32,13 @@ export interface SalesCustomerOption {
   gstin: string | null;
   stateCode: string;
   creditDays: number | null;
+}
+
+/** The agent who brought the sale and the commission agreed for it, as typed. */
+export interface SalesAgentOption {
+  id: string;
+  name: string;
+  commissionPercent: string;
 }
 
 export interface SalesLineState {
@@ -131,8 +138,8 @@ function rateProblem(value: string): string | null {
 }
 
 export interface InvoiceDraft {
-  /** Which document the form builds; invoices carry a due date and sales ledger, a quotation carries `validUntil`. Defaults to an invoice. */
-  type?: 'sales_invoice' | 'quotation' | 'sales_order' | 'delivery_challan' | undefined;
+  /** Which document the form builds; invoices carry a due date and sales ledger, a quotation and a proforma carry `validUntil`. Defaults to an invoice. */
+  type?: 'sales_invoice' | 'quotation' | 'proforma_invoice' | 'sales_order' | 'delivery_challan' | undefined;
   validUntil?: string | undefined;
   customerId: string | null;
   date: string;
@@ -151,6 +158,8 @@ export interface InvoiceDraft {
   /** Header godown; empty = the default godown. */
   godownId: string;
   multiGodown: boolean;
+  /** Left out when the company does not use agents. */
+  agent?: SalesAgentOption | null | undefined;
   lines: SalesLineState[];
 }
 
@@ -164,6 +173,9 @@ export function validateInvoice(draft: InvoiceDraft): { body: SalesDocumentWrite
   const invoice = (draft.type ?? 'sales_invoice') === 'sales_invoice';
   if (draft.validUntil && draft.date && draft.validUntil < draft.date) errors['validUntil'] = encodeFieldIssue({ code: 'DATE_RANGE_INVALID' });
   if (invoice && draft.dueDate && draft.date && draft.dueDate < draft.date) errors['dueDate'] = encodeFieldIssue({ code: 'DATE_RANGE_INVALID' });
+  if (draft.agent && !agentCommissionPercent.safeParse(draft.agent.commissionPercent.trim() || '0').success) {
+    errors['agentCommissionPercent'] = encodeFieldIssue({ code: 'RATE_FORMAT_INVALID' });
+  }
   const lines = draft.lines.filter((l) => !isBlankSalesLine(l));
   lines.forEach((l, i) => {
     if (!l.item) errors[`lines.${i}.itemId`] = encodeFieldIssue({ code: 'REQUIRED' });
@@ -194,7 +206,8 @@ export function validateInvoice(draft: InvoiceDraft): { body: SalesDocumentWrite
     ...(shipTo.name || shipTo.address || shipTo.stateCode ? { shipTo } : { shipTo: null }),
     ...(invoice && draft.dueDate ? { dueDate: draft.dueDate } : {}),
     ...(invoice && draft.salesLedgerId ? { salesLedgerId: draft.salesLedgerId } : {}),
-    ...(draft.type === 'quotation' ? { validUntil: draft.validUntil || null } : {}),
+    ...(draft.type === 'quotation' || draft.type === 'proforma_invoice' ? { validUntil: draft.validUntil || null } : {}),
+    ...(draft.agent === undefined ? {} : { agentId: draft.agent?.id ?? null, agentCommissionPercent: draft.agent ? draft.agent.commissionPercent.trim() || '0' : null }),
     ...(draft.multiGodown && draft.godownId ? { godownId: draft.godownId } : {}),
     lines: lines.map((l): SalesLineInput => {
       const discount = l.discountValue.trim() === '' ? null : { kind: l.discountKind, value: l.discountValue.trim() };

@@ -761,7 +761,14 @@
     "PORTAL_LOGIN_TAKEN": "Someone else already uses this mobile number or email. Use another one.",
     "PORTAL_LOGIN_EXISTS": "This person already has a login for this customer.",
     "PORTAL_LOGIN_HAS_OWNER": "This company already has an owner, who gives full access to others.",
-    "PORTAL_LOGIN_NOT_YOURS": "This person manages their own password."
+    "PORTAL_LOGIN_NOT_YOURS": "This person manages their own password.",
+    "SALES_AGENT_NOT_FOUND": "This agent was not found.",
+    "SALES_AGENT_NAME_TAKEN": "There is already an agent with this name.",
+    "SALES_PACKING_NOT_ALLOWED": "A packing list can be made once the proforma invoice, invoice or challan is issued.",
+    "SALES_PACKING_LINE_INVALID": "Box {{box}} holds something that is not goods on this document.",
+    "SALES_PACKING_BOX_OVERLAP": "Box number {{box}} is used twice.",
+    "SALES_PACKING_EXCEEDS_QUANTITY": "Line {{lineNo}} has a quantity of {{quantity}}, but {{packed}} is packed.",
+    "SALES_PACKING_EMPTY": "Save the packing list before printing it."
   },
   "param": {
     "linkedKind": {

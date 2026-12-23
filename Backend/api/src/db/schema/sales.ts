@@ -10,7 +10,7 @@ import { companies } from './tenancy.ts';
  * partial unique indexes). Never feed this file to `drizzle-kit generate` for
  * application. Only the `sales` module writes here (HANDOFF section 3.1).
  */
-export const salesDocType = pgEnum('sales_doc_type', ['quotation', 'sales_order', 'delivery_challan', 'sales_invoice', 'credit_note']);
+export const salesDocType = pgEnum('sales_doc_type', ['quotation', 'sales_order', 'delivery_challan', 'sales_invoice', 'credit_note', 'proforma_invoice']);
 export const salesDocStatus = pgEnum('sales_doc_status', ['draft', 'issued', 'posted', 'discarded', 'voided']);
 export const salesTaxRegime = pgEnum('sales_tax_regime', ['intra', 'inter']);
 export const salesLineKind = pgEnum('sales_line_kind', ['quantity', 'value']);
@@ -104,6 +104,8 @@ export const salesDocuments = pgTable('sales_documents', {
   recurringOccurrence: date('recurring_occurrence'),
   copiedFromId: uuid('copied_from_id'),
   voucherId: uuid('voucher_id'),
+  agentId: uuid('agent_id'),
+  agentCommissionPercent: rate('agent_commission_percent'),
   idempotencyKey: text('idempotency_key'),
   idempotencyHash: char('idempotency_hash', { length: 64 }),
   createdBy: uuid('created_by').notNull().references(() => users.id),
@@ -167,4 +169,56 @@ export const salesDocumentShares = pgTable('sales_document_shares', {
   revokedBy: uuid('revoked_by').references(() => users.id),
   createdBy: uuid('created_by').notNull().references(() => users.id),
   createdAt: ts('created_at').notNull().defaultNow(),
+});
+
+/** Agents and brokers (`0097_sales_agents.sql`). Switched off by `status`, never deleted. */
+export const salesAgents = pgTable('sales_agents', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  companyId: uuid('company_id').notNull().references(() => companies.id),
+  name: text('name').notNull(),
+  phone: text('phone'),
+  email: text('email'),
+  commissionPercent: rate('commission_percent').notNull().default('0'),
+  notes: text('notes'),
+  status: text('status').notNull().default('active'),
+  version: integer('version').notNull().default(1),
+  createdBy: uuid('created_by').notNull().references(() => users.id),
+  updatedBy: uuid('updated_by').references(() => users.id),
+  createdAt: ts('created_at').notNull().defaultNow(),
+  updatedAt: ts('updated_at').notNull().defaultNow(),
+});
+
+/** Packing lists (`0095_proforma_packing_lists.sql`): one per sales document, with its boxes and what is in them. */
+export const salesPackingLists = pgTable('sales_packing_lists', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  companyId: uuid('company_id').notNull().references(() => companies.id),
+  documentId: uuid('document_id').notNull(),
+  notes: text('notes'),
+  version: integer('version').notNull().default(1),
+  createdBy: uuid('created_by').notNull().references(() => users.id),
+  updatedBy: uuid('updated_by').references(() => users.id),
+  createdAt: ts('created_at').notNull().defaultNow(),
+  updatedAt: ts('updated_at').notNull().defaultNow(),
+});
+
+export const salesPackingBoxes = pgTable('sales_packing_boxes', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  companyId: uuid('company_id').notNull(),
+  packingListId: uuid('packing_list_id').notNull(),
+  boxFrom: integer('box_from').notNull(),
+  boxTo: integer('box_to').notNull(),
+  packageType: text('package_type').notNull(),
+  lengthCm: rate('length_cm'),
+  widthCm: rate('width_cm'),
+  heightCm: rate('height_cm'),
+  netWeightKg: rate('net_weight_kg'),
+  grossWeightKg: rate('gross_weight_kg'),
+  marks: text('marks'),
+});
+
+export const salesPackingBoxItems = pgTable('sales_packing_box_items', {
+  companyId: uuid('company_id').notNull(),
+  boxId: uuid('box_id').notNull(),
+  documentLineId: uuid('document_line_id').notNull(),
+  quantity: rate('quantity').notNull(),
 });

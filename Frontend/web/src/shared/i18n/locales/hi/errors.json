@@ -761,7 +761,14 @@
     "PORTAL_LOGIN_TAKEN": "यह मोबाइल नंबर या ईमेल कोई और इस्तेमाल करता है। दूसरा डालें।",
     "PORTAL_LOGIN_EXISTS": "इस व्यक्ति का इस ग्राहक के लिए लॉगिन पहले से है।",
     "PORTAL_LOGIN_HAS_OWNER": "इस कंपनी का मालिक पहले से है, वही दूसरों को पूरी पहुँच देता है।",
-    "PORTAL_LOGIN_NOT_YOURS": "यह व्यक्ति अपना पासवर्ड खुद सँभालता है।"
+    "PORTAL_LOGIN_NOT_YOURS": "यह व्यक्ति अपना पासवर्ड खुद सँभालता है।",
+    "SALES_AGENT_NOT_FOUND": "यह एजेंट नहीं मिला।",
+    "SALES_AGENT_NAME_TAKEN": "इस नाम का एजेंट पहले से है।",
+    "SALES_PACKING_NOT_ALLOWED": "पैकिंग लिस्ट तभी बनती है जब प्रोफॉर्मा, इनवॉइस या चालान जारी हो चुका हो।",
+    "SALES_PACKING_LINE_INVALID": "बॉक्स {{box}} में ऐसा कुछ है जो इस दस्तावेज़ के सामान में नहीं है।",
+    "SALES_PACKING_BOX_OVERLAP": "बॉक्स नंबर {{box}} दो बार आया है।",
+    "SALES_PACKING_EXCEEDS_QUANTITY": "पंक्ति {{lineNo}} में मात्रा {{quantity}} है, पर {{packed}} पैक हुआ है।",
+    "SALES_PACKING_EMPTY": "छापने से पहले पैकिंग लिस्ट सहेजें।"
   },
   "param": {
     "linkedKind": {

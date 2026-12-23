@@ -1,4 +1,4 @@
-import type { SalesInvoiceTemplate } from '@books/shared';
+import type { ConversionTargetType, SalesInvoiceTemplate } from '@books/shared';
 import { keepPreviousData, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCallback } from 'react';
 
@@ -17,6 +17,7 @@ import {
   salesKeys,
 } from '../../../shared/api/sales.js';
 import type { CreditNoteListParams, RecurringListParams, SalesDocumentListParams, SalesInvoiceListParams, SalesSegmentType } from '../../../shared/api/sales.js';
+import { listSalesAgents } from '../../../shared/api/salesAgents.js';
 import { useCompanyKey } from '../../../shared/hooks/useCompanyKey.js';
 
 /** `GET /sales/defaults`: the supplier state, round-off, terms and the features that decide the tabs. Cheap and stable, so cached a minute. */
@@ -78,13 +79,25 @@ export function useSalesDocument(type: SalesSegmentType, id: string | null, comp
 }
 
 /** Issued sources of one customer that can be converted to `targetType`, with per-line remaining (T-1304 #11). */
-export function useConversionCandidates(targetType: 'sales_order' | 'delivery_challan' | 'sales_invoice', customerId: string | null) {
+export function useConversionCandidates(targetType: ConversionTargetType, customerId: string | null) {
   const companyKey = useCompanyKey();
   return useQuery({
     queryKey: [...salesKeys.company(companyKey), 'candidates', targetType, customerId ?? ''] as const,
     queryFn: ({ signal }) => getConversionCandidates(targetType, customerId as string, signal),
     enabled: customerId !== null && companyKey !== '',
     staleTime: 0,
+  });
+}
+
+/** Every agent of the company, active and not: a saved document may name one who has left. */
+export function useSalesAgents(enabled = true, companyId?: string) {
+  const sessionKey = useCompanyKey();
+  const companyKey = companyId ?? sessionKey;
+  return useQuery({
+    queryKey: [...salesKeys.company(companyKey), 'agents'] as const,
+    queryFn: ({ signal }) => listSalesAgents(signal, companyId),
+    enabled: enabled && companyKey !== '',
+    staleTime: 60_000,
   });
 }
 

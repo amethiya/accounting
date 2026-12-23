@@ -14,6 +14,7 @@ export const salesDocumentPath = (type: SalesSegmentType, id: string): string =>
 /** The `GET /sales/defaults` `features` key that switches each type on. Invoices are always on. */
 export const SALES_TYPE_FEATURE_KEY = {
   quotation: 'quotations',
+  proforma_invoice: 'proformaInvoices',
   sales_order: 'salesOrders',
   delivery_challan: 'deliveryChallans',
 } as const;
@@ -24,6 +25,12 @@ export { SALES_SEGMENT as SALES_SEGMENT_TYPES };
 /** Credit notes (T-1313 D1): a list and a view; creation always starts from an invoice, so there is no `/new`. */
 export const CREDIT_NOTES_PATH = '/sales/credit-notes';
 export const creditNotePath = (id: string): string => `${CREDIT_NOTES_PATH}/${id}`;
+
+/** The boxes of a proforma, an invoice or a challan. */
+export const packingListPath = (documentId: string): string => `/sales/documents/${documentId}/packing-list`;
+
+/** Agents and brokers who bring sales. */
+export const AGENTS_PATH = '/sales/agents';
 
 /** A partner's fees to invoice, in its own company only (M43). */
 export const CLIENT_FEES_PATH = '/sales/client-fees';

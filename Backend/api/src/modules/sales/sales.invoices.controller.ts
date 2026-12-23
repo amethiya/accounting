@@ -1,6 +1,7 @@
-import type { CreateInvoiceBody, SalesPostBody, SalesVoidBody } from '@books/shared';
+import type { CreateInvoiceBody, SalesPostBody, SalesVoidBody, SetInvoiceAgentBody } from '@books/shared';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 
+import * as agents from './sales.agents.service.js';
 import { idempotencyOf, policyCtxOf, requireKey, salesCtxOf } from './sales.documents.controller.js';
 import * as core from './sales.documents.service.js';
 import * as invoices from './sales.invoices.service.js';
@@ -70,4 +71,12 @@ export async function copy(request: FastifyRequest, reply: FastifyReply): Promis
   const ctx = await salesCtxOf(request);
   const created = await invoices.copyInvoice(ctx, (request.params as IdParams).id);
   await reply.status(HTTP_STATUS.CREATED).send({ document: await core.getDetail(ctx, invoices.INVOICE_SPEC, created.id) });
+}
+
+/** Who brought a posted sale. It is not on the bill and posts nothing, so no review or practice gate applies. */
+export async function setAgent(request: FastifyRequest, reply: FastifyReply): Promise<void> {
+  const ctx = await salesCtxOf(request);
+  const { id } = request.params as IdParams;
+  await agents.setInvoiceAgent(ctx, id, request.body as SetInvoiceAgentBody);
+  await reply.status(HTTP_STATUS.OK).send({ document: await core.getDetail(ctx, invoices.INVOICE_SPEC, id) });
 }

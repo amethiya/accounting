@@ -153,7 +153,9 @@
       "counter": "Shop billing",
       "foreignCurrency": "Foreign currency",
       "papers": "Papers",
-      "practicePapers": "Customer papers"
+      "practicePapers": "Customer papers",
+      "proformas": "Proforma invoices",
+      "agents": "Agents"
     },
     "followUpsDue_one": "{{count}} follow-up due",
     "followUpsDue_other": "{{count}} follow-ups due",

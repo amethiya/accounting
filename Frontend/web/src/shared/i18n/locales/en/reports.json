@@ -236,6 +236,14 @@
     "interest_charges_summary": {
       "title": "Interest and charges summary",
       "description": "Interest and bank charges paid, and interest received."
+    },
+    "agent_summary": {
+      "title": "Agent summary",
+      "description": "Sales, returns and commission for each agent."
+    },
+    "agent_sales": {
+      "title": "Agent sales",
+      "description": "Every bill an agent brought, with the commission on it."
     }
   },
   "cashBook": {
@@ -462,7 +470,12 @@
       "paymentMode": "Payment",
       "category": "Category",
       "ledger": "Ledger",
-      "expenseCount": "Expenses"
+      "expenseCount": "Expenses",
+      "agent": "Agent",
+      "sales": "Sales before GST",
+      "commission": "Commission",
+      "commissionPercent": "Rate",
+      "documentNo": "Document no."
     },
     "filter": {
       "customer": "Customer",
@@ -521,7 +534,8 @@
       "totals": "Totals cover the whole period, not just this page.",
       "voided": "Voided documents are shown muted and left out of the totals.",
       "groups": "A group row shows that group's subtotal for the whole period."
-    }
+    },
+    "total": "Total"
   },
   "salesRegister": {
     "caption": "Sales register with GST split",
@@ -1172,5 +1186,21 @@
     "received": "Interest received",
     "receivedTotal": "Total received",
     "noLedgers": "No ledger here."
+  },
+  "agentSummary": {
+    "caption": "Sales by agent",
+    "noAgent": "No agent",
+    "empty": {
+      "title": "No sales in this period"
+    },
+    "note": "Amounts are before GST. A return is taken off the agent who brought the original invoice. Commission is for your information and is not posted to your books."
+  },
+  "agentSales": {
+    "caption": "Bills brought by agents",
+    "allAgents": "All agents",
+    "empty": {
+      "title": "No agent sales in this period"
+    },
+    "note": "Amounts are before GST. Returns are shown as minus amounts."
   }
 }

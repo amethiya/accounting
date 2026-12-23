@@ -1,9 +1,11 @@
 import { UPI_ID_MAX, UPI_ID_PATTERN, paperSize } from '@books/shared';
-import type { PaperSize, SettingsView } from '@books/shared';
+import type { PaperSize, PrintDesign, SettingsView } from '@books/shared';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useMemo, useState } from 'react';
 import type { FormEvent } from 'react';
 
+import { InvoiceDesigner } from './InvoiceDesigner.js';
+import { PrintPreview } from './PrintPreview.js';
 import {
   SectionFooter,
   SettingsFormCard,
@@ -36,6 +38,7 @@ interface Values {
   footer: string;
   upiId: string;
   watermarkPendingReview: boolean;
+  design: PrintDesign;
 }
 
 function toValues(settings: SettingsView): Values {
@@ -51,6 +54,7 @@ function toValues(settings: SettingsView): Values {
     footer: p.footer ?? '',
     upiId: p.upiId ?? '',
     watermarkPendingReview: p.watermarkPendingReview,
+    design: p.design,
   };
 }
 
@@ -72,7 +76,7 @@ export interface EditPrintSettingsFormProps {
   canEdit: boolean;
 }
 
-/** T-0903 D6: how documents print. No preview (M5 renders documents). */
+/** T-0903 D6: how documents print, designed beside a live preview of an invoice. */
 export function EditPrintSettingsForm({ settings, canEdit }: EditPrintSettingsFormProps) {
   const { t } = useSettingsTranslation();
   const companyKey = useCompanyKey();
@@ -113,11 +117,8 @@ export function EditPrintSettingsForm({ settings, canEdit }: EditPrintSettingsFo
   const banner = bannerError(saver.error, BANK_REASONS, FIELDS);
   const paperOptions = paperSize.options.map((value) => ({ value, label: enumLabel(t, 'paperSize', value) }));
 
-  async function submit(event: FormEvent) {
-    event.preventDefault();
-    if (tooLong || upiInvalid) return;
-    await saver.save({
-      expectedVersion: settings.version,
+  const invalid = tooLong || upiInvalid;
+  const body = {
       paperSize: values.paperSize,
       showLogo: values.showLogo,
       showBankDetails: values.showBankDetails,
@@ -128,13 +129,19 @@ export function EditPrintSettingsForm({ settings, canEdit }: EditPrintSettingsFo
       footer: values.footer.trim() === '' ? null : values.footer,
       upiId: upiId === '' ? null : upiId,
       watermarkPendingReview: values.watermarkPendingReview,
-    });
+      design: values.design,
+  };
+
+  async function submit(event: FormEvent) {
+    event.preventDefault();
+    if (!invalid) await saver.save({ expectedVersion: settings.version, ...body });
   }
 
   const dirty = JSON.stringify(values) !== JSON.stringify(toValues(settings));
   const over = (len: number, max: number) => (len > max ? t('validation:code.TOO_LONG', { max }) : undefined);
 
   return (
+    <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(20rem,25rem)] xl:items-start">
     <SettingsFormCard
       onSubmit={(e) => void submit(e)}
       notices={
@@ -143,8 +150,14 @@ export function EditPrintSettingsForm({ settings, canEdit }: EditPrintSettingsFo
           {banner ? <Alert tone="danger" title={translateApiError(banner)} /> : null}
         </>
       }
-      footer={<SectionFooter busy={saver.busy} readOnly={!canEdit} disabled={tooLong || upiInvalid} dirty={dirty} />}
+      footer={<SectionFooter busy={saver.busy} readOnly={!canEdit} disabled={invalid} dirty={dirty} />}
     >
+
+      <FormSection title={t('settings:print.section.design')} description={t('settings:print.design.body')}>
+        <fieldset disabled={!canEdit}>
+          <InvoiceDesigner value={values.design} onChange={(design) => set('design', design)} disabled={!canEdit} />
+        </fieldset>
+      </FormSection>
 
       <FormSection title={t('settings:print.section.layout')}>
         <fieldset className="flex flex-col gap-4" disabled={!canEdit}>
@@ -252,5 +265,7 @@ export function EditPrintSettingsForm({ settings, canEdit }: EditPrintSettingsFo
       </FormSection>
 
     </SettingsFormCard>
+    <PrintPreview body={invalid ? null : body} />
+    </div>
   );
 }

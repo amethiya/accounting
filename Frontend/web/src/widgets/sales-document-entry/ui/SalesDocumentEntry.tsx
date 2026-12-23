@@ -10,6 +10,7 @@ import { LedgerCombobox } from '../../../entities/ledger/index.js';
 import type { LedgerOption } from '../../../entities/ledger/index.js';
 import { useFetchReviewStatus, useReviewerName } from '../../../entities/review-item/index.js';
 import {
+  SalesAgentCombobox,
   SalesCustomerCombobox,
   SalesIssuesBanner,
   SalesItemCombobox,
@@ -26,7 +27,7 @@ import {
   validateInvoice,
   validateTemplate,
 } from '../../../entities/sales-document/index.js';
-import type { FormErrors, SalesCustomerOption, SalesItemOption, SalesLineState, SalesTemplateHandle, SalesTemplateSeed } from '../../../entities/sales-document/index.js';
+import type { FormErrors, SalesAgentOption, SalesCustomerOption, SalesItemOption, SalesLineState, SalesTemplateHandle, SalesTemplateSeed } from '../../../entities/sales-document/index.js';
 import { QuantityCell, useAvailability } from '../../../entities/stock/index.js';
 import { IssueSalesDocumentDialog } from '../../../features/issue-sales-document/index.js';
 import { PostSalesDocumentDialog, usePostSalesDocument } from '../../../features/post-sales-document/index.js';
@@ -138,12 +139,13 @@ export function SalesDocumentEntry({
   const canSeeStock = usePermission('inventory.view');
   const editing = mode === 'edit' || reviewer;
   const invoice = type === 'sales_invoice';
-  const quotation = type === 'quotation';
+  /** A quotation and a proforma say until when their prices hold. */
+  const dated = type === 'quotation' || type === 'proforma_invoice';
   const challan = type === 'delivery_challan';
-  const orderType = type === 'quotation' || type === 'sales_order' || type === 'delivery_challan' ? type : null;
+  const orderType = invoice ? null : type;
   /** Invoices and challans move stock (hints, godowns); quotations and orders reserve nothing (T-1304 D4). */
   const stockType = invoice || challan;
-  // Who may post or issue directly: invoices and challans need `sales.approve`; quotations and orders `sales.create` (Q-SAL-13/14 A).
+  // Who may post or issue directly: invoices and challans need `sales.approve`; the others `sales.create` (Q-SAL-13/14 A).
   const issueKey = invoice || challan ? canApprove : canCreate;
   const draftAllowed = template ? false : reviewer ? true : mode === 'create' ? canCreate : canEdit;
   const postAllowed = !reviewer && !template && draftAllowed && directActionsAllowed && issueKey;
@@ -158,6 +160,8 @@ export function SalesDocumentEntry({
   const godowns = useGodownOptions(multiGodown, companyId);
   const godownOptions = useMemo(() => (godowns.data?.data ?? []).map((g) => ({ value: g.id, label: g.name })), [godowns.data]);
   const inherit = '__inherit__';
+  /** A recurring template carries no agent. A document that already names one shows it even after the feature is switched off. */
+  const showAgent = !template && (defaults?.features.salesAgents === true || Boolean(doc?.agent));
 
   // ------------------------------------------------------------------ form state
   const [customer, setCustomer] = useState<SalesCustomerOption | null>(
@@ -182,6 +186,7 @@ export function SalesDocumentEntry({
     doc?.salesLedger ? { id: doc.salesLedger.id, name: doc.salesLedger.name, groupName: '' } : templateSeed?.salesLedger ? { ...templateSeed.salesLedger, groupName: '' } : null,
   );
   const [godownId, setGodownId] = useState(doc?.godown?.id ?? templateSeed?.godownId ?? '');
+  const [agent, setAgent] = useState<SalesAgentOption | null>(doc?.agent ?? null);
   const [dueDays, setDueDays] = useState(templateSeed?.dueDays ?? '');
   const [moreOpen, setMoreOpen] = useState(false);
   const [lines, setLines] = useState<SalesLineState[]>(() => (doc ? linesFromDetail(doc) : templateSeed && templateSeed.lines.length > 0 ? templateSeed.lines : [newSalesLine()]));
@@ -312,6 +317,7 @@ export function SalesDocumentEntry({
     salesLedgerId: invoice && canSeeLedgers ? (salesLedger?.id ?? null) : null,
     godownId,
     multiGodown,
+    ...(showAgent ? { agent } : {}),
     lines,
   });
 
@@ -356,6 +362,7 @@ export function SalesDocumentEntry({
     }
     const built = validateInvoice(buildDraft());
     setErrors(built.errors);
+    if (built.errors['agentCommissionPercent']) setMoreOpen(true);
     if (!built.body) {
       setBanner(t('sales:entry.fixErrors'));
       return null;
@@ -586,7 +593,7 @@ export function SalesDocumentEntry({
               />
             </Field>
           ) : null}
-          {quotation ? (
+          {dated ? (
             <Field label={t('sales:entry.validUntil')} error={fieldError(errors['validUntil'])} id={`${baseId}-valid`}>
               <Input
                 id={`${baseId}-valid`}
@@ -692,6 +699,28 @@ export function SalesDocumentEntry({
                   placeholder={defaults?.salesLedger?.name ?? t('sales:entry.salesLedgerDefault')}
                 />
               </Field>
+            ) : null}
+            {showAgent ? (
+              <div className="grid grid-cols-[minmax(0,1fr)_8rem] gap-3">
+                <Field label={t('sales:agent.field')} error={fieldError(errors['agentId'])} id={`${baseId}-agent`}>
+                  <SalesAgentCombobox id={`${baseId}-agent`} value={agent} onChange={setAgent} companyId={companyId} disabled={disabled} />
+                </Field>
+                {agent ? (
+                  <Field label={t('sales:agent.commission')} error={fieldError(errors['agentCommissionPercent'])} id={`${baseId}-commission`}>
+                    <Input
+                      id={`${baseId}-commission`}
+                      inputMode="decimal"
+                      value={agent.commissionPercent}
+                      maxLength={8}
+                      disabled={disabled}
+                      autoComplete="off"
+                      className="text-right"
+                      onChange={(e) => setAgent({ ...agent, commissionPercent: e.target.value })}
+                      aria-invalid={Boolean(errors['agentCommissionPercent'])}
+                    />
+                  </Field>
+                ) : null}
+              </div>
             ) : null}
             {multiGodown && invoice ? (
               <Field label={t('sales:entry.godown')} id={`${baseId}-godown`}>

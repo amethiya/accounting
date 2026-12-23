@@ -89,7 +89,8 @@
     "receipt": "रसीद",
     "payment": "भुगतान",
     "contra": "कॉन्ट्रा एंट्री",
-    "other": "दस्तावेज़"
+    "other": "दस्तावेज़",
+    "proforma_invoice": "प्रोफॉर्मा"
   },
   "text": {
     "review_submitted": "{{document}} आपकी समीक्षा की प्रतीक्षा में है",

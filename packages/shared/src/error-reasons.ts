@@ -388,6 +388,13 @@ export const ERROR_REASONS = [
   'SALES_RECURRING_SCHEDULE_INVALID',
   'SALES_RECURRING_TEMPLATE_INVALID',
   'SALES_PDF_UNAVAILABLE',
+  'SALES_AGENT_NOT_FOUND',
+  'SALES_AGENT_NAME_TAKEN',
+  'SALES_PACKING_NOT_ALLOWED',
+  'SALES_PACKING_LINE_INVALID',
+  'SALES_PACKING_BOX_OVERLAP',
+  'SALES_PACKING_EXCEEDS_QUANTITY',
+  'SALES_PACKING_EMPTY',
   // M23 — sharing
   'SALES_SHARE_NOT_SHAREABLE',
   'SALES_SHARE_INVALID',
@@ -906,6 +913,9 @@ export interface ReasonsWithParams {
   SALES_DOCUMENT_HAS_DEPENDENTS: { documentType: string; count: number };
   SALES_CREDIT_NOTE_EXCEEDS_INVOICE: { lineNo: number; remaining: string };
   SALES_CREDIT_NOTE_LINE_MISMATCH: { lineNo: number };
+  SALES_PACKING_LINE_INVALID: { box: number };
+  SALES_PACKING_BOX_OVERLAP: { box: number };
+  SALES_PACKING_EXCEEDS_QUANTITY: { lineNo: number; quantity: string; packed: string };
   SALES_RECURRING_STATE_INVALID: { status: string; action: string };
   SALES_RECURRING_TEMPLATE_INVALID: { reason: string };
   PURCHASE_DOCUMENT_STATE_INVALID: { status: string; action: string };

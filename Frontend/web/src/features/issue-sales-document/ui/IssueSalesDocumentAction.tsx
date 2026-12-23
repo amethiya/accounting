@@ -7,9 +7,10 @@ import { useSalesTranslation } from '../../../shared/i18n/index.js';
 import { Button, Can, toast } from '../../../shared/ui/index.js';
 import { useIssueSalesDocument } from '../model/useIssueSalesDocument.js';
 
-/** Who may issue directly: quotation and order need `sales.create` (Q-SAL-14 A); a challan moves stock and needs `sales.approve` (Q-SAL-13 A). */
+/** Who may issue directly: quotation, proforma and order need `sales.create` (Q-SAL-14 A); a challan moves stock and needs `sales.approve` (Q-SAL-13 A). */
 export const ISSUE_PERMISSION = {
   quotation: 'sales.create',
+  proforma_invoice: 'sales.create',
   sales_order: 'sales.create',
   delivery_challan: 'sales.approve',
 } as const satisfies Record<SalesOrderLikeType, 'sales.create' | 'sales.approve'>;

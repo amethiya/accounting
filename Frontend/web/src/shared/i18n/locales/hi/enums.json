@@ -204,7 +204,8 @@
     "stock_adjustment": "Stock adjustments",
     "receipt": "Receipts",
     "payment": "Payments",
-    "contra": "Contra entries"
+    "contra": "Contra entries",
+    "proforma_invoice": "प्रोफॉर्मा"
   },
   "companyFeature": {
     "quotations": "Quotations",
@@ -224,7 +225,9 @@
     "procurement": "खरीद प्रक्रिया",
     "manufacturing": "उत्पादन",
     "pos": "दुकान बिलिंग (POS)",
-    "multi_currency": "विदेशी मुद्रा"
+    "multi_currency": "विदेशी मुद्रा",
+    "proforma_invoices": "प्रोफॉर्मा",
+    "sales_agents": "एजेंट और दलाल"
   },
   "paperSize": {
     "a4": "A4",
@@ -332,6 +335,12 @@
       "pending": "इनवॉइस नहीं बना",
       "partial": "आंशिक इनवॉइस",
       "invoiced": "इनवॉइस बन गया"
+    },
+    "proforma_invoice": {
+      "open": "खुला",
+      "partial": "आंशिक इनवॉइस",
+      "invoiced": "इनवॉइस हुआ",
+      "expired": "समय सीमा समाप्त"
     }
   },
   "salesDocStatus": {

@@ -198,7 +198,8 @@
     "fx_rate": "Exchange rate",
     "fx_lut": "Letter of undertaking",
     "customer_upload": "Customer paper",
-    "portal_login": "Customer login"
+    "portal_login": "Customer login",
+    "sales_agent": "Agent"
   },
   "action": {
     "auth_login": "Signed in",
@@ -324,7 +325,11 @@
     "portal_login_created": "Customer login made",
     "portal_login_reset": "Customer password reset",
     "portal_login_turned_off": "Customer login turned off",
-    "portal_login_turned_on": "Customer login turned on"
+    "portal_login_turned_on": "Customer login turned on",
+    "sales_agent_created": "Agent added",
+    "sales_agent_updated": "Agent changed",
+    "sales_document_agent_set": "Agent set on an invoice",
+    "sales_packing_list_saved": "Packing list saved"
   },
   "field": {
     "gstin": "GSTIN",

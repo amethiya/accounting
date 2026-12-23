@@ -1,5 +1,6 @@
 import {
   createChallanBody,
+  createProformaBody,
   createQuotationBody,
   createSalesOrderBody,
   orderCloseBody,
@@ -13,6 +14,7 @@ import {
   salesWriteResponse,
   issueDocumentBody,
   updateChallanBody,
+  updateProformaBody,
   updateQuotationBody,
   updateSalesOrderBody,
 } from '@books/shared';
@@ -25,7 +27,7 @@ import './sales.orders.review.js';
 import type { FastifyPluginAsyncZod } from '../../common/http.js';
 
 /**
- * Quotations, orders and challans, `/api/v1/sales/{quotations,orders,challans}` (T-1304). Every
+ * Quotations, proforma invoices, orders and challans, `/api/v1/sales/{quotations,proformas,orders,challans}` (T-1304). Every
  * `requiredPermission` is written out literally at the call site so the `onRoute` enumeration sees
  * a real declaration per route (a route without one denies). Issuing a challan needs `sales.approve`
  * (it moves stock, Q-SAL-13 A); quotations and orders issue with `sales.create` (Q-SAL-14 A). No
@@ -48,6 +50,16 @@ export const salesOrdersRoutes: FastifyPluginAsyncZod = async (app) => {
   app.post('/sales/quotations/:id/discard', { config: { requiredPermission: 'sales.edit' }, preValidation, schema: { tags, params: salesIdParams, body: salesExpectedVersionBody, response: { 200: documentResult } } }, q.discard);
   app.post('/sales/quotations/:id/void', { config: { requiredPermission: 'sales.delete' }, preValidation, schema: { tags, params: salesIdParams, body: salesVoidBody, response: ok } }, q.voidDocument);
   app.post('/sales/quotations/:id/outcome', { config: { requiredPermission: 'sales.edit' }, preValidation, schema: { tags, params: salesIdParams, body: quotationOutcomeBody, response: { 200: documentResult } } }, controller.setOutcome);
+
+  // ------------------------------------------------------------------ proforma invoices
+  const p = controller.proformaController;
+  app.get('/sales/proformas', { config: { requiredPermission: 'sales.view' }, preValidation, schema: { tags, querystring: salesOrderLikeListQuery, response: { 200: salesInvoiceListResponse } } }, p.list);
+  app.get('/sales/proformas/:id', { config: { requiredPermission: 'sales.view' }, preValidation, schema: { tags, params: salesIdParams, response: { 200: salesDocumentDetail } } }, p.get);
+  app.post('/sales/proformas', { config: { requiredPermission: 'sales.create' }, preValidation, schema: { tags, body: createProformaBody, response: created } }, p.create);
+  app.put('/sales/proformas/:id', { config: { requiredPermission: 'sales.edit' }, preValidation, schema: { tags, params: salesIdParams, body: updateProformaBody, response: ok } }, p.update);
+  app.post('/sales/proformas/:id/issue', { config: { requiredPermission: 'sales.create' }, preValidation, schema: { tags, params: salesIdParams, body: issueDocumentBody, response: ok } }, p.issue);
+  app.post('/sales/proformas/:id/discard', { config: { requiredPermission: 'sales.edit' }, preValidation, schema: { tags, params: salesIdParams, body: salesExpectedVersionBody, response: { 200: documentResult } } }, p.discard);
+  app.post('/sales/proformas/:id/void', { config: { requiredPermission: 'sales.delete' }, preValidation, schema: { tags, params: salesIdParams, body: salesVoidBody, response: ok } }, p.voidDocument);
 
   // ----------------------------------------------------------------- sales orders
   const o = controller.orderController;

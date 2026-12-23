@@ -16,6 +16,7 @@ import {
 } from '@books/shared';
 import { Decimal } from 'decimal.js';
 
+import * as agentsRepo from './sales.agents.repository.js';
 import { computeForSave, addDaysIso } from './sales.compute.js';
 import * as repo from './sales.documents.repository.js';
 import { conversionIssues, consumptionByType, linksFor, lockSourceDocuments, resolveSources } from './sales.links.js';
@@ -233,6 +234,9 @@ export async function prepare(ctx: SalesCtx, spec: SalesTypeSpec, body: SalesBod
     };
   });
 
+  const agent = body.agentId ? await agentsRepo.findAgent(ctx.client, ctx.companyId, body.agentId) : null;
+  if (body.agentId && !agent) throw new AppError('SALES_AGENT_NOT_FOUND');
+
   const t = computed.totals;
   const header: repo.HeaderWrite = {
     date: body.date,
@@ -257,6 +261,8 @@ export async function prepare(ctx: SalesCtx, spec: SalesTypeSpec, body: SalesBod
     customerReferenceDate: body.customerReferenceDate || null,
     notes: body.notes || null,
     terms: body.terms || null,
+    agentId: agent?.id ?? null,
+    agentCommissionPercent: agent ? (body.agentCommissionPercent ?? agent.commissionPercent) : null,
     grossTotal: t.grossTotal,
     discountTotal: t.discountTotal,
     taxableTotal: t.taxableTotal,
@@ -272,7 +278,7 @@ export async function prepare(ctx: SalesCtx, spec: SalesTypeSpec, body: SalesBod
 
 // ---------------------------------------------------------------------- audit
 
-type AuditStep = 'created' | 'updated' | 'issued' | 'posted' | 'discarded' | 'voided' | 'closed' | 'reopened' | 'outcome_set';
+type AuditStep = 'agent_set' | 'created' | 'updated' | 'issued' | 'posted' | 'discarded' | 'voided' | 'closed' | 'reopened' | 'outcome_set';
 const AUDIT: Record<AuditStep, string> = {
   created: AUDIT_ACTIONS.SALES_DOCUMENT_CREATED,
   updated: AUDIT_ACTIONS.SALES_DOCUMENT_UPDATED,
@@ -282,6 +288,7 @@ const AUDIT: Record<AuditStep, string> = {
   voided: AUDIT_ACTIONS.SALES_DOCUMENT_VOIDED,
   closed: AUDIT_ACTIONS.SALES_DOCUMENT_CLOSED,
   reopened: AUDIT_ACTIONS.SALES_DOCUMENT_REOPENED,
+  agent_set: AUDIT_ACTIONS.SALES_DOCUMENT_AGENT_SET,
   outcome_set: AUDIT_ACTIONS.SALES_DOCUMENT_OUTCOME_SET,
 };
 
@@ -681,6 +688,8 @@ export async function getDetail(ctx: SalesCtx, spec: SalesTypeSpec, id: string, 
   const copiedFrom = header.copiedFromId ? (await repo.findHeader(ctx.client, ctx.companyId, header.copiedFromId)) : null;
   const original = header.originalInvoiceId ? await repo.findHeader(ctx.client, ctx.companyId, header.originalInvoiceId) : null;
 
+  const agent = header.agentId ? await agentsRepo.findAgent(ctx.client, ctx.companyId, header.agentId) : null;
+
   const issues = opts.issues ?? (header.status === 'draft' ? await validate(ctx, spec, header, lines, 'draft', env) : { blocking: [], warnings: [] });
   const canApprove = ctx.permissions.has('sales.approve');
   const voucherPreview = canApprove && header.status === 'draft' ? await previewOf(ctx, spec, header, env) : null;
@@ -763,6 +772,7 @@ export async function getDetail(ctx: SalesCtx, spec: SalesTypeSpec, id: string, 
     creditNoteKind: header.creditNoteKind,
     reason: header.reason,
     recurringProfileId: header.recurringProfileId,
+    agent: agent ? { id: agent.id, name: agent.name, commissionPercent: new Decimal(header.agentCommissionPercent ?? 0).toString() } : null,
   };
 }
 
@@ -809,6 +819,8 @@ export async function getDefaults(ctx: SalesCtx): Promise<SalesDefaultsView> {
     defaultGodown: godown ? { id: godown.id, name: godown.name } : null,
     features: {
       quotations: await flag('quotations'),
+      proformaInvoices: await flag('proforma_invoices'),
+      salesAgents: await flag('sales_agents'),
       salesOrders: await flag('sales_orders'),
       deliveryChallans: await flag('delivery_challans'),
       recurringInvoices: await flag('recurring_invoices'),

@@ -2,6 +2,8 @@ import { useQuery } from '@tanstack/react-query';
 
 import { keepPreviousAccountingData } from '../../../shared/api/accounting.js';
 import {
+  getAgentSales,
+  getAgentSummary,
   getCustomerSummary,
   getExpenseCategorySummary,
   getExpenseRegister,
@@ -60,3 +62,5 @@ export const useStatementCategorySummary = (p: P<typeof getStatementCategorySumm
   useRegister('statement-category-summary', p, getStatementCategorySummary, enabled);
 export const useInterestChargesSummary = (p: P<typeof getInterestChargesSummary>, enabled = true) =>
   useRegister('interest-charges-summary', p, getInterestChargesSummary, enabled);
+export const useAgentSummary = (p: P<typeof getAgentSummary>, enabled = true) => useRegister('agent-summary', p, getAgentSummary, enabled);
+export const useAgentSales = (p: P<typeof getAgentSales>, enabled = true) => useRegister('agent-sales', p, getAgentSales, enabled);

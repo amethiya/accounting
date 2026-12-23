@@ -1,7 +1,7 @@
-import { salesIdParams } from '@books/shared';
+import { printPreviewBody, printPreviewResponse, salesIdParams } from '@books/shared';
 import { z } from 'zod';
 
-import { makePdfHandler } from './pdf/sales.pdf.controller.js';
+import { makePdfHandler, packingListPdf, printPreview } from './pdf/sales.pdf.controller.js';
 import { companyGuard } from './sales.documents.controller.js';
 import type { FastifyPluginAsyncZod } from '../../common/http.js';
 import { closePdfBrowser } from '../../lib/pdf.js';
@@ -38,6 +38,22 @@ export const salesPdfRoutes: FastifyPluginAsyncZod = async (app) => {
     '/sales/quotations/:id/pdf',
     { config: { requiredPermission: 'sales.print' }, preValidation, schema: { tags, params, querystring: plainQuery } },
     makePdfHandler('quotation'),
+  );
+  app.get(
+    '/sales/proformas/:id/pdf',
+    { config: { requiredPermission: 'sales.print' }, preValidation, schema: { tags, params, querystring: plainQuery } },
+    makePdfHandler('proforma_invoice'),
+  );
+  app.get(
+    '/sales/documents/:id/packing-list/pdf',
+    { config: { requiredPermission: 'sales.print' }, preValidation, schema: { tags, params, querystring: plainQuery } },
+    packingListPdf,
+  );
+  // The invoice designer lives in Settings, so whoever may see the print settings may see what they do.
+  app.post(
+    '/sales/print-preview',
+    { config: { requiredPermission: 'settings.view' }, preValidation, schema: { tags, body: printPreviewBody, response: { 200: printPreviewResponse } } },
+    printPreview,
   );
   app.get(
     '/sales/orders/:id/pdf',

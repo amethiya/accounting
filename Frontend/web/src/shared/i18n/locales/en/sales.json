@@ -9,7 +9,9 @@
       "challans": "Challans",
       "creditNotes": "Credit notes",
       "recurring": "Recurring",
-      "clientFees": "Client fees"
+      "clientFees": "Client fees",
+      "proformas": "Proforma invoices",
+      "agents": "Agents"
     }
   },
   "list": {
@@ -130,7 +132,8 @@
         "sales_invoice": "Invoice lines",
         "quotation": "Quotation lines",
         "sales_order": "Order lines",
-        "delivery_challan": "Challan lines"
+        "delivery_challan": "Challan lines",
+        "proforma_invoice": "Proforma invoice lines"
       },
       "godownInheritDispatch": "Dispatch godown",
       "fromSource": "from {{number}}"
@@ -142,7 +145,8 @@
       "sales_invoice": "Invoice date",
       "quotation": "Quotation date",
       "sales_order": "Order date",
-      "delivery_challan": "Challan date"
+      "delivery_challan": "Challan date",
+      "proforma_invoice": "Proforma invoice date"
     },
     "dueDays": "Due in (days)",
     "dueDaysPlaceholder": "Customer or company terms",
@@ -191,14 +195,16 @@
       "quotation": "Cancel this quotation?",
       "sales_order": "Cancel this sales order?",
       "delivery_challan": "Cancel this delivery challan?",
-      "credit_note": "Cancel this credit note?"
+      "credit_note": "Cancel this credit note?",
+      "proforma_invoice": "Cancel this proforma invoice?"
     },
     "body": {
       "sales_invoice": "Invoice {{number}} stays in your register as cancelled. Its entry in the books is reversed and the stock comes back. This cannot be undone.",
       "quotation": "Quotation {{number}} stays in your register as cancelled and can no longer be converted. This cannot be undone.",
       "sales_order": "Sales order {{number}} stays in your register as cancelled. It cannot be cancelled while challans or invoices made from it are still live. This cannot be undone.",
       "delivery_challan": "Challan {{number}} stays in your register as cancelled and the stock it took out comes back. If an invoice was made from it, cancel that invoice first. This cannot be undone.",
-      "credit_note": "Credit note {{number}} stays in your register as cancelled. Its entry in the books is reversed and any stock it brought back goes out again. This cannot be undone."
+      "credit_note": "Credit note {{number}} stays in your register as cancelled. Its entry in the books is reversed and any stock it brought back goes out again. This cannot be undone.",
+      "proforma_invoice": "Proforma invoice {{number}} stays in your register as cancelled and can no longer be converted. This cannot be undone."
     },
     "reason": "Reason for cancelling",
     "confirm": {
@@ -206,7 +212,8 @@
       "quotation": "Cancel quotation",
       "sales_order": "Cancel order",
       "delivery_challan": "Cancel challan",
-      "credit_note": "Cancel credit note"
+      "credit_note": "Cancel credit note",
+      "proforma_invoice": "Cancel proforma invoice"
     },
     "consequences": {
       "sales_invoice": "The invoice is reversed in the books and the stock comes back.",
@@ -214,7 +221,8 @@
       "sales_order": "It cannot be cancelled while challans or invoices made from it are still live.",
       "delivery_challan": "The stock it took out comes back.",
       "credit_note": "Its entry in the books is reversed and any stock it brought back goes out again.",
-      "register": "The number stays in your register as cancelled. This cannot be undone."
+      "register": "The number stays in your register as cancelled. This cannot be undone.",
+      "proforma_invoice": "The proforma invoice can no longer be converted."
     }
   },
   "discard": {
@@ -245,7 +253,8 @@
       "quotation": "Quotation cancelled",
       "sales_order": "Order cancelled",
       "delivery_challan": "Challan cancelled",
-      "credit_note": "Credit note cancelled"
+      "credit_note": "Credit note cancelled",
+      "proforma_invoice": "Proforma invoice cancelled"
     },
     "discarded": "Draft discarded",
     "copied": "Copied to a new draft",
@@ -256,7 +265,8 @@
     "issued": {
       "quotation": "Quotation {{number}} issued",
       "sales_order": "Sales order {{number}} issued",
-      "delivery_challan": "Challan {{number}} issued"
+      "delivery_challan": "Challan {{number}} issued",
+      "proforma_invoice": "Proforma invoice {{number}} issued"
     },
     "outcome": {
       "open": "Quotation reopened",
@@ -368,7 +378,8 @@
         "sales_order": "Sales order",
         "delivery_challan": "Delivery challan",
         "sales_invoice": "Invoice",
-        "credit_note": "Credit note"
+        "credit_note": "Credit note",
+        "proforma_invoice": "Proforma invoice"
       },
       "status": {
         "draft": "Draft",
@@ -387,14 +398,16 @@
     "title": {
       "quotation": "Issue this quotation?",
       "sales_order": "Issue this sales order?",
-      "delivery_challan": "Issue this delivery challan?"
+      "delivery_challan": "Issue this delivery challan?",
+      "proforma_invoice": "Issue this proforma invoice?"
     },
     "warning": "Issuing gives the document its number. Numbered documents cannot be edited — cancel and re-issue instead.",
     "reviewTitle": "This document needs review first",
     "reviewBody": {
       "quotation": "Review is switched on for quotations, so it cannot be issued directly. Submit it for review instead.",
       "sales_order": "Review is switched on for sales orders, so it cannot be issued directly. Submit it for review instead.",
-      "delivery_challan": "Review is switched on for delivery challans, so it cannot be issued directly. Submit it for review instead."
+      "delivery_challan": "Review is switched on for delivery challans, so it cannot be issued directly. Submit it for review instead.",
+      "proforma_invoice": "Review is switched on for proforma invoices, so it cannot be issued directly. Submit it for review instead."
     },
     "customer": "Customer",
     "date": "Date",
@@ -409,7 +422,8 @@
     "confirm": {
       "quotation": "Issue quotation",
       "sales_order": "Issue sales order",
-      "delivery_challan": "Issue challan"
+      "delivery_challan": "Issue challan",
+      "proforma_invoice": "Issue proforma invoice"
     }
   },
   "closeOrder": {
@@ -424,7 +438,8 @@
     "title": {
       "sales_order": "Convert to sales order",
       "delivery_challan": "Create delivery challan",
-      "sales_invoice": "Create invoice"
+      "sales_invoice": "Create invoice",
+      "proforma_invoice": "Create proforma invoice"
     },
     "body": "Choose how much of each line to carry over. The remaining quantity is filled in. Enter 0 to leave a line out.",
     "nothingLeft": "Nothing is left to convert on this document.",
@@ -439,7 +454,8 @@
     "confirm": {
       "sales_order": "Create sales order",
       "delivery_challan": "Create challan",
-      "sales_invoice": "Create invoice"
+      "sales_invoice": "Create invoice",
+      "proforma_invoice": "Create proforma invoice"
     },
     "draftMade": "Draft created from the source document. Check it, then issue or post it.",
     "invoiceChallans_one": "Create invoice from {{count}} challan",
@@ -449,7 +465,9 @@
       "quotationToInvoice": "Convert to invoice",
       "orderToChallan": "Create challan",
       "orderToInvoice": "Create invoice",
-      "challanToInvoice": "Create invoice"
+      "challanToInvoice": "Create invoice",
+      "quotationToProforma": "Create proforma invoice",
+      "proformaToInvoice": "Create invoice"
     },
     "blocked": {
       "closed": "This order is closed. Reopen it to convert it.",
@@ -976,5 +994,135 @@
       "title": "This link does not work any more",
       "body": "It may have expired or been turned off. Ask the business that sent it for a new one."
     }
+  },
+  "proforma": {
+    "type": "Proforma invoice",
+    "what": "the proforma invoice",
+    "back": "Back to proforma invoices",
+    "backToDocument": "Back to the proforma invoice",
+    "title": {
+      "new": "New proforma invoice",
+      "edit": "Edit proforma invoice"
+    },
+    "description": {
+      "new": "A bill sent before the sale, so the customer can approve it or pay in advance. It is not a tax invoice and does not touch your books.",
+      "edit": "Change the proforma invoice, then save it."
+    },
+    "issuedAs": "Issued as {{number}}.",
+    "cancelled": {
+      "title": "This proforma invoice was cancelled",
+      "body": "Reason: {{reason}}"
+    },
+    "field": {
+      "derived": "Outcome",
+      "issuedAt": "Issued or submitted"
+    },
+    "col": {
+      "fulfilled": "Invoiced"
+    },
+    "toast": {
+      "saved": "Proforma invoice saved",
+      "stale": "This proforma invoice was changed by someone else. It has been reloaded."
+    },
+    "list": {
+      "description": "Bills sent before the sale, for approval, advance payment or customs papers.",
+      "new": "New proforma invoice",
+      "searchPlaceholder": "Search number or customer",
+      "what": "the proforma invoices",
+      "emptyTitle": "No proforma invoices yet",
+      "emptyBody": "Create your first proforma invoice to see it here.",
+      "noMatch": "No proforma invoices match",
+      "derivedColumn": "Outcome",
+      "derivedFilter": "Outcome",
+      "allDerived": "Any outcome"
+    }
+  },
+  "agent": {
+    "field": "Agent",
+    "commission": "Commission (%)",
+    "commissionHint": "Worked out on the amount before GST. It is for your report only and is not printed on the invoice.",
+    "percent": "{{percent}}% commission",
+    "withRate": "{{name}} ({{percent}}%)",
+    "placeholder": "Who brought this sale?",
+    "none": "No agent found",
+    "set": "Set agent",
+    "change": "Change agent",
+    "setBody": "Record who brought this sale. The invoice and its amounts stay the same."
+  },
+  "agents": {
+    "title": "Agents and brokers",
+    "body": "People who bring you sales, and the commission you usually give them.",
+    "add": "Add agent",
+    "edit": "Edit agent",
+    "name": "Name",
+    "phone": "Phone",
+    "email": "Email",
+    "notes": "Notes",
+    "usualCommission": "Usual commission (%)",
+    "usualCommissionHint": "Filled in when you pick this agent on an invoice. You can change it on each invoice.",
+    "active": "Active",
+    "activeHint": "Turn off to stop offering this agent on new invoices. Old invoices keep the name.",
+    "invoices": "Invoices",
+    "status": "Status",
+    "statusOf": {
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "search": "Search by name or phone",
+    "empty": "No agents yet. Add the people who bring you sales.",
+    "noMatch": "No agents match",
+    "report": "Sales by agent"
+  },
+  "packing": {
+    "open": "Packing list",
+    "title": "Packing list",
+    "back": "Back to {{number}}",
+    "download": "Download PDF",
+    "saveFirst": "Save your changes before downloading.",
+    "saved": "Packing list saved",
+    "save": "Save packing list",
+    "emptyTitle": "No boxes yet",
+    "emptyBody": "Add a box and say what goes in it. Boxes packed the same way can share one row, such as boxes 1 to 5.",
+    "addBox": "Add box",
+    "packRest": "Put everything left in one box",
+    "notes": "Notes",
+    "notesHint": "Printed at the end of the packing list.",
+    "toPack": "What is packed",
+    "progress": {
+      "open": "{{packed}} of {{quantity}} {{unit}} packed",
+      "done": "All {{quantity}} {{unit}} packed",
+      "over": "{{packed}} {{unit}} packed, but only {{quantity}} on the document"
+    },
+    "totals": "Totals",
+    "totalBoxes": "Boxes",
+    "net": "Net weight",
+    "gross": "Gross weight",
+    "volume": "Volume",
+    "kg": "{{value}} kg",
+    "cbm": "{{value}} cubic metres",
+    "boxOne": "Box {{from}}",
+    "boxMany": "Boxes {{from}} to {{to}} ({{count}})",
+    "removeBox": "Remove {{label}}",
+    "from": "From box no.",
+    "to": "To box no.",
+    "package": "Packed in",
+    "type": {
+      "box": "Box",
+      "carton": "Carton",
+      "bag": "Bag",
+      "pallet": "Pallet",
+      "drum": "Drum",
+      "bundle": "Bundle"
+    },
+    "contents": "What is inside each box",
+    "item": "Item",
+    "perBox": "Quantity in each box",
+    "length": "Length (cm)",
+    "width": "Width (cm)",
+    "height": "Height (cm)",
+    "netOne": "Net weight of one (kg)",
+    "grossOne": "Gross weight of one (kg)",
+    "marks": "Marks on the box",
+    "marksHint": "For example the buyer's name and port."
   }
 }

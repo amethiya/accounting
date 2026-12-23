@@ -1,3 +1,4 @@
+export * from './AgentReportPages.js';
 export * from './ReportsCentrePage.js';
 export * from './CashBankBookPages.js';
 export * from './JournalRegisterPage.js';

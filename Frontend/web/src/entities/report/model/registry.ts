@@ -33,6 +33,8 @@ export const REPORT_REGISTRY: Partial<Record<ReportKey, ReportRegistryEntry>> = 
   entry('sales_returns_register', '/reports/sales-returns'),
   entry('item_wise_sales', '/reports/item-wise-sales'),
   entry('customer_summary', '/reports/customer-summary'),
+  entry('agent_summary', '/reports/agent-summary'),
+  entry('agent_sales', '/reports/agent-sales'),
   entry('quotation_register', '/reports/quotation-register'),
   entry('purchase_register', '/reports/purchase-register'),
   entry('purchase_returns_register', '/reports/purchase-returns'),

@@ -15,7 +15,7 @@ import * as core from './sales.documents.service.js';
 import { INVOICE_SPEC } from './sales.invoices.service.js';
 import { ALLOWED_TARGETS, lockSourceDocuments, remainingForSourceLines } from './sales.links.js';
 import * as ordersRepo from './sales.orders.repository.js';
-import { assertFeature, CHALLAN_SPEC, SALES_ORDER_SPEC } from './sales.orders.service.js';
+import { assertFeature, CHALLAN_SPEC, PROFORMA_SPEC, SALES_ORDER_SPEC } from './sales.orders.service.js';
 import type { SalesCtx, SalesTypeSpec } from './sales.types.js';
 import { AppError } from '../../common/errors.js';
 
@@ -27,6 +27,7 @@ import { AppError } from '../../common/errors.js';
  */
 
 const TARGET_SPEC: Readonly<Record<ConversionTargetType, SalesTypeSpec>> = {
+  proforma_invoice: PROFORMA_SPEC,
   sales_order: SALES_ORDER_SPEC,
   delivery_challan: CHALLAN_SPEC,
   sales_invoice: INVOICE_SPEC,
@@ -115,6 +116,8 @@ export async function convert(ctx: SalesCtx, body: ConversionBody): Promise<{ id
     customerReferenceDate: first.customerReferenceDate,
     notes: first.notes,
     terms: first.terms,
+    agentId: first.agentId,
+    agentCommissionPercent: first.agentCommissionPercent,
     lines,
   });
 

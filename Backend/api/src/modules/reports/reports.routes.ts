@@ -19,6 +19,10 @@ import {
   expenseRegisterResponse,
   expenseCategorySummaryQuery,
   expenseCategorySummaryResponse,
+  agentSalesQuery,
+  agentSalesResponse,
+  agentSummaryQuery,
+  agentSummaryResponse,
   customerSummaryQuery,
   customerSummaryResponse,
   itemWiseSalesQuery,
@@ -141,6 +145,16 @@ export const reportsRoutes: FastifyPluginAsyncZod = async (app) => {
     '/reports/quotation-register',
     { config: { requiredPermission: 'reports.view' }, preValidation, schema: { tags, querystring: quotationRegisterQuery, response: { 200: quotationRegisterResponse } } },
     controller.makeRunHandler('quotation_register'),
+  );
+  app.get(
+    '/reports/agent-summary',
+    { config: { requiredPermission: 'reports.view' }, preValidation, schema: { tags, querystring: agentSummaryQuery, response: { 200: agentSummaryResponse } } },
+    controller.makeRunHandler('agent_summary'),
+  );
+  app.get(
+    '/reports/agent-sales',
+    { config: { requiredPermission: 'reports.view' }, preValidation, schema: { tags, querystring: agentSalesQuery, response: { 200: agentSalesResponse } } },
+    controller.makeRunHandler('agent_sales'),
   );
 
   // T-1707: purchase registers. Declared key is the first view key; `reports.access.ts` adds `purchase.view`.

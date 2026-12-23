@@ -159,6 +159,48 @@ const ROWS: Row[] = [
     },
   },
   {
+    key: 'agent_summary', route: '/reports/agent-summary', module: 'sales', related: ['web.sales.agents', 'web.reports.agent_sales'],
+    en: {
+      title: 'Agent summary',
+      description: 'Sales, returns and commission for each agent over a period.',
+      synonyms: ['agent wise sales', 'sales by agent', 'broker report', 'commission report', 'brokerage report', 'salesman report'],
+      guide: {
+        steps: ['Open Reports, then Agent summary.', 'Pick a period.', 'Read sales, returns, net sales and commission for each agent.', 'Choose an agent to see each bill.', EXPORT_EN],
+        tips: ['Amounts are before GST. Sales without an agent are shown in one row.'],
+      },
+    },
+    hi: {
+      title: 'एजेंट सारांश',
+      description: 'किसी अवधि में हर एजेंट की बिक्री, वापसी और कमीशन।',
+      synonyms: ['एजेंट सारांश', 'agent wise bikri', 'dalali report', 'कमीशन रिपोर्ट', 'दलाली रिपोर्ट'],
+      guide: {
+        steps: ['रिपोर्ट खोलें, फिर एजेंट सारांश।', 'अवधि चुनें।', 'हर एजेंट की बिक्री, वापसी, शुद्ध बिक्री और कमीशन पढ़ें।', 'हर बिल देखने के लिए एजेंट चुनें।', EXPORT_HI],
+        tips: ['रकम GST से पहले की है।'],
+      },
+    },
+  },
+  {
+    key: 'agent_sales', route: '/reports/agent-sales', module: 'sales', related: ['web.sales.agents', 'web.reports.agent_summary'],
+    en: {
+      title: 'Agent sales',
+      description: 'Every bill an agent brought, and the commission on each.',
+      synonyms: ['agent bill wise report', 'bills by agent', 'broker bills', 'commission by bill', 'agent statement'],
+      guide: {
+        steps: ['Open Reports, then Agent sales.', 'Pick a period and an agent.', 'Read the amount before GST, the rate and the commission on each bill.', 'Choose a number to open the bill.', EXPORT_EN],
+        tips: ['A return is shown as a minus amount and lowers the commission.'],
+      },
+    },
+    hi: {
+      title: 'एजेंट की बिक्री',
+      description: 'एजेंट का लाया हर बिल और उस पर कमीशन।',
+      synonyms: ['एजेंट के बिल', 'agent ke bill', 'bill wise dalali', 'बिल वार कमीशन'],
+      guide: {
+        steps: ['रिपोर्ट खोलें, फिर एजेंट की बिक्री।', 'अवधि और एजेंट चुनें।', 'हर बिल की GST से पहले की रकम, दर और कमीशन पढ़ें।', 'बिल खोलने के लिए नंबर चुनें।', EXPORT_HI],
+        tips: ['वापसी घटाव में दिखती है और कमीशन घटाती है।'],
+      },
+    },
+  },
+  {
     key: 'quotation_register', route: '/reports/quotation-register', module: 'sales', related: ['web.sales.quotations', 'web.sales.invoices'],
     en: {
       title: 'Quotation register',

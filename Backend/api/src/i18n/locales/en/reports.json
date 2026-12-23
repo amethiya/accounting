@@ -35,7 +35,9 @@
     "balance_confirmation": "Balance Confirmation",
     "cash_flow": "Cash Flow Statement",
     "statement_category_summary": "Bank Statement Summary by Group",
-    "interest_charges_summary": "Interest & Charges Summary"
+    "interest_charges_summary": "Interest & Charges Summary",
+    "agent_summary": "Sales by Agent",
+    "agent_sales": "Agent Sales, Bill by Bill"
   },
   "col": {
     "date": "Date",
@@ -174,7 +176,10 @@
     "linkedTo": "Linked to",
     "transactions": "Transactions",
     "posted": "Posted",
-    "net": "Net"
+    "net": "Net",
+    "agent": "Agent",
+    "commission": "Commission",
+    "commissionPercent": "Commission %"
   },
   "row": {
     "opening": "Opening balance",
@@ -293,7 +298,8 @@
       "monthly": "Monthly"
     },
     "dueDate": "Due date",
-    "docDate": "Document date"
+    "docDate": "Document date",
+    "noAgent": "No agent"
   },
   "voucherType": {
     "journal": "Journal",
@@ -322,7 +328,8 @@
     "roundOffExcluded": "Some expenses carry a round-off. Category totals are line totals and leave the round-off out.",
     "onAccountNote": "On account is the party ledger balance less the open documents: advances, receipts and payments not matched to a bill, and opening balances. It is not aged.",
     "asOfReallocated": "Settlements that were moved to another document are shown against their current document, not as they stood on this date.",
-    "cashFlowUnclassified": "Some ledgers are in your own account groups and were counted as operating activities."
+    "cashFlowUnclassified": "Some ledgers are in your own account groups and were counted as operating activities.",
+    "agentCommission": "Amounts are before GST. Commission uses the rate kept with each bill; a return takes back the commission of its invoice."
   },
   "header": {
     "gstin": "GSTIN",
@@ -546,5 +553,9 @@
       "shareNotTransferred": "The year is not closed, so the year's profit or loss is not in these accounts yet.",
       "tooManyEntries": "Too many entries for one sheet, so only totals are shown. Export each ledger from Reports, Ledger statement."
     }
+  },
+  "agentBill": {
+    "sales_invoice": "Invoice",
+    "credit_note": "Return"
   }
 }

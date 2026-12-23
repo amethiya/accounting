@@ -210,7 +210,7 @@ export const quotationRegisterQuery = registerRangeQuery.extend({
 export type QuotationRegisterQuery = z.infer<typeof quotationRegisterQuery>;
 
 export const quotationConvertedTo = z.object({
-  type: z.enum(['sales_order', 'delivery_challan', 'sales_invoice']),
+  type: z.enum(['proforma_invoice', 'sales_order', 'delivery_challan', 'sales_invoice']),
   id: uuid,
   number: z.string(),
 });
@@ -232,6 +232,42 @@ export type QuotationRegisterRow = z.infer<typeof quotationRegisterRow>;
 export const quotationRegisterTotals = z.object({ total: money });
 export const quotationRegisterResponse = registerPage(quotationRegisterRow, quotationRegisterTotals);
 export type QuotationRegisterResponse = z.infer<typeof quotationRegisterResponse>;
+
+// --------------------------------------------------- agents: summary and bill by bill
+
+/**
+ * Sales by agent. Sales and returns are before GST; a return counts against the agent of the invoice it returns.
+ * Commission uses the rate kept with each invoice.
+ */
+export const agentSummaryQuery = registerRangeQuery;
+export type AgentSummaryQuery = z.infer<typeof agentSummaryQuery>;
+
+const agentFigures = { invoiceCount: z.number().int(), sales: money, returns: money, netSales: money, commission: money };
+/** `agentId` null gathers the sales no agent brought. */
+export const agentSummaryRow = z.object({ agentId: uuid.nullable(), name: z.string().nullable(), ...agentFigures });
+export type AgentSummaryRow = z.infer<typeof agentSummaryRow>;
+export const agentSummaryResponse = registerPage(agentSummaryRow, z.object(agentFigures));
+export type AgentSummaryResponse = z.infer<typeof agentSummaryResponse>;
+
+export const agentSalesQuery = registerRangeQuery.extend({ agentId: uuid.optional() });
+export type AgentSalesQuery = z.infer<typeof agentSalesQuery>;
+
+export const agentSalesRow = z.object({
+  id: uuid,
+  docType: z.enum(['sales_invoice', 'credit_note']),
+  number: z.string().nullable(),
+  date: z.string(),
+  customerName: z.string(),
+  agentId: uuid,
+  agentName: z.string(),
+  /** Before GST; negative for a credit note. */
+  taxable: money,
+  commissionPercent: z.string(),
+  commission: money,
+});
+export type AgentSalesRow = z.infer<typeof agentSalesRow>;
+export const agentSalesResponse = registerPage(agentSalesRow, z.object({ taxable: money, commission: money }));
+export type AgentSalesResponse = z.infer<typeof agentSalesResponse>;
 
 // ======================================================================
 // T-1707 - purchase and expense registers (same conventions as above).

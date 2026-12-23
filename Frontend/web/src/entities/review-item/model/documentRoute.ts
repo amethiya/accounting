@@ -15,6 +15,8 @@ export function reviewDocumentRoute(documentType: string, documentId: string): s
       return `/sales/invoices/${documentId}`;
     case 'quotation':
       return `/sales/quotations/${documentId}`;
+    case 'proforma_invoice':
+      return `/sales/proformas/${documentId}`;
     case 'sales_order':
       return `/sales/orders/${documentId}`;
     case 'delivery_challan':

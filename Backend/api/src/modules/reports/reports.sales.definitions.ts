@@ -1,5 +1,7 @@
 import {
   EXPORT_ROW_LIMIT,
+  agentSalesQuery,
+  agentSummaryQuery,
   customerSummaryQuery,
   itemWiseSalesQuery,
   quotationRegisterQuery,
@@ -16,6 +18,7 @@ import { moneyOrBlank } from './reports.table.js';
 import type { ReportCtx } from './reports.types.js';
 import { AppError } from '../../common/errors.js';
 import * as mastersService from '../masters/masters.service.js';
+import * as agentReports from '../sales/sales.agents.reports.js';
 import * as salesReports from '../sales/sales.reports.service.js';
 
 /**
@@ -374,5 +377,99 @@ registerReport(
         footnoteKeys: [],
       };
     },
+  }),
+);
+
+// ------------------------------------------------------------------ agents
+
+registerReport(
+  defineReport({
+    key: 'agent_summary',
+    params: agentSummaryQuery,
+    run: async (ctx, params, _caller, opts) => {
+      if (!opts?.export) return agentReports.agentSummary(sales(ctx), params);
+      const data = await agentReports.agentSummary(sales(ctx), { ...params, ...EXPORT_PAGE });
+      guardTotal(data.total);
+      return data;
+    },
+    toTable: async (_ctx, data, params): Promise<ReportTable> => {
+      const cellsOf = (agent: ReportCell, f: (typeof data)['totals']): ReportTableRow['cells'] => ({
+        agent,
+        invoices: String(f.invoiceCount),
+        sales: f.sales,
+        returns: moneyOrBlank(f.returns),
+        net: f.netSales,
+        commission: f.commission,
+      });
+      return {
+        titleKey: 'title.agent_summary',
+        subtitle: { range: { from: params.dateFrom, to: params.dateTo }, filters: [] },
+        orientation: 'portrait',
+        columns: [
+          { key: 'agent', labelKey: 'col.agent', kind: 'text' },
+          { key: 'invoices', labelKey: 'col.invoices', kind: 'count' },
+          { key: 'sales', labelKey: 'col.salesTaxable', kind: 'money' },
+          { key: 'returns', labelKey: 'col.returnTaxable', kind: 'money' },
+          { key: 'net', labelKey: 'col.netTaxable', kind: 'signed_money' },
+          { key: 'commission', labelKey: 'col.commission', kind: 'signed_money' },
+        ],
+        rows: [
+          ...data.data.map((r): ReportTableRow => ({ kind: 'data', depth: 0, cells: cellsOf(r.name ?? label('value.noAgent'), r) })),
+          { kind: 'total', depth: 0, cells: cellsOf(label('row.total'), data.totals) },
+        ],
+        footnoteKeys: ['footnote.agentCommission'],
+      };
+    },
+  }),
+);
+
+registerReport(
+  defineReport({
+    key: 'agent_sales',
+    params: agentSalesQuery,
+    run: async (ctx, params, _caller, opts) => {
+      if (!opts?.export) return agentReports.agentSales(sales(ctx), params);
+      const data = await agentReports.agentSales(sales(ctx), { ...params, ...EXPORT_PAGE });
+      guardTotal(data.total);
+      return data;
+    },
+    toTable: async (_ctx, data, params): Promise<ReportTable> => ({
+      titleKey: 'title.agent_sales',
+      subtitle: {
+        range: { from: params.dateFrom, to: params.dateTo },
+        filters: params.agentId && data.data[0] ? [{ labelKey: 'col.agent', value: data.data[0].agentName }] : [],
+      },
+      orientation: 'landscape',
+      columns: [
+        { key: 'date', labelKey: 'col.date', kind: 'date' },
+        { key: 'type', labelKey: 'col.type', kind: 'text' },
+        { key: 'number', labelKey: 'col.number', kind: 'text' },
+        { key: 'customer', labelKey: 'col.customer', kind: 'text' },
+        { key: 'agent', labelKey: 'col.agent', kind: 'text' },
+        { key: 'taxable', labelKey: 'col.taxable', kind: 'signed_money' },
+        { key: 'percent', labelKey: 'col.commissionPercent', kind: 'text' },
+        { key: 'commission', labelKey: 'col.commission', kind: 'signed_money' },
+      ],
+      rows: [
+        ...data.data.map(
+          (r): ReportTableRow => ({
+            kind: 'data',
+            depth: 0,
+            cells: {
+              date: r.date,
+              type: label(`agentBill.${r.docType}`),
+              number: r.number,
+              customer: r.customerName,
+              agent: r.agentName,
+              taxable: r.taxable,
+              percent: `${r.commissionPercent}%`,
+              commission: r.commission,
+            },
+          }),
+        ),
+        { kind: 'total', depth: 0, cells: { customer: label('row.total'), taxable: data.totals.taxable, commission: data.totals.commission } },
+      ],
+      footnoteKeys: ['footnote.agentCommission'],
+    }),
   }),
 );

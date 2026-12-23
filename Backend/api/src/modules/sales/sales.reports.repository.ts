@@ -437,7 +437,7 @@ export async function quotationTotals(client: PoolClient, f: QuotationFilter): P
 
 export interface ConversionRecord {
   quotation_id: string;
-  doc_type: 'sales_order' | 'delivery_challan' | 'sales_invoice';
+  doc_type: 'proforma_invoice' | 'sales_order' | 'delivery_challan' | 'sales_invoice';
   id: string;
   number: string;
 }

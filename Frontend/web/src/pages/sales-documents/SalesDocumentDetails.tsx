@@ -32,7 +32,7 @@ export function SalesDocumentSummary({ doc, type }: { doc: SalesDocumentDetail; 
       facts={[
         { label: t('sales:invoice.field.number'), value: <DocumentNumber number={doc.number} /> },
         { label: t(`sales:entry.dateOf.${type}`), value: <span className="tabular-nums">{formatDate(doc.date)}</span> },
-        ...(type === 'quotation' ? [{ label: t('sales:entry.validUntil'), value: doc.validUntil ? <span className="tabular-nums">{formatDate(doc.validUntil)}</span> : dash }] : []),
+        ...(type === 'quotation' || type === 'proforma_invoice' ? [{ label: t('sales:entry.validUntil'), value: doc.validUntil ? <span className="tabular-nums">{formatDate(doc.validUntil)}</span> : dash }] : []),
       ]}
       amount={formatMoney(doc.totals.grandTotal)}
       settlement={doc.status === 'issued' || doc.derivedStatus ? <DerivedStatusChip type={type} value={doc.derivedStatus} /> : undefined}
@@ -90,6 +90,7 @@ export function SalesDocumentDetails({ doc, type }: { doc: SalesDocumentDetail; 
             ...(type === 'sales_order' && doc.closedAt
               ? [{ label: t('sales:order.field.closed'), value: `${formatDateTime(doc.closedAt)}${doc.closeReason ? ` · ${doc.closeReason}` : ''}` }]
               : []),
+            ...(doc.agent ? [{ label: t('sales:agent.field'), value: t('sales:agent.withRate', { name: doc.agent.name, percent: doc.agent.commissionPercent }) }] : []),
             { label: t('sales:invoice.field.createdBy'), value: doc.createdBy.name },
             { label: t(`sales:${k}.field.issuedAt`), value: doc.issuedAt ? <span className="tabular-nums">{formatDateTime(doc.issuedAt)}</span> : dash },
           ]}

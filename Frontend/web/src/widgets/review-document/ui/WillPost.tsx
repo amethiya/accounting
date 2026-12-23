@@ -21,8 +21,8 @@ export interface WillPostProps {
 }
 
 const STOCK_TYPES = new Set(['stock_transfer', 'stock_adjustment', 'delivery_challan']);
-/** Sales documents that post nothing to the books (T-1312 D6): a quotation and an order move nothing; a challan moves stock. */
-const NO_ENTRY_SALES_TYPES = new Set(['quotation', 'sales_order', 'purchase_order']);
+/** Sales documents that post nothing to the books (T-1312 D6): a quotation, a proforma and an order move nothing; a challan moves stock. */
+const NO_ENTRY_SALES_TYPES = new Set(['quotation', 'proforma_invoice', 'sales_order', 'purchase_order']);
 /** A challan's snapshot also carries rates and tax; the stock view lists only what leaves the godown. */
 const CHALLAN_STOCK_COLUMNS = new Set(['item', 'godown', 'quantity', 'unit']);
 

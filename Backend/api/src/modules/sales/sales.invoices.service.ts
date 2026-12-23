@@ -140,6 +140,8 @@ export async function copyInvoice(ctx: SalesCtx, id: string): Promise<{ id: stri
       customerReference: source.customerReference,
       notes: source.notes,
       terms: source.terms,
+      agentId: source.agentId,
+      agentCommissionPercent: source.agentCommissionPercent,
       godownId: source.godownId,
       salesLedgerId: source.salesLedgerId,
       lines: lines.map((l) => ({

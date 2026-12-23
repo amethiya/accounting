@@ -158,14 +158,14 @@ export const settingsEntries: FeatureEntry[] = [
     related: ['web.settings.documents', 'web.banking.bankAccounts'],
     en: {
       title: 'Printing',
-      description: 'How documents look when printed or sent as PDF: logo, bank details, terms and footer.',
-      synonyms: ['invoice print settings', 'bank details on invoice', 'terms on invoice', 'invoice layout', 'paper size', 'invoice logo', 'print settings', 'upi id', 'upi qr code', 'qr code on invoice', 'scan to pay'],
+      description: 'Design your invoice: layout, colour, what to print, logo, bank details, terms and footer, with a live preview.',
+      synonyms: ['invoice designer', 'design invoice', 'invoice template', 'invoice format', 'invoice colour', 'change invoice look', 'invoice theme', 'invoice print settings', 'bank details on invoice', 'terms on invoice', 'invoice layout', 'paper size', 'invoice logo', 'print settings', 'upi id', 'upi qr code', 'qr code on invoice', 'scan to pay'],
       guide: {
         steps: [
           'Open Settings, then Printing.',
+          'Under Design, pick a layout, a colour, the text size and what to print. The preview changes as you choose.',
           'Choose the Paper size and whether to Show the company logo.',
-          'Turn on Show bank details and pick the Bank account to show.',
-          'Type your UPI ID under Payment to print a scan-to-pay code on unpaid invoices.',
+          'Under Payment, show your bank details and type your UPI ID to print a scan-to-pay code on unpaid invoices.',
           'Type Terms and conditions and Footer text.',
           'Choose Save changes.',
         ],
@@ -175,13 +175,13 @@ export const settingsEntries: FeatureEntry[] = [
     hi: {
       title: 'प्रिंटिंग',
       description: 'प्रिंट या PDF में दस्तावेज़ कैसे दिखें: लोगो, बैंक विवरण, शर्तें और फ़ुटर।',
-      synonyms: ['इनवॉइस प्रिंट', 'invoice print settings', 'bank details invoice par', 'print setting', 'upi id', 'यूपीआई कोड', 'qr code on invoice', 'scan to pay'],
+      synonyms: ['इनवॉइस डिज़ाइन', 'invoice design', 'बिल का फ़ॉर्मेट', 'इनवॉइस का रंग', 'इनवॉइस प्रिंट', 'invoice print settings', 'bank details invoice par', 'print setting', 'upi id', 'यूपीआई कोड', 'qr code on invoice', 'scan to pay'],
       guide: {
         steps: [
           'Settings खोलें, फिर Printing।',
+          'डिज़ाइन में लेआउट, रंग, अक्षरों का आकार और क्या छापना है चुनें। बगल की झलक साथ-साथ बदलती है।',
           'Paper size चुनें और तय करें कि Show the company logo चाहिए या नहीं।',
-          'Show bank details चालू करें और दिखाने वाला Bank account चुनें।',
-          'बिना भुगतान वाले इनवॉइस पर स्कैन कोड छापने के लिए भुगतान में अपनी UPI ID लिखें।',
+          'भुगतान में बैंक विवरण दिखाएँ, और बिना भुगतान वाले इनवॉइस पर स्कैन कोड छापने के लिए UPI ID लिखें।',
           'Terms and conditions और Footer text लिखें।',
           'Save changes दबाएँ।',
         ],

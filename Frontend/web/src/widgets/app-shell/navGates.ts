@@ -46,6 +46,8 @@ export function useNavFeatureGates(): Partial<Record<NavFeatureGate, boolean>> {
   return {
     ...specialist,
     'sales.quotations': salesFeatures?.quotations === true,
+    'sales.proformaInvoices': salesFeatures?.proformaInvoices === true,
+    'sales.salesAgents': salesFeatures?.salesAgents === true,
     'sales.salesOrders': salesFeatures?.salesOrders === true,
     'sales.deliveryChallans': salesFeatures?.deliveryChallans === true,
     'sales.recurringInvoices': salesFeatures?.recurringInvoices === true,

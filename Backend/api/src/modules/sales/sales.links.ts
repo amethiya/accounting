@@ -13,7 +13,8 @@ import { AppError } from '../../common/errors.js';
 
 /** Which document types a line may be converted into, per source type. */
 export const ALLOWED_TARGETS: Readonly<Record<SalesDocType, readonly SalesDocType[]>> = {
-  quotation: ['sales_order', 'sales_invoice'],
+  quotation: ['proforma_invoice', 'sales_order', 'sales_invoice'],
+  proforma_invoice: ['sales_invoice'],
   sales_order: ['delivery_challan', 'sales_invoice'],
   delivery_challan: ['sales_invoice'],
   sales_invoice: ['credit_note'],
@@ -23,6 +24,7 @@ export const ALLOWED_TARGETS: Readonly<Record<SalesDocType, readonly SalesDocTyp
 /** A source document must be in this status to be converted from. */
 const CONVERTIBLE_STATUS: Readonly<Record<SalesDocType, SalesDocStatus>> = {
   quotation: 'issued',
+  proforma_invoice: 'issued',
   sales_order: 'issued',
   delivery_challan: 'issued',
   sales_invoice: 'posted',
