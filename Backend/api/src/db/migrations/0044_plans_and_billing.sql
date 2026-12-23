@@ -359,11 +359,11 @@ INSERT INTO plans (owner_type, code, name, description, audience, billing_cycle,
   ('platform', 'statement-converter', 'Statement Converter', 'Turn bank statements into clean entries and export them.', 'partner', 'year', 14, true, 50);
 --> statement-breakpoint
 
--- The two plans for a business. The prices are the PO's (2026-12-23). Names, contents, "per month" and "before tax" are
--- assumed, so both stay drafts until the PO confirms.
-INSERT INTO plans (owner_type, code, name, description, audience, billing_cycle, base_price, trial_days, is_public, sort_order) VALUES
-  ('platform', 'silver', 'Silver', 'GST billing, accounting, stock and bank statements for one business.', 'company', 'month', 2000, 14, true, 60),
-  ('platform', 'gold', 'Gold', 'Everything in Silver, plus budgets, approval levels, group reports and the AI helper.', 'company', 'month', 5000, 14, true, 70);
+-- The two plans for a business. Names, prices, contents, "per month" and "GST on top" were confirmed by the PO on
+-- 2026-12-23, so both are on sale. Nobody is on a plan until it is given to them.
+INSERT INTO plans (owner_type, code, name, description, audience, billing_cycle, base_price, trial_days, is_public, sort_order, status) VALUES
+  ('platform', 'silver', 'Silver', 'GST billing, accounting, stock and bank statements for one business.', 'company', 'month', 2000, 14, true, 60, 'active'),
+  ('platform', 'gold', 'Gold', 'Everything in Silver, plus budgets, approval levels, group reports and the AI helper.', 'company', 'month', 5000, 14, true, 70, 'active');
 --> statement-breakpoint
 INSERT INTO plan_entitlements (plan_id, key, kind)
 SELECT p.id, f.key, 'feature' FROM plans p
