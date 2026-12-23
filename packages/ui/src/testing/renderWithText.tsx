@@ -46,6 +46,28 @@ export const ENGLISH_TEXT: UiText = {
   drawer: { close: 'Close panel' },
   statusBadge: { active: 'Active', inactive: 'Inactive' },
   commandPalette: { navigate: 'Navigate', select: 'Open', secondary: 'How to use', close: 'Close' },
+  calendar: {
+    locale: 'en-IN',
+    open: 'Open calendar',
+    previousMonth: 'Previous month',
+    nextMonth: 'Next month',
+    today: 'Today',
+    clear: 'Clear dates',
+    anyDate: 'Any date',
+    range: ({ from, to }) => `${from} to ${to}`,
+    since: ({ date }) => `From ${date}`,
+    until: ({ date }) => `Up to ${date}`,
+    pickStart: 'Pick the first day, then the last day.',
+    pickEnd: 'Now pick the last day.',
+    presets: {
+      today: 'Today',
+      thisMonth: 'This month',
+      lastMonth: 'Last month',
+      thisQuarter: 'This quarter',
+      thisYear: 'This financial year',
+      lastYear: 'Last financial year',
+    },
+  },
   guide: { steps: 'Steps', tips: 'Tips', related: 'Related features' },
 };
 

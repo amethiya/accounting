@@ -87,5 +87,27 @@
     "steps": "चरण",
     "tips": "सुझाव",
     "related": "संबंधित सुविधाएँ"
+  },
+  "calendar": {
+    "locale": "hi-IN",
+    "open": "कैलेंडर खोलें",
+    "previousMonth": "पिछला महीना",
+    "nextMonth": "अगला महीना",
+    "today": "आज",
+    "clear": "तारीखें हटाएँ",
+    "anyDate": "कोई भी तारीख",
+    "range": "{{from}} से {{to}}",
+    "since": "{{date}} से",
+    "until": "{{date}} तक",
+    "pickStart": "पहला दिन चुनें, फिर आखिरी दिन।",
+    "pickEnd": "अब आखिरी दिन चुनें।",
+    "presets": {
+      "today": "आज",
+      "thisMonth": "यह महीना",
+      "lastMonth": "पिछला महीना",
+      "thisQuarter": "यह तिमाही",
+      "thisYear": "यह वित्तीय वर्ष",
+      "lastYear": "पिछला वित्तीय वर्ष"
+    }
   }
 }

@@ -10,6 +10,7 @@ import { parsePath } from '../shared/config/routes.js';
 import { createI18n } from '../shared/i18n/create.js';
 import { loadBundle } from '../shared/i18n/load.js';
 
+import '@fontsource-variable/figtree';
 import '@fontsource-variable/inter';
 import './styles/index.css';
 

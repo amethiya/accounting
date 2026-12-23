@@ -1,5 +1,6 @@
 /** T-2301 D4: the fonts a brand may use. Adding one = one entry here plus its bundled `@fontsource` package. */
 export const BRAND_FONTS = {
+  figtree: { id: 'figtree', label: 'Figtree', css: "'Figtree Variable', Figtree, system-ui, sans-serif" },
   inter: { id: 'inter', label: 'Inter', css: "'Inter Variable', Inter, system-ui, sans-serif" },
   system: {
     id: 'system',

@@ -57,5 +57,21 @@ export interface UiText {
   drawer: { close: string };
   statusBadge: { active: string; inactive: string };
   commandPalette: { navigate: string; select: string; secondary: string; close: string };
+  calendar: {
+    /** The language tag month and day names are written in. */
+    locale: string;
+    open: string;
+    previousMonth: string;
+    nextMonth: string;
+    today: string;
+    clear: string;
+    anyDate: string;
+    pickStart: string;
+    pickEnd: string;
+    range: (values: { from: string; to: string }) => string;
+    since: (values: { date: string }) => string;
+    until: (values: { date: string }) => string;
+    presets: Record<'today' | 'thisMonth' | 'lastMonth' | 'thisQuarter' | 'thisYear' | 'lastYear', string>;
+  };
   guide: { steps: string; tips: string; related: string };
 }

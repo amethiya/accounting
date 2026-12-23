@@ -147,6 +147,9 @@ importers:
       '@books/ui':
         specifier: workspace:*
         version: link:../../packages/ui
+      '@fontsource-variable/figtree':
+        specifier: 5.2.10
+        version: 5.2.10
       '@fontsource-variable/inter':
         specifier: 5.1.1
         version: 5.1.1
@@ -241,6 +244,9 @@ importers:
       '@books/theme':
         specifier: workspace:*
         version: link:../../packages/theme
+      '@fontsource-variable/figtree':
+        specifier: 5.2.10
+        version: 5.2.10
       '@fontsource-variable/inter':
         specifier: 5.1.1
         version: 5.1.1
@@ -323,6 +329,9 @@ importers:
       '@books/ui':
         specifier: workspace:*
         version: link:../../packages/ui
+      '@fontsource-variable/figtree':
+        specifier: 5.2.10
+        version: 5.2.10
       '@fontsource-variable/inter':
         specifier: 5.1.1
         version: 5.1.1
@@ -1397,6 +1406,9 @@ packages:
 
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
+
+  '@fontsource-variable/figtree@5.2.10':
+    resolution: {integrity: sha512-a5Gumbpy3mdd+Yg31g6Qb7CmjYbrfyutJa3bWfP5q8A4GclIOwX7mI+ZuSHsJnw/mHvW6r9oh1AHJcJTIxK4JA==}
 
   '@fontsource-variable/inter@5.1.1':
     resolution: {integrity: sha512-OpXFTmiH6tHkYijMvQTycFKBLK4X+SRV6tet1m4YOUH7SzIIlMqDja+ocDtiCA72UthBH/vF+3ZtlMr2rN/wIw==}
@@ -5881,6 +5893,8 @@ snapshots:
       react-dom: 18.3.1(react@18.3.1)
 
   '@floating-ui/utils@0.2.12': {}
+
+  '@fontsource-variable/figtree@5.2.10': {}
 
   '@fontsource-variable/inter@5.1.1': {}
 

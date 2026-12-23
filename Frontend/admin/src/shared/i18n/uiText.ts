@@ -65,6 +65,28 @@ export function buildUiText(t: TFunction<'ui'>): UiText {
       secondary: t('commandPalette.secondary'),
       close: t('commandPalette.close'),
     },
+    calendar: {
+      locale: t('calendar.locale'),
+      open: t('calendar.open'),
+      previousMonth: t('calendar.previousMonth'),
+      nextMonth: t('calendar.nextMonth'),
+      today: t('calendar.today'),
+      clear: t('calendar.clear'),
+      anyDate: t('calendar.anyDate'),
+      pickStart: t('calendar.pickStart'),
+      pickEnd: t('calendar.pickEnd'),
+      range: ({ from, to }) => t('calendar.range', { from, to }),
+      since: ({ date }) => t('calendar.since', { date }),
+      until: ({ date }) => t('calendar.until', { date }),
+      presets: {
+        today: t('calendar.presets.today'),
+        thisMonth: t('calendar.presets.thisMonth'),
+        lastMonth: t('calendar.presets.lastMonth'),
+        thisQuarter: t('calendar.presets.thisQuarter'),
+        thisYear: t('calendar.presets.thisYear'),
+        lastYear: t('calendar.presets.lastYear'),
+      },
+    },
     guide: { steps: t('guide.steps'), tips: t('guide.tips'), related: t('guide.related') },
   };
 }
