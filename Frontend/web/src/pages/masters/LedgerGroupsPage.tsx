@@ -14,9 +14,9 @@ import type { MasterStatusFilter } from '../../shared/hooks/useListQueryParams.j
 import { usePanelParam } from '../../shared/hooks/usePanelParam.js';
 import { enumLabel, useMastersTranslation } from '../../shared/i18n/index.js';
 import { withDefined } from '../../shared/lib/optional-props.js';
-import { Alert, Button, Can, PageHeader, SegmentedControl, TableToolbar } from '../../shared/ui/index.js';
+import { Alert, Button, CanAny, PageHeader, SegmentedControl, TableToolbar } from '../../shared/ui/index.js';
 import { LedgerGroupTree } from '../../widgets/ledger-group-tree/index.js';
-import { MasterDetailPanel } from '../../widgets/master-detail-panel/index.js';
+import { BOOKKEEPER, MasterDetailPanel } from '../../widgets/master-detail-panel/index.js';
 import { MastersErrorState } from '../../widgets/masters-list/index.js';
 
 /**
@@ -48,12 +48,12 @@ export function LedgerGroupsPage() {
           title={t('masters:common.pages.chartOfAccounts.title')}
           description={t('masters:common.pages.chartOfAccounts.description')}
           primaryAction={
-            <Can permission="masters.create">
+            <CanAny permissions={BOOKKEEPER}>
               <Button type="button" onClick={openCreate} className="shrink-0">
                 <Plus aria-hidden="true" className="h-4 w-4" />
                 {t('masters:ledgerGroup.action.new')}
               </Button>
-            </Can>
+            </CanAny>
           }
         />
         <MastersErrorState error={error} onRetry={refetch} resourceLabelPlural={t('masters:ledgerGroup.list.resourcePlural')} />
@@ -67,12 +67,12 @@ export function LedgerGroupsPage() {
         title={t('masters:common.pages.chartOfAccounts.title')}
         description={t('masters:common.pages.chartOfAccounts.description')}
         primaryAction={
-          <Can permission="masters.create">
+          <CanAny permissions={BOOKKEEPER}>
             <Button type="button" onClick={openCreate} className="shrink-0">
               <Plus aria-hidden="true" className="h-4 w-4" />
               {t('masters:ledgerGroup.action.new')}
             </Button>
-          </Can>
+          </CanAny>
         }
       />
       {truncated ? (
@@ -125,6 +125,8 @@ export function LedgerGroupsPage() {
         resource="ledger-groups"
         panel={panel}
         onClose={closePanel}
+        createPermissions={BOOKKEEPER}
+        editPermissions={BOOKKEEPER}
         titles={{
           view: t('masters:ledgerGroup.form.title'),
           create: t('masters:ledgerGroup.form.titleCreate'),

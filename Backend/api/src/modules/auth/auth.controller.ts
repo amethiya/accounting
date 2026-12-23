@@ -1,12 +1,16 @@
 import type { UpdateProfileBody } from '@books/shared';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 
+import * as passwordReset from './auth.password-reset.js';
 import type {
   ChangePasswordBody,
+  ForgotPasswordBody,
   LoginBody,
   MfaDisableBody,
+  MfaEnrollBody,
   MfaVerifyBody,
   RefreshBody,
+  ResetPasswordBody,
   SessionIdParams,
   UserIdParams,
 } from './auth.schema.js';
@@ -65,10 +69,20 @@ export async function changePassword(request: FastifyRequest<{ Body: ChangePassw
   return reply.status(HTTP_STATUS.NO_CONTENT).send();
 }
 
-export async function enrollMfa(request: FastifyRequest, reply: FastifyReply) {
+export async function forgotPassword(request: FastifyRequest<{ Body: ForgotPasswordBody }>, reply: FastifyReply) {
+  await passwordReset.requestPasswordReset(request.body.email);
+  return reply.status(HTTP_STATUS.NO_CONTENT).send();
+}
+
+export async function resetPassword(request: FastifyRequest<{ Body: ResetPasswordBody }>, reply: FastifyReply) {
+  await passwordReset.resetPassword(request.body.token, request.body.newPassword, requestMeta(request));
+  return reply.status(HTTP_STATUS.NO_CONTENT).send();
+}
+
+export async function enrollMfa(request: FastifyRequest<{ Body: MfaEnrollBody }>, reply: FastifyReply) {
   const auth = request.auth;
   if (!auth) return reply.status(HTTP_STATUS.UNAUTHORIZED).send();
-  const result = await authService.enrollMfa(auth.userId, auth.email);
+  const result = await authService.enrollMfa(auth.userId, request.body.password);
   return reply.status(HTTP_STATUS.OK).send(result);
 }
 

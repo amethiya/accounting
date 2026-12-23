@@ -50,6 +50,12 @@ export function generateRecoveryCode(): string {
   return (raw.match(/.{1,4}/g) ?? [raw]).join('-');
 }
 
+/** A recovery code as `generateRecoveryCode` writes it, however the person typed it: any case, with or without dashes and spaces. */
+export function normalizeRecoveryCode(typed: string): string {
+  const raw = typed.replace(/[\s-]/g, '').toUpperCase();
+  return (raw.match(/.{1,4}/g) ?? [raw]).join('-');
+}
+
 /** T-0703: an invitation token. 256 random bits, base64url; only its SHA-256 (hashToken) is ever stored. */
 export function generateInvitationToken(): string {
   return randomBytes(32).toString('base64url');

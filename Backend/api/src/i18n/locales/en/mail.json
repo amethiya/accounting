@@ -7,6 +7,13 @@
     "expiry": "The link can be used once and expires on {{expiresAt}}.",
     "ignore": "If you were not expecting this invitation, you can ignore this email."
   },
+  "passwordReset": {
+    "subject": "Set a new password",
+    "greeting": "Hello {{fullName}},",
+    "body": "Someone asked for a new password for your account. Open this link to choose one:",
+    "expiry": "The link can be used once and stops working after {{minutes}} minutes.",
+    "ignore": "If it was not you, ignore this email. Your password stays the same."
+  },
   "paymentReminder": {
     "openItemsHeading": "Outstanding invoices",
     "col": {

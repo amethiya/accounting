@@ -90,6 +90,7 @@ import { usagePlugin } from './plugins/usage.plugin.js';
  */
 export function buildApp(): FastifyInstance {
   const app = Fastify({
+    trustProxy: env.TRUST_PROXY ?? false,
     logger: {
       level: env.NODE_ENV === 'test' ? 'silent' : env.API_LOG_LEVEL,
     },
@@ -100,7 +101,8 @@ export function buildApp(): FastifyInstance {
 
   void app.register(errorHandlerPlugin);
   void app.register(securityPlugin);
-  void app.register(swaggerPlugin);
+  // The list of every address and field is for developers, not for a live server's visitors.
+  if (env.NODE_ENV !== 'production') void app.register(swaggerPlugin);
   void app.register(auditPlugin);
   void app.register(authPlugin);
   void app.register(tenancyPlugin);

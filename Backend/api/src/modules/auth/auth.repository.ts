@@ -44,7 +44,6 @@ async function runAsUser<T>(
 
 export type UserRow = InferSelectModel<typeof users>;
 export type SessionRow = InferSelectModel<typeof userSessions>;
-export type RecoveryCodeRow = InferSelectModel<typeof userMfaRecoveryCodes>;
 
 /** Matches the `lower(email)` unique index (db/schema/identity.ts) — case-insensitive by design. */
 export async function findUserByEmail(email: string): Promise<UserRow | undefined> {
@@ -84,21 +83,36 @@ export async function findUsersByIds(userIds: string[]): Promise<UserRow[]> {
   return db.select().from(users).where(inArray(users.id, userIds));
 }
 
-export async function recordFailedLogin(
-  userId: string,
-  failedLoginCount: number,
-  lockedUntil: Date | null,
-): Promise<void> {
+/**
+ * Counts a password attempt BEFORE the password is checked, in one statement, so guesses sent together are all counted.
+ * The attempt that reaches `max` locks the account. False while it is locked. A lock that has ended starts a new count.
+ */
+export async function reservePasswordAttempt(userId: string, max: number, lockSeconds: number): Promise<boolean> {
+  const count = sql`CASE WHEN ${users.lockedUntil} IS NULL THEN ${users.failedLoginCount} + 1 ELSE 1 END`;
+  const rows = await db
+    .update(users)
+    .set({
+      failedLoginCount: count,
+      lockedUntil: sql`CASE WHEN ${count} >= ${max} THEN now() + ${lockSeconds} * interval '1 second' END`,
+      updatedAt: new Date(),
+    })
+    .where(and(eq(users.id, userId), or(isNull(users.lockedUntil), sql`${users.lockedUntil} <= now()`)))
+    .returning({ id: users.id });
+  return rows.length > 0;
+}
+
+/** Takes back one counted attempt: the password was right, but the sign-in still needs a code or a new password. */
+export async function releasePasswordAttempt(userId: string): Promise<void> {
   await db
     .update(users)
-    .set({ failedLoginCount, lockedUntil, updatedAt: new Date() })
+    .set({ failedLoginCount: sql`greatest(${users.failedLoginCount} - 1, 0)`, lockedUntil: null, updatedAt: new Date() })
     .where(eq(users.id, userId));
 }
 
-export async function resetFailedLogin(userId: string): Promise<void> {
+export async function clearFailedAttempts(userId: string, signedIn: boolean): Promise<void> {
   await db
     .update(users)
-    .set({ failedLoginCount: 0, lockedUntil: null, lastLoginAt: new Date(), updatedAt: new Date() })
+    .set({ failedLoginCount: 0, lockedUntil: null, ...(signedIn ? { lastLoginAt: new Date() } : {}), updatedAt: new Date() })
     .where(eq(users.id, userId));
 }
 
@@ -374,13 +388,11 @@ export async function insertRecoveryCodes(userId: string, codeHashes: string[]):
   await db.insert(userMfaRecoveryCodes).values(codeHashes.map((codeHash) => ({ userId, codeHash })));
 }
 
-export async function findUnusedRecoveryCodeByHash(
-  userId: string,
-  codeHash: string,
-): Promise<RecoveryCodeRow | undefined> {
+/** Uses up a recovery code. False when it is unknown or already used, also when two sign-ins send it at the same moment. */
+export async function useRecoveryCode(userId: string, codeHash: string): Promise<boolean> {
   const rows = await db
-    .select()
-    .from(userMfaRecoveryCodes)
+    .update(userMfaRecoveryCodes)
+    .set({ usedAt: new Date() })
     .where(
       and(
         eq(userMfaRecoveryCodes.userId, userId),
@@ -388,12 +400,8 @@ export async function findUnusedRecoveryCodeByHash(
         isNull(userMfaRecoveryCodes.usedAt),
       ),
     )
-    .limit(1);
-  return rows[0];
-}
-
-export async function markRecoveryCodeUsed(id: string): Promise<void> {
-  await db.update(userMfaRecoveryCodes).set({ usedAt: new Date() }).where(eq(userMfaRecoveryCodes.id, id));
+    .returning({ id: userMfaRecoveryCodes.id });
+  return rows.length > 0;
 }
 
 export async function deleteAllRecoveryCodes(userId: string): Promise<void> {

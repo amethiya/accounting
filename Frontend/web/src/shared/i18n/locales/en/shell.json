@@ -211,7 +211,8 @@
     "openFor": "Account menu for {{name}}",
     "actingVia": "Acting as {{name}}",
     "allFeatures": "All features",
-    "contactSupport": "Contact support"
+    "contactSupport": "Contact support",
+    "changePassword": "Change password"
   },
   "settings": {
     "title": "Settings",

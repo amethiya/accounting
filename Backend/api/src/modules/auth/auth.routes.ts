@@ -4,24 +4,30 @@ import { z } from 'zod';
 import * as controller from './auth.controller.js';
 import {
   changePasswordBody,
+  forgotPasswordBody,
   loginBody,
   loginResponse,
   meResponse,
   mfaDisableBody,
+  mfaEnrollBody,
   mfaEnrollResponse,
   mfaVerifyBody,
   mfaVerifyResponse,
   refreshBody,
   refreshResponse,
+  resetPasswordBody,
   sessionIdParams,
   sessionListResponse,
   userIdParams,
 } from './auth.schema.js';
 import type { FastifyPluginAsyncZod } from '../../common/http.js';
 
+/** Tries from one address. */
+const RESET_LIMIT = { max: 10, timeWindow: '1 minute' };
+
 /**
- * Registered by app.ts under `${API_PREFIX}` (T-0204). `/auth/login` and
- * `/auth/refresh` are the only genuinely public routes — nothing else here
+ * Registered by app.ts under `${API_PREFIX}` (T-0204). `/auth/login`,
+ * `/auth/refresh` and the two forgotten-password calls are the only public routes — nothing else here
  * is reachable without a valid access token (see `selfService` and
  * `requiredPermission` on each route, and common/context.ts's doc comment on
  * why `selfService` exists).
@@ -43,6 +49,25 @@ export const authRoutes: FastifyPluginAsyncZod = async (app) => {
       schema: { tags: ['auth'], body: refreshBody, response: { 200: refreshResponse } },
     },
     controller.refresh,
+  );
+
+  // The answer is the same whether or not the email has an account.
+  app.post(
+    '/auth/forgot-password',
+    {
+      config: { public: true, rateLimit: RESET_LIMIT },
+      schema: { tags: ['auth'], summary: 'Email a link that sets a new password (public, rate-limited)', body: forgotPasswordBody, response: { 204: z.void() } },
+    },
+    controller.forgotPassword,
+  );
+
+  app.post(
+    '/auth/reset-password',
+    {
+      config: { public: true, rateLimit: RESET_LIMIT },
+      schema: { tags: ['auth'], summary: 'Set a new password with the link from the email (public, rate-limited)', body: resetPasswordBody, response: { 204: z.void() } },
+    },
+    controller.resetPassword,
   );
 
   app.post(
@@ -76,7 +101,7 @@ export const authRoutes: FastifyPluginAsyncZod = async (app) => {
     '/auth/mfa/enroll',
     {
       config: { selfService: true },
-      schema: { tags: ['auth'], response: { 200: mfaEnrollResponse } },
+      schema: { tags: ['auth'], body: mfaEnrollBody, response: { 200: mfaEnrollResponse } },
     },
     controller.enrollMfa,
   );

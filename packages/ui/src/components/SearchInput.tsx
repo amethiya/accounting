@@ -28,6 +28,7 @@ export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
         type="search"
         value={value}
         placeholder={placeholder ?? text.search.placeholder}
+        aria-label={placeholder ?? text.search.placeholder}
         onChange={(e) => onChange(e.target.value)}
         className={cn(
           'h-10 w-full rounded-md border border-border-strong bg-surface py-2 pl-9 text-base text-text',

@@ -67,7 +67,7 @@ function NewDocument({ type }: { type: SalesOrderLikeType }) {
   const done = useArrivalNavigate(type);
   return (
     <PageContainer>
-      <Link to={salesListPath(type)} className={BACK_CLASS}>
+      <Link to={salesListPath(type)} className={`${BACK_CLASS} max-md:hidden`}>
         <ArrowLeft aria-hidden="true" className="h-4 w-4" />
         {t(`sales:${k}.back`)}
       </Link>
@@ -152,7 +152,7 @@ function ViewDocument({ type, id }: { type: SalesOrderLikeType; id: string }) {
   return (
     <FadeIn>
     <PageContainer>
-      <Link to={salesListPath(type)} state={{ changedId: arrival.changedId ?? id }} className={BACK_CLASS}>
+      <Link to={salesListPath(type)} state={{ changedId: arrival.changedId ?? id }} className={`${BACK_CLASS} max-md:hidden`}>
         <ArrowLeft aria-hidden="true" className="h-4 w-4" />
         {t(`sales:${k}.back`)}
       </Link>

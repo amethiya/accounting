@@ -60,7 +60,7 @@ export function ApprovalsItemPage() {
 function BackLink({ search = '' }: { search?: string }) {
   const { t } = useReviewTranslation();
   return (
-    <Link to={`/approvals${search}`} className={BACK_CLASS}>
+    <Link to={`/approvals${search}`} className={`${BACK_CLASS} max-md:hidden`}>
       <ArrowLeft aria-hidden="true" className="h-4 w-4" />
       {t('review:approvals.screen.back')}
     </Link>

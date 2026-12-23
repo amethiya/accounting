@@ -110,9 +110,14 @@
     "since": "{{date}} से",
     "until": "{{date}} तक",
     "pickStart": "पहला दिन चुनें, फिर आखिरी दिन।",
-    "pickEnd": "अब आखिरी दिन चुनें।"
+    "pickEnd": "अब आखिरी दिन चुनें।",
+    "dayFirst": "दिन-माह-वर्ष"
   },
   "multiSelect": {
     "remove": "{{label}} हटाएँ"
+  },
+  "formActions": {
+    "more": "और विकल्प",
+    "fewer": "कम विकल्प"
   }
 }

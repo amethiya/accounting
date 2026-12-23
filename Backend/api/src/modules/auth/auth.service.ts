@@ -1,4 +1,4 @@
-import { localeCode, type LocaleCode, type UpdateProfileBody } from '@books/shared';
+import { canReceiveEmail, localeCode, type LocaleCode, type UpdateProfileBody } from '@books/shared';
 import { authenticator } from 'otplib';
 import type { PoolClient } from 'pg';
 
@@ -11,10 +11,12 @@ import { AUDIT_ACTIONS } from '../../common/audit-contract.js';
 import type { ScopeType, TenancyContext } from '../../common/context.js';
 import { AppError } from '../../common/errors.js';
 import type { PermissionKey } from '../../db/seeds/permission-matrix.js';
-import { hashPassword, verifyPassword } from '../../lib/password.js';
+import { hashPassword, verifyAgainstNothing, verifyPassword } from '../../lib/password.js';
 import {
   consumeMfaCode,
+  countUnknownLogin,
   deleteSession,
+  dropPasswordReset,
   getSessionEntry,
   publishSessionRevoked,
   registerSession,
@@ -24,6 +26,7 @@ import {
   generateRecoveryCode,
   generateRefreshToken,
   hashToken,
+  normalizeRecoveryCode,
   REFRESH_REUSE_GRACE_SECONDS,
   REFRESH_TOKEN_TTL_SECONDS,
 } from '../../lib/tokens.js';
@@ -38,7 +41,7 @@ import * as rbacService from '../rbac/rbac.service.js';
  */
 
 const MAX_FAILED_LOGIN_ATTEMPTS = 5;
-const LOCKOUT_DURATION_MS = 15 * 60 * 1000;
+const LOCKOUT_SECONDS = 15 * 60;
 
 interface RequestMeta {
   userAgent: string | null;
@@ -97,11 +100,7 @@ export async function login(
   newPassword?: string,
 ): Promise<LoginResult> {
   const user = await repo.findUserByEmail(email);
-
-  if (!user) {
-    // No such user — same outward error as a wrong password (no enumeration).
-    throw invalidCredentials();
-  }
+  if (!user) return refuseAccountThatCannotSignIn(email, password);
 
   await verifyCredentials(user, password, mfaCode, meta, newPassword);
   return (await startSession(user, meta)).finish();
@@ -115,12 +114,10 @@ export async function login(
  * on success resets the failed-attempt counter.
  */
 async function verifyCredentials(user: repo.UserRow, password: string, mfaCode: string | undefined, meta: RequestMeta, newPassword?: string): Promise<void> {
-  if (!user.passwordHash) {
-    // An invited user who never set a password — same outward error (no enumeration).
-    throw invalidCredentials();
-  }
+  // An invited user who never set a password, or one whose sign-in was stopped.
+  if (!user.passwordHash || user.status !== 'active') return refuseAccountThatCannotSignIn(user.email, password);
 
-  if (user.lockedUntil && user.lockedUntil.getTime() > Date.now()) {
+  if (!(await repo.reservePasswordAttempt(user.id, MAX_FAILED_LOGIN_ATTEMPTS, LOCKOUT_SECONDS))) {
     await recordAudit(
       authAuditEvent(AUDIT_ACTIONS.LOGIN_FAILED, { entityType: 'user', entityId: user.id, summary: { reason: 'locked' } }),
       buildActor(actorContext(meta), user.id),
@@ -128,15 +125,8 @@ async function verifyCredentials(user: repo.UserRow, password: string, mfaCode: 
     throw new AppError('AUTH_ACCOUNT_LOCKED');
   }
 
-  if (user.status !== 'active') {
-    throw invalidCredentials();
-  }
-
   const passwordOk = await verifyPassword(user.passwordHash, password);
   if (!passwordOk) {
-    const failedCount = user.failedLoginCount + 1;
-    const lockedUntil = failedCount >= MAX_FAILED_LOGIN_ATTEMPTS ? new Date(Date.now() + LOCKOUT_DURATION_MS) : null;
-    await repo.recordFailedLogin(user.id, failedCount, lockedUntil);
     await recordAudit(
       authAuditEvent(AUDIT_ACTIONS.LOGIN_FAILED, { entityType: 'user', entityId: user.id, summary: { reason: 'bad_password' } }),
       buildActor(actorContext(meta), user.id),
@@ -146,6 +136,7 @@ async function verifyCredentials(user: repo.UserRow, password: string, mfaCode: 
 
   if (user.mfaEnabled) {
     if (!mfaCode) {
+      await repo.releasePasswordAttempt(user.id);
       throw new AppError('AUTH_MFA_REQUIRED');
     }
     const mfaOk = await verifyMfaCode(user.id, user.mfaSecret, mfaCode);
@@ -160,14 +151,44 @@ async function verifyCredentials(user: repo.UserRow, password: string, mfaCode: 
 
   // A starting password only proves who the person is; nothing opens until they choose their own.
   if (user.passwordExpiresAt) {
-    if (user.passwordExpiresAt.getTime() <= Date.now()) throw new AppError('AUTH_PASSWORD_EXPIRED');
-    if (newPassword === undefined) throw new AppError('AUTH_PASSWORD_CHANGE_REQUIRED');
-    if (newPassword === password) throw new AppError('AUTH_PASSWORD_SAME');
+    const refusal =
+      user.passwordExpiresAt.getTime() <= Date.now()
+        ? 'AUTH_PASSWORD_EXPIRED'
+        : newPassword === undefined
+          ? 'AUTH_PASSWORD_CHANGE_REQUIRED'
+          : newPassword === password
+            ? 'AUTH_PASSWORD_SAME'
+            : null;
+    if (refusal || newPassword === undefined) {
+      await repo.releasePasswordAttempt(user.id);
+      throw new AppError(refusal ?? 'AUTH_PASSWORD_CHANGE_REQUIRED');
+    }
     await repo.setPasswordHash(user.id, await hashPassword(newPassword));
     await recordAudit(authAuditEvent(AUDIT_ACTIONS.PASSWORD_CHANGED, { entityType: 'user', entityId: user.id }), buildActor(actorContext(meta), user.id));
   }
 
-  await repo.resetFailedLogin(user.id);
+  await repo.clearFailedAttempts(user.id, true);
+}
+
+/**
+ * Refuses an email with no account that can sign in exactly as a wrong password is refused: the same work, the same
+ * answers and a lock after as many tries, so the answer never tells which emails have accounts.
+ */
+async function refuseAccountThatCannotSignIn(email: string, password: string): Promise<never> {
+  const attempts = await countUnknownLogin(email, LOCKOUT_SECONDS);
+  if (attempts > MAX_FAILED_LOGIN_ATTEMPTS) throw new AppError('AUTH_ACCOUNT_LOCKED');
+  await verifyAgainstNothing(password);
+  throw invalidCredentials();
+}
+
+/** Proves that someone already signed in knows the account's password. Wrong tries count towards the same lock as sign-in. */
+async function proveCurrentPassword(userId: string, password: string): Promise<repo.UserRow> {
+  const user = await repo.findUserById(userId);
+  if (!user?.passwordHash) throw new AppError('AUTH_USER_NOT_FOUND');
+  if (!(await repo.reservePasswordAttempt(userId, MAX_FAILED_LOGIN_ATTEMPTS, LOCKOUT_SECONDS))) throw new AppError('AUTH_ACCOUNT_LOCKED');
+  if (!(await verifyPassword(user.passwordHash, password))) throw new AppError('AUTH_PASSWORD_INCORRECT');
+  await repo.clearFailedAttempts(userId, false);
+  return user;
 }
 
 /**
@@ -292,7 +313,10 @@ export async function createSharedAccount(
 /** A new starting password. Everyone signed in with the old one is signed out once this is saved. The caller proves its right to do this. */
 export async function resetToStartingPassword(client: PoolClient, userId: string, password: string, expiresAt: Date): Promise<void> {
   await repo.setStartingPassword(client, userId, await hashPassword(password), expiresAt);
-  afterCommit(client, () => revokeEverySessionFor(userId, 'password_change', { userAgent: null, ipAddress: null }));
+  afterCommit(client, async () => {
+    await dropPasswordReset(userId);
+    await revokeEverySessionFor(userId, 'password_change', { userAgent: null, ipAddress: null });
+  });
 }
 
 /** The account behind an email, for the login screens of the customer portal. No hash, no secret. */
@@ -318,6 +342,7 @@ export async function getInvitedAccountState(userId: string): Promise<InvitedAcc
 }
 
 async function verifyMfaCode(userId: string, encryptedSecret: string | null, code: string): Promise<boolean> {
+  if (!/^\d{6}$/.test(code)) return repo.useRecoveryCode(userId, hashToken(normalizeRecoveryCode(code)));
   if (!encryptedSecret) return false;
   const secret = decryptMfaSecret(encryptedSecret);
   const valid = authenticator.verify({ token: code, secret });
@@ -462,16 +487,11 @@ export async function changePassword(
   newPassword: string,
   meta: RequestMeta,
 ): Promise<void> {
-  const user = await repo.findUserById(userId);
-  if (!user || !user.passwordHash) {
-    throw new AppError('AUTH_USER_NOT_FOUND');
-  }
-  const ok = await verifyPassword(user.passwordHash, currentPassword);
-  if (!ok) {
-    throw new AppError('AUTH_PASSWORD_INCORRECT');
-  }
+  await proveCurrentPassword(userId, currentPassword);
+  if (newPassword === currentPassword) throw new AppError('AUTH_PASSWORD_SAME');
   const newHash = await hashPassword(newPassword);
   await repo.setPasswordHash(userId, newHash);
+  await dropPasswordReset(userId);
 
   // Design doc §6 / T-0204 AC4: revokes every session, including the one
   // that made the change — the caller must log in again.
@@ -479,13 +499,39 @@ export async function changePassword(
   await recordAudit(authAuditEvent(AUDIT_ACTIONS.PASSWORD_CHANGED, { entityType: 'user', entityId: userId }), buildActor(actorContext(meta), userId));
 }
 
+/** The account a reset link may be made for: it has a password already and signs in with a real email address. */
+export async function findUserForReset(email: string): Promise<{ id: string; email: string; fullName: string; locale: string | null } | null> {
+  const user = await repo.findUserByEmail(email);
+  if (!user?.passwordHash || user.status !== 'active' || !canReceiveEmail(user.email)) return null;
+  return { id: user.id, email: user.email, fullName: user.fullName, locale: user.locale };
+}
+
+/** Sets the password of someone who opened their reset link, lifts a lock and signs every device out. */
+export async function completePasswordReset(userId: string, newPassword: string, meta: RequestMeta): Promise<void> {
+  const user = await repo.findUserById(userId);
+  if (user?.status !== 'active') throw new AppError('AUTH_RESET_LINK_INVALID');
+  await repo.setPasswordHash(userId, await hashPassword(newPassword));
+  await repo.clearFailedAttempts(userId, false);
+  await dropPasswordReset(userId);
+  await revokeEverySessionFor(userId, 'password_change', meta);
+  await recordAudit(
+    authAuditEvent(AUDIT_ACTIONS.PASSWORD_CHANGED, { entityType: 'user', entityId: userId, summary: { by: 'reset_link' } }),
+    buildActor(actorContext(meta), userId),
+  );
+}
+
 export interface MfaEnrollResult {
   otpauthUrl: string;
   secret: string;
 }
 
-/** Generates a new TOTP secret and stores it encrypted, but does NOT enable MFA yet — verify() does that. */
-export async function enrollMfa(userId: string, email: string): Promise<MfaEnrollResult> {
+/**
+ * Generates a new TOTP secret and stores it encrypted, but does NOT enable MFA yet — verify() does that. Asks for the
+ * password, and never replaces the secret of an account that has MFA on: it must be turned off first.
+ */
+export async function enrollMfa(userId: string, password: string): Promise<MfaEnrollResult> {
+  const { email, mfaEnabled } = await proveCurrentPassword(userId, password);
+  if (mfaEnabled) throw new AppError('AUTH_MFA_ALREADY_ENABLED');
   const secret = authenticator.generateSecret();
   await repo.setMfaSecret(userId, encryptMfaSecret(secret));
   const otpauthUrl = authenticator.keyuri(email, (await repo.getPlatformBrandName()) ?? 'Vitta - Finance', secret);
@@ -497,6 +543,7 @@ export async function verifyMfaEnrollment(userId: string, code: string, meta: Re
   if (!user?.mfaSecret) {
     throw new AppError('AUTH_MFA_ENROLLMENT_NOT_STARTED');
   }
+  if (user.mfaEnabled) throw new AppError('AUTH_MFA_ALREADY_ENABLED');
   const secret = decryptMfaSecret(user.mfaSecret);
   const valid = authenticator.verify({ token: code, secret });
   if (!valid) {
@@ -514,14 +561,7 @@ export async function verifyMfaEnrollment(userId: string, code: string, meta: Re
 }
 
 export async function disableMfa(userId: string, password: string, meta: RequestMeta): Promise<void> {
-  const user = await repo.findUserById(userId);
-  if (!user || !user.passwordHash) {
-    throw new AppError('AUTH_USER_NOT_FOUND');
-  }
-  const ok = await verifyPassword(user.passwordHash, password);
-  if (!ok) {
-    throw new AppError('AUTH_PASSWORD_INCORRECT');
-  }
+  await proveCurrentPassword(userId, password);
   await repo.disableMfa(userId);
   await repo.deleteAllRecoveryCodes(userId);
 

@@ -127,5 +127,9 @@
       "title": "Save and post",
       "body": "Records it in your books straight away and gives it a number."
     }
+  },
+  "chooseCompany": {
+    "title": "Choose a company first",
+    "description": "You work with more than one company. Choose the one you want to open, then this page will show its figures."
   }
 }

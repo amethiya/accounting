@@ -2,6 +2,7 @@ import type { FastifyInstance } from 'fastify';
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
+import { accountNumberFor } from './helpers/account-number.js';
 import { loadDemoIds, type DemoIds } from './helpers/t0209-fixtures.js';
 import { loginAs } from './helpers/t0301-fixtures.js';
 import { readyTestApp } from './helpers/test-app.js';
@@ -88,7 +89,7 @@ function bodyFor(resource: 'ledgers' | 'items' | 'bank-accounts', name: string):
     case 'items':
       return { name, unit: 'PCS', hsnCode: '1234' };
     case 'bank-accounts':
-      return { name, accountNumber: name, ifsc: 'ABCD0123456' };
+      return { name, accountNumber: accountNumberFor(name), ifsc: 'ABCD0123456' };
   }
 }
 

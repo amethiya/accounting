@@ -14,6 +14,12 @@ export const ifscShape = z
   .toUpperCase()
   .regex(/^[A-Z]{4}0[A-Z0-9]{6}$/, VALIDATION_CODES.IFSC_INVALID);
 
+/** 9 to 18 digits, as Indian banks issue them. Spaces and dashes are how people copy them, so they are taken out. */
+const accountNumberShape = z
+  .string()
+  .transform((v) => v.replace(/[\s-]/g, ''))
+  .pipe(z.string().min(1).regex(/^\d{9,18}$/, VALIDATION_CODES.ACCOUNT_NUMBER_INVALID));
+
 export const bankAccountResponse = z.object({
   ...masterBaseFields,
   name: z.string(),
@@ -30,7 +36,7 @@ export type BankAccountResponse = z.infer<typeof bankAccountResponse>;
 export const createBankAccountBody = z.object({
   name: z.string().trim().min(1),
   bankName: z.string().trim().min(1).optional(),
-  accountNumber: z.string().trim().min(1),
+  accountNumber: accountNumberShape,
   ifsc: ifscShape,
   branch: z.string().trim().min(1).optional(),
 });
@@ -41,7 +47,7 @@ export const updateBankAccountBody = z
   .object({
     name: z.string().trim().min(1).optional(),
     bankName: z.string().trim().min(1).nullable().optional(),
-    accountNumber: z.string().trim().min(1).optional(),
+    accountNumber: accountNumberShape.optional(),
     ifsc: ifscShape.optional(),
     branch: z.string().trim().min(1).nullable().optional(),
   })

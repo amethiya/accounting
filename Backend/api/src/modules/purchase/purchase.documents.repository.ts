@@ -636,6 +636,11 @@ export async function partyHasDocuments(client: PoolClient, companyId: string, p
   return rows.length > 0;
 }
 
+export async function hasPostedDocuments(client: PoolClient, companyId: string): Promise<boolean> {
+  const { rows } = await client.query(`SELECT 1 FROM purchase_documents WHERE company_id = $1 AND status = 'posted' LIMIT 1`, [companyId]);
+  return rows.length > 0;
+}
+
 /** Document id -> number for the item ledger's label (stock source lookup). */
 export async function documentNumbers(client: PoolClient, companyId: string, docType: PurchaseDocType, ids: string[]): Promise<Map<string, string>> {
   if (ids.length === 0) return new Map();

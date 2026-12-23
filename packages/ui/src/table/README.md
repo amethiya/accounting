@@ -64,7 +64,7 @@ the toolbar and the rows. A shared list that lets its page add filters takes `Ta
 
 - `kind`: `text`, `money`, `number`, `date` or `status`. It sets the side, the digits and the wrapping.
 - `sortKey`: what `onSortChange` gets. Without it the column does not sort.
-- `mobile`: `title`, `subtitle`, `detail` or `hidden` on the phone card.
+- `mobile`: `title`, `subtitle`, `detail`, `wide` (a detail on its own line) or `hidden` on the phone card.
 
 ## Filters
 

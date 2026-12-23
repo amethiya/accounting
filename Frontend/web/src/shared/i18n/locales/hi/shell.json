@@ -211,7 +211,8 @@
     "openFor": "{{name}} का खाता मेनू",
     "actingVia": "{{name}} के रूप में कार्यरत",
     "allFeatures": "सभी फीचर",
-    "contactSupport": "सहायता से संपर्क करें"
+    "contactSupport": "सहायता से संपर्क करें",
+    "changePassword": "पासवर्ड बदलें"
   },
   "settings": {
     "title": "Settings",

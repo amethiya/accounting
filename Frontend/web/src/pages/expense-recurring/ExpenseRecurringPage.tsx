@@ -73,7 +73,7 @@ function NewProfileGate() {
 function BackLink() {
   const { t } = useExpensesTranslation();
   return (
-    <Link to={RECURRING_EXPENSES_PATH} className={BACK_CLASS}>
+    <Link to={RECURRING_EXPENSES_PATH} className={`${BACK_CLASS} max-md:hidden`}>
       <ArrowLeft aria-hidden="true" className="h-4 w-4" />
       {t('expenses:recurring.back')}
     </Link>

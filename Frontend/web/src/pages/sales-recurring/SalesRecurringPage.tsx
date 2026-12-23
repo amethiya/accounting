@@ -72,7 +72,7 @@ function NewProfileGate() {
 function BackLink() {
   const { t } = useSalesTranslation();
   return (
-    <Link to={RECURRING_PATH} className={BACK_CLASS}>
+    <Link to={RECURRING_PATH} className={`${BACK_CLASS} max-md:hidden`}>
       <ArrowLeft aria-hidden="true" className="h-4 w-4" />
       {t('sales:recurring.back')}
     </Link>

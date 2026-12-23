@@ -129,7 +129,7 @@ export function SalesCreditNotePage() {
   return (
     <FadeIn>
     <PageContainer>
-      <Link to={CREDIT_NOTES_PATH} state={{ changedId: arrival.changedId ?? id }} className={BACK_CLASS}>
+      <Link to={CREDIT_NOTES_PATH} state={{ changedId: arrival.changedId ?? id }} className={`${BACK_CLASS} max-md:hidden`}>
         <ArrowLeft aria-hidden="true" className="h-4 w-4" />
         {t('sales:creditNote.back')}
       </Link>

@@ -1,7 +1,7 @@
 import { emailToLoginId } from '@books/shared';
-import { ChevronDown, LayoutGrid, LifeBuoy, LogOut, UserCog } from 'lucide-react';
+import { ChevronDown, KeyRound, LayoutGrid, LifeBuoy, LogOut, UserCog } from 'lucide-react';
 import { lazy, Suspense, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 
 import { LanguageMenuItems } from '../../features/switch-language/index.js';
 import { ThemeModeMenuItems } from '../../features/switch-theme-mode/ThemeModeMenuItems.js';
@@ -19,6 +19,9 @@ import {
   DropdownMenuTrigger,
 } from '../../shared/ui/index.js';
 
+const ChangePasswordDialog = lazy(() =>
+  import('../../features/change-password/ui/ChangePasswordDialog.js').then((m) => ({ default: m.ChangePasswordDialog })),
+);
 const EditMyProfileSheet = lazy(() =>
   import('../../features/edit-my-profile/ui/EditMyProfileSheet.js').then((m) => ({ default: m.EditMyProfileSheet })),
 );
@@ -46,6 +49,19 @@ export function UserMenu() {
   const { support } = useBrandMeta();
   const contact = supportLinks(support)[0];
   const [profileOpen, setProfileOpen] = useState(false);
+  // The feature search opens this with `?change=password`.
+  const [params, setParams] = useSearchParams();
+  const passwordOpen = params.get('change') === 'password';
+  const setPasswordOpen = (open: boolean) =>
+    setParams(
+      (now) => {
+        const next = new URLSearchParams(now);
+        if (open) next.set('change', 'password');
+        else next.delete('change');
+        return next;
+      },
+      { replace: true },
+    );
 
   async function handleLogout() {
     try {
@@ -93,6 +109,10 @@ export function UserMenu() {
             <UserCog className="h-4 w-4" aria-hidden="true" />
             {t('userMenu.myProfile')}
           </DropdownMenuItem>
+          <DropdownMenuItem onSelect={() => setPasswordOpen(true)}>
+            <KeyRound className="h-4 w-4" aria-hidden="true" />
+            {t('userMenu.changePassword')}
+          </DropdownMenuItem>
           <DropdownMenuSeparator />
           <LanguageMenuItems />
           <DropdownMenuSeparator />
@@ -120,6 +140,11 @@ export function UserMenu() {
       {profileOpen ? (
         <Suspense fallback={null}>
           <EditMyProfileSheet open={profileOpen} onOpenChange={setProfileOpen} />
+        </Suspense>
+      ) : null}
+      {passwordOpen ? (
+        <Suspense fallback={null}>
+          <ChangePasswordDialog open onOpenChange={setPasswordOpen} />
         </Suspense>
       ) : null}
     </>

@@ -11,6 +11,8 @@ const REPO_ROOT = resolve(import.meta.dirname, '../../../..');
 config({ path: resolve(REPO_ROOT, '.env') });
 config();
 
+const LIVE_SECRET_MIN = 32;
+
 /**
  * The complete set of environment variables the API needs (HANDOFF §11).
  * Anything not listed here should not be read from process.env elsewhere —
@@ -33,6 +35,8 @@ const envSchema = z.object({
   DEFAULT_BRAND: z.string().min(1, 'DEFAULT_BRAND is required'),
   /** Global per-IP request limit per minute (@fastify/rate-limit). */
   RATE_LIMIT_MAX: z.coerce.number().int().min(1).default(100),
+  /** The addresses of the reverse proxy in front of the API (IP, CIDR, or `uniquelocal` for a private network). With it the rate limit and the audit log see the visitor's address, not the proxy's. Unset when browsers call the API directly: they could then make up their own address. */
+  TRUST_PROXY: z.string().trim().min(1).optional(),
   /** T-0703: how long an invitation link stays valid. 168 hours = 7 days (Q-USR-01 A). */
   INVITE_TTL_HOURS: z.coerce.number().int().min(1).max(24 * 90).default(168),
   /** T-0703 D7: `file` is the only transport (HANDOFF §0, §9.11): .eml files under FILE_STORAGE_PATH/mail-outbox. */
@@ -57,9 +61,18 @@ const envSchema = z.object({
   PG_BIN_PATH: z.string().min(1).optional(),
   /** T-2204: how customers pay the platform online. `mock` = a test page where no money moves; ignored in production. */
   PAYMENT_GATEWAY: z.enum(['none', 'mock']).default('none'),
+  /** Cash from one person in one day at or above this many rupees shows a reminder of the income-tax limit. It never blocks. */
+  CASH_RECEIPT_WARNING_AMOUNT: z.string().regex(/^\d+(\.\d{1,2})?$/).default('200000'),
   /** Signs payment notifications. Optional for `mock`, which otherwise makes its own secret at every start. */
   PAYMENT_WEBHOOK_SECRET: z.string().min(16).optional(),
-}).refine((e) => (e.BACKUP_PATH === undefined) === (e.BACKUP_KEY === undefined), { path: ['BACKUP_KEY'], message: 'BACKUP_PATH and BACKUP_KEY must be set together' });
+}).refine((e) => (e.BACKUP_PATH === undefined) === (e.BACKUP_KEY === undefined), { path: ['BACKUP_KEY'], message: 'BACKUP_PATH and BACKUP_KEY must be set together' }).superRefine((e, ctx) => {
+  // Anyone who knows these can sign in as anyone, and the sample values are public.
+  if (e.NODE_ENV !== 'production') return;
+  for (const key of ['JWT_SECRET', 'JWT_REFRESH_SECRET'] as const) {
+    if (e[key].length < LIVE_SECRET_MIN) ctx.addIssue({ code: z.ZodIssueCode.custom, path: [key], message: `must be at least ${LIVE_SECRET_MIN} random characters on a live server` });
+  }
+  if (e.JWT_SECRET === e.JWT_REFRESH_SECRET) ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['JWT_REFRESH_SECRET'], message: 'must differ from JWT_SECRET' });
+});
 
 export type Env = z.infer<typeof envSchema>;
 

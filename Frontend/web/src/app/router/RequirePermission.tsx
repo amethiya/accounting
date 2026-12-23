@@ -1,10 +1,8 @@
 import type { ReactNode } from 'react';
-import { Link } from 'react-router-dom';
 
+import { NoAccess } from './NoAccess.js';
 import { useAllPermissions } from '../../shared/hooks/useAllPermissions.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
-import { useAppTranslation } from '../../shared/i18n/index.js';
-import { Button, EmptyState } from '../../shared/ui/index.js';
 
 export interface RequirePermissionProps {
   /** The permission key this route/area requires. An unknown or missing key
@@ -30,23 +28,8 @@ export function RequirePermission({ permission, allOf, children }: RequirePermis
   const holdsKey = usePermission(permission);
   const holdsAll = useAllPermissions(allOf ?? []);
   const allowed = holdsKey && (allOf === undefined || holdsAll);
-  const { t } = useAppTranslation('common');
 
-  if (!allowed) {
-    return (
-      <div className="flex min-h-[60vh] items-center justify-center">
-        <EmptyState
-          title={t('noAccess.title')}
-          description={t('noAccess.description')}
-          action={
-            <Button asChild>
-              <Link to="/">{t('noAccess.back')}</Link>
-            </Button>
-          }
-        />
-      </div>
-    );
-  }
+  if (!allowed) return <NoAccess />;
 
   return <>{children}</>;
 }

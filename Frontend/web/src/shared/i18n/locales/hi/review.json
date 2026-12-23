@@ -777,6 +777,7 @@
     "BANKING_ON_ACCOUNT": "{{amount}} किसी बिल से जुड़ी नहीं है। यह इस पक्ष के खाते में शेष रहती है।",
     "BANKING_ALLOCATION_EXCEEDS_BALANCE": "{{targetNumber}} पर आवंटन उसके खुले शेष ({{balance}}) से अधिक है।",
     "BANKING_ALLOCATION_PENDING_ELSEWHERE": "एक और अप्रकाशित रसीद या भुगतान पहले से इन दस्तावेज़ों में से एक पर {{amount}} आवंटित कर चुका है।",
+    "BANKING_CASH_RECEIPT_LARGE": "एक ही दिन में एक व्यक्ति से {{amount}} नकद मिले। नकद पर आयकर की सीमा जाँचें।",
     "BANKING_CHEQUE_DUPLICATE": "इस पक्ष का इस नंबर का चेक पहले से दर्ज है ({{number}})।",
     "BANKING_CHEQUE_NUMBER_USED": "चेक नंबर {{number}} इस बैंक खाते पर पहले से उपयोग हो चुका है।"
   },
@@ -1009,6 +1010,7 @@
     "BANKING_ON_ACCOUNT": "राशि खाते में शेष है",
     "BANKING_ALLOCATION_EXCEEDS_BALANCE": "आवंटन खुले शेष से अधिक है",
     "BANKING_ALLOCATION_PENDING_ELSEWHERE": "किसी और अप्रकाशित प्रविष्टि पर पहले से आवंटित",
+    "BANKING_CASH_RECEIPT_LARGE": "बड़ी नकद रसीद",
     "BANKING_CHEQUE_DUPLICATE": "चेक पहले से दर्ज है",
     "BANKING_CHEQUE_NUMBER_USED": "चेक नंबर पहले से उपयोग में है"
   },

@@ -78,6 +78,15 @@ export const changePasswordBody = z.object({
 });
 export type ChangePasswordBody = z.infer<typeof changePasswordBody>;
 
+export const forgotPasswordBody = z.object({ email: z.string().trim().max(254).email() });
+export type ForgotPasswordBody = z.infer<typeof forgotPasswordBody>;
+
+export const resetPasswordBody = z.object({ token: z.string().min(1).max(200), newPassword: passwordSchema });
+export type ResetPasswordBody = z.infer<typeof resetPasswordBody>;
+
+export const mfaEnrollBody = z.object({ password: z.string().min(1) });
+export type MfaEnrollBody = z.infer<typeof mfaEnrollBody>;
+
 export const mfaEnrollResponse = z.object({
   /** otpauth:// URI — the frontend renders this as a QR code. Never logged (HANDOFF security bar). */
   otpauthUrl: z.string(),

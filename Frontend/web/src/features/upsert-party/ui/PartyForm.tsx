@@ -4,6 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useMemo, useState } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 
+import { DuplicateGstinNotice } from './DuplicateGstinNotice.js';
 import { useCreateMaster, useUpdateMaster } from '../../../entities/master/index.js';
 import { partyTypeOptions } from '../../../entities/party/index.js';
 import { enumLabel, stateName, useFieldErrorText, useMastersTranslation } from '../../../shared/i18n/index.js';
@@ -61,6 +62,7 @@ export function PartyForm({ mode, party, defaultPartyType, onSaved, onCancel }: 
   });
 
   const watchedPartyType = useWatch({ control, name: 'partyType' });
+  const watchedGstin = useWatch({ control, name: 'gstin' });
   const partyTypeOptionList = useMemo(() => partyTypeOptions(t), [t]);
   const stateOptions = useMemo(
     () => PARTY_STATES.map((s) => ({ value: s.code, label: t('masters:party.field.stateCode.option', { code: s.code, name: stateName(t, s.code) }) })),
@@ -218,6 +220,7 @@ export function PartyForm({ mode, party, defaultPartyType, onSaved, onCancel }: 
               />
             </FormField>
           </FormGrid>
+          <DuplicateGstinNotice gstin={watchedGstin} partyId={party?.id} />
         </FormSection>
 
         <FormSection title={t('masters:party.form.section.address')}>

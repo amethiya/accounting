@@ -84,7 +84,7 @@ function NewDoc({ kind }: { kind: InventoryDocKind }) {
   const back = inventoryDocBase(kind);
   return (
     <div className="flex flex-col gap-6">
-      <Link to={back} className={BACK_CLASS}>
+      <Link to={back} className={`${BACK_CLASS} max-md:hidden`}>
         <ArrowLeft aria-hidden="true" className="h-4 w-4" />
         {t(`inventory:docs.back.${kind}`)}
       </Link>
@@ -194,7 +194,7 @@ function ViewDoc({ kind, id }: { kind: InventoryDocKind; id: string }) {
 
   return (
     <FadeIn className="flex flex-col gap-4">
-      <Link to={inventoryDocBase(kind)} state={{ changedId: arrival.changedId ?? id }} className={BACK_CLASS}>
+      <Link to={inventoryDocBase(kind)} state={{ changedId: arrival.changedId ?? id }} className={`${BACK_CLASS} max-md:hidden`}>
         <ArrowLeft aria-hidden="true" className="h-4 w-4" />
         {t(`inventory:docs.back.${kind}`)}
       </Link>

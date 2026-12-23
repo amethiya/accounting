@@ -455,6 +455,17 @@ export async function findReceivedChequeDuplicates(
   return rows;
 }
 
+/** What one party has given in cash on one day, leaving out the document being checked. */
+export async function sumOtherCashReceipts(client: PoolClient, companyId: string, f: { partyId: string; date: string; excludeId: string }): Promise<string> {
+  const { rows } = await client.query<{ total: string }>(
+    `SELECT COALESCE(SUM(h.amount), 0)::text AS total FROM banking_documents h
+      WHERE h.company_id = $1 AND h.doc_type = 'receipt' AND h.instrument = 'cash' AND h.party_id = $2 AND h.date = $3::date
+        AND h.status IN ('draft','posted') AND h.id <> $4`,
+    [companyId, f.partyId, f.date, f.excludeId],
+  );
+  return rows[0]!.total;
+}
+
 /** An issued cheque leaf (payment or contra) already posted from the same bank ledger (the unique index's twin, for the friendly error). */
 export async function findIssuedChequeUsed(
   client: PoolClient,

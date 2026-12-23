@@ -119,7 +119,7 @@ export function VoucherPage() {
 
   return (
     <FadeIn className="flex flex-col gap-4">
-      <Link to="/accounting/vouchers" state={{ changedId: arrival.changedId }} className={BACK_CLASS}>
+      <Link to="/accounting/vouchers" state={{ changedId: arrival.changedId }} className={`${BACK_CLASS} max-md:hidden`}>
         <ArrowLeft aria-hidden="true" className="h-4 w-4" />
         {t('accounting:viewer.back')}
       </Link>

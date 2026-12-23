@@ -2,6 +2,7 @@ import type { FastifyInstance } from 'fastify';
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
+import { accountNumberFor } from './helpers/account-number.js';
 import { loadDemoIds, type DemoIds } from './helpers/t0209-fixtures.js';
 import { loginAs } from './helpers/t0301-fixtures.js';
 import { readyTestApp } from './helpers/test-app.js';
@@ -127,7 +128,7 @@ describe('T-0301 AC 12 — IFSC format', () => {
     // real, never-truncated local dev database's second run of this suite.
     const res = await post('/api/v1/masters/bank-accounts', {
       name: `${TAG} Valid IFSC Bank`,
-      accountNumber: `ACCT-${TAG}`,
+      accountNumber: accountNumberFor(TAG),
       ifsc: 'HDFC0001234',
     });
     expect(res.status, JSON.stringify(res.body)).toBe(201);

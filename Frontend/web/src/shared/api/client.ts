@@ -286,7 +286,8 @@ async function performRequest<T>(path: string, options: ApiFetchOptions, isRetry
       throw error;
     }
 
-    if (error.code === ERROR_CODES.UNAUTHENTICATED && !isRetry) {
+    // A wrong password typed by someone signed in is not an ended session: sending it again would count as a second wrong try.
+    if (error.code === ERROR_CODES.UNAUTHENTICATED && error.reason !== 'AUTH_PASSWORD_INCORRECT' && !isRetry) {
       const refreshed = await ensureFreshAccessToken();
       if (refreshed) {
         return performRequest<T>(path, options, true);

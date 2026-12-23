@@ -17,7 +17,7 @@ import {
   useFieldErrorText,
 } from '../../../shared/i18n/index.js';
 import { withDefined } from '../../../shared/lib/optional-props.js';
-import { Alert, Combobox, FormField, FormGrid, FormSection, Input, Select, toast } from '../../../shared/ui/index.js';
+import { Alert, Combobox, ConfirmDialog, FormField, FormGrid, FormSection, Input, Select, toast } from '../../../shared/ui/index.js';
 import { GSTIN_PAN_MISMATCH, PROFILE_FIELDS, profileResolver, toFormValues, toPutBody } from '../model/profileForm.js';
 import type { ProfileFormValues } from '../model/profileForm.js';
 
@@ -39,6 +39,7 @@ export function EditCompanyProfileForm({ profile, fyStartLocked }: EditCompanyPr
   const invalidate = useInvalidateCompany();
   const [serverError, setServerError] = useState<ApiError | null>(null);
   const [busy, setBusy] = useState(false);
+  const [stateChange, setStateChange] = useState<ProfileFormValues | null>(null);
 
   const form = useForm<ProfileFormValues>({ resolver: profileResolver, defaultValues: toFormValues(profile) });
   const { control, register, setValue, getValues, formState } = form;
@@ -90,14 +91,18 @@ export function EditCompanyProfileForm({ profile, fyStartLocked }: EditCompanyPr
     !(serverError.reason === 'ACCOUNTING_FY_START_LOCKED' || serverError.reason === 'COMPANY_PROFILE_GSTIN_PAN_MISMATCH') &&
     !fieldIssueNames.some((name) => (PROFILE_FIELDS as readonly string[]).includes(name));
 
-  async function submit(values: ProfileFormValues) {
+  async function submit(values: ProfileFormValues, confirmStateChange = false) {
     setBusy(true);
     setServerError(null);
     try {
-      await putCompanyProfile(profile.id, toPutBody(values));
+      await putCompanyProfile(profile.id, { ...toPutBody(values), ...(confirmStateChange ? { confirmStateChange } : {}) });
       toast({ tone: 'success', title: t('company:toast.saved') });
       await invalidate();
     } catch (error) {
+      if (error instanceof ApiError && error.reason === 'COMPANY_STATE_CHANGE_UNCONFIRMED') {
+        setStateChange(values);
+        return;
+      }
       setServerError(error instanceof ApiError ? error : null);
       if (!(error instanceof ApiError)) toast({ tone: 'danger', title: translateApiError(error) });
     } finally {
@@ -224,6 +229,17 @@ export function EditCompanyProfileForm({ profile, fyStartLocked }: EditCompanyPr
         </FormGrid>
       </FormSection>
 
+      <ConfirmDialog
+        open={stateChange !== null}
+        onOpenChange={(open) => !open && setStateChange(null)}
+        title={t('company:stateChange.title')}
+        description={t('company:stateChange.body')}
+        confirmLabel={t('company:stateChange.confirm')}
+        onConfirm={async () => {
+          if (stateChange) await submit(stateChange, true);
+          setStateChange(null);
+        }}
+      />
     </SettingsFormCard>
   );
 }

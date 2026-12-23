@@ -13,9 +13,10 @@ export const MfaCodeField = forwardRef<HTMLInputElement, InputHTMLAttributes<HTM
       <p className="text-sm text-text-muted">{t('fields.mfaHelp')}</p>
       <Input
         id="mfa-code"
-        inputMode="numeric"
+        autoCapitalize="characters"
+        spellCheck={false}
         autoComplete="one-time-code"
-        maxLength={10}
+        maxLength={24}
         placeholder="000000"
         ref={ref}
         {...props}

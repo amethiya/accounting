@@ -79,7 +79,7 @@ function NewExpense() {
   const add = (r: ExpenseReceiptView) => setReceipts((prev) => (prev.some((p) => p.id === r.id) ? prev : [...prev, toPanelReceipt(r)]));
   return (
     <div className="flex flex-col gap-4">
-      <Link to={EXPENSE_LIST_PATH} className={BACK_CLASS}>
+      <Link to={EXPENSE_LIST_PATH} className={`${BACK_CLASS} max-md:hidden`}>
         <ArrowLeft aria-hidden="true" className="h-4 w-4" />
         {t('expenses:view.back')}
       </Link>
@@ -172,7 +172,7 @@ function ViewExpense({ id }: { id: string }) {
 
   return (
     <FadeIn className="flex flex-col gap-4">
-      <Link to={EXPENSE_LIST_PATH} state={{ changedId: arrival.changedId ?? id }} className={BACK_CLASS}>
+      <Link to={EXPENSE_LIST_PATH} state={{ changedId: arrival.changedId ?? id }} className={`${BACK_CLASS} max-md:hidden`}>
         <ArrowLeft aria-hidden="true" className="h-4 w-4" />
         {t('expenses:view.back')}
       </Link>

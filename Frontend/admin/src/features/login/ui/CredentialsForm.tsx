@@ -24,6 +24,10 @@ const SAMPLE_CREDENTIALS: FormValues = {
   mfaCode: '',
 };
 
+const showSample = import.meta.env.DEV && import.meta.env.MODE !== 'production';
+/** The page where a forgotten password is replaced is in the main app; an account is the same in both. */
+const FORGOT_URL = import.meta.env.VITE_WEB_APP_URL ? `${import.meta.env.VITE_WEB_APP_URL.replace(/\/+$/, '')}/forgot-password` : null;
+
 interface CredentialsFormProps {
   needsMfaCode: boolean;
   onSubmit: (values: LoginRequest) => void;
@@ -57,7 +61,14 @@ export function CredentialsForm({ needsMfaCode, onSubmit, isSubmitting, error }:
         {errors.email && <p className="text-sm text-danger">{t(errors.email.message as ValidationKey)}</p>}
       </div>
       <div className="flex flex-col gap-1.5">
-        <Label htmlFor="password">{t('fields.password')}</Label>
+        <div className="flex items-center justify-between">
+          <Label htmlFor="password">{t('fields.password')}</Label>
+          {FORGOT_URL ? (
+            <a href={FORGOT_URL} className="text-xs text-text-muted hover:text-primary hover:underline">
+              {t('fields.forgot')}
+            </a>
+          ) : null}
+        </div>
         <Input
           id="password"
           type="password"
@@ -73,9 +84,10 @@ export function CredentialsForm({ needsMfaCode, onSubmit, isSubmitting, error }:
           <p className="text-sm text-text-muted">{t('fields.mfaHelp')}</p>
           <Input
             id="mfa-code"
-            inputMode="numeric"
+            autoCapitalize="characters"
+            spellCheck={false}
             autoComplete="one-time-code"
-            maxLength={10}
+            maxLength={24}
             placeholder="000000"
             autoFocus
             {...register('mfaCode')}
@@ -88,7 +100,7 @@ export function CredentialsForm({ needsMfaCode, onSubmit, isSubmitting, error }:
       <Button type="submit" className="w-full" disabled={isSubmitting}>
         {isSubmitting ? t('signIn.submitting') : needsMfaCode ? t('signIn.verify') : t('signIn.submit')}
       </Button>
-      {!needsMfaCode && (
+      {showSample && !needsMfaCode && (
         <button
           type="button"
           className="text-center text-xs text-text-muted underline-offset-2 hover:text-primary hover:underline"

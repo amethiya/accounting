@@ -133,9 +133,16 @@ export interface StoredUpload {
   sha256: string;
 }
 
+const OLDEST_PAPER_YEARS = 10;
+
 export function parseFields(raw: Record<string, string>): PortalUploadFields {
   const parsed = portalUploadFields.safeParse(raw);
-  if (parsed.success) return parsed.data;
+  if (parsed.success) {
+    // A paper is for a month that has begun, and not from before the books anyone still keeps.
+    const [newest] = lastMonths(1);
+    if (newest && parsed.data.period <= newest && Number(parsed.data.period.slice(0, 4)) >= Number(newest.slice(0, 4)) - OLDEST_PAPER_YEARS) return parsed.data;
+    throw new AppError('REQUEST_VALIDATION_FAILED', undefined, { fieldIssues: { period: [{ code: 'DATE_OUT_OF_RANGE' }] } });
+  }
   const fieldIssues: Record<string, FieldIssue[]> = {};
   for (const issue of parsed.error.issues) (fieldIssues[String(issue.path[0] ?? 'kind')] ??= []).push(toFieldIssue(issue));
   throw new AppError('REQUEST_VALIDATION_FAILED', undefined, { fieldIssues });

@@ -1695,3 +1695,11 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-2731 · The client home shows the business charts too, without the second row of tiles — before, an owner whose accountant keeps the books saw no charts.
 - T-2732 · The choice of cards belongs to the person and is the same for every company — an accountant with many clients sets it once.
 - T-2733 · Admin income by month is money received (bills paid), and busy firms are ranked by what they saved in 30 days, never by person.
+- T-5701 · Ledgers, tax rates, HSN codes, bank accounts, cost centres and expense categories need `accounting.create` on top of the masters keys — the customer role holds the masters keys for people and items only.
+- T-5701 · GST rate at most 100 % and cess at most 500 % — input limits that stop typing mistakes, not tax rules.
+- T-5701 · A forgotten password is reset by an emailed link: 60 minutes, one use, five an hour, and the same answer for every email — nobody can find out who has an account.
+- T-5701 · A second party with the same GSTIN gets a warning, not a refusal — one business can be both customer and supplier.
+- T-5701 · Changing the company's state after bills are posted asks first — posted bills keep their tax split.
+- T-5701 · Cash from one person in a day at or above `CASH_RECEIPT_WARNING_AMOUNT` (default 200000) shows a reminder and never blocks — the limit is income-tax law, so it is a setting and the accountant decides.
+- T-5701 · A customer can be deactivated while money is owed — the debt stays in the books, and the question now says so.
+- T-5701 · Date fields show the day first in every browser; a browser that already does is left alone.

@@ -77,6 +77,8 @@ export interface UiText {
     /** The language tag month and day names are written in. */
     locale: string;
     open: string;
+    /** Shown in an empty date field: the order day, month, year. */
+    dayFirst: string;
     previousMonth: string;
     nextMonth: string;
     today: string;
@@ -88,5 +90,7 @@ export interface UiText {
     since: (values: { date: string }) => string;
     until: (values: { date: string }) => string;
   };
+  /** The phone form bar's button that shows the choices beside the main one. */
+  formActions: { more: string; fewer: string };
   guide: { steps: string; tips: string; related: string };
 }

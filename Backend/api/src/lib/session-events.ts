@@ -15,6 +15,9 @@ import { env } from '../config/env.js';
  * unreachable, not hang waiting for a retry.
  */
 
+/** The lock window starts again with each of the first tries, as it does for a real account. */
+const UNKNOWN_LOGIN_RENEWS = 5;
+
 const SESSION_EVENTS_CHANNEL = 'session-events';
 
 const sessionKey = (sid: string): string => `session:${sid}`;
@@ -155,4 +158,43 @@ export async function consumeMfaCode(userId: string, code: string): Promise<bool
   const key = `mfa-used:${userId}:${hashToken(code)}`;
   const result = await sessionRedis.set(key, '1', 'EX', 90, 'NX');
   return result === 'OK';
+}
+
+/** How many sign-ins were tried lately for an email that has no account. The email is stored only as a hash. */
+export async function countUnknownLogin(email: string, windowSeconds: number): Promise<number> {
+  const key = `unknown-login:${hashToken(email.toLowerCase())}`;
+  const count = await sessionRedis.incr(key);
+  if (count <= UNKNOWN_LOGIN_RENEWS) await sessionRedis.expire(key, windowSeconds);
+  return count;
+}
+
+// ------------------------------------------------------------ password reset
+
+const resetKey = (token: string): string => `password-reset:${hashToken(token)}`;
+const resetUserKey = (userId: string): string => `password-reset-user:${userId}`;
+
+/** How many reset links were made for an account in the last `windowSeconds`. */
+export async function countPasswordResets(userId: string, windowSeconds: number): Promise<number> {
+  const key = `password-reset-count:${userId}`;
+  const count = await sessionRedis.incr(key);
+  if (count === 1) await sessionRedis.expire(key, windowSeconds);
+  return count;
+}
+
+/** Remembers a reset link, by the hash of its token. A newer link replaces an older one. */
+export async function savePasswordReset(userId: string, token: string, ttlSeconds: number): Promise<void> {
+  const older = await sessionRedis.set(resetUserKey(userId), resetKey(token), 'EX', ttlSeconds, 'GET');
+  if (older) await sessionRedis.del(older);
+  await sessionRedis.set(resetKey(token), userId, 'EX', ttlSeconds);
+}
+
+/** The account a reset link is for, using the link up. Null when it is unknown, used or too old. */
+export async function takePasswordReset(token: string): Promise<string | null> {
+  return sessionRedis.getdel(resetKey(token));
+}
+
+/** Drops the open reset link of an account, for when its password changes another way. */
+export async function dropPasswordReset(userId: string): Promise<void> {
+  const open = await sessionRedis.getdel(resetUserKey(userId));
+  if (open) await sessionRedis.del(open);
 }

@@ -84,6 +84,9 @@ export const unsignedRateString = unsignedDecimal(
   VALIDATION_CODES.RATE_NEGATIVE,
 );
 
+/** A percentage from zero to `max`. */
+export const percentUpTo = (max: number) => unsignedRateString.refine((v) => !(Number(v) > max), { message: VALIDATION_CODES.TOO_LARGE, params: { max } });
+
 /** Fields every masters response shares, spread first in each resource's response object. */
 export const masterBaseFields = {
   id: z.string().uuid(),

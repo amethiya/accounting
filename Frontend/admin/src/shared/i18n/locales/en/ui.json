@@ -110,9 +110,14 @@
     "since": "From {{date}}",
     "until": "Up to {{date}}",
     "pickStart": "Pick the first day, then the last day.",
-    "pickEnd": "Now pick the last day."
+    "pickEnd": "Now pick the last day.",
+    "dayFirst": "DD-MM-YYYY"
   },
   "multiSelect": {
     "remove": "Remove {{label}}"
+  },
+  "formActions": {
+    "more": "More options",
+    "fewer": "Fewer options"
   }
 }

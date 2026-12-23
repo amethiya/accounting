@@ -7,7 +7,7 @@ import { useListQueryParams } from '../../shared/hooks/useListQueryParams.js';
 import { usePanelParam } from '../../shared/hooks/usePanelParam.js';
 import { useMastersTranslation } from '../../shared/i18n/index.js';
 import { withDefined } from '../../shared/lib/optional-props.js';
-import { MasterDetailPanel } from '../../widgets/master-detail-panel/index.js';
+import { BOOKKEEPER, MasterDetailPanel } from '../../widgets/master-detail-panel/index.js';
 import { MastersListView } from '../../widgets/masters-list/index.js';
 
 const SORT_KEYS = ['name', 'createdAt'] as const;
@@ -29,6 +29,7 @@ export function CostCentresPage() {
   return (
     <>
       <MastersListView<CostCentreResponse>
+        createPermissions={BOOKKEEPER}
         tableId="masters.costCentres"
         columns={columns}
         rows={list.data?.data ?? []}
@@ -48,6 +49,8 @@ export function CostCentresPage() {
         resource="cost-centres"
         panel={panel}
         onClose={closePanel}
+        createPermissions={BOOKKEEPER}
+        editPermissions={BOOKKEEPER}
         titles={{
           view: t('masters:costCentre.form.title'),
           create: t('masters:costCentre.form.titleCreate'),

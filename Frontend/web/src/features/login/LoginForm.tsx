@@ -3,7 +3,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import type { Location } from 'react-router-dom';
 import { z } from 'zod';
 
@@ -39,6 +39,8 @@ const SAMPLE_CREDENTIALS: FormValues = {
   password: 'Demo@1234',
   mfaCode: '',
 };
+
+const showSample = import.meta.env.DEV && import.meta.env.MODE !== 'production';
 
 /**
  * Single-call login (T-0204 / auth.schema.ts): `mfaCode` rides on the same
@@ -120,9 +122,9 @@ export function LoginForm() {
       <div className="flex flex-col gap-1.5">
         <div className="flex items-center justify-between">
           <Label htmlFor="password">{t('fields.password')}</Label>
-          <a href="#forgot-password" className="text-xs text-text-muted hover:text-primary hover:underline">
+          <Link to="/forgot-password" className="text-xs text-text-muted hover:text-primary hover:underline">
             {t('fields.forgot')}
-          </a>
+          </Link>
         </div>
         <Input
           id="password"
@@ -153,7 +155,7 @@ export function LoginForm() {
             <Label htmlFor="new-password-again">{t('choose.again')}</Label>
             <Input id="new-password-again" type="password" autoComplete="new-password" value={chosen.again} onChange={(e) => setChosen((c) => ({ ...c, again: e.target.value }))} />
           </div>
-          {chosenError && <p className="text-sm text-danger">{t(chosenError)}</p>}
+          {chosenError && <p className="text-sm text-danger">{t(chosenError, { min: 10 })}</p>}
         </fieldset>
       )}
 
@@ -169,7 +171,7 @@ export function LoginForm() {
             : t('signIn.submit')}
       </Button>
 
-      {!locked && (
+      {showSample && !locked && (
         <button
           type="button"
           className="text-center text-xs text-text-muted underline-offset-2 hover:text-primary hover:underline"

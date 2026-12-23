@@ -1,11 +1,18 @@
 import { Boxes, Plus } from 'lucide-react';
-import { Link, Navigate, Outlet, useLocation } from 'react-router-dom';
+import { Link, Navigate, Outlet, useLocation, useSearchParams } from 'react-router-dom';
 
 import { useInventorySummary } from '../../entities/stock/index.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
-import { useInventoryTranslation } from '../../shared/i18n/index.js';
+import { useAppTranslation, useInventoryTranslation } from '../../shared/i18n/index.js';
 import { usePageCopy } from '../../shared/lib/page-copy.js';
-import { Button, Can, EmptyState, PageHeader, Skeleton, TabNav, TabNavItem } from '../../shared/ui/index.js';
+import { Button, Can, CanAny, EmptyState, PageHeader, Skeleton, TabNav, TabNavItem } from '../../shared/ui/index.js';
+
+/** The same address with the New item drawer open, keeping the list's search and filters. */
+function withNewPanel(params: URLSearchParams): string {
+  const next = new URLSearchParams(params);
+  next.set('panel', 'new');
+  return next.toString();
+}
 
 /**
  * The Inventory section frame (T-1207 D1): header and sub-nav tabs, each shown only when its
@@ -17,7 +24,10 @@ import { Button, Can, EmptyState, PageHeader, Skeleton, TabNav, TabNavItem } fro
 export function InventoryLayout() {
   const { t } = useInventoryTranslation();
   const page = usePageCopy({ title: t('inventory:page.title'), description: t('inventory:page.description') });
+  const { t: tMasters } = useAppTranslation('masters');
+  const newItemLabel = tMasters('item.action.new');
   const { pathname } = useLocation();
+  const [params] = useSearchParams();
   const summary = useInventorySummary();
   const canEditSettings = usePermission('settings.edit');
   const canSeeValues = usePermission('accounting.view');
@@ -99,7 +109,20 @@ export function InventoryLayout() {
                 </Can>
               ),
             }
-          : {})}
+          : pathname === '/inventory/items'
+            ? {
+                primaryAction: (
+                  <CanAny permissions={['masters.create', 'inventory.create']}>
+                    <Button asChild>
+                      <Link to={{ search: withNewPanel(params) }}>
+                        <Plus aria-hidden="true" className="h-4 w-4" />
+                        {newItemLabel}
+                      </Link>
+                    </Button>
+                  </CanAny>
+                ),
+              }
+            : {})}
         tabs={
           <TabNav>
             {tabs.map((tab) => (

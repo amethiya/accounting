@@ -28,6 +28,8 @@ export interface MastersListViewProps<T> {
   /** Page title and one-line description, already translated (T-4014 D1) — each master owns its header. */
   title: string;
   description: string;
+  /** The section frame around the page already draws the title and the New button (Items inside Inventory). */
+  framed?: boolean;
   newLabel: string;
   onNew: () => void;
   /** Holding any one of these shows the New button. Default `masters.create`; Items under Inventory also accepts `inventory.create` (T-1207 D7). */
@@ -68,6 +70,7 @@ export function MastersListView<T>({
   onRowClick,
   title,
   description,
+  framed = false,
   newLabel,
   onNew,
   createPermissions = DEFAULT_CREATE_PERMISSIONS,
@@ -84,18 +87,20 @@ export function MastersListView<T>({
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader
-        title={title}
-        description={description}
-        primaryAction={
-          <CanAny permissions={createPermissions}>
-            <Button type="button" onClick={onNew} className="shrink-0">
-              <Plus aria-hidden="true" className="h-4 w-4" />
-              {newLabel}
-            </Button>
-          </CanAny>
-        }
-      />
+      {framed ? null : (
+        <PageHeader
+          title={title}
+          description={description}
+          primaryAction={
+            <CanAny permissions={createPermissions}>
+              <Button type="button" onClick={onNew} className="shrink-0">
+                <Plus aria-hidden="true" className="h-4 w-4" />
+                {newLabel}
+              </Button>
+            </CanAny>
+          }
+        />
+      )}
       <DataTable
         columns={columns}
         tableId={tableId}

@@ -99,6 +99,12 @@ export const PARTY_STATES: ReadonlyArray<IndianState> = INDIAN_STATES.filter((s)
 /** Valid places of supply (Q-GST-09 A): every state and UT, plus 96 and 97. 99 is not valid. */
 export const PLACE_OF_SUPPLY_CODES: ReadonlyArray<string> = PARTY_STATES.map((s) => s.code);
 
+/** Every code a GSTIN may start with: today's list, and 25 (Daman and Diu) and 28 (undivided Andhra Pradesh), which older numbers still carry. */
+export const GST_STATE_CODES: ReadonlySet<string> = new Set([...INDIAN_STATES.map((s) => s.code), '25', '28']);
+
+/** The code of a customer or supplier outside India. */
+export const FOREIGN_STATE_CODE = '96';
+
 export function stateKindOf(code: string): IndianStateKind | undefined {
   return INDIAN_STATES.find((s) => s.code === code)?.kind;
 }

@@ -2,6 +2,7 @@ import type { FastifyInstance } from 'fastify';
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
+import { accountNumberFor } from './helpers/account-number.js';
 import { loadDemoIds, type DemoIds } from './helpers/t0209-fixtures.js';
 import { loginAs } from './helpers/t0301-fixtures.js';
 import { readyTestApp } from './helpers/test-app.js';
@@ -154,7 +155,7 @@ describe('T-0311 D6 — duplicate code -> 409 CONFLICT with fields: { code: [...
 
 describe('T-0311 D6 — bank-accounts duplicate (accountNumber, ifsc) -> 409 with fields: { accountNumber: [...], ifsc: [...] }', () => {
   it('same account number and IFSC together', async () => {
-    const accountNumber = `${TAG}-ACCT`;
+    const accountNumber = accountNumberFor(TAG);
     const ifsc = 'HDFC0001234';
     const first = await post('/api/v1/masters/bank-accounts', { name: `${TAG} Bank A`, accountNumber, ifsc });
     expect(first.status, JSON.stringify(first.body)).toBe(201);

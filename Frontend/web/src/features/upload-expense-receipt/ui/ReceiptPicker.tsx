@@ -63,7 +63,7 @@ export function ScanReceiptButton({ onUploaded, variant = 'outline' }: { onUploa
   };
   return (
     <div className="flex flex-col items-start gap-1">
-      <input ref={input} type="file" accept={RECEIPT_ACCEPT} capture="environment" className="sr-only" tabIndex={-1} aria-hidden="true" data-testid="scan-receipt-input" onChange={onChange} />
+      <input ref={input} type="file" accept={RECEIPT_ACCEPT} capture="environment" className="sr-only" tabIndex={-1} aria-label={t('expenses:receipts.scan')} data-testid="scan-receipt-input" onChange={onChange} />
       <Button type="button" variant={variant} disabled={upload.uploading} onClick={() => input.current?.click()}>
         <Camera aria-hidden="true" className="h-4 w-4" />
         {t('expenses:receipts.scan')}
@@ -113,7 +113,7 @@ export function ReceiptDropZone({ expenseId, onUploaded, disabled }: ReceiptPick
         accept={RECEIPT_ACCEPT}
         className="sr-only"
         tabIndex={-1}
-        aria-hidden="true"
+        aria-label={t('expenses:receipts.attach')}
         data-testid="attach-receipt-input"
         onChange={(e) => {
           const file = e.target.files?.[0];
