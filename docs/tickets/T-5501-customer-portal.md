@@ -18,7 +18,7 @@ An accountant with up to 1,000 customers, big and small, gives each one a login.
 
 ## Where it is
 
-- Migration 0072 (down and up checked: the schema is the same afterwards).
+- Migration 0077 (down and up checked: the schema is the same afterwards).
 - API: `Backend/api/src/modules/customer-portal`, role `portal-customer`, module `portal`.
 - Web: `/papers`, `/practice/papers`, `/practice/papers/customers`, the home in `pages/dashboard/portal`, sign-in step in `features/login`. `/papers?send=bank_statement&month=2026-11` opens the send window.
 

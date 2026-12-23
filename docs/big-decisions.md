@@ -839,6 +839,7 @@ Small and medium decisions are in `DECISIONS.md`. Full option wording for each I
 - **Recommendation:** A.
 - **Why it is big:** privacy of 500-1,000 client businesses; platform staff have no consent to customer books (support access with consent is M46).
 - **Status:** `built-on-recommendation`
+- **Changed 2026-12-23 (PO asked to manage accountants, subscriptions and user data, and to see how to improve the accountant portal):** the platform team may now see names and emails of users (`users.view`), and use per *accounting firm* and per part of the app (`audit.view`). Still never anything from a company's books, no activity per business, and no activity per person.
 - **Affects:** T-2704, T-2721. Isolated in `platform-analytics.repository.ts` (count-only queries).
 
 ### 71. Q-DASH-02 · Who sees the admin analytics, and over what?

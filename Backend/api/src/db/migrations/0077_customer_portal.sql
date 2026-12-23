@@ -1,4 +1,4 @@
--- 0072_customer_portal: the customer portal and the accountant's side of it.
+-- 0077_customer_portal: the customer portal and the accountant's side of it.
 --
 --   * users.password_expires_at: set while the password was made by someone else (an accountant sharing a login). It must be
 --     replaced at the first sign-in, and stops working after this time.
@@ -7,7 +7,7 @@
 --   * customer_uploads: the papers a customer sends to the accountant, by month and kind. Soft delete only. Forced RLS, with
 --     a read-only branch for the firm that serves the company (the same rule as 0070).
 --   * company_files_index gains these papers, so they also show in Files.
---   * Reversible: see 0072_customer_portal.down.sql.
+--   * Reversible: see 0077_customer_portal.down.sql.
 --> statement-breakpoint
 ALTER TABLE users ADD COLUMN password_expires_at timestamptz;
 --> statement-breakpoint

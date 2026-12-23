@@ -25,7 +25,7 @@ Full history: `docs/progress-history.md` · Ticket-level events: `docs/build-log
 - M15 Imports and exports, step 21: T-2101 to T-2105 built (whole books in from Tally, BUSY, Miracle and spreadsheets with preview and undo; out to Tally and Excel; nightly encrypted backups with restore, `docs/backups.md`; migration 0043). Not yet through review or the PO testing round. Left: Tally Connector, GSTR-1 sales import.
 - M50 Public website (`Frontend/site`), demo-request API and admin page: T-5001 to T-5003, built with tests 2026-12-23, awaiting review in the combined pull request. Pending: what each plan includes, final name, legal check, hosting.
 - M50 Public website (`Frontend/site`), demo-request API and admin page: T-5001 to T-5003, built with tests 2026-12-23, awaiting review in the combined pull request. Pending: final name, legal check, hosting.
-- M42 Customer portal, T-5501: customer logins, papers inbox, simple customer home; built with tests 2026-12-23 (migration 0072), tried in a browser, awaiting review.
+- M42 Customer portal, T-5501: customer logins, papers inbox, simple customer home; built with tests 2026-12-23 (migration 0077), tried in a browser, awaiting review.
 
 ## In progress
 - M16 Alerts and email copies, step 26 (T-2601): built, no reviewer verdict yet. Real email waits for a mail provider.

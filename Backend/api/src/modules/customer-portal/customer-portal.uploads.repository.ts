@@ -5,7 +5,7 @@ import type { PoolClient } from 'pg';
 import { escapeLike } from '../../lib/sql.js';
 
 /**
- * SQL for the papers a customer sends (0072). No business rules. Company statements filter `company_id` on top of RLS; the
+ * SQL for the papers a customer sends (0077). No business rules. Company statements filter `company_id` on top of RLS; the
  * firm's reads go through `REACH`, on top of the firm's read-only RLS branch.
  */
 

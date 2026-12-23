@@ -1,7 +1,7 @@
--- Down migration for 0072_customer_portal.sql. The stored files under `portal/` are left on disk.
+-- Down migration for 0077_customer_portal.sql. The stored files under `portal/` are left on disk.
 --
---   psql "$DATABASE_MIGRATION_URL" -f src/db/migrations/0072_customer_portal.down.sql
---   psql "$DATABASE_MIGRATION_URL" -c "DELETE FROM drizzle.__drizzle_migrations WHERE created_at = 1787483700072"
+--   psql "$DATABASE_MIGRATION_URL" -f src/db/migrations/0077_customer_portal.down.sql
+--   psql "$DATABASE_MIGRATION_URL" -c "DELETE FROM drizzle.__drizzle_migrations WHERE created_at = 1787483700077"
 CREATE OR REPLACE VIEW company_files_index WITH (security_invoker = true) AS
   SELECT 'store'::text AS source, f.id, f.company_id, f.folder, f.storage_key, f.file_name, f.content_type, f.size_bytes,
          f.note, f.uploaded_by, f.uploaded_via_type::text AS via_type, f.uploaded_via_id AS via_id, f.created_at,
