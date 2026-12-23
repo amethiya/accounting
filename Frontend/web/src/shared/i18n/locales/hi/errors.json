@@ -17,6 +17,8 @@
     "INTERNAL": "Something went wrong on our side. Please try again."
   },
   "reason": {
+    "LOAN_PAYMENT_TOO_LARGE": "इस लोन पर सिर्फ़ {{outstanding}} बाकी है।",
+    "LOAN_REPAYMENT_NOT_LATEST": "सिर्फ़ सबसे नया भुगतान वापस हो सकता है, और ब्याज दर बदलने के बाद नहीं।",
     "ASSET_NOTHING_DUE": "इस तारीख तक कोई मूल्यह्रास बाकी नहीं है।",
     "ASSET_FIGURES_LOCKED": "इस संपत्ति का मूल्यह्रास पोस्ट हो चुका है। लागत, तारीख या विधि बदलने से पहले उसे वापस लें।",
     "ASSET_RUN_NOT_LATEST": "सिर्फ़ सबसे नया मूल्यह्रास वापस हो सकता है, और तब नहीं जब उसकी कोई संपत्ति निपटाई जा चुकी हो।",

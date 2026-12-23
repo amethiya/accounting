@@ -295,4 +295,9 @@ export const AUDIT_ACTIONS = {
   DEPRECIATION_POSTED: 'fixedassets.depreciation_posted',
   DEPRECIATION_UNDONE: 'fixedassets.depreciation_undone',
   ASSET_TAX_OPENING_SET: 'fixedassets.tax_opening_set',
+  // Loans - entity `loan`; summaries carry code, name, date and amounts.
+  LOAN_SAVED: 'loans.saved',
+  LOAN_REPAID: 'loans.repaid',
+  LOAN_REPAYMENT_UNDONE: 'loans.repayment_undone',
+  LOAN_RATE_CHANGED: 'loans.rate_changed',
 } as const;

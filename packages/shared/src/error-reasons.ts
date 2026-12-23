@@ -551,6 +551,9 @@ export const ERROR_REASONS = [
   'ASSET_FIGURES_LOCKED',
   'ASSET_RUN_NOT_LATEST',
   'ASSET_DISPOSAL_DATE_INVALID',
+  // Loans
+  'LOAN_PAYMENT_TOO_LARGE',
+  'LOAN_REPAYMENT_NOT_LATEST',
 ] as const;
 
 export type ErrorReason = (typeof ERROR_REASONS)[number];
@@ -774,6 +777,7 @@ export interface ReasonsWithParams {
   MODULE_VERSION_CONFLICT: { current: number };
   MODULE_NAME_TAKEN: { name: string };
   ASSET_DISPOSAL_DATE_INVALID: { after: string };
+  LOAN_PAYMENT_TOO_LARGE: { outstanding: string };
 }
 
 /** Compile-time guard: every key above must be a real reason. */

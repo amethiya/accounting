@@ -74,6 +74,7 @@ const loadGstHsnSummary = () => import('../../pages/gst-hsn-summary/index.js');
 const loadSettingsCompany = () => import('../../pages/settings-company/index.js');
 const loadSettingsUsers = () => import('../../pages/settings-users/index.js');
 const loadFixedAssets = () => import('../../pages/fixed-assets/index.js');
+const loadLoans = () => import('../../pages/loans/index.js');
 const loadStatement = () => import('../../pages/statement/index.js');
 const loadRequests = () => import('../../pages/requests/index.js');
 const loadSubmissions = () => import('../../pages/submissions/index.js');
@@ -87,6 +88,11 @@ const AssetPage = page(loadFixedAssets, 'AssetPage');
 const DepreciationPage = page(loadFixedAssets, 'DepreciationPage');
 const AssetCategoriesPage = page(loadFixedAssets, 'AssetCategoriesPage');
 const AssetTaxPage = page(loadFixedAssets, 'AssetTaxPage');
+const LoansLayout = page(loadLoans, 'LoansLayout');
+const LoansPage = page(loadLoans, 'LoansPage');
+const LoanPage = page(loadLoans, 'LoanPage');
+const LoansDuePage = page(loadLoans, 'LoansDuePage');
+const LoanInterestPage = page(loadLoans, 'LoanInterestPage');
 const ReportsCentrePage = page(loadReports, 'ReportsCentrePage');
 const OutstandingLayout = page(loadReports, 'OutstandingLayout');
 const OutstandingIndexRedirect = page(loadReports, 'OutstandingIndexRedirect');
@@ -835,6 +841,21 @@ const router = createBrowserRouter([
           { path: 'depreciation', element: <DepreciationPage /> },
           { path: 'categories', element: <AssetCategoriesPage /> },
           { path: 'income-tax', element: <AssetTaxPage /> },
+        ],
+      },
+      {
+        path: 'loans',
+        element: (
+          <RequirePermission permission="loans.view">
+            <LoansLayout />
+          </RequirePermission>
+        ),
+        children: [
+          { index: true, element: <Navigate to="/loans/list" replace /> },
+          { path: 'list', element: <LoansPage /> },
+          { path: 'list/:id', element: <LoanPage /> },
+          { path: 'due', element: <LoansDuePage /> },
+          { path: 'interest', element: <LoanInterestPage /> },
         ],
       },
       {

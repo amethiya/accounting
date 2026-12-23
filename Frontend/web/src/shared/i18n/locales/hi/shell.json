@@ -113,7 +113,8 @@
       "practiceActivity": "गतिविधि लॉग",
       "settings": "सेटिंग्स",
       "outstanding": "बकाया",
-      "fixedAssets": "स्थायी संपत्तियाँ"
+      "fixedAssets": "स्थायी संपत्तियाँ",
+      "loans": "लोन"
     },
     "followUpsDue_one": "{{count}} फॉलो-अप देय",
     "followUpsDue_other": "{{count}} फॉलो-अप देय",

@@ -40,6 +40,9 @@ export const LEDGER_DEFAULT_KEYS = [
   { key: 'accumulated_depreciation', groupKey: 'fixed_assets', name: 'Accumulated Depreciation', onDemand: true },
   { key: 'asset_sale_gain', groupKey: 'indirect_income', name: 'Profit on Sale of Assets', onDemand: true },
   { key: 'asset_sale_loss', groupKey: 'indirect_expenses', name: 'Loss on Sale of Assets', onDemand: true },
+  // Loans
+  { key: 'loan_interest', groupKey: 'indirect_expenses', name: 'Interest on Loans', onDemand: true },
+  { key: 'loan_charges', groupKey: 'indirect_expenses', name: 'Loan Charges', onDemand: true },
 ] as const satisfies readonly LedgerDefaultDef[];
 
 export type LedgerDefaultKey = (typeof LEDGER_DEFAULT_KEYS)[number]['key'];

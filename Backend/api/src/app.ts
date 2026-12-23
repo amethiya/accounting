@@ -18,6 +18,7 @@ import { gstPlatformRoutes } from './modules/gst/gst.platform.routes.js';
 import { gstRoutes } from './modules/gst/gst.routes.js';
 import { healthRoutes } from './modules/health/health.routes.js';
 import { inventoryRoutes } from './modules/inventory/inventory.routes.js';
+import { loansRoutes } from './modules/loans/loans.routes.js';
 import { mastersRoutes } from './modules/masters/masters.routes.js';
 import { numberingRoutes } from './modules/numbering/numbering.routes.js';
 import { platformAnalyticsRoutes } from './modules/platform-analytics/platform-analytics.routes.js';
@@ -109,6 +110,7 @@ export function buildApp(): FastifyInstance {
   void app.register(platformAnalyticsRoutes, { prefix: API_PREFIX });
   // Specialist features: each answers 403 until the company switches it on.
   void app.register(fixedAssetsRoutes, { prefix: API_PREFIX });
+  void app.register(loansRoutes, { prefix: API_PREFIX });
 
   return app;
 }

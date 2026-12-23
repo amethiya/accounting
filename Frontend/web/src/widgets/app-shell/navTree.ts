@@ -92,6 +92,7 @@ export type NavLeafId =
   | 'practiceReview'
   | 'practiceTeam'
   | 'fixedAssets'
+  | 'loans'
   | 'settings';
 
 /** A specialist feature, gated straight on its company switch (`GET /settings/document-defaults`). */
@@ -242,6 +243,7 @@ export const NAV_SECTIONS: NavSection[] = [
       { id: 'reconciliation', path: '/banking/reconciliation', permission: 'banking.view' },
       { id: 'bankStatements', path: '/statement', permission: 'statement.view' },
       { id: 'bankAccounts', path: '/masters/bank-accounts', permission: 'masters.view' },
+      { id: 'loans', path: '/loans/list', permission: 'loans.view', feature: 'module.loans', matchPrefixes: ['/loans'] },
     ],
   },
   {
