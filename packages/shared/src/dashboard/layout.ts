@@ -8,9 +8,9 @@ export const DASHBOARDS = ['business', 'practice'] as const;
 export const dashboardName = z.enum(DASHBOARDS);
 export type DashboardName = z.infer<typeof dashboardName>;
 
-export const BUSINESS_WIDGET_KEYS = [...BUSINESS_CHART_KEYS, 'trend', 'ageing', 'topLists', 'expenses', 'gstReturn'] as const;
+export const BUSINESS_WIDGET_KEYS = [...BUSINESS_CHART_KEYS, 'trend', 'ageing', 'topLists', 'expenses', 'gstReturn', 'notices', 'smallSuppliers'] as const;
 export type BusinessWidgetKey = (typeof BUSINESS_WIDGET_KEYS)[number];
-export const PRACTICE_WIDGET_KEYS = [...PRACTICE_CHART_KEYS, 'reviewAge', 'clientHealth'] as const;
+export const PRACTICE_WIDGET_KEYS = [...PRACTICE_CHART_KEYS, 'reviewAge', 'clientHealth', 'notices'] as const;
 export type PracticeWidgetKey = (typeof PRACTICE_WIDGET_KEYS)[number];
 export type DashboardWidgetKey = BusinessWidgetKey | PracticeWidgetKey;
 
@@ -29,6 +29,7 @@ export const DEFAULT_DASHBOARD_LAYOUT: {
     { key: 'profitByMonth', shown: true },
     { key: 'moneyInOut', shown: true },
     { key: 'moneyDue', shown: true },
+    { key: 'cashPlan', shown: true },
     { key: 'topCustomers', shown: true },
     { key: 'slowPayers', shown: true },
     { key: 'trend', shown: true },
@@ -36,6 +37,8 @@ export const DEFAULT_DASHBOARD_LAYOUT: {
     { key: 'topLists', shown: true },
     { key: 'expenses', shown: true },
     { key: 'gstReturn', shown: true },
+    { key: 'notices', shown: true },
+    { key: 'smallSuppliers', shown: true },
     { key: 'gstByMonth', shown: false },
     { key: 'salesByState', shown: false },
     { key: 'paymentModes', shown: false },
@@ -49,6 +52,7 @@ export const DEFAULT_DASHBOARD_LAYOUT: {
     { key: 'reviewAge', shown: true },
     { key: 'documentsApproved', shown: true },
     { key: 'busiestClients', shown: true },
+    { key: 'notices', shown: true },
   ],
 };
 

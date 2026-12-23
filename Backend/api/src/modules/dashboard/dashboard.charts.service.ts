@@ -23,6 +23,7 @@ import type { DashboardCaller, DashboardCtx } from './dashboard.types.js';
 import type { TenancyContext } from '../../common/context.js';
 import * as accountingReports from '../accounting/accounting.reports.service.js';
 import * as bankingDocuments from '../banking/banking.documents.service.js';
+import * as cashPlanService from '../cash-plan/cash-plan.service.js';
 import * as expensesReports from '../expenses/expenses.reports.service.js';
 import * as gstPractice from '../gst/gst.practice.service.js';
 import * as inventoryStock from '../inventory/inventory.stock.service.js';
@@ -137,6 +138,21 @@ const BUSINESS_CHARTS: Record<BusinessChartKey, (i: BusinessInput) => Promise<Ch
     const starts = Array.from({ length: DASHBOARD_CHART_WEEKS }, (_, n) => addDays(i.today, n * 7));
     const rows = [row(CHART_ROW_OVERDUE, null, due.map((d) => money(d.overdue.total))), ...starts.map((s) => row(s, null, week(s)))];
     return { unit: 'money', axis: 'week', series: sides.map((s) => s.series), rows, from: i.today, to };
+  },
+
+  /** The lowest balance in each week of the 90-day cash plan, beside the limit the company set, if any. */
+  async cashPlan(i) {
+    const { permissions } = i.caller;
+    const { via } = i.ctx;
+    if (!via || !permissions.has('banking.view')) return null;
+    const plan = await cashPlanService.plan({ ...i.ctx, via, permissions });
+    const limit = plan.settings.minBalance;
+    const hasLimit = new Decimal(limit).gt(0);
+    const rows = plan.weeks.map((w) => {
+      const balances = plan.days.filter((d) => d.date >= w.from && d.date <= w.to).map((d) => d.balance);
+      return row(w.from, null, [money(Decimal.min(...balances)), ...(hasLimit ? [money(limit)] : [])]);
+    });
+    return { unit: 'money', axis: 'week', series: hasLimit ? ['lowestBalance', 'limit'] : ['lowestBalance'], rows, from: plan.today, to: plan.until };
   },
 
   /** The customers who bought most in the period, beside what the same customers bought in the period before. */

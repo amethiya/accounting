@@ -1690,6 +1690,7 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-2731 · The client home shows the business charts too, without the second row of tiles — before, an owner whose accountant keeps the books saw no charts.
 - T-2732 · The choice of cards belongs to the person and is the same for every company — an accountant with many clients sets it once.
 - T-2733 · Admin income by month is money received (bills paid), and busy firms are ranked by what they saved in 30 days, never by person.
+- T-2731 · The cash plan chart shows the lowest balance in each week, not the balance at its end — a dip in the middle of a week is what the owner must see.
 
 ## Small suppliers, tax notices and cash plan (T-5701 to T-5703)
 - T-5701..T-5703 · The three features reuse the purchase, GST and banking permissions and are always on — no new roles to set up and nothing to switch on.

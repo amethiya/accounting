@@ -8,6 +8,7 @@ import { GstStatusCard } from './practice/GstStatusCard.js';
 import { PracticeRequestsCard } from './practice/PracticeRequestsCard.js';
 import { ReviewAgeingChart } from './practice/ReviewAgeingChart.js';
 import { OverSlaTile, WaitingReviewTile } from './practice/ReviewSlaCard.js';
+import { PracticeNoticesCard } from './WatchCards.js';
 import { usePracticeDashboard } from '../../entities/dashboard/index.js';
 import { useEngagements } from '../../entities/engagement/index.js';
 import { useFirmId } from '../../entities/review-queue/index.js';
@@ -107,6 +108,7 @@ export function PracticeHome() {
             dashboard="practice"
             firmId={firmId}
             cards={{
+              notices: <PracticeNoticesCard firmId={firmId} />,
               reviewAge: <ReviewAgeingChart review={dashboard.data?.review} isError={dashboard.isError} onRetry={() => void dashboard.refetch()} />,
               clientHealth: (
                 <div className="lg:col-span-2">

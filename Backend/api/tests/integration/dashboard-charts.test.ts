@@ -100,6 +100,18 @@ describe('charts of one company', () => {
     expect(late.rows).toEqual([{ id: party.asha, name: 'Asha Stores', values: ['590.00'] }]);
   });
 
+  it('shows the lowest balance of each week of the cash plan, and the limit once there is one', async () => {
+    const regular = await co.ok(co.post('/cash-plan/items', { name: 'Rent', direction: 'out', amount: '10000', repeat: 'once', startsOn: today, endsOn: null }));
+    const plan = await co.ok(co.get('/cash-plan'));
+    const c = await chart('cashPlan');
+    expect(c.series).toEqual(['lowestBalance']);
+    expect(c.rows).toHaveLength(plan.weeks.length);
+    expect(Math.min(...c.rows.map((r) => Number(r.values[0])))).toBe(Number(plan.lowest.balance));
+    await co.ok(co.put('/cash-plan/settings', { minBalance: '500', customerDelayDays: 0, warn: false, version: 0 }));
+    expect(at(await chart('cashPlan'), today)).toMatchObject({ limit: '500.00' });
+    await co.ok(co.post(`/cash-plan/items/${regular.id}/remove`, { version: regular.version }));
+  });
+
   it('ranks customers by the chosen period, GST included, beside the period before', async () => {
     expect((await chart('topCustomers', '?period=thisFy')).rows).toEqual([
       { id: party.ravi, name: 'Ravi Traders', values: ['3540.00', '0.00'] },
