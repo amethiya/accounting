@@ -81,6 +81,8 @@ export function QueryProvider({ children }: QueryProviderProps) {
         void client.removeQueries({ queryKey: ['expenses'] });
         // Budgets and cost-centre figures (T-5302) are company-scoped.
         void client.removeQueries({ queryKey: ['budgets'] });
+        // Group reports (T-5303): access to each company is decided again after a switch.
+        void client.removeQueries({ queryKey: ['company-groups'] });
       }
     });
   }, [client]);

@@ -894,6 +894,16 @@ Small and medium decisions are in `DECISIONS.md`. Full option wording for each I
 - **Why it is big:** it widens who may approve client documents.
 - **Status:** `built-on-recommendation`
 - **Affects:** T-5301. Isolated in the role check of `review.approvals.service.ts`.
+
+### Q-CON-01 · Who sees a group of companies?
+
+- A. Only the person who made it; each report checks that person's rights in every company **(recommended)**
+- B. Everyone who can open all the companies in it
+
+- **Recommendation:** A.
+- **Why it is big:** a shared group tells people which other companies belong together.
+- **Status:** `built-on-recommendation`
+- **Affects:** T-5303. Isolated in the row rules of migration 0055 and the owner check in `consolidation.repository.ts`.
 ### 74. Q-SHARE-01 · Who can open a shared invoice link?
 
 - A. Anyone holding the link, for 90 days or until it is switched off **(recommended)**

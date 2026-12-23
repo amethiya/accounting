@@ -2,6 +2,7 @@ export * from './accounting/index.js';
 export * from './banking/index.js';
 export * from './branding/index.js';
 export * from './budgets/index.js';
+export * from './consolidation/index.js';
 export * from './client-portal/index.js';
 export * from './company/index.js';
 export * from './dashboard/index.js';

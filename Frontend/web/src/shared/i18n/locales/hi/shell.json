@@ -132,7 +132,8 @@
       "costCentres": "लागत केंद्र",
       "budgets": "बजट",
       "importBooks": "पुराने बहीखाते लाएँ",
-      "exportBooks": "बहीखाते बाहर ले जाएँ"
+      "exportBooks": "बहीखाते बाहर ले जाएँ",
+      "groupReports": "समूह रिपोर्ट"
     },
     "followUpsDue_one": "{{count}} फॉलो-अप देय",
     "followUpsDue_other": "{{count}} फॉलो-अप देय",

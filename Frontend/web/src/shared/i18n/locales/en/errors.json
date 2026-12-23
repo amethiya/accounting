@@ -671,7 +671,16 @@
     "LEAD_STAGE_IN_USE": "This stage is still needed: it has leads on it, or it is the won or lost stage.",
     "LEAD_HAS_NO_ITEMS": "Add the items the lead wants before starting a quotation.",
     "LOAN_PAYMENT_TOO_LARGE": "Only {{outstanding}} is left to pay on this loan.",
-    "LOAN_REPAYMENT_NOT_LATEST": "Only the latest repayment can be undone, and not after the interest rate was changed."
+    "LOAN_REPAYMENT_NOT_LATEST": "Only the latest repayment can be undone, and not after the interest rate was changed.",
+    "GROUP_NOT_FOUND": "This company group no longer exists.",
+    "GROUP_NAME_TAKEN": "You already have a company group with this name.",
+    "GROUP_VERSION_CONFLICT": "This group changed since you opened it (now version {{current}}). Refresh and try again.",
+    "GROUP_COMPANY_FORBIDDEN": "You need full report access in every company of the group.",
+    "GROUP_COMPANY_REPEATED": "A company can be in the group only once.",
+    "GROUP_YEAR_DIFFERS": "The companies in this group start their financial year in different months, so their figures cannot be combined.",
+    "GROUP_ADJUSTMENT_NOT_FOUND": "This adjustment no longer exists.",
+    "GROUP_ADJUSTMENT_UNBALANCED": "The debits and credits of an adjustment must be equal and above zero.",
+    "GROUP_ADJUSTMENT_LINE_INVALID": "Each adjustment line needs a standard account group and either a debit or a credit."
   },
   "param": {
     "linkedKind": {

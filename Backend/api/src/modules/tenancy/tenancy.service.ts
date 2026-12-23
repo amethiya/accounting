@@ -238,6 +238,29 @@ async function loadAdmittedCompany(
   return { company, via: { ...via, name: await nameOfVia(client, via, restore) } };
 }
 
+/**
+ * T-5303: runs `fn` inside another company the caller may open, for a read over several companies. Admission is the same
+ * one every request goes through, and the admitting assignment itself must hold every key in `keys`. Null when it does
+ * not. The request's own scope is restored afterwards.
+ */
+export async function readInCompany<T>(
+  client: PoolClient,
+  userId: string,
+  currentTenancy: TenancyContext,
+  companyId: string,
+  keys: readonly string[],
+  fn: (company: { id: string; name: string }) => Promise<T>,
+): Promise<T | null> {
+  const admission = await resolveCompanyAdmission(client, userId, companyId, restoreVarsOf(userId, currentTenancy));
+  if (!admission) return null;
+  const held: readonly string[] = await rbacService.getEffectivePermissions(userId, admission.via.scopeType, admission.via.scopeId);
+  if (!keys.every((key) => held.includes(key))) return null;
+  return withTemporaryScope(client, userId, currentTenancy, { scopeType: 'company', companyId, partnerId: null }, async () => {
+    const company = await repo.findCompanyById(client, companyId);
+    return company ? fn({ id: company.id, name: company.name }) : null;
+  });
+}
+
 /** `GET /companies/:id`. */
 export async function getCompanyWithVia(
   client: PoolClient,

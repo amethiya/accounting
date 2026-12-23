@@ -1545,6 +1545,11 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-5302 · The `cost_centres` settings toggle stays unused; the field appears once a cost centre exists — one less switch, and companies that do not use it never see it.
 - T-5302 · The voucher-line foreign key is added NOT VALID — old lines could hold any id, new ones are checked.
 
+## T-5303
+- T-5303 · A report is refused when one company of the group is closed to the person — leaving it out would give a wrong total.
+- T-5303 · Adjustments are made on standard account groups, not ledgers — ledgers differ per company, standard groups do not.
+- T-5303 · Companies whose financial years start in different months cannot be grouped — their yearly figures cover different periods.
+- T-5303 · No new permission — reading a group is reading each company's reports, so the same keys apply in each.
 ## T-2101 to T-2105
 - T-2101 · Spreadsheets are read in the Node worker with `exceljs`, not in the Python parser — the library is already there and the parser is built for bank statements.
 - T-2101 · Unknown groups are kept as the company's own groups under the app group the person picks — old report headings stay recognisable.
@@ -1581,3 +1586,4 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-2202 · A stopped plan skips repeating profiles without pausing them — paying is enough to carry on.
 - T-2203 · An accountant in a client's books cannot see or cancel the client's own plan — what a client pays is its own business.
 - T-2203 · An upgrade from a free plan starts when its bill is paid, not at the next renewal — no paid time is lost; an unpaid upgrade bill never stops the free plan.
+- T-5301 · An alert goes to the people holding the waiting level's role; an owner who could stand in is told only when nobody holds it — owners would otherwise be told about every level.

@@ -121,7 +121,8 @@
     "exports": "बहीखाते बाहर ले जाना",
     "plans": "प्लान और बिलिंग",
     "loans": "लोन",
-    "crm": "लीड"
+    "crm": "लीड",
+    "company_group": "समूह रिपोर्ट"
   },
   "entity": {
     "company": "कंपनी",
@@ -165,7 +166,8 @@
     "billing_invoice": "प्लान का बिल",
     "loan": "लोन",
     "lead": "लीड",
-    "lead_stage": "लीड का चरण"
+    "lead_stage": "लीड का चरण",
+    "company_group": "कंपनी समूह"
   },
   "action": {
     "documents_file_added": "फ़ाइल जोड़ी गई",
@@ -263,7 +265,12 @@
     "plans_bill_issued": "प्लान का बिल बना",
     "plans_bill_paid": "प्लान के बिल का भुगतान हुआ",
     "plans_bill_voided": "प्लान का बिल रद्द हुआ",
-    "plans_bill_payment_unapplied": "भुगतान मिला पर किसी बिल से मेल नहीं खाया"
+    "plans_bill_payment_unapplied": "भुगतान मिला पर किसी बिल से मेल नहीं खाया",
+    "company_group_created": "कंपनी समूह जोड़ा गया",
+    "company_group_updated": "कंपनी समूह बदला गया",
+    "company_group_deleted": "कंपनी समूह हटाया गया",
+    "company_group_adjustment_created": "समूह समायोजन जोड़ा गया",
+    "company_group_adjustment_deleted": "समूह समायोजन हटाया गया"
   },
   "field": {
     "gstin": "GSTIN",

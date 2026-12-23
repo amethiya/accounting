@@ -144,6 +144,11 @@ export const isPlansAndSubscriptionsRoute = (r: EnumeratedRoute): boolean =>
 export const isBillingRoute = (r: EnumeratedRoute): boolean =>
   r.url === '/api/v1/me/entitlements' || ['/api/v1/admin/billing', '/api/v1/billing', '/api/v1/partner/billing'].some((prefix) => r.url.startsWith(prefix));
 
+/** `rbac-matrix-planning.test.ts` — M20 approval rules, M21 budgets and cost centres. `rbac-matrix-company-groups.test.ts` — M25 group reports. */
+export const isPlanningRoute = (r: EnumeratedRoute): boolean =>
+  ['/api/v1/settings/approval-rules', '/api/v1/budgets', '/api/v1/masters/cost-centres'].some((base) => r.url === base || r.url.startsWith(`${base}/`));
+export const isCompanyGroupsRoute = (r: EnumeratedRoute): boolean => r.url === '/api/v1/company-groups' || r.url.startsWith('/api/v1/company-groups/');
+
 /**
  * Every partition, in one place — this array IS the coverage contract.
  * Adding a ninth matrix file means adding its predicate here too, or the
@@ -178,4 +183,6 @@ export const ALL_ROUTE_PARTITIONS: RoutePartition[] = [
   { name: 'tax-papers (ITR pack/reports/practice board)', predicate: isTaxPapersRoute },
   { name: 'billing-a (plans/subscriptions)', predicate: isPlansAndSubscriptionsRoute },
   { name: 'billing-b (bills/settings/own billing)', predicate: isBillingRoute },
+  { name: 'planning (approval rules/budgets/cost centres)', predicate: isPlanningRoute },
+  { name: 'company-groups (group reports)', predicate: isCompanyGroupsRoute },
 ];

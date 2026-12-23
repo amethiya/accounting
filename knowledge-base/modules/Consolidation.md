@@ -16,5 +16,7 @@ updated: 2026-10-21
 
 **Permission keys:** `reports.view` on every member company
 
-**Feature record:** `docs/features/consolidation/v1.md`. Plan: `docs/product-plan.md`. Roadmap: [[Module Roadmap]].
+**Feature record:** `docs/features/consolidation/v2.md`. Plan: `docs/product-plan.md`. Roadmap: [[Module Roadmap]].
+
+**Built (T-5303):** `company_groups` and its members and adjustments (migration 0055), owner-only. Figures come from each company's own statements; access to every company is checked on each report.
 

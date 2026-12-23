@@ -132,7 +132,8 @@
       "costCentres": "Cost centres",
       "budgets": "Budgets",
       "importBooks": "Bring in old books",
-      "exportBooks": "Take books out"
+      "exportBooks": "Take books out",
+      "groupReports": "Group reports"
     },
     "followUpsDue_one": "{{count}} follow-up due",
     "followUpsDue_other": "{{count}} follow-ups due",

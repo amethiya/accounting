@@ -90,6 +90,32 @@ export function mayGive(item: ReviewItemRow, step: ApprovalStep | null, userId: 
   return !item.approvalUserIds.includes(userId) && holdsLevel(item, step, approver);
 }
 
+/**
+ * Who to alert about the level that is waiting: `holders` have its role, `standIns` are owners who may give it instead.
+ * Null when no level is waiting, so anyone who may review is told.
+ */
+export async function levelApprovers(
+  client: PoolClient,
+  item: ReviewItemRow,
+  managing: { caFirmId: string } | null,
+  people: readonly { userId: string; via: AdmissionVia }[],
+): Promise<{ holders: ReadonlySet<string>; standIns: ReadonlySet<string> } | null> {
+  const step = pendingStep(item, managing);
+  if (!step) return null;
+  const holders = new Set<string>();
+  const standIns = new Set<string>();
+  const side = people.filter((p) => p.via.scopeType === SCOPE_OF_ROUTE[item.route]);
+  for (const scopeId of new Set(side.map((p) => p.via.scopeId))) {
+    const assignments = await rbacService.listAssignmentsAt(client, { scopeType: SCOPE_OF_ROUTE[item.route], scopeId });
+    for (const p of side.filter((x) => x.via.scopeId === scopeId)) {
+      const mine = assignments.filter((a) => a.userId === p.userId);
+      const approver = { roleIds: mine.map((a) => a.roleId), isOwner: mine.some((a) => OWNER_SLUGS.has(a.slug)) };
+      if (mayGive(item, step, p.userId, approver)) (approver.roleIds.includes(step.roleId) ? holders : standIns).add(p.userId);
+    }
+  }
+  return { holders, standIns };
+}
+
 /** The chain with the waiting level stamped. */
 export function stamped(item: ReviewItemRow, step: ApprovalStep): ApprovalStep[] {
   const now = new Date().toISOString();

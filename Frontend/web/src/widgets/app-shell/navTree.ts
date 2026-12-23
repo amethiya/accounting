@@ -94,6 +94,7 @@ export type NavLeafId =
   | 'exportBooks'
   | 'accountingSettings'
   | 'reports'
+  | 'groupReports'
   | 'itrPack'
   | 'gstOverview'
   | 'gstGstr1'
@@ -314,6 +315,7 @@ export const NAV_SECTIONS: NavSection[] = [
     mode: 'company',
     items: [
       { id: 'reports', path: '/reports', permission: 'reports.view' },
+      { id: 'groupReports', path: '/group-reports', permission: 'reports.view', allOf: PROFIT_FIGURE_KEYS },
       { id: 'itrPack', path: '/reports/itr-pack', icon: FileSpreadsheet, permission: 'reports.export', allOf: PROFIT_FIGURE_KEYS },
     ],
   },

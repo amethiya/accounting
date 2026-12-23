@@ -169,6 +169,8 @@ export async function findItemForAlert(client: PoolClient, companyId: string, it
   return repo.findById(client, companyId, itemId);
 }
 
+export { levelApprovers } from './review.approvals.service.js';
+
 const managingOf = async (ctx: ReviewCtx, item: ReviewItemRow) =>
   item.route === 'practice' ? tenancyService.getManagingEngagement(ctx.client, ctx.companyId) : null;
 
