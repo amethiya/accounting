@@ -50,6 +50,15 @@ export const LEDGER_DEFAULT_KEYS = [
   { key: 'tds_payable', groupKey: 'duties_taxes', name: 'TDS Payable' },
   { key: 'tcs_payable', groupKey: 'duties_taxes', name: 'TCS Payable' },
   { key: 'tds_interest', groupKey: 'indirect_expenses', name: 'Interest and Late Fees on TDS/TCS' },
+  // Payroll
+  { key: 'salary_expense', groupKey: 'indirect_expenses', name: 'Salaries and Wages', onDemand: true },
+  { key: 'salary_contributions', groupKey: 'indirect_expenses', name: 'Employer PF and ESI', onDemand: true },
+  { key: 'salary_payable', groupKey: 'current_liabilities', name: 'Salaries Payable', onDemand: true },
+  { key: 'pf_payable', groupKey: 'current_liabilities', name: 'PF Payable', onDemand: true },
+  { key: 'esi_payable', groupKey: 'current_liabilities', name: 'ESI Payable', onDemand: true },
+  { key: 'professional_tax_payable', groupKey: 'duties_taxes', name: 'Professional Tax Payable', onDemand: true },
+  { key: 'salary_tax_payable', groupKey: 'duties_taxes', name: 'Income Tax on Salaries Payable', onDemand: true },
+  { key: 'salary_advances', groupKey: 'loans_advances_asset', name: 'Salary Advances', onDemand: true },
 ] as const satisfies readonly LedgerDefaultDef[];
 
 export type LedgerDefaultKey = (typeof LEDGER_DEFAULT_KEYS)[number]['key'];

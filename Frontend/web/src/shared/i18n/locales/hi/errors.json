@@ -17,6 +17,12 @@
     "INTERNAL": "Something went wrong on our side. Please try again."
   },
   "reason": {
+    "PAYROLL_MONTH_EXISTS": "{{month}} का वेतन रन पहले से है।",
+    "PAYROLL_NOBODY_TO_PAY": "इस महीने के लिए किसी कर्मचारी का वेतन तय नहीं है। पहले कर्मचारी और उनका वेतन जोड़ें।",
+    "PAYROLL_NET_NEGATIVE": "{{name}} की कटौती वेतन से ज़्यादा है। मंज़ूरी से पहले इसे कम करें।",
+    "PAYROLL_PAID_OUT": "इस महीने को दोबारा खोलने से पहले इसके भुगतान रद्द करें।",
+    "PAYROLL_NOTHING_DUE": "यहाँ कुछ भी देना बाकी नहीं है।",
+    "PAYROLL_MONTH_CLOSED": "{{month}} पहले ही मंज़ूर है। बाद की तारीख चुनें, या पहले उस महीने को दोबारा खोलें।",
     "LEAD_STAGE_IN_USE": "यह चरण अभी ज़रूरी है: इस पर लीड हैं, या यह जीत या हार का चरण है।",
     "LEAD_HAS_NO_ITEMS": "कोटेशन शुरू करने से पहले लीड को चाहिए आइटम जोड़ें।",
     "LOAN_PAYMENT_TOO_LARGE": "इस लोन पर सिर्फ़ {{outstanding}} बाकी है।",

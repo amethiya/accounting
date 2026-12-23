@@ -120,7 +120,8 @@
     "tds": "TDS और TCS",
     "budget": "बजट",
     "imports": "बहीखाते लाना",
-    "exports": "बहीखाते बाहर ले जाना"
+    "exports": "बहीखाते बाहर ले जाना",
+    "payroll": "वेतन"
   },
   "entity": {
     "company": "कंपनी",
@@ -162,7 +163,10 @@
     "tds_settings": "TDS सेटिंग",
     "budget": "बजट",
     "cost_centre": "लागत केंद्र",
-    "book_import": "पुराने बहीखातों का इम्पोर्ट"
+    "book_import": "पुराने बहीखातों का इम्पोर्ट",
+    "employee": "कर्मचारी",
+    "payroll_run": "वेतन रन",
+    "payroll_settings": "वेतन सेटिंग"
   },
   "action": {
     "auth_login": "साइन इन किया",

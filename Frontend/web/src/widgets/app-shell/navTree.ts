@@ -40,6 +40,7 @@ export type NavSectionId =
   | 'gst'
   | 'tds'
   | 'practice'
+  | 'payroll'
   | 'settings';
 
 /** Leaf ids double as `shell:nav.items.<id>` translation keys. */
@@ -113,6 +114,8 @@ export type NavLeafId =
   | 'fixedAssets'
   | 'loans'
   | 'leads'
+  | 'payRuns'
+  | 'employees'
   | 'settings';
 
 /** A specialist feature, gated straight on its company switch (`GET /settings/document-defaults`). */
@@ -284,6 +287,15 @@ export const NAV_SECTIONS: NavSection[] = [
       { id: 'adjustments', path: '/inventory/adjustments', permission: 'inventory.view', feature: 'inventory.enabled' },
       { id: 'godowns', path: '/inventory/godowns', permission: 'inventory.view', feature: 'inventory.multiGodown' },
       { id: 'items', path: '/masters/items', permission: 'masters.view', matchPrefixes: ['/inventory/items'] },
+    ],
+  },
+  {
+    id: 'payroll',
+    icon: Wallet,
+    mode: 'company',
+    items: [
+      { id: 'payRuns', path: '/payroll/runs', permission: 'payroll.view', feature: 'module.payroll', matchPrefixes: ['/payroll/runs', '/payroll/slips', '/payroll/report', '/payroll/settings'] },
+      { id: 'employees', path: '/payroll/employees', permission: 'payroll.view', feature: 'module.payroll' },
     ],
   },
   {

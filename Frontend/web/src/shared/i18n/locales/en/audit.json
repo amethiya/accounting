@@ -120,7 +120,8 @@
     "tds": "TDS and TCS",
     "budget": "Budgets",
     "imports": "Bringing in books",
-    "exports": "Taking books out"
+    "exports": "Taking books out",
+    "payroll": "Payroll"
   },
   "entity": {
     "company": "Company",
@@ -162,7 +163,10 @@
     "tds_settings": "TDS settings",
     "budget": "Budget",
     "cost_centre": "Cost centre",
-    "book_import": "Old books import"
+    "book_import": "Old books import",
+    "employee": "Employee",
+    "payroll_run": "Pay run",
+    "payroll_settings": "Payroll settings"
   },
   "action": {
     "auth_login": "Signed in",

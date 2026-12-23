@@ -652,6 +652,13 @@ export const ERROR_REASONS = [
   // Sales leads
   'LEAD_STAGE_IN_USE',
   'LEAD_HAS_NO_ITEMS',
+  // Payroll
+  'PAYROLL_MONTH_EXISTS',
+  'PAYROLL_NOBODY_TO_PAY',
+  'PAYROLL_NET_NEGATIVE',
+  'PAYROLL_PAID_OUT',
+  'PAYROLL_NOTHING_DUE',
+  'PAYROLL_MONTH_CLOSED',
 ] as const;
 
 export type ErrorReason = (typeof ERROR_REASONS)[number];
@@ -903,6 +910,9 @@ export interface ReasonsWithParams {
   MODULE_NAME_TAKEN: { name: string };
   ASSET_DISPOSAL_DATE_INVALID: { after: string };
   LOAN_PAYMENT_TOO_LARGE: { outstanding: string };
+  PAYROLL_MONTH_EXISTS: { month: string };
+  PAYROLL_NET_NEGATIVE: { name: string };
+  PAYROLL_MONTH_CLOSED: { month: string };
 }
 
 /** Compile-time guard: every key above must be a real reason. */

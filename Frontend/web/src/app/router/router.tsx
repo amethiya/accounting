@@ -85,6 +85,7 @@ const loadSettingsUsers = () => import('../../pages/settings-users/index.js');
 const loadFixedAssets = () => import('../../pages/fixed-assets/index.js');
 const loadLoans = () => import('../../pages/loans/index.js');
 const loadLeads = () => import('../../pages/leads/index.js');
+const loadPayroll = () => import('../../pages/payroll/index.js');
 const loadStatement = () => import('../../pages/statement/index.js');
 const loadFiles = () => import('../../pages/files/index.js');
 const loadRequests = () => import('../../pages/requests/index.js');
@@ -111,6 +112,14 @@ const LeadPage = page(loadLeads, 'LeadPage');
 const LeadFollowUpsPage = page(loadLeads, 'LeadFollowUpsPage');
 const LeadReportPage = page(loadLeads, 'LeadReportPage');
 const LeadStagesPage = page(loadLeads, 'LeadStagesPage');
+const PayrollLayout = page(loadPayroll, 'PayrollLayout');
+const PayRunsPage = page(loadPayroll, 'PayRunsPage');
+const PayRunPage = page(loadPayroll, 'PayRunPage');
+const PayslipPage = page(loadPayroll, 'PayslipPage');
+const EmployeesPage = page(loadPayroll, 'EmployeesPage');
+const EmployeePage = page(loadPayroll, 'EmployeePage');
+const PayrollReportPage = page(loadPayroll, 'PayrollReportPage');
+const PayrollSettingsPage = page(loadPayroll, 'PayrollSettingsPage');
 const ReportsCentrePage = page(loadReports, 'ReportsCentrePage');
 const OutstandingLayout = page(loadReports, 'OutstandingLayout');
 const OutstandingIndexRedirect = page(loadReports, 'OutstandingIndexRedirect');
@@ -1064,6 +1073,24 @@ const router = createBrowserRouter([
           { path: 'follow-ups', element: <FollowUpsPage /> },
           { path: 'report', element: <LeadReportPage /> },
           { path: 'stages', element: <LeadStagesPage /> },
+        ],
+      },
+      {
+        path: 'payroll',
+        element: (
+          <RequirePermission permission="payroll.view">
+            <PayrollLayout />
+          </RequirePermission>
+        ),
+        children: [
+          { index: true, element: <Navigate to="/payroll/runs" replace /> },
+          { path: 'runs', element: <PayRunsPage /> },
+          { path: 'runs/:id', element: <PayRunPage /> },
+          { path: 'slips/:id', element: <PayslipPage /> },
+          { path: 'employees', element: <EmployeesPage /> },
+          { path: 'employees/:id', element: <EmployeePage /> },
+          { path: 'report', element: <PayrollReportPage /> },
+          { path: 'settings', element: <PayrollSettingsPage /> },
         ],
       },
       {

@@ -17,6 +17,12 @@
     "INTERNAL": "Something went wrong on our side. Please try again."
   },
   "reason": {
+    "PAYROLL_MONTH_EXISTS": "{{month}} already has a pay run.",
+    "PAYROLL_NOBODY_TO_PAY": "No employee has a salary set for this month. Add employees and their pay first.",
+    "PAYROLL_NET_NEGATIVE": "The deductions of {{name}} are more than the pay. Lower them before approving.",
+    "PAYROLL_PAID_OUT": "Undo the payments of this month before reopening it.",
+    "PAYROLL_NOTHING_DUE": "There is nothing left to pay here.",
+    "PAYROLL_MONTH_CLOSED": "{{month}} is already approved. Choose a later date, or reopen that month first.",
     "LEAD_STAGE_IN_USE": "This stage is still needed: it has leads on it, or it is the won or lost stage.",
     "LEAD_HAS_NO_ITEMS": "Add the items the lead wants before starting a quotation.",
     "LOAN_PAYMENT_TOO_LARGE": "Only {{outstanding}} is left to pay on this loan.",

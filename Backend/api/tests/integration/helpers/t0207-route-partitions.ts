@@ -135,6 +135,8 @@ export const isTaxPapersRoute = (r: EnumeratedRoute): boolean =>
   r.url.startsWith('/api/v1/reports/interest-charges-summary') ||
   r.url.startsWith('/api/v1/reports/statement-category-summary') ||
   r.url === '/api/v1/practice/year-end/status';
+/** `rbac-matrix-payroll.test.ts` — payroll. */
+export const isPayrollRoute = specialistPrefix('payroll');
 
 /**
  * Every partition, in one place — this array IS the coverage contract.
@@ -168,4 +170,5 @@ export const ALL_ROUTE_PARTITIONS: RoutePartition[] = [
   { name: 'sales-share (share/public shared invoice)', predicate: isSalesShareRoute },
   { name: 'year-end (financial years)', predicate: isYearEndRoute },
   { name: 'tax-papers (ITR pack/reports/practice board)', predicate: isTaxPapersRoute },
+  { name: 'payroll', predicate: isPayrollRoute },
 ];
