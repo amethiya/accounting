@@ -159,12 +159,12 @@ afterAll(async () => {
 });
 
 describe('plans', () => {
-  it('ships Silver and Gold as drafts at the agreed monthly prices, with the larger-business extras in Gold only', async () => {
-    const { rows } = await owner.query<{ code: string; base_price: string; billing_cycle: string; keys: string[] }>(
-      `SELECT p.code, p.base_price::text, p.billing_cycle, array_agg(e.key ORDER BY e.key) AS keys FROM plans p JOIN plan_entitlements e ON e.plan_id = p.id
+  it('ships Silver and Gold on sale at the agreed monthly prices, with the larger-business extras in Gold only', async () => {
+    const { rows } = await owner.query<{ code: string; base_price: string; billing_cycle: string; status: string; keys: string[] }>(
+      `SELECT p.code, p.base_price::text, p.billing_cycle, p.status, array_agg(e.key ORDER BY e.key) AS keys FROM plans p JOIN plan_entitlements e ON e.plan_id = p.id
         WHERE p.owner_type = 'platform' AND p.code IN ('silver', 'gold', 'diamond') GROUP BY p.id ORDER BY p.base_price`,
     );
-    expect(rows.map((r) => [r.code, r.base_price, r.billing_cycle])).toEqual([['silver', '2000.00', 'month'], ['gold', '5000.00', 'month']]);
+    expect(rows.map((r) => [r.code, r.base_price, r.billing_cycle, r.status])).toEqual([['silver', '2000.00', 'month', 'active'], ['gold', '5000.00', 'month', 'active']]);
     expect(rows[0]!.keys).toEqual([...ALL].sort());
     expect(rows[1]!.keys).toEqual([...ALL, 'feature.approval_levels', 'feature.assistant', 'feature.budgets', 'feature.custom_roles', 'feature.group_reports'].sort());
   });

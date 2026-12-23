@@ -345,7 +345,7 @@ Small and medium decisions are in `DECISIONS.md`. Full option wording for each I
 - **Recommendation:** A. Lets M26 be built before prices are final.
 - **Why it is big:** Pricing.
 - **Status:** `built-on-recommendation` (was blocked; unblocked 2026-10-24 evening)
-- **PO answer in part (2026-12-23, latest):** two plans, ₹2,000 and ₹5,000 (first three: 1,000, 2,500, 5,000). Still open: their names, month or year, before or with GST, who buys them, and what each includes.
+- **PO answer (2026-12-23):** two plans, Silver ₹2,000 and Gold ₹5,000 per month, GST on top; Gold adds budgets, approval levels, custom roles, group reports and the AI helper. Still open: prices for accounting firms, the GST rate, the payment company.
 - **Affects:** M26 seed (step 22)
 
 ### 31. Q-PLAN-02 · Wholesale pricing metric (platform to partner).
