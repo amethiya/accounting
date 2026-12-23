@@ -25,6 +25,8 @@ export interface CartesianChartProps extends ChartBaseProps {
 export interface BarChartProps extends CartesianChartProps {
   /** `vertical` (default) draws columns; `horizontal` draws bars left to right. */
   layout?: 'vertical' | 'horizontal' | undefined;
+  /** Room for the names beside horizontal bars, in px (default 96). */
+  categoryWidth?: number | undefined;
 }
 
 type TooltipPayloadItem = { dataKey?: string | number; value?: unknown };
@@ -48,19 +50,20 @@ function renderTooltip(props: ChartBaseProps) {
   );
 }
 
-function axes(props: ChartBaseProps, horizontal = false) {
+function axes(props: ChartBaseProps & { categoryWidth?: number | undefined }, horizontal = false) {
   const category = (v: string | number) =>
     props.categoryFormatter ? props.categoryFormatter(String(v)) : String(v);
-  const value = (v: number) => props.valueFormatter(v);
+  const value = props.axisFormatter ?? props.valueFormatter;
+  const whole = { allowDecimals: !props.wholeNumbers } as const;
   const lineProps = { tick: AXIS_TICK, tickLine: false } as const;
   return horizontal
     ? [
-        <XAxis key="x" type="number" tickFormatter={value} {...lineProps} axisLine={{ stroke: GRID_STROKE }} />,
-        <YAxis key="y" type="category" dataKey={props.categoryKey} width={96} tickFormatter={category} {...lineProps} axisLine={false} />,
+        <XAxis key="x" type="number" tickFormatter={value} {...whole} {...lineProps} axisLine={{ stroke: GRID_STROKE }} />,
+        <YAxis key="y" type="category" dataKey={props.categoryKey} width={props.categoryWidth ?? 96} tickFormatter={category} {...lineProps} axisLine={false} />,
       ]
     : [
         <XAxis key="x" dataKey={props.categoryKey} tickFormatter={category} {...lineProps} axisLine={{ stroke: GRID_STROKE }} />,
-        <YAxis key="y" width={96} tickFormatter={value} {...lineProps} axisLine={false} />,
+        <YAxis key="y" width={props.wholeNumbers ? 40 : props.axisFormatter ? 72 : 96} tickFormatter={value} {...whole} {...lineProps} axisLine={false} />,
       ];
 }
 

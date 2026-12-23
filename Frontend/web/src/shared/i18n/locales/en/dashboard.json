@@ -420,5 +420,150 @@
       "gstr1": "GSTR-1",
       "gstr3b": "GSTR-3B"
     }
+  },
+  "charts": {
+    "salesVsLastYear": {
+      "title": "Sales against last year",
+      "hint": "Invoice value before GST for each month, beside the same month last year.",
+      "empty": "No invoices in this year or the last.",
+      "link": "Open sales register"
+    },
+    "profitByMonth": {
+      "title": "Income, costs and profit",
+      "hint": "What came in as income, what it cost, and what was left each month.",
+      "empty": "No income or costs in this year yet.",
+      "link": "Open profit and loss"
+    },
+    "moneyInOut": {
+      "title": "Money in and money out",
+      "hint": "Cash and bank over the last 12 months. Moving money between your own accounts is not counted.",
+      "empty": "No money received or paid in the last 12 months.",
+      "link": "Open cash flow"
+    },
+    "moneyDue": {
+      "title": "Money due in the next six weeks",
+      "hint": "Unpaid invoices and bills by the week they fall due. Each date is the first day of a week.",
+      "empty": "Nothing is due in the next six weeks.",
+      "link": "Open unpaid invoices"
+    },
+    "topCustomers": {
+      "title": "Top five customers",
+      "hint": "Who bought the most, beside what they bought in the period before.",
+      "empty": "No sales to customers in this period.",
+      "link": "Open customer summary"
+    },
+    "slowPayers": {
+      "title": "Customers who are late to pay",
+      "hint": "The five customers with the most money past its due date today.",
+      "empty": "No customer is late to pay.",
+      "link": "Open unpaid invoices"
+    },
+    "gstByMonth": {
+      "title": "GST charged and GST paid",
+      "hint": "GST on your invoices beside GST on your bills and expenses, over the last 12 months.",
+      "empty": "No GST in the last 12 months.",
+      "link": "Open GST"
+    },
+    "salesByState": {
+      "title": "Sales by state",
+      "hint": "Where your goods and services went, before GST.",
+      "empty": "No sales in this period.",
+      "link": "Open sales register"
+    },
+    "paymentModes": {
+      "title": "How customers pay you",
+      "hint": "Money received in this period by cash, UPI, bank and so on.",
+      "empty": "No money received from customers in this period.",
+      "link": "Open receipts"
+    },
+    "stockValue": {
+      "title": "Money tied up in stock",
+      "hint": "The items with the most money in them today.",
+      "empty": "No stock with a value today.",
+      "link": "Open stock valuation"
+    },
+    "returnsProgress": {
+      "title": "GST returns across your clients",
+      "hint": "How many clients are filed, prepared, not started or late for the return being filed now.",
+      "empty": "No client is registered for GST.",
+      "link": "Open GST status"
+    },
+    "workDue": {
+      "title": "Work due in the next six weeks",
+      "hint": "Open tasks by the week they fall due. Each date is the first day of a week.",
+      "empty": "No open tasks in the next six weeks.",
+      "link": "Open tasks"
+    },
+    "workByPerson": {
+      "title": "Open work by person",
+      "hint": "Who has how many open tasks, and how many of them are late.",
+      "empty": "No open tasks.",
+      "link": "Open tasks"
+    },
+    "documentsApproved": {
+      "title": "Documents approved each month",
+      "hint": "Client documents your firm approved in the last six months.",
+      "empty": "No documents approved in the last six months.",
+      "link": "Open review queue"
+    },
+    "busiestClients": {
+      "title": "Clients sending the most documents",
+      "hint": "The five clients who sent the most documents for review in the last 90 days.",
+      "empty": "No documents sent for review in the last 90 days.",
+      "link": "Open clients"
+    },
+    "axis": {
+      "month": "Month",
+      "week": "Week",
+      "name": "Name",
+      "code": "Kind"
+    },
+    "rows": {
+      "others": "Others",
+      "overdue": "Late",
+      "unassigned": "Not given to anyone",
+      "gstr1": "GSTR-1",
+      "gstr3b": "GSTR-3B"
+    },
+    "series": {
+      "thisYear": "This year",
+      "lastYear": "Last year",
+      "current": "This period",
+      "previous": "Period before",
+      "income": "Income",
+      "costs": "Costs",
+      "profit": "Profit",
+      "moneyIn": "Money in",
+      "moneyOut": "Money out",
+      "toReceive": "To receive",
+      "toPay": "To pay",
+      "overdue": "Past due date",
+      "charged": "Charged to customers",
+      "paid": "Paid to suppliers",
+      "sales": "Sales",
+      "received": "Received",
+      "value": "Stock value",
+      "filed": "Filed",
+      "prepared": "Prepared",
+      "notStarted": "Not started",
+      "late": "Late",
+      "tasks": "Open tasks",
+      "onTime": "On time",
+      "approved": "Approved",
+      "documents": "Documents"
+    },
+    "choose": {
+      "open": "Choose cards",
+      "title": "Choose your cards",
+      "description": "Tick the cards you want to see and move them into the order you like. Only you see this choice. A card with figures your role cannot see stays hidden.",
+      "ageingHint": "What customers owe you and what you owe, by how old it is.",
+      "gstHint": "Tax, credit and what is payable for the current return.",
+      "up": "Move {{name}} up",
+      "down": "Move {{name}} down",
+      "reset": "Back to standard",
+      "cancel": "Cancel",
+      "save": "Save",
+      "saved": "Your cards are saved"
+    }
   }
 }

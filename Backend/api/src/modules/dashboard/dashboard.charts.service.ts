@@ -90,7 +90,7 @@ const BUSINESS_CHARTS: Record<BusinessChartKey, (i: BusinessInput) => Promise<Ch
       const month = addMonths(i.fyStart, n).slice(0, 7);
       return row(month, null, [month > lastMonth ? null : money(current.get(month) ?? 0), money(previous.get(addMonths(lastFyStart, n).slice(0, 7)) ?? 0)]);
     });
-    return { unit: 'money', axis: 'month', series: ['current', 'previous'], rows, from: i.fyStart, to: i.period.to };
+    return { unit: 'money', axis: 'month', series: ['thisYear', 'lastYear'], rows, from: i.fyStart, to: i.period.to };
   },
 
   /** Income, costs and what is left, month by month: the profit and loss report's own columns. */
