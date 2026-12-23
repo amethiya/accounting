@@ -142,6 +142,7 @@ export function PurchaseDebitNotePage() {
 
       <PageHeader
         title={`${t('purchase:debitNote.type')} · ${doc.number ?? t('purchase:list.draft')}`}
+        description={`${doc.supplier.name} · ${formatDate(doc.date)}`}
         meta={<PurchaseStatusChip status={doc.status} review={doc.review} size="md" />}
         actions={
           <div className="flex flex-wrap items-center gap-2">

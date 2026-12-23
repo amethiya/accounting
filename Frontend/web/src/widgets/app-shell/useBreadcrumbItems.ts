@@ -16,7 +16,7 @@ export function useBreadcrumbItems(): BreadcrumbItem[] {
   const page = usePageCopy(NO_COPY);
   const match = matchNavLeaf(pathname);
   // A page under a menu entry that sets no crumb of its own (a report, say) ends the path with its title.
-  const pageCrumb = ownCrumb ?? (match && match.rest !== '' && page.title !== '' ? page.title : null);
+  const pageCrumb = ownCrumb ?? (match && (match.rest !== '' || !pathname.startsWith(match.leaf.path)) && page.title !== '' && page.title !== t(`nav.items.${match.leaf.id}`) ? page.title : null);
 
   const items: BreadcrumbItem[] = [];
   if (match) {

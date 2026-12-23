@@ -71,7 +71,7 @@
     "queued": "Queued",
     "processing": "Processing",
     "needs_mapping": "Needs column mapping",
-    "parsed": "Parsed",
+    "parsed": "Read",
     "failed": "Failed",
     "discarded": "Discarded"
   },

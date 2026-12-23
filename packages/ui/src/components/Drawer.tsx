@@ -62,7 +62,7 @@ export function Drawer({ open, onOpenChange, title, description, size = 'md', pl
               <X aria-hidden="true" className="h-5 w-5" />
             </DialogPrimitive.Close>
           </div>
-          <div className="flex-1 overflow-y-auto px-4 py-4 sm:px-6">{children}</div>
+          <div className="flex-1 overflow-y-auto px-4 pt-4 sm:px-6"><div className="pb-4">{children}</div></div>
           {footer ? <div className="border-t border-border bg-surface-elevated sm:rounded-b-xl">{footer}</div> : null}
         </DialogPrimitive.Content>
       </DialogPrimitive.Portal>

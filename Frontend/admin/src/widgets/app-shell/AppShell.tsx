@@ -79,9 +79,9 @@ export function AppShell() {
         <MobileNavSheet open={mobileNavOpen} onOpenChange={setMobileNavOpen} />
         <div className="flex min-w-0 flex-1 flex-col">
           <Topbar onOpenNav={() => setMobileNavOpen(true)} help={topbarHelp} currentFeature={currentFeature} />
-          <main className="flex-1 overflow-y-auto bg-background px-4 py-6 md:px-6">
+          <main className="flex-1 overflow-y-auto bg-background px-4 pt-6 md:px-6">
             {/* Route content cross-fades (opacity only). Keyed by pathname so a navigation replays it. */}
-            <div key={location.pathname} className="animate-in fade-in duration-fast ease-enter">
+            <div key={location.pathname} className="pb-6 animate-in fade-in duration-fast ease-enter">
               <PageHeaderDefaultsContext.Provider value={headerDefaults}>
                 <PageHeaderHelpContext.Provider value={help}>
                   <Suspense fallback={null}>

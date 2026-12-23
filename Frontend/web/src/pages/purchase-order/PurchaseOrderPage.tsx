@@ -180,6 +180,7 @@ function ViewOrder({ id }: { id: string }) {
 
       <PageHeader
         title={`${t('purchase:order.type')} · ${doc.number ?? t('purchase:list.draft')}`}
+        description={`${doc.supplier.name} · ${formatDate(doc.date)}`}
         meta={
           <>
             <PurchaseStatusChip status={doc.status} review={doc.review} size="md" />

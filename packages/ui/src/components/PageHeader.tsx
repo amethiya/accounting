@@ -111,7 +111,7 @@ export function PageHeader({
           </div>
         </div>
         {hasActions ? (
-          <div className={cn('flex flex-wrap items-center gap-2 sm:shrink-0 sm:justify-end', ON_BAND)}>
+          <div className={cn('flex flex-wrap items-center gap-2 max-sm:[&>div]:contents sm:shrink-0 sm:justify-end', ON_BAND)}>
             {actions}
             {secondaryActions}
             {help}
