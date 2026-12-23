@@ -22,7 +22,7 @@ export function PricingPage() {
     <>
       <PageIntro title={t('pricing.title')} lead={t('pricing.lead')} />
       <div className="page pb-20 md:pb-28">
-        <ul className="grid overflow-hidden rounded-lg border border-border md:grid-cols-3">
+        <ul className="grid overflow-hidden rounded-lg border border-border md:grid-cols-2">
           {PLANS.map((plan) => (
             <li key={plan.id} className="flex flex-col border-b border-border p-6 last:border-0 md:border-b-0 md:border-r md:p-8">
               <h2 className="text-h3 font-semibold">{t(`pricing.plans.${plan.id}`)}</h2>

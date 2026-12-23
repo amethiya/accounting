@@ -13,7 +13,7 @@ A visitor understands the product, sees real screens, and can ask for a demo, in
 |---|---|---|
 | D1 | One finished HTML file per page and language at build time (`scripts/prerender.mjs`), then hydrated. English at the root, Hindi under `/hi`. | Search engines and slow phones get text before any script; any static host works. |
 | D2 | Name and colours come from the brand file the app uses (`@brands`). | Q-WEB-01: rename in one place. |
-| D3 | Silver ₹1,000, Gold ₹2,500, Diamond ₹5,000, typed in `src/shared/config/plans.ts` with their period and tax wording. | PO, 2026-12-23. No public endpoint lists plans; keep in step with the plan catalogue. |
+| D3 | Silver ₹2,000 and Gold ₹5,000 (names assumed), typed in `src/shared/config/plans.ts` with their period and tax wording. | PO, 2026-12-23. No public endpoint lists plans; keep in step with the plan catalogue. |
 | D4 | T-5004: the 3D ledger loads only at 1024 px and wider, without reduced motion or data saving. Everyone else sees a still picture. | Q-WEB-04; phones never download Three.js. |
 | D5 | Product pictures are captured from the running app with demo data (`pnpm --filter @books/site screens`). | Real screens, easy to refresh. |
 
