@@ -1272,7 +1272,7 @@ export const ERROR_CATALOG = {
   SIGN_OFF_STATE_INVALID: { code: C.CONFLICT, status: 409, en: 'This was already answered or cancelled. Open it again to see how it stands.' },
   SIGN_OFF_FIGURES_CHANGED: { code: C.CONFLICT, status: 409, en: 'The figures changed after they were sent, so they cannot be approved. Your accountant will send the new ones.' },
   SIGN_OFF_PERIOD_INVALID: { code: C.VALIDATION_FAILED, status: 422, en: 'Choose a year or month that has ended.' },
-  WHATSAPP_SIGNATURE_INVALID: { code: C.FORBIDDEN, status: 403, en: 'This message did not come from WhatsApp.' },
+  WHATSAPP_SIGNATURE_INVALID: { code: C.VALIDATION_FAILED, status: 400, en: 'This message did not come from WhatsApp.' },
   DOCUMENT_FILE_NOT_FOUND: { code: C.NOT_FOUND, status: 404, en: 'File not found.' },
   DOCUMENT_FILE_TYPE_UNSUPPORTED: { code: C.VALIDATION_FAILED, status: 415, en: '{{fileName}} is not a supported file. Add a PDF, image (JPG, PNG, WebP), Excel (XLSX, XLS) or CSV file.' },
   DOCUMENT_FILE_TOO_LARGE: { code: C.VALIDATION_FAILED, status: 413, en: 'A file is larger than the {{maxBytes}}-byte limit (10 MB per file).' },

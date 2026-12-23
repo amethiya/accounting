@@ -72,7 +72,7 @@ export async function currentCompany(client: PoolClient, userId: string, hours: 
 /** Files that waited for "which company?" go back in line. */
 export async function releaseAsked(client: PoolClient, userId: string): Promise<string[]> {
   const { rows } = await client.query<{ id: string }>(
-    `UPDATE whatsapp_messages SET state = 'received' WHERE user_id = $1 AND type = 'file' AND state = 'asked' AND created_at > now() - interval '6 days' RETURNING id`,
+    `UPDATE whatsapp_messages SET state = 'received', answered_at = NULL WHERE user_id = $1 AND type = 'file' AND state = 'asked' AND created_at > now() - interval '6 days' RETURNING id`,
     [userId],
   );
   return rows.map((r) => r.id);
@@ -82,15 +82,15 @@ export async function releaseAsked(client: PoolClient, userId: string): Promise<
  * The papers a short answer is about: the last run of files, which is everything saved since the text before the newest
  * file. So "sales" and then "October" both count for the same photos, and the next photos start a new run.
  */
-export async function lastRun(client: PoolClient, userId: string, companyId: string): Promise<string[]> {
-  const { rows } = await client.query<{ upload_id: string }>(
+export async function lastRun(client: PoolClient, userId: string, companyId: string): Promise<{ id: string; caption: string | null }[]> {
+  const { rows } = await client.query<{ id: string; caption: string | null }>(
     `WITH newest AS (SELECT max(created_at) AS at FROM whatsapp_messages WHERE user_id = $1 AND company_id = $2 AND state = 'saved' AND created_at > now() - interval '1 day'),
           before AS (SELECT max(m.created_at) AS at FROM whatsapp_messages m, newest n WHERE m.user_id = $1 AND m.type = 'text' AND m.state = 'done' AND m.created_at < n.at)
-     SELECT m.upload_id FROM whatsapp_messages m, newest n, before b
+     SELECT u.id, u.note AS caption FROM whatsapp_messages m JOIN customer_uploads u ON u.id = m.upload_id, newest n, before b
       WHERE m.user_id = $1 AND m.company_id = $2 AND m.state = 'saved' AND m.created_at > now() - interval '1 day' AND m.created_at <= n.at AND (b.at IS NULL OR m.created_at > b.at)`,
     [userId, companyId],
   );
-  return rows.map((r) => r.upload_id);
+  return rows;
 }
 
 export interface Unanswered {

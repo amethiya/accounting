@@ -172,6 +172,7 @@ async function saveFile(pool: Pool, known: Known): Promise<Outcome> {
         isTruncated: () => false,
       });
       unused.push(stored.storageKey);
+      if (!message.fileName) stored.fileName += `.${stored.contentType === 'image/jpeg' ? 'jpg' : stored.contentType.split('/')[1]}`; // photos come without a name
       const { response } = await uploads.commitUpload(ctx, fields, [stored], 'whatsapp');
       const uploadId = response.files[0]?.id;
       await tenancyService.openJobPlatformSession(client);
@@ -216,8 +217,13 @@ async function readText(pool: Pool, { message, sender, companies, company }: Kno
       return { then: 'say', to, text: t('whatsapp.help' as never, { company: company!.name }) };
     }
     const run = await repo.lastRun(client, sender.userId, company!.id);
+    // A photo with "sales" written next to it already said what it is; the answer is about the ones that did not.
+    const unsaid = run.filter((p) => {
+      const said = readWords(p.caption ?? '', todayIst());
+      return !said.kind && !said.period;
+    });
     const ctx = run.length > 0 ? await sessionOf(client, sender.userId, company!.id) : null;
-    const moved = ctx ? await uploads.relabel(ctx, run, { kind, period: words.period }) : [];
+    const moved = ctx ? await uploads.relabel(ctx, (unsaid.length > 0 ? unsaid : run).map((p) => p.id), { kind, period: words.period }) : [];
     await tenancyService.openJobPlatformSession(client);
     if (!(await finish('done', company!.id))) return { then: 'nothing' };
     if (moved.length === 0) return { then: 'say', to, text: t('whatsapp.nothingToMark' as never) };

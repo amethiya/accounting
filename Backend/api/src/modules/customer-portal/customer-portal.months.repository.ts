@@ -16,13 +16,13 @@ export interface ListRow {
 }
 
 /**
- * The list in force for each company its managing firm actively looks after: its own, else the firm's. A customer that
- * came later is never asked for the months before it came.
+ * The list in force for each company its managing firm actively looks after: its own, else the firm's. With the firm's
+ * list, a customer that came later is not asked for the months before it came.
  */
 const LISTS = `SELECT c.id AS company_id, c.name, c.ca_firm_id, f0.name AS firm_name, coalesce(o.mode, 'firm') AS mode,
     CASE coalesce(o.mode, 'firm') WHEN 'own' THEN o.kinds WHEN 'firm' THEN CASE WHEN f.enabled THEN f.kinds END END AS kinds,
     CASE WHEN o.mode = 'own' THEN o.due_day ELSE f.due_day END AS due_day,
-    GREATEST(CASE WHEN o.mode = 'own' THEN o.start_month ELSE f.start_month END, to_char(e.assigned_at AT TIME ZONE 'Asia/Kolkata', 'YYYY-MM')) AS start_month
+    CASE WHEN o.mode = 'own' THEN o.start_month ELSE GREATEST(f.start_month, to_char(e.assigned_at AT TIME ZONE 'Asia/Kolkata', 'YYYY-MM')) END AS start_month
   FROM companies c
   JOIN ca_firms f0 ON f0.id = c.ca_firm_id
   JOIN ca_firm_clients e ON e.company_id = c.id AND e.ca_firm_id = c.ca_firm_id AND e.status = 'active'
@@ -31,7 +31,7 @@ const LISTS = `SELECT c.id AS company_id, c.name, c.ca_firm_id, f0.name AS firm_
 
 /**
  * One row per company, month and kind that is asked for. A bank statement completes its kind by arriving; the other kinds
- * need someone to say "that is all". `periods` names the parameter with the months.
+ * need someone to say "that is all". A paper that must be sent again does not count. `periods` names the parameter with the months.
  */
 const itemsOf = (periods: string): string => `SELECT l.company_id, p.period, k.kind, k.n AS sort, coalesce(s.papers, 0) AS papers, m.note, m.marked_at, m.marked_by,
     CASE WHEN m.state = 'none' AND s.papers > 0 THEN 'all'
@@ -46,8 +46,8 @@ const itemsOf = (periods: string): string => `SELECT l.company_id, p.period, k.k
   LEFT JOIN paper_months m ON m.company_id = l.company_id AND m.period = p.period AND m.kind = k.kind
   LEFT JOIN LATERAL (
     SELECT count(*)::int AS papers,
-           count(*) FILTER (WHERE x.status <> 'resend' AND (m.state IS NULL OR m.state NOT IN ('again', 'open') OR x.created_at > m.marked_at))::int AS fresh
-      FROM customer_uploads x WHERE x.company_id = l.company_id AND x.period = p.period AND x.kind = k.kind AND x.deleted_at IS NULL
+           count(*) FILTER (WHERE m.state IS NULL OR m.state NOT IN ('again', 'open') OR x.created_at > m.marked_at)::int AS fresh
+      FROM customer_uploads x WHERE x.company_id = l.company_id AND x.period = p.period AND x.kind = k.kind AND x.deleted_at IS NULL AND x.status <> 'resend'
   ) s ON true
   WHERE p.period >= l.start_month`;
 
