@@ -24,6 +24,7 @@ Full history: `docs/progress-history.md` · Ticket-level events: `docs/build-log
 
 ## In progress
 - M44 White-label partner onboarding: onboarding, partner admin pages, partner people and bulk client add are built with tests (`docs/features/partner-onboarding/v2.md`). Left: the plan step (needs M26), custom domains.
+- M45/M46 Platform staff page and support access with the company's consent are built with tests (`docs/features/admin-portal-core/v2.md`). Left in M46: tax library and provider settings.
 - Nothing else building. Architect tickets for step 20 (T-2001–T-2013, year-end + ITR) are written but uncommitted.
 
 ## Phase 2 (deferred by PO, 2026-10-29)

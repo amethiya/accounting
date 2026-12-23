@@ -1,11 +1,11 @@
-import { Handshake, HardDrive, Landmark, LayoutDashboard, Palette, ScrollText, Server, Users, Wallet } from 'lucide-react';
+import { Handshake, HardDrive, Landmark, LayoutDashboard, LifeBuoy, Palette, ScrollText, Server, Users, Wallet } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
 /** The admin nav as a tree of purpose-grouped sections (T-4005 D1). Items hold ids; labels come from the `shell` namespace. */
 export type NavSectionId = 'overview' | 'commercial' | 'brand' | 'platform';
-export type NavLeafId = 'overview' | 'plans' | 'partners' | 'branding' | 'platformUsers' | 'audit' | 'dataRetention' | 'gstRules';
+export type NavLeafId = 'overview' | 'plans' | 'partners' | 'branding' | 'platformUsers' | 'supportAccess' | 'audit' | 'dataRetention' | 'gstRules';
 /** The placeholder modules (each has `dashboard:modules.<id>.*` copy). */
-export type PlaceholderModule = Exclude<NavLeafId, 'overview' | 'dataRetention' | 'gstRules' | 'branding' | 'audit' | 'partners'>;
+export type PlaceholderModule = Exclude<NavLeafId, 'overview' | 'dataRetention' | 'gstRules' | 'branding' | 'audit' | 'partners' | 'platformUsers' | 'supportAccess'>;
 
 export interface NavLeaf {
   id: NavLeafId;
@@ -13,6 +13,8 @@ export interface NavLeaf {
   icon: LucideIcon;
   /** Hidden unless the session holds this permission (fail closed). Convenience only; the server decides. */
   permission?: string;
+  /** Hidden from a partner's people, who share the portal and hold some of the same permissions. */
+  platformOnly?: boolean;
 }
 
 export interface NavSection {
@@ -51,7 +53,8 @@ export const NAV_TREE: NavSection[] = [
     id: 'platform',
     icon: Server,
     items: [
-      { id: 'platformUsers', path: '/platform-users', icon: Users },
+      { id: 'platformUsers', path: '/platform-users', icon: Users, permission: 'users.view', platformOnly: true },
+      { id: 'supportAccess', path: '/support-access', icon: LifeBuoy, permission: 'tasks.view', platformOnly: true },
       { id: 'audit', path: '/audit', icon: ScrollText, permission: 'audit.view' },
       { id: 'dataRetention', path: '/data-retention', icon: HardDrive, permission: 'settings.view' },
       { id: 'gstRules', path: '/gst-rules', icon: Landmark, permission: 'settings.view' },

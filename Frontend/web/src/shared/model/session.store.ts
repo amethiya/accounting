@@ -73,6 +73,8 @@ interface SessionState {
   resolvedContext: ActingContext | null;
   via: ContextVia | null;
   contextStatus: ContextStatus;
+  /** M46: while platform support reads this company with its approval, when that ends. Shown as a banner only. */
+  supportAccessUntil: string | null;
   /**
    * Set by `signOut(reason)`, read once by `RequireAuth`'s redirect to
    * carry a message (e.g. "signed out on another device") to `/login` via
@@ -124,7 +126,7 @@ interface SessionState {
   /** Thin wrapper over `setActingContext` kept for existing callers. */
   setActiveCompany: (companyId: string | null) => void;
   /** Replaces the permissions with the server's answer for the current context (T-0603 D2). */
-  applyServerContext: (result: { permissions: string[]; via: ContextVia | null; resolved: ActingContext | null }) => void;
+  applyServerContext: (result: { permissions: string[]; via: ContextVia | null; resolved: ActingContext | null; supportAccessUntil?: string | null }) => void;
   setContextStatus: (status: ContextStatus) => void;
   /** Keeps the shown name in step after the user edits their own profile (T-0705). The advisory snapshot is updated too. */
   updateUserName: (fullName: string) => void;
@@ -164,6 +166,7 @@ export const useSessionStore = create<SessionState>((set, get) => ({
   resolvedContext: null,
   via: null,
   contextStatus: 'syncing',
+  supportAccessUntil: null,
   signOutReason: null,
   sessionEpoch: 0,
 
@@ -256,8 +259,8 @@ export const useSessionStore = create<SessionState>((set, get) => ({
     get().setActingContext(companyId ? { kind: 'company', companyId } : null);
   },
 
-  applyServerContext: ({ permissions, via, resolved }) => {
-    set({ permissions, via, resolvedContext: resolved, contextStatus: 'ready' });
+  applyServerContext: ({ permissions, via, resolved, supportAccessUntil = null }) => {
+    set({ permissions, via, resolvedContext: resolved, supportAccessUntil, contextStatus: 'ready' });
     const stored = readStoredSession();
     if (stored && stored.user.id === get().user?.id) {
       writeStoredSession({ ...stored, permissions });

@@ -11,7 +11,7 @@ import { translateApiError, useAppTranslation } from '../../shared/i18n/index.js
 import { checkPerson, EMPTY_PERSON, trimPerson } from '../../shared/lib/person-fields.js';
 import type { PersonErrors } from '../../shared/lib/person-fields.js';
 import { Alert, Button, DescriptionList, EmptyState, FormField, Input, PageContainer, PageHeader, SectionCard, Spinner, cn } from '../../shared/ui/index.js';
-import { PersonInputs } from '../../widgets/partner-people/index.js';
+import { PersonInputs } from '../../widgets/people/index.js';
 
 const STEPS = ['firm', 'address', 'owner', 'review'] as const;
 

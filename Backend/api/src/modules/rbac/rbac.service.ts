@@ -13,9 +13,10 @@ import * as rbacRepository from './rbac.repository.js';
 import type { AssignmentRow, PermissionRow, RoleRow } from './rbac.repository.js';
 import { afterCommit } from '../../common/after-commit.js';
 import { AUDIT_ACTIONS, type AuditEvent } from '../../common/audit-contract.js';
-import type { ScopeType } from '../../common/context.js';
+import { permissionScopeOf } from '../../common/context.js';
+import type { ScopeType, TenancyContext } from '../../common/context.js';
 import { AppError } from '../../common/errors.js';
-import { allPermissionKeys, type PermissionKey } from '../../db/seeds/permission-matrix.js';
+import { allPermissionKeys, SUPPORT_VIEW_KEYS, type PermissionKey } from '../../db/seeds/permission-matrix.js';
 
 /**
  * All rbac business logic (HANDOFF §3.1): fail-closed checking lives in
@@ -438,6 +439,22 @@ export async function getEffectivePermissions(
   const keys = await rbacRepository.getEffectivePermissionKeys(userId, scopeType, scopeId);
   await writeEffectivePermissionsCache(cacheKey, keys);
   return keys;
+}
+
+/**
+ * What this REQUEST may do: the admitting assignment's set (T-0601 D4), plus the read keys of an open support window
+ * (M46). The window only ever adds `*.view` keys, and the rbac plugin honours them for reads alone. Everything that asks
+ * about the caller of the current request uses this; `getEffectivePermissions` answers for one assignment scope.
+ */
+export async function getRequestPermissions(userId: string, tenancy: TenancyContext): Promise<PermissionKey[]> {
+  const scope = permissionScopeOf(tenancy);
+  const keys = await getEffectivePermissions(userId, scope.scopeType, scope.scopeId);
+  return tenancy.supportAccess ? [...new Set([...keys, ...SUPPORT_VIEW_KEYS])] : keys;
+}
+
+/** Does anyone hold `users.edit` at exactly this scope? (M46: whether a company can answer for itself.) */
+export async function hasAdministratorAt(client: PoolClient, scope: ScopeRef): Promise<boolean> {
+  return (await rbacRepository.countAdministrators(client, scope.scopeType, scope.scopeId, [])) > 0;
 }
 
 /**

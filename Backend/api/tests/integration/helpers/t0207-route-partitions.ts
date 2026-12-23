@@ -95,6 +95,10 @@ export const isMastersHsnCodesOrExpenseCategoriesRoute = (r: EnumeratedRoute): b
 export const isPartnerOnboardingRoute = (r: EnumeratedRoute): boolean =>
   r.url.startsWith('/api/v1/admin/partners') || r.url.startsWith('/api/v1/partners/:partnerId/') || r.url === '/api/v1/ca-firms/:firmId/clients/bulk';
 
+/** `rbac-matrix-platform-staff.test.ts` — M45/M46: the platform's own staff, and support access with consent. */
+export const isPlatformStaffOrSupportRoute = (r: EnumeratedRoute): boolean =>
+  /^\/api\/v1\/platform\/(members|invitations|assignable-roles)(\/|$)/.test(r.url) || r.url.includes('/support-access');
+
 /**
  * Every partition, in one place — this array IS the coverage contract.
  * Adding a ninth matrix file means adding its predicate here too, or the
@@ -114,4 +118,5 @@ export const ALL_ROUTE_PARTITIONS: RoutePartition[] = [
   { name: 'masters-c (bank-accounts/tax-rates)', predicate: isMastersBankAccountsOrTaxRatesRoute },
   { name: 'masters-d (hsn-codes/expense-categories)', predicate: isMastersHsnCodesOrExpenseCategoriesRoute },
   { name: 'partners (onboarding/people/bulk clients)', predicate: isPartnerOnboardingRoute },
+  { name: 'platform staff and support access', predicate: isPlatformStaffOrSupportRoute },
 ];

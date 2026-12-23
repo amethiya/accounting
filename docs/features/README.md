@@ -114,7 +114,7 @@ Status re-verified against the code on 2026-10-22 (M14, M5, M6, M7 updated 2026-
 | M43 | [Partner → client billing](partner-client-billing/v1.md) | T2 | Planned | M26 | — |
 | M44 | [White-label partner onboarding](partner-onboarding/v2.md) | T2 | In progress | M27, M26, M39 | — |
 | M45 | [Company and user management](company-user-management/v1.md) | T1 | In progress (T-0705/T-0706 web) | M0.1, M0.2, M0.3, M38, M39 | M3, M5, M11, M18, M26, M40, M42, M44, M46 |
-| M46 | [Admin portal core](admin-portal-core/v1.md) | T2 | Planned | M26 | — |
+| M46 | [Admin portal core](admin-portal-core/v2.md) | T2 | In progress | M26 | — |
 | M47 | [ITR working papers](itr-working-papers/v1.md) | T1 | Planned | M9, M11, M2 | — |
 | M48 | [Custom roles and partner role policy](custom-roles/v1.md) | T3 | Planned | M0.2, M26 | — |
 | M49 | [Payment tracking — outstanding, ageing, reminders](payment-tracking/v2.md) | T1 | Done (E2E) | M5, M6, M8, M9 | — |

@@ -156,7 +156,8 @@
     "statement_upload": "स्टेटमेंट अपलोड",
     "statement_txn": "स्टेटमेंट प्रविष्टि",
     "review_item": "समीक्षा आइटम",
-    "godown": "गोदाम"
+    "godown": "गोदाम",
+    "support_access": "सहायता पहुँच"
   },
   "action": {
     "auth_login": "साइन इन किया",
@@ -203,7 +204,13 @@
     "users_invitation_accepted": "आमंत्रण स्वीकार किया",
     "users_member_deactivated": "यूज़र निष्क्रिय किया",
     "users_member_reactivated": "यूज़र फिर सक्रिय किया",
-    "gst_rule_added": "GST नियम जोड़ा"
+    "gst_rule_added": "GST नियम जोड़ा",
+    "support_access_requested": "सहायता टीम ने बही-खाते देखने के लिए पूछा",
+    "support_access_approved": "सहायता पहुँच की अनुमति दी गई",
+    "support_access_declined": "सहायता पहुँच से मना किया गया",
+    "support_access_withdrawn": "सहायता अनुरोध वापस लिया गया",
+    "support_access_ended": "सहायता पहुँच समाप्त हुई",
+    "support_books_viewed": "सहायता टीम ने बही-खाते देखे"
   },
   "field": {
     "gstin": "GSTIN",

@@ -136,7 +136,8 @@
     "user_session": "सत्र",
     "audit_log": "ऑडिट लॉग",
     "ca_firm": "CA फ़र्म",
-    "expense_receipt": "खर्च की रसीद"
+    "expense_receipt": "खर्च की रसीद",
+    "support_access": "सहायता पहुँच"
   },
   "action": {
     "auth_login": "साइन इन किया",
@@ -192,7 +193,13 @@
     "review_returned": "समीक्षा लौटाई",
     "statement_exported": "स्टेटमेंट एक्सपोर्ट किया",
     "statement_txns_posted": "स्टेटमेंट प्रविष्टियाँ पोस्ट कीं",
-    "inventory_valuation_method_set": "स्टॉक मूल्यांकन विधि तय की"
+    "inventory_valuation_method_set": "स्टॉक मूल्यांकन विधि तय की",
+    "support_access_requested": "सहायता टीम ने बही-खाते देखने के लिए पूछा",
+    "support_access_approved": "सहायता पहुँच की अनुमति दी गई",
+    "support_access_declined": "सहायता पहुँच से मना किया गया",
+    "support_access_withdrawn": "सहायता अनुरोध वापस लिया गया",
+    "support_access_ended": "सहायता पहुँच समाप्त हुई",
+    "support_books_viewed": "सहायता टीम ने बही-खाते देखे"
   },
   "field": {
     "gstin": "GSTIN",

@@ -994,3 +994,4 @@ Append with: `echo "$(date '+%Y-%m-%d %H:%M') | T-XXXX | backend-dev | build-sta
 2026-10-29 | M0.4 | commit-agent | committed a7e23cf | step 47 done
 2026-10-29 | M0.4 | commit-agent | big-decisions-pending-sync | Q-AUD-01 (#72), Q-AUD-02 (#73)
 2026-12-23 | M44 | project thread | build-done | onboarding, partner admin pages, partner people, bulk clients; migration 0048 applied, reverted and re-applied; API tests 233/233, admin 17/17, web 2/2 new tests pass; lint/typecheck/i18n:check/registry pass; no browser check
+2026-12-23 | M45/M46 | project thread | build-done | platform staff, support access with consent; migration 0068 applied, reverted and re-applied; API tests 265/265, admin 5/5, web 3/3 new tests pass; existing tenancy and rbac failures identical to before; lint/typecheck/i18n:check/registry/builds pass; no browser check

@@ -31,7 +31,7 @@ import type {
 } from './statement.schema.js';
 import * as service from './statement.service.js';
 import type { Actor } from './statement.types.js';
-import { permissionScopeOf, type AuthContext, type TenancyContext } from '../../common/context.js';
+import { type AuthContext, type TenancyContext } from '../../common/context.js';
 import { AppError } from '../../common/errors.js';
 import { HTTP_STATUS } from '../../common/http.js';
 import type { PermissionKey } from '../../db/seeds/permission-matrix.js';
@@ -192,8 +192,7 @@ export async function discardUpload(request: FastifyRequest, reply: FastifyReply
  */
 async function requireMastersCreate(ctx: RequestCtx): Promise<void> {
   // T-0601 D4: the admitting assignment's set (`via`), not the bare company scope.
-  const scope = permissionScopeOf(ctx.tenancy);
-  const effective = await rbacService.getEffectivePermissions(ctx.auth.userId, scope.scopeType, scope.scopeId);
+  const effective = await rbacService.getRequestPermissions(ctx.auth.userId, ctx.tenancy);
   if (!effective.includes('masters.create')) {
     throw new AppError(
       'STATEMENT_MASTERS_CREATE_FORBIDDEN',
@@ -315,8 +314,7 @@ export async function exportAllParties(request: FastifyRequest, reply: FastifyRe
  * against the admitting assignment's set (T-0601 D4), fail-closed.
  */
 async function requireKey(ctx: RequestCtx, key: PermissionKey): Promise<void> {
-  const scope = permissionScopeOf(ctx.tenancy);
-  const effective = await rbacService.getEffectivePermissions(ctx.auth.userId, scope.scopeType, scope.scopeId);
+  const effective = await rbacService.getRequestPermissions(ctx.auth.userId, ctx.tenancy);
   if (!effective.includes(key)) throw new AppError('RBAC_PERMISSION_MISSING', { permission: key });
 }
 

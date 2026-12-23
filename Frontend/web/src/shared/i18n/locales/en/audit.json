@@ -136,7 +136,8 @@
     "user_session": "Session",
     "audit_log": "Audit log",
     "ca_firm": "CA firm",
-    "expense_receipt": "Expense receipt"
+    "expense_receipt": "Expense receipt",
+    "support_access": "Support access"
   },
   "action": {
     "auth_login": "Signed in",
@@ -192,7 +193,13 @@
     "review_returned": "Review returned",
     "statement_exported": "Statement exported",
     "statement_txns_posted": "Statement entries posted",
-    "inventory_valuation_method_set": "Stock valuation method set"
+    "inventory_valuation_method_set": "Stock valuation method set",
+    "support_access_requested": "Support asked to see the books",
+    "support_access_approved": "Support access approved",
+    "support_access_declined": "Support access declined",
+    "support_access_withdrawn": "Support request withdrawn",
+    "support_access_ended": "Support access ended",
+    "support_books_viewed": "Support looked at the books"
   },
   "field": {
     "gstin": "GSTIN",

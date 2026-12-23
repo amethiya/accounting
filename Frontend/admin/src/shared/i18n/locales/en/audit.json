@@ -156,7 +156,8 @@
     "statement_upload": "Statement upload",
     "statement_txn": "Statement entry",
     "review_item": "Review item",
-    "godown": "Godown"
+    "godown": "Godown",
+    "support_access": "Support access"
   },
   "action": {
     "auth_login": "Signed in",
@@ -203,7 +204,13 @@
     "users_invitation_accepted": "Invitation accepted",
     "users_member_deactivated": "User deactivated",
     "users_member_reactivated": "User reactivated",
-    "gst_rule_added": "GST rule added"
+    "gst_rule_added": "GST rule added",
+    "support_access_requested": "Support asked to see the books",
+    "support_access_approved": "Support access approved",
+    "support_access_declined": "Support access declined",
+    "support_access_withdrawn": "Support request withdrawn",
+    "support_access_ended": "Support access ended",
+    "support_books_viewed": "Support looked at the books"
   },
   "field": {
     "gstin": "GSTIN",

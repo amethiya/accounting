@@ -70,7 +70,7 @@ function open(path: string) {
 const actAs = (scopeType: 'platform' | 'partner', permissions = ALL_KEYS) =>
   useSessionStore.setState({ status: 'authenticated', accessToken: 't', defaultScope: { scopeType, scopeId: scopeType === 'partner' ? ID : null }, permissions });
 
-beforeAll(() => loadCopyForTest('partners'));
+beforeAll(() => loadCopyForTest('partners', 'people'));
 beforeEach(() => {
   resetSessionForTest();
   calls = [];

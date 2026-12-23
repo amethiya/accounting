@@ -10,6 +10,8 @@ import { AuditLogPage } from '../../pages/platform/AuditLogPage.js';
 import { DataRetentionPage } from '../../pages/platform/DataRetentionPage.js';
 import { GstRulesPage } from '../../pages/platform/GstRulesPage.js';
 import { PlatformOverviewPage } from '../../pages/platform/PlatformOverviewPage.js';
+import { PlatformStaffPage } from '../../pages/platform/PlatformStaffPage.js';
+import { SupportAccessPage } from '../../pages/platform/SupportAccessPage.js';
 import { AppShell } from '../../widgets/app-shell/AppShell.js';
 
 const router = createBrowserRouter([
@@ -40,12 +42,8 @@ const router = createBrowserRouter([
       { path: 'branding', element: <BrandListPage /> },
       { path: 'branding/new', element: <NewBrandPage /> },
       { path: 'branding/:brandId', element: <BrandEditorPage /> },
-      {
-        path: 'platform-users',
-        element: (
-          <ComingSoonPage module="platformUsers" />
-        ),
-      },
+      { path: 'platform-users', element: <PlatformStaffPage /> },
+      { path: 'support-access', element: <SupportAccessPage /> },
       { path: 'data-retention', element: <DataRetentionPage /> },
       { path: 'gst-rules', element: <GstRulesPage /> },
       { path: 'audit', element: <AuditLogPage /> },
