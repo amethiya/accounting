@@ -25,6 +25,10 @@ export interface ReasonDialogProps {
   confirmLabel: string;
   cancelLabel: string;
   tone?: 'default' | 'danger';
+  /** The shortest reason accepted (after trimming). Default 1. */
+  minLength?: number;
+  /** Helper text under the reason box, for example the length rule or a counter. */
+  hint?: ((length: number) => ReactNode) | undefined;
   /** Content shown between the description and the reason box (a summary of what is affected). */
   children?: ReactNode;
   /** Runs with the trimmed reason. Throw to keep the dialog open; an `ApiError` is shown translated inside it. */
@@ -46,6 +50,8 @@ export function ReasonDialog({
   confirmLabel,
   cancelLabel,
   tone = 'default',
+  minLength = 1,
+  hint,
   children,
   onSubmit,
   renderError,
@@ -65,9 +71,10 @@ export function ReasonDialog({
   }, [open]);
 
   const trimmed = reason.trim();
+  const tooShort = trimmed.length < minLength;
 
   async function submit() {
-    if (!trimmed || busy) return;
+    if (tooShort || busy) return;
     setBusy(true);
     setError(null);
     setDetail(null);
@@ -99,6 +106,7 @@ export function ReasonDialog({
             maxLength={500}
             rows={3}
             aria-required="true"
+            aria-describedby={hint ? `${fieldId}-hint` : undefined}
             onChange={(e) => setReason(e.target.value)}
             onKeyDown={(e) => {
               if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
@@ -107,6 +115,11 @@ export function ReasonDialog({
               }
             }}
           />
+          {hint ? (
+            <p id={`${fieldId}-hint`} className="text-xs text-text-muted">
+              {hint(trimmed.length)}
+            </p>
+          ) : null}
         </div>
         <DialogFooter>
           <Button type="button" variant="secondary" onClick={() => onOpenChange(false)} disabled={busy}>
@@ -116,7 +129,7 @@ export function ReasonDialog({
             type="button"
             variant={tone === 'danger' ? 'danger' : 'primary'}
             loading={busy}
-            disabled={!trimmed}
+            disabled={tooShort}
             onClick={() => void submit()}
           >
             {confirmLabel}

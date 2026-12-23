@@ -7,3 +7,5 @@ export * from './TrialBalancePage.js';
 export * from './VoucherEntryPage.js';
 export * from './VoucherPage.js';
 export * from './VouchersPage.js';
+export * from './YearEndListPage.js';
+export * from './YearEndPage.js';

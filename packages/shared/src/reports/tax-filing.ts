@@ -80,6 +80,8 @@ export const interestChargesSummaryResponse = z.object({
   received: interestSection,
   /** True when the ledgers were picked by name, false when the caller chose them. */
   selectedByName: z.boolean(),
+  /** Every income and expense ledger the caller could choose; `selected` marks the ones in this report. */
+  ledgers: z.array(z.object({ id: uuid, name: z.string(), groupName: z.string(), selected: z.boolean() })),
   meta: reportMeta,
 });
 export type InterestChargesSummaryResponse = z.infer<typeof interestChargesSummaryResponse>;

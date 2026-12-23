@@ -20,8 +20,8 @@ export interface UseActingContextResult {
   context: ActingContext | null;
   via: ContextVia | null;
   status: ContextStatus;
-  /** Each switch is one action (T-0603 D3): audit, context, server permissions, home of the new mode. Rejects with the `ApiError`. */
-  switchToCompany: (companyId: string) => Promise<void>;
+  /** Each switch is one action (T-0603 D3): audit, context, server permissions, home of the new mode (or `path` for a deep link). Rejects with the `ApiError`. */
+  switchToCompany: (companyId: string, path?: string) => Promise<void>;
   switchToScope: (scope: ScopeTarget) => Promise<void>;
 }
 
@@ -50,7 +50,7 @@ export function useActingContext(): UseActingContextResult {
   );
 
   const switchToCompany = useCallback(
-    (companyId: string) => switchTo({ kind: 'company', companyId }, COMPANY_HOME),
+    (companyId: string, path: string = COMPANY_HOME) => switchTo({ kind: 'company', companyId }, path),
     [switchTo],
   );
   const switchToScope = useCallback((scope: ScopeTarget) => switchTo(scope, PRACTICE_HOME), [switchTo]);

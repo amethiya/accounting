@@ -131,3 +131,76 @@ BEGIN
   END IF;
   RETURN NEW;
 END $$;
+--> statement-breakpoint
+-- (T-2005, M47, build step 20): a record of every ITR working-papers download.
+-- The file itself is not stored: it is rebuilt from the books on demand. Append-only.
+--> statement-breakpoint
+CREATE TABLE itr_pack_exports (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  company_id uuid NOT NULL REFERENCES companies(id) ON DELETE RESTRICT,
+  financial_year_id uuid NOT NULL,
+  FOREIGN KEY (company_id, financial_year_id) REFERENCES financial_years (company_id, id),
+  provisional boolean NOT NULL,
+  sections text[] NOT NULL,
+  sha256 char(64) NOT NULL,
+  bytes integer NOT NULL CHECK (bytes > 0),
+  exported_by uuid NOT NULL REFERENCES users(id),
+  exported_at timestamptz NOT NULL DEFAULT now()
+);
+--> statement-breakpoint
+CREATE INDEX itr_pack_exports_company_fy_idx ON itr_pack_exports (company_id, financial_year_id, exported_at DESC);
+--> statement-breakpoint
+CREATE FUNCTION itr_pack_exports_is_append_only() RETURNS trigger
+LANGUAGE plpgsql SET search_path = public AS $$
+BEGIN
+  RAISE EXCEPTION '% is append-only', TG_TABLE_NAME USING ERRCODE = 'BKA03';
+END $$;
+--> statement-breakpoint
+CREATE TRIGGER itr_pack_exports_append_only BEFORE UPDATE OR DELETE ON itr_pack_exports
+  FOR EACH ROW EXECUTE FUNCTION itr_pack_exports_is_append_only();
+--> statement-breakpoint
+REVOKE UPDATE, DELETE ON itr_pack_exports FROM books_app;
+--> statement-breakpoint
+ALTER TABLE itr_pack_exports ENABLE ROW LEVEL SECURITY;
+--> statement-breakpoint
+ALTER TABLE itr_pack_exports FORCE ROW LEVEL SECURITY;
+--> statement-breakpoint
+CREATE POLICY itr_pack_exports_tenant_isolation ON itr_pack_exports
+  USING      (app_is_platform_scope() OR company_id = app_current_company())
+  WITH CHECK (app_is_platform_scope() OR company_id = app_current_company());
+--> statement-breakpoint
+-- (T-2006, M11 + M47, build step 20): the practice year-end board reads these three tables for the
+-- firm's own actively engaged clients without entering each client. SELECT only; the service never selects a figure.
+--> statement-breakpoint
+CREATE POLICY financial_years_firm_select ON financial_years FOR SELECT
+  USING (
+    app_current_ca_firm() IS NOT NULL
+    AND EXISTS (
+      SELECT 1 FROM ca_firm_clients e
+       WHERE e.ca_firm_id = app_current_ca_firm()
+         AND e.company_id = financial_years.company_id
+         AND e.status = 'active'
+    )
+  );
+--> statement-breakpoint
+CREATE POLICY financial_year_closings_firm_select ON financial_year_closings FOR SELECT
+  USING (
+    app_current_ca_firm() IS NOT NULL
+    AND EXISTS (
+      SELECT 1 FROM ca_firm_clients e
+       WHERE e.ca_firm_id = app_current_ca_firm()
+         AND e.company_id = financial_year_closings.company_id
+         AND e.status = 'active'
+    )
+  );
+--> statement-breakpoint
+CREATE POLICY itr_pack_exports_firm_select ON itr_pack_exports FOR SELECT
+  USING (
+    app_current_ca_firm() IS NOT NULL
+    AND EXISTS (
+      SELECT 1 FROM ca_firm_clients e
+       WHERE e.ca_firm_id = app_current_ca_firm()
+         AND e.company_id = itr_pack_exports.company_id
+         AND e.status = 'active'
+    )
+  );

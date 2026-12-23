@@ -48,6 +48,7 @@ const loadPracticeClients = () => import('../../pages/practice-clients/index.js'
 const loadPracticeReview = () => import('../../pages/practice-review/index.js');
 const loadPracticeRequests = () => import('../../pages/practice-requests/index.js');
 const loadPracticeReviewItem = () => import('../../pages/practice-review-item/index.js');
+const loadPracticeYearEnd = () => import('../../pages/practice-year-end/index.js');
 const loadPracticeTeam = () => import('../../pages/practice-team/index.js');
 const loadPracticeActivity = () => import('../../pages/practice-activity/index.js');
 const loadPurchaseBill = () => import('../../pages/purchase-bill/index.js');
@@ -102,6 +103,9 @@ const ItemWisePurchasesPage = page(loadReports, 'ItemWisePurchasesPage');
 const SupplierSummaryPage = page(loadReports, 'SupplierSummaryPage');
 const ExpenseRegisterPage = page(loadReports, 'ExpenseRegisterPage');
 const ExpenseCategorySummaryPage = page(loadReports, 'ExpenseCategorySummaryPage');
+const StatementCategorySummaryPage = page(loadReports, 'StatementCategorySummaryPage');
+const InterestChargesSummaryPage = page(loadReports, 'InterestChargesSummaryPage');
+const ItrPackPage = page(loadReports, 'ItrPackPage');
 const ProfitAndLossPage = page(loadReports, 'ProfitAndLossPage');
 const BalanceSheetPage = page(loadReports, 'BalanceSheetPage');
 const CashFlowPage = page(loadReports, 'CashFlowPage');
@@ -114,6 +118,8 @@ const TrialBalancePage = page(loadAccounting, 'TrialBalancePage');
 const VoucherEntryPage = page(loadAccounting, 'VoucherEntryPage');
 const VoucherPage = page(loadAccounting, 'VoucherPage');
 const VouchersPage = page(loadAccounting, 'VouchersPage');
+const YearEndListPage = page(loadAccounting, 'YearEndListPage');
+const YearEndPage = page(loadAccounting, 'YearEndPage');
 const ApprovalsPage = page(loadApprovals, 'ApprovalsPage');
 const ApprovalsItemPage = page(loadApprovalsItem, 'ApprovalsItemPage');
 const BankingChequesPage = page(loadBankingCheques, 'BankingChequesPage');
@@ -156,6 +162,7 @@ const PracticeReviewPage = page(loadPracticeReview, 'PracticeReviewPage');
 const PracticeReviewItemPage = page(loadPracticeReviewItem, 'PracticeReviewItemPage');
 const PracticeRequestsPage = page(loadPracticeRequests, 'PracticeRequestsPage');
 const PracticeRequestPage = page(loadPracticeRequests, 'PracticeRequestPage');
+const PracticeYearEndPage = page(loadPracticeYearEnd, 'PracticeYearEndPage');
 const PracticeTeamPage = page(loadPracticeTeam, 'PracticeTeamPage');
 const PracticeActivityPage = page(loadPracticeActivity, 'PracticeActivityPage');
 const PurchaseBillPage = page(loadPurchaseBill, 'PurchaseBillPage');
@@ -512,6 +519,8 @@ const router = createBrowserRouter([
                   </RequirePermission>
                 ),
               },
+              { path: 'year-end', element: <YearEndListPage /> },
+              { path: 'year-end/:fyId', element: <YearEndPage /> },
               { path: 'settings', element: <AccountingSettingsPage /> },
             ],
           },
@@ -767,6 +776,30 @@ const router = createBrowserRouter([
         ),
       },
       {
+        path: 'reports/statement-category-summary',
+        element: (
+          <RequirePermission permission="reports.view" allOf={['statement.view']}>
+            <StatementCategorySummaryPage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'reports/interest-charges-summary',
+        element: (
+          <RequirePermission permission="reports.view" allOf={PROFIT_FIGURE_KEYS}>
+            <InterestChargesSummaryPage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'reports/itr-pack',
+        element: (
+          <RequirePermission permission="reports.export" allOf={PROFIT_FIGURE_KEYS}>
+            <ItrPackPage />
+          </RequirePermission>
+        ),
+      },
+      {
         path: 'gst',
         element: (
           <RequirePermission permission="gst.view">
@@ -889,6 +922,16 @@ const router = createBrowserRouter([
           { index: true, element: <PracticeRequestsPage /> },
           { path: ':companyId/:requestId', element: <PracticeRequestPage /> },
         ],
+      },
+      {
+        path: 'practice/year-end',
+        element: (
+          <RequirePermission permission="company.view">
+            <RequireMode mode="practice">
+              <PracticeYearEndPage />
+            </RequireMode>
+          </RequirePermission>
+        ),
       },
       {
         path: 'practice/team',

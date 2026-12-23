@@ -646,10 +646,14 @@ export async function assertDirectPostAllowed(ctx: PolicyCtx, documentType: Revi
  * practice with no engaged firm the existing permission keys decide.
  */
 export async function assertPracticeControlled(ctx: PolicyCtx, documentType: ReviewDocumentType | string): Promise<void> {
+  if (await isPracticeControlled(ctx, documentType)) throw new AppError('REVIEW_PRACTICE_CONTROLLED');
+}
+
+/** The same rule as a question, for a screen that says so before the caller tries. */
+export async function isPracticeControlled(ctx: PolicyCtx, documentType: ReviewDocumentType | string): Promise<boolean> {
   const res = await settingsService.resolveReviewPolicy(ctx.client, ctx.companyId, documentType);
-  if (res.policy !== 'practice' || !res.managingFirm) return;
-  if (ctx.via?.scopeType === 'ca_firm' && ctx.via.scopeId === res.managingFirm.id) return;
-  throw new AppError('REVIEW_PRACTICE_CONTROLLED');
+  if (res.policy !== 'practice' || !res.managingFirm) return false;
+  return !(ctx.via?.scopeType === 'ca_firm' && ctx.via.scopeId === res.managingFirm.id);
 }
 
 /** T-1002 D4: editing, voiding or reversing a POSTED document. */

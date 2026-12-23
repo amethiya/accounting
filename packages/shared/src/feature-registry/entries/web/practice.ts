@@ -200,4 +200,30 @@ export const practiceEntries: FeatureEntry[] = [
       },
     },
   }),
+  webEntry({
+    id: 'web.practice.yearEnd',
+    category: 'practice',
+    mode: 'practice',
+    route: '/practice/year-end',
+    allOf: ['company.view'],
+    related: ['web.practice.clients', 'web.accounting.yearEnd', 'web.reports.itrPack'],
+    en: {
+      title: 'Year-end status',
+      description: 'Which clients have closed their books for the year and whose ITR working papers are exported.',
+      synonyms: ['year end status', 'year-end board', 'clients year end', 'which clients closed books', 'books closed clients', 'ITR status of clients', 'ITR readiness', 'year end tracker', 'closing status all clients', 'ITR season'],
+      guide: {
+        steps: ['Open Year-end status from the left menu in practice mode.', 'Pick the financial year.', 'Choose Books open or ITR papers not exported to see what is left.', 'Open a client to close the year or export its papers.'],
+        tips: ['The board shows status only, never a client\'s figures.'],
+      },
+    },
+    hi: {
+      title: 'वर्ष समापन की स्थिति',
+      description: 'किन क्लाइंट ने वर्ष की बही बंद की और किनके ITR वर्किंग पेपर एक्सपोर्ट हुए।',
+      synonyms: ['साल बंद की स्थिति', 'क्लाइंट वर्ष समापन', 'ITR स्थिति', 'year end status'],
+      guide: {
+        steps: ['प्रैक्टिस मोड में बाएँ मेन्यू से वर्ष समापन की स्थिति खोलें।', 'वित्त वर्ष चुनें।', 'बाकी काम देखने के लिए “बही खुली” या “ITR पेपर एक्सपोर्ट नहीं हुए” चुनें।', 'वर्ष बंद करने या पेपर एक्सपोर्ट करने के लिए क्लाइंट खोलें।'],
+        tips: ['यहाँ सिर्फ़ स्थिति दिखती है, क्लाइंट के आँकड़े नहीं।'],
+      },
+    },
+  }),
 ];

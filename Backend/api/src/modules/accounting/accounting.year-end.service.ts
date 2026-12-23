@@ -26,7 +26,7 @@ export function closingView(row: yearRepo.ClosingRow, showProfit: boolean): Year
 
 const kindOf = (net: Decimal): 'profit' | 'loss' | 'nil' => (net.isZero() ? 'nil' : net.isNegative() ? 'loss' : 'profit');
 
-export async function getOverview(ctx: AccountingCtx, financialYearId: string, opts: { showProfit: boolean }): Promise<YearEndOverview> {
+export async function getOverview(ctx: AccountingCtx, financialYearId: string, opts: { showProfit: boolean; practiceControlled: boolean }): Promise<YearEndOverview> {
   const fy = await loadFinancialYear(ctx, financialYearId);
   const settings = await repo.findSettings(ctx.client, ctx.companyId);
   const history = await yearRepo.listClosings(ctx.client, ctx.companyId, fy.id);
@@ -36,6 +36,7 @@ export async function getOverview(ctx: AccountingCtx, financialYearId: string, o
     financialYear: { id: fy.id, label: fy.label, startDate: fy.startDate, endDate: fy.endDate },
     today: await repo.today(ctx.client),
     status: fy.status,
+    practiceControlled: opts.practiceControlled,
     transferDate: fy.endDate,
     lock: { current, afterClose: current !== null && current > fy.endDate ? current : fy.endDate },
     closing: live ? closingView(live, opts.showProfit) : null,

@@ -151,5 +151,67 @@
       "confirm": "Restore access",
       "toast": "Access restored for {{firm}}"
     }
+  },
+  "yearEnd": {
+    "title": "Year-end status",
+    "description": "See which clients' books are closed and whose ITR working papers are ready.",
+    "year": "Financial year",
+    "yearOption": "FY {{label}}",
+    "search": "Search clients by name or PAN…",
+    "filterLabel": "Show",
+    "loadError": "year-end status",
+    "summary": "Summary, also filters",
+    "filter": {
+      "all": "All clients",
+      "closed": "Books closed",
+      "open": "Books open",
+      "no_books": "No books",
+      "not_exported": "ITR papers not exported",
+      "exported": "Final papers exported",
+      "provisional_only": "Provisional papers only"
+    },
+    "tile": {
+      "clients": "Clients",
+      "closed": "Closed",
+      "open": "Open",
+      "exported": "Final papers",
+      "provisional_only": "Provisional only",
+      "no_books": "No books"
+    },
+    "col": {
+      "client": "Client",
+      "year": "Year",
+      "books": "Books",
+      "papers": "ITR papers",
+      "activity": "Last activity"
+    },
+    "noPan": "No PAN",
+    "books": {
+      "closed": "Closed",
+      "ended": "Open, year ended",
+      "inProgress": "In progress",
+      "none": "No books"
+    },
+    "papers": {
+      "final": "Final",
+      "provisional": "Provisional",
+      "none": "Not exported"
+    },
+    "by": "{{date}} by {{name}}",
+    "open": "Open",
+    "empty": {
+      "title": "No clients yet",
+      "body": "Add a client to start.",
+      "action": "Go to clients",
+      "filtered": "No clients match",
+      "filteredBody": "Try another search, or clear the filters."
+    },
+    "entity": {
+      "proprietorship": "Proprietorship",
+      "partnership": "Partnership firm",
+      "llp": "LLP",
+      "private_limited": "Private limited company",
+      "public_limited": "Public limited company"
+    }
   }
 }

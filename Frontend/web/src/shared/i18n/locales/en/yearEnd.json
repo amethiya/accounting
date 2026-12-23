@@ -1,0 +1,266 @@
+{
+  "what": "the year end",
+  "practiceControlled": "Your accounting firm closes these books. Ask them to close the year.",
+  "state": {
+    "open": "Open",
+    "inProgress": "In progress",
+    "ready": "Ready to close",
+    "attention": "Needs attention",
+    "closed": "Closed"
+  },
+  "result": {
+    "nil": "No profit or loss",
+    "profit": "Profit {{amount}}",
+    "loss": "Loss {{amount}}"
+  },
+  "col": {
+    "ledger": "Ledger",
+    "amount": "Amount",
+    "debit": "Debit",
+    "credit": "Credit",
+    "total": "Total",
+    "year": "Financial year",
+    "status": "Status",
+    "result": "Net result",
+    "action": "Action"
+  },
+  "list": {
+    "title": "Year-end closing",
+    "description": "Check a finished year, move its profit to capital and lock it.",
+    "closedBy": "{{date}} by {{name}}",
+    "start": "Start closing",
+    "view": "View",
+    "empty": "No financial year yet",
+    "emptyHint": "The first year appears when you post your first voucher.",
+    "older": "Show older years"
+  },
+  "page": {
+    "back": "All years",
+    "closeTitle": "Close {{label}}",
+    "closedTitle": "Year {{label}}"
+  },
+  "steps": {
+    "label": "Closing steps",
+    "progress": "Step {{current}} of {{total}}: {{name}}",
+    "checklist": "Checklist",
+    "transfer": "Profit transfer",
+    "review": "Review and close",
+    "done": "Done"
+  },
+  "nav": {
+    "back": "Back",
+    "next": "Continue",
+    "fixFirst_one": "Fix {{count}} item to continue.",
+    "fixFirst_other": "Fix {{count}} items to continue.",
+    "tickFirst_one": "Mark {{count}} warning as reviewed to continue.",
+    "tickFirst_other": "Mark {{count}} warnings as reviewed to continue."
+  },
+  "rail": {
+    "title": "Summary",
+    "period": "Period",
+    "hidden": "Hidden for your role",
+    "toFix": "Left to fix",
+    "toReview": "Left to review",
+    "lockAfter": "Books lock through"
+  },
+  "journal": {
+    "title": "Closing journal",
+    "description": "Posted by the app on {{date}}.",
+    "appropriation": "Profit & Loss Appropriation A/c"
+  },
+  "close": {
+    "title": "Close {{label}}",
+    "effects": "What happens",
+    "effectLock": "The books lock through {{date}}. Nothing dated on or before it can change.",
+    "effectClosed": "No new entries can be made in {{label}}.",
+    "effectCarry": "Balances carry forward to the next year.",
+    "effectReopen": "You can reopen the year later, with a reason.",
+    "note": "Note (optional)",
+    "noteHint": "Kept in the year's history.",
+    "confirm": "Type {{label}} to confirm",
+    "action": "Close year",
+    "success": "{{label}} is closed",
+    "reload": "Reload",
+    "checklistChanged": "The checklist changed since you read it. Look at it again."
+  },
+  "done": {
+    "title": "{{label}} is closed",
+    "journal": "Closing journal:",
+    "locked": "Books are locked through {{date}}.",
+    "export": "Export ITR working papers",
+    "back": "Back to years"
+  },
+  "summary": {
+    "title": "{{label}} is closed",
+    "closedBy": "Closed on {{date}} by {{name}}",
+    "journal": "Closing journal",
+    "noJournal": "None needed",
+    "lockedThrough": "Books locked through",
+    "transferredTo": "Transferred to {{ledger}}",
+    "warnings": "Warnings accepted when closing",
+    "warningsHint": "Counts are as they were on the day of closing."
+  },
+  "history": {
+    "title": "History",
+    "closed": "Closed by {{name}} on {{date}}",
+    "reopened": "Reopened by {{name}} on {{date}}",
+    "reason": "Reason: {{reason}}",
+    "note": "Note: {{note}}"
+  },
+  "carry": {
+    "failed": "We couldn't check the balances of the next year",
+    "matches": "Next year opens with the same balances",
+    "matchesHint_one": "{{count}} ledger compared with the opening of {{label}}.",
+    "matchesHint_other": "{{count}} ledgers compared with the opening of {{label}}.",
+    "differs": "Some balances differ in {{label}}",
+    "differsHint": "Reopen the year, correct these ledgers and close it again.",
+    "caption": "Ledgers whose balances differ",
+    "closing": "Closing",
+    "opening": "Opening",
+    "delta": "Difference"
+  },
+  "reopen": {
+    "action": "Reopen",
+    "title": "Reopen {{label}}?",
+    "body": "Reopen only to correct something, then close the year again.",
+    "reason": "Reason",
+    "hint": "{{min}} to {{max}} characters. {{length}} so far.",
+    "success": "{{label}} is open again",
+    "effects": "What happens",
+    "effectJournal": "Closing journal {{number}} is cancelled.",
+    "effectOpen": "{{label}} accepts entries again.",
+    "effectNoLock": "The period lock set by closing is removed.",
+    "effectLock": "The books stay locked through {{date}}."
+  },
+  "checklist": {
+    "title": "Closing checklist",
+    "description": "Everything the app looked at in this year's books.",
+    "recheck": "Check again",
+    "noBlockers": "Nothing blocks closing this year",
+    "reviewed": "Reviewed",
+    "fix": "Fix",
+    "view": "View",
+    "fixLabel": "Fix: {{title}}",
+    "viewLabel": "View: {{title}}",
+    "split": "{{inReview}} in review, {{draft}} drafts",
+    "group": {
+      "blocker": "Must fix",
+      "warning": "Review",
+      "info": "Good to know"
+    }
+  },
+  "transfer": {
+    "resultTitle": "Result for {{label}}",
+    "closingStock": "Includes closing stock of {{amount}}.",
+    "hidden": "Your role can't see profit figures, so the transfer isn't shown.",
+    "nil": "There is no profit or loss, so nothing is transferred.",
+    "title": "Where the profit goes",
+    "reservesHint": "A company keeps its result in reserves.",
+    "reserves": "The full amount goes to {{ledger}}.",
+    "singleHint": "The full amount goes to the owner's capital.",
+    "capitalLedger": "Capital ledger",
+    "chooseLedger": "Choose a ledger",
+    "splitHint": "Enter each partner's share. The shares must add up to 100%.",
+    "splitEqually": "Split equally",
+    "sharesCaption": "Partner shares",
+    "partner": "Partner's capital ledger",
+    "share": "Share %",
+    "remove": "Remove",
+    "partnerNumber": "Partner {{number}}",
+    "ledgerFor": "Capital ledger of partner {{number}}",
+    "shareFor": "Share of {{partner}} in percent",
+    "removePartner": "Remove {{partner}}",
+    "shareTotal": "Total",
+    "addPartner": "Add partner",
+    "deedNote": "Use the profit shares in your partnership deed.",
+    "problem": {
+      "empty": "Add at least one capital ledger.",
+      "ledger": "Choose a ledger on every row.",
+      "duplicate": "Each ledger can be used only once.",
+      "zero": "Every share must be more than 0.",
+      "total": "The shares must add up to 100%."
+    }
+  },
+  "check": {
+    "earlier_year_open": {
+      "title": "An earlier year is still open",
+      "detail": "Close {{label}} first. Years close in order."
+    },
+    "year_not_ended": {
+      "title": "The year has not ended yet",
+      "detail": "You can close it after its last day."
+    },
+    "entity_type_missing": {
+      "title": "The type of business is not set",
+      "detail": "It decides where the profit goes. Set it in the company profile."
+    },
+    "transfer_target_missing": {
+      "title": "No capital ledger to receive the profit",
+      "detail": "Add a ledger under Capital Account."
+    },
+    "vouchers_draft": {
+      "title": "Vouchers not posted",
+      "detail": "Post or discard draft vouchers dated in this year."
+    },
+    "suspense_balance": {
+      "title": "Suspense account has a balance",
+      "detail": "Move it to the right ledgers."
+    },
+    "opening_difference": {
+      "title": "Opening balances do not match",
+      "detail": "Debit and credit openings differ."
+    },
+    "stock_cost_missing": {
+      "title": "Items in stock without a cost",
+      "detail": "They count as zero in closing stock, which lowers the profit."
+    },
+    "appropriation_used": {
+      "title": "Entries made by hand on the appropriation ledger",
+      "detail": "Closing uses this ledger. Check the profit isn't transferred twice."
+    },
+    "nil_result": {
+      "title": "No profit or loss for the year",
+      "detail": "No closing journal is needed."
+    },
+    "no_vouchers": {
+      "title": "No vouchers in the year",
+      "detail": "Nothing was posted in this year."
+    },
+    "check_failed": {
+      "title": "A check could not run",
+      "detail": "Check again. If it keeps failing, look at that area yourself."
+    },
+    "sales_unposted": {
+      "title": "Sales documents not posted",
+      "detail": "They are not in this year's profit."
+    },
+    "purchase_unposted": {
+      "title": "Purchase documents not posted",
+      "detail": "They are not in this year's profit."
+    },
+    "expenses_unposted": {
+      "title": "Expenses not posted",
+      "detail": "They are not in this year's profit."
+    },
+    "banking_unposted": {
+      "title": "Receipts, payments or contras not posted",
+      "detail": "Bank and cash balances may be wrong."
+    },
+    "inventory_unposted": {
+      "title": "Stock documents not posted",
+      "detail": "Closing stock may be wrong."
+    },
+    "bank_unreconciled": {
+      "title": "Bank entries not reconciled",
+      "detail": "Match them with the bank statement."
+    },
+    "statement_unposted": {
+      "title": "Bank statement lines not posted to the books",
+      "detail": "These bank transactions are missing from the books."
+    },
+    "gst_periods_open": {
+      "title": "GST return periods not marked filed",
+      "detail": "File them, or mark them filed."
+    }
+  }
+}

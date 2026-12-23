@@ -2,7 +2,7 @@ import type { CompanyEntityType } from '@books/shared';
 import type { PoolClient } from 'pg';
 
 /**
- * SQL for the practice year-end board (T-2006). Read-only, on top of the RLS firm branches (0044). It names only status
+ * SQL for the practice year-end board (T-2006). Read-only, on top of the RLS firm branches (0042). It names only status
  * columns: no profit, snapshot or appropriation is ever selected here.
  */
 

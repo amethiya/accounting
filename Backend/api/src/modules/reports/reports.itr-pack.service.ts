@@ -50,7 +50,7 @@ async function loadPack(
   ensureDefinitionsLoaded();
   let overview;
   try {
-    overview = await yearEnd.getOverview({ client: ctx.client, companyId: ctx.companyId, actor: ctx.actor }, input.financialYearId, { showProfit: true });
+    overview = await yearEnd.getOverview({ client: ctx.client, companyId: ctx.companyId, actor: ctx.actor }, input.financialYearId, { showProfit: true, practiceControlled: false });
   } catch (err) {
     if (err instanceof AppError && err.reason === 'YEAR_END_FY_NOT_FOUND') throw new AppError('ITR_PACK_FY_NOT_FOUND');
     throw err;

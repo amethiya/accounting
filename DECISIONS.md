@@ -1417,3 +1417,40 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-4712 · Removed the synonym "activity log" (en, hi) from `web.settings.audit` — it is the title of `web.practice.activity` and the registry rejects ambiguous phrases; also dropped "edit log" from the history entry for the same reason.
 - T-4712 · "Open in Audit log" uses `range=custom` with no dates (all time) — the default 30-day window would hide older document history.
 - T-4712 · Activity log uses April as the financial-year start for its "This financial year" preset — a firm has no single company settings.
+
+## T-2001
+- T-2001 · Migration 0042 holds all year-end and ITR objects (closings, export log, firm read policies); T-2005 and T-2006 planned 0043 and 0044 — migration numbers are now reserved per feature, and one file keeps the others free.
+- T-2001 · The overview carries `practiceControlled` (added while building T-2011) — the page must say who closes the books before the user tries.
+
+## T-2002
+- T-2002 · Closing and the carry-forward proof need the profit-figure keys as well as their own key; reopening needs only `accounting.approve` — a reopen shows no figure.
+- T-2002 · The opening stock of the very first year is not frozen, since no earlier closing exists; it stays the item opening rates — unchanged behaviour.
+
+## T-2004
+- T-2004 · Query parameters are `dateFrom` and `dateTo`, not `from` and `to` — every other report uses these names.
+- T-2004 · The interest summary also returns `ledgers`, every income and expense ledger with a `selected` flag — the page's picker needs them, and reading Masters would need another permission.
+
+## T-2005
+- T-2005 · A download list entry stays for ever but is marked final only when the year was closed at that time; the board ignores a final file made before a reopen — such a file no longer matches the books.
+
+## T-2006
+- T-2006 · Rows carry `financialYearId`, and the status filter also takes `exported` and `no_books` — the page links straight to a client's year and its tiles act as filters.
+
+## T-2011
+- T-2011 · The wizard is a widget, with closing and reopening as features — features may not import widgets, and the steps reuse the checklist and transfer panels.
+- T-2011 · Check wording is `yearEnd:check.<code>.title|detail`, not `enums:yearEndCheck` — each check needs two lines.
+- T-2011 · The year list shows five years at a time — each row runs every module's checks.
+- T-2011 · Row actions of the year list are a column, not `rowActions` — on a phone those sit in a menu, which would close the reopen dialog.
+- T-2011 · `ReasonDialog` takes an optional `minLength` and hint — reopening needs a reason of a minimum length.
+- T-2011 · The checklist's bank-statement link goes to `/statement/transactions?assignment=all` — `/statement` drops the date filter.
+- T-2011 · No admin-portal error keys: its catalogue type covers only its own prefixes and it never calls these endpoints.
+- T-2011 · The `web.accounting.reopenYear` route is `/accounting/year-end?reopen=1` — the registry refuses two entries on one route.
+
+## T-2012
+- T-2012 · Removing every interest ledger leaves the interest sheet out of the workbook — an empty sheet would look like a mistake.
+- T-2012 · The Reports menu section becomes a group with two entries for users who may export, and stays one link for others.
+- T-2012 · The bank-account filter shows only with `masters.view` — the account list needs that key.
+
+## T-2013
+- T-2013 · `switchToCompany` takes an optional path — the board opens the client's own year instead of its home page.
+- T-2013 · The leaf sits after Requests; there is no practice GST board on the web yet to follow (T-1915).

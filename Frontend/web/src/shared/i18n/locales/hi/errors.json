@@ -100,7 +100,7 @@
     "PARSER_BAD_RESPONSE": "The statement reader returned something we couldn't use. Please try again.",
     "PARSER_CONTRACT_MISMATCH": "The statement reader returned something we couldn't use. Please try again.",
     "MASTERS_LEDGER_GROUP_NOT_FOUND": "This ledger group no longer exists.",
-    "MASTERS_LEDGER_NON_CASH_NOT_EXPENSE": "केवल व्यय खातों को गैर-नकद चिह्नित किया जा सकता है।",
+    "MASTERS_LEDGER_NON_CASH_NOT_EXPENSE": "Only a ledger under an expense group can be marked as a non-cash expense.",
     "MASTERS_LEDGER_NOT_FOUND": "This ledger no longer exists.",
     "MASTERS_PARTY_NOT_FOUND": "This party no longer exists.",
     "MASTERS_ITEM_NOT_FOUND": "This item no longer exists.",
@@ -130,7 +130,6 @@
     "MASTERS_LEDGER_GROUP_PARENT_INACTIVE": "The parent group is inactive.",
     "MASTERS_LEDGER_GROUP_CHAIN_TOO_DEEP": "Groups can't be nested more than {{max}} levels deep.",
     "MASTERS_LEDGER_NATURE_MISMATCH": "A ledger can't be moved to a group with a different nature.",
-    "MASTERS_LEDGER_NON_CASH_NOT_EXPENSE": "Only a ledger under an expense group can be marked as a non-cash expense.",
     "MASTERS_LEDGER_GROUP_INACTIVE": "The selected ledger group is inactive.",
     "MASTERS_LEDGER_IS_CONTROL_LEDGER": "This ledger is in use by an active party, bank account or expense category.",
     "MASTERS_PARTY_GSTIN_STATE_MISMATCH": "The state in the GSTIN doesn't match the selected state.",
@@ -543,7 +542,20 @@
     "BRAND_ASSET_NOT_FOUND": "इस ब्रांड में इस प्रकार की कोई अपलोड की गई फ़ाइल नहीं है।",
     "AUDIT_ENTRY_NOT_FOUND": "यह ऑडिट प्रविष्टि नहीं मिली।",
     "AUDIT_EXPORT_NOT_CONFIRMED": "ऑडिट लॉग डाउनलोड करने से पहले एक्सपोर्ट की पुष्टि करें।",
-    "AUDIT_EXPORT_TOO_LARGE": "इस एक्सपोर्ट में {{rows}} पंक्तियाँ हैं; सीमा {{limit}} है। फ़िल्टर घटाकर फिर कोशिश करें।"
+    "AUDIT_EXPORT_TOO_LARGE": "इस एक्सपोर्ट में {{rows}} पंक्तियाँ हैं; सीमा {{limit}} है। फ़िल्टर घटाकर फिर कोशिश करें।",
+    "YEAR_END_FY_NOT_FOUND": "यह वित्त वर्ष मौजूद नहीं है।",
+    "YEAR_END_ALREADY_CLOSED": "यह वर्ष पहले से बंद है।",
+    "YEAR_END_NOT_CLOSED": "यह वर्ष बंद नहीं है।",
+    "YEAR_END_BLOCKED": "ज़रूरी चीज़ें ठीक करें, फिर वर्ष बंद करें।",
+    "YEAR_END_WARNINGS_NOT_ACKNOWLEDGED": "हर चेतावनी को देखी हुई मार्क करें, फिर वर्ष बंद करें।",
+    "YEAR_END_TARGET_INVALID": "पूंजी लेजर और हिस्से जाँचें। कुल 100% होना चाहिए।",
+    "YEAR_END_LATER_YEAR_CLOSED": "पहले {{label}} खोलें। सिर्फ़ आखिरी बंद वर्ष दोबारा खुल सकता है।",
+    "YEAR_END_REASON_REQUIRED": "{{min}} से {{max}} अक्षरों का कारण लिखें।",
+    "ACCOUNTING_YEAR_END_VOUCHER_PROTECTED": "यह जर्नल वर्ष समापन से बना है। बदलने के लिए वर्ष दोबारा खोलें।",
+    "ITR_PACK_FY_NOT_FOUND": "यह वित्त वर्ष मौजूद नहीं है।",
+    "ITR_PACK_SECTION_UNKNOWN": "{{key}} नाम का कोई सेक्शन नहीं है।",
+    "ITR_PACK_NOTHING_TO_EXPORT": "एक्सपोर्ट के लिए कम से कम एक सेक्शन चुनें।",
+    "PRACTICE_YEAR_END_FY_INVALID": "सही वित्त वर्ष चुनें।"
   },
   "param": {
     "linkedKind": {

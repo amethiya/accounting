@@ -29,7 +29,9 @@ export async function listProfitLedgers(ctx: ReportCtx): Promise<mastersService.
 
 export async function interestCharges(ctx: ReportCtx, q: InterestChargesSummaryQuery): Promise<Omit<InterestChargesSummaryResponse, 'meta'>> {
   const chosen = q.ledgerIds ? new Set(q.ledgerIds) : null;
-  const ledgers = (await listProfitLedgers(ctx)).filter((l) => (chosen ? chosen.has(l.id) : isInterestOrChargeLedger(l.name)));
+  const all = await listProfitLedgers(ctx);
+  const included = (l: mastersService.ReportLedger): boolean => (chosen ? chosen.has(l.id) : isInterestOrChargeLedger(l.name));
+  const ledgers = all.filter(included);
   const moves = await accountingReports.ledgerMovements({ client: ctx.client, companyId: ctx.companyId, actor: ctx.actor }, q);
   const section = (nature: 'income' | 'expense'): InterestChargesSection => {
     const rows: InterestChargesRow[] = ledgers
@@ -43,5 +45,10 @@ export async function interestCharges(ctx: ReportCtx, q: InterestChargesSummaryQ
     const sum = (key: 'debit' | 'credit' | 'net'): string => rows.reduce((s, r) => s.plus(r[key]), new Decimal(0)).toFixed(2);
     return { rows, debit: sum('debit'), credit: sum('credit'), net: sum('net') };
   };
-  return { paid: section('expense'), received: section('income'), selectedByName: chosen === null };
+  return {
+    paid: section('expense'),
+    received: section('income'),
+    selectedByName: chosen === null,
+    ledgers: all.map((l) => ({ id: l.id, name: l.name, groupName: l.groupName, selected: included(l) })),
+  };
 }

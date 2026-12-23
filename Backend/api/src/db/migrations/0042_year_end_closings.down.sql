@@ -1,8 +1,11 @@
 -- Down migration for 0042_year_end_closings.sql.
 --   psql "$DATABASE_MIGRATION_URL" -f src/db/migrations/0042_year_end_closings.down.sql
 --   psql "$DATABASE_MIGRATION_URL" -c "DELETE FROM drizzle.__drizzle_migrations WHERE created_at = 1787483700042"
--- Drops the closing history. Reopen every closed year first: financial_years.status and the period lock are not restored here.
+-- Drops the closing history, the ITR download history and the firm read branches. Reopen every closed year first: financial_years.status and the period lock are not restored here.
 
+DROP POLICY IF EXISTS financial_years_firm_select ON financial_years;
+DROP TABLE IF EXISTS itr_pack_exports;
+DROP FUNCTION IF EXISTS itr_pack_exports_is_append_only();
 DROP TABLE IF EXISTS financial_year_closings;
 DROP FUNCTION IF EXISTS financial_year_closings_guard();
 

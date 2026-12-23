@@ -106,6 +106,8 @@ export const yearEndOverview = z.object({
   canClose: z.boolean(),
   /** Closed and no later year is closed. */
   canReopen: z.boolean(),
+  /** An accounting firm manages these books and the caller is not admitted through it: closing and reopening are refused. */
+  practiceControlled: z.boolean(),
   /** Empty for a closed year. Blockers first, then warnings, then information. */
   checks: z.array(yearEndCheck),
   /** Null for a caller without the profit-figure keys. */

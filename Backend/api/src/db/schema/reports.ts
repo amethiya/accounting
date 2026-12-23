@@ -19,7 +19,7 @@ export const reportFavourites = pgTable(
 );
 
 /**
- * T-2005 - who exported which income-tax working papers. Typing only; `0043_itr_pack_exports.sql` is the source of truth
+ * T-2005 - who exported which income-tax working papers. Typing only; `0042_year_end_closings.sql` is the source of truth
  * (composite FK, forced RLS, append-only trigger). The file itself is never stored.
  */
 export const itrPackExports = pgTable('itr_pack_exports', {
