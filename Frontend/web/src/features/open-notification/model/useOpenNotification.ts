@@ -29,7 +29,7 @@ export function useOpenNotification(): { open: (id: string) => Promise<void>; op
         const { context, path } = notificationDestination(alert.link);
         const session = useSessionStore.getState();
         if (actingKeyOf(session.actingContext ?? session.resolvedContext) === actingKeyOf(context)) void navigate(path);
-        else await switchActingContext(context, () => void navigate(path));
+        else await switchActingContext(context, () => void navigate(path, { flushSync: true }));
       } catch (error) {
         toast({ tone: 'danger', title: t('openFailed'), description: translateApiError(error) });
       } finally {

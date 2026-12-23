@@ -38,11 +38,16 @@ export type RestoreVars = Pick<SessionVars, 'userId' | 'scopeType' | 'companyId'
 
 async function withPlatformRead<T>(client: PoolClient, restore: RestoreVars, fn: () => Promise<T>): Promise<T> {
   await setSessionVars(client, { userId: restore.userId, scopeType: 'platform', companyId: null, partnerId: null, caFirmId: null });
+  let result: T;
   try {
-    return await fn();
-  } finally {
-    await setSessionVars(client, restore);
+    result = await fn();
+  } catch (error) {
+    // Postgres refuses every statement after a failed one, so the restore can fail too. Report the first error, not that one.
+    await setSessionVars(client, restore).catch(() => undefined);
+    throw error;
   }
+  await setSessionVars(client, restore);
+  return result;
 }
 
 /**

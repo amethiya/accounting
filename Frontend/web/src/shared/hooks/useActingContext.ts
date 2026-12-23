@@ -47,7 +47,9 @@ export function useActingContext(): UseActingContextResult {
 
   const switchTo = useCallback(
     async (target: ActingContext, home: string) => {
-      await switchActingContext(target, () => void navigate(home));
+      // flushSync commits the new page before the new context is applied. Without it the old page can still be on
+      // screen for a moment, and its mode guard sends the person to the dashboard instead of the page they asked for.
+      await switchActingContext(target, () => void navigate(home, { flushSync: true }));
     },
     [navigate],
   );
