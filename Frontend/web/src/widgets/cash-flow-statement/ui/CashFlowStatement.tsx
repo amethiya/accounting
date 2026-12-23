@@ -7,8 +7,20 @@ import { CashPanel } from './CashPanel.js';
 import { stockValuationHref } from '../../../entities/report/index.js';
 import { useAppTranslation } from '../../../shared/i18n/index.js';
 import { formatDate } from '../../../shared/lib/dates.js';
-import { REPORT_NUM, REPORT_TABLE, REPORT_TFOOT, REPORT_TH, REPORT_THEAD, REPORT_WRAP } from '../../../shared/lib/reportTable.js';
-import { Popover, PopoverContent, PopoverTrigger, StatusChip, cn } from '../../../shared/ui/index.js';
+import {
+  cn,
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+  StatusChip,
+  Table,
+  TableBody,
+  TableCell,
+  TableColumn,
+  TableFooter,
+  TableHeader,
+  TableRow,
+} from '../../../shared/ui/index.js';
 import { buildRowTree, isNegative, isZero, statementAmount } from '../model/cashFlowModel.js';
 
 const LINK_CLASS = 'font-medium text-primary underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
@@ -99,79 +111,77 @@ export function CashFlowStatement({ data, toggled, expandAll, onToggle }: CashFl
 
   return (
     <div className="flex flex-col gap-6" data-testid="cash-flow-statement">
-      <div className={REPORT_WRAP}>
-        <table className={cn(REPORT_TABLE, 'min-w-[24rem]')}>
-          <caption className="sr-only">{t('items.cash_flow.title')}</caption>
-          <thead className={REPORT_THEAD}>
-            <tr>
-              <th scope="col" className={cn(REPORT_TH, 'text-left')}>{t('cashFlow.col.particulars')}</th>
-              <th scope="col" className={cn(REPORT_TH, 'text-right')}>{t('cashFlow.col.amount')}</th>
-            </tr>
-          </thead>
-          <tbody>
-            <Heading label={t('cashFlow.operating.title')} />
-            <Line id="net-profit" tone="plain" indent={0} amount={data.operating.netProfit}>
-              <Link to={netProfitLink} className={LINK_CLASS}>
-                {t('cashFlow.operating.netProfit')}
-              </Link>
-            </Line>
-            {data.operating.adjustments.length > 0 ? (
-              <>
-                <SubHeading label={t('cashFlow.operating.adjustments')} />
-                {data.operating.adjustments.map((row) => (
-                  <Line key={row.id} id={row.id} tone="plain" indent={1} amount={row.amount}>
-                    {row.ledgerId ? (
-                      <Link to={`/accounting/ledgers/${row.ledgerId}${range}`} className={LINK_CLASS}>
-                        {row.name}
-                      </Link>
-                    ) : (
-                      row.name
-                    )}
-                  </Line>
-                ))}
-              </>
-            ) : null}
-            <Line id="before-wc" tone="subtotal" indent={0} amount={data.operating.beforeWorkingCapital}>
-              {t('cashFlow.operating.beforeWorkingCapital')}
-            </Line>
-            {data.operating.workingCapital.length > 0 ? (
-              <>
-                <SubHeading label={t('cashFlow.operating.workingCapital')} />
-                {ledgerRows(wcTree, true)}
-              </>
-            ) : null}
-            <Line id="operating-total" tone="total" indent={0} amount={data.operating.total}>
-              {t('cashFlow.operating.total')}
-            </Line>
+      <Table maxHeight="none" className="min-w-[24rem]">
+        <caption className="sr-only">{t('items.cash_flow.title')}</caption>
+        <TableHeader>
+          <tr>
+            <TableColumn>{t('cashFlow.col.particulars')}</TableColumn>
+            <TableColumn align="right">{t('cashFlow.col.amount')}</TableColumn>
+          </tr>
+        </TableHeader>
+        <TableBody>
+          <Heading label={t('cashFlow.operating.title')} />
+          <Line id="net-profit" tone="plain" indent={0} amount={data.operating.netProfit}>
+            <Link to={netProfitLink} className={LINK_CLASS}>
+              {t('cashFlow.operating.netProfit')}
+            </Link>
+          </Line>
+          {data.operating.adjustments.length > 0 ? (
+            <>
+              <SubHeading label={t('cashFlow.operating.adjustments')} />
+              {data.operating.adjustments.map((row) => (
+                <Line key={row.id} id={row.id} tone="plain" indent={1} amount={row.amount}>
+                  {row.ledgerId ? (
+                    <Link to={`/accounting/ledgers/${row.ledgerId}${range}`} className={LINK_CLASS}>
+                      {row.name}
+                    </Link>
+                  ) : (
+                    row.name
+                  )}
+                </Line>
+              ))}
+            </>
+          ) : null}
+          <Line id="before-wc" tone="subtotal" indent={0} amount={data.operating.beforeWorkingCapital}>
+            {t('cashFlow.operating.beforeWorkingCapital')}
+          </Line>
+          {data.operating.workingCapital.length > 0 ? (
+            <>
+              <SubHeading label={t('cashFlow.operating.workingCapital')} />
+              {ledgerRows(wcTree, true)}
+            </>
+          ) : null}
+          <Line id="operating-total" tone="total" indent={0} amount={data.operating.total}>
+            {t('cashFlow.operating.total')}
+          </Line>
 
-            <Heading label={t('cashFlow.investing.title')} />
-            {data.investing.rows.length === 0 ? <Empty label={t('cashFlow.noActivity')} /> : ledgerRows(invTree, false)}
-            <Line id="investing-total" tone="total" indent={0} amount={data.investing.total}>
-              {t('cashFlow.investing.total')}
-            </Line>
+          <Heading label={t('cashFlow.investing.title')} />
+          {data.investing.rows.length === 0 ? <Empty label={t('cashFlow.noActivity')} /> : ledgerRows(invTree, false)}
+          <Line id="investing-total" tone="total" indent={0} amount={data.investing.total}>
+            {t('cashFlow.investing.total')}
+          </Line>
 
-            <Heading label={t('cashFlow.financing.title')} />
-            {data.financing.rows.length === 0 ? <Empty label={t('cashFlow.noActivity')} /> : ledgerRows(finTree, false)}
-            <Line id="financing-total" tone="total" indent={0} amount={data.financing.total}>
-              {t('cashFlow.financing.total')}
-            </Line>
-          </tbody>
-          <tfoot className={cn(REPORT_TFOOT, '[&_th]:bg-surface-muted')}>
-            <tr data-testid="cf-net-change">
-              <th scope="row" className="px-3 py-2 text-left">{t(isNegative(data.netChange) ? 'cashFlow.netDecrease' : 'cashFlow.netIncrease')}</th>
-              <td className={REPORT_NUM}>{statementAmount(data.netChange)}</td>
-            </tr>
-            <tr data-testid="cf-opening-cash">
-              <th scope="row" className="px-3 py-2 text-left font-medium">{t('cashFlow.openingCash')}</th>
-              <td className={REPORT_NUM}>{statementAmount(data.cash.opening)}</td>
-            </tr>
-            <tr data-testid="cf-closing-cash">
-              <th scope="row" className="px-3 py-2 text-left">{t('cashFlow.closingCash')}</th>
-              <td className={REPORT_NUM}>{statementAmount(data.cash.closing)}</td>
-            </tr>
-          </tfoot>
-        </table>
-      </div>
+          <Heading label={t('cashFlow.financing.title')} />
+          {data.financing.rows.length === 0 ? <Empty label={t('cashFlow.noActivity')} /> : ledgerRows(finTree, false)}
+          <Line id="financing-total" tone="total" indent={0} amount={data.financing.total}>
+            {t('cashFlow.financing.total')}
+          </Line>
+        </TableBody>
+        <TableFooter>
+          <tr data-testid="cf-net-change">
+            <TableCell rowHeader>{t(isNegative(data.netChange) ? 'cashFlow.netDecrease' : 'cashFlow.netIncrease')}</TableCell>
+            <TableCell kind="money">{statementAmount(data.netChange)}</TableCell>
+          </tr>
+          <tr data-testid="cf-opening-cash">
+            <TableCell rowHeader>{t('cashFlow.openingCash')}</TableCell>
+            <TableCell kind="money">{statementAmount(data.cash.opening)}</TableCell>
+          </tr>
+          <tr data-testid="cf-closing-cash">
+            <TableCell rowHeader>{t('cashFlow.closingCash')}</TableCell>
+            <TableCell kind="money">{statementAmount(data.cash.closing)}</TableCell>
+          </tr>
+        </TableFooter>
+      </Table>
 
       <CashPanel cash={data.cash} ledgerSearch={range} />
 
@@ -197,30 +207,30 @@ export function CashFlowStatement({ data, toggled, expandAll, onToggle }: CashFl
 
 function Heading({ label }: { label: string }) {
   return (
-    <tr className="border-t border-border bg-surface-muted">
-      <th scope="colgroup" colSpan={2} className="px-3 py-2 text-left text-sm font-semibold text-text">
+    <tr className="bg-surface-muted">
+      <TableCell rowHeader scope="colgroup" colSpan={2} className="font-semibold">
         {label}
-      </th>
+      </TableCell>
     </tr>
   );
 }
 
 function SubHeading({ label }: { label: string }) {
   return (
-    <tr className="border-t border-border bg-surface">
-      <th scope="colgroup" colSpan={2} className="px-3 py-2 pl-5 text-left text-sm font-medium italic text-text-muted">
+    <tr className="bg-surface">
+      <TableCell rowHeader scope="colgroup" colSpan={2} className="pl-5 font-medium italic text-text-muted">
         {label}
-      </th>
+      </TableCell>
     </tr>
   );
 }
 
 function Empty({ label }: { label: string }) {
   return (
-    <tr className="border-t border-border bg-surface">
-      <td colSpan={2} className="px-3 py-3 pl-5 text-sm text-text-muted">
+    <tr className="bg-surface">
+      <TableCell colSpan={2} className="pl-5 text-text-muted">
         {label}
-      </td>
+      </TableCell>
     </tr>
   );
 }
@@ -228,14 +238,15 @@ function Empty({ label }: { label: string }) {
 function Line({ id, tone, indent, amount, children }: { id: string; tone: Tone; indent: 0 | 1 | 2; amount: string; children: ReactNode }) {
   const emphasised = tone === 'subtotal' || tone === 'total';
   return (
-    <tr
+    <TableRow
       data-testid={`cf-row-${id}`}
-      className={cn('border-t border-border hover:bg-surface-muted', tone === 'total' ? 'bg-surface-muted font-semibold' : 'bg-surface', tone === 'subtotal' && 'font-medium')}
+      tone={tone === 'total' ? 'muted' : undefined}
+      className={cn(tone === 'total' && 'font-semibold', tone === 'subtotal' && 'font-medium')}
     >
-      <th scope="row" className={cn('px-3 py-2 text-left font-[inherit]', INDENT[indent])}>
+      <TableCell rowHeader className={INDENT[indent]}>
         {children}
-      </th>
-      <td className={cn(REPORT_NUM, emphasised && 'font-semibold', !emphasised && isZero(amount) && 'text-text-subtle')}>{statementAmount(amount)}</td>
-    </tr>
+      </TableCell>
+      <TableCell kind="money" className={cn(emphasised && 'font-semibold', !emphasised && isZero(amount) && 'text-text-subtle')}>{statementAmount(amount)}</TableCell>
+    </TableRow>
   );
 }

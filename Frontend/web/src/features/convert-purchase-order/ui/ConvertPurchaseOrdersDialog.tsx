@@ -10,7 +10,25 @@ import { stateName, translateApiError, usePurchaseTranslation } from '../../../s
 import { formatDate } from '../../../shared/lib/dates.js';
 import { newIdempotencyKey } from '../../../shared/lib/idempotency.js';
 import { formatQuantity } from '../../../shared/lib/money.js';
-import { Alert, ApiErrorState, Button, Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, Input, Skeleton } from '../../../shared/ui/index.js';
+import {
+  Alert,
+  ApiErrorState,
+  Button,
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  Input,
+  Skeleton,
+  Table,
+  TableBody,
+  TableCell,
+  TableColumn,
+  TableHeader,
+  TableRow,
+} from '../../../shared/ui/index.js';
 
 const QUANTITY = /^\d+(\.\d{1,4})?$/;
 /** True when a decimal string has any non-zero digit. Quantities stay strings; nothing is parsed into a number. */
@@ -203,61 +221,59 @@ export function ConvertPurchaseOrdersDialog({ open, onOpenChange, supplier: fixe
               <section className="flex flex-col gap-2" aria-label={t('purchase:convert.linesTitle')}>
                 <p className="text-sm font-medium text-text">{t('purchase:convert.linesTitle')}</p>
                 <p className="text-xs text-text-muted">{t('purchase:convert.linesBody')}</p>
-                <div className="overflow-x-auto rounded-md border border-border bg-surface">
-                  <table className="w-full min-w-[34rem] border-collapse text-sm">
-                    <thead className="bg-header text-xs font-semibold text-header-foreground">
-                      <tr>
-                        <th scope="col" className="px-2 py-1 text-left font-medium">
-                          {t('purchase:convert.col.order')}
-                        </th>
-                        <th scope="col" className="px-2 py-1 text-left font-medium">
-                          {t('purchase:convert.col.item')}
-                        </th>
-                        <th scope="col" className="px-2 py-1 text-right font-medium">
-                          {t('purchase:convert.col.ordered')}
-                        </th>
-                        <th scope="col" className="px-2 py-1 text-right font-medium">
-                          {t('purchase:convert.col.remaining')}
-                        </th>
-                        <th scope="col" className="w-32 px-2 py-1 text-right font-medium">
-                          {t('purchase:convert.col.quantity')}
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {selectedOrders.flatMap((order) =>
-                        order.lines.map((line) => (
-                          <tr key={line.lineId} className="border-t border-border align-top">
-                            <td className="px-2 py-1 tabular-nums">{order.number}</td>
-                            <td className="px-2 py-1">{line.item.name}</td>
-                            <td className="px-2 py-1 text-right tabular-nums">{formatQuantity(line.quantity)}</td>
-                            <td className="px-2 py-1 text-right tabular-nums">{formatQuantity(line.remaining)}</td>
-                            <td className="px-2 py-1">
-                              <Input
-                                inputMode="decimal"
-                                value={quantities[line.lineId] ?? ''}
-                                autoComplete="off"
-                                className="h-8 text-right tabular-nums"
-                                aria-label={t('purchase:convert.quantityOf', {
-                                  n: line.lineNo,
-                                  order: order.number ?? '',
-                                })}
-                                aria-invalid={quantityErrors.has(line.lineId)}
-                                onChange={(e) =>
-                                  setQuantities((prev) => ({
-                                    ...prev,
-                                    [line.lineId]: e.target.value,
-                                  }))
-                                }
-                              />
-                              {quantityErrors.get(line.lineId) ? <span className="text-xs text-danger">{quantityErrors.get(line.lineId)}</span> : null}
-                            </td>
-                          </tr>
-                        )),
-                      )}
-                    </tbody>
-                  </table>
-                </div>
+                <Table density="compact" maxHeight="none" className="min-w-[34rem]">
+                  <TableHeader>
+                    <tr>
+                      <TableColumn>
+                        {t('purchase:convert.col.order')}
+                      </TableColumn>
+                      <TableColumn>
+                        {t('purchase:convert.col.item')}
+                      </TableColumn>
+                      <TableColumn align="right">
+                        {t('purchase:convert.col.ordered')}
+                      </TableColumn>
+                      <TableColumn align="right">
+                        {t('purchase:convert.col.remaining')}
+                      </TableColumn>
+                      <TableColumn align="right" className="w-32">
+                        {t('purchase:convert.col.quantity')}
+                      </TableColumn>
+                    </tr>
+                  </TableHeader>
+                  <TableBody>
+                    {selectedOrders.flatMap((order) =>
+                      order.lines.map((line) => (
+                        <TableRow key={line.lineId} className="align-top">
+                          <TableCell kind="date">{order.number}</TableCell>
+                          <TableCell>{line.item.name}</TableCell>
+                          <TableCell kind="money">{formatQuantity(line.quantity)}</TableCell>
+                          <TableCell kind="money">{formatQuantity(line.remaining)}</TableCell>
+                          <TableCell>
+                            <Input
+                              inputMode="decimal"
+                              value={quantities[line.lineId] ?? ''}
+                              autoComplete="off"
+                              className="h-8 text-right tabular-nums"
+                              aria-label={t('purchase:convert.quantityOf', {
+                                n: line.lineNo,
+                                order: order.number ?? '',
+                              })}
+                              aria-invalid={quantityErrors.has(line.lineId)}
+                              onChange={(e) =>
+                                setQuantities((prev) => ({
+                                  ...prev,
+                                  [line.lineId]: e.target.value,
+                                }))
+                              }
+                            />
+                            {quantityErrors.get(line.lineId) ? <span className="text-xs text-danger">{quantityErrors.get(line.lineId)}</span> : null}
+                          </TableCell>
+                        </TableRow>
+                      )),
+                    )}
+                  </TableBody>
+                </Table>
                 {!canSubmit && quantityErrors.size === 0 ? <p className="text-xs text-text-muted">{t('purchase:convert.nothingToBill')}</p> : null}
               </section>
             ) : null}

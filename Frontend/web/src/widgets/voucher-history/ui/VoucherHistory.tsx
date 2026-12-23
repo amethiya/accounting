@@ -7,9 +7,21 @@ import type { HeaderChange, LineChange } from '../../../entities/voucher/index.j
 import { enumLabel, useAccountingTranslation } from '../../../shared/i18n/index.js';
 import { formatDate, formatDateTime } from '../../../shared/lib/dates.js';
 import { formatMoney, isPositiveMoney } from '../../../shared/lib/money.js';
-import { REPORT_TABLE, REPORT_TH, REPORT_THEAD } from '../../../shared/lib/reportTable.js';
 import { statusTone } from '../../../shared/lib/status-tone.js';
-import { ApiErrorState, Button, EmptyState, Skeleton, StatusChip, cn } from '../../../shared/ui/index.js';
+import {
+  ApiErrorState,
+  Button,
+  cn,
+  EmptyState,
+  Skeleton,
+  StatusChip,
+  Table,
+  TableBody,
+  TableCell,
+  TableColumn,
+  TableHeader,
+  TableRow,
+} from '../../../shared/ui/index.js';
 import type { StatusChipTone } from '../../../shared/ui/index.js';
 
 // posted and voided follow the voucher tones (design system section 7); an edit is informational, a reversal needs attention.
@@ -136,35 +148,33 @@ function HeaderChanges({ changes }: { changes: HeaderChange[] }) {
   const show = (field: HeaderChange['field'], value: string | null) =>
     value === null || value === '' ? '—' : field === 'date' || field === 'referenceDate' ? formatDate(value) : value;
   return (
-    <div className="overflow-x-auto rounded-md border border-border">
-      <table className={REPORT_TABLE}>
-        <caption className="sr-only">{t('accounting:history.headerChanges')}</caption>
-        <thead className={REPORT_THEAD}>
-          <tr>
-            <th scope="col" className={`${REPORT_TH} text-left`}>
-              {t('accounting:history.col.field')}
-            </th>
-            <th scope="col" className={`${REPORT_TH} text-left`}>
-              {t('accounting:history.col.before')}
-            </th>
-            <th scope="col" className={`${REPORT_TH} text-left`}>
-              {t('accounting:history.col.after')}
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {changes.map((c) => (
-            <tr key={c.field} className="border-t border-border">
-              <th scope="row" className="px-3 py-2.5 text-left text-sm font-medium text-text">
-                {t(`accounting:history.field.${c.field}`)}
-              </th>
-              <td className="px-3 py-2 text-danger line-through decoration-1">{show(c.field, c.before)}</td>
-              <td className="px-3 py-2 text-success">{show(c.field, c.after)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <Table maxHeight="none">
+      <caption className="sr-only">{t('accounting:history.headerChanges')}</caption>
+      <TableHeader>
+        <tr>
+          <TableColumn>
+            {t('accounting:history.col.field')}
+          </TableColumn>
+          <TableColumn>
+            {t('accounting:history.col.before')}
+          </TableColumn>
+          <TableColumn>
+            {t('accounting:history.col.after')}
+          </TableColumn>
+        </tr>
+      </TableHeader>
+      <TableBody>
+        {changes.map((c) => (
+          <TableRow key={c.field}>
+            <TableCell rowHeader className="font-medium">
+              {t(`accounting:history.field.${c.field}`)}
+            </TableCell>
+            <TableCell className="text-danger line-through decoration-1">{show(c.field, c.before)}</TableCell>
+            <TableCell className="text-success">{show(c.field, c.after)}</TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
   );
 }
 
@@ -184,35 +194,33 @@ function LineChanges({ changes, first }: { changes: LineChange[]; first: boolean
   return (
     <div className="flex flex-col gap-2">
       {visible.length > 0 ? (
-        <div className="overflow-x-auto rounded-md border border-border">
-          <table className={REPORT_TABLE}>
-            <caption className="sr-only">{t('accounting:history.lineChanges')}</caption>
-            <thead className={REPORT_THEAD}>
-              <tr>
-                <th scope="col" className={`${REPORT_TH} text-left`}>
-                  {t('accounting:entry.grid.ledger')}
-                </th>
-                <th scope="col" className={`${REPORT_TH} text-right`}>
-                  {enumLabel(t, 'drCr', 'dr')}
-                </th>
-                <th scope="col" className={`${REPORT_TH} text-right`}>
-                  {enumLabel(t, 'drCr', 'cr')}
-                </th>
-                <th scope="col" className={`${REPORT_TH} text-left`}>
-                  {t('accounting:entry.grid.narration')}
-                </th>
-                <th scope="col" className={`${REPORT_TH} text-left`}>
-                  {t('accounting:history.col.change')}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {visible.map((change, i) => (
-                <ChangeRow key={i} change={change} first={first} />
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <Table maxHeight="none">
+          <caption className="sr-only">{t('accounting:history.lineChanges')}</caption>
+          <TableHeader>
+            <tr>
+              <TableColumn>
+                {t('accounting:entry.grid.ledger')}
+              </TableColumn>
+              <TableColumn align="right">
+                {enumLabel(t, 'drCr', 'dr')}
+              </TableColumn>
+              <TableColumn align="right">
+                {enumLabel(t, 'drCr', 'cr')}
+              </TableColumn>
+              <TableColumn>
+                {t('accounting:entry.grid.narration')}
+              </TableColumn>
+              <TableColumn>
+                {t('accounting:history.col.change')}
+              </TableColumn>
+            </tr>
+          </TableHeader>
+          <TableBody>
+            {visible.map((change, i) => (
+              <ChangeRow key={i} change={change} first={first} />
+            ))}
+          </TableBody>
+        </Table>
       ) : null}
       {!first && unchanged > 0 ? (
         <Button type="button" variant="ghost" size="sm" className="self-start" onClick={() => setShowSame((v) => !v)}>
@@ -240,11 +248,11 @@ function ChangeRow({ change, first }: { change: LineChange; first: boolean }) {
     const debitCell = cell('debit');
     const creditCell = cell('credit');
     return (
-      <tr className="border-t border-border bg-warning-subtle">
-        <td className="px-3 py-2">{after.ledgerName}</td>
-        <td className="px-3 py-2 text-right tabular-nums">{debitCell}</td>
-        <td className="px-3 py-2 text-right tabular-nums">{creditCell}</td>
-        <td className="px-3 py-2">
+      <TableRow tone="warning">
+        <TableCell>{after.ledgerName}</TableCell>
+        <TableCell kind="money">{debitCell}</TableCell>
+        <TableCell kind="money">{creditCell}</TableCell>
+        <TableCell>
           {fields.includes('narration') ? (
             <span>
               <span className="text-danger line-through decoration-1">{before.narration || '—'}</span>
@@ -254,11 +262,11 @@ function ChangeRow({ change, first }: { change: LineChange; first: boolean }) {
           ) : (
             after.narration || '—'
           )}
-        </td>
-        <td className="px-3 py-2">
+        </TableCell>
+        <TableCell>
           <StatusChip tone="warning">{t('accounting:history.kind.changed')}</StatusChip>
-        </td>
-      </tr>
+        </TableCell>
+      </TableRow>
     );
   }
   const line = change.line;
@@ -266,17 +274,17 @@ function ChangeRow({ change, first }: { change: LineChange; first: boolean }) {
   const strike = removed ? 'line-through decoration-1' : '';
   const debitText = amountOf(line, 'debit');
   const creditText = amountOf(line, 'credit');
-  const tone = removed ? 'bg-danger-subtle' : change.kind === 'added' && !first ? 'bg-success-subtle' : change.kind === 'unchanged' ? 'text-text-muted' : '';
+  const tone = removed ? 'danger' : change.kind === 'added' && !first ? 'success' : undefined;
   return (
-    <tr className={cn('border-t border-border', tone)}>
-      <td className={cn('px-3 py-2', strike)}>{line.ledgerName}</td>
-      <td className={cn('px-3 py-2 text-right tabular-nums', strike)}>{debitText}</td>
-      <td className={cn('px-3 py-2 text-right tabular-nums', strike)}>{creditText}</td>
-      <td className="px-3 py-2">{line.narration || '—'}</td>
-      <td className="px-3 py-2">
+    <TableRow tone={tone}>
+      <TableCell className={strike}>{line.ledgerName}</TableCell>
+      <TableCell kind="money" className={strike}>{debitText}</TableCell>
+      <TableCell kind="money" className={strike}>{creditText}</TableCell>
+      <TableCell>{line.narration || '—'}</TableCell>
+      <TableCell>
         {change.kind === 'added' && !first ? <StatusChip tone="success">{t('accounting:history.kind.added')}</StatusChip> : null}
         {removed ? <StatusChip tone="danger">{t('accounting:history.kind.removed')}</StatusChip> : null}
-      </td>
-    </tr>
+      </TableCell>
+    </TableRow>
   );
 }

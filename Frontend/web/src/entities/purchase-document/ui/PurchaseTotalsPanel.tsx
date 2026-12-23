@@ -3,6 +3,7 @@ import { TriangleAlert } from 'lucide-react';
 
 import { usePurchaseTranslation } from '../../../shared/i18n/index.js';
 import { formatMoney, formatPercent } from '../../../shared/lib/money.js';
+import { Table, TableBody, TableCell, TableColumn, TableHeader, TableRow } from '../../../shared/ui/index.js';
 
 export interface PurchaseTotalsPanelProps {
   totals: PurchaseTotalsView;
@@ -84,55 +85,55 @@ export function PurchaseTotalsPanel({ totals, regime, stateHalfLabel, breakup, l
         <details className="text-sm">
           <summary className="cursor-pointer rounded-sm text-text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{t('purchase:totals.breakup')}</summary>
           <div className="mt-2 overflow-x-auto">
-            <table className="w-full border-collapse text-xs">
-              <thead className="text-text-muted">
+            <Table bare density="compact" maxHeight="none">
+              <TableHeader>
                 <tr>
-                  <th scope="col" className="py-1 pr-2 text-left font-medium">
+                  <TableColumn>
                     {t('purchase:totals.rate')}
-                  </th>
-                  <th scope="col" className="px-2 py-1 text-right font-medium">
+                  </TableColumn>
+                  <TableColumn align="right">
                     {t('purchase:totals.taxable')}
-                  </th>
+                  </TableColumn>
                   {regime === 'inter' ? (
-                    <th scope="col" className="px-2 py-1 text-right font-medium">
+                    <TableColumn align="right">
                       {t('purchase:totals.igst')}
-                    </th>
+                    </TableColumn>
                   ) : (
                     <>
-                      <th scope="col" className="px-2 py-1 text-right font-medium">
+                      <TableColumn align="right">
                         {t('purchase:totals.cgst')}
-                      </th>
-                      <th scope="col" className="px-2 py-1 text-right font-medium">
+                      </TableColumn>
+                      <TableColumn align="right">
                         {t(stateHalfLabel === 'UTGST' ? 'purchase:totals.utgst' : 'purchase:totals.sgst')}
-                      </th>
+                      </TableColumn>
                     </>
                   )}
-                  <th scope="col" className="py-1 pl-2 text-right font-medium">
+                  <TableColumn align="right">
                     {t('purchase:totals.cess')}
-                  </th>
+                  </TableColumn>
                 </tr>
-              </thead>
-              <tbody>
+              </TableHeader>
+              <TableBody>
                 {breakup.map((b) => (
-                  <tr key={`${b.taxRate}-${b.cessRate}-${b.reverseCharge ? 'r' : 'n'}`} className="border-t border-border">
-                    <td className="py-1 pr-2 tabular-nums">
+                  <TableRow key={`${b.taxRate}-${b.cessRate}-${b.reverseCharge ? 'r' : 'n'}`}>
+                    <TableCell kind="date">
                       {formatPercent(b.taxRate)}
                       {b.reverseCharge ? <span className="ml-1 text-text-muted">{t('purchase:totals.rcmShort')}</span> : null}
-                    </td>
-                    <td className="px-2 py-1 text-right tabular-nums">{formatMoney(b.taxable)}</td>
+                    </TableCell>
+                    <TableCell kind="money">{formatMoney(b.taxable)}</TableCell>
                     {regime === 'inter' ? (
-                      <td className="px-2 py-1 text-right tabular-nums">{formatMoney(b.igst)}</td>
+                      <TableCell kind="money">{formatMoney(b.igst)}</TableCell>
                     ) : (
                       <>
-                        <td className="px-2 py-1 text-right tabular-nums">{formatMoney(b.cgst)}</td>
-                        <td className="px-2 py-1 text-right tabular-nums">{formatMoney(b.sgst)}</td>
+                        <TableCell kind="money">{formatMoney(b.cgst)}</TableCell>
+                        <TableCell kind="money">{formatMoney(b.sgst)}</TableCell>
                       </>
                     )}
-                    <td className="py-1 pl-2 text-right tabular-nums">{formatMoney(b.cess)}</td>
-                  </tr>
+                    <TableCell kind="money">{formatMoney(b.cess)}</TableCell>
+                  </TableRow>
                 ))}
-              </tbody>
-            </table>
+              </TableBody>
+            </Table>
           </div>
         </details>
       ) : null}

@@ -6,8 +6,26 @@ import { useAddGroupAdjustment, useDeleteGroupAdjustment, useGroupAdjustments } 
 import { translateApiError, useGroupReportsTranslation } from '../../../shared/i18n/index.js';
 import { formatDate, isIsoDate } from '../../../shared/lib/dates.js';
 import { cellAmount, compareMoney, formatMoney, isPositiveMoney, sumMoney } from '../../../shared/lib/money.js';
-import { REPORT_NUM, REPORT_TABLE, REPORT_TH, REPORT_THEAD, REPORT_WRAP } from '../../../shared/lib/reportTable.js';
-import { Alert, ApiErrorState, Button, Card, Combobox, ConfirmDialog, EmptyState, FormField, FormGrid, Input, Skeleton, toast } from '../../../shared/ui/index.js';
+import {
+  Alert,
+  ApiErrorState,
+  Button,
+  Card,
+  Combobox,
+  ConfirmDialog,
+  EmptyState,
+  FormField,
+  FormGrid,
+  Input,
+  Skeleton,
+  Table,
+  TableBody,
+  TableCell,
+  TableColumn,
+  TableHeader,
+  TableRow,
+  toast,
+} from '../../../shared/ui/index.js';
 
 const SIDES = ['debit', 'credit'] as const;
 interface Line {
@@ -144,61 +162,59 @@ function AdjustmentForm({ groupId, accounts, defaultDate }: { groupId: string; a
             <Input value={description} maxLength={200} autoComplete="off" placeholder={t('groupReports:adjust.placeholder')} onChange={(e) => setDescription(e.target.value)} />
           </FormField>
         </FormGrid>
-        <div className={REPORT_WRAP}>
-          <table className={`${REPORT_TABLE} min-w-[36rem]`}>
-            <caption className="sr-only">{t('groupReports:adjust.new')}</caption>
-            <thead className={REPORT_THEAD}>
-              <tr>
-                <th scope="col" className={`${REPORT_TH} text-left`}>
-                  {t('groupReports:adjust.account')}
-                </th>
-                {SIDES.map((side) => (
-                  <th key={side} scope="col" className={`${REPORT_TH} text-right`}>
-                    {t(`groupReports:adjust.${side}`)}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {lines.map((line, i) => (
-                <tr key={i} className="border-t border-border">
-                  <td className="px-2 py-1.5">
-                    <Combobox
-                      aria-label={t('groupReports:adjust.accountOf', { n: i + 1 })}
-                      options={options}
-                      value={line.accountKey}
-                      clearable
-                      onValueChange={(accountKey) => setLine(i, { accountKey })}
-                    />
-                  </td>
-                  {SIDES.map((side) => (
-                    <td key={side} className="w-40 px-2 py-1.5">
-                      <Input
-                        value={line[side]}
-                        inputMode="decimal"
-                        autoComplete="off"
-                        maxLength={17}
-                        className="text-right tabular-nums"
-                        aria-label={t(`groupReports:adjust.${side}Line`, { n: i + 1 })}
-                        onChange={(e) => setLine(i, side === 'debit' ? { debit: e.target.value, credit: '' } : { credit: e.target.value, debit: '' })}
-                      />
-                    </td>
-                  ))}
-                </tr>
+        <Table maxHeight="none" className="min-w-[36rem]">
+          <caption className="sr-only">{t('groupReports:adjust.new')}</caption>
+          <TableHeader>
+            <tr>
+              <TableColumn>
+                {t('groupReports:adjust.account')}
+              </TableColumn>
+              {SIDES.map((side) => (
+                <TableColumn key={side} align="right">
+                  {t(`groupReports:adjust.${side}`)}
+                </TableColumn>
               ))}
-              <tr className="border-t border-border-strong font-semibold">
-                <th scope="row" className="px-3 py-2 text-left">
-                  {t('groupReports:col.total')}
-                </th>
+            </tr>
+          </TableHeader>
+          <TableBody>
+            {lines.map((line, i) => (
+              <TableRow key={i}>
+                <TableCell>
+                  <Combobox
+                    aria-label={t('groupReports:adjust.accountOf', { n: i + 1 })}
+                    options={options}
+                    value={line.accountKey}
+                    clearable
+                    onValueChange={(accountKey) => setLine(i, { accountKey })}
+                  />
+                </TableCell>
                 {SIDES.map((side) => (
-                  <td key={side} className={REPORT_NUM}>
-                    {formatMoney(totals[side])}
-                  </td>
+                  <TableCell key={side} className="w-40">
+                    <Input
+                      value={line[side]}
+                      inputMode="decimal"
+                      autoComplete="off"
+                      maxLength={17}
+                      className="text-right tabular-nums"
+                      aria-label={t(`groupReports:adjust.${side}Line`, { n: i + 1 })}
+                      onChange={(e) => setLine(i, side === 'debit' ? { debit: e.target.value, credit: '' } : { credit: e.target.value, debit: '' })}
+                    />
+                  </TableCell>
                 ))}
-              </tr>
-            </tbody>
-          </table>
-        </div>
+              </TableRow>
+            ))}
+            <TableRow className="font-semibold">
+              <TableCell rowHeader>
+                {t('groupReports:col.total')}
+              </TableCell>
+              {SIDES.map((side) => (
+                <TableCell key={side} kind="money">
+                  {formatMoney(totals[side])}
+                </TableCell>
+              ))}
+            </TableRow>
+          </TableBody>
+        </Table>
         <div className="flex flex-wrap justify-between gap-3">
           <Button type="button" variant="ghost" disabled={lines.length >= 20} onClick={() => setLines([...lines, EMPTY])}>
             <Plus aria-hidden="true" className="h-4 w-4" />

@@ -9,8 +9,6 @@ import { useTrialBalance } from '../../../entities/voucher/index.js';
 import { useAccountingTranslation, useAppTranslation } from '../../../shared/i18n/index.js';
 import { formatDate } from '../../../shared/lib/dates.js';
 import { formatDrCr, formatMoney, isPositiveMoney } from '../../../shared/lib/money.js';
-import { ReportScroll } from '../../../shared/lib/ReportScroll.js';
-import { REPORT_BALANCE_ROW, REPORT_NUM, REPORT_TABLE, REPORT_TFOOT, REPORT_TH, REPORT_TH_STICKY, REPORT_THEAD } from '../../../shared/lib/reportTable.js';
 import {
   Alert,
   Button,
@@ -22,6 +20,13 @@ import {
   ReportErrorState,
   Skeleton,
   StatusChip,
+  Table,
+  TableBody,
+  TableCell,
+  TableColumn,
+  TableFooter,
+  TableHeader,
+  TableRow,
 } from '../../../shared/ui/index.js';
 
 type Row = TrialBalanceResponse['rows'][number];
@@ -101,148 +106,146 @@ export function TrialBalance({ dateFrom, dateTo, view, showZero, toggled, onTogg
       {data.meta?.warnings.map((w) => (
         <Alert key={w.code} tone="warning" title={tr(`warnings.${w.code}` as 'warnings.REPORTS_ROWS_TRUNCATED', { defaultValue: w.code, ...(w.params ?? {}) })} />
       ))}
-      <ReportScroll>
-        <table role={ledgerView ? 'table' : 'treegrid'} className={`${REPORT_TABLE} min-w-[46rem]`}>
-          <caption className="sr-only">{t('accounting:trialBalance.caption', { from: formatDate(dateFrom), to: formatDate(dateTo) })}</caption>
-          <thead className={REPORT_THEAD}>
-            <tr>
-              <th scope="col" className={`${REPORT_TH_STICKY} min-w-52 text-left`}>
-                {ledgerView ? t('accounting:trialBalance.col.ledger') : t('accounting:trialBalance.col.particulars')}
-              </th>
-              {ledgerView ? (
-                <th scope="col" className={`${REPORT_TH} text-left`}>
-                  {t('accounting:trialBalance.col.group')}
-                </th>
-              ) : null}
-              <th scope="col" className={`${REPORT_TH} w-40 text-right`}>
-                {t('accounting:trialBalance.col.opening')}
-              </th>
-              <th scope="col" className={`${REPORT_TH} w-32 text-right`}>
-                {t('accounting:trialBalance.col.debit')}
-              </th>
-              <th scope="col" className={`${REPORT_TH} w-32 text-right`}>
-                {t('accounting:trialBalance.col.credit')}
-              </th>
-              <th scope="col" className={`${REPORT_TH} w-40 text-right`}>
-                {t('accounting:trialBalance.col.closing')}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {model.visible.flatMap((row) => [row, ...(!ledgerView && !model.collapsed.has(row.id) ? (model.stockByParent.get(row.id) ?? []) : [])]).map((row) => {
-              if (row.kind === 'stock') {
-                return <StockRow key={row.id} row={row} ledgerView={false} dateTo={dateTo} indentRem={0.75 + row.depth * 1.25} />;
-              }
-              const isLedger = row.kind === 'ledger';
-              const hasChildren = model.parents.has(row.id);
-              const open = !model.collapsed.has(row.id);
-              return (
-                <tr
-                  key={row.id}
-                  role="row"
-                  aria-level={ledgerView ? undefined : row.depth + 1}
-                  aria-expanded={!ledgerView && hasChildren ? open : undefined}
-                  tabIndex={!ledgerView && !isLedger ? 0 : undefined}
-                  onKeyDown={(event) => handleRowKey(event, row, { hasChildren, open, onToggle, onDrillGroup, ledgerView })}
-                  className={`animate-in border-t border-border duration-fast fade-in hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring ${
-                    isLedger ? '' : row.depth === 0 ? 'bg-surface-muted font-semibold' : 'font-semibold'
-                  }`}
+      <Table maxHeight="fit" role={ledgerView ? 'table' : 'treegrid'} className="min-w-[46rem]">
+        <caption className="sr-only">{t('accounting:trialBalance.caption', { from: formatDate(dateFrom), to: formatDate(dateTo) })}</caption>
+        <TableHeader>
+          <tr>
+            <TableColumn sticky="first" className="min-w-52">
+              {ledgerView ? t('accounting:trialBalance.col.ledger') : t('accounting:trialBalance.col.particulars')}
+            </TableColumn>
+            {ledgerView ? (
+              <TableColumn>
+                {t('accounting:trialBalance.col.group')}
+              </TableColumn>
+            ) : null}
+            <TableColumn align="right" className="w-40">
+              {t('accounting:trialBalance.col.opening')}
+            </TableColumn>
+            <TableColumn align="right" className="w-32">
+              {t('accounting:trialBalance.col.debit')}
+            </TableColumn>
+            <TableColumn align="right" className="w-32">
+              {t('accounting:trialBalance.col.credit')}
+            </TableColumn>
+            <TableColumn align="right" className="w-40">
+              {t('accounting:trialBalance.col.closing')}
+            </TableColumn>
+          </tr>
+        </TableHeader>
+        <TableBody>
+          {model.visible.flatMap((row) => [row, ...(!ledgerView && !model.collapsed.has(row.id) ? (model.stockByParent.get(row.id) ?? []) : [])]).map((row) => {
+            if (row.kind === 'stock') {
+              return <StockRow key={row.id} row={row} ledgerView={false} dateTo={dateTo} indentRem={0.75 + row.depth * 1.25} />;
+            }
+            const isLedger = row.kind === 'ledger';
+            const hasChildren = model.parents.has(row.id);
+            const open = !model.collapsed.has(row.id);
+            return (
+              <TableRow
+                key={row.id}
+                role="row"
+                aria-level={ledgerView ? undefined : row.depth + 1}
+                aria-expanded={!ledgerView && hasChildren ? open : undefined}
+                tabIndex={!ledgerView && !isLedger ? 0 : undefined}
+                onKeyDown={(event) => handleRowKey(event, row, { hasChildren, open, onToggle, onDrillGroup, ledgerView })}
+                tone={!isLedger && row.depth === 0 ? 'muted' : undefined}
+                className={`animate-in duration-fast fade-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring ${isLedger ? '' : 'font-semibold'}`}
+              >
+                <TableCell
+                  sticky="first"
+                  rowHeader
+                  style={{ paddingLeft: ledgerView ? undefined : `${0.75 + row.depth * 1.25}rem` }}
+                  className={isLedger ? undefined : 'font-semibold'}
                 >
-                  <th
-                    scope="row"
-                    className={`sticky left-0 z-[1] px-3 py-2 text-left ${isLedger ? 'bg-surface font-normal' : row.depth === 0 ? 'bg-surface-muted' : 'bg-surface'}`}
-                    style={{ paddingLeft: ledgerView ? undefined : `${0.75 + row.depth * 1.25}rem` }}
-                  >
-                    {isLedger ? (
-                      <Link to={`/accounting/ledgers/${row.id}${rangeSearch}`} className={LINK_CLASS}>
-                        {row.name}
-                      </Link>
-                    ) : hasChildren ? (
-                      <button
-                        type="button"
-                        onClick={() => onToggle(row.id)}
-                        aria-label={open ? t('accounting:trialBalance.collapse', { name: row.name }) : t('accounting:trialBalance.expand', { name: row.name })}
-                        className="inline-flex items-center gap-1 font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                      >
-                        {open ? <ChevronDown aria-hidden="true" className="h-4 w-4" /> : <ChevronRight aria-hidden="true" className="h-4 w-4" />}
-                        {row.name}
-                      </button>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => onDrillGroup(row.id)}
-                        aria-label={t('accounting:trialBalance.showLedgers', { name: row.name })}
-                        className="ml-5 font-medium text-primary underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                      >
-                        {row.name}
-                      </button>
-                    )}
-                  </th>
-                  {ledgerView ? <td className="px-3 py-2 text-text-muted">{model.groupNames.get(row.parentId ?? '') ?? ''}</td> : null}
-                  <td className={REPORT_NUM}>{balanceText(row.opening)}</td>
-                  <td className={REPORT_NUM}>{amountCell(row.debit)}</td>
-                  <td className={REPORT_NUM}>{amountCell(row.credit)}</td>
-                  <td className={REPORT_NUM}>{balanceText(row.closing)}</td>
-                </tr>
-              );
-            })}
-            {ledgerView
-              ? model.stockRows.map((row) => <StockRow key={row.id} row={row} ledgerView dateTo={dateTo} />)
-              : null}
-            {synthetic.openingDifference ? (
-              <SyntheticRow
-                testId="tb-opening-difference"
-                label={t('accounting:trialBalance.synthetic.openingDifference.label')}
-                explanation={t('accounting:trialBalance.synthetic.openingDifference.explain')}
-                balance={synthetic.openingDifference}
-                ledgerView={ledgerView}
-              />
-            ) : null}
-            {synthetic.profitLossPriorYears ? (
-              <SyntheticRow
-                testId="tb-prior-years"
-                label={t('accounting:trialBalance.synthetic.priorYears.label')}
-                explanation={t('accounting:trialBalance.synthetic.priorYears.explain')}
-                balance={synthetic.profitLossPriorYears}
-                ledgerView={ledgerView}
-              />
-            ) : null}
-          </tbody>
-          <tfoot className={REPORT_TFOOT}>
-            <tr>
-              <th scope="row" colSpan={ledgerView ? 2 : 1} className="sticky left-0 z-[1] bg-surface-muted px-3 py-2 text-left">
-                {t('accounting:trialBalance.totals')}
-              </th>
-              <td className={REPORT_NUM}>
-                <TwoSided dr={totals.openingDr} cr={totals.openingCr} testId="tb-total-opening" />
-              </td>
-              <td className={REPORT_NUM} data-testid="tb-total-debit">
-                {formatMoney(totals.debit)}
-              </td>
-              <td className={REPORT_NUM} data-testid="tb-total-credit">
-                {formatMoney(totals.credit)}
-              </td>
-              <td className={REPORT_NUM}>
-                <TwoSided dr={totals.closingDr} cr={totals.closingCr} testId="tb-total-closing" />
-              </td>
-            </tr>
-            <tr>
-              <td colSpan={columns} className="px-3 py-2 font-normal">
-                {balanced ? (
-                  <StatusChip tone="success" dot={false} data-testid="tb-balanced">
-                    <Check aria-hidden="true" className="h-3.5 w-3.5" />
-                    {t('accounting:trialBalance.balanced')}
-                  </StatusChip>
-                ) : (
-                  <StatusChip tone="danger" data-testid="tb-unbalanced">
-                    {t('accounting:trialBalance.notBalanced')}
-                  </StatusChip>
-                )}
-              </td>
-            </tr>
-          </tfoot>
-        </table>
-      </ReportScroll>
+                  {isLedger ? (
+                    <Link to={`/accounting/ledgers/${row.id}${rangeSearch}`} className={LINK_CLASS}>
+                      {row.name}
+                    </Link>
+                  ) : hasChildren ? (
+                    <button
+                      type="button"
+                      onClick={() => onToggle(row.id)}
+                      aria-label={open ? t('accounting:trialBalance.collapse', { name: row.name }) : t('accounting:trialBalance.expand', { name: row.name })}
+                      className="inline-flex items-center gap-1 font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      {open ? <ChevronDown aria-hidden="true" className="h-4 w-4" /> : <ChevronRight aria-hidden="true" className="h-4 w-4" />}
+                      {row.name}
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => onDrillGroup(row.id)}
+                      aria-label={t('accounting:trialBalance.showLedgers', { name: row.name })}
+                      className="ml-5 font-medium text-primary underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      {row.name}
+                    </button>
+                  )}
+                </TableCell>
+                {ledgerView ? <TableCell className="text-text-muted">{model.groupNames.get(row.parentId ?? '') ?? ''}</TableCell> : null}
+                <TableCell kind="money">{balanceText(row.opening)}</TableCell>
+                <TableCell kind="money">{amountCell(row.debit)}</TableCell>
+                <TableCell kind="money">{amountCell(row.credit)}</TableCell>
+                <TableCell kind="money">{balanceText(row.closing)}</TableCell>
+              </TableRow>
+            );
+          })}
+          {ledgerView
+            ? model.stockRows.map((row) => <StockRow key={row.id} row={row} ledgerView dateTo={dateTo} />)
+            : null}
+          {synthetic.openingDifference ? (
+            <SyntheticRow
+              testId="tb-opening-difference"
+              label={t('accounting:trialBalance.synthetic.openingDifference.label')}
+              explanation={t('accounting:trialBalance.synthetic.openingDifference.explain')}
+              balance={synthetic.openingDifference}
+              ledgerView={ledgerView}
+            />
+          ) : null}
+          {synthetic.profitLossPriorYears ? (
+            <SyntheticRow
+              testId="tb-prior-years"
+              label={t('accounting:trialBalance.synthetic.priorYears.label')}
+              explanation={t('accounting:trialBalance.synthetic.priorYears.explain')}
+              balance={synthetic.profitLossPriorYears}
+              ledgerView={ledgerView}
+            />
+          ) : null}
+        </TableBody>
+        <TableFooter>
+          <tr>
+            <TableCell sticky="first" rowHeader colSpan={ledgerView ? 2 : 1}>
+              {t('accounting:trialBalance.totals')}
+            </TableCell>
+            <TableCell kind="money">
+              <TwoSided dr={totals.openingDr} cr={totals.openingCr} testId="tb-total-opening" />
+            </TableCell>
+            <TableCell kind="money" data-testid="tb-total-debit">
+              {formatMoney(totals.debit)}
+            </TableCell>
+            <TableCell kind="money" data-testid="tb-total-credit">
+              {formatMoney(totals.credit)}
+            </TableCell>
+            <TableCell kind="money">
+              <TwoSided dr={totals.closingDr} cr={totals.closingCr} testId="tb-total-closing" />
+            </TableCell>
+          </tr>
+          <tr>
+            <TableCell colSpan={columns} className="font-normal">
+              {balanced ? (
+                <StatusChip tone="success" dot={false} data-testid="tb-balanced">
+                  <Check aria-hidden="true" className="h-3.5 w-3.5" />
+                  {t('accounting:trialBalance.balanced')}
+                </StatusChip>
+              ) : (
+                <StatusChip tone="danger" data-testid="tb-unbalanced">
+                  {t('accounting:trialBalance.notBalanced')}
+                </StatusChip>
+              )}
+            </TableCell>
+          </tr>
+        </TableFooter>
+      </Table>
       {data.stock && (isPositiveMoney(data.stock.closing) || isPositiveMoney(data.stock.opening)) ? (
         <p className="text-sm text-text-muted" data-testid="tb-closing-stock">
           {closingStockLine}
@@ -268,12 +271,8 @@ function StockRow({ row, ledgerView, dateTo, indentRem }: { row: Row; ledgerView
   const { t } = useAppTranslation('reports');
   const valuation = stockValuationHref(dateTo);
   return (
-    <tr className={`${REPORT_BALANCE_ROW} italic`} data-testid="tb-stock-row">
-      <th
-        scope="row"
-        className="sticky left-0 z-[1] bg-surface-muted px-3 py-2 text-left font-normal"
-        style={indentRem === undefined ? undefined : { paddingLeft: `${indentRem}rem` }}
-      >
+    <tr data-testid="tb-stock-row" className="bg-surface-muted font-medium italic">
+      <TableCell sticky="first" rowHeader style={indentRem === undefined ? undefined : { paddingLeft: `${indentRem}rem` }}>
         <span className="flex flex-wrap items-center gap-2">
           <span>{t('trialBalance.stockLabel')}</span>
           <StatusChip tone="info" dot={false}>
@@ -286,12 +285,12 @@ function StockRow({ row, ledgerView, dateTo, indentRem }: { row: Row; ledgerView
             )}
           </StatusChip>
         </span>
-      </th>
-      {ledgerView ? <td /> : null}
-      <td className={REPORT_NUM}>{balanceText(row.opening)}</td>
-      <td className={REPORT_NUM}>{amountCell(row.debit)}</td>
-      <td className={REPORT_NUM}>{amountCell(row.credit)}</td>
-      <td className={REPORT_NUM}>{balanceText(row.closing)}</td>
+      </TableCell>
+      {ledgerView ? <TableCell /> : null}
+      <TableCell kind="money">{balanceText(row.opening)}</TableCell>
+      <TableCell kind="money">{amountCell(row.debit)}</TableCell>
+      <TableCell kind="money">{amountCell(row.credit)}</TableCell>
+      <TableCell kind="money">{balanceText(row.closing)}</TableCell>
     </tr>
   );
 }
@@ -311,8 +310,8 @@ function SyntheticRow({
 }) {
   const { t } = useAccountingTranslation();
   return (
-    <tr className={`${REPORT_BALANCE_ROW} italic`} data-testid={testId}>
-      <th scope="row" className="sticky left-0 z-[1] bg-surface-muted px-3 py-2 text-left font-normal">
+    <tr data-testid={testId} className="bg-surface-muted font-medium italic">
+      <TableCell sticky="first" rowHeader>
         <span className="flex flex-wrap items-center gap-2">
           <span>{label}</span>
           <StatusChip tone="info" dot={false}>{t('accounting:trialBalance.synthetic.computed')}</StatusChip>
@@ -325,12 +324,12 @@ function SyntheticRow({
             <PopoverContent className="p-3 text-sm not-italic">{explanation}</PopoverContent>
           </Popover>
         </span>
-      </th>
-      {ledgerView ? <td /> : null}
-      <td className={REPORT_NUM}>{balanceText(balance)}</td>
-      <td className="px-3 py-2 text-right text-text-subtle">—</td>
-      <td className="px-3 py-2 text-right text-text-subtle">—</td>
-      <td className={REPORT_NUM}>{balanceText(balance)}</td>
+      </TableCell>
+      {ledgerView ? <TableCell /> : null}
+      <TableCell kind="money">{balanceText(balance)}</TableCell>
+      <TableCell align="right" className="text-text-subtle">—</TableCell>
+      <TableCell align="right" className="text-text-subtle">—</TableCell>
+      <TableCell kind="money">{balanceText(balance)}</TableCell>
     </tr>
   );
 }
