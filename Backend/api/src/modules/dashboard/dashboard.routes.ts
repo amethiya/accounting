@@ -1,4 +1,5 @@
 import { dashboardBusinessRoutes } from './dashboard.business.routes.js';
+import { dashboardChartsRoutes } from './dashboard.charts.routes.js';
 import { dashboardInsightsRoutes } from './dashboard.insights.routes.js';
 import { dashboardPracticeRoutes } from './dashboard.practice.routes.js';
 import type { FastifyPluginAsyncZod } from '../../common/http.js';
@@ -8,4 +9,5 @@ export const dashboardRoutes: FastifyPluginAsyncZod = async (app) => {
   await app.register(dashboardBusinessRoutes);
   await app.register(dashboardInsightsRoutes);
   await app.register(dashboardPracticeRoutes);
+  await app.register(dashboardChartsRoutes);
 };

@@ -24,7 +24,8 @@
     "expense_receipts": "Expense receipts",
     "bank_statements": "Bank statements",
     "gst_2b": "GSTR-2B downloads",
-    "request_files": "Requests and replies"
+    "request_files": "Requests and replies",
+    "customer_uploads": "Papers sent by the customer"
   },
   "size": {
     "b": "{{value}} B",

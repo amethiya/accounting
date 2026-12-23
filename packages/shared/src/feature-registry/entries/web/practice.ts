@@ -581,4 +581,88 @@ export const practiceEntries: FeatureEntry[] = [
       },
     },
   }),
+  webEntry({
+    id: 'web.practice.papers',
+    category: 'practice',
+    mode: 'practice',
+    route: '/practice/papers',
+    allOf: ['portal.view'],
+    related: ['web.practice.papers.customers', 'web.practice.statements', 'web.practice.clients'],
+    en: {
+      title: 'Customer papers',
+      description: 'Every bill, bank statement and document your customers sent, in one list, ready to enter.',
+      synonyms: ['customer uploads', 'client documents', 'papers inbox', 'bills from customers', 'whatsapp bills', 'download client bills', 'all customer documents', 'new papers'],
+      guide: {
+        steps: [
+          'Open Customer papers from Practice in the left menu.',
+          'New papers of all your customers come first. Filter by customer, type or month.',
+          'Click a paper to see it. Use it in the books, mark it as done, or ask the customer to send it again.',
+          'Select several papers to download them as one ZIP or mark them together.',
+        ],
+        tips: [
+          'Papers in the ZIP are sorted by customer, month and type.',
+          'You only see customers you look after.',
+        ],
+      },
+    },
+    hi: {
+      title: 'ग्राहकों के कागज़ात',
+      description: 'आपके ग्राहकों के भेजे सभी बिल, बैंक स्टेटमेंट और दस्तावेज़ एक सूची में, दर्ज करने के लिए तैयार।',
+      synonyms: ['ग्राहक के बिल', 'ग्राहक के दस्तावेज़', 'नए कागज़ात', 'grahak ke bill', 'customer uploads', 'client documents', 'papers inbox', 'bills from customers'],
+      guide: {
+        steps: [
+          'बाएँ मेन्यू में Practice के नीचे ग्राहकों के कागज़ात खोलें।',
+          'सभी ग्राहकों के नए कागज़ात पहले आते हैं। ग्राहक, प्रकार या महीने से छाँटें।',
+          'देखने के लिए कागज़ पर क्लिक करें। उसे किताबों में इस्तेमाल करें, पूरा करें, या फिर से माँगें।',
+          'कई कागज़ात चुनकर एक ZIP में डाउनलोड करें या एक साथ पूरा करें।',
+        ],
+        tips: [
+          'ZIP में कागज़ात ग्राहक, महीने और प्रकार के हिसाब से रखे जाते हैं।',
+          'आपको केवल वही ग्राहक दिखते हैं जिन्हें आप देखते हैं।',
+        ],
+      },
+    },
+  }),
+  webEntry({
+    id: 'web.practice.papers.customers',
+    category: 'practice',
+    mode: 'practice',
+    route: '/practice/papers/customers',
+    allOf: ['portal.view'],
+    related: ['web.practice.papers', 'web.practice.clients'],
+    en: {
+      title: 'Customers and logins',
+      description: 'Give customers a login, see who has sent papers for the month, and sort customers into small, medium and large.',
+      synonyms: ['customer login', 'share credentials', 'customer password', 'reset customer password', 'invite customer', 'customer portal', 'big and small customers', 'who has not sent bills'],
+      guide: {
+        steps: [
+          'Open Customer papers from Practice in the left menu and choose Customers and logins.',
+          'Choose Logins beside a customer, enter a name and a mobile number or email, and choose Make login.',
+          'Send the login on WhatsApp or copy the message. The password is shown only once.',
+          'Tick several customers to make their logins together or to set their size.',
+        ],
+        tips: [
+          'The first password works for a limited time, and the customer chooses their own when they sign in.',
+          'Turn a login off when someone should no longer see the company.',
+        ],
+      },
+    },
+    hi: {
+      title: 'ग्राहक और लॉगिन',
+      description: 'ग्राहकों को लॉगिन दें, देखें किसने महीने के कागज़ात भेजे, और ग्राहकों को छोटे, मध्यम और बड़े में बाँटें।',
+      synonyms: ['ग्राहक लॉगिन', 'ग्राहक का पासवर्ड', 'पासवर्ड बदलें', 'grahak login', 'customer login', 'share credentials', 'customer password', 'customer portal'],
+      guide: {
+        steps: [
+          'बाएँ मेन्यू में Practice के नीचे ग्राहकों के कागज़ात खोलें और ग्राहक और लॉगिन चुनें।',
+          'ग्राहक के आगे लॉगिन दबाएँ, नाम और मोबाइल नंबर या ईमेल डालें, और लॉगिन बनाएँ दबाएँ।',
+          'लॉगिन WhatsApp पर भेजें या संदेश कॉपी करें। पासवर्ड केवल एक बार दिखता है।',
+          'कई ग्राहक चुनकर एक साथ लॉगिन बनाएँ या उनका आकार तय करें।',
+        ],
+        tips: [
+          'पहला पासवर्ड सीमित समय तक चलता है, और साइन इन करते समय ग्राहक अपना पासवर्ड चुनता है।',
+          'जब किसी को कंपनी नहीं दिखनी चाहिए, तो उसका लॉगिन बंद करें।',
+        ],
+      },
+    },
+  }),
 ];

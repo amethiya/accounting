@@ -8,17 +8,18 @@ import { GivePlanToClientsDialog } from './GivePlanToClientsDialog.js';
 import { LoadFailed, PlansFrame, useSeller } from './PlansFrame.js';
 import { BILLING_KEY, StateChip, usePlanText } from '../../entities/billing/index.js';
 import { createSubscription, listPlanCandidates, listPlans, listSubscriptions } from '../../shared/api/index.js';
+import { useListControls } from '../../shared/hooks/useListControls.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
+import { useUrlFilter } from '../../shared/hooks/useUrlFilter.js';
 import { translateApiError, useAppTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
 import { formatMoney } from '../../shared/lib/money.js';
 import {
-  Alert, Button, Combobox, DataTable, Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, EmptyState, FilterBar, FormField, Pagination, RadioCards, Select, toast,
+  Alert, Button, Combobox, DataTable, Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, EmptyState, FormField, RadioCards, Select, toast,
 } from '../../shared/ui/index.js';
 import type { DataTableProps } from '../../shared/ui/index.js';
 
 const STATES: SubscriptionState[] = ['trialing', 'trial_ended', 'active', 'past_due', 'suspended', 'cancelled', 'ended'];
-const ANY = 'any';
 
 /** `/plans/customers`: who has which plan, and until when. */
 export function CustomersPage() {
@@ -26,15 +27,14 @@ export function CustomersPage() {
   const navigate = useNavigate();
   const isPartner = useSeller() === 'partner';
   const canAssign = usePermission('plans.edit');
-  const [search, setSearch] = useState('');
-  const [state, setState] = useState<SubscriptionState | typeof ANY>(ANY);
-  const [page, setPage] = useState(1);
-  const [pageSize, setPageSize] = useState(50);
+  const list = useListControls(50);
+  // In the address, because the home page links here with a filter already set.
+  const [state, setState] = useUrlFilter<SubscriptionState>('state', STATES);
   const [giving, setGiving] = useState(false);
-  const q = useDeferredValue(search.trim());
-  const params = { page, pageSize, search: q, ...(state === ANY ? {} : { state }) };
+  const { page, pageSize, search = '' } = list.params;
+  const params = { page, pageSize, search, ...(state ? { state } : {}) };
   const query = useQuery({ queryKey: [...BILLING_KEY, 'subscriptions', params], queryFn: ({ signal }) => listSubscriptions(params, signal), placeholderData: (previous) => previous });
-  const filtered = q !== '' || state !== ANY;
+  const filtered = search !== '' || state !== undefined;
 
   const columns = useMemo<DataTableProps<SubscriptionSummary>['columns']>(
     () => [
@@ -79,37 +79,18 @@ export function CustomersPage() {
         ) : undefined
       }
     >
-      <FilterBar
-        search={{
-          value: search,
-          onChange: (v) => {
-            setSearch(v);
-            setPage(1);
-          },
-          placeholder: t('customers.search'),
-        }}
-      >
-        <Select
-          aria-label={t('customers.stateFilter')}
-          value={state}
-          onValueChange={(v) => {
-            setState(v as SubscriptionState | typeof ANY);
-            setPage(1);
-          }}
-          options={[{ value: ANY, label: t('customers.anyState') }, ...STATES.map((s) => ({ value: s, label: t(`states.${s}`) }))]}
-        />
-      </FilterBar>
-      {query.isError ? (
-        <LoadFailed query={query} />
-      ) : (
-        <>
           <DataTable<SubscriptionSummary>
             tableId="admin-subscriptions"
             columns={columns}
-            data={query.data?.data ?? []}
-            loading={query.isLoading}
-            sort={null}
-            onSortChange={() => undefined}
+            {...list.table(query, t('customers.search'), <LoadFailed query={query} />)}
+            filters={{
+              fields: [{ type: 'select', name: 'state', label: t('customers.stateFilter'), placeholder: t('customers.anyState'), options: STATES.map((s) => ({ value: s, label: t(`states.${s}`) })) }],
+              values: { state },
+              onApply: (values) => {
+                setState(STATES.find((s) => s === values.state));
+                list.firstPage();
+              },
+            }}
             getRowId={(s) => s.id}
             onRowClick={(s) => navigate(`/plans/customers/${s.id}`)}
             maxHeight="none"
@@ -121,11 +102,6 @@ export function CustomersPage() {
               )
             }
           />
-          {query.data && query.data.total > 0 ? (
-            <Pagination page={page} pageSize={pageSize} total={query.data.total} totalPages={query.data.totalPages} onPageChange={setPage} onPageSizeChange={(size) => { setPageSize(size); setPage(1); }} />
-          ) : null}
-        </>
-      )}
       {!giving ? null : isPartner ? <GivePlanToClientsDialog onClose={() => setGiving(false)} /> : <GivePlanDialog onClose={() => setGiving(false)} />}
     </PlansFrame>
   );

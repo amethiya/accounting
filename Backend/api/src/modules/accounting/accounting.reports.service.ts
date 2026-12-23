@@ -1005,6 +1005,15 @@ export async function cashBankBook(
   };
 }
 
+/** T-2731: money in and out of the company's cash and bank accounts per month (`YYYY-MM`); a month without any is absent. */
+export async function moneyInOutByMonth(ctx: AccountingCtx, q: { dateFrom: string; dateTo: string }): Promise<Map<string, { moneyIn: string; moneyOut: string }>> {
+  assertRange(q.dateFrom, q.dateTo);
+  const ledgerIds = [...(await moneyLedgers(ctx, 'cash')), ...(await moneyLedgers(ctx, 'bank'))].map((l) => l.id);
+  if (ledgerIds.length === 0) return new Map();
+  const rows = await reports.moneyInOutByMonth(ctx.client, ctx.companyId, { ledgerIds, from: q.dateFrom, to: q.dateTo });
+  return new Map(rows.map((r) => [r.month, { moneyIn: r.moneyIn, moneyOut: r.moneyOut }]));
+}
+
 /**
  * D4: posted vouchers of one type with their lines and totals. Voided vouchers are listed flagged, never in the
  * totals (the totals come from `posted_voucher_lines`, which holds posted vouchers only).

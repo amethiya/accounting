@@ -246,6 +246,34 @@ export async function openByAssignee(client: PoolClient, s: TaskScope): Promise<
   return new Map(rows.map((r) => [r.id, r.n]));
 }
 
+/** T-2731: open work with a due date up to `to`, late first and then per week counted from today (week 0 = the next seven days). */
+export async function openByWeek(client: PoolClient, s: TaskScope, weeks: number): Promise<{ week: number; count: number }[]> {
+  const p = new Params();
+  const where = visibility(p, s).join(' AND ');
+  const { rows } = await client.query<{ week: number; count: number }>(
+    `SELECT CASE WHEN ${OVERDUE} THEN -1 ELSE (t.due_on - ${TODAY_IST}) / 7 END AS week, count(*)::int AS count
+       FROM firm_tasks t
+      WHERE ${where} AND t.status <> 'done' AND t.due_on < ${TODAY_IST} + ${p.add(weeks * 7)}::int
+      GROUP BY 1 ORDER BY 1`,
+    p.values,
+  );
+  return rows;
+}
+
+/** T-2731: open work per person, late and not late; work nobody has yet has a null person. Most work first. */
+export async function openByPerson(client: PoolClient, s: TaskScope): Promise<{ id: string | null; name: string | null; late: number; onTime: number }[]> {
+  const p = new Params();
+  const where = visibility(p, s).join(' AND ');
+  const { rows } = await client.query<{ id: string | null; name: string | null; late: number; on_time: number }>(
+    `SELECT a.id, a.full_name AS name, count(*) FILTER (WHERE ${OVERDUE})::int AS late, count(*) FILTER (WHERE NOT COALESCE(${OVERDUE}, false))::int AS on_time
+       FROM firm_tasks t LEFT JOIN users a ON a.id = t.assignee_id
+      WHERE ${where} AND t.status <> 'done'
+      GROUP BY 1, 2 ORDER BY count(*) DESC, 2 NULLS LAST, 1`,
+    p.values,
+  );
+  return rows.map((r) => ({ id: r.id, name: r.name, late: r.late, onTime: r.on_time }));
+}
+
 // -------------------------------------------------------------- every client (T-2603)
 
 export type ClientShow = 'all' | 'overdue' | 'soon' | 'unassigned' | 'none';

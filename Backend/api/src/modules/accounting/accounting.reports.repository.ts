@@ -492,6 +492,29 @@ export async function moneyBookSums(
   return { beforeDebit: r?.bd ?? '0', beforeCredit: r?.bc ?? '0', rangeDebit: r?.rd ?? '0', rangeCredit: r?.rc ?? '0' };
 }
 
+/**
+ * T-2731: money in and out of these ledgers per month. Each voucher counts once by its net effect on all of them, so moving
+ * money between the company's own cash and bank accounts is neither in nor out.
+ */
+export async function moneyInOutByMonth(
+  client: PoolClient,
+  companyId: string,
+  q: { ledgerIds: string[]; from: string; to: string },
+): Promise<{ month: string; moneyIn: string; moneyOut: string }[]> {
+  const { rows } = await client.query<{ month: string; money_in: string; money_out: string }>(
+    `SELECT to_char(voucher_date, 'YYYY-MM') AS month,
+            COALESCE(sum(net) FILTER (WHERE net > 0), 0)::text AS money_in,
+            COALESCE(-sum(net) FILTER (WHERE net < 0), 0)::text AS money_out
+       FROM (SELECT voucher_id, voucher_date, sum(debit - credit) AS net
+               FROM posted_voucher_lines
+              WHERE company_id = $1 AND ledger_id = ANY($2::uuid[]) AND voucher_date BETWEEN $3::date AND $4::date
+              GROUP BY 1, 2) v
+      GROUP BY 1`,
+    [companyId, q.ledgerIds, q.from, q.to],
+  );
+  return rows.map((r) => ({ month: r.month, moneyIn: r.money_in, moneyOut: r.money_out }));
+}
+
 export interface MoneyBookDbRow {
   voucherId: string;
   date: string;
