@@ -14,6 +14,7 @@ import { useAppTranslation } from '../../../shared/i18n/index.js';
 import { useSessionStore } from '../../../shared/model/session.store.js';
 import { Button, PageHeader, Skeleton } from '../../../shared/ui/index.js';
 import { useVisibleNav } from '../../../widgets/app-shell/index.js';
+import { DashboardChart } from '../../../widgets/dashboard-charts/index.js';
 import { PapersByMonth } from '../../../widgets/papers-by-month/index.js';
 import { useDrillDown } from '../business/drillDown.js';
 import { TopListsCard } from '../business/TopListsCard.js';
@@ -34,9 +35,11 @@ const SHORTCUTS: { id: 'sale' | 'purchase' | 'item' | 'stock' | 'reports'; to: s
   { id: 'reports', to: '/reports', needs: 'reports.view', leaf: 'reports', icon: ChartNoAxesCombined },
 ];
 
+const CHARTS = ['salesVsLastYear', 'moneyInOut', 'topCustomers'] as const;
+
 /**
  * The home of an accountant's customer: send papers, see what is still missing and what must be sent again, then their own
- * sales and purchases in figures and a chart. Every part leaves itself out when the server withholds it.
+ * sales, purchases and money in figures and charts. Every part leaves itself out when the server withholds it.
  */
 export function PortalHome({ home }: { home: ClientHomeView }) {
   const { t, i18n } = useAppTranslation(['portal', 'dashboard']);
@@ -90,6 +93,12 @@ export function PortalHome({ home }: { home: ClientHomeView }) {
           <TrendCard links={links} locale={i18n.language} />
         </Suspense>
         <TopListsCard period="thisFy" />
+      </div>
+      {/* The third chart takes the whole row. */}
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:[&>:last-child:nth-child(odd)]:col-span-2">
+        {CHARTS.map((key) => (
+          <DashboardChart key={key} chart={key} period="thisFy" />
+        ))}
       </div>
       <SendPapersDialog open={sending !== null} onOpenChange={(open) => !open && setSending(null)} kind={sending?.kind} period={sending?.period} accountant={accountant} />
     </>

@@ -250,23 +250,26 @@ describe('what people use', () => {
 });
 
 describe('home page', () => {
-  const money = { currency: 'INR', monthlyRevenue: '7000.00', payingCustomers: 2, trials: 1, overdueAmount: '2000.00', overdueBills: 1, collectedThisMonth: '5000.00', byPlan: [{ planId: SUB, planName: 'Gold', customers: 2, monthlyRevenue: '7000.00' }] };
+  const money = { currency: 'INR', monthlyRevenue: '7000.00', payingCustomers: 2, trials: 1, overdueAmount: '2000.00', overdueBills: 1, collectedThisMonth: '5000.00', receivedByMonth: [{ month: '2026-11', amount: '3000.00' }, { month: '2026-12', amount: '5000.00' }], byPlan: [{ planId: SUB, planName: 'Gold', customers: 2, monthlyRevenue: '7000.00' }] };
 
   it('links each thing that needs attention to the list that deals with it, and shows the money', async () => {
     signInAs('platform');
-    serve({ 'GET /admin/home': { attention: [{ kind: 'bills_overdue', count: 1 }, { kind: 'firms_quiet', count: 3 }], money } });
+    serve({ 'GET /admin/home': { attention: [{ kind: 'bills_overdue', count: 1 }, { kind: 'firms_quiet', count: 3 }], money, busiestFirms: [{ id: FIRM, name: 'Shah and Co', changes: 1200 }] } });
     show('/');
     expect(await screen.findByRole('link', { name: '1 bill is overdue' })).toHaveAttribute('href', '/plans/bills?status=overdue');
     expect(screen.getByRole('link', { name: '3 accounting firms have gone quiet' })).toHaveAttribute('href', '/firms?health=quiet');
     expect(screen.getByText('₹7,000.00')).toBeInTheDocument();
+    expect(screen.getByRole('rowheader', { name: 'Dec 26' }).closest('tr')).toHaveTextContent('₹5,000.00');
+    expect(screen.getByRole('link', { name: 'Shah and Co' })).toHaveAttribute('href', `/firms/${FIRM}`);
+    expect(screen.getByText('1,200 saved')).toBeInTheDocument();
   });
 
   it('shows no money to those the server gives none, and asks nothing for a partner', async () => {
     signInAs('platform');
-    serve({ 'GET /admin/home': { attention: [], money: null } });
+    serve({ 'GET /admin/home': { attention: [], money: null, busiestFirms: null } });
     show('/');
     expect(await screen.findByText('Nothing needs you right now')).toBeInTheDocument();
-    expect(screen.queryByText('Monthly income')).not.toBeInTheDocument();
+    for (const hidden of ['Monthly income', 'Income by month', 'Busiest accounting firms']) expect(screen.queryByText(hidden)).not.toBeInTheDocument();
   });
 
   it('asks nothing of the home address for a partner', async () => {

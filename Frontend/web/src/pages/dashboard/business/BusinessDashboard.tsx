@@ -10,9 +10,11 @@ import { KpiRow } from './KpiRow.js';
 import { PeriodSelect } from './PeriodSelect.js';
 import { TopListsCard } from './TopListsCard.js';
 import { useBusinessSummary } from '../../../entities/dashboard/index.js';
+import { ChooseCardsButton } from '../../../features/choose-dashboard-cards/index.js';
 import { useAppTranslation } from '../../../shared/i18n/index.js';
 import { formatDate } from '../../../shared/lib/dates.js';
 import { Skeleton } from '../../../shared/ui/index.js';
+import { DashboardCards } from '../../../widgets/dashboard-charts/index.js';
 
 // The trend chart pulls in the charting library, so it loads after the first paint (T-4219).
 const TrendCard = lazy(() => import('./TrendCard.js').then((m) => ({ default: m.TrendCard })));
@@ -24,10 +26,11 @@ const ExpenseAnalysisCard = lazy(() =>
 );
 
 /**
- * The company Home business dashboard, parts 1 and 2 (T-2711, T-2712): period selector (kept in `?period=`), six KPI tiles, the monthly
- * trend, receivables/payables ageing, top lists, expense analysis and the GST snapshot. Nothing is shown when the server withheld every tile.
+ * The company Home business dashboard, parts 1 and 2 (T-2711, T-2712): period selector (kept in `?period=`), six KPI tiles, then
+ * the cards this person chose (T-2732): charts, monthly trend, ageing, top lists, expense analysis, GST snapshot. Nothing is shown when the server withheld every tile.
+ * `showTiles` is off on the client home, which has its own row of figures.
  */
-export function BusinessDashboard() {
+export function BusinessDashboard({ showTiles = true }: { showTiles?: boolean }) {
   const { t, i18n } = useAppTranslation('dashboard');
   const [params, setParams] = useSearchParams();
   const parsed = dashboardPeriodKey.safeParse(params.get('period'));
@@ -83,38 +86,49 @@ export function BusinessDashboard() {
           </h2>
           <p className="text-sm text-text-muted">{range ?? t('business.description')}</p>
         </div>
-        <PeriodSelect value={period} onChange={setPeriod} />
+        <div className="flex flex-wrap items-end gap-2">
+          <PeriodSelect value={period} onChange={setPeriod} />
+          <ChooseCardsButton dashboard="business" />
+        </div>
       </div>
-      <KpiRow
-        summary={data}
-        period={period}
-        isLoading={summary.isLoading}
-        isError={summary.isError}
-        onRetry={() => void summary.refetch()}
-        links={links}
-        locale={locale}
-      />
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-        {showTrend ? (
-          <Suspense fallback={<Skeleton className="h-80 w-full lg:col-span-2" />}>
-            <TrendCard links={links} locale={locale} />
-          </Suspense>
-        ) : null}
-        <AgeingCard
+      {showTiles ? (
+        <KpiRow
           summary={data}
+          period={period}
           isLoading={summary.isLoading}
           isError={summary.isError}
           onRetry={() => void summary.refetch()}
           links={links}
+          locale={locale}
         />
-      </div>
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <TopListsCard period={period} />
-        <Suspense fallback={<Skeleton className="h-80 w-full" />}>
-          <ExpenseAnalysisCard period={period} locale={locale} />
-        </Suspense>
-      </div>
-      <GstSnapshotCard />
+      ) : null}
+      <DashboardCards
+        dashboard="business"
+        period={period}
+        cards={{
+          trend: showTrend ? (
+            <Suspense fallback={<Skeleton className="h-80 w-full lg:col-span-2" />}>
+              <TrendCard links={links} locale={locale} />
+            </Suspense>
+          ) : null,
+          ageing: (
+            <AgeingCard
+              summary={data}
+              isLoading={summary.isLoading}
+              isError={summary.isError}
+              onRetry={() => void summary.refetch()}
+              links={links}
+            />
+          ),
+          topLists: <TopListsCard period={period} />,
+          expenses: (
+            <Suspense fallback={<Skeleton className="h-80 w-full" />}>
+              <ExpenseAnalysisCard period={period} locale={locale} />
+            </Suspense>
+          ),
+          gstReturn: <GstSnapshotCard />,
+        }}
+      />
     </section>
   );
 }
