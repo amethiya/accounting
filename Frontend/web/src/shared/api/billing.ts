@@ -1,5 +1,5 @@
-import { billingCheckoutResponse, billingOverview, entitlementsView } from '@books/shared';
-import type { BillingOverview, EntitlementsView } from '@books/shared';
+import { billingCheckoutResponse, billingOverview, clientFeeInvoicesResponse, clientFeeListResponse, entitlementsView } from '@books/shared';
+import type { BillingOverview, ClientFeeInvoicesRequest, ClientFeeListQuery, ClientFeeListResponse, EntitlementsView } from '@books/shared';
 
 import { apiFetch } from './client.js';
 
@@ -19,6 +19,14 @@ export async function cancelPlan(version: number): Promise<BillingOverview> {
 /** The address of the payment page for one unpaid bill. */
 export async function payBill(id: string): Promise<string> {
   return billingCheckoutResponse.parse(await apiFetch<unknown>(`/billing/invoices/${id}/checkout`, { method: 'POST', body: {} })).checkoutUrl;
+}
+
+/** M43: a partner's bills to its clients, seen from the partner's own company, and the draft sales invoices made from them. */
+export async function listClientFees(query: ClientFeeListQuery, signal?: AbortSignal): Promise<ClientFeeListResponse> {
+  return clientFeeListResponse.parse(await apiFetch<unknown>(`/billing/client-fees?status=${query.status}&page=${query.page}&pageSize=${query.pageSize}`, { signal }));
+}
+export async function invoiceClientFees(body: ClientFeeInvoicesRequest): Promise<number> {
+  return clientFeeInvoicesResponse.parse(await apiFetch<unknown>('/billing/client-fees/invoices', { method: 'POST', body })).created;
 }
 
 export const billingKeys = {

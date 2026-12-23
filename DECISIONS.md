@@ -1513,6 +1513,16 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - M44 · A duplicate client is looked for only among the firm's own clients, so one firm can never learn another firm's client list.
 - M44 · The admin portal sends `X-Scope` on every call and finds the scope itself when login returns none (an owner holds two roles). An account with no platform or partner role is refused and signed out.
 - M44 · For a CA firm or company scope the partner list is empty and one partner is 404, the same as `/partners`; no existence is disclosed.
+
+## M45/M46 platform staff and support access (2026-12-23)
+- M45 · Platform staff use the same member and invitation code as companies, firms and partners, as a fourth scope with no id. Nobody can change their own platform roles: only a Super Admin can manage a Super Admin, so the last one stepping down would lock everyone out.
+- M46 · Support asks first and names a reason; the company approves one named person, not "support" in general. The narrowest reading of Q-ROLE-11 A.
+- M46 · The 24 hours are also a database CHECK, and the window is looked up on every request, never cached, so ending it bites on the next request.
+- M46 · The window adds `*.view` keys for the books, reports and audit log, honoured on GET only. Exports stay closed, and so do profit figures (they need `reports.export`).
+- M46 · A company's accounting firm may answer only while nobody at the company can manage users. A partner and the platform never can, whatever permissions they hold, and nobody answers their own request.
+- M46 · Every request read under a window is one audit row in the company's own log, with the path and no query string (it may hold a searched name).
+- M46 · A Super Admin still holds every permission by role (PRD 2.2) and does not need a window. Not changed here.
+
 ## T-5201
 - T-5201 · `Frontend/mobile` is its own pnpm root linking the shared packages — as a workspace member its React 19 types broke the web portals' typecheck.
 - T-5201 · Wording, formats and brand defaults are read from `Frontend/web/src` through one file (`src/shared/webShared.ts`) — avoids a second copy of every error and status text.
@@ -1566,6 +1576,15 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-2105 · Backups are for whoever runs the server, set in `.env`, not a company screen — one file holds every company. Off until `BACKUP_PATH` and `BACKUP_KEY` are set.
 - T-2105 · Own file format on Node's AES-256-GCM (numbered chunks, scrypt key) — no new dependency, and a cut-short or reordered file is refused.
 - T-2105 · The outgoing mail folder is left out of backups — it holds one-time sign-in links. Restore refuses a database or folder that is not empty.
+
+## M43 partner to client billing (2026-12-23)
+- M43 · One set of plan, subscription and bill code with the acting scope as seller, instead of separate `/partner/plans` routes — one behaviour to test, and a partner sees only what it owns.
+- M43 · A partner may sell only features and limits that are in its own plan; plans made earlier stay valid and editable — a smaller own plan must not break clients already sold to.
+- M43 · Fees become draft invoices only, with GST from the service item the user picks — no tax rate is assumed and nothing is posted unseen.
+- M43 · Giving a plan to many clients is all or nothing, 100 at most — a half-done list is hard to notice.
+- M43 · The partner's own company is left out of the client list, and cannot be both a client and the company that invoices — a firm does not bill itself.
+- M43 · An unpaid first bill for an upgrade is not invoiced — the change starts only when it is paid.
+- M43 · The Client fees tab shows only in the partner's own company; the page opened elsewhere explains itself — the menu stays short for everyone else.
 
 ## T-2201 to T-2204
 - T-2201 · Plan edits reach customers already on the plan: features and limits at once, the price from the next bill — one plan, one meaning; make a new plan to keep old customers on old terms.

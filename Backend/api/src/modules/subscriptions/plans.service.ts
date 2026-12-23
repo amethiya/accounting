@@ -2,6 +2,7 @@ import type { PlanCreateRequest, PlanListQuery, PlanListResponse, PlanStatusRequ
 
 import type { BillingCtx } from './billing.types.js';
 import * as repo from './plans.repository.js';
+import { sellableBy } from './subscriptions.entitlements.js';
 import { AUDIT_ACTIONS } from '../../common/audit-contract.js';
 import { AppError } from '../../common/errors.js';
 import { recordOnAcrossScopes } from '../audit/audit.service.js';
@@ -63,8 +64,25 @@ function assertShape(ctx: BillingCtx, audience: PlanView['audience'], pricePerCl
   if (audience === 'company' && Number(pricePerClient) !== 0) throw new AppError('PLAN_PRICE_NOT_ALLOWED', undefined, { fieldIssues: { pricePerClient: [{ code: 'NOT_ALLOWED' }] } });
 }
 
+/**
+ * M43: a partner cannot sell what it has not bought. Only what this save adds is checked: when the partner later moves to a
+ * smaller plan, its old plans stay editable, and the plan check still gives a client no more than its partner has.
+ */
+async function assertOwned(ctx: BillingCtx, next: Pick<PlanCreateRequest, 'features' | 'limits'>, before?: PlanView): Promise<void> {
+  if (ctx.issuer.type !== 'partner') return;
+  const own = await sellableBy(ctx.client, ctx.issuer.id);
+  if (!own) return;
+  const feature = next.features.find((f) => !own.features.has(f) && !before?.features.includes(f));
+  if (feature) throw new AppError('PLAN_FEATURE_NOT_OWNED', { feature });
+  for (const { key, value } of next.limits) {
+    const max = own.limits.get(key);
+    if (max !== undefined && value > max && value !== before?.limits.find((l) => l.key === key)?.value) throw new AppError('PLAN_LIMIT_NOT_OWNED', { key, max });
+  }
+}
+
 export async function createPlan(ctx: BillingCtx, body: PlanCreateRequest): Promise<PlanView> {
   assertShape(ctx, body.audience, body.pricePerClient);
+  await assertOwned(ctx, body);
   const id = await repo.insert(ctx.client, ctx.issuer, body, ctx.actor.userId!);
   if (!id) throw new AppError('PLAN_CODE_TAKEN', undefined, { fieldIssues: { code: [{ code: 'ALREADY_EXISTS' }] } });
   await repo.replaceEntitlements(ctx.client, id, body.features, body.limits);
@@ -84,6 +102,7 @@ export async function updatePlan(ctx: BillingCtx, id: string, body: PlanUpdateRe
   const before = await lockPlan(ctx, id, body.version);
   if (before.status === 'archived') throw new AppError('PLAN_ARCHIVED');
   assertShape(ctx, before.audience, body.pricePerClient);
+  await assertOwned(ctx, body, before);
   await repo.update(ctx.client, id, body, ctx.actor.userId!);
   await repo.replaceEntitlements(ctx.client, id, body.features, body.limits);
   const plan = await getPlan(ctx, id);

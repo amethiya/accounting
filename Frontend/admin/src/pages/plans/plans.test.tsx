@@ -9,7 +9,7 @@ import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vite
 
 import { actionsFor } from './actionsFor.js';
 import { BillActions } from './BillActions.js';
-import { PlanEditorPage, PlansPage } from './index.js';
+import { CustomersPage, MyPlanPage, PlanEditorPage, PlanListPage } from './index.js';
 import { billStatus } from '../../entities/billing/index.js';
 import { i18n, initI18n } from '../../shared/i18n/index.js';
 import { useSessionStore } from '../../shared/model/session.store.js';
@@ -28,6 +28,8 @@ const bill: BillingInvoiceView = {
   issuedOn: '2026-12-01', dueOn: '2999-12-08', periodStart: '2026-12-01', periodEnd: '2026-12-31', basePrice: '1000.00', pricePerClient: '50.00', clientCount: 2, subtotal: '1100.00',
   taxLabel: null, taxRate: null, taxAmount: '0.00', total: '1100.00', currency: 'INR', paidOn: null, paidVia: null, paymentReference: null, voidReason: null, seller: { name: null, address: null, taxId: null },
 };
+
+const myBilling = (subscription: unknown) => ({ subscription, managedByPartner: null, offers: [], pickStarts: 'payment', paymentInstructions: null, onlinePayment: 'off' });
 
 let fetchMock: ReturnType<typeof vi.fn>;
 const posts = () => fetchMock.mock.calls.filter(([, init]) => ['POST', 'PUT'].includes((init as RequestInit | undefined)?.method ?? 'GET'));
@@ -49,6 +51,8 @@ function show(node: ReactNode, at = '/') {
 }
 
 beforeAll(async () => {
+  // jsdom has no pointer capture; the select box asks for it.
+  Element.prototype.hasPointerCapture = () => false;
   // jsdom has no scrollIntoView; the tab bar calls it.
   Element.prototype.scrollIntoView = () => undefined;
   await initI18n({ brand: TEST_BRAND });
@@ -60,28 +64,71 @@ beforeEach(() => {
 });
 afterEach(() => vi.unstubAllGlobals());
 
-describe('PlansPage', () => {
+describe('PlanListPage', () => {
   it('lists plans with their price for platform staff, and offers "New plan" only to someone who may create one', async () => {
     fetchMock.mockImplementation(() => Promise.resolve(jsonResponse(200, { items: [plan] })));
     signIn('platform', ['plans.view']);
-    show(<PlansPage />);
+    show(<PlanListPage />);
     expect((await screen.findAllByText(/per client a month/))[0]).toHaveTextContent(/1,000\.00 a month \+ .*50\.00 per client a month/);
     expect(screen.queryByRole('link', { name: 'New plan' })).not.toBeInTheDocument();
   });
 
-  it('shows a partner its own plan instead, and never asks for the seller list', async () => {
-    fetchMock.mockImplementation(() => Promise.resolve(jsonResponse(200, { subscription: null, managedByPartner: null, offers: [], pickStarts: 'payment', paymentInstructions: null, onlinePayment: 'off' })));
+  it('shows a partner the plans it sells, and what it pays on a separate page', async () => {
+    fetchMock.mockImplementation(() => Promise.resolve(jsonResponse(200, { items: [{ ...plan, name: 'Shop plan', audience: 'company' }] })));
     signIn('partner', ['plans.view']);
-    show(<PlansPage />);
-    expect(await screen.findByText('You have no plan yet')).toBeInTheDocument();
-    expect(fetchMock.mock.calls.map(([url]) => String(url)).every((url) => url.includes('/partner/billing/overview'))).toBe(true);
+    show(<PlanListPage />);
+    expect((await screen.findAllByText('Shop plan')).length).toBeGreaterThan(0);
+    expect(screen.getByRole('link', { name: 'What we pay' })).toHaveAttribute('href', '/plans/mine');
   });
 
   it('shows a refusal, not an empty list, without the permission', async () => {
     signIn('platform', []);
     fetchMock.mockImplementation(() => Promise.resolve(jsonResponse(200, { items: [] })));
-    show(<PlansPage />);
+    show(<PlanListPage />);
     expect(await screen.findByText("You can't open plans and billing")).toBeInTheDocument();
+  });
+});
+
+describe('MyPlanPage', () => {
+  it("shows a partner its own plan, and refuses platform staff", async () => {
+    fetchMock.mockImplementation(() => Promise.resolve(jsonResponse(200, myBilling(null))));
+    signIn('partner', ['plans.view']);
+    show(<MyPlanPage />);
+    expect(await screen.findByText('You have no plan yet')).toBeInTheDocument();
+    signIn('platform', ['plans.view']);
+    show(<MyPlanPage />);
+    expect((await screen.findAllByText("You can't open plans and billing")).length).toBeGreaterThan(0);
+  });
+});
+
+describe('Giving clients a plan (partner)', () => {
+  it('sends every ticked client in one request', async () => {
+    const user = userEvent.setup();
+    signIn('partner', ['plans.view', 'plans.edit']);
+    fetchMock.mockImplementation((url: string, init?: RequestInit) =>
+      Promise.resolve(
+        init?.method === 'POST'
+          ? jsonResponse(201, { created: 2 })
+          : String(url).includes('/candidates')
+            ? jsonResponse(200, { items: [{ type: 'company', id: id(51), name: 'Asha Stores' }, { type: 'company', id: id(52), name: 'Bala Traders' }], total: 2 })
+            : String(url).includes('/admin/plans')
+              ? jsonResponse(200, { items: [{ ...plan, name: 'Shop plan', audience: 'company', status: 'active', trialDays: 0 }] })
+              : jsonResponse(200, { data: [], page: 1, pageSize: 50, total: 0, totalPages: 0 }),
+      ),
+    );
+    show(<CustomersPage />);
+    await user.click((await screen.findAllByRole('button', { name: 'Give a plan' }))[0]!);
+    const dialog = await screen.findByRole('dialog');
+    await user.click(await within(dialog).findByLabelText(/Select all shown/));
+    expect(within(dialog).getByText('2 clients selected')).toBeInTheDocument();
+    await user.click(within(dialog).getByRole('button', { name: 'Give a plan' }));
+    expect(posts()).toHaveLength(0);
+    await user.click(within(dialog).getByRole('combobox'));
+    await user.click(await screen.findByRole('option', { name: /Shop plan/ }));
+    await user.click(within(dialog).getByRole('button', { name: 'Give a plan' }));
+    await waitFor(() => expect(posts()).toHaveLength(1));
+    expect(String(posts()[0]?.[0])).toContain('/admin/subscriptions/bulk');
+    expect(bodyOf(posts()[0])).toEqual({ subjectIds: [id(51), id(52)], planId: plan.id, start: 'bill_now' });
   });
 });
 
@@ -120,6 +167,32 @@ describe('PlanEditorPage', () => {
     await user.click(screen.getByRole('button', { name: 'Create draft' }));
     expect(await screen.findByText('saved plan')).toBeInTheDocument();
     expect(bodyOf(posts()[0])).toMatchObject({ code: 'firm', audience: 'partner', basePrice: '0', pricePerClient: '50.10', limits: [{ key: 'limit.companies', value: 25 }] });
+  });
+});
+
+describe('PlanEditorPage for a partner', () => {
+  it("sells to companies only, and holds back features its own plan lacks", async () => {
+    const user = userEvent.setup();
+    signIn('partner', ['plans.view', 'plans.create']);
+    const subscription = {
+      id: id(3), subject: bill.subject, plan: { id: plan.id, name: 'Firm', billingCycle: 'month' }, nextPlan: null, state: 'active', cancelled: false, readOnly: false, trialEndsAt: null,
+      currentPeriodStart: '2026-12-01', currentPeriodEnd: '2026-12-31', readOnlyFrom: null, amountDue: '0.00', version: 1, createdAt: '2026-12-01T00:00:00.000Z', usage: [], features: ['feature.sales'], invoices: [],
+    };
+    fetchMock.mockImplementation((_url: string, init?: RequestInit) => Promise.resolve(init?.method === 'POST' ? jsonResponse(201, plan) : jsonResponse(200, myBilling(subscription))));
+    show(
+      <Routes>
+        <Route path="/plans/new" element={<PlanEditorPage />} />
+        <Route path="/plans/:planId" element={<p>saved plan</p>} />
+      </Routes>,
+      '/plans/new',
+    );
+    expect((await screen.findAllByText('Not in your plan')).length).toBeGreaterThan(0);
+    expect(screen.queryByLabelText(/Price per client company/)).not.toBeInTheDocument();
+    await user.type(screen.getByLabelText(/^Name/), 'Shop');
+    await user.type(screen.getByLabelText(/Short code/), 'shop');
+    await user.click(screen.getByRole('button', { name: 'Create draft' }));
+    expect(await screen.findByText('saved plan')).toBeInTheDocument();
+    expect(bodyOf(posts()[0])).toMatchObject({ audience: 'company', features: ['feature.sales'] });
   });
 });
 

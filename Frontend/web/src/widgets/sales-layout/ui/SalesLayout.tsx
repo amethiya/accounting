@@ -1,7 +1,8 @@
 import { Plus, Receipt } from 'lucide-react';
 import { Link, Navigate, Outlet, useLocation } from 'react-router-dom';
 
-import { CREDIT_NOTES_PATH, INVOICES_PATH, NEW_INVOICE_PATH, NEW_RECURRING_PATH, RECURRING_PATH, salesListPath, salesNewPath, useSalesDefaults } from '../../../entities/sales-document/index.js';
+import { useIsHouseCompany } from '../../../entities/billing/index.js';
+import { CLIENT_FEES_PATH, CREDIT_NOTES_PATH, INVOICES_PATH, NEW_INVOICE_PATH, NEW_RECURRING_PATH, RECURRING_PATH, salesListPath, salesNewPath, useSalesDefaults } from '../../../entities/sales-document/index.js';
 import { useAppTranslation } from '../../../shared/i18n/index.js';
 import { Button, Can, PageHeader, TabNav, TabNavItem } from '../../../shared/ui/index.js';
 
@@ -14,6 +15,7 @@ export function SalesLayout() {
   const { t } = useAppTranslation(['sales', 'shell']);
   const { pathname } = useLocation();
   const features = useSalesDefaults().data?.features;
+  const isHouseCompany = useIsHouseCompany();
 
   if (pathname === '/sales' || pathname === '/sales/') {
     return <Navigate to={INVOICES_PATH} replace />;
@@ -29,6 +31,8 @@ export function SalesLayout() {
       // A credit note starts from a posted invoice, so its tab offers "New invoice".
       { path: CREDIT_NOTES_PATH, key: 'creditNotes', show: true, newPath: NEW_INVOICE_PATH, newKey: 'sales:list.new' },
       { path: RECURRING_PATH, key: 'recurring', show: features?.recurringInvoices === true, newPath: NEW_RECURRING_PATH, newKey: 'sales:recurring.list.new' },
+      // Only a partner's own company bills its clients' plan fees (M43).
+      { path: CLIENT_FEES_PATH, key: 'clientFees', show: isHouseCompany, newPath: NEW_INVOICE_PATH, newKey: 'sales:list.new' },
     ] as const
   ).filter((tab) => tab.show);
 

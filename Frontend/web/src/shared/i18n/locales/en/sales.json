@@ -8,7 +8,8 @@
       "orders": "Orders",
       "challans": "Challans",
       "creditNotes": "Credit notes",
-      "recurring": "Recurring"
+      "recurring": "Recurring",
+      "clientFees": "Client fees"
     }
   },
   "list": {
@@ -861,6 +862,43 @@
     "details": "Details",
     "notesTerms": "Notes and terms",
     "party": "Customer"
+  },
+  "clientFees": {
+    "what": "client fees",
+    "intro": "Bills you sent your clients for their plans. Turn them into GST invoices in these books.",
+    "show": "Show",
+    "status": {
+      "waiting": "Waiting for an invoice",
+      "invoiced": "Invoiced"
+    },
+    "col": {
+      "client": "Client",
+      "bill": "Bill",
+      "plan": "Plan",
+      "period": "Period",
+      "fee": "Fee before tax",
+      "invoice": "Invoice"
+    },
+    "billCancelled": "Bill cancelled: check this invoice",
+    "selection": "Selected bills",
+    "selected_one": "{{count}} bill selected",
+    "selected_other": "{{count}} bills selected",
+    "tooMany": "Select at most {{max}} bills at a time.",
+    "selectRow": "Select bill {{number}}, {{client}}",
+    "selectAll": "Select all bills on this page",
+    "item": "Service item for your fee",
+    "itemHint": "Its GST rate and SAC code go on every invoice.",
+    "itemRequired": "Choose an item.",
+    "itemService": "Choose a service, not goods.",
+    "make": "Make draft invoices",
+    "made_one": "{{count}} draft invoice made. Check it, then post it.",
+    "made_other": "{{count}} draft invoices made. Check them, then post them.",
+    "empty": {
+      "waiting": "No bills are waiting for an invoice",
+      "invoiced": "No client bill has an invoice yet"
+    },
+    "notHouseTitle": "This company doesn't bill clients for plans",
+    "notHouseBody": "An accounting firm chooses its own company in the admin portal, under Plans, Billing settings."
   },
   "share": {
     "button": "Share",

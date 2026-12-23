@@ -6,7 +6,8 @@
     "plans": "Plans",
     "customers": "Customers",
     "bills": "Bills",
-    "settings": "Billing settings"
+    "settings": "Billing settings",
+    "mine": "What we pay"
   },
   "noAccess": {
     "title": "You can't open plans and billing",
@@ -95,7 +96,8 @@
     "all": "All",
     "empty": "No plans yet",
     "emptyHint": "Create a plan, set its price, then put it on sale.",
-    "draftHint": "Draft plans can't be given to anyone. Open one, check its price and put it on sale."
+    "draftHint": "Draft plans can't be given to anyone. Open one, check its price and put it on sale.",
+    "partnerEmptyHint": "Create a plan for your clients, set your own price, then put it on sale."
   },
   "editor": {
     "newTitle": "New plan",
@@ -146,7 +148,8 @@
       "price": "Enter an amount such as 999 or 999.50.",
       "trial": "Enter a number from 0 to 90.",
       "limit": "Enter a whole number, or leave it empty."
-    }
+    },
+    "notOwned": "Not in your plan"
   },
   "customers": {
     "give": "Give a plan",
@@ -288,10 +291,15 @@
     "saved": "Billing settings saved",
     "daysError": "Enter a whole number in the allowed range.",
     "taxError": "Fill in both the name and the rate, or neither.",
-    "newBills": "Changes apply to new bills only."
+    "newBills": "Changes apply to new bills only.",
+    "house": "Tax invoices for your fees",
+    "houseHint": "Choose your own firm's company in this app. Your bills to clients can then become GST invoices in its books.",
+    "houseLabel": "Your own company",
+    "houseNext": "Then open that company in the books app, go to Sales, and choose Client fees.",
+    "houseClear": "Remove the company"
   },
   "mine": {
-    "title": "My plan and bills",
+    "title": "What we pay",
     "description": "The plan your firm pays for, and what you use of it.",
     "none": "You have no plan yet",
     "noneHint": "Nothing is limited and nothing is billed. We will contact you when a plan starts.",
@@ -308,5 +316,19 @@
     "testNote": "Online payment is in test mode: no real money moves.",
     "cancel": "Cancel plan",
     "waiting": "Your plan starts when bill {{number}} is paid."
+  },
+  "partnerDescription": "Your plans for your clients, who has which plan, and the bills you sent them.",
+  "clients": {
+    "title": "Give clients a plan",
+    "search": "Find a client",
+    "legend": "Clients without a plan",
+    "none": "Every client already has a plan.",
+    "noPlans": "None of your plans is on sale. Put one on sale first.",
+    "all": "Select all shown ({{shown}} of {{total}} without a plan)",
+    "picked_one": "{{count}} client selected",
+    "picked_other": "{{count}} clients selected",
+    "tooMany": "Select at most {{max}} at a time.",
+    "given_one": "{{count}} client got the plan",
+    "given_other": "{{count}} clients got the plan"
   }
 }

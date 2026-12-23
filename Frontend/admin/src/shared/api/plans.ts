@@ -6,6 +6,7 @@ import {
   billingSettingsView,
   planListResponse,
   planView,
+  subscriptionBulkCreateResponse,
   subscriptionCandidateResponse,
   subscriptionDetail,
   subscriptionListResponse,
@@ -21,6 +22,8 @@ import type {
   PlanCreateRequest,
   PlanUpdateRequest,
   PlanView,
+  SubscriptionBulkCreateRequest,
+  SubscriptionCandidateResponse,
   SubscriptionChangePlanRequest,
   SubscriptionCreateRequest,
   SubscriptionDetail,
@@ -68,6 +71,13 @@ export async function listSubscriptions(params: PageParams & { state?: Subscript
 }
 export async function listPlanCandidates(subjectType: PlanAudience, search: string, signal?: AbortSignal): Promise<SubscriptionSubject[]> {
   return subscriptionCandidateResponse.parse(await get(`/admin/subscriptions/candidates?${queryOf({ subjectType, search })}`, signal)).items;
+}
+/** A partner's clients without a plan, up to 100 at a time, with how many there are in all. */
+export async function listClientsWithoutPlan(search: string, signal?: AbortSignal): Promise<SubscriptionCandidateResponse> {
+  return subscriptionCandidateResponse.parse(await get(`/admin/subscriptions/candidates?${queryOf({ subjectType: 'company', search, limit: 100 })}`, signal));
+}
+export async function givePlanToClients(body: SubscriptionBulkCreateRequest): Promise<number> {
+  return subscriptionBulkCreateResponse.parse(await post('/admin/subscriptions/bulk', body)).created;
 }
 export async function getSubscription(id: string, signal?: AbortSignal): Promise<SubscriptionDetail> {
   return subscriptionDetail.parse(await get(`/admin/subscriptions/${id}`, signal));

@@ -112,6 +112,9 @@ export const isFirmTasksRoute = (r: EnumeratedRoute): boolean => r.url === '/api
 export const isPartnerOnboardingRoute = (r: EnumeratedRoute): boolean =>
   r.url.startsWith('/api/v1/admin/partners') || r.url.startsWith('/api/v1/partners/:partnerId/') || r.url === '/api/v1/ca-firms/:firmId/clients/bulk';
 
+/** `rbac-matrix-platform-staff.test.ts` — M45/M46: the platform's own staff, and support access with consent. */
+export const isPlatformStaffOrSupportRoute = (r: EnumeratedRoute): boolean =>
+  /^\/api\/v1\/platform\/(members|invitations|assignable-roles)(\/|$)/.test(r.url) || r.url.includes('/support-access');
 /** `rbac-matrix-website-leads.test.ts` — T-5002, the public demo form and the platform list. */
 export const isWebsiteLeadsRoute = (r: EnumeratedRoute): boolean => r.url.includes('/website-leads');
 
@@ -171,12 +174,15 @@ export const ALL_ROUTE_PARTITIONS: RoutePartition[] = [
   { name: 'masters-b (parties/items)', predicate: isMastersPartiesOrItemsRoute },
   { name: 'masters-c (bank-accounts/tax-rates)', predicate: isMastersBankAccountsOrTaxRatesRoute },
   { name: 'masters-d (hsn-codes/expense-categories)', predicate: isMastersHsnCodesOrExpenseCategoriesRoute },
+  { name: 'partners (onboarding/people/bulk clients)', predicate: isPartnerOnboardingRoute },
+  { name: 'platform staff and support access', predicate: isPlatformStaffOrSupportRoute },
+  { name: 'billing-a (plans/subscriptions)', predicate: isPlansAndSubscriptionsRoute },
+  { name: 'billing-b (bills/settings/own billing)', predicate: isBillingRoute },
   { name: 'fixed-assets', predicate: isFixedAssetsRoute },
   { name: 'loans', predicate: isLoansRoute },
   { name: 'crm', predicate: isCrmRoute },
   { name: 'files (company file store)', predicate: isFilesRoute },
   { name: 'firm-tasks (practice/tasks)', predicate: isFirmTasksRoute },
-  { name: 'partners (onboarding/people/bulk clients)', predicate: isPartnerOnboardingRoute },
   { name: 'website-leads', predicate: isWebsiteLeadsRoute },
   { name: 'tds-reads', predicate: isTdsReadRoute },
   { name: 'tds-writes', predicate: isTdsWriteRoute },
@@ -184,8 +190,6 @@ export const ALL_ROUTE_PARTITIONS: RoutePartition[] = [
   { name: 'sales-share (share/public shared invoice)', predicate: isSalesShareRoute },
   { name: 'year-end (financial years)', predicate: isYearEndRoute },
   { name: 'tax-papers (ITR pack/reports/practice board)', predicate: isTaxPapersRoute },
-  { name: 'billing-a (plans/subscriptions)', predicate: isPlansAndSubscriptionsRoute },
-  { name: 'billing-b (bills/settings/own billing)', predicate: isBillingRoute },
   { name: 'planning (approval rules/budgets/cost centres)', predicate: isPlanningRoute },
   { name: 'company-groups (group reports)', predicate: isCompanyGroupsRoute },
   { name: 'assistant', predicate: isAssistantRoute },

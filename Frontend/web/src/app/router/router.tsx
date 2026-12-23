@@ -64,6 +64,7 @@ const loadPurchaseDebitNotes = () => import('../../pages/purchase-debit-notes/in
 const loadPurchaseOrder = () => import('../../pages/purchase-order/index.js');
 const loadPurchaseOrders = () => import('../../pages/purchase-orders/index.js');
 const loadReports = () => import('../../pages/reports/index.js');
+const loadSalesClientFees = () => import('../../pages/sales-client-fees/index.js');
 const loadSharedInvoice = () => import('../../pages/shared-invoice/index.js');
 const loadSalesCreditNote = () => import('../../pages/sales-credit-note/index.js');
 const loadSalesCreditNotes = () => import('../../pages/sales-credit-notes/index.js');
@@ -221,6 +222,7 @@ const PurchaseDebitNotesPage = page(loadPurchaseDebitNotes, 'PurchaseDebitNotesP
 const PurchaseOrderPage = page(loadPurchaseOrder, 'PurchaseOrderPage');
 const PurchaseOrdersPage = page(loadPurchaseOrders, 'PurchaseOrdersPage');
 const SalesCreditNotePage = page(loadSalesCreditNote, 'SalesCreditNotePage');
+const SalesClientFeesPage = page(loadSalesClientFees, 'SalesClientFeesPage');
 const SalesCreditNotesPage = page(loadSalesCreditNotes, 'SalesCreditNotesPage');
 const SalesChallanPage = page(loadSalesDocuments, 'SalesChallanPage');
 const SalesChallansPage = page(loadSalesDocuments, 'SalesChallansPage');
@@ -354,6 +356,7 @@ const router = createBrowserRouter([
               { path: 'challans', element: <SalesChallansPage /> },
               { path: 'credit-notes', element: <SalesCreditNotesPage /> },
               { path: 'recurring', element: <SalesRecurringListPage /> },
+              { path: 'client-fees', element: <SalesClientFeesPage /> },
             ],
           },
           {

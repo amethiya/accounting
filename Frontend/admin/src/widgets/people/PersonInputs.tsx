@@ -10,7 +10,7 @@ export interface PersonInputsProps {
 
 /** Name, e-mail and mobile of the person being invited. */
 export function PersonInputs({ value, errors, onChange }: PersonInputsProps) {
-  const { t } = useAppTranslation('partners');
+  const { t } = useAppTranslation('people');
   return (
     <>
       <FormField label={t('person.fullName')} required {...(errors.fullName ? { error: errors.fullName } : {})}>

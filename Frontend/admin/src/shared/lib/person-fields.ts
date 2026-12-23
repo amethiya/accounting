@@ -16,7 +16,7 @@ export function checkPerson(person: PersonFields): PersonErrors {
   const errors: PersonErrors = {};
   for (const field of ['fullName', 'email', 'phone'] as const) {
     if (createInvitationBody.shape[field].safeParse(person[field].trim()).success) continue;
-    errors[field] = person[field].trim() === '' ? i18n.t('validation:code.REQUIRED') : i18n.t(`partners:person.invalid.${field}`);
+    errors[field] = person[field].trim() === '' ? i18n.t('validation:code.REQUIRED') : i18n.t(`people:person.invalid.${field}`);
   }
   return errors;
 }

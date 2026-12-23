@@ -1,5 +1,6 @@
 import type {
-  BillingInvoiceListQuery, BillingInvoiceListResponse, BillingInvoiceView, BillingMarkPaidRequest, BillingSettingsRequest, BillingSettingsView, SubscriptionCandidateQuery,
+  BillingInvoiceListQuery, BillingInvoiceListResponse, BillingInvoiceView, BillingMarkPaidRequest, BillingSettingsRequest, BillingSettingsView, SubscriptionBulkCreateRequest,
+  SubscriptionBulkCreateResponse, SubscriptionCandidateQuery,
   SubscriptionCandidateResponse, SubscriptionChangePlanRequest, SubscriptionCreateRequest, SubscriptionDetail, SubscriptionListQuery, SubscriptionListResponse, SubscriptionSummary,
 } from '@books/shared';
 import { Decimal } from 'decimal.js';
@@ -219,9 +220,9 @@ export async function listSubscriptions(ctx: BillingCtx, q: SubscriptionListQuer
 }
 
 export async function listCandidates(ctx: BillingCtx, q: SubscriptionCandidateQuery): Promise<SubscriptionCandidateResponse> {
-  if (ctx.issuer.type === 'partner' && q.subjectType === 'partner') return { items: [] };
-  const rows = await repo.listCandidates(ctx.client, ctx.issuer, q.subjectType, q.search ? `%${escapeLike(q.search)}%` : null);
-  return { items: rows.map((r) => ({ type: q.subjectType, id: r.id, name: r.name })) };
+  if (ctx.issuer.type === 'partner' && q.subjectType === 'partner') return { items: [], total: 0 };
+  const { rows, total } = await repo.listCandidates(ctx.client, ctx.issuer, q.subjectType, q.search ? `%${escapeLike(q.search)}%` : null, q.limit);
+  return { items: rows.map((r) => ({ type: q.subjectType, id: r.id, name: r.name })), total };
 }
 
 export async function getSubscription(ctx: BillingCtx, id: string): Promise<SubscriptionDetail> {
@@ -247,6 +248,13 @@ export async function createSubscription(ctx: BillingCtx, body: SubscriptionCrea
   await audit(ctx, AUDIT_ACTIONS.SUBSCRIPTION_CREATED, 'subscription', id, { customer: row.subject_name, plan: plan.name, start: trialDays === null ? 'bill_now' : 'trial', trialDays }, companyOf(row));
   if (period) await issueBill(ctx, row, plan.id, 'period', period);
   return getSubscription(ctx, id);
+}
+
+/** M43: the same plan for many client companies, in one transaction: a partner with hundreds of clients does not add them one by one. */
+export async function createSubscriptions(ctx: BillingCtx, body: SubscriptionBulkCreateRequest): Promise<SubscriptionBulkCreateResponse> {
+  // One order for everybody, so two people doing this at once wait for each other instead of deadlocking.
+  for (const subjectId of [...body.subjectIds].sort()) await createSubscription(ctx, { subjectType: 'company', subjectId, planId: body.planId, start: body.start });
+  return { created: body.subjectIds.length };
 }
 
 /**
@@ -393,7 +401,7 @@ export async function voidBill(ctx: BillingCtx, id: string, reason: string): Pro
 
 // --------------------------------------------------------------- seller: settings
 
-function toSettingsView(ctx: BillingCtx, row: repo.SettingsRow): BillingSettingsView {
+async function toSettingsView(ctx: BillingCtx, row: repo.SettingsRow): Promise<BillingSettingsView> {
   return {
     numberPrefix: row.number_prefix,
     paymentTermsDays: row.payment_terms_days,
@@ -405,6 +413,7 @@ function toSettingsView(ctx: BillingCtx, row: repo.SettingsRow): BillingSettings
     taxRate: row.tax_rate,
     paymentInstructions: row.payment_instructions,
     onlinePayment: ctx.issuer.type === 'platform' ? onlinePaymentMode() : 'off',
+    houseCompany: row.house_company_id ? { id: row.house_company_id, name: await repo.companyName(ctx.client, row.house_company_id) } : null,
     version: row.version,
   };
 }
@@ -417,6 +426,10 @@ export async function getSettings(ctx: BillingCtx): Promise<BillingSettingsView>
 export async function updateSettings(ctx: BillingCtx, body: BillingSettingsRequest): Promise<BillingSettingsView> {
   const row = await repo.getSettings(ctx.client, ctx.issuer, true);
   if (row.version !== body.version) throw new AppError('BILLING_SETTINGS_VERSION_CONFLICT');
+  if (body.houseCompanyId !== null && body.houseCompanyId !== row.house_company_id) {
+    const house = ctx.issuer.type === 'partner' ? await repo.findHouseCompany(ctx.client, ctx.issuer.id, body.houseCompanyId) : null;
+    if (!house) throw new AppError('BILLING_HOUSE_COMPANY_INVALID', undefined, { fieldIssues: { houseCompanyId: [{ code: 'NOT_ALLOWED' }] } });
+  }
   await repo.updateSettings(
     ctx.client,
     row.id,
@@ -430,6 +443,7 @@ export async function updateSettings(ctx: BillingCtx, body: BillingSettingsReque
       tax_label: body.taxLabel,
       tax_rate: body.taxRate,
       payment_instructions: body.paymentInstructions,
+      house_company_id: body.houseCompanyId,
     },
     ctx.actor.userId!,
   );
@@ -439,6 +453,7 @@ export async function updateSettings(ctx: BillingCtx, body: BillingSettingsReque
     taxLabel: body.taxLabel,
     taxRate: body.taxRate,
     previousTaxRate: row.tax_rate,
+    houseCompanyId: body.houseCompanyId,
   });
   return getSettings(ctx);
 }

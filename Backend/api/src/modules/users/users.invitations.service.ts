@@ -38,17 +38,23 @@ const REVOKE_KEY: PermissionKey = 'users.edit';
 const MAX_SENDS = 10;
 const SORT: Record<string, string> = { createdAt: 'created_at', email: 'email', expiresAt: 'expires_at' };
 
+/** What the invited person is joining. The platform has no tenant row: its name is the default brand's, and it is always open. */
+export async function describeInvitedScope(client: PoolClient, kind: MemberScope['kind'], id: string): Promise<{ name: string; active: boolean } | null> {
+  if (kind === 'platform') return { name: (await brandingService.getScopeBrand(client, 'platform', null)).name, active: true };
+  return describeScope(client, { scopeType: kind, scopeId: id });
+}
+
 // ----------------------------------------------------------------- views
 
 async function toViews(client: PoolClient, scope: MemberScope, rows: repo.InvitationRow[]): Promise<Invitation[]> {
   if (rows.length === 0) return [];
-  const summary = await describeScope(client, { scopeType: scope.kind, scopeId: scope.id });
+  const summary = await describeInvitedScope(client, scope.kind, scope.id);
   const roles = new Map((await rbacService.getRolesByIds(client, [...new Set(rows.flatMap((row) => row.roleIds))])).map((role) => [role.id, role]));
   const people = new Map((await authService.getUserBasics(rows.map((row) => row.invitedBy))).map((person) => [person.id, person]));
   return rows.map((row) => ({
     id: row.id,
     scopeType: row.scopeType,
-    scopeId: row.scopeId,
+    scopeId: row.scopeType === 'platform' ? null : row.scopeId,
     scopeName: summary?.name ?? '',
     email: row.email,
     fullName: row.fullName,
@@ -93,7 +99,7 @@ async function queueInvitationMail(
   token: string,
   inviterUserId: string,
 ): Promise<void> {
-  const summary = await describeScope(client, { scopeType: scope.kind, scopeId: scope.id });
+  const summary = await describeInvitedScope(client, scope.kind, scope.id);
   const [inviter] = await authService.getUserBasics([inviterUserId]);
   const roleNames = (await rbacService.getRolesByIds(client, [...row.roleIds, ...(row.companion?.roleIds ?? [])])).map((role) => role.name);
   const message = renderInvitationEmail({
@@ -105,7 +111,7 @@ async function queueInvitationMail(
     roleNames,
     locale: row.locale,
     expiresAt: row.expiresAt,
-    brand: await brandingService.getScopeBrand(client, scope.kind, scope.id),
+    brand: await brandingService.getScopeBrand(client, scope.kind, scope.ref.scopeId),
   });
   const job = { kind: 'invitation' as const, invitationId: row.id, tokenHash: row.tokenHash, message };
   afterCommit(client, async () => {

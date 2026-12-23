@@ -80,10 +80,10 @@ Uncommitted work (T-0901, T-0902, T-1001, T-1002 backend; T-0807, T-0705, T-0706
 | M40 | Review pipeline (submit, review, post) [[Review Pipeline]] | T1 | **Done (E2E)** | `modules/review` (6 routes, registry, repository), `accounting.review-adapter.ts`, `packages/shared/src/review`, migration 0019. Built, uncommitted, `reviewer` stopped mid-review | Re-run reviewer on T-1001/T-1002; T-1003 reads/comments, T-1004 bulk approve, T-1005 author web | M0.4, M3, M4, M39, M45 | T-1001, T-1002 built; T-1003–T-1005 planned |
 | M41 | Practice review queue [[Practice Review Queue]] | T1 | **Done (E2E)** | Nothing (tickets written) | Queue API, inbox web, submissions/approvals web | M3, M39, M40 | T-1101–T-1103 |
 | M42 | Client portal experience [[Client Portal]] | T2 | **Done (E2E)** | `modules/client-requests` (requests, thread, files, practice queue; migrations 0032, 0033) and `modules/client-portal` (home API); web Requests & queries, raise dialog, practice Client requests, client home, My submissions edited chip and quick view | Notifications on new requests (M16); full document vault (M17); partner branding (M27/M44) | M4, M40, M41, M39, M17 | — |
-| M43 | Partner to client billing [[Partner Client Billing]] | T2 | **Planned** | Nothing | Everything | M26 | — |
-| M44 | White-label partner onboarding [[Partner Onboarding]] | T2 | **In progress** | `modules/partners` (onboard, list, detail, address check), partner people and invitations in `modules/users`, bulk clients in `modules/tenancy` (migration 0048); admin `/partners`, `/partners/new`, `/partners/:id` | Plan at onboarding (M26), custom domain | M27, M26, M39 | — |
+| M43 | Partner to client billing [[Partner Client Billing]] | T2 | **Built, in review** | `modules/subscriptions` with the partner as seller, bulk assignment, `billing.fees.*` (migration 0069); admin `/plans/*` for partners; web `/sales/client-fees` | Reviewer pass, browser test, real payment company | M26 | — |
+| M44 | White-label partner onboarding [[Partner Onboarding]] | T2 | **In progress** | `modules/partners` (onboard, list, detail, address check), partner people and invitations in `modules/users`, bulk clients in `modules/tenancy` (migration 0048); admin `/partners`, `/partners/new`, `/partners/:id`, with a plan step | Custom domain | M27, M26, M39 | — |
 | M45 | Company and user management [[Company and User Management]] | T1 | **Done (E2E)** | Backend done and reviewed: `modules/users` (members, roles, invitations, `/me/profile`), company profile API with logo. Web partially built (uncommitted): `accept-invite`, `settings-company`, `settings-users`, `member-directory`, invite/role features | T-0705 users/team web and T-0706 company-profile web to finish and review | M0.1–M0.3, M38, M39 | T-0701–T-0704, T-0708 done; T-0705, T-0706 in progress |
-| M46 | Admin portal core [[Admin Portal Core]] | T2 | **Planned** | Admin shell: login, platform overview, ComingSoon pages | Global settings, tax library, support access, usage | M26 | — |
+| M46 | Admin portal core [[Admin Portal Core]] | T2 | **In progress** | Admin shell, platform overview and usage; platform staff in `modules/users`; `modules/support-access` (migration 0068); admin `/platform-users`, `/support-access`; web Settings › Access | Global settings, tax library | M26 | — |
 | M47 | ITR working papers [[ITR Working Papers]] | T1 | **Built, in review** | Excel workbook, statement category and interest summaries | Browser test | M9, M11, M2 | — |
 | M48 | Custom roles and partner role policy [[Custom Roles]] | T3 | **Planned** | RBAC engine supports role rows; no custom-role UI/API | Role builder, partner policy | M0.2, M26 | — |
 | M49 | Payment tracking (outstanding, ageing, reminders) [[Payment Tracking]] | T1 | **Done (E2E)** | Receivables, payables, due dates (four ageing buckets, as-at date, On account column), reminder emails with log, template and too-soon guard, in-app follow-ups with nav badge; migration 0031; web `/outstanding/*`. Reviewer PASS T-1710, T-1712, T-1725, T-1727; uncommitted | Automatic reminders and default wording (Q-RPT-02 open); WhatsApp links (M23); notification centre (M16) | M5, M6, M8, M9 | T-1710, T-1712, T-1725, T-1727 |
@@ -102,7 +102,7 @@ The product owner's stated priorities, mapped to features.
 
 ### Subscription model and entitlements
 - [[Subscriptions]] (M26): **Built 2026-12-23, not yet reviewed or merged.** Plans, plan checks, limits, trials, bills and a test payment gateway. As built: `docs/features/subscriptions-entitlements/v2.md`.
-- [[Partner Client Billing]] (M43) and [[Admin Portal Core]] (M46, plan screens): Planned. Admin `/plans` is a ComingSoon page.
+- [[Partner Client Billing]] (M43): partners use the same Plans screens as the platform, as the seller.
 - Gap: the web shows no locked-with-upgrade state yet ([[Permission-Aware UI]] only does role-hidden).
 
 ### Role-based access
@@ -127,7 +127,7 @@ The product owner's stated priorities, mapped to features.
 
 ### White-labelling
 - [[Branding]] (M27): **Done** (step 23, 2026-10-29). DB brands, management API and admin screen, host-based resolution in both portals, branded invitation emails and PDF footers. No custom domains or SSL.
-- [[Partner Onboarding]] (M44), [[Partner Client Billing]] (M43), domains: Planned.
+- [[Partner Onboarding]] (M44) and [[Partner Client Billing]] (M43): built, in review. Custom domains: Planned.
 
 ### Accounting features
 - Built: [[Masters]], [[Accounting]] vouchers (journal, payment, receipt, contra), period lock, books start, number series ([[Company Settings and Number Series]], backend), statement posting API, review pipeline backend ([[Review Pipeline]], unreviewed).

@@ -1,10 +1,11 @@
 import type {
   BillingChoosePlanRequest, BillingInvoiceListQuery, BillingMarkPaidRequest, BillingSettingsRequest, BillingVoidRequest, PlanCreateRequest, PlanListQuery, PlanStatusRequest, PlanUpdateRequest,
-  SubscriptionCandidateQuery, SubscriptionChangePlanRequest, SubscriptionCreateRequest, SubscriptionExtendTrialRequest, SubscriptionListQuery, SubscriptionVersionRequest,
+  ClientFeeInvoicesRequest, ClientFeeListQuery, SubscriptionBulkCreateRequest, SubscriptionCandidateQuery, SubscriptionChangePlanRequest, SubscriptionCreateRequest, SubscriptionExtendTrialRequest, SubscriptionListQuery, SubscriptionVersionRequest,
 } from '@books/shared';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 
 import * as customer from './billing.customer.js';
+import * as fees from './billing.fees.service.js';
 import * as payments from './billing.payments.js';
 import * as billing from './billing.service.js';
 import { PLATFORM, type BillingActor, type BillingCtx, type Subject } from './billing.types.js';
@@ -12,16 +13,22 @@ import * as plans from './plans.service.js';
 import { getEntitlements as entitlementsOf } from './subscriptions.entitlements.js';
 import { AppError } from '../../common/errors.js';
 import { HTTP_STATUS } from '../../common/http.js';
+import { salesCtxOf } from '../sales/sales.documents.controller.js';
 
 /** T-2201..T-2204: HTTP translation. Bodies, queries and ids are already validated by the route schemas. */
 const actorOf = (request: FastifyRequest): BillingActor => ({ userId: request.auth!.userId, ip: request.ip, requestId: request.id });
 const idOf = (request: FastifyRequest): string => (request.params as { id: string }).id;
 
-/** The seller's side: platform staff only. A partner holds the same permission keys for its own plans (M43), so the scope must be checked here. */
+/**
+ * The seller's side: the platform, or a partner selling to its own clients (M43). Everything below works on the plans,
+ * customers and bills of the seller the caller acts for. Any other scope is refused here, whatever keys the role holds.
+ */
 function sellerOf(request: FastifyRequest): BillingCtx {
   if (!request.pg || !request.auth || !request.tenancy) throw new AppError('TENANCY_SCOPE_REQUIRED');
-  if (request.tenancy.scopeType !== 'platform') throw new AppError('TENANCY_SCOPE_FORBIDDEN');
-  return { client: request.pg, issuer: PLATFORM, actor: actorOf(request) };
+  const { scopeType, partnerId } = request.tenancy;
+  if (scopeType === 'platform') return { client: request.pg, issuer: PLATFORM, actor: actorOf(request) };
+  if (scopeType === 'partner' && partnerId) return { client: request.pg, issuer: { type: 'partner', id: partnerId }, actor: actorOf(request) };
+  throw new AppError('TENANCY_SCOPE_FORBIDDEN');
 }
 
 /** The customer's side: always the company or partner the caller is acting in. */
@@ -61,6 +68,9 @@ export const getSubscription = async (request: FastifyRequest, reply: FastifyRep
 export const createSubscription = async (request: FastifyRequest, reply: FastifyReply) => {
   await reply.status(HTTP_STATUS.CREATED).send(await billing.createSubscription(sellerOf(request), request.body as SubscriptionCreateRequest));
 };
+export const createSubscriptions = async (request: FastifyRequest, reply: FastifyReply) => {
+  await reply.status(HTTP_STATUS.CREATED).send(await billing.createSubscriptions(sellerOf(request), request.body as SubscriptionBulkCreateRequest));
+};
 export const changePlan = async (request: FastifyRequest, reply: FastifyReply) => ok(reply, await billing.changePlan(sellerOf(request), idOf(request), request.body as SubscriptionChangePlanRequest));
 export const cancel = async (request: FastifyRequest, reply: FastifyReply) => ok(reply, await billing.cancel(sellerOf(request), idOf(request), versionOf(request)));
 export const resume = async (request: FastifyRequest, reply: FastifyReply) => ok(reply, await billing.resume(sellerOf(request), idOf(request), versionOf(request)));
@@ -78,6 +88,12 @@ export const markPaid = async (request: FastifyRequest, reply: FastifyReply) => 
 export const voidBill = async (request: FastifyRequest, reply: FastifyReply) => ok(reply, await billing.voidBill(sellerOf(request), idOf(request), (request.body as BillingVoidRequest).reason));
 export const getSettings = async (request: FastifyRequest, reply: FastifyReply) => ok(reply, await billing.getSettings(sellerOf(request)));
 export const updateSettings = async (request: FastifyRequest, reply: FastifyReply) => ok(reply, await billing.updateSettings(sellerOf(request), request.body as BillingSettingsRequest));
+
+// a partner's fees, seen from its own company
+export const listClientFees = async (request: FastifyRequest, reply: FastifyReply) => ok(reply, await fees.listClientFees(await salesCtxOf(request), request.query as ClientFeeListQuery));
+export const invoiceClientFees = async (request: FastifyRequest, reply: FastifyReply) => {
+  await reply.status(HTTP_STATUS.CREATED).send(await fees.invoiceClientFees(await salesCtxOf(request), request.body as ClientFeeInvoicesRequest));
+};
 
 /** The same five actions for a company (`/billing`) and a partner (`/partner/billing`). */
 export function customerHandlers(type: Subject['type']) {

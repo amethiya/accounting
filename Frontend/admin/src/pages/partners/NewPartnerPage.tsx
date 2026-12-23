@@ -5,15 +5,18 @@ import { Check, Handshake } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
+import { BILLING_KEY, usePlanText } from '../../entities/billing/index.js';
 import { useInvalidatePartners, usePartnerList } from '../../entities/partner/index.js';
-import { ApiError, checkPartnerSlug, onboardPartner } from '../../shared/api/index.js';
+import { ApiError, checkPartnerSlug, listPlans, onboardPartner } from '../../shared/api/index.js';
 import { translateApiError, useAppTranslation } from '../../shared/i18n/index.js';
 import { checkPerson, EMPTY_PERSON, trimPerson } from '../../shared/lib/person-fields.js';
 import type { PersonErrors } from '../../shared/lib/person-fields.js';
-import { Alert, Button, DescriptionList, EmptyState, FormField, Input, PageContainer, PageHeader, SectionCard, Spinner, cn } from '../../shared/ui/index.js';
-import { PersonInputs } from '../../widgets/partner-people/index.js';
+import { Alert, Button, DescriptionList, EmptyState, FormField, Input, PageContainer, PageHeader, RadioCards, SectionCard, Select, Spinner, cn } from '../../shared/ui/index.js';
+import { PersonInputs } from '../../widgets/people/index.js';
 
-const STEPS = ['firm', 'address', 'owner', 'review'] as const;
+const STEPS = ['firm', 'address', 'owner', 'plan', 'review'] as const;
+const LAST = STEPS.length - 1;
+const NO_PLAN = 'none';
 
 /** "Sharma & Associates" becomes "sharma-associates". */
 function suggestSlug(name: string): string {
@@ -96,7 +99,14 @@ export function NewPartnerPage() {
   const [brandInput, setBrandInput] = useState<string | null>(null);
   const [owner, setOwner] = useState(EMPTY_PERSON);
   const [ownerErrors, setOwnerErrors] = useState<PersonErrors>({});
+  const [planId, setPlanId] = useState(NO_PLAN);
+  const [planStart, setPlanStart] = useState<'trial' | 'bill_now'>('trial');
   const [tried, setTried] = useState(false);
+  const text = usePlanText();
+  const plans = useQuery({ queryKey: [...BILLING_KEY, 'plans'], queryFn: ({ signal }) => listPlans(signal), enabled: step >= 3 });
+  const sellable = (plans.data ?? []).filter((p) => p.status === 'active' && p.audience === 'partner');
+  const plan = sellable.find((p) => p.id === planId);
+  const startWith = plan && plan.trialDays === 0 ? 'bill_now' : planStart;
 
   // Both follow the firm's name until someone types over them.
   const slug = slugInput ?? suggestSlug(name);
@@ -112,6 +122,7 @@ export function NewPartnerPage() {
         slug,
         brandName: brandName.trim(),
         owner: trimPerson(owner),
+        ...(plan ? { plan: { planId: plan.id, start: startWith } } : {}),
       }),
     onSuccess: () => void invalidate(),
     onError: (e) => {
@@ -134,7 +145,7 @@ export function NewPartnerPage() {
       setOwnerErrors(errors);
       if (Object.keys(errors).length > 0) return;
     }
-    if (step === 3) {
+    if (step === LAST) {
       create.mutate();
       return;
     }
@@ -210,12 +221,33 @@ export function NewPartnerPage() {
           ) : null}
           {step === 2 ? <PersonInputs value={owner} errors={ownerErrors} onChange={setOwner} /> : null}
           {step === 3 ? (
+            <>
+              {plans.isError ? <Alert tone="danger" title={translateApiError(plans.error)} /> : null}
+              {plans.isSuccess && sellable.length === 0 ? <Alert tone="info" title={t('partners:new.plan.nothing')} /> : null}
+              <FormField label={t('partners:new.plan.label')} hint={t('partners:new.plan.hint')}>
+                <Select value={planId} onValueChange={setPlanId} options={[{ value: NO_PLAN, label: t('partners:new.plan.none') }, ...sellable.map((p) => ({ value: p.id, label: `${p.name}: ${text.price(p)}` }))]} />
+              </FormField>
+              {plan ? (
+                <RadioCards
+                  aria-label={t('partners:new.plan.start')}
+                  value={startWith}
+                  onValueChange={(v) => setPlanStart(v as 'trial' | 'bill_now')}
+                  options={[
+                    { value: 'trial', label: t('partners:new.plan.trial', { count: plan.trialDays }), description: t('partners:new.plan.trialHint'), disabled: plan.trialDays === 0 },
+                    { value: 'bill_now', label: t('partners:new.plan.bill'), description: t('partners:new.plan.billHint') },
+                  ]}
+                />
+              ) : null}
+            </>
+          ) : null}
+          {step === LAST ? (
             <DescriptionList
               items={[
                 { label: t('partners:new.name'), value: name.trim() },
                 { label: t('partners:new.slug'), value: <span className="break-all">{slugCheck.answer?.portalUrl ?? slug}</span> },
                 { label: t('partners:new.brandName'), value: brandName.trim() },
                 { label: t('partners:new.step.owner'), value: `${owner.fullName.trim()}, ${owner.email.trim()}` },
+                { label: t('partners:new.step.plan'), value: plan ? `${plan.name}, ${startWith === 'trial' ? t('partners:new.plan.trial', { count: plan.trialDays }) : t('partners:new.plan.bill')}` : t('partners:new.plan.none') },
               ]}
             />
           ) : null}
@@ -233,7 +265,7 @@ export function NewPartnerPage() {
               {step === 0 ? t('common:actions.cancel') : t('partners:new.back')}
             </Button>
             <Button type="submit" loading={create.isPending} disabled={step === 1 && slugOk && !slugCheck.answer}>
-              {step === 3 ? t('partners:new.create') : t('partners:new.next')}
+              {step === LAST ? t('partners:new.create') : t('partners:new.next')}
             </Button>
           </div>
         </form>

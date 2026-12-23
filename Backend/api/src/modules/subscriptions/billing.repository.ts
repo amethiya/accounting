@@ -93,25 +93,28 @@ export interface SubjectRow {
   name: string;
 }
 
+/** A partner does not sell to its own company. */
+const NOT_HOUSE = 'NOT EXISTS (SELECT 1 FROM billing_settings b WHERE b.issuer_id = $2 AND b.house_company_id = t.id)';
+
 /** Active customers with no plan, for the picker. A partner only sees its own client companies. */
-export async function listCandidates(client: PoolClient, issuer: Issuer, type: Subject['type'], search: string | null): Promise<SubjectRow[]> {
+export async function listCandidates(client: PoolClient, issuer: Issuer, type: Subject['type'], search: string | null, limit: number): Promise<{ rows: SubjectRow[]; total: number }> {
   const table = type === 'partner' ? 'partners' : 'companies';
-  const { rows } = await client.query<SubjectRow>(
-    `SELECT t.id, t.name FROM ${table} t
+  const { rows } = await client.query<SubjectRow & { total: number }>(
+    `SELECT t.id, t.name, count(*) OVER ()::int AS total FROM ${table} t
       WHERE t.status = 'active' AND ($1::text IS NULL OR t.name ILIKE $1)
         AND NOT EXISTS (SELECT 1 FROM subscriptions s WHERE s.ended_at IS NULL AND ${type === 'partner' ? 's.partner_id' : 's.company_id'} = t.id)
-        ${issuer.type === 'partner' ? 'AND t.partner_id = $2' : 'AND $2::uuid IS NULL'}
-      ORDER BY t.name, t.id LIMIT 20`,
-    [search, issuer.id],
+        ${issuer.type === 'partner' ? `AND t.partner_id = $2 AND ${NOT_HOUSE}` : 'AND $2::uuid IS NULL'}
+      ORDER BY t.name, t.id LIMIT $3`,
+    [search, issuer.id, limit],
   );
-  return rows;
+  return { rows: rows.map(({ id, name }) => ({ id, name })), total: rows[0]?.total ?? 0 };
 }
 
 export async function findSubject(client: PoolClient, issuer: Issuer, subject: Subject): Promise<SubjectRow | null> {
   const { rows } =
     subject.type === 'partner'
       ? await client.query<SubjectRow>('SELECT id, name FROM partners WHERE id = $1', [subject.id])
-      : await client.query<SubjectRow>('SELECT id, name FROM companies WHERE id = $1 AND ($2::uuid IS NULL OR partner_id = $2)', [subject.id, issuer.id]);
+      : await client.query<SubjectRow>(`SELECT t.id, t.name FROM companies t WHERE t.id = $1 AND ($2::uuid IS NULL OR (t.partner_id = $2 AND ${NOT_HOUSE}))`, [subject.id, issuer.id]);
   return rows[0] ?? null;
 }
 
@@ -197,10 +200,11 @@ export interface SettingsRow {
   tax_label: string | null;
   tax_rate: string | null;
   payment_instructions: string | null;
+  house_company_id: string | null;
   version: number;
 }
 
-const SETTINGS = `SELECT id, number_prefix, next_number::text, payment_terms_days, grace_days, seller_name, seller_address, seller_tax_id, tax_label, tax_rate::text, payment_instructions, version
+const SETTINGS = `SELECT id, number_prefix, next_number::text, payment_terms_days, grace_days, seller_name, seller_address, seller_tax_id, tax_label, tax_rate::text, payment_instructions, house_company_id, version
   FROM billing_settings WHERE issuer_type = $1 AND issuer_id IS NOT DISTINCT FROM $2::uuid`;
 
 /** The platform's row comes from the migration; a partner's is created the first time it is needed. */
@@ -218,9 +222,24 @@ export async function getSettings(client: PoolClient, issuer: Issuer, lock = fal
 export async function updateSettings(client: PoolClient, id: string, s: Omit<SettingsRow, 'id' | 'next_number' | 'version'>, userId: string): Promise<void> {
   await client.query(
     `UPDATE billing_settings SET number_prefix = $2, payment_terms_days = $3, grace_days = $4, seller_name = $5, seller_address = $6, seller_tax_id = $7,
-            tax_label = $8, tax_rate = $9, payment_instructions = $10, updated_by = $11, updated_at = now(), version = version + 1 WHERE id = $1`,
-    [id, s.number_prefix, s.payment_terms_days, s.grace_days, s.seller_name, s.seller_address, s.seller_tax_id, s.tax_label, s.tax_rate, s.payment_instructions, userId],
+            tax_label = $8, tax_rate = $9, payment_instructions = $10, house_company_id = $12, updated_by = $11, updated_at = now(), version = version + 1 WHERE id = $1`,
+    [id, s.number_prefix, s.payment_terms_days, s.grace_days, s.seller_name, s.seller_address, s.seller_tax_id, s.tax_label, s.tax_rate, s.payment_instructions, userId, s.house_company_id],
   );
+}
+
+/** An active company of this partner that is not itself billed by it, or null. */
+export async function findHouseCompany(client: PoolClient, partnerId: string, companyId: string): Promise<SubjectRow | null> {
+  const { rows } = await client.query<SubjectRow>(
+    `SELECT c.id, c.name FROM companies c WHERE c.id = $2 AND c.partner_id = $1 AND c.status = 'active'
+        AND NOT EXISTS (SELECT 1 FROM subscriptions s WHERE s.company_id = c.id AND s.issuer_id = $1 AND s.ended_at IS NULL)`,
+    [partnerId, companyId],
+  );
+  return rows[0] ?? null;
+}
+
+export async function companyName(client: PoolClient, id: string): Promise<string> {
+  const { rows } = await client.query<{ name: string }>('SELECT name FROM companies WHERE id = $1', [id]);
+  return rows[0]?.name ?? '';
 }
 
 export async function takeNumber(client: PoolClient, settingsId: string): Promise<void> {

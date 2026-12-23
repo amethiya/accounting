@@ -81,6 +81,8 @@ export const onboardPartnerBody = z.object({
   /** The product name the partner's clients see. Colours and logo are edited afterwards, on the brand page. */
   brandName: z.string().trim().min(1).max(200),
   owner: createInvitationBody.omit({ roleIds: true }),
+  /** What the partner pays the platform. Left out: no plan yet, so nothing is limited or billed. */
+  plan: z.object({ planId: z.string().uuid(), start: z.enum(['trial', 'bill_now']) }).optional(),
 });
 export type OnboardPartnerBody = z.infer<typeof onboardPartnerBody>;
 

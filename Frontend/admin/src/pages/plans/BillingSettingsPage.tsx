@@ -1,13 +1,13 @@
 import type { BillingSettingsView } from '@books/shared';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useState } from 'react';
+import { useDeferredValue, useState } from 'react';
 
-import { CardsLoading, LoadFailed, PlansFrame } from './PlansFrame.js';
+import { CardsLoading, LoadFailed, PlansFrame, useSeller } from './PlansFrame.js';
 import { BILLING_KEY } from '../../entities/billing/index.js';
-import { getBillingSettings, saveBillingSettings } from '../../shared/api/index.js';
+import { getBillingSettings, listPlanCandidates, saveBillingSettings } from '../../shared/api/index.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { translateApiError, useAppTranslation } from '../../shared/i18n/index.js';
-import { Alert, Button, FormActions, FormField, FormGrid, Input, SectionCard, Textarea, toast } from '../../shared/ui/index.js';
+import { Alert, Button, Combobox, FormActions, FormField, FormGrid, Input, SectionCard, Textarea, toast } from '../../shared/ui/index.js';
 
 const KEY = [...BILLING_KEY, 'settings'];
 
@@ -18,6 +18,39 @@ export function BillingSettingsPage() {
     <PlansFrame tab="settings">
       {query.data ? <SettingsForm key={query.data.version} settings={query.data} /> : query.isError ? <LoadFailed query={query} /> : <CardsLoading />}
     </PlansFrame>
+  );
+}
+
+/** M43: the partner's own company, where its fees become GST invoices (Q-PLAN-06 A). */
+function HouseCompany({ value, onChange, disabled }: { value: BillingSettingsView['houseCompany']; onChange: (v: BillingSettingsView['houseCompany']) => void; disabled: boolean }) {
+  const { t } = useAppTranslation('plans');
+  const [search, setSearch] = useState('');
+  const q = useDeferredValue(search.trim());
+  const companies = useQuery({ queryKey: [...BILLING_KEY, 'candidates', 'company', q], queryFn: ({ signal }) => listPlanCandidates('company', q, signal), enabled: !disabled, placeholderData: (previous) => previous });
+  const options = [...(value ? [value] : []), ...(companies.data ?? []).filter((c) => c.id !== value?.id)];
+  return (
+    <SectionCard title={t('settings.house')} description={t('settings.houseHint')}>
+      <div className="flex flex-col gap-3">
+        <FormField label={t('settings.houseLabel')} hint={t('settings.houseNext')}>
+          <Combobox
+            value={value?.id ?? null}
+            onValueChange={(id) => onChange(options.find((c) => c.id === id) ?? null)}
+            onSearchChange={setSearch}
+            loading={companies.isFetching}
+            disabled={disabled}
+            placeholder={t('customers.pickPlaceholder')}
+            options={options.map((c) => ({ value: c.id, label: c.name }))}
+          />
+        </FormField>
+        {value && !disabled ? (
+          <div>
+            <Button type="button" size="sm" variant="outline" onClick={() => onChange(null)}>
+              {t('settings.houseClear')}
+            </Button>
+          </div>
+        ) : null}
+      </div>
+    </SectionCard>
   );
 }
 
@@ -32,6 +65,8 @@ function SettingsForm({ settings }: { settings: BillingSettingsView }) {
   const [prefix, setPrefix] = useState(settings.numberPrefix);
   const [terms, setTerms] = useState(String(settings.paymentTermsDays));
   const [grace, setGrace] = useState(String(settings.graceDays));
+  const [house, setHouse] = useState(settings.houseCompany);
+  const isPartner = useSeller() === 'partner';
   const [tried, setTried] = useState(false);
 
   const within = (value: string, max: number) => /^\d{1,3}$/.test(value.trim()) && Number(value) <= max;
@@ -53,6 +88,7 @@ function SettingsForm({ settings }: { settings: BillingSettingsView }) {
         taxLabel: orNull('taxLabel'),
         taxRate: orNull('taxRate'),
         paymentInstructions: orNull('paymentInstructions'),
+        houseCompanyId: house?.id ?? null,
       }),
     onSuccess: (saved) => {
       queryClient.setQueryData(KEY, saved);
@@ -90,6 +126,7 @@ function SettingsForm({ settings }: { settings: BillingSettingsView }) {
             </FormField>
           </div>
         </SectionCard>
+        {isPartner ? <HouseCompany value={house} onChange={setHouse} disabled={!canEdit} /> : null}
         <SectionCard title={t('settings.tax')} description={t('settings.taxHint')}>
           <FormGrid>
             <FormField label={t('settings.taxLabel')} hint={t('settings.taxLabelHint')} {...err(taxOk, t('settings.taxError'))}>

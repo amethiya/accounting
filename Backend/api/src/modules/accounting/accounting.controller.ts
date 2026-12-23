@@ -25,7 +25,7 @@ import type {
 import * as service from './accounting.service.js';
 import { assertNotOwnedBySource } from './accounting.sources.js';
 import type { AccountingCtx, VoucherInput } from './accounting.types.js';
-import { permissionScopeOf, type AuthContext, type TenancyContext } from '../../common/context.js';
+import { type AuthContext, type TenancyContext } from '../../common/context.js';
 import { AppError } from '../../common/errors.js';
 import { HTTP_STATUS } from '../../common/http.js';
 import { PROFIT_FIGURE_KEYS, type PermissionKey } from '../../db/seeds/permission-matrix.js';
@@ -76,8 +76,7 @@ export function accountingCtx(request: FastifyRequest): { rc: RequestCtx; ctx: A
  * admitting assignment's set (T-0601 D4), fail-closed: a missing key denies.
  */
 async function requireKey(rc: RequestCtx, key: PermissionKey): Promise<void> {
-  const scope = permissionScopeOf(rc.tenancy);
-  const effective = await rbacService.getEffectivePermissions(rc.auth.userId, scope.scopeType, scope.scopeId);
+  const effective = await rbacService.getRequestPermissions(rc.auth.userId, rc.tenancy);
   if (!effective.includes(key)) throw new AppError('RBAC_PERMISSION_MISSING', { permission: key });
 }
 
@@ -88,8 +87,7 @@ export async function requireProfitFigureKeys(rc: RequestCtx): Promise<void> {
 
 /** T-2001 D8: whether to show profit amounts, for a route that still answers without them. */
 export async function hasProfitFigureKeys(rc: RequestCtx): Promise<boolean> {
-  const scope = permissionScopeOf(rc.tenancy);
-  const effective = await rbacService.getEffectivePermissions(rc.auth.userId, scope.scopeType, scope.scopeId);
+  const effective = await rbacService.getRequestPermissions(rc.auth.userId, rc.tenancy);
   return PROFIT_FIGURE_KEYS.every((key) => effective.includes(key));
 }
 

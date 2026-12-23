@@ -4,7 +4,8 @@ import { Plus, SearchX, Users } from 'lucide-react';
 import { useDeferredValue, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
-import { LoadFailed, PlansFrame } from './PlansFrame.js';
+import { GivePlanToClientsDialog } from './GivePlanToClientsDialog.js';
+import { LoadFailed, PlansFrame, useSeller } from './PlansFrame.js';
 import { BILLING_KEY, StateChip, usePlanText } from '../../entities/billing/index.js';
 import { createSubscription, listPlanCandidates, listPlans, listSubscriptions } from '../../shared/api/index.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
@@ -23,6 +24,7 @@ const ANY = 'any';
 export function CustomersPage() {
   const { t } = useAppTranslation('plans');
   const navigate = useNavigate();
+  const isPartner = useSeller() === 'partner';
   const canAssign = usePermission('plans.edit');
   const [search, setSearch] = useState('');
   const [state, setState] = useState<SubscriptionState | typeof ANY>(ANY);
@@ -45,7 +47,7 @@ export function CustomersPage() {
             <Link to={`/plans/customers/${row.original.id}`} className="font-medium text-text hover:underline" onClick={(e) => e.stopPropagation()}>
               {row.original.subject.name}
             </Link>
-            <span className="text-xs text-text-muted">{t(`subjects.${row.original.subject.type}`)}</span>
+            {isPartner ? null : <span className="text-xs text-text-muted">{t(`subjects.${row.original.subject.type}`)}</span>}
           </span>
         ),
       },
@@ -62,7 +64,7 @@ export function CustomersPage() {
       },
       { id: 'due', header: t('customers.due'), meta: { kind: 'money', mobile: 'detail' }, cell: ({ row }) => <span className="tabular-nums">{formatMoney(row.original.amountDue)}</span> },
     ],
-    [t],
+    [t, isPartner],
   );
 
   return (
@@ -124,7 +126,7 @@ export function CustomersPage() {
           ) : null}
         </>
       )}
-      {giving ? <GivePlanDialog onClose={() => setGiving(false)} /> : null}
+      {!giving ? null : isPartner ? <GivePlanToClientsDialog onClose={() => setGiving(false)} /> : <GivePlanDialog onClose={() => setGiving(false)} />}
     </PlansFrame>
   );
 }
