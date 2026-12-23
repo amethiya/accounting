@@ -28,13 +28,14 @@ import { PrintSalesDocument } from '../../../features/print-sales-document/index
 import type { SalesSegmentType } from '../../../shared/api/sales.js';
 import { useListQueryParams } from '../../../shared/hooks/useListQueryParams.js';
 import { usePermission } from '../../../shared/hooks/usePermission.js';
+import { usePickedOptions } from '../../../shared/hooks/usePickedOptions.js';
 import { enumLabel, stateName, useBankingTranslation, useSalesTranslation } from '../../../shared/i18n/index.js';
 import { formatDate, todayIso } from '../../../shared/lib/dates.js';
 import { formatMoney, sumMoney } from '../../../shared/lib/money.js';
-import { Button, DataTable, DateRangePicker, EmptyState, FadeIn, FilterBar, Pagination, ReportErrorState, rowChangedClass, rowSettledClass, Select, StatusChip } from '../../../shared/ui/index.js';
-import type { FilterChip } from '../../../shared/ui/index.js';
+import { tablePages } from '../../../shared/lib/tablePages.js';
+import { Button, DataTable, EmptyState, ReportErrorState, rowChangedClass, rowSettledClass, StatusChip } from '../../../shared/ui/index.js';
+import type { FilterField } from '../../../shared/ui/index.js';
 
-const ALL = 'all';
 
 export interface SalesDocumentListProps {
   /** The document type listed: invoices, or (T-1312) quotations, orders and challans. T-1313 adds its own. */
@@ -81,12 +82,7 @@ export function SalesDocumentList({ type = 'sales_invoice' }: SalesDocumentListP
   const overdue = invoice && params.filters['overdue'] === 'true';
   const derived = (orderType ? parseDerivedStatus(orderType, params.filters['derivedStatus']) : undefined);
   // The picked customer's label is held here; after a reload the URL still filters but the label reads generically.
-  const [picked, setPicked] = useState<SalesCustomerOption | null>(null);
-  const customerValue: SalesCustomerOption | null = customerId
-    ? picked?.id === customerId
-      ? picked
-      : { id: customerId, name: t('sales:list.filter.customerActive'), gstin: null, stateCode: '', creditDays: null }
-    : null;
+  const customers = usePickedOptions<SalesCustomerOption>((id) => ({ id, name: t('sales:list.filter.customerActive'), gstin: null, stateCode: '', creditDays: null }));
 
   const query = useSalesDocumentList(type, {
     page: params.page,
@@ -218,157 +214,128 @@ export function SalesDocumentList({ type = 'sales_invoice' }: SalesDocumentListP
       },
     ];
   }, [t, tBanking, today, invoice, type, text.derivedColumn, canSeePayments, settlements]);
-
-  const statusOptions = [
-    { value: ALL, label: t('sales:list.filter.allStatuses') },
-    ...SALES_STATUS_FILTERS.map((v) => ({ value: v, label: enumLabel(t, 'salesDocStatus', v) })),
-  ];
-  const reviewOptions = [
-    { value: ALL, label: t('sales:list.filter.allReview') },
-    ...SALES_REVIEW_FILTERS.map((v) => ({ value: v, label: enumLabel(t, 'reviewState', v) })),
-  ];
-  const derivedOptions = !orderType
-    ? []
-    : [
-        { value: ALL, label: text.allDerived },
-        ...DERIVED_STATUS_VALUES[orderType].map((v) => ({ value: v, label: t(`enums:salesDerivedStatus.${orderType}.${v}` as never) as string })),
-      ];
   const hasFilters = Boolean(status || reviewState || customerId || dateFrom || dateTo || overdue || derived || params.search);
   const rows = query.data?.data ?? [];
   const challans = type === 'delivery_challan';
   const tableId = TABLE_IDS[type];
 
-  const chips: FilterChip[] = [];
-  if (status) chips.push({ key: 'status', label: `${t('sales:list.filter.status')}: ${enumLabel(t, 'salesDocStatus', status)}`, onRemove: () => params.setFilter('status', null) });
-  if (derived && orderType) chips.push({ key: 'derived', label: `${text.derivedFilter}: ${t(`enums:salesDerivedStatus.${orderType}.${derived}` as never) as string}`, onRemove: () => params.setFilter('derivedStatus', null) });
-  if (reviewState) chips.push({ key: 'review', label: `${t('sales:list.filter.review')}: ${enumLabel(t, 'reviewState', reviewState)}`, onRemove: () => params.setFilter('reviewState', null) });
-  if (customerId) chips.push({ key: 'customer', label: `${t('sales:list.filter.customer')}: ${customerValue?.name ?? ''}`, onRemove: () => { setPicked(null); params.setFilter('customerId', null); } });
-  if (dateFrom) chips.push({ key: 'from', label: `${t('sales:list.filter.from')}: ${formatDate(dateFrom)}`, onRemove: () => params.setFilter('dateFrom', null) });
-  if (dateTo) chips.push({ key: 'to', label: `${t('sales:list.filter.to')}: ${formatDate(dateTo)}`, onRemove: () => params.setFilter('dateTo', null) });
-  if (overdue) chips.push({ key: 'overdue', label: t('sales:list.filter.overdue'), onRemove: () => params.setFilter('overdue', null) });
-
-  return (
-    <div className="flex flex-col gap-4">
-      <FilterBar
-        search={{ value: params.searchInput, onChange: params.setSearchInput, placeholder: text.search }}
-        chips={chips}
-        onClearAll={params.clearFilters}
-        resultCount={query.data ? t('sales:list.resultCount', { count: query.data.total }) : undefined}
-      >
-        <Select
-          aria-label={t('sales:list.filter.status')}
-          options={statusOptions}
-          value={status ?? ALL}
-          onValueChange={(v) => params.setFilter('status', v === ALL ? null : v)}
-          className="w-full md:w-40"
-        />
-        {invoice ? null : (
-          <Select
-            aria-label={text.derivedFilter}
-            options={derivedOptions}
-            value={derived ?? ALL}
-            onValueChange={(v) => params.setFilter('derivedStatus', v === ALL ? null : v)}
-            className="w-full md:w-44"
-          />
-        )}
-        <Select
-          aria-label={t('sales:list.filter.review')}
-          options={reviewOptions}
-          value={reviewState ?? ALL}
-          onValueChange={(v) => params.setFilter('reviewState', v === ALL ? null : v)}
-          className="w-full md:w-44"
-        />
+  const filterFields: FilterField[] = [
+    {
+      type: 'select',
+      name: 'status',
+      label: t('sales:list.filter.status'),
+      placeholder: t('sales:list.filter.allStatuses'),
+      options: SALES_STATUS_FILTERS.map((v) => ({ value: v, label: enumLabel(t, 'salesDocStatus', v) })),
+    },
+    {
+      type: 'select',
+      name: 'reviewState',
+      label: t('sales:list.filter.review'),
+      placeholder: t('sales:list.filter.allReview'),
+      options: SALES_REVIEW_FILTERS.map((v) => ({ value: v, label: enumLabel(t, 'reviewState', v) })),
+    },
+    {
+      type: 'select',
+      name: 'derivedStatus',
+      hidden: !orderType,
+      label: text.derivedFilter,
+      placeholder: text.allDerived,
+      options: orderType
+        ? DERIVED_STATUS_VALUES[orderType].map((v) => ({ value: v, label: t(`enums:salesDerivedStatus.${orderType}.${v}` as never) as string }))
+        : [],
+    },
+    {
+      type: 'custom',
+      name: 'customerId',
+      label: t('sales:list.filter.customer'),
+      format: (id) => customers.find(id)?.name ?? '',
+      render: ({ value, onChange }) => (
         <SalesCustomerCombobox
-          value={customerValue}
+          value={customers.find(value)}
           onChange={(c) => {
-            setPicked(c);
-            params.setFilter('customerId', c?.id ?? null);
+            customers.remember(c);
+            onChange(c?.id ?? null);
           }}
           placeholder={t('sales:list.filter.customer')}
           aria-label={t('sales:list.filter.customer')}
           clearable
-          className="w-full md:w-56"
         />
-        <DateRangePicker
-          label={t('sales:list.filter.dates')}
-          from={dateFrom ?? null}
-          to={dateTo ?? null}
-          onChange={(range) => params.setFilters({ dateFrom: range.from, dateTo: range.to })}
-        />
-        {invoice ? (
-          <Button type="button" variant={overdue ? 'secondary' : 'outline'} aria-pressed={overdue} onClick={() => params.setFilter('overdue', overdue ? null : 'true')}>
-            {t('sales:list.filter.overdue')}
-          </Button>
-        ) : null}
-      </FilterBar>
+      ),
+    },
+    { type: 'daterange', label: t('sales:list.filter.dates'), from: 'dateFrom', to: 'dateTo' },
+    { type: 'checkbox', hidden: !invoice, name: 'overdue', label: t('sales:list.filter.overdue') },
+  ];
 
-      {challans && selected.size > 0 ? (
-        <div className="flex flex-wrap items-center gap-3 rounded-md border border-border bg-surface-muted px-3 py-2" role="region" aria-label={t('sales:challan.list.selection')}>
-          <span className="text-sm font-medium text-text">{t('sales:challan.list.selected', { count: selected.size })}</span>
-          <ConvertChallansAction
-            challans={rows.filter((r) => selected.has(r.id))}
-            onConverted={(result) => void navigate(salesDocumentPath('sales_invoice', result.document.id), { state: { outcome: 'draft', changedId: result.document.id, warnings: result.warnings } })}
-          />
-          <Button type="button" variant="ghost" size="sm" onClick={() => setSelected(new Set())}>
-            {t('sales:challan.list.clearSelection')}
-          </Button>
-        </div>
-      ) : null}
-
-      {query.error ? (
-        <ReportErrorState error={query.error} onRetry={() => void query.refetch()} what={text.what} />
-      ) : (
-        <FadeIn className="flex flex-col gap-3">
-          <DataTable
-            columns={columns}
-            data={rows}
-            loading={query.isLoading}
-            sort={params.sort}
-            onSortChange={params.setSort}
-            getRowId={(row) => row.id}
-            {...(challans
-              ? {
-                  selection: {
-                    selectedIds: selected,
-                    onSelectedIdsChange: setSelected,
-                    isRowSelectable: (row: SalesDocumentSummary) => row.status === 'issued' && row.derivedStatus !== 'invoiced',
-                    getRowLabel: (row: SalesDocumentSummary) => t('sales:challan.list.selectRow', { number: row.number ?? '', customer: row.customer.name }),
-                    selectAllLabel: t('sales:challan.list.selectAll'),
-                  },
-                }
-              : {})}
-            tableId={tableId}
-            columnChooser
-            {...(rows.length ? { totals: { label: t('sales:list.pageTotal'), cells: { grandTotal: formatMoney(sumMoney(rows.map((r) => r.grandTotal))) } } } : {})}
-            onRowClick={(row) => void navigate(salesDocumentPath(type, row.id))}
-            rowClassName={(row) => (row.id === changedId && flash ? (flash === 'changed' ? rowChangedClass : rowSettledClass) : undefined)}
-            emptyState={
-              <EmptyState
-                variant={hasFilters ? 'search' : 'page'}
-                title={hasFilters ? text.noMatch : text.emptyTitle}
-                description={hasFilters ? t('sales:list.empty.noMatchBody') : text.emptyBody}
-                action={
-                  hasFilters ? (
-                    <Button type="button" variant="secondary" onClick={params.clearFilters}>
-                      {t('common:actions.clearFilters')}
-                    </Button>
-                  ) : undefined
-                }
-              />
+  return (
+    <div className="flex flex-col gap-4">
+      <DataTable
+        columns={columns}
+        data={rows}
+        loading={query.isLoading}
+        sort={params.sort}
+        onSortChange={params.setSort}
+        getRowId={(row) => row.id}
+        {...(challans
+          ? {
+              selection: {
+                selectedIds: selected,
+                onSelectedIdsChange: setSelected,
+                isRowSelectable: (row: SalesDocumentSummary) => row.status === 'issued' && row.derivedStatus !== 'invoiced',
+                getRowLabel: (row: SalesDocumentSummary) =>
+                  t('sales:challan.list.selectRow', { number: row.number ?? '', customer: row.customer.name }),
+                selectAllLabel: t('sales:challan.list.selectAll'),
+              },
+            }
+          : {})}
+        tableId={tableId}
+        columnChooser
+        {...(rows.length
+          ? { totals: { label: t('sales:list.pageTotal'), cells: { grandTotal: formatMoney(sumMoney(rows.map((r) => r.grandTotal))) } } }
+          : {})}
+        onRowClick={(row) => void navigate(salesDocumentPath(type, row.id))}
+        rowClassName={(row) => (row.id === changedId && flash ? (flash === 'changed' ? rowChangedClass : rowSettledClass) : undefined)}
+        emptyState={
+          <EmptyState
+            variant={hasFilters ? 'search' : 'page'}
+            title={hasFilters ? text.noMatch : text.emptyTitle}
+            description={hasFilters ? t('sales:list.empty.noMatchBody') : text.emptyBody}
+            action={
+              hasFilters ? (
+                <Button type="button" variant="secondary" onClick={params.clearFilters}>
+                  {t('common:actions.clearFilters')}
+                </Button>
+              ) : undefined
             }
           />
-          {query.data ? (
-            <Pagination
-              page={query.data.page}
-              pageSize={query.data.pageSize}
-              total={query.data.total}
-              totalPages={query.data.totalPages}
-              onPageChange={params.setPage}
-              onPageSizeChange={params.setPageSize}
-            />
-          ) : null}
-        </FadeIn>
-      )}
+        }
+        error={query.error ? <ReportErrorState error={query.error} onRetry={() => void query.refetch()} what={text.what} /> : undefined}
+        search={{ value: params.searchInput, onChange: params.setSearchInput, placeholder: text.search }}
+        filters={{ fields: filterFields, values: params.filters, onApply: params.setFilters, onClear: params.clearFilters }}
+        notice={
+          challans && selected.size > 0 ? (
+            <div
+              className="flex flex-wrap items-center gap-3 rounded-md border border-border bg-surface-muted px-3 py-2"
+              role="region"
+              aria-label={t('sales:challan.list.selection')}
+            >
+              <span className="text-sm font-medium text-text">{t('sales:challan.list.selected', { count: selected.size })}</span>
+              <ConvertChallansAction
+                challans={rows.filter((r) => selected.has(r.id))}
+                onConverted={(result) =>
+                  void navigate(salesDocumentPath('sales_invoice', result.document.id), {
+                    state: { outcome: 'draft', changedId: result.document.id, warnings: result.warnings },
+                  })
+                }
+              />
+              <Button type="button" variant="ghost" size="sm" onClick={() => setSelected(new Set())}>
+                {t('sales:challan.list.clearSelection')}
+              </Button>
+            </div>
+          ) : undefined
+        }
+        resultCount={query.data ? t('sales:list.resultCount', { count: query.data.total }) : undefined}
+        pagination={tablePages(query.data, params)}
+      />
     </div>
   );
 }

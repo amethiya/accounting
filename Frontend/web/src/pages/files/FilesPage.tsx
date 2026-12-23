@@ -16,15 +16,14 @@ import { translateApiError, useFilesTranslation } from '../../shared/i18n/index.
 import { formatDate, formatDateTime } from '../../shared/lib/dates.js';
 import { saveBlob } from '../../shared/lib/download.js';
 import { splitFileSize } from '../../shared/lib/file-size.js';
+import { tablePages } from '../../shared/lib/tablePages.js';
 import {
   ApiErrorState,
   Button,
   DataTable,
   EmptyState,
-  FilterBar,
   PageContainer,
   PageHeader,
-  Pagination,
   toast,
 } from '../../shared/ui/index.js';
 
@@ -189,45 +188,32 @@ export function FilesPage() {
     <PageContainer width="wide">
       <PageHeader title={t('files:title')} description={t('files:description')} icon={FolderOpen} primaryAction={addButton} />
       {folders.data ? <FolderGrid folders={folders.data.folders} selected={folder} onSelect={(next) => params.setFilter('folder', next)} /> : null}
-      <FilterBar
+      
+      <DataTable
+        tableId="files.list"
+        columnChooser
+        columns={columns}
+        data={rows}
+        loading={query.isPending}
+        sort={params.sort ?? { key: 'createdAt', dir: 'desc' }}
+        onSortChange={params.setSort}
+        getRowId={(row) => `${row.source}:${row.id}`}
+        onRowClick={open}
+        emptyState={empty}
+        rowActions={(file) => (
+          <FileRowActions
+            file={file}
+            onView={() => void view(file)}
+            onDownload={() => void download(file)}
+            onEdit={() => setEditing(file)}
+            onRemove={() => setRemoving(file)}
+          />
+        )}
+        error={query.error ? <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('files:what')} /> : undefined}
         search={{ value: params.searchInput, onChange: params.setSearchInput, placeholder: t('files:searchPlaceholder') }}
-        chips={folder ? [{ key: 'folder', label: t(`files:folder.${folder}`), onRemove: () => params.setFilter('folder', null) }] : []}
-        onClearAll={params.clearFilters}
         resultCount={query.data ? t('files:count', { count: query.data.total }) : undefined}
+        pagination={tablePages(query.data, params)}
       />
-      {query.error ? (
-        <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('files:what')} />
-      ) : (
-        <>
-          <div>
-            <DataTable
-              tableId="files.list"
-              columnChooser
-              columns={columns}
-              data={rows}
-              loading={query.isPending}
-              sort={params.sort ?? { key: 'createdAt', dir: 'desc' }}
-              onSortChange={params.setSort}
-              getRowId={(row) => `${row.source}:${row.id}`}
-              onRowClick={open}
-              emptyState={empty}
-              rowActions={(file) => (
-                <FileRowActions file={file} onView={() => void view(file)} onDownload={() => void download(file)} onEdit={() => setEditing(file)} onRemove={() => setRemoving(file)} />
-              )}
-            />
-          </div>
-          {query.data && query.data.total > 0 ? (
-            <Pagination
-              page={query.data.page}
-              pageSize={query.data.pageSize}
-              total={query.data.total}
-              totalPages={query.data.totalPages}
-              onPageChange={params.setPage}
-              onPageSizeChange={params.setPageSize}
-            />
-          ) : null}
-        </>
-      )}
       <AddFilesDialog
         open={adding}
         onOpenChange={setAdding}

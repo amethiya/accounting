@@ -11,7 +11,7 @@ import { useModuleMutation, useModuleQuery } from '../../shared/hooks/useModuleD
 import { useProjectsTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
 import { formatMoney, formatQuantity } from '../../shared/lib/money.js';
-import { Button, Can, Drawer, FilterBar, RecordTable, SegmentedControl, StatusChip, col, toast } from '../../shared/ui/index.js';
+import { Button, Can, Drawer, RecordTable, SegmentedControl, StatusChip, col, toast } from '../../shared/ui/index.js';
 
 /** `/projects/list`. */
 export function ProjectsPage() {
@@ -25,9 +25,21 @@ export function ProjectsPage() {
   const create = useModuleMutation(createProject);
   return (
     <div className="flex flex-col gap-4">
-      <FilterBar
-        search={{ value: list.searchInput, onChange: list.setSearchInput, placeholder: t('projects:list.search') }}
-        actions={
+      <RecordTable<ProjectView>
+        tableId="projects.list"
+        query={query}
+        list={list}
+        what={t('projects:what')}
+        searchPlaceholder={t('projects:list.search')}
+        toolbarStart={
+          <SegmentedControl
+            aria-label={t('projects:field.status')}
+            options={([...PROJECT_STATUSES, 'all'] as const).map((v) => ({ value: v, label: t(`projects:status.${v}`) }))}
+            value={status}
+            onValueChange={(v) => list.setFilter('show', v === 'active' ? null : v)}
+          />
+        }
+        toolbarEnd={
           <Can permission="projects.create">
             <Button type="button" onClick={() => setAdding(true)}>
               <Plus aria-hidden="true" className="h-4 w-4" />
@@ -35,19 +47,6 @@ export function ProjectsPage() {
             </Button>
           </Can>
         }
-      >
-        <SegmentedControl
-          aria-label={t('projects:field.status')}
-          options={([...PROJECT_STATUSES, 'all'] as const).map((v) => ({ value: v, label: t(`projects:status.${v}`) }))}
-          value={status}
-          onValueChange={(v) => list.setFilter('show', v === 'active' ? null : v)}
-        />
-      </FilterBar>
-      <RecordTable<ProjectView>
-        tableId="projects.list"
-        query={query}
-        list={list}
-        what={t('projects:what')}
         emptyTitle={t('projects:list.emptyTitle')}
         emptyBody={t('projects:list.emptyBody')}
         onRowClick={(r) => navigate(`/projects/list/${r.id}`)}

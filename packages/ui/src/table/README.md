@@ -84,7 +84,7 @@ const fields: FilterField[] = [
 ];
 ```
 
-- Also `text` and `date`. Values are text: a tick is `"true"`, several choices are joined by commas.
+- Also `text`, `date` and `combobox` (one choice from a long list). Values are text: a tick is `"true"`, several choices are joined by commas.
 - Nothing changes until Apply. The tags under the toolbar are made for you.
 - When one filter decides what another offers, pass a function: `fields: (picked) => [...]`.
 - Options that come from the server: load them with a query and pass them as `options`.

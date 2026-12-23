@@ -12,14 +12,13 @@ import { usePanelParam } from '../../../shared/hooks/usePanelParam.js';
 import { usePermission } from '../../../shared/hooks/usePermission.js';
 import { enumLabel, useInventoryTranslation } from '../../../shared/i18n/index.js';
 import { statusTone } from '../../../shared/lib/status-tone.js';
+import { tablePages } from '../../../shared/lib/tablePages.js';
 import {
   ApiErrorState,
   Button,
   DataTable,
   Drawer,
   EmptyState,
-  FilterBar,
-  Pagination,
   SegmentedControl,
   Skeleton,
   StatusChip,
@@ -123,38 +122,8 @@ export function GodownList() {
   const hasFilters = listParams.search !== '' || listParams.status !== 'all';
   const sheetOpen = panel !== null && (panel.mode === 'create' ? canCreate : canEdit);
 
-  const statusChips = listParams.status !== 'all'
-    ? [{ key: 'status', label: enumLabel(t, 'masterStatusValue', listParams.status), onRemove: () => listParams.setStatus('all') }]
-    : [];
-
   return (
     <div className="flex flex-col gap-4">
-      <FilterBar
-        search={{ value: listParams.searchInput, onChange: listParams.setSearchInput, placeholder: t('inventory:godown.searchPlaceholder') }}
-        chips={statusChips}
-        onClearAll={listParams.clearFilters}
-        {...(query.data ? { resultCount: t('inventory:godown.resultCount', { count: query.data.total }) } : {})}
-        actions={
-          canCreate ? (
-            <Button type="button" onClick={openCreate} className="shrink-0">
-              <Plus aria-hidden="true" className="h-4 w-4" />
-              {t('inventory:godown.new')}
-            </Button>
-          ) : undefined
-        }
-      >
-        <SegmentedControl
-          aria-label={t('inventory:godown.statusFilter')}
-          options={[
-            { value: 'all', label: t('masters:common.filter.all') },
-            { value: 'active', label: enumLabel(t, 'masterStatusValue', 'active') },
-            { value: 'inactive', label: enumLabel(t, 'masterStatusValue', 'inactive') },
-          ]}
-          value={listParams.status}
-          onValueChange={(v) => listParams.setStatus(v as 'all' | 'active' | 'inactive')}
-        />
-      </FilterBar>
-
       <DataTable<GodownView>
         tableId="inventory.godowns"
         columnChooser
@@ -180,18 +149,30 @@ export function GodownList() {
             <EmptyState title={t('inventory:godown.empty.title')} description={t('inventory:godown.empty.body')} />
           )
         }
+        search={{ value: listParams.searchInput, onChange: listParams.setSearchInput, placeholder: t('inventory:godown.searchPlaceholder') }}
+        resultCount={query.data ? t('inventory:godown.resultCount', { count: query.data.total }) : undefined}
+        toolbarStart={
+          <SegmentedControl
+            aria-label={t('inventory:godown.statusFilter')}
+            options={[
+              { value: 'all', label: t('masters:common.filter.all') },
+              { value: 'active', label: enumLabel(t, 'masterStatusValue', 'active') },
+              { value: 'inactive', label: enumLabel(t, 'masterStatusValue', 'inactive') },
+            ]}
+            value={listParams.status}
+            onValueChange={(v) => listParams.setStatus(v as 'all' | 'active' | 'inactive')}
+          />
+        }
+        toolbarEnd={
+          canCreate ? (
+            <Button type="button" onClick={openCreate} className="shrink-0">
+              <Plus aria-hidden="true" className="h-4 w-4" />
+              {t('inventory:godown.new')}
+            </Button>
+          ) : undefined
+        }
+        pagination={tablePages(query.data, listParams)}
       />
-
-      {rows.length > 0 || query.isLoading ? (
-        <Pagination
-          page={query.data?.page ?? listParams.page}
-          pageSize={query.data?.pageSize ?? listParams.pageSize}
-          total={query.data?.total ?? 0}
-          totalPages={query.data?.totalPages ?? 1}
-          onPageChange={listParams.setPage}
-          onPageSizeChange={listParams.setPageSize}
-        />
-      ) : null}
 
       <Drawer
         size="sm"

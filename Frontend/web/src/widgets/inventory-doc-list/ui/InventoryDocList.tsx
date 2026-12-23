@@ -3,7 +3,7 @@ import type { ColumnDef } from '@tanstack/react-table';
 import { useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
-import { GodownSelect } from '../../../entities/godown/index.js';
+import { useGodownOptions } from '../../../entities/godown/index.js';
 import {
   INVENTORY_DOC_FILTER_KEYS,
   INVENTORY_DOC_SORT_KEYS,
@@ -21,12 +21,12 @@ import { ReviewStateBadge } from '../../../entities/review-item/index.js';
 import { useInventorySummary } from '../../../entities/stock/index.js';
 import type { InventoryDocKind } from '../../../shared/api/inventory.js';
 import { useListQueryParams } from '../../../shared/hooks/useListQueryParams.js';
+import { usePickedOptions } from '../../../shared/hooks/usePickedOptions.js';
 import { enumLabel, useInventoryTranslation } from '../../../shared/i18n/index.js';
 import { formatDate } from '../../../shared/lib/dates.js';
-import { Button, DataTable, DateRangePicker, EmptyState, FadeIn, FilterBar, Pagination, ReportErrorState, rowChangedClass, rowSettledClass, Select } from '../../../shared/ui/index.js';
-import type { FilterChip } from '../../../shared/ui/index.js';
-
-const ALL = 'all';
+import { tablePages } from '../../../shared/lib/tablePages.js';
+import { Button, DataTable, EmptyState, ReportErrorState, rowChangedClass, rowSettledClass } from '../../../shared/ui/index.js';
+import type { FilterField } from '../../../shared/ui/index.js';
 
 export interface InventoryDocListProps {
   kind: InventoryDocKind;
@@ -43,6 +43,7 @@ export function InventoryDocList({ kind }: InventoryDocListProps) {
   const location = useLocation();
   const params = useListQueryParams({ allowedSortKeys: INVENTORY_DOC_SORT_KEYS, filterKeys: INVENTORY_DOC_FILTER_KEYS });
   const summary = useInventorySummary();
+  const godowns = useGodownOptions();
   const multiGodown = summary.data?.multiGodown === true;
 
   const status = parseDocStatus(params.filters['status']);
@@ -51,8 +52,7 @@ export function InventoryDocList({ kind }: InventoryDocListProps) {
   const godownId = parseDocId(params.filters['godownId']);
   const itemId = parseDocId(params.filters['itemId']);
   // The picked item's label is held here; after a reload the URL still filters but the label reads generically.
-  const [pickedItem, setPickedItem] = useState<StockItemOption | null>(null);
-  const itemValue: StockItemOption | null = itemId ? (pickedItem?.id === itemId ? pickedItem : { id: itemId, name: t('inventory:docs.list.filter.itemActive'), code: null, unit: '' }) : null;
+  const items = usePickedOptions<StockItemOption>((id) => ({ id, name: t('inventory:docs.list.filter.itemActive'), code: null, unit: '' }));
 
   const query = useInventoryDocList(kind, {
     page: params.page,
@@ -134,99 +134,86 @@ export function InventoryDocList({ kind }: InventoryDocListProps) {
     ];
     return cols;
   }, [kind, t]);
-
-  const statusOptions = [
-    { value: ALL, label: t('inventory:docs.list.filter.allStatuses') },
-    ...INVENTORY_DOC_STATUSES.map((v) => ({ value: v, label: enumLabel(t, 'inventoryDocStatus', v) })),
-  ];
   const hasFilters = Boolean(status || dateFrom || dateTo || godownId || itemId || params.search);
   const rows = query.data?.data ?? [];
 
-  const chips: FilterChip[] = [];
-  if (status) chips.push({ key: 'status', label: enumLabel(t, 'inventoryDocStatus', status), onRemove: () => params.setFilter('status', null) });
-  if (dateFrom) chips.push({ key: 'from', label: t('inventory:docs.list.chip.from', { date: formatDate(dateFrom) }), onRemove: () => params.setFilter('dateFrom', null) });
-  if (dateTo) chips.push({ key: 'to', label: t('inventory:docs.list.chip.to', { date: formatDate(dateTo) }), onRemove: () => params.setFilter('dateTo', null) });
-  if (godownId) chips.push({ key: 'godown', label: t('inventory:docs.list.chip.godown'), onRemove: () => params.setFilter('godownId', null) });
-  if (itemId) chips.push({ key: 'item', label: t('inventory:docs.list.chip.item', { name: itemValue?.name ?? '' }), onRemove: () => params.setFilter('itemId', null) });
+  const filterFields: FilterField[] = [
+    {
+      type: 'select',
+      name: 'status',
+      label: t('inventory:docs.list.filter.status'),
+      placeholder: t('inventory:docs.list.filter.allStatuses'),
+      options: INVENTORY_DOC_STATUSES.map((v) => ({ value: v, label: enumLabel(t, 'inventoryDocStatus', v) })),
+    },
+    {
+      type: 'select',
+      name: 'godownId',
+      hidden: !multiGodown,
+      label: t('inventory:docs.list.chip.godown'),
+      placeholder: t('inventory:godown.all'),
+      options: (godowns.data?.data ?? []).map((g) => ({ value: g.id, label: g.name })),
+    },
+    { type: 'daterange', label: t('inventory:docs.list.filter.dates'), from: 'dateFrom', to: 'dateTo' },
+    {
+      type: 'custom',
+      name: 'itemId',
+      label: t('inventory:docs.list.filter.item'),
+      format: (id) => items.find(id)?.name ?? '',
+      render: ({ value, onChange }) => (
+        <StockItemCombobox
+          value={items.find(value)}
+          onChange={(item) => {
+            items.remember(item);
+            onChange(item?.id ?? null);
+          }}
+          placeholder={t('inventory:docs.list.filter.item')}
+          aria-label={t('inventory:docs.list.filter.item')}
+        />
+      ),
+    },
+  ];
 
   return (
     <div className="flex flex-col gap-4">
       <p className="text-sm text-text-muted">{t(`inventory:docs.list.description.${kind}`)}</p>
 
-      <FilterBar
-        search={{ value: params.searchInput, onChange: params.setSearchInput, placeholder: t('inventory:docs.list.searchPlaceholder') }}
-        chips={chips}
-        onClearAll={params.clearFilters}
-        {...(query.data ? { resultCount: t('inventory:docs.list.resultCount', { count: query.data.total }) } : {})}
-      >
-        <Select
-          aria-label={t('inventory:docs.list.filter.status')}
-          options={statusOptions}
-          value={status ?? ALL}
-          onValueChange={(v) => params.setFilter('status', v === ALL ? null : v)}
-          className="w-full md:w-40"
-        />
-        <DateRangePicker
-          label={t('inventory:docs.list.filter.dates')}
-          from={dateFrom ?? null}
-          to={dateTo ?? null}
-          onChange={(range) => params.setFilters({ dateFrom: range.from, dateTo: range.to })}
-        />
-        {multiGodown ? <GodownSelect value={godownId} onChange={(id) => params.setFilter('godownId', id ?? null)} className="w-full md:w-44" /> : null}
-        <StockItemCombobox
-          value={itemValue}
-          onChange={(item) => {
-            setPickedItem(item);
-            params.setFilter('itemId', item?.id ?? null);
-          }}
-          placeholder={t('inventory:docs.list.filter.item')}
-          aria-label={t('inventory:docs.list.filter.item')}
-          className="w-full md:w-56"
-        />
-      </FilterBar>
+      
 
-      {query.error ? (
-        <ReportErrorState error={query.error} onRetry={() => void query.refetch()} what={t('inventory:docs.list.what')} />
-      ) : (
-        <FadeIn className="flex flex-col gap-3">
-          <DataTable
-            columns={columns}
-            tableId={`inventory.${kind}s`}
-            columnChooser
-            data={rows}
-            loading={query.isLoading}
-            sort={params.sort}
-            onSortChange={params.setSort}
-            getRowId={(row) => row.id}
-            onRowClick={(row) => void navigate(inventoryDocPath(kind, row.id))}
-            rowClassName={(row) => (row.id === changedId && flash ? (flash === 'changed' ? rowChangedClass : rowSettledClass) : undefined)}
-            emptyState={
-              <EmptyState
-                variant={hasFilters ? 'search' : 'page'}
-                title={hasFilters ? t('inventory:docs.list.empty.noMatch') : t(`inventory:docs.list.empty.${kind}.title`)}
-                description={hasFilters ? t('inventory:docs.list.empty.noMatchBody') : t(`inventory:docs.list.empty.${kind}.body`)}
-                action={
-                  hasFilters ? (
-                    <Button type="button" variant="secondary" onClick={params.clearFilters}>
-                      {t('common:actions.clearFilters')}
-                    </Button>
-                  ) : undefined
-                }
-              />
+      <DataTable
+        columns={columns}
+        tableId={`inventory.${kind}s`}
+        columnChooser
+        data={rows}
+        loading={query.isLoading}
+        sort={params.sort}
+        onSortChange={params.setSort}
+        getRowId={(row) => row.id}
+        onRowClick={(row) => void navigate(inventoryDocPath(kind, row.id))}
+        rowClassName={(row) => (row.id === changedId && flash ? (flash === 'changed' ? rowChangedClass : rowSettledClass) : undefined)}
+        emptyState={
+          <EmptyState
+            variant={hasFilters ? 'search' : 'page'}
+            title={hasFilters ? t('inventory:docs.list.empty.noMatch') : t(`inventory:docs.list.empty.${kind}.title`)}
+            description={hasFilters ? t('inventory:docs.list.empty.noMatchBody') : t(`inventory:docs.list.empty.${kind}.body`)}
+            action={
+              hasFilters ? (
+                <Button type="button" variant="secondary" onClick={params.clearFilters}>
+                  {t('common:actions.clearFilters')}
+                </Button>
+              ) : undefined
             }
           />
-          {query.data ? (
-            <Pagination
-              page={query.data.page}
-              pageSize={query.data.pageSize}
-              total={query.data.total}
-              totalPages={query.data.totalPages}
-              onPageChange={params.setPage}
-              onPageSizeChange={params.setPageSize}
-            />
-          ) : null}
-        </FadeIn>
-      )}
+        }
+        error={
+          query.error ? (
+            <ReportErrorState error={query.error} onRetry={() => void query.refetch()} what={t('inventory:docs.list.what')} />
+          ) : undefined
+        }
+        search={{ value: params.searchInput, onChange: params.setSearchInput, placeholder: t('inventory:docs.list.searchPlaceholder') }}
+        filters={{ fields: filterFields, values: params.filters, onApply: params.setFilters, onClear: params.clearFilters }}
+        resultCount={query.data ? t('inventory:docs.list.resultCount', { count: query.data.total }) : undefined}
+        pagination={tablePages(query.data, params)}
+      />
     </div>
   );
 }

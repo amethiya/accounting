@@ -46,6 +46,8 @@ export interface DataTableProps<T> {
   toolbarStart?: ReactNode;
   /** Extra controls at the right end, such as Export. */
   toolbarEnd?: ReactNode;
+  /** Sits between the toolbar and the rows, such as what to do with the ticked rows. */
+  notice?: ReactNode;
   /** Names the table, so the browser remembers which columns were hidden. */
   tableId?: string;
   /** Adds the Columns menu. Needs `tableId`. */
@@ -90,6 +92,7 @@ export function DataTable<T>({
   resultCount,
   toolbarStart,
   toolbarEnd,
+  notice,
   tableId,
   columnChooser = false,
   pagination,
@@ -159,6 +162,7 @@ export function DataTable<T>({
           ) : null
         }
       />
+      {notice}
       {error ? (
         error
       ) : isDesktop ? (

@@ -34,13 +34,14 @@ import { PrintPurchaseDocument } from '../../../features/print-purchase-document
 import type { PurchaseSegmentType } from '../../../shared/api/purchase.js';
 import { useListQueryParams } from '../../../shared/hooks/useListQueryParams.js';
 import { usePermission } from '../../../shared/hooks/usePermission.js';
+import { usePickedOptions } from '../../../shared/hooks/usePickedOptions.js';
 import { enumLabel, useBankingTranslation, usePurchaseTranslation } from '../../../shared/i18n/index.js';
 import { formatDate, todayIso } from '../../../shared/lib/dates.js';
 import { formatMoney, sumMoney } from '../../../shared/lib/money.js';
-import { Button, DataTable, DateRangePicker, EmptyState, FadeIn, FilterBar, Pagination, ReportErrorState, rowChangedClass, rowSettledClass, Select, StatusChip } from '../../../shared/ui/index.js';
-import type { FilterChip } from '../../../shared/ui/index.js';
+import { tablePages } from '../../../shared/lib/tablePages.js';
+import { Button, DataTable, EmptyState, ReportErrorState, rowChangedClass, rowSettledClass, StatusChip } from '../../../shared/ui/index.js';
+import type { FilterField } from '../../../shared/ui/index.js';
 
-const ALL = 'all';
 /** An order has no supplier bill or due date; a bill has no billing state (T-1413 D2). */
 const ORDER_ONLY = new Set(['billing', 'expectedDate']);
 const BILL_ONLY = new Set(['supplierBillNumber', 'supplierBillDate', 'dueDate', 'payment']);
@@ -79,18 +80,7 @@ export function PurchaseDocumentList({ type = 'purchase_bill' }: PurchaseDocumen
   const kind = debit ? parsePurchaseDebitKind(params.filters['kind']) : undefined;
   const derived = order ? parsePurchaseDerived(params.filters['derivedStatus']) : undefined;
   // The picked supplier's label is held here; after a reload the URL still filters but the label reads generically.
-  const [picked, setPicked] = useState<PurchaseSupplierOption | null>(null);
-  const supplierValue: PurchaseSupplierOption | null = supplierId
-    ? picked?.id === supplierId
-      ? picked
-      : {
-          id: supplierId,
-          name: t('purchase:list.filter.supplierActive'),
-          gstin: null,
-          stateCode: '',
-          creditDays: null,
-        }
-    : null;
+  const suppliers = usePickedOptions<PurchaseSupplierOption>((id) => ({ id, name: t('purchase:list.filter.supplierActive'), gstin: null, stateCode: '', creditDays: null }));
 
   const query = usePurchaseDocumentList(type, {
     page: params.page,
@@ -255,32 +245,6 @@ export function PurchaseDocumentList({ type = 'purchase_bill' }: PurchaseDocumen
     [t, tBanking, today, type, settlements],
   );
   const visibleColumns = useMemo(() => columns.filter((c) => (c.id === 'payment' && !canSeePayments ? false : !order && !debit && PRINTABLE_ONLY.has(c.id ?? '') ? false : order ? !BILL_ONLY.has(c.id ?? '') : debit ? !BILL_ONLY.has(c.id ?? '') && !ORDER_ONLY.has(c.id ?? '') : !ORDER_ONLY.has(c.id ?? ''))), [columns, order, debit, canSeePayments]);
-
-  const statusOptions = [
-    { value: ALL, label: t('purchase:list.filter.allStatuses') },
-    ...(order ? PURCHASE_ORDER_STATUS_FILTERS : debit ? PURCHASE_DEBIT_STATUS_FILTERS : PURCHASE_STATUS_FILTERS).map((v) => ({
-      value: v,
-      label: enumLabel(t, 'purchaseDocStatus', v),
-    })),
-  ];
-  const derivedOptions = [
-    { value: ALL, label: t('purchase:order.list.filter.allBilling') },
-    ...PURCHASE_DERIVED_FILTERS.map((v) => ({
-      value: v,
-      label: enumLabel(t, 'purchaseDerivedStatus', v),
-    })),
-  ];
-  const kindOptions = [
-    { value: ALL, label: t('purchase:debitNote.list.filter.allKinds') },
-    ...PURCHASE_DEBIT_KIND_FILTERS.map((v) => ({ value: v, label: enumLabel(t, 'debitNoteKind', v) })),
-  ];
-  const reviewOptions = [
-    { value: ALL, label: t('purchase:list.filter.allReview') },
-    ...PURCHASE_REVIEW_FILTERS.map((v) => ({
-      value: v,
-      label: enumLabel(t, 'reviewState', v),
-    })),
-  ];
   const hasFilters = Boolean(status || reviewState || supplierId || dateFrom || dateTo || overdue || derived || kind || params.search);
   const rows = query.data?.data ?? [];
   const copy = {
@@ -292,125 +256,107 @@ export function PurchaseDocumentList({ type = 'purchase_bill' }: PurchaseDocumen
     noMatchBody: order ? t('purchase:order.list.empty.noMatchBody') : t('purchase:list.empty.noMatchBody'),
   };
 
-  const chips: FilterChip[] = [];
-  if (status) chips.push({ key: 'status', label: `${t('purchase:list.filter.status')}: ${enumLabel(t, 'purchaseDocStatus', status)}`, onRemove: () => params.setFilter('status', null) });
-  if (kind) chips.push({ key: 'kind', label: `${t('purchase:debitNote.list.filter.kind')}: ${enumLabel(t, 'debitNoteKind', kind)}`, onRemove: () => params.setFilter('kind', null) });
-  if (derived) chips.push({ key: 'derived', label: `${t('purchase:order.list.filter.billing')}: ${enumLabel(t, 'purchaseDerivedStatus', derived)}`, onRemove: () => params.setFilter('derivedStatus', null) });
-  if (reviewState) chips.push({ key: 'review', label: `${t('purchase:list.filter.review')}: ${enumLabel(t, 'reviewState', reviewState)}`, onRemove: () => params.setFilter('reviewState', null) });
-  if (supplierId) chips.push({ key: 'supplier', label: `${t('purchase:list.filter.supplier')}: ${supplierValue?.name ?? ''}`, onRemove: () => { setPicked(null); params.setFilter('supplierId', null); } });
-  if (dateFrom) chips.push({ key: 'from', label: `${t('purchase:list.filter.from')}: ${formatDate(dateFrom)}`, onRemove: () => params.setFilter('dateFrom', null) });
-  if (dateTo) chips.push({ key: 'to', label: `${t('purchase:list.filter.to')}: ${formatDate(dateTo)}`, onRemove: () => params.setFilter('dateTo', null) });
-  if (overdue) chips.push({ key: 'overdue', label: t('purchase:list.filter.overdue'), onRemove: () => params.setFilter('overdue', null) });
   const tableId = order ? 'purchase.orders' : debit ? 'purchase.debitNotes' : 'purchase.bills';
 
-  return (
-    <div className="flex flex-col gap-4">
-      <FilterBar
-        search={{ value: params.searchInput, onChange: params.setSearchInput, placeholder: copy.search }}
-        chips={chips}
-        onClearAll={params.clearFilters}
-        resultCount={query.data ? t('purchase:list.resultCount', { count: query.data.total }) : undefined}
-        actions={order || debit ? undefined : <BillFromOrdersAction />}
-      >
-        <Select
-          aria-label={t('purchase:list.filter.status')}
-          options={statusOptions}
-          value={status ?? ALL}
-          onValueChange={(v) => params.setFilter('status', v === ALL ? null : v)}
-          className="w-full md:w-40"
-        />
-        {debit ? (
-          <Select
-            aria-label={t('purchase:debitNote.list.filter.kind')}
-            options={kindOptions}
-            value={kind ?? ALL}
-            onValueChange={(v) => params.setFilter('kind', v === ALL ? null : v)}
-            className="w-full md:w-44"
-          />
-        ) : null}
-        {order ? (
-          <Select
-            aria-label={t('purchase:order.list.filter.billing')}
-            options={derivedOptions}
-            value={derived ?? ALL}
-            onValueChange={(v) => params.setFilter('derivedStatus', v === ALL ? null : v)}
-            className="w-full md:w-44"
-          />
-        ) : null}
-        <Select
-          aria-label={t('purchase:list.filter.review')}
-          options={reviewOptions}
-          value={reviewState ?? ALL}
-          onValueChange={(v) => params.setFilter('reviewState', v === ALL ? null : v)}
-          className="w-full md:w-44"
-        />
+  const filterFields: FilterField[] = [
+    {
+      type: 'select',
+      name: 'status',
+      label: t('purchase:list.filter.status'),
+      placeholder: t('purchase:list.filter.allStatuses'),
+      options: (order ? PURCHASE_ORDER_STATUS_FILTERS : debit ? PURCHASE_DEBIT_STATUS_FILTERS : PURCHASE_STATUS_FILTERS).map((v) => ({
+        value: v,
+        label: enumLabel(t, 'purchaseDocStatus', v),
+      })),
+    },
+    {
+      type: 'select',
+      hidden: !debit,
+      name: 'kind',
+      label: t('purchase:debitNote.list.filter.kind'),
+      placeholder: t('purchase:debitNote.list.filter.allKinds'),
+      options: PURCHASE_DEBIT_KIND_FILTERS.map((v) => ({ value: v, label: enumLabel(t, 'debitNoteKind', v) })),
+    },
+    {
+      type: 'select',
+      hidden: !order,
+      name: 'derivedStatus',
+      label: t('purchase:order.list.filter.billing'),
+      placeholder: t('purchase:order.list.filter.allBilling'),
+      options: PURCHASE_DERIVED_FILTERS.map((v) => ({
+        value: v,
+        label: enumLabel(t, 'purchaseDerivedStatus', v),
+      })),
+    },
+    {
+      type: 'select',
+      name: 'reviewState',
+      label: t('purchase:list.filter.review'),
+      placeholder: t('purchase:list.filter.allReview'),
+      options: PURCHASE_REVIEW_FILTERS.map((v) => ({
+        value: v,
+        label: enumLabel(t, 'reviewState', v),
+      })),
+    },
+    {
+      type: 'custom',
+      name: 'supplierId',
+      label: t('purchase:list.filter.supplier'),
+      format: (id) => suppliers.find(id)?.name ?? '',
+      render: ({ value, onChange }) => (
         <PurchaseSupplierCombobox
-          value={supplierValue}
+          value={suppliers.find(value)}
           onChange={(c) => {
-            setPicked(c);
-            params.setFilter('supplierId', c?.id ?? null);
+            suppliers.remember(c);
+            onChange(c?.id ?? null);
           }}
           placeholder={t('purchase:list.filter.supplier')}
           aria-label={t('purchase:list.filter.supplier')}
           clearable
-          className="w-full md:w-56"
         />
-        <DateRangePicker
-          label={t('purchase:list.filter.dates')}
-          from={dateFrom ?? null}
-          to={dateTo ?? null}
-          onChange={(range) => params.setFilters({ dateFrom: range.from, dateTo: range.to })}
-        />
-        {order || debit ? null : (
-          <Button type="button" variant={overdue ? 'secondary' : 'outline'} aria-pressed={overdue} onClick={() => params.setFilter('overdue', overdue ? null : 'true')}>
-            {t('purchase:list.filter.overdue')}
-          </Button>
-        )}
-      </FilterBar>
+      ),
+    },
+    { type: 'daterange', label: t('purchase:list.filter.dates'), from: 'dateFrom', to: 'dateTo' },
+    { type: 'checkbox', hidden: order || debit, name: 'overdue', label: t('purchase:list.filter.overdue') },
+  ];
 
-      {query.error ? (
-        <ReportErrorState error={query.error} onRetry={() => void query.refetch()} what={copy.what} />
-      ) : (
-        <FadeIn className="flex flex-col gap-3">
-          <DataTable
-            columns={visibleColumns}
-            data={rows}
-            loading={query.isLoading}
-            sort={params.sort}
-            onSortChange={params.setSort}
-            getRowId={(row) => row.id}
-            tableId={tableId}
-            columnChooser
-            {...(rows.length ? { totals: { label: t('purchase:list.pageTotal'), cells: { grandTotal: formatMoney(sumMoney(rows.map((r) => r.grandTotal))) } } } : {})}
-            onRowClick={(row) => void navigate(purchaseDocumentPath(type, row.id))}
-            rowClassName={(row) => (row.id === changedId && flash ? (flash === 'changed' ? rowChangedClass : rowSettledClass) : undefined)}
-            emptyState={
-              <EmptyState
-                variant={hasFilters ? 'search' : 'page'}
-                title={hasFilters ? copy.noMatch : copy.emptyTitle}
-                description={hasFilters ? copy.noMatchBody : copy.emptyBody}
-                action={
-                  hasFilters ? (
-                    <Button type="button" variant="secondary" onClick={params.clearFilters}>
-                      {t('common:actions.clearFilters')}
-                    </Button>
-                  ) : undefined
-                }
-              />
+  return (
+    <div className="flex flex-col gap-4">
+      <DataTable
+        columns={visibleColumns}
+        data={rows}
+        loading={query.isLoading}
+        sort={params.sort}
+        onSortChange={params.setSort}
+        getRowId={(row) => row.id}
+        tableId={tableId}
+        columnChooser
+        {...(rows.length
+          ? { totals: { label: t('purchase:list.pageTotal'), cells: { grandTotal: formatMoney(sumMoney(rows.map((r) => r.grandTotal))) } } }
+          : {})}
+        onRowClick={(row) => void navigate(purchaseDocumentPath(type, row.id))}
+        rowClassName={(row) => (row.id === changedId && flash ? (flash === 'changed' ? rowChangedClass : rowSettledClass) : undefined)}
+        emptyState={
+          <EmptyState
+            variant={hasFilters ? 'search' : 'page'}
+            title={hasFilters ? copy.noMatch : copy.emptyTitle}
+            description={hasFilters ? copy.noMatchBody : copy.emptyBody}
+            action={
+              hasFilters ? (
+                <Button type="button" variant="secondary" onClick={params.clearFilters}>
+                  {t('common:actions.clearFilters')}
+                </Button>
+              ) : undefined
             }
           />
-          {query.data ? (
-            <Pagination
-              page={query.data.page}
-              pageSize={query.data.pageSize}
-              total={query.data.total}
-              totalPages={query.data.totalPages}
-              onPageChange={params.setPage}
-              onPageSizeChange={params.setPageSize}
-            />
-          ) : null}
-        </FadeIn>
-      )}
+        }
+        error={query.error ? <ReportErrorState error={query.error} onRetry={() => void query.refetch()} what={copy.what} /> : undefined}
+        search={{ value: params.searchInput, onChange: params.setSearchInput, placeholder: copy.search }}
+        filters={{ fields: filterFields, values: params.filters, onApply: params.setFilters, onClear: params.clearFilters }}
+        resultCount={query.data ? t('purchase:list.resultCount', { count: query.data.total }) : undefined}
+        toolbarEnd={order || debit ? undefined : <BillFromOrdersAction />}
+        pagination={tablePages(query.data, params)}
+      />
     </div>
   );
 }

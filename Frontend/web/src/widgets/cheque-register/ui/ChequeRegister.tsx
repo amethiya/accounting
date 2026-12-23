@@ -36,6 +36,7 @@ import {
 } from "../../../features/mark-cheque-presented/index.js";
 import { PrintReportButton } from "../../../features/print-report/index.js";
 import { useListQueryParams } from "../../../shared/hooks/useListQueryParams.js";
+import { usePickedOptions } from "../../../shared/hooks/usePickedOptions.js";
 import {
   enumLabel,
   useAppTranslation,
@@ -43,9 +44,17 @@ import {
 } from "../../../shared/i18n/index.js";
 import { formatDate } from "../../../shared/lib/dates.js";
 import { formatMoney, sumMoney } from "../../../shared/lib/money.js";
+import { tablePages } from "../../../shared/lib/tablePages.js";
 import { useSessionStore } from "../../../shared/model/session.store.js";
-import { Button, Can, DataTable, DateRangePicker, EmptyState, FadeIn, FilterBar, Pagination, ReportErrorState, SegmentedControl, Select } from "../../../shared/ui/index.js";
-import type { FilterChip } from "../../../shared/ui/index.js";
+import {
+  Button,
+  Can,
+  DataTable,
+  EmptyState,
+  ReportErrorState,
+  SegmentedControl,
+} from "../../../shared/ui/index.js";
+import type { FilterField } from "../../../shared/ui/index.js";
 
 const ALL = "all";
 const LINK_CLASS =
@@ -156,18 +165,14 @@ export function ChequeRegister() {
   const partyId = parseChequeId(params.filters["partyId"]);
   const dateFrom = parseChequeDate(params.filters["dateFrom"]);
   const dateTo = parseChequeDate(params.filters["dateTo"]);
-  const [picked, setPicked] = useState<BankingCounterpartyValue | null>(null);
-  const partyValue: BankingCounterpartyValue | null = partyId
-    ? picked?.kind === "party" && picked.id === partyId
-      ? picked
-      : {
-          kind: "party",
-          id: partyId,
-          name: t("banking:list.filter.partyActive"),
-          gstin: null,
-          type: null,
-        }
-    : null;
+  const parties = usePickedOptions<BankingCounterpartyValue>((id) => ({
+    kind: "party",
+    id,
+    name: t("banking:list.filter.partyActive"),
+    gstin: null,
+    type: null,
+  }));
+  const partyValue = parties.find(partyId);
   const [presenting, setPresenting] = useState<ChequeRegisterRow | null>(null);
   const [bouncing, setBouncing] = useState<ChequeRegisterRow | null>(null);
 
@@ -210,15 +215,54 @@ export function ChequeRegister() {
   const reportActionsLabel = tr("viewer.actions");
   const reportTitle = tr("items.cheque_register.title");
   const exportSummary = [
-    ...(direction ? [{ label: tr("bankingExport.summary.direction"), value: t(`banking:cheques.direction.${direction}`) }] : []),
-    ...(status ? [{ label: tr("bankingExport.summary.status"), value: enumLabel(t, "chequeRegisterStatus", status) }] : []),
-    ...(bankLedgerId
-      ? [{ label: tr("export.summary.bankLedger"), value: defaults?.cashBankLedgers.find((l) => l.id === bankLedgerId)?.name ?? "" }]
+    ...(direction
+      ? [
+          {
+            label: tr("bankingExport.summary.direction"),
+            value: t(`banking:cheques.direction.${direction}`),
+          },
+        ]
       : []),
-    ...(partyId ? [{ label: tr("bankingExport.summary.party"), value: partyValue?.name ?? "" }] : []),
-    ...(dateFrom ? [{ label: tr("bankingExport.summary.from"), value: formatDate(dateFrom) }] : []),
-    ...(dateTo ? [{ label: tr("bankingExport.summary.to"), value: formatDate(dateTo) }] : []),
-    ...(params.search ? [{ label: tr("bankingExport.summary.search"), value: params.search }] : []),
+    ...(status
+      ? [
+          {
+            label: tr("bankingExport.summary.status"),
+            value: enumLabel(t, "chequeRegisterStatus", status),
+          },
+        ]
+      : []),
+    ...(bankLedgerId
+      ? [
+          {
+            label: tr("export.summary.bankLedger"),
+            value:
+              defaults?.cashBankLedgers.find((l) => l.id === bankLedgerId)
+                ?.name ?? "",
+          },
+        ]
+      : []),
+    ...(partyId
+      ? [
+          {
+            label: tr("bankingExport.summary.party"),
+            value: partyValue?.name ?? "",
+          },
+        ]
+      : []),
+    ...(dateFrom
+      ? [
+          {
+            label: tr("bankingExport.summary.from"),
+            value: formatDate(dateFrom),
+          },
+        ]
+      : []),
+    ...(dateTo
+      ? [{ label: tr("bankingExport.summary.to"), value: formatDate(dateTo) }]
+      : []),
+    ...(params.search
+      ? [{ label: tr("bankingExport.summary.search"), value: params.search }]
+      : []),
   ];
 
   const columns = useMemo<ColumnDef<ChequeRegisterRow, unknown>[]>(
@@ -417,13 +461,6 @@ export function ChequeRegister() {
     ],
     [t],
   );
-
-  const bankOptions = [
-    { value: ALL, label: t("banking:list.filter.allBanks") },
-    ...(defaults?.cashBankLedgers ?? [])
-      .filter((l) => l.kind === "bank")
-      .map((l) => ({ value: l.id, label: l.name })),
-  ];
   const directionOptions = [
     { value: "received", label: t("banking:cheques.direction.received") },
     { value: "issued", label: t("banking:cheques.direction.issued") },
@@ -458,40 +495,41 @@ export function ChequeRegister() {
     );
   };
 
-  const chips: FilterChip[] = [];
-  if (direction)
-    chips.push({
-      key: "direction",
-      label: t(`banking:cheques.direction.${direction}`),
-      onRemove: () => params.setFilter("direction", null),
-    });
-  if (bankLedgerId)
-    chips.push({
-      key: "bank",
-      label: `${t("banking:list.filter.bank")}: ${defaults?.cashBankLedgers.find((l) => l.id === bankLedgerId)?.name ?? ""}`,
-      onRemove: () => params.setFilter("bankLedgerId", null),
-    });
-  if (partyId)
-    chips.push({
-      key: "party",
-      label: `${t("banking:list.filter.party")}: ${partyValue?.name ?? ""}`,
-      onRemove: () => {
-        setPicked(null);
-        params.setFilter("partyId", null);
-      },
-    });
-  if (dateFrom)
-    chips.push({
-      key: "from",
-      label: `${t("banking:cheques.filter.from")}: ${formatDate(dateFrom)}`,
-      onRemove: () => params.setFilter("dateFrom", null),
-    });
-  if (dateTo)
-    chips.push({
-      key: "to",
-      label: `${t("banking:cheques.filter.to")}: ${formatDate(dateTo)}`,
-      onRemove: () => params.setFilter("dateTo", null),
-    });
+  const filterFields: FilterField[] = [
+    {
+      type: "select",
+      name: "bankLedgerId",
+      label: t("banking:list.filter.bank"),
+      placeholder: t("banking:list.filter.allBanks"),
+      options: (defaults?.cashBankLedgers ?? [])
+        .filter((l) => l.kind === "bank")
+        .map((l) => ({ value: l.id, label: l.name })),
+    },
+    {
+      type: "custom",
+      name: "partyId",
+      label: t("banking:list.filter.party"),
+      format: (id) => parties.find(id)?.name ?? "",
+      render: ({ value, onChange }) => (
+        <BankingCounterpartyCombobox
+          value={parties.find(value)}
+          onChange={(v) => {
+            parties.remember(v);
+            onChange(v?.kind === "party" ? v.id : null);
+          }}
+          placeholder={t("banking:list.filter.party")}
+          aria-label={t("banking:list.filter.party")}
+          clearable
+        />
+      ),
+    },
+    {
+      type: "daterange",
+      label: t("banking:cheques.filter.dates"),
+      from: "dateFrom",
+      to: "dateTo",
+    },
+  ];
 
   return (
     <div className="flex flex-col gap-4">
@@ -510,7 +548,10 @@ export function ChequeRegister() {
             params={exportParams}
             summary={exportSummary}
           />
-          <PrintReportButton reportKey="cheque_register" params={exportParams} />
+          <PrintReportButton
+            reportKey="cheque_register"
+            params={exportParams}
+          />
         </div>
       </div>
 
@@ -523,122 +564,88 @@ export function ChequeRegister() {
         {CHEQUE_STATUS_CHIPS.map((s) => chip(s))}
       </div>
 
-      <FilterBar
+      <DataTable
+        columns={columns}
+        data={rows}
+        loading={query.isLoading}
+        sort={params.sort}
+        onSortChange={params.setSort}
+        getRowId={(row) => row.documentId}
+        tableId="banking.cheques"
+        columnChooser
+        {...(rows.length
+          ? {
+              totals: {
+                label: t("banking:list.pageTotal"),
+                cells: {
+                  amount: formatMoney(sumMoney(rows.map((r) => r.amount))),
+                },
+              },
+            }
+          : {})}
+        emptyState={
+          <EmptyState
+            variant={hasFilters ? "search" : "page"}
+            title={
+              hasFilters
+                ? t("banking:cheques.empty.noMatch")
+                : t("banking:cheques.empty.title")
+            }
+            description={
+              hasFilters
+                ? t("banking:cheques.empty.noMatchBody")
+                : t("banking:cheques.empty.body")
+            }
+            action={
+              hasFilters ? (
+                <Button
+                  type="button"
+                  variant="secondary"
+                  onClick={params.clearFilters}
+                >
+                  {t("common:actions.clearFilters")}
+                </Button>
+              ) : undefined
+            }
+          />
+        }
+        error={
+          query.error ? (
+            <ReportErrorState
+              error={query.error}
+              onRetry={() => void query.refetch()}
+              what={t("banking:cheques.what")}
+            />
+          ) : undefined
+        }
         search={{
           value: params.searchInput,
           onChange: params.setSearchInput,
           placeholder: t("banking:cheques.searchPlaceholder"),
         }}
-        chips={chips}
-        onClearAll={params.clearFilters}
+        filters={{
+          fields: filterFields,
+          values: params.filters,
+          onApply: params.setFilters,
+          onClear: params.clearFilters,
+        }}
         resultCount={
           query.data
             ? t("banking:cheques.resultCount", { count: query.data.total })
             : undefined
         }
-      >
-        <SegmentedControl
-          aria-label={t("banking:cheques.directionGroup")}
-          options={directionOptions}
-          value={direction ?? ALL}
-          onValueChange={(v) =>
-            params.setFilter("direction", v === ALL ? null : v)
-          }
-        />
-        <Select
-          aria-label={t("banking:list.filter.bank")}
-          options={bankOptions}
-          value={bankLedgerId ?? ALL}
-          onValueChange={(v) =>
-            params.setFilter("bankLedgerId", v === ALL ? null : v)
-          }
-          className="w-full md:w-48"
-        />
-        <BankingCounterpartyCombobox
-          value={partyValue}
-          onChange={(v) => {
-            setPicked(v);
-            params.setFilter("partyId", v?.kind === "party" ? v.id : null);
-          }}
-          placeholder={t("banking:list.filter.party")}
-          aria-label={t("banking:list.filter.party")}
-          clearable
-          className="w-full md:w-56"
-        />
-        <DateRangePicker
-          label={t("banking:cheques.filter.dates")}
-          from={dateFrom ?? null}
-          to={dateTo ?? null}
-          onChange={(range) => params.setFilters({ dateFrom: range.from, dateTo: range.to })}
-        />
-      </FilterBar>
-
-      {query.error ? (
-        <ReportErrorState
-          error={query.error}
-          onRetry={() => void query.refetch()}
-          what={t("banking:cheques.what")}
-        />
-      ) : (
-        <FadeIn className="flex flex-col gap-3">
-          <DataTable
-            columns={columns}
-            data={rows}
-            loading={query.isLoading}
-            sort={params.sort}
-            onSortChange={params.setSort}
-            getRowId={(row) => row.documentId}
-            tableId="banking.cheques"
-            columnChooser
-            {...(rows.length
-              ? {
-                  totals: {
-                    label: t("banking:list.pageTotal"),
-                    cells: {
-                      amount: formatMoney(sumMoney(rows.map((r) => r.amount))),
-                    },
-                  },
-                }
-              : {})}
-            emptyState={
-              <EmptyState
-                variant={hasFilters ? "search" : "page"}
-                title={
-                  hasFilters
-                    ? t("banking:cheques.empty.noMatch")
-                    : t("banking:cheques.empty.title")
-                }
-                description={
-                  hasFilters
-                    ? t("banking:cheques.empty.noMatchBody")
-                    : t("banking:cheques.empty.body")
-                }
-                action={
-                  hasFilters ? (
-                    <Button
-                      type="button"
-                      variant="secondary"
-                      onClick={params.clearFilters}
-                    >
-                      {t("common:actions.clearFilters")}
-                    </Button>
-                  ) : undefined
-                }
-              />
+        toolbarStart={
+          <SegmentedControl
+            aria-label={t("banking:cheques.directionGroup")}
+            options={directionOptions}
+            value={direction ?? ALL}
+            onValueChange={(v) =>
+              params.setFilter("direction", v === ALL ? null : v)
             }
           />
-          {query.data ? (
-            <Pagination
-              page={query.data.page}
-              pageSize={query.data.pageSize}
-              total={query.data.total}
-              totalPages={query.data.totalPages}
-              onPageChange={params.setPage}
-              onPageSizeChange={params.setPageSize}
-            />
-          ) : null}
-        </FadeIn>
-      )}
+        }
+        pagination={tablePages(query.data, params)}
+      />
 
       {presenting ? (
         <MarkPresentedDialog

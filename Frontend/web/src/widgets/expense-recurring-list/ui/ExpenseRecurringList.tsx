@@ -1,18 +1,19 @@
 import type { ExpenseRecurringView } from '@books/shared';
 import type { ColumnDef } from '@tanstack/react-table';
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
 import { ExpensePartyCombobox, expenseScheduleSummary, ExpenseRecurringStatusChip, NEW_RECURRING_EXPENSE_PATH, PaymentModeChip, parseExpenseId, recurringExpensePath, useExpenseRecurringList } from '../../../entities/expense/index.js';
 import type { ExpensePartyOption } from '../../../entities/expense/index.js';
 import { useListQueryParams } from '../../../shared/hooks/useListQueryParams.js';
+import { usePickedOptions } from '../../../shared/hooks/usePickedOptions.js';
 import { enumLabel, useExpensesTranslation } from '../../../shared/i18n/index.js';
 import { formatDate } from '../../../shared/lib/dates.js';
 import { formatMoney } from '../../../shared/lib/money.js';
-import { Button, Can, DataTable, EmptyState, FadeIn, FilterBar, Pagination, ReportErrorState, Select } from '../../../shared/ui/index.js';
-import type { FilterChip } from '../../../shared/ui/index.js';
+import { tablePages } from '../../../shared/lib/tablePages.js';
+import { Button, Can, DataTable, EmptyState, ReportErrorState } from '../../../shared/ui/index.js';
+import type { FilterField } from '../../../shared/ui/index.js';
 
-const ALL = 'all';
 const STATUSES = ['active', 'paused', 'ended'] as const;
 const SORT_KEYS = ['name', 'nextRunDate'] as const;
 const FILTER_KEYS = ['status', 'partyId'] as const;
@@ -28,8 +29,7 @@ export function ExpenseRecurringList() {
   const params = useListQueryParams({ allowedSortKeys: SORT_KEYS, filterKeys: FILTER_KEYS });
   const status = (STATUSES as readonly string[]).includes(params.filters['status'] ?? '') ? (params.filters['status'] as (typeof STATUSES)[number]) : undefined;
   const partyId = parseExpenseId(params.filters['partyId']);
-  const [picked, setPicked] = useState<ExpensePartyOption | null>(null);
-  const partyValue: ExpensePartyOption | null = partyId ? (picked?.id === partyId ? picked : { id: partyId, name: t('expenses:list.filter.partyActive'), gstin: null, stateCode: '', creditDays: null }) : null;
+  const parties = usePickedOptions<ExpensePartyOption>((id) => ({ id, name: t('expenses:list.filter.partyActive'), gstin: null, stateCode: '', creditDays: null }));
 
   const query = useExpenseRecurringList({
     page: params.page,
@@ -123,82 +123,79 @@ export function ExpenseRecurringList() {
     ],
     [t],
   );
-
-  const statusOptions = [{ value: ALL, label: t('expenses:recurring.list.filter.allStatuses') }, ...STATUSES.map((v) => ({ value: v, label: enumLabel(t, 'recurringStatus', v) }))];
   const hasFilters = Boolean(status || partyId || params.search);
   const rows = query.data?.data ?? [];
 
-  const chips: FilterChip[] = [];
-  if (status) chips.push({ key: 'status', label: `${t('expenses:list.filter.status')}: ${enumLabel(t, 'recurringStatus', status)}`, onRemove: () => params.setFilter('status', null) });
-  if (partyId) chips.push({ key: 'party', label: `${t('expenses:list.filter.party')}: ${partyValue?.name ?? ''}`, onRemove: () => { setPicked(null); params.setFilter('partyId', null); } });
-
-  return (
-    <div className="flex flex-col gap-4">
-      <FilterBar
-        search={{ value: params.searchInput, onChange: params.setSearchInput, placeholder: t('expenses:recurring.list.searchPlaceholder') }}
-        chips={chips}
-        onClearAll={params.clearFilters}
-        resultCount={query.data ? t('expenses:recurring.list.resultCount', { count: query.data.total }) : undefined}
-      >
-        <Select
-          aria-label={t('expenses:list.filter.status')}
-          options={statusOptions}
-          value={status ?? ALL}
-          onValueChange={(v) => params.setFilter('status', v === ALL ? null : v)}
-          className="w-full md:w-40"
-        />
+  const filterFields: FilterField[] = [
+    {
+      type: 'select',
+      name: 'status',
+      label: t('expenses:list.filter.status'),
+      placeholder: t('expenses:recurring.list.filter.allStatuses'),
+      options: STATUSES.map((v) => ({ value: v, label: enumLabel(t, 'recurringStatus', v) })),
+    },
+    {
+      type: 'custom',
+      name: 'partyId',
+      label: t('expenses:list.filter.party'),
+      format: (id) => parties.find(id)?.name ?? '',
+      render: ({ value, onChange }) => (
         <ExpensePartyCombobox
-          value={{ party: partyValue, typedName: '' }}
+          value={{ party: parties.find(value), typedName: '' }}
           onChange={(v) => {
-            setPicked(v.party);
-            params.setFilter('partyId', v.party?.id ?? null);
+            parties.remember(v.party);
+            onChange(v.party?.id ?? null);
           }}
           placeholder={t('expenses:list.filter.party')}
           aria-label={t('expenses:list.filter.party')}
           clearable
-          className="w-full md:w-56"
         />
-      </FilterBar>
-      {query.error ? (
-        <ReportErrorState error={query.error} onRetry={() => void query.refetch()} what={t('expenses:recurring.list.what')} />
-      ) : (
-        <FadeIn className="flex flex-col gap-3">
-          <DataTable
-            columns={columns}
-            data={rows}
-            loading={query.isLoading}
-            sort={params.sort}
-            onSortChange={params.setSort}
-            getRowId={(row) => row.id}
-            tableId="expenses.recurring"
-            columnChooser
-            onRowClick={(row) => void navigate(recurringExpensePath(row.id))}
-            emptyState={
-              <EmptyState
-                variant={hasFilters ? 'search' : 'page'}
-                title={hasFilters ? t('expenses:recurring.list.noMatch') : t('expenses:recurring.list.emptyTitle')}
-                description={hasFilters ? t('expenses:recurring.list.noMatchBody') : t('expenses:recurring.list.emptyBody')}
-                action={
-                  hasFilters ? (
-                    <Button type="button" variant="secondary" onClick={params.clearFilters}>
-                      {t('common:actions.clearFilters')}
-                    </Button>
-                  ) : (
-                    <Can permission="expenses.create">
-                      <Button asChild>
-                        <Link to={NEW_RECURRING_EXPENSE_PATH}>{t('expenses:recurring.list.new')}</Link>
-                      </Button>
-                    </Can>
-                  )
-                }
-              />
+      ),
+    },
+  ];
+
+  return (
+    <div className="flex flex-col gap-4">
+      <DataTable
+        columns={columns}
+        data={rows}
+        loading={query.isLoading}
+        sort={params.sort}
+        onSortChange={params.setSort}
+        getRowId={(row) => row.id}
+        tableId="expenses.recurring"
+        columnChooser
+        onRowClick={(row) => void navigate(recurringExpensePath(row.id))}
+        emptyState={
+          <EmptyState
+            variant={hasFilters ? 'search' : 'page'}
+            title={hasFilters ? t('expenses:recurring.list.noMatch') : t('expenses:recurring.list.emptyTitle')}
+            description={hasFilters ? t('expenses:recurring.list.noMatchBody') : t('expenses:recurring.list.emptyBody')}
+            action={
+              hasFilters ? (
+                <Button type="button" variant="secondary" onClick={params.clearFilters}>
+                  {t('common:actions.clearFilters')}
+                </Button>
+              ) : (
+                <Can permission="expenses.create">
+                  <Button asChild>
+                    <Link to={NEW_RECURRING_EXPENSE_PATH}>{t('expenses:recurring.list.new')}</Link>
+                  </Button>
+                </Can>
+              )
             }
           />
-          {query.data ? (
-            <Pagination page={query.data.page} pageSize={query.data.pageSize} total={query.data.total} totalPages={query.data.totalPages} onPageChange={params.setPage} onPageSizeChange={params.setPageSize} />
-          ) : null}
-        </FadeIn>
-      )}
+        }
+        error={
+          query.error ? (
+            <ReportErrorState error={query.error} onRetry={() => void query.refetch()} what={t('expenses:recurring.list.what')} />
+          ) : undefined
+        }
+        search={{ value: params.searchInput, onChange: params.setSearchInput, placeholder: t('expenses:recurring.list.searchPlaceholder') }}
+        filters={{ fields: filterFields, values: params.filters, onApply: params.setFilters, onClear: params.clearFilters }}
+        resultCount={query.data ? t('expenses:recurring.list.resultCount', { count: query.data.total }) : undefined}
+        pagination={tablePages(query.data, params)}
+      />
     </div>
   );
 }

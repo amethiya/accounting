@@ -3,6 +3,7 @@ import { useId } from 'react';
 import { splitChoices } from './filterFields.js';
 import type { FilterField, FilterValues } from './filterFields.js';
 import { Checkbox } from '../components/Checkbox.js';
+import { Combobox } from '../components/Combobox.js';
 import { DateRangePicker } from '../components/DateRangePicker.js';
 import { Input } from '../components/Input.js';
 import { Label } from '../components/Label.js';
@@ -47,7 +48,7 @@ export function FilterControl({ field, picked, onPick }: FilterControlProps) {
   if (field.type === 'checkbox') {
     return (
       <div className="flex min-h-10 items-center self-end">
-        <Checkbox label={field.label} checked={value === 'true'} onChange={(e) => pick(e.target.checked ? 'true' : null)} />
+        <Checkbox label={field.label} checked={value === (field.on ?? 'true')} onChange={(e) => pick(e.target.checked ? (field.on ?? 'true') : null)} />
       </div>
     );
   }
@@ -62,6 +63,17 @@ export function FilterControl({ field, picked, onPick }: FilterControlProps) {
           value={value ?? ANY}
           onValueChange={(next) => pick(next === ANY ? null : next)}
           className="w-full"
+        />
+      ) : field.type === 'combobox' ? (
+        <Combobox
+          id={id}
+          options={[...field.options]}
+          value={value ?? null}
+          onValueChange={pick}
+          clearable
+          loading={field.loading ?? false}
+          placeholder={field.placeholder ?? text.combobox.placeholder}
+          emptyText={field.emptyText ?? text.combobox.noResults}
         />
       ) : field.type === 'multiselect' ? (
         <MultiSelect
