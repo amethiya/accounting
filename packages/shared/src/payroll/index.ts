@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 import { ifscShape } from '../masters/bank-accounts.js';
-import { isoDay, isoMonth, moneyOrZero, optionalDay, optionalText, positiveMoney, recordListQuery, recordName, recordVersion, refView } from '../module-common/index.js';
+import { isoDay, isoMonth, moneyOrZero, optionalDay, optionalPhone, optionalText, positiveMoney, recordListQuery, recordName, recordVersion, refView } from '../module-common/index.js';
 import { VALIDATION_CODES } from '../validation-codes.js';
 
 /**
@@ -45,7 +45,7 @@ const employeeFields = z
     name: recordName(160),
     designation: optionalText(80),
     department: optionalText(80),
-    phone: optionalText(30),
+    phone: optionalPhone,
     email: z.string().trim().email(VALIDATION_CODES.EMAIL_INVALID).nullable().default(null),
     joinedOn: isoDay,
     leftOn: optionalDay,

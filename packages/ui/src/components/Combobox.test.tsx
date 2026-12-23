@@ -86,4 +86,17 @@ describe('Combobox', () => {
     await userEvent.setup().click(screen.getByRole('button', { name: 'Clear selection' }));
     expect(onValueChange).toHaveBeenCalledWith(null);
   });
+
+  it('stays open after a click, with every option on show, and picks the one clicked', async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    renderWithText(<ControlledCombobox onValueChange={onValueChange} />);
+    const input = screen.getByRole('combobox', { name: 'State' });
+    await user.click(input);
+    expect(await screen.findAllByRole('option')).toHaveLength(OPTIONS.length);
+    await user.click(input);
+    expect(screen.getAllByRole('option')).toHaveLength(OPTIONS.length);
+    await user.click(screen.getByRole('option', { name: 'Delhi' }));
+    expect(onValueChange).toHaveBeenCalledWith('dl');
+  });
 });

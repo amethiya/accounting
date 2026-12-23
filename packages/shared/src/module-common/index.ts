@@ -7,6 +7,8 @@ import { VALIDATION_CODES } from '../validation-codes.js';
 /** Small field rules the specialist modules share, so a blank, a date or a percentage is judged the same everywhere. */
 export const recordName = (max = 120) => z.string({ invalid_type_error: VALIDATION_CODES.REQUIRED }).trim().min(1, VALIDATION_CODES.REQUIRED).max(max, VALIDATION_CODES.TOO_LONG);
 export const optionalText = (max = 500) => z.string().trim().max(max, VALIDATION_CODES.TOO_LONG).nullable().default(null);
+/** Digits with an optional leading +; spaces, dashes and brackets are how people write them, so they are allowed. */
+export const optionalPhone = optionalText(30).refine((v) => !v || /^\+?\d{6,15}$/.test(v.replace(/[\s()-]/g, '')), VALIDATION_CODES.PHONE_INVALID);
 export const optionalId = z.string().uuid().nullable().default(null);
 
 function isRealDay(value: string): boolean {

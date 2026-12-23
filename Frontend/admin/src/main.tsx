@@ -1,3 +1,4 @@
+import { reloadForNewVersion } from '@books/ui';
 import { StrictMode, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -21,6 +22,8 @@ import { syncSystemPreferenceListener } from './shared/model/theme-mode.store.js
 import '@fontsource-variable/figtree';
 import '@fontsource-variable/inter';
 import './app/styles/index.css';
+
+reloadForNewVersion();
 
 const rootElement = document.getElementById('root');
 if (!rootElement) {

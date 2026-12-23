@@ -7,7 +7,7 @@
     "TOO_SMALL": "Enter a value of at least {{min}}.",
     "TOO_LARGE": "Enter a value of at most {{max}}.",
     "NOT_POSITIVE": "Enter a value more than 0.",
-    "TOO_FEW": "Add {{min}} or more.",
+    "TOO_FEW": "कम से कम {{min}} चुनें या जोड़ें।",
     "TOO_MANY": "Add at most {{max}} items.",
     "EMAIL_INVALID": "Enter a valid email address.",
     "UUID_INVALID": "Choose a valid option.",

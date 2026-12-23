@@ -94,11 +94,11 @@ afterAll(async () => {
 });
 
 describe('a company makes its own role', () => {
-  it('copies a built-in role, adds the page behind each action, and records it', async () => {
+  it('copies a built-in role, adds the home page and the page behind each action, and records it', async () => {
     const from = await builtIn(w, 'Sales User');
     const role = await makeRole('Counter sales', ['sales.create', 'sales.print', 'masters.view'], { description: 'Front desk', basedOnRoleId: from.id });
     expect(role).toMatchObject({ kind: 'own', description: 'Front desk', basedOnName: 'Sales User', memberCount: 0, offered: true, withinReach: true, version: 1 });
-    expect(role.permissionKeys).toEqual(['masters.view', 'sales.create', 'sales.print', 'sales.view']);
+    expect(role.permissionKeys).toEqual(['company.view', 'masters.view', 'sales.create', 'sales.print', 'sales.view']);
     const { rows } = await db.query<{ company_id: string; summary: { name: string } }>("SELECT company_id, summary FROM audit_log WHERE action = 'rbac.custom_role_created' AND entity_id::text = $1", [role.id]);
     expect(rows).toEqual([expect.objectContaining({ company_id: w.foreignCompanyId, summary: expect.objectContaining({ name: 'Counter sales' }) })]);
   });
@@ -108,12 +108,12 @@ describe('a company makes its own role', () => {
     const role = await makeRole('Bills only', ['sales.create', 'sales.edit']);
     expect(await keysOf(w.sales)).toContain('sales.share');
     expect((await setRoles(w, w.sales, [role.id])).status).toBe(200);
-    expect(await keysOf(w.sales)).toEqual(['sales.create', 'sales.edit', 'sales.view']);
+    expect(await keysOf(w.sales)).toEqual(['company.view', 'sales.create', 'sales.edit', 'sales.view']);
 
     const saved = await call(w.owner, 'put', `${rolesPath(w)}/${role.id}`, { name: 'Bills, reading', permissionKeys: ['sales.view'], expectedVersion: 1 });
     expect(saved.status).toBe(200);
     expect((saved.body as RoleCatalogue).roles.find((r) => r.id === role.id)).toMatchObject({ name: 'Bills, reading', version: 2, memberCount: 1 });
-    expect(await keysOf(w.sales)).toEqual(['sales.view']);
+    expect(await keysOf(w.sales)).toEqual(['company.view', 'sales.view']);
 
     expect((await call(w.owner, 'delete', `${rolesPath(w)}/${role.id}`)).reason).toBe('CUSTOM_ROLE_IN_USE');
     expect((await setRoles(w, w.sales, [before.id])).status).toBe(200);
