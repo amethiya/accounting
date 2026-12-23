@@ -1677,3 +1677,9 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - M46 · Counted in our own table, no outside analytics service — customer activity stays in our database.
 - M46 · A firm is "quiet" after 14 days without use — long enough to skip a holiday week.
 - M46 · The home page's area cards show only to people who see no numbers — they repeat the menu.
+- T-5701..T-5703 · The three features reuse the purchase, GST and banking permissions and are always on — no new roles to set up and nothing to switch on.
+- T-5701 · Supplier alerts go 3 days before the last day and once when late — early enough to pay, not a daily nag.
+- T-5702 · Notice alerts go to the person handling it, else to everyone who can edit GST there — a notice with no owner must still reach someone.
+- T-5703 · Late customer invoices are shown but not counted — nobody knows when they will be paid, and a plan that is too hopeful is worse than none.
+- T-5703 · Overdue bills count today; personal loans are left out — the bill can be asked for any day, and personal loans are not the company's money.
+- T-5703 · The low cash alert is off until turned on, and comes at most once a week.
