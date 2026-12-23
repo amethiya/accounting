@@ -93,9 +93,27 @@
       "removed": "Favicon removed"
     }
   },
+  "themeColor": {
+    "title": "Theme colour",
+    "description": "Choose one colour. Buttons, menus, headers, tables, charts and backgrounds all follow it, in light and dark mode.",
+    "choices": "Ready-made theme colours",
+    "pick": "Pick any theme colour",
+    "own": "Your own colour",
+    "note": "Shades are worked out so that text stays easy to read; a very pale colour is made darker. Green, amber and red for paid, due and overdue do not change.",
+    "names": {
+      "evergreen": "Evergreen",
+      "blue": "Blue",
+      "navy": "Navy",
+      "teal": "Teal",
+      "purple": "Purple",
+      "plum": "Plum",
+      "brown": "Brown",
+      "graphite": "Graphite"
+    }
+  },
   "colors": {
-    "title": "Colours",
-    "description": "Light and dark each have their own values. Pairs that are hard to read are blocked from saving.",
+    "title": "Fine-tune colours",
+    "description": "Optional. Change single colours after choosing the theme colour. Pairs that are hard to read are blocked from saving.",
     "modeLabel": "Colour mode being edited",
     "light": "Light",
     "dark": "Dark",
@@ -259,7 +277,7 @@
   },
   "preview": {
     "title": "Live preview",
-    "description": "Shows your unsaved changes. The admin portal itself does not change.",
+    "description": "Shows your unsaved changes. Nobody else sees them until you save.",
     "untitledBrand": "Your product",
     "logoAlt": "Brand logo",
     "poweredBy": "Powered by {{platformName}}",

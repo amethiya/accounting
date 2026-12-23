@@ -1667,3 +1667,5 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-5401 · "Find anything" searches customers, suppliers, items, invoices and bills through the existing lists, only where the user may read them; no new server address.
 - T-5401 · Quick create and detail panels open in the centre; only the how-to guide stays at the side, because it is read next to the page.
 - T-5401 · Migration 0071 changes the platform brand only where it still has the shipped values.
+- T-5402 · The palette is worked out in the browser and saved as full values, so the server, emails and PDFs need no change.
+- T-5402 · Status colours do not follow the theme colour — paid must look paid and overdue must look overdue in every theme.

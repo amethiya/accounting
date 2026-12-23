@@ -388,6 +388,9 @@ export const ADMIN_FEATURES: FeatureEntry[] = [
           'colours',
           'colors',
           'theme',
+          'theme colour',
+          'change theme',
+          'change colour of the app',
           'brand colours',
           'partner brand',
           'login page look',
@@ -400,8 +403,9 @@ export const ADMIN_FEATURES: FeatureEntry[] = [
           steps: [
             'Open Branding from the menu to see every brand and the partner that uses it.',
             'Click a brand to open its editor.',
-            'Change the logo, colours and copy, and watch the live preview update.',
-            'Fix any colour pairs flagged as hard to read; saving is blocked until they pass.',
+            'Under Theme colour, choose one colour. Every screen follows it, in light and dark mode.',
+            'Change the logo and wording if you want to, and watch the live preview update.',
+            'Fine-tune single colours only if you need to. Fix any colour pairs flagged as hard to read; saving is blocked until they pass.',
             'Click Save changes.',
           ],
           tips: ["Changes reach the partner's portal within a minute."],
@@ -410,13 +414,14 @@ export const ADMIN_FEATURES: FeatureEntry[] = [
       hi: {
         title: 'ब्रांडिंग',
         description: 'हर पार्टनर ब्रांड के लिए लोगो, रंग, लॉगिन के शब्द और फ़ुटर, लाइव प्रीव्यू के साथ।',
-        synonyms: ['ब्रांडिंग', 'ब्रांड', 'व्हाइट लेबल', 'लोगो', 'लोगो बदलें', 'रंग', 'थीम', 'पार्टनर ब्रांड', 'ईमेल फुटर'],
+        synonyms: ['ब्रांडिंग', 'ब्रांड', 'व्हाइट लेबल', 'लोगो', 'लोगो बदलें', 'रंग', 'थीम', 'थीम का रंग', 'थीम बदलें', 'पार्टनर ब्रांड', 'ईमेल फुटर'],
         keywords: ['फ़ेविकॉन', 'दिखावट'],
         guide: {
           steps: [
             'मेन्यू से ब्रांडिंग खोलें और देखें कि कौन सा ब्रांड किस पार्टनर के पास है।',
             'संपादक खोलने के लिए किसी ब्रांड पर क्लिक करें।',
-            'लोगो, रंग और शब्द बदलें और लाइव प्रीव्यू में असर देखें।',
+            'थीम का रंग में एक रंग चुनें। हर स्क्रीन लाइट और डार्क मोड में उसी के अनुसार बदलती है।',
+            'चाहें तो लोगो और शब्द बदलें और लाइव प्रीव्यू में असर देखें।',
             'पढ़ने में मुश्किल बताई गई रंग जोड़ियाँ ठीक करें; जब तक वे सही न हों, सहेजना रुका रहता है।',
             'बदलाव सहेजें पर क्लिक करें।',
           ],

@@ -6,6 +6,7 @@ export {
   invalidColorTokens,
   isDraftDirty,
   modeViolations,
+  recolourDraft,
   toDraft,
   toUpdateBody,
 } from './model/draft.js';
