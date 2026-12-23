@@ -5,7 +5,6 @@ import { useMemo, useRef } from 'react';
 import { htmlLang, stateName, useAppTranslation } from '../../../shared/i18n/index.js';
 import { monthOptions } from '../../../shared/lib/monthOptions.js';
 import { Drawer, Form, asTyped } from '../../../shared/ui/index.js';
-import type { FormHandle } from '../../../shared/ui/index.js';
 import { addClientFormSchema, blankAddClientValues, parseAddClient } from '../model/schema.js';
 import type { AddClientFormValues } from '../model/schema.js';
 import { useAddPracticeClient } from '../model/useAddPracticeClient.js';
@@ -27,7 +26,6 @@ function fillStateFromGstin(patch: Partial<AddClientFormValues>, values: AddClie
 export function AddClientSheet({ open, onOpenChange, firmId, onCreated }: AddClientSheetProps) {
   const { t, i18n } = useAppTranslation(['practice', 'common', 'enums']);
   const mutation = useAddPracticeClient(firmId);
-  const form = useRef<FormHandle>(null);
   const months = useMemo(() => monthOptions(htmlLang(i18n.language)), [i18n.language]);
   const states = useMemo(
     () => COMPANY_STATES.map((s) => ({ value: s.code, label: t('practice:addClient.field.stateOption', { code: s.code, name: stateName(t, s.code) }) })),
@@ -35,9 +33,8 @@ export function AddClientSheet({ open, onOpenChange, firmId, onCreated }: AddCli
   );
 
   return (
-    <Drawer open={open} onOpenChange={() => form.current?.cancel()} size="md" title={t('practice:addClient.title')} description={t('practice:addClient.description')}>
+    <Drawer open={open} onOpenChange={() => onOpenChange(false)} size="md" title={t('practice:addClient.title')} description={t('practice:addClient.description')}>
       <Form
-        handle={form}
         actions="bar"
         submitLabel={t('practice:addClient.submit')}
         initialValues={blankAddClientValues()}

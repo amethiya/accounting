@@ -1,14 +1,15 @@
-import { act, screen, waitFor, within } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { createRef } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { Form } from './Form.js';
-import type { FormHandle, FormProps } from './Form.js';
+import type { FormProps } from './Form.js';
+import { FormDialog } from './FormDialog.js';
 import { FormProblem } from './FormProblem.js';
 import { FormRuntimeProvider } from './FormRuntime.js';
 import type { FormRuntime } from './FormRuntime.js';
 import type { FieldOption, FormFieldConfig } from './types.js';
+import { Drawer } from '../components/Drawer.js';
 import { renderWithText } from '../testing/renderWithText.js';
 
 const runtime: FormRuntime = {
@@ -297,16 +298,20 @@ describe('Form lists from the server', () => {
     expect(screen.getByRole('textbox', { name: /Name/ })).toBeInvalid();
   });
 
-  it('lets the window around it cancel, and asks first once something was typed', async () => {
-    const handle = createRef<FormHandle>();
-    const onCancel = vi.fn();
-    const { user } = show({ initialValues: { name: '' }, fields: [{ name: 'name', type: 'text', label: 'Name' }], handle, onCancel });
-    act(() => handle.current?.cancel());
-    expect(onCancel).toHaveBeenCalledTimes(1);
+  it('is asked first when the window around it closes', async () => {
+    const onClose = vi.fn();
+    const user = userEvent.setup();
+    renderWithText(
+      <Drawer open onOpenChange={onClose} title="New">
+        <Form initialValues={{ name: '' }} fields={[{ name: 'name', type: 'text', label: 'Name' }]} onCancel={onClose} onSubmit={vi.fn()} />
+      </Drawer>,
+    );
+    await user.keyboard('{Escape}');
+    expect(onClose).toHaveBeenCalledTimes(1);
     await user.type(screen.getByRole('textbox', { name: 'Name' }), 'a');
-    act(() => handle.current?.cancel());
+    await user.keyboard('{Escape}');
     expect(await screen.findByRole('alertdialog')).toBeInTheDocument();
-    expect(onCancel).toHaveBeenCalledTimes(1);
+    expect(onClose).toHaveBeenCalledTimes(1);
   });
 });
 

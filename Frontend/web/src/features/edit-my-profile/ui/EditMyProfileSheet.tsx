@@ -1,12 +1,10 @@
 import { localeCode, updateProfileBody } from '@books/shared';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { useRef } from 'react';
 
 import { getMyProfile, updateMyProfile, usersKeys } from '../../../shared/api/users.js';
 import { isEnabledLocale, setLocale, translateApiError, useUsersTranslation } from '../../../shared/i18n/index.js';
 import { useSessionStore } from '../../../shared/model/session.store.js';
 import { Alert, Form, Sheet, SheetBody, SheetContent, SheetHeader, SheetTitle, Skeleton, toast } from '../../../shared/ui/index.js';
-import type { FormHandle } from '../../../shared/ui/index.js';
 
 export interface EditMyProfileSheetProps {
   open: boolean;
@@ -18,7 +16,6 @@ export function EditMyProfileSheet({ open, onOpenChange }: EditMyProfileSheetPro
   const { t } = useUsersTranslation();
   const queryClient = useQueryClient();
   const query = useQuery({ queryKey: usersKeys.profile, queryFn: ({ signal }) => getMyProfile(signal), enabled: open });
-  const form = useRef<FormHandle>(null);
   const close = () => onOpenChange(false);
 
   async function save(body: Parameters<typeof updateMyProfile>[0]) {
@@ -31,7 +28,7 @@ export function EditMyProfileSheet({ open, onOpenChange }: EditMyProfileSheetPro
   }
 
   return (
-    <Sheet open={open} onOpenChange={(next) => (next ? onOpenChange(true) : form.current ? form.current.cancel() : close())}>
+    <Sheet open={open} onOpenChange={(next) => (next ? onOpenChange(true) : close())}>
       <SheetContent side="right">
         <SheetHeader>
           <SheetTitle>{t('users:profile.title')}</SheetTitle>
@@ -47,7 +44,6 @@ export function EditMyProfileSheet({ open, onOpenChange }: EditMyProfileSheetPro
             <Alert tone="danger" title={translateApiError(query.error)} />
           ) : (
             <Form
-              handle={form}
               actions="bar"
               columns={1}
               submitLabel={t('users:profile.save')}

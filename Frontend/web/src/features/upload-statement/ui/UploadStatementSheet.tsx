@@ -1,6 +1,5 @@
 import type { BankAccountResponse } from '@books/shared';
 import type { ReactNode, Ref } from 'react';
-import { useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
 import { FileDropZone } from './FileDropZone.js';
@@ -27,11 +26,10 @@ import {
   asTyped,
   toast,
 } from '../../../shared/ui/index.js';
-import type { FormHandle } from '../../../shared/ui/index.js';
 import { uploadFormSchema } from '../model/schema.js';
 import type { UploadFormValues } from '../model/schema.js';
 
-function UploadForm({ accounts, onDone, handle }: { accounts: BankAccountResponse[]; onDone: () => void; handle: Ref<FormHandle> }) {
+function UploadForm({ accounts, onDone }: { accounts: BankAccountResponse[]; onDone: () => void }) {
   const { t } = useStatementTranslation();
   const navigate = useNavigate();
   const invalidate = useInvalidateStatement();
@@ -49,7 +47,6 @@ function UploadForm({ accounts, onDone, handle }: { accounts: BankAccountRespons
   return (
     <SheetBody>
       <Form
-        handle={handle}
         actions="bar"
         columns={1}
         submitLabel={t('statement:upload.sheet.submit')}
@@ -106,17 +103,16 @@ export interface UploadStatementSheetProps {
 export function UploadStatementSheet({ open, onOpenChange }: UploadStatementSheetProps) {
   const { t } = useStatementTranslation();
   const canViewMasters = usePermission('masters.view');
-  const form = useRef<FormHandle>(null);
   const close = () => onOpenChange(false);
   return (
-    <Sheet open={open} onOpenChange={() => (form.current ? form.current.cancel() : close())}>
+    <Sheet open={open} onOpenChange={close}>
       <SheetContent side="right">
         <SheetHeader>
           <SheetTitle>{t('statement:upload.sheet.title')}</SheetTitle>
           <SheetDescription>{t('statement:upload.sheet.description')}</SheetDescription>
         </SheetHeader>
         {canViewMasters ? (
-          <BankAccountsGate onClose={close} form={form} />
+          <BankAccountsGate onClose={close} />
         ) : (
           <NoBankAccounts
             title={t('statement:upload.sheet.noAccounts.title')}
@@ -155,7 +151,7 @@ function NoBankAccounts({
   );
 }
 
-function BankAccountsGate({ onClose, form }: { onClose: () => void; form: Ref<FormHandle> }) {
+function BankAccountsGate({ onClose }: { onClose: () => void }) {
   const { t } = useStatementTranslation();
   const accounts = useMasterList('bank-accounts', { status: 'active', pageSize: 200 });
 
@@ -197,5 +193,5 @@ function BankAccountsGate({ onClose, form }: { onClose: () => void; form: Ref<Fo
       />
     );
   }
-  return <UploadForm accounts={list} onDone={onClose} handle={form} />;
+  return <UploadForm accounts={list} onDone={onClose} />;
 }

@@ -1,16 +1,13 @@
 import { useQueryClient } from '@tanstack/react-query';
-import { useRef } from 'react';
 
 import { requestSupportAccess, searchCompanies } from '../../shared/api/index.js';
 import { useAppTranslation } from '../../shared/i18n/index.js';
 import { Drawer, Form, asTyped, toast } from '../../shared/ui/index.js';
-import type { FormHandle } from '../../shared/ui/index.js';
 
 /** Ask one company for permission to read its books (M46). Mount it to open it. */
 export function RequestSupportAccessDrawer({ onClose }: { onClose: () => void }) {
   const { t } = useAppTranslation('support');
   const queryClient = useQueryClient();
-  const form = useRef<FormHandle>(null);
 
   async function send({ companyId, reason }: { companyId: string; reason: string }) {
     const request = await requestSupportAccess({ companyId, reason: reason.trim() });
@@ -20,9 +17,8 @@ export function RequestSupportAccessDrawer({ onClose }: { onClose: () => void })
   }
 
   return (
-    <Drawer open onOpenChange={() => form.current?.cancel()} title={t('askTitle')} description={t('askDescription')}>
+    <Drawer open onOpenChange={onClose} title={t('askTitle')} description={t('askDescription')}>
       <Form
-        handle={form}
         actions="bar"
         columns={1}
         submitLabel={t('send')}

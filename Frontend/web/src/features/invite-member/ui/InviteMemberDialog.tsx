@@ -1,7 +1,7 @@
 import { createInvitationBody, localeCode } from '@books/shared';
 import type { CreateInvitationBody } from '@books/shared';
 import { useQuery } from '@tanstack/react-query';
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 
 import { RolePicker, useInvalidateUsers } from '../../../entities/member/index.js';
 import { ApiError } from '../../../shared/api/client.js';
@@ -10,7 +10,6 @@ import { createInvitation, resendInvitation } from '../../../shared/api/users.js
 import type { UsersScope } from '../../../shared/api/users.js';
 import { translateApiError, useUsersTranslation } from '../../../shared/i18n/index.js';
 import { Alert, Button, Drawer, Form, FormActions, toast } from '../../../shared/ui/index.js';
-import type { FormHandle } from '../../../shared/ui/index.js';
 
 export interface InviteMemberDialogProps {
   open: boolean;
@@ -73,7 +72,6 @@ export function InviteMemberDialog({ open, onOpenChange, scope }: InviteMemberDi
   const { t, i18n } = useUsersTranslation();
   const invalidate = useInvalidateUsers();
   const others = useOtherCompanies(scope, open);
-  const form = useRef<FormHandle>(null);
   const [pendingId, setPendingId] = useState<string | null>(null);
   const [results, setResults] = useState<CompanyResult[] | null>(null);
   const close = () => onOpenChange(false);
@@ -108,7 +106,7 @@ export function InviteMemberDialog({ open, onOpenChange, scope }: InviteMemberDi
   return (
     <Drawer
       open={open}
-      onOpenChange={() => (form.current ? form.current.cancel() : close())}
+      onOpenChange={close}
       size="md"
       title={t('users:invite.title')}
       description={t('users:invite.description')}
@@ -117,7 +115,6 @@ export function InviteMemberDialog({ open, onOpenChange, scope }: InviteMemberDi
         <InviteResults results={results} onClose={close} />
       ) : (
         <Form
-          handle={form}
           actions="bar"
           columns={1}
           submitLabel={t('users:invite.submit')}

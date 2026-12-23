@@ -1,5 +1,4 @@
 import type { Member } from '@books/shared';
-import { useRef } from 'react';
 
 import { useAssignableRoles, useInvalidatePeople } from '../../entities/person/index.js';
 import { inviteMember, setMemberRoles } from '../../shared/api/index.js';
@@ -7,7 +6,6 @@ import { translateApiError, useAppTranslation } from '../../shared/i18n/index.js
 import { EMPTY_PERSON, personProblem, trimPerson } from '../../shared/lib/person-fields.js';
 import type { PersonFields } from '../../shared/lib/person-fields.js';
 import { Alert, Drawer, Form, asTyped, toast } from '../../shared/ui/index.js';
-import type { FormHandle } from '../../shared/ui/index.js';
 
 export interface PersonDrawerProps {
   team: string;
@@ -26,7 +24,6 @@ export function PersonDrawer({ team, member, onChanged, onClose }: PersonDrawerP
   const { t } = useAppTranslation(['people', 'common']);
   const invalidate = useInvalidatePeople();
   const roles = useAssignableRoles(team);
-  const form = useRef<FormHandle>(null);
   const isNew = member === undefined;
 
   async function save({ roleIds, ...person }: Values) {
@@ -41,12 +38,11 @@ export function PersonDrawer({ team, member, onChanged, onClose }: PersonDrawerP
   return (
     <Drawer
       open
-      onOpenChange={() => form.current?.cancel()}
+      onOpenChange={onClose}
       title={member ? t('people:rolesTitle', { name: member.fullName }) : t('people:inviteTitle')}
       description={member ? t('people:rolesDescription') : t('people:inviteDescription')}
     >
       <Form
-        handle={form}
         actions="bar"
         columns={1}
         submitLabel={member ? t('people:rolesSave') : t('people:inviteSend')}

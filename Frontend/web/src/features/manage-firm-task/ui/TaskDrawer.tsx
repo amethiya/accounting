@@ -1,6 +1,6 @@
 import { TASK_NOTES_MAX, TASK_PRIORITIES, TASK_STATUSES, TASK_TITLE_MAX, TASK_TITLE_MIN } from '@books/shared';
 import type { TaskView } from '@books/shared';
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 
 import { AssigneePicker } from './AssigneePicker.js';
 import { ClientPicker } from '../../../entities/engagement/index.js';
@@ -11,7 +11,6 @@ import { translateApiError, useTasksTranslation } from '../../../shared/i18n/ind
 import { formatDateTime, todayIso } from '../../../shared/lib/dates.js';
 import { useSessionStore } from '../../../shared/model/session.store.js';
 import { ApiErrorState, Button, ConfirmDialog, Drawer, Form, FormActions, Skeleton, toast } from '../../../shared/ui/index.js';
-import type { FormHandle } from '../../../shared/ui/index.js';
 import { useTaskMutations } from '../model/useTaskMutations.js';
 import type { TaskPatch } from '../model/useTaskMutations.js';
 
@@ -61,8 +60,6 @@ function TaskForm({ task, initialClient, canAssign, onClose }: TaskFormProps) {
   const firmId = useTaskFirmId();
   const userId = useSessionStore((state) => state.user?.id ?? null);
   const { create, update, remove } = useTaskMutations();
-
-  const form = useRef<FormHandle>(null);
   const [confirming, setConfirming] = useState(false);
 
   const initialValues = {
@@ -129,12 +126,11 @@ function TaskForm({ task, initialClient, canAssign, onClose }: TaskFormProps) {
   return (
     <Drawer
       open
-      onOpenChange={(open) => (open ? undefined : form.current?.cancel())}
+      onOpenChange={onClose}
       title={task ? t('tasks:form.editTitle') : t('tasks:form.newTitle')}
       description={task ? task.ref : t('tasks:form.newDescription')}
     >
       <Form
-        handle={form}
         onCancel={onClose}
         initialValues={initialValues}
         // Another client may not be open to the person chosen before; the user themselves can always reach a client they can pick.
@@ -207,7 +203,7 @@ function TaskForm({ task, initialClient, canAssign, onClose }: TaskFormProps) {
           },
           { name: 'notes', type: 'textarea', rows: 4, label: t('tasks:form.notes'), hint: t('tasks:form.notesHint'), disabled: !canEdit, validation: { maxLength: TASK_NOTES_MAX } },
         ]}
-        actions={({ values, busy }) => {
+        actions={({ values, busy, cancel }) => {
           const canSave = canEdit || canChangeAssignee || canChangeStatus(values);
           return (
             <FormActions
@@ -221,7 +217,7 @@ function TaskForm({ task, initialClient, canAssign, onClose }: TaskFormProps) {
               }
               end={
                 <>
-                  <Button type="button" variant="secondary" disabled={busy} onClick={() => form.current?.cancel()}>
+                  <Button type="button" variant="secondary" disabled={busy} onClick={cancel}>
                     {canSave ? t('common:actions.cancel') : t('common:actions.close')}
                   </Button>
                   {canSave ? (

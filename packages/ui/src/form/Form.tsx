@@ -1,5 +1,5 @@
-import { useEffect, useId, useImperativeHandle, useRef, useState } from 'react';
-import type { FormEvent, ReactNode, Ref } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
+import type { FormEvent, ReactNode } from 'react';
 
 import { checkField } from './checkField.js';
 import { FormFieldRow } from './FormFieldRow.js';
@@ -15,6 +15,7 @@ import { Button } from '../components/Button.js';
 import { ConfirmDialog } from '../components/ConfirmDialog.js';
 import { FormActions, FormGrid, FormSection } from '../components/FormLayout.js';
 import { cn } from '../lib/cn.js';
+import { useWindowClose } from '../lib/WindowRoot.js';
 import { useUiText } from '../text/useUiText.js';
 
 /** A Zod schema, by its shape, so that this package does not depend on Zod. */
@@ -29,6 +30,8 @@ export interface FormTools<V extends object> {
   set: (patch: Partial<V>) => void;
   /** The error text of a value, also for a line inside a list: `errorOf('lines.0.rate')`. */
   errorOf: (path: string) => string | undefined;
+  /** The same as pressing Cancel, for a button of your own. */
+  cancel: () => void;
   busy: boolean;
   /** Something differs from what the form opened with. */
   dirty: boolean;
@@ -50,12 +53,6 @@ export interface SubmitDetails<V extends object> {
   changed: (keyof V & string)[];
 }
 
-/** What a page can ask of the form from outside it, through `handle`. */
-export interface FormHandle {
-  /** The same as pressing Cancel. For the X and the Escape key of the window around the form. */
-  cancel: () => void;
-}
-
 export interface FormProps<V extends object, B> {
   /** What every input holds when the form opens. To show another record, give the form a new `key`. */
   initialValues: V;
@@ -68,12 +65,10 @@ export interface FormProps<V extends object, B> {
   toBody?: ((values: V) => unknown) | undefined;
   /** Saves it. When it throws, the form stays open and says why, on the inputs the error names. */
   onSubmit: (body: B, details: SubmitDetails<V>) => unknown;
-  /** Shows a Cancel button. Asks first when something was typed. */
+  /** Shows a Cancel button. Asks first when something was typed, also for the X and Escape of a window around the form. */
   onCancel?: (() => void) | undefined;
   /** Fills in other values when one changes: gets the change, answers the change to make. */
   derive?: ((patch: Partial<V>, values: V) => Partial<V>) | undefined;
-  /** Lets the window around the form cancel it: `const form = useRef<FormHandle>(null)`, then `handle={form}`. */
-  handle?: Ref<FormHandle> | undefined;
 
   columns?: 1 | 2 | 3 | undefined;
   submitLabel?: Dynamic<string, V> | undefined;
@@ -108,7 +103,6 @@ export function Form<V extends object, B = RequestBody>({
   onSubmit,
   onCancel,
   derive,
-  handle,
   columns = 2,
   submitLabel,
   submitVariant = 'primary',
@@ -218,7 +212,7 @@ export function Form<V extends object, B = RequestBody>({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [refusals]);
 
-  const tools: FormTools<V> = { values, set, errorOf, busy, dirty: changed.length > 0 };
+  const tools: FormTools<V> = { values, set, errorOf, cancel: requestCancel, busy, dirty: changed.length > 0 };
 
   const grid = (list: FormFieldConfig<V>[], columnCount: 1 | 2 | 3) => (
     <FormGrid columns={columnCount}>
@@ -239,10 +233,10 @@ export function Form<V extends object, B = RequestBody>({
 
   function requestCancel() {
     if (busy) return;
-    if (tools.dirty) setAskDiscard(true);
+    if (changed.length > 0) setAskDiscard(true);
     else onCancel?.();
   }
-  useImperativeHandle(handle, () => ({ cancel: requestCancel }));
+  useWindowClose(onCancel && requestCancel);
 
   const cancel = onCancel ? (
     <Button type="button" variant="secondary" disabled={busy} onClick={requestCancel}>
