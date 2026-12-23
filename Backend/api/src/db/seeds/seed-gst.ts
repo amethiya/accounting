@@ -44,6 +44,11 @@ const RULES: { key: string; effectiveFrom: string; value: string; note: string }
   { key: 'gstr1_due_day_quarterly', effectiveFrom: '2017-07-01', value: '13', note: 'GSTR-1 under the quarterly scheme (QRMP): due on the 13th of the month after the quarter.' },
   { key: 'gstr3b_due_day_monthly', effectiveFrom: '2017-07-01', value: '20', note: 'GSTR-3B monthly: due on the 20th of the following month.' },
   { key: 'gstr3b_due_day_quarterly', effectiveFrom: '2017-07-01', value: '22', note: 'GSTR-3B under the quarterly scheme: due on the 22nd of the month after the quarter. State-group variations of the quarterly 3B due date (22/24) not modelled; product default.' },
+  // T-5803: the yearly return.
+  { key: 'gstr9_due', effectiveFrom: '2017-07-01', value: '12-31', note: 'GSTR-9: due on 31 December after the end of the financial year (section 44 CGST Act, rule 80 CGST Rules). Extensions of earlier years are not listed.' },
+  { key: 'gstr9_turnover_limit', effectiveFrom: '2017-07-01', value: '20000000.00', note: 'Aggregate turnover up to Rs 2 crore need not file GSTR-9: yearly notifications for earlier years, notification 15/2025-Central Tax from FY 2024-25.' },
+  { key: 'gstr9c_turnover_limit', effectiveFrom: '2017-07-01', value: '20000000.00', note: 'GSTR-9C above Rs 2 crore of aggregate turnover for FY 2017-18.' },
+  { key: 'gstr9c_turnover_limit', effectiveFrom: '2018-04-01', value: '50000000.00', note: 'GSTR-9C above Rs 5 crore of aggregate turnover from FY 2018-19 (rule 80(3) CGST Rules).' },
 ];
 
 const UQC: [string, string][] = [

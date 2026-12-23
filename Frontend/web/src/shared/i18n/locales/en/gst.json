@@ -817,5 +817,81 @@
       "title": "Choose a CA firm",
       "body": "Switch to one of your CA firms in the company switcher to see its clients' GST status."
     }
+  },
+  "annual": {
+    "what": "the yearly GST returns",
+    "title": "Yearly GST return",
+    "description": "Which clients need GSTR-9, by when, and whether it is done. Filing happens on the GST portal.",
+    "year": "Year",
+    "yearOption": "FY {{year}}",
+    "due": "For FY {{year}}, due {{date}}.",
+    "limits": "GSTR-9 is needed above {{annual}} of yearly turnover, and GSTR-9C too above {{reconciliation}}.",
+    "panNote": "The limit counts every GST registration on one PAN. If a client has a registration that is not here, set the answer yourself.",
+    "tile": {
+      "overdue": "Overdue",
+      "toFile": "Still to file",
+      "check": "Please check",
+      "filed": "Filed",
+      "notNeeded": "Not needed",
+      "clients": "All clients"
+    },
+    "filter": {
+      "overdue": "Overdue",
+      "to_file": "Still to file",
+      "check": "Please check",
+      "filed": "Filed",
+      "not_needed": "Not needed"
+    },
+    "column": {
+      "need": "Needs GSTR-9",
+      "status": "Status",
+      "reconciliation": "GSTR-9C",
+      "returns": "Returns filed in the year"
+    },
+    "need": {
+      "needed": "Needed",
+      "not_needed": "Not needed",
+      "check": "Please check"
+    },
+    "reason": {
+      "chosen": "Decided by your firm",
+      "turnover_setting": "GST settings say above 5 crore",
+      "sales_over": "Sales are above the limit",
+      "sales_under": "Sales are within the limit",
+      "no_sales": "No sales in the books",
+      "no_gstin": "No GSTIN"
+    },
+    "status": {
+      "not_started": "Not started",
+      "in_progress": "In progress",
+      "filed": "Filed"
+    },
+    "overdue": "Overdue",
+    "filedOn": "Filed on {{date}}",
+    "reconciliation": {
+      "needed": "Needed",
+      "filed": "Filed"
+    },
+    "returns": "{{filed}} of {{total}}",
+    "update": "Update",
+    "updateNamed": "Update {{name}}",
+    "form": {
+      "description": "Yearly GST return for FY {{year}}",
+      "need": "Does this client need it?",
+      "needHint": "Turnover counts every registration on the same PAN.",
+      "needs": {
+        "auto": "Work it out from the books",
+        "required": "Yes, needed",
+        "not_required": "No, not needed"
+      },
+      "status": "Where it stands",
+      "fileHint": "Only a manager can mark a return as filed.",
+      "filedOn": "Filed on",
+      "arn": "Acknowledgement number (ARN)",
+      "arnHint": "15 letters and digits from the GST portal.",
+      "reconciliation": "GSTR-9C was filed too",
+      "note": "Note",
+      "saved": "Yearly return updated"
+    }
   }
 }

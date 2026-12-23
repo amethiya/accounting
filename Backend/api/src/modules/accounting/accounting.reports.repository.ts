@@ -176,6 +176,28 @@ export async function postedTotals(
   return { debit: rows[0]?.d ?? '0', credit: rows[0]?.c ?? '0' };
 }
 
+/**
+ * Sales less returns per company: net credits on every ledger under the built-in "Sales Accounts" group (T-5803). A company
+ * with nothing there is absent. RLS decides what is readable; the caller names the companies.
+ */
+export async function salesByCompany(client: PoolClient, companyIds: string[], from: string, to: string): Promise<Map<string, string>> {
+  if (companyIds.length === 0) return new Map();
+  const { rows } = await client.query<{ company_id: string; sales: string }>(
+    `WITH RECURSIVE g AS (
+       SELECT id, company_id FROM ledger_groups WHERE company_id = ANY($1::uuid[]) AND system_key = 'sales_accounts'
+       UNION ALL
+       SELECT c.id, c.company_id FROM ledger_groups c JOIN g ON g.company_id = c.company_id AND c.parent_id = g.id
+     )
+     SELECT p.company_id, sum(p.credit - p.debit)::text AS sales
+       FROM g JOIN ledgers l ON l.company_id = g.company_id AND l.group_id = g.id
+       JOIN posted_voucher_lines p ON p.company_id = l.company_id AND p.ledger_id = l.id
+      WHERE p.voucher_date BETWEEN $2::date AND $3::date
+      GROUP BY p.company_id`,
+    [companyIds, from, to],
+  );
+  return new Map(rows.map((r) => [r.company_id, r.sales]));
+}
+
 // ------------------------------------------------------------ balances
 
 export interface LedgerSums {

@@ -1,9 +1,12 @@
 import {
+  gstAnnualReturnParams,
+  gstAnnualReturnView,
   gstDriftView,
   gstReturnListQuery,
   gstReturnListResponse,
   gstReturnParams,
   gstReturnPeriodView,
+  saveGstAnnualReturnBody,
   transitionGstReturnBody,
 } from '@books/shared';
 
@@ -20,6 +23,7 @@ export const gstPeriodsRoutes: FastifyPluginAsyncZod = async (app) => {
   app.get('/gst/returns', { config: { requiredPermission: 'gst.view' }, preValidation, schema: { tags, querystring: gstReturnListQuery, response: { 200: gstReturnListResponse } } }, controller.list);
   app.get('/gst/returns/:type/:period', { config: { requiredPermission: 'gst.view' }, preValidation, schema: { tags, params, response: { 200: gstReturnPeriodView } } }, controller.get);
   app.get('/gst/returns/:type/:period/drift', { config: { requiredPermission: 'gst.view' }, preValidation, schema: { tags, params, response: { 200: gstDriftView } } }, controller.drift);
+  app.put('/gst/annual-returns/:fy', { config: { requiredPermission: 'gst.edit' }, preValidation, schema: { tags, summary: 'Record where the yearly return stands', params: gstAnnualReturnParams, body: saveGstAnnualReturnBody, response: { 200: gstAnnualReturnView } } }, controller.saveAnnual);
   app.post('/gst/returns/:type/:period/prepare', { config: { requiredPermission: 'gst.edit' }, preValidation, schema: { tags, params, body: transitionGstReturnBody, response: { 200: gstReturnPeriodView } } }, controller.prepare);
   app.post('/gst/returns/:type/:period/unprepare', { config: { requiredPermission: 'gst.edit' }, preValidation, schema: { tags, params, body: transitionGstReturnBody, response: { 200: gstReturnPeriodView } } }, controller.unprepare);
   app.post('/gst/returns/:type/:period/file', { config: { requiredPermission: 'gst.approve' }, preValidation, schema: { tags, params, body: transitionGstReturnBody, response: { 200: gstReturnPeriodView } } }, controller.file);

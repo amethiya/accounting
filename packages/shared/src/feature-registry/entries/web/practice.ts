@@ -212,6 +212,42 @@ export const practiceEntries: FeatureEntry[] = [
     },
   }),
   webEntry({
+    id: 'web.practice.gstAnnual',
+    category: 'practice',
+    mode: 'practice',
+    route: '/practice/gst-annual',
+    allOf: ['company.view'],
+    related: ['web.practice.gstStatus', 'web.practice.yearEnd'],
+    en: {
+      title: 'Yearly GST return',
+      description: 'Which clients need GSTR-9, the due date and whether it is done.',
+      synonyms: ['GSTR-9', 'GSTR-9 tracker', 'GSTR-9C', 'annual GST return', 'yearly return status', 'GSTR-9 due date', 'who needs GSTR-9'],
+      guide: {
+        steps: [
+          'Open Yearly GST return from the left menu in practice mode and pick the year.',
+          'Look at the clients marked Please check first: their books have no sales to go by.',
+          'Choose Update on a client to say whether it is needed and how far the work is.',
+          'File on the GST portal, then set the status to Filed with the date and the ARN.',
+        ],
+        tips: ['The turnover limit counts every GST registration on one PAN.', 'All GSTR-1 and GSTR-3B of the year must be filed first. The list shows how many are.'],
+      },
+    },
+    hi: {
+      title: 'सालाना GST रिटर्न',
+      description: 'किन क्लाइंट को GSTR-9 भरना है, नियत तारीख़ और हुआ या नहीं।',
+      synonyms: ['सालाना जीएसटी रिटर्न', 'GSTR-9 किसे भरना है', 'saalana gst return', 'वार्षिक जीएसटी रिटर्न'],
+      guide: {
+        steps: [
+          'प्रैक्टिस मोड में बाएँ मेन्यू से सालाना GST रिटर्न खोलें और वर्ष चुनें।',
+          'पहले “कृपया जाँचें” वाले क्लाइंट देखें: उनकी बही में बिक्री नहीं है।',
+          'क्लाइंट पर “बदलें” दबाकर बताएँ कि यह ज़रूरी है या नहीं और काम कहाँ तक पहुँचा।',
+          'GST पोर्टल पर रिटर्न भरें, फिर तारीख़ और ARN के साथ स्थिति “दाखिल” करें।',
+        ],
+        tips: ['टर्नओवर की सीमा में एक PAN के सभी GST पंजीकरण जुड़ते हैं।', 'पहले साल के सभी GSTR-1 और GSTR-3B दाखिल होने चाहिए। सूची बताती है कि कितने हुए।'],
+      },
+    },
+  }),
+  webEntry({
     id: 'web.practice.requests',
     category: 'practice',
     mode: 'practice',

@@ -31,6 +31,10 @@ export const GST_RULE_DEFS = [
   { key: 'gstr1_due_day_quarterly', kind: 'integer', min: 1, max: 28 },
   { key: 'gstr3b_due_day_monthly', kind: 'integer', min: 1, max: 28 },
   { key: 'gstr3b_due_day_quarterly', kind: 'integer', min: 1, max: 28 },
+  // T-5803: the yearly return. Resolved as of the last day of the year it is for; the due day falls in the next calendar year.
+  { key: 'gstr9_due', kind: 'monthDay' },
+  { key: 'gstr9_turnover_limit', kind: 'money' },
+  { key: 'gstr9c_turnover_limit', kind: 'money' },
 ] as const satisfies readonly GstRuleDef[];
 
 export const GST_RULE_KEYS = GST_RULE_DEFS.map((d) => d.key) as unknown as readonly [

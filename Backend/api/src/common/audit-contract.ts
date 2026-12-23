@@ -338,6 +338,8 @@ export const AUDIT_ACTIONS = {
   GST_RETURN_FILED: 'gst_return.filed',
   GST_RETURN_REOPENED: 'gst_return.reopened',
   // T-1909 - entity `gst_return_period`, id = period row id; summary carries period, kind (setoff or payment), voucherId and cashTotal. Never ledger balances.
+  /** T-5803 - summary carries the year and the changed values. */
+  GST_ANNUAL_RETURN_SAVED: 'gst_return.annual_saved',
   GST_SETOFF_DRAFTED: 'gst.setoff_drafted',
   // T-4901 (M13) - entity `tds_entry` / `tds_deposit` / `tds_party` / `tds_document` / `tds_settings`. Summary carries kind, section code, amounts and voucher id; never a PAN.
   TDS_SETTINGS_UPDATED: 'tds.settings.updated',

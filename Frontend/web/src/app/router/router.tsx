@@ -52,6 +52,7 @@ const loadPracticeClients = () => import('../../pages/practice-clients/index.js'
 const loadPracticeOverview = () => import('../../pages/practice-overview/index.js');
 const loadPracticeStatements = () => import('../../pages/practice-statements/index.js');
 const loadPracticeGst = () => import('../../pages/practice-gst/index.js');
+const loadPracticeGstAnnual = () => import('../../pages/practice-gst-annual/index.js');
 const loadPracticeReview = () => import('../../pages/practice-review/index.js');
 const loadPracticeRequests = () => import('../../pages/practice-requests/index.js');
 const loadPracticeReviewItem = () => import('../../pages/practice-review-item/index.js');
@@ -263,6 +264,7 @@ const PracticeClientsPage = page(loadPracticeClients, 'PracticeClientsPage');
 const PracticeOverviewPage = page(loadPracticeOverview, 'PracticeOverviewPage');
 const PracticeStatementsPage = page(loadPracticeStatements, 'PracticeStatementsPage');
 const PracticeGstPage = page(loadPracticeGst, 'PracticeGstPage');
+const PracticeGstAnnualPage = page(loadPracticeGstAnnual, 'PracticeGstAnnualPage');
 const PracticeReviewPage = page(loadPracticeReview, 'PracticeReviewPage');
 const PracticeReviewItemPage = page(loadPracticeReviewItem, 'PracticeReviewItemPage');
 const PracticeRequestsPage = page(loadPracticeRequests, 'PracticeRequestsPage');
@@ -1405,6 +1407,16 @@ const router = createBrowserRouter([
           <RequirePermission permission="company.view">
             <RequireMode mode="practice">
               <PracticeGstPage />
+            </RequireMode>
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'practice/gst-annual',
+        element: (
+          <RequirePermission permission="company.view">
+            <RequireMode mode="practice">
+              <PracticeGstAnnualPage />
             </RequireMode>
           </RequirePermission>
         ),

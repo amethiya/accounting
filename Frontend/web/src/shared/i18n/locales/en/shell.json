@@ -126,6 +126,7 @@
       "loans": "Loans",
       "leads": "Sales leads",
       "practiceGst": "GST status",
+      "practiceGstAnnual": "Yearly GST return",
       "files": "Files",
       "yearEnd": "Year-end closing",
       "itrPack": "ITR working papers",

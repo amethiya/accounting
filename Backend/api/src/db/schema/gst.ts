@@ -1,4 +1,4 @@
-import { boolean, char, date, integer, jsonb, numeric, pgTable, primaryKey, text, timestamp, uuid } from 'drizzle-orm/pg-core';
+import { boolean, char, date, integer, jsonb, numeric, pgTable, primaryKey, smallint, text, timestamp, uuid } from 'drizzle-orm/pg-core';
 
 import { users } from './identity.ts';
 import { taxRates } from './masters.ts';
@@ -207,4 +207,25 @@ export const gstReturnPeriodEvents = pgTable('gst_return_period_events', {
     .notNull()
     .references(() => users.id),
   at: timestamp('at', { withTimezone: true }).notNull().defaultNow(),
+});
+
+/** T-5803 - where the yearly return (GSTR-9) of each company stands; `0093_gst_annual_returns.sql` is the source of truth. */
+export const gstAnnualReturns = pgTable('gst_annual_returns', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  companyId: uuid('company_id')
+    .notNull()
+    .references(() => companies.id, { onDelete: 'restrict' }),
+  fyStart: smallint('fy_start').notNull(),
+  need: text('need').notNull().default('auto'),
+  status: text('status').notNull().default('not_started'),
+  filedOn: date('filed_on'),
+  arn: text('arn'),
+  reconciliationFiled: boolean('reconciliation_filed').notNull().default(false),
+  note: text('note'),
+  version: integer('version').notNull().default(1),
+  updatedBy: uuid('updated_by')
+    .notNull()
+    .references(() => users.id),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
 });

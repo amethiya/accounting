@@ -5,6 +5,7 @@ import {
   BarChart3,
   BookOpen,
   CalendarCheck,
+  CalendarClock,
   FileCheck2,
   FolderOpen,
   FileSpreadsheet,
@@ -113,6 +114,7 @@ export type NavLeafId =
   | 'practiceClients'
   | 'practiceReview'
   | 'practiceGst'
+  | 'practiceGstAnnual'
   | 'practiceYearEnd'
   | 'practiceTasks'
   | 'practiceTeam'
@@ -379,6 +381,7 @@ export const NAV_SECTIONS: NavSection[] = [
       { id: 'practiceClients', path: '/practice/clients', permission: 'company.view' },
       { id: 'practiceReview', path: '/practice/review', permission: 'company.view', badge: 'reviewCount' },
       { id: 'practiceGst', path: '/practice/gst', icon: BadgeIndianRupee, permission: 'company.view' },
+      { id: 'practiceGstAnnual', path: '/practice/gst-annual', icon: CalendarClock, permission: 'company.view' },
       { id: 'practiceRequests', path: '/practice/requests', icon: MessagesSquare, permission: 'tasks.view', badge: 'practiceRequestCount' },
       { id: 'practiceYearEnd', path: '/practice/year-end', icon: CalendarCheck, permission: 'company.view' },
       { id: 'practiceTasks', path: '/practice/tasks', icon: ListTodo, permission: 'tasks.view' },
