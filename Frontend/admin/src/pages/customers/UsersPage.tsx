@@ -3,10 +3,11 @@ import type { AdminUserKind, AdminUserState } from '@books/shared';
 import { UserSearch } from 'lucide-react';
 
 import { PlatformOnly } from './PlatformOnly.js';
-import { useUrlFilter } from './useUrlFilter.js';
+import { useListControls } from '../../shared/hooks/useListControls.js';
+import { useUrlFilter } from '../../shared/hooks/useUrlFilter.js';
 import { useAppTranslation } from '../../shared/i18n/index.js';
-import { FilterBar, PageContainer, PageHeader, SegmentedControl, Select } from '../../shared/ui/index.js';
-import { UserTable, useListControls } from '../../widgets/customer-tables/index.js';
+import { PageContainer, PageHeader, SegmentedControl } from '../../shared/ui/index.js';
+import { UserTable } from '../../widgets/customer-tables/index.js';
 
 const ANY = 'any';
 /** People without a workplace are rare; they are found by search. */
@@ -22,31 +23,31 @@ export function UsersPage() {
     <PlatformOnly permission="users.view" icon={UserSearch} title={t('users.title')}>
       <PageContainer width="wide">
         <PageHeader icon={UserSearch} title={t('users.title')} description={t('users.description')} />
-        <FilterBar
-          search={{ value: list.search, onChange: list.setSearch, placeholder: t('users.search') }}
-          quick={
-            <SegmentedControl
-              aria-label={t('users.kindFilter')}
-              value={kind ?? ANY}
-              onValueChange={(v) => {
-                setKind(KINDS.find((k) => k === v));
+        <UserTable
+          list={list}
+          filters={{ kind, state }}
+          toolbar={{
+            toolbarStart: (
+              <SegmentedControl
+                aria-label={t('users.kindFilter')}
+                value={kind ?? ANY}
+                onValueChange={(v) => {
+                  setKind(KINDS.find((k) => k === v));
+                  list.firstPage();
+                }}
+                options={[{ value: ANY, label: t('all') }, ...KINDS.map((k) => ({ value: k, label: t(`userKind.${k}`) }))]}
+              />
+            ),
+            filters: {
+              fields: [{ type: 'select', name: 'state', label: t('users.state'), placeholder: t('all'), options: adminUserState.options.map((s) => ({ value: s, label: t(`userState.${s}`) })) }],
+              values: { state },
+              onApply: (values) => {
+                setState(adminUserState.options.find((s) => s === values.state));
                 list.firstPage();
-              }}
-              options={[{ value: ANY, label: t('all') }, ...KINDS.map((k) => ({ value: k, label: t(`userKind.${k}`) }))]}
-            />
-          }
-        >
-          <Select
-            aria-label={t('users.state')}
-            value={state ?? ANY}
-            onValueChange={(v) => {
-              setState(adminUserState.options.find((s) => s === v));
-              list.firstPage();
-            }}
-            options={[{ value: ANY, label: t('all') }, ...adminUserState.options.map((s) => ({ value: s, label: t(`userState.${s}`) }))]}
-          />
-        </FilterBar>
-        <UserTable list={list} filters={{ kind, state }} />
+              },
+            },
+          }}
+        />
       </PageContainer>
     </PlatformOnly>
   );

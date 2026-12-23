@@ -2,18 +2,18 @@ import type { AdminUser } from '@books/shared';
 import { SearchX, Users } from 'lucide-react';
 import { useMemo, useState } from 'react';
 
-import { PagedList } from './ListState.js';
-import type { ListControls } from './useListControls.js';
+import { LoadFailed } from './LoadFailed.js';
 import { UserDrawer } from './UserDrawer.js';
 import { UserStateChip, useAllUsers } from '../../entities/customer/index.js';
 import type { UserFilters } from '../../shared/api/index.js';
+import type { ListControls } from '../../shared/hooks/useListControls.js';
 import { useAppTranslation } from '../../shared/i18n/index.js';
 import { formatRelative } from '../../shared/lib/retention-format.js';
 import { DataTable, EmptyState } from '../../shared/ui/index.js';
 import type { DataTableProps } from '../../shared/ui/index.js';
 
 /** People with a sign-in; a row opens the person. */
-export function UserTable({ list, filters = {}, onFirmPage = false }: { list: ListControls; filters?: Pick<UserFilters, 'kind' | 'state' | 'firmId'>; onFirmPage?: boolean }) {
+export function UserTable({ list, filters = {}, onFirmPage = false, toolbar }: { list: ListControls; filters?: Pick<UserFilters, 'kind' | 'state' | 'firmId'>; onFirmPage?: boolean; toolbar?: Pick<DataTableProps<AdminUser>, 'filters' | 'toolbarStart'> }) {
   const { t, i18n } = useAppTranslation('customers');
   const { firmId } = filters;
   const query = useAllUsers({ ...list.params, ...filters }, true);
@@ -62,14 +62,11 @@ export function UserTable({ list, filters = {}, onFirmPage = false }: { list: Li
   const filtered = Boolean(list.params.search ?? filters.kind ?? filters.state);
   return (
     <>
-      <PagedList query={query} onPage={list.setPage} onPageSize={list.setPageSize}>
         <DataTable<AdminUser>
           tableId={onFirmPage ? 'admin-firm-users' : 'admin-users'}
           columns={columns}
-          data={query.data?.data ?? []}
-          loading={query.isLoading}
-          sort={list.sort}
-          onSortChange={list.setSort}
+        {...list.table(query, t('users.search'), <LoadFailed query={query} />)}
+        {...toolbar}
           getRowId={(u) => u.id}
           onRowClick={setOpen}
           maxHeight="none"
@@ -77,7 +74,6 @@ export function UserTable({ list, filters = {}, onFirmPage = false }: { list: Li
             filtered ? <EmptyState variant="search" icon={SearchX} title={t('noMatch')} description={t('noMatchHint')} /> : <EmptyState variant="inline" icon={Users} title={t(onFirmPage ? 'users.firmEmpty' : 'users.empty')} />
           }
         />
-      </PagedList>
       {open ? <UserDrawer user={open} onChange={setOpen} onClose={() => setOpen(null)} /> : null}
     </>
   );

@@ -5,15 +5,16 @@ import { useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
 import { PlatformOnly } from './PlatformOnly.js';
-import { useUrlFilter } from './useUrlFilter.js';
 import { HealthChip, PlanCell, useFirms } from '../../entities/customer/index.js';
 import { usePartnerList } from '../../entities/partner/index.js';
+import { useListControls } from '../../shared/hooks/useListControls.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
+import { useUrlFilter } from '../../shared/hooks/useUrlFilter.js';
 import { useAppTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
-import { Button, DataTable, EmptyState, FilterBar, PageContainer, PageHeader, SegmentedControl } from '../../shared/ui/index.js';
+import { Button, DataTable, EmptyState, PageContainer, PageHeader, SegmentedControl } from '../../shared/ui/index.js';
 import type { DataTableProps } from '../../shared/ui/index.js';
-import { PagedList, useListControls } from '../../widgets/customer-tables/index.js';
+import { LoadFailed } from '../../widgets/customer-tables/index.js';
 
 type Column = DataTableProps<AdminFirm>['columns'][number];
 const ALL = 'all';
@@ -59,6 +60,18 @@ function Firms() {
     return all.filter((column) => column !== null);
   }, [t, visible?.plans, visible?.activity]);
 
+  const healthSwitch = (
+    <SegmentedControl
+      aria-label={t('firms.healthFilter')}
+      value={health ?? ALL}
+      onValueChange={(v) => {
+        setHealth(firmHealth.options.find((h) => h === v));
+        list.firstPage();
+      }}
+      options={[{ value: ALL, label: t('all') }, ...firmHealth.options.map((h) => ({ value: h, label: t(`health.${h}`) }))]}
+    />
+  );
+
   return (
     <PageContainer width="wide">
       <PageHeader
@@ -78,32 +91,11 @@ function Firms() {
             }
           : {})}
       />
-      <FilterBar
-        search={{ value: list.search, onChange: list.setSearch, placeholder: t('firms.search') }}
-        {...(seesActivity
-          ? {
-              quick: (
-                <SegmentedControl
-                  aria-label={t('firms.healthFilter')}
-                  value={health ?? ALL}
-                  onValueChange={(v) => {
-                    setHealth(firmHealth.options.find((h) => h === v));
-                    list.firstPage();
-                  }}
-                  options={[{ value: ALL, label: t('all') }, ...firmHealth.options.map((h) => ({ value: h, label: t(`health.${h}`) }))]}
-                />
-              ),
-            }
-          : {})}
-      />
-      <PagedList query={query} onPage={list.setPage} onPageSize={list.setPageSize}>
         <DataTable<AdminFirm>
           tableId="admin-firms"
           columns={columns}
-          data={query.data?.data ?? []}
-          loading={query.isLoading}
-          sort={list.sort}
-          onSortChange={list.setSort}
+        {...list.table(query, t('firms.search'), <LoadFailed query={query} />)}
+        toolbarStart={seesActivity ? healthSwitch : undefined}
           getRowId={(f) => f.id}
           onRowClick={(f) => navigate(`/firms/${f.id}`)}
           maxHeight="none"
@@ -115,7 +107,6 @@ function Firms() {
             )
           }
         />
-      </PagedList>
     </PageContainer>
   );
 }

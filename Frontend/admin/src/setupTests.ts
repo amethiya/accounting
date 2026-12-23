@@ -18,3 +18,9 @@ if (typeof window !== 'undefined' && typeof window.ResizeObserver === 'undefined
   }
   window.ResizeObserver = ResizeObserverStub as unknown as typeof ResizeObserver;
 }
+
+// jsdom has neither, and the drop-down lists call both.
+if (typeof Element !== 'undefined') {
+  Element.prototype.hasPointerCapture ??= () => false;
+  Element.prototype.scrollIntoView ??= () => undefined;
+}

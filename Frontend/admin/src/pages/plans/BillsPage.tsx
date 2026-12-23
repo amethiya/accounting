@@ -1,34 +1,33 @@
 import type { BillingInvoiceView } from '@books/shared';
 import { useQuery } from '@tanstack/react-query';
 import { ReceiptText, SearchX } from 'lucide-react';
-import { useDeferredValue, useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useMemo, useState } from 'react';
 
 import { BillActions } from './BillActions.js';
 import { LoadFailed, PlansFrame } from './PlansFrame.js';
 import { BILLING_KEY, BillFacts, BillStatusChip } from '../../entities/billing/index.js';
 import { listBills } from '../../shared/api/index.js';
 import type { BillFilter } from '../../shared/api/index.js';
+import { useListControls } from '../../shared/hooks/useListControls.js';
+import { useUrlFilter } from '../../shared/hooks/useUrlFilter.js';
 import { useAppTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
 import { formatMoney } from '../../shared/lib/money.js';
-import { DataTable, Drawer, EmptyState, FilterBar, Pagination, SegmentedControl } from '../../shared/ui/index.js';
+import { DataTable, Drawer, EmptyState, SegmentedControl } from '../../shared/ui/index.js';
 import type { DataTableProps } from '../../shared/ui/index.js';
 
 const FILTERS: BillFilter[] = ['open', 'overdue', 'paid', 'void'];
+const ALL = 'all';
 
 /** `/plans/bills`: every bill, newest first; a row opens it. */
 export function BillsPage() {
   const { t } = useAppTranslation('plans');
-  const [search, setSearch] = useState('');
-  // The home page links here with a filter already set.
-  const [linked] = useSearchParams();
-  const [status, setStatus] = useState<BillFilter | 'all'>(FILTERS.find((f) => f === linked.get('status')) ?? 'all');
-  const [page, setPage] = useState(1);
-  const [pageSize, setPageSize] = useState(50);
+  const list = useListControls(50);
+  // In the address, because the home page links here with a filter already set.
+  const [status, setStatus] = useUrlFilter<BillFilter>('status', FILTERS);
   const [openId, setOpenId] = useState<string | null>(null);
-  const q = useDeferredValue(search.trim());
-  const params = { page, pageSize, search: q, ...(status === 'all' ? {} : { status }) };
+  const { page, pageSize, search = '' } = list.params;
+  const params = { page, pageSize, search, ...(status ? { status } : {}) };
   const query = useQuery({ queryKey: [...BILLING_KEY, 'bills', params], queryFn: ({ signal }) => listBills(params, signal), placeholderData: (previous) => previous });
   const open = query.data?.data.find((b) => b.id === openId);
 
@@ -47,53 +46,32 @@ export function BillsPage() {
 
   return (
     <PlansFrame tab="bills">
-      <FilterBar
-        search={{
-          value: search,
-          onChange: (v) => {
-            setSearch(v);
-            setPage(1);
-          },
-          placeholder: t('bills.search'),
-        }}
-      >
-        <SegmentedControl
-          aria-label={t('bills.filter')}
-          value={status}
-          onValueChange={(v) => {
-            setStatus(v as BillFilter | 'all');
-            setPage(1);
-          }}
-          options={[{ value: 'all', label: t('bills.all') }, ...FILTERS.map((s) => ({ value: s, label: t(`bills.statuses.${s}`) }))]}
-        />
-      </FilterBar>
-      {query.isError ? (
-        <LoadFailed query={query} />
-      ) : (
-        <>
           <DataTable<BillingInvoiceView>
             tableId="admin-bills"
             columns={columns}
-            data={query.data?.data ?? []}
-            loading={query.isLoading}
-            sort={null}
-            onSortChange={() => undefined}
+            {...list.table(query, t('bills.search'), <LoadFailed query={query} />)}
+            toolbarStart={
+              <SegmentedControl
+                aria-label={t('bills.filter')}
+                value={status ?? ALL}
+                onValueChange={(v) => {
+                  setStatus(FILTERS.find((f) => f === v));
+                  list.firstPage();
+                }}
+                options={[{ value: ALL, label: t('bills.all') }, ...FILTERS.map((s) => ({ value: s, label: t(`bills.statuses.${s}`) }))]}
+              />
+            }
             getRowId={(b) => b.id}
             onRowClick={(b) => setOpenId(b.id)}
             maxHeight="none"
             emptyState={
-              q !== '' || status !== 'all' ? (
+              search !== '' || status ? (
                 <EmptyState variant="search" icon={SearchX} title={t('bills.noMatch')} />
               ) : (
                 <EmptyState variant="inline" icon={ReceiptText} title={t('bills.empty')} description={t('bills.emptyHint')} />
               )
             }
           />
-          {query.data && query.data.total > 0 ? (
-            <Pagination page={page} pageSize={pageSize} total={query.data.total} totalPages={query.data.totalPages} onPageChange={setPage} onPageSizeChange={(size) => { setPageSize(size); setPage(1); }} />
-          ) : null}
-        </>
-      )}
       <Drawer open={open !== undefined} onOpenChange={(o) => (o ? undefined : setOpenId(null))} title={open?.number ?? ''} footer={open ? <BillActions bill={open} /> : undefined}>
         {open ? (
           <div className="flex flex-col gap-4">

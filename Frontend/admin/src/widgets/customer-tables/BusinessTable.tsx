@@ -3,18 +3,18 @@ import { Building2, SearchX } from 'lucide-react';
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 
-import { PagedList } from './ListState.js';
-import type { ListControls } from './useListControls.js';
+import { LoadFailed } from './LoadFailed.js';
 import { PlanCell, useBusinesses } from '../../entities/customer/index.js';
 import { PartnerStatusChip } from '../../entities/partner/index.js';
 import type { BusinessFilters } from '../../shared/api/index.js';
+import type { ListControls } from '../../shared/hooks/useListControls.js';
 import { useAppTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
 import { DataTable, EmptyState } from '../../shared/ui/index.js';
 import type { DataTableProps } from '../../shared/ui/index.js';
 
 /** Businesses and who keeps their books. On a firm's own page the accountant column would repeat itself, so it is left out. */
-export function BusinessTable({ list, filters = {}, onFirmPage = false }: { list: ListControls; filters?: Pick<BusinessFilters, 'firmId' | 'status'>; onFirmPage?: boolean }) {
+export function BusinessTable({ list, filters = {}, onFirmPage = false, toolbar }: { list: ListControls; filters?: Pick<BusinessFilters, 'firmId' | 'status'>; onFirmPage?: boolean; toolbar?: Pick<DataTableProps<AdminBusiness>, 'filters' | 'toolbarStart'> }) {
   const { t } = useAppTranslation('customers');
   const query = useBusinesses({ ...list.params, ...filters }, true);
   const showPlan = query.data?.visible.plans ?? false;
@@ -59,20 +59,16 @@ export function BusinessTable({ list, filters = {}, onFirmPage = false }: { list
   );
   const filtered = Boolean(list.params.search ?? filters.status ?? (onFirmPage ? undefined : filters.firmId));
   return (
-    <PagedList query={query} onPage={list.setPage} onPageSize={list.setPageSize}>
       <DataTable<AdminBusiness>
         tableId={onFirmPage ? 'admin-firm-businesses' : 'admin-businesses'}
         columns={columns}
-        data={query.data?.data ?? []}
-        loading={query.isLoading}
-        sort={list.sort}
-        onSortChange={list.setSort}
+        {...list.table(query, t('businesses.search'), <LoadFailed query={query} />)}
+        {...toolbar}
         getRowId={(b) => b.id}
         maxHeight="none"
         emptyState={
           filtered ? <EmptyState variant="search" icon={SearchX} title={t('noMatch')} description={t('noMatchHint')} /> : <EmptyState variant="inline" icon={Building2} title={t(onFirmPage ? 'businesses.firmEmpty' : 'businesses.empty')} />
         }
       />
-    </PagedList>
   );
 }

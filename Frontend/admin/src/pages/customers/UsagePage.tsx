@@ -5,12 +5,12 @@ import type { LucideIcon } from 'lucide-react';
 
 import { PlatformOnly } from './PlatformOnly.js';
 import { UseBars } from './UseBars.js';
-import { useUrlFilter } from './useUrlFilter.js';
 import { useAreaName, useUsage } from '../../entities/customer/index.js';
+import { useUrlFilter } from '../../shared/hooks/useUrlFilter.js';
 import { useAppTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
 import { formatCount } from '../../shared/lib/retention-format.js';
-import { AreaChart, Badge, ChartCard, EmptyState, FilterBar, PageContainer, PageHeader, SectionCard, SegmentedControl, Skeleton, StatCard } from '../../shared/ui/index.js';
+import { AreaChart, Badge, ChartCard, EmptyState, PageContainer, PageHeader, SectionCard, SegmentedControl, Skeleton, StatCard } from '../../shared/ui/index.js';
 import type { StatCardTrend } from '../../shared/ui/index.js';
 import { LoadFailed } from '../../widgets/customer-tables/index.js';
 
@@ -113,14 +113,10 @@ export function UsagePage() {
     <PlatformOnly permission="audit.view" icon={ChartNoAxesColumn} title={t('usage.title')}>
       <PageContainer width="wide">
         <PageHeader icon={ChartNoAxesColumn} title={t('usage.title')} description={t('usage.description')} />
-        <FilterBar
-          quick={
-            <>
+        <div className="flex flex-wrap items-center gap-2">
               <SegmentedControl aria-label={t('usage.whoFilter')} value={audience} onValueChange={(v) => setAudience(AUDIENCES.find((a) => a === v))} options={AUDIENCES.map((a) => ({ value: a, label: t(`usage.audience.${a}`) }))} />
               <SegmentedControl aria-label={t('usage.period')} value={days} onValueChange={(v) => setDays(DAYS.find((d) => d === v))} options={DAYS.map((d) => ({ value: d, label: t('usage.days', { days: d }) }))} />
-            </>
-          }
-        />
+            </div>
         <UsageBody days={days} audience={audience} />
       </PageContainer>
     </PlatformOnly>

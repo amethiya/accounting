@@ -8,12 +8,13 @@ import { StateChip } from '../../entities/billing/index.js';
 import { HealthChip, useFirm } from '../../entities/customer/index.js';
 import { ChangeFirmStatusButton } from '../../features/change-firm-status/index.js';
 import { ApiError } from '../../shared/api/index.js';
+import { useListControls } from '../../shared/hooks/useListControls.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { useAppTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
 import { formatCount } from '../../shared/lib/retention-format.js';
 import { Alert, Button, EmptyState, PageContainer, PageHeader, SectionCard, Skeleton, StatCard } from '../../shared/ui/index.js';
-import { BusinessTable, LoadFailed, useListControls, UserTable } from '../../widgets/customer-tables/index.js';
+import { BusinessTable, LoadFailed, UserTable } from '../../widgets/customer-tables/index.js';
 
 function FirmView({ firm }: { firm: AdminFirmDetail }) {
   const { t, i18n } = useAppTranslation(['customers', 'plans']);

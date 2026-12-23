@@ -6,9 +6,9 @@ import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vite
 
 import { BusinessesPage, FirmPage, FirmsPage, UsagePage, UsersPage } from './index.js';
 import { useSessionStore } from '../../shared/model/session.store.js';
-import { I18nextProvider, i18n, loadCopyForTest } from '../../shared/testing/i18nForTest.js';
-import { TestProviders } from '../../shared/testing/renderTestUtils.js';
+import { i18n, loadCopyForTest } from '../../shared/testing/i18nForTest.js';
 import { jsonResponse, resetSessionForTest } from '../../shared/testing/sessionTestUtils.js';
+import { TranslatedTestProviders } from '../../shared/testing/TranslatedTestProviders.js';
 import { PlatformOverviewPage } from '../platform/PlatformOverviewPage.js';
 
 const FIRM = '22222222-2222-4222-8222-222222222222';
@@ -64,8 +64,7 @@ function Where() {
 
 function show(at: string) {
   render(
-    <I18nextProvider i18n={i18n}>
-      <TestProviders>
+      <TranslatedTestProviders>
         <MemoryRouter initialEntries={[at]}>
           <Routes>
             <Route path="/" element={<PlatformOverviewPage />} />
@@ -77,15 +76,14 @@ function show(at: string) {
           </Routes>
           <Where />
         </MemoryRouter>
-      </TestProviders>
-    </I18nextProvider>,
+      </TranslatedTestProviders>,
   );
   return userEvent.setup();
 }
 const asked = (start: string) => calls.filter((c) => c.path.startsWith(start)).map((c) => c.path);
 const confirmDialog = () => screen.findByRole('alertdialog').catch(() => screen.findByRole('dialog'));
 
-beforeAll(() => loadCopyForTest('customers', 'plans', 'partners', 'dashboard', 'shell', 'common', 'errors', 'validation'));
+beforeAll(() => loadCopyForTest('ui', 'customers', 'plans', 'partners', 'dashboard', 'shell', 'common', 'errors', 'validation'));
 beforeEach(() => {
   calls = [];
 });
@@ -194,6 +192,34 @@ describe('all users', () => {
     await screen.findByRole('dialog');
     expect(screen.queryByRole('button', { name: 'Unlock' })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Stop sign-in' })).not.toBeInTheDocument();
+  });
+});
+
+describe('the lists on the shared table', () => {
+  it('changes a filter only on Apply, keeps it in the address and starts again at page one', async () => {
+    signInAs('platform');
+    serve({ 'GET /admin/users': page([person()], { total: 60, totalPages: 3 }) });
+    const user = show('/users');
+    await user.click(await screen.findByRole('button', { name: 'Next page' }));
+    await waitFor(() => expect(asked('/admin/users').at(-1)).toContain('page=2'));
+    await user.click(screen.getByRole('button', { name: 'Filters' }));
+    await user.click(await screen.findByRole('combobox', { name: /Sign-in/ }));
+    await user.click(await screen.findByRole('option', { name: 'Locked' }));
+    expect(asked('/admin/users').at(-1)).not.toContain('state=');
+    await user.click(screen.getByRole('button', { name: 'Apply' }));
+    await waitFor(() => expect(asked('/admin/users').at(-1)).toMatch(/page=1&.*state=locked/));
+    expect(screen.getByTestId('where')).toHaveTextContent('/users?state=locked');
+  });
+
+  it('keeps the search box when loading fails, and tries again', async () => {
+    signInAs('platform');
+    serve({});
+    const user = show('/users');
+    const again = await screen.findByRole('button', { name: 'Try again' });
+    expect(screen.getByPlaceholderText('Search by name, email or phone')).toBeInTheDocument();
+    const before = calls.length;
+    await user.click(again);
+    await waitFor(() => expect(calls.length).toBeGreaterThan(before));
   });
 });
 
