@@ -145,3 +145,13 @@ export type GstT = TFunction<typeof GST_NAMESPACES>;
 export function useGstTranslation() {
   return useTranslation(GST_NAMESPACES);
 }
+
+/** Namespaces the Files screen reads (T-2601): its own strings, generic actions and error reasons. */
+export const FILES_NAMESPACES = ['files', 'common', 'errors'] as const;
+
+/** `t` as the Files screen and its helpers receive it. Keys are written with the namespace prefix. */
+export type FilesT = TFunction<typeof FILES_NAMESPACES>;
+
+export function useFilesTranslation() {
+  return useTranslation(FILES_NAMESPACES);
+}

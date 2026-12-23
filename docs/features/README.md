@@ -85,7 +85,7 @@ Status re-verified against the code on 2026-10-22 (M14, M5, M6, M7 updated 2026-
 | M14 | [Inventory — godowns, stock ledger, transfers, valuation](inventory/v2.md) | T1 | Done (core; T-1206 stock value in books pending) | M1, M3, M4, M40 | M5, M6, M9, M34, M35, M36 |
 | M15 | [Imports and exports — Tally, BUSY, Miracle, smart import, backups](imports-exports/v1.md) | T2 | Planned | M3, M9 | — |
 | M16 | [Notifications and reminders](notifications/v1.md) | T2 | Planned | M40, M41, M5 | M23 |
-| M17 | [Document vault and document requests](document-vault/v1.md) | T2 | Planned | M3 | M42 |
+| M17 | [Document vault and document requests](document-vault/v2.md) | T2 | In progress (T-2601 built) | M3 | M42 |
 | M18 | [CA Workspace — multi-client control room](ca-workspace/v1.md) | T2 | Planned | M39, M41, M19 | — |
 | M19 | [Tasks and compliance calendar](tasks/v1.md) | T2 | Planned | M0.3 | M18, M33 |
 | M20 | [Approval rules — multi-level and value bands](approval-rules/v1.md) | T3 | Planned | M40 | — |

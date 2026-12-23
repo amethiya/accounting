@@ -256,6 +256,10 @@ export const AUDIT_ACTIONS = {
   // T-1802 - entity `client_request_file`, id = file id; summary carries the request ref, file name, size and content type, never content.
   CLIENT_REQUEST_FILE_ADDED: 'client_request.file_added',
   CLIENT_REQUEST_FILE_REMOVED: 'client_request.file_removed',
+  // T-2601 - entity `document_file`, id = file id; summary carries folder, file name, size and content type (and what changed), never content.
+  DOCUMENT_FILE_ADDED: 'documents.file_added',
+  DOCUMENT_FILE_UPDATED: 'documents.file_updated',
+  DOCUMENT_FILE_REMOVED: 'documents.file_removed',
   // T-1901 - GST foundation. GST_SETTINGS_UPDATED: entity `gst_settings`, id = company id, summary carries the changed fields and new version. GST_RATE_CLASSIFICATION_SET: entity `gst_rate_classification`, id = tax rate id, summary carries rate name and category (null = removed). GST_UNIT_MAPPING_SET: entity `gst_unit_mapping`, id = company id, summary carries unit and UQC (null = removed). GST_RULE_ADDED: scope platform, entity `gst_rule`, summary carries key, effective_from and value.
   GST_SETTINGS_UPDATED: 'gst.settings.updated',
   GST_RATE_CLASSIFICATION_SET: 'gst.rate_classification.set',

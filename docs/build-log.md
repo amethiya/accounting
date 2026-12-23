@@ -993,3 +993,6 @@ Append with: `echo "$(date '+%Y-%m-%d %H:%M') | T-XXXX | backend-dev | build-sta
 2026-10-29 15:06 | T-4712 | reviewer | review-PASS | ACs 1-7 walked in code; D2 writers record entityId=header.id on all 6 pages; web lint (registry 0 issues), shared lint/typecheck, web build, i18n:check green; no live check (PO rule 2026-10-28)
 2026-10-29 | M0.4 | commit-agent | committed a7e23cf | step 47 done
 2026-10-29 | M0.4 | commit-agent | big-decisions-pending-sync | Q-AUD-01 (#72), Q-AUD-02 (#73)
+2026-12-23 | T-2601 | orchestrator | build-done | migration 0051, modules/documents; lint/typecheck ok; scripts/dev/company-files.sh passes on a scratch stack; client-request files re-checked after moving sniffAttachment
+2026-12-23 | T-2601 | orchestrator | build-done | web Files page; lint/typecheck/build/i18n:check/registry and the page's own tests pass; no browser check (PO rule 2026-10-29); no reviewer verdict yet
+2026-12-23 | T-2601 | orchestrator | big-decisions-pending-sync | Q-VLT-01 (#74)

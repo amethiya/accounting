@@ -8,6 +8,7 @@ export * from './documents/settle-split.js';
 export * from './error-reasons.js';
 export * from './errors.js';
 export * from './expenses/index.js';
+export * from './files/index.js';
 export * from './gst/index.js';
 export * from './health.js';
 export * from './inventory/index.js';

@@ -74,6 +74,7 @@ const loadGstHsnSummary = () => import('../../pages/gst-hsn-summary/index.js');
 const loadSettingsCompany = () => import('../../pages/settings-company/index.js');
 const loadSettingsUsers = () => import('../../pages/settings-users/index.js');
 const loadStatement = () => import('../../pages/statement/index.js');
+const loadFiles = () => import('../../pages/files/index.js');
 const loadRequests = () => import('../../pages/requests/index.js');
 const loadSubmissions = () => import('../../pages/submissions/index.js');
 const loadBankingLayout = () => import('../../widgets/banking-layout/index.js');
@@ -200,6 +201,7 @@ const StatementLayout = page(loadStatement, 'StatementLayout');
 const TransactionsPage = page(loadStatement, 'TransactionsPage');
 const UploadsPage = page(loadStatement, 'UploadsPage');
 const SubmissionsPage = page(loadSubmissions, 'SubmissionsPage');
+const FilesPage = page(loadFiles, 'FilesPage');
 const RequestsPage = page(loadRequests, 'RequestsPage');
 const RequestPage = page(loadRequests, 'RequestPage');
 const BankingLayout = page(loadBankingLayout, 'BankingLayout');
@@ -577,6 +579,16 @@ const router = createBrowserRouter([
           { index: true, element: <RequestsPage /> },
           { path: ':id', element: <RequestPage /> },
         ],
+      },
+      {
+        path: 'files',
+        element: (
+          <RequireMode mode="company">
+            <RequirePermission permission="accounting.view">
+              <FilesPage />
+            </RequirePermission>
+          </RequireMode>
+        ),
       },
       {
         path: 'approvals',

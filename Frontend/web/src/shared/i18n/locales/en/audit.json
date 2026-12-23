@@ -136,9 +136,13 @@
     "user_session": "Session",
     "audit_log": "Audit log",
     "ca_firm": "CA firm",
-    "expense_receipt": "Expense receipt"
+    "expense_receipt": "Expense receipt",
+    "document_file": "File"
   },
   "action": {
+    "documents_file_added": "File added",
+    "documents_file_updated": "File details changed",
+    "documents_file_removed": "File removed",
     "auth_login": "Signed in",
     "auth_login_failed": "Sign-in failed",
     "auth_logout": "Signed out",

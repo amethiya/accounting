@@ -4,6 +4,7 @@ import {
   BarChart3,
   BookOpen,
   FileCheck2,
+  FolderOpen,
   Home,
   Hourglass,
   LayoutDashboard,
@@ -41,6 +42,7 @@ export type NavLeafId =
   | 'approvals'
   | 'submissions'
   | 'requests'
+  | 'files'
   | 'practiceRequests'
   | 'practiceActivity'
   | 'invoices'
@@ -186,6 +188,7 @@ export const NAV_SECTIONS: NavSection[] = [
         mode: 'company',
       },
       { id: 'requests', path: '/requests', icon: MessagesSquare, permission: 'tasks.view', mode: 'company', badge: 'requestCount' },
+      { id: 'files', path: '/files', icon: FolderOpen, permission: 'accounting.view', mode: 'company' },
     ],
   },
   {

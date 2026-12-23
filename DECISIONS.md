@@ -1417,3 +1417,10 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-4712 · Removed the synonym "activity log" (en, hi) from `web.settings.audit` — it is the title of `web.practice.activity` and the registry rejects ambiguous phrases; also dropped "edit log" from the history entry for the same reason.
 - T-4712 · "Open in Audit log" uses `range=custom` with no dates (all time) — the default 30-day window would hide older document history.
 - T-4712 · Activity log uses April as the financial-year start for its "This financial year" preset — a firm has no single company settings.
+
+## T-2601
+- T-2601 · Files of other modules are listed through a read-only `security_invoker` view, not copied into `document_files` — one source of truth and each table's own row level security still applies.
+- T-2601 · A download re-reads the row through the module's own rules (internal notes, linked items) — the list alone must not grant access.
+- T-2601 · `sniffAttachment` moved from client-requests to `lib/file-signature.ts` — both uploads need the same content check.
+- T-2601 · An upload with one bad or duplicate file is refused whole — a half-finished upload is hard to notice.
+- T-2601 · No Word files — same allowed types as request files.

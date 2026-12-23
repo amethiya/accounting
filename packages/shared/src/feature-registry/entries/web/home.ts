@@ -332,4 +332,49 @@ export const homeEntries: FeatureEntry[] = [
       },
     },
   }),
+  webEntry({
+    id: 'web.home.files',
+    category: 'home',
+    route: '/files',
+    allOf: ['accounting.view'],
+    related: ['web.home.requests'],
+    en: {
+      title: 'Files',
+      description: 'Every paper of the business in one place: certificates, agreements, tax returns, bills, receipts and bank statements.',
+      synonyms: ['documents', 'papers', 'document vault', 'file store', 'folders', 'upload a document', 'GST certificate', 'PAN card copy', 'agreements', 'rent agreement', 'old tax returns', 'where is my document', 'download bank statement file'],
+      guide: {
+        steps: [
+          'Open Files from Home in the left menu.',
+          'Choose Add files, drop your papers in, pick a folder such as Agreements, and choose Save.',
+          'Click a folder to see only what is in it, or search by file name, note, supplier or bill number.',
+          'Click a file to open it. Use the menu at the end of the row to download it, edit its details or remove it.',
+          'For a bill, receipt, statement or request file, follow the link under Belongs to to open the record it came from.',
+        ],
+        tips: [
+          'Purchase bills, expense receipts, bank statements, GSTR-2B downloads and request files appear by themselves. Change or remove them where they belong.',
+          'Your accounting firm sees the papers you keep here.',
+          'Tax returns and financial statements show only to people who may see profit figures.',
+        ],
+      },
+    },
+    hi: {
+      title: 'फ़ाइलें',
+      description: 'व्यवसाय के सभी कागज़ात एक जगह: प्रमाणपत्र, अनुबंध, टैक्स रिटर्न, बिल, रसीदें और बैंक स्टेटमेंट।',
+      synonyms: ['कागज़ात', 'दस्तावेज़', 'फ़ोल्डर', 'GST प्रमाणपत्र', 'अनुबंध', 'kagaz', 'documents', 'papers', 'document vault', 'GST certificate', 'rent agreement'],
+      guide: {
+        steps: [
+          'बाएँ मेन्यू में Home के नीचे फ़ाइलें खोलें।',
+          'फ़ाइलें जोड़ें दबाएँ, कागज़ात छोड़ें, अनुबंध जैसा फ़ोल्डर चुनें और सहेजें।',
+          'किसी फ़ोल्डर की फ़ाइलें देखने के लिए उस पर क्लिक करें, या नाम, नोट, आपूर्तिकर्ता या बिल नंबर से खोजें।',
+          'फ़ाइल खोलने के लिए उस पर क्लिक करें। डाउनलोड, विवरण बदलने या हटाने के लिए पंक्ति के अंत का मेन्यू खोलें।',
+          'बिल, रसीद, स्टेटमेंट या अनुरोध की फ़ाइल का मूल रिकॉर्ड खोलने के लिए किससे जुड़ी है के नीचे का लिंक दबाएँ।',
+        ],
+        tips: [
+          'खरीद बिल, रसीदें, बैंक स्टेटमेंट, GSTR-2B और अनुरोध की फ़ाइलें अपने आप दिखती हैं। उन्हें वहीं बदलें या हटाएँ जहाँ वे जुड़ी हैं।',
+          'आपकी अकाउंटिंग फर्म यहाँ रखे कागज़ात देख सकती है।',
+          'टैक्स रिटर्न और वित्तीय विवरण केवल उन्हें दिखते हैं जो लाभ के आँकड़े देख सकते हैं।',
+        ],
+      },
+    },
+  }),
 ];
