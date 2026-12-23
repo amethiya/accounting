@@ -11,7 +11,7 @@ import { useModuleMutation, useModuleQuery } from '../../shared/hooks/useModuleD
 import { useManufacturingTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
 import { formatQuantity } from '../../shared/lib/money.js';
-import { Button, Can, Drawer, FilterBar, RecordTable, SegmentedControl, StatusChip, col, toast } from '../../shared/ui/index.js';
+import { Button, Can, Drawer, RecordTable, SegmentedControl, StatusChip, col, toast } from '../../shared/ui/index.js';
 
 export const ORDER_TONE = { planned: 'neutral', in_progress: 'info', done: 'success', cancelled: 'neutral' } as const satisfies Record<WorkOrderStatus, string>;
 
@@ -27,9 +27,21 @@ export function WorkOrdersPage() {
   const create = useModuleMutation(createWorkOrder);
   return (
     <div className="flex flex-col gap-4">
-      <FilterBar
-        search={{ value: list.searchInput, onChange: list.setSearchInput, placeholder: t('manufacturing:order.search') }}
-        actions={
+      <RecordTable<WorkOrderView>
+        tableId="manufacturing.orders"
+        query={query}
+        list={list}
+        what={t('manufacturing:tab.orders')}
+        searchPlaceholder={t('manufacturing:order.search')}
+        toolbarStart={
+          <SegmentedControl
+            aria-label={t('manufacturing:field.status')}
+            options={(['open', ...WORK_ORDER_STATUSES, 'all'] as const).map((v) => ({ value: v, label: t(`manufacturing:status.${v}`) }))}
+            value={status}
+            onValueChange={(v) => list.setFilter('show', v === 'open' ? null : v)}
+          />
+        }
+        toolbarEnd={
           <Can permission="manufacturing.create">
             <Button onClick={() => setAdding(true)}>
               <Plus aria-hidden="true" className="h-4 w-4" />
@@ -37,19 +49,6 @@ export function WorkOrdersPage() {
             </Button>
           </Can>
         }
-      >
-        <SegmentedControl
-          aria-label={t('manufacturing:field.status')}
-          options={(['open', ...WORK_ORDER_STATUSES, 'all'] as const).map((v) => ({ value: v, label: t(`manufacturing:status.${v}`) }))}
-          value={status}
-          onValueChange={(v) => list.setFilter('show', v === 'open' ? null : v)}
-        />
-      </FilterBar>
-      <RecordTable<WorkOrderView>
-        tableId="manufacturing.orders"
-        query={query}
-        list={list}
-        what={t('manufacturing:tab.orders')}
         emptyTitle={t('manufacturing:order.emptyTitle')}
         emptyBody={t('manufacturing:order.emptyBody')}
         onRowClick={(r) => navigate(`/manufacturing/orders/${r.id}`)}

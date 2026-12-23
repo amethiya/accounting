@@ -7,8 +7,19 @@ import { ReportFilterBar, ReportRangePicker, useReportRange } from '../../featur
 import { useBudgetsTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
 import { formatMoney } from '../../shared/lib/money.js';
-import { REPORT_NUM, REPORT_ROW, REPORT_TABLE, REPORT_TFOOT, REPORT_TH, REPORT_TH_STICKY, REPORT_THEAD, REPORT_WRAP } from '../../shared/lib/reportTable.js';
-import { ApiErrorState, Button, EmptyState, Skeleton } from '../../shared/ui/index.js';
+import {
+  ApiErrorState,
+  Button,
+  EmptyState,
+  Skeleton,
+  Table,
+  TableBody,
+  TableCell,
+  TableColumn,
+  TableFooter,
+  TableHeader,
+  TableRow,
+} from '../../shared/ui/index.js';
 
 const COLUMNS = ['income', 'expense', 'net'] as const;
 
@@ -44,44 +55,42 @@ export function CostCentreSummaryPage() {
 function CentreTable({ data }: { data: CostCentreReportView }) {
   const { t } = useBudgetsTranslation();
   return (
-    <div className={REPORT_WRAP}>
-      <table className={`${REPORT_TABLE} min-w-[34rem]`}>
-        <caption className="sr-only">{t('budgets:centres.what')}</caption>
-        <thead className={REPORT_THEAD}>
-          <tr>
-            <th scope="col" className={`${REPORT_TH_STICKY} text-left`}>
-              {t('budgets:centres.name')}
-            </th>
-            {COLUMNS.map((col) => (
-              <th key={col} scope="col" className={`${REPORT_TH} text-right`}>
-                {t(`budgets:centres.${col}`)}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {data.rows.map((r) => (
-            <tr key={r.costCentre?.id ?? 'none'} className={REPORT_ROW}>
-              <th scope="row" className="sticky left-0 z-[1] bg-surface px-3 py-2 text-left font-normal">
-                {r.costCentre?.name ?? <span className="text-text-muted">{t('budgets:centres.none')}</span>}
-              </th>
-              <td className={REPORT_NUM}>{formatMoney(r.income)}</td>
-              <td className={REPORT_NUM}>{formatMoney(r.expense)}</td>
-              <td className={REPORT_NUM}>{formatMoney(r.net)}</td>
-            </tr>
+    <Table maxHeight="none" className="min-w-[34rem]">
+      <caption className="sr-only">{t('budgets:centres.what')}</caption>
+      <TableHeader>
+        <tr>
+          <TableColumn sticky="first">
+            {t('budgets:centres.name')}
+          </TableColumn>
+          {COLUMNS.map((col) => (
+            <TableColumn key={col} align="right">
+              {t(`budgets:centres.${col}`)}
+            </TableColumn>
           ))}
-        </tbody>
-        <tfoot className={REPORT_TFOOT}>
-          <tr>
-            <th scope="row" className="sticky left-0 bg-surface-muted px-3 py-2 text-left">
-              {t('budgets:col.total')}
-            </th>
-            <td className={REPORT_NUM}>{formatMoney(data.total.income)}</td>
-            <td className={REPORT_NUM}>{formatMoney(data.total.expense)}</td>
-            <td className={REPORT_NUM}>{formatMoney(data.total.net)}</td>
-          </tr>
-        </tfoot>
-      </table>
-    </div>
+        </tr>
+      </TableHeader>
+      <TableBody>
+        {data.rows.map((r) => (
+          <TableRow key={r.costCentre?.id ?? 'none'}>
+            <TableCell sticky="first" rowHeader>
+              {r.costCentre?.name ?? <span className="text-text-muted">{t('budgets:centres.none')}</span>}
+            </TableCell>
+            <TableCell kind="money">{formatMoney(r.income)}</TableCell>
+            <TableCell kind="money">{formatMoney(r.expense)}</TableCell>
+            <TableCell kind="money">{formatMoney(r.net)}</TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+      <TableFooter>
+        <tr>
+          <TableCell sticky="first" rowHeader>
+            {t('budgets:col.total')}
+          </TableCell>
+          <TableCell kind="money">{formatMoney(data.total.income)}</TableCell>
+          <TableCell kind="money">{formatMoney(data.total.expense)}</TableCell>
+          <TableCell kind="money">{formatMoney(data.total.net)}</TableCell>
+        </tr>
+      </TableFooter>
+    </Table>
   );
 }

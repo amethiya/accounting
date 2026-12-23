@@ -71,6 +71,7 @@
     "entityType": "Record type",
     "allRecordTypes": "All record types",
     "entityId": "Record ID",
+    "dates": "Dates",
     "entityIdPlaceholder": "Paste a record ID",
     "scope": "Where",
     "allScopes": "All scopes",

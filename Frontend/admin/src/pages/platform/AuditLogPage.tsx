@@ -3,11 +3,11 @@ import { ScrollText } from 'lucide-react';
 import { useCallback, useMemo, useState } from 'react';
 
 import { AuditEntryDrawer } from './audit/AuditEntryDrawer.js';
-import { AuditFilters } from './audit/AuditFilters.js';
 import { AuditTable } from './audit/AuditTable.js';
 import { ExportAuditDialog } from './audit/ExportAuditDialog.js';
 import { hasActiveAuditFilters, resolveAuditRange, toAuditApiFilters } from './audit/filters.js';
 import { useAuditLabels } from './audit/labels.js';
+import { useAuditFilters } from './audit/useAuditFilters.js';
 import { useAuditUrlFilters } from './audit/useAuditUrlFilters.js';
 import { auditKeys, getAuditFacets, listAudit } from '../../shared/api/audit.js';
 import { ApiError } from '../../shared/api/client.js';
@@ -15,7 +15,7 @@ import { usePermission } from '../../shared/hooks/usePermission.js';
 import { useSession } from '../../shared/hooks/useSession.js';
 import { translateApiError, useAppTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
-import { Alert, Button, EmptyState, PageContainer, PageHeader, Pagination } from '../../shared/ui/index.js';
+import { Alert, Button, EmptyState, PageContainer, PageHeader, tablePages } from '../../shared/ui/index.js';
 
 /**
  * Platform > Audit log (T-4721). The trail across the platform for platform staff, or the partner's own entries for a partner
@@ -57,6 +57,8 @@ export function AuditLogPage() {
     },
     [setFilters],
   );
+
+  const filterConfig = useAuditFilters(state, setFilters, clearFilters, facets.data, platform);
 
   const rows = list.data?.data ?? [];
   const openIndex = openId === null ? -1 : rows.findIndex((row) => row.id === openId);
@@ -132,34 +134,18 @@ export function AuditLogPage() {
     <PageContainer width="wide">
       {header}
 
-      <AuditFilters
-        state={state}
-        onChange={setFilters}
-        onClear={clearFilters}
-        facets={facets.data}
-        platform={platform}
-        {...(list.data ? { resultCount: t('resultCount', { count: list.data.total }) } : {})}
-      />
-
       <AuditTable
         rows={rows}
         loading={list.isPending}
         refreshing={list.isPlaceholderData}
         platform={platform}
+        filters={filterConfig}
+        resultCount={list.data ? t('resultCount', { count: list.data.total }) : undefined}
+        pagination={tablePages(list.data, { page, pageSize, setPage, setPageSize })}
         onOpen={(entry) => setOpenId(entry.id)}
         onFilterCompany={filterCompany}
         emptyState={empty}
       />
-      {list.data && list.data.total > 0 ? (
-        <Pagination
-          page={list.data.page}
-          pageSize={list.data.pageSize}
-          total={list.data.total}
-          totalPages={list.data.totalPages}
-          onPageChange={setPage}
-          onPageSizeChange={setPageSize}
-        />
-      ) : null}
 
       <AuditEntryDrawer
         entryId={openId}

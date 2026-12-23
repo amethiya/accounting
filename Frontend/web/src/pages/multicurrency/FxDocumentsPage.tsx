@@ -11,7 +11,7 @@ import { useModuleQuery } from '../../shared/hooks/useModuleData.js';
 import { useFxTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
 import { formatMoney } from '../../shared/lib/money.js';
-import { Button, Can, FilterBar, RecordTable, SegmentedControl, col } from '../../shared/ui/index.js';
+import { Button, Can, RecordTable, SegmentedControl, col } from '../../shared/ui/index.js';
 
 const KINDS = ['all', ...FX_KINDS] as const;
 
@@ -27,9 +27,16 @@ export function FxDocumentsPage() {
   const make = { invoice: open('new/invoice'), bill: open('new/bill') };
   return (
     <div className="flex flex-col gap-4">
-      <FilterBar
-        search={{ value: list.searchInput, onChange: list.setSearchInput, placeholder: t('multicurrency:list.search') }}
-        actions={
+      <RecordTable<FxDocumentView>
+        tableId="multicurrency.documents"
+        query={query}
+        list={list}
+        what={t('multicurrency:tab.documents')}
+        searchPlaceholder={t('multicurrency:list.search')}
+        toolbarStart={
+          <SegmentedControl aria-label={t('multicurrency:field.status')} options={KINDS.map((v) => ({ value: v, label: t(`multicurrency:kind.${v}`) }))} value={kind} onValueChange={(v) => list.setFilter('kind', v === 'all' ? null : v)} />
+        }
+        toolbarEnd={
           <Can permission="multicurrency.create">
             <Button type="button" variant="secondary" onClick={make.bill}>
               {t('multicurrency:list.newBill')}
@@ -40,14 +47,6 @@ export function FxDocumentsPage() {
             </Button>
           </Can>
         }
-      >
-        <SegmentedControl aria-label={t('multicurrency:field.status')} options={KINDS.map((v) => ({ value: v, label: t(`multicurrency:kind.${v}`) }))} value={kind} onValueChange={(v) => list.setFilter('kind', v === 'all' ? null : v)} />
-      </FilterBar>
-      <RecordTable<FxDocumentView>
-        tableId="multicurrency.documents"
-        query={query}
-        list={list}
-        what={t('multicurrency:tab.documents')}
         emptyTitle={t('multicurrency:list.emptyTitle')}
         emptyBody={t('multicurrency:list.emptyBody')}
         onRowClick={(row) => navigate(`/multicurrency/documents/${row.id}`)}

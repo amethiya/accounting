@@ -7,7 +7,7 @@ import { useModuleMutation, useModuleQuery } from '../../shared/hooks/useModuleD
 import { useProcurementTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
 import { formatMoney, formatQuantity } from '../../shared/lib/money.js';
-import { ApiErrorState, Can, EmptyState, FilterBar, Pagination, PlainTable, ReasonAction, SectionCard, SegmentedControl, Skeleton, StatusChip, col } from '../../shared/ui/index.js';
+import { ApiErrorState, Can, EmptyState, Pagination, PlainTable, ReasonAction, SectionCard, SegmentedControl, Skeleton, StatusChip, TableToolbar, col } from '../../shared/ui/index.js';
 
 const TONE = { matched: 'success', difference: 'danger', accepted: 'info' } as const;
 
@@ -70,14 +70,17 @@ export function BillCheckPage() {
   const page = query.data;
   return (
     <div className="flex flex-col gap-4">
-      <FilterBar search={{ value: list.searchInput, onChange: list.setSearchInput, placeholder: t('procurement:match.search') }}>
-        <SegmentedControl
-          aria-label={t('procurement:receive.show')}
-          options={(['difference', 'all'] as const).map((v) => ({ value: v, label: t(`procurement:match.${v}`) }))}
-          value={show}
-          onValueChange={(v) => list.setFilter('show', v === 'difference' ? null : v)}
-        />
-      </FilterBar>
+      <TableToolbar
+        search={{ value: list.searchInput, onChange: list.setSearchInput, placeholder: t('procurement:match.search') }}
+        start={
+          <SegmentedControl
+            aria-label={t('procurement:receive.show')}
+            options={(['difference', 'all'] as const).map((v) => ({ value: v, label: t(`procurement:match.${v}`) }))}
+            value={show}
+            onValueChange={(v) => list.setFilter('show', v === 'difference' ? null : v)}
+          />
+        }
+      />
       {query.isError ? <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('procurement:tab.bills')} /> : null}
       {query.isLoading ? <Skeleton className="h-40 w-full" /> : null}
       {page?.data.length === 0 ? <EmptyState title={t('procurement:match.emptyTitle')} description={t('procurement:match.emptyBody')} /> : null}

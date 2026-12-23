@@ -11,9 +11,7 @@ import { useListQueryParams } from '../../shared/hooks/useListQueryParams.js';
 import { translateApiError, useAppTranslation, useStatementTranslation } from '../../shared/i18n/index.js';
 import { formatDate, formatDateTime } from '../../shared/lib/dates.js';
 import { formatRelative } from '../../shared/lib/relativeTime.js';
-import { ApiErrorState, BREAKPOINTS, Button, DataTable, DropdownMenuItem, EmptyState, Pagination, SectionCard, Select, toast, useMediaQuery } from '../../shared/ui/index.js';
-
-const ALL = 'all';
+import { ApiErrorState, BREAKPOINTS, Button, DataTable, DropdownMenuItem, EmptyState, SectionCard, tablePages, toast, useMediaQuery } from '../../shared/ui/index.js';
 
 /** What became of a file: its status, and what to do about it when it is not simply read. */
 function StatusCell({ row }: { row: PracticeStatementUploadRow }) {
@@ -129,46 +127,35 @@ export function PracticeStatementList({ firmId }: { firmId: string }) {
     <SectionCard
       title={t('files.title')}
       description={t('files.description')}
-      actions={
-        <div className="w-56">
-          <Select
-            aria-label={t('files.filterLabel')}
-            value={show ?? ALL}
-            onValueChange={(next) => params.setFilter('show', next === ALL ? null : next)}
-            options={[ALL, ...PRACTICE_STATEMENT_FILTERS].map((value) => ({ value, label: t(`files.show.${value as 'all'}`) }))}
-          />
-        </div>
-      }
     >
-      {query.isError && !data ? (
-        <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('files.what')} />
-      ) : (
-        <div className="flex flex-col gap-4">
           <DataTable
             tableId="practice.statements"
             density="compact"
             columns={columns}
             data={rows}
             loading={query.isPending}
-            sort={null}
-            onSortChange={() => undefined}
+            error={
+              query.isError && !data ? <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('files.what')} /> : undefined
+            }
+            filters={{
+              fields: [
+                {
+                  type: 'select',
+                  name: 'show',
+                  label: t('files.filterLabel'),
+                  placeholder: t('files.show.all'),
+                  options: PRACTICE_STATEMENT_FILTERS.map((value) => ({ value, label: t(`files.show.${value}`) })),
+                },
+              ],
+              values: params.filters,
+              onApply: params.setFilters,
+            }}
+            pagination={tablePages(data, params)}
             getRowId={(row) => row.id}
             onRowClick={(row) => void open(row)}
             rowActions={(row) => <OpenAction busy={busy} opening={openingId === row.id} onOpen={() => void open(row)} />}
             emptyState={<EmptyState icon={FileText} title={t(show ? 'files.emptyFiltered' : 'files.empty')} />}
           />
-          {rows.length > 0 && data ? (
-            <Pagination
-              page={data.page}
-              pageSize={data.pageSize}
-              total={data.total}
-              totalPages={data.totalPages}
-              onPageChange={params.setPage}
-              onPageSizeChange={params.setPageSize}
-            />
-          ) : null}
-        </div>
-      )}
     </SectionCard>
   );
 }

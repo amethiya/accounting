@@ -6,7 +6,7 @@ import type { ReactNode } from 'react';
 import { snapshotCellText, snapshotLabelText } from '../../../entities/review-item/index.js';
 import { useReviewTranslation } from '../../../shared/i18n/index.js';
 import { formatMoney } from '../../../shared/lib/money.js';
-import { Button, cn } from '../../../shared/ui/index.js';
+import { Button, cn, Table, TableBody, TableCell, TableColumn, TableHeader, TableRow } from '../../../shared/ui/index.js';
 
 export interface ReviewSnapshotViewProps {
   snapshot: ReviewSnapshot | null;
@@ -59,30 +59,28 @@ export function ReviewSnapshotView({ snapshot, documentType, previousSnapshot, r
       {snapshot.tables.map((table) => (
         <section key={table.key} className="flex flex-col gap-2">
           <h3 className="text-sm font-semibold text-text">{snapshotLabelText(t, table.labelKey)}</h3>
-          <div className="overflow-x-auto rounded-md border border-border bg-surface">
-            <table className="w-full min-w-[24rem] border-collapse text-sm">
-              <thead className="bg-header text-xs font-semibold text-header-foreground">
-                <tr>
-                  {table.columns.map((c) => (
-                    <th key={c.key} scope="col" className={cn('px-3 py-1.5 font-medium', c.kind === 'money' ? 'text-right' : 'text-left')}>
-                      {snapshotLabelText(t, c.labelKey)}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {table.rows.map((row) => (
-                  <tr key={row.key} className="border-t border-border align-top">
-                    {table.columns.map((c) => (
-                      <td key={c.key} className={cn('px-3 py-1.5', c.kind === 'money' ? 'text-right tabular-nums' : 'text-left')}>
-                        {snapshotCellText(t, c.kind, c.key, row.cells[c.key], documentType)}
-                      </td>
-                    ))}
-                  </tr>
+          <Table maxHeight="none" className="min-w-[24rem]">
+            <TableHeader>
+              <tr>
+                {table.columns.map((c) => (
+                  <TableColumn key={c.key} align={c.kind === 'money' ? 'right' : 'left'}>
+                    {snapshotLabelText(t, c.labelKey)}
+                  </TableColumn>
                 ))}
-              </tbody>
-            </table>
-          </div>
+              </tr>
+            </TableHeader>
+            <TableBody>
+              {table.rows.map((row) => (
+                <TableRow key={row.key} className="align-top">
+                  {table.columns.map((c) => (
+                    <TableCell key={c.key} align={c.kind === 'money' ? 'right' : 'left'}>
+                      {snapshotCellText(t, c.kind, c.key, row.cells[c.key], documentType)}
+                    </TableCell>
+                  ))}
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
         </section>
       ))}
 

@@ -29,6 +29,8 @@ export interface UseListQueryParamsResult {
   sort: ListSort | null;
   status: MasterStatusFilter;
   filters: Record<string, string | undefined>;
+  /** Something narrows the list: a search, a status or any filter. */
+  isFiltered: boolean;
   setSearchInput: (value: string) => void;
   setSort: (sort: ListSort | null) => void;
   setStatus: (status: MasterStatusFilter) => void;
@@ -234,6 +236,7 @@ export function useListQueryParams(options: UseListQueryParamsOptions): UseListQ
     sort,
     status,
     filters,
+    isFiltered: committedSearch !== '' || status !== defaultStatus || Object.values(filters).some(Boolean),
     setSearchInput,
     setSort,
     setStatus,

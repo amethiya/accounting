@@ -38,7 +38,6 @@ export function PartiesPageBase({ partyType }: PartiesPageBaseProps) {
 
   const list = useMasterList('parties', query);
   const columns = usePartyColumns({ showCreditLimit: partyType === 'customer' });
-  const hasActiveFilters = listParams.search !== '' || listParams.status !== 'all';
 
   return (
     <>
@@ -47,24 +46,8 @@ export function PartiesPageBase({ partyType }: PartiesPageBaseProps) {
         columns={columns}
         rows={list.data?.data ?? []}
         getRowId={(row) => row.id}
-        loading={list.isLoading}
-        error={list.error}
-        onRetry={() => void list.refetch()}
-        sort={listParams.sort}
-        onSortChange={listParams.setSort}
-        page={list.data?.page ?? listParams.page}
-        pageSize={list.data?.pageSize ?? listParams.pageSize}
-        total={list.data?.total ?? 0}
-        totalPages={list.data?.totalPages ?? 1}
-        onPageChange={listParams.setPage}
-        onPageSizeChange={listParams.setPageSize}
-        searchInput={listParams.searchInput}
-        onSearchChange={listParams.setSearchInput}
-        committedSearch={listParams.search}
-        status={listParams.status}
-        onStatusChange={listParams.setStatus}
-        hasActiveFilters={hasActiveFilters}
-        onClearFilters={listParams.clearFilters}
+        list={list}
+        params={listParams}
         onRowClick={(row) => openEdit(row.id)}
         title={t(partyType === 'customer' ? 'masters:common.pages.customers.title' : 'masters:common.pages.suppliers.title')}
         description={t(partyType === 'customer' ? 'masters:common.pages.customers.description' : 'masters:common.pages.suppliers.description')}

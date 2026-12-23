@@ -10,7 +10,7 @@ import { useAllPermissions } from '../../../shared/hooks/useAllPermissions.js';
 import { useCompanyKey } from '../../../shared/hooks/useCompanyKey.js';
 import { useGstTranslation } from '../../../shared/i18n/index.js';
 import { formatMoney } from '../../../shared/lib/money.js';
-import { SectionCard, cn } from '../../../shared/ui/index.js';
+import { cn, SectionCard, Table, TableBody, TableCell, TableColumn, TableHeader, TableRow } from '../../../shared/ui/index.js';
 
 const KEYS = {
   output: { igst: 'output_igst', cgst: 'output_cgst', sgst: 'output_sgst', cess: 'output_cess' },
@@ -99,44 +99,42 @@ export function GstBooksCheck({ rows, range }: GstBooksCheckProps) {
             <div key={line} className="flex flex-col gap-1">
               <h4 className="text-sm font-semibold text-text">{t(`gst:booksCheck.line.${line}`)}</h4>
               <p className="text-xs text-text-muted">{t(`gst:booksCheck.lineHelp.${line}`)}</p>
-              <div className="overflow-hidden rounded-md border border-border">
-                <table className="w-full text-sm">
-                  <caption className="sr-only">{t(`gst:booksCheck.line.${line}`)}</caption>
-                  <thead className="bg-header text-xs font-semibold text-header-foreground">
-                    <tr>
-                      <th scope="col" className="px-2 py-2 text-left font-medium sm:px-3">{t('gst:booksCheck.head')}</th>
-                      <th scope="col" className="px-2 py-2 text-right font-medium sm:px-3">{t('gst:booksCheck.working')}</th>
-                      <th scope="col" className="px-2 py-2 text-right font-medium sm:px-3">{t('gst:booksCheck.ledgers')}</th>
-                      <th scope="col" className="px-2 py-2 text-right font-medium sm:px-3">{t('gst:booksCheck.difference')}</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-border">
-                    {lineRows.map((row) => {
-                      const differs = isNonZero(row.difference);
-                      const ledgerId = differs ? ledgerIdOf(row) : null;
-                      return (
-                        <tr key={row.head} className={cn(differs && 'bg-warning-subtle')}>
-                          <th scope="row" className="px-2 py-1.5 text-left font-medium text-text sm:px-3">
-                            {HEAD_NAME[row.head]}
-                          </th>
-                          <td className="px-2 py-1.5 text-right tabular-nums sm:px-3">{formatMoney(row.working)}</td>
-                          <td className="px-2 py-1.5 text-right tabular-nums sm:px-3">{formatMoney(row.ledgers)}</td>
-                          <td className={cn('px-2 py-1.5 text-right tabular-nums sm:px-3', differs && 'font-semibold text-warning')}>
-                            {formatMoney(row.difference)}
-                            {ledgerId ? (
-                              <div className="text-xs font-normal">
-                                <Link to={`/accounting/ledgers/${ledgerId}?dateFrom=${range.from}&dateTo=${range.to}`} className={LINK}>
-                                  {t('gst:booksCheck.openLedger')}
-                                </Link>
-                              </div>
-                            ) : null}
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
+              <Table maxHeight="none">
+                <caption className="sr-only">{t(`gst:booksCheck.line.${line}`)}</caption>
+                <TableHeader>
+                  <tr>
+                    <TableColumn>{t('gst:booksCheck.head')}</TableColumn>
+                    <TableColumn align="right">{t('gst:booksCheck.working')}</TableColumn>
+                    <TableColumn align="right">{t('gst:booksCheck.ledgers')}</TableColumn>
+                    <TableColumn align="right">{t('gst:booksCheck.difference')}</TableColumn>
+                  </tr>
+                </TableHeader>
+                <TableBody>
+                  {lineRows.map((row) => {
+                    const differs = isNonZero(row.difference);
+                    const ledgerId = differs ? ledgerIdOf(row) : null;
+                    return (
+                      <TableRow key={row.head} tone={differs ? 'warning' : undefined}>
+                        <TableCell rowHeader className="font-medium">
+                          {HEAD_NAME[row.head]}
+                        </TableCell>
+                        <TableCell kind="money">{formatMoney(row.working)}</TableCell>
+                        <TableCell kind="money">{formatMoney(row.ledgers)}</TableCell>
+                        <TableCell kind="money" className={cn(differs && 'font-semibold text-warning')}>
+                          {formatMoney(row.difference)}
+                          {ledgerId ? (
+                            <div className="text-xs font-normal">
+                              <Link to={`/accounting/ledgers/${ledgerId}?dateFrom=${range.from}&dateTo=${range.to}`} className={LINK}>
+                                {t('gst:booksCheck.openLedger')}
+                              </Link>
+                            </div>
+                          ) : null}
+                        </TableCell>
+                      </TableRow>
+                    );
+                  })}
+                </TableBody>
+              </Table>
               {hasDiff ? <p className="text-xs text-warning">{t(`gst:booksCheck.reason.${line}`)}</p> : null}
             </div>
           );

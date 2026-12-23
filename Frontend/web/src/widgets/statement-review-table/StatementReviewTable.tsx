@@ -17,9 +17,9 @@ import {
   ApiErrorState,
   Button,
   DataTable,
-  Pagination,
   rowChangedClass,
   rowSettledClass,
+  tablePages,
 } from '../../shared/ui/index.js';
 import type { SortState } from '../../shared/ui/index.js';
 
@@ -273,6 +273,7 @@ export function StatementReviewTable({
           return state ? (state === 'changed' ? rowChangedClass : rowSettledClass) : txnRowClassName(row);
         }}
         emptyState={emptyState}
+        pagination={tablePages(query.data, { page, pageSize, setPage: onPageChange, setPageSize: onPageSizeChange })}
         {...(selectable
           ? {
               selection: {
@@ -288,17 +289,6 @@ export function StatementReviewTable({
             }
           : {})}
       />
-
-      {rows.length > 0 || query.isLoading ? (
-        <Pagination
-          page={query.data?.page ?? page}
-          pageSize={query.data?.pageSize ?? pageSize}
-          total={total}
-          totalPages={query.data?.totalPages ?? 1}
-          onPageChange={onPageChange}
-          onPageSizeChange={onPageSizeChange}
-        />
-      ) : null}
 
       {selectable && selection && renderActions ? (
         <div

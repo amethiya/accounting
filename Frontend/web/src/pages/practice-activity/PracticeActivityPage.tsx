@@ -12,8 +12,8 @@ import {
 import { ExportAuditLogButton } from '../../features/export-audit-log/index.js';
 import { useAppTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
-import { ApiErrorState, Button, EmptyState, PageHeader, Pagination } from '../../shared/ui/index.js';
-import { AuditEntryDrawer, AuditLogFilters, AuditLogTable, useAuditUrlFilters } from '../../widgets/audit-log/index.js';
+import { ApiErrorState, Button, EmptyState, PageHeader, tablePages } from '../../shared/ui/index.js';
+import { AuditEntryDrawer, AuditLogTable, useAuditLogFilters, useAuditUrlFilters } from '../../widgets/audit-log/index.js';
 
 /**
  * Practice, Activity log (T-4712 D4): who changed what in the firm (team, engagements, firm settings). Filters live in the URL; the table is server-paged;
@@ -32,6 +32,8 @@ export function PracticeActivityPage() {
   const range = useMemo(() => resolveAuditRange(state, startMonth), [state, startMonth]);
   const facets = useAuditFacets(range);
   const list = useAuditList({ ...filters, page, pageSize });
+
+  const filterConfig = useAuditLogFilters(state, setFilters, clearFilters, facets.data);
 
   const rows = list.data?.data ?? [];
   const openIndex = openId === null ? -1 : rows.findIndex((row) => row.id === openId);
@@ -80,37 +82,17 @@ export function PracticeActivityPage() {
         primaryAction={<ExportAuditLogButton filters={filters} summary={summary} />}
       />
 
-      <AuditLogFilters
-        state={state}
-        onChange={setFilters}
-        onClear={clearFilters}
-        facets={facets.data}
-        {...(list.data ? { resultCount: t('resultCount', { count: list.data.total }) } : {})}
+      <AuditLogTable
+        rows={rows}
+        loading={list.isPending}
+        refreshing={list.isPlaceholderData}
+        error={list.isError && !list.data ? <ApiErrorState error={list.error} onRetry={() => void list.refetch()} what={t('what')} /> : undefined}
+        filters={filterConfig}
+        resultCount={list.data ? t('resultCount', { count: list.data.total }) : undefined}
+        pagination={tablePages(list.data, { page, pageSize, setPage, setPageSize })}
+        onOpen={(entry) => setOpenId(entry.id)}
+        emptyState={empty}
       />
-
-      {list.isError && !list.data ? (
-        <ApiErrorState error={list.error} onRetry={() => void list.refetch()} what={t('what')} />
-      ) : (
-        <>
-          <AuditLogTable
-            rows={rows}
-            loading={list.isPending}
-            refreshing={list.isPlaceholderData}
-            onOpen={(entry) => setOpenId(entry.id)}
-            emptyState={empty}
-          />
-          {list.data && list.data.total > 0 ? (
-            <Pagination
-              page={list.data.page}
-              pageSize={list.data.pageSize}
-              total={list.data.total}
-              totalPages={list.data.totalPages}
-              onPageChange={setPage}
-              onPageSizeChange={setPageSize}
-            />
-          ) : null}
-        </>
-      )}
 
       <AuditEntryDrawer
         entryId={openId}

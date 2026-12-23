@@ -9,7 +9,7 @@ import { useListQueryParams } from '../../shared/hooks/useListQueryParams.js';
 import { usePanelParam } from '../../shared/hooks/usePanelParam.js';
 import { useMastersTranslation } from '../../shared/i18n/index.js';
 import { withDefined } from '../../shared/lib/optional-props.js';
-import { Combobox } from '../../shared/ui/index.js';
+import type { FilterField } from '../../shared/ui/index.js';
 import { MasterDetailPanel } from '../../widgets/master-detail-panel/index.js';
 import { MastersListView } from '../../widgets/masters-list/index.js';
 
@@ -42,15 +42,16 @@ export function LedgersPage() {
     () => (list.data?.data ?? []).map((ledger) => ({ ...ledger, groupPath: resolveGroupPath(ledger.groupId) })),
     [list.data, resolveGroupPath],
   );
-  const hasActiveFilters = listParams.search !== '' || listParams.status !== 'all' || Boolean(listParams.filters.groupId);
 
-  const groupFilterOptions = useMemo(
-    () =>
-      groups
-        .filter((g) => g.status === 'active')
-        .map((g) => ({ value: g.id, label: resolveGroupPath(g.id) || g.name })),
-    [groups, resolveGroupPath],
-  );
+  const filterFields: FilterField[] = [
+    {
+      type: 'combobox',
+      name: 'groupId',
+      label: t('masters:ledger.list.filter.group'),
+      placeholder: t('masters:ledger.list.filter.allGroups'),
+      options: groups.filter((g) => g.status === 'active').map((g) => ({ value: g.id, label: resolveGroupPath(g.id) || g.name })),
+    },
+  ];
 
   return (
     <>
@@ -59,35 +60,9 @@ export function LedgersPage() {
         columns={columns}
         rows={rows}
         getRowId={(row) => row.id}
-        loading={list.isLoading}
-        error={list.error}
-        onRetry={() => void list.refetch()}
-        sort={listParams.sort}
-        onSortChange={listParams.setSort}
-        page={list.data?.page ?? listParams.page}
-        pageSize={list.data?.pageSize ?? listParams.pageSize}
-        total={list.data?.total ?? 0}
-        totalPages={list.data?.totalPages ?? 1}
-        onPageChange={listParams.setPage}
-        onPageSizeChange={listParams.setPageSize}
-        searchInput={listParams.searchInput}
-        onSearchChange={listParams.setSearchInput}
-        committedSearch={listParams.search}
-        status={listParams.status}
-        onStatusChange={listParams.setStatus}
-        filters={
-          <Combobox
-            aria-label={t('masters:ledger.list.filter.group')}
-            placeholder={t('masters:ledger.list.filter.allGroups')}
-            clearable
-            options={groupFilterOptions}
-            value={listParams.filters.groupId ?? null}
-            onValueChange={(v) => listParams.setFilter('groupId', v)}
-            className="w-full sm:w-56"
-          />
-        }
-        hasActiveFilters={hasActiveFilters}
-        onClearFilters={listParams.clearFilters}
+        list={list}
+        params={listParams}
+        filterFields={filterFields}
         onRowClick={(row) => openEdit(row.id)}
         title={t('masters:common.pages.ledgers.title')}
         description={t('masters:common.pages.ledgers.description')}

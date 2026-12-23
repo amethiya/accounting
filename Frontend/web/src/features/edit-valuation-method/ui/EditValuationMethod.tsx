@@ -6,7 +6,21 @@ import { useValuationMethods } from '../../../entities/stock/index.js';
 import { inventoryKeys, putValuationMethod } from '../../../shared/api/inventory.js';
 import { useCompanyKey } from '../../../shared/hooks/useCompanyKey.js';
 import { enumLabel, translateApiError, useInventoryTranslation } from '../../../shared/i18n/index.js';
-import { Alert, ApiErrorState, ConfirmDialog, Select, Skeleton, StatusChip, toast } from '../../../shared/ui/index.js';
+import {
+  Alert,
+  ApiErrorState,
+  ConfirmDialog,
+  Select,
+  Skeleton,
+  StatusChip,
+  Table,
+  TableBody,
+  TableCell,
+  TableColumn,
+  TableHeader,
+  TableRow,
+  toast,
+} from '../../../shared/ui/index.js';
 
 type Year = ValuationMethodsResponse['years'][number];
 
@@ -61,53 +75,51 @@ export function EditValuationMethod({ canEdit }: EditValuationMethodProps) {
     <div className="flex flex-col gap-4">
       {canEdit ? null : <Alert tone="info" title={t('inventory:valuation.readOnly')} />}
       {error ? <Alert tone="danger" title={error} /> : null}
-      <div className="overflow-x-auto rounded-md border border-border bg-surface">
-        <table className="w-full min-w-[34rem] border-collapse text-sm">
-          <caption className="sr-only">{t('inventory:valuation.caption')}</caption>
-          <thead className="bg-header text-xs font-semibold text-header-foreground">
-            <tr>
-              <th scope="col" className="px-3 py-2 text-left font-medium">{t('inventory:valuation.col.year')}</th>
-              <th scope="col" className="px-3 py-2 text-left font-medium">{t('inventory:valuation.col.method')}</th>
-              <th scope="col" className="px-3 py-2 text-left font-medium">{t('inventory:valuation.col.source')}</th>
-              <th scope="col" className="px-3 py-2 text-left font-medium">{t('inventory:valuation.col.change')}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {years.map((year) => {
-              const editable = canEdit && year.changeable;
-              return (
-                <tr key={year.financialYearId} className="border-t border-border" data-testid={`valuation-row-${year.label}`}>
-                  <th scope="row" className="px-3 py-2 text-left font-medium">{year.label}</th>
-                  <td className="px-3 py-2">{enumLabel(t, 'valuationMethod', year.method)}</td>
-                  <td className="px-3 py-2">
-                    <StatusChip tone={year.source === 'set' ? 'info' : 'neutral'}>{t(`inventory:valuation.source.${year.source}`)}</StatusChip>
-                  </td>
-                  <td className="px-3 py-2">
-                    <div className="flex flex-col gap-1">
-                      <Select
-                        aria-label={t('inventory:valuation.selectLabel', { fy: year.label })}
-                        className="w-52"
-                        disabled={!editable}
-                        options={METHODS.map((m) => ({ value: m, label: enumLabel(t, 'valuationMethod', m) }))}
-                        value={year.method}
-                        onValueChange={(m) => {
-                          if (m !== year.method) {
-                            setError(null);
-                            setPending({ year, method: m as ValuationMethod });
-                          }
-                        }}
-                      />
-                      {!year.changeable && year.lockedReason ? (
-                        <span className="text-xs text-text-muted">{t(`inventory:valuation.locked.${year.lockedReason}`)}</span>
-                      ) : null}
-                    </div>
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
+      <Table maxHeight="none" className="min-w-[34rem]">
+        <caption className="sr-only">{t('inventory:valuation.caption')}</caption>
+        <TableHeader>
+          <tr>
+            <TableColumn>{t('inventory:valuation.col.year')}</TableColumn>
+            <TableColumn>{t('inventory:valuation.col.method')}</TableColumn>
+            <TableColumn>{t('inventory:valuation.col.source')}</TableColumn>
+            <TableColumn>{t('inventory:valuation.col.change')}</TableColumn>
+          </tr>
+        </TableHeader>
+        <TableBody>
+          {years.map((year) => {
+            const editable = canEdit && year.changeable;
+            return (
+              <TableRow key={year.financialYearId} data-testid={`valuation-row-${year.label}`}>
+                <TableCell rowHeader className="font-medium">{year.label}</TableCell>
+                <TableCell>{enumLabel(t, 'valuationMethod', year.method)}</TableCell>
+                <TableCell>
+                  <StatusChip tone={year.source === 'set' ? 'info' : 'neutral'}>{t(`inventory:valuation.source.${year.source}`)}</StatusChip>
+                </TableCell>
+                <TableCell>
+                  <div className="flex flex-col gap-1">
+                    <Select
+                      aria-label={t('inventory:valuation.selectLabel', { fy: year.label })}
+                      className="w-52"
+                      disabled={!editable}
+                      options={METHODS.map((m) => ({ value: m, label: enumLabel(t, 'valuationMethod', m) }))}
+                      value={year.method}
+                      onValueChange={(m) => {
+                        if (m !== year.method) {
+                          setError(null);
+                          setPending({ year, method: m as ValuationMethod });
+                        }
+                      }}
+                    />
+                    {!year.changeable && year.lockedReason ? (
+                      <span className="text-xs text-text-muted">{t(`inventory:valuation.locked.${year.lockedReason}`)}</span>
+                    ) : null}
+                  </div>
+                </TableCell>
+              </TableRow>
+            );
+          })}
+        </TableBody>
+      </Table>
       <ConfirmDialog
         open={pending !== null}
         onOpenChange={(open) => {
