@@ -134,7 +134,8 @@
     "pos": "Shop billing",
     "multicurrency": "Foreign currency",
     "portal": "Customer papers",
-    "sign_off": "Sign-offs"
+    "sign_off": "Sign-offs",
+    "job_work": "Job work"
   },
   "entity": {
     "company": "Company",
@@ -208,7 +209,10 @@
     "sign_off": "Sign-off",
     "statement_rule": "Bank rule",
     "tds_held_back": "Tax held back by a customer",
-    "small_balance_write_off": "Small balances"
+    "small_balance_write_off": "Small balances",
+    "stock_lot": "Batch or serial number",
+    "item": "Item",
+    "job_order": "Job"
   },
   "action": {
     "auth_login": "Signed in",
@@ -362,7 +366,14 @@
     "tds_held_cancelled": "Tax held back cancelled",
     "tds_held_exported": "List of tax held back downloaded",
     "banking_small_balance_written_off": "Small balances cleared",
-    "banking_small_balance_cancelled": "Small balance clearing undone"
+    "banking_small_balance_cancelled": "Small balance clearing undone",
+    "inventory_lot_updated": "Batch or serial number corrected",
+    "inventory_lots_assigned": "Batches given to existing stock",
+    "job_work_order_saved": "Job saved",
+    "job_work_order_cancelled": "Job cancelled",
+    "job_work_order_closed": "Job finished early",
+    "job_work_goods_moved": "Job work goods moved",
+    "job_work_step_undone": "Job work step undone"
   },
   "field": {
     "gstin": "GSTIN",

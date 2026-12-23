@@ -201,6 +201,9 @@ export const items = pgTable(
     /** Not read anywhere in this module — Phase 7 valuation reads it. */
     openingStockRate: numeric('opening_stock_rate', { precision: 18, scale: 4 }).notNull().default('0'),
     reorderLevel: numeric('reorder_level', { precision: 18, scale: 4 }).notNull().default('0'),
+    /** `none`, `batch` or `serial`: how the units of this item are told apart in stock. */
+    tracking: text('tracking').notNull().default('none'),
+    tracksExpiry: boolean('tracks_expiry').notNull().default(false),
   },
   (table) => [
     uniqueIndex('items_company_name_key').on(table.companyId, sql`lower(${table.name})`),

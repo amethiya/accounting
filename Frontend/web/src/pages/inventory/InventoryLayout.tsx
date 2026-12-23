@@ -2,6 +2,7 @@ import { Boxes, Plus } from 'lucide-react';
 import { Link, Navigate, Outlet, useLocation } from 'react-router-dom';
 
 import { useInventorySummary } from '../../entities/stock/index.js';
+import { useBatchesOn } from '../../features/pick-lots/index.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { useInventoryTranslation } from '../../shared/i18n/index.js';
 import { usePageCopy } from '../../shared/lib/page-copy.js';
@@ -19,6 +20,7 @@ export function InventoryLayout() {
   const page = usePageCopy({ title: t('inventory:page.title'), description: t('inventory:page.description') });
   const { pathname } = useLocation();
   const summary = useInventorySummary();
+  const batchesOn = useBatchesOn();
   const canEditSettings = usePermission('settings.edit');
   const canSeeValues = usePermission('accounting.view');
 
@@ -54,6 +56,7 @@ export function InventoryLayout() {
     { path: '/inventory/stock', key: 'stock', show: true },
     { path: '/inventory/transfers', key: 'transfers', show: multiGodown },
     { path: '/inventory/adjustments', key: 'adjustments', show: true },
+    { path: '/inventory/batches', key: 'batches', show: batchesOn },
     { path: '/inventory/items', key: 'items', show: true },
     { path: '/inventory/godowns', key: 'godowns', show: multiGodown },
     // T-1724 D1: the stock reports, for every `inventory.view` holder (this layout's own gate); the tab lands on Low stock, which needs no `accounting.view`.

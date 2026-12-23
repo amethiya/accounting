@@ -2,6 +2,7 @@ import type { ErrorReason } from '@books/shared';
 
 import { i18n } from './instance.js';
 import { ApiError } from '../api/client.js';
+import { formatDate, isIsoDate } from '../lib/dates.js';
 import type errorsEn from './locales/en/errors.json';
 
 /** `errors:reason.*` carries exactly one entry per `ErrorReason` (a plural reason has `_one` /
@@ -27,6 +28,12 @@ const translateDynamic = i18n.t.bind(i18n) as unknown as (key: string, options?:
 function lookup(key: string, params?: Params): string | null {
   // `params` goes to `exists` too, so a plural entry (`key_one` / `key_other`) is found by its `count`.
   return i18n.exists(key, params ?? {}) ? translateDynamic(key, params ?? {}) : null;
+}
+
+/** The words for one reason, with a batch's expiry date written the way the app writes dates. Null for an unknown reason. */
+export function reasonText(reason: string, params: Params = {}): string | null {
+  const expiry = String(params['expiry'] ?? '');
+  return lookup(`errors:reason.${reason}`, isIsoDate(expiry) ? { ...params, expiry: formatDate(expiry) } : params);
 }
 
 /** Reasons that may arrive wrapped in `REVIEW_SUBMIT_BLOCKED` and have their own, more useful wording. */
@@ -55,7 +62,7 @@ export function translateApiError(error: unknown): string {
   }
 
   if (error.reason) {
-    const byReason = lookup(`errors:reason.${error.reason}`, error.params);
+    const byReason = reasonText(error.reason, error.params);
     if (byReason) return byReason;
   }
 

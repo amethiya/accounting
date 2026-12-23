@@ -62,6 +62,21 @@ export async function insertDefaultGodownIfAbsent(
   return (rowCount ?? 0) > 0;
 }
 
+/** The one store that holds our goods while job workers have them; made the first time it is needed. */
+export async function findJobWorkGodown(client: PoolClient, companyId: string): Promise<string | null> {
+  const { rows } = await client.query<{ id: string }>(`SELECT id FROM godowns WHERE company_id = $1 AND job_work`, [companyId]);
+  return rows[0]?.id ?? null;
+}
+export async function insertJobWorkGodown(client: PoolClient, companyId: string, name: string, userId: string): Promise<void> {
+  // A store of the person's own may already have the name.
+  await client.query(
+    `INSERT INTO godowns (company_id, name, job_work, status, created_by)
+     SELECT $1, CASE WHEN EXISTS (SELECT 1 FROM godowns WHERE company_id = $1 AND lower(name) = lower($2)) THEN $2 || ' (job work)' ELSE $2 END, true, 'active', $3
+     ON CONFLICT DO NOTHING`,
+    [companyId, name, userId],
+  );
+}
+
 export interface NewMovement {
   itemId: string;
   godownId: string;

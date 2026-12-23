@@ -2,6 +2,7 @@ import {
   PLACE_OF_SUPPLY_CODES,
   PURCHASE_MAX_LINES,
   stateKindOf,
+  type LotPickView,
   type Paginated,
   type PurchaseDefaultsView,
   type PurchaseDocumentDetail,
@@ -197,6 +198,8 @@ export async function prepare(ctx: PurchaseCtx, spec: PurchaseTypeSpec, body: Pu
     body.lines.map((l, i) => ({ lineNo: i + 1, sourceLineId: l.sourceLineId, itemId: l.itemId })),
   );
 
+  // Batches belong to goods that move with this document, so an order keeps none.
+  const lots = spec.stock ? await inventoryService.cleanLots(ctx, body.lines) : [];
   const taxInputs: PurchaseLineInput[] = [];
   const lineBases = body.lines.map((l, i) => {
     const lineNo = i + 1;
@@ -278,6 +281,7 @@ export async function prepare(ctx: PurchaseCtx, spec: PurchaseTypeSpec, body: Pu
       lineTotal: new Decimal(r.taxableAmount).plus(r.cgstAmount).plus(r.sgstAmount).plus(r.igstAmount).plus(r.cessAmount).toFixed(2),
       sourceDocumentId: b.source?.documentId ?? null,
       sourceLineId: b.l.sourceLineId ?? null,
+      lots: lots[i] ?? [],
     };
   });
 
@@ -455,7 +459,7 @@ export async function stockLinesOf(
   spec: PurchaseTypeSpec,
   header: repo.HeaderRow,
   lines: repo.LineRow[],
-): Promise<Array<{ itemId: string; godownId: string; direction: 'in' | 'out'; kind: 'purchase_in' | 'purchase_return_out'; quantity: string; unitCost?: string; sourceLineId: string }>> {
+): Promise<Array<{ itemId: string; godownId: string; direction: 'in' | 'out'; kind: 'purchase_in' | 'purchase_return_out'; quantity: string; unitCost?: string; sourceLineId: string; lots: LotPickView[] }>> {
   if (!spec.stock) return [];
   const fallback = header.godownId ?? (await inventoryService.getDefaultGodown(ctx))?.id ?? null;
   const out = [];
@@ -472,6 +476,7 @@ export async function stockLinesOf(
       // An inflow carries the bill's cost (T-1401 D9); an outflow is valued by the engine (Q-PUR-13 A).
       ...(spec.stock.direction === 'in' && l.stockUnitCost !== null ? { unitCost: l.stockUnitCost } : {}),
       sourceLineId: l.id,
+      lots: l.lots,
     });
   }
   return out;
@@ -585,12 +590,16 @@ export async function validate(
     warnings.push({ code: 'PURCHASE_GSTIN_STATE_MISMATCH', params: { gstinState: header.supplierGstin.slice(0, 2), stateCode: header.supplierStateCode } });
   }
 
-  // Stock: what posting would write, previewed for a negative-stock warning (an outflow can push stock below zero; an inflow cannot).
-  if (spec.stock?.direction === 'out' && e.inventoryEnabled && blocking.length === 0) {
+  // Stock: what posting would write, previewed for a negative-stock warning (an outflow can push stock below zero; an
+  // inflow cannot) and for batches or serial numbers that need attention.
+  if (spec.stock && e.inventoryEnabled && blocking.length === 0 && (spec.stock.direction === 'out' || (await inventoryService.lotsEnabled(ctx)))) {
     await guard(async () => {
-      const movement = await stockLinesOf(ctx, spec, header, lines);
+      // Goods of an order may come in with their own receipt, which has the batches.
+      const receivedApart = spec.stock?.direction === 'in' && (await settingsService.isFeatureEnabled(ctx.client, ctx.companyId, 'procurement'));
+      const movement = await stockLinesOf(ctx, spec, header, receivedApart ? lines.filter((l) => !l.sourceDocumentId) : lines);
       if (movement.length === 0) return;
       const preview = await inventoryService.previewMovements(ctx, { module: 'purchase', type: spec.reviewType, id: header.id }, { date: header.date, lines: movement });
+      if (preview.lotError && mode === 'post') throw preview.lotError;
       for (const w of preview.warnings) warnings.push({ code: w.code, params: w.params });
     });
   }
@@ -812,6 +821,7 @@ export async function getDetail(ctx: PurchaseCtx, spec: PurchaseTypeSpec, id: st
       costTaxAmount: l.costTaxAmount,
       stockUnitCost: l.stockUnitCost,
       lineTotal: l.lineTotal,
+      lots: l.lots,
       source: l.sourceDocumentId && l.sourceLineId && l.sourceDocType ? { documentId: l.sourceDocumentId, docType: l.sourceDocType, number: l.sourceNumber, lineId: l.sourceLineId } : null,
       billedQuantity: spec.docType === 'purchase_order' ? (used?.get('purchase_bill')?.quantity ?? ZERO).toFixed(4) : null,
       billedPosted: spec.docType === 'purchase_order' ? (used?.get('purchase_bill')?.postedQuantity ?? ZERO).toFixed(4) : null,

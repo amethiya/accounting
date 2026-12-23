@@ -227,7 +227,9 @@
     "pos": "दुकान बिलिंग (POS)",
     "multi_currency": "विदेशी मुद्रा",
     "proforma_invoices": "प्रोफॉर्मा",
-    "sales_agents": "एजेंट और दलाल"
+    "sales_agents": "एजेंट और दलाल",
+    "stock_batches": "बैच, एक्सपायरी तारीख और सीरियल नंबर",
+    "job_work": "जॉब वर्क"
   },
   "paperSize": {
     "a4": "A4",

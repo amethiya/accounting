@@ -1,13 +1,15 @@
 import { posReturnBody } from '@books/shared';
-import type { PosReturnBody, PosSaleDetail } from '@books/shared';
+import type { LotPick, PosReturnBody, PosSaleDetail } from '@books/shared';
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 
 import { Receipt } from './Receipt.js';
+import { LotPicker } from '../../features/pick-lots/index.js';
 import { getCounter, getPosSale, returnPosSale, undoPosSale } from '../../shared/api/pos.js';
 import { useModuleMutation, useModuleQuery } from '../../shared/hooks/useModuleData.js';
 import { usePosTranslation } from '../../shared/i18n/index.js';
 import { newIdempotencyKey } from '../../shared/lib/idempotency.js';
+import { lotsBody } from '../../shared/lib/lots.js';
 import { formatQuantity } from '../../shared/lib/money.js';
 import { Alert, ApiErrorState, BackLink, Button, Can, Drawer, FormField, QuantityField, ReasonAction, RecordForm, Skeleton, StatusChip, toast } from '../../shared/ui/index.js';
 
@@ -22,8 +24,8 @@ function ReturnForm({ sale, onSubmit, onCancel }: { sale: PosSaleDetail; onSubmi
   return (
     <RecordForm
       schema={posReturnBody}
-      initial={{ method: 'cash' as string, reference: '', reason: '', back: Object.fromEntries(lines.map((l) => [l.id, ''])) as Record<string, string> }}
-      toBody={({ back, reference, ...v }) => ({ ...v, clientRef, reference: reference || null, lines: lines.filter((l) => Number(back[l.id]) > 0).map((l) => ({ lineId: l.id, quantity: back[l.id] })) })}
+      initial={{ method: 'cash' as string, reference: '', reason: '', back: Object.fromEntries(lines.map((l) => [l.id, ''])) as Record<string, string>, lots: {} as Record<string, LotPick[]> }}
+      toBody={({ back, lots, reference, ...v }) => ({ ...v, clientRef, reference: reference || null, lines: lines.filter((l) => Number(back[l.id]) > 0).map((l) => ({ lineId: l.id, quantity: back[l.id], ...lotsBody(lots[l.id] ?? []) })) })}
       submitLabel={t('pos:sale.return')}
       onSubmit={onSubmit}
       onCancel={onCancel}
@@ -37,9 +39,12 @@ function ReturnForm({ sale, onSubmit, onCancel }: { sale: PosSaleDetail; onSubmi
         <div className="flex flex-col gap-3">
           <LinesError message={errorOf(LINES)} />
           {lines.map((l) => (
-            <FormField key={l.id} label={l.item.name} hint={t('pos:sale.returnable', { count: Number(l.returnable) })}>
-              <QuantityField placeholder={formatQuantity('0')} value={values.back[l.id] ?? ''} onChange={(q) => set({ back: { ...values.back, [l.id]: q } })} />
-            </FormField>
+            <div key={l.id} className="flex flex-col gap-1">
+              <FormField label={l.item.name} hint={t('pos:sale.returnable', { count: Number(l.returnable) })}>
+                <QuantityField placeholder={formatQuantity('0')} value={values.back[l.id] ?? ''} onChange={(q) => set({ back: { ...values.back, [l.id]: q } })} />
+              </FormField>
+              <LotPicker item={l.item} quantity={values.back[l.id] ?? ''} direction="in" value={values.lots[l.id] ?? []} onChange={(next) => set({ lots: { ...values.lots, [l.id]: next } })} />
+            </div>
           ))}
         </div>
       )}

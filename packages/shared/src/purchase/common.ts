@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 import { isoDateString, quantityString, unitCostString } from '../inventory/kinds.js';
+import { lotPicks, lotPickView } from '../inventory/lots.js';
 import { listQuery } from '../pagination.js';
 import { reviewHeadView, reviewState } from '../review/engine.js';
 import { expectedVersion, hsnCodeShape, salesDiscountInput, salesLineKind, salesTaxRegime } from '../sales/common.js';
@@ -72,6 +73,8 @@ export const purchaseLineInput = z
     itcEligibility: purchaseItcEligibility.optional(),
     /** The line this one converts from (order to bill). */
     sourceLineId: z.string().uuid().nullish(),
+    /** Batches or serial numbers. Left out, a sale takes the batch that expires first. */
+    lots: lotPicks.optional(),
   })
   .strict();
 /** The request-body line; `PurchaseLineInput` is the tax computation's line (`gst/purchase.ts`). */
@@ -116,6 +119,8 @@ export const PURCHASE_WARNING_CODES = [
   'PURCHASE_GSTIN_STATE_MISMATCH',
   'PURCHASE_CONVERSION_EXCEEDS_REMAINING',
   'STOCK_GOES_NEGATIVE',
+  'STOCK_LOT_MISSING',
+  'STOCK_LOT_PROBLEM',
   'DATE_IN_FUTURE',
 ] as const;
 
@@ -233,6 +238,7 @@ export const purchaseDocumentLineView = z.object({
   costTaxAmount: amount,
   stockUnitCost: z.string().nullable(),
   lineTotal: amount,
+  lots: z.array(lotPickView).optional(),
   source: z.object({ documentId: z.string().uuid(), docType: purchaseDocType, number: z.string().nullable(), lineId: z.string().uuid() }).nullable(),
   /** Quantity billed by live bills, drafts included (they reserve the order). */
   billedQuantity: z.string().nullable(),

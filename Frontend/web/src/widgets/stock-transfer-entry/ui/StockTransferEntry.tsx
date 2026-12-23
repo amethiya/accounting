@@ -16,6 +16,7 @@ import type { InventoryEntryExtra, InventoryEntryOutcome, TransferLineState } fr
 import { StockItemCombobox } from '../../../entities/item/index.js';
 import { useFetchReviewStatus, useReviewerName } from '../../../entities/review-item/index.js';
 import { QuantityCell, useAvailability } from '../../../entities/stock/index.js';
+import { LotPicker } from '../../../features/pick-lots/index.js';
 import { PostInventoryDocDialog, usePostInventoryDoc } from '../../../features/post-inventory-doc/index.js';
 import { SubmitForReviewDialog, useSubmitForReview } from '../../../features/submit-for-review/index.js';
 import { ApiError } from '../../../shared/api/client.js';
@@ -329,7 +330,7 @@ export function StockTransferEntry({ mode, role = 'author', companyId, doc, dire
                     <StockItemCombobox
                       id={cellId(baseId, row, 'item')}
                       value={line.item}
-                      onChange={(item) => setLine(row, { item })}
+                      onChange={(item) => setLine(row, { item, lots: [] })}
                       {...(companyId ? { companyId } : {})}
                       inputClassName="h-8 py-1 text-sm"
                       autoSelect
@@ -358,6 +359,7 @@ export function StockTransferEntry({ mode, role = 'author', companyId, doc, dire
                       aria-invalid={Boolean(qtyError)}
                     />
                     {qtyError ? <span className="text-xs text-danger">{qtyError}</span> : null}
+                    <LotPicker item={line.item} quantity={line.quantity} godownId={fromGodownId} direction="out" value={line.lots} onChange={(lots) => setLine(row, { lots })} disabled={disabled} companyId={companyId} />
                     {short ? (
                       <span className="inline-flex items-start gap-1 text-xs text-warning" data-testid={`short-${row}`}>
                         <TriangleAlert aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0" />

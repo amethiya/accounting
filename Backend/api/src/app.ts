@@ -29,6 +29,7 @@ import { gstRoutes } from './modules/gst/gst.routes.js';
 import { healthRoutes } from './modules/health/health.routes.js';
 import { importsRoutes } from './modules/imports/imports.routes.js';
 import { inventoryRoutes } from './modules/inventory/inventory.routes.js';
+import { jobWorkRoutes } from './modules/job-work/job-work.routes.js';
 import { loansRoutes } from './modules/loans/loans.routes.js';
 import { manufacturingRoutes } from './modules/manufacturing/manufacturing.routes.js';
 import { mastersRoutes } from './modules/masters/masters.routes.js';
@@ -176,6 +177,7 @@ export function buildApp(): FastifyInstance {
   void app.register(projectsRoutes, { prefix: API_PREFIX });
   void app.register(procurementRoutes, { prefix: API_PREFIX });
   void app.register(manufacturingRoutes, { prefix: API_PREFIX });
+  void app.register(jobWorkRoutes, { prefix: API_PREFIX });
   void app.register(posRoutes, { prefix: API_PREFIX });
   void app.register(multicurrencyRoutes, { prefix: API_PREFIX });
 

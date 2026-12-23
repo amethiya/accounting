@@ -1,4 +1,4 @@
-import type { CostCentreResponse, CreateCostCentreBody, ListCostCentresQuery, Paginated, PartyType, UpdateCostCentreBody } from '@books/shared';
+import type { CostCentreResponse, CreateCostCentreBody, ItemTracking, ListCostCentresQuery, Paginated, PartyType, UpdateCostCentreBody } from '@books/shared';
 import { Decimal } from 'decimal.js';
 import type { PoolClient } from 'pg';
 
@@ -746,6 +746,13 @@ const ITEM_UNIQUE_FIELDS: Record<string, string[]> = {
   items_company_code_key: ['code'],
 };
 
+/** Only goods come in batches or with serial numbers. */
+function assertItemTracking(itemType: string, tracking: ItemTracking | undefined): void {
+  if (itemType !== 'goods' && tracking && tracking !== 'none') {
+    throw new AppError('REQUEST_VALIDATION_FAILED', undefined, { fieldIssues: { tracking: [{ code: 'NOT_ALLOWED' }] } });
+  }
+}
+
 /** `hsnCode` required for `itemType = 'goods'`, rejected for `itemType = 'service'` (T-0301) — checked against the EFFECTIVE type/code so create and update agree. */
 function assertItemHsnRule(itemType: string, hsnCode: string | null | undefined): void {
   if (itemType === 'goods' && !hsnCode) {
@@ -792,6 +799,7 @@ export async function createItem(
   opts: { allowMissingHsn?: boolean } = {},
 ): Promise<ItemRecord> {
   if (body.hsnCode || !opts.allowMissingHsn) assertItemHsnRule(body.itemType, body.hsnCode);
+  assertItemTracking(body.itemType, body.tracking);
   if (body.taxRateId) {
     const rate = await taxRatesRepo.findTaxRateById(client, companyId, body.taxRateId);
     if (!rate) throw new AppError('MASTERS_TAX_RATE_NOT_FOUND');
@@ -811,6 +819,8 @@ export async function createItem(
         openingStock: body.openingStock ?? '0',
         openingStockRate: body.openingStockRate ?? '0',
         reorderLevel: body.reorderLevel ?? '0',
+        tracking: body.tracking ?? 'none',
+        tracksExpiry: body.tracksExpiry ?? false,
       }),
     'MASTERS_ITEM_NAME_OR_CODE_TAKEN',
     ITEM_UNIQUE_FIELDS,
@@ -841,6 +851,7 @@ export interface ItemChange {
   status?: MasterStatusValue;
   openingStock?: string;
   openingStockRate?: string;
+  tracking?: ItemTracking;
 }
 export type ItemChangeGuard = (ctx: ItemChangeContext, change: ItemChange) => Promise<void>;
 
@@ -865,6 +876,8 @@ export interface StockItem {
   openingStock: string;
   openingStockRate: string;
   reorderLevel: string;
+  tracking: ItemTracking;
+  tracksExpiry: boolean;
 }
 
 /** T-1203: the whole goods catalogue for stock reports (name order); `search` matches name or code. */
@@ -889,6 +902,8 @@ function toStockItem(r: itemsRepo.ItemRow): StockItem {
     openingStock: r.openingStock,
     openingStockRate: r.openingStockRate,
     reorderLevel: r.reorderLevel,
+    tracking: r.tracking,
+    tracksExpiry: r.tracksExpiry,
   };
 }
 
@@ -906,6 +921,7 @@ export async function updateItem(
   const effectiveItemType = body.itemType ?? existing.itemType;
   const effectiveHsnCode = body.hsnCode !== undefined ? body.hsnCode : existing.hsnCode;
   if (effectiveHsnCode || !opts.allowMissingHsn) assertItemHsnRule(effectiveItemType, effectiveHsnCode);
+  assertItemTracking(effectiveItemType, body.tracking ?? existing.tracking);
 
   if (body.taxRateId) {
     const rate = await taxRatesRepo.findTaxRateById(client, companyId, body.taxRateId);
@@ -921,6 +937,7 @@ export async function updateItem(
       ...(body.openingStockRate !== undefined && !sameDecimal(body.openingStockRate, existing.openingStockRate)
         ? { openingStockRate: body.openingStockRate }
         : {}),
+      ...(body.tracking !== undefined && body.tracking !== existing.tracking ? { tracking: body.tracking } : {}),
     },
   );
 
@@ -938,6 +955,8 @@ export async function updateItem(
         ...(body.openingStock !== undefined ? { openingStock: body.openingStock } : {}),
         ...(body.openingStockRate !== undefined ? { openingStockRate: body.openingStockRate } : {}),
         ...(body.reorderLevel !== undefined ? { reorderLevel: body.reorderLevel } : {}),
+        ...(body.tracking !== undefined ? { tracking: body.tracking } : {}),
+        ...(body.tracksExpiry !== undefined ? { tracksExpiry: body.tracksExpiry } : {}),
       }),
     'MASTERS_ITEM_NAME_OR_CODE_TAKEN',
     ITEM_UNIQUE_FIELDS,

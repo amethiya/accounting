@@ -12,6 +12,7 @@ import {
   stockWarning,
   unitCostString,
 } from './kinds.js';
+import { lotPicks, lotPickView } from './lots.js';
 
 const narration500 = z.string().trim().max(500, VALIDATION_CODES.TOO_LONG);
 const narration200 = z.string().trim().max(200, VALIDATION_CODES.TOO_LONG);
@@ -19,7 +20,7 @@ const narration200 = z.string().trim().max(200, VALIDATION_CODES.TOO_LONG);
 // ------------------------------------------------------------------ inputs
 
 export const transferLineInput = z
-  .object({ itemId: z.string().uuid(), quantity: quantityString, narration: narration200.nullish() })
+  .object({ itemId: z.string().uuid(), quantity: quantityString, narration: narration200.nullish(), lots: lotPicks.optional() })
   .strict();
 export type TransferLineInput = z.infer<typeof transferLineInput>;
 
@@ -50,6 +51,7 @@ export const adjustmentLineInput = z
     unitCost: unitCostString.optional(),
     reason: stockAdjustmentReason,
     narration: narration200.nullish(),
+    lots: lotPicks.optional(),
   })
   .strict();
 export type AdjustmentLineInput = z.infer<typeof adjustmentLineInput>;
@@ -123,7 +125,7 @@ export const inventoryDocPage = paginated(inventoryDocSummary);
 
 export const transferDetail = inventoryDocSummary.extend({
   version: z.number().int(),
-  lines: z.array(z.object({ lineNo: z.number().int(), item: itemRef, quantity: z.string(), narration: z.string().nullable() })),
+  lines: z.array(z.object({ lineNo: z.number().int(), item: itemRef, quantity: z.string(), narration: z.string().nullable(), lots: z.array(lotPickView).optional() })),
   warnings: z.array(stockWarning),
   voidReason: z.string().nullable(),
   valuesVisible: z.boolean(),
@@ -142,6 +144,7 @@ export const adjustmentDetail = inventoryDocSummary.extend({
       unitCost: z.string().nullable(),
       reason: stockAdjustmentReason,
       narration: z.string().nullable(),
+      lots: z.array(lotPickView).optional(),
     }),
   ),
   warnings: z.array(stockWarning),

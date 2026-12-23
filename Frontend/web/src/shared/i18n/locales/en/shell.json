@@ -158,7 +158,9 @@
       "agents": "Agents",
       "signOffs": "Sign-off",
       "practiceSignOffs": "Sign-off",
-      "tdsHeldBack": "Tax customers held back"
+      "tdsHeldBack": "Tax customers held back",
+      "batches": "Batches and serial numbers",
+      "jobWork": "Job work"
     },
     "followUpsDue_one": "{{count}} follow-up due",
     "followUpsDue_other": "{{count}} follow-ups due",

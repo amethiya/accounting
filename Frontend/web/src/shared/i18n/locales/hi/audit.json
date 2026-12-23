@@ -134,7 +134,8 @@
     "pos": "दुकान बिलिंग",
     "multicurrency": "विदेशी मुद्रा",
     "portal": "ग्राहक के कागज़ात",
-    "sign_off": "मंज़ूरियाँ"
+    "sign_off": "मंज़ूरियाँ",
+    "job_work": "जॉब वर्क"
   },
   "entity": {
     "company": "कंपनी",
@@ -208,7 +209,10 @@
     "sign_off": "मंज़ूरी",
     "statement_rule": "बैंक नियम",
     "tds_held_back": "ग्राहक का काटा टैक्स",
-    "small_balance_write_off": "छोटे बैलेंस"
+    "small_balance_write_off": "छोटे बैलेंस",
+    "stock_lot": "बैच या सीरियल नंबर",
+    "item": "आइटम",
+    "job_order": "जॉब"
   },
   "action": {
     "auth_login": "साइन इन किया",
@@ -362,7 +366,14 @@
     "tds_held_cancelled": "काटे गए टैक्स की प्रविष्टि रद्द हुई",
     "tds_held_exported": "काटे गए टैक्स की सूची डाउनलोड हुई",
     "banking_small_balance_written_off": "छोटे बैलेंस बंद किए",
-    "banking_small_balance_cancelled": "छोटे बैलेंस बंद करना वापस लिया"
+    "banking_small_balance_cancelled": "छोटे बैलेंस बंद करना वापस लिया",
+    "inventory_lot_updated": "बैच या सीरियल नंबर ठीक किया गया",
+    "inventory_lots_assigned": "मौजूदा स्टॉक को बैच दिए गए",
+    "job_work_order_saved": "जॉब सेव की",
+    "job_work_order_cancelled": "जॉब रद्द की",
+    "job_work_order_closed": "जॉब पहले पूरी की",
+    "job_work_goods_moved": "जॉब वर्क का माल हिला",
+    "job_work_step_undone": "जॉब वर्क का कदम वापस लिया"
   },
   "field": {
     "gstin": "GSTIN",

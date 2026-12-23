@@ -18,6 +18,7 @@ import * as ordersRepo from './sales.orders.repository.js';
 import { assertFeature, CHALLAN_SPEC, PROFORMA_SPEC, SALES_ORDER_SPEC } from './sales.orders.service.js';
 import type { SalesCtx, SalesTypeSpec } from './sales.types.js';
 import { AppError } from '../../common/errors.js';
+import { carryLots } from '../inventory/inventory.service.js';
 
 /**
  * T-1304 D8 and D9: conversions. A conversion creates a DRAFT of the target type through the core
@@ -142,8 +143,10 @@ function lineFor(line: repo.LineRow, quantity: Decimal, targetType: ConversionTa
         : new Decimal(line.discountValue);
     discount = { kind: line.discountKind, value: value.toFixed(4) };
   }
+  const lots = carryLots(line.lots, quantity);
   return {
     itemId: line.itemId,
+    ...(lots.length > 0 ? { lots } : {}),
     description: line.description,
     hsnCode: line.hsnCode,
     quantity: quantity.toFixed(4),

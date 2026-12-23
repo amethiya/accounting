@@ -2,6 +2,7 @@ import { computeCreditLine, computeCreditTotals } from '@books/shared';
 import type {
   CreditNoteBody,
   CreditNoteKind,
+  LotPick,
   SalesDocumentDetail,
   SalesDocumentLineView,
   SalesTaxLineResult,
@@ -11,6 +12,7 @@ import type {
 import type { FormErrors } from './form.js';
 import { trimDecimal } from './form.js';
 import { encodeFieldIssue } from '../../../shared/i18n/index.js';
+import { lotsBody, lotsFromView } from '../../../shared/lib/lots.js';
 import { compareMoney, completeTypedAmount, isPositiveMoney, normalizeDecimalInput, subMoney, sumMoney } from '../../../shared/lib/money.js';
 
 /**
@@ -66,6 +68,7 @@ export function remainingOf(line: SalesDocumentLineView, own: OwnTake | undefine
 export interface ReturnRow {
   qty: string;
   godownId: string;
+  lots: LotPick[];
 }
 
 export interface AdjustmentRow {
@@ -82,7 +85,7 @@ export function returnRowsFrom(doc: SalesDocumentDetail): Record<string, ReturnR
   for (const l of doc.lines) {
     const id = l.source?.lineId;
     if (!id || l.lineKind !== 'quantity' || rows[id]) continue;
-    rows[id] = { qty: l.quantity ? trimDecimal(l.quantity) : '', godownId: l.godown?.id ?? '' };
+    rows[id] = { qty: l.quantity ? trimDecimal(l.quantity) : '', godownId: l.godown?.id ?? '', lots: lotsFromView(l.lots) };
   }
   return rows;
 }
@@ -143,7 +146,7 @@ export function validateCreditNote(draft: CreditDraft, forSubmit: boolean): { bo
       }
       const remaining = remainingOf(line, draft.own.get(line.id)).quantity ?? '0';
       if (compareMoney(qty, remaining) === 1) errors[`return.${line.id}`] = encodeFieldIssue({ code: 'TOO_LARGE', params: { max: trimDecimal(remaining) } });
-      lines.push({ sourceLineId: line.id, quantity: qty, ...(draft.multiGodown && row.godownId ? { godownId: row.godownId } : {}) });
+      lines.push({ sourceLineId: line.id, quantity: qty, ...(draft.multiGodown && row.godownId ? { godownId: row.godownId } : {}), ...lotsBody(row.lots) });
       sent.push({ kind: 'return', lineId: line.id });
     }
   } else {

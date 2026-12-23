@@ -1,10 +1,11 @@
 import { z } from 'zod';
 
+import { creditNoteKind, expectedVersion, salesDocumentListQuery, salesDocumentSummary, salesWriteResponse } from './common.js';
 import { settleAmountString, settlePrefill } from '../documents/settle-split.js';
 import { isoDateString, quantityString, unitCostString } from '../inventory/kinds.js';
+import { lotPicks } from '../inventory/lots.js';
 import { paginated } from '../pagination.js';
 import { VALIDATION_CODES } from '../validation-codes.js';
-import { creditNoteKind, expectedVersion, salesDocumentListQuery, salesDocumentSummary, salesWriteResponse } from './common.js';
 
 /**
  * Credit notes (T-1305). Every credit note starts from a posted invoice; each
@@ -20,6 +21,8 @@ export const creditNoteLineInput = z
     amount: unitCostString.optional(),
     description: z.string().trim().max(500, VALIDATION_CODES.TOO_LONG).nullish(),
     godownId: z.string().uuid().nullish(),
+    /** `return` notes: the batches or serial numbers going back. */
+    lots: lotPicks.optional(),
   })
   .strict();
 export type CreditNoteLineInput = z.infer<typeof creditNoteLineInput>;

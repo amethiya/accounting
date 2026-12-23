@@ -16,6 +16,7 @@ import type { AdjustmentLineState, InventoryEntryExtra, InventoryEntryOutcome } 
 import { StockItemCombobox } from '../../../entities/item/index.js';
 import { useFetchReviewStatus, useReviewerName } from '../../../entities/review-item/index.js';
 import { QuantityCell, useAvailability, useInventorySummary } from '../../../entities/stock/index.js';
+import { LotPicker } from '../../../features/pick-lots/index.js';
 import { PostInventoryDocDialog, usePostInventoryDoc } from '../../../features/post-inventory-doc/index.js';
 import { SubmitForReviewDialog, useSubmitForReview } from '../../../features/submit-for-review/index.js';
 import { ApiError } from '../../../shared/api/client.js';
@@ -340,7 +341,7 @@ export function StockAdjustmentEntry({ mode, role = 'author', companyId, doc, di
                     <StockItemCombobox
                       id={cellId(baseId, row, 'item')}
                       value={line.item}
-                      onChange={(item) => setLine(row, { item })}
+                      onChange={(item) => setLine(row, { item, lots: [] })}
                       {...(companyId ? { companyId } : {})}
                       inputClassName="h-8 py-1 text-sm"
                       autoSelect
@@ -365,7 +366,7 @@ export function StockAdjustmentEntry({ mode, role = 'author', companyId, doc, di
                         {...withDefined('value', line.godownId || undefined)}
                         placeholder={t('inventory:docs.entry.pickGodown')}
                         disabled={disabled}
-                        onValueChange={(godownId) => setLine(row, { godownId })}
+                        onValueChange={(godownId) => setLine(row, { godownId, ...(line.direction === 'out' ? { lots: [] } : {}) })}
                         aria-label={t('inventory:docs.entry.grid.godownOf', { n })}
                         aria-invalid={Boolean(godownError)}
                         className="h-8 py-1 text-sm"
@@ -380,7 +381,7 @@ export function StockAdjustmentEntry({ mode, role = 'author', companyId, doc, di
                       options={directionOptions}
                       value={line.direction}
                       disabled={disabled}
-                      onValueChange={(d) => setLine(row, { direction: d === 'in' ? 'in' : 'out', ...(d === 'in' ? {} : { unitCost: '' }) })}
+                      onValueChange={(d) => setLine(row, { direction: d === 'in' ? 'in' : 'out', lots: [], ...(d === 'in' ? {} : { unitCost: '' }) })}
                       aria-label={t('inventory:docs.entry.grid.directionOf', { n })}
                       className="h-8 py-1 text-sm"
                     />
@@ -397,6 +398,7 @@ export function StockAdjustmentEntry({ mode, role = 'author', companyId, doc, di
                       aria-invalid={Boolean(qtyError)}
                     />
                     {qtyError ? <span className="text-xs text-danger">{qtyError}</span> : null}
+                    <LotPicker item={line.item} quantity={line.quantity} godownId={lineGodown(line)} direction={line.direction} value={line.lots} onChange={(lots) => setLine(row, { lots })} disabled={disabled} companyId={companyId} />
                     {short ? (
                       <span className="inline-flex items-start gap-1 text-xs text-warning" data-testid={`short-${row}`}>
                         <TriangleAlert aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0" />

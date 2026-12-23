@@ -48,6 +48,7 @@ registerVoucherSource('debit_note', { ownerModule: 'purchase' });
 registerStockSource('debit_note', {
   ownerModule: 'purchase',
   documentNumbers: (client, companyId, ids) => repo.documentNumbers(client, companyId, 'debit_note', ids),
+  partyNames: repo.partyNames,
 });
 
 // ------------------------------------------------------------------ validation
@@ -155,6 +156,11 @@ async function prepare(
   const godowns = new Map((await inventoryService.getGodownsByIds(ctx, wanted)).map((g) => [g.id, g]));
   const defaultGodown = env.inventoryEnabled ? await inventoryService.getDefaultGodown(ctx) : null;
 
+  const lots =
+    body.kind === 'return'
+      ? await inventoryService.cleanLots(ctx, body.lines.map((l) => ({ itemId: byId.get(l.sourceLineId)?.itemId ?? '', quantity: l.quantity ?? null, lots: l.lots })))
+      : [];
+
   const taxCtx = { supplierStateCode: bill.supplierStateCode, placeOfSupply: bill.placeOfSupply, pricesIncludeTax: bill.pricesIncludeTax };
   const running = new Map<string, ReturnType<typeof debitRepo.debitedOf>>();
   const computed: ReturnType<typeof computeCreditLine>[] = [];
@@ -258,6 +264,7 @@ async function prepare(
       lineTotal: result.lineTotal,
       sourceDocumentId: bill.id,
       sourceLineId: source.id,
+      lots: lots[i] ?? [],
     };
   });
 
@@ -381,7 +388,8 @@ export async function createFromBill(ctx: PurchaseCtx, billId: string, body: Cre
       if (!left.gt(0) || !new Decimal(line.taxableAmount).minus(before.taxable).gt(0)) continue;
       const g = godownId ? godowns.get(godownId) : undefined;
       const usable = env.inventoryEnabled && line.itemType === 'goods' && g && g.status === 'active' && (env.multiGodown || g.isDefault);
-      lines.push({ sourceLineId: line.id, quantity: left.toFixed(4), ...(usable ? { godownId } : {}) });
+      const lots = inventoryService.carryLots(line.lots, left);
+      lines.push({ sourceLineId: line.id, quantity: left.toFixed(4), ...(usable ? { godownId } : {}), ...(lots.length > 0 ? { lots } : {}) });
     }
     if (lines.length === 0) throw new AppError('PURCHASE_DEBIT_NOTE_EXCEEDS_BILL', { lineNo: 0, remaining: '0' });
   }
@@ -461,12 +469,13 @@ export async function post(ctx: PurchaseCtx, id: string, body: { expectedVersion
   );
 
   // The engine reports negative stock when it records the movement, so the preview's warning is dropped.
-  const warnings: PurchaseIssue[] = [...issues.warnings.filter((w) => w.code !== 'STOCK_GOES_NEGATIVE')];
+  const warnings: PurchaseIssue[] = [...issues.warnings.filter((w) => !w.code.startsWith('STOCK_'))];
   if (env.inventoryEnabled && header.debitNoteKind === 'return') {
     const movement = await core.stockLinesOf(ctx, DEBIT_NOTE_SPEC, header, lines);
     if (movement.length > 0) {
       // unit_cost stays NULL: valued at the current unit cost on that date (Q-PUR-13 A); a shortfall is a warning.
       const recorded = await inventoryService.recordMovements(ctx, SOURCE(id), { date: header.date, lines: movement });
+      await repo.saveLineLots(ctx.client, ctx.companyId, recorded.lots);
       for (const w of recorded.warnings) warnings.push({ code: w.code, params: w.params });
     }
   }

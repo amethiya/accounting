@@ -43,7 +43,8 @@ export interface ListGodownsFilter {
 }
 
 export async function listGodowns(client: PoolClient, f: ListGodownsFilter): Promise<{ rows: GodownView[]; total: number }> {
-  const where = ['company_id = $1', `($2::text = 'all' OR status::text = $2::text)`, `($3::text IS NULL OR name ILIKE $3 OR code ILIKE $3)`];
+  // The store for goods with job workers is kept by job work itself, never chosen by hand.
+  const where = ['company_id = $1', 'NOT job_work', `($2::text = 'all' OR status::text = $2::text)`, `($3::text IS NULL OR name ILIKE $3 OR code ILIKE $3)`];
   const search = f.search ? `%${f.search.replace(/[\\%_]/g, '\\$&')}%` : null;
   const params = [f.companyId, f.status, search];
   const total = await client.query<{ count: string }>(`SELECT count(*)::text AS count FROM godowns WHERE ${where.join(' AND ')}`, params);
@@ -66,7 +67,7 @@ export async function findGodown(client: PoolClient, companyId: string, id: stri
 
 export async function countGodowns(client: PoolClient, companyId: string, status: 'active' | 'all'): Promise<number> {
   const { rows } = await client.query<{ count: string }>(
-    `SELECT count(*)::text AS count FROM godowns WHERE company_id = $1 AND ($2::text = 'all' OR status = 'active')`,
+    `SELECT count(*)::text AS count FROM godowns WHERE company_id = $1 AND NOT job_work AND ($2::text = 'all' OR status = 'active')`,
     [companyId, status],
   );
   return Number(rows[0]?.count ?? '0');

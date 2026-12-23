@@ -91,4 +91,5 @@ registerVoucherSource('sales_invoice', { ownerModule: 'sales' });
 registerStockSource('sales_invoice', {
   ownerModule: 'sales',
   documentNumbers: (client, companyId, ids) => repo.documentNumbers(client, companyId, 'sales_invoice', ids),
+  partyNames: repo.partyNames,
 });

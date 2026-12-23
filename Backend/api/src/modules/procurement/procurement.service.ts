@@ -44,7 +44,7 @@ import * as settingsService from '../settings/settings.service.js';
  * purchase's; nothing here posts an entry.
  */
 const SOURCE = (id: string) => ({ module: 'procurement', type: 'goods_receipt', id });
-inventory.registerStockSource('goods_receipt', { ownerModule: 'procurement', documentNumbers: repo.receiptNumbers });
+inventory.registerStockSource('goods_receipt', { ownerModule: 'procurement', documentNumbers: repo.receiptNumbers, partyNames: repo.receiptSuppliers });
 
 const changedBy = (ctx: ModuleCtx) => ({ updated_by: ctx.actor.userId });
 const madeBy = (ctx: ModuleCtx) => ({ created_by: ctx.actor.userId, updated_by: ctx.actor.userId });
@@ -228,7 +228,7 @@ export async function getReceipt(ctx: ModuleCtx, id: string): Promise<GoodsRecei
     godown: r.godownId ? { id: r.godownId, name: r.godownName ?? '' } : null,
     notes: r.notes,
     voidReason: r.voidReason,
-    lines: (await repo.listReceiptLines(ctx, id)).map((l) => ({ id: l.id, item: { id: l.itemId, name: l.itemName }, unit: l.unit, received: l.received, rejected: l.rejected, reason: l.reason })),
+    lines: (await repo.listReceiptLines(ctx, id)).map((l) => ({ id: l.id, item: { id: l.itemId, name: l.itemName }, unit: l.unit, received: l.received, rejected: l.rejected, reason: l.reason, lots: l.lots })),
   };
 }
 
@@ -255,14 +255,17 @@ export async function receiveGoods(ctx: ModuleCtx, body: GoodsReceiptBody): Prom
     if (accepted.plus(line.accepted).gt(limit)) throw fieldError(`lines.${i}.received`, 'TOO_LARGE');
     return Number(l.received) > 0 ? [{ ...l, line, accepted }] : [];
   });
+  // The batches of what was accepted; rejected goods never enter stock.
+  const lots = await inventory.cleanLots(ctx, lines.map((l) => ({ itemId: l.line.itemId, quantity: l.accepted.toFixed(4), lots: l.lots })));
   const godownId = body.godownId ?? order.godownId ?? (await inventory.getDefaultGodown(ctx))?.id ?? null;
   const code = await nextCode(ctx, 'GR');
   const id = await insertRow(ctx, 'goods_receipts', { code, order_id: order.id, received_on: body.date, delivery_note: body.deliveryNote, godown_id: godownId, notes: body.notes, ...madeBy(ctx) });
   const movements = [];
-  for (const l of lines) {
-    const lineId = await insertRow(ctx, 'goods_receipt_lines', { receipt_id: id, order_line_id: l.orderLineId, received: l.received, rejected: l.rejected, reason: l.reason, ...madeBy(ctx) });
+  for (const [i, l] of lines.entries()) {
+    const lineId = await insertRow(ctx, 'goods_receipt_lines', {
+      lots: JSON.stringify(lots[i]), receipt_id: id, order_line_id: l.orderLineId, received: l.received, rejected: l.rejected, reason: l.reason, ...madeBy(ctx) });
     const place = body.godownId ?? l.line.godownId ?? godownId;
-    if (l.accepted.gt(0) && place) movements.push({ itemId: l.line.itemId, godownId: place, direction: 'in' as const, kind: 'purchase_in' as const, quantity: l.accepted.toFixed(4), unitCost: l.line.unitCost, sourceLineId: lineId });
+    if (l.accepted.gt(0) && place) movements.push({ itemId: l.line.itemId, godownId: place, direction: 'in' as const, kind: 'purchase_in' as const, quantity: l.accepted.toFixed(4), unitCost: l.line.unitCost, sourceLineId: lineId, lots: lots[i]! });
   }
   // Rejected goods go back to the supplier and never enter stock.
   if (movements.length > 0 && (await settingsService.isFeatureEnabled(ctx.client, ctx.companyId, 'inventory'))) await inventory.recordMovements(ctx, SOURCE(id), { date: body.date, lines: movements });

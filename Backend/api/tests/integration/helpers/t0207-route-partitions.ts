@@ -148,8 +148,8 @@ export const isPayrollRoute = specialistPrefix('payroll');
 export const isProjectsRoute = specialistPrefix('projects');
 /** `rbac-matrix-procurement.test.ts` — procurement. */
 export const isProcurementRoute = specialistPrefix('procurement');
-/** `rbac-matrix-manufacturing.test.ts` — manufacturing. */
-export const isManufacturingRoute = specialistPrefix('manufacturing');
+/** `rbac-matrix-manufacturing.test.ts` — manufacturing, and job work, which shares its permissions. */
+export const isManufacturingRoute = (r: EnumeratedRoute): boolean => specialistPrefix('manufacturing')(r) || specialistPrefix('job-work')(r);
 /** `rbac-matrix-pos.test.ts` — shop billing. */
 export const isPosRoute = specialistPrefix('pos');
 

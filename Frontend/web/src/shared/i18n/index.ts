@@ -3,7 +3,7 @@ export { initI18n, PRELOAD_NAMESPACES } from './init.js';
 export { DEFAULT_LOCALE, SUPPORTED_LOCALES, enabledLocales, isEnabledLocale, isPersistedLocale } from './locales.js';
 export type { LocaleCode, PersistedLocale, SupportedLocale } from './locales.js';
 export { LOCALE_STORAGE_KEY, applyDefaultLocale, htmlLang, resolveInitialLocale, setLocale, syncDocument } from './preference.js';
-export { ALLOW_SERVER_MESSAGE_FALLBACK, translateApiError, translateApiFieldError, translateFieldIssue } from './errors.js';
+export { ALLOW_SERVER_MESSAGE_FALLBACK, reasonText, translateApiError, translateApiFieldError, translateFieldIssue } from './errors.js';
 export { buildUiText } from './uiText.js';
 export {
   ACCOUNTING_NAMESPACES,
@@ -38,6 +38,8 @@ export {
   useProjectsTranslation,
   PROCUREMENT_NAMESPACES,
   useProcurementTranslation,
+  JOB_WORK_NAMESPACES,
+  useJobWorkTranslation,
   MANUFACTURING_NAMESPACES,
   useManufacturingTranslation,
   POS_NAMESPACES,

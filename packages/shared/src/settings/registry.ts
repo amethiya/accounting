@@ -69,6 +69,7 @@ export const COMPANY_FEATURES = [
   { key: 'recurring_expenses', module: 'expenses', default: false, available: true },
   { key: 'inventory', module: 'inventory', default: true, available: true },
   { key: 'multi_godown', module: 'inventory', default: false, available: true },
+  { key: 'stock_batches', module: 'inventory', default: false, available: true },
   { key: 'cost_centres', module: 'masters', default: false, available: false },
   // Specialist features: off until the company switches them on; the menu shows them only then.
   { key: 'fixed_assets', module: 'fixedassets', default: false, available: true },
@@ -78,6 +79,7 @@ export const COMPANY_FEATURES = [
   { key: 'projects', module: 'projects', default: false, available: true },
   { key: 'procurement', module: 'procurement', default: false, available: true },
   { key: 'manufacturing', module: 'manufacturing', default: false, available: true },
+  { key: 'job_work', module: 'manufacturing', default: false, available: true },
   { key: 'pos', module: 'pos', default: false, available: true },
   { key: 'multi_currency', module: 'multicurrency', default: false, available: true },
 ] as const satisfies readonly CompanyFeatureDef[];

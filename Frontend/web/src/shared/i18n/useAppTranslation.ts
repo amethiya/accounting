@@ -317,6 +317,16 @@ export function useManufacturingTranslation() {
   return useTranslation(MANUFACTURING_NAMESPACES);
 }
 
+/** Namespaces the Job work screens read: their own strings, enum labels, generic actions, field-error codes and error reasons. */
+export const JOB_WORK_NAMESPACES = ['jobWork', 'enums', 'common', 'validation', 'errors'] as const;
+
+/** `t` as the Job work screens receive it. Keys are written with the namespace prefix. */
+export type JobWorkT = TFunction<typeof JOB_WORK_NAMESPACES>;
+
+export function useJobWorkTranslation() {
+  return useTranslation(JOB_WORK_NAMESPACES);
+}
+
 /** Namespaces the Pos screens read: their own strings, enum labels, generic actions, field-error codes and error reasons. */
 export const POS_NAMESPACES = ['pos', 'enums', 'common', 'validation', 'errors'] as const;
 

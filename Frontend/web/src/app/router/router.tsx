@@ -103,6 +103,7 @@ const loadLeads = () => import('../../pages/leads/index.js');
 const loadPayroll = () => import('../../pages/payroll/index.js');
 const loadProjects = () => import('../../pages/projects/index.js');
 const loadProcurement = () => import('../../pages/procurement/index.js');
+const loadJobWork = () => import('../../pages/job-work/index.js');
 const loadManufacturing = () => import('../../pages/manufacturing/index.js');
 const loadPos = () => import('../../pages/pos/index.js');
 const loadFx = () => import('../../pages/multicurrency/index.js');
@@ -166,6 +167,12 @@ const GoodsReceiptPage = page(loadProcurement, 'GoodsReceiptPage');
 const BillCheckPage = page(loadProcurement, 'BillCheckPage');
 const SupplierScoresPage = page(loadProcurement, 'SupplierScoresPage');
 const ProcurementSettingsPage = page(loadProcurement, 'ProcurementSettingsPage');
+const JobWorkLayout = page(loadJobWork, 'JobWorkLayout');
+const JobOrdersPage = page(loadJobWork, 'JobOrdersPage');
+const JobOrderPage = page(loadJobWork, 'JobOrderPage');
+const JobOutPage = page(loadJobWork, 'JobOutPage');
+const JobRegisterPage = page(loadJobWork, 'JobRegisterPage');
+const JobChallanPage = page(loadJobWork, 'JobChallanPage');
 const ManufacturingLayout = page(loadManufacturing, 'ManufacturingLayout');
 const WorkOrdersPage = page(loadManufacturing, 'WorkOrdersPage');
 const WorkOrderPage = page(loadManufacturing, 'WorkOrderPage');
@@ -258,6 +265,8 @@ const NotificationsPage = page(loadNotifications, 'NotificationsPage');
 const FeatureDirectoryPage = page(loadFeatureDirectory, 'FeatureDirectoryPage');
 const AdjustmentPage = page(loadInventory, 'AdjustmentPage');
 const AdjustmentsPage = page(loadInventory, 'AdjustmentsPage');
+const BatchPage = page(loadInventory, 'BatchPage');
+const BatchesPage = page(loadInventory, 'BatchesPage');
 const GodownsPage = page(loadInventory, 'GodownsPage');
 const InventoryLayout = page(loadInventory, 'InventoryLayout');
 const ItemLedgerPage = page(loadInventory, 'ItemLedgerPage');
@@ -1345,6 +1354,22 @@ const router = createBrowserRouter([
         ],
       },
       {
+        path: 'job-work',
+        element: (
+          <RequirePermission permission="manufacturing.view">
+            <JobWorkLayout />
+          </RequirePermission>
+        ),
+        children: [
+          { index: true, element: <Navigate to="/job-work/orders" replace /> },
+          { path: 'orders', element: <JobOrdersPage /> },
+          { path: 'orders/:id', element: <JobOrderPage /> },
+          { path: 'out', element: <JobOutPage /> },
+          { path: 'register', element: <JobRegisterPage /> },
+          { path: 'challans/:id', element: <JobChallanPage /> },
+        ],
+      },
+      {
         path: 'manufacturing',
         element: (
           <RequirePermission permission="manufacturing.view">
@@ -1472,6 +1497,8 @@ const router = createBrowserRouter([
             ),
           },
           { path: 'adjustments/:id', element: <AdjustmentPage /> },
+          { path: 'batches', element: <BatchesPage /> },
+          { path: 'batches/:id', element: <BatchPage /> },
           { path: 'items', element: <ItemsPage /> },
           { path: 'godowns', element: <GodownsPage /> },
         ],

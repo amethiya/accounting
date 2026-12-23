@@ -1062,5 +1062,10 @@
       "roundOff": "Round off",
       "grandTotal": "Total"
     }
+  },
+  "common": {
+    "column": {
+      "lots": "Batches or serial numbers"
+    }
   }
 }

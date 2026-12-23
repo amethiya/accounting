@@ -1,4 +1,4 @@
-import type { InventoryDocStatus, InventoryDocType, StockAdjustmentReason, StockDirection } from '@books/shared';
+import type { InventoryDocStatus, InventoryDocType, LotPickView, StockAdjustmentReason, StockDirection } from '@books/shared';
 import type { PoolClient } from 'pg';
 
 /**
@@ -90,6 +90,7 @@ export interface TransferLineRow {
   itemId: string;
   quantity: string;
   narration: string | null;
+  lots: LotPickView[];
 }
 
 export interface AdjustmentLineRow {
@@ -102,15 +103,16 @@ export interface AdjustmentLineRow {
   unitCost: string | null;
   reason: StockAdjustmentReason;
   narration: string | null;
+  lots: LotPickView[];
 }
 
 export async function listTransferLines(client: PoolClient, companyId: string, transferId: string): Promise<TransferLineRow[]> {
-  const { rows } = await client.query<{ id: string; line_no: number; item_id: string; quantity: string; narration: string | null }>(
-    `SELECT id, line_no, item_id, quantity::text AS quantity, narration
+  const { rows } = await client.query<{ id: string; line_no: number; item_id: string; quantity: string; narration: string | null; lots: LotPickView[] }>(
+    `SELECT id, line_no, item_id, quantity::text AS quantity, narration, lots
        FROM stock_transfer_lines WHERE company_id = $1 AND transfer_id = $2 ORDER BY line_no`,
     [companyId, transferId],
   );
-  return rows.map((r) => ({ id: r.id, lineNo: r.line_no, itemId: r.item_id, quantity: r.quantity, narration: r.narration }));
+  return rows.map((r) => ({ id: r.id, lineNo: r.line_no, itemId: r.item_id, quantity: r.quantity, narration: r.narration, lots: r.lots }));
 }
 
 export async function listAdjustmentLines(client: PoolClient, companyId: string, adjustmentId: string): Promise<AdjustmentLineRow[]> {
@@ -124,8 +126,9 @@ export async function listAdjustmentLines(client: PoolClient, companyId: string,
     unit_cost: string | null;
     reason: StockAdjustmentReason;
     narration: string | null;
+    lots: LotPickView[];
   }>(
-    `SELECT id, line_no, item_id, godown_id, direction, quantity::text AS quantity, unit_cost::text AS unit_cost, reason, narration
+    `SELECT id, line_no, item_id, godown_id, direction, quantity::text AS quantity, unit_cost::text AS unit_cost, reason, narration, lots
        FROM stock_adjustment_lines WHERE company_id = $1 AND adjustment_id = $2 ORDER BY line_no`,
     [companyId, adjustmentId],
   );
@@ -139,6 +142,7 @@ export async function listAdjustmentLines(client: PoolClient, companyId: string,
     unitCost: r.unit_cost,
     reason: r.reason,
     narration: r.narration,
+    lots: r.lots,
   }));
 }
 
@@ -146,6 +150,7 @@ export interface NewTransferLine {
   itemId: string;
   quantity: string;
   narration: string | null;
+  lots: LotPickView[];
 }
 
 export interface NewAdjustmentLine {
@@ -156,6 +161,7 @@ export interface NewAdjustmentLine {
   unitCost: string | null;
   reason: StockAdjustmentReason;
   narration: string | null;
+  lots: LotPickView[];
 }
 
 /** A draft's lines are replaced wholesale (T-1204 D8); the line guard allows it only while the header is a draft. */
@@ -167,20 +173,20 @@ export async function deleteLines(client: PoolClient, companyId: string, type: I
 export async function insertTransferLines(client: PoolClient, companyId: string, transferId: string, lines: NewTransferLine[]): Promise<void> {
   if (lines.length === 0) return;
   await client.query(
-    `INSERT INTO stock_transfer_lines (company_id, transfer_id, line_no, item_id, quantity, narration)
-     SELECT $1, $2, t.ord, t.item_id, t.quantity, t.narration
-       FROM unnest($3::uuid[], $4::numeric[], $5::text[]) WITH ORDINALITY AS t(item_id, quantity, narration, ord)`,
-    [companyId, transferId, lines.map((l) => l.itemId), lines.map((l) => l.quantity), lines.map((l) => l.narration)],
+    `INSERT INTO stock_transfer_lines (company_id, transfer_id, line_no, item_id, quantity, narration, lots)
+     SELECT $1, $2, t.ord, t.item_id, t.quantity, t.narration, t.lots
+       FROM unnest($3::uuid[], $4::numeric[], $5::text[], $6::jsonb[]) WITH ORDINALITY AS t(item_id, quantity, narration, lots, ord)`,
+    [companyId, transferId, lines.map((l) => l.itemId), lines.map((l) => l.quantity), lines.map((l) => l.narration), lines.map((l) => JSON.stringify(l.lots))],
   );
 }
 
 export async function insertAdjustmentLines(client: PoolClient, companyId: string, adjustmentId: string, lines: NewAdjustmentLine[]): Promise<void> {
   if (lines.length === 0) return;
   await client.query(
-    `INSERT INTO stock_adjustment_lines (company_id, adjustment_id, line_no, item_id, godown_id, direction, quantity, unit_cost, reason, narration)
-     SELECT $1, $2, t.ord, t.item_id, t.godown_id, t.direction::stock_direction, t.quantity, t.unit_cost, t.reason::stock_adjustment_reason, t.narration
-       FROM unnest($3::uuid[], $4::uuid[], $5::text[], $6::numeric[], $7::numeric[], $8::text[], $9::text[])
-            WITH ORDINALITY AS t(item_id, godown_id, direction, quantity, unit_cost, reason, narration, ord)`,
+    `INSERT INTO stock_adjustment_lines (company_id, adjustment_id, line_no, item_id, godown_id, direction, quantity, unit_cost, reason, narration, lots)
+     SELECT $1, $2, t.ord, t.item_id, t.godown_id, t.direction::stock_direction, t.quantity, t.unit_cost, t.reason::stock_adjustment_reason, t.narration, t.lots
+       FROM unnest($3::uuid[], $4::uuid[], $5::text[], $6::numeric[], $7::numeric[], $8::text[], $9::text[], $10::jsonb[])
+            WITH ORDINALITY AS t(item_id, godown_id, direction, quantity, unit_cost, reason, narration, lots, ord)`,
     [
       companyId,
       adjustmentId,
@@ -191,7 +197,17 @@ export async function insertAdjustmentLines(client: PoolClient, companyId: strin
       lines.map((l) => l.unitCost),
       lines.map((l) => l.reason),
       lines.map((l) => l.narration),
+      lines.map((l) => JSON.stringify(l.lots)),
     ],
+  );
+}
+
+/** The batches that really moved, written to the lines while the document is still a draft (posting does it last). */
+export async function saveLineLots(client: PoolClient, companyId: string, type: InventoryDocType, lots: ReadonlyMap<string, LotPickView[]>): Promise<void> {
+  if (lots.size === 0) return;
+  await client.query(
+    `UPDATE ${TABLES[type].lines} l SET lots = t.lots FROM unnest($2::uuid[], $3::jsonb[]) AS t(id, lots) WHERE l.company_id = $1 AND l.id = t.id`,
+    [companyId, [...lots.keys()], [...lots.values()].map((v) => JSON.stringify(v))],
   );
 }
 

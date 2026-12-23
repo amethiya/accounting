@@ -227,7 +227,9 @@
     "pos": "Shop billing (POS)",
     "multi_currency": "Foreign currency",
     "proforma_invoices": "Proforma invoices",
-    "sales_agents": "Agents and brokers"
+    "sales_agents": "Agents and brokers",
+    "stock_batches": "Batches, expiry dates and serial numbers",
+    "job_work": "Job work"
   },
   "paperSize": {
     "a4": "A4",

@@ -2,6 +2,7 @@ import type { StockWarning } from '@books/shared';
 
 import { i18n } from '../../../shared/i18n/index.js';
 import { formatDate } from '../../../shared/lib/dates.js';
+import { lotWarningText } from '../../../shared/lib/lots.js';
 import { formatQuantity } from '../../../shared/lib/quantity.js';
 
 type DynamicT = (key: string, options?: object) => string;
@@ -19,6 +20,8 @@ export interface WarningNames {
  */
 export function stockWarningText(warning: StockWarning, names?: WarningNames): string {
   const p = warning.params;
+  const aboutLots = lotWarningText(warning.code, p);
+  if (aboutLots) return aboutLots;
   if (warning.code === 'STOCK_GOES_NEGATIVE') {
     return dynamicT('inventory:warning.STOCK_GOES_NEGATIVE', {
       item: names?.item(String(p.itemId)) ?? dynamicT('inventory:warning.anItem'),

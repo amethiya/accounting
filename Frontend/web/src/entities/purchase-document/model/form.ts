@@ -1,5 +1,6 @@
 import { PLACE_OF_SUPPLY_CODES, computePurchaseTax } from '@books/shared';
 import type {
+  LotPick,
   PurchaseDocumentDetail,
   PurchaseItcEligibility,
   PurchaseLineBody,
@@ -11,6 +12,7 @@ import type {
 
 import type { BillWriteBody } from '../../../shared/api/purchase.js';
 import { encodeFieldIssue } from '../../../shared/i18n/index.js';
+import { lotsBody, lotsFromView } from '../../../shared/lib/lots.js';
 import { completeTypedAmount, normalizeDecimalInput } from '../../../shared/lib/money.js';
 
 /** What a picked item carries into a line: unit, kind, HSN/SAC, GST rate and the purchase rate (null when the caller may not see rates). */
@@ -45,6 +47,8 @@ export interface PurchaseLineState {
   taxRateId: string;
   /** Empty = inherit the header godown (multi-godown only). */
   godownId: string;
+  /** The batches or serial numbers chosen for this line. */
+  lots: LotPick[];
   /** Reverse charge on this line (Q-GST-07 A). */
   reverseCharge: boolean;
   /** Input tax credit treatment (Q-GST-05 A); `eligible` unless the operator or reviewer says otherwise. */
@@ -71,6 +75,7 @@ export const newPurchaseLine = (): PurchaseLineState => ({
   discountValue: '',
   taxRateId: '',
   godownId: '',
+  lots: [],
   reverseCharge: false,
   itc: 'eligible',
   sourceLineId: '',
@@ -109,6 +114,7 @@ export function purchaseLinesFromDetail(doc: PurchaseDocumentDetail): PurchaseLi
     discountValue: l.discount ? trimDecimal(l.discount.value) : '',
     taxRateId: l.taxRate.id,
     godownId: l.godown?.id ?? '',
+    lots: lotsFromView(l.lots),
     reverseCharge: l.reverseCharge,
     itc: l.itcEligibility,
     sourceLineId: l.source?.lineId ?? '',
@@ -210,6 +216,7 @@ export function validateBill(draft: BillDraft): { body: BillWriteBody | null; er
         discount,
         ...(l.taxRateId ? { taxRateId: l.taxRateId } : {}),
         ...(draft.multiGodown && l.godownId ? { godownId: l.godownId } : {}),
+        ...lotsBody(l.lots),
         reverseCharge: draft.recipientRegistered ? l.reverseCharge : false,
         itcEligibility: l.itc,
         ...(l.sourceLineId ? { sourceLineId: l.sourceLineId } : {}),

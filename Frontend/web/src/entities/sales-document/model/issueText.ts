@@ -2,6 +2,7 @@ import type { SalesIssue } from '@books/shared';
 
 import { i18n } from '../../../shared/i18n/index.js';
 import { formatDate } from '../../../shared/lib/dates.js';
+import { lotWarningText } from '../../../shared/lib/lots.js';
 import { formatMoney, formatQuantity } from '../../../shared/lib/money.js';
 
 type Params = Record<string, string | number>;
@@ -30,6 +31,8 @@ const money = (v: string | number | undefined): string => {
 export function salesIssueText(issue: SalesIssue, names?: IssueNames): string {
   const p: Params = { ...(issue.params ?? {}) };
   if (issue.lineNo !== undefined && p['lineNo'] === undefined) p['lineNo'] = issue.lineNo;
+  const aboutLots = lotWarningText(issue.code, p);
+  if (aboutLots) return aboutLots;
   const warningKey = `sales:warning.${issue.code}`;
   if (i18n.exists(warningKey)) {
     switch (issue.code) {

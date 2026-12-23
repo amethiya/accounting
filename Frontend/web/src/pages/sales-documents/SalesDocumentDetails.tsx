@@ -8,7 +8,7 @@ import { stateName, useSalesTranslation } from '../../shared/i18n/index.js';
 import { formatDate, formatDateTime } from '../../shared/lib/dates.js';
 import { compareMoney, formatMoney, formatPercent, formatQuantity, formatRate, subMoney, sumMoney } from '../../shared/lib/money.js';
 import { statusTone } from '../../shared/lib/status-tone.js';
-import { DescriptionList, SectionCard, StatusChip, Table, TableBody, TableCell, TableColumn, TableHeader, TableRow } from '../../shared/ui/index.js';
+import { DescriptionList, LotList, SectionCard, StatusChip, Table, TableBody, TableCell, TableColumn, TableHeader, TableRow } from '../../shared/ui/index.js';
 import { SalesTotalsPanel } from '../../widgets/sales-document-entry/index.js';
 
 const LINK_CLASS = 'font-medium text-primary underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
@@ -168,6 +168,7 @@ export function SalesDocumentDetails({ doc, type }: { doc: SalesDocumentDetail; 
                         )}
                       </span>
                     ) : null}
+                    <LotList lots={line.lots} />
                   </TableCell>
                   <TableCell className="tabular-nums">{line.hsnCode ?? dash}</TableCell>
                   <TableCell kind="money">{line.quantity ? `${formatQuantity(line.quantity)} ${line.item.unit}` : dash}</TableCell>

@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 import { masterBaseFields, masterListQuery, unsignedRateString } from './common.js';
+import { itemTracking } from '../inventory/tracking.js';
 
 export const itemType = z.enum(['goods', 'service']);
 export type ItemType = z.infer<typeof itemType>;
@@ -27,6 +28,10 @@ const itemFields = {
   taxRateId: z.string().uuid().nullable(),
   openingStock: unsignedRateString,
   reorderLevel: unsignedRateString,
+  /** How its units are told apart in stock: not at all, by batch, or one by one with a serial number. Goods only. */
+  tracking: itemTracking,
+  /** Its batches or units carry an expiry date, which must then be typed when they come in. */
+  tracksExpiry: z.boolean(),
 };
 
 /** The full row as stored: server-internal (services, guards). Never sent to a client as is. */
@@ -73,6 +78,8 @@ export const createItemBody = z.object({
   openingStock: unsignedRateString.optional(),
   openingStockRate: unsignedRateString.optional(),
   reorderLevel: unsignedRateString.optional(),
+  tracking: itemTracking.optional(),
+  tracksExpiry: z.boolean().optional(),
 });
 export type CreateItemBody = z.infer<typeof createItemBody>;
 
@@ -90,6 +97,8 @@ export const updateItemBody = z
     openingStock: unsignedRateString.optional(),
     openingStockRate: unsignedRateString.optional(),
     reorderLevel: unsignedRateString.optional(),
+    tracking: itemTracking.optional(),
+    tracksExpiry: z.boolean().optional(),
   })
   .strict();
 export type UpdateItemBody = z.infer<typeof updateItemBody>;

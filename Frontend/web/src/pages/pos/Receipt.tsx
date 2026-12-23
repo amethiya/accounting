@@ -3,7 +3,7 @@ import type { PosSaleDetail } from '@books/shared';
 import { usePosTranslation } from '../../shared/i18n/index.js';
 import { formatDateTime } from '../../shared/lib/dates.js';
 import { compareMoney, formatMoney, formatQuantity, isPositiveMoney } from '../../shared/lib/money.js';
-import { PrintSheet } from '../../shared/ui/index.js';
+import { LotList, PrintSheet } from '../../shared/ui/index.js';
 
 function Row({ label, amount, strong = false }: { label: string; amount: string; strong?: boolean }) {
   return (
@@ -49,6 +49,7 @@ export function Receipt({ sale: s }: { sale: PosSaleDetail }) {
                   {`${formatQuantity(l.quantity)} ${l.unit} × ${formatMoney(l.rate)}`}
                   {l.hsnCode ? ` · ${t('pos:receipt.hsn', { code: l.hsnCode, rate: String(Number(l.taxRate)) })}` : null}
                 </p>
+                <LotList lots={l.lots} />
               </li>
             ))}
           </ul>

@@ -32,6 +32,7 @@ import { assertMayPost, assertState, auditModule, fieldError, found, insertRow, 
 import * as accounting from '../accounting/accounting.service.js';
 import * as banking from '../banking/banking.documents.service.js';
 import { getSettlements } from '../banking/banking.settlement.service.js';
+import * as inventory from '../inventory/inventory.service.js';
 import * as masters from '../masters/masters.service.js';
 import * as reviewService from '../review/review.service.js';
 import * as creditNotes from '../sales/sales.credit-notes.service.js';
@@ -116,7 +117,8 @@ export async function getCounter(ctx: ModuleCtx): Promise<PosCounter> {
 }
 export async function listItems(ctx: ModuleCtx, search: string | undefined): Promise<PosItemList> {
   const rows = await repo.listItems(ctx, search || undefined);
-  return { items: rows.map(({ exact: _exact, ...i }) => i), exact: rows.find((r) => r.exact)?.id ?? null };
+  const lots = await inventory.lotsEnabled(ctx);
+  return { items: rows.map(({ exact: _exact, ...i }) => ({ ...i, tracking: lots ? i.tracking : ('none' as const) })), exact: rows.find((r) => r.exact)?.id ?? null };
 }
 /** A UPI code for the amount due, when the company has a UPI ID. It records nothing. */
 export async function getUpiCode(ctx: ModuleCtx, amount: string): Promise<PosUpiCode> {
@@ -265,7 +267,7 @@ async function invoiceBody(ctx: ModuleCtx, cart: PosQuoteBody, date: string): Pr
       const rate = l.rate ?? item.saleRate;
       if (l.rate === null && Number(rate) === 0) throw new AppError('POS_PRICE_MISSING', { item: item.name });
       if (belowLimit(item.saleRate, rate, l.discountPercent, max)) throw new AppError('POS_DISCOUNT_LIMIT', { item: item.name, percent: max! });
-      return { itemId: item.id, quantity: l.quantity, rate, discount: l.discountPercent && Number(l.discountPercent) > 0 ? { kind: 'percent', value: l.discountPercent } : null };
+      return { itemId: item.id, quantity: l.quantity, rate, ...(l.lots?.length ? { lots: l.lots } : {}), discount: l.discountPercent && Number(l.discountPercent) > 0 ? { kind: 'percent', value: l.discountPercent } : null };
     }),
   };
 }
@@ -370,7 +372,8 @@ export async function returnSale(ctx: ModuleCtx, id: string, body: PosReturnBody
   const spec = creditNotes.CREDIT_NOTE_SPEC;
   const { id: noteId } = await creditNotes.createFromInvoice(ctx, original.documentId, { kind: 'return', reason: body.reason });
   const draft = await salesDocuments.lockDocument(ctx, spec, noteId);
-  await creditNotes.updateDraft(ctx, noteId, { date, kind: 'return', reason: body.reason, lines: body.lines.map((l) => ({ sourceLineId: l.lineId, quantity: l.quantity })) }, draft.version);
+  const sold = new Map((await salesDocuments.getDetail(ctx, invoices.INVOICE_SPEC, original.documentId)).lines.map((l) => [l.id, l.lots ?? []]));
+  await creditNotes.updateDraft(ctx, noteId, { date, kind: 'return', reason: body.reason, lines: body.lines.map((l) => ({ sourceLineId: l.lineId, quantity: l.quantity, lots: l.lots ?? inventory.carryLots(sold.get(l.lineId) ?? [], l.quantity) })) }, draft.version);
   await assertMayIssue(ctx, 'credit_note', noteId);
   const note = await salesDocuments.lockDocument(ctx, spec, noteId);
   await creditNotes.post(ctx, noteId, { expectedVersion: note.version });
@@ -435,6 +438,7 @@ async function saleDetail(ctx: ModuleCtx, s: repo.SaleRecord): Promise<PosSaleDe
       discount: l.discountAmount,
       taxRate: l.taxRate.rate,
       total: l.lineTotal,
+      lots: l.lots ?? [],
       returnable: s.kind === 'sale' && !s.undone ? new Decimal(l.quantity ?? 0).minus(l.creditedQuantity ?? 0).toString() : '0',
     })),
     totals: { taxable: t.taxableTotal, cgst: t.cgstTotal, sgst: t.sgstTotal, igst: t.igstTotal, cess: t.cessTotal, discount: t.discountTotal, roundOff: t.roundOff },

@@ -153,6 +153,7 @@ export const salesDocumentLines = pgTable('sales_document_lines', {
   lineTotal: money('line_total').notNull(),
   sourceDocumentId: uuid('source_document_id'),
   sourceLineId: uuid('source_line_id'),
+  lots: jsonb('lots').notNull().default([]),
 });
 
 /** M23: public links to a sales document (`0050_invoice_sharing.sql`). Only the token's hash is stored; a row is switched off, never deleted. */

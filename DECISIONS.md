@@ -1740,3 +1740,14 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - M42 · An approval is tied to a fingerprint of the figures and checked again when read — no change to the books can slip past it.
 - M42 · WhatsApp papers are taken only from the mobile number of a customer login — a stranger's photo never enters anyone's books.
 - M42 · One WhatsApp answer for a run of photos, sent a few seconds after the last — ten photos should not bring ten messages.
+
+## Batches and job work (T-5801, T-5802)
+- T-5801 · With no batch picked, the batch that expires first is used; expired stock is skipped — the usual shop rule, and the user can still pick another.
+- T-5801 · Expired goods cannot be sold, sent or used, but can be returned or written off — selling them is an offence for medicine and food.
+- T-5801 · A missing batch is a warning, not an error — a bill must never wait for a batch number; the goods stay listed under Without a batch.
+- T-5801 · Batches do not change the value of stock — the valuation method stays the company's one choice (Q-INV-07).
+- T-5801 · Goods made here take the job or work order number as their batch when no expiry date is kept — one less thing to type.
+- T-5802 · Material at a workshop stays in stock, in a hidden store "With job workers" — it is still owned by the company and belongs in its stock value.
+- T-5802 · Job work posts no journal; bills and invoices are entered as usual — the same choice as manufacturing (Q-MFG-01).
+- T-5802 · Job work uses the manufacturing permissions — the same people do both, and no role has to be set up again.
+- T-5802 · Return-by date is one year for goods; tools and moulds (three years) are left out — few small businesses send them, and they need their own record.

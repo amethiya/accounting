@@ -364,6 +364,17 @@
       },
       "reorderLevel": {
         "label": "Reorder level"
+      },
+      "tracking": {
+        "label": "Keep track by",
+        "hint": "Batches suit medicine and food. Serial numbers suit phones and machines.",
+        "none": "Quantity only",
+        "batch": "Batch",
+        "serial": "Serial number"
+      },
+      "tracksExpiry": {
+        "label": "Has an expiry date",
+        "hint": "The expiry date is asked for whenever stock comes in."
       }
     }
   },

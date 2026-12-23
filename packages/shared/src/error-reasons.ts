@@ -356,6 +356,22 @@ export const ERROR_REASONS = [
   'INVENTORY_VERSION_CONFLICT',
   'INVENTORY_METHOD_LOCKED',
   'INVENTORY_LINE_DUPLICATE',
+  // Batches, expiry dates and serial numbers
+  'INVENTORY_LOT_NOT_TRACKED',
+  'INVENTORY_LOT_QUANTITY',
+  'INVENTORY_LOT_REPEATED',
+  'INVENTORY_SERIAL_ONE_EACH',
+  'INVENTORY_LOT_NOT_FOUND',
+  'INVENTORY_LOT_SHORT',
+  'INVENTORY_LOT_EXPIRED',
+  'INVENTORY_LOT_ONLY_EXPIRED',
+  'INVENTORY_LOT_EXPIRY_REQUIRED',
+  'INVENTORY_LOT_EXPIRY_DIFFERS',
+  'INVENTORY_SERIAL_IN_STOCK',
+  'INVENTORY_SERIAL_REQUIRED',
+  'INVENTORY_LOT_CODE_TAKEN',
+  'INVENTORY_LOT_ASSIGN_TOO_MUCH',
+  'INVENTORY_ITEM_HAS_LOTS',
   // T-1301
   'SALES_DOCUMENT_NOT_FOUND',
   'SALES_DOCUMENT_STATE_INVALID',
@@ -793,6 +809,8 @@ export const ERROR_REASONS = [
   'RECIPE_EXISTS',
   'WORK_ORDER_STARTED',
   'PRODUCTION_UNDO_LATEST_ONLY',
+  'JOB_MORE_THAN_OUT',
+  'JOB_GOODS_STILL_OUT',
   // Shop billing
   'POS_SHIFT_REQUIRED',
   'POS_SHIFT_OPEN',
@@ -933,6 +951,21 @@ export interface ReasonsWithParams {
   INVENTORY_DOCUMENT_STATE_INVALID: { status: string; action: string };
   INVENTORY_VERSION_CONFLICT: { expected: number; current: number };
   INVENTORY_METHOD_LOCKED: { reason: string };
+  JOB_MORE_THAN_OUT: { item: string; available: string };
+  INVENTORY_LOT_NOT_TRACKED: { item: string };
+  INVENTORY_LOT_QUANTITY: { item: string };
+  INVENTORY_LOT_REPEATED: { item: string; lot: string };
+  INVENTORY_SERIAL_ONE_EACH: { item: string; lot: string };
+  INVENTORY_LOT_NOT_FOUND: { item: string; lot: string };
+  INVENTORY_LOT_SHORT: { item: string; lot: string; available: string };
+  INVENTORY_LOT_EXPIRED: { item: string; lot: string; expiry: string };
+  INVENTORY_LOT_ONLY_EXPIRED: { item: string };
+  INVENTORY_LOT_EXPIRY_REQUIRED: { item: string; lot: string };
+  INVENTORY_LOT_EXPIRY_DIFFERS: { item: string; lot: string; expiry: string };
+  INVENTORY_SERIAL_IN_STOCK: { item: string; lot: string };
+  INVENTORY_SERIAL_REQUIRED: { item: string };
+  INVENTORY_LOT_CODE_TAKEN: { lot: string };
+  INVENTORY_LOT_ASSIGN_TOO_MUCH: { item: string; available: string };
   SALES_DOCUMENT_STATE_INVALID: { status: string; action: string };
   SALES_VERSION_CONFLICT: { expected: number; current: number };
   SALES_FEATURE_DISABLED: { feature: string };

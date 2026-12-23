@@ -158,5 +158,10 @@
     "notes": "Thank you for your business.",
     "terms": "Payment within 30 days. Goods once sold are not taken back.",
     "reference": "PO-2045"
+  },
+  "lots": {
+    "batches": "Batch {{list}}",
+    "serials": "Serial no. {{list}}",
+    "expiry": "exp {{month}}"
   }
 }

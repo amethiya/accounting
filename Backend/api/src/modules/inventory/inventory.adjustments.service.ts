@@ -21,6 +21,7 @@ import {
   type AdjustmentDoc,
 } from './inventory.documents.service.js';
 import { withInventoryErrors } from './inventory.errors.js';
+import { cleanLots } from './inventory.lots.service.js';
 import * as repo from './inventory.repository.js';
 import type { InventoryCtx } from './inventory.types.js';
 import { AppError } from '../../common/errors.js';
@@ -50,6 +51,8 @@ async function docOf(
   const defaultGodown = multi ? null : await repo.findDefaultGodown(ctx.client, ctx.companyId);
   const stored = new Map((opts.existing ?? []).map((l) => [`${l.itemId}|${l.godownId}|${l.direction}`, l.unitCost]));
 
+  const lots = await cleanLots(ctx, body.lines);
+
   return {
     type: TYPE,
     date: body.date,
@@ -73,6 +76,7 @@ async function docOf(
         unitCost,
         reason: l.reason,
         narration: l.narration?.length ? l.narration : null,
+        lots: lots[i]!,
       };
     }),
   };
@@ -118,6 +122,7 @@ async function detailOf(ctx: InventoryCtx, header: docRepo.HeaderRow, doc: Adjus
         unitCost: valuesVisible ? l.unitCost : null,
         reason: l.reason,
         narration: l.narration,
+        lots: l.lots,
       };
     }),
     warnings: await draftWarnings(ctx, header, doc),

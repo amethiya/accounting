@@ -127,5 +127,46 @@
       "title": "Save and post",
       "body": "Records it in your books straight away and gives it a number."
     }
+  },
+  "lots": {
+    "batches": "Batches",
+    "batchNumber": "Batch number",
+    "expiryDate": "Expiry date",
+    "serials": "Serial numbers",
+    "serialsHint": "One on each line. A scanner can type them in.",
+    "scan": "Scan or type a serial number",
+    "notInStock": "This serial number is not in stock here.",
+    "nothingInStock": "Nothing of this item is in stock with a batch or serial number here.",
+    "typeToFind_one": "{{count}} more. Type a part of the number to find it.",
+    "typeToFind_other": "{{count}} more. Type a part of the number to find them.",
+    "more": "and {{count}} more",
+    "expires": "expires {{date}}",
+    "expired": "Expired {{date}}",
+    "left": "{{quantity}} left",
+    "quantityOf": "Quantity from {{code}}",
+    "chosen": "{{chosen}} of {{total}} chosen",
+    "fewer": "Fewer than the quantity on this line.",
+    "done": "Done",
+    "outHint": "{{item}}. Leave these empty to use the batch that expires first.",
+    "missing": "{{quantity}} of \"{{item}}\" comes in without a batch or serial number. You can add it later on the Batches page.",
+    "choose": {
+      "batch": "Choose batches",
+      "serial": "Choose serial numbers"
+    },
+    "add": {
+      "batch": "Add batches",
+      "serial": "Add serial numbers"
+    },
+    "change": {
+      "batch": "Change batches",
+      "serial": "Change serial numbers"
+    },
+    "problem": {
+      "code": "Enter the batch number on every row.",
+      "quantity": "Enter a quantity on every row.",
+      "expiry": "Enter the expiry date.",
+      "twice": "The same batch is entered twice.",
+      "tooMany": "This is more than the quantity on the line."
+    }
   }
 }

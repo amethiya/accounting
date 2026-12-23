@@ -1,12 +1,14 @@
 import { finishBody, materialMoveBody } from '@books/shared';
-import type { FinishBody, MaterialMoveBody, WorkOrderDetail } from '@books/shared';
+import type { FinishBody, LotPick, MaterialMoveBody, WorkOrderDetail } from '@books/shared';
 
 import { ItemPicker } from '../../entities/item/index.js';
 import type { ItemOption } from '../../entities/item/index.js';
+import { LotPicker } from '../../features/pick-lots/index.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { useManufacturingTranslation } from '../../shared/i18n/index.js';
 import { blankToNull } from '../../shared/lib/blank-to-null.js';
 import { todayIso } from '../../shared/lib/dates.js';
+import { lotsBody } from '../../shared/lib/lots.js';
 import { LineEditor, QuantityField, RecordForm } from '../../shared/ui/index.js';
 
 interface Row {
@@ -68,11 +70,13 @@ export function FinishForm({ order, onSubmit, onCancel }: { order: WorkOrderDeta
         scrapItem: null as ItemOption | null,
         scrapQuantity: '',
         scrapRate: '',
+        lots: [] as LotPick[],
         note: '',
       }}
-      toBody={({ keep, scrapItem, scrapQuantity, scrapRate, extraCost, ...v }) => ({
+      toBody={({ keep, scrapItem, scrapQuantity, scrapRate, extraCost, lots, ...v }) => ({
         ...blankToNull(v),
         ...(seesCost ? { extraCost: extraCost || null } : {}),
+        ...lotsBody(lots),
         byproduct: keep ? { itemId: scrapItem?.id ?? null, quantity: scrapQuantity || null, rate: scrapRate || null } : null,
       })}
       submitLabel={t('manufacturing:finish.action')}
@@ -91,6 +95,8 @@ export function FinishForm({ order, onSubmit, onCancel }: { order: WorkOrderDeta
         { name: 'scrapRate', label: t('manufacturing:finish.scrapRate'), kind: 'rate', show: (v) => v.keep },
         { name: 'note', label: t('manufacturing:field.note'), kind: 'text', maxLength: 300, wide: true },
       ]}
-    />
+    >
+      {(values, set) => <LotPicker item={order.item} quantity={values.quantity} direction="in" value={values.lots} onChange={(lots) => set({ lots })} />}
+    </RecordForm>
   );
 }
