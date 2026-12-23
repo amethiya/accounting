@@ -308,6 +308,12 @@ export const AUDIT_ACTIONS = {
   FIRM_TASK_RULE_CREATED: 'firm_task.rule_created',
   FIRM_TASK_RULE_UPDATED: 'firm_task.rule_updated',
   FIRM_TASK_RULE_DELETED: 'firm_task.rule_deleted',
+  // T-5802 - an accounting firm's fees. Entity `firm_client_fee`, id = client company (settings: the firm). The first three are in
+  // the firm's log and never carry an amount; BILLED is in the log of the company that made the invoice.
+  FIRM_FEE_SET: 'firm_fee.set',
+  FIRM_FEE_REMOVED: 'firm_fee.removed',
+  FIRM_FEE_SETTINGS_SAVED: 'firm_fee.settings_saved',
+  FIRM_FEE_BILLED: 'firm_fee.billed',
   // T-1901 - GST foundation. GST_SETTINGS_UPDATED: entity `gst_settings`, id = company id, summary carries the changed fields and new version. GST_RATE_CLASSIFICATION_SET: entity `gst_rate_classification`, id = tax rate id, summary carries rate name and category (null = removed). GST_UNIT_MAPPING_SET: entity `gst_unit_mapping`, id = company id, summary carries unit and UQC (null = removed). GST_RULE_ADDED: scope platform, entity `gst_rule`, summary carries key, effective_from and value.
   GST_SETTINGS_UPDATED: 'gst.settings.updated',
   GST_RATE_CLASSIFICATION_SET: 'gst.rate_classification.set',

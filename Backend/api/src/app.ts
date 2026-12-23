@@ -21,6 +21,7 @@ import { dashboardRoutes } from './modules/dashboard/dashboard.routes.js';
 import { documentsRoutes } from './modules/documents/documents.routes.js';
 import { expensesRoutes } from './modules/expenses/expenses.routes.js';
 import { exportsRoutes } from './modules/exports/exports.routes.js';
+import { firmFeesRoutes } from './modules/firm-fees/firm-fees.routes.js';
 import { fixedAssetsRoutes } from './modules/fixed-assets/fixed-assets.routes.js';
 import { gstPlatformRoutes } from './modules/gst/gst.platform.routes.js';
 import { gstRoutes } from './modules/gst/gst.routes.js';
@@ -135,6 +136,7 @@ export function buildApp(): FastifyInstance {
   void app.register(clientRequestsRoutes, { prefix: API_PREFIX });
   void app.register(notificationsRoutes, { prefix: API_PREFIX });
   void app.register(caWorkspaceRoutes, { prefix: API_PREFIX });
+  void app.register(firmFeesRoutes, { prefix: API_PREFIX });
   void app.register(tasksRoutes, { prefix: API_PREFIX });
   void app.register(clientPortalRoutes, { prefix: API_PREFIX });
   void app.register(documentsRoutes, { prefix: API_PREFIX });

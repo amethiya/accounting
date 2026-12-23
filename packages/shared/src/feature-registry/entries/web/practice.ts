@@ -510,6 +510,42 @@ export const practiceEntries: FeatureEntry[] = [
     },
   }),
   webEntry({
+    id: 'web.practice.fees',
+    category: 'practice',
+    mode: 'practice',
+    route: '/practice/fees',
+    allOf: ['settings.view'],
+    related: ['web.practice.clients', 'web.practice.tasks'],
+    en: {
+      title: 'Monthly fees',
+      description: 'Set what each client pays your firm and bill everyone for a month in one go.',
+      synonyms: ['bill every client', 'fee for each client', 'retainer', 'professional fees', 'fee invoice', 'accounting charges', 'who has not been billed'],
+      guide: {
+        steps: [
+          'In practice mode, open Monthly fees in the left menu.',
+          "Open Billing settings once: choose your firm's own company and the service your fees are for.",
+          'Tick clients that pay the same, choose Set the same fee, and enter the amount and how often.',
+          'Each month, choose Bill all clients, check the total, and make drafts or finish the invoices at once.',
+        ],
+        tips: ['Pressing the button twice never bills a client twice for the same month.', 'If you cancel an invoice, that client can be billed again for the month.'],
+      },
+    },
+    hi: {
+      title: 'मासिक फ़ीस',
+      description: 'तय करें कि हर क्लाइंट आपकी फ़र्म को क्या देता है और पूरे महीने का सबका बिल एक साथ बनाएँ।',
+      synonyms: ['सब क्लाइंट का बिल', 'fees ka bill', 'har mahine ki fees', 'मेहनताना', 'किसका बिल नहीं बना'],
+      guide: {
+        steps: [
+          'प्रैक्टिस मोड में बाएँ मेन्यू से मासिक फ़ीस खोलें।',
+          'एक बार बिल की सेटिंग खोलें: फ़र्म की अपनी कंपनी और फ़ीस वाली सेवा चुनें।',
+          'एक जैसी फ़ीस देने वाले क्लाइंट चुनें, एक जैसी फ़ीस तय करें दबाएँ, और राशि व कितनी बार भरें।',
+          'हर महीने सभी क्लाइंट का बिल बनाएँ दबाएँ, कुल राशि देखें, और ड्राफ़्ट बनाएँ या इनवॉइस तुरंत पूरे करें।',
+        ],
+        tips: ['बटन दो बार दबाने पर भी एक महीने का बिल दो बार नहीं बनता।', 'इनवॉइस रद्द करने पर उस महीने का बिल फिर बन सकता है।'],
+      },
+    },
+  }),
+  webEntry({
     id: 'web.practice.roles',
     category: 'practice',
     mode: 'practice',

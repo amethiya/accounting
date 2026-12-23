@@ -13,6 +13,7 @@ export * from './error-reasons.js';
 export * from './errors.js';
 export * from './expenses/index.js';
 export * from './files/index.js';
+export * from './firm-fees/index.js';
 export * from './fixed-assets/index.js';
 export * from './crm/index.js';
 export * from './payroll/index.js';

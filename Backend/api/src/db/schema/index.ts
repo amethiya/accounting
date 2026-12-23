@@ -21,6 +21,7 @@ export * from './banking.ts';
 export * from './branding.ts';
 export * from './client-requests.ts';
 export * from './documents.ts';
+export * from './firm-fees.ts';
 export * from './tasks.ts';
 export * from './enums.ts';
 export * from './expenses.ts';

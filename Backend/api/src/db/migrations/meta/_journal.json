@@ -486,6 +486,13 @@
       "breakpoints": true
     },
     {
+      "idx": 92,
+      "version": "7",
+      "when": 1787483700092,
+      "tag": "0092_firm_client_fees",
+      "breakpoints": true
+    },
+    {
       "idx": 93,
       "version": "7",
       "when": 1787483700093,

@@ -8,6 +8,7 @@ import {
   CalendarClock,
   FileCheck2,
   FolderOpen,
+  HandCoins,
   FileSpreadsheet,
   Home,
   Hourglass,
@@ -116,6 +117,7 @@ export type NavLeafId =
   | 'practiceGst'
   | 'practiceGstAnnual'
   | 'practiceYearEnd'
+  | 'practiceFees'
   | 'practiceTasks'
   | 'practiceTeam'
   | 'practiceRoles'
@@ -385,6 +387,7 @@ export const NAV_SECTIONS: NavSection[] = [
       { id: 'practiceRequests', path: '/practice/requests', icon: MessagesSquare, permission: 'tasks.view', badge: 'practiceRequestCount' },
       { id: 'practiceYearEnd', path: '/practice/year-end', icon: CalendarCheck, permission: 'company.view' },
       { id: 'practiceTasks', path: '/practice/tasks', icon: ListTodo, permission: 'tasks.view' },
+      { id: 'practiceFees', path: '/practice/fees', icon: HandCoins, permission: 'settings.view' },
       { id: 'practiceTeam', path: '/practice/team', permission: 'users.view' },
       { id: 'practiceRoles', path: '/practice/roles', permission: 'roles.view' },
       { id: 'practiceActivity', path: '/practice/activity', permission: 'audit.view' },

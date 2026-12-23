@@ -47,6 +47,7 @@ import type multicurrency from './locales/en/multicurrency.json';
 import type ui from './locales/en/ui.json';
 import type users from './locales/en/users.json';
 import type validation from './locales/en/validation.json';
+import type firmFees from './locales/en/firmFees.json';
 import type yearEnd from './locales/en/yearEnd.json';
 
 /** Typed keys (T-0501 B): `t('shell:nav.mastres')` fails typecheck. Type-only imports, so
@@ -100,6 +101,7 @@ declare module 'i18next' {
       payroll: typeof payroll;
       leads: typeof leads;
       loans: typeof loans;
+      firmFees: typeof firmFees;
       yearEnd: typeof yearEnd;
       tasks: typeof tasks;
       assets: typeof assets;

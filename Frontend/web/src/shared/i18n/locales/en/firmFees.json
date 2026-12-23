@@ -1,0 +1,126 @@
+{
+  "title": "Monthly fees",
+  "description": "What each client pays your firm, and one button that bills everyone for a month.",
+  "search": "Search clients…",
+  "month": "Month",
+  "results_one": "{{count}} client",
+  "results_other": "{{count}} clients",
+  "draft": "Draft",
+  "withGst": "{{amount}} with GST",
+  "beforeGst": "{{amount}} before GST",
+  "noFirm": {
+    "title": "Choose a CA firm",
+    "body": "Pick your firm in the top bar to see its client fees."
+  },
+  "column": {
+    "client": "Client",
+    "fee": "Fee before GST",
+    "period": "Period",
+    "state": "Status",
+    "invoice": "Invoice"
+  },
+  "state": {
+    "to_bill": "To bill",
+    "billed": "Billed",
+    "not_due": "Not due this month",
+    "no_fee": "No fee set"
+  },
+  "frequency": {
+    "monthly": "Every month",
+    "quarterly": "Every 3 months",
+    "yearly": "Every year"
+  },
+  "selection": {
+    "label": "Selected clients",
+    "count_one": "{{count}} client selected",
+    "count_other": "{{count}} clients selected",
+    "set": "Set the same fee",
+    "row": "Select {{name}}",
+    "all": "Select all clients on this page"
+  },
+  "action": {
+    "menu": "Actions for {{name}}",
+    "set": "Set fee",
+    "change": "Change fee",
+    "open": "Open invoice",
+    "remove": "Remove fee"
+  },
+  "empty": {
+    "filtered": "No clients match",
+    "title": "No clients yet",
+    "body": "Add your clients first, then set what each one pays."
+  },
+  "form": {
+    "titleMany_one": "Fee for {{count}} client",
+    "titleMany_other": "Fee for {{count}} clients",
+    "description": "Invoices already made do not change.",
+    "replaces_one": "{{count}} of them already has a fee. This replaces it. Invoices already made do not change.",
+    "replaces_other": "{{count}} of them already have a fee. This replaces it. Invoices already made do not change.",
+    "amount": "Fee",
+    "amountHint": "Before GST. GST is added from the service you bill.",
+    "frequency": "How often",
+    "startMonth": "First month",
+    "startMonthHint": "A fee for 3 months or a year is billed in the first month of each period, counted from here.",
+    "endMonth": "Last month",
+    "endMonthHint": "Leave empty if it carries on.",
+    "line": "Words on the invoice",
+    "lineHint": "The month is added after it. Leave empty to use the name of the service.",
+    "saved_one": "Fee saved",
+    "saved_other": "Fee saved for {{count}} clients"
+  },
+  "remove": {
+    "title": "Remove the fee of {{name}}?",
+    "body": "This client is no longer billed. Invoices already made stay as they are.",
+    "done": "Fee removed"
+  },
+  "settings": {
+    "open": "Billing settings",
+    "title": "Billing settings",
+    "description": "The invoices are made in the books of your firm's own company, like any other sales invoice.",
+    "company": "Your firm's own company",
+    "companyHint": "Add your firm as a client company first if it is not in the list.",
+    "service": "Service to bill",
+    "serviceHint": "Its GST rate and service code go on every fee invoice.",
+    "noServices": "This company has no services yet",
+    "noServicesHint": "Open its books, go to Items and add one, for example “Accounting fees”, with its GST rate.",
+    "saved": "Billing settings saved"
+  },
+  "setup": {
+    "title": "Choose what to bill from first",
+    "broken": "The company or service you bill from is no longer active",
+    "body": "Open Billing settings and choose your firm's own company and the service your fees are for."
+  },
+  "missed": {
+    "title_one": "{{count}} client was not billed for {{month}}",
+    "title_other": "{{count}} clients were not billed for {{month}}",
+    "open": "Go to {{month}}"
+  },
+  "bill": {
+    "open_one": "Bill {{count}} client",
+    "open_other": "Bill all {{count}} clients",
+    "none": "Nothing to bill",
+    "title_one": "Bill {{count}} client for {{month}}",
+    "title_other": "Bill {{count}} clients for {{month}}",
+    "body": "{{amount}} before GST. One invoice for each client, dated today, in the books of {{company}}, for “{{service}}”.",
+    "how": "What to do with the invoices",
+    "draft": "Make drafts",
+    "draftHint": "You check each invoice and finish it yourself.",
+    "post": "Finish them now",
+    "postHint": "Each invoice gets its number and goes into your books. To undo one, you cancel it.",
+    "confirm_one": "Make {{count}} invoice",
+    "confirm_other": "Make {{count}} invoices",
+    "progress": "{{done}} of {{count}} done",
+    "partly": "{{done}} of {{count}} are done. Press the button again to carry on with the rest."
+  },
+  "result": {
+    "made_zero": "No new invoices were needed",
+    "made_one": "{{count}} invoice made",
+    "made_other": "{{count}} invoices made",
+    "posted_one": "{{count}} is finished and in your books.",
+    "posted_other": "{{count}} are finished and in your books.",
+    "leftAsDraft": "Left as a draft because something is missing or it needs approval: {{names}}.",
+    "state_missing": "Not billed because the client's state is not filled in: {{names}}.",
+    "customer_inactive": "Not billed because the customer is switched off in your books: {{names}}.",
+    "open": "See the invoices in {{company}}"
+  }
+}
