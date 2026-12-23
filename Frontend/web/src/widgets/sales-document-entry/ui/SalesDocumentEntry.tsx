@@ -526,7 +526,7 @@ export function SalesDocumentEntry({
         {defaults && !defaults.supplier.stateCode ? <Alert tone="warning" title={t('sales:entry.noCompanyState')} /> : null}
         {doc ? <SalesIssuesBanner blocking={doc.issues.blocking} warnings={doc.issues.warnings} names={issueNames} /> : null}
 
-        <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_22rem] xl:items-start">
+        <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_22rem] xl:items-start xl:group-data-[paper-beside=true]/shell:grid-cols-1">
         <div className="flex min-w-0 flex-col gap-6">
         <SectionCard title={t('sales:entry.section.party')}>
         <div

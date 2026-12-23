@@ -222,6 +222,16 @@ export async function queueAgeing(ctx: QueueCtx): Promise<{
   };
 }
 
+/** T-2731: documents approved per month since `from`; a month without any is absent. */
+export async function approvedByMonth(ctx: QueueCtx, from: string): Promise<Map<string, number>> {
+  return new Map((await repo.approvedByMonth(ctx.client, await scopeOf(ctx), from)).map((r) => [r.month, r.count]));
+}
+
+/** T-2731: the clients that sent the most documents since `from`. */
+export async function submittedByClient(ctx: QueueCtx, from: string, limit: number): Promise<{ id: string; name: string; count: number }[]> {
+  return repo.submittedByClient(ctx.client, await scopeOf(ctx), from, limit);
+}
+
 export async function listClients(ctx: QueueCtx, q: QueueClientsQuery): Promise<QueueClientsResponse> {
   const base = await scopeOf(ctx);
   const filterHash = hashOf({ search: q.search ?? null, withPending: q.withPending });

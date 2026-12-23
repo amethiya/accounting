@@ -24,7 +24,7 @@ export type WebCategoryId =
   | 'practice'
   | 'settings'
   | 'help';
-export type AdminCategoryId = 'overview' | 'commercial' | 'brand' | 'platform' | 'help';
+export type AdminCategoryId = 'overview' | 'customers' | 'commercial' | 'brand' | 'platform' | 'help';
 export type FeatureCategoryId = WebCategoryId | AdminCategoryId;
 
 export interface FeatureGuide {

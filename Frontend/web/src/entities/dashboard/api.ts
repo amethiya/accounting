@@ -1,11 +1,17 @@
 import type {
   BusinessAlertsView,
+  BusinessChartKey,
   BusinessGstSnapshotView,
   BusinessSummaryView,
   BusinessTopView,
   BusinessTrendsView,
+  DashboardChartView,
+  DashboardLayoutView,
+  DashboardName,
   DashboardPeriodKey,
+  PracticeChartKey,
   PracticeDashboardView,
+  UpdateDashboardLayoutBody,
 } from '@books/shared';
 
 import { apiFetch } from '../../shared/api/client.js';
@@ -41,4 +47,24 @@ export function getPracticeDashboard(firmId: string, signal?: AbortSignal): Prom
     acting: { kind: 'scope', scopeType: 'ca_firm', scopeId: firmId },
     signal,
   });
+}
+
+/** `GET /dashboard/business/charts/:key` (T-2731). `chart` is `null` when the person may not see it. */
+export function getBusinessChart(key: BusinessChartKey, period: DashboardPeriodKey): Promise<DashboardChartView> {
+  return apiFetch<DashboardChartView>(`/dashboard/business/charts/${key}?period=${period}`);
+}
+
+/** `GET /practice/dashboard/charts/:key` (T-2731), in the firm's scope. */
+export function getPracticeChart(firmId: string, key: PracticeChartKey): Promise<DashboardChartView> {
+  return apiFetch<DashboardChartView>(`/practice/dashboard/charts/${key}`, { acting: { kind: 'scope', scopeType: 'ca_firm', scopeId: firmId } });
+}
+
+/** The person's own choice of cards and their order (T-2732). */
+export function getDashboardLayout(dashboard: DashboardName): Promise<DashboardLayoutView> {
+  return apiFetch<DashboardLayoutView>(`/dashboard/layouts/${dashboard}`, { acting: null });
+}
+
+/** Saves the choice; an empty list puts the standard dashboard back. */
+export function saveDashboardLayout(dashboard: DashboardName, body: UpdateDashboardLayoutBody): Promise<DashboardLayoutView> {
+  return apiFetch<DashboardLayoutView>(`/dashboard/layouts/${dashboard}`, { method: 'PUT', body, acting: null });
 }

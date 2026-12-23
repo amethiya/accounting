@@ -128,7 +128,8 @@
     "procurement": "Procurement",
     "manufacturing": "Manufacturing",
     "pos": "Shop billing",
-    "multicurrency": "Foreign currency"
+    "multicurrency": "Foreign currency",
+    "portal": "Customer papers"
   },
   "entity": {
     "company": "Company",
@@ -193,6 +194,8 @@
     "fx_revaluation": "Period-end value",
     "fx_rate": "Exchange rate",
     "fx_lut": "Letter of undertaking",
+    "customer_upload": "Customer paper",
+    "portal_login": "Customer login",
     "sales_agent": "Agent"
   },
   "action": {
@@ -200,6 +203,10 @@
     "auth_login_failed": "Sign-in failed",
     "auth_logout": "Signed out",
     "auth_session_revoked": "Session ended",
+    "auth_sign_in_stopped": "Sign-in stopped",
+    "auth_sign_in_allowed": "Sign-in allowed again",
+    "auth_account_unlocked": "Account unlocked",
+    "auth_signed_out_everywhere": "Signed out everywhere",
     "auth_password_changed": "Password changed",
     "auth_mfa_enabled": "Two-step sign-in turned on",
     "auth_mfa_disabled": "Two-step sign-in turned off",
@@ -308,6 +315,14 @@
     "rbac_custom_role_updated": "Role changed",
     "rbac_custom_role_deleted": "Role deleted",
     "rbac_partner_client_roles_changed": "Roles offered to clients changed",
+    "portal_papers_sent": "Papers sent",
+    "portal_paper_removed": "Paper removed",
+    "portal_papers_marked": "Papers marked",
+    "portal_paper_used": "Paper used in the books",
+    "portal_login_created": "Customer login made",
+    "portal_login_reset": "Customer password reset",
+    "portal_login_turned_off": "Customer login turned off",
+    "portal_login_turned_on": "Customer login turned on",
     "sales_agent_created": "Agent added",
     "sales_agent_updated": "Agent changed",
     "sales_document_agent_set": "Agent set on an invoice",

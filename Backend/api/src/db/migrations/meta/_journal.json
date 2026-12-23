@@ -486,21 +486,42 @@
       "breakpoints": true
     },
     {
-      "idx": 72,
+      "idx": 75,
+      "version": "7",
+      "when": 1787483700075,
+      "tag": "0075_usage_daily",
+      "breakpoints": true
+    },
+    {
+      "idx": 77,
+      "version": "7",
+      "when": 1787483700077,
+      "tag": "0077_customer_portal",
+      "breakpoints": true
+    },
+    {
+      "idx": 84,
+      "version": "7",
+      "when": 1787483700084,
+      "tag": "0084_dashboard_layouts",
+      "breakpoints": true
+    },
+    {
+      "idx": 95,
       "version": "7",
       "when": 1787483700095,
       "tag": "0095_proforma_packing_lists",
       "breakpoints": true
     },
     {
-      "idx": 73,
+      "idx": 96,
       "version": "7",
       "when": 1787483700096,
       "tag": "0096_print_design",
       "breakpoints": true
     },
     {
-      "idx": 74,
+      "idx": 97,
       "version": "7",
       "when": 1787483700097,
       "tag": "0097_sales_agents",

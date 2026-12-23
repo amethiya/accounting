@@ -29,8 +29,12 @@
     "previousShort": "Previous",
     "nextShort": "Next",
     "rowsPerPage": "Rows per page",
-    "summary": "Showing {{from}}–{{to}} of {{total}}",
-    "pageOf": "Page {{page}} of {{totalPages}}"
+    "summary": "Showing {{from}}–{{to}} of {{total}} records",
+    "pageOf": "Page {{page}} of {{totalPages}}",
+    "first": "First page",
+    "last": "Last page",
+    "firstShort": "First",
+    "lastShort": "Last"
   },
   "dataTable": {
     "selectPage": "Select all rows on this page",
@@ -58,7 +62,10 @@
     "activeFilters": "Filters, {{count}} active",
     "apply": "Apply filters",
     "removeFilter": "Remove this filter",
-    "clearTags": "Clear filters"
+    "clearTags": "Clear filters",
+    "removeNamed": "Remove filter {{label}}",
+    "any": "Any",
+    "choose": "Choose"
   },
   "emptyState": {
     "clearFilters": "Clear filters"
