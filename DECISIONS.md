@@ -1567,3 +1567,8 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-2105 · Own file format on Node's AES-256-GCM (numbered chunks, scrypt key) — no new dependency, and a cut-short or reordered file is refused.
 - T-2105 · The outgoing mail folder is left out of backups — it holds one-time sign-in links. Restore refuses a database or folder that is not empty.
 - T-5301 · An alert goes to the people holding the waiting level's role; an owner who could stand in is told only when nobody holds it — owners would otherwise be told about every level.
+
+## T-5304
+- T-5304 · Word matching over the feature registry instead of pgvector — about 115 short guides, and no embedding model to run locally.
+- T-5304 · Steps are always copied from the guide, never written by the model — a wrong step in accounts is worse than no answer.
+- T-5304 · No permission key for asking — the answers are already limited by the person's own keys.

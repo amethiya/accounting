@@ -11,6 +11,7 @@ import {
   Home,
   Hourglass,
   LayoutDashboard,
+  MessageCircleQuestion,
   Landmark,
   ListTodo,
   MessagesSquare,
@@ -45,6 +46,7 @@ export type NavSectionId =
 /** Leaf ids double as `shell:nav.items.<id>` translation keys. */
 export type NavLeafId =
   | 'dashboard'
+  | 'assistant'
   | 'approvals'
   | 'submissions'
   | 'requests'
@@ -194,6 +196,7 @@ export const NAV_SECTIONS: NavSection[] = [
     flat: true,
     items: [
       { id: 'dashboard', path: '/', icon: LayoutDashboard, permission: null, mode: 'any' },
+      { id: 'assistant', path: '/ask', icon: MessageCircleQuestion, permission: null, mode: 'any' },
       {
         id: 'approvals',
         path: '/approvals',

@@ -133,6 +133,9 @@ export const isPlanningRoute = (r: EnumeratedRoute): boolean =>
   ['/api/v1/settings/approval-rules', '/api/v1/budgets', '/api/v1/masters/cost-centres'].some((base) => r.url === base || r.url.startsWith(`${base}/`));
 export const isCompanyGroupsRoute = (r: EnumeratedRoute): boolean => r.url === '/api/v1/company-groups' || r.url.startsWith('/api/v1/company-groups/');
 
+/** `rbac-matrix-assistant.test.ts` — M24, the helper every signed-in person may ask. */
+export const isAssistantRoute = (r: EnumeratedRoute): boolean => r.url.startsWith('/api/v1/assistant/');
+
 /**
  * Every partition, in one place — this array IS the coverage contract.
  * Adding a ninth matrix file means adding its predicate here too, or the
@@ -164,4 +167,5 @@ export const ALL_ROUTE_PARTITIONS: RoutePartition[] = [
   { name: 'tax-papers (ITR pack/reports/practice board)', predicate: isTaxPapersRoute },
   { name: 'planning (approval rules/budgets/cost centres)', predicate: isPlanningRoute },
   { name: 'company-groups (group reports)', predicate: isCompanyGroupsRoute },
+  { name: 'assistant', predicate: isAssistantRoute },
 ];

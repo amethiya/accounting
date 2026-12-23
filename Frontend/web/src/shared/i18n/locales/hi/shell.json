@@ -131,7 +131,8 @@
       "budgets": "बजट",
       "importBooks": "पुराने बहीखाते लाएँ",
       "exportBooks": "बहीखाते बाहर ले जाएँ",
-      "groupReports": "समूह रिपोर्ट"
+      "groupReports": "समूह रिपोर्ट",
+      "assistant": "मदद पूछें"
     },
     "followUpsDue_one": "{{count}} फॉलो-अप देय",
     "followUpsDue_other": "{{count}} फॉलो-अप देय",
