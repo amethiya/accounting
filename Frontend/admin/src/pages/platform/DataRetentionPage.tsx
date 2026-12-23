@@ -241,8 +241,6 @@ export function DataRetentionPage() {
           tableId="platform-retention-runs"
           columns={columns}
           data={data.recentRuns}
-          sort={null}
-          onSortChange={() => undefined}
           getRowId={(run) => run.id}
           maxHeight="none"
           emptyState={<EmptyState variant="inline" icon={FileText} title={t('retention:runs.empty')} />}

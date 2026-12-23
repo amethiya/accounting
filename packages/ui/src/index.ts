@@ -14,7 +14,6 @@ export * from './components/Dialog.js';
 export * from './components/Drawer.js';
 export * from './components/DropdownMenu.js';
 export * from './components/EmptyState.js';
-export * from './components/FilterBar.js';
 export * from './components/FormField.js';
 export * from './components/FormLayout.js';
 export * from './components/GuidePanel.js';

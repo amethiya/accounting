@@ -287,8 +287,6 @@ export function SubmissionsPage() {
               columns={columns}
               data={rows}
               loading={loading}
-              sort={null}
-              onSortChange={() => undefined}
               getRowId={(row) => row.id}
               onRowClick={(row) => {
                 const route = reviewDocumentRoute(row.documentType, row.documentId);

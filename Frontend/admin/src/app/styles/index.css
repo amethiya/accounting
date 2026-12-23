@@ -8,6 +8,13 @@ body {
   @apply bg-surface-muted font-sans text-text antialiased;
 }
 
+/* A table cell that names its row is as light or bold as its row; browsers make every `th` bold. */
+@layer base {
+  th {
+    font-weight: inherit;
+  }
+}
+
 /* Plain Inter by default (no stylistic sets). Money and number cells use `tabular-nums`
    or this class so digit columns align (docs/design-system.md, section 3). */
 @layer utilities {

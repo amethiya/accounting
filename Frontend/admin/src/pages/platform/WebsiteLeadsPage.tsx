@@ -16,12 +16,11 @@ import {
   DescriptionList,
   Drawer,
   EmptyState,
-  FilterBar,
   PageContainer,
   PageHeader,
-  Pagination,
   SegmentedControl,
   StatusChip,
+  tablePages,
   toast,
 } from '../../shared/ui/index.js';
 import type { DataTableProps, StatusChipTone } from '../../shared/ui/index.js';
@@ -128,7 +127,11 @@ export function WebsiteLeadsPage() {
   return (
     <PageContainer width="wide">
       {header}
-      <FilterBar
+      <DataTable<WebsiteLead>
+        tableId="platform-website-leads"
+        columns={columns}
+        data={data?.data ?? []}
+        loading={query.isLoading}
         search={{
           value: searchText,
           onChange: (value) => {
@@ -137,24 +140,29 @@ export function WebsiteLeadsPage() {
           },
           placeholder: t('websiteLeads:search'),
         }}
-      >
-        <SegmentedControl
-          aria-label={t('websiteLeads:statusFilter')}
-          value={status ?? ALL}
-          onValueChange={(value) => {
-            setStatus(STATUSES.find((s) => s === value) ?? null);
+        toolbarStart={
+          <SegmentedControl
+            aria-label={t('websiteLeads:statusFilter')}
+            value={status ?? ALL}
+            onValueChange={(value) => {
+              setStatus(STATUSES.find((s) => s === value) ?? null);
+              setPage(1);
+            }}
+            options={[
+              { value: ALL, label: t('websiteLeads:all') },
+              ...STATUSES.map((s) => ({ value: s, label: t(`websiteLeads:status.${s}`) })),
+            ]}
+          />
+        }
+        pagination={tablePages(data, {
+          page,
+          pageSize,
+          setPage,
+          setPageSize: (size) => {
+            setPageSize(size);
             setPage(1);
-          }}
-          options={[{ value: ALL, label: t('websiteLeads:all') }, ...STATUSES.map((s) => ({ value: s, label: t(`websiteLeads:status.${s}`) }))]}
-        />
-      </FilterBar>
-      <DataTable<WebsiteLead>
-        tableId="platform-website-leads"
-        columns={columns}
-        data={data?.data ?? []}
-        loading={query.isLoading}
-        sort={null}
-        onSortChange={() => undefined}
+          },
+        })}
         getRowId={(lead) => lead.id}
         onRowClick={setSelected}
         maxHeight="none"
@@ -166,19 +174,6 @@ export function WebsiteLeadsPage() {
           )
         }
       />
-      {data && data.total > 0 ? (
-        <Pagination
-          page={page}
-          pageSize={pageSize}
-          total={data.total}
-          totalPages={data.totalPages}
-          onPageChange={setPage}
-          onPageSizeChange={(size) => {
-            setPageSize(size);
-            setPage(1);
-          }}
-        />
-      ) : null}
 
       <Drawer open={selected !== null} onOpenChange={(open) => (open ? undefined : setSelected(null))} title={selected?.name ?? ''}>
         {selected ? (

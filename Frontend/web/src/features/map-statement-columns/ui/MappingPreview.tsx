@@ -1,5 +1,5 @@
 import { useStatementTranslation } from '../../../shared/i18n/index.js';
-import { cn } from '../../../shared/ui/index.js';
+import { cn, Table, TableBody, TableCell, TableColumn, TableHeader, TableRow } from '../../../shared/ui/index.js';
 import type { MappingCandidate, MappingFieldKey, MappingFormState } from '../model/mappingForm.js';
 
 const SEPARATE_FIELDS: MappingFieldKey[] = ['date', 'narration', 'reference', 'debit', 'credit', 'balance'];
@@ -27,50 +27,45 @@ export function MappingPreview({ candidate, sampleRows, state }: MappingPreviewP
   }
 
   return (
-    <div className="max-w-full overflow-x-auto rounded-lg border border-border bg-surface shadow-card">
-      <table className="w-full border-collapse text-sm">
-        <thead className="sticky top-0 bg-header font-semibold text-header-foreground">
-          <tr>
-            {candidate.headers.map((header, index) => {
-              const roles = rolesFor(header);
-              return (
-                <th key={index} scope="col" className="whitespace-nowrap px-3 py-2 text-left align-bottom font-normal">
-                  <span className={cn('block text-xs font-medium', roles.length ? 'text-primary' : 'text-text-subtle')}>
-                    {roles.length ? roles.join(' / ') : t('statement:mapping.preview.notUsed')}
-                  </span>
-                  <span className={cn('block', roles.length ? 'text-text' : 'text-text-subtle')}>{header || ' '}</span>
-                </th>
-              );
-            })}
-          </tr>
-        </thead>
-        <tbody>
-          {sampleRows.length === 0 ? (
-            <tr>
-              <td colSpan={Math.max(candidate.headers.length, 1)} className="px-3 py-3 text-text-muted">
-                {t('statement:mapping.preview.noSample')}
-              </td>
-            </tr>
-          ) : (
-            sampleRows.map((row, rowIndex) => (
-              <tr key={rowIndex} className="border-t border-border">
-                {candidate.headers.map((header, index) => (
-                  <td
-                    key={index}
-                    className={cn(
-                      'max-w-[14rem] truncate px-3 py-1.5',
-                      rolesFor(header).length ? 'text-text' : 'text-text-subtle',
-                    )}
-                    title={row[index] ?? ''}
-                  >
-                    {row[index] ?? ''}
-                  </td>
-                ))}
-              </tr>
-            ))
-          )}
-        </tbody>
-      </table>
-    </div>
+    <Table density="compact" maxHeight="none">
+      <TableHeader>
+        <tr>
+          {candidate.headers.map((header, index) => {
+            const roles = rolesFor(header);
+            return (
+              <TableColumn key={index}>
+                <span className={cn('block text-xs font-medium', roles.length ? 'text-primary' : 'text-text-subtle')}>
+                  {roles.length ? roles.join(' / ') : t('statement:mapping.preview.notUsed')}
+                </span>
+                <span className={cn('block', roles.length ? 'text-text' : 'text-text-subtle')}>{header || ' '}</span>
+              </TableColumn>
+            );
+          })}
+        </tr>
+      </TableHeader>
+      <TableBody>
+        {sampleRows.length === 0 ? (
+          <TableRow>
+            <TableCell colSpan={Math.max(candidate.headers.length, 1)} className="text-text-muted">
+              {t('statement:mapping.preview.noSample')}
+            </TableCell>
+          </TableRow>
+        ) : (
+          sampleRows.map((row, rowIndex) => (
+            <TableRow key={rowIndex}>
+              {candidate.headers.map((header, index) => (
+                <TableCell
+                  key={index}
+                  title={row[index] ?? ''}
+                  className={cn('max-w-[14rem] truncate', rolesFor(header).length ? 'text-text' : 'text-text-subtle')}
+                >
+                  {row[index] ?? ''}
+                </TableCell>
+              ))}
+            </TableRow>
+          ))
+        )}
+      </TableBody>
+    </Table>
   );
 }

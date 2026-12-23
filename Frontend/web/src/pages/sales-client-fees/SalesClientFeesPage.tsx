@@ -16,7 +16,7 @@ import { usePermission } from '../../shared/hooks/usePermission.js';
 import { translateApiError, useSalesTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
 import { formatMoney } from '../../shared/lib/money.js';
-import { Alert, Button, DataTable, EmptyState, FilterBar, FormField, Pagination, ReportErrorState, Select, StatusChip, toast } from '../../shared/ui/index.js';
+import { Alert, Button, DataTable, EmptyState, FormField, ReportErrorState, SegmentedControl, StatusChip, tablePages, toast } from '../../shared/ui/index.js';
 
 const NO_SORT = [] as const;
 const FILTERS = ['status'] as const;
@@ -97,53 +97,17 @@ export function SalesClientFeesPage() {
     onError: () => void query.refetch(),
   });
 
-  if (query.error) return <ReportErrorState error={query.error} onRetry={() => void query.refetch()} what={t('sales:clientFees.what')} />;
   if (query.data && !query.data.isHouseCompany) return <EmptyState title={t('sales:clientFees.notHouseTitle')} description={t('sales:clientFees.notHouseBody')} />;
 
   return (
     <div className="flex flex-col gap-4">
       <p className="text-sm text-text-muted">{t('sales:clientFees.intro')}</p>
-      <FilterBar resultCount={query.data ? t('sales:list.resultCount', { count: query.data.total }) : undefined}>
-        <Select
-          aria-label={t('sales:clientFees.show')}
-          options={(['waiting', 'invoiced'] as const).map((value) => ({ value, label: t(`sales:clientFees.status.${value}`) }))}
-          value={status}
-          onValueChange={(v) => {
-            setSelected(new Set());
-            params.setFilter('status', v === 'invoiced' ? v : null);
-          }}
-          className="w-full md:w-56"
-        />
-      </FilterBar>
+      
       {make.error ? <Alert tone="danger" title={translateApiError(make.error)} /> : null}
-      {selected.size > 0 ? (
-        <div className="flex flex-col gap-3 rounded-md border border-border bg-surface-muted p-3" role="region" aria-label={t('sales:clientFees.selection')}>
-          <p role="status" className={tooMany ? 'text-sm text-danger' : 'text-sm font-medium text-text'}>
-            {tooMany ? t('sales:clientFees.tooMany', { max: CLIENT_FEE_INVOICES_MAX }) : t('sales:clientFees.selected', { count: selected.size })}
-          </p>
-          <FormField label={t('sales:clientFees.item')} hint={t('sales:clientFees.itemHint')} required {...(tried && itemError ? { error: t(itemError) } : {})}>
-            <SalesItemCombobox value={item} onChange={setItem} />
-          </FormField>
-          <div>
-            <Button
-              type="button"
-              loading={make.isPending}
-              onClick={() => {
-                setTried(true);
-                if (item && !itemError && !tooMany) make.mutate(item.id);
-              }}
-            >
-              {t('sales:clientFees.make')}
-            </Button>
-          </div>
-        </div>
-      ) : null}
       <DataTable
         columns={columns}
         data={rows}
         loading={query.isLoading}
-        sort={null}
-        onSortChange={() => undefined}
         getRowId={(row) => row.billId}
         tableId="sales.clientFees"
         {...(status === 'waiting' && canInvoice
@@ -157,23 +121,70 @@ export function SalesClientFeesPage() {
             }
           : {})}
         emptyState={<EmptyState title={t(`sales:clientFees.empty.${status}`)} />}
-      />
-      {query.data ? (
-        <Pagination
-          page={query.data.page}
-          pageSize={query.data.pageSize}
-          total={query.data.total}
-          totalPages={query.data.totalPages}
-          onPageChange={(page) => {
+        resultCount={query.data ? t('sales:list.resultCount', { count: query.data.total }) : undefined}
+        error={
+          query.error ? (
+            <ReportErrorState error={query.error} onRetry={() => void query.refetch()} what={t('sales:clientFees.what')} />
+          ) : undefined
+        }
+        toolbarStart={
+          <SegmentedControl
+            aria-label={t('sales:clientFees.show')}
+            options={(['waiting', 'invoiced'] as const).map((value) => ({ value, label: t(`sales:clientFees.status.${value}`) }))}
+            value={status}
+            onValueChange={(v) => {
+              setSelected(new Set());
+              params.setFilter('status', v === 'invoiced' ? v : null);
+            }}
+          />
+        }
+        notice={
+          selected.size > 0 ? (
+            <div
+              className="flex flex-col gap-3 rounded-md border border-border bg-surface-muted p-3"
+              role="region"
+              aria-label={t('sales:clientFees.selection')}
+            >
+              <p role="status" className={tooMany ? 'text-sm text-danger' : 'text-sm font-medium text-text'}>
+                {tooMany
+                  ? t('sales:clientFees.tooMany', { max: CLIENT_FEE_INVOICES_MAX })
+                  : t('sales:clientFees.selected', { count: selected.size })}
+              </p>
+              <FormField
+                label={t('sales:clientFees.item')}
+                hint={t('sales:clientFees.itemHint')}
+                required
+                {...(tried && itemError ? { error: t(itemError) } : {})}
+              >
+                <SalesItemCombobox value={item} onChange={setItem} />
+              </FormField>
+              <div>
+                <Button
+                  type="button"
+                  loading={make.isPending}
+                  onClick={() => {
+                    setTried(true);
+                    if (item && !itemError && !tooMany) make.mutate(item.id);
+                  }}
+                >
+                  {t('sales:clientFees.make')}
+                </Button>
+              </div>
+            </div>
+          ) : undefined
+        }
+        pagination={tablePages(query.data, {
+          ...params,
+          setPage: (page) => {
             setSelected(new Set());
             params.setPage(page);
-          }}
-          onPageSizeChange={(size) => {
+          },
+          setPageSize: (size) => {
             setSelected(new Set());
             params.setPageSize(size);
-          }}
-        />
-      ) : null}
+          },
+        })}
+      />
     </div>
   );
 }

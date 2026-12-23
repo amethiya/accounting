@@ -17,9 +17,6 @@ export interface StockFilters {
   godownId: string | undefined;
   lowOnly: boolean;
   view: StockView;
-  setAsOf: (value: string | undefined) => void;
-  setGodownId: (value: string | undefined) => void;
-  setLowOnly: (value: boolean) => void;
   setView: (value: StockView) => void;
 }
 
@@ -39,9 +36,6 @@ export function useStockFilters(): StockFilters {
       godownId: filters.godownId && UUID.test(filters.godownId) ? filters.godownId : undefined,
       lowOnly: filters.low === '1',
       view: filters.view === 'godown' ? 'godown' : 'items',
-      setAsOf: (value) => setFilter('asOf', value ?? null),
-      setGodownId: (value) => setFilter('godownId', value ?? null),
-      setLowOnly: (value) => setFilter('low', value ? '1' : null),
       setView: (value) => setFilter('view', value === 'godown' ? 'godown' : null),
     }),
     [list, filters.asOf, filters.godownId, filters.low, filters.view, setFilter],

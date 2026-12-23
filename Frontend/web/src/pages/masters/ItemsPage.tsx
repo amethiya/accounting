@@ -11,7 +11,8 @@ import { useListQueryParams } from '../../shared/hooks/useListQueryParams.js';
 import { usePanelParam } from '../../shared/hooks/usePanelParam.js';
 import { useAppTranslation, useMastersTranslation } from '../../shared/i18n/index.js';
 import { withDefined } from '../../shared/lib/optional-props.js';
-import { Alert, Button, Can, Combobox, SegmentedControl } from '../../shared/ui/index.js';
+import { Alert, Button, Can } from '../../shared/ui/index.js';
+import type { FilterField } from '../../shared/ui/index.js';
 import { MasterDetailPanel } from '../../widgets/master-detail-panel/index.js';
 import { MastersListView } from '../../widgets/masters-list/index.js';
 
@@ -31,10 +32,6 @@ export function ItemsPage() {
   const taxRateIndex = useMemo(() => buildTaxRateIndex(taxRates), [taxRates]);
   const resolveLabel = useMemo(() => (id: string | null) => resolveTaxRateLabel(id, taxRateIndex), [taxRateIndex]);
 
-  const itemTypeFilterOptions = useMemo(
-    () => [{ value: '', label: t('masters:common.filter.all') }, ...itemTypeOptions(t)],
-    [t],
-  );
   const itemTypeFilterResult = itemTypeEnum.safeParse(listParams.filters.itemType);
   const query = {
     page: listParams.page,
@@ -64,16 +61,23 @@ export function ItemsPage() {
     () => (list.data?.data ?? []).map((item) => ({ ...item, taxRateLabel: resolveLabel(item.taxRateId) })),
     [list.data, resolveLabel],
   );
-  const hasActiveFilters =
-    listParams.search !== '' ||
-    listParams.status !== 'all' ||
-    Boolean(listParams.filters.itemType) ||
-    Boolean(listParams.filters.taxRateId);
 
-  const taxRateFilterOptions = useMemo(
-    () => taxRates.filter((t) => t.status === 'active').map((t) => ({ value: t.id, label: t.name })),
-    [taxRates],
-  );
+  const filterFields: FilterField[] = [
+    {
+      type: 'select',
+      name: 'itemType',
+      label: t('masters:item.list.filter.type'),
+      placeholder: t('masters:common.filter.all'),
+      options: itemTypeOptions(t),
+    },
+    {
+      type: 'combobox',
+      name: 'taxRateId',
+      label: t('masters:item.list.filter.taxRate'),
+      placeholder: t('masters:item.list.filter.allTaxRates'),
+      options: taxRates.filter((rate) => rate.status === 'active').map((rate) => ({ value: rate.id, label: rate.name })),
+    },
+  ];
 
   return (
     <>
@@ -90,43 +94,9 @@ export function ItemsPage() {
         columns={columns}
         rows={rows}
         getRowId={(row) => row.id}
-        loading={list.isLoading}
-        error={list.error}
-        onRetry={() => void list.refetch()}
-        sort={listParams.sort}
-        onSortChange={listParams.setSort}
-        page={list.data?.page ?? listParams.page}
-        pageSize={list.data?.pageSize ?? listParams.pageSize}
-        total={list.data?.total ?? 0}
-        totalPages={list.data?.totalPages ?? 1}
-        onPageChange={listParams.setPage}
-        onPageSizeChange={listParams.setPageSize}
-        searchInput={listParams.searchInput}
-        onSearchChange={listParams.setSearchInput}
-        committedSearch={listParams.search}
-        status={listParams.status}
-        onStatusChange={listParams.setStatus}
-        filters={
-          <>
-            <SegmentedControl
-              aria-label={t('masters:item.list.filter.type')}
-              options={itemTypeFilterOptions}
-              value={listParams.filters.itemType ?? ''}
-              onValueChange={(v) => listParams.setFilter('itemType', v || null)}
-            />
-            <Combobox
-              aria-label={t('masters:item.list.filter.taxRate')}
-              placeholder={t('masters:item.list.filter.allTaxRates')}
-              clearable
-              options={taxRateFilterOptions}
-              value={listParams.filters.taxRateId ?? null}
-              onValueChange={(v) => listParams.setFilter('taxRateId', v)}
-              className="w-full sm:w-48"
-            />
-          </>
-        }
-        hasActiveFilters={hasActiveFilters}
-        onClearFilters={listParams.clearFilters}
+        list={list}
+        params={listParams}
+        filterFields={filterFields}
         onRowClick={(row) => openEdit(row.id)}
         title={t('masters:common.pages.items.title')}
         description={t('masters:common.pages.items.description')}

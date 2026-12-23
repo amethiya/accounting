@@ -3,8 +3,19 @@ import { BooksStartForm } from '../../features/set-books-start/index.js';
 import { PeriodLockControl } from '../../features/set-period-lock/index.js';
 import { useAccountingTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
-import { REPORT_TABLE, REPORT_TH, REPORT_THEAD } from '../../shared/lib/reportTable.js';
-import { FadeIn, ReportErrorState, SectionCard, Skeleton, StatusChip } from '../../shared/ui/index.js';
+import {
+  FadeIn,
+  ReportErrorState,
+  SectionCard,
+  Skeleton,
+  StatusChip,
+  Table,
+  TableBody,
+  TableCell,
+  TableColumn,
+  TableHeader,
+  TableRow,
+} from '../../shared/ui/index.js';
 
 /** `/accounting/settings` (T-0806): books start date, financial years (read only) and the period lock. Changing needs `accounting.approve`. */
 export function AccountingSettingsPage() {
@@ -32,46 +43,44 @@ export function AccountingSettingsPage() {
           </SectionCard>
 
           <SectionCard title={t('accounting:settings.years.title')} description={t('accounting:settings.years.description')} bodyClassName="p-0">
-            <div className="overflow-x-auto">
-              <table className={`${REPORT_TABLE} min-w-[26rem]`}>
-                <caption className="sr-only">{t('accounting:settings.years.title')}</caption>
-                <thead className={REPORT_THEAD}>
-                  <tr>
-                    <th scope="col" className={`${REPORT_TH} text-left`}>
-                      {t('accounting:settings.years.label')}
-                    </th>
-                    <th scope="col" className={`${REPORT_TH} text-left`}>
-                      {t('accounting:settings.years.start')}
-                    </th>
-                    <th scope="col" className={`${REPORT_TH} text-left`}>
-                      {t('accounting:settings.years.end')}
-                    </th>
-                    <th scope="col" className={`${REPORT_TH} text-left`}>
-                      {t('accounting:settings.years.status')}
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {(years.data ?? []).map((fy) => (
-                    <tr key={fy.id} className="border-t border-border hover:bg-surface-muted">
-                      <th scope="row" className="px-3 py-2.5 text-left text-sm font-medium text-text">
-                        {fy.label}
-                        {fy.label === data.currentFinancialYear.label ? (
-                          <StatusChip tone="primary" className="ml-2">
-                            {t('accounting:settings.years.current')}
-                          </StatusChip>
-                        ) : null}
-                      </th>
-                      <td className="px-3 py-2 tabular-nums">{formatDate(fy.startDate)}</td>
-                      <td className="px-3 py-2 tabular-nums">{formatDate(fy.endDate)}</td>
-                      <td className="px-3 py-2">
-                        <StatusChip tone={fy.status === 'open' ? 'success' : 'neutral'}>{t(`accounting:settings.years.state.${fy.status}`)}</StatusChip>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <Table bare maxHeight="none" className="min-w-[26rem]">
+              <caption className="sr-only">{t('accounting:settings.years.title')}</caption>
+              <TableHeader>
+                <tr>
+                  <TableColumn>
+                    {t('accounting:settings.years.label')}
+                  </TableColumn>
+                  <TableColumn>
+                    {t('accounting:settings.years.start')}
+                  </TableColumn>
+                  <TableColumn>
+                    {t('accounting:settings.years.end')}
+                  </TableColumn>
+                  <TableColumn>
+                    {t('accounting:settings.years.status')}
+                  </TableColumn>
+                </tr>
+              </TableHeader>
+              <TableBody>
+                {(years.data ?? []).map((fy) => (
+                  <TableRow key={fy.id}>
+                    <TableCell rowHeader className="font-medium">
+                      {fy.label}
+                      {fy.label === data.currentFinancialYear.label ? (
+                        <StatusChip tone="primary" className="ml-2">
+                          {t('accounting:settings.years.current')}
+                        </StatusChip>
+                      ) : null}
+                    </TableCell>
+                    <TableCell kind="date">{formatDate(fy.startDate)}</TableCell>
+                    <TableCell kind="date">{formatDate(fy.endDate)}</TableCell>
+                    <TableCell>
+                      <StatusChip tone={fy.status === 'open' ? 'success' : 'neutral'}>{t(`accounting:settings.years.state.${fy.status}`)}</StatusChip>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
           </SectionCard>
 
           <SectionCard title={t('accounting:settings.lock.title')} description={t('accounting:settings.lock.description')}>

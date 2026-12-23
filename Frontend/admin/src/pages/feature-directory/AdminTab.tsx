@@ -11,10 +11,10 @@ import {
   Button,
   Card,
   EmptyState,
-  FilterBar,
   SectionCard,
   SegmentedControl,
   StatusChip,
+  TableToolbar,
 } from '../../shared/ui/index.js';
 import { NAV_TREE } from '../../widgets/app-shell/index.js';
 
@@ -61,22 +61,22 @@ export function AdminTab({ registry, language }: { registry: ReferenceRegistry; 
 
   return (
     <div className="flex flex-col gap-6">
-      <FilterBar
+      <TableToolbar
         search={{ value: query, onChange: setQuery, placeholder: t('directory.filterPlaceholder') }}
         resultCount={t('directory.resultCount', { count: shown.length })}
-        {...(searching || status !== 'all' ? { onClearAll: clear } : {})}
-      >
-        <SegmentedControl
-          aria-label={t('directory.status.label')}
-          options={[
-            { value: 'all', label: t('directory.status.all') },
-            { value: 'available', label: t('directory.status.available') },
-            { value: 'comingSoon', label: t('directory.status.comingSoon') },
-          ]}
-          value={status}
-          onValueChange={(value) => setStatus(value as StatusFilter)}
-        />
-      </FilterBar>
+        start={
+          <SegmentedControl
+            aria-label={t('directory.status.label')}
+            options={[
+              { value: 'all', label: t('directory.status.all') },
+              { value: 'available', label: t('directory.status.available') },
+              { value: 'comingSoon', label: t('directory.status.comingSoon') },
+            ]}
+            value={status}
+            onValueChange={(value) => setStatus(value as StatusFilter)}
+          />
+        }
+      />
 
       {found && found.exact && !expanded && found.total > 1 ? (
         <div className="flex flex-wrap items-center gap-3 text-sm text-text-muted">

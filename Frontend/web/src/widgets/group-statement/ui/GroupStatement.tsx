@@ -2,10 +2,7 @@ import type { GroupReportFigures, GroupReportView } from '@books/shared';
 
 import { useGroupReportsTranslation } from '../../../shared/i18n/index.js';
 import { compareMoney, formatDrCr, formatMoney, absMoney } from '../../../shared/lib/money.js';
-import { REPORT_NUM, REPORT_ROW, REPORT_TABLE, REPORT_TH, REPORT_TH_STICKY, REPORT_THEAD, REPORT_WRAP } from '../../../shared/lib/reportTable.js';
-import { Alert, EmptyState } from '../../../shared/ui/index.js';
-
-const ROW_HEAD = 'sticky left-0 z-[1] bg-surface px-3 py-2 text-left';
+import { Alert, EmptyState, Table, TableBody, TableCell, TableColumn, TableHeader, TableRow } from '../../../shared/ui/index.js';
 
 /** M25: a combined statement, one column per company, then adjustments, then the group total. */
 export function GroupStatement({ report }: { report: GroupReportView }) {
@@ -19,12 +16,12 @@ export function GroupStatement({ report }: { report: GroupReportView }) {
   const cells = (f: GroupReportFigures, format = show) => (
     <>
       {f.amounts.map((a, i) => (
-        <td key={report.companies[i]?.id ?? i} className={REPORT_NUM}>
+        <TableCell key={report.companies[i]?.id ?? i} kind="money">
           {format(a)}
-        </td>
+        </TableCell>
       ))}
-      {report.adjustmentCount > 0 ? <td className={REPORT_NUM}>{format(f.adjustment)}</td> : null}
-      <td className={`${REPORT_NUM} font-semibold`}>{format(f.total)}</td>
+      {report.adjustmentCount > 0 ? <TableCell kind="money">{format(f.adjustment)}</TableCell> : null}
+      <TableCell kind="money" className="font-semibold">{format(f.total)}</TableCell>
     </>
   );
   const sections = report.sections.filter((s) => s.rows.length > 0);
@@ -42,70 +39,73 @@ export function GroupStatement({ report }: { report: GroupReportView }) {
       {sections.length === 0 ? (
         <EmptyState title={t('groupReports:report.empty')} />
       ) : (
-        <div className={REPORT_WRAP}>
-          <table className={`${REPORT_TABLE} min-w-[46rem]`}>
-            <caption className="sr-only">{t(`groupReports:tab.${report.kind}`)}</caption>
-            <thead className={REPORT_THEAD}>
-              <tr>
-                <th scope="col" className={`${REPORT_TH_STICKY} min-w-52 text-left`}>
-                  {t('groupReports:col.account')}
-                </th>
-                {report.companies.map((c) => (
-                  <th key={c.id} scope="col" className={`${REPORT_TH} text-right`}>
-                    {c.name}
-                  </th>
-                ))}
-                {report.adjustmentCount > 0 ? (
-                  <th scope="col" className={`${REPORT_TH} text-right`}>
-                    {t('groupReports:tab.adjustments')}
-                  </th>
-                ) : null}
-                <th scope="col" className={`${REPORT_TH} text-right`}>
-                  {t('groupReports:col.group')}
-                </th>
-              </tr>
-            </thead>
-            {sections.map((s) => (
-              <tbody key={s.key}>
-                {signed ? null : (
-                  <tr className="border-t border-border bg-surface-muted">
-                    <th scope="rowgroup" colSpan={report.companies.length + (report.adjustmentCount > 0 ? 3 : 2)} className="px-3 py-2 text-left font-semibold">
-                      {t(`groupReports:section.${s.key}`)}
-                    </th>
-                  </tr>
-                )}
-                {s.rows.map((r) => (
-                  <tr key={r.key} className={REPORT_ROW}>
-                    <th scope="row" className={`${ROW_HEAD} ${r.depth === 0 ? 'font-medium' : 'font-normal'}`}>
-                      <span className="block" style={{ paddingInlineStart: `${r.depth}rem` }}>
-                        {r.labelKey ? t(`reports:statement.${r.labelKey}` as 'reports:statement.row.closingStock', { defaultValue: r.name }) : r.name}
-                      </span>
-                    </th>
-                    {cells(r)}
-                  </tr>
-                ))}
-                {signed ? null : (
-                  <tr className="border-t border-border-strong font-semibold">
-                    <th scope="row" className={ROW_HEAD}>
-                      {t('groupReports:col.total')}
-                    </th>
-                    {cells(s.total)}
-                  </tr>
-                )}
-              </tbody>
-            ))}
-            <tbody>
-              {report.results.map((r) => (
-                <tr key={r.key} className="border-t border-border-strong bg-surface-muted font-semibold">
-                  <th scope="row" className="sticky left-0 z-[1] bg-surface-muted px-3 py-2 text-left">
-                    {t(`groupReports:result.${r.key}`)}
-                  </th>
-                  {cells(r, formatMoney)}
-                </tr>
+        <Table maxHeight="none" className="min-w-[46rem]">
+          <caption className="sr-only">{t(`groupReports:tab.${report.kind}`)}</caption>
+          <TableHeader>
+            <tr>
+              <TableColumn sticky="first" className="min-w-52">
+                {t('groupReports:col.account')}
+              </TableColumn>
+              {report.companies.map((c) => (
+                <TableColumn key={c.id} align="right">
+                  {c.name}
+                </TableColumn>
               ))}
-            </tbody>
-          </table>
-        </div>
+              {report.adjustmentCount > 0 ? (
+                <TableColumn align="right">
+                  {t('groupReports:tab.adjustments')}
+                </TableColumn>
+              ) : null}
+              <TableColumn align="right">
+                {t('groupReports:col.group')}
+              </TableColumn>
+            </tr>
+          </TableHeader>
+          {sections.map((s) => (
+            <TableBody key={s.key}>
+              {signed ? null : (
+                <tr className="bg-surface-muted">
+                  <TableCell
+                    rowHeader
+                    scope="rowgroup"
+                    colSpan={report.companies.length + (report.adjustmentCount > 0 ? 3 : 2)}
+                    className="font-semibold"
+                  >
+                    {t(`groupReports:section.${s.key}`)}
+                  </TableCell>
+                </tr>
+              )}
+              {s.rows.map((r) => (
+                <TableRow key={r.key}>
+                  <TableCell sticky="first" rowHeader className={r.depth === 0 ? 'font-medium' : undefined}>
+                    <span className="block" style={{ paddingInlineStart: `${r.depth}rem` }}>
+                      {r.labelKey ? t(`reports:statement.${r.labelKey}` as 'reports:statement.row.closingStock', { defaultValue: r.name }) : r.name}
+                    </span>
+                  </TableCell>
+                  {cells(r)}
+                </TableRow>
+              ))}
+              {signed ? null : (
+                <TableRow className="font-semibold">
+                  <TableCell sticky="first" rowHeader className="font-semibold">
+                    {t('groupReports:col.total')}
+                  </TableCell>
+                  {cells(s.total)}
+                </TableRow>
+              )}
+            </TableBody>
+          ))}
+          <TableBody>
+            {report.results.map((r) => (
+              <tr key={r.key} className="bg-surface-muted font-semibold">
+                <TableCell sticky="first" rowHeader>
+                  {t(`groupReports:result.${r.key}`)}
+                </TableCell>
+                {cells(r, formatMoney)}
+              </tr>
+            ))}
+          </TableBody>
+        </Table>
       )}
     </div>
   );

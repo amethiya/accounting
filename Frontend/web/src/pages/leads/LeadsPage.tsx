@@ -8,7 +8,7 @@ import { useModuleQuery } from '../../shared/hooks/useModuleData.js';
 import { useLeadsTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
 import { formatMoney } from '../../shared/lib/money.js';
-import { Checkbox, FilterBar, RecordTable, SegmentedControl, StatusChip, col } from '../../shared/ui/index.js';
+import { RecordTable, SegmentedControl, StatusChip, col } from '../../shared/ui/index.js';
 
 const TONE = { open: 'info', won: 'success', lost: 'neutral' } as const;
 
@@ -18,28 +18,27 @@ export function LeadsPage() {
   const navigate = useNavigate();
   const list = useListQueryParams({ allowedSortKeys: [], filterKeys: ['show', 'mine'] });
   const status = list.filters.show ?? 'open';
-  const mine = list.filters.mine === 'yes';
+  const mine = list.filters.mine === 'true';
   const params = { page: list.page, pageSize: list.pageSize, search: list.search || undefined, status, ...(mine ? { mine } : {}) };
   const query = useModuleQuery(['leads', 'list', params], (signal) => listLeads(params, signal));
   return (
     <div className="flex flex-col gap-4">
-      <FilterBar search={{ value: list.searchInput, onChange: list.setSearchInput, placeholder: t('leads:list.search') }} actions={<AddLead />}>
-        <SegmentedControl
-          aria-label={t('leads:field.status')}
-          options={(['open', 'won', 'lost', 'all'] as const).map((v) => ({ value: v, label: t(`leads:status.${v}`) }))}
-          value={status}
-          onValueChange={(v) => list.setFilter('show', v === 'open' ? null : v)}
-        />
-        <label className="flex items-center gap-2 text-sm text-text">
-          <Checkbox checked={mine} onChange={(e) => list.setFilter('mine', e.target.checked ? 'yes' : null)} />
-          {t('leads:list.mine')}
-        </label>
-      </FilterBar>
       <RecordTable<LeadView>
         tableId="leads.list"
         query={query}
         list={list}
         what={t('leads:what')}
+        searchPlaceholder={t('leads:list.search')}
+        toolbarStart={
+          <SegmentedControl
+            aria-label={t('leads:field.status')}
+            options={(['open', 'won', 'lost', 'all'] as const).map((v) => ({ value: v, label: t(`leads:status.${v}`) }))}
+            value={status}
+            onValueChange={(v) => list.setFilter('show', v === 'open' ? null : v)}
+          />
+        }
+        filterFields={[{ type: 'checkbox', name: 'mine', label: t('leads:list.mine') }]}
+        toolbarEnd={<AddLead />}
         emptyTitle={t('leads:list.emptyTitle')}
         emptyBody={t('leads:list.emptyBody')}
         onRowClick={(r) => navigate(`/leads/list/${r.id}`)}

@@ -1,16 +1,16 @@
 import type { StockValuationRow } from '@books/shared';
 import type { ColumnDef } from '@tanstack/react-table';
-import { useId } from 'react';
 import { useMemo } from 'react';
 
-import { GodownSelect } from '../../entities/godown/index.js';
+import { useGodownOptions } from '../../entities/godown/index.js';
 import { CostMissingIcon, QuantityCell, useInventorySummary, useStockValuation } from '../../entities/stock/index.js';
 import { useListQueryParams } from '../../shared/hooks/useListQueryParams.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { enumLabel, useAppTranslation, useInventoryTranslation } from '../../shared/i18n/index.js';
 import { formatDate, isIsoDate, todayIso } from '../../shared/lib/dates.js';
 import { formatMoney, formatRate } from '../../shared/lib/money.js';
-import { Alert, DataTable, EmptyState, FilterBar, Input, Label, Pagination, StatusChip } from '../../shared/ui/index.js';
+import { Alert, DataTable, EmptyState, StatusChip, tablePages, TableToolbar } from '../../shared/ui/index.js';
+import type { FilterField } from '../../shared/ui/index.js';
 import { ReportViewer } from '../../widgets/report-viewer/index.js';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -34,8 +34,8 @@ export function StockValuationPage() {
 function StockValuationBody() {
   const { t } = useInventoryTranslation();
   const { t: tr } = useAppTranslation('reports');
-  const asOfId = useId();
   const summary = useInventorySummary();
+  const godowns = useGodownOptions();
   const multiGodown = summary.data?.multiGodown === true;
   const list = useListQueryParams({ allowedSortKeys: [] as const, filterKeys: FILTER_KEYS, defaultPageSize: 50 });
   const today = todayIso();
@@ -101,9 +101,17 @@ function StockValuationBody() {
     ...(search ? [{ label: tr('export.summary.search'), value: search }] : []),
   ];
 
-  const total = data?.total ?? 0;
-  const pageSize = data?.pageSize ?? list.pageSize;
-  const totalPages = Math.max(1, Math.ceil(total / Math.max(1, pageSize)));
+  const filterFields: FilterField[] = [
+    { type: 'date', name: 'asOf', label: t('inventory:stock.asOf'), max: today },
+    {
+      type: 'select',
+      name: 'godownId',
+      hidden: !multiGodown,
+      label: t('inventory:godown.select'),
+      placeholder: t('inventory:godown.all'),
+      options: (godowns.data?.data ?? []).map((g) => ({ value: g.id, label: g.name })),
+    },
+  ];
 
   return (
     <ReportViewer
@@ -125,29 +133,11 @@ function StockValuationBody() {
       error={query.error}
       onRetry={() => void query.refetch()}
       filters={
-        <FilterBar
+        <TableToolbar
           search={{ value: list.searchInput, onChange: list.setSearchInput, placeholder: t('inventory:stock.searchPlaceholder') }}
-          chips={[]}
-          resultCount={t('inventory:docs.list.resultCount', { count: total })}
-        >
-          <div className="flex flex-col gap-1 md:flex-row md:items-center md:gap-2">
-            <Label htmlFor={asOfId}>{t('inventory:stock.asOf')}</Label>
-            <Input
-              id={asOfId}
-              type="date"
-              value={asOf ?? today}
-              max={today}
-              className="h-9 w-full text-sm md:w-40"
-              onChange={(e) => list.setFilter('asOf', e.target.value && e.target.value !== today ? e.target.value : null)}
-            />
-          </div>
-          {multiGodown ? (
-            <div className="flex flex-col gap-1 md:w-48">
-              <Label className="md:sr-only">{t('inventory:godown.select')}</Label>
-              <GodownSelect value={godownId} onChange={(id) => list.setFilter('godownId', id ?? null)} />
-            </div>
-          ) : null}
-        </FilterBar>
+          filters={{ fields: filterFields, values: { asOf, godownId }, onApply: list.setFilters }}
+          resultCount={t('inventory:docs.list.resultCount', { count: data?.total ?? 0 })}
+        />
       }
     >
       <div className="flex flex-col gap-3">
@@ -160,22 +150,13 @@ function StockValuationBody() {
           columns={columns}
           data={data?.rows ?? []}
           loading={query.isLoading}
-          sort={null}
-          onSortChange={() => undefined}
+          pagination={tablePages(data && { ...data, totalPages: Math.ceil(data.total / data.pageSize) }, list)}
           getRowId={(row) => row.itemId}
-          {...(data && data.rows.length > 0 ? { totals: { label: t('inventory:reports.total'), cells: { value: formatMoney(data.totals.value) } } } : {})}
+          {...(data && data.rows.length > 0
+            ? { totals: { label: t('inventory:reports.total'), cells: { value: formatMoney(data.totals.value) } } }
+            : {})}
           emptyState={<EmptyState title={t('inventory:stock.empty.title')} description={t('inventory:stock.empty.body')} />}
         />
-        {total > 0 ? (
-          <Pagination
-            page={list.page}
-            pageSize={pageSize}
-            total={total}
-            totalPages={totalPages}
-            onPageChange={list.setPage}
-            onPageSizeChange={list.setPageSize}
-          />
-        ) : null}
       </div>
     </ReportViewer>
   );

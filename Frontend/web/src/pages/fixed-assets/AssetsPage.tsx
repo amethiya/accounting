@@ -10,7 +10,7 @@ import { useModuleMutation, useModuleQuery } from '../../shared/hooks/useModuleD
 import { useAssetsTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
 import { formatMoney } from '../../shared/lib/money.js';
-import { Alert, Button, Can, Drawer, FilterBar, RecordTable, SegmentedControl, StatCard, StatusChip, col, toast } from '../../shared/ui/index.js';
+import { Alert, Button, Can, Drawer, RecordTable, SegmentedControl, StatCard, StatusChip, col, toast } from '../../shared/ui/index.js';
 
 /** `/fixed-assets/register`: every asset with its cost, depreciation so far and value now. */
 export function AssetsPage() {
@@ -40,9 +40,21 @@ export function AssetsPage() {
         />
         <StatCard tone="success" icon={Wallet} label={t('assets:summary.book')} value={formatMoney(s?.bookValue ?? '0')} loading={summary.isLoading} />
       </div>
-      <FilterBar
-        search={{ value: list.searchInput, onChange: list.setSearchInput, placeholder: t('assets:list.search') }}
-        actions={
+      <RecordTable<AssetView>
+        tableId="assets.register"
+        query={query}
+        list={list}
+        what={t('assets:what')}
+        searchPlaceholder={t('assets:list.search')}
+        toolbarStart={
+          <SegmentedControl
+            aria-label={t('assets:field.status')}
+            options={(['active', 'disposed', 'all'] as const).map((v) => ({ value: v, label: t(`assets:status.${v}`) }))}
+            value={status}
+            onValueChange={(v) => list.setFilter('show', v === 'active' ? null : v)}
+          />
+        }
+        toolbarEnd={
           <Can permission="fixedassets.create">
             <Button type="button" onClick={() => setAdding(true)}>
               <Plus aria-hidden="true" className="h-4 w-4" />
@@ -50,19 +62,6 @@ export function AssetsPage() {
             </Button>
           </Can>
         }
-      >
-        <SegmentedControl
-          aria-label={t('assets:field.status')}
-          options={(['active', 'disposed', 'all'] as const).map((v) => ({ value: v, label: t(`assets:status.${v}`) }))}
-          value={status}
-          onValueChange={(v) => list.setFilter('show', v === 'active' ? null : v)}
-        />
-      </FilterBar>
-      <RecordTable<AssetView>
-        tableId="assets.register"
-        query={query}
-        list={list}
-        what={t('assets:what')}
         emptyTitle={t('assets:list.emptyTitle')}
         emptyBody={t('assets:list.emptyBody')}
         onRowClick={(row) => navigate(`/fixed-assets/register/${row.id}`)}
