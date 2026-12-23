@@ -134,6 +134,12 @@ export function useGroupReportsTranslation() {
 }
 
 /** Namespaces the Ask for help screen reads (T-5304). */
+export const ROLES_NAMESPACES = ['roles', 'common', 'errors'] as const;
+
+export function useRolesTranslation() {
+  return useTranslation(ROLES_NAMESPACES);
+}
+
 export const ASSISTANT_NAMESPACES = ['assistant', 'common', 'errors'] as const;
 
 export function useAssistantTranslation() {

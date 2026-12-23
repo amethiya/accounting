@@ -4,6 +4,7 @@ export * from './branding/index.js';
 export * from './assistant/index.js';
 export * from './budgets/index.js';
 export * from './consolidation/index.js';
+export * from './custom-roles/index.js';
 export * from './client-portal/index.js';
 export * from './company/index.js';
 export * from './dashboard/index.js';

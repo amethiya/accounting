@@ -704,7 +704,15 @@
     "PAYROLL_NET_NEGATIVE": "The deductions of {{name}} are more than the pay. Lower them before approving.",
     "PAYROLL_PAID_OUT": "Undo the payments of this month before reopening it.",
     "PAYROLL_NOTHING_DUE": "There is nothing left to pay here.",
-    "PAYROLL_MONTH_CLOSED": "{{month}} is already approved. Choose a later date, or reopen that month first."
+    "PAYROLL_MONTH_CLOSED": "{{month}} is already approved. Choose a later date, or reopen that month first.",
+    "CUSTOM_ROLE_NAME_TAKEN": "A role with this name already exists. Choose another name.",
+    "CUSTOM_ROLE_VERSION_CONFLICT": "Someone else changed this role. Close this, open it again and repeat your change.",
+    "CUSTOM_ROLE_IN_USE_one": "{{count}} person has this role. Give them another role first.",
+    "CUSTOM_ROLE_IN_USE_other": "{{count}} people have this role. Give them another role first.",
+    "CUSTOM_ROLE_INVITED": "An open invitation gives this role. Cancel the invitation first.",
+    "CUSTOM_ROLE_NEEDED_BY_RULE": "The approval rule \"{{rule}}\" needs this role to approve. Change the rule, or finish the documents waiting on it, first.",
+    "CUSTOM_ROLE_LIMIT": "You can have at most {{max}} roles of your own.",
+    "CLIENT_ROLE_ALWAYS_OFFERED": "The role \"{{role}}\" must stay available, because every company needs someone who manages its users."
   },
   "param": {
     "linkedKind": {

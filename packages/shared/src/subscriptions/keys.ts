@@ -31,7 +31,7 @@ export const PLAN_FEATURES = [
   { key: 'feature.approval_levels', modules: [], blocksReading: false, paths: ['/settings/approval-rules'], built: true },
   { key: 'feature.group_reports', modules: [], blocksReading: true, paths: ['/group-reports'], built: true },
   { key: 'feature.assistant', modules: [], blocksReading: true, paths: ['/ask'], built: true },
-  { key: 'feature.custom_roles', modules: [], blocksReading: false, paths: [], built: false },
+  { key: 'feature.custom_roles', modules: [], blocksReading: false, paths: [], built: true },
   { key: 'feature.itr_papers', modules: [], blocksReading: false, paths: [], built: false },
   { key: 'feature.einvoice', modules: ['einvoice', 'ewaybill'], blocksReading: false, paths: [], built: false },
 ] as const satisfies readonly PlanFeatureDefinition[];

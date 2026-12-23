@@ -172,5 +172,12 @@
     "title": "People",
     "description": "Who can manage this partner.",
     "removeBody": "They can no longer manage {{partner}}. You can give access back later."
+  },
+  "clientRoles": {
+    "title": "Roles your clients can use",
+    "description": "Client companies can give their people only the roles ticked here. People who already have a role keep it.",
+    "always": "Always available, because every company needs someone who manages its users.",
+    "saved": "Roles saved",
+    "save": "Save"
   }
 }

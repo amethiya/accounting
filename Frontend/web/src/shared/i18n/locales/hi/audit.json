@@ -285,7 +285,11 @@
     "company_group_updated": "कंपनी समूह बदला गया",
     "company_group_deleted": "कंपनी समूह हटाया गया",
     "company_group_adjustment_created": "समूह समायोजन जोड़ा गया",
-    "company_group_adjustment_deleted": "समूह समायोजन हटाया गया"
+    "company_group_adjustment_deleted": "समूह समायोजन हटाया गया",
+    "rbac_custom_role_created": "भूमिका बनाई गई",
+    "rbac_custom_role_updated": "भूमिका बदली गई",
+    "rbac_custom_role_deleted": "भूमिका हटाई गई",
+    "rbac_partner_client_roles_changed": "क्लाइंट को दी जाने वाली भूमिकाएँ बदलीं"
   },
   "field": {
     "gstin": "GSTIN",

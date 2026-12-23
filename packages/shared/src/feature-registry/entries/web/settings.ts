@@ -51,7 +51,7 @@ export const settingsEntries: FeatureEntry[] = [
     en: {
       title: 'Users',
       description: 'People who can sign in to this company: invite, change roles and deactivate.',
-      synonyms: ['invite user', 'team members', 'add staff', 'roles', 'add user', 'user list', 'manage users'],
+      synonyms: ['invite user', 'team members', 'add staff', 'add user', 'user list', 'manage users'],
       guide: {
         steps: [
           'Open Settings, then Users.',
@@ -518,6 +518,41 @@ export const settingsEntries: FeatureEntry[] = [
           'अपने काग़ज़ात के लिए छँटी सूची डाउनलोड करने को Export दबाएँ।',
         ],
         tips: ['प्रविष्टियाँ बदली या हटाई नहीं जा सकतीं।'],
+      },
+    },
+  }),
+  webEntry({
+    id: 'web.settings.roles',
+    category: 'settings',
+    route: '/settings/roles',
+    allOf: ['roles.view'],
+    related: ['web.settings.users', 'web.settings.approvalRules'],
+    en: {
+      title: 'Roles',
+      description: 'See what each role allows, and make your own roles for the people in your company.',
+      synonyms: ['custom role', 'make a role', 'copy a role', 'role permissions', 'restrict user access', 'who can see what'],
+      guide: {
+        steps: [
+          'Open Settings, then Roles.',
+          'Find a ready-made role close to what you need and choose Copy.',
+          'Give it a name, then tick or clear what people can do.',
+          'Save, then open Settings, Users and give the role to a person.',
+        ],
+        tips: ['You can only give rights that you have yourself.', 'A change to a role reaches everyone who has it at once.'],
+      },
+    },
+    hi: {
+      title: 'भूमिकाएँ',
+      description: 'देखें हर भूमिका से क्या हो सकता है, और अपनी कंपनी के लोगों के लिए अपनी भूमिकाएँ बनाएँ।',
+      synonyms: ['अपनी भूमिका बनाएँ', 'भूमिका के अधिकार', 'naya role banao', 'role copy karo', 'kaun kya dekh sakta hai'],
+      guide: {
+        steps: [
+          'सेटिंग खोलें, फिर भूमिकाएँ।',
+          'ज़रूरत के करीब की भूमिका ढूँढें और कॉपी करें चुनें।',
+          'नाम दें, फिर तय करें लोग क्या कर सकते हैं।',
+          'सहेजें, फिर सेटिंग में उपयोगकर्ता खोलकर किसी को यह भूमिका दें।',
+        ],
+        tips: ['आप केवल वही अधिकार दे सकते हैं जो आपके पास हैं।', 'भूमिका का बदलाव उसे रखने वाले सभी लोगों पर तुरंत लागू होता है।'],
       },
     },
   }),

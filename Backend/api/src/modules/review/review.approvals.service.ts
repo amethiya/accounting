@@ -147,7 +147,9 @@ async function roleOptions(ctx: RulesCtx): Promise<ApprovalRoleOption[]> {
   const partnerId = await tenancyService.getCompanyPartnerId(ctx.client, ctx.companyId);
   const out: ApprovalRoleOption[] = [];
   for (const route of ['company', 'practice'] as const) {
-    for (const { role, permissionKeys } of await rbacService.listRolesWithKeys(ctx.client, SCOPE_OF_ROUTE[route], partnerId)) {
+    // A firm's own roles are left out: a rule naming one would stop working when the company changes firm.
+    const scope = { scopeType: SCOPE_OF_ROUTE[route], scopeId: route === 'company' ? ctx.companyId : null };
+    for (const { role, permissionKeys } of await rbacService.listRolesWithKeys(ctx.client, scope, partnerId)) {
       const approveModules = ALL_MODULES.filter((m) => permissionKeys.includes(`${m}.approve`));
       if (approveModules.length > 0) out.push({ id: role.id, slug: role.slug, name: role.name, route, approveModules });
     }
@@ -169,6 +171,14 @@ export async function listRules(ctx: RulesCtx): Promise<ApprovalRulesResponse> {
     roleOptions: await roleOptions(ctx),
     managingFirm: managing ? { id: managing.caFirmId, name: managing.caFirmName } : null,
   };
+}
+
+/** M48: what would stop working if this role lost its approval right: the rule, and the modules it must be able to approve. */
+export async function approvalsNeedingRole(client: PoolClient, companyId: string, roleId: string): Promise<{ ruleName: string; modules: string[] }[]> {
+  return (await repo.listNeedingRole(client, companyId, roleId)).map(({ ruleName, documentType }) => {
+    const type = documentType === null ? null : findReviewDocumentType(documentType);
+    return { ruleName, modules: type ? [type.module] : ALL_MODULES };
+  });
 }
 
 /** Every level's role must be able to approve what the rule covers, or documents would wait for ever. */

@@ -2,7 +2,7 @@ import { useCompanySettings } from '../../entities/company-settings/index.js';
 import { useActingContext } from '../../shared/hooks/useActingContext.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 
-export type SettingsSectionKey = 'company' | 'users' | 'access' | 'documents' | 'printing' | 'review' | 'approvals' | 'numbering' | 'features' | 'inventory' | 'language' | 'billing' | 'audit';
+export type SettingsSectionKey = 'company' | 'users' | 'roles' | 'access' | 'documents' | 'printing' | 'review' | 'approvals' | 'numbering' | 'features' | 'inventory' | 'language' | 'billing' | 'audit';
 
 export interface SettingsSection {
   path: string;
@@ -15,6 +15,7 @@ export function useSettingsSections(): readonly SettingsSection[] {
   const { via } = useActingContext();
   const canCompany = usePermission('company.view');
   const canUsers = usePermission('users.view');
+  const canRoles = usePermission('roles.view');
   const canSettings = usePermission('settings.view');
   const canInventory = usePermission('inventory.view');
   const canAudit = usePermission('audit.view');
@@ -27,6 +28,7 @@ export function useSettingsSections(): readonly SettingsSection[] {
   return [
     { path: '/settings/company', key: 'company', show: canCompany },
     { path: '/settings/users', key: 'users', show: canUsers && clientSide },
+    { path: '/settings/roles', key: 'roles', show: canRoles && clientSide },
     { path: '/settings/access', key: 'access', show: canUsers && clientSide },
     { path: '/settings/documents', key: 'documents', show: canSettings },
     { path: '/settings/printing', key: 'printing', show: canSettings },

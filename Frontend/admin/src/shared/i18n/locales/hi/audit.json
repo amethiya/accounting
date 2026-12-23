@@ -231,7 +231,11 @@
     "plans_settings_updated": "बिलिंग सेटिंग्स बदलीं",
     "plans_bill_fee_invoiced": "क्लाइंट के बिल का GST इनवॉइस ड्राफ़्ट बना",
     "website_lead_status_changed": "वेबसाइट अनुरोध की स्थिति बदली",
-    "website_lead_deleted": "वेबसाइट अनुरोध हटाया गया"
+    "website_lead_deleted": "वेबसाइट अनुरोध हटाया गया",
+    "rbac_custom_role_created": "भूमिका बनाई गई",
+    "rbac_custom_role_updated": "भूमिका बदली गई",
+    "rbac_custom_role_deleted": "भूमिका हटाई गई",
+    "rbac_partner_client_roles_changed": "क्लाइंट को दी जाने वाली भूमिकाएँ बदलीं"
   },
   "field": {
     "gstin": "GSTIN",

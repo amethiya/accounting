@@ -15,6 +15,7 @@ import { clientPortalRoutes } from './modules/client-portal/client-portal.routes
 import { clientRequestsRoutes } from './modules/client-requests/client-requests.routes.js';
 import { consolidationRoutes } from './modules/consolidation/consolidation.routes.js';
 import { crmRoutes } from './modules/crm/crm.routes.js';
+import { customRolesRoutes } from './modules/custom-roles/custom-roles.routes.js';
 import { dashboardRoutes } from './modules/dashboard/dashboard.routes.js';
 import { documentsRoutes } from './modules/documents/documents.routes.js';
 import { expensesRoutes } from './modules/expenses/expenses.routes.js';
@@ -115,6 +116,7 @@ export function buildApp(): FastifyInstance {
   void app.register(assistantRoutes, { prefix: API_PREFIX });
   void app.register(budgetsRoutes, { prefix: API_PREFIX });
   void app.register(consolidationRoutes, { prefix: API_PREFIX });
+  void app.register(customRolesRoutes, { prefix: API_PREFIX });
   void app.register(reviewQueueRoutes, { prefix: API_PREFIX });
   void app.register(inventoryRoutes, { prefix: API_PREFIX });
   void app.register(salesRoutes, { prefix: API_PREFIX });

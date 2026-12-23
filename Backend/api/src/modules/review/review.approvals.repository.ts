@@ -54,6 +54,20 @@ export async function listRules(client: PoolClient, companyId: string): Promise<
   return rows.map(toRule);
 }
 
+/** Rules with a level for this role, and documents still waiting on a chain that names it (`null` = every document type). */
+export async function listNeedingRole(client: PoolClient, companyId: string, roleId: string): Promise<{ ruleName: string; documentType: string | null }[]> {
+  const { rows } = await client.query<{ name: string; document_type: string | null }>(
+    `SELECT r.name, r.document_type FROM approval_rules r
+      WHERE r.company_id = $1 AND EXISTS (SELECT 1 FROM approval_rule_steps s WHERE s.company_id = r.company_id AND s.rule_id = r.id AND s.role_id = $2)
+     UNION
+     SELECT COALESCE(i.approval_rule_name, ''), i.document_type::text FROM review_items i
+      WHERE i.company_id = $1 AND i.state = 'submitted' AND i.approval_chain @> jsonb_build_array(jsonb_build_object('roleId', $2::text))
+     ORDER BY 1`,
+    [companyId, roleId],
+  );
+  return rows.map((r) => ({ ruleName: r.name, documentType: r.document_type }));
+}
+
 export async function findRule(client: PoolClient, companyId: string, id: string, lock = false): Promise<ApprovalRuleRow | null> {
   const { rows } = await client.query<RuleDbRow>(`${SELECT} WHERE r.company_id = $1 AND r.id = $2 ${lock ? 'FOR UPDATE OF r' : ''}`, [companyId, id]);
   return rows[0] ? toRule(rows[0]) : null;

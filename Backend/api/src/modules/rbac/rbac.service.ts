@@ -24,6 +24,8 @@ import { allPermissionKeys, SUPPORT_VIEW_KEYS, type PermissionKey } from '../../
  * mutation here invalidates the cache immediately and writes an audit entry.
  */
 
+export type { RoleRow } from './rbac.repository.js';
+
 export type Actor = { userId?: string; ip?: string; requestId?: string };
 
 const KNOWN_PERMISSION_KEYS = new Set<string>(allPermissionKeys());
@@ -41,13 +43,28 @@ export async function listPermissions(): Promise<PermissionRow[]> {
   return rbacRepository.listPermissions();
 }
 
-export async function listRoles(): Promise<RoleRow[]> {
-  return rbacRepository.listRoles();
+/** M48: a role made by a company, a firm or a partner is known only there, and to the platform. */
+export interface RoleViewer {
+  scopeType: ScopeType;
+  companyId: string | null;
+  caFirmId: string | null;
+  partnerId: string | null;
 }
 
-export async function getRoleWithPermissions(roleId: string): Promise<RoleWithPermissions> {
+function isVisibleTo(role: RoleRow, viewer: RoleViewer): boolean {
+  if (viewer.scopeType === 'platform') return true;
+  if (role.ownerCompanyId) return role.ownerCompanyId === viewer.companyId;
+  if (role.ownerCaFirmId) return role.ownerCaFirmId === viewer.caFirmId;
+  return role.partnerId === null || role.partnerId === viewer.partnerId;
+}
+
+export async function listRoles(viewer: RoleViewer): Promise<RoleRow[]> {
+  return (await rbacRepository.listRoles()).filter((role) => isVisibleTo(role, viewer));
+}
+
+export async function getRoleWithPermissions(roleId: string, viewer: RoleViewer): Promise<RoleWithPermissions> {
   const role = await rbacRepository.getRoleById(roleId);
-  if (!role) {
+  if (!role || !isVisibleTo(role, viewer)) {
     throw new AppError('RBAC_ROLE_NOT_FOUND');
   }
   const permissions = await rbacRepository.getRolePermissionKeys(roleId);
@@ -55,12 +72,12 @@ export async function getRoleWithPermissions(roleId: string): Promise<RoleWithPe
 }
 
 /**
- * The scope that OWNS a role, whose administrators may edit it (T-0708). A role
- * carries `partnerId` only, never a scope id: a partner-owned role belongs to
- * that partner, every other (platform-owned) role belongs to platform. A
- * company or firm administrator therefore never owns a role and can never edit one.
+ * The scope that OWNS a role, whose administrators may edit it (T-0708, M48): the
+ * company, CA firm or partner that made it, otherwise the platform.
  */
 function owningScopeOf(role: RoleRow): ScopeRef {
+  if (role.ownerCompanyId) return { scopeType: 'company', scopeId: role.ownerCompanyId };
+  if (role.ownerCaFirmId) return { scopeType: 'ca_firm', scopeId: role.ownerCaFirmId };
   return role.partnerId ? { scopeType: 'partner', scopeId: role.partnerId } : { scopeType: 'platform', scopeId: null };
 }
 
@@ -96,6 +113,10 @@ export async function updateRolePermissions(
   if (role.isSystem) {
     throw new AppError('RBAC_SYSTEM_ROLE_NOT_EDITABLE', { role: role.slug });
   }
+  // M48: a company's or firm's own role is changed through the custom-roles module, which also checks approval rules and the version.
+  if (role.ownerCompanyId || role.ownerCaFirmId) {
+    throw new AppError('RBAC_ROLE_NOT_FOUND');
+  }
 
   const authority = await rbacRepository.authorityKeys(client, actor.userId, owningScopeOf(role).scopeType, owningScopeOf(role).scopeId);
   if (!authority.has('roles.edit')) {
@@ -106,6 +127,26 @@ export async function updateRolePermissions(
     throw new AppError('RBAC_ROLE_EXCEEDS_GRANTOR', { role: role.slug });
   }
 
+  await replaceKeys(client, role, desired);
+
+  await auditInRequest(client, {
+    action: AUDIT_ACTIONS.ROLE_PERMISSIONS_CHANGED,
+    scopeType: role.scopeType,
+    scopeId: null,
+    entityType: 'role',
+    entityId: roleId,
+    summary: { roleSlug: role.slug, permissionKeys: desired },
+  }, actor);
+
+  return { ...role, permissions: [...desired].sort() };
+}
+
+/**
+ * Steps 4 and 5 above, for a role the caller has locked and may edit: keeps an administrator wherever the role is held,
+ * writes the exact key set, and clears the cached rights of everyone holding it after COMMIT.
+ */
+async function replaceKeys(client: PoolClient, role: RoleRow, desired: PermissionKey[]): Promise<void> {
+  const roleId = role.id;
   const assignments = await rbacRepository.lockAssignmentsOfRole(client, roleId);
   const currentKeys = await rbacRepository.getRolePermissionKeysTx(client, roleId);
 
@@ -127,17 +168,6 @@ export async function updateRolePermissions(
   await rbacRepository.replaceRolePermissionsTx(client, roleId, permissionIds);
 
   invalidateCacheForScopesAfterCommit(client, assignments);
-
-  await auditInRequest(client, {
-    action: AUDIT_ACTIONS.ROLE_PERMISSIONS_CHANGED,
-    scopeType: role.scopeType,
-    scopeId: null,
-    entityType: 'role',
-    entityId: roleId,
-    summary: { roleSlug: role.slug, permissionKeys: desired },
-  }, actor);
-
-  return { ...role, permissions: [...desired].sort() };
 }
 
 /**
@@ -202,6 +232,89 @@ export async function assertKeepsAdministrator(
   }
 }
 
+// ------------------------------------------------------- M48 custom roles
+//
+// The rules about names, use in approval rules and what a partner offers live in the custom-roles module; what may be
+// put into a role, and who may do it, is decided here with the same authority check as every other grant.
+
+/** The keys `actorUserId` may put into a role at `scope`: what they hold there, and never more than the built-in roles of that kind have. */
+export async function grantableKeysAt(client: PoolClient, actorUserId: string, scope: ScopeRef): Promise<{ authority: Set<string>; grantable: Set<string> }> {
+  const authority = await rbacRepository.authorityKeys(client, actorUserId, scope.scopeType, scope.scopeId);
+  const ceiling = new Set<string>();
+  for (const { role, permissionKeys } of await rbacRepository.listRolesForScopeType(client, scope.scopeType, null, null)) {
+    if (role.isSystem) permissionKeys.forEach((key) => ceiling.add(key));
+  }
+  return { authority, grantable: new Set([...authority].filter((key) => ceiling.has(key))) };
+}
+
+async function assertMayWriteRole(
+  client: PoolClient,
+  actorUserId: string,
+  scope: ScopeRef,
+  managingKey: PermissionKey,
+  roleName: string,
+  keys: readonly string[],
+): Promise<void> {
+  const { authority, grantable } = await grantableKeysAt(client, actorUserId, scope);
+  if (!authority.has(managingKey)) throw new AppError('RBAC_AUTHORITY_MISSING', { key: managingKey });
+  if (keys.some((key) => !grantable.has(key))) throw new AppError('RBAC_ROLE_EXCEEDS_GRANTOR', { role: roleName });
+}
+
+export interface OwnedRoleInput {
+  name: string;
+  description: string | null;
+  permissionKeys: PermissionKey[];
+}
+
+/** Null when the name is taken. */
+export async function createOwnedRole(
+  client: PoolClient,
+  actorUserId: string,
+  scope: ScopeRef & { scopeId: string },
+  input: OwnedRoleInput & { slug: string; basedOnRoleId: string | null },
+): Promise<RoleRow | null> {
+  await assertMayWriteRole(client, actorUserId, scope, 'roles.create', input.name, input.permissionKeys);
+  const role = await rbacRepository.insertOwnedRole(client, { ...scope, ...input });
+  if (!role) return null;
+  await rbacRepository.replaceRolePermissionsTx(client, role.id, await rbacRepository.getPermissionIdsByKeysTx(client, input.permissionKeys));
+  return role;
+}
+
+/** Locks a role that `scope` itself made. Any other role reads as not found, a built-in one as not editable. */
+export async function lockOwnedRole(client: PoolClient, scope: ScopeRef, roleId: string): Promise<RoleWithPermissions> {
+  const role = await rbacRepository.lockRoleById(client, roleId);
+  if (!role) throw new AppError('RBAC_ROLE_NOT_FOUND');
+  if (role.isSystem) throw new AppError('RBAC_SYSTEM_ROLE_NOT_EDITABLE', { role: role.name });
+  const owner = owningScopeOf(role);
+  if (owner.scopeType !== scope.scopeType || owner.scopeId !== scope.scopeId) throw new AppError('RBAC_ROLE_NOT_FOUND');
+  return { ...role, permissions: await rbacRepository.getRolePermissionKeysTx(client, roleId) };
+}
+
+/** `role` comes from `lockOwnedRole`. The caller must hold everything the role has now and will have. False when the name is taken. */
+export async function updateOwnedRole(client: PoolClient, actorUserId: string, role: RoleWithPermissions, input: OwnedRoleInput): Promise<boolean> {
+  await assertMayWriteRole(client, actorUserId, owningScopeOf(role), 'roles.edit', role.name, [...role.permissions, ...input.permissionKeys]);
+  if (!(await rbacRepository.updateOwnedRole(client, role.id, input.name, input.description))) return false;
+  await replaceKeys(client, role, input.permissionKeys);
+  return true;
+}
+
+/** `role` comes from `lockOwnedRole`, and the caller has checked that nobody holds it. */
+export async function deleteOwnedRole(client: PoolClient, actorUserId: string, role: RoleWithPermissions): Promise<void> {
+  await assertMayWriteRole(client, actorUserId, owningScopeOf(role), 'roles.delete', role.name, role.permissions);
+  await rbacRepository.deleteRole(client, role.id);
+}
+
+/** Built-in roles the partner does not offer its client companies. */
+export async function blockedRoleIds(client: PoolClient, partnerId: string | null): Promise<ReadonlySet<string>> {
+  return new Set(partnerId ? await rbacRepository.listBlockedRoleIds(client, partnerId) : []);
+}
+
+export async function setBlockedRoles(client: PoolClient, actorUserId: string, partnerId: string, roleIds: string[]): Promise<void> {
+  const authority = await rbacRepository.authorityKeys(client, actorUserId, 'partner', partnerId);
+  if (!authority.has('roles.edit')) throw new AppError('RBAC_AUTHORITY_MISSING', { key: 'roles.edit' });
+  await rbacRepository.replaceBlockedRoles(client, partnerId, roleIds, actorUserId);
+}
+
 export interface AssignRoleInput {
   roleId: string;
   scopeType: ScopeType;
@@ -233,7 +346,7 @@ export async function assignRole(
   //      managing key and every key of the role (assertCanManageRoleAt),
   //      resolved from the actor's real DB assignments, never from anything
   //      client-supplied.
-  if (role.scopeType !== input.scopeType) {
+  if (role.scopeType !== input.scopeType || (owningScopeOf(role).scopeType === input.scopeType && owningScopeOf(role).scopeId !== input.scopeId)) {
     throw new AppError('RBAC_ROLE_SCOPE_MISMATCH', { role: role.slug, roleScope: role.scopeType, requestedScope: input.scopeType });
   }
 
@@ -373,14 +486,20 @@ export async function getRolesByIds(client: PoolClient, roleIds: string[]): Prom
   return rbacRepository.getRolesByIdsTx(client, roleIds);
 }
 
-/** M20: every role that exists for a scope type (platform-owned plus `partnerId`'s custom ones) with its permission keys. */
-export async function listRolesWithKeys(client: PoolClient, scopeType: ScopeType, partnerId: string | null): Promise<{ role: RoleRow; permissionKeys: string[] }[]> {
-  return rbacRepository.listRolesForScopeType(client, scopeType, partnerId);
+/** M20: every role usable at a scope, with its permission keys: built-in, `partnerId`'s, and the scope's own (none when `scopeId` is null). */
+export async function listRolesWithKeys(
+  client: PoolClient,
+  scope: ScopeRef,
+  partnerId: string | null,
+): Promise<{ role: RoleRow; permissionKeys: string[] }[]> {
+  return rbacRepository.listRolesForScopeType(client, scope.scopeType, scope.scopeId, partnerId);
 }
 
 export interface AssignableRoleRow {
   role: RoleRow;
   assignable: boolean;
+  /** False when the company's partner does not offer this role (M48). */
+  offered: boolean;
 }
 
 /**
@@ -397,11 +516,13 @@ export async function listAssignableRolesAt(
   partnerId: string | null,
 ): Promise<AssignableRoleRow[]> {
   const authority = await rbacRepository.authorityKeys(client, actorUserId, scope.scopeType, scope.scopeId);
-  const found = await rbacRepository.listRolesForScopeType(client, scope.scopeType, partnerId);
+  const found = await rbacRepository.listRolesForScopeType(client, scope.scopeType, scope.scopeId, partnerId);
+  const blocked = scope.scopeType === 'company' ? await blockedRoleIds(client, partnerId) : new Set<string>();
   const canManage = authority.has(ADMINISTRATOR_KEY);
   return found.map(({ role, permissionKeys }) => ({
     role,
-    assignable: canManage && permissionKeys.every((key) => authority.has(key)),
+    offered: !blocked.has(role.id),
+    assignable: !blocked.has(role.id) && canManage && permissionKeys.every((key) => authority.has(key)),
   }));
 }
 

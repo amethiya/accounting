@@ -60,7 +60,8 @@ export const assignableRole = z.object({
   description: z.string().nullable(),
   isSystem: z.boolean(),
   assignable: z.boolean(),
-  reason: z.literal('EXCEEDS_GRANTOR').optional(),
+  /** `NOT_OFFERED`: the company's partner does not offer this role (M48). */
+  reason: z.enum(['EXCEEDS_GRANTOR', 'NOT_OFFERED']).optional(),
 });
 export type AssignableRole = z.infer<typeof assignableRole>;
 export const assignableRoleList = z.array(assignableRole);

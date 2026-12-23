@@ -6,6 +6,7 @@ import { Link, useParams } from 'react-router-dom';
 
 import { PartnerStatusChip, useInvalidatePartners, usePartnerDetail } from '../../entities/partner/index.js';
 import { BulkAddClientsDrawer } from '../../features/bulk-add-clients/index.js';
+import { ClientRolesCard } from '../../features/edit-client-roles/index.js';
 import { PartnerStatusButton, RenamePartnerDialog } from '../../features/edit-partner/index.js';
 import { ApiError, partnerTeam } from '../../shared/api/index.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
@@ -34,6 +35,7 @@ function PartnerView({ partner }: { partner: PartnerDetail }) {
   const canEdit = usePermission('company.edit');
   const canSeeBrand = usePermission('branding.view');
   const canSeePeople = usePermission('users.view');
+  const canSeeRoles = usePermission('roles.view');
   const canAddClients = usePermission('company.create') && partner.status === 'active';
   const invalidate = useInvalidatePartners();
   const [renaming, setRenaming] = useState(false);
@@ -106,6 +108,7 @@ function PartnerView({ partner }: { partner: PartnerDetail }) {
         />
       </SectionCard>
 
+      {canSeeRoles ? <ClientRolesCard partnerId={partner.id} /> : null}
       {canSeePeople ? (
         <PeopleCard
           team={partnerTeam(partner.id)}

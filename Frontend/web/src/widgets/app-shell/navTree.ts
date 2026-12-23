@@ -114,6 +114,7 @@ export type NavLeafId =
   | 'practiceYearEnd'
   | 'practiceTasks'
   | 'practiceTeam'
+  | 'practiceRoles'
   | 'fixedAssets'
   | 'loans'
   | 'leads'
@@ -371,6 +372,7 @@ export const NAV_SECTIONS: NavSection[] = [
       { id: 'practiceYearEnd', path: '/practice/year-end', icon: CalendarCheck, permission: 'company.view' },
       { id: 'practiceTasks', path: '/practice/tasks', icon: ListTodo, permission: 'tasks.view' },
       { id: 'practiceTeam', path: '/practice/team', permission: 'users.view' },
+      { id: 'practiceRoles', path: '/practice/roles', permission: 'roles.view' },
       { id: 'practiceActivity', path: '/practice/activity', permission: 'audit.view' },
     ],
   },

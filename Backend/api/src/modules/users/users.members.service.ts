@@ -18,7 +18,7 @@ import type { PermissionKey } from '../../db/seeds/permission-matrix.js';
 import { recordOn } from '../audit/audit.service.js';
 import * as authService from '../auth/auth.service.js';
 import * as rbacService from '../rbac/rbac.service.js';
-import type { MemberAssignment, ScopeRef } from '../rbac/rbac.service.js';
+import type { MemberAssignment, RoleRow, ScopeRef } from '../rbac/rbac.service.js';
 import { assertCanAddUser } from '../subscriptions/subscriptions.entitlements.js';
 import { resolveFirmReach } from '../tenancy/tenancy.engagements.service.js';
 import { getPartnerInScope, parseSort, toPaginated } from '../tenancy/tenancy.service.js';
@@ -200,14 +200,14 @@ export async function getMember(client: PoolClient, scope: MemberScope, actorUse
 /** `GET …/assignable-roles` (D10): flagged, never filtered, so the UI can say why an option is off. */
 export async function listAssignableRoles(client: PoolClient, scope: MemberScope, actorUserId: string): Promise<AssignableRole[]> {
   const rows = await rbacService.listAssignableRolesAt(client, actorUserId, scope.ref, scope.partnerId);
-  return rows.map(({ role, assignable }) => ({
+  return rows.map(({ role, assignable, offered }) => ({
     roleId: role.id,
     slug: role.slug,
     name: role.name,
     description: role.description,
     isSystem: role.isSystem,
     assignable,
-    ...(assignable ? {} : { reason: 'EXCEEDS_GRANTOR' as const }),
+    ...(assignable ? {} : { reason: offered ? ('EXCEEDS_GRANTOR' as const) : ('NOT_OFFERED' as const) }),
   }));
 }
 
@@ -230,11 +230,22 @@ async function lockTarget(client: PoolClient, scope: MemberScope, userId: string
   return { assignments, membership };
 }
 
-/** Why a role cannot be assigned in this scope, or null. A role of another scope type or another partner's custom role is not assignable here. */
-export function roleProblem(role: { scopeType: string; partnerId: string | null } | undefined, scope: MemberScope): FieldIssue | null {
+/** Built-in roles this company's partner does not offer (M48). They only stop a role from being newly given. */
+export async function rolesNotOffered(client: PoolClient, scope: MemberScope): Promise<ReadonlySet<string>> {
+  return scope.kind === 'company' ? rbacService.blockedRoleIds(client, scope.partnerId) : new Set();
+}
+
+/**
+ * Why a role cannot be assigned in this scope, or null. A role of another scope type, made by another partner, company or
+ * firm, or not offered by the partner is not assignable here.
+ */
+export function roleProblem(role: RoleRow | undefined, scope: MemberScope, notOffered: ReadonlySet<string>): FieldIssue | null {
   if (!role) return { code: 'NOT_FOUND' };
   if (role.scopeType !== scope.ref.scopeType) return { code: 'NOT_ALLOWED' };
   if (role.partnerId !== null && role.partnerId !== scope.partnerId) return { code: 'NOT_ALLOWED' };
+  const madeBy = role.ownerCompanyId ?? role.ownerCaFirmId;
+  if (madeBy !== null && madeBy !== scope.id) return { code: 'NOT_ALLOWED' };
+  if (notOffered.has(role.id)) return { code: 'NOT_ALLOWED' };
   return null;
 }
 
@@ -269,14 +280,16 @@ export async function setMemberRoles(
   if (assignments.length === 0) throw new AppError('USERS_MEMBER_ALREADY_DEACTIVATED');
 
   const found = new Map((await rbacService.getRolesByIds(client, body.roleIds)).map((role) => [role.id, role]));
+  const held = new Set(assignments.map((a) => a.roleId));
+  // Someone who already has a role the partner stopped offering may keep it.
+  const notOffered = new Set([...(await rolesNotOffered(client, scope))].filter((id) => !held.has(id)));
   const issues: Record<string, FieldIssue[]> = {};
   body.roleIds.forEach((roleId, index) => {
-    const problem = roleProblem(found.get(roleId), scope);
+    const problem = roleProblem(found.get(roleId), scope, notOffered);
     if (problem) issues[`roleIds.${index}`] = [problem];
   });
   if (Object.keys(issues).length > 0) rejectRoles(issues);
 
-  const held = new Set(assignments.map((a) => a.roleId));
   const wanted = new Set(body.roleIds);
   for (const roleId of body.roleIds) {
     if (held.has(roleId)) continue;
@@ -338,11 +351,12 @@ export async function reactivateMember(
   const requested = body.roleIds ?? membership.previousRoleIds;
   const found = new Map((await rbacService.getRolesByIds(client, requested)).map((role) => [role.id, role]));
 
+  const notOffered = await rolesNotOffered(client, scope);
   const restore: string[] = [];
   const skipped: string[] = [];
   const issues: Record<string, FieldIssue[]> = {};
   requested.forEach((roleId, index) => {
-    const problem = roleProblem(found.get(roleId), scope);
+    const problem = roleProblem(found.get(roleId), scope, notOffered);
     if (!problem) restore.push(roleId);
     else if (explicit) issues[`roleIds.${index}`] = [problem];
     else skipped.push(roleId);

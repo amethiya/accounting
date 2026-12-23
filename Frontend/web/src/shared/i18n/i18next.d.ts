@@ -6,6 +6,7 @@ import type auth from './locales/en/auth.json';
 import type banking from './locales/en/banking.json';
 import type assistant from './locales/en/assistant.json';
 import type budgets from './locales/en/budgets.json';
+import type roles from './locales/en/roles.json';
 import type groupReports from './locales/en/groupReports.json';
 import type bookImport from './locales/en/bookImport.json';
 import type billing from './locales/en/billing.json';
@@ -82,6 +83,7 @@ declare module 'i18next' {
       requests: typeof requests;
       assistant: typeof assistant;
       budgets: typeof budgets;
+      roles: typeof roles;
       groupReports: typeof groupReports;
       audit: typeof audit;
       projects: typeof projects;

@@ -58,6 +58,11 @@ export const AUDIT_ACTIONS = {
   ROLE_ASSIGNED: 'rbac.role_assigned',
   ROLE_REVOKED: 'rbac.role_revoked',
   ROLE_PERMISSIONS_CHANGED: 'rbac.role.permissions_changed',
+  // M48 — custom roles. Entity type `role` (`partner` for the last).
+  CUSTOM_ROLE_CREATED: 'rbac.custom_role_created',
+  CUSTOM_ROLE_UPDATED: 'rbac.custom_role_updated',
+  CUSTOM_ROLE_DELETED: 'rbac.custom_role_deleted',
+  PARTNER_CLIENT_ROLES_CHANGED: 'rbac.partner_client_roles_changed',
   COMPANY_CREATED: 'tenancy.company_created',
   COMPANY_SWITCHED: 'tenancy.company_switched',
   COMPANY_UPDATED: 'tenancy.company_updated',

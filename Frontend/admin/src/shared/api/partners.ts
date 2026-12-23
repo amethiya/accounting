@@ -1,6 +1,7 @@
 import {
   bulkClientsResult,
   onboardPartnerResult,
+  partnerClientRoles,
   partnerDetail,
   partnerSlugCheck,
   partnerSummaryList,
@@ -10,6 +11,7 @@ import type {
   BulkClientsResult,
   OnboardPartnerBody,
   OnboardPartnerResult,
+  PartnerClientRoles,
   PartnerDetail,
   PartnerSlugCheck,
   PartnerStatus,
@@ -41,6 +43,15 @@ export async function onboardPartner(body: OnboardPartnerBody): Promise<OnboardP
 
 export async function updatePartner(id: string, body: { name?: string; status?: PartnerStatus }): Promise<void> {
   await apiFetch<unknown>(`/partners/${id}`, { method: 'PATCH', body });
+}
+
+/** M48: built-in roles and whether the partner offers them to its client companies. */
+export async function getPartnerClientRoles(partnerId: string, signal?: AbortSignal): Promise<PartnerClientRoles> {
+  return partnerClientRoles.parse(await apiFetch<unknown>(`/partners/${partnerId}/client-roles`, withSignal(signal)));
+}
+
+export async function setPartnerClientRoles(partnerId: string, blockedRoleIds: string[]): Promise<PartnerClientRoles> {
+  return partnerClientRoles.parse(await apiFetch<unknown>(`/partners/${partnerId}/client-roles`, { method: 'PUT', body: { blockedRoleIds } }));
 }
 
 // --------------------------------------------------------------- clients

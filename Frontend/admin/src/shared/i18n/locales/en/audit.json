@@ -231,7 +231,11 @@
     "plans_settings_updated": "Billing settings edited",
     "plans_bill_fee_invoiced": "GST invoice drafted for a client's bill",
     "website_lead_status_changed": "Website request status changed",
-    "website_lead_deleted": "Website request deleted"
+    "website_lead_deleted": "Website request deleted",
+    "rbac_custom_role_created": "Role made",
+    "rbac_custom_role_updated": "Role changed",
+    "rbac_custom_role_deleted": "Role deleted",
+    "rbac_partner_client_roles_changed": "Roles offered to clients changed"
   },
   "field": {
     "gstin": "GSTIN",

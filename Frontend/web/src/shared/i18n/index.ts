@@ -35,6 +35,7 @@ export {
   useProjectsTranslation,
   useAccountingTranslation,
   useAssistantTranslation,
+  useRolesTranslation,
   useBudgetsTranslation,
   useGroupReportsTranslation,
   useBookImportTranslation,

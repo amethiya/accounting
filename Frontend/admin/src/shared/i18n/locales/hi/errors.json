@@ -194,7 +194,8 @@
     "BILLING_HOUSE_COMPANY_INVALID": "अपनी किसी चालू कंपनी को चुनें।",
     "BILLING_FEE_ALREADY_INVOICED": "बिल {{number}} का इनवॉइस पहले से है। सूची फिर से लोड करें।",
     "BILLING_FEE_CLIENT_STATE_MISSING": "{{client}} का राज्य नहीं भरा है। उस कंपनी की प्रोफ़ाइल में भरें: GST निकालने के लिए यह ज़रूरी है।",
-    "WEBSITE_LEAD_NOT_FOUND": "यह अनुरोध अब मौजूद नहीं है।"
+    "WEBSITE_LEAD_NOT_FOUND": "यह अनुरोध अब मौजूद नहीं है।",
+    "CLIENT_ROLE_ALWAYS_OFFERED": "भूमिका \"{{role}}\" उपलब्ध रहनी चाहिए, क्योंकि हर कंपनी को अपने उपयोगकर्ता संभालने वाला कोई चाहिए।"
   },
   "client": {
     "unknown": "कुछ गड़बड़ हुई। कृपया फिर कोशिश करें।",

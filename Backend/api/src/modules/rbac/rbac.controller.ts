@@ -33,13 +33,18 @@ export async function listPermissions(_request: FastifyRequest, reply: FastifyRe
   return reply.status(HTTP_STATUS.OK).send(rows);
 }
 
-export async function listRoles(_request: FastifyRequest, reply: FastifyReply) {
-  const rows = await rbacService.listRoles();
+function viewerFrom(request: FastifyRequest): rbacService.RoleViewer {
+  if (!request.tenancy) throw new AppError('TENANCY_SCOPE_REQUIRED');
+  return request.tenancy;
+}
+
+export async function listRoles(request: FastifyRequest, reply: FastifyReply) {
+  const rows = await rbacService.listRoles(viewerFrom(request));
   return reply.status(HTTP_STATUS.OK).send(rows);
 }
 
 export async function getRole(request: FastifyRequest<{ Params: RoleParams }>, reply: FastifyReply) {
-  const role = await rbacService.getRoleWithPermissions(request.params.roleId);
+  const role = await rbacService.getRoleWithPermissions(request.params.roleId, viewerFrom(request));
   return reply.status(HTTP_STATUS.OK).send(role);
 }
 
@@ -62,6 +67,10 @@ export async function assignRole(request: FastifyRequest<{ Params: UserParams; B
   const pg = request.pg;
   // This route can bring someone new into a company or firm, so it counts against the plan like an invitation does.
   const checkPlan = async (): Promise<void> => {
+    if (scopeType === 'company' && scopeId) {
+      const blocked = await rbacService.blockedRoleIds(pg, await tenancyService.getCompanyPartnerId(pg, scopeId));
+      if (blocked.has(roleId)) throw new AppError('USERS_ROLE_NOT_ASSIGNABLE');
+    }
     if ((scopeType !== 'company' && scopeType !== 'ca_firm') || !scopeId) return;
     const held = await rbacService.listAssignmentsAt(pg, { scopeType, scopeId }, request.params.userId);
     if (held.length === 0) await assertCanAddUser(pg, { kind: scopeType, id: scopeId });

@@ -110,7 +110,7 @@ Rules in force: one module at a time, no PO stop between modules (decision 2026-
 | M23 | [[Integrations]] — Sharing — WhatsApp link and email | Invoices built, in review | 27+ | M5, M16 |
 | M24 | [[AI Assistant]] — AI assistant | Done (T-5304) | 27+ | M9 |
 | M37 | [[Mobile App]] — Mobile app | Planned | 27+ | M3, M5, M9, M12, M40 |
-| M48 | [[Custom Roles]] — Custom roles and partner role policy | Planned | 27+ | M0.2, M26 |
+| M48 | [[Custom Roles]] — Custom roles and partner role policy | Done (T-5305) | 27+ | M0.2, M26 |
 
 ## Tier 4: ERP extensions
 

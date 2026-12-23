@@ -232,6 +232,15 @@ export const ERROR_CATALOG = {
     en: 'This role is already assigned to the user in this scope.',
   },
 
+  // M48 — custom roles
+  CUSTOM_ROLE_NAME_TAKEN: { code: C.CONFLICT, status: 409, en: 'A role with this name already exists here.' },
+  CUSTOM_ROLE_VERSION_CONFLICT: { code: C.CONFLICT, status: 409, en: 'Someone else changed this role. Reload it and try again.' },
+  CUSTOM_ROLE_IN_USE: { code: C.CONFLICT, status: 409, en: '{{count}} people have this role. Give them another role first.' },
+  CUSTOM_ROLE_INVITED: { code: C.CONFLICT, status: 409, en: 'An open invitation gives this role. Cancel the invitation first.' },
+  CUSTOM_ROLE_NEEDED_BY_RULE: { code: C.CONFLICT, status: 409, en: 'The approval rule "{{rule}}" needs this role to approve. Change the rule, or finish the documents waiting on it, first.' },
+  CUSTOM_ROLE_LIMIT: { code: C.CONFLICT, status: 409, en: 'You can have at most {{max}} roles of your own.' },
+  CLIENT_ROLE_ALWAYS_OFFERED: { code: C.CONFLICT, status: 409, en: 'The role "{{role}}" must stay available, because every company needs someone who manages its users.' },
+
   // -------------------------------------------------------------- users
   USERS_MEMBER_NOT_FOUND: { code: C.NOT_FOUND, status: 404, en: 'Member not found.' },
   USERS_MANAGED_BY_CLIENT: {
