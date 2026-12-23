@@ -112,7 +112,8 @@
     "expenses": "खर्च",
     "gst": "GST",
     "reports": "रिपोर्ट",
-    "expense": "खर्च"
+    "expense": "खर्च",
+    "tds": "TDS और TCS"
   },
   "entity": {
     "company": "कंपनी",
@@ -136,7 +137,12 @@
     "user_session": "सत्र",
     "audit_log": "ऑडिट लॉग",
     "ca_firm": "CA फ़र्म",
-    "expense_receipt": "खर्च की रसीद"
+    "expense_receipt": "खर्च की रसीद",
+    "tds_entry": "टैक्स प्रविष्टि",
+    "tds_deposit": "टैक्स भुगतान",
+    "tds_party": "पार्टी का टैक्स प्रकार",
+    "tds_document": "दस्तावेज़",
+    "tds_settings": "TDS सेटिंग"
   },
   "action": {
     "auth_login": "साइन इन किया",
@@ -192,7 +198,17 @@
     "review_returned": "समीक्षा लौटाई",
     "statement_exported": "स्टेटमेंट एक्सपोर्ट किया",
     "statement_txns_posted": "स्टेटमेंट प्रविष्टियाँ पोस्ट कीं",
-    "inventory_valuation_method_set": "स्टॉक मूल्यांकन विधि तय की"
+    "inventory_valuation_method_set": "स्टॉक मूल्यांकन विधि तय की",
+    "tds_settings_updated": "TDS सेटिंग बदली गई",
+    "tds_party_section_set": "पार्टी का टैक्स प्रकार तय हुआ",
+    "tds_document_excluded": "दस्तावेज़ पर टैक्स नहीं माना गया",
+    "tds_document_included": "दस्तावेज़ टैक्स सूची में लौटा",
+    "tds_entry_recorded": "टैक्स दर्ज हुआ",
+    "tds_entry_cancelled": "टैक्स प्रविष्टि रद्द हुई",
+    "tds_deposit_recorded": "टैक्स भुगतान दर्ज हुआ",
+    "tds_deposit_challan_set": "चालान नंबर सहेजे गए",
+    "tds_deposit_cancelled": "टैक्स भुगतान रद्द हुआ",
+    "tds_working_exported": "टैक्स कार्य-फ़ाइल डाउनलोड हुई"
   },
   "field": {
     "gstin": "GSTIN",

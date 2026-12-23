@@ -36,6 +36,8 @@ export const MODULES = [
   'inventory',
   'expenses',
   'gst',
+  // T-4901 (M13): its own key (Q-ROLE-05 A).
+  'tds',
   'einvoice',
   'ewaybill',
   'reports',
@@ -134,6 +136,7 @@ const BOOKS: readonly Module[] = [
   'inventory',
   'expenses',
   'gst',
+  'tds',
   'einvoice',
   'ewaybill',
 ];

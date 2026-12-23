@@ -550,6 +550,7 @@ export async function updateDraftVoucher(
   const current = await lockVoucher(ctx, id);
   assertStatus(current, 'draft', 'edited');
   assertNotOwnedBySource(current.sourceType, opts.viaSourceModule);
+  await runVoucherChangeGuards(ctx, id, 'edit');
   assertVersion(current, expectedVersion);
   const env = await environment(ctx);
   const prepared = await prepare(ctx, env, input, { full: false, dryRun: false });

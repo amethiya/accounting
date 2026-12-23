@@ -45,6 +45,10 @@
         "label": "GST",
         "description": "GST summaries and return-ready figures"
       },
+      "tds": {
+        "label": "TDS and TCS",
+        "description": "Tax deducted on payments and collected on sales"
+      },
       "practice": {
         "label": "Practice",
         "description": "Your clients, review queue and team"
@@ -106,6 +110,9 @@
       "gstHsnSummary": "HSN summary",
       "gstGstr2b": "GSTR-2B match",
       "gstSettings": "GST settings",
+      "tdsOverview": "This quarter",
+      "tdsParties": "Parties and types",
+      "tdsSettings": "TDS settings",
       "practiceClients": "Clients",
       "practiceReview": "Review queue",
       "practiceRequests": "Client requests",

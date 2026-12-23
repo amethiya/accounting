@@ -30,6 +30,7 @@ import { reviewRoutes } from './modules/review/review.routes.js';
 import { salesRoutes } from './modules/sales/sales.routes.js';
 import { settingsRoutes } from './modules/settings/settings.routes.js';
 import { statementRoutes } from './modules/statement/statement.routes.js';
+import { tdsRoutes } from './modules/tds/tds.routes.js';
 import { tenancyEngagementRoutes } from './modules/tenancy/tenancy.engagements.routes.js';
 import { tenancyRoutes } from './modules/tenancy/tenancy.routes.js';
 import { usersRoutes } from './modules/users/users.routes.js';
@@ -103,6 +104,7 @@ export function buildApp(): FastifyInstance {
   void app.register(clientPortalRoutes, { prefix: API_PREFIX });
   void app.register(gstRoutes, { prefix: API_PREFIX });
   void app.register(gstPlatformRoutes, { prefix: API_PREFIX });
+  void app.register(tdsRoutes, { prefix: API_PREFIX });
   void app.register(brandingRoutes, { prefix: API_PREFIX });
   void app.register(brandingPublicRoutes, { prefix: API_PREFIX });
   void app.register(platformAnalyticsRoutes, { prefix: API_PREFIX });

@@ -45,6 +45,10 @@
         "label": "जीएसटी",
         "description": "जीएसटी सारांश और रिटर्न के लिए तैयार आंकड़े"
       },
+      "tds": {
+        "label": "TDS और TCS",
+        "description": "भुगतान पर काटा और बिक्री पर वसूला गया टैक्स"
+      },
       "practice": {
         "label": "प्रैक्टिस",
         "description": "आपके क्लाइंट, समीक्षा कतार और टीम"
@@ -106,6 +110,9 @@
       "gstHsnSummary": "HSN सारांश",
       "gstGstr2b": "GSTR-2B मिलान",
       "gstSettings": "GST सेटिंग्स",
+      "tdsOverview": "यह तिमाही",
+      "tdsParties": "पार्टियाँ और प्रकार",
+      "tdsSettings": "TDS सेटिंग",
       "practiceClients": "क्लाइंट",
       "practiceReview": "समीक्षा कतार",
       "practiceRequests": "क्लाइंट अनुरोध",

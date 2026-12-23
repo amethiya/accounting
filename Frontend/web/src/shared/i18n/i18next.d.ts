@@ -14,6 +14,7 @@ import type inventory from './locales/en/inventory.json';
 import type masters from './locales/en/masters.json';
 import type practice from './locales/en/practice.json';
 import type gst from './locales/en/gst.json';
+import type tds from './locales/en/tds.json';
 import type featureSearch from './locales/en/featureSearch.json';
 import type expenses from './locales/en/expenses.json';
 import type purchase from './locales/en/purchase.json';
@@ -59,6 +60,7 @@ declare module 'i18next' {
       featureSearch: typeof featureSearch;
       reports: typeof reports;
       gst: typeof gst;
+      tds: typeof tds;
       requests: typeof requests;
       audit: typeof audit;
     };

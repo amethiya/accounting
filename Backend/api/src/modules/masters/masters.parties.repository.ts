@@ -353,6 +353,25 @@ export async function findByLedgerIds(client: PoolClient, companyId: string, led
   return rows.map((r) => ({ partyId: r.id, ledgerId: r.ledger_id, name: r.name, type: r.type }));
 }
 
+/** T-4901: what tax deduction needs to know about a party. The PAN falls back to the ten characters a GSTIN carries. */
+export interface PartyTaxIdentityRow {
+  partyId: string;
+  name: string;
+  pan: string | null;
+  ledgerId: string | null;
+  active: boolean;
+}
+
+export async function listTaxIdentities(client: PoolClient, companyId: string, partyIds: string[]): Promise<PartyTaxIdentityRow[]> {
+  if (partyIds.length === 0) return [];
+  const { rows } = await client.query<{ id: string; name: string; pan: string | null; ledger_id: string | null; active: boolean }>(
+    `SELECT id, name, upper(COALESCE(NULLIF(pan, ''), substr(NULLIF(gstin, ''), 3, 10))) AS pan, ledger_id, status = 'active' AS active
+       FROM parties WHERE company_id = $1 AND id = ANY($2::uuid[])`,
+    [companyId, partyIds],
+  );
+  return rows.map((r) => ({ partyId: r.id, name: r.name, pan: r.pan, ledgerId: r.ledger_id, active: r.active }));
+}
+
 /** T-1710: the slim party record the outstanding reports need. */
 export interface ReportPartyRow {
   id: string;

@@ -145,3 +145,10 @@ export type GstT = TFunction<typeof GST_NAMESPACES>;
 export function useGstTranslation() {
   return useTranslation(GST_NAMESPACES);
 }
+
+/** Namespaces the TDS and TCS screens read (T-4902): their own strings, generic actions and error reasons. */
+export const TDS_NAMESPACES = ['tds', 'common', 'errors'] as const;
+
+export function useTdsTranslation() {
+  return useTranslation(TDS_NAMESPACES);
+}

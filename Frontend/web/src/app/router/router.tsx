@@ -66,6 +66,7 @@ const loadSalesRecurring = () => import('../../pages/sales-recurring/index.js');
 const loadSettings = () => import('../../pages/settings/index.js');
 const loadSettingsAccess = () => import('../../pages/settings-access/index.js');
 const loadSettingsAudit = () => import('../../pages/settings-audit/index.js');
+const loadTds = () => import('../../pages/tds/index.js');
 const loadGst = () => import('../../pages/gst/index.js');
 const loadGstGstr1 = () => import('../../pages/gst-gstr1/index.js');
 const loadGstGstr3b = () => import('../../pages/gst-gstr3b/index.js');
@@ -186,6 +187,9 @@ const SettingsPrintPage = page(loadSettings, 'SettingsPrintPage');
 const SettingsReviewPage = page(loadSettings, 'SettingsReviewPage');
 const SettingsAccessPage = page(loadSettingsAccess, 'SettingsAccessPage');
 const SettingsAuditPage = page(loadSettingsAudit, 'SettingsAuditPage');
+const TdsOverviewPage = page(loadTds, 'TdsOverviewPage');
+const TdsPartiesPage = page(loadTds, 'TdsPartiesPage');
+const TdsSettingsPage = page(loadTds, 'TdsSettingsPage');
 const GstCentrePage = page(loadGst, 'GstCentrePage');
 const GstSettingsPage = page(loadGst, 'GstSettingsPage');
 const Gstr1Page = page(loadGstGstr1, 'Gstr1Page');
@@ -763,6 +767,30 @@ const router = createBrowserRouter([
         element: (
           <RequirePermission permission="reports.view">
             <ExpenseCategorySummaryPage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'tds',
+        element: (
+          <RequirePermission permission="tds.view">
+            <TdsOverviewPage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'tds/parties',
+        element: (
+          <RequirePermission permission="tds.view">
+            <TdsPartiesPage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'tds/settings',
+        element: (
+          <RequirePermission permission="tds.view">
+            <TdsSettingsPage />
           </RequirePermission>
         ),
       },

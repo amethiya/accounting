@@ -31,6 +31,10 @@ export const LEDGER_DEFAULT_KEYS = [
   { key: 'rcm_cess_payable', groupKey: 'duties_taxes', name: 'RCM Cess Payable' },
   // T-1909: the cash left to pay after the monthly GST set-off; the challan payment clears it.
   { key: 'gst_cash_payable', groupKey: 'duties_taxes', name: 'GST Payable' },
+  // T-4901 (M13): tax deducted from suppliers and collected from customers, owed to the government until the challan is paid.
+  { key: 'tds_payable', groupKey: 'duties_taxes', name: 'TDS Payable' },
+  { key: 'tcs_payable', groupKey: 'duties_taxes', name: 'TCS Payable' },
+  { key: 'tds_interest', groupKey: 'indirect_expenses', name: 'Interest and Late Fees on TDS/TCS' },
 ] as const satisfies readonly LedgerDefaultDef[];
 
 export type LedgerDefaultKey = (typeof LEDGER_DEFAULT_KEYS)[number]['key'];

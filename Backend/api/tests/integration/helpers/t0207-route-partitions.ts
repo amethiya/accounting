@@ -91,6 +91,10 @@ export const isMastersBankAccountsOrTaxRatesRoute = (r: EnumeratedRoute): boolea
 export const isMastersHsnCodesOrExpenseCategoriesRoute = (r: EnumeratedRoute): boolean =>
   mastersResourcePrefix('hsn-codes')(r) || mastersResourcePrefix('expense-categories')(r);
 
+/** T-4901 - `rbac-matrix-tds-reads.test.ts` and `rbac-matrix-tds-writes.test.ts`, split for the same rate-limit reason. */
+export const isTdsReadRoute = (r: EnumeratedRoute): boolean => r.url.startsWith('/api/v1/tds/') && r.method === 'GET';
+export const isTdsWriteRoute = (r: EnumeratedRoute): boolean => r.url.startsWith('/api/v1/tds/') && r.method !== 'GET';
+
 /**
  * Every partition, in one place — this array IS the coverage contract.
  * Adding a ninth matrix file means adding its predicate here too, or the
@@ -109,4 +113,6 @@ export const ALL_ROUTE_PARTITIONS: RoutePartition[] = [
   { name: 'masters-b (parties/items)', predicate: isMastersPartiesOrItemsRoute },
   { name: 'masters-c (bank-accounts/tax-rates)', predicate: isMastersBankAccountsOrTaxRatesRoute },
   { name: 'masters-d (hsn-codes/expense-categories)', predicate: isMastersHsnCodesOrExpenseCategoriesRoute },
+  { name: 'tds-reads', predicate: isTdsReadRoute },
+  { name: 'tds-writes', predicate: isTdsWriteRoute },
 ];

@@ -10,6 +10,7 @@ import {
   Landmark,
   MessagesSquare,
   Package,
+  Scissors,
   Send,
   Settings,
   Settings2,
@@ -32,6 +33,7 @@ export type NavSectionId =
   | 'accounting'
   | 'reports'
   | 'gst'
+  | 'tds'
   | 'practice'
   | 'settings';
 
@@ -87,6 +89,9 @@ export type NavLeafId =
   | 'gstHsnSummary'
   | 'gstGstr2b'
   | 'gstSettings'
+  | 'tdsOverview'
+  | 'tdsParties'
+  | 'tdsSettings'
   | 'practiceClients'
   | 'practiceReview'
   | 'practiceTeam'
@@ -289,6 +294,16 @@ export const NAV_SECTIONS: NavSection[] = [
       { id: 'gstHsnSummary', path: '/gst/hsn-summary', permission: 'gst.view' },
       { id: 'gstGstr2b', path: '/gst/gstr2b', permission: 'gst.view' },
       { id: 'gstSettings', path: '/gst/settings', icon: Settings2, permission: 'gst.view' },
+    ],
+  },
+  {
+    id: 'tds',
+    icon: Scissors,
+    mode: 'company',
+    items: [
+      { id: 'tdsOverview', path: '/tds', permission: 'tds.view' },
+      { id: 'tdsParties', path: '/tds/parties', permission: 'tds.view' },
+      { id: 'tdsSettings', path: '/tds/settings', icon: Settings2, permission: 'tds.view' },
     ],
   },
   {

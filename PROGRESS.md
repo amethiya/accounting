@@ -23,6 +23,7 @@ Full history: `docs/progress-history.md` · Ticket-level events: `docs/build-log
 - M0.4 Audit log viewer, both portals, step 47: `a7e23cf` (5 of 5 PASS; audit read API with filters, names, detail diff, facets and own-scope RLS (0041); CSV/XLSX export; web Settings > Audit log, document History and practice activity log; admin platform audit viewer; Q-AUD-01/02 built on recommendation, #72–73). Follow-ups: `docs/progress-history.md` (2026-10-29 step 47).
 
 ## In progress
+- M13 TDS and TCS: T-4901 and T-4902 built with tests on branch `claude/project-thread-xdm92d` (migration 0049). Waiting for the combined pull request and a review.
 - Nothing building. Architect tickets for step 20 (T-2001–T-2013, year-end + ITR) are written but uncommitted.
 
 ## Phase 2 (deferred by PO, 2026-10-29)

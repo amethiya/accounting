@@ -23,6 +23,7 @@ export {
   useAccountingTranslation,
   useCompanyTranslation,
   useGstTranslation,
+  useTdsTranslation,
   useInventoryTranslation,
   useAppTranslation,
   useMastersTranslation,

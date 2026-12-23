@@ -256,7 +256,7 @@ Status verified against `Backend/api/src/modules`, `Frontend/web/src`, `Frontend
 | M10 | Dashboard and KPIs | T2 | **Partial** (shell placeholder only) | M9 |
 | M11 | Year-end closing and carry-forward | T1 | Not started | M3, M9 |
 | M12 | GST tax engine and return working data (GSTR-1/3B, HSN, 2B match from uploaded JSON, offline-tool JSON) | T1 | Not started (filing excluded) | M5, M6 |
-| M13 | TDS / TCS | T3 | Not started | M6, M8, M12 |
+| M13 | TDS / TCS | T3 | Built, not merged | M6, M8, M12 |
 | M14 | Inventory (godowns, stock ledger, transfers, adjustments, valuation) | T1 | Not started | M1, M3 |
 | M15 | Imports and exports (smart import, Tally XML, BUSY/Miracle, backups) | T2 | Not started | M3, M9 |
 | M16 | Notifications and reminders (in-app, email via local transport) | T2 | Not started | M40, M5 |

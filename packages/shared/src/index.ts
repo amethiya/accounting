@@ -25,6 +25,7 @@ export * from './settings/number-series.js';
 export * from './audit/index.js';
 export * from './settings/index.js';
 export * from './statement/index.js';
+export * from './tds/index.js';
 export * from './users/index.js';
 export * from './users/invitations.js';
 export * from './validation-codes.js';

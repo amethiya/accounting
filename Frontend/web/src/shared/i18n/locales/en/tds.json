@@ -1,0 +1,289 @@
+{
+  "page": {
+    "title": "TDS and TCS",
+    "what": "tax figures",
+    "recordOther": "Record other tax",
+    "notFiled": "This page keeps the figures and prepares the working file. Paying the tax and filing the return happen on the government's websites.",
+    "description": {
+      "tds": "Tax you hold back when you pay suppliers, and pay to the government for them.",
+      "tcs": "Tax you add when you sell certain goods, and pay to the government."
+    },
+    "noSection": {
+      "tds_one": "{{count}} supplier has bills but no payment type, so its tax cannot be worked out.",
+      "tds_other": "{{count}} suppliers have bills but no payment type, so their tax cannot be worked out.",
+      "tcs_one": "{{count}} customer has invoices and no goods type. Set one only if you sell them goods that need TCS, such as scrap.",
+      "tcs_other": "{{count}} customers have invoices and no goods type. Set one only if you sell them goods that need TCS, such as scrap."
+    },
+    "noSectionLink": "Choose types"
+  },
+  "kind": {
+    "tds": "Deducted (TDS)",
+    "tcs": "Collected (TCS)"
+  },
+  "period": {
+    "kind": "Deducted or collected",
+    "year": "Tax year",
+    "yearOption": "Year {{year}}",
+    "quarter": "Quarter"
+  },
+  "quarter": {
+    "Q1": "Apr to Jun",
+    "Q2": "Jul to Sep",
+    "Q3": "Oct to Dec",
+    "Q4": "Jan to Mar"
+  },
+  "steps": {
+    "record": {
+      "tds": "Deduct",
+      "tcs": "Collect"
+    },
+    "recordHint_one": "{{count}} document left. {{done}} recorded so far.",
+    "recordHint_other": "{{count}} documents left. {{done}} recorded so far.",
+    "toDo": "{{count}} to do",
+    "done": "All done",
+    "pay": "Pay the government",
+    "payHint": "Next payment due {{date}}",
+    "payNone": "Nothing owed for this quarter",
+    "overdue": "Overdue",
+    "due": "To pay",
+    "file": "File Form {{form}}",
+    "fileHint": "Last date for the return. Download the working file and file it outside this app.",
+    "pastDue": "Date passed",
+    "upcoming": "Coming up"
+  },
+  "months": {
+    "none": "No tax",
+    "paid": "Paid",
+    "bar": "{{paid}} paid of {{total}}",
+    "dueOn": "Due {{date}}",
+    "interest": "about {{amount}} interest if paid today"
+  },
+  "col": {
+    "party": "Party",
+    "pan": "PAN",
+    "document": "Document",
+    "section": "Type",
+    "base": "Amount taxed",
+    "rate": "Rate",
+    "tax": "Tax",
+    "date": "Date",
+    "voucher": "Voucher",
+    "state": "Status",
+    "paidOn": "Paid on",
+    "account": "From account",
+    "challan": "Challan",
+    "extra": "Interest and fee",
+    "total": "Total"
+  },
+  "noPan": "No PAN",
+  "pending": {
+    "title": "To record",
+    "description": {
+      "tds": "Bills and expenses where tax is due. Smaller amounts appear once the supplier passes the yearly limit.",
+      "tcs": "Invoices where tax is due from the customer."
+    },
+    "empty": "Nothing to record for this quarter",
+    "emptyHint": "Documents show up here as soon as tax is due on them.",
+    "record": "Record",
+    "exclude": "No tax",
+    "excluded_one": "{{count}} document marked as no tax",
+    "excluded_other": "{{count}} documents marked as no tax",
+    "include": "Bring back"
+  },
+  "entries": {
+    "title": {
+      "tds": "Tax deducted",
+      "tcs": "Tax collected"
+    },
+    "description": "Tick the entries you have paid to the government, then record the payment.",
+    "pay": "Record payment",
+    "payChosen_one": "Record payment of {{tax}} ({{count}} entry)",
+    "payChosen_other": "Record payment of {{tax}} ({{count}} entries)",
+    "empty": "No tax recorded in this quarter yet"
+  },
+  "deposits": {
+    "title": "Paid to the government",
+    "description": "Each payment and its challan numbers.",
+    "empty": "No payments recorded for this quarter yet"
+  },
+  "entryState": {
+    "draft": "Draft",
+    "recorded": "To pay",
+    "depositing": "Payment in draft",
+    "deposited": "Paid",
+    "cancelled": "Cancelled"
+  },
+  "depositState": {
+    "draft": "Draft",
+    "paid": "Paid",
+    "cancelled": "Cancelled"
+  },
+  "exclusionReason": {
+    "not_covered": "This kind of payment is not taxed",
+    "declaration": "The party gave a no-tax declaration",
+    "exempt_party": "The party is exempt, such as the government",
+    "already_deducted": "Tax was already handled elsewhere",
+    "other": "Another reason"
+  },
+  "exclude": {
+    "title": "No tax on this document?",
+    "description": "{{party}} {{number}} will leave the list. You can bring it back later.",
+    "reason": "Why",
+    "confirm": "Mark as no tax"
+  },
+  "openVoucher": "Open voucher",
+  "draftNext": "It counts once the voucher is approved.",
+  "saveDraft": "Save as draft",
+  "record": {
+    "title": {
+      "tds": "Record tax deducted",
+      "tcs": "Record tax collected"
+    },
+    "forDocument": "{{party}}, {{number}}, {{date}}",
+    "manual": {
+      "tds": "For tax on something that has no bill here, such as an advance.",
+      "tcs": "For tax on something that has no invoice here."
+    },
+    "base": {
+      "tds": "Amount before GST",
+      "tcs": "Amount with GST"
+    },
+    "baseHint": {
+      "tds": "Tax is worked out on this amount.",
+      "tcs": "Tax is worked out on this amount."
+    },
+    "date": {
+      "tds": "Date deducted",
+      "tcs": "Date collected"
+    },
+    "certificate": "The party gave a lower-rate certificate",
+    "certNumber": "Certificate number",
+    "certRate": "Rate on the certificate (%)",
+    "note": "Note (optional)",
+    "taxAt": "Tax at {{rate}}",
+    "noPan": "Higher rate, because this party has no PAN.",
+    "panRule": "A higher rate is used if the party has no PAN.",
+    "effect": {
+      "tds": "You will owe the supplier this much less, and owe it to the government.",
+      "tcs": "The customer will owe you this much more, and you owe it to the government."
+    },
+    "confirm": "Record tax",
+    "done": "{{tax}} tax recorded",
+    "draftDone": "Draft saved for {{tax}} tax",
+    "matched": "The bill now shows only what is left to pay.",
+    "error": {
+      "party": "Choose a party",
+      "section": "Choose a type",
+      "date": "Choose a date from {{from}} to today",
+      "base": "Enter an amount",
+      "certNumber": "Enter the certificate number",
+      "certRate": "Enter the rate"
+    }
+  },
+  "pay": {
+    "title": "Record tax payment",
+    "description": "Pay on the government's website first, then record it here. This does not move any money.",
+    "date": "Date paid",
+    "ledger": "Paid from",
+    "interest": "Late interest",
+    "interestHint": "Worked out at 1.5% a month when late. You can change it.",
+    "fee": "Late fee",
+    "feeHint": "Leave empty if none.",
+    "bsr": "BSR code",
+    "serial": "Challan number",
+    "challanHint": "7 digits, on the payment receipt. You can add it later.",
+    "totalFor_one": "Total paid, for {{count}} entry with {{tax}} tax",
+    "totalFor_other": "Total paid, for {{count}} entries with {{tax}} tax",
+    "confirm": "Record payment",
+    "done": "Payment of {{total}} recorded",
+    "draftDone": "Draft saved for a payment of {{total}}",
+    "noAccounts": "Your bank and cash accounts could not be loaded.",
+    "error": {
+      "ledger": "Choose an account",
+      "date": "Choose a date from {{from}} to today",
+      "bsr": "The BSR code has 7 digits",
+      "serial": "The challan number has up to 5 digits"
+    }
+  },
+  "challan": {
+    "button": "Challan",
+    "title": "Challan numbers",
+    "description": "Copy these from the payment receipt. The return needs them.",
+    "missing": "Not added",
+    "save": "Save",
+    "done": "Challan numbers saved"
+  },
+  "cancel": {
+    "button": "Cancel entry",
+    "entryTitle": "Cancel this tax entry?",
+    "entryHint": "Its voucher is taken out of the books and the document returns to the list.",
+    "depositTitle": "Cancel this payment?",
+    "depositHint": "Its voucher is taken out of the books and the tax shows as unpaid again. No money is moved.",
+    "reason": "Reason",
+    "confirm": "Cancel it",
+    "keep": "Keep it",
+    "done": "Cancelled"
+  },
+  "parties": {
+    "title": "Parties and tax types",
+    "what": "parties",
+    "description": {
+      "tds": "Say what you pay each supplier for. The rate and the yearly limit follow from that.",
+      "tcs": "Say what you sell to each customer, only for goods that need TCS."
+    },
+    "section": {
+      "tds": "What you pay them for",
+      "tcs": "What you sell them"
+    },
+    "sectionFor": "Type for {{party}}",
+    "choose": "Choose a type",
+    "notSet": "Not set",
+    "total": "Total this year",
+    "saved": "Saved for {{party}}",
+    "empty": "No parties with documents this year",
+    "emptyHint": {
+      "tds": "Suppliers appear here once a bill or an unpaid expense is posted.",
+      "tcs": "Customers appear here once an invoice is posted."
+    }
+  },
+  "settings": {
+    "title": "TDS and TCS settings",
+    "description": "Details the quarterly return asks for.",
+    "card": "Your business as tax deductor",
+    "cardHint": "These go on the working file.",
+    "tan": "TAN",
+    "tanHint": "The 10-character tax deduction number, for example PNEA12345B.",
+    "tanError": "A TAN has 4 letters, 5 digits and 1 letter",
+    "name": "Person responsible",
+    "designation": "Their position",
+    "save": "Save",
+    "saved": "Settings saved",
+    "readOnly": "You can view these settings but not change them."
+  },
+  "export": {
+    "button": "Download working file",
+    "title": "Form {{form}} working file, {{quarter}} of {{year}}",
+    "description": "An Excel file with your details, payments and every tax entry. It is for preparing the return and is not filed anywhere.",
+    "confirm": "Download",
+    "failed": "The file could not be downloaded",
+    "problem": {
+      "tan_one": "Your TAN is not entered",
+      "tan_other": "Your TAN is not entered",
+      "pending_one": "{{count}} document still has tax to record",
+      "pending_other": "{{count}} documents still have tax to record",
+      "draft_one": "{{count}} draft entry is left out",
+      "draft_other": "{{count}} draft entries are left out",
+      "owed_one": "{{count}} month has tax not yet paid",
+      "owed_other": "{{count}} months have tax not yet paid",
+      "pan_one": "{{count}} party has no PAN",
+      "pan_other": "{{count}} parties have no PAN",
+      "challan_one": "{{count}} payment has no challan numbers",
+      "challan_other": "{{count}} payments have no challan numbers"
+    }
+  },
+  "match": {
+    "button": "Take off bill",
+    "done": "The bill now shows only what is left to pay",
+    "none": "This bill has nothing left to pay, so there is nothing to take off"
+  }
+}

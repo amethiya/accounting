@@ -993,3 +993,5 @@ Append with: `echo "$(date '+%Y-%m-%d %H:%M') | T-XXXX | backend-dev | build-sta
 2026-10-29 15:06 | T-4712 | reviewer | review-PASS | ACs 1-7 walked in code; D2 writers record entityId=header.id on all 6 pages; web lint (registry 0 issues), shared lint/typecheck, web build, i18n:check green; no live check (PO rule 2026-10-28)
 2026-10-29 | M0.4 | commit-agent | committed a7e23cf | step 47 done
 2026-10-29 | M0.4 | commit-agent | big-decisions-pending-sync | Q-AUD-01 (#72), Q-AUD-02 (#73)
+2026-12-23 | T-4901 | backend | build-done | migration 0049, modules/tds; typecheck, lint, live API checks and integration tests pass
+2026-12-23 | T-4902 | frontend | build-done | /tds screens; typecheck, lint, build, i18n:check, registry check and screen tests pass; no browser check (PO rule); no reviewer verdict yet

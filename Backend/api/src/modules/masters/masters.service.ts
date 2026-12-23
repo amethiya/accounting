@@ -1423,6 +1423,13 @@ export async function listPartiesWithLedgers(client: PoolClient, companyId: stri
   return partiesRepo.listWithLedgers(client, companyId, partyId);
 }
 
+/** T-4901: name, PAN, ledger and active flag of each party, for the tds module. Read-only; absent ids are simply missing. */
+export type PartyTaxIdentity = partiesRepo.PartyTaxIdentityRow;
+
+export async function getPartyTaxIdentities(client: PoolClient, companyId: string, partyIds: string[]): Promise<PartyTaxIdentity[]> {
+  return partiesRepo.listTaxIdentities(client, companyId, partyIds);
+}
+
 /** The control ledger of each party, for a module that posts against a party. Read-only; absent ids are simply missing. */
 export async function getPartyPostingTargets(client: PoolClient, companyId: string, partyIds: string[]): Promise<PartyPostingTarget[]> {
   return partiesRepo.findPostingTargets(client, companyId, partyIds);

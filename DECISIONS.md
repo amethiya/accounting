@@ -1417,3 +1417,15 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-4712 · Removed the synonym "activity log" (en, hi) from `web.settings.audit` — it is the title of `web.practice.activity` and the registry rejects ambiguous phrases; also dropped "edit log" from the history entry for the same reason.
 - T-4712 · "Open in Audit log" uses `range=custom` with no dates (all time) — the default 30-day window would hide older document history.
 - T-4712 · Activity log uses April as the financial-year start for its "This financial year" preset — a firm has no single company settings.
+
+## T-4901
+- T-4901 · New permission module key `tds` with the same roles as the other books modules — closes the TDS part of Q-ROLE-05.
+- T-4901 · Tax due is worked out on read from posted documents — no stored list that can go stale.
+- T-4901 · Deduction is a separate journal matched to the bill — the posted bill stays unchanged and there is one posting path.
+- T-4901 · TCS is on the invoice value with GST, TDS on the value without it — section 394 and the department's guidance.
+- T-4901 · Tax is rounded to the nearest rupee in each entry — it is what gets paid and returned, so the books and the return agree.
+
+## T-4902
+- T-4902 · One page per quarter with three steps instead of a register, a challan list and a return page — the owner is new to tax and needs the next action.
+- T-4902 · Interest is filled in but can be changed — the government's receipt is the final figure.
+- T-4902 · Menu entry of its own next to GST — it is income tax, not GST.
