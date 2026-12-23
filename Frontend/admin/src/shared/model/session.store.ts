@@ -78,14 +78,13 @@ interface SessionState {
    */
   signOut: (reason?: SignOutReasonKey) => void;
   /**
-   * Applies a new token pair from a silent `/auth/refresh` without touching
-   * the rest of the snapshot, and persists the rotated refresh token. `epoch`
+   * Applies a new access token from a silent `/auth/refresh`. `epoch`
    * must be the `sessionEpoch` value read by the caller before it started the
    * refresh request — a mismatch (or `user` already being `null`) means the
    * session moved on while the request was in flight, and the refresh is
    * discarded rather than applied (T-0208 rejection fix).
    */
-  applyRefresh: (tokens: Pick<RefreshResult, 'accessToken' | 'refreshToken'>, epoch: number) => void;
+  applyRefresh: (tokens: Pick<RefreshResult, 'accessToken'>, epoch: number) => void;
   /**
    * Ends THIS tab's session without touching storage: another tab holds (or has cleared) the
    * stored session, so removing it would sign that tab out too (T-0605 D9, review follow-up).
@@ -97,14 +96,12 @@ interface SessionState {
 
 function persistCurrentSnapshot(
   state: Pick<SessionState, 'user' | 'defaultScope' | 'permissions' | 'activeCompanyId'>,
-  refreshToken: string,
 ): void {
   if (!state.user) {
     // No identity to snapshot yet — nothing to persist.
     return;
   }
   const snapshot: StoredSession = {
-    refreshToken,
     user: state.user,
     defaultScope: state.defaultScope,
     permissions: state.permissions,
@@ -138,7 +135,7 @@ export const useSessionStore = create<SessionState>((set, get) => ({
       // new session's snapshot.
       sessionEpoch: state.sessionEpoch + 1,
     }));
-    persistCurrentSnapshot(get(), result.refreshToken);
+    persistCurrentSnapshot(get());
   },
 
   signOut: (reason) => {
@@ -172,7 +169,7 @@ export const useSessionStore = create<SessionState>((set, get) => ({
       // Another tab's different user owns storage now; never overwrite it.
       return;
     }
-    persistCurrentSnapshot(get(), tokens.refreshToken);
+    persistCurrentSnapshot(get());
   },
 
   endLocalSession: () => {

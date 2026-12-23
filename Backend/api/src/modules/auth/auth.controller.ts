@@ -12,18 +12,14 @@ import type {
 } from './auth.schema.js';
 import * as authService from './auth.service.js';
 import { HTTP_STATUS } from '../../common/http.js';
+import { clearRefreshCookie, issueTokens, presentedRefreshToken } from '../../common/session-tokens.js';
 import type { SessionEvent } from '../../lib/session-events.js';
 import { subscribeSessionEvents, unsubscribeSessionEvents } from '../../lib/session-events.js';
-import { ACCESS_TOKEN_TTL_SECONDS, REFRESH_TOKEN_TTL_SECONDS } from '../../lib/tokens.js';
 import { finalizeRequestTransaction } from '../../plugins/tenancy.plugin.js';
 
 /**
- * Translates HTTP ↔ service (HANDOFF §3.1) — no business logic here. Signing
- * the JWT itself is the one thing that legitimately lives at this layer
- * rather than in auth.service.ts: `reply.jwtSign` is a Fastify/@fastify-jwt
- * concept (decorated by plugins/auth.plugin.ts), not a business rule, and
- * keeping it here means auth.service.ts stays testable without a Fastify
- * request/reply pair.
+ * Translates HTTP ↔ service (HANDOFF §3.1) — no business logic here. Signing the access token and handing over the
+ * refresh token are HTTP concerns too: `common/session-tokens.ts`.
  */
 
 function requestMeta(request: FastifyRequest): { userAgent: string | null; ipAddress: string | null; requestId: string } {
@@ -38,13 +34,8 @@ export async function login(request: FastifyRequest<{ Body: LoginBody }>, reply:
   const { email, password, mfaCode, newPassword } = request.body;
   const result = await authService.login(email, password, mfaCode, requestMeta(request), newPassword);
 
-  const accessToken = await reply.jwtSign(result.accessTokenPayload, { expiresIn: ACCESS_TOKEN_TTL_SECONDS });
-
   return reply.status(HTTP_STATUS.OK).send({
-    accessToken,
-    accessTokenExpiresInSeconds: ACCESS_TOKEN_TTL_SECONDS,
-    refreshToken: result.refreshToken,
-    refreshTokenExpiresInSeconds: REFRESH_TOKEN_TTL_SECONDS,
+    ...(await issueTokens(request, reply, result)),
     user: result.user,
     defaultScope: result.defaultScope,
     permissions: result.permissions,
@@ -52,15 +43,9 @@ export async function login(request: FastifyRequest<{ Body: LoginBody }>, reply:
 }
 
 export async function refresh(request: FastifyRequest<{ Body: RefreshBody }>, reply: FastifyReply) {
-  const result = await authService.refresh(request.body.refreshToken, request.log);
-  const accessToken = await reply.jwtSign(result.accessTokenPayload, { expiresIn: ACCESS_TOKEN_TTL_SECONDS });
-
-  return reply.status(HTTP_STATUS.OK).send({
-    accessToken,
-    accessTokenExpiresInSeconds: ACCESS_TOKEN_TTL_SECONDS,
-    refreshToken: result.refreshToken,
-    refreshTokenExpiresInSeconds: REFRESH_TOKEN_TTL_SECONDS,
-  });
+  const { refreshToken, userId } = request.body;
+  const result = await authService.refresh(presentedRefreshToken(request, refreshToken), request.log, userId);
+  return reply.status(HTTP_STATUS.OK).send(await issueTokens(request, reply, result));
 }
 
 export async function logout(request: FastifyRequest, reply: FastifyReply) {
@@ -69,6 +54,7 @@ export async function logout(request: FastifyRequest, reply: FastifyReply) {
   if (auth) {
     await authService.logout(auth.sessionId, auth.userId, requestMeta(request));
   }
+  clearRefreshCookie(request, reply);
   return reply.status(HTTP_STATUS.NO_CONTENT).send();
 }
 

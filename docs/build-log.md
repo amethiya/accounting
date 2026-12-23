@@ -1044,3 +1044,5 @@ Append with: `echo "$(date '+%Y-%m-%d %H:%M') | T-XXXX | backend-dev | build-sta
 2026-12-23 | T-5802 | project thread | build-done | monthly fees: a fee for each client, everyone billed in one press; migration 0092; API, shared and screen tests; no reviewer verdict
 2026-12-23 | T-5803 | project thread | build-done | yearly GST return tracker for firms; migration 0093; API, service and screen tests; no reviewer verdict
 2026-12-23 | T-5804 | project thread | build-done | steps and comments on a firm's tasks; migration 0094; API and screen tests; no reviewer verdict
+2026-12-23 | T-5601 | project thread | build-done | sign-in token in an httpOnly cookie for both portals, superseded sessions cannot come back, every HSN row loaded, generated and uploaded files out of git; no migration; not tried in a browser; no reviewer verdict
+2026-12-23 | T-5601 | project thread | build-done | sign-in tried in a browser on both portals: 17 of 17 checks pass (list in the ticket)
