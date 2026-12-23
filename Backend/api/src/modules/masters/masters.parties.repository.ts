@@ -358,6 +358,7 @@ export interface ReportPartyRow {
   id: string;
   name: string;
   gstin: string | null;
+  pan: string | null;
   partyType: 'customer' | 'supplier' | 'both';
   creditDays: number | null;
   email: string | null;
@@ -366,11 +367,11 @@ export interface ReportPartyRow {
 }
 
 export async function listForReports(client: PoolClient, companyId: string, filter: { ids?: string[] | undefined; types?: Array<'customer' | 'supplier' | 'both'> | undefined }): Promise<ReportPartyRow[]> {
-  const { rows } = await client.query<{ id: string; name: string; gstin: string | null; party_type: ReportPartyRow['partyType']; credit_days: number | null; email: string | null; phone: string | null; ledger_id: string | null }>(
-    `SELECT id, name, gstin, party_type::text AS party_type, credit_days, email, phone, ledger_id FROM parties
+  const { rows } = await client.query<{ id: string; name: string; gstin: string | null; pan: string | null; party_type: ReportPartyRow['partyType']; credit_days: number | null; email: string | null; phone: string | null; ledger_id: string | null }>(
+    `SELECT id, name, gstin, pan, party_type::text AS party_type, credit_days, email, phone, ledger_id FROM parties
       WHERE company_id = $1 AND ($2::uuid[] IS NULL OR id = ANY($2::uuid[])) AND ($3::text[] IS NULL OR party_type::text = ANY($3::text[]))
       ORDER BY name, id`,
     [companyId, filter.ids ?? null, filter.types ?? null],
   );
-  return rows.map((r) => ({ id: r.id, name: r.name, gstin: r.gstin, partyType: r.party_type, creditDays: r.credit_days, email: r.email, phone: r.phone, ledgerId: r.ledger_id }));
+  return rows.map((r) => ({ id: r.id, name: r.name, gstin: r.gstin, pan: r.pan, partyType: r.party_type, creditDays: r.credit_days, email: r.email, phone: r.phone, ledgerId: r.ledger_id }));
 }

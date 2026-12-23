@@ -63,7 +63,7 @@ export async function companyGuard(request: FastifyRequest): Promise<void> {
   requireCompanyScope(request);
 }
 
-function accountingCtx(request: FastifyRequest): { rc: RequestCtx; ctx: AccountingCtx } {
+export function accountingCtx(request: FastifyRequest): { rc: RequestCtx; ctx: AccountingCtx } {
   const rc = requireCompanyScope(request);
   return {
     rc,
@@ -82,8 +82,15 @@ async function requireKey(rc: RequestCtx, key: PermissionKey): Promise<void> {
 }
 
 /** Profit figures (HANDOFF 5.3, Q-RPT-01 A): the same key pair the reports access table applies to the profit reports. */
-async function requireProfitFigureKeys(rc: RequestCtx): Promise<void> {
+export async function requireProfitFigureKeys(rc: RequestCtx): Promise<void> {
   for (const key of PROFIT_FIGURE_KEYS) await requireKey(rc, key);
+}
+
+/** T-2001 D8: whether to show profit amounts, for a route that still answers without them. */
+export async function hasProfitFigureKeys(rc: RequestCtx): Promise<boolean> {
+  const scope = permissionScopeOf(rc.tenancy);
+  const effective = await rbacService.getEffectivePermissions(rc.auth.userId, scope.scopeType, scope.scopeId);
+  return PROFIT_FIGURE_KEYS.every((key) => effective.includes(key));
 }
 
 /** The review engine's context (T-1001): resolves the caller's permissions against the ADMITTING assignment. */
@@ -99,7 +106,7 @@ async function reviewCtxOf(request: FastifyRequest, rc: RequestCtx): Promise<rev
 }
 
 /** What the policy gates (T-1002 D3/D4) need: the company and the admitting assignment. */
-function policyCtxOf(rc: RequestCtx): reviewService.PolicyCtx {
+export function policyCtxOf(rc: RequestCtx): reviewService.PolicyCtx {
   return { client: rc.pg, companyId: rc.companyId, via: rc.tenancy.via };
 }
 

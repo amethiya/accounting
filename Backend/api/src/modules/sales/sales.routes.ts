@@ -4,6 +4,7 @@ import { salesInvoicesRoutes } from './sales.invoices.routes.js';
 import { salesOrdersRoutes } from './sales.orders.routes.js';
 import { salesPdfRoutes } from './sales.pdf.routes.js';
 import { salesRecurringRoutes } from './sales.recurring.routes.js';
+import './sales.year-end-check.js';
 import type { FastifyPluginAsyncZod } from '../../common/http.js';
 
 /**

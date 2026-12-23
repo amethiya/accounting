@@ -39,6 +39,7 @@ import {
 } from '@books/shared';
 import { Decimal } from 'decimal.js';
 
+import { peekLedgerDefaults } from './accounting.ledger-defaults.js';
 import * as reports from './accounting.reports.repository.js';
 import * as repo from './accounting.repository.js';
 import { reviewHeads } from './accounting.review.js';
@@ -600,6 +601,11 @@ function isZeroRow(a: Amounts): boolean {
   return a.opening.isZero() && a.debit.isZero() && a.credit.isZero() && a.closing.isZero();
 }
 
+/** T-2004: posted debit and credit per ledger in a range; a ledger without movement is absent. */
+export async function ledgerMovements(ctx: AccountingCtx, range: { dateFrom: string; dateTo: string }): Promise<Map<string, { debit: string; credit: string }>> {
+  return reports.movementByLedger(ctx.client, ctx.companyId, { from: range.dateFrom, to: range.dateTo });
+}
+
 /**
  * The per-ledger opening, movement and closing of a range inside one FY, exactly as the trial balance shows them
  * (same FY rules, same Masters openings, debit positive). Shared by the trial balance and the cash flow (T-1705 D4)
@@ -670,6 +676,14 @@ export async function trialBalance(ctx: AccountingCtx, query: TrialBalanceQuery)
   let priorPnl: Decimal | null = null;
   if (!isFirstFy) {
     priorPnl = (await priorYearsPnl(ctx, ledgers, fy.startDate, pnlOpenings)).minus(stockOpening.minus(s0));
+    // T-2002 D6: what earlier closes transferred out of the P&L sits in the appropriation ledger. Fold it into this row, so
+    // only this year's own transfer (if the year is closed) shows on the ledger's line.
+    const id = await appropriationLedgerId(ctx);
+    const a = id === null ? undefined : ledgerAmounts.get(id);
+    if (id !== null && a) {
+      priorPnl = priorPnl.plus(a.opening);
+      ledgerAmounts.set(id, { ...a, opening: ZERO, closing: a.debit.minus(a.credit) });
+    }
   }
 
   // The group tree, with ledger amounts rolled up.
@@ -846,7 +860,7 @@ async function priorYearsPnl(ctx: AccountingCtx, ledgers: mastersService.ReportL
 }
 
 /** True when `groupId` is `rootId` or sits anywhere beneath it. */
-function groupInSubtree(groups: mastersService.ReportGroup[], groupId: string, rootId: string): boolean {
+export function groupInSubtree(groups: mastersService.ReportGroup[], groupId: string, rootId: string): boolean {
   const byId = new Map(groups.map((g) => [g.id, g]));
   let cursor: string | null = groupId;
   for (let hops = 0; cursor !== null && hops < 64; hops += 1) {
@@ -854,6 +868,11 @@ function groupInSubtree(groups: mastersService.ReportGroup[], groupId: string, r
     cursor = byId.get(cursor)?.parentId ?? null;
   }
   return false;
+}
+
+/** T-2002 D6: the ledger the year-end close moves profit through; null until the first close. */
+async function appropriationLedgerId(ctx: AccountingCtx): Promise<string | null> {
+  return (await peekLedgerDefaults(ctx, ['pnl_appropriation'])).pnl_appropriation?.id ?? null;
 }
 
 /** D7 and D8: the stock warnings every statement carries. */
@@ -1367,7 +1386,9 @@ export async function balanceSheet(ctx: AccountingCtx, query: BalanceSheetQuery)
   const cols: BalanceSheetColumn[] = [];
   for (const date of dates) cols.push(await balanceSheetColumn(ctx, b, ledgers, groups, stockGroupId, date, stock));
 
-  const tree = treeOf(groups, ledgers);
+  // T-2002 D6: the appropriation ledger is not listed under Reserves & Surplus; its balance is a line of the P&L A/c block.
+  const appropriationId = await appropriationLedgerId(ctx);
+  const tree = treeOf(groups, ledgers.filter((l) => l.id !== appropriationId));
   const keyOf = new Map(Object.entries(systemGroups).map(([key, id]) => [id, key]));
   const rootsOf = (nature: 'asset' | 'liability', order: string[]): mastersService.ReportGroup[] =>
     groups
@@ -1393,16 +1414,20 @@ export async function balanceSheet(ctx: AccountingCtx, query: BalanceSheetQuery)
 
   const previousYears = cols.map((c) => c.previousYears);
   const currentPeriod = cols.map((c) => c.currentPeriod);
-  const profitTotal = addCols(previousYears, currentPeriod);
+  const transferred = cols.map((c) => (appropriationId === null ? ZERO : (c.balances.get(appropriationId) ?? ZERO)).negated());
+  const profitTotal = sumCols([previousYears, currentPeriod, transferred], n);
   const difference = cols.map((c) => c.difference);
 
   const liabilityRows: FinancialStatementRow[] = [...liabilities.rows];
-  if (query.showZero || !colsZero(profitTotal) || !colsZero(previousYears)) {
+  if (query.showZero || !colsZero(profitTotal) || !colsZero(previousYears) || !colsZero(transferred)) {
     liabilityRows.push(syntheticRow('pnl-account', 'Profit & Loss A/c', 'row.profitLossAccount', 'liability', 0, profitTotal));
     if (query.showZero || !colsZero(previousYears)) {
       liabilityRows.push(syntheticRow('pnl-previous', 'Previous years', 'row.profitLossPriorYears', 'liability', 1, previousYears, 'pnl-account'));
     }
     liabilityRows.push(syntheticRow('pnl-current', 'Current period', 'row.profitLossCurrentPeriod', 'liability', 1, currentPeriod, 'pnl-account'));
+    if (!colsZero(transferred)) {
+      liabilityRows.push(syntheticRow('pnl-transferred', 'Transferred to capital / reserves', 'row.profitLossTransferred', 'liability', 1, transferred, 'pnl-account'));
+    }
   }
   // The opening-balance difference sits on the side its sign falls, per column.
   const differenceDebit = maxZero(difference);

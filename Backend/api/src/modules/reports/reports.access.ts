@@ -72,6 +72,8 @@ export const REPORT_ACCESS: Record<ReportKey, Row> = {
   stock_valuation: stockValuation,
   brs: banking,
   cheque_register: banking,
+  statement_category_summary: rule('statement.view'),
+  interest_charges_summary: profit,
 };
 
 const DUE_DATES_SIDE_KEY = { receivable: 'sales.view', payable: 'purchase.view' } as const satisfies Record<string, PermissionKey>;

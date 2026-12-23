@@ -624,3 +624,12 @@ export async function listPayableSettlementBases(client: PoolClient, companyId: 
     status: r.status, partyAmount: r.grand_total, adjustments: '0.00',
   }));
 }
+
+/** T-2003: draft expenses dated in the range, for the year-end checklist. */
+export async function listDraftIdsInRange(client: PoolClient, companyId: string, from: string, to: string): Promise<string[]> {
+  const { rows } = await client.query<{ id: string }>(
+    `SELECT id FROM expenses WHERE company_id = $1 AND status = 'draft' AND date BETWEEN $2::date AND $3::date`,
+    [companyId, from, to],
+  );
+  return rows.map((r) => r.id);
+}

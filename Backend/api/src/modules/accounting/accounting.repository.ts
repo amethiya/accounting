@@ -473,7 +473,10 @@ function mapFy(row: { id: string; start_date: string; end_date: string; label: s
   return { id: row.id, startDate: row.start_date, endDate: row.end_date, label: row.label, token, status: row.status };
 }
 
-/** Inserts the FY if absent (concurrent callers are safe) and returns it. */
+/**
+ * Inserts the FY if absent (concurrent callers are safe) and returns it. FOR KEY SHARE makes a dated write wait for a
+ * year-end close in progress (T-2002) and then see the closed year; it does not make writers wait for each other.
+ */
 export async function ensureFinancialYearRow(
   client: PoolClient,
   companyId: string,
@@ -485,7 +488,7 @@ export async function ensureFinancialYearRow(
     [companyId, fy.startDate, fy.endDate, fy.label],
   );
   const { rows } = await client.query<{ id: string; start_date: string; end_date: string; label: string; status: 'open' | 'closed' }>(
-    `SELECT ${FY_COLUMNS} FROM financial_years WHERE company_id = $1 AND start_date = $2`,
+    `SELECT ${FY_COLUMNS} FROM financial_years WHERE company_id = $1 AND start_date = $2 FOR KEY SHARE`,
     [companyId, fy.startDate],
   );
   return mapFy(rows[0]!, fy.token);

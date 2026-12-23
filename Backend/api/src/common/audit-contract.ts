@@ -137,6 +137,9 @@ export const AUDIT_ACTIONS = {
   ACCOUNTING_VOUCHER_REVERSED: 'accounting.voucher_reversed',
   ACCOUNTING_BOOKS_START_CHANGED: 'accounting.books_start_changed',
   ACCOUNTING_PERIOD_LOCK_CHANGED: 'accounting.period_lock_changed',
+  // T-2002 - year-end. Entity `financial_year`. The summary carries the lock change, so no separate lock event is written.
+  ACCOUNTING_YEAR_CLOSED: 'accounting.year_closed',
+  ACCOUNTING_YEAR_REOPENED: 'accounting.year_reopened',
   // T-1204 - inventory documents. Entity `stock_transfer` / `stock_adjustment`. Summaries carry number, date and line count, never line detail.
   INVENTORY_STOCK_TRANSFER_CREATED: 'inventory.stock_transfer.created',
   INVENTORY_STOCK_TRANSFER_UPDATED: 'inventory.stock_transfer.updated',
@@ -238,6 +241,8 @@ export const AUDIT_ACTIONS = {
   // T-1701 - reports. Entity `report`, id = report key: summary carries format, row count and filter summary, never row content. The payment actions are used from T-1712 (entity `payment_reminder` / `payment_follow_up`).
   REPORT_EXPORTED: 'report.exported',
   REPORT_PRINTED: 'report.printed',
+  // T-2005 - entity `itr_pack`, id = export id: summary carries the year, provisional, sections, sha256 and size, never figures.
+  REPORT_ITR_PACK_EXPORTED: 'report.itr_pack_exported',
   PAYMENT_REMINDER_QUEUED: 'payment.reminder.queued',
   PAYMENT_REMINDER_SENT: 'payment.reminder.sent',
   PAYMENT_REMINDER_FAILED: 'payment.reminder.failed',
