@@ -1,14 +1,15 @@
 import { describe, expect, it } from 'vitest';
 
-import { INDIAN_STATES } from './indian-states.js';
+import { COMPANY_STATES, INDIAN_STATES, PARTY_STATES, PLACE_OF_SUPPLY_CODES } from './indian-states.js';
 
 /**
  * T-0311/WP-A/D7 — data shape only. `packages/shared` has no company/tenant
  * concept to exercise, so this is a plain unit test, not an integration one.
  */
-describe('INDIAN_STATES (T-0311 D7)', () => {
-  it('has exactly 36 entries', () => {
-    expect(INDIAN_STATES).toHaveLength(36);
+describe('INDIAN_STATES (T-0311 D7, T-1301 D6)', () => {
+  it('has exactly 39 entries: 36 states and union territories plus the special codes 96, 97 and 99', () => {
+    expect(INDIAN_STATES).toHaveLength(39);
+    expect(INDIAN_STATES.filter((s) => s.kind === 'special').map((s) => s.code)).toEqual(['96', '97', '99']);
   });
 
   it('every code is a unique, exactly-two-digit string', () => {
@@ -25,12 +26,22 @@ describe('INDIAN_STATES (T-0311 D7)', () => {
     expect(codes).toEqual(sorted);
   });
 
-  it('excludes the special non-state codes 96, 97 and 99, and legacy code 25 (open question #43)', () => {
-    const codes = new Set(INDIAN_STATES.map((s) => s.code));
-    expect(codes.has('96')).toBe(false);
-    expect(codes.has('97')).toBe(false);
-    expect(codes.has('99')).toBe(false);
-    expect(codes.has('25')).toBe(false);
+  it('excludes the superseded codes 25 and 28 (Q-GST-09 A)', () => {
+    const codes = INDIAN_STATES.map((s) => s.code);
+    expect(codes).not.toContain('25');
+    expect(codes).not.toContain('28');
+  });
+
+  it('offers a company real states only, a party 96 and 97 too, and never 99', () => {
+    const companyCodes = COMPANY_STATES.map((s) => s.code);
+    expect(companyCodes).toHaveLength(36);
+    for (const special of ['96', '97', '99']) expect(companyCodes).not.toContain(special);
+
+    for (const codes of [PARTY_STATES.map((s) => s.code), PLACE_OF_SUPPLY_CODES]) {
+      expect(codes).toHaveLength(38);
+      expect(codes).toEqual(expect.arrayContaining(['96', '97']));
+      expect(codes).not.toContain('99');
+    }
   });
 
   it('every name is non-empty and unique', () => {

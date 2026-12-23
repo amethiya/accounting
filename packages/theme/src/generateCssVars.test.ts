@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { fixtureBrand } from './__fixtures__/fixtureBrand.js';
 import { assertBrand } from './brand.js';
 import { generateCssVars, toCssText, toThemeStylesheet } from './generateCssVars.js';
-import { COLOR_TOKENS } from './tokens/semantic.js';
+import { COLOR_TOKENS, colorVarName } from './tokens/semantic.js';
 
 // `packages/theme` ships no brand values of its own (T-0311 WP-F) — these tests
 // exercise the mechanism (`assertBrand`, `generateCssVars`, `toThemeStylesheet`)
@@ -80,7 +80,7 @@ describe('toThemeStylesheet', () => {
       // Match the declaration exactly (`<varName>:`), not as a substring of a
       // longer variable name — e.g. `--color-surface:` must not also count
       // `--color-surface-muted:` or `--color-surface-elevated:`.
-      const declaration = `--color-${token.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}:`;
+      const declaration = `${colorVarName(token)}:`;
       const occurrences = css.split(declaration).length - 1;
       expect(occurrences, `${declaration} should appear once per mode block`).toBe(2);
     }

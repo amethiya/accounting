@@ -1,13 +1,14 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { RequireAuth } from './RequireAuth.js';
 import { LoginPage } from '../../pages/login/LoginPage.js';
 import { useSessionStore } from '../../shared/model/session.store.js';
-import { TestProviders } from '../../shared/testing/renderTestUtils.js';
+import { loadTestStrings } from '../../shared/testing/loadTestStrings.js';
 import { testAuthSuccess, jsonResponse, resetSessionForTest } from '../../shared/testing/sessionTestUtils.js';
+import { TranslatedTestProviders } from '../../shared/testing/TranslatedTestProviders.js';
 
 /**
  * T-0208 ticket test list — "Post-login redirect": a deep link while signed
@@ -15,6 +16,8 @@ import { testAuthSuccess, jsonResponse, resetSessionForTest } from '../../shared
  * original path, not `/`.
  */
 describe('post-login redirect', () => {
+  beforeAll(() => loadTestStrings('auth'));
+
   beforeEach(() => {
     resetSessionForTest();
   });
@@ -25,7 +28,7 @@ describe('post-login redirect', () => {
 
   function renderApp(initialPath: string) {
     render(
-      <TestProviders>
+      <TranslatedTestProviders>
         <MemoryRouter initialEntries={[initialPath]}>
           <Routes>
             <Route path="/login" element={<LoginPage />} />
@@ -47,7 +50,7 @@ describe('post-login redirect', () => {
             />
           </Routes>
         </MemoryRouter>
-      </TestProviders>,
+      </TranslatedTestProviders>,
     );
   }
 

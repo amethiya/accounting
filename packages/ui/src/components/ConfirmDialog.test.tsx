@@ -1,9 +1,10 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { ConfirmDialog } from './ConfirmDialog.js';
+import { renderWithText } from '../testing/renderWithText.js';
 
 function Example({ onConfirm }: { onConfirm: () => void | Promise<void> }) {
   const [open, setOpen] = useState(true);
@@ -22,7 +23,7 @@ function Example({ onConfirm }: { onConfirm: () => void | Promise<void> }) {
 
 describe('ConfirmDialog', () => {
   it('sends initial focus to Cancel', async () => {
-    render(<Example onConfirm={() => {}} />);
+    renderWithText(<Example onConfirm={() => {}} />);
     await waitFor(() => expect(screen.getByRole('button', { name: 'Cancel' })).toHaveFocus());
   });
 
@@ -30,7 +31,7 @@ describe('ConfirmDialog', () => {
     const user = userEvent.setup();
     let resolveConfirm!: () => void;
     const onConfirm = vi.fn(() => new Promise<void>((resolve) => (resolveConfirm = resolve)));
-    render(<Example onConfirm={onConfirm} />);
+    renderWithText(<Example onConfirm={onConfirm} />);
 
     const confirmButton = screen.getByRole('button', { name: 'Deactivate' });
     await user.click(confirmButton);

@@ -1,12 +1,13 @@
-import { act, render, screen, waitFor } from '@testing-library/react';
+import { act, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
 import { ToastProvider } from './Toast.js';
 import { toast } from '../lib/toastStore.js';
+import { renderWithText } from '../testing/renderWithText.js';
 
 describe('ToastProvider / toast', () => {
   it('renders a queued toast with its tone and auto-dismisses after its duration', async () => {
-    render(<ToastProvider duration={50} />);
+    renderWithText(<ToastProvider duration={50} />);
 
     act(() => {
       toast({ tone: 'success', title: 'Customer saved', description: 'Acme Traders was created.' });
@@ -19,7 +20,7 @@ describe('ToastProvider / toast', () => {
   });
 
   it('can be dismissed via the close button', async () => {
-    render(<ToastProvider duration={60000} />);
+    renderWithText(<ToastProvider duration={60000} />);
     act(() => {
       toast({ tone: 'danger', title: 'Save failed' });
     });
