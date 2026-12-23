@@ -95,7 +95,7 @@ Status re-verified against the code on 2026-10-22 (M14, M5, M6, M7 updated 2026-
 | M24 | [AI assistant](ai-assistant/v2.md) | T3 | Built in the combined pull request, not merged | M9 | — |
 | M25 | [Multi-company consolidation](consolidation/v2.md) | T4 | Built in the combined pull request, not merged | M9 | — |
 | M26 | [Subscriptions and entitlements](subscriptions-entitlements/v2.md) | T2 | Built in the combined pull request, not merged | M0.3, M4, M39 | M43, M44, M46, M48 |
-| M27 | [Branding and white-label](branding-white-label/v2.md) | T2 | Done (branding only; no custom domains or SSL) | M0.5 | M44 |
+| M27 | [Branding and white-label](branding-white-label/v3.md) | T2 | v2 done; v3 (own web address, phone app) built, not merged | M0.5 | M44 |
 | M28 | [Fixed assets](fixed-assets/v2.md) | T4 | Built in the combined pull request, not merged | M3 | — |
 | M29 | [CRM — lead and customer pipeline](crm/v2.md) | T4 | Built in the combined pull request, not merged | M1, M5 | — |
 | M30 | [Loan and EMI tracker](loan-emi-tracker/v2.md) | T4 | Built in the combined pull request, not merged | M3, M2 | — |

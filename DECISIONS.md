@@ -1681,3 +1681,9 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - M46 · Counted in our own table, no outside analytics service — customer activity stays in our database.
 - M46 · A firm is "quiet" after 14 days without use — long enough to skip a holiday week.
 - M46 · The home page's area cards show only to people who see no numbers — they repeat the menu.
+
+## T-5601 (white labelling)
+- T-5601 · One app for every firm, brand chosen by address or by the firm being worked in — a copy per firm would have to be updated one by one.
+- T-5601 · Two DNS records, one for ownership and one for the route — a firm can't claim a domain it does not own.
+- T-5601 · Three failed daily checks before an address is dropped — a short DNS fault must not break links.
+- T-5601 · The phone keeps the firm's look after sign-out, the web does not — a phone belongs to one person, a computer is often shared.
