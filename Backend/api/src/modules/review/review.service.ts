@@ -32,6 +32,7 @@ import type { PermissionKey } from '../../db/seeds/permission-matrix.js';
 import { recordOn } from '../audit/audit.service.js';
 import * as rbacService from '../rbac/rbac.service.js';
 import * as settingsService from '../settings/settings.service.js';
+import { assertDocumentChangeAllowed } from '../subscriptions/subscriptions.entitlements.js';
 import * as tenancyService from '../tenancy/tenancy.service.js';
 
 export { registerReviewAdapter } from './review.registry.js';
@@ -104,6 +105,10 @@ export async function requireAuthorKey(ctx: ReviewCtx, adapter: ReviewAdapter, a
 }
 
 export const keyOf = (adapter: Pick<ReviewAdapter, 'module'>, action: 'create' | 'edit' | 'delete' | 'approve'): string => `${adapter.module}.${action}`;
+
+/** Review routes declare only `company.view`, so the plan check of the document's own module runs here (T-2202). */
+const assertPlanAllows = (ctx: ReviewCtx, adapter: Pick<ReviewAdapter, 'module'>): Promise<void> =>
+  assertDocumentChangeAllowed(ctx.client, ctx.companyId, ctx.via, adapter.module);
 
 export function isReviewSide(ctx: Pick<ReviewCtx, 'via'>): boolean {
   return ctx.via.scopeType === 'company' || ctx.via.scopeType === 'ca_firm';
@@ -301,6 +306,7 @@ export async function submit(ctx: ReviewCtx, body: SubmitReviewBody): Promise<{ 
     if (!isReviewSide(ctx)) throw new AppError('REVIEW_ADMISSION_NOT_ALLOWED');
     const adapter = getReviewAdapter(body.documentType);
     await requireAuthorKey(ctx, adapter, 'create', body.documentId);
+    await assertPlanAllows(ctx, adapter);
 
     await repo.lockDocument(ctx.client, ctx.companyId, body.documentType, body.documentId);
     const existing = await repo.findByDocument(ctx.client, ctx.companyId, body.documentType, body.documentId, true);
@@ -363,6 +369,7 @@ export async function withdraw(ctx: ReviewCtx, itemId: string, body: WithdrawRev
   return withReviewErrors(async () => {
     const { item: probe, adapter } = await lockedItem(ctx, itemId);
     await requireAuthorKey(ctx, adapter, 'create', probe.documentId);
+    await assertPlanAllows(ctx, adapter);
     const item = await lockItem(ctx, probe);
     assertState(item, ['submitted'], 'withdraw');
     if (item.submittedBy !== ctx.actor.userId) throw new AppError('REVIEW_WITHDRAW_NOT_SUBMITTER');
@@ -415,6 +422,7 @@ export async function approveOne(
   return withReviewErrors(async () => {
     const { item: probe, adapter } = await lockedItem(ctx, itemId);
     requireKey(ctx, keyOf(adapter, 'approve'));
+    await assertPlanAllows(ctx, adapter);
     if (body.confirmed !== true) throw new AppError('REVIEW_NOT_CONFIRMED');
     const item = await lockItem(ctx, probe);
     await assertReviewer(ctx, item);
@@ -462,6 +470,7 @@ export async function reject(ctx: ReviewCtx, itemId: string, body: RejectReviewB
   return withReviewErrors(async () => {
     const { item: probe, adapter } = await lockedItem(ctx, itemId);
     requireKey(ctx, keyOf(adapter, 'approve'));
+    await assertPlanAllows(ctx, adapter);
     const comment = (body.comment ?? '').trim();
     if (comment.length === 0) throw new AppError('REVIEW_COMMENT_REQUIRED');
     const item = await lockItem(ctx, probe);
@@ -501,6 +510,7 @@ export async function discard(ctx: ReviewCtx, itemId: string, body: DiscardRevie
     const { item: probe, adapter } = await lockedItem(ctx, itemId);
     await requireAuthorKey(ctx, adapter, 'edit', probe.documentId);
     if (adapter.numbering === 'on_submit') requireKey(ctx, keyOf(adapter, 'delete'));
+    await assertPlanAllows(ctx, adapter);
     const item = await lockItem(ctx, probe);
     assertState(item, ['draft', 'returned'], 'discard');
     assertVersion(item, body.expectedVersion);

@@ -7,6 +7,7 @@ import * as service from './expenses.recurring.service.js';
 import { AppError } from '../../common/errors.js';
 import * as reviewService from '../review/review.service.js';
 import * as settingsService from '../settings/settings.service.js';
+import { assertDocumentChangeAllowed } from '../subscriptions/subscriptions.entitlements.js';
 import * as tenancyService from '../tenancy/tenancy.service.js';
 
 /**
@@ -21,7 +22,7 @@ export interface DueRef {
   ownerUserId: string;
 }
 
-export type ProfileOutcome = 'generated' | 'nothing_due' | 'skipped_feature_off' | 'paused_owner_no_access' | 'paused_generation_failed';
+export type ProfileOutcome = 'generated' | 'nothing_due' | 'skipped_feature_off' | 'skipped_plan' | 'paused_owner_no_access' | 'paused_generation_failed';
 
 async function inTransaction<T>(pool: Pool, work: (client: PoolClient) => Promise<T>): Promise<T> {
   const client = await pool.connect();
@@ -72,6 +73,14 @@ export async function processProfile(pool: Pool, ref: DueRef): Promise<ProfileOu
       return 'paused_owner_no_access';
     }
 
+    // A stopped plan, or one without this feature, skips the profile without pausing it: paying is enough to carry on.
+    try {
+      await assertDocumentChangeAllowed(client, ref.companyId, ctx.via, 'expenses');
+    } catch (err) {
+      if (err instanceof AppError) return 'skipped_plan';
+      throw err;
+    }
+
     try {
       const { generated } = await service.attempt(client, () => service.generateDue(ctx, row.id, { upTo: today }));
       return generated.length > 0 ? 'generated' : 'nothing_due';
@@ -89,6 +98,7 @@ export async function runScan(pool: Pool): Promise<Record<ProfileOutcome | 'erro
     generated: 0,
     nothing_due: 0,
     skipped_feature_off: 0,
+    skipped_plan: 0,
     paused_owner_no_access: 0,
     paused_generation_failed: 0,
     errored: 0,

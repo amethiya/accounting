@@ -518,9 +518,8 @@ export async function updateCompany(
     if (!engaged) throw new AppError('TENANCY_MANAGING_FIRM_NOT_ENGAGED');
   }
 
-  if (patch.status === 'active') await assertCanReactivateCompany(client, companyId);
-
   if (currentTenancy.companyId === companyId) {
+    if (patch.status === 'active') await assertCanReactivateCompany(client, companyId);
     updated = await withCompanyDbErrors(() => repo.updateCompany(client, companyId, patch));
     auditScope = { scopeType: 'company', scopeId: companyId };
   } else {
@@ -528,6 +527,8 @@ export async function updateCompany(
     // separate allow/deny branch on `myAdminScope`.
     const adminScope = await actingAdminScope(client, userId, currentTenancy);
     if (!adminScope) throw companyForbidden();
+    // After the reach check, and only for the partner's own company: the update below refuses any other without a reason.
+    if (patch.status === 'active') await assertCanReactivateCompany(client, companyId, adminScope.scopeType === 'partner' ? adminScope.partnerId : undefined);
     const vars =
       adminScope.scopeType === 'platform'
         ? { scopeType: 'platform' as const, companyId: null, partnerId: null }

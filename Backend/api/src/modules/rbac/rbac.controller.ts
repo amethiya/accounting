@@ -59,12 +59,14 @@ export async function assignRole(request: FastifyRequest<{ Params: UserParams; B
     throw new AppError('TENANCY_SCOPE_REQUIRED');
   }
   const { roleId, scopeType, scopeId = null } = request.body;
+  const pg = request.pg;
   // This route can bring someone new into a company or firm, so it counts against the plan like an invitation does.
-  if ((scopeType === 'company' || scopeType === 'ca_firm') && scopeId) {
-    const held = await rbacService.listAssignmentsAt(request.pg, { scopeType, scopeId }, request.params.userId);
-    if (held.length === 0) await assertCanAddUser(request.pg, { kind: scopeType, id: scopeId });
-  }
-  const assignment = await rbacService.assignRole(request.pg, request.params.userId, { roleId, scopeType, scopeId }, actorFrom(request));
+  const checkPlan = async (): Promise<void> => {
+    if ((scopeType !== 'company' && scopeType !== 'ca_firm') || !scopeId) return;
+    const held = await rbacService.listAssignmentsAt(pg, { scopeType, scopeId }, request.params.userId);
+    if (held.length === 0) await assertCanAddUser(pg, { kind: scopeType, id: scopeId });
+  };
+  const assignment = await rbacService.assignRole(pg, request.params.userId, { roleId, scopeType, scopeId }, actorFrom(request), undefined, checkPlan);
   return reply.status(HTTP_STATUS.CREATED).send(assignment);
 }
 

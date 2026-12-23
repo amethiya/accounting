@@ -103,6 +103,8 @@
     "waiting": "Your plan starts when bill {{number}} is paid.",
     "byPartner": "Your plan is managed by {{partner}}",
     "byPartnerHint": "Ask them if you need more, or want to change something.",
-    "load": "plan and billing"
+    "load": "plan and billing",
+    "clientOnly": "Only the client can see this page",
+    "clientOnlyHint": "What a client pays for its plan is shown to its own users only."
   }
 }

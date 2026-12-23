@@ -1451,3 +1451,7 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-2204 · A payment for the wrong amount or an already paid bill is kept as "unapplied" and logged — money is never dropped or guessed onto a bill.
 - T-2204 · A bad payment signature answers 400 — the address is public, so it is a malformed notification, not a permission problem.
 - T-2204 · Screens for customers exist in both portals (web for a company, admin for a partner) with their own copies of the small billing components — the portals share only primitives.
+- T-2202 · Review decisions and repeating drafts check the plan too, in the service — their routes carry only `company.view` or no route at all.
+- T-2202 · A stopped plan skips repeating profiles without pausing them — paying is enough to carry on.
+- T-2203 · An accountant in a client's books cannot see or cancel the client's own plan — what a client pays is its own business.
+- T-2203 · An upgrade from a free plan starts when its bill is paid, not at the next renewal — no paid time is lost; an unpaid upgrade bill never stops the free plan.

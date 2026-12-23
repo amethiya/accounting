@@ -5,6 +5,7 @@ import { useState } from 'react';
 
 import { BillCards, StateChip, SubscriptionFacts, UsageList, usePlanText } from '../../entities/billing/index.js';
 import { billingKeys, cancelPlan, choosePlan, getBilling, payBill } from '../../shared/api/billing.js';
+import { useActingContext } from '../../shared/hooks/useActingContext.js';
 import { useCompanyKey } from '../../shared/hooks/useCompanyKey.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { translateApiError, useAppTranslation } from '../../shared/i18n/index.js';
@@ -15,11 +16,16 @@ export function SettingsBillingPage() {
   const { t } = useAppTranslation('billing');
   const queryKey = billingKeys.overview(useCompanyKey());
   // The payment page replaces this one, so coming back must show the bill as paid.
-  const query = useQuery({ queryKey, queryFn: ({ signal }) => getBilling(signal), staleTime: 0, refetchOnWindowFocus: 'always' });
+  const { via } = useActingContext();
+  // An accountant in the client's books sees neither the plan nor its bills; the server refuses too.
+  const clientSide = via?.scopeType === 'company' || via?.scopeType === 'platform';
+  const query = useQuery({ queryKey, queryFn: ({ signal }) => getBilling(signal), enabled: clientSide, staleTime: 0, refetchOnWindowFocus: 'always' });
   return (
     <div className="flex flex-col gap-6">
       <PageHeader title={t('mine.title')} description={t('mine.description')} />
-      {query.data ? (
+      {!clientSide ? (
+        <EmptyState icon={Wallet} title={t('mine.clientOnly')} description={t('mine.clientOnlyHint')} />
+      ) : query.data ? (
         <BillingContent overview={query.data} queryKey={queryKey} />
       ) : query.isError ? (
         <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('mine.load')} />
@@ -65,7 +71,8 @@ function BillingContent({ overview, queryKey }: { overview: BillingOverview; que
   }
   const open = s.invoices.filter((b) => b.status === 'open');
   const waiting = open.find((b) => b.kind === 'activation');
-  const paidTimeRuns = s.currentPeriodEnd !== null && s.state !== 'ended';
+  // Cancelled, and then stopped over an unpaid bill: that bill comes first.
+  const canPick = canEdit && !(s.cancelled && s.state === 'suspended');
   const failure = change.error ?? pay.error;
 
   return (
@@ -77,7 +84,7 @@ function BillingContent({ overview, queryKey }: { overview: BillingOverview; que
         <SectionCard title={t('mine.current')} actions={<StateChip state={s.state} />}>
           <div className="flex flex-col gap-4">
             <SubscriptionFacts subscription={s} />
-            {canEdit && s.state !== 'cancelled' && s.state !== 'ended' ? (
+            {canEdit && !s.cancelled ? (
               <div>
                 <Button size="sm" variant="outline" onClick={() => setCancelling(true)}>
                   {t('mine.cancel')}
@@ -132,7 +139,7 @@ function BillingContent({ overview, queryKey }: { overview: BillingOverview; que
                     ))}
                     <li>{offer.features.map(text.feature).join(', ')}</li>
                   </ul>
-                  {canEdit && !(current && s.state === 'active' && !s.nextPlan) ? (
+                  {canPick && !(current && s.state === 'active' && !s.nextPlan) ? (
                     <Button className="mt-auto" size="sm" variant="secondary" onClick={() => setPicking(offer)}>
                       {t(current ? 'mine.keep' : 'mine.pick')}
                     </Button>
@@ -147,7 +154,7 @@ function BillingContent({ overview, queryKey }: { overview: BillingOverview; que
         open={picking !== null}
         onOpenChange={(o) => (o ? undefined : setPicking(null))}
         title={t('mine.pickTitle', { plan: picking?.name ?? '' })}
-        description={t(paidTimeRuns ? 'mine.pickPaid' : 'mine.pickBill')}
+        description={t(overview.pickStarts === 'renewal' || picking?.id === s.plan.id ? 'mine.pickPaid' : 'mine.pickBill')}
         confirmLabel={t('mine.pick')}
         pending={change.isPending}
         onConfirm={() => (picking ? change.mutate(picking) : undefined)}

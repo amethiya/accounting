@@ -215,6 +215,8 @@ export async function assignRole(
   actor: Actor,
   /** T-0702: the members API manages with `users.edit`; the legacy rbac route keeps `roles.edit`. */
   managingKey: PermissionKey = 'roles.edit',
+  /** Runs once the actor's authority is proven and before anything is written, so its refusal tells an outsider nothing. */
+  beforeGrant?: () => Promise<void>,
 ): Promise<AssignmentRow> {
   const role = await rbacRepository.getRoleById(input.roleId);
   if (!role) {
@@ -241,6 +243,8 @@ export async function assignRole(
 
   await rbacRepository.shareLockRole(client, role.id);
   await assertCanManageRoleAt(client, actor.userId, { scopeType: input.scopeType, scopeId: input.scopeId }, role, managingKey);
+
+  await beforeGrant?.();
 
   const existing = await rbacRepository.findAssignment(client, userId, input.roleId, input.scopeType, input.scopeId);
   if (existing) {
