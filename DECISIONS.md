@@ -1661,3 +1661,12 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-2622 · The client and account are guessed from the file name and marked as a guess; no guess when two fit — a statement in the wrong books is worse than one more click.
 - T-2622 · 50 files at a time, one after the other — stays inside the server's request limit.
 - T-2623 · The firm's export is the client's own export with the client named in the request — same file, same audit line.
+
+- T-5401 · Title band and table heads use colours derived from the brand's primary, so partner brands need no new values.
+- T-5401 · Page titles come from the feature registry, so title, search result and guide say the same thing.
+- T-5401 · "Find anything" searches customers, suppliers, items, invoices and bills through the existing lists, only where the user may read them; no new server address.
+- T-5401 · Quick create and detail panels open in the centre; only the how-to guide stays at the side, because it is read next to the page.
+- T-5401 · Migration 0071 changes the platform brand only where it still has the shipped values.
+- T-5402 · The palette is worked out in the browser and saved as full values, so the server, emails and PDFs need no change.
+- T-5402 · Status colours do not follow the theme colour — paid must look paid and overdue must look overdue in every theme.
+- T-5402 · Plain words instead of software words on screens (review time limit for SLA, choose columns for column mapping, stop working with client for end engagement) — accountants should not need to learn the product's own terms.

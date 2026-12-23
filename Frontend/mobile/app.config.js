@@ -1,7 +1,7 @@
 const { withAndroidManifest } = require('expo/config-plugins');
 
 /**
- * `EXPO_PUBLIC_TEST_BUILD=1` makes a separate "BooksERP Test" app for trying on a phone before a server is
+ * `EXPO_PUBLIC_TEST_BUILD=1` makes a separate "Vitta - Finance Test" app for trying on a phone before a server is
  * hosted: it asks for the server address, and may use plain http on Android because an API on a computer on the
  * same Wi-Fi has no certificate. Every other build is app.json, unchanged.
  */

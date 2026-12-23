@@ -306,7 +306,7 @@ export function PracticeRequestsPage() {
       />
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <StatCard
+        <StatCard tone="success"
           label={t('requests:practice.stats.answered')}
           icon={CheckCheck}
           description={t('requests:practice.stats.answeredHint')}
@@ -315,7 +315,7 @@ export function PracticeRequestsPage() {
           onClick={() => pickCard('answered')}
           className={cardState === 'answered' ? ACTIVE_CARD : ''}
         />
-        <StatCard
+        <StatCard tone="info"
           label={t('requests:practice.stats.waiting')}
           icon={Hourglass}
           description={t('requests:practice.stats.waitingHint')}
@@ -324,7 +324,7 @@ export function PracticeRequestsPage() {
           onClick={() => pickCard('waiting')}
           className={cardState === 'waiting' ? ACTIVE_CARD : ''}
         />
-        <StatCard
+        <StatCard tone="danger"
           label={t('requests:practice.stats.overdue')}
           icon={Clock}
           description={t('requests:practice.stats.overdueHint')}
@@ -375,7 +375,7 @@ export function PracticeRequestsPage() {
         <ApiErrorState error={list.error} onRetry={() => void list.refetch()} what={t('requests:what')} />
       ) : (
         <div className="flex flex-col gap-2">
-          <div className="rounded-lg border border-border bg-surface shadow-card">
+          <div>
             <DataTable
               tableId="practice.requests.list"
               density="compact"

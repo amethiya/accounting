@@ -4,6 +4,7 @@ import { Link, Navigate, Outlet, useLocation } from 'react-router-dom';
 import { useIsHouseCompany } from '../../../entities/billing/index.js';
 import { CLIENT_FEES_PATH, CREDIT_NOTES_PATH, INVOICES_PATH, NEW_INVOICE_PATH, NEW_RECURRING_PATH, RECURRING_PATH, salesListPath, salesNewPath, useSalesDefaults } from '../../../entities/sales-document/index.js';
 import { useAppTranslation } from '../../../shared/i18n/index.js';
+import { usePageCopy } from '../../../shared/lib/page-copy.js';
 import { Button, Can, PageHeader, TabNav, TabNavItem } from '../../../shared/ui/index.js';
 
 /**
@@ -13,6 +14,7 @@ import { Button, Can, PageHeader, TabNav, TabNavItem } from '../../../shared/ui/
  */
 export function SalesLayout() {
   const { t } = useAppTranslation(['sales', 'shell']);
+  const page = usePageCopy({ title: t('sales:layout.title'), description: t('shell:nav.sections.sales.description') });
   const { pathname } = useLocation();
   const features = useSalesDefaults().data?.features;
   const isHouseCompany = useIsHouseCompany();
@@ -42,8 +44,8 @@ export function SalesLayout() {
     <div className="flex flex-col gap-6">
       <PageHeader
         icon={Receipt}
-        title={t('sales:layout.title')}
-        description={t('shell:nav.sections.sales.description')}
+        title={page.title}
+        description={page.description}
         primaryAction={
           <Can permission="sales.create">
             <Button asChild>

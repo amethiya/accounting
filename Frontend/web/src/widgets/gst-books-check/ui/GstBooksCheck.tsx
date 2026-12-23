@@ -102,7 +102,7 @@ export function GstBooksCheck({ rows, range }: GstBooksCheckProps) {
               <div className="overflow-hidden rounded-md border border-border">
                 <table className="w-full text-sm">
                   <caption className="sr-only">{t(`gst:booksCheck.line.${line}`)}</caption>
-                  <thead className="bg-surface-muted text-xs text-text-muted">
+                  <thead className="bg-header text-xs font-semibold text-header-foreground">
                     <tr>
                       <th scope="col" className="px-2 py-2 text-left font-medium sm:px-3">{t('gst:booksCheck.head')}</th>
                       <th scope="col" className="px-2 py-2 text-right font-medium sm:px-3">{t('gst:booksCheck.working')}</th>

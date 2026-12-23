@@ -1,7 +1,6 @@
 import { Menu } from 'lucide-react';
 import type { ReactNode } from 'react';
 
-import { AppBreadcrumbs } from './AppBreadcrumbs.js';
 import { BrandMark } from './BrandMark.js';
 import { HeaderSearch } from './HeaderSearch.js';
 import { UserMenu } from './UserMenu.js';
@@ -18,7 +17,7 @@ export interface TopbarProps {
 }
 
 /**
- * The 56px topbar (T-4005 D7). Left: hamburger and logo below `lg`, breadcrumbs from `lg`. Next to
+ * The 56px topbar (T-4005 D7). Left: hamburger and logo below `lg`, the page's path sits in its header. Next to
  * it the header search trigger, then on the right the user menu. At 360px the
  * row shows the hamburger, logo, search icon, and avatar and never scrolls sideways. Brand
  * name and logo come from the resolved brand, never a literal.
@@ -40,11 +39,10 @@ export function Topbar({ onOpenNav, help, currentFeature }: TopbarProps) {
         </Button>
         <BrandMark onInk logoOnly />
       </div>
-      <div className="hidden min-w-0 flex-1 lg:block">
-        <AppBreadcrumbs />
-      </div>
-      <div className="ml-auto flex min-w-0 items-center gap-2 sm:gap-3">
-        <HeaderSearch currentFeature={currentFeature} />
+      <div className="ml-auto flex min-w-0 items-center gap-2 sm:gap-3 lg:flex-1">
+        <div className="min-w-0 lg:mr-auto">
+          <HeaderSearch currentFeature={currentFeature} />
+        </div>
         {help}
         <UserMenu />
       </div>

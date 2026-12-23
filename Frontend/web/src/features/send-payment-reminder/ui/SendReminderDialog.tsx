@@ -268,7 +268,7 @@ export function SendReminderDialog({ party, open, onOpenChange }: SendReminderDi
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm">
                     <caption className="sr-only">{t('reminders.send.itemsTitle')}</caption>
-                    <thead className="bg-surface-muted text-xs uppercase tracking-wide text-text-muted">
+                    <thead className="bg-header text-xs font-semibold text-header-foreground">
                       <tr>
                         <th scope="col" className="px-3 py-2 text-left font-medium">{t('outstanding.col.number')}</th>
                         <th scope="col" className="px-3 py-2 text-left font-medium">{t('outstanding.col.date')}</th>

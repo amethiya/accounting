@@ -4,6 +4,7 @@ import { Link, Navigate, Outlet, useLocation } from 'react-router-dom';
 import { useInventorySummary } from '../../entities/stock/index.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { useInventoryTranslation } from '../../shared/i18n/index.js';
+import { usePageCopy } from '../../shared/lib/page-copy.js';
 import { Button, Can, EmptyState, PageHeader, Skeleton, TabNav, TabNavItem } from '../../shared/ui/index.js';
 
 /**
@@ -15,6 +16,7 @@ import { Button, Can, EmptyState, PageHeader, Skeleton, TabNav, TabNavItem } fro
  */
 export function InventoryLayout() {
   const { t } = useInventoryTranslation();
+  const page = usePageCopy({ title: t('inventory:page.title'), description: t('inventory:page.description') });
   const { pathname } = useLocation();
   const summary = useInventorySummary();
   const canEditSettings = usePermission('settings.edit');
@@ -30,7 +32,8 @@ export function InventoryLayout() {
 
   if (summary.data && !summary.data.inventoryEnabled) {
     return (
-      <div className="flex min-h-[50vh] items-center justify-center">
+      <div className="flex flex-col gap-6">
+        <PageHeader icon={Boxes} title={page.title} description={page.description} />
         <EmptyState
           title={t('inventory:disabled.title')}
           description={t('inventory:disabled.body')}
@@ -62,6 +65,9 @@ export function InventoryLayout() {
     return <Navigate to="/inventory/stock" replace />;
   }
 
+  // A document's own page draws its own title band.
+  if (/^\/inventory\/(adjustments|transfers)\/./.test(pathname)) return <Outlet />;
+
   // One primary action per view, by tab and permission (T-4012 D1); on the list pages only, not on an entry or detail page.
   const primary =
     pathname === '/inventory/transfers' ? 'transfer' : pathname === '/inventory/adjustments' ? 'adjustment' : null;
@@ -78,8 +84,8 @@ export function InventoryLayout() {
     <div className="flex flex-col gap-6">
       <PageHeader
         icon={Boxes}
-        title={t('inventory:page.title')}
-        description={t('inventory:page.description')}
+        title={page.title}
+        description={page.description}
         {...(primary
           ? {
               primaryAction: (

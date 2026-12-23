@@ -78,7 +78,7 @@ export function ItemStockLedger({ itemId, params, enabled, onPageChange, onPageS
     <FadeIn className="flex flex-col gap-3">
       <div className="grid gap-4 rounded-lg border border-border bg-surface p-5 shadow-card sm:grid-cols-3 sm:divide-x sm:divide-border">
         <div className="flex flex-col gap-1">
-          <span className="text-xs font-medium uppercase tracking-wide text-text-muted">{t('inventory:ledger.item')}</span>
+          <span className="text-xs font-medium text-text-muted">{t('inventory:ledger.item')}</span>
           <span className="text-xl font-semibold" data-testid="ledger-item">
             {item.name}
           </span>
@@ -89,14 +89,14 @@ export function ItemStockLedger({ itemId, params, enabled, onPageChange, onPageS
           </span>
         </div>
         <div className="flex flex-col gap-1 sm:pl-4">
-          <span className="text-xs font-medium uppercase tracking-wide text-text-muted">{t('inventory:ledger.opening')}</span>
+          <span className="text-xs font-medium text-text-muted">{t('inventory:ledger.opening')}</span>
           <span className="text-2xl font-semibold tabular-nums" data-testid="ledger-opening">
             <QuantityCell value={opening.quantity} unit={item.unit} />
           </span>
           {balanceValue(opening) ? <span className="text-sm tabular-nums text-text-muted">{balanceValue(opening)}</span> : null}
         </div>
         <div className="flex flex-col gap-1 sm:pl-4">
-          <span className="text-xs font-medium uppercase tracking-wide text-text-muted">{t('inventory:ledger.closing')}</span>
+          <span className="text-xs font-medium text-text-muted">{t('inventory:ledger.closing')}</span>
           <span className="text-2xl font-semibold tabular-nums" data-testid="ledger-closing">
             <QuantityCell value={closing.quantity} unit={item.unit} />
           </span>
@@ -110,7 +110,7 @@ export function ItemStockLedger({ itemId, params, enabled, onPageChange, onPageS
         <div className="overflow-x-auto rounded-lg border border-border bg-surface shadow-card">
           <table className="w-full min-w-[48rem] border-collapse text-sm">
             <caption className="sr-only">{t('inventory:ledger.caption', { name: item.name })}</caption>
-            <thead className="bg-surface-muted text-xs uppercase tracking-wide text-text-muted">
+            <thead className="bg-header text-xs font-semibold text-header-foreground">
               <tr>
                 <th scope="col" className="sticky left-0 z-[1] w-28 bg-surface-muted px-3 py-2 text-left font-medium">
                   {t('inventory:ledger.col.date')}

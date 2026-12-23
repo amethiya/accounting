@@ -51,8 +51,6 @@ export function TrialBalancePage() {
   return (
     <div className="flex flex-col gap-4">
       <ReportHeader
-        title={t('accounting:trialBalance.title')}
-        description={t('accounting:trialBalance.description')}
         meta={<ReportPeriodMeta from={range.dateFrom} to={range.dateTo} />}
         actions={
           <ReportActions

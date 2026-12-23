@@ -8,16 +8,19 @@
   "exports": {
     ".": "./src/index.ts",
     "./core": "./src/core.ts",
-    "./contrast": "./src/contrast.ts"
+    "./contrast": "./src/contrast.ts",
+    "./palette": "./src/palette.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "theme:color": "tsx scripts/set-theme-color.ts"
   },
   "devDependencies": {
     "@books/config": "workspace:*",
     "tailwindcss": "^3.4.17",
+    "tsx": "^4.19.2",
     "typescript": "^5.8.3",
     "vitest": "^3.1.4"
   },

@@ -106,7 +106,7 @@ export function ReportTable<T extends Record<string, unknown>>({ columns, rows, 
                 <th
                   key={col.key}
                   scope="col"
-                  className={cn(REPORT_TH, numeric ? 'text-right' : 'text-left', col.align === 'center' && 'text-center', i === 0 && 'sticky left-0 z-[3] bg-surface-muted')}
+                  className={cn(REPORT_TH, numeric ? 'text-right' : 'text-left', col.align === 'center' && 'text-center', i === 0 && 'sticky left-0 z-[3] bg-header')}
                 >
                   {col.renderHeader ? col.renderHeader() : col.header}
                 </th>

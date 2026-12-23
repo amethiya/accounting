@@ -43,7 +43,7 @@ def create_app() -> FastAPI:
     _configure_logging(settings.log_level)
 
     app = FastAPI(
-        title="BooksERP Parser Service",
+        title="Vitta - Finance Parser Service",
         version=__version__,
     )
     register_error_handlers(app)

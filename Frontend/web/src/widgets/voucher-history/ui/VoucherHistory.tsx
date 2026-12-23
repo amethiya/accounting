@@ -155,7 +155,7 @@ function HeaderChanges({ changes }: { changes: HeaderChange[] }) {
         <tbody>
           {changes.map((c) => (
             <tr key={c.field} className="border-t border-border">
-              <th scope="row" className={`${REPORT_TH} text-left`}>
+              <th scope="row" className="px-3 py-2.5 text-left text-sm font-medium text-text">
                 {t(`accounting:history.field.${c.field}`)}
               </th>
               <td className="px-3 py-2 text-danger line-through decoration-1">{show(c.field, c.before)}</td>

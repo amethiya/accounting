@@ -1,7 +1,9 @@
 import { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { Outlet, useLocation, useNavigate, useNavigationType } from 'react-router-dom';
 
+import { AppBreadcrumbs } from './AppBreadcrumbs.js';
 import { MobileNavSheet } from './MobileNavSheet.js';
+import { matchNavLeaf } from './navTree.js';
 import { Sidebar } from './Sidebar.js';
 import { Topbar } from './Topbar.js';
 import { useFeatureAccessContext } from './useFeatureAccessContext.js';
@@ -10,7 +12,7 @@ import { resolveFeatureAccess, useFeatureRegistry } from '../../features/feature
 import { useAppTranslation } from '../../shared/i18n/index.js';
 import { requestFeatureSearch } from '../../shared/lib/feature-search-bus.js';
 import { readSidebarCollapsed, writeSidebarCollapsed } from '../../shared/lib/nav-prefs.js';
-import { DensityProvider, PageHeaderHelpContext } from '../../shared/ui/index.js';
+import { DensityProvider, PageHeaderDefaultsContext, PageHeaderHelpContext } from '../../shared/ui/index.js';
 
 /**
  * Layout for every authenticated admin route (HANDOFF §4.3, T-4005). `lg` and above: the ink sidebar
@@ -58,6 +60,11 @@ export function AppShell() {
   const topbarHelp = currentFeatureId ? <HowToUseButton variant="topbar" onClick={() => openGuide(currentFeatureId)} /> : null;
   const currentFeature = current ? { id: current.entry.id, title: current.entry.text[language].title } : undefined;
 
+  const headerDefaults = useMemo(() => {
+    const match = matchNavLeaf(location.pathname);
+    return { icon: match?.leaf.icon ?? match?.section.icon, path: <AppBreadcrumbs /> };
+  }, [location.pathname]);
+
   function toggleCollapsed() {
     setCollapsed((value) => {
       writeSidebarCollapsed(!value);
@@ -72,14 +79,16 @@ export function AppShell() {
         <MobileNavSheet open={mobileNavOpen} onOpenChange={setMobileNavOpen} />
         <div className="flex min-w-0 flex-1 flex-col">
           <Topbar onOpenNav={() => setMobileNavOpen(true)} help={topbarHelp} currentFeature={currentFeature} />
-          <main className="flex-1 overflow-y-auto bg-background px-4 py-6 md:px-6">
+          <main className="flex-1 overflow-y-auto bg-background px-4 pt-6 md:px-6">
             {/* Route content cross-fades (opacity only). Keyed by pathname so a navigation replays it. */}
-            <div key={location.pathname} className="animate-in fade-in duration-fast ease-enter">
-              <PageHeaderHelpContext.Provider value={help}>
-                <Suspense fallback={null}>
-                  <Outlet />
-                </Suspense>
-              </PageHeaderHelpContext.Provider>
+            <div key={location.pathname} className="pb-6 animate-in fade-in duration-fast ease-enter">
+              <PageHeaderDefaultsContext.Provider value={headerDefaults}>
+                <PageHeaderHelpContext.Provider value={help}>
+                  <Suspense fallback={null}>
+                    <Outlet />
+                  </Suspense>
+                </PageHeaderHelpContext.Provider>
+              </PageHeaderDefaultsContext.Provider>
             </div>
           </main>
         </div>

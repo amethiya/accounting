@@ -10,7 +10,7 @@
     "loading": "Loading"
   },
   "select": {
-    "placeholder": "Select…"
+    "placeholder": "Choose an option"
   },
   "combobox": {
     "placeholder": "Search…",
@@ -26,6 +26,8 @@
     "label": "Pagination",
     "previous": "Previous page",
     "next": "Next page",
+    "previousShort": "Previous",
+    "nextShort": "Next",
     "rowsPerPage": "Rows per page",
     "summary": "Showing {{from}}–{{to}} of {{total}}",
     "pageOf": "Page {{page}} of {{totalPages}}"
@@ -54,8 +56,9 @@
     "filters": "Filters",
     "clearAll": "Clear all",
     "activeFilters": "Filters, {{count}} active",
-    "apply": "Apply",
-    "removeFilter": "Remove filter"
+    "apply": "Apply filters",
+    "removeFilter": "Remove this filter",
+    "clearTags": "Clear filters"
   },
   "emptyState": {
     "clearFilters": "Clear filters"
@@ -87,5 +90,22 @@
     "steps": "Steps",
     "tips": "Tips",
     "related": "Related features"
+  },
+  "calendar": {
+    "locale": "en-IN",
+    "open": "Open calendar",
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month",
+    "today": "Today",
+    "clear": "Clear dates",
+    "anyDate": "Any date",
+    "range": "{{from}} to {{to}}",
+    "since": "From {{date}}",
+    "until": "Up to {{date}}",
+    "pickStart": "Pick the first day, then the last day.",
+    "pickEnd": "Now pick the last day."
+  },
+  "multiSelect": {
+    "remove": "Remove {{label}}"
   }
 }

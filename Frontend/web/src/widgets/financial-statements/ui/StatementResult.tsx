@@ -34,7 +34,7 @@ export function StatementResult({ kind, headers, amounts, testId }: StatementRes
             const cellLoss = isNegativeMoney(v);
             return (
               <span key={h} className="flex min-w-28 flex-col items-end">
-                {headers.length > 1 ? <span className="text-xs font-medium uppercase tracking-wide opacity-80">{h}</span> : null}
+                {headers.length > 1 ? <span className="text-xs font-medium opacity-80">{h}</span> : null}
                 <span className={cn(headers.length > 1 && !zero && (cellLoss ? 'text-danger' : isZeroMoney(v) ? '' : 'text-success'))}>
                   {formatMoney(absMoney(v))}
                   {headers.length > 1 && cellLoss ? ` ${t('pnl.result.lossShort')}` : ''}

@@ -7,6 +7,7 @@ import { useDocumentDefaults } from '../../../entities/company-settings/index.js
 import { useAllPermissions } from '../../../shared/hooks/useAllPermissions.js';
 import { usePermission } from '../../../shared/hooks/usePermission.js';
 import { useAppTranslation } from '../../../shared/i18n/index.js';
+import { usePageCopy } from '../../../shared/lib/page-copy.js';
 import { Button, EmptyState, PageHeader, Skeleton, TabNav, TabNavItem } from '../../../shared/ui/index.js';
 
 export interface ModuleTab {
@@ -44,14 +45,17 @@ function Tab({ tab, active }: { tab: ModuleTab; active: boolean }) {
 export function ModuleLayout({ feature, icon, title, description, tabs, actions }: ModuleLayoutProps) {
   const { t } = useAppTranslation('common');
   const { pathname } = useLocation();
+  const page = usePageCopy({ title, description });
   const defaults = useDocumentDefaults();
   const canEditSettings = usePermission('settings.edit');
 
   if (defaults.isPending) return <Skeleton className="h-24 w-full" />;
   if (defaults.data && defaults.data.features.find((f) => f.key === feature)?.enabled !== true) {
     return (
-      <div className="flex min-h-[50vh] items-center justify-center">
+      <div className="flex flex-col gap-6">
+        <PageHeader icon={icon} title={page.title} description={page.description} />
         <EmptyState
+          icon={icon}
           title={t('record.disabledTitle', { name: title })}
           description={t('record.disabledBody')}
           action={
@@ -72,8 +76,8 @@ export function ModuleLayout({ feature, icon, title, description, tabs, actions 
     <div className="flex flex-col gap-6">
       <PageHeader
         icon={icon}
-        title={title}
-        description={description}
+        title={page.title}
+        description={page.description}
         {...(actions ? { actions } : {})}
         {...(tabs.length > 1
           ? {

@@ -1,4 +1,5 @@
 import type { ProjectDetail, ProjectEntryView } from '@books/shared';
+import { ChartNoAxesColumnIncreasing, Clock, Receipt, TrendingUp } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 
@@ -106,10 +107,10 @@ export function ProjectPage() {
       </SectionCard>
       {p.figures ? (
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          <StatCard label={t('projects:detail.revenue')} value={formatMoney(p.figures.revenue)} />
-          <StatCard label={t('projects:detail.costs')} value={formatMoney(p.figures.costs)} />
-          <StatCard label={t('projects:detail.timeCost')} value={formatMoney(p.figures.timeCost)} />
-          <StatCard label={t('projects:detail.profit')} value={formatMoney(p.figures.profit)} />
+          <StatCard tone="success" icon={TrendingUp} label={t('projects:detail.revenue')} value={formatMoney(p.figures.revenue)} />
+          <StatCard tone="warning" icon={Receipt} label={t('projects:detail.costs')} value={formatMoney(p.figures.costs)} />
+          <StatCard tone="info" icon={Clock} label={t('projects:detail.timeCost')} value={formatMoney(p.figures.timeCost)} />
+          <StatCard tone="primary" icon={ChartNoAxesColumnIncreasing} label={t('projects:detail.profit')} value={formatMoney(p.figures.profit)} />
         </div>
       ) : null}
       {plan.length > 0 ? (

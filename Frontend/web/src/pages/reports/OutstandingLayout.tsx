@@ -6,6 +6,7 @@ import { Link, Navigate, Outlet, useLocation } from 'react-router-dom';
 import { useReportCatalog, useReportCatalogItem } from '../../entities/report/index.js';
 import { useAnyPermission } from '../../shared/hooks/useAnyPermission.js';
 import { useAppTranslation } from '../../shared/i18n/index.js';
+import { usePageCopy } from '../../shared/lib/page-copy.js';
 import { EmptyState, PageHeader, ReportErrorState, TabNav, TabNavItem, TableSkeleton } from '../../shared/ui/index.js';
 
 export const OUTSTANDING_PATH = '/outstanding';
@@ -55,6 +56,7 @@ function OutstandingNoAccess() {
  */
 export function OutstandingLayout() {
   const { t } = useAppTranslation('reports');
+  const page = usePageCopy({ title: t('outstanding.layout.title'), description: t('outstanding.layout.description') });
   const { pathname } = useLocation();
   const catalog = useReportCatalog();
   const tabs = useVisibleTabs();
@@ -69,8 +71,8 @@ export function OutstandingLayout() {
     <div className="flex flex-col gap-6">
       <PageHeader
         icon={Hourglass}
-        title={t('outstanding.layout.title')}
-        description={t('outstanding.layout.description')}
+        title={page.title}
+        description={page.description}
         tabs={
           tabs.length > 0 ? (
             <TabNav>

@@ -26,7 +26,7 @@ import { usePermission } from '../../../shared/hooks/usePermission.js';
 import { enumLabel, i18n, translateApiError, useFieldErrorText, useReviewTranslation } from '../../../shared/i18n/index.js';
 import { todayIso } from '../../../shared/lib/dates.js';
 import { isPositiveMoney } from '../../../shared/lib/money.js';
-import { Alert, Button, ConfirmDialog, FormField, FormGrid, Input, Kbd, SegmentedControl } from '../../../shared/ui/index.js';
+import { Alert, Button, ConfirmDialog, FormField, FormGrid, Input, Kbd, SegmentedControl, SaveTip } from '../../../shared/ui/index.js';
 import {
   MAX_ENTRY_LINES,
   balancingAmount,
@@ -623,9 +623,11 @@ export function VoucherEntry({ mode, type, onTypeChange, voucher, onDone, onCanc
               ) : (
                 <>
                   {draftAllowed ? (
-                    <Button type="button" variant={postAllowed || submitAllowed ? 'outline' : 'primary'} loading={busy && !postOpen} disabled={!canSubmit} onClick={() => void saveDraft()}>
+                    <SaveTip action="draft">
+<Button type="button" variant={postAllowed || submitAllowed ? 'outline' : 'primary'} loading={busy && !postOpen} disabled={!canSubmit} onClick={() => void saveDraft()}>
                       {reviewer ? t('review:reviewScreen.edit.save') : t('accounting:entry.action.saveDraft')}
                     </Button>
+</SaveTip>
                   ) : null}
                   {postAllowed ? (
                     <Button type="button" loading={busy && postOpen} disabled={!canSubmit} onClick={primaryAction}>

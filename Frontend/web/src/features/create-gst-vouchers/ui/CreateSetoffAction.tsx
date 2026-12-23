@@ -73,7 +73,7 @@ export function CreateSetoffAction({ view, period }: CreateSetoffActionProps) {
               <div className="overflow-hidden rounded-md border border-border">
                 <table className="w-full text-sm">
                   <caption className="sr-only">{t('gst:vouchers.setoff.linesCaption')}</caption>
-                  <thead className="bg-surface-muted text-xs text-text-muted">
+                  <thead className="bg-header text-xs font-semibold text-header-foreground">
                     <tr>
                       <th scope="col" className="px-3 py-2 text-left font-medium">{t('gst:vouchers.setoff.account')}</th>
                       <th scope="col" className="px-3 py-2 text-right font-medium">{t('gst:vouchers.debit')}</th>

@@ -49,7 +49,7 @@ export function SegmentedControl({
             key={option.value}
             className={cn(
               'relative flex cursor-pointer items-center whitespace-nowrap rounded-sm px-3 py-1 text-sm font-medium transition-colors',
-              checked ? 'bg-surface text-text shadow-sm' : 'text-text-muted hover:text-text',
+              checked ? 'bg-primary text-primary-foreground shadow-sm' : 'text-text-muted hover:text-text',
             )}
           >
             <input

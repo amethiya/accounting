@@ -230,9 +230,9 @@ export function DataRetentionPage() {
           <p className="text-sm text-text-muted">{t('retention:due.description', { days })}</p>
         </div>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <StatCard label={t('retention:kind.statements')} value={formatCount(data.pending.statementFiles, lang)} icon={Landmark} />
-          <StatCard label={t('retention:kind.receipts')} value={formatCount(data.pending.receiptFiles, lang)} icon={ReceiptText} />
-          <StatCard label={t('retention:kind.attachments')} value={formatCount(data.pending.attachmentFiles, lang)} icon={Paperclip} />
+          <StatCard tone="info" label={t('retention:kind.statements')} value={formatCount(data.pending.statementFiles, lang)} icon={Landmark} />
+          <StatCard tone="success" label={t('retention:kind.receipts')} value={formatCount(data.pending.receiptFiles, lang)} icon={ReceiptText} />
+          <StatCard tone="primary" label={t('retention:kind.attachments')} value={formatCount(data.pending.attachmentFiles, lang)} icon={Paperclip} />
         </div>
       </section>
 

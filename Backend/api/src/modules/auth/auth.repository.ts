@@ -113,6 +113,12 @@ export async function setMfaSecret(userId: string, encryptedSecret: string): Pro
     .where(eq(users.id, userId));
 }
 
+/** The platform's product name, from the brand row, so the name an authenticator app shows follows a rename. */
+export async function getPlatformBrandName(): Promise<string | undefined> {
+  const [row] = await db.select({ name: schema.brands.name }).from(schema.brands).where(eq(schema.brands.isPlatformDefault, true)).limit(1);
+  return row?.name;
+}
+
 export async function enableMfa(userId: string): Promise<void> {
   await db.update(users).set({ mfaEnabled: true, updatedAt: new Date() }).where(eq(users.id, userId));
 }

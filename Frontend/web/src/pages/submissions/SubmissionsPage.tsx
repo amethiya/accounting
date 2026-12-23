@@ -279,7 +279,7 @@ export function SubmissionsPage() {
         <ApiErrorState error={list.error} onRetry={() => void list.refetch()} what={t('review:submissions.what')} />
       ) : (
         <div className="flex flex-col gap-2">
-          <div className="rounded-lg border border-border bg-surface shadow-card" onKeyDownCapture={onTableKeyDownCapture}>
+          <div onKeyDownCapture={onTableKeyDownCapture}>
             <DataTable
               tableId="review.submissions"
               columnChooser

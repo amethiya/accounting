@@ -70,8 +70,8 @@
   "statementUploadStatus": {
     "queued": "Queued",
     "processing": "Processing",
-    "needs_mapping": "Needs column mapping",
-    "parsed": "Parsed",
+    "needs_mapping": "Choose columns",
+    "parsed": "Read",
     "failed": "Failed",
     "discarded": "Discarded"
   },
@@ -479,9 +479,9 @@
     "company_not_registered": "GSTIN missing",
     "hsn_missing": "HSN or SAC missing",
     "invoice_number_too_long": "Invoice number too long",
-    "customer_gstin_invalid": "Customer GSTIN invalid",
+    "customer_gstin_invalid": "Customer GSTIN is not correct",
     "hsn_too_short": "HSN code too short",
-    "unit_unmapped": "Unit not mapped to a UQC",
+    "unit_unmapped": "Unit has no GST unit (UQC)",
     "unclassified_zero_rate": "0% rate not classified",
     "late_credit_note": "Late credit note",
     "pending_documents": "Documents not yet posted",

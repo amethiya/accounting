@@ -61,7 +61,7 @@ export function ReviewSnapshotView({ snapshot, documentType, previousSnapshot, r
           <h3 className="text-sm font-semibold text-text">{snapshotLabelText(t, table.labelKey)}</h3>
           <div className="overflow-x-auto rounded-md border border-border bg-surface">
             <table className="w-full min-w-[24rem] border-collapse text-sm">
-              <thead className="bg-surface-muted text-xs uppercase tracking-wide text-text-muted">
+              <thead className="bg-header text-xs font-semibold text-header-foreground">
                 <tr>
                   {table.columns.map((c) => (
                     <th key={c.key} scope="col" className={cn('px-3 py-1.5 font-medium', c.kind === 'money' ? 'text-right' : 'text-left')}>

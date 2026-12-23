@@ -101,31 +101,31 @@ export function CoverageTab({ registry, language }: { registry: ReferenceRegistr
   return (
     <div className="flex flex-col gap-6">
       <section aria-label={t('coverage.statsLabel')} className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
-        <StatCard
+        <StatCard tone="primary"
           label={t('coverage.entries.label')}
           value={nf.format(coverage.total)}
           icon={Layers}
           description={t('coverage.entries.description', { web: coverage.web, admin: coverage.admin })}
         />
-        <StatCard
+        <StatCard tone="success"
           label={t('coverage.available.label')}
           value={nf.format(coverage.available)}
           icon={CheckCircle2}
           description={t('coverage.available.description')}
         />
-        <StatCard
+        <StatCard tone="warning"
           label={t('coverage.planned.label')}
           value={nf.format(coverage.planned)}
           icon={Clock}
           description={t('coverage.planned.description')}
         />
-        <StatCard
+        <StatCard tone="info"
           label={t('coverage.phrases.label')}
           value={nf.format(coverage.phrases)}
           icon={Tags}
           description={t('coverage.phrases.description')}
         />
-        <StatCard
+        <StatCard tone="primary"
           label={t('coverage.average.label')}
           value={nf.format(coverage.average)}
           icon={BarChart3}

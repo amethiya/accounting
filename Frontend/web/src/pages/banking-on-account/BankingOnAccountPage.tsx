@@ -22,18 +22,7 @@ import { usePermission } from "../../shared/hooks/usePermission.js";
 import { useBankingTranslation } from "../../shared/i18n/index.js";
 import { formatDate } from "../../shared/lib/dates.js";
 import { formatMoney, isPositiveMoney } from "../../shared/lib/money.js";
-import {
-  Button,
-  DataTable,
-  EmptyState,
-  FadeIn,
-  FilterBar,
-  Input,
-  Pagination,
-  ReportErrorState,
-  Select,
-  StatCard,
-} from "../../shared/ui/index.js";
+import { Button, DataTable, DateRangePicker, EmptyState, FadeIn, FilterBar, Pagination, ReportErrorState, Select, StatCard } from "../../shared/ui/index.js";
 import type { FilterChip } from "../../shared/ui/index.js";
 import { OnAccountMatchDrawer, isOnAccountPracticeControlled } from "../../widgets/on-account-match-drawer/index.js";
 
@@ -242,14 +231,14 @@ export function BankingOnAccountPage() {
       <p className="max-w-3xl text-sm text-text-muted">{t("banking:onAccount.description")}</p>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <StatCard
+        <StatCard tone="success"
           icon={ArrowDownToLine}
           label={t("banking:onAccount.stat.received")}
           value={query.data ? formatMoney(query.data.totals.unsettledCredit) : "—"}
           description={t("banking:onAccount.stat.receivedHint")}
           loading={query.isLoading}
         />
-        <StatCard
+        <StatCard tone="warning"
           icon={ArrowUpFromLine}
           label={t("banking:onAccount.stat.paid")}
           value={query.data ? formatMoney(query.data.totals.unsettledDebit) : "—"}
@@ -290,25 +279,12 @@ export function BankingOnAccountPage() {
           onValueChange={(v) => params.setFilter("origin", v === ALL ? null : v)}
           className="w-full md:w-48"
         />
-        <div className="flex items-center gap-2">
-          <Input
-            type="date"
-            aria-label={t("banking:list.filter.from")}
-            value={dateFrom ?? ""}
-            onChange={(e) => params.setFilter("dateFrom", e.target.value || null)}
-            className="w-full md:w-40"
-          />
-          <span aria-hidden="true" className="text-text-muted">
-            –
-          </span>
-          <Input
-            type="date"
-            aria-label={t("banking:list.filter.to")}
-            value={dateTo ?? ""}
-            onChange={(e) => params.setFilter("dateTo", e.target.value || null)}
-            className="w-full md:w-40"
-          />
-        </div>
+        <DateRangePicker
+          label={t("banking:list.filter.dates")}
+          from={dateFrom ?? null}
+          to={dateTo ?? null}
+          onChange={(range) => params.setFilters({ dateFrom: range.from, dateTo: range.to })}
+        />
         <Button
           type="button"
           variant={showMatched ? "secondary" : "outline"}

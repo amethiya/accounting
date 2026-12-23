@@ -113,5 +113,19 @@
     "pickState": "Choose a state",
     "total": "Total",
     "print": "Print"
+  },
+  "saveTip": {
+    "draft": {
+      "title": "Save draft",
+      "body": "Keeps your work. It does not change your books, and you can finish it later."
+    },
+    "submit": {
+      "title": "Save and submit",
+      "body": "Sends it for review. It reaches your books once it is approved."
+    },
+    "post": {
+      "title": "Save and post",
+      "body": "Records it in your books straight away and gives it a number."
+    }
   }
 }

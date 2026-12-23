@@ -23,19 +23,7 @@ import type { InventoryDocKind } from '../../../shared/api/inventory.js';
 import { useListQueryParams } from '../../../shared/hooks/useListQueryParams.js';
 import { enumLabel, useInventoryTranslation } from '../../../shared/i18n/index.js';
 import { formatDate } from '../../../shared/lib/dates.js';
-import {
-  Button,
-  DataTable,
-  EmptyState,
-  FadeIn,
-  FilterBar,
-  Input,
-  Pagination,
-  ReportErrorState,
-  Select,
-  rowChangedClass,
-  rowSettledClass,
-} from '../../../shared/ui/index.js';
+import { Button, DataTable, DateRangePicker, EmptyState, FadeIn, FilterBar, Pagination, ReportErrorState, rowChangedClass, rowSettledClass, Select } from '../../../shared/ui/index.js';
 import type { FilterChip } from '../../../shared/ui/index.js';
 
 const ALL = 'all';
@@ -178,25 +166,12 @@ export function InventoryDocList({ kind }: InventoryDocListProps) {
           onValueChange={(v) => params.setFilter('status', v === ALL ? null : v)}
           className="w-full md:w-40"
         />
-        <div className="flex items-center gap-2">
-          <Input
-            type="date"
-            aria-label={t('inventory:docs.list.filter.from')}
-            value={dateFrom ?? ''}
-            onChange={(e) => params.setFilter('dateFrom', e.target.value || null)}
-            className="w-full md:w-40"
-          />
-          <span aria-hidden="true" className="text-text-muted">
-            –
-          </span>
-          <Input
-            type="date"
-            aria-label={t('inventory:docs.list.filter.to')}
-            value={dateTo ?? ''}
-            onChange={(e) => params.setFilter('dateTo', e.target.value || null)}
-            className="w-full md:w-40"
-          />
-        </div>
+        <DateRangePicker
+          label={t('inventory:docs.list.filter.dates')}
+          from={dateFrom ?? null}
+          to={dateTo ?? null}
+          onChange={(range) => params.setFilters({ dateFrom: range.from, dateTo: range.to })}
+        />
         {multiGodown ? <GodownSelect value={godownId} onChange={(id) => params.setFilter('godownId', id ?? null)} className="w-full md:w-44" /> : null}
         <StockItemCombobox
           value={itemValue}

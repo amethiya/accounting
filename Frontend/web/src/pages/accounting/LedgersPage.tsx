@@ -57,8 +57,6 @@ export function LedgersPage() {
   return (
     <div className="flex flex-col gap-4">
       <ReportHeader
-        title={t('accounting:ledgers.title')}
-        description={t('accounting:ledgers.description')}
         meta={<ReportPeriodMeta to={asOf} />}
         actions={
           <ReportActions

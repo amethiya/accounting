@@ -224,7 +224,7 @@ export function StockSummaryTable() {
           className={`grid grid-cols-1 gap-4 sm:grid-cols-2 ${valuesVisible ? 'xl:grid-cols-4' : 'xl:grid-cols-2'}`}
           data-testid="stock-header"
         >
-          <StatCard
+          <StatCard tone="primary"
             icon={Boxes}
             label={t('inventory:stock.header.items')}
             loading={!itemsData}
@@ -240,14 +240,14 @@ export function StockSummaryTable() {
               : {})}
           />
           {itemsData?.valuesVisible && itemsData.totals.totalValue !== null ? (
-            <StatCard
+            <StatCard tone="success"
               icon={Wallet}
               label={t('inventory:stock.header.totalValue')}
               value={<span data-testid="stock-total-value">{formatMoney(itemsData.totals.totalValue)}</span>}
             />
           ) : null}
           {itemsData?.valuesVisible ? (
-            <StatCard
+            <StatCard tone="info"
               label={t('inventory:stock.header.method')}
               value={
                 <span data-testid="stock-method" className="text-xl">

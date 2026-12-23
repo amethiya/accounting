@@ -22,6 +22,7 @@ import { initI18n } from './shared/i18n/index.js';
 import { syncSystemPreferenceListener } from './shared/model/theme-mode.store.js';
 import { ToastProvider } from './shared/ui/index.js';
 
+import '@fontsource-variable/figtree';
 import '@fontsource-variable/inter';
 import './app/styles/index.css';
 

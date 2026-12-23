@@ -60,7 +60,7 @@ function SortHeader({ sortKey, label, sort, onSort, right }: { sortKey: QueueSor
       type="button"
       onClick={() => onSort(sortKey)}
       className={cn(
-        'inline-flex items-center gap-1 rounded-sm font-medium hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+        'inline-flex items-center gap-1 rounded-sm font-semibold hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
         right && 'flex-row-reverse',
       )}
     >
@@ -176,7 +176,7 @@ export const ReviewQueueTable = forwardRef<ReviewQueueTableHandle, ReviewQueueTa
     return reverse.key === def.key && reverse.dir === def.dir ? null : reverse;
   }
 
-  const th = 'h-9 whitespace-nowrap border-b border-border bg-surface-muted px-3 text-left text-xs font-medium uppercase tracking-wide text-text-muted';
+  const th = 'h-9 whitespace-nowrap bg-header px-3 text-left text-sm font-semibold text-header-foreground';
   const td = 'px-3 align-middle';
 
   return (

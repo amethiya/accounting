@@ -11,21 +11,7 @@ import { useListQueryParams } from '../../shared/hooks/useListQueryParams.js';
 import { enumLabel, useReviewTranslation } from '../../shared/i18n/index.js';
 import { formatDate, isIsoDate } from '../../shared/lib/dates.js';
 import { formatMoney, sumMoney } from '../../shared/lib/money.js';
-import {
-  Button,
-  Can,
-  DataTable,
-  EmptyState,
-  FadeIn,
-  FilterBar,
-  Input,
-  Pagination,
-  ReportErrorState,
-  SegmentedControl,
-  Select,
-  rowChangedClass,
-  rowSettledClass,
-} from '../../shared/ui/index.js';
+import { Button, Can, DataTable, DateRangePicker, EmptyState, FadeIn, FilterBar, Pagination, ReportErrorState, rowChangedClass, rowSettledClass, SegmentedControl, Select } from '../../shared/ui/index.js';
 import type { FilterChip } from '../../shared/ui/index.js';
 
 const SORT_KEYS = ['date', 'number', 'createdAt'] as const;
@@ -122,25 +108,12 @@ export function VouchersPage() {
           onValueChange={(v) => params.setFilter('type', v === ALL ? null : v)}
           className="w-full md:w-44"
         />
-        <div className="flex items-center gap-2">
-          <Input
-            type="date"
-            aria-label={t('accounting:list.filter.from')}
-            value={dateFrom ?? ''}
-            onChange={(e) => params.setFilter('dateFrom', e.target.value || null)}
-            className="w-full md:w-40"
-          />
-          <span aria-hidden="true" className="text-text-muted">
-            –
-          </span>
-          <Input
-            type="date"
-            aria-label={t('accounting:list.filter.to')}
-            value={dateTo ?? ''}
-            onChange={(e) => params.setFilter('dateTo', e.target.value || null)}
-            className="w-full md:w-40"
-          />
-        </div>
+        <DateRangePicker
+          label={t('accounting:list.filter.dates')}
+          from={dateFrom ?? null}
+          to={dateTo ?? null}
+          onChange={(range) => params.setFilters({ dateFrom: range.from, dateTo: range.to })}
+        />
         {tab === 'draft' ? (
           <Button
             type="button"

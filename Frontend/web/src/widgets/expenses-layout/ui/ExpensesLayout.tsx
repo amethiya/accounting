@@ -6,6 +6,7 @@ import { RECEIPTS_PATH, newExpenseFromReceiptPath } from '../../../entities/expe
 import { ScanReceiptButton } from '../../../features/upload-expense-receipt/index.js';
 import { usePermission } from '../../../shared/hooks/usePermission.js';
 import { useExpensesTranslation } from '../../../shared/i18n/index.js';
+import { usePageCopy } from '../../../shared/lib/page-copy.js';
 import { Button, Can, PageHeader, TabNav, TabNavItem } from '../../../shared/ui/index.js';
 
 /**
@@ -18,6 +19,7 @@ import { Button, Can, PageHeader, TabNav, TabNavItem } from '../../../shared/ui/
 export function ExpensesLayout() {
   const { t } = useExpensesTranslation();
   const { pathname } = useLocation();
+  const page = usePageCopy({ title: t('expenses:layout.title'), description: t('expenses:layout.description') });
   const navigate = useNavigate();
   const features = useExpenseDefaults().data?.features;
   const canEditSettings = usePermission('settings.edit');
@@ -37,8 +39,8 @@ export function ExpensesLayout() {
     <div className="flex flex-col gap-6">
       <PageHeader
         icon={Receipt}
-        title={t('expenses:layout.title')}
-        description={t('expenses:layout.description')}
+        title={page.title}
+        description={page.description}
         secondaryActions={onRecurring ? undefined : <ScanReceiptButton onUploaded={(receipt) => void navigate(newExpenseFromReceiptPath(receipt.id))} />}
         primaryAction={
           <Can permission="expenses.create">

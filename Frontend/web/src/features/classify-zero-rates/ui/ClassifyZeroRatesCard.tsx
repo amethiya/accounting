@@ -47,7 +47,7 @@ export function ClassifyZeroRatesCard({ canEdit }: { canEdit: boolean }) {
             <Alert tone="danger" title={save.error instanceof ApiError ? translateApiError(save.error) : translateApiError(null)} />
           ) : null}
           <div role="table" aria-label={t('gst:settings.zero.title')}>
-            <div role="row" className={`${ROW} hidden border-b border-border text-xs font-semibold uppercase tracking-wide text-text-muted sm:grid`}>
+            <div role="row" className={`${ROW} hidden border-b border-border text-xs font-semibold text-text-muted sm:grid`}>
               <span role="columnheader">{t('gst:settings.zero.rate')}</span>
               <span role="columnheader" className="text-right">%</span>
               <span role="columnheader">{t('gst:settings.zero.category')}</span>

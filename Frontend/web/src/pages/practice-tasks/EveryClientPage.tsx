@@ -163,7 +163,7 @@ export function EveryClientPage() {
         <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('tasks:what.clients')} />
       ) : (
         <>
-          <div className={cn('rounded-lg border border-border bg-surface shadow-card', query.isPlaceholderData && 'opacity-60')} aria-busy={query.isPlaceholderData}>
+          <div className={cn(query.isPlaceholderData && 'opacity-60')} aria-busy={query.isPlaceholderData}>
             <DataTable
               tableId="practice.tasks.clients"
               columnChooser

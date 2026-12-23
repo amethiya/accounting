@@ -3,6 +3,7 @@ import type { BrandDetail, BrandUpdateRequest } from '@books/shared';
 import { contrastViolations } from '@books/theme/contrast';
 import { BRAND_STRING_KEYS, COLOR_TOKENS } from '@books/theme/core';
 import type { Brand, BrandStringKey, ColorToken } from '@books/theme/core';
+import { withThemeColor } from '@books/theme/palette';
 
 import { TOKEN_GROUPS } from './tokenGroups.js';
 
@@ -68,6 +69,11 @@ export function draftToBrand(draft: BrandDraft): Brand {
   if (draft.defaultLocale) brand.defaultLocale = draft.defaultLocale;
   if (Object.keys(strings).length > 0) brand.strings = strings;
   return brand;
+}
+
+/** Both modes of the draft in the colours worked out from one theme colour. */
+export function recolourDraft(draft: BrandDraft, hex: string): BrandDraft {
+  return { ...draft, ...withThemeColor({ colors: draft.colors, darkColors: draft.darkColors } as Pick<Brand, 'colors' | 'darkColors'>, hex) };
 }
 
 export function toUpdateBody(draft: BrandDraft, version: number): BrandUpdateRequest {

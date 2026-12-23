@@ -266,7 +266,7 @@ export function RequestsPage() {
         <ApiErrorState error={list.error} onRetry={() => void list.refetch()} what={t('requests:what')} />
       ) : (
         <div className="flex flex-col gap-2">
-          <div className="rounded-lg border border-border bg-surface shadow-card">
+          <div>
             <DataTable
               tableId="requests.list"
               density="compact"

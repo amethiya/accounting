@@ -64,7 +64,7 @@ export function GstReadinessChecklist({ readiness }: { readiness: GstReadinessVi
           if (checks.length === 0) return null;
           return (
             <section key={severity} aria-label={enumLabel(t, 'gstReadinessSeverity', severity)}>
-              <h4 className="text-xs font-semibold uppercase tracking-wide text-text-muted">
+              <h4 className="text-xs font-semibold text-text-muted">
                 {enumLabel(t, 'gstReadinessSeverity', severity)} ({checks.length})
               </h4>
               <ul className="divide-y divide-border">

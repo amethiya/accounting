@@ -206,7 +206,7 @@ export function MastersHubPage() {
           >
             <h2
               id={`masters-hub-${section.key}`}
-              className="text-sm font-semibold uppercase tracking-wide text-text-muted"
+              className="text-sm font-semibold text-text-muted"
             >
               {t(`masters:hub.sections.${section.key}`)}
             </h2>

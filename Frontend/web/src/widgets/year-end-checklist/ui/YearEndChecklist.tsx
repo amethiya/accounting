@@ -81,7 +81,7 @@ export function YearEndChecklist({ checks, acknowledged, onAcknowledge, canAct, 
           const headingId = `year-end-${severity}`;
           return (
             <section key={severity} aria-labelledby={headingId}>
-              <h4 id={headingId} className="text-xs font-semibold uppercase tracking-wide text-text-muted">
+              <h4 id={headingId} className="text-xs font-semibold text-text-muted">
                 {t(`yearEnd:checklist.group.${severity}`)} ({rows.length})
               </h4>
               <ul className="divide-y divide-border">

@@ -1,5 +1,6 @@
 import { shiftCashBody, shiftCloseBody } from '@books/shared';
 import type { PosShiftDetail, ShiftCashBody, ShiftCloseBody } from '@books/shared';
+import { ShoppingCart, Undo2 } from 'lucide-react';
 import { useState } from 'react';
 import { useParams } from 'react-router-dom';
 
@@ -75,10 +76,10 @@ export function ShiftPage() {
         />
       </SectionCard>
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
-        <StatCard label={t('pos:shift.sales')} value={String(s.sales)} />
-        <StatCard label={t('pos:shift.returns')} value={String(s.returns)} />
+        <StatCard tone="success" icon={ShoppingCart} label={t('pos:shift.sales')} value={String(s.sales)} />
+        <StatCard tone="warning" icon={Undo2} label={t('pos:shift.returns')} value={String(s.returns)} />
         {(s.totals ?? []).map((m) => (
-          <StatCard key={m.method} label={t('pos:shift.received', { method: t(`pos:method.${m.method}`) })} value={formatMoney(m.amount)} />
+          <StatCard tone="success" key={m.method} label={t('pos:shift.received', { method: t(`pos:method.${m.method}`) })} value={formatMoney(m.amount)} />
         ))}
       </div>
       <SectionCard title={t('pos:shift.moves')}>

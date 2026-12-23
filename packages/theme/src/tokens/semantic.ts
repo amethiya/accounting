@@ -53,6 +53,21 @@ export const COLOR_TOKENS = [
 
 export type ColorToken = (typeof COLOR_TOKENS)[number];
 
+/** Everyday names for tokens, usable as Tailwind colours: `bg-secondary`, `text-error`, `bg-disabled`, `bg-highlight`. */
+export const COLOR_ALIASES = {
+  secondary: 'surfaceMuted',
+  'secondary-foreground': 'text',
+  error: 'danger',
+  'error-subtle': 'dangerSubtle',
+  'error-foreground': 'dangerForeground',
+  enabled: 'success',
+  'enabled-subtle': 'successSubtle',
+  disabled: 'surfaceMuted',
+  'disabled-foreground': 'textSubtle',
+  highlight: 'primarySubtle',
+  'highlight-foreground': 'primary',
+} as const satisfies Record<string, ColorToken>;
+
 /** camelCase token name → kebab-case, shared by the CSS variable name and the Tailwind colour key. `surfaceMuted` → `surface-muted`, `chart3` → `chart-3`. */
 export function toKebabCase(token: string): string {
   return token.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`).replace(/(\D)(\d)/g, '$1-$2');

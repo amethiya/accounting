@@ -27,7 +27,7 @@ export interface ClientRequestDetailProps {
 function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="flex min-w-0 flex-col gap-0.5">
-      <dt className="text-xs font-medium uppercase tracking-wide text-text-muted">{label}</dt>
+      <dt className="text-xs font-medium text-text-muted">{label}</dt>
       <dd className="min-w-0 text-base text-text">{children}</dd>
     </div>
   );

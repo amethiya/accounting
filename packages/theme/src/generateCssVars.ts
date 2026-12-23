@@ -15,6 +15,21 @@ function colorsForMode(brand: Brand, mode: ThemeMode): Record<string, string> {
 }
 
 /**
+ * The page-title band. Derived, not brand tokens, so every partner brand gets one without a new value: the brand's
+ * primary in light mode, its quiet primary tint in dark mode (a full-strength band would glare there).
+ */
+function headerVars(colors: Record<string, string>, mode: ThemeMode): Record<string, string> {
+  const band = mode === 'light' ? colors['primary'] : colors['primarySubtle'];
+  const ink = mode === 'light' ? colors['primaryForeground'] : colors['text'];
+  return {
+    '--color-header': band ?? '',
+    '--color-header-foreground': ink ?? '',
+    '--color-header-hover': `color-mix(in srgb, ${ink} 14%, ${band})`,
+    '--color-header-border': `color-mix(in srgb, ${ink} 50%, ${band})`,
+  };
+}
+
+/**
  * Brand JSON → CSS custom properties. This is the hinge of the white-label system:
  * a value changed in one JSON file lands here, becomes a CSS variable on :root, and
  * every Tailwind utility and every PDF template reads it from there.
@@ -30,7 +45,7 @@ export function generateCssVars(brand: Brand, mode: ThemeMode = 'light'): Record
   for (const [token, value] of Object.entries(colorsForMode(brand, mode))) {
     vars[colorVarName(token)] = value;
   }
-  return vars;
+  return { ...vars, ...headerVars(colorsForMode(brand, mode), mode) };
 }
 
 /** Serialise to a `:root { … }` block — used by PDF templates and server-rendered HTML.
@@ -77,6 +92,7 @@ export function toThemeStylesheet(brand: Brand): string {
 
   const darkBody = [
     ...Object.entries(brand.darkColors).map(([token, value]) => `  ${colorVarName(token)}: ${value};`),
+    ...Object.entries(headerVars(brand.darkColors, 'dark')).map(([name, value]) => `  ${name}: ${value};`),
     '  color-scheme: dark;',
   ].join('\n');
 

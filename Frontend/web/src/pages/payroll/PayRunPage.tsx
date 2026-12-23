@@ -1,5 +1,6 @@
 import { payrollPaymentBody, payslipUpdateBody } from '@books/shared';
 import type { PayrollRunDetail, PayslipView } from '@books/shared';
+import { Banknote, Receipt, Users, Wallet } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 
@@ -72,10 +73,10 @@ export function PayRunPage() {
         </div>
       </div>
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard label={t('payroll:runs.people')} value={String(run.people)} />
-        <StatCard label={t('payroll:runs.gross')} value={formatMoney(run.gross)} />
-        <StatCard label={t('payroll:runs.net')} value={formatMoney(run.net)} />
-        <StatCard label={t('payroll:runs.cost')} value={formatMoney(run.cost)} />
+        <StatCard tone="primary" icon={Users} label={t('payroll:runs.people')} value={String(run.people)} />
+        <StatCard tone="info" icon={Banknote} label={t('payroll:runs.gross')} value={formatMoney(run.gross)} />
+        <StatCard tone="success" icon={Wallet} label={t('payroll:runs.net')} value={formatMoney(run.net)} />
+        <StatCard tone="warning" icon={Receipt} label={t('payroll:runs.cost')} value={formatMoney(run.cost)} />
       </div>
       <SectionCard title={t('payroll:run.slips')}>
         <PlainTable<PayslipView>

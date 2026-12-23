@@ -82,7 +82,7 @@ function ReviewAgeingFooter({ review }: { review: PracticeDashboardView['review'
       </div>
       {types.length > 0 ? (
         <div className="flex flex-col gap-1">
-          <h4 className="text-xs font-medium uppercase tracking-wide text-text-muted">{t('practice.dash.ageing.byType')}</h4>
+          <h4 className="text-xs font-medium text-text-muted">{t('practice.dash.ageing.byType')}</h4>
           <ul className="flex flex-col gap-1">
             {types.map((row) => (
               <li key={row.documentType} className="flex items-center justify-between gap-3">

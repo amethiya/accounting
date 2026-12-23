@@ -120,7 +120,7 @@ export function GuideDrawer({ registry, resolve, language, currentFeatureId, onS
   );
 
   return (
-    <Drawer
+    <Drawer placement="side"
       open={visible}
       onOpenChange={(next) => {
         if (!next) close();

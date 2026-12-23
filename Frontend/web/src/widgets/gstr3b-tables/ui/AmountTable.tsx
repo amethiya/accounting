@@ -38,7 +38,7 @@ export function AmountTable({ title, description, columns, rows, footnote, capti
       <div className="hidden md:block">
         <table className="w-full table-fixed text-sm">
           <caption className="sr-only">{caption}</caption>
-          <thead className="bg-surface-muted text-xs text-text-muted">
+          <thead className="bg-header text-xs font-semibold text-header-foreground">
             <tr>
               <th scope="col" className="w-[34%] px-4 py-2 text-left font-medium">
                 <span className="sr-only">{title}</span>
@@ -54,7 +54,7 @@ export function AmountTable({ title, description, columns, rows, footnote, capti
             {rows.map((row) =>
               row.heading ? (
                 <tr key={row.key} className="bg-surface-muted">
-                  <th scope="colgroup" colSpan={columns.length + 1} className="px-4 py-1.5 text-left text-xs font-semibold uppercase tracking-wide text-text-muted">
+                  <th scope="colgroup" colSpan={columns.length + 1} className="px-4 py-1.5 text-left text-xs font-semibold text-text-muted">
                     {row.label}
                   </th>
                 </tr>
@@ -91,7 +91,7 @@ export function AmountTable({ title, description, columns, rows, footnote, capti
       <ul className="divide-y divide-border md:hidden">
         {rows.map((row) =>
           row.heading ? (
-            <li key={row.key} className="bg-surface-muted px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-text-muted">
+            <li key={row.key} className="bg-surface-muted px-3 py-1.5 text-xs font-semibold text-text-muted">
               {row.label}
             </li>
           ) : (

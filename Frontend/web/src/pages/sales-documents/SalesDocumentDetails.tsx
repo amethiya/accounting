@@ -101,7 +101,7 @@ export function SalesDocumentDetails({ doc, type }: { doc: SalesDocumentDetail; 
         <div className="overflow-x-auto">
         <table className={`${TABLE} ${showProgress ? 'min-w-[66rem]' : 'min-w-[56rem]'}`}>
           <caption className="sr-only">{t(`sales:entry.grid.labelOf.${type}`)}</caption>
-          <thead className="bg-surface-muted text-xs uppercase tracking-wide text-text-muted">
+          <thead className="bg-header text-xs font-semibold text-header-foreground">
             <tr>
               <th scope="col" className="w-10 px-3 py-2 text-center font-medium">
                 {t('sales:entry.grid.number')}

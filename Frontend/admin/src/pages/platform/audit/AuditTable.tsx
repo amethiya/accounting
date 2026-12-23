@@ -70,7 +70,7 @@ export function AuditTable({ rows, loading, platform, onOpen, onFilterCompany, e
           header: t('col.scope'),
           meta: { kind: 'status', mobile: 'detail' },
           cell: ({ row }) => (
-            <StatusChip tone={SCOPE_TONE[row.original.scopeType] ?? 'neutral'}>{labels.scope(row.original.scopeType)}</StatusChip>
+            <StatusChip dot={false} tone={SCOPE_TONE[row.original.scopeType] ?? 'neutral'}>{labels.scope(row.original.scopeType)}</StatusChip>
           ),
         },
         {

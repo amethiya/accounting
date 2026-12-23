@@ -11,7 +11,7 @@ import { ReportFilterBar, ReportPeriodMeta, ReportRangePicker } from '../../feat
 import { PrintReportButton } from '../../features/print-report/index.js';
 import { useAccountingTranslation, useAppTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
-import { Alert, Checkbox, EmptyState, FadeIn, Label, Pagination, Skeleton } from '../../shared/ui/index.js';
+import { Alert, Checkbox, EmptyState, PageHeader, FadeIn, Label, Pagination, Skeleton } from '../../shared/ui/index.js';
 import { ReportViewer } from '../../widgets/report-viewer/index.js';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -71,10 +71,7 @@ function PartyStatementBody() {
   if (!partyId) {
     return (
       <div className="flex flex-col gap-4">
-        <header className="flex flex-col gap-1">
-          <h2 className="text-xl font-semibold tracking-tight text-text">{t('items.party_statement.title')}</h2>
-          <p className="text-sm text-text-muted">{t('items.party_statement.description')}</p>
-        </header>
+        <PageHeader title={t('items.party_statement.title')} description={t('items.party_statement.description')} />
         <ReportFilterBar summary={t('partyStatement.picker.label')}>{picker}</ReportFilterBar>
         <EmptyState title={t('partyStatement.pick.title')} description={t('partyStatement.pick.body')} />
       </div>

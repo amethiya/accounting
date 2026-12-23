@@ -111,7 +111,7 @@ export function DocumentPaymentsPanel({ targetType, targetId, party, className }
             <div className="overflow-x-auto rounded-md border border-border">
               <table className="w-full table-auto border-collapse text-xs sm:text-sm">
                 <caption className="sr-only">{t('banking:payments.caption')}</caption>
-                <thead className="bg-surface-muted text-xs font-medium uppercase tracking-wide text-text-muted">
+                <thead className="bg-header text-xs font-semibold text-header-foreground">
                   <tr>
                     <th scope="col" className="px-2 py-2 text-left font-medium">
                       {t('banking:payments.col.date')}

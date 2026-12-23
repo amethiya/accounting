@@ -68,7 +68,8 @@
       "type": "Type",
       "allTypes": "All types",
       "from": "From date",
-      "to": "To date"
+      "to": "To date",
+      "dates": "वाउचर की तारीख"
     },
     "column": {
       "date": "Date",
@@ -162,7 +163,7 @@
       "confirm": "Discard changes"
     },
     "blocked": {
-      "source": "This voucher was created by the {{module}} module and can only be changed there.",
+      "source": "This voucher was created in {{module}} and can only be changed there.",
       "status": "This voucher can no longer be edited.",
       "reversed": "This voucher has been reversed, so it can no longer be edited.",
       "locked": "This voucher is in a locked period, so it can no longer be edited.",

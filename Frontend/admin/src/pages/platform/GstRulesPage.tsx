@@ -142,7 +142,7 @@ export function GstRulesPage() {
           <EmptyState variant="inline" icon={Landmark} title={t('gstRules:rules.empty')} />
         ) : (
           <div>
-            <div className="hidden grid-cols-[minmax(0,2.2fr)_minmax(0,1.1fr)_minmax(0,1fr)_minmax(0,1.6fr)_minmax(0,1.2fr)_auto] gap-4 border-b border-border bg-surface-muted px-4 py-2 text-xs font-medium uppercase tracking-wide text-text-muted lg:grid">
+            <div className="hidden grid-cols-[minmax(0,2.2fr)_minmax(0,1.1fr)_minmax(0,1fr)_minmax(0,1.6fr)_minmax(0,1.2fr)_auto] gap-4 border-b border-border bg-surface-muted px-4 py-2 text-xs font-medium text-text-muted lg:grid">
               <span>{t('gstRules:rules.rule')}</span>
               <span className="text-right">{t('gstRules:rules.currentValue')}</span>
               <span>{t('gstRules:rules.effectiveFrom')}</span>
@@ -194,7 +194,7 @@ export function GstRulesPage() {
                     </div>
                     {open ? (
                       <div id={panelId} className="border-t border-border bg-surface-muted px-4 py-3">
-                        <p className="mb-2 text-xs font-medium uppercase tracking-wide text-text-muted">{t('gstRules:rules.history')}</p>
+                        <p className="mb-2 text-xs font-medium text-text-muted">{t('gstRules:rules.history')}</p>
                         <ul className="flex flex-col gap-2">
                           {newest.map((row) => (
                             <li

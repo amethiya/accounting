@@ -1,6 +1,5 @@
 {
   "title": "Plans and billing",
-  "description": "What you sell, who has which plan, and the bills you sent.",
   "tabs": {
     "label": "Plans and billing sections",
     "plans": "Plans",
@@ -164,7 +163,7 @@
     "due": "To pay",
     "search": "Search customers or plans",
     "stateFilter": "State",
-    "anyState": "Any state",
+    "anyState": "Any status",
     "empty": "No customer has a plan yet",
     "emptyHint": "Customers without a plan can use everything and are not billed.",
     "noMatch": "No customer matches",
@@ -321,7 +320,6 @@
     "cancel": "Cancel plan",
     "waiting": "Your plan starts when bill {{number}} is paid."
   },
-  "partnerDescription": "Your plans for your clients, who has which plan, and the bills you sent them.",
   "clients": {
     "title": "Give clients a plan",
     "search": "Find a client",
@@ -334,5 +332,27 @@
     "tooMany": "Select at most {{max}} at a time.",
     "given_one": "{{count}} client got the plan",
     "given_other": "{{count}} clients got the plan"
+  },
+  "page": {
+    "plans": {
+      "title": "Plans",
+      "description": "What you sell: price, trial and what each plan includes."
+    },
+    "customers": {
+      "title": "Customers and their plans",
+      "description": "Who has which plan, trials, usage, plan changes and cancellations."
+    },
+    "bills": {
+      "title": "Bills to customers",
+      "description": "Every bill for a plan, what is unpaid or overdue, and recording payments."
+    },
+    "settings": {
+      "title": "Billing settings",
+      "description": "Your details on bills, tax, days to pay, and how customers pay you."
+    },
+    "mine": {
+      "title": "What we pay",
+      "description": "Your own plan with us, what you use of it, and your bills."
+    }
   }
 }

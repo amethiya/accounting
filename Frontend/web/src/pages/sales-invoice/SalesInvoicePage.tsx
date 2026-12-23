@@ -182,6 +182,7 @@ function ViewInvoice({ id }: { id: string }) {
 
       <PageHeader
         title={`${t('sales:invoice.type')} · ${doc.number ?? t('sales:list.draft')}`}
+        description={`${doc.customer.name} · ${formatDate(doc.date)}`}
         meta={<SalesStatusChip status={doc.status} review={doc.review} size="md" />}
         actions={
           <div className="flex flex-wrap items-center gap-2">
@@ -451,7 +452,7 @@ function Details({ doc }: { doc: SalesDocumentDetail }) {
         <div className="overflow-x-auto">
         <table className={`${TABLE} ${hasCredits ? 'min-w-[68rem]' : 'min-w-[56rem]'}`}>
           <caption className="sr-only">{t('sales:invoice.lines.caption')}</caption>
-          <thead className="bg-surface-muted text-xs uppercase tracking-wide text-text-muted">
+          <thead className="bg-header text-xs font-semibold text-header-foreground">
             <tr>
               <th scope="col" className="w-10 px-3 py-2 text-center font-medium">
                 {t('sales:entry.grid.number')}

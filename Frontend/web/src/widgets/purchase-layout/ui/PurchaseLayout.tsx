@@ -3,6 +3,7 @@ import { Link, Navigate, Outlet, useLocation } from 'react-router-dom';
 
 import { BILLS_PATH, DEBIT_NOTES_PATH, ORDERS_PATH, purchaseNewPath, usePurchaseDefaults } from '../../../entities/purchase-document/index.js';
 import { usePurchaseTranslation } from '../../../shared/i18n/index.js';
+import { usePageCopy } from '../../../shared/lib/page-copy.js';
 import { Button, Can, PageHeader, TabNav, TabNavItem } from '../../../shared/ui/index.js';
 
 /**
@@ -14,6 +15,7 @@ import { Button, Can, PageHeader, TabNav, TabNavItem } from '../../../shared/ui/
 export function PurchaseLayout() {
   const { t } = usePurchaseTranslation();
   const { pathname } = useLocation();
+  const page = usePageCopy({ title: t('purchase:layout.title'), description: t('purchase:layout.description') });
   // Fail closed: the Orders tab shows once the company's defaults have said purchase orders are on (T-1413 D1).
   const ordersOn = usePurchaseDefaults().data?.features.purchaseOrders === true;
 
@@ -36,8 +38,8 @@ export function PurchaseLayout() {
     <div className="flex flex-col gap-6">
       <PageHeader
         icon={ShoppingCart}
-        title={t('purchase:layout.title')}
-        description={t('purchase:layout.description')}
+        title={page.title}
+        description={page.description}
         primaryAction={
           <Can permission="purchase.create">
             <Button asChild>

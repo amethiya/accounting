@@ -211,7 +211,7 @@ export function PostBankingDialog({
             {doc.allocations.length > 0 ? (
               <div className="overflow-x-auto rounded-lg border border-border bg-surface">
                 <table className="w-full border-collapse text-sm">
-                  <thead className="bg-surface-muted text-xs font-medium uppercase tracking-wide text-text-muted">
+                  <thead className="bg-header text-xs font-semibold text-header-foreground">
                     <tr>
                       <th
                         scope="col"
@@ -311,7 +311,7 @@ export function PostBankingDialog({
             </p>
             <div className="overflow-x-auto rounded-lg border border-border bg-surface">
               <table className="w-full border-collapse text-sm">
-                <thead className="bg-surface-muted text-xs font-medium uppercase tracking-wide text-text-muted">
+                <thead className="bg-header text-xs font-semibold text-header-foreground">
                   <tr>
                     <th scope="col" className="px-3 py-2 text-left font-medium">
                       {t("banking:confirmPost.side")}

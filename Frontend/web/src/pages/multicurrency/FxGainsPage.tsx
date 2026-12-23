@@ -1,4 +1,5 @@
 import type { FxGains } from '@books/shared';
+import { Wallet } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
 import { DateRange } from './DateRange.js';
@@ -23,7 +24,7 @@ export function FxGainsPage() {
     <div className="flex flex-col gap-4">
       <DateRange range={range} onChange={setRange} />
       <div className="max-w-xs">
-        <StatCard label={t('multicurrency:gains.net')} value={formatMoney(g?.net ?? '0')} loading={query.isLoading} />
+        <StatCard tone="success" icon={Wallet} label={t('multicurrency:gains.net')} value={formatMoney(g?.net ?? '0')} loading={query.isLoading} />
       </div>
       <SectionCard title={t('multicurrency:gains.byCurrency')}>
         <PlainTable<FxGains['byCurrency'][number]>

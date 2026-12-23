@@ -400,7 +400,7 @@ function Details({ doc }: { doc: ExpenseDetail }) {
       <Card className="overflow-x-auto shadow-card">
         <table className={`${TABLE} min-w-[56rem]`}>
           <caption className="sr-only">{t('expenses:view.lines.caption')}</caption>
-          <thead className="bg-surface-muted text-xs text-text-muted">
+          <thead className="bg-header text-xs font-semibold text-header-foreground">
             <tr>
               <th scope="col" className="w-10 px-3 py-2 text-center font-medium">
                 {t('expenses:entry.grid.number')}

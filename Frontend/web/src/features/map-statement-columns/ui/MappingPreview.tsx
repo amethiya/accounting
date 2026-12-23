@@ -29,13 +29,13 @@ export function MappingPreview({ candidate, sampleRows, state }: MappingPreviewP
   return (
     <div className="max-w-full overflow-x-auto rounded-lg border border-border bg-surface shadow-card">
       <table className="w-full border-collapse text-sm">
-        <thead className="sticky top-0 bg-surface-muted">
+        <thead className="sticky top-0 bg-header font-semibold text-header-foreground">
           <tr>
             {candidate.headers.map((header, index) => {
               const roles = rolesFor(header);
               return (
                 <th key={index} scope="col" className="whitespace-nowrap px-3 py-2 text-left align-bottom font-normal">
-                  <span className={cn('block text-xs font-medium uppercase tracking-wide', roles.length ? 'text-primary' : 'text-text-subtle')}>
+                  <span className={cn('block text-xs font-medium', roles.length ? 'text-primary' : 'text-text-subtle')}>
                     {roles.length ? roles.join(' / ') : t('statement:mapping.preview.notUsed')}
                   </span>
                   <span className={cn('block', roles.length ? 'text-text' : 'text-text-subtle')}>{header || ' '}</span>

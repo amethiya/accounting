@@ -228,7 +228,7 @@ export function ActingContextSwitcher() {
           <ChevronDown className="h-3.5 w-3.5 shrink-0 text-text-muted" aria-hidden="true" />
         </button>
       </PopoverTrigger>
-      <PopoverContent align="end" className="w-[min(26rem,calc(100vw-1rem))] p-0">
+      <PopoverContent align="start" className="w-[min(26rem,calc(100vw-1rem))] p-0">
         {showSearch ? (
         <div className="border-b border-border p-2">
           <SearchInput
@@ -267,7 +267,7 @@ export function ActingContextSwitcher() {
             <div className={cn('transition-opacity duration-fast ease-standard', refining && 'opacity-60')}>
               {scopeItems.length > 0 ? (
                 <div role="group" aria-label={t('companySwitcher.firmsHeading')}>
-                  <p className="px-2 pb-1 pt-2 text-xs font-medium uppercase tracking-wide text-text-muted" aria-hidden="true">
+                  <p className="px-2 pb-1 pt-2 text-xs font-medium text-text-muted" aria-hidden="true">
                     {t('companySwitcher.firmsHeading')}
                   </p>
                   {scopeItems.map(renderOption)}
@@ -288,7 +288,7 @@ export function ActingContextSwitcher() {
                 <>
                   {ownCompanyItems.length > 0 ? (
                     <div role="group" aria-label={t('companySwitcher.myCompaniesHeading')}>
-                      <p className="px-2 pb-1 pt-2 text-xs font-medium uppercase tracking-wide text-text-muted" aria-hidden="true">
+                      <p className="px-2 pb-1 pt-2 text-xs font-medium text-text-muted" aria-hidden="true">
                         {t('companySwitcher.myCompaniesHeading')}
                       </p>
                       {ownCompanyItems.map(renderOption)}
@@ -296,7 +296,7 @@ export function ActingContextSwitcher() {
                   ) : null}
                   {clientItems.length > 0 ? (
                     <div role="group" aria-label={t('companySwitcher.clientsHeading')}>
-                      <p className="px-2 pb-1 pt-2 text-xs font-medium uppercase tracking-wide text-text-muted" aria-hidden="true">
+                      <p className="px-2 pb-1 pt-2 text-xs font-medium text-text-muted" aria-hidden="true">
                         {t('companySwitcher.clientsHeading')}
                       </p>
                       {clientItems.map(renderOption)}

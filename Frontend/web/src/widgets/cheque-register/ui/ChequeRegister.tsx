@@ -44,19 +44,7 @@ import {
 import { formatDate } from "../../../shared/lib/dates.js";
 import { formatMoney, sumMoney } from "../../../shared/lib/money.js";
 import { useSessionStore } from "../../../shared/model/session.store.js";
-import {
-  Button,
-  Can,
-  DataTable,
-  EmptyState,
-  FadeIn,
-  FilterBar,
-  Input,
-  Pagination,
-  ReportErrorState,
-  SegmentedControl,
-  Select,
-} from "../../../shared/ui/index.js";
+import { Button, Can, DataTable, DateRangePicker, EmptyState, FadeIn, FilterBar, Pagination, ReportErrorState, SegmentedControl, Select } from "../../../shared/ui/index.js";
 import type { FilterChip } from "../../../shared/ui/index.js";
 
 const ALL = "all";
@@ -577,27 +565,12 @@ export function ChequeRegister() {
           clearable
           className="w-full md:w-56"
         />
-        <div className="flex items-center gap-2">
-          <Input
-            type="date"
-            aria-label={t("banking:cheques.filter.from")}
-            value={dateFrom ?? ""}
-            onChange={(e) =>
-              params.setFilter("dateFrom", e.target.value || null)
-            }
-            className="w-full md:w-40"
-          />
-          <span aria-hidden="true" className="text-text-muted">
-            –
-          </span>
-          <Input
-            type="date"
-            aria-label={t("banking:cheques.filter.to")}
-            value={dateTo ?? ""}
-            onChange={(e) => params.setFilter("dateTo", e.target.value || null)}
-            className="w-full md:w-40"
-          />
-        </div>
+        <DateRangePicker
+          label={t("banking:cheques.filter.dates")}
+          from={dateFrom ?? null}
+          to={dateTo ?? null}
+          onChange={(range) => params.setFilters({ dateFrom: range.from, dateTo: range.to })}
+        />
       </FilterBar>
 
       {query.error ? (

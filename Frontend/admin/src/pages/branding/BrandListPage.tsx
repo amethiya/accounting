@@ -60,7 +60,7 @@ export function BrandListPage() {
         cell: ({ row }) => (
           <span className="flex flex-wrap items-center gap-2">
             <span className="font-medium text-text">{row.original.name}</span>
-            {row.original.isPlatformDefault ? <StatusChip tone="info" size="sm">{t('branding:list.platformDefault')}</StatusChip> : null}
+            {row.original.isPlatformDefault ? <StatusChip tone="info" size="sm" dot={false}>{t('branding:list.platformDefault')}</StatusChip> : null}
           </span>
         ),
       },

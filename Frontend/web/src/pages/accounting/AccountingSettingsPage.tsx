@@ -54,7 +54,7 @@ export function AccountingSettingsPage() {
                 <tbody>
                   {(years.data ?? []).map((fy) => (
                     <tr key={fy.id} className="border-t border-border hover:bg-surface-muted">
-                      <th scope="row" className={`${REPORT_TH} text-left`}>
+                      <th scope="row" className="px-3 py-2.5 text-left text-sm font-medium text-text">
                         {fy.label}
                         {fy.label === data.currentFinancialYear.label ? (
                           <StatusChip tone="primary" className="ml-2">

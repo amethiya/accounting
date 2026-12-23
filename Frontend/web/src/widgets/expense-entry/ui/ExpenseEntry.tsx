@@ -59,8 +59,7 @@ import {
   SegmentedControl,
   Select,
   Textarea,
-  toast,
-} from '../../../shared/ui/index.js';
+  toast, SaveTip } from '../../../shared/ui/index.js';
 
 export type ExpenseEntryOutcome = 'draft' | 'edited' | 'posted' | 'submitted';
 
@@ -943,7 +942,7 @@ export function ExpenseEntry({
 
       <SectionCard title={t('expenses:entry.section.lines')} description={t('expenses:entry.section.linesHint')} className="overflow-hidden" bodyClassName="p-0 [container-type:inline-size]">
         <div role="table" aria-label={t('expenses:entry.grid.label')} className="flex flex-col" onKeyDown={onGridKeyDown}>
-          <div role="row" className={`hidden gap-2 border-b border-border bg-surface-muted px-3 py-2 text-xs font-medium text-text-muted [@container_(min-width:62rem)]:grid ${COLUMNS}`}>
+          <div role="row" className={`hidden gap-2 rounded-t-md bg-header px-3 py-2 text-sm font-semibold text-header-foreground [@container_(min-width:62rem)]:grid ${COLUMNS}`}>
             <span role="columnheader" className="text-center">
               {t('expenses:entry.grid.number')}
             </span>
@@ -1290,19 +1289,25 @@ export function ExpenseEntry({
           end={
             <>
               {draftAllowed ? (
-                <Button type="button" variant={postAllowed || submitAllowed ? 'outline' : 'primary'} loading={busy} onClick={() => void saveDraft()}>
+                <SaveTip action="draft">
+<Button type="button" variant={postAllowed || submitAllowed ? 'outline' : 'primary'} loading={busy} onClick={() => void saveDraft()}>
                   {reviewer ? t('expenses:entry.saveCorrection') : t('expenses:entry.saveDraft')}
                 </Button>
+</SaveTip>
               ) : null}
               {submitAllowed ? (
-                <Button type="button" variant={postAllowed ? 'outline' : 'primary'} loading={busy} onClick={() => void saveAndSubmit()}>
+                <SaveTip action="submit">
+<Button type="button" variant={postAllowed ? 'outline' : 'primary'} loading={busy} onClick={() => void saveAndSubmit()}>
                   {t('expenses:entry.saveAndSubmit')}
                 </Button>
+</SaveTip>
               ) : null}
               {postAllowed ? (
-                <Button type="button" loading={busy} onClick={() => void saveAndPost()}>
+                <SaveTip action="post">
+<Button type="button" loading={busy} onClick={() => void saveAndPost()}>
                   {t('expenses:entry.saveAndPost')}
                 </Button>
+</SaveTip>
               ) : null}
             </>
           }

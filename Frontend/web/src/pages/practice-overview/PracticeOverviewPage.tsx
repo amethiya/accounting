@@ -16,13 +16,13 @@ import { ClientBooksExportSheet } from '../../widgets/client-books-export/index.
 import { PracticeClientTable } from '../../widgets/practice-client-table/index.js';
 
 /** Each tile lists exactly the clients it counts. */
-const TILES: { filter: PracticeClientFilter; icon: LucideIcon; urgent: boolean }[] = [
-  { filter: 'attention', icon: AlertTriangle, urgent: true },
-  { filter: 'gst_overdue', icon: BadgeIndianRupee, urgent: true },
-  { filter: 'tasks_overdue', icon: ListTodo, urgent: true },
-  { filter: 'review', icon: ClipboardCheck, urgent: false },
-  { filter: 'requests', icon: MessagesSquare, urgent: false },
-  { filter: 'statements_attention', icon: FileWarning, urgent: false },
+const TILES: { filter: PracticeClientFilter; icon: LucideIcon; tone: 'danger' | 'warning' | 'info' }[] = [
+  { filter: 'attention', icon: AlertTriangle, tone: 'danger' },
+  { filter: 'gst_overdue', icon: BadgeIndianRupee, tone: 'danger' },
+  { filter: 'tasks_overdue', icon: ListTodo, tone: 'danger' },
+  { filter: 'review', icon: ClipboardCheck, tone: 'info' },
+  { filter: 'requests', icon: MessagesSquare, tone: 'info' },
+  { filter: 'statements_attention', icon: FileWarning, tone: 'warning' },
 ];
 const ALL = 'all';
 
@@ -135,7 +135,7 @@ function Overview({ firmId }: { firmId: string }) {
       ) : (
         <>
           <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
-            {TILES.filter(({ filter }) => visible(filter)).map(({ filter, icon, urgent }) => {
+            {TILES.filter(({ filter }) => visible(filter)).map(({ filter, icon, tone }) => {
               const count = data?.counts[filter];
               const active = show === filter;
               return (
@@ -143,7 +143,8 @@ function Overview({ firmId }: { firmId: string }) {
                   key={filter}
                   label={t(`clientOverview:show.${filter}`)}
                   icon={icon}
-                  value={<span className={urgent && count ? 'text-danger' : undefined}>{count ?? '—'}</span>}
+                  tone={count ? tone : undefined}
+                  value={count ?? '—'}
                   loading={!data}
                   onClick={() => setShow(active ? null : filter)}
                   className={active ? 'ring-2 ring-primary' : ''}
@@ -184,7 +185,7 @@ function Overview({ firmId }: { firmId: string }) {
 
           <div
             className={cn(
-              'overflow-hidden rounded-lg border border-border bg-surface shadow-card transition-opacity duration-fast ease-standard',
+              'transition-opacity duration-fast ease-standard',
               query.isPlaceholderData && 'opacity-60',
             )}
             aria-busy={query.isPlaceholderData}

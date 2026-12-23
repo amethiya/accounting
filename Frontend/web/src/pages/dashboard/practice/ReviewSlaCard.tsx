@@ -15,6 +15,7 @@ export function WaitingReviewTile({ review }: ReviewTileProps) {
   const { t } = useAppTranslation('dashboard');
   return (
     <StatCard
+      tone="info"
       label={t('practice.dash.tiles.review.label')}
       icon={ClipboardCheck}
       description={review ? t('practice.dash.tiles.review.total', { amount: formatMoney(review.totalAmount) }) : t('practice.dash.tiles.review.hint')}
@@ -26,16 +27,16 @@ export function WaitingReviewTile({ review }: ReviewTileProps) {
   );
 }
 
-/** Over SLA: danger text when above zero; opens the inbox's existing over-SLA filter. */
+/** Over SLA: red when above zero; opens the inbox's existing over-SLA filter. */
 export function OverSlaTile({ review }: ReviewTileProps) {
   const { t } = useAppTranslation('dashboard');
-  const breached = review !== undefined && review.overSla > 0;
   return (
     <StatCard
+      tone="danger"
       label={t('practice.dash.tiles.overSla.label')}
       icon={AlertTriangle}
       description={review ? t('practice.dash.tiles.overSla.slaHint', { hours: review.slaHours }) : t('practice.dash.tiles.overSla.hint')}
-      value={review ? <span className={breached ? 'text-danger' : undefined}>{review.overSla}</span> : '—'}
+      value={review ? review.overSla : '—'}
       loading={!review}
       href="/practice/review?overSla=1"
       linkComponent={Link}

@@ -175,6 +175,7 @@ function ViewBill({ id }: { id: string }) {
 
       <PageHeader
         title={`${t('purchase:bill.type')} · ${doc.number ?? t('purchase:list.draft')}`}
+        description={`${doc.supplier.name} · ${formatDate(doc.date)}`}
         meta={<PurchaseStatusChip status={doc.status} review={doc.review} size="md" />}
         actions={
           <div className="flex flex-wrap items-center gap-2">
@@ -463,7 +464,7 @@ function Details({ doc }: { doc: PurchaseDocumentDetail }) {
         <div className="overflow-x-auto">
         <table className={`${TABLE} min-w-[72rem]`}>
           <caption className="sr-only">{t('purchase:bill.lines.caption')}</caption>
-          <thead className="bg-surface-muted text-xs uppercase tracking-wide text-text-muted">
+          <thead className="bg-header text-xs font-semibold text-header-foreground">
             <tr>
               <th scope="col" className="w-10 px-3 py-2 text-center font-medium">
                 {t('purchase:entry.grid.number')}

@@ -22,6 +22,9 @@ export interface UiText {
     label: string;
     previous: string;
     next: string;
+    /** The words on the two buttons; `previous` and `next` are what they are called aloud. */
+    previousShort: string;
+    nextShort: string;
     rowsPerPage: string;
     summary: (values: { from: number; to: number; total: number }) => string;
     pageOf: (values: { page: number; totalPages: number }) => string;
@@ -39,10 +42,13 @@ export interface UiText {
   filterBar: {
     filters: string;
     clearAll: string;
+    /** The link after the tags. */
+    clearTags: string;
     activeFilters: (values: { count: number }) => string;
     apply: string;
     removeFilter: string;
   };
+  multiSelect: { remove: (values: { label: string }) => string };
   emptyState: { clearFilters: string };
   skeleton: { loading: string };
   statCard: { open: (values: { label: string }) => string };
@@ -57,5 +63,20 @@ export interface UiText {
   drawer: { close: string };
   statusBadge: { active: string; inactive: string };
   commandPalette: { navigate: string; select: string; secondary: string; close: string };
+  calendar: {
+    /** The language tag month and day names are written in. */
+    locale: string;
+    open: string;
+    previousMonth: string;
+    nextMonth: string;
+    today: string;
+    clear: string;
+    anyDate: string;
+    pickStart: string;
+    pickEnd: string;
+    range: (values: { from: string; to: string }) => string;
+    since: (values: { date: string }) => string;
+    until: (values: { date: string }) => string;
+  };
   guide: { steps: string; tips: string; related: string };
 }

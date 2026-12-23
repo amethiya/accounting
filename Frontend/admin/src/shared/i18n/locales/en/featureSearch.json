@@ -1,12 +1,12 @@
 {
   "trigger": {
-    "placeholder": "Search features…",
-    "label": "Search features"
+    "placeholder": "Find anything or jump to a page",
+    "label": "Find anything"
   },
   "palette": {
-    "ariaLabel": "Search features",
-    "placeholder": "Search admin screens, e.g. “pricing” or “activity log”",
-    "description": "Type to find a screen or action, then press Enter to open it."
+    "ariaLabel": "Find anything",
+    "placeholder": "Type a page or an action, e.g. “add a client”",
+    "description": "Type to find a page or action, then press Enter to open it."
   },
   "groups": {
     "bestMatch": "Best match",
@@ -20,9 +20,9 @@
     "action": "Action"
   },
   "empty": {
-    "title": "No feature matches “{{query}}”",
+    "title": "Nothing matches “{{query}}”",
     "tips": "Check the spelling, or try a different word (for example “pricing” instead of “plans”).",
-    "start": "Type to search every screen and action."
+    "start": "Type a page or what you want to do."
   },
   "error": {
     "unavailable": "Search is unavailable. Reload the page."
@@ -40,7 +40,7 @@
     "openPlaceholder": "Open {{title}} page"
   },
   "detail": {
-    "plannedFallback": "This module is not available yet. It is planned for a later release."
+    "plannedFallback": "This is not available yet. It is planned for a later release."
   },
   "directory": {
     "title": "All features",
@@ -166,7 +166,7 @@
     },
     "comingSoon": {
       "title": "Coming soon",
-      "description": "Entries that open a placeholder until the module ships.",
+      "description": "Features that show a \"coming soon\" page until they are ready.",
       "empty": "Nothing is marked as coming soon."
     },
     "emptyTable": "No data."

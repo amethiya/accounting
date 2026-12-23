@@ -3,7 +3,7 @@ import { Star } from 'lucide-react';
 
 import { useReportCatalogItem, useToggleFavourite } from '../../../entities/report/index.js';
 import { useAppTranslation } from '../../../shared/i18n/index.js';
-import { cn } from '../../../shared/ui/index.js';
+import { AutoTooltip, cn } from '../../../shared/ui/index.js';
 
 export interface ToggleReportFavouriteProps {
   reportKey: ReportKey;
@@ -23,12 +23,12 @@ export function ToggleReportFavourite({ reportKey, variant = 'icon', className }
   if (!item) return null;
   const pressed = item.favourite;
   const label = pressed ? t('favourite.remove') : t('favourite.add');
-  return (
+  const button = (
     <button
       type="button"
       aria-pressed={pressed}
       aria-label={variant === 'icon' ? label : undefined}
-      title={label}
+      data-variant={variant === 'button' ? variant : undefined}
       data-report-favourite={reportKey}
       onClick={() => toggle.mutate({ key: reportKey, favourite: !pressed })}
       className={cn(
@@ -36,12 +36,13 @@ export function ToggleReportFavourite({ reportKey, variant = 'icon', className }
         variant === 'icon'
           ? 'h-8 w-8 hover:bg-surface-muted'
           : 'h-9 border border-border-strong bg-surface px-3 text-text hover:bg-surface-muted',
-        pressed ? 'text-warning' : 'text-text-muted hover:text-text',
+        variant === 'icon' && (pressed ? 'text-warning' : 'text-text-muted hover:text-text'),
         className,
       )}
     >
       <Star aria-hidden="true" className={cn('h-4 w-4', pressed && 'fill-current')} />
-      {variant === 'button' ? <span className="text-text">{label}</span> : null}
+      {variant === 'button' ? <span>{label}</span> : null}
     </button>
   );
+  return variant === 'icon' ? <AutoTooltip label={label}>{button}</AutoTooltip> : button;
 }

@@ -386,7 +386,7 @@
     "saveAndResubmit": "Save and resubmit"
   },
   "inbox": {
-    "title": "Review",
+    "title": "Review queue",
     "description": "Everything your clients submitted, across clients. Oldest first.",
     "shortcuts": "Keyboard shortcuts",
     "noFirm": "Review is available while you are acting for an accounting firm.",
@@ -403,7 +403,7 @@
       "label": "Queue summary",
       "waiting": "Waiting",
       "waitingTotal": "Total {{amount}}",
-      "overSla": "Over the SLA",
+      "overSla": "Overdue for review",
       "clean": "Clean",
       "cleanHint": "No warnings; can be approved in bulk",
       "oldest": "Oldest waiting",
@@ -414,10 +414,10 @@
       "overSlaTrend": "Needs attention"
     },
     "sla": {
-      "label": "SLA: {{hours}} hours",
-      "edit": "Change the SLA",
-      "field": "SLA in hours ({{min}} to {{max}})",
-      "saved": "SLA set to {{hours}} hours"
+      "label": "Review time limit: {{hours}} hours",
+      "edit": "Change the time limit",
+      "field": "Review time limit in hours ({{min}} to {{max}})",
+      "saved": "Review time limit set to {{hours}} hours"
     },
     "age": {
       "underHour": "Under 1 hour",
@@ -448,7 +448,7 @@
       "search": "Search documents",
       "searchPlaceholder": "Search description, number, party…",
       "clean": "Clean only",
-      "overSla": "Over SLA only",
+      "overSla": "Overdue only",
       "active": "Active filters",
       "remove": "Remove filter {{name}}"
     },

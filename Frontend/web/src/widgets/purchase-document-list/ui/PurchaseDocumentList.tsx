@@ -37,20 +37,7 @@ import { usePermission } from '../../../shared/hooks/usePermission.js';
 import { enumLabel, useBankingTranslation, usePurchaseTranslation } from '../../../shared/i18n/index.js';
 import { formatDate, todayIso } from '../../../shared/lib/dates.js';
 import { formatMoney, sumMoney } from '../../../shared/lib/money.js';
-import {
-  Button,
-  DataTable,
-  EmptyState,
-  FadeIn,
-  FilterBar,
-  Input,
-  Pagination,
-  ReportErrorState,
-  Select,
-  StatusChip,
-  rowChangedClass,
-  rowSettledClass,
-} from '../../../shared/ui/index.js';
+import { Button, DataTable, DateRangePicker, EmptyState, FadeIn, FilterBar, Pagination, ReportErrorState, rowChangedClass, rowSettledClass, Select, StatusChip } from '../../../shared/ui/index.js';
 import type { FilterChip } from '../../../shared/ui/index.js';
 
 const ALL = 'all';
@@ -368,13 +355,12 @@ export function PurchaseDocumentList({ type = 'purchase_bill' }: PurchaseDocumen
           clearable
           className="w-full md:w-56"
         />
-        <div className="flex items-center gap-2">
-          <Input type="date" aria-label={t('purchase:list.filter.from')} value={dateFrom ?? ''} onChange={(e) => params.setFilter('dateFrom', e.target.value || null)} className="w-full md:w-40" />
-          <span aria-hidden="true" className="text-text-muted">
-            –
-          </span>
-          <Input type="date" aria-label={t('purchase:list.filter.to')} value={dateTo ?? ''} onChange={(e) => params.setFilter('dateTo', e.target.value || null)} className="w-full md:w-40" />
-        </div>
+        <DateRangePicker
+          label={t('purchase:list.filter.dates')}
+          from={dateFrom ?? null}
+          to={dateTo ?? null}
+          onChange={(range) => params.setFilters({ dateFrom: range.from, dateTo: range.to })}
+        />
         {order || debit ? null : (
           <Button type="button" variant={overdue ? 'secondary' : 'outline'} aria-pressed={overdue} onClick={() => params.setFilter('overdue', overdue ? null : 'true')}>
             {t('purchase:list.filter.overdue')}

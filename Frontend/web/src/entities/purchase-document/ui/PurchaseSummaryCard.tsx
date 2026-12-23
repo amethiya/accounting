@@ -33,7 +33,7 @@ export function PurchaseSummaryCard({ party, facts, amount, amountLabel, meta, s
     <Card className="flex flex-col gap-5 p-5 shadow-card lg:flex-row lg:items-start lg:justify-between">
       <div className="flex min-w-0 flex-col gap-4">
         <div className="min-w-0">
-          <p className="text-xs font-medium uppercase tracking-wide text-text-muted">{t('purchase:summary.supplier')}</p>
+          <p className="text-xs font-medium text-text-muted">{t('purchase:summary.supplier')}</p>
           <p className="truncate text-md font-semibold text-text" title={party.name}>
             {party.name}
           </p>
@@ -42,7 +42,7 @@ export function PurchaseSummaryCard({ party, facts, amount, amountLabel, meta, s
         <dl className="flex flex-wrap gap-x-8 gap-y-3">
           {facts.map((fact) => (
             <div key={fact.label} className="flex flex-col gap-0.5">
-              <dt className="text-xs font-medium uppercase tracking-wide text-text-muted">{fact.label}</dt>
+              <dt className="text-xs font-medium text-text-muted">{fact.label}</dt>
               <dd className="text-sm text-text">{fact.value}</dd>
             </div>
           ))}
@@ -50,7 +50,7 @@ export function PurchaseSummaryCard({ party, facts, amount, amountLabel, meta, s
         {meta ? <div className="flex flex-wrap items-center gap-2">{meta}</div> : null}
       </div>
       <div className="flex shrink-0 flex-col gap-1 lg:items-end lg:text-right">
-        <p className="text-xs font-medium uppercase tracking-wide text-text-muted">{amountLabel ?? t('purchase:summary.amount')}</p>
+        <p className="text-xs font-medium text-text-muted">{amountLabel ?? t('purchase:summary.amount')}</p>
         <p className="text-2xl font-semibold tabular-nums text-text">{amount}</p>
         {settlement ? <div className="flex flex-wrap items-center gap-2 lg:justify-end">{settlement}</div> : null}
       </div>

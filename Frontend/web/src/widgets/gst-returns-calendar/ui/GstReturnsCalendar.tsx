@@ -83,7 +83,7 @@ export function GstReturnsCalendar({ period }: GstReturnsCalendarProps) {
       ) : (
         <table className="w-full table-fixed text-sm">
           <caption className="sr-only">{t('gst:calendar.title')}</caption>
-          <thead className="bg-surface-muted text-xs text-text-muted">
+          <thead className="bg-header text-xs font-semibold text-header-foreground">
             <tr>
               <th scope="col" className="w-[28%] px-3 py-2 text-left font-medium">{t('gst:calendar.period')}</th>
               <th scope="col" className="px-2 py-2 text-left font-medium">{t('gst:cards.gstr1.title')}</th>

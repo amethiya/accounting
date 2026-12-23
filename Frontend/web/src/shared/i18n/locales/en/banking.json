@@ -39,7 +39,7 @@
       "status": "Status",
       "allStatuses": "All statuses",
       "review": "Review state",
-      "allReview": "Any review state",
+      "allReview": "Any review status",
       "mode": "Payment mode",
       "allModes": "All modes",
       "bank": "Bank or cash account",
@@ -48,7 +48,8 @@
       "partyActive": "Selected party",
       "from": "From date",
       "to": "To date",
-      "onAccountOnly": "On account only"
+      "onAccountOnly": "On account only",
+      "dates": "Payment date"
     },
     "empty": {
       "titleReceipts": "No receipts yet",
@@ -107,8 +108,8 @@
     "narration": "Narration",
     "saveDraft": "Save draft",
     "saveCorrection": "Save correction",
-    "saveAndSubmit": "Save & submit",
-    "saveAndPost": "Save & post",
+    "saveAndSubmit": "Save and submit",
+    "saveAndPost": "Save and post",
     "fixErrors": "Fix the highlighted fields and try again.",
     "reload": "Reload",
     "shortcuts": "Ctrl or Cmd with Enter saves the draft. In the allocation grid, A allocates oldest first and Enter moves down. Press ? for all keys.",
@@ -479,7 +480,8 @@
     },
     "filter": {
       "from": "Cheque date from",
-      "to": "Cheque date to"
+      "to": "Cheque date to",
+      "dates": "Cheque date"
     },
     "empty": {
       "title": "No cheques yet",

@@ -324,6 +324,7 @@ function ViewDocument({ kind, id }: { kind: BankingKind; id: string }) {
 
         <PageHeader
           title={`${typeLabel} · ${doc.number ?? t("banking:list.draft")}`}
+          description={[doc.counterparty?.name, formatDate(doc.date)].filter(Boolean).join(" · ")}
           meta={
             <BankingStatusChip
               status={doc.status}
@@ -982,7 +983,7 @@ function Details({ doc }: { doc: BankingDocumentDetail }) {
               <caption className="sr-only">
                 {t("banking:view.allocations.caption")}
               </caption>
-              <thead className="bg-surface-muted text-xs font-medium uppercase tracking-wide text-text-muted">
+              <thead className="bg-header text-xs font-semibold text-header-foreground">
                 <tr>
                   <th scope="col" className="px-4 py-2 text-left font-medium">
                     {t("banking:allocation.col.document")}
@@ -1071,7 +1072,7 @@ function Details({ doc }: { doc: BankingDocumentDetail }) {
               <caption className="sr-only">
                 {t("banking:view.history.caption")}
               </caption>
-              <thead className="bg-surface-muted text-xs font-medium uppercase tracking-wide text-text-muted">
+              <thead className="bg-header text-xs font-semibold text-header-foreground">
                 <tr>
                   <th scope="col" className="px-4 py-2 text-left font-medium">
                     {t("banking:allocation.col.document")}

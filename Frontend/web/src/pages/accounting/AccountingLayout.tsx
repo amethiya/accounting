@@ -6,6 +6,7 @@ import { MANUAL_TYPES } from '../../entities/voucher/index.js';
 import { useAllPermissions } from '../../shared/hooks/useAllPermissions.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { enumLabel, useAccountingTranslation } from '../../shared/i18n/index.js';
+import { usePageCopy } from '../../shared/lib/page-copy.js';
 import {
   Button,
   Can,
@@ -26,6 +27,7 @@ import {
  */
 export function AccountingLayout() {
   const { t } = useAccountingTranslation();
+  const page = usePageCopy({ title: t('accounting:page.title'), description: t('accounting:page.description') });
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const canReports = usePermission('reports.view');
@@ -46,8 +48,8 @@ export function AccountingLayout() {
     <div className="flex flex-col gap-6">
       <PageHeader
         icon={BookOpen}
-        title={t('accounting:page.title')}
-        description={t('accounting:page.description')}
+        title={page.title}
+        description={page.description}
         {...(onVouchers
           ? {
               primaryAction: (

@@ -64,7 +64,7 @@ export function EditValuationMethod({ canEdit }: EditValuationMethodProps) {
       <div className="overflow-x-auto rounded-md border border-border bg-surface">
         <table className="w-full min-w-[34rem] border-collapse text-sm">
           <caption className="sr-only">{t('inventory:valuation.caption')}</caption>
-          <thead className="bg-surface-muted text-xs text-text-muted">
+          <thead className="bg-header text-xs font-semibold text-header-foreground">
             <tr>
               <th scope="col" className="px-3 py-2 text-left font-medium">{t('inventory:valuation.col.year')}</th>
               <th scope="col" className="px-3 py-2 text-left font-medium">{t('inventory:valuation.col.method')}</th>

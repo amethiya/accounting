@@ -410,7 +410,7 @@ function Details({ kind, doc }: { kind: InventoryDocKind; doc: Detail }) {
       <SectionCard title={t('inventory:docs.view.items.title')} bodyClassName="overflow-x-auto p-0">
         <table className={`${TABLE} ${adjustment ? 'min-w-[44rem]' : 'min-w-[30rem]'}`}>
           <caption className="sr-only">{t('inventory:docs.view.lines.caption')}</caption>
-          <thead className="bg-surface-muted text-xs uppercase tracking-wide text-text-muted">
+          <thead className="bg-header text-xs font-semibold text-header-foreground">
             <tr>
               <th scope="col" className="w-10 px-3 py-2 text-center font-medium">
                 {t('inventory:docs.entry.grid.number')}

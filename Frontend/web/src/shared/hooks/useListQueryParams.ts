@@ -33,6 +33,8 @@ export interface UseListQueryParamsResult {
   setSort: (sort: ListSort | null) => void;
   setStatus: (status: MasterStatusFilter) => void;
   setFilter: (key: string, value: string | null) => void;
+  /** Several filters in one step. Two `setFilter` calls in a row would lose the first. */
+  setFilters: (values: Record<string, string | null>) => void;
   setPage: (page: number) => void;
   setPageSize: (pageSize: number) => void;
   /** Clears search, status, sort and every filter, and returns to page 1 — wired to the "no results" empty state's Clear filters action. */
@@ -159,18 +161,18 @@ export function useListQueryParams(options: UseListQueryParamsOptions): UseListQ
     [commitParams, defaultStatus],
   );
 
-  const setFilter = useCallback(
-    (key: string, value: string | null) => {
+  const setFilters = useCallback(
+    (values: Record<string, string | null>) => {
       commitParams((params) => {
-        if (value) {
-          params.set(key, value);
-        } else {
-          params.delete(key);
+        for (const [key, value] of Object.entries(values)) {
+          if (value) params.set(key, value);
+          else params.delete(key);
         }
       }, true);
     },
     [commitParams],
   );
+  const setFilter = useCallback((key: string, value: string | null) => setFilters({ [key]: value }), [setFilters]);
 
   const setPage = useCallback(
     (page: number) => {
@@ -236,6 +238,7 @@ export function useListQueryParams(options: UseListQueryParamsOptions): UseListQ
     setSort,
     setStatus,
     setFilter,
+    setFilters,
     setPage,
     setPageSize,
     clearFilters,

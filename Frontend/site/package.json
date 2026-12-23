@@ -16,6 +16,7 @@
   "dependencies": {
     "@books/shared": "workspace:*",
     "@books/theme": "workspace:*",
+    "@fontsource-variable/figtree": "5.2.10",
     "@fontsource-variable/inter": "5.1.1",
     "i18next": "24.2.3",
     "lucide-react": "^0.468.0",
