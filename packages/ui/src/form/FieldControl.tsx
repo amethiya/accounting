@@ -158,7 +158,7 @@ function ListControl<V extends object>({ value, onChange, ...rest }: FieldContro
         />
       );
     case 'checkboxGroup':
-      return <CheckboxGroup {...labelled} options={options} value={many} onValueChange={onChange} />;
+      return <CheckboxGroup {...labelled} {...given({ columns: field.columns })} options={options} value={many} onValueChange={onChange} />;
     case 'radio':
       return <RadioGroup {...labelled} options={options} value={one} onValueChange={onChange} />;
     case 'radioCards':

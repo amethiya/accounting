@@ -1,6 +1,6 @@
+import { SectionFooter } from './SectionFooter.js';
 import { Card, Form } from '../../../shared/ui/index.js';
 import type { FormProps } from '../../../shared/ui/index.js';
-import { SectionFooter } from './SectionFooter.js';
 
 export interface SettingsFormProps<V extends object, B> extends Omit<FormProps<V, B>, 'actions' | 'readOnly' | 'onCancel' | 'submitLabel'> {
   canEdit: boolean;

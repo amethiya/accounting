@@ -69,14 +69,14 @@ export function RoleForm({ scope, catalogue, role, copyOf, onDone }: RoleFormPro
           hint: ({ startFrom }) => (within(roleOf(startFrom)?.permissionKeys).length < (roleOf(startFrom)?.permissionKeys.length ?? 0) ? t('roles:form.leftOut') : t('roles:form.startFromHint')),
           options: [{ value: '', label: t('roles:form.empty') }, ...catalogue.roles.map((r) => ({ value: r.id, label: r.name }))],
         },
-        { name: 'name', type: 'text', label: t('roles:form.name'), required: true, placeholder: t('roles:form.namePlaceholder'), validation: { maxLength: 60 } },
+        { name: 'name', type: 'text', label: t('roles:form.name'), required: t('roles:form.nameRequired'), placeholder: t('roles:form.namePlaceholder'), validation: { maxLength: 60 } },
         { name: 'description', type: 'textarea', label: t('roles:form.description'), rows: 2, validation: { maxLength: 200 } },
         {
           name: 'permissionKeys',
           type: 'custom',
           label: t('roles:form.permissions'),
           hint: t('roles:form.permissionsHint'),
-          validation: { custom: (keys) => ((keys as string[]).length === 0 ? t('roles:form.permissionsRequired') : undefined) },
+          required: t('roles:form.permissionsRequired'),
           render: ({ value, onChange }) => (
             <PermissionPicker
               available={catalogue.grantableKeys}

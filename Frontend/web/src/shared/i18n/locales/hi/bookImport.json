@@ -316,6 +316,7 @@
     "title": "अपने बहीखाते बाहर ले जाएँ",
     "description": "अपने खाते, आइटम और एंट्री डाउनलोड करें और Tally, BUSY, Miracle या Excel में खोलें।",
     "format": "इसका इस्तेमाल कहाँ करेंगे?",
+    "software": "अकाउंटिंग सॉफ़्टवेयर",
     "tally_xml": "Tally",
     "tallyHint": "एक .xml फ़ाइल। TallyPrime में Alt+O दबाएँ और इसी फ़ाइल से पहले Masters, फिर Transactions इम्पोर्ट करें।",
     "excel": "BUSY, Miracle या Excel",

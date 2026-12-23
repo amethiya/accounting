@@ -72,7 +72,7 @@ export function ApprovalRuleForm({ rule, roleOptions, hasFirm, onDone }: Approva
           name: 'name',
           type: 'text',
           label: t('settings:approvals.field.name'),
-          required: true,
+          required: t('settings:approvals.error.name'),
           wide: true,
           placeholder: t('settings:approvals.field.namePlaceholder'),
           validation: { maxLength: APPROVAL_RULE_NAME_MAX },

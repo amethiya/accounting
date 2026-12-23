@@ -31,7 +31,9 @@ export function checkField<V extends object>(field: FormFieldConfig<V>, values: 
   const rules = field.validation ?? {};
 
   if (isBlank(value) || (field.type === 'checkbox' && value === false)) {
-    if (resolveDynamic(field.required, values)) {
+    const required = resolveDynamic(field.required, values);
+    if (typeof required === 'string') return { text: required };
+    if (required) {
       return { code: field.type === 'file' ? 'FILE_REQUIRED' : 'REQUIRED' };
     }
   } else if (typeof value === 'string') {

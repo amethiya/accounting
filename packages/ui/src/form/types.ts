@@ -76,8 +76,8 @@ export interface FormFieldConfig<V extends object = Record<string, unknown>> {
   id?: string | undefined;
   hint?: Dynamic<string | undefined, V> | undefined;
   placeholder?: string | undefined;
-  /** Shows the red star and refuses a blank. */
-  required?: Dynamic<boolean, V> | undefined;
+  /** Shows the red star and refuses a blank. Give text instead of `true` to say it in your own words ("Choose a company."). */
+  required?: Dynamic<boolean | string, V> | undefined;
   disabled?: Dynamic<boolean, V> | undefined;
   /** Shown only while this answers true. A hidden input is not checked, but its value is still sent. */
   show?: ((values: V) => boolean) | undefined;
@@ -118,7 +118,7 @@ export interface FormFieldConfig<V extends object = Record<string, unknown>> {
   inputMode?: InputHTMLAttributes<HTMLInputElement>['inputMode'] | undefined;
   /** Textarea height. */
   rows?: number | undefined;
-  /** RadioCards: how many side by side. */
+  /** RadioCards and checkboxGroup: how many side by side. */
   columns?: number | undefined;
   /** File: endings the picker offers, e.g. ".pdf,.jpg". */
   accept?: string | undefined;

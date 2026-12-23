@@ -1,9 +1,11 @@
-import { screen, waitFor, within } from '@testing-library/react';
+import { act, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { createRef } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { Form } from './Form.js';
-import type { FormProps } from './Form.js';
+import type { FormHandle, FormProps } from './Form.js';
+import { FormProblem } from './FormProblem.js';
 import { FormRuntimeProvider } from './FormRuntime.js';
 import type { FormRuntime } from './FormRuntime.js';
 import type { FieldOption, FormFieldConfig } from './types.js';
@@ -277,5 +279,33 @@ describe('Form lists from the server', () => {
     await user.click(await screen.findByRole('option', { name: 'Kochi' }));
     await user.click(save());
     expect(onSubmit.mock.calls[0]?.[0]).toEqual({ city: 'kochi' });
+  });
+
+  it('says a blank input is needed in the words it was given', async () => {
+    const { user, onSubmit } = show({ initialValues: { company: '' }, fields: [{ name: 'company', type: 'text', label: 'Company', required: 'Choose a company.' }] });
+    await user.click(save());
+    expect(screen.getByText('Choose a company.')).toBeInTheDocument();
+    expect(screen.getByRole('textbox', { name: /Company/ })).toHaveFocus();
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+
+  it('puts the words of a FormProblem under the input it names', async () => {
+    const { user, onSubmit } = show({ initialValues: { name: 'Both' }, fields: [{ name: 'name', type: 'text', label: 'Name' }] });
+    onSubmit.mockRejectedValueOnce(new FormProblem({ name: 'That name is taken.' }));
+    await user.click(save());
+    expect(await screen.findByText('That name is taken.')).toBeInTheDocument();
+    expect(screen.getByRole('textbox', { name: /Name/ })).toBeInvalid();
+  });
+
+  it('lets the window around it cancel, and asks first once something was typed', async () => {
+    const handle = createRef<FormHandle>();
+    const onCancel = vi.fn();
+    const { user } = show({ initialValues: { name: '' }, fields: [{ name: 'name', type: 'text', label: 'Name' }], handle, onCancel });
+    act(() => handle.current?.cancel());
+    expect(onCancel).toHaveBeenCalledTimes(1);
+    await user.type(screen.getByRole('textbox', { name: 'Name' }), 'a');
+    act(() => handle.current?.cancel());
+    expect(await screen.findByRole('alertdialog')).toBeInTheDocument();
+    expect(onCancel).toHaveBeenCalledTimes(1);
   });
 });

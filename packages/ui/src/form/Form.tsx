@@ -3,6 +3,7 @@ import type { FormEvent, ReactNode, Ref } from 'react';
 
 import { checkField } from './checkField.js';
 import { FormFieldRow } from './FormFieldRow.js';
+import { FormProblem } from './FormProblem.js';
 import { useFormRuntime } from './FormRuntime.js';
 import type { SchemaIssue } from './FormRuntime.js';
 import { sameValue, toRequestBody } from './requestBody.js';
@@ -190,6 +191,10 @@ export function Form<V extends object, B = RequestBody>({
     try {
       await onSubmit(parsed?.success ? parsed.data : (body as B), { values, changed });
     } catch (error) {
+      if (error instanceof FormProblem) {
+        refuse(Object.fromEntries(Object.entries(error.fields).map(([name, text]) => [name, { text }])));
+        return;
+      }
       setFailure({ error });
       refuse(runtime.readError(error).fields ?? {});
     } finally {

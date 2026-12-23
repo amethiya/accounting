@@ -4,9 +4,10 @@ import { X } from 'lucide-react';
 import { useState } from 'react';
 
 import { useGroupCompanyOptions, useSaveCompanyGroup } from '../../../entities/company-group/index.js';
+import { ApiError } from '../../../shared/api/client.js';
 import { useDebouncedValue } from '../../../shared/hooks/useDebouncedValue.js';
 import { useGroupReportsTranslation } from '../../../shared/i18n/index.js';
-import { Button, Combobox, Form, toast } from '../../../shared/ui/index.js';
+import { Button, Combobox, Form, FormProblem, toast } from '../../../shared/ui/index.js';
 
 export interface CompanyGroupFormProps {
   /** Null for a new group. */
@@ -22,6 +23,17 @@ export function CompanyGroupForm({ group, onSaved, onCancel }: CompanyGroupFormP
   const { t } = useGroupReportsTranslation();
   const save = useSaveCompanyGroup();
 
+  async function submit(body: { name: string; companyIds: string[] }) {
+    try {
+      const saved = await save.mutateAsync({ target: group, body });
+      toast({ tone: 'success', title: t('groupReports:form.saved', { name: saved.name }) });
+      onSaved(saved.id);
+    } catch (error) {
+      if (error instanceof ApiError && error.reason === 'GROUP_NAME_TAKEN') throw new FormProblem({ name: t('groupReports:form.error.nameTaken') });
+      throw error;
+    }
+  }
+
   return (
     <Form
       className="max-w-2xl"
@@ -29,26 +41,24 @@ export function CompanyGroupForm({ group, onSaved, onCancel }: CompanyGroupFormP
       actions="bar"
       initialValues={{ name: group?.name ?? '', companies: group?.companies ?? [] }}
       toBody={({ name, companies }) => ({ name: name.trim(), companyIds: companies.map((c) => c.id) })}
-      onSubmit={async (body: { name: string; companyIds: string[] }) => {
-        const saved = await save.mutateAsync({ target: group, body });
-        toast({ tone: 'success', title: t('groupReports:form.saved', { name: saved.name }) });
-        onSaved(saved.id);
-      }}
+      onSubmit={submit}
       onCancel={onCancel}
       fields={[
         {
           name: 'name',
           type: 'text',
           label: t('groupReports:form.name'),
+          required: t('groupReports:form.error.nameRequired'),
           placeholder: t('groupReports:form.namePlaceholder'),
           autoComplete: 'off',
-          validation: { maxLength: 80, custom: (name) => ((name as string).trim() ? undefined : t('groupReports:form.error.nameRequired')) },
+          validation: { maxLength: 80 },
         },
         {
           name: 'companies',
           type: 'custom',
           label: t('groupReports:form.addCompany'),
           hint: t('groupReports:form.companiesHint'),
+          required: t('groupReports:form.error.tooFew'),
           validation: { custom: (list) => ((list as Company[]).length < GROUP_MIN_COMPANIES ? t('groupReports:form.error.tooFew') : undefined) },
           render: ({ value, onChange }) => <CompanyList companies={value as Company[]} onChange={onChange} />,
         },

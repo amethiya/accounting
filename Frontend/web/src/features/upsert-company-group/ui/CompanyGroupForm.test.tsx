@@ -6,7 +6,7 @@ import { CompanyGroupForm } from './CompanyGroupForm.js';
 import { ApiError } from '../../../shared/api/client.js';
 import { createCompanyGroup, listGroupCompanyOptions, updateCompanyGroup } from '../../../shared/api/companyGroups.js';
 import { initTestI18n } from '../../../shared/testing/initTestI18n.js';
-import { TestProviders } from '../../../shared/testing/renderTestUtils.js';
+import { TranslatedTestProviders } from '../../../shared/testing/TranslatedTestProviders.js';
 
 vi.mock('../../../shared/api/companyGroups.js', async (original) => ({
   ...(await original<object>()), createCompanyGroup: vi.fn(), updateCompanyGroup: vi.fn(), listGroupCompanyOptions: vi.fn(),
@@ -18,7 +18,7 @@ const B = { id: 'b', name: 'Beta' };
 const group = { id: 'g', name: 'Both', version: 3, companies: [A, { id: 'x', name: null }] };
 const show = (target: typeof group | null = null) => {
   const onSaved = vi.fn();
-  render(<TestProviders><CompanyGroupForm group={target} onSaved={onSaved} onCancel={vi.fn()} /></TestProviders>);
+  render(<TranslatedTestProviders><CompanyGroupForm group={target} onSaved={onSaved} onCancel={vi.fn()} /></TranslatedTestProviders>);
   return onSaved;
 };
 const pick = async (name: string) => {

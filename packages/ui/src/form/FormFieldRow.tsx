@@ -18,7 +18,7 @@ export interface FormFieldRowProps<V extends object> {
 /** One input with its label, hint and error. A tick box or switch has its label beside it; everything else has it above. */
 export function FormFieldRow<V extends object>({ field, values, id, error, onChange }: FormFieldRowProps<V>) {
   const hint = resolveDynamic(field.hint, values);
-  const required = resolveDynamic(field.required, values) === true;
+  const required = Boolean(resolveDynamic(field.required, values));
   const wide = field.wide === true || field.type === 'textarea';
   const control = <FieldControl field={field} value={values[field.name]} values={values} onChange={onChange} />;
 
