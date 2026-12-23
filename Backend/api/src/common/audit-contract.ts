@@ -265,6 +265,14 @@ export const AUDIT_ACTIONS = {
   GST_2B_UPLOADED: 'gst.2b.uploaded',
   GST_2B_IMPORTED: 'gst.2b.imported',
   GST_2B_DISCARDED: 'gst.2b.discarded',
+  // T-2101 - entity `book_import`, id = import id. Summaries carry file names, sizes, counts, dates and error codes; never account names or amounts. BOOKS_EXPORTED: entity `company`; format, dates, counts.
+  BOOK_IMPORT_UPLOADED: 'imports.books.uploaded',
+  BOOK_IMPORT_MAPPED: 'imports.books.mapped',
+  BOOK_IMPORT_CONFIRMED: 'imports.books.confirmed',
+  BOOK_IMPORT_COMPLETED: 'imports.books.completed',
+  BOOK_IMPORT_DISCARDED: 'imports.books.discarded',
+  BOOK_IMPORT_UNDONE: 'imports.books.undone',
+  BOOKS_EXPORTED: 'exports.books.exported',
   // T-1903 - entity `gst_return`, id = company id; summary carries return type, period, format, document count and error check count, never row contents.
   GST_RETURN_EXPORTED: 'gst_return.exported',
   // T-1907 - same entity and summary shape as the export (returnType, period, format), written when the PDF print is produced.

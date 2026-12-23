@@ -693,3 +693,46 @@ export async function listSettleableVouchers(
   const { rows } = await client.query<SettleableDbRow>(`${SETTLEABLE_SELECT} WHERE ${where} ORDER BY v.voucher_date DESC, v.number DESC, v.id`, params);
   return rows.map(mapSettleable);
 }
+
+/** M15: any posted or voided voucher, and every number that starts with `prefix` (voided ones keep theirs). */
+export async function findImportState(client: PoolClient, companyId: string, prefix: string): Promise<{ hasVouchers: boolean; usedNumbers: string[] }> {
+  const any = await client.query<{ yes: boolean }>(`SELECT EXISTS (SELECT 1 FROM vouchers WHERE company_id = $1 AND status IN ('posted','voided')) AS yes`, [companyId]);
+  const { rows } = await client.query<{ number: string }>(`SELECT number FROM vouchers WHERE company_id = $1 AND starts_with(number, $2)`, [companyId, prefix]);
+  return { hasVouchers: any.rows[0]?.yes === true, usedNumbers: rows.map((r) => r.number) };
+}
+
+/** M15: posted debit less credit per ledger before `date` (and from `since` on, when given). */
+export async function sumLedgersBefore(client: PoolClient, companyId: string, date: string, since: string | null): Promise<Map<string, string>> {
+  const { rows } = await client.query<{ ledger_id: string; net: string }>(
+    `SELECT l.ledger_id, sum(l.debit - l.credit)::text AS net
+       FROM voucher_lines l JOIN vouchers v ON v.company_id = l.company_id AND v.id = l.voucher_id
+      WHERE l.company_id = $1 AND l.superseded_at IS NULL AND v.status = 'posted' AND v.voucher_date < $2 AND ($3::date IS NULL OR v.voucher_date >= $3::date)
+      GROUP BY l.ledger_id`,
+    [companyId, date, since],
+  );
+  return new Map(rows.map((r) => [r.ledger_id, r.net]));
+}
+
+export interface ExportVoucherRow {
+  id: string;
+  type: VoucherRow['type'];
+  date: string;
+  number: string;
+  reference: string | null;
+  narration: string | null;
+  lines: Array<{ ledgerId: string; debit: string; credit: string }>;
+}
+
+/** M15: posted vouchers of a period with their current lines. */
+export async function listVouchersForExport(client: PoolClient, companyId: string, q: { from: string; to: string; limit: number }): Promise<ExportVoucherRow[]> {
+  const { rows } = await client.query<ExportVoucherRow>(
+    `SELECT v.id, v.voucher_type AS type, v.voucher_date::text AS date, COALESCE(v.number, '') AS number, v.reference, v.narration,
+            (SELECT json_agg(json_build_object('ledgerId', l.ledger_id, 'debit', l.debit::text, 'credit', l.credit::text) ORDER BY l.line_no)
+               FROM voucher_lines l WHERE l.company_id = v.company_id AND l.voucher_id = v.id AND l.superseded_at IS NULL) AS lines
+       FROM vouchers v
+      WHERE v.company_id = $1 AND v.status = 'posted' AND v.voucher_date BETWEEN $2 AND $3
+      ORDER BY v.voucher_date, v.created_at, v.id LIMIT $4`,
+    [companyId, q.from, q.to, q.limit],
+  );
+  return rows;
+}

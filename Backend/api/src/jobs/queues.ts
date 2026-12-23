@@ -26,6 +26,7 @@ export const QUEUE_NAMES = {
   expensesRecurring: 'expenses-recurring',
   fileRetention: 'file-retention',
   gst2bImport: 'gst-2b-import',
+  bookImport: 'book-import',
 } as const;
 
 /**
@@ -187,4 +188,30 @@ export const gst2bImportQueue = new Queue<Gst2bImportJobData>(QUEUE_NAMES.gst2bI
 /** The job id (`gst2b:<id>:<round>`) makes a second enqueue of the same round a no-op. */
 export async function enqueueGst2bImport(data: Gst2bImportJobData, round: number | string): Promise<void> {
   await gst2bImportQueue.add('import', data, { jobId: `gst2b:${data.uploadId}:${round}` });
+}
+
+/** Payload of a `book-import` job (T-2101): ids and the step only; nothing about the company or its books travels through Redis. */
+export interface BookImportJobData {
+  companyId: string;
+  importId: string;
+  step: 'read' | 'apply' | 'undo';
+}
+
+/**
+ * BullMQ queue for book imports (T-2101). Enqueued after the request commits and by the start-up sweep; consumed only by
+ * `workers/book-import.worker.ts`. Each step claims the import first, so a repeated job does nothing.
+ */
+export const bookImportQueue = new Queue<BookImportJobData>(QUEUE_NAMES.bookImport, {
+  connection: redisConnection,
+  defaultJobOptions: {
+    attempts: 2,
+    backoff: { type: 'exponential', delay: 3000 },
+    removeOnComplete: true,
+    removeOnFail: true,
+  },
+});
+
+/** The job id (`books:<id>:<step>-<round>`) makes a second enqueue of the same round a no-op. */
+export async function enqueueBookImport(data: BookImportJobData, round: number): Promise<void> {
+  await bookImportQueue.add(data.step, data, { jobId: `books:${data.importId}:${data.step}-${round}` });
 }
