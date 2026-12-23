@@ -47,7 +47,7 @@ function Done({ view }: { view: BookImportView }) {
   return (
     <SectionCard
       title={drafts ? t('bookImport:done.draftsTitle') : t(`bookImport:purpose.${view.purpose}.doneTitle`)}
-      description={drafts ? t('bookImport:done.draftsNext') : t(`bookImport:purpose.${view.purpose}.doneNext`)} bodyClassName="flex flex-col gap-4">
+      description={drafts ? t(view.mapping.asDrafts ? 'bookImport:done.draftsNext' : 'bookImport:done.draftsReview') : t(`bookImport:purpose.${view.purpose}.doneNext`)} bodyClassName="flex flex-col gap-4">
       <dl className="grid gap-3 sm:grid-cols-4">
         {counts.map(([kind, n]) => (
           <div key={kind} className="rounded-lg border border-border p-3">
@@ -161,7 +161,7 @@ export function BookImportPage({ purpose }: { purpose: ImportPurpose }) {
       />
       {query.isPending ? (
         <Skeleton className="h-64 w-full" />
-      ) : query.isError || !view ? (
+      ) : !view ? (
         <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('bookImport:page.what')} />
       ) : (
         <>

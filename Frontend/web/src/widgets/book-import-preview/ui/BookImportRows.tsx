@@ -33,6 +33,7 @@ function issueText(t: BookImportT, issue: ImportIssue): string {
 
 function Row({ row }: { row: BookImportRowView }) {
   const { t } = useBookImportTranslation();
+  const problems = row.issues.filter((i) => i.severity === 'error').length;
   const path = row.targetId && row.action === 'create' ? PAPER_PATHS[row.kind] : undefined;
   const detail = row.kind === 'shop' ? t(`bookImport:rows.type.${row.detail as 'invoice' | 'credit_note' | 'cancelled'}`) : row.detail;
   return (
@@ -52,9 +53,13 @@ function Row({ row }: { row: BookImportRowView }) {
         </div>
         <div className="flex items-center gap-3">
           {row.amount !== null ? <span className="text-sm tabular-nums text-text">{row.side ? formatDrCr(row.amount, row.side) : formatMoney(row.amount)}</span> : null}
-          <StatusChip tone={row.action === 'create' ? 'success' : 'neutral'} dot={false}>
-            {t(`bookImport:rows.action.${row.action}`)}
-          </StatusChip>
+          {problems > 0 ? (
+            <StatusChip tone="danger">{t('bookImport:preview.problems', { count: problems })}</StatusChip>
+          ) : (
+            <StatusChip tone={row.action === 'create' ? 'success' : 'neutral'} dot={false}>
+              {t(`bookImport:rows.action.${row.action}`)}
+            </StatusChip>
+          )}
         </div>
       </div>
       {row.issues.map((issue, i) => (

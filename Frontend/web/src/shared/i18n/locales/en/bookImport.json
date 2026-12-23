@@ -1,7 +1,7 @@
 {
   "page": {
     "back": "All imports",
-    "what": "This import",
+    "what": "this import",
     "exportLink": "Take your books out"
   },
   "upload": {
@@ -92,7 +92,7 @@
     "title": "Earlier imports",
     "description": "Open one to continue, see what came in, or undo it.",
     "emptyHint": "Your uploads will be listed here.",
-    "what": "Your imports",
+    "what": "your imports",
     "by": "{{name}}, {{date}}",
     "open": "Open {{name}}"
   },
@@ -256,7 +256,7 @@
     "byType": "Entries by kind",
     "sales": "Sales",
     "purchases": "Purchases",
-    "number": "Papers",
+    "number": "How many",
     "taxable": "Taxable value",
     "tax": "GST",
     "total": "Total",
@@ -273,7 +273,7 @@
     "kindLabel": "What to look at",
     "empty": "Nothing to show here",
     "emptyHint": "Try another tab or clear the search.",
-    "what": "These rows",
+    "what": "these rows",
     "action": {
       "create": "New",
       "match": "Already here",
@@ -325,12 +325,12 @@
     "NO_ENTRIES_IN_FILE": "There are no entries in these files, only accounts. In Tally, export Transactions too if you want them.",
     "COMPANY_NAME_DIFFERS": "These files are from {{file}}, but you are in {{company}}. Make sure this is the right company.",
     "STOCK_COUNT_NOT_READ": "{{n}} stock counts in the file will be left out.",
-    "APP_GIVES_NUMBERS": "{{n}} invoices have no number in the sheet. They get your next invoice numbers.",
-    "SHOP_OTHER_GSTIN": "{{n}} rows belong to another GSTIN of yours ({{gstin}}) and will be left out. Bring them into that company.",
-    "SHOP_NUMBERS_MISSING": "{{n}} sales have no invoice number in the file. They count in the GST totals, but the list of invoice numbers issued in GSTR-1 (Table 13) must be completed by hand.",
+    "APP_GIVES_NUMBERS": "Invoices without a number in the sheet: {{n}}. They get your next invoice numbers.",
+    "SHOP_OTHER_GSTIN": "Rows left out because they belong to another GSTIN of yours ({{gstin}}): {{n}}. Bring them into that company.",
+    "SHOP_NUMBERS_MISSING": "Sales or returns with no number of their own in the file: {{n}}. They count in the GST totals, but the list of numbers issued in GSTR-1 (Table 13) must be completed by hand.",
     "SHOP_GSTIN_MISSING": "The GSTIN of {{shop}} is not known yet. GSTR-1 needs it for the list of shops (Table 14). Add it below or later.",
     "SHOP_CASHBACK_NOT_READ": "The cash back sheet is not read. Flipkart gives those as separate notes: enter them by hand if they change your sales value.",
-    "SHOP_ROWS_NOT_SALES": "{{n}} rows are not sales or returns, such as stock moved between warehouses, and will be left out.",
+    "SHOP_ROWS_NOT_SALES": "Rows left out because they are not sales or returns, such as stock moved between warehouses: {{n}}.",
     "SHOP_FORMAT_FROM_GUIDE": "We read this file the way {{shop}} describes it. Compare the totals with the shop’s own report the first time."
   },
   "issue": {
@@ -405,10 +405,11 @@
     "failedRow": "It stopped at {{row}}.",
     "how": "How should they come in?",
     "post": "Post them now",
-    "postHint": "They count in your books and GST at once.",
+    "postHint": "They count in your books and GST at once. If your accountant checks this company’s papers first, they come in as drafts.",
     "drafts": "Keep them as drafts",
     "draftsHint": "Check and post each one yourself. Nothing counts until then.",
-    "actionDrafts": "Make the drafts"
+    "actionDrafts": "Make the drafts",
+    "shopReviewed": "This company checks papers before they count, and shop sales have no draft to check. The accounting firm that reviews the books can bring them in, or the review of invoices can be turned off in Settings, Review."
   },
   "discard": {
     "action": "Discard",
@@ -427,7 +428,8 @@
     "invoices": "See the invoices",
     "bills": "See the bills",
     "gstr1": "See them in GSTR-1",
-    "shops": "See your shops"
+    "shops": "See your shops",
+    "draftsReview": "Papers of this company are checked before they are posted, so these came in as drafts. Open each one and send it for approval."
   },
   "undo": {
     "action": "Undo this import",
@@ -564,7 +566,7 @@
     "description": "What each shop has sold so far, and the GSTIN GSTR-1 names it by.",
     "empty": "No shops yet",
     "emptyHint": "A shop is added when its first file comes in.",
-    "what": "Your online shops",
+    "what": "your online shops",
     "noGstin": "GSTIN not added yet",
     "lastSale": "Sales up to {{date}}",
     "edit": "Change GSTIN",

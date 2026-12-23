@@ -2,6 +2,7 @@ import type { BookImportView } from '@books/shared';
 import { useState } from 'react';
 
 import { problemCount, useConfirmBookImport } from '../../../entities/book-import/index.js';
+import { ApiError } from '../../../shared/api/index.js';
 import { usePermission } from '../../../shared/hooks/usePermission.js';
 import { translateApiError, useBookImportTranslation } from '../../../shared/i18n/index.js';
 import { Alert, Button, Checkbox, RadioCards, SectionCard } from '../../../shared/ui/index.js';
@@ -17,6 +18,8 @@ export function ConfirmBookImport({ view }: { view: BookImportView }) {
   if (!analysis) return null;
   const problems = problemCount(analysis);
   const blocked = analysis.blockers.length > 0;
+  // Shop sales have no draft stage, so "submit it for review instead" would be a dead end here.
+  const reviewed = purpose === 'shops' && confirm.error instanceof ApiError && confirm.error.code === 'REVIEW_SUBMISSION_REQUIRED';
 
   return (
     <SectionCard title={t('bookImport:confirm.title')} description={t('bookImport:confirm.body')} bodyClassName="flex flex-col gap-4">
@@ -49,7 +52,7 @@ export function ConfirmBookImport({ view }: { view: BookImportView }) {
       {problems > 0 && !blocked ? (
         <Checkbox label={t('bookImport:confirm.leaveOut', { count: problems })} hint={t(`bookImport:purpose.${purpose}.leaveOutHint`)} checked={leaveOut} onChange={(e) => setLeaveOut(e.target.checked)} />
       ) : null}
-      {confirm.isError ? <Alert tone="danger" title={translateApiError(confirm.error)} /> : null}
+      {confirm.isError ? <Alert tone="danger" title={reviewed ? t('bookImport:confirm.shopReviewed') : translateApiError(confirm.error)} /> : null}
       {canApprove ? (
         <Button
           type="button"
