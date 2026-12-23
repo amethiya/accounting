@@ -1005,3 +1005,13 @@ Append with: `echo "$(date '+%Y-%m-%d %H:%M') | T-XXXX | backend-dev | build-sta
 2026-12-23 | T-2701 | backend-dev | build-done | lint/typecheck/build/i18n:check/registry pass; live: printed codes decoded, amount = balance due; no code on paid, cancelled, quotation or without a UPI ID
 2026-12-23 | T-2702 | backend-dev | build-done | live: link, PDF, email, expiry, switch-off, suspended company, cross-company 404, auditor 403, per-link limit; web screens checked in code only (PO rule 2026-10-29)
 2026-12-23 | T-2701, T-2702 | test-engineer | tests-added | shared, API (unit and live) and web tests pass; no other test newly fails except 6 rbac-matrix-partition-coverage cases (one per new route, as for every route since M2)
+2026-12-23 | T-2001 | project-thread | build-done | year-end schema, checklist API; live-checked with curl on a scratch stack; api typecheck and lint pass
+2026-12-23 | T-2002 | project-thread | build-done | close, reopen, carry-forward; live-checked with curl on a scratch stack; api typecheck and lint pass
+2026-12-23 | T-2003 | project-thread | build-done | module checks; live-checked with curl on a scratch stack; api typecheck and lint pass
+2026-12-23 | T-2004 | project-thread | build-done | statement category and interest summaries; live-checked with curl on a scratch stack; api typecheck and lint pass
+2026-12-23 | T-2005 | project-thread | build-done | ITR working papers workbook; live-checked with curl on a scratch stack; api typecheck and lint pass
+2026-12-23 | T-2006 | project-thread | build-done | practice year-end board API; live-checked with curl on a scratch stack; api typecheck and lint pass
+2026-12-23 | T-2011 | project-thread | build-done | web year-end wizard; ACs walked in code; web lint (registry 0 issues), typecheck, build, i18n:check pass; no browser check (PO rule 2026-10-29)
+2026-12-23 | T-2012 | project-thread | build-done | web ITR page and two reports; ACs walked in code; web lint (registry 0 issues), typecheck, build, i18n:check pass; no browser check (PO rule 2026-10-29)
+2026-12-23 | T-2013 | project-thread | build-done | web practice year-end board; ACs walked in code; web lint (registry 0 issues), typecheck, build, i18n:check pass; no browser check (PO rule 2026-10-29)
+2026-12-23 | T-2001..T-2013 | project-thread | tests-pass | bhagyesh asked for tests: API 36 (2 unit files, tests/integration/year-end-lifecycle.test.ts, also run on a freshly migrated and seeded database), web 22 (shares, YearEndPage, ItrPackPage, PracticeYearEndPage in jsdom); eslint and typecheck pass

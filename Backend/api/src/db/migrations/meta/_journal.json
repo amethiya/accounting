@@ -297,6 +297,13 @@
       "breakpoints": true
     },
     {
+      "idx": 42,
+      "version": "7",
+      "when": 1787483700042,
+      "tag": "0042_year_end_closings",
+      "breakpoints": true
+    },
+    {
       "idx": 45,
       "version": "7",
       "when": 1787483700045,

@@ -27,6 +27,8 @@ Full history: `docs/progress-history.md` · Ticket-level events: `docs/build-log
 - M17 file store, step 26: T-2601 built (Files page, migration 0051), in a PR to `develop`, not reviewed. Merge migrations in number order: the migrator skips one whose `when` is older than the newest applied.
 - M22 Scan-to-pay UPI code and M23 invoice sharing (T-2701, T-2702, migration 0050): built and live-checked against the API; branch ready for the combined pull request.
 - Nothing building. Architect tickets for step 20 (T-2001–T-2013, year-end + ITR) are written but uncommitted.
+- M11 Year-end closing + M47 ITR working papers, step 20: T-2001–T-2006 and T-2011–T-2013 built 2026-12-23, awaiting review in pull request #1. Built on Q-YE-01..04 and Q-ITR-01 A (#74–78); Q-ACC-07 is built on A, not the recommended B (see #19). Screens not yet tried in a browser.
+- The other feature items are being built in parallel branches. Migration numbers are reserved per feature: 0042 belongs to step 20.
 
 ## Phase 2 (deferred by PO, 2026-10-29)
 - T-1915 web practice GST status board: built 2026-12-23 (`/practice/gst`), awaiting review. Other remaining GST extras stay in Phase 2.
@@ -41,7 +43,7 @@ Full history: `docs/progress-history.md` · Ticket-level events: `docs/build-log
 
 ## Next
 - PO instruction 2026-10-29 complete: branding (step 23), dashboard (step 27) and audit log viewer (step 47) are done. PO testing round of these three is due (browser testing was paused until then).
-- Next build step: **step 20** (M11 year-end + M47 ITR working papers, T-2001–T-2013, tickets written), then steps 21–22, 24–26, 28–29, 33–39, 43–46, then 99. Queue: `.claude/workflows/booksErp-modules.queue.json` (drop steps 16–19, 23, 27, 40–42, 47).
+- Next build step after step 20 is merged: steps 21–22, 24–26, 28–29, 33–39, 43–46, then 99. Queue: `.claude/workflows/booksErp-modules.queue.json` (drop steps 16–19, 23, 27, 40–42, 47).
 - Migration journal: 0034–0036 now committed with `when` before 0037. A dev database already on 0037 needs a fresh DB or those three applied by hand.
 
 ## How to resume

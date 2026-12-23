@@ -29,6 +29,7 @@ import type statement from './locales/en/statement.json';
 import type ui from './locales/en/ui.json';
 import type users from './locales/en/users.json';
 import type validation from './locales/en/validation.json';
+import type yearEnd from './locales/en/yearEnd.json';
 
 /** Typed keys (T-0501 B): `t('shell:nav.mastres')` fails typecheck. Type-only imports, so
  * no JSON ships from here; the files themselves load lazily through `init.ts`. */
@@ -65,6 +66,7 @@ declare module 'i18next' {
       files: typeof files;
       requests: typeof requests;
       audit: typeof audit;
+      yearEnd: typeof yearEnd;
     };
   }
 }

@@ -563,7 +563,20 @@
     "APPROVAL_RULE_ROLE_INVALID": "स्तर {{level}} की भूमिका इन दस्तावेज़ों को मंज़ूर नहीं कर सकती।",
     "SALES_SHARE_NOT_SHAREABLE": "केवल वही इनवॉइस शेयर हो सकता है जिसका नंबर हो और जो रद्द न हुआ हो।",
     "SALES_SHARE_INVALID": "यह लिंक अब काम नहीं करता। भेजने वाले से नया लिंक माँगें।",
-    "SALES_SHARE_RATE_LIMITED": "यह लिंक बहुत बार खोला गया। एक मिनट रुककर फिर कोशिश करें।"
+    "SALES_SHARE_RATE_LIMITED": "यह लिंक बहुत बार खोला गया। एक मिनट रुककर फिर कोशिश करें।",
+    "YEAR_END_FY_NOT_FOUND": "यह वित्त वर्ष मौजूद नहीं है।",
+    "YEAR_END_ALREADY_CLOSED": "यह वर्ष पहले से बंद है।",
+    "YEAR_END_NOT_CLOSED": "यह वर्ष बंद नहीं है।",
+    "YEAR_END_BLOCKED": "ज़रूरी चीज़ें ठीक करें, फिर वर्ष बंद करें।",
+    "YEAR_END_WARNINGS_NOT_ACKNOWLEDGED": "हर चेतावनी को देखी हुई मार्क करें, फिर वर्ष बंद करें।",
+    "YEAR_END_TARGET_INVALID": "पूंजी लेजर और हिस्से जाँचें। कुल 100% होना चाहिए।",
+    "YEAR_END_LATER_YEAR_CLOSED": "पहले {{label}} खोलें। सिर्फ़ आखिरी बंद वर्ष दोबारा खुल सकता है।",
+    "YEAR_END_REASON_REQUIRED": "{{min}} से {{max}} अक्षरों का कारण लिखें।",
+    "ACCOUNTING_YEAR_END_VOUCHER_PROTECTED": "यह जर्नल वर्ष समापन से बना है। बदलने के लिए वर्ष दोबारा खोलें।",
+    "ITR_PACK_FY_NOT_FOUND": "यह वित्त वर्ष मौजूद नहीं है।",
+    "ITR_PACK_SECTION_UNKNOWN": "{{key}} नाम का कोई सेक्शन नहीं है।",
+    "ITR_PACK_NOTHING_TO_EXPORT": "एक्सपोर्ट के लिए कम से कम एक सेक्शन चुनें।",
+    "PRACTICE_YEAR_END_FY_INVALID": "सही वित्त वर्ष चुनें।"
   },
   "param": {
     "linkedKind": {

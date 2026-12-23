@@ -3,8 +3,10 @@ import {
   BadgeIndianRupee,
   BarChart3,
   BookOpen,
+  CalendarCheck,
   FileCheck2,
   FolderOpen,
+  FileSpreadsheet,
   Home,
   Hourglass,
   LayoutDashboard,
@@ -81,8 +83,10 @@ export type NavLeafId =
   | 'ledgerMasters'
   | 'taxRates'
   | 'hsnCodes'
+  | 'yearEnd'
   | 'accountingSettings'
   | 'reports'
+  | 'itrPack'
   | 'gstOverview'
   | 'gstGstr1'
   | 'gstGstr3b'
@@ -92,6 +96,7 @@ export type NavLeafId =
   | 'practiceClients'
   | 'practiceReview'
   | 'practiceGst'
+  | 'practiceYearEnd'
   | 'practiceTeam'
   | 'settings';
 
@@ -273,6 +278,7 @@ export const NAV_SECTIONS: NavSection[] = [
       { id: 'ledgerMasters', path: '/masters/ledgers', permission: 'masters.view' },
       { id: 'taxRates', path: '/masters/tax-rates', permission: 'masters.view' },
       { id: 'hsnCodes', path: '/masters/hsn-codes', permission: 'masters.view' },
+      { id: 'yearEnd', path: '/accounting/year-end', icon: CalendarCheck, permission: 'accounting.view' },
       { id: 'accountingSettings', path: '/accounting/settings', permission: 'accounting.view' },
     ],
   },
@@ -280,7 +286,10 @@ export const NAV_SECTIONS: NavSection[] = [
     id: 'reports',
     icon: BarChart3,
     mode: 'company',
-    items: [{ id: 'reports', path: '/reports', permission: 'reports.view' }],
+    items: [
+      { id: 'reports', path: '/reports', permission: 'reports.view' },
+      { id: 'itrPack', path: '/reports/itr-pack', icon: FileSpreadsheet, permission: 'reports.export', allOf: PROFIT_FIGURE_KEYS },
+    ],
   },
   {
     id: 'gst',
@@ -304,6 +313,7 @@ export const NAV_SECTIONS: NavSection[] = [
       { id: 'practiceReview', path: '/practice/review', permission: 'company.view', badge: 'reviewCount' },
       { id: 'practiceGst', path: '/practice/gst', icon: BadgeIndianRupee, permission: 'company.view' },
       { id: 'practiceRequests', path: '/practice/requests', icon: MessagesSquare, permission: 'tasks.view', badge: 'practiceRequestCount' },
+      { id: 'practiceYearEnd', path: '/practice/year-end', icon: CalendarCheck, permission: 'company.view' },
       { id: 'practiceTeam', path: '/practice/team', permission: 'users.view' },
       { id: 'practiceActivity', path: '/practice/activity', permission: 'audit.view' },
     ],

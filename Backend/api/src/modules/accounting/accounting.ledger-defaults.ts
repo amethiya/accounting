@@ -49,7 +49,7 @@ export async function peekLedgerDefaults<K extends LedgerDefaultKey>(ctx: Pick<A
 /** Provisions every default for a company (new company signup, demo seed). Idempotent. */
 export async function provisionLedgerDefaults(client: PoolClient, companyId: string, actor: AccountingActor | null): Promise<void> {
   // Iterates the registry so a module adding a key (T-1401: purchase and input tax) never edits this function.
-  const keys: readonly LedgerDefaultKey[] = LEDGER_DEFAULT_KEYS.map((d) => d.key);
+  const keys: readonly LedgerDefaultKey[] = (LEDGER_DEFAULT_KEYS as readonly LedgerDefaultDef[]).filter((d) => !d.lazy).map((d) => d.key as LedgerDefaultKey);
   await resolveWith(client, companyId, keys, actor);
 }
 

@@ -6,6 +6,7 @@ import { provisionCompanyDefaults as provisionDefaults } from './accounting.prov
 import * as reportsRepo from './accounting.reports.repository.js';
 import * as repo from './accounting.repository.js';
 import {
+  addDays,
   assertBalanced,
   assertHeaderShape,
   assertPostableLedgers,
@@ -34,6 +35,7 @@ import type {
   VoucherVersion,
   VoucherWarning,
 } from './accounting.types.js';
+import { findClosedYearEndingFrom } from './accounting.year-end.repository.js';
 import { AUDIT_ACTIONS } from '../../common/audit-contract.js';
 import { AppError } from '../../common/errors.js';
 import { recordOn } from '../audit/audit.service.js';
@@ -873,6 +875,9 @@ export async function setPeriodLock(
   if (input.lockedThrough !== null && input.lockedThrough > (await repo.today(ctx.client))) {
     throw new AppError('ACCOUNTING_LOCK_IN_FUTURE');
   }
+  // T-2002: the lock never drops below a closed year (voiding is not date-guarded by the year itself). Reopen the year instead.
+  const closedYear = await findClosedYearEndingFrom(ctx.client, ctx.companyId, input.lockedThrough === null ? '0001-01-01' : addDays(input.lockedThrough, 1));
+  if (closedYear) throw new AppError('ACCOUNTING_FY_CLOSED', { label: closedYear.label });
   await repo.updateLockedThrough(ctx.client, ctx.companyId, input.lockedThrough, ctx.actor.userId);
   await recordOn(
     ctx.client,

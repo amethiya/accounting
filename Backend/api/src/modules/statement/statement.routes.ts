@@ -33,6 +33,7 @@ import {
   updateStatementPartyBody,
   updateStatementTxnBody,
 } from './statement.schema.js';
+import './statement.year-end-check.js';
 import type { FastifyPluginAsyncZod } from '../../common/http.js';
 
 /**

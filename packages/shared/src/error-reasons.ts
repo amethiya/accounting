@@ -563,6 +563,19 @@ export const ERROR_REASONS = [
   'AUDIT_ENTRY_NOT_FOUND',
   'AUDIT_EXPORT_NOT_CONFIRMED',
   'AUDIT_EXPORT_TOO_LARGE',
+  'YEAR_END_FY_NOT_FOUND',
+  'YEAR_END_ALREADY_CLOSED',
+  'YEAR_END_NOT_CLOSED',
+  'YEAR_END_BLOCKED',
+  'YEAR_END_WARNINGS_NOT_ACKNOWLEDGED',
+  'YEAR_END_TARGET_INVALID',
+  'YEAR_END_LATER_YEAR_CLOSED',
+  'YEAR_END_REASON_REQUIRED',
+  'ACCOUNTING_YEAR_END_VOUCHER_PROTECTED',
+  'ITR_PACK_FY_NOT_FOUND',
+  'ITR_PACK_SECTION_UNKNOWN',
+  'ITR_PACK_NOTHING_TO_EXPORT',
+  'PRACTICE_YEAR_END_FY_INVALID',
 ] as const;
 
 export type ErrorReason = (typeof ERROR_REASONS)[number];
@@ -791,6 +804,12 @@ export interface ReasonsWithParams {
   BRAND_FIELD_FORBIDDEN: { field: string };
   BRAND_ASSET_TOO_LARGE: { maxBytes: number };
   AUDIT_EXPORT_TOO_LARGE: { rows: number; limit: number };
+  YEAR_END_BLOCKED: { codes: string };
+  YEAR_END_WARNINGS_NOT_ACKNOWLEDGED: { codes: string };
+  YEAR_END_TARGET_INVALID: { reason: 'single_required' | 'not_capital' | 'duplicate' | 'shares_total' | 'empty' };
+  YEAR_END_LATER_YEAR_CLOSED: { label: string };
+  YEAR_END_REASON_REQUIRED: { min: number; max: number };
+  ITR_PACK_SECTION_UNKNOWN: { key: string };
 }
 
 /** Compile-time guard: every key above must be a real reason. */

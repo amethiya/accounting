@@ -1277,6 +1277,20 @@ export const ERROR_CATALOG = {
   AUDIT_ENTRY_NOT_FOUND: { code: C.NOT_FOUND, status: 404, en: 'Audit entry not found.' },
   AUDIT_EXPORT_NOT_CONFIRMED: { code: C.VALIDATION_FAILED, status: 400, en: 'Confirm the export before downloading the audit log.' },
   AUDIT_EXPORT_TOO_LARGE: { code: C.VALIDATION_FAILED, status: 422, en: 'This export has {{rows}} rows; the limit is {{limit}}. Narrow the filters and try again.' },
+  // -------------------------------------------- year-end closing and ITR working papers (T-2001 to T-2006)
+  YEAR_END_FY_NOT_FOUND: { code: C.NOT_FOUND, status: 404, en: 'Financial year not found.' },
+  YEAR_END_ALREADY_CLOSED: { code: C.CONFLICT, status: 409, en: 'This financial year is already closed.' },
+  YEAR_END_NOT_CLOSED: { code: C.CONFLICT, status: 409, en: 'This financial year is not closed.' },
+  YEAR_END_BLOCKED: { code: C.CONFLICT, status: 409, en: 'This year cannot be closed yet. Fix these first: {{codes}}.' },
+  YEAR_END_WARNINGS_NOT_ACKNOWLEDGED: { code: C.CONFLICT, status: 409, en: 'Review and tick every warning before closing. Not ticked: {{codes}}.' },
+  YEAR_END_TARGET_INVALID: { code: C.VALIDATION_FAILED, status: 422, en: 'The ledgers or shares for the profit transfer are not valid ({{reason}}).' },
+  YEAR_END_LATER_YEAR_CLOSED: { code: C.CONFLICT, status: 409, en: 'The later year {{label}} is closed. Reopen that year first.' },
+  YEAR_END_REASON_REQUIRED: { code: C.VALIDATION_FAILED, status: 422, en: 'Give a reason of {{min}} to {{max}} characters.' },
+  ACCOUNTING_YEAR_END_VOUCHER_PROTECTED: { code: C.CONFLICT, status: 409, en: 'This entry was made by the year-end closing. Reopen the year to change it.' },
+  ITR_PACK_FY_NOT_FOUND: { code: C.NOT_FOUND, status: 404, en: 'Financial year not found.' },
+  ITR_PACK_SECTION_UNKNOWN: { code: C.VALIDATION_FAILED, status: 422, en: 'There is no section called "{{key}}" in the working papers.' },
+  ITR_PACK_NOTHING_TO_EXPORT: { code: C.VALIDATION_FAILED, status: 422, en: 'None of the chosen sections can be exported.' },
+  PRACTICE_YEAR_END_FY_INVALID: { code: C.VALIDATION_FAILED, status: 422, en: 'Choose a financial year that starts between 2000 and 2100.' },
 } as const satisfies { [R in ErrorReason]: CatalogEntry };
 
 export type { ErrorReasonParams };

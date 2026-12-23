@@ -114,7 +114,10 @@
       "practiceActivity": "Activity log",
       "settings": "Settings",
       "outstanding": "Outstanding",
-      "files": "Files"
+      "files": "Files",
+      "yearEnd": "Year-end closing",
+      "itrPack": "ITR working papers",
+      "practiceYearEnd": "Year-end status"
     },
     "followUpsDue_one": "{{count}} follow-up due",
     "followUpsDue_other": "{{count}} follow-ups due",

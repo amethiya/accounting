@@ -28,6 +28,8 @@ import {
   voucherVersionView,
   voucherWriteView,
 } from './accounting.schema.js';
+import { accountingYearEndPracticeRoutes } from './accounting.year-end.practice.routes.js';
+import { accountingYearEndRoutes } from './accounting.year-end.routes.js';
 import type { FastifyPluginAsyncZod } from '../../common/http.js';
 
 /**
@@ -46,6 +48,8 @@ import type { FastifyPluginAsyncZod } from '../../common/http.js';
 export const accountingRoutes: FastifyPluginAsyncZod = async (app) => {
   const tags = ['accounting'];
   const preValidation = controller.companyGuard;
+  await app.register(accountingYearEndRoutes);
+  await app.register(accountingYearEndPracticeRoutes);
 
   // ------------------------------------------------------------- vouchers
 

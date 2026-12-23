@@ -563,7 +563,20 @@
     "APPROVAL_RULE_ROLE_INVALID": "The role at level {{level}} cannot approve these documents.",
     "SALES_SHARE_NOT_SHAREABLE": "Only an invoice that has a number and is not cancelled can be shared.",
     "SALES_SHARE_INVALID": "This link does not work any more. Ask the business that sent it for a new one.",
-    "SALES_SHARE_RATE_LIMITED": "This link was opened too many times. Please wait a minute and try again."
+    "SALES_SHARE_RATE_LIMITED": "This link was opened too many times. Please wait a minute and try again.",
+    "YEAR_END_FY_NOT_FOUND": "That financial year doesn't exist.",
+    "YEAR_END_ALREADY_CLOSED": "This year is already closed.",
+    "YEAR_END_NOT_CLOSED": "This year isn't closed.",
+    "YEAR_END_BLOCKED": "Fix everything under Must fix, then close the year.",
+    "YEAR_END_WARNINGS_NOT_ACKNOWLEDGED": "Mark every warning as reviewed, then close the year.",
+    "YEAR_END_TARGET_INVALID": "Check the capital ledgers and shares. They must add up to 100%.",
+    "YEAR_END_LATER_YEAR_CLOSED": "Reopen {{label}} first. Only the latest closed year can be reopened.",
+    "YEAR_END_REASON_REQUIRED": "Enter a reason of {{min}} to {{max}} characters.",
+    "ACCOUNTING_YEAR_END_VOUCHER_PROTECTED": "This journal was made by year-end closing. Reopen the year to change it.",
+    "ITR_PACK_FY_NOT_FOUND": "That financial year doesn't exist.",
+    "ITR_PACK_SECTION_UNKNOWN": "There is no section called {{key}}.",
+    "ITR_PACK_NOTHING_TO_EXPORT": "Choose at least one section to export.",
+    "PRACTICE_YEAR_END_FY_INVALID": "Choose a valid financial year."
   },
   "param": {
     "linkedKind": {

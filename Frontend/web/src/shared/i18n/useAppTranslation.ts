@@ -155,3 +155,13 @@ export type FilesT = TFunction<typeof FILES_NAMESPACES>;
 export function useFilesTranslation() {
   return useTranslation(FILES_NAMESPACES);
 }
+
+/** Namespaces the year-end closing screens read (T-2011): their own strings, enum labels, generic actions and error reasons. */
+export const YEAR_END_NAMESPACES = ['yearEnd', 'enums', 'common', 'errors'] as const;
+
+/** `t` as the year-end screens and their entity helpers receive it. Keys are written with the namespace prefix. */
+export type YearEndT = TFunction<typeof YEAR_END_NAMESPACES>;
+
+export function useYearEndTranslation() {
+  return useTranslation(YEAR_END_NAMESPACES);
+}

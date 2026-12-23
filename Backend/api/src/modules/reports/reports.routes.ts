@@ -46,7 +46,9 @@ import {
 
 import * as controller from './reports.controller.js';
 import { reportsFollowUpsRoutes } from './reports.followups.routes.js';
+import { reportsItrPackRoutes } from './reports.itr-pack.routes.js';
 import { reportsRemindersRoutes } from './reports.reminders.routes.js';
+import { reportsTaxFilingRoutes } from './reports.tax-filing.routes.js';
 import type { FastifyPluginAsyncZod } from '../../common/http.js';
 
 /**
@@ -57,6 +59,8 @@ import type { FastifyPluginAsyncZod } from '../../common/http.js';
 export const reportsRoutes: FastifyPluginAsyncZod = async (app) => {
   const tags = ['reports'];
   const preValidation = controller.companyGuard;
+  await app.register(reportsTaxFilingRoutes);
+  await app.register(reportsItrPackRoutes);
 
   app.get(
     '/reports/catalog',
