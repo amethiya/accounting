@@ -1681,3 +1681,12 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - M46 · Counted in our own table, no outside analytics service — customer activity stays in our database.
 - M46 · A firm is "quiet" after 14 days without use — long enough to skip a holiday week.
 - M46 · The home page's area cards show only to people who see no numbers — they repeat the menu.
+
+## Dashboard charts (T-2731 to T-2733)
+- T-2731 · One answer shape and one component for every chart — a new chart is a loader and a line, not a new screen.
+- T-2731 · Six company charts are on at first and four are off (GST by month, sales by state, ways to pay, stock) — a first look stays readable; the rest are one tick away.
+- T-2731 · Money moved between a company's own accounts counts as neither money in nor money out — otherwise a transfer looks like income.
+- T-2731 · "Open work by person" only for those who may manage the firm's tasks — staff do not see how much colleagues have.
+- T-2731 · The client home shows the business charts too, without the second row of tiles — before, an owner whose accountant keeps the books saw no charts.
+- T-2732 · The choice of cards belongs to the person and is the same for every company — an accountant with many clients sets it once.
+- T-2733 · Admin income by month is money received (bills paid), and busy firms are ranked by what they saved in 30 days, never by person.

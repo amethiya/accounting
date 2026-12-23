@@ -14,6 +14,7 @@ import { usePermission } from '../../../shared/hooks/usePermission.js';
 import { useAppTranslation } from '../../../shared/i18n/index.js';
 import { StatCard, cn } from '../../../shared/ui/index.js';
 import { useVisibleNav } from '../../../widgets/app-shell/index.js';
+import { BusinessDashboard } from '../business/BusinessDashboard.js';
 import { ExploreGrid } from '../ExploreGrid.js';
 import { HomeCashBank } from '../HomeCashBank.js';
 import { HomeHeader } from '../HomeHeader.js';
@@ -101,6 +102,7 @@ export function ClientHome({ home }: { home: ClientHomeView }) {
           </div>
         ) : null}
       </div>
+      <BusinessDashboard showTiles={false} />
       <ExploreGrid sections={sections} />
     </>
   );
