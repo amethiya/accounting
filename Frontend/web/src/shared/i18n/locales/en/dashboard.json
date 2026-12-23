@@ -109,9 +109,9 @@
           "total": "{{amount}} submitted"
         },
         "overSla": {
-          "label": "Over SLA",
-          "hint": "Waiting longer than the firm's SLA",
-          "slaHint": "SLA {{hours}} h"
+          "label": "Review overdue",
+          "hint": "Waiting longer than your firm's review time limit",
+          "slaHint": "Time limit: {{hours}} hours"
         },
         "requests": {
           "label": "Open requests",
@@ -130,10 +130,10 @@
           "d3to7": "3-7 days",
           "gt7d": "Over 7 days"
         },
-        "overSla_one": "{{count}} document is over the firm's SLA of {{hours}} hours",
-        "overSla_other": "{{count}} documents are over the firm's SLA of {{hours}} hours",
-        "overSlaNone": "Nothing is over the firm's SLA of {{hours}} hours",
-        "viewOverSla": "View over-SLA documents",
+        "overSla_one": "{{count}} document has waited longer than your firm's limit of {{hours}} hours",
+        "overSla_other": "{{count}} documents have waited longer than your firm's limit of {{hours}} hours",
+        "overSlaNone": "Nothing has waited longer than your firm's limit of {{hours}} hours",
+        "viewOverSla": "View overdue reviews",
         "viewAll": "Open review queue",
         "byType": "By document type",
         "empty": "Nothing is waiting for review."
@@ -158,7 +158,7 @@
         "open": "Open books for {{name}}",
         "opening": "Opening...",
         "reason": {
-          "over_sla": "{{count}} over SLA",
+          "over_sla": "{{count}} overdue for review",
           "overdue_requests_one": "{{count}} overdue request",
           "overdue_requests_other": "{{count}} overdue requests",
           "overdue_tasks_one": "{{count}} overdue task",

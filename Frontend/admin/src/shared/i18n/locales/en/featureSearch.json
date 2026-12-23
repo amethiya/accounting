@@ -40,7 +40,7 @@
     "openPlaceholder": "Open {{title}} page"
   },
   "detail": {
-    "plannedFallback": "This module is not available yet. It is planned for a later release."
+    "plannedFallback": "This is not available yet. It is planned for a later release."
   },
   "directory": {
     "title": "All features",
@@ -166,7 +166,7 @@
     },
     "comingSoon": {
       "title": "Coming soon",
-      "description": "Entries that open a placeholder until the module ships.",
+      "description": "Features that show a \"coming soon\" page until they are ready.",
       "empty": "Nothing is marked as coming soon."
     },
     "emptyTable": "No data."
