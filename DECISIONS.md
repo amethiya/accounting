@@ -1504,3 +1504,12 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-2602 · "The client's staff member" assigns only when exactly one person is on the client — choosing between several would be a guess.
 - T-2603 · The every-client list carries no GST filing columns — the GST status board (T-1915) owns those.
 - T-2611 · Added `shared/ui/RowActionsMenu` and `entities/engagement` `ClientPicker` — both patterns existed only inside one screen each.
+## M44 partner onboarding (2026-12-23)
+- M44 · Only someone holding every permission the new owner receives may onboard, so today that is a Super Admin; `GET /admin/partners` returns `canOnboard` and the page says why. The no-escalation rule is not loosened for one screen.
+- M44 · The owner gets one invitation that grants both roles (Partner Admin on the partner, CA Owner on its firm) through `companion_ca_firm_id` / `companion_role_ids` on the invitation: one e-mail, one acceptance.
+- M44 · Only platform staff change a partner's status (before, a partner could lift its own suspension). A partner can still rename itself.
+- M44 · The web address cannot be changed after onboarding: clients' links and e-mails contain it. Reserved words (`admin`, `www`, `api`, ...) are refused.
+- M44 · Clients are imported from pasted spreadsheet cells or a CSV file read in the browser, not from an uploaded .xlsx: no file is stored and problems show by row. At most 100 rows; the page sends them in groups of 25, each group all-or-none.
+- M44 · A duplicate client is looked for only among the firm's own clients, so one firm can never learn another firm's client list.
+- M44 · The admin portal sends `X-Scope` on every call and finds the scope itself when login returns none (an owner holds two roles). An account with no platform or partner role is refused and signed out.
+- M44 · For a CA firm or company scope the partner list is empty and one partner is 404, the same as `/partners`; no existence is disclosed.

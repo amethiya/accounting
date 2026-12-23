@@ -66,6 +66,7 @@ export const AUDIT_ACTIONS = {
   COMPANY_LOGO_UPDATED: 'tenancy.company_logo_updated',
   PARTNER_CREATED: 'tenancy.partner_created',
   PARTNER_UPDATED: 'tenancy.partner_updated',
+  PARTNER_ONBOARDED: 'tenancy.partner_onboarded',
   CA_FIRM_CREATED: 'tenancy.ca_firm_created',
   CA_FIRM_UPDATED: 'tenancy.ca_firm_updated',
   MEMBERSHIP_ADDED: 'tenancy.membership_added',

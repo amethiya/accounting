@@ -1,4 +1,4 @@
-import { companyProfileExtraFields, listQuery, paginated } from '@books/shared';
+import { companyProfileExtraFields, listQuery, paginated, partnerSlug } from '@books/shared';
 import { z } from 'zod';
 
 /**
@@ -82,11 +82,7 @@ export const partnerListResponse = paginated(partnerResponse);
 
 export const createPartnerBody = z.object({
   name: z.string().trim().min(1),
-  slug: z
-    .string()
-    .trim()
-    .toLowerCase()
-    .regex(/^[a-z0-9-]+$/, 'slug must be lowercase letters, digits and hyphens only'),
+  slug: partnerSlug,
 });
 export type CreatePartnerBody = z.infer<typeof createPartnerBody>;
 

@@ -75,6 +75,9 @@ export const companyMemberUserParams = z.object({ id: z.string().uuid(), userId:
 export const caFirmMemberParams = z.object({ firmId: z.string().uuid() });
 export const caFirmMemberUserParams = z.object({ firmId: z.string().uuid(), userId: z.string().uuid() });
 
+export const partnerMemberParams = z.object({ partnerId: z.string().uuid() });
+export const partnerMemberUserParams = z.object({ partnerId: z.string().uuid(), userId: z.string().uuid() });
+
 const roleIdList = z.array(z.string().uuid()).min(1).max(10);
 const unique = (ids: string[]) => new Set(ids).size === ids.length;
 

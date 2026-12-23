@@ -31,6 +31,8 @@ Full history: `docs/progress-history.md` · Ticket-level events: `docs/build-log
 - The other feature items are being built in parallel branches. Migration numbers are reserved per feature: 0042 belongs to step 20.
 
 - M19 Tasks and due dates, step 26: built on a feature branch, not yet reviewed or looked at in a browser (T-2601 to T-2613; migration 0047). As built: `docs/features/tasks/v2.md`.
+- M44 White-label partner onboarding: onboarding, partner admin pages, partner people and bulk client add are built with tests (`docs/features/partner-onboarding/v2.md`). Left: the plan step (needs M26), custom domains.
+- Nothing else building. Architect tickets for step 20 (T-2001–T-2013, year-end + ITR) are written but uncommitted.
 
 ## Phase 2 (deferred by PO, 2026-10-29)
 - T-1915 web practice GST status board: built 2026-12-23 (`/practice/gst`), awaiting review. Other remaining GST extras stay in Phase 2.

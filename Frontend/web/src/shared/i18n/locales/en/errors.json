@@ -586,7 +586,10 @@
     "TASK_ASSIGN_NOT_ALLOWED": "Only a manager can give work to someone else. You can take an unassigned task yourself.",
     "TASK_RULE_NOT_FOUND": "Repeating work not found.",
     "TASK_RULE_NOT_ALLOWED": "Only the firm owner can set up repeating work, because it creates tasks for every client.",
-    "TASK_RULE_LIMIT": "A firm can have at most {{max}} kinds of repeating work. Delete one you no longer use."
+    "TASK_RULE_LIMIT": "A firm can have at most {{max}} kinds of repeating work. Delete one you no longer use.",
+    "TENANCY_PARTNER_SLUG_TAKEN": "That web address is already in use. Choose another one.",
+    "TENANCY_PARTNER_STATUS_FORBIDDEN": "Only the platform team can suspend, close or reactivate a partner.",
+    "TENANCY_BULK_CLIENTS_INVALID": "Some rows still have problems. Fix them and try again. Nothing was added."
   },
   "param": {
     "linkedKind": {

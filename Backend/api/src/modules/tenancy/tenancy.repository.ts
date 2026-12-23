@@ -365,15 +365,21 @@ export async function findActivePartnerIdBySlug(client: PoolClient, slug: string
   return rows[0]?.id ?? null;
 }
 
-export async function insertPartner(client: PoolClient, input: { name: string; slug: string }): Promise<PartnerRow> {
+export async function partnerSlugExists(client: PoolClient, slug: string): Promise<boolean> {
+  const { rows } = await client.query('SELECT 1 FROM partners WHERE slug = $1', [slug]);
+  return rows.length > 0;
+}
+
+/** Null when the slug is already used (the unique index decides, so a race cannot slip through). */
+export async function insertPartner(client: PoolClient, input: { name: string; slug: string }): Promise<PartnerRow | null> {
   const { rows } = await client.query<PartnerDbRow>(
     `INSERT INTO partners (name, slug) VALUES ($1, $2)
+     ON CONFLICT (slug) DO NOTHING
      RETURNING id, name, slug, status, created_at, updated_at`,
     [input.name, input.slug],
   );
   const row = rows[0];
-  if (!row) throw new Error('insertPartner: INSERT ... RETURNING produced no row.');
-  return mapPartnerRow(row);
+  return row ? mapPartnerRow(row) : null;
 }
 
 export async function updatePartner(
@@ -609,4 +615,46 @@ export async function findManagingEngagement(client: PoolClient, companyId: stri
 export async function listActiveCompanyIds(client: PoolClient): Promise<string[]> {
   const { rows } = await client.query<{ id: string }>(`SELECT id FROM companies WHERE status = 'active' ORDER BY id`);
   return rows.map((r) => r.id);
+}
+
+/** M44: name and GSTIN of a firm's current clients, for duplicate checks. The caller sets a session that sees them. */
+export async function listFirmClientKeys(client: PoolClient, caFirmId: string): Promise<{ name: string; gstin: string | null }[]> {
+  const { rows } = await client.query<{ name: string; gstin: string | null }>(
+    `SELECT c.name, c.gstin FROM ca_firm_clients e JOIN companies c ON c.id = e.company_id
+      WHERE e.ca_firm_id = $1 AND e.status = 'active'`,
+    [caFirmId],
+  );
+  return rows;
+}
+
+export interface PartnerTree {
+  partnerId: string;
+  firmCount: number;
+  activeClientCount: number;
+  closedClientCount: number;
+}
+
+/** M44: how many firms and client companies sit under each partner. RLS: platform sees all, a partner its own. */
+export async function countPartnerTrees(client: PoolClient, partnerIds: string[]): Promise<PartnerTree[]> {
+  const { rows } = await client.query<{ id: string; firms: string; active: string; closed: string }>(
+    `SELECT p.id,
+            (SELECT count(*) FROM ca_firms f WHERE f.partner_id = p.id) AS firms,
+            (SELECT count(*) FROM companies c WHERE c.partner_id = p.id AND c.status = 'active') AS active,
+            (SELECT count(*) FROM companies c WHERE c.partner_id = p.id AND c.status = 'closed') AS closed
+       FROM partners p WHERE p.id = ANY($1::uuid[])`,
+    [partnerIds],
+  );
+  return rows.map((r) => ({ partnerId: r.id, firmCount: Number(r.firms), activeClientCount: Number(r.active), closedClientCount: Number(r.closed) }));
+}
+
+/** M44: a partner's firms with their active client counts. */
+export async function listPartnerFirms(client: PoolClient, partnerId: string): Promise<(CaFirmRow & { activeClientCount: number })[]> {
+  const { rows } = await client.query<CaFirmDbRow & { active_clients: string }>(
+    `SELECT f.id, f.partner_id, f.name, f.registration_number, f.status, f.created_at, f.updated_at,
+            (SELECT count(*) FROM ca_firm_clients e JOIN companies c ON c.id = e.company_id
+              WHERE e.ca_firm_id = f.id AND e.status = 'active' AND c.status = 'active') AS active_clients
+       FROM ca_firms f WHERE f.partner_id = $1 ORDER BY f.name, f.id`,
+    [partnerId],
+  );
+  return rows.map((row) => ({ ...mapCaFirmRow(row), activeClientCount: Number(row.active_clients) }));
 }

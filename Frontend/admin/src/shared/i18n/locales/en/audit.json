@@ -180,6 +180,7 @@
     "rbac_role_revoked": "Role removed",
     "rbac_role_permissions_changed": "Role permissions changed",
     "tenancy_partner_created": "Partner created",
+    "tenancy_partner_onboarded": "Partner firm signed up",
     "tenancy_partner_updated": "Partner edited",
     "tenancy_ca_firm_created": "CA firm created",
     "tenancy_ca_firm_updated": "CA firm edited",

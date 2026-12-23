@@ -1,0 +1,203 @@
+{
+  "title": "Partners",
+  "description": "Firms that offer the product to their own clients, under their own name.",
+  "loadFailed": "Couldn't load partners.",
+  "retry": "Try again",
+  "noAccess": {
+    "title": "You don't have access to partners",
+    "description": "Ask a platform administrator for access."
+  },
+  "notFound": {
+    "title": "Partner not found",
+    "description": "It doesn't exist, or you can't open it."
+  },
+  "status": {
+    "active": "Active",
+    "suspended": "Suspended",
+    "closed": "Closed"
+  },
+  "statusNote": {
+    "suspended": "This partner is suspended.",
+    "closed": "This partner is closed."
+  },
+  "list": {
+    "add": "Add a partner",
+    "search": "Search partners…",
+    "name": "Partner",
+    "address": "Web address",
+    "clients": "Active clients",
+    "status": "Status",
+    "joined": "Added",
+    "noBrand": "No brand",
+    "cannotAdd": "Only a Super Admin can add a partner",
+    "cannotAddHint": "A new owner can do everything in their firm's books, and nobody can hand out more access than they have.",
+    "noMatch": "No partners match",
+    "noMatchHint": "Try a different name.",
+    "empty": "No partners yet",
+    "emptyHint": "Add the first firm that will offer the product to its clients."
+  },
+  "person": {
+    "fullName": "Full name",
+    "email": "Email",
+    "phone": "Mobile number",
+    "phoneHint": "10 to 15 digits, with or without a leading +.",
+    "invalid": {
+      "fullName": "Enter at most 120 characters.",
+      "email": "Enter a valid email address.",
+      "phone": "Enter 10 to 15 digits, with no spaces."
+    }
+  },
+  "new": {
+    "title": "Add a partner",
+    "description": "Four short steps. Nothing is saved until the last one.",
+    "steps": "Steps",
+    "step": {
+      "firm": "The firm",
+      "address": "Address and name",
+      "owner": "The owner",
+      "review": "Check and create"
+    },
+    "stepHint": {
+      "firm": "The accounting firm that will offer the product to its clients.",
+      "address": "Where the firm's clients sign in, and the product name they see.",
+      "owner": "This person gets an email with a link to join. They run the partner and its firm.",
+      "review": "This creates the firm and emails the owner."
+    },
+    "name": "Firm's name",
+    "registration": "Registration number",
+    "registrationHint": "Optional. The firm's registration number with ICAI, if it has one.",
+    "slug": "Web address",
+    "slugHint": "Small letters, numbers and hyphens. This can't be changed later.",
+    "slugFree": "Free. Clients will open {{url}}",
+    "slugInvalid": "Use only small letters, numbers and hyphens, and start and end with a letter or number.",
+    "slugTaken": "That address is taken. Try another one.",
+    "brandName": "Product name clients see",
+    "brandNameHint": "Logo and colours come next, on the branding page.",
+    "back": "Back",
+    "next": "Next",
+    "create": "Create partner",
+    "done": {
+      "title": "{{name}} is ready",
+      "invited": "We sent an invitation to {{email}}.",
+      "address": "Clients sign in at",
+      "next": "Next, add the firm's logo and colours. The owner can also do this after joining.",
+      "brand": "Add logo and colours",
+      "open": "Open the partner"
+    }
+  },
+  "setup": {
+    "title": "Getting started",
+    "description": "What is left before clients can come on board.",
+    "done": "Done",
+    "todo": "To do",
+    "owner": "The owner has joined",
+    "ownerHint": "Waiting for the owner to accept the email invitation.",
+    "brand": "Logo and colours are set",
+    "brandHint": "Clients see the standard look until this is done.",
+    "brandAction": "Set up",
+    "clients": "The first client is added",
+    "clientsHint": "Add clients one at a time in the main app, or many at once here."
+  },
+  "about": {
+    "title": "About",
+    "address": "Web address",
+    "brand": "Brand",
+    "clients": "Clients",
+    "clientCounts": "{{active}} active, {{closed}} closed"
+  },
+  "people": {
+    "title": "People",
+    "description": "Who can manage this partner.",
+    "empty": "No one has joined yet.",
+    "you": "You",
+    "noAccess": "No access",
+    "waiting": "Invited",
+    "expired": "Invitation expired",
+    "sent": "Sent {{date}} · {{roles}}",
+    "invite": "Invite",
+    "inviteTitle": "Invite someone",
+    "inviteDescription": "They get an email with a link to join.",
+    "inviteSend": "Send invitation",
+    "invited": "Invitation sent to {{email}}",
+    "roles": "What they can do",
+    "rolesRequired": "Choose at least one role.",
+    "roleTooStrong": "You can't give this role, because it allows more than you can do.",
+    "changeRoles": "Change roles",
+    "rolesTitle": "Roles for {{name}}",
+    "rolesDescription": "The roles you tick replace the current ones.",
+    "rolesSave": "Save roles",
+    "rolesSaved": "Roles saved",
+    "deactivate": "Remove access",
+    "deactivateTitle": "Remove access for {{name}}?",
+    "deactivateBody": "They can no longer manage {{partner}}. You can give access back later.",
+    "deactivated": "{{name}} no longer has access",
+    "reactivate": "Give access back",
+    "reactivated": "{{name}} has access again",
+    "resend": "Send again",
+    "resent": "A new invitation is on its way. The old link no longer works.",
+    "revoke": "Cancel invitation",
+    "revokeTitle": "Cancel the invitation to {{email}}?",
+    "revokeBody": "The link in the email stops working. You can invite them again later.",
+    "revoked": "Invitation cancelled"
+  },
+  "firms": {
+    "title": "Firm and clients",
+    "description": "The accounting firm that keeps the clients' books.",
+    "empty": "No firm yet.",
+    "clients_one": "{{count}} active client",
+    "clients_other": "{{count}} active clients"
+  },
+  "rename": {
+    "action": "Rename",
+    "title": "Rename partner",
+    "description": "This is the name in this list. The product name clients see is on the brand.",
+    "field": "Name",
+    "save": "Save",
+    "saved": "Name saved"
+  },
+  "suspend": {
+    "action": "Suspend",
+    "title": "Suspend {{name}}?",
+    "body": "The partner's web address stops showing its brand, and its administrators lose access to client books. The firm's own staff and clients keep working. Nothing is deleted.",
+    "done": "Partner suspended",
+    "reactivate": "Reactivate",
+    "reactivated": "Partner is active again"
+  },
+  "clients": {
+    "open": "Add clients",
+    "title": "Add clients",
+    "description": "Copy the rows from a spreadsheet and paste them here. We check them before anything is added.",
+    "firm": "Firm",
+    "paste": "Clients",
+    "pasteHint": "One client per line: name, GSTIN, PAN, state, legal name. Only the name is needed. A heading row is fine.",
+    "placeholder": "Name\tGSTIN\tPAN\tState\tLegal name",
+    "file": "Choose a CSV file",
+    "fileType": "Choose a CSV file. From a spreadsheet, use Save as CSV, or copy the rows and paste them here.",
+    "noRows": "No clients found. Put one client on each line.",
+    "tooMany": "That's {{count}} clients. Add at most {{max}} at a time.",
+    "check": "Check",
+    "back": "Back",
+    "fix": "Fix",
+    "ready": "Ready",
+    "nameMissing": "Name missing",
+    "problems_one": "{{count}} client needs fixing",
+    "problems_other": "{{count}} clients need fixing",
+    "problemsHint": "Go back, correct the lines below and check again.",
+    "allGood_one": "{{count}} client is ready to add",
+    "allGood_other": "All {{count}} clients are ready to add",
+    "add_one": "Add {{count}} client",
+    "add_other": "Add {{count}} clients",
+    "adding": "Adding {{done}} of {{total}}…",
+    "added_one": "{{count}} client added",
+    "added_other": "{{count}} clients added",
+    "partial_one": "{{count}} client was added. The rest are still below.",
+    "partial_other": "{{count}} clients were added. The rest are still below.",
+    "field": {
+      "name": "Name",
+      "legalName": "Legal name",
+      "gstin": "GSTIN",
+      "pan": "PAN",
+      "stateCode": "State"
+    }
+  }
+}

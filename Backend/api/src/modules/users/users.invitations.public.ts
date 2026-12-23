@@ -92,7 +92,7 @@ export async function lookupInvitation(token: string): Promise<LookupInvitationR
     const [inviter] = await authService.getUserBasics([row.invitedBy]);
     const account = await authService.getInvitedAccountState(row.invitedUserId);
     if (!summary || !account) throw invalid();
-    const roles = await rbacService.getRolesByIds(client, row.roleIds);
+    const roles = await rbacService.getRolesByIds(client, [...row.roleIds, ...(row.companion?.roleIds ?? [])]);
     return {
       scopeType: row.scopeType,
       scopeName: summary.name,
@@ -110,6 +110,42 @@ export async function lookupInvitation(token: string): Promise<LookupInvitationR
 // ---------------------------------------------------------------- accept
 
 const STALE_REASONS = new Set(['RBAC_AUTHORITY_MISSING', 'RBAC_ROLE_EXCEEDS_GRANTOR', 'RBAC_ROLE_SCOPE_MISMATCH', 'RBAC_ROLE_NOT_FOUND', 'RBAC_ACTOR_REQUIRED']);
+
+/** Narrows the transaction's RLS session to one tenant. */
+async function enterScope(client: PoolClient, userId: string, scopeType: membersRepo.MembershipKind, scopeId: string): Promise<void> {
+  await setSessionVars(client, {
+    userId,
+    scopeType,
+    companyId: scopeType === 'company' ? scopeId : null,
+    partnerId: scopeType === 'partner' ? scopeId : null,
+    caFirmId: scopeType === 'ca_firm' ? scopeId : null,
+  });
+}
+
+/** Grants `roleIds` at one scope on the inviter's CURRENT authority and records the membership. Returns the role slugs. */
+async function joinScope(
+  client: PoolClient,
+  userId: string,
+  scopeType: membersRepo.MembershipKind,
+  scopeId: string,
+  roleIds: string[],
+  inviter: { userId: string; ip: string; requestId: string },
+): Promise<string[]> {
+  const roles = await rbacService.getRolesByIds(client, roleIds);
+  if (roles.length !== roleIds.length || roles.some((role) => role.scopeType !== scopeType)) throw new AppError('USERS_INVITATION_STALE');
+  const already = new Set((await rbacService.listAssignmentsAt(client, { scopeType, scopeId }, userId)).map((a) => a.roleId));
+  for (const role of roles) {
+    if (already.has(role.id)) continue;
+    try {
+      await rbacService.assignRole(client, userId, { roleId: role.id, scopeType, scopeId }, inviter, 'users.create');
+    } catch (err) {
+      if (err instanceof AppError && STALE_REASONS.has(err.reason)) throw new AppError('USERS_INVITATION_STALE');
+      throw err;
+    }
+  }
+  await membersRepo.markActive(client, scopeType, scopeId, userId);
+  return roles.map((role) => role.slug);
+}
 
 export async function acceptInvitation(body: AcceptInvitationBody, meta: PublicMeta) {
   const tokenHash = hashToken(body.token);
@@ -132,7 +168,7 @@ export async function acceptInvitation(body: AcceptInvitationBody, meta: PublicM
   const client = await pool.connect();
   let started: authService.StartedSession;
   let user: { id: string; email: string; fullName: string; mfaEnabled: boolean };
-  let scope: { scopeType: 'company' | 'ca_firm'; scopeId: string };
+  let scope: { scopeType: membersRepo.MembershipKind; scopeId: string };
   trackRequestClient(client);
   try {
     await beginPlatform(client);
@@ -144,37 +180,26 @@ export async function acceptInvitation(body: AcceptInvitationBody, meta: PublicM
     if (!summary.active) throw new AppError('USERS_INVITATION_SCOPE_INACTIVE');
 
     // Narrow to the invited tenant for everything below (D6).
-    await setSessionVars(client, {
-      userId: row.invitedUserId,
-      scopeType: row.scopeType === 'company' ? 'company' : 'ca_firm',
-      companyId: row.scopeType === 'company' ? row.scopeId : null,
-      partnerId: null,
-      caFirmId: row.scopeType === 'ca_firm' ? row.scopeId : null,
-    });
+    await enterScope(client, row.invitedUserId, row.scopeType, row.scopeId);
 
     // Authority may have changed since the invite: the inviter must still be able to grant every role (T-0701).
-    const roles = await rbacService.getRolesByIds(client, row.roleIds);
-    if (roles.length !== row.roleIds.length || roles.some((role) => role.scopeType !== row.scopeType)) throw new AppError('USERS_INVITATION_STALE');
     const actor = { userId: row.invitedBy, ip: meta.ipAddress ?? '', requestId: meta.requestId };
-    const ref = { scopeType: row.scopeType, scopeId: row.scopeId } as const;
-    const already = new Set((await rbacService.listAssignmentsAt(client, ref, row.invitedUserId)).map((a) => a.roleId));
 
     if (isNewAccount) {
       const done = await authService.setInitialPassword(client, row.invitedUserId, body.password, body.fullName ?? null);
       if (!done) throw invalid();
     }
 
-    for (const role of roles) {
-      if (already.has(role.id)) continue;
-      try {
-        await rbacService.assignRole(client, row.invitedUserId, { roleId: role.id, scopeType: row.scopeType, scopeId: row.scopeId }, actor, 'users.create');
-      } catch (err) {
-        if (err instanceof AppError && STALE_REASONS.has(err.reason)) throw new AppError('USERS_INVITATION_STALE');
-        throw err;
-      }
+    const roleSlugs: string[] = [];
+    if (row.companion) {
+      // M44: the partner owner's CA firm, under that firm's own session, then back to the partner.
+      const firm = await describeScope(client, { scopeType: 'ca_firm', scopeId: row.companion.caFirmId });
+      if (!firm?.active) throw new AppError('USERS_INVITATION_SCOPE_INACTIVE');
+      await enterScope(client, row.invitedUserId, 'ca_firm', row.companion.caFirmId);
+      roleSlugs.push(...(await joinScope(client, row.invitedUserId, 'ca_firm', row.companion.caFirmId, row.companion.roleIds, actor)));
+      await enterScope(client, row.invitedUserId, row.scopeType, row.scopeId);
     }
-
-    await membersRepo.markActive(client, row.scopeType, row.scopeId, row.invitedUserId);
+    roleSlugs.unshift(...(await joinScope(client, row.invitedUserId, row.scopeType, row.scopeId, row.roleIds, actor)));
     if (!(await repo.markAccepted(client, row.id))) throw invalid();
     await recordOn(
       client,
@@ -185,7 +210,7 @@ export async function acceptInvitation(body: AcceptInvitationBody, meta: PublicM
         ...(row.scopeType === 'company' ? { companyId: row.scopeId } : {}),
         entityType: 'user_invitation',
         entityId: row.id,
-        summary: { emailDomain: row.email.split('@')[1]?.toLowerCase() ?? '', roleSlugs: roles.map((role) => role.slug), newAccount: isNewAccount },
+        summary: { emailDomain: row.email.split('@')[1]?.toLowerCase() ?? '', roleSlugs, newAccount: isNewAccount },
       },
       { userId: row.invitedUserId, ip: meta.ipAddress ?? '', requestId: meta.requestId },
     );
@@ -197,6 +222,8 @@ export async function acceptInvitation(body: AcceptInvitationBody, meta: PublicM
       fullName: isNewAccount ? (body.fullName ?? account.fullName) : account.fullName,
       mfaEnabled: account.mfaEnabled,
     };
+    // The invitation page is in the web portal, where an owner works as their CA firm.
+    if (row.companion) scope = { scopeType: 'ca_firm', scopeId: row.companion.caFirmId };
     started = await authService.startSession(user, meta, client);
     await client.query('COMMIT');
   } catch (err) {

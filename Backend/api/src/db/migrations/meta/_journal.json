@@ -318,6 +318,13 @@
       "breakpoints": true
     },
     {
+      "idx": 48,
+      "version": "7",
+      "when": 1787483700048,
+      "tag": "0048_partner_onboarding",
+      "breakpoints": true
+    },
+    {
       "idx": 50,
       "version": "7",
       "when": 1787483700050,

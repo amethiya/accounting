@@ -100,6 +100,10 @@ export const isFilesRoute = (r: EnumeratedRoute): boolean => r.url === '/api/v1/
 /** `firm-tasks.test.ts` — the accounting firm's own tasks. */
 export const isFirmTasksRoute = (r: EnumeratedRoute): boolean => r.url === '/api/v1/practice/tasks' || r.url.startsWith('/api/v1/practice/tasks/');
 
+/** `rbac-matrix-partners.test.ts` — M44: partner onboarding, a partner's people and invitations, adding clients in bulk. */
+export const isPartnerOnboardingRoute = (r: EnumeratedRoute): boolean =>
+  r.url.startsWith('/api/v1/admin/partners') || r.url.startsWith('/api/v1/partners/:partnerId/') || r.url === '/api/v1/ca-firms/:firmId/clients/bulk';
+
 /**
  * Every partition, in one place — this array IS the coverage contract.
  * Adding a ninth matrix file means adding its predicate here too, or the
@@ -121,4 +125,5 @@ export const ALL_ROUTE_PARTITIONS: RoutePartition[] = [
   { name: 'masters-d (hsn-codes/expense-categories)', predicate: isMastersHsnCodesOrExpenseCategoriesRoute },
   { name: 'files (company file store)', predicate: isFilesRoute },
   { name: 'firm-tasks (practice/tasks)', predicate: isFirmTasksRoute },
+  { name: 'partners (onboarding/people/bulk clients)', predicate: isPartnerOnboardingRoute },
 ];

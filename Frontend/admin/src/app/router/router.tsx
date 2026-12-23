@@ -4,6 +4,7 @@ import { RequireAuth } from './RequireAuth.js';
 import { LoginPage } from '../../pages/auth/LoginPage.js';
 import { BrandEditorPage, BrandListPage, NewBrandPage } from '../../pages/branding/index.js';
 import { FeatureDirectoryPage } from '../../pages/feature-directory/index.js';
+import { NewPartnerPage, PartnerDetailPage, PartnerListPage } from '../../pages/partners/index.js';
 import { ComingSoonPage } from '../../pages/placeholder/ComingSoonPage.js';
 import { AuditLogPage } from '../../pages/platform/AuditLogPage.js';
 import { DataRetentionPage } from '../../pages/platform/DataRetentionPage.js';
@@ -33,12 +34,9 @@ const router = createBrowserRouter([
           <ComingSoonPage module="plans" />
         ),
       },
-      {
-        path: 'partners',
-        element: (
-          <ComingSoonPage module="partners" />
-        ),
-      },
+      { path: 'partners', element: <PartnerListPage /> },
+      { path: 'partners/new', element: <NewPartnerPage /> },
+      { path: 'partners/:partnerId', element: <PartnerDetailPage /> },
       { path: 'branding', element: <BrandListPage /> },
       { path: 'branding/new', element: <NewBrandPage /> },
       { path: 'branding/:brandId', element: <BrandEditorPage /> },

@@ -180,6 +180,7 @@
     "rbac_role_revoked": "भूमिका हटाई गई",
     "rbac_role_permissions_changed": "भूमिका की अनुमतियाँ बदलीं",
     "tenancy_partner_created": "पार्टनर बनाया",
+    "tenancy_partner_onboarded": "पार्टनर फर्म जोड़ी",
     "tenancy_partner_updated": "पार्टनर बदला",
     "tenancy_ca_firm_created": "CA फ़र्म बनाई",
     "tenancy_ca_firm_updated": "CA फ़र्म बदली",
