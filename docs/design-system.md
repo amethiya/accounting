@@ -1,4 +1,4 @@
-# BooksERP design system
+# Vitta - Finance design system
 
 Reference for every web and admin screen (written by T-4001, step 40). Later tickets (T-4002 onward) cite section numbers from this file. If a screen needs something this file does not allow, change this file first.
 
@@ -6,7 +6,7 @@ Source of truth for values: the brand JSON files (`Frontend/web/src/app/theme/br
 
 ## 1. Visual direction
 
-**Calm ledger.** A deep ink-navy sidebar, a light neutral canvas (`background`) carrying white cards (`surface`), one confident primary hue, and generous whitespace around dense, perfectly aligned number columns. Dark mode is a coloured dark (deep navy-grey), not monochrome black and white; dark `primary` is a light tint of the brand hue.
+**Evergreen ledger** (picked by the PO on 2026-12-23, `docs/tickets/T-5401-new-look.md`). A deep green sidebar, a light neutral canvas (`background`) carrying white cards (`surface`), one confident green used for the title band, table heads, the open tab and the main button, and generous whitespace around dense, perfectly aligned number columns. Dark mode is a coloured dark (deep navy-grey), not monochrome black and white; dark `primary` is a light tint of the brand hue.
 
 Three adjectives: **calm, precise, trustworthy.** A user who handles money all day should feel the screen is quiet, that every figure lines up, and that nothing is decorative.
 
@@ -62,6 +62,8 @@ Rules:
 - Sidebar tokens only inside the shell navigation.
 - Contrast floor (checked per brand, both modes): `text`, `textMuted`, `textSubtle` on `surface` and `background` at least 4.5:1; every `*Foreground` on its base at least 4.5:1; `sidebarForeground` on `sidebar` at least 7:1; `sidebarMuted` on `sidebar` at least 4.5:1; `sidebarActiveForeground` on `sidebarActive` at least 4.5:1; `borderStrong` and each `chartN` on `surface` at least 3:1.
 
+Four derived colours come from the brand's own (`generateCssVars.ts`), so a partner's brand needs no extra values: `header` (the title band and table heads), `header-foreground`, `header-hover` and `header-border`. In light mode they follow `primary`; in dark mode they are a quiet tint of it.
+
 ## 3. Typography
 
 Font: Inter Variable, self-hosted (`@fontsource-variable/inter`, no CDN). The brand `fontFamily` is `'Inter Variable', Inter, system-ui, sans-serif`, still a brand knob. Plain Inter: no stylistic sets are turned on.
@@ -71,7 +73,7 @@ Scale (`packages/theme/src/tokens/base.ts`, structural, not brand):
 | Key | Size / line | Use |
 |---|---|---|
 | `2xs` | 10 / 14 | Dense badges, axis ticks only |
-| `xs` | 11 / 16 | Table header (medium, uppercase, `tracking-wide`, `textMuted`), helper text |
+| `xs` | 11 / 16 | Helper text |
 | `sm` | 13 / 18 | Table body in compact density, secondary labels |
 | `base` | 14 / 20 | Body, form fields, table body in comfortable density |
 | `md` | 15 / 22 | Card title (semibold) |
@@ -103,13 +105,15 @@ Number rules:
 
 ## 6. Data tables
 
-- Header: `xs`, medium, uppercase, `tracking-wide`, `textMuted`, on `surfaceMuted`, sticky.
-- Row height 36px compact, 44px comfortable (density by mode, Q-UI-02 A). No zebra striping. Row hover `surfaceMuted`; selected row `primarySubtle`.
+- Header: `sm`, semibold, sentence case, `header-foreground` on `header`, sticky. Never uppercase. `DataTable`, `REPORT_THEAD` and the heads of entry grids all look the same.
+- Row height 36px compact, 44px comfortable (density by mode, Q-UI-02 A). List rows are striped (`surface`, `background`). Row hover `surfaceMuted`; selected row `primarySubtle`.
 - Sticky header always; sticky first column when the table is wider than its container.
 - Money columns right aligned, `tabular-nums`, grouped Indian style (lakh, crore) by `formatMoney`, Latin digits. Balances use `formatDrCr` (Dr/Cr suffix). Signed amounts carry a leading minus in `danger` tone.
 - Empty cell is an em dash "—". A real zero is "0.00" (Q-UX-08 A).
 - Dates `DD-MM-YYYY`. Numbers never wrap. Long text truncates with a tooltip carrying the full value.
 - Totals row: bold, `borderStrong` top rule, labelled "Page total" when it sums only the visible page (Q-UX-09 A) and "Total" only when it sums the whole result.
+- Pages: "Page 1 of 10", the rows shown, rows per page, then Previous and Next with their words.
+- A code is shown by its name: a state by its name, not "27".
 - Column chooser on every list; density follows the mode. Row actions: one visible primary action at most, the rest in a row menu; icon-only buttons carry `aria-label`.
 
 ## 7. Status chips
@@ -125,7 +129,7 @@ One tone per meaning, identical everywhere.
 | `danger` | rejected, voided, overdue, failed, bounced |
 | `primary` | issued, sent, open |
 
-A chip is a small dot plus a text label on the `*-subtle` background with base-colour text (`neutral` uses `surfaceMuted` and `textMuted`). Colour is never the only signal: the label always says the status.
+A chip is an icon plus a text label on the `*-subtle` background, fully rounded; the icon follows the tone (`STATUS_ICONS`). A label that is not a status (a role, a type, "Platform default") passes `dot={false}`. The label sits with base-colour text (`neutral` uses `surfaceMuted` and `textMuted`). Colour is never the only signal: the label always says the status.
 
 ## 8. Charts
 
@@ -151,9 +155,25 @@ Additional rules:
 
 All recipes use the shared components of `packages/ui` (T-4002, T-4003) and the tokens above.
 
+### Page title and subtitle
+
+Every page has its own title and subtitle, never its section's. In a section layout they come from the feature registry through `usePageCopy`, so the title, the search result and the guide always agree. A page without a registry entry passes its own `title` and `description` to `PageHeader`. One `h1` per page.
+
+### Top bar
+
+Left: the company dropdown, then "Find anything" (records, pages and actions). Right: page help, alerts, and the profile with the person's name.
+
+### Figures at the top
+
+`StatCard` is tinted with an icon tile. The tone says what the figure means (`success` money in, `info` waiting, `warning` needs a look, `danger` late); a zero that is good news falls back to the calm tone by itself.
+
+### Choosing several
+
+`MultiSelect`: each choice is a tag in the box that can be taken out. A long list searched on the server keeps its list and shows the chosen ones as `RemovableTag`s above it.
+
 ### List page
 
-`PageHeader` (breadcrumbs, title, one-line description, primary action right, secondary actions in a menu) then a section `TabNav` if the area has sub-lists, then `FilterBar` (search, filters, active chips, clear all, result count, export slot), then `DataTable` (column chooser, page total where money), then `Pagination`.
+`PageHeader` (the path, then a slim band with icon, title, one-line description and the actions) then a section `TabNav` (folder tabs) if the area has sub-lists, then `FilterBar` (search, one Filters button that holds every filter, a removable tag per filter in use, Clear filters, result count), then `DataTable` (column chooser, page total where money), then `Pagination`.
 
 States:
 
@@ -182,7 +202,7 @@ Left section nav (existing). Each section is a card with title, description and 
 
 ### Report page
 
-Viewer frame (title, period, company), filter bar, report table with group, subtotal and total rows, export and print actions.
+The title band with favourite, export and print, the period and company under it, filter bar, report table with group, subtotal and total rows, export and print actions.
 
 ## 11. Forms
 
@@ -197,7 +217,8 @@ Viewer frame (title, period, company), filter bar, report table with group, subt
 
 - `Dialog` for short confirmations and small decisions.
 - `ConfirmDialog` with tone `danger` for void, discard and delete; it spells out the consequence ("This voids invoice INV-0042 and posts a reversal").
-- `Drawer` (right side) for quick create or edit and detail peeks, so the user keeps list context.
+- `Drawer` for quick create or edit and detail peeks. It opens in the middle of the page, full screen on a phone. `placement="side"` is only for something read beside the page (the how-to guide).
+- `Tooltip`: a small card with a `title` (what it is) and `content` (what happens next). Every icon-only `Button` with an `aria-label` gets one by itself. `SaveTip` explains Save draft, Save and submit and Save and post in the same words everywhere.
 - Sheet for mobile navigation.
 - Popovers and menus use `surfaceElevated` and `shadow-md`; dialogs and drawers `shadow-lg` over `overlay`. Focus is trapped and returns to the trigger on close.
 

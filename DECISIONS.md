@@ -1652,3 +1652,8 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - M32 · IGST on an export is billed to the customer in their currency; the foreign balance follows the rupee balance.
 - M32 · `putVoucherSettlements` can be told which module owns a voucher, so a foreign payment can match its own invoice.
 - M12 · Exports with no tax go to GSTR-1 Table 6A as "without payment" (credit notes as EXPWOP), not nil-rated; imports are left out of GSTR-3B Table 5.
+- T-5401 · Title band and table heads use colours derived from the brand's primary, so partner brands need no new values.
+- T-5401 · Page titles come from the feature registry, so title, search result and guide say the same thing.
+- T-5401 · "Find anything" searches customers, suppliers, items, invoices and bills through the existing lists, only where the user may read them; no new server address.
+- T-5401 · Quick create and detail panels open in the centre; only the how-to guide stays at the side, because it is read next to the page.
+- T-5401 · Migration 0071 changes the platform brand only where it still has the shipped values.
