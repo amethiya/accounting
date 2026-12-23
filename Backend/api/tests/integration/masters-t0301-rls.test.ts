@@ -151,6 +151,9 @@ async function withScopedClient<T>(scope: Scope | null, fn: (client: PoolClient)
 const PLATFORM: Scope = { scopeType: 'platform', companyId: null, partnerId: null, caFirmId: null };
 const COMPANY_A = (): Scope => ({ scopeType: 'company', companyId: demo.companyAId, partnerId: null, caFirmId: null });
 
+/** T-2622: a CA firm reads the bank accounts of its actively engaged clients (migration 0070). Never a write. */
+const FIRM_READS: Partial<Record<string, [string, string][]>> = { bank_accounts: [['bank_accounts_firm_select', 'SELECT']] };
+
 describe('T-0301 AC 2 — relrowsecurity AND relforcerowsecurity are true on all eight tables, exactly one policy each with an explicit WITH CHECK', () => {
   it.each(TABLES.map((t) => [t.name] as const))('%s', async (table) => {
     const classRow = await ownerClient.query<{ relrowsecurity: boolean; relforcerowsecurity: boolean }>(
@@ -161,11 +164,13 @@ describe('T-0301 AC 2 — relrowsecurity AND relforcerowsecurity are true on all
     expect(classRow.rows[0]!.relrowsecurity, `${table}.relrowsecurity`).toBe(true);
     expect(classRow.rows[0]!.relforcerowsecurity, `${table}.relforcerowsecurity`).toBe(true);
 
-    const policyRows = await ownerClient.query<{ with_check: string | null; qual: string | null }>(
-      `SELECT with_check, qual FROM pg_policies WHERE schemaname = 'public' AND tablename = $1`,
+    const policyRows = await ownerClient.query<{ policyname: string; cmd: string; with_check: string | null; qual: string | null }>(
+      `SELECT policyname, cmd, with_check, qual FROM pg_policies WHERE schemaname = 'public' AND tablename = $1 ORDER BY (cmd = 'SELECT')`,
       [table],
     );
-    expect(policyRows.rows, `${table} must have exactly one RLS policy`).toHaveLength(1);
+    const [, ...extra] = policyRows.rows;
+    // Read-only rules added on purpose. Each must be named here, and may only ever allow SELECT.
+    expect(extra.map((p) => [p.policyname, p.cmd]), `${table} must have exactly one RLS policy, plus its named read-only ones`).toEqual(FIRM_READS[table] ?? []);
     expect(policyRows.rows[0]!.with_check, `${table}'s policy must declare an explicit WITH CHECK, not fall back to USING`).not.toBeNull();
     expect(policyRows.rows[0]!.qual, `${table}'s policy must declare a USING clause`).not.toBeNull();
   });

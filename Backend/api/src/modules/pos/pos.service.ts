@@ -181,6 +181,8 @@ export async function getShift(ctx: ModuleCtx, id: string): Promise<PosShiftDeta
 export async function openShift(ctx: ModuleCtx, body: ShiftOpenBody): Promise<PosShiftDetail> {
   await lockOn(ctx, `pos-shift:${ctx.actor.userId}`);
   if (await repo.findOpenShift(ctx, ctx.actor.userId)) throw new AppError('POS_SHIFT_OPEN');
+  // Say so before the cashier counts the drawer and rings up a sale that would then be refused.
+  if (!(await reviewService.isDirectPostAllowed(ctx, 'sales_invoice'))) throw new AppError('POS_REVIEW_ON');
   const { cashLedgerId } = await effectiveSettings(ctx);
   if (!cashLedgerId) throw new AppError('POS_NOT_READY');
   await walkInCustomer(ctx);

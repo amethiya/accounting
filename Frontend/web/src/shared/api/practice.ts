@@ -8,6 +8,9 @@ import {
   firmMemberList,
   myPermissionsResponse,
   myScopeList,
+  practiceClientBankAccounts,
+  practiceClientSummaryResponse,
+  practiceStatementUploadsResponse,
   practiceYearEndResponse,
 } from '@books/shared';
 import type {
@@ -21,6 +24,11 @@ import type {
   EngagementListQuery,
   ListQuery,
   MyPermissionsResponse,
+  PracticeClientBankAccounts,
+  PracticeClientSummaryQuery,
+  PracticeClientSummaryResponse,
+  PracticeStatementUploadsQuery,
+  PracticeStatementUploadsResponse,
   PracticeYearEndQuery,
   PracticeYearEndResponse,
 } from '@books/shared';
@@ -177,4 +185,24 @@ export async function getCompanyWithVia(companyId: string, signal?: AbortSignal)
 export async function getPracticeYearEnd(firmId: string, query: Partial<PracticeYearEndQuery>, signal?: AbortSignal): Promise<PracticeYearEndResponse> {
   const raw = await apiFetch<unknown>(withQuery('/practice/year-end/status', query), { acting: firmActing(firmId), signal });
   return checked(practiceYearEndResponse, raw, 'GET /practice/year-end/status');
+}
+
+// ---------------------------------------------------------------- client overview (T-2621 to T-2623)
+
+/** `GET /practice/clients/summary`: one row per client the caller may see, with the state of every kind of work. */
+export async function getPracticeClientSummary(firmId: string, query: Partial<PracticeClientSummaryQuery>, signal?: AbortSignal): Promise<PracticeClientSummaryResponse> {
+  const raw = await apiFetch<unknown>(withQuery('/practice/clients/summary', query), { acting: firmActing(firmId), signal });
+  return checked(practiceClientSummaryResponse, raw, 'GET /practice/clients/summary');
+}
+
+/** `GET /practice/clients/bank-accounts`: whose statements the caller may upload, and into which account. */
+export async function getPracticeBankAccounts(firmId: string, signal?: AbortSignal): Promise<PracticeClientBankAccounts> {
+  const raw = await apiFetch<unknown>('/practice/clients/bank-accounts', { acting: firmActing(firmId), signal });
+  return checked(practiceClientBankAccounts, raw, 'GET /practice/clients/bank-accounts');
+}
+
+/** `GET /practice/clients/statement-uploads`: the statement files of every client the caller may see, newest first. */
+export async function getPracticeStatementUploads(firmId: string, query: Partial<PracticeStatementUploadsQuery>, signal?: AbortSignal): Promise<PracticeStatementUploadsResponse> {
+  const raw = await apiFetch<unknown>(withQuery('/practice/clients/statement-uploads', query), { acting: firmActing(firmId), signal });
+  return checked(practiceStatementUploadsResponse, raw, 'GET /practice/clients/statement-uploads');
 }

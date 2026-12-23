@@ -1,9 +1,11 @@
 ---
 tags: [module, backend, ca-workspace]
-status: not-started
+status: built-not-reviewed
 ---
 
 # CA Workspace
+
+**Built 2026-12-23 (T-2621 to T-2623):** the client overview (one table of every client with all statuses), bank statement upload for many clients at once, and export of one client from the firm's side. Code: `Backend/api/src/modules/ca-workspace`, `Frontend/web/src/pages/practice-overview`, `pages/practice-statements`. As built: `docs/features/ca-workspace/v2.md`. The text below is the original plan.
 
 **Re-plan 2026-10-21:** the review inbox is split out as [[Practice Review Queue]] (M41, step 11), built ahead of this workspace; access comes from [[Practice Access]].
 
@@ -42,7 +44,7 @@ Multi-client dashboard, CA firm roles & client assignment, [[Tasks]] & to-do, do
 
 **Voucher queries** — a CA leaving an in-app query on a specific voucher and getting the client's reply — is a real cross-tenant communication feature (CA firm ↔ client company) worth flagging to `architect` early: it needs both parties to see the same thread despite being in different tenancy scopes, which is exactly the kind of thing [[Tenancy]]'s isolation model needs to deliberately carve an exception for, not accidentally allow.
 
-**Status:** Not started — PRD M4 / Phase 6, alongside [[Tasks]] and the rest of the CA-firm-facing surface.
+**Status:** Built, not reviewed (originally PRD M4 / Phase 6, alongside [[Tasks]] and the rest of the CA-firm-facing surface).
 
 **Portal:** User Portal — a tenant workspace (HANDOFF §4.3 lists `ca-workspace` under `apps/web`), not platform administration.
 

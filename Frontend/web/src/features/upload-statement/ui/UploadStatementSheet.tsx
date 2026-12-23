@@ -8,6 +8,7 @@ import { Link, useNavigate } from 'react-router-dom';
 
 import { FileDropZone } from './FileDropZone.js';
 import { useMasterList } from '../../../entities/master/index.js';
+import { MAX_UPLOAD_MB, isPdfFile } from '../../../entities/statement-upload/index.js';
 import { uploadStatement } from '../../../shared/api/statement.js';
 import { useInvalidateStatement } from '../../../shared/hooks/useInvalidateStatement.js';
 import { usePermission } from '../../../shared/hooks/usePermission.js';
@@ -31,7 +32,7 @@ import {
   Skeleton,
   toast,
 } from '../../../shared/ui/index.js';
-import { MAX_UPLOAD_MB, isPdfFile, uploadFormSchema } from '../model/schema.js';
+import { uploadFormSchema } from '../model/schema.js';
 import type { UploadFormValues } from '../model/schema.js';
 
 const FORM_ID = 'upload-statement-form';

@@ -321,6 +321,7 @@ function ReceiptPaymentEntry({
               ...prev.counterparty,
               name: data.party.name,
               type: data.party.type,
+              gstin: data.party.gstin,
             }
           : prev.counterparty,
       ...(item

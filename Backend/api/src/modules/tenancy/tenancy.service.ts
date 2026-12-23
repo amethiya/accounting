@@ -2,6 +2,7 @@ import { type CompanyWithVia, type DiscoverCompaniesQuery, type DiscoveredCompan
 import type { PoolClient } from 'pg';
 
 import { filterReachable, hasFirmWideReach as firmWideReach, listCompanyPeople, listFirmPeople as firmPeople, listReachableCompanies, nameOfVia, resolveCompanyAdmission, type FirmPerson, type RestoreVars } from './tenancy.admission.js';
+import { listClientProfiles } from './tenancy.engagements.repository.js';
 import { withCompanyDbErrors } from './tenancy.errors.js';
 import * as repo from './tenancy.repository.js';
 import { setSessionVars } from './tenancy.session.js';
@@ -352,7 +353,7 @@ export async function openJobPlatformSession(client: PoolClient): Promise<void> 
 }
 
 /** T-2601: who works on a company's books (alert recipients), and which companies and firms a user can still open. */
-export { filterReachable, listCompanyPeople };
+export { filterReachable, listClientProfiles, listCompanyPeople };
 export type { CompanyPerson } from './tenancy.admission.js';
 
 /** T-2601: ids of every active company, for a background scan under `openJobPlatformSession`. */

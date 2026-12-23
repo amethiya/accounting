@@ -50,9 +50,10 @@ function periodFor(requested: string, frequency: 'monthly' | 'quarterly'): strin
   return range.kind === 'month' ? requested : range.months[range.months.length - 1]!;
 }
 
-export async function status(ctx: PracticeGstCtx, q: PracticeGstStatusQuery): Promise<PracticeGstStatusResponse> {
+/** Every client the caller can reach, in name order, with its returns for the period (default: the previous month). */
+export async function board(ctx: PracticeGstCtx, period?: string): Promise<PracticeGstStatusRow[]> {
   const today = todayIst();
-  const requested = q.period ?? defaultPeriod(today);
+  const requested = period ?? defaultPeriod(today);
   if (!gstPeriod.safeParse(requested).success || periodRange(requested).months[0]! < GST_FIRST_PERIOD) throw gstPeriodInvalid();
 
   const wide = await tenancyService.hasFirmWideReach(ctx.client, ctx.userId, ctx.firmId);
@@ -69,7 +70,7 @@ export async function status(ctx: PracticeGstCtx, q: PracticeGstStatusQuery): Pr
     return { status: st, filedOn: hit?.filedOn ?? null, due: due.date, overdue: due.overdue };
   };
 
-  const all: PracticeGstStatusRow[] = clients.map((c) => {
+  return clients.map((c) => {
     const registered = Boolean(c.gstin && c.stateCode);
     const period = periodFor(requested, c.frequency);
     return {
@@ -82,6 +83,10 @@ export async function status(ctx: PracticeGstCtx, q: PracticeGstStatusQuery): Pr
       lastActivityAt: c.lastActivityAt,
     };
   });
+}
+
+export async function status(ctx: PracticeGstCtx, q: PracticeGstStatusQuery): Promise<PracticeGstStatusResponse> {
+  const all = await board(ctx, q.period);
 
   const cells = (r: PracticeGstStatusRow): PracticeGstReturnCell[] => [r.gstr1, r.gstr3b].filter((x): x is PracticeGstReturnCell => x !== null);
   const summary = {

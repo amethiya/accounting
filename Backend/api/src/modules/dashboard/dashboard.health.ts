@@ -2,16 +2,18 @@ import { PRACTICE_DASHBOARD_GST_DUE_SOON_DAYS, type ClientHealthLevel, type Clie
 
 /**
  * T-2703 D4 (Q-DASH-08) - THE one place the client health rule lives. Pure: no I/O, so changing the rule is a one-file edit.
- *   attention: a submitted item is past the firm SLA, a request is overdue, or a GSTR-1 / GSTR-3B for the board period is overdue.
+ *   attention: a submitted item is past the firm SLA, a request is overdue, a firm task for the client is
+ *              overdue (T-2621), or a GSTR-1 / GSTR-3B for the board period is overdue.
  *   watch:     something is waiting for review, a request is open, or a return is due within 7 days.
  *   ok:        none of the above.
- * `null` request inputs (caller lacks `tasks.view`) never produce a request reason.
+ * `null` request and task inputs (caller lacks `tasks.view`) never produce a request or task reason.
  */
 export interface HealthInput {
   submitted: number;
   overSla: number;
   openRequests: number | null;
   overdueRequests: number | null;
+  overdueTasks: number | null;
   /** Unfiled return cells for the board period; `overdue` is the GST module's own verdict, `due` an ISO date. */
   returns: Array<{ status: string; due: string; overdue: boolean }>;
   /** Today in IST, `YYYY-MM-DD`. */
@@ -36,6 +38,7 @@ export function assessClient(i: HealthInput): HealthVerdict {
   const watch: ClientHealthReason[] = [];
   if (i.overSla > 0) attention.push('over_sla');
   if ((i.overdueRequests ?? 0) > 0) attention.push('overdue_requests');
+  if ((i.overdueTasks ?? 0) > 0) attention.push('overdue_tasks');
   if (unfiled.some((r) => r.overdue)) attention.push('gst_overdue');
   if (i.submitted > 0) watch.push('pending_review');
   if ((i.openRequests ?? 0) > 0) watch.push('open_requests');

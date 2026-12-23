@@ -67,7 +67,8 @@ export function translateFieldIssue(
 ): string {
   if (issue) {
     const text = lookup(`validation:code.${issue.code}`, issue.params);
-    if (text) return text;
+    // A wording whose number never arrived would show its raw placeholder.
+    if (text && !text.includes('{{')) return text;
   }
   if (ALLOW_SERVER_MESSAGE_FALLBACK && fallbackMessage) return fallbackMessage;
   return i18n.t('errors:client.invalidValue');

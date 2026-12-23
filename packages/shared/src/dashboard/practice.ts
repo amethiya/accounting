@@ -5,7 +5,7 @@ import { unsignedMoneyString } from '../masters/common.js';
 
 /**
  * T-2703 - practice dashboard contract (`GET /practice/dashboard`, ca_firm scope). Money is a decimal string.
- * `requests` and the request fields of a client row are `null` when the caller lacks `tasks.view`.
+ * `requests` and the request and task fields of a client row are `null` when the caller lacks `tasks.view`.
  */
 
 export const PRACTICE_DASHBOARD_CLIENT_ROWS = 20;
@@ -15,7 +15,7 @@ export const CLIENT_HEALTH_LEVELS = ['attention', 'watch', 'ok'] as const;
 export const clientHealthLevel = z.enum(CLIENT_HEALTH_LEVELS);
 export type ClientHealthLevel = z.infer<typeof clientHealthLevel>;
 
-export const CLIENT_HEALTH_REASONS = ['over_sla', 'overdue_requests', 'gst_overdue', 'pending_review', 'open_requests', 'gst_due_soon'] as const;
+export const CLIENT_HEALTH_REASONS = ['over_sla', 'overdue_requests', 'overdue_tasks', 'gst_overdue', 'pending_review', 'open_requests', 'gst_due_soon'] as const;
 export const clientHealthReason = z.enum(CLIENT_HEALTH_REASONS);
 export type ClientHealthReason = z.infer<typeof clientHealthReason>;
 
@@ -30,6 +30,7 @@ export const practiceDashboardClientRow = z.object({
   oldestSubmittedAt: z.string().nullable(),
   openRequests: z.number().int().nullable(),
   overdueRequests: z.number().int().nullable(),
+  overdueTasks: z.number().int().nullable(),
   gst: z.object({ period: z.string(), gstr1: gstCell, gstr3b: gstCell }).nullable(),
   lastActivityAt: z.string().nullable(),
 });
