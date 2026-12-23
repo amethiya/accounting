@@ -1689,6 +1689,13 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - M46 · A firm is "quiet" after 14 days without use — long enough to skip a holiday week.
 - M46 · The home page's area cards show only to people who see no numbers — they repeat the menu.
 
+## T-5601 (refer and earn)
+- T-5601 · ₹500 for each side, chosen by the PO; staff can change it in the admin portal.
+- T-5601 · Credit comes off after tax, so tax stays on the full price — no tax rule is invented; an accountant should confirm.
+- T-5601 · The one who shared earns after the first payment in money, not at sign-up — made-up customers earn nothing.
+- T-5601 · A partner's clients do not take part — the platform sends them no bill to take money off.
+- T-5601 · The customer page is one component, copied in both portals like the bill cards — the portals share no app code.
+
 ## Dashboard charts (T-2731 to T-2733)
 - T-2731 · One answer shape and one component for every chart — a new chart is a loader and a line, not a new screen.
 - T-2731 · Six company charts are on at first and four are off (GST by month, sales by state, ways to pay, stock) — a first look stays readable; the rest are one tick away.

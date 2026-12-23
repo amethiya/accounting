@@ -79,6 +79,7 @@
   },
   "bills": {
     "due": "Pay by",
+    "afterCredit": "{{total}} less {{credit}} for referrals",
     "statuses": {
       "open": "To pay",
       "overdue": "Overdue",

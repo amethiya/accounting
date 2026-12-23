@@ -361,6 +361,46 @@ export const ADMIN_FEATURES: FeatureEntry[] = [
     },
   },
   {
+    id: 'admin.commercial.referrals',
+    portal: 'admin',
+    kind: 'screen',
+    category: 'commercial',
+    status: 'available',
+    route: '/plans/refer',
+    mode: 'any',
+    allOf: ['plans.view'],
+    text: {
+      en: {
+        title: 'Refer and earn',
+        description: 'Customers who bring in new customers get money off their bills.',
+        synonyms: ['referral', 'referral code', 'referral reward', 'refer a friend', 'invite customers', 'discount for referral', 'money off bills', 'promo code', 'decline referral'],
+        guide: {
+          steps: [
+            'Open Plans, then Refer and earn.',
+            'Tick Run the offer, enter what each side gets, and save.',
+            'See below who joined with whose code, and what the offer has cost.',
+            'Choose Decline if a referral is not genuine.',
+          ],
+          tips: ['New amounts apply only to people who join from now on.', 'An accounting firm sees its own code here instead of the rules.'],
+        },
+      },
+      hi: {
+        title: 'रेफ़र करें और कमाएँ',
+        description: 'नए ग्राहक लाने वाले ग्राहकों को बिल पर छूट मिलती है।',
+        synonyms: ['रेफ़रल', 'रेफ़रल कोड', 'रेफ़रल इनाम', 'ग्राहक बुलाएँ', 'बिल पर छूट', 'referral', 'refer a friend', 'promo code'],
+        guide: {
+          steps: [
+            'प्लान खोलें, फिर रेफ़र करें और कमाएँ।',
+            'ऑफ़र चालू करें पर निशान लगाएँ, दोनों की रकम डालें और सहेजें।',
+            'नीचे देखें कि कौन किसके कोड से जुड़ा और ऑफ़र पर कितना खर्च हुआ।',
+            'रेफ़रल सही न लगे तो अस्वीकार करें चुनें।',
+          ],
+          tips: ['नई रकम सिर्फ़ अब से जुड़ने वालों पर लागू होती है।', 'अकाउंटिंग फर्म को यहाँ नियमों की जगह अपना कोड दिखता है।'],
+        },
+      },
+    },
+  },
+  {
     id: 'admin.commercial.billing_settings',
     portal: 'admin',
     kind: 'screen',

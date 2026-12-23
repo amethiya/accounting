@@ -9,8 +9,9 @@ import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vite
 
 import { actionsFor } from './actionsFor.js';
 import { BillActions } from './BillActions.js';
+import { GivePlanDialog } from './CustomersPage.js';
 import { CustomersPage, MyPlanPage, PlanEditorPage, PlanListPage } from './index.js';
-import { billStatus } from '../../entities/billing/index.js';
+import { BillFacts, billStatus } from '../../entities/billing/index.js';
 import { i18n, initI18n } from '../../shared/i18n/index.js';
 import { useSessionStore } from '../../shared/model/session.store.js';
 import { TestProviders } from '../../shared/testing/renderTestUtils.js';
@@ -26,7 +27,7 @@ const plan: PlanView = {
 const bill: BillingInvoiceView = {
   id: id(30), number: 'SUB-000007', subscriptionId: id(3), subject: { type: 'partner', id: id(2), name: 'Sharma & Co' }, planName: 'Firm', billingCycle: 'month', kind: 'period', status: 'open',
   issuedOn: '2026-12-01', dueOn: '2999-12-08', periodStart: '2026-12-01', periodEnd: '2026-12-31', basePrice: '1000.00', pricePerClient: '50.00', clientCount: 2, subtotal: '1100.00',
-  taxLabel: null, taxRate: null, taxAmount: '0.00', total: '1100.00', currency: 'INR', paidOn: null, paidVia: null, paymentReference: null, voidReason: null, seller: { name: null, address: null, taxId: null },
+  taxLabel: null, taxRate: null, taxAmount: '0.00', total: '1100.00', creditApplied: '0.00', payable: '1100.00', currency: 'INR', paidOn: null, paidVia: null, paymentReference: null, voidReason: null, seller: { name: null, address: null, taxId: null },
 };
 
 const myBilling = (subscription: unknown) => ({ subscription, managedByPartner: null, offers: [], pickStarts: 'payment', paymentInstructions: null, onlinePayment: 'off' });
@@ -221,6 +222,45 @@ describe('BillActions', () => {
     signIn('platform', ['plans.view']);
     show(<BillActions bill={bill} />);
     expect(screen.queryByRole('button')).not.toBeInTheDocument();
+  });
+});
+
+describe('Money off from a referral', () => {
+  it('shows what is left to pay on the bill', () => {
+    show(<BillFacts bill={{ ...bill, creditApplied: '500.00', payable: '600.00' }} />);
+    expect(screen.getByText('Total after money off').nextSibling).toHaveTextContent('600.00');
+    expect(screen.getByText('Referral money off').nextSibling).toHaveTextContent('500.00');
+  });
+
+  it('sends the code with a new plan, and stops a wrong one', async () => {
+    const user = userEvent.setup();
+    signIn('platform', ['plans.view', 'plans.edit']);
+    fetchMock.mockImplementation((url: string, init?: RequestInit) =>
+      Promise.resolve(
+        init?.method === 'POST'
+          ? jsonResponse(500, {})
+          : String(url).includes('/candidates')
+            ? jsonResponse(200, { items: [{ type: 'partner', id: id(61), name: 'New Firm' }], total: 1 })
+            : jsonResponse(200, { items: [{ ...plan, status: 'active' }] }),
+      ),
+    );
+    show(<GivePlanDialog onClose={() => undefined} />);
+    const dialog = await screen.findByRole('dialog');
+    const [customer, planBox] = within(dialog).getAllByRole('combobox');
+    await user.click(customer!);
+    await user.click(await screen.findByRole('option', { name: 'New Firm' }));
+    await waitFor(() => expect(planBox).toBeEnabled());
+    await user.click(planBox!);
+    await user.click(await screen.findByRole('option', { name: /Firm/ }));
+    await user.type(within(dialog).getByLabelText(/Referral code/), 'abc');
+    await user.click(within(dialog).getByRole('button', { name: 'Give a plan' }));
+    expect(within(dialog).getByText('A code has 8 letters and numbers.')).toBeInTheDocument();
+    expect(posts()).toHaveLength(0);
+    await user.clear(within(dialog).getByLabelText(/Referral code/));
+    await user.type(within(dialog).getByLabelText(/Referral code/), 'abcd-2345');
+    await user.click(within(dialog).getByRole('button', { name: 'Give a plan' }));
+    await waitFor(() => expect(posts()).toHaveLength(1));
+    expect(bodyOf(posts()[0])).toEqual({ subjectType: 'partner', subjectId: id(61), planId: plan.id, start: 'trial', referralCode: 'ABCD2345' });
   });
 });
 

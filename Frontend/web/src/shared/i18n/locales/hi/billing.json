@@ -79,6 +79,7 @@
   },
   "bills": {
     "due": "कब तक चुकाएँ",
+    "afterCredit": "{{total}} में से {{credit}} रेफ़रल की छूट",
     "statuses": {
       "open": "बकाया",
       "overdue": "समय निकल गया",

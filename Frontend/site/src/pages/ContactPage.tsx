@@ -56,6 +56,8 @@ function DemoForm() {
 
   // After hydration: the prerendered page cannot know the query string.
   const wanted = params.get('for');
+  // The code of the customer whose link brought the visitor here.
+  const referralCode = params.get('ref')?.slice(0, 40);
   useEffect(() => {
     const parsed = websiteLeadAudience.safeParse(wanted);
     if (parsed.success) setAudience(parsed.data);
@@ -84,6 +86,7 @@ function DemoForm() {
       message: text('message'),
       website: text('website'),
       locale,
+      ...(referralCode ? { referralCode } : {}),
       consent: form.get('consent') === 'on',
       consentVersion: WEBSITE_LEAD_CONSENT_VERSION,
     };

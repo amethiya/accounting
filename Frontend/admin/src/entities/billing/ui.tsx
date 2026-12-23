@@ -80,7 +80,12 @@ export function BillCards({ bills, actions }: { bills: BillingInvoiceView[]; act
             </p>
           </div>
           <div className="flex items-center gap-3">
-            <span className="font-semibold tabular-nums text-text">{formatMoney(bill.total)}</span>
+            <span className="flex flex-col items-end tabular-nums">
+              <span className="font-semibold text-text">{formatMoney(bill.payable)}</span>
+              {Number(bill.creditApplied) > 0 ? (
+                <span className="text-xs text-text-muted">{t('bills.afterCredit', { total: formatMoney(bill.total), credit: formatMoney(bill.creditApplied) })}</span>
+              ) : null}
+            </span>
             {actions?.(bill)}
           </div>
         </li>
@@ -102,6 +107,9 @@ export function BillFacts({ bill }: { bill: BillingInvoiceView }) {
   items.push({ label: t('bills.subtotal'), value: formatMoney(bill.subtotal) });
   if (bill.taxLabel) items.push({ label: `${bill.taxLabel} (${bill.taxRate}%)`, value: formatMoney(bill.taxAmount) });
   items.push({ label: t('bills.total'), value: <strong>{formatMoney(bill.total)}</strong> });
+  if (Number(bill.creditApplied) > 0) {
+    items.push({ label: t('bills.credit'), value: `− ${formatMoney(bill.creditApplied)}` }, { label: t('bills.payable'), value: <strong>{formatMoney(bill.payable)}</strong> });
+  }
   if (bill.paidOn) items.push({ label: t('bills.paidOn'), value: formatDate(bill.paidOn) });
   if (bill.paymentReference) items.push({ label: t('bills.reference'), value: bill.paymentReference });
   if (bill.voidReason) items.push({ label: t('bills.voidReason'), value: bill.voidReason });

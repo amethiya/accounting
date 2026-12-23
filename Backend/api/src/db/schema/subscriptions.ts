@@ -90,6 +90,7 @@ export const billingInvoices = pgTable('billing_invoices', {
   subtotal: numeric('subtotal', { precision: 18, scale: 2 }).notNull(),
   taxAmount: numeric('tax_amount', { precision: 18, scale: 2 }).notNull(),
   total: numeric('total', { precision: 18, scale: 2 }).notNull(),
+  creditApplied: numeric('credit_applied', { precision: 18, scale: 2 }).notNull().default('0'),
   paidOn: date('paid_on'),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 });
@@ -118,5 +119,53 @@ export const billingFeeInvoices = pgTable('billing_fee_invoices', {
     .references(() => companies.id),
   salesDocumentId: uuid('sales_document_id').notNull(),
   createdBy: uuid('created_by'),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+});
+
+/** Refer and earn (`0102_refer_and_earn.sql`). One row of rules; codes, referrals and money off belong to a partner or a company. */
+export const referralSettings = pgTable('referral_settings', {
+  id: boolean('id').primaryKey().default(true),
+  enabled: boolean('enabled').notNull().default(false),
+  referrerReward: numeric('referrer_reward', { precision: 18, scale: 2 }).notNull(),
+  friendReward: numeric('friend_reward', { precision: 18, scale: 2 }).notNull(),
+  version: integer('version').notNull().default(1),
+  updatedBy: uuid('updated_by'),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const referralCodes = pgTable('referral_codes', {
+  code: text('code').primaryKey(),
+  partnerId: uuid('partner_id').references(() => partners.id),
+  companyId: uuid('company_id').references(() => companies.id),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const referrals = pgTable('referrals', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  code: text('code')
+    .notNull()
+    .references(() => referralCodes.code),
+  friendPartnerId: uuid('friend_partner_id').references(() => partners.id),
+  friendCompanyId: uuid('friend_company_id').references(() => companies.id),
+  status: text('status').notNull().default('joined'),
+  referrerReward: numeric('referrer_reward', { precision: 18, scale: 2 }).notNull(),
+  friendReward: numeric('friend_reward', { precision: 18, scale: 2 }).notNull(),
+  joinedAt: timestamp('joined_at', { withTimezone: true }).notNull().defaultNow(),
+  createdBy: uuid('created_by'),
+  earnedAt: timestamp('earned_at', { withTimezone: true }),
+  earnedBillId: uuid('earned_bill_id').references(() => billingInvoices.id),
+  declineReason: text('decline_reason'),
+  updatedBy: uuid('updated_by'),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const referralCredits = pgTable('referral_credits', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  partnerId: uuid('partner_id').references(() => partners.id),
+  companyId: uuid('company_id').references(() => companies.id),
+  kind: text('kind').notNull(),
+  amount: numeric('amount', { precision: 18, scale: 2 }).notNull(),
+  referralId: uuid('referral_id').references(() => referrals.id),
+  billingInvoiceId: uuid('billing_invoice_id').references(() => billingInvoices.id),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 });

@@ -24,6 +24,7 @@ const LEAD = {
   createdAt: '2026-12-01T10:00:00.000Z',
   updatedAt: '2026-12-01T10:00:00.000Z',
   deleteAfter: '2027-12-01T10:00:00.000Z',
+  referralCode: 'ABCD2345',
 };
 
 /** T-5003: a small stand-in for the API that remembers changes, so the tests see what staff see. */
@@ -85,6 +86,7 @@ describe('WebsiteLeadsPage', () => {
     renderPage();
     const drawer = await openLead(user);
     expect(within(drawer).getByText('We have 40 clients.')).toBeInTheDocument();
+    expect(within(drawer).getByText('ABCD2345')).toBeInTheDocument();
 
     await user.click(within(drawer).getByRole('radio', { name: 'Contacted' }));
     await waitFor(() => expect(within(drawer).getByRole('radio', { name: 'Contacted' })).toBeChecked());

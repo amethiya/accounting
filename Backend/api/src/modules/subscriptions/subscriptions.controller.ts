@@ -1,6 +1,7 @@
 import type {
   BillingChoosePlanRequest, BillingInvoiceListQuery, BillingMarkPaidRequest, BillingSettingsRequest, BillingVoidRequest, PlanCreateRequest, PlanListQuery, PlanStatusRequest, PlanUpdateRequest,
-  ClientFeeInvoicesRequest, ClientFeeListQuery, SubscriptionBulkCreateRequest, SubscriptionCandidateQuery, SubscriptionChangePlanRequest, SubscriptionCreateRequest, SubscriptionExtendTrialRequest, SubscriptionListQuery, SubscriptionVersionRequest,
+  ClientFeeInvoicesRequest, ClientFeeListQuery, SubscriptionBulkCreateRequest, SubscriptionCandidateQuery, SubscriptionChangePlanRequest, SubscriptionCreateRequest,
+  ReferralDeclineRequest, ReferralListQuery, ReferralSettingsRequest, ReferralUseCodeRequest, SubscriptionExtendTrialRequest, SubscriptionListQuery, SubscriptionVersionRequest,
 } from '@books/shared';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 
@@ -10,6 +11,7 @@ import * as payments from './billing.payments.js';
 import * as billing from './billing.service.js';
 import { PLATFORM, type BillingActor, type BillingCtx, type Subject } from './billing.types.js';
 import * as plans from './plans.service.js';
+import * as referrals from './referrals.service.js';
 import { getEntitlements as entitlementsOf } from './subscriptions.entitlements.js';
 import { AppError } from '../../common/errors.js';
 import { HTTP_STATUS } from '../../common/http.js';
@@ -89,13 +91,24 @@ export const voidBill = async (request: FastifyRequest, reply: FastifyReply) => 
 export const getSettings = async (request: FastifyRequest, reply: FastifyReply) => ok(reply, await billing.getSettings(sellerOf(request)));
 export const updateSettings = async (request: FastifyRequest, reply: FastifyReply) => ok(reply, await billing.updateSettings(sellerOf(request), request.body as BillingSettingsRequest));
 
+// refer and earn: the platform's programme, so a partner is refused
+function platformOf(request: FastifyRequest): BillingCtx {
+  const ctx = sellerOf(request);
+  if (ctx.issuer.type !== 'platform') throw new AppError('TENANCY_SCOPE_FORBIDDEN');
+  return ctx;
+}
+export const getReferralSettings = async (request: FastifyRequest, reply: FastifyReply) => ok(reply, await referrals.getSettings(platformOf(request)));
+export const updateReferralSettings = async (request: FastifyRequest, reply: FastifyReply) => ok(reply, await referrals.updateSettings(platformOf(request), request.body as ReferralSettingsRequest));
+export const listReferrals = async (request: FastifyRequest, reply: FastifyReply) => ok(reply, await referrals.list(platformOf(request), request.query as ReferralListQuery));
+export const declineReferral = async (request: FastifyRequest, reply: FastifyReply) => ok(reply, await referrals.decline(platformOf(request), idOf(request), (request.body as ReferralDeclineRequest).reason));
+
 // a partner's fees, seen from its own company
 export const listClientFees = async (request: FastifyRequest, reply: FastifyReply) => ok(reply, await fees.listClientFees(await salesCtxOf(request), request.query as ClientFeeListQuery));
 export const invoiceClientFees = async (request: FastifyRequest, reply: FastifyReply) => {
   await reply.status(HTTP_STATUS.CREATED).send(await fees.invoiceClientFees(await salesCtxOf(request), request.body as ClientFeeInvoicesRequest));
 };
 
-/** The same five actions for a company (`/billing`) and a partner (`/partner/billing`). */
+/** The same actions for a company (`/billing`) and a partner (`/partner/billing`). */
 export function customerHandlers(type: Subject['type']) {
   return {
     overview: async (request: FastifyRequest, reply: FastifyReply) => ok(reply, await customer.getOverview(customerOf(request, type))),
@@ -105,6 +118,14 @@ export function customerHandlers(type: Subject['type']) {
     checkout: async (request: FastifyRequest, reply: FastifyReply) => {
       const { client, subject, actor } = customerOf(request, type);
       await ok(reply, await payments.startCheckout({ client, issuer: PLATFORM, actor }, subject, idOf(request)));
+    },
+    referral: async (request: FastifyRequest, reply: FastifyReply) => {
+      const { client, subject, actor } = customerOf(request, type);
+      await ok(reply, await referrals.getOverview({ client, issuer: PLATFORM, actor }, subject));
+    },
+    useReferralCode: async (request: FastifyRequest, reply: FastifyReply) => {
+      const { client, subject, actor } = customerOf(request, type);
+      await ok(reply, await referrals.useCode({ client, issuer: PLATFORM, actor }, subject, (request.body as ReferralUseCodeRequest).code));
     },
   };
 }

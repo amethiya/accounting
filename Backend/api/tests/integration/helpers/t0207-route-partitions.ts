@@ -159,7 +159,7 @@ export const isPlansAndSubscriptionsRoute = (r: EnumeratedRoute): boolean =>
 
 /** `rbac-matrix-billing-b.test.ts` (T-2201..T-2204): bills, billing settings, and the customer's own billing pages. */
 export const isBillingRoute = (r: EnumeratedRoute): boolean =>
-  r.url === '/api/v1/me/entitlements' || ['/api/v1/admin/billing', '/api/v1/billing', '/api/v1/partner/billing'].some((prefix) => r.url.startsWith(prefix));
+  r.url === '/api/v1/me/entitlements' || ['/api/v1/admin/billing', '/api/v1/admin/referrals', '/api/v1/billing', '/api/v1/partner/billing'].some((prefix) => r.url.startsWith(prefix));
 
 /** `rbac-matrix-planning.test.ts` — M20 approval rules, M21 budgets and cost centres. `rbac-matrix-company-groups.test.ts` — M25 group reports. */
 export const isPlanningRoute = (r: EnumeratedRoute): boolean =>

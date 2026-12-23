@@ -419,6 +419,11 @@ export const AUDIT_ACTIONS = {
   BILLING_INVOICE_VOIDED: 'plans.bill.voided',
   BILLING_PAYMENT_UNAPPLIED: 'plans.bill.payment_unapplied',
   BILLING_SETTINGS_UPDATED: 'plans.settings.updated',
+  // Refer and earn - entities `referral` (id = referral id) and `referral_settings`. Summaries carry the code and amounts, never the other customer's name.
+  REFERRAL_JOINED: 'plans.referral.joined',
+  REFERRAL_EARNED: 'plans.referral.earned',
+  REFERRAL_DECLINED: 'plans.referral.declined',
+  REFERRAL_SETTINGS_UPDATED: 'plans.referral.settings_updated',
   // M43 - scope company (the partner's own company), entity `billing_invoice`, id = bill id; summary carries bill number, client, sales invoice id and amount before tax.
   BILLING_FEE_INVOICED: 'plans.bill.fee_invoiced',
   // Loans - entity `loan`; summaries carry code, name, date and amounts.
