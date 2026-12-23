@@ -3,6 +3,7 @@ import { z } from 'zod';
 
 import { settleAmountString } from './documents/settle-split.js';
 import { assetBody } from './fixed-assets/index.js';
+import { optionalPhone } from './module-common/index.js';
 import { toFieldIssue, VALIDATION_CODES } from './validation-codes.js';
 
 const issuesOf = (schema: z.ZodTypeAny, value: unknown) => {
@@ -33,5 +34,14 @@ describe('checks that compare amounts', () => {
     const result = assetBody.safeParse(asset);
     expect(result.success).toBe(false);
     expect(result.error?.issues.map((i) => i.path[0])).toContain(field);
+  });
+});
+
+describe('phone numbers', () => {
+  it.each([null, '', '9876543210', '+91 98765 43210', '022-2412 3456', '(022) 24123456'])('take %j', (value) => {
+    expect(optionalPhone.safeParse(value).success).toBe(true);
+  });
+  it.each(['12ab', '12', 'call me', '+'])('refuse %j', (value) => {
+    expect(issuesOf(optionalPhone, value)).toEqual([{ code: 'PHONE_INVALID' }]);
   });
 });

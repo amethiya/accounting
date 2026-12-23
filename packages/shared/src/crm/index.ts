@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 import { unitCostString } from '../inventory/kinds.js';
 import { gstinShape, stateCodeShape } from '../masters/parties.js';
-import { isoDay, moneyOrZero, optionalDay, optionalId, optionalText, positiveQuantity, recordListQuery, recordName, recordVersion, refView } from '../module-common/index.js';
+import { isoDay, moneyOrZero, optionalDay, optionalId, optionalPhone, optionalText, positiveQuantity, recordListQuery, recordName, recordVersion, refView } from '../module-common/index.js';
 import { VALIDATION_CODES } from '../validation-codes.js';
 
 /** `open` stages are the company's own steps; exactly one `won` and one `lost` stage end them. */
@@ -26,7 +26,7 @@ const leadFields = z.object({
   /** The person or the business: whichever the team knows it by. */
   name: recordName(160),
   contactName: optionalText(120),
-  phone: optionalText(30),
+  phone: optionalPhone,
   email: z.string().trim().email(VALIDATION_CODES.EMAIL_INVALID).max(200).nullable().default(null),
   city: optionalText(80),
   source: leadSource,
