@@ -2,6 +2,7 @@ import { Worker, type Job } from 'bullmq';
 
 import { getMailer } from '../../lib/mailer.js';
 import { markReminderFailed, markReminderSent, shouldDeliverReminder } from '../../modules/reports/reports.reminders.public.js';
+import { shouldDeliverShare } from '../../modules/sales/share/sales.share.public.js';
 import { shouldDeliverInvitation } from '../../modules/users/users.invitations.public.js';
 import { QUEUE_NAMES, redisConnection, type MailJobData } from '../queues.js';
 
@@ -23,6 +24,12 @@ async function processMailJob(job: Job<MailJobData>): Promise<void> {
     if (!(await shouldDeliverReminder(data.companyId, data.reminderId))) return;
     await getMailer().send(data.message);
     await markReminderSent(data.companyId, data.reminderId);
+    return;
+  }
+  if (data.kind === 'sales_share') {
+    // M23: nothing goes out for a link that was switched off (or never committed).
+    if (!(await shouldDeliverShare(data.companyId, data.shareId))) return;
+    await getMailer().send(data.message);
     return;
   }
   if (!(await shouldDeliverInvitation(data.invitationId, data.tokenHash))) return;

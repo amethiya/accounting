@@ -265,8 +265,8 @@ Status verified against `Backend/api/src/modules`, `Frontend/web/src`, `Frontend
 | M19 | Tasks and compliance calendar | T2 | Not started | M0 |
 | M20 | Approval rules (multi-level, value bands) on the review engine | T3 | Not started | M40 |
 | M21 | Budgets and cost centres | T4 | Not started | M3, M9 |
-| M22 | Payment collection (UPI intent/QR on invoices; gateway mocked) | T3 | Not started | M5, M8 |
-| M23 | WhatsApp and email sharing (wa.me deep link and email only; Business API excluded) | T3 | Not started | M5, M16 |
+| M22 | Payment collection (UPI intent/QR on invoices; gateway mocked) | T3 | Built, in review | M5, M8 |
+| M23 | WhatsApp and email sharing (wa.me deep link and email only; Business API excluded) | T3 | Invoices built, in review | M5, M16 |
 | M24 | AI assistant (LLM behind an interface, mocked locally) | T3 | Not started | M9 |
 | M25 | Multi-company consolidation | T4 | Not started | M9 |
 | M26 | Subscriptions and entitlements (plans, flags, limits, trials, mock gateway) | T2 | Not started | M0, M39 |

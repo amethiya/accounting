@@ -178,6 +178,9 @@ export const AUDIT_ACTIONS = {
   SALES_DOCUMENT_CLOSED: 'sales.document.closed',
   SALES_DOCUMENT_REOPENED: 'sales.document.reopened',
   SALES_DOCUMENT_OUTCOME_SET: 'sales.document.outcome_set',
+  // M23 — summaries hold the channel and counts only, never a link, a recipient or the message.
+  SALES_DOCUMENT_SHARED: 'sales.document.shared',
+  SALES_DOCUMENT_SHARE_REVOKED: 'sales.document.share_revoked',
   // T-1301 - recurring invoices. Entity `sales_recurring_profile`.
   SALES_RECURRING_CREATED: 'sales.recurring.created',
   SALES_RECURRING_UPDATED: 'sales.recurring.updated',

@@ -27,5 +27,11 @@
   "email": {
     "needHelp": "Need help?",
     "poweredBy": "Powered by {{platformName}}"
+  },
+  "invoiceShare": {
+    "subject": "Invoice {{number}} from {{companyName}}",
+    "message": "Dear {{partyName}},\n\nPlease find invoice {{number}} dated {{date}} for {{amount}} from {{companyName}}.",
+    "messageDue": "Dear {{partyName}},\n\nPlease find invoice {{number}} dated {{date}} for {{amount}} from {{companyName}}. Amount due: {{amountDue}}.",
+    "open": "View invoice"
   }
 }

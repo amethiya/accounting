@@ -55,6 +55,11 @@ export function generateInvitationToken(): string {
   return randomBytes(32).toString('base64url');
 }
 
+/** M23: the token of a shared invoice link. 256 random bits, base64url (43 characters); only its SHA-256 is ever stored. */
+export function generateShareToken(): string {
+  return randomBytes(32).toString('base64url');
+}
+
 /** Constant-time comparison of two hex digests (T-0703). False for different lengths. */
 export function hashesMatch(a: string, b: string): boolean {
   const left = Buffer.from(a, 'utf8');

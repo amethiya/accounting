@@ -110,5 +110,10 @@
   "page": {
     "page": "Page",
     "of": "of"
+  },
+  "scanToPay": {
+    "title": "Scan to pay",
+    "hint": "Scan with any UPI app",
+    "upiId": "UPI ID"
   }
 }

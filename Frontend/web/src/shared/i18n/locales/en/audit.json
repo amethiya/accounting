@@ -174,6 +174,8 @@
     "sales_document_posted": "Sales document posted",
     "sales_document_voided": "Sales document voided",
     "sales_document_discarded": "Sales document discarded",
+    "sales_document_shared": "Invoice shared",
+    "sales_document_share_revoked": "Invoice links turned off",
     "purchase_document_created": "Purchase document created",
     "purchase_document_posted": "Purchase document posted",
     "purchase_document_voided": "Purchase document voided",

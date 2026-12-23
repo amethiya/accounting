@@ -27,5 +27,11 @@
   "email": {
     "needHelp": "सहायता चाहिए?",
     "poweredBy": "{{platformName}} द्वारा संचालित"
+  },
+  "invoiceShare": {
+    "subject": "{{companyName}} की ओर से इनवॉइस {{number}}",
+    "message": "प्रिय {{partyName}},\n\n{{companyName}} की ओर से इनवॉइस {{number}} (दिनांक {{date}}), कुल {{amount}}।",
+    "messageDue": "प्रिय {{partyName}},\n\n{{companyName}} की ओर से इनवॉइस {{number}} (दिनांक {{date}}), कुल {{amount}}। देय राशि: {{amountDue}}।",
+    "open": "इनवॉइस देखें"
   }
 }

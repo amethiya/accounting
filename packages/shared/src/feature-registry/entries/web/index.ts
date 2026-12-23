@@ -35,6 +35,7 @@ export const WEB_FEATURES: FeatureEntry[] = [
 export const WEB_ROUTE_EXCLUSIONS: RouteExclusion[] = [
   { path: '/login', reason: 'Sign-in page, outside the app shell' },
   { path: '/accept-invite', reason: 'Invitation acceptance, public' },
+  { path: '/shared/invoice', reason: 'Invoice opened from a shared link by a customer, public' },
   { path: '/outstanding', reason: 'Redirects to the first Outstanding tab the user may open; each tab has its own entry' },
   { path: '/__design', reason: 'Design-system gallery, developer only' },
 ];

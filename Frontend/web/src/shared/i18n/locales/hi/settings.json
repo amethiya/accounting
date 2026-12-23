@@ -43,6 +43,7 @@
     "counter": "{{used}} of {{max}} characters",
     "section": {
       "layout": "Layout",
+      "payment": "भुगतान",
       "text": "Terms and footer",
       "review": "Review"
     },
@@ -75,6 +76,12 @@
     "watermark": {
       "label": "Mark documents pending review",
       "hint": "A document submitted for review is legally issued once you hand it over, so this is off unless you want the mark."
+    },
+    "upiId": {
+      "placeholder": "yourshop@bank",
+      "label": "UPI ID",
+      "hint": "बिना भुगतान वाले इनवॉइस पर एक कोड छपेगा, जिसे स्कैन करके ग्राहक भुगतान कर सकते हैं। पैसा सीधे आपके बैंक खाते में जाता है। कोड न चाहिए तो खाली छोड़ें।",
+      "invalid": "yourshop@bank जैसी UPI ID लिखें।"
     }
   },
   "review": {

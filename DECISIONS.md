@@ -1417,3 +1417,15 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-4712 · Removed the synonym "activity log" (en, hi) from `web.settings.audit` — it is the title of `web.practice.activity` and the registry rejects ambiguous phrases; also dropped "edit log" from the history entry for the same reason.
 - T-4712 · "Open in Audit log" uses `range=custom` with no dates (all time) — the default 30-day window would hide older document history.
 - T-4712 · Activity log uses April as the financial-year start for its "This financial year" preset — a firm has no single company settings.
+
+## T-2701 / T-2702
+- T-2701 · The code asks for the balance due, not the invoice total — a part-paid invoice must not collect twice.
+- T-2701 · One UPI ID per company, in Settings > Printing — one place to set it; per-bank-account IDs can be added later.
+- T-2701 · `tr` is left out of the payment link — it is meant for merchant transactions; the invoice number travels in the note.
+- T-2701 · No UPI limit is hard-coded — banks set and change their own.
+- T-2701 · New dependency `qrcode` (API only) — small and widely used, and the code is drawn without calling anyone.
+- T-2702 · Links last 90 days and are switched off per invoice, not one by one — covers a normal credit period; stored links cannot be told apart by the user.
+- T-2702 · Sharing also needs `sales.view` — the link shows the whole invoice.
+- T-2702 · The shared page keeps the token in the address bar, unlike invitations — customers reload and bookmark it.
+- T-2702 · 50 invoice emails per company per hour — stops misuse; the same style of limit as reminders.
+- T-2702 · Only invoices for now; reports and other documents later — invoices are what customers pay from.

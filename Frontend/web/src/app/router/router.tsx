@@ -1,5 +1,5 @@
 import { PROFIT_FIGURE_KEYS } from '@books/shared';
-import { lazy } from 'react';
+import { lazy, Suspense } from 'react';
 import type { ComponentType, LazyExoticComponent } from 'react';
 import { createBrowserRouter, Navigate, Outlet, RouterProvider } from 'react-router-dom';
 
@@ -57,6 +57,7 @@ const loadPurchaseDebitNotes = () => import('../../pages/purchase-debit-notes/in
 const loadPurchaseOrder = () => import('../../pages/purchase-order/index.js');
 const loadPurchaseOrders = () => import('../../pages/purchase-orders/index.js');
 const loadReports = () => import('../../pages/reports/index.js');
+const loadSharedInvoice = () => import('../../pages/shared-invoice/index.js');
 const loadSalesCreditNote = () => import('../../pages/sales-credit-note/index.js');
 const loadSalesCreditNotes = () => import('../../pages/sales-credit-notes/index.js');
 const loadSalesDocuments = () => import('../../pages/sales-documents/index.js');
@@ -240,6 +241,8 @@ const DesignShowcasePage = import.meta.env.DEV && import.meta.env.MODE !== 'prod
   ? lazy(() => import('../../pages/dev-design/index.js').then((module) => ({ default: module.DesignShowcasePage })))
   : null;
 
+const SharedInvoicePage = page(loadSharedInvoice, 'SharedInvoicePage');
+
 const router = createBrowserRouter([
   {
     path: '/login',
@@ -248,6 +251,14 @@ const router = createBrowserRouter([
   {
     path: '/accept-invite',
     element: <AcceptInvitePage />,
+  },
+  {
+    path: '/shared/invoice',
+    element: (
+      <Suspense fallback={null}>
+        <SharedInvoicePage />
+      </Suspense>
+    ),
   },
   {
     path: '/',

@@ -1,6 +1,6 @@
 import { SALES_SERIES_KEY, SALES_TYPE_FEATURE, type SalesDocType, type SalesDocumentDetail } from '@books/shared';
 
-import { buildPdfModel, type CopyKind, type PdfBankDetails } from './sales.pdf.model.js';
+import { buildPdfModel, type CopyKind, type PdfBankDetails, type PdfModel } from './sales.pdf.model.js';
 import { salesPdfFooter, salesPdfHtml } from './sales.pdf.template.js';
 import type { TenancyContext } from '../../../common/context.js';
 import { AppError } from '../../../common/errors.js';
@@ -11,6 +11,7 @@ import * as mastersService from '../../masters/masters.service.js';
 import * as settingsService from '../../settings/settings.service.js';
 import * as profileService from '../../tenancy/tenancy.profile.service.js';
 import * as core from '../sales.documents.service.js';
+import { amountDueOf, scanToPayOf } from '../sales.scan-to-pay.js';
 import type { SalesCtx, SalesTypeSpec } from '../sales.types.js';
 
 /**
@@ -69,14 +70,14 @@ function filenameOf(detail: SalesDocumentDetail): string {
   return `draft-${detail.id.slice(0, 8)}.pdf`;
 }
 
-export async function renderSalesDocument(
-  ctx: SalesCtx,
-  tenancy: TenancyContext,
-  docType: SalesDocType,
-  id: string,
-  opts: { copy: CopyKind },
-  log: { debug: (obj: object, msg: string) => void },
-): Promise<SalesPdfResult> {
+/** Everything a PDF needs, read in the caller's transaction. Drawing it afterwards needs no database. */
+export interface PreparedSalesPdf {
+  docType: SalesDocType;
+  model: PdfModel;
+  filename: string;
+}
+
+export async function prepareSalesDocument(ctx: SalesCtx, tenancy: TenancyContext, docType: SalesDocType, id: string, opts: { copy: CopyKind }): Promise<PreparedSalesPdf> {
   // Ready-made empty issues: a draft is printed as it is, without running the posting validation.
   const detail = await core.getDetail(ctx, viewSpec(docType), id, { issues: { blocking: [], warnings: [] } });
   if (detail.status === 'discarded') throw new AppError('SALES_DOCUMENT_STATE_INVALID', { status: 'discarded', action: 'printed' });
@@ -86,6 +87,10 @@ export async function renderSalesDocument(
   const locale = await settingsService.getDefaultLocale(ctx.client, ctx.companyId);
   const { t, locale: chosen } = translatorFor(locale, 'documents');
   const brand = await brandingService.getDocumentBrand(ctx.client, ctx.companyId);
+  const scanToPay =
+    print.upiId && docType === 'sales_invoice'
+      ? await scanToPayOf({ upiId: print.upiId, payeeName: profile.legalName ?? profile.name, amount: await amountDueOf(ctx, detail), number: detail.number })
+      : null;
 
   const model = buildPdfModel({
     t,
@@ -93,12 +98,17 @@ export async function renderSalesDocument(
     profile,
     print,
     bank: print.showBankDetails ? await bankOf(ctx, print.bankAccount?.id) : null,
+    scanToPay,
     logoDataUri: print.showLogo ? await logoDataUri(ctx, tenancy, profile.logo !== null) : null,
     brand,
     locale: chosen,
     copy: opts.copy,
   });
+  return { docType, model, filename: filenameOf(detail) };
+}
 
+export async function drawSalesDocument(prepared: PreparedSalesPdf, log: { debug: (obj: object, msg: string) => void }): Promise<SalesPdfResult> {
+  const { model, docType, filename } = prepared;
   const margin = model.paper === 'A5' ? '8mm' : '12mm';
   const { pdf, blockedRequests } = await renderPdf(salesPdfHtml(model), {
     format: model.paper,
@@ -106,5 +116,16 @@ export async function renderSalesDocument(
     footerTemplate: salesPdfFooter(model),
   });
   log.debug({ docType, blockedRequests, bytes: pdf.length }, 'sales pdf rendered');
-  return { pdf, filename: filenameOf(detail) };
+  return { pdf, filename };
+}
+
+export async function renderSalesDocument(
+  ctx: SalesCtx,
+  tenancy: TenancyContext,
+  docType: SalesDocType,
+  id: string,
+  opts: { copy: CopyKind },
+  log: { debug: (obj: object, msg: string) => void },
+): Promise<SalesPdfResult> {
+  return drawSalesDocument(await prepareSalesDocument(ctx, tenancy, docType, id, opts), log);
 }
