@@ -386,7 +386,7 @@
     "saveAndResubmit": "Save and resubmit"
   },
   "inbox": {
-    "title": "Review",
+    "title": "Review queue",
     "description": "Everything your clients submitted, across clients. Oldest first.",
     "shortcuts": "Keyboard shortcuts",
     "noFirm": "Review is available while you are acting for an accounting firm.",

@@ -87,11 +87,18 @@ export function PageHeader({
   }, []);
   const path = defaults.path ? (outermost ? defaults.path : null) : breadcrumbs;
   const help = innermost ? providedHelp : null;
+  // A lone help button sits beside the title on a phone too, instead of taking a row.
+  const onlyHelp = !actions && !secondaryActions && !primaryAction;
   const hasActions = Boolean(actions || secondaryActions || primaryAction || help);
   return (
     <div ref={rootRef} className={cn('flex flex-col gap-3', className)}>
       {path ? <div>{path}</div> : null}
-      <div className="flex flex-col gap-3 rounded-lg bg-header px-4 py-3 text-header-foreground sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-5">
+      <div
+        className={cn(
+          'flex gap-3 rounded-lg bg-header px-4 py-3 text-header-foreground sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-5',
+          onlyHelp ? 'items-center justify-between' : 'flex-col',
+        )}
+      >
         <div className="flex min-w-0 items-center gap-3">
           {Icon ? (
             <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-header-hover">

@@ -130,7 +130,7 @@ export function FilterBar({
   return (
     <div className={cn('flex flex-col gap-3', className)}>
       <div className="flex flex-wrap items-center gap-2">
-        {searchBox ? <div className="min-w-0 flex-1 md:flex-none">{searchBox}</div> : null}
+        {searchBox ? <div className="min-w-44 flex-1 md:flex-none">{searchBox}</div> : null}
         {fields.length === 0 ? null : isDesktop ? (
           <Popover open={open} onOpenChange={setOpen}>
             <PopoverTrigger asChild>{trigger}</PopoverTrigger>

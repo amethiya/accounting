@@ -41,7 +41,7 @@
     }
   },
   "platform": {
-    "title": "Staff",
+    "title": "Platform users",
     "description": "The people who run the platform, and what each of them may do.",
     "listTitle": "Everyone on the team",
     "listDescription": "Remove access when someone leaves. You can give it back later.",
