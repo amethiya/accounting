@@ -4,14 +4,14 @@ import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { demoEmail, DEMO_PASSWORD } from './helpers/live-env.js';
-import { createBareUser, loadDemoIds, type DemoIds } from './helpers/t0209-fixtures.js';
+import { createScopedUser, loadDemoIds, type DemoIds } from './helpers/t0209-fixtures.js';
 import { readyTestApp } from './helpers/test-app.js';
 import { AUDIT_ACTIONS } from '../../src/common/audit-contract.js';
 
 /**
  * T-0209 — one audit row per mutation, across all 7 new/touched mutation
  * paths this ticket adds or fixes: partner create/update, CA-firm
- * create/update, membership add/remove, and `PATCH /companies/:id` (T-0209
+ * create/update, member deactivate/reactivate, and `PATCH /companies/:id` (T-0209
  * AC 7 — previously missing entirely). Correct `AUDIT_ACTIONS` constant, and
  * no secret key anywhere in `summary`.
  */
@@ -136,32 +136,25 @@ describe('T-0209 audit — one row per mutation, correct action, no secret in su
     assertNoSecrets(rows[0]!.summary);
   });
 
-  it('POST and DELETE .../memberships write MEMBERSHIP_ADDED and MEMBERSHIP_REMOVED', async () => {
+  it('deactivating and reactivating a company member write MEMBER_DEACTIVATED and MEMBER_REACTIVATED', async () => {
     const { accessToken } = await login(demoEmail('business-owner'));
-    const target = await createBareUser(adminClient, 'audit-membership');
+    const target = await createScopedUser(adminClient, { tag: 'audit-member', roleSlug: 'sales-user', scopeType: 'company', scopeId: demo.companyAId });
 
-    const sinceAdd = await maxAuditId();
-    const addRes = await request(app.server)
-      .post(`/api/v1/companies/${demo.companyAId}/memberships`)
-      .set('Authorization', `Bearer ${accessToken}`)
-      .send({ userId: target.userId });
-    expect(addRes.status).toBe(201);
+    for (const [step, action] of [
+      ['deactivate', AUDIT_ACTIONS.MEMBER_DEACTIVATED],
+      ['reactivate', AUDIT_ACTIONS.MEMBER_REACTIVATED],
+    ] as const) {
+      const since = await maxAuditId();
+      const res = await request(app.server)
+        .post(`/api/v1/companies/${demo.companyAId}/members/${target.userId}/${step}`)
+        .set('Authorization', `Bearer ${accessToken}`)
+        .send({});
+      expect(res.status, JSON.stringify(res.body)).toBe(200);
 
-    const addRows = await auditRowsFor('company_membership', addRes.body.id, sinceAdd);
-    expect(addRows).toHaveLength(1);
-    expect(addRows[0]!.action).toBe(AUDIT_ACTIONS.MEMBERSHIP_ADDED);
-    assertNoSecrets(addRows[0]!.summary);
-
-    const sinceRemove = await maxAuditId();
-    const removeRes = await request(app.server)
-      .delete(`/api/v1/companies/${demo.companyAId}/memberships/${addRes.body.id}`)
-      .set('Authorization', `Bearer ${accessToken}`);
-    expect(removeRes.status).toBe(204);
-
-    const removeRows = await auditRowsFor('company_membership', addRes.body.id, sinceRemove);
-    expect(removeRows).toHaveLength(1);
-    expect(removeRows[0]!.action).toBe(AUDIT_ACTIONS.MEMBERSHIP_REMOVED);
-    assertNoSecrets(removeRows[0]!.summary);
+      const rows = (await auditRowsFor('user', target.userId, since)).filter((row) => row.action === action);
+      expect(rows, step).toHaveLength(1);
+      assertNoSecrets(rows[0]!.summary);
+    }
   });
 
   it('PATCH /companies/:id writes COMPANY_UPDATED (previously missing entirely — T-0209 AC 7)', async () => {

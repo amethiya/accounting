@@ -25,6 +25,9 @@ export { SALES_SEGMENT as SALES_SEGMENT_TYPES };
 export const CREDIT_NOTES_PATH = '/sales/credit-notes';
 export const creditNotePath = (id: string): string => `${CREDIT_NOTES_PATH}/${id}`;
 
+/** A partner's fees to invoice, in its own company only (M43). */
+export const CLIENT_FEES_PATH = '/sales/client-fees';
+
 /** Recurring invoice profiles (T-1313 D4). */
 export const RECURRING_PATH = '/sales/recurring';
 export const NEW_RECURRING_PATH = `${RECURRING_PATH}/new`;

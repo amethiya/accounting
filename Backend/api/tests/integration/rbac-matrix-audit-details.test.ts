@@ -1,16 +1,12 @@
 import type { FastifyInstance } from 'fastify';
 import { afterAll } from 'vitest';
 
-import './helpers/live-env.js';
+import './helpers/files-env.js';
 import { enumerateRoutes, runRouteMatrix, type EnumeratedRoute } from './helpers/t0207-route-matrix.js';
-import { isTenancyMembershipsRoute } from './helpers/t0207-route-partitions.js';
+import { isAuditDetailsRoute } from './helpers/t0207-route-partitions.js';
 import { readyTestApp } from './helpers/test-app.js';
 
-/**
- * T-0207 — the tenancy module's route-surface matrix, part 4 of 4
- * (rate-limit budget): the `company_memberships` routes. See
- * `helpers/t0207-route-matrix.ts` for what this checks.
- */
+/** Every role against the audit log's filters, export and single entries. See `rbac-matrix-masters-a.test.ts` for what this suite checks. */
 
 const { buildApp } = await import('../../src/app.js');
 const app: FastifyInstance = buildApp();
@@ -21,6 +17,6 @@ afterAll(async () => {
   await app.close();
 });
 
-const routes: EnumeratedRoute[] = allRoutes.filter(isTenancyMembershipsRoute);
+const routes: EnumeratedRoute[] = allRoutes.filter(isAuditDetailsRoute);
 
 runRouteMatrix({ getApp: () => app, routes });

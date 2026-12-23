@@ -1,6 +1,5 @@
 import type { FastifyRequest } from 'fastify';
 
-import { permissionScopeOf } from './context.js';
 import { AppError } from './errors.js';
 import * as rbacService from '../modules/rbac/rbac.service.js';
 
@@ -12,7 +11,6 @@ import * as rbacService from '../modules/rbac/rbac.service.js';
  */
 export async function callerPermissions(request: FastifyRequest): Promise<ReadonlySet<string>> {
   if (!request.auth || !request.tenancy) throw new AppError('TENANCY_SCOPE_REQUIRED');
-  const scope = permissionScopeOf(request.tenancy);
-  const keys = await rbacService.getEffectivePermissions(request.auth.userId, scope.scopeType, scope.scopeId);
+  const keys = await rbacService.getRequestPermissions(request.auth.userId, request.tenancy);
   return new Set(keys);
 }

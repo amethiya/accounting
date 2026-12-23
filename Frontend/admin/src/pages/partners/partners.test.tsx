@@ -1,3 +1,4 @@
+import type { PlanView } from '@books/shared';
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
@@ -70,7 +71,12 @@ function open(path: string) {
 const actAs = (scopeType: 'platform' | 'partner', permissions = ALL_KEYS) =>
   useSessionStore.setState({ status: 'authenticated', accessToken: 't', defaultScope: { scopeType, scopeId: scopeType === 'partner' ? ID : null }, permissions });
 
-beforeAll(() => loadCopyForTest('partners'));
+beforeAll(async () => {
+  // jsdom has neither; the select box asks for both.
+  Element.prototype.hasPointerCapture = () => false;
+  Element.prototype.scrollIntoView = () => undefined;
+  await loadCopyForTest('partners', 'people', 'plans');
+});
 beforeEach(() => {
   resetSessionForTest();
   calls = [];
@@ -105,6 +111,10 @@ describe('partner list', () => {
 });
 
 describe('adding a partner', () => {
+  const PLAN: PlanView = {
+    id: '00000000-0000-4000-8000-000000000077', ownerType: 'platform', ownerId: null, code: 'firm', name: 'Firm plan', description: null, audience: 'partner', billingCycle: 'month', basePrice: '1000.00', pricePerClient: '50.00', currency: 'INR',
+    trialDays: 14, isPublic: true, sortOrder: 10, status: 'active', features: [], limits: [], subscriberCount: 0, version: 1, updatedAt: '2026-12-01T00:00:00.000Z',
+  };
   const server =
     (taken: string[]): Handler =>
     ({ method, path }) => {
@@ -113,6 +123,7 @@ describe('adding a partner', () => {
         const slug = path.split('slug=')[1] ?? '';
         return jsonResponse(200, { slug, available: !taken.includes(slug), portalUrl: `https://${slug}.example.test` });
       }
+      if (path.startsWith('/admin/plans')) return jsonResponse(200, { items: [PLAN] });
       if (method === 'POST') {
         return jsonResponse(201, { partnerId: ID, caFirmId: FIRM, brandId: BRAND, invitationId: ID, portalUrl: 'https://sharma-2.example.test', ownerEmail: 'asha@sharma.test' });
       }
@@ -146,13 +157,18 @@ describe('adding a partner', () => {
     expect(screen.getByText('Enter 10 to 15 digits, with no spaces.')).toBeInTheDocument();
     await user.type(screen.getByLabelText(/Mobile number/), '34567890');
     await user.click(screen.getByRole('button', { name: 'Next' }));
+    expect(screen.getByRole('combobox', { name: /Plan/ })).toHaveTextContent(/nothing is limited or billed/);
+    await user.click(screen.getByRole('combobox', { name: /Plan/ }));
+    await user.click(await screen.findByRole('option', { name: /Firm plan/ }));
+    await user.click(screen.getByRole('radio', { name: /Paid from today/ }));
+    await user.click(screen.getByRole('button', { name: 'Next' }));
     expect(calls.some((call) => call.method === 'POST')).toBe(false);
     await user.click(screen.getByRole('button', { name: 'Create partner' }));
 
     expect(await screen.findByText('Sharma & Co is ready')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Add logo and colours' })).toHaveAttribute('href', `/branding/${BRAND}`);
     expect(calls.filter((call) => call.method === 'POST').map((call) => call.body)).toEqual([
-      { name: 'Sharma & Co', slug: 'sharma-2', brandName: 'Sharma & Co', owner: { fullName: 'Asha Sharma', email: 'asha@sharma.test', phone: '1234567890' } },
+      { name: 'Sharma & Co', slug: 'sharma-2', brandName: 'Sharma & Co', owner: { fullName: 'Asha Sharma', email: 'asha@sharma.test', phone: '1234567890' }, plan: { planId: PLAN.id, start: 'bill_now' } },
     ]);
   });
 

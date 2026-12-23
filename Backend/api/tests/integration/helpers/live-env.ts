@@ -17,10 +17,14 @@
  * Each vitest test file gets its own isolated module registry, so this does
  * not affect any other test file — `tests/setup.ts`'s dummies still apply
  * everywhere this helper is not imported.
+ *
+ * Files that sign in as the demo users cannot share a database at the same time (one session per user), so a parallel
+ * run (`vitest run --shard=1/4`) gives each shard its own seeded copy: `TEST_DATABASE_NAME` and `TEST_REDIS_DB` (0-15).
  */
-process.env['DATABASE_URL'] = 'postgresql://books_app:books_app@localhost:5433/bookserp';
-process.env['DATABASE_MIGRATION_URL'] = 'postgresql://books:books@localhost:5433/bookserp';
-process.env['REDIS_URL'] = 'redis://localhost:6380';
+const TEST_DATABASE = process.env['TEST_DATABASE_NAME'] ?? 'bookserp';
+process.env['DATABASE_URL'] = `postgresql://books_app:books_app@localhost:5433/${TEST_DATABASE}`;
+process.env['DATABASE_MIGRATION_URL'] = `postgresql://books:books@localhost:5433/${TEST_DATABASE}`;
+process.env['REDIS_URL'] = `redis://localhost:6380/${process.env['TEST_REDIS_DB'] ?? '0'}`;
 process.env['JWT_SECRET'] = 'test-jwt-secret';
 process.env['JWT_REFRESH_SECRET'] = 'test-jwt-refresh-secret';
 process.env['FILE_STORAGE_PATH'] = './storage-test';

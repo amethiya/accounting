@@ -92,6 +92,13 @@ export const AUDIT_ACTIONS = {
   USER_INVITATION_RESENT: 'users.invitation_resent',
   USER_INVITATION_REVOKED: 'users.invitation_revoked',
   USER_INVITATION_ACCEPTED: 'users.invitation_accepted',
+  // M46 — support access with consent. Entity type `support_access`, always on the company. VIEWED: one row per request read.
+  SUPPORT_ACCESS_REQUESTED: 'support.access_requested',
+  SUPPORT_ACCESS_APPROVED: 'support.access_approved',
+  SUPPORT_ACCESS_DECLINED: 'support.access_declined',
+  SUPPORT_ACCESS_WITHDRAWN: 'support.access_withdrawn',
+  SUPPORT_ACCESS_ENDED: 'support.access_ended',
+  SUPPORT_ACCESS_VIEWED: 'support.books_viewed',
   // T-0902 — number series settings. Entity types `company_series_template` / `number_series`.
   NUMBERING_TEMPLATE_CHANGED: 'numbering.template_changed',
   NUMBERING_YEAR_SERIES_CHANGED: 'numbering.year_series_changed',
@@ -368,6 +375,8 @@ export const AUDIT_ACTIONS = {
   BILLING_INVOICE_VOIDED: 'plans.bill.voided',
   BILLING_PAYMENT_UNAPPLIED: 'plans.bill.payment_unapplied',
   BILLING_SETTINGS_UPDATED: 'plans.settings.updated',
+  // M43 - scope company (the partner's own company), entity `billing_invoice`, id = bill id; summary carries bill number, client, sales invoice id and amount before tax.
+  BILLING_FEE_INVOICED: 'plans.bill.fee_invoiced',
   // Loans - entity `loan`; summaries carry code, name, date and amounts.
   LOAN_SAVED: 'loans.saved',
   LOAN_REPAID: 'loans.repaid',

@@ -42,6 +42,8 @@ export interface TenancyContext {
   caFirmId: string | null;
   /** Set exactly when `scopeType = 'company'` and a company was admitted (T-0601 D2). */
   via: AdmissionVia | null;
+  /** M46: the company approved this platform user's read-only support window, and it is open right now. */
+  supportAccess?: { id: string; expiresAt: string };
 }
 
 /**

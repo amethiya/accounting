@@ -41,10 +41,6 @@ export const isTenancyPartnersRoute = (r: EnumeratedRoute): boolean =>
 export const isTenancyCaFirmsRoute = (r: EnumeratedRoute): boolean =>
   r.url === '/api/v1/ca-firms' || r.url === '/api/v1/ca-firms/:id';
 
-/** `rbac-matrix-tenancy-d.test.ts` — company_memberships. */
-export const isTenancyMembershipsRoute = (r: EnumeratedRoute): boolean =>
-  r.url === '/api/v1/companies/:id/memberships' || r.url === '/api/v1/companies/:id/memberships/:membershipId';
-
 /** `rbac-matrix-rbac-module-a.test.ts` — permissions/roles. */
 export const isRbacModuleARoute = (r: EnumeratedRoute): boolean =>
   ['/api/v1/permissions', '/api/v1/roles', '/api/v1/roles/:roleId', '/api/v1/roles/:roleId/permissions'].includes(r.url);
@@ -112,6 +108,9 @@ export const isFirmTasksRoute = (r: EnumeratedRoute): boolean => r.url === '/api
 export const isPartnerOnboardingRoute = (r: EnumeratedRoute): boolean =>
   r.url.startsWith('/api/v1/admin/partners') || r.url.startsWith('/api/v1/partners/:partnerId/') || r.url === '/api/v1/ca-firms/:firmId/clients/bulk';
 
+/** `rbac-matrix-platform-staff.test.ts` — M45/M46: the platform's own staff, and support access with consent. */
+export const isPlatformStaffOrSupportRoute = (r: EnumeratedRoute): boolean =>
+  /^\/api\/v1\/platform\/(members|invitations|assignable-roles)(\/|$)/.test(r.url) || r.url.includes('/support-access');
 /** `rbac-matrix-website-leads.test.ts` — T-5002, the public demo form and the platform list. */
 export const isWebsiteLeadsRoute = (r: EnumeratedRoute): boolean => r.url.includes('/website-leads');
 
@@ -156,6 +155,53 @@ export const isCustomRolesRoute = (r: EnumeratedRoute): boolean => /^\/api\/v1\/
 export const isAssistantRoute = (r: EnumeratedRoute): boolean => r.url.startsWith('/api/v1/assistant/');
 
 /**
+ * The modules built before their matrix files were: one group and one file per module, matched on the module's own
+ * address. A list entry covers that address and everything below it. The files are called `rbac-matrix-<name>.test.ts`.
+ */
+const under = (r: EnumeratedRoute, ...bases: string[]): boolean => bases.some((base) => r.url === `/api/v1${base}` || r.url.startsWith(`/api/v1${base}/`));
+/** `rbac-matrix-own-account.test.ts`: the signed-in person's own profile and preferences. */
+export const isOwnAccountRoute = (r: EnumeratedRoute): boolean => !isBillingRoute(r) && under(r, '/me');
+/** `rbac-matrix-company-people.test.ts`: one company's profile, logo, people, invitations and who has access. */
+export const isCompanyPeopleRoute = (r: EnumeratedRoute): boolean =>
+  under(r, '/companies/:id/profile', '/companies/:id/logo', '/companies/:id/access', '/companies/:id/members', '/companies/:id/assignable-roles', '/companies/:id/invitations');
+/** `rbac-matrix-firm-people.test.ts`: an accounting firm's clients, people and invitations. */
+export const isFirmPeopleRoute = (r: EnumeratedRoute): boolean =>
+  !isPartnerOnboardingRoute(r) && under(r, '/ca-firms/:firmId/clients', '/ca-firms/:firmId/members', '/ca-firms/:firmId/assignable-roles', '/ca-firms/:firmId/invitations');
+/** `rbac-matrix-audit-details.test.ts`: the audit log's filters, export and single entries. */
+export const isAuditDetailsRoute = (r: EnumeratedRoute): boolean => !isAuditHealthRoute(r) && under(r, '/audit');
+/** `rbac-matrix-statement.test.ts`: bank statement import and matching. */
+export const isStatementRoute = (r: EnumeratedRoute): boolean => under(r, '/statement');
+/** `rbac-matrix-accounting.test.ts`: vouchers, day book, ledgers and trial balance. */
+export const isAccountingRoute = (r: EnumeratedRoute): boolean => !isYearEndRoute(r) && under(r, '/accounting');
+/** `rbac-matrix-settings.test.ts`: company settings and number series. */
+export const isSettingsRoute = (r: EnumeratedRoute): boolean => !isPlanningRoute(r) && under(r, '/settings');
+/** `rbac-matrix-review.test.ts`: the review queue, in the company and across a firm's clients. */
+export const isReviewRoute = (r: EnumeratedRoute): boolean => under(r, '/review', '/practice/review-queue', '/practice/review-settings');
+/** `rbac-matrix-client-work.test.ts`: a firm's dashboard and requests, and the client's side of them. */
+export const isClientWorkRoute = (r: EnumeratedRoute): boolean =>
+  under(r, '/practice/dashboard', '/practice/client-requests', '/practice/gst', '/client-requests', '/client-portal');
+/** `rbac-matrix-inventory.test.ts`: godowns, stock, transfers and adjustments. */
+export const isInventoryRoute = (r: EnumeratedRoute): boolean => under(r, '/inventory');
+/** `rbac-matrix-sales.test.ts`: invoices, quotations, orders, challans, credit notes and recurring invoices. */
+export const isSalesRoute = (r: EnumeratedRoute): boolean => !isSalesShareRoute(r) && under(r, '/sales');
+/** `rbac-matrix-purchase.test.ts`: bills, orders, debit notes and uploaded documents. */
+export const isPurchaseRoute = (r: EnumeratedRoute): boolean => under(r, '/purchase');
+/** `rbac-matrix-expenses.test.ts`: expenses, claims and recurring expenses. */
+export const isExpensesRoute = (r: EnumeratedRoute): boolean => under(r, '/expenses');
+/** `rbac-matrix-banking.test.ts`: receipts, payments, contras, cheques and reconciliation. */
+export const isBankingRoute = (r: EnumeratedRoute): boolean => under(r, '/banking');
+/** `rbac-matrix-reports.test.ts`: every report except the tax papers. */
+export const isReportsRoute = (r: EnumeratedRoute): boolean => !isTaxPapersRoute(r) && under(r, '/reports');
+/** `rbac-matrix-payment-tracking.test.ts`: who owes what, reminders, and the dashboard. */
+export const isPaymentTrackingRoute = (r: EnumeratedRoute): boolean => under(r, '/payment-tracking', '/dashboard');
+/** `rbac-matrix-gst.test.ts`: GST settings, readiness, returns and matching. */
+export const isGstRoute = (r: EnumeratedRoute): boolean => under(r, '/gst');
+/** `rbac-matrix-platform-rules.test.ts`: the platform's own GST rules, unit codes, retention and analytics. */
+export const isPlatformRulesRoute = (r: EnumeratedRoute): boolean => !isWebsiteLeadsRoute(r) && !isPlatformStaffOrSupportRoute(r) && under(r, '/platform');
+/** `rbac-matrix-branding.test.ts`: brand settings and the public brand lookup. */
+export const isBrandingRoute = (r: EnumeratedRoute): boolean => under(r, '/branding', '/public/brand', '/public/brands');
+
+/**
  * Every partition, in one place — this array IS the coverage contract.
  * Adding a ninth matrix file means adding its predicate here too, or the
  * coverage test has no way to know about it.
@@ -164,7 +210,6 @@ export const ALL_ROUTE_PARTITIONS: RoutePartition[] = [
   { name: 'tenancy-a (companies)', predicate: isTenancyCompaniesRoute },
   { name: 'tenancy-b (partners)', predicate: isTenancyPartnersRoute },
   { name: 'tenancy-c (ca-firms)', predicate: isTenancyCaFirmsRoute },
-  { name: 'tenancy-d (memberships)', predicate: isTenancyMembershipsRoute },
   { name: 'rbac-module-a (permissions/roles)', predicate: isRbacModuleARoute },
   { name: 'rbac-module-b (role-assignments)', predicate: isRbacModuleBRoute },
   { name: 'auth (auth/events/sessions)', predicate: isAuthModuleRoute },
@@ -174,12 +219,15 @@ export const ALL_ROUTE_PARTITIONS: RoutePartition[] = [
   { name: 'masters-b (parties/items)', predicate: isMastersPartiesOrItemsRoute },
   { name: 'masters-c (bank-accounts/tax-rates)', predicate: isMastersBankAccountsOrTaxRatesRoute },
   { name: 'masters-d (hsn-codes/expense-categories)', predicate: isMastersHsnCodesOrExpenseCategoriesRoute },
+  { name: 'partners (onboarding/people/bulk clients)', predicate: isPartnerOnboardingRoute },
+  { name: 'platform staff and support access', predicate: isPlatformStaffOrSupportRoute },
+  { name: 'billing-a (plans/subscriptions)', predicate: isPlansAndSubscriptionsRoute },
+  { name: 'billing-b (bills/settings/own billing)', predicate: isBillingRoute },
   { name: 'fixed-assets', predicate: isFixedAssetsRoute },
   { name: 'loans', predicate: isLoansRoute },
   { name: 'crm', predicate: isCrmRoute },
   { name: 'files (company file store)', predicate: isFilesRoute },
   { name: 'firm-tasks (practice/tasks)', predicate: isFirmTasksRoute },
-  { name: 'partners (onboarding/people/bulk clients)', predicate: isPartnerOnboardingRoute },
   { name: 'website-leads', predicate: isWebsiteLeadsRoute },
   { name: 'tds-reads', predicate: isTdsReadRoute },
   { name: 'tds-writes', predicate: isTdsWriteRoute },
@@ -187,10 +235,27 @@ export const ALL_ROUTE_PARTITIONS: RoutePartition[] = [
   { name: 'sales-share (share/public shared invoice)', predicate: isSalesShareRoute },
   { name: 'year-end (financial years)', predicate: isYearEndRoute },
   { name: 'tax-papers (ITR pack/reports/practice board)', predicate: isTaxPapersRoute },
-  { name: 'billing-a (plans/subscriptions)', predicate: isPlansAndSubscriptionsRoute },
-  { name: 'billing-b (bills/settings/own billing)', predicate: isBillingRoute },
   { name: 'planning (approval rules/budgets/cost centres)', predicate: isPlanningRoute },
   { name: 'company-groups (group reports)', predicate: isCompanyGroupsRoute },
   { name: 'assistant', predicate: isAssistantRoute },
   { name: 'custom-roles', predicate: isCustomRolesRoute },
+  { name: 'own-account', predicate: isOwnAccountRoute },
+  { name: 'company-people', predicate: isCompanyPeopleRoute },
+  { name: 'firm-people', predicate: isFirmPeopleRoute },
+  { name: 'audit-details', predicate: isAuditDetailsRoute },
+  { name: 'statement', predicate: isStatementRoute },
+  { name: 'accounting', predicate: isAccountingRoute },
+  { name: 'settings', predicate: isSettingsRoute },
+  { name: 'review', predicate: isReviewRoute },
+  { name: 'client-work', predicate: isClientWorkRoute },
+  { name: 'inventory', predicate: isInventoryRoute },
+  { name: 'sales', predicate: isSalesRoute },
+  { name: 'purchase', predicate: isPurchaseRoute },
+  { name: 'expenses', predicate: isExpensesRoute },
+  { name: 'banking', predicate: isBankingRoute },
+  { name: 'reports', predicate: isReportsRoute },
+  { name: 'payment-tracking', predicate: isPaymentTrackingRoute },
+  { name: 'gst', predicate: isGstRoute },
+  { name: 'platform-rules', predicate: isPlatformRulesRoute },
+  { name: 'branding', predicate: isBrandingRoute },
 ];

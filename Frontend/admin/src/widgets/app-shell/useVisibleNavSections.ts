@@ -11,12 +11,16 @@ import { useSessionStore } from '../../shared/model/session.store.js';
 export function useVisibleNavSections(): NavSection[] {
   const permissions = useSessionStore((state) => state.permissions);
   const authenticated = useSessionStore((state) => state.status === 'authenticated');
+  // A partner's people share this portal; everyone else in it is the platform's own staff.
+  const isPartner = useSessionStore((state) => state.defaultScope?.scopeType === 'partner');
   return useMemo(
     () =>
       NAV_TREE.map((section) => ({
         ...section,
-        items: section.items.filter((leaf) => leaf.permission === undefined || (authenticated && permissions.includes(leaf.permission))),
+        items: section.items.filter(
+          (leaf) => !(leaf.platformOnly && isPartner) && (leaf.permission === undefined || (authenticated && permissions.includes(leaf.permission))),
+        ),
       })).filter((section) => section.items.length > 0),
-    [permissions, authenticated],
+    [permissions, authenticated, isPartner],
   );
 }

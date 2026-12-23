@@ -2,16 +2,17 @@ import { focusManager, QueryClient, QueryClientProvider } from '@tanstack/react-
 import { getLocales } from 'expo-localization';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { AppState, Platform, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { ApiError } from '../shared/api/client';
+import { isTestBuild, savedServer, saveServer } from '../shared/config';
 import { initI18n, useT } from '../shared/i18n';
 import { resumeSession } from '../shared/session/start';
 import { useSession } from '../shared/session/store';
 import { useTheme } from '../shared/theme';
-import { Button, Empty, Loading, Screen } from '../shared/ui';
+import { Button, Empty, Field, Loading, Screen } from '../shared/ui';
 
 initI18n(getLocales()[0]?.languageCode);
 
@@ -32,10 +33,20 @@ useSession.subscribe((state, before) => {
 
 function Offline() {
   const { t } = useT();
+  const [server, setServer] = useState(savedServer);
+  const [badServer, setBadServer] = useState(false);
+  function retry() {
+    // A computer's address on Wi-Fi changes, so a test build must be able to follow it.
+    if (isTestBuild && !saveServer(server)) return setBadServer(true);
+    void resumeSession();
+  }
   return (
     <Screen title={t('state.offlineTitle')}>
       <Empty>{t('state.offlineBody')}</Empty>
-      <Button label={t('actions.retry')} onPress={() => void resumeSession()} />
+      {isTestBuild ? (
+        <Field label={t('testBuild.server')} hint={t('testBuild.serverHelp')} error={badServer ? t('testBuild.serverRequired') : null} value={server} onChangeText={setServer} autoCapitalize="none" autoCorrect={false} keyboardType="url" />
+      ) : null}
+      <Button label={t('actions.retry')} onPress={retry} />
     </Screen>
   );
 }

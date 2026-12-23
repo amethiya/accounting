@@ -45,6 +45,7 @@ import { settingsRoutes } from './modules/settings/settings.routes.js';
 import { statementRoutes } from './modules/statement/statement.routes.js';
 import { billingPublicRoutes } from './modules/subscriptions/billing.public.routes.js';
 import { subscriptionsRoutes } from './modules/subscriptions/subscriptions.routes.js';
+import { supportAccessRoutes } from './modules/support-access/support-access.routes.js';
 import { tasksRoutes } from './modules/tasks/tasks.routes.js';
 import { tdsRoutes } from './modules/tds/tds.routes.js';
 import { tenancyEngagementRoutes } from './modules/tenancy/tenancy.engagements.routes.js';
@@ -138,11 +139,12 @@ export function buildApp(): FastifyInstance {
   void app.register(brandingPublicRoutes, { prefix: API_PREFIX });
   void app.register(platformAnalyticsRoutes, { prefix: API_PREFIX });
   void app.register(partnersRoutes, { prefix: API_PREFIX });
+  void app.register(supportAccessRoutes, { prefix: API_PREFIX });
+  void app.register(subscriptionsRoutes, { prefix: API_PREFIX });
+  void app.register(billingPublicRoutes, { prefix: API_PREFIX });
   void app.register(websiteLeadsRoutes, { prefix: API_PREFIX });
   // Specialist features: each answers 409 until the company switches it on.
   void app.register(fixedAssetsRoutes, { prefix: API_PREFIX });
-  void app.register(subscriptionsRoutes, { prefix: API_PREFIX });
-  void app.register(billingPublicRoutes, { prefix: API_PREFIX });
   void app.register(loansRoutes, { prefix: API_PREFIX });
   void app.register(crmRoutes, { prefix: API_PREFIX });
 

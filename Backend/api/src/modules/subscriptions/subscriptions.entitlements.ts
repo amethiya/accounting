@@ -227,6 +227,11 @@ async function assertRoom(client: PoolClient, cover: Cover, countedOn: { type: '
   if ((await usageOf(client, countedOn.type, countedOn.id, key)) >= max) throw limitError(key, max);
 }
 
+/** M43: what a partner may sell on, or null when it has no plan of its own and so no restriction (Q-PLAN-12 A). */
+export async function sellableBy(client: PoolClient, partnerId: string): Promise<{ features: ReadonlySet<string>; limits: ReadonlyMap<string, number> } | null> {
+  return (await loadCover(client, { partnerId })).partner;
+}
+
 /** Before a client company is added to a partner, or made active again. */
 export async function assertCanAddCompany(client: PoolClient, partnerId: string | null): Promise<void> {
   if (!partnerId) return;
@@ -246,10 +251,9 @@ export async function assertCanReactivateCompany(client: PoolClient, companyId: 
   if (company && company.status !== 'active') await assertCanAddCompany(client, company.partner_id);
 }
 
-/** Before someone is invited to, or brought back into, a company, a CA firm or a partner. */
-export async function assertCanAddUser(client: PoolClient, scope: { kind: 'company' | 'ca_firm' | 'partner'; id: string }): Promise<void> {
-  // A partner's own people take no seat: plans count people in companies and CA firms only.
-  if (scope.kind === 'partner') return;
+/** Before someone is invited to, or brought back into, a team. Only company and CA firm seats are counted: a partner's own office staff and platform staff are not. */
+export async function assertCanAddUser(client: PoolClient, scope: { kind: 'company' | 'ca_firm' | 'partner' | 'platform'; id: string }): Promise<void> {
+  if (scope.kind !== 'company' && scope.kind !== 'ca_firm') return;
   const pair = await loadCover(client, scope.kind === 'company' ? { companyId: scope.id } : { caFirmId: scope.id });
   const blocked = blockingCover(pair, scope.kind === 'ca_firm');
   if (blocked) throw new AppError('SUBSCRIPTION_READ_ONLY', { state: blocked.state });

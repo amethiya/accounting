@@ -3,7 +3,7 @@ import type { FastifyReply, FastifyRequest } from 'fastify';
 
 import * as service from './reports.service.js';
 import type { ReportCaller, ReportCtx } from './reports.types.js';
-import { permissionScopeOf, type AuthContext, type TenancyContext } from '../../common/context.js';
+import { type AuthContext, type TenancyContext } from '../../common/context.js';
 import { AppError } from '../../common/errors.js';
 import { HTTP_STATUS } from '../../common/http.js';
 import * as rbacService from '../rbac/rbac.service.js';
@@ -28,8 +28,7 @@ export function scoped(request: FastifyRequest): { auth: AuthContext; tenancy: T
 }
 
 export async function callerOf(auth: AuthContext, tenancy: TenancyContext): Promise<ReportCaller> {
-  const scope = permissionScopeOf(tenancy);
-  const keys = await rbacService.getEffectivePermissions(auth.userId, scope.scopeType, scope.scopeId);
+  const keys = await rbacService.getRequestPermissions(auth.userId, tenancy);
   return { userId: auth.userId, permissions: new Set(keys) };
 }
 

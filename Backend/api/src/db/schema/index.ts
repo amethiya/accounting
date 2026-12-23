@@ -43,4 +43,5 @@ export * from './subscriptions.ts';
 export * from './tenancy.ts';
 export * from './users.ts';
 export * from './reports.ts';
+export * from './support.ts';
 export * from './website-leads.ts';

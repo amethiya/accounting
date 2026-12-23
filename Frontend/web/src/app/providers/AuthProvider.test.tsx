@@ -28,10 +28,21 @@ describe('AuthProvider bootstrap', () => {
     vi.unstubAllGlobals();
   });
 
-  it('with a stored refresh token, makes exactly one /auth/refresh call and ends authenticated', async () => {
-    seedStoredSession({ refreshToken: 'stored-refresh-token', permissions: ['sales.create'] });
-    const fetchMock = vi.fn().mockResolvedValue(jsonResponse(200, refreshResultBody()));
+  /** Answers each bootstrap call by path, as the API does; anything else (the event stream) is refused. */
+  function stubApi(permissions: () => Response) {
+    const fetchMock = vi.fn((input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.includes('/auth/refresh')) return Promise.resolve(jsonResponse(200, refreshResultBody()));
+      if (url.includes('/me/permissions')) return Promise.resolve(permissions());
+      return Promise.resolve(errorResponse(404, 'NOT_FOUND', 'Not found.'));
+    });
     vi.stubGlobal('fetch', fetchMock);
+    return fetchMock;
+  }
+
+  it('with a stored refresh token, makes exactly one /auth/refresh call and ends with the permissions the server gives', async () => {
+    seedStoredSession({ refreshToken: 'stored-refresh-token', permissions: ['sales.create'] });
+    const fetchMock = stubApi(() => jsonResponse(200, { scope: null, companyId: null, via: null, permissions: ['sales.view'] }));
 
     render(
       <AuthProvider>
@@ -43,10 +54,24 @@ describe('AuthProvider bootstrap', () => {
 
     expect(useSessionStore.getState().status).toBe('authenticated');
     expect(useSessionStore.getState().accessToken).toBe('access-token-2');
+    // The stored snapshot is only advisory: the server's answer replaces it (T-0603 D2).
+    await waitFor(() => expect(useSessionStore.getState().permissions).toEqual(['sales.view']));
+    expect(fetchMock.mock.calls.filter(([url]) => String(url).includes('/auth/refresh'))).toHaveLength(1);
+  });
+
+  it('keeps the stored permissions when the server cannot be asked', async () => {
+    seedStoredSession({ refreshToken: 'stored-refresh-token', permissions: ['sales.create'] });
+    const fetchMock = stubApi(() => errorResponse(500, 'INTERNAL', 'Something went wrong.'));
+
+    render(
+      <AuthProvider>
+        <div>App content</div>
+      </AuthProvider>,
+    );
+
+    await waitFor(() => expect(fetchMock.mock.calls.some(([url]) => String(url).includes('/me/permissions'))).toBe(true));
+    await waitFor(() => expect(useSessionStore.getState().contextStatus).toBe('ready'));
     expect(useSessionStore.getState().permissions).toEqual(['sales.create']);
-    expect(fetchMock).toHaveBeenCalledTimes(1);
-    const [url] = fetchMock.mock.calls[0] as [string];
-    expect(url).toContain('/auth/refresh');
   });
 
   it('with no stored refresh token, goes straight to anonymous with zero network calls', async () => {

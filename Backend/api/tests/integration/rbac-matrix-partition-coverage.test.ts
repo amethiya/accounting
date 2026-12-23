@@ -60,7 +60,7 @@ describe('T-0207 matrix — partition coverage (every enumerated route is claime
     expect(
       claims.length,
       claims.length === 0
-        ? `${route.method} ${route.url} is not claimed by ANY of the eight rbac-matrix-*.test.ts partitions — it is ` +
+        ? `${route.method} ${route.url} is not claimed by ANY of the rbac-matrix-*.test.ts partitions — it is ` +
             `running zero RBAC assertions. Add it to the matrix file that owns its module (or add a new partition to ` +
             `helpers/t0207-route-partitions.ts and a matching matrix file).`
         : `${route.method} ${route.url} is claimed by ${claims.length} partitions (${claimNames.join(', ')}) — it should ` +

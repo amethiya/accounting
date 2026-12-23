@@ -1,0 +1,52 @@
+{
+  "title": "Support access",
+  "description": "Look at a customer's books to help them, only after they say yes. Reading only, for 24 hours.",
+  "loadFailed": "Couldn't load the requests.",
+  "retry": "Try again",
+  "noAccess": {
+    "title": "You don't have access to support requests",
+    "description": "Ask a platform administrator for access."
+  },
+  "how": {
+    "title": "How it works",
+    "ask": "You ask, and say why",
+    "approve": "The company says yes or no",
+    "look": "You can read their books for 24 hours",
+    "record": "Everything you open is written in their audit log"
+  },
+  "ask": "Ask a company",
+  "askTitle": "Ask to see a company's books",
+  "askDescription": "The company sees your name and your reason, and decides.",
+  "company": "Company",
+  "companyPlaceholder": "Type a company's name or GSTIN",
+  "companyRequired": "Choose a company.",
+  "noCompany": "No company found.",
+  "reason": "Why do you need to look?",
+  "reasonHint": "Write it for the customer. For example: you told us the GST report shows the wrong total.",
+  "reasonRequired": "Say why, in up to 500 characters.",
+  "send": "Send request",
+  "sent": "Request sent to {{company}}",
+  "cancel": "Cancel",
+  "empty": "No requests yet",
+  "emptyHint": "When a customer needs help with their books, ask them for access here.",
+  "list": {
+    "who": "Asked by",
+    "asked": "Asked",
+    "you": "You"
+  },
+  "state": {
+    "requested": "Waiting for their answer",
+    "active": "Open until {{time}}",
+    "declined": "They said no",
+    "withdrawn": "Withdrawn",
+    "ended": "Ended",
+    "expired": "Time is up",
+    "unanswered": "No answer"
+  },
+  "withdraw": "Withdraw",
+  "end": "I'm done",
+  "withdrawn": "Request withdrawn",
+  "ended": "Access ended",
+  "openBooks": "Open the books",
+  "openHint": "Access is open. Sign in to the main app with your own account and open {{company}} there."
+}

@@ -2,6 +2,7 @@ import type { AcceptInvitationBody, LookupInvitationResponse } from '@books/shar
 import type { PoolClient } from 'pg';
 
 import * as repo from './users.invitations.repository.js';
+import { describeInvitedScope } from './users.invitations.service.js';
 import * as membersRepo from './users.members.repository.js';
 import { takeAfterCommit, trackRequestClient } from '../../common/after-commit.js';
 import { AUDIT_ACTIONS } from '../../common/audit-contract.js';
@@ -88,7 +89,7 @@ export async function lookupInvitation(token: string): Promise<LookupInvitationR
   await limitByToken(tokenHash);
   return platformRead(async (client) => {
     const row = await findUsable(client, tokenHash);
-    const summary = await describeScope(client, { scopeType: row.scopeType, scopeId: row.scopeId });
+    const summary = await describeInvitedScope(client, row.scopeType, row.scopeId);
     const [inviter] = await authService.getUserBasics([row.invitedBy]);
     const account = await authService.getInvitedAccountState(row.invitedUserId);
     if (!summary || !account) throw invalid();
@@ -127,10 +128,11 @@ async function joinScope(
   client: PoolClient,
   userId: string,
   scopeType: membersRepo.MembershipKind,
-  scopeId: string,
+  scopeKey: string,
   roleIds: string[],
   inviter: { userId: string; ip: string; requestId: string },
 ): Promise<string[]> {
+  const scopeId = scopeType === 'platform' ? null : scopeKey;
   const roles = await rbacService.getRolesByIds(client, roleIds);
   if (roles.length !== roleIds.length || roles.some((role) => role.scopeType !== scopeType)) throw new AppError('USERS_INVITATION_STALE');
   const already = new Set((await rbacService.listAssignmentsAt(client, { scopeType, scopeId }, userId)).map((a) => a.roleId));
@@ -143,7 +145,7 @@ async function joinScope(
       throw err;
     }
   }
-  await membersRepo.markActive(client, scopeType, scopeId, userId);
+  await membersRepo.markActive(client, scopeType, scopeKey, userId);
   return roles.map((role) => role.slug);
 }
 
@@ -168,14 +170,14 @@ export async function acceptInvitation(body: AcceptInvitationBody, meta: PublicM
   const client = await pool.connect();
   let started: authService.StartedSession;
   let user: { id: string; email: string; fullName: string; mfaEnabled: boolean };
-  let scope: { scopeType: membersRepo.MembershipKind; scopeId: string };
+  let scope: { scopeType: membersRepo.MembershipKind; scopeId: string | null };
   trackRequestClient(client);
   try {
     await beginPlatform(client);
     const row = await findUsable(client, tokenHash, true);
-    scope = { scopeType: row.scopeType, scopeId: row.scopeId };
+    scope = { scopeType: row.scopeType, scopeId: row.scopeType === 'platform' ? null : row.scopeId };
 
-    const summary = await describeScope(client, scope);
+    const summary = await describeInvitedScope(client, row.scopeType, row.scopeId);
     if (!summary) throw invalid();
     if (!summary.active) throw new AppError('USERS_INVITATION_SCOPE_INACTIVE');
 
@@ -206,7 +208,7 @@ export async function acceptInvitation(body: AcceptInvitationBody, meta: PublicM
       {
         action: AUDIT_ACTIONS.USER_INVITATION_ACCEPTED,
         scopeType: row.scopeType,
-        scopeId: row.scopeId,
+        scopeId: scope.scopeId,
         ...(row.scopeType === 'company' ? { companyId: row.scopeId } : {}),
         entityType: 'user_invitation',
         entityId: row.id,

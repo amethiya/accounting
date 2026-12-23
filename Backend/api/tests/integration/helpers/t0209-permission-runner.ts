@@ -1,10 +1,8 @@
 import type { FastifyInstance } from 'fastify';
-import type { Client } from 'pg';
 import request from 'supertest';
 import { describe, expect, it } from 'vitest';
 
 import { demoEmail, DEMO_PASSWORD } from './live-env.js';
-import type { DemoIds } from './t0209-fixtures.js';
 import type { RouteCase } from './t0209-permission-routes.js';
 import { permissionsForRole, SYSTEM_ROLES, type ScopeType } from '../../../src/db/seeds/permission-matrix.js';
 
@@ -15,14 +13,12 @@ const roleScope = new Map(SYSTEM_ROLES.map((r) => [r.slug, r.scopeType] as const
  * EXACTLY ONCE per role (cached) rather than once per (role, route) pair —
  * `security.plugin.ts` registers `@fastify/rate-limit` at 100 req/min per
  * app instance with no per-route exclusion, and this suite is split into
- * three files (partners / ca-firms / memberships) specifically to stay
+ * three files (partners / ca-firms / members) specifically to stay
  * comfortably under that cap even with caching (16 logins + up to 4 routes x
  * 16 roles = 80 requests per file).
  */
 export function runPermissionMatrix(opts: {
   getApp: () => FastifyInstance;
-  getAdminClient: () => Client;
-  getDemo: () => DemoIds;
   routes: RouteCase[];
 }): void {
   const tokenCache = new Map<string, string>();
@@ -52,11 +48,12 @@ export function runPermissionMatrix(opts: {
    * logs back in once, and retries the same request once with the fresh
    * token before giving up.
    */
-  async function sendAuthed(slug: string, path: string, method: RouteCase['method'], body: Record<string, unknown> | undefined, hasBody: boolean) {
+  async function sendAuthed(slug: string, path: string, method: RouteCase['method'], body: Record<string, unknown> | undefined, companyId: string | undefined) {
     const server = opts.getApp().server;
     async function attempt(token: string) {
       const req = request(server)[method](path).set('Authorization', `Bearer ${token}`);
-      return hasBody ? req.send(body) : req.send();
+      if (companyId) req.set('X-Company-Id', companyId);
+      return body ? req.send(body) : req.send();
     }
 
     const token = await tokenFor(slug);
@@ -74,24 +71,10 @@ export function runPermissionMatrix(opts: {
       it.each(SYSTEM_ROLES.map((r) => [r.slug, r.name] as const))('%s (%s)', async (slug) => {
         const scopeType: ScopeType = roleScope.get(slug)!;
         const holdsKey = permissionsForRole(slug).includes(route.permKey as never);
-        const expected = !holdsKey ? 'forbidden' : route.containmentPasses(scopeType) ? 'success' : route.containmentFailOutcome;
+        const expected = !holdsKey ? 'forbidden' : route.containmentPasses(scopeType, slug) ? 'success' : route.containmentFailOutcome;
 
-        let path = route.path();
-        if (route.needsFreshMembershipRow && expected === 'success') {
-          const demo = opts.getDemo();
-          const admin = opts.getAdminClient();
-          const target = await admin.query<{ id: string }>(
-            `INSERT INTO users (email, password_hash, full_name, status) VALUES ($1, 'x', $2, 'active') RETURNING id`,
-            [`t0209-del-target-${slug}-${Date.now()}@test.local`, `Del target ${slug}`],
-          );
-          const inserted = await admin.query<{ id: string }>(
-            `INSERT INTO company_memberships (user_id, company_id) VALUES ($1, $2) RETURNING id`,
-            [target.rows[0]!.id, demo.companyAId],
-          );
-          path = `/api/v1/companies/${demo.companyAId}/memberships/${inserted.rows[0]!.id}`;
-        }
-
-        const res = await sendAuthed(slug, path, route.method, route.body?.(), Boolean(route.body));
+        const prepared = await route.prepare?.();
+        const res = await sendAuthed(slug, prepared?.path ?? route.path(), route.method, prepared?.body ?? route.body?.(), route.companyId?.());
 
         if (expected === 'success') {
           expect(res.status, `${slug}: expected success (${route.successStatus}), got ${res.status} ${JSON.stringify(res.body)}`).toBe(

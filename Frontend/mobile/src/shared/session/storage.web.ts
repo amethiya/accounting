@@ -6,3 +6,10 @@ export const sessionStorage = {
   write: (value: string): Promise<void> => Promise.resolve(window.sessionStorage.setItem(KEY, value)),
   clear: (): Promise<void> => Promise.resolve(window.sessionStorage.removeItem(KEY)),
 };
+
+const SERVER_KEY = 'bookserp.mobile.server';
+
+export const serverStorage = {
+  read: (): string | null => window.localStorage.getItem(SERVER_KEY),
+  write: (value: string): void => window.localStorage.setItem(SERVER_KEY, value),
+};

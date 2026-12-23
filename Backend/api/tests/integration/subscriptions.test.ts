@@ -159,6 +159,16 @@ afterAll(async () => {
 });
 
 describe('plans', () => {
+  it('ships Silver, Gold and Diamond at the agreed monthly prices, each with every feature of the one before', async () => {
+    const { rows } = await owner.query<{ code: string; base_price: string; billing_cycle: string; keys: string[] }>(
+      `SELECT p.code, p.base_price::text, p.billing_cycle, array_agg(e.key ORDER BY e.key) AS keys FROM plans p JOIN plan_entitlements e ON e.plan_id = p.id
+        WHERE p.owner_type = 'platform' AND p.code IN ('silver', 'gold', 'diamond') GROUP BY p.id ORDER BY p.base_price`,
+    );
+    expect(rows.map((r) => [r.code, r.base_price, r.billing_cycle])).toEqual([['silver', '1000.00', 'month'], ['gold', '2500.00', 'month'], ['diamond', '5000.00', 'month']]);
+    expect(rows[1]!.keys).toEqual(expect.arrayContaining(rows[0]!.keys));
+    expect(rows[2]!.keys).toEqual(expect.arrayContaining(rows[1]!.keys));
+  });
+
   it('lets finance create, change, publish and archive a plan, and guards against lost updates', async () => {
     const draft = await newPlan({ limits: [{ key: 'limit.companies', value: 100 }] }, false);
     expect(draft).toMatchObject({ status: 'draft', basePrice: '1000.00', pricePerClient: '50.00', subscriberCount: 0, limits: [{ key: 'limit.companies', value: 100 }] });
@@ -177,13 +187,15 @@ describe('plans', () => {
     await refused(call(finance, 'post', '/admin/plans', { code: `t-${run}-x`, name: 'X', audience: 'company', billingCycle: 'year', basePrice: '1', pricePerClient: '1', trialDays: 0, isPublic: false, sortOrder: 0, features: [], limits: [] }), 422, 'PLAN_PRICE_NOT_ALLOWED');
   });
 
-  it('keeps prices with finance and the seller side away from partners', async () => {
+  it('keeps prices with finance, and the platform\'s plans away from partners', async () => {
     const plan = await newPlan();
     expect((await call(platformAdmin, 'post', '/admin/plans', {})).status).toBe(403);
     expect((await call(platformAdmin, 'post', `/admin/plans/${plan.id}/status`, { version: 1, status: 'archived' })).status).toBe(403);
     const w = await newWorld();
-    await refused(call(w.partner, 'get', '/admin/plans'), 403, 'TENANCY_SCOPE_FORBIDDEN');
-    await refused(call(w.partner, 'get', '/admin/subscriptions'), 403, 'TENANCY_SCOPE_FORBIDDEN');
+    // A partner sells its own plans on the same routes (M43, `partner-client-billing.test.ts`): it sees none of these.
+    expect((await okBody<{ items: unknown[] }>(call(w.partner, 'get', '/admin/plans'))).items).toEqual([]);
+    await refused(call(w.partner, 'get', `/admin/plans/${plan.id}`), 404, 'PLAN_NOT_FOUND');
+    await refused(call(w.firmOwner, 'get', '/admin/plans'), 403, 'RBAC_PERMISSION_MISSING');
     expect((await call(w.business, 'get', '/admin/plans')).status).toBe(403);
   });
 });

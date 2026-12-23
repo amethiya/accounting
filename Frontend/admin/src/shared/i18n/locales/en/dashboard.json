@@ -55,12 +55,6 @@
       "bullet2": "Preview light and dark mode before publishing",
       "bullet3": "Set the product name and login wording a partner's users see"
     },
-    "platformUsers": {
-      "description": "Manage the people who run the platform and what each of them may do.",
-      "bullet1": "Invite platform team members",
-      "bullet2": "Assign roles and permissions at platform level",
-      "bullet3": "Deactivate access when someone leaves the team"
-    },
     "audit": {
       "description": "A tamper-evident trail of important actions taken across the platform.",
       "bullet1": "Search events by person, action and date",

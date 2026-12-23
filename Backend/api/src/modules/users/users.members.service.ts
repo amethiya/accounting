@@ -88,6 +88,13 @@ export async function resolvePartnerScope(client: PoolClient, tenancy: TenancyCo
   return { kind: 'partner', id: partner.id, ref: { scopeType: 'partner', scopeId: partner.id }, partnerId: partner.id };
 }
 
+/** M45: the platform's own staff. Only someone acting at platform scope; anyone else gets the same 404 as for a partner. */
+export function resolvePlatformScope(tenancy: TenancyContext): MemberScope {
+  if (tenancy.scopeType === 'company' && tenancy.companyId === null) throw new AppError('TENANCY_SCOPE_REQUIRED');
+  if (tenancy.scopeType !== 'platform') throw new AppError('USERS_MEMBER_NOT_FOUND');
+  return { kind: 'platform', id: repo.PLATFORM_SCOPE_KEY, ref: { scopeType: 'platform', scopeId: null }, partnerId: null };
+}
+
 // ------------------------------------------------------------------ reads
 
 type MemberView = Member & { firmWide?: boolean };
@@ -250,7 +257,7 @@ export function auditEvent(scope: MemberScope, action: string, userId: string, s
   return {
     action,
     scopeType: scope.ref.scopeType,
-    scopeId: scope.id,
+    scopeId: scope.ref.scopeId,
     ...(scope.kind === 'company' ? { companyId: scope.id } : {}),
     entityType: 'user',
     entityId: userId,
@@ -268,6 +275,8 @@ export async function setMemberRoles(
   actor: Actor,
 ): Promise<Member | CaFirmMember> {
   const { assignments } = await lockTarget(client, scope, userId);
+  // Only a Super Admin can manage a Super Admin, so the last one leaving that role would lock everybody out.
+  if (scope.kind === 'platform' && userId === actorUserId) throw new AppError('USERS_CANNOT_CHANGE_OWN_ROLES');
   if (assignments.length === 0) throw new AppError('USERS_MEMBER_ALREADY_DEACTIVATED');
 
   const found = new Map((await rbacService.getRolesByIds(client, body.roleIds)).map((role) => [role.id, role]));

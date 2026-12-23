@@ -16,7 +16,7 @@ import { voidDocument } from './inventory.documents.service.js';
 import * as review from './inventory.review.js';
 import * as transfers from './inventory.transfers.service.js';
 import type { InventoryCtx } from './inventory.types.js';
-import { permissionScopeOf, type AuthContext, type TenancyContext } from '../../common/context.js';
+import { type AuthContext, type TenancyContext } from '../../common/context.js';
 import { AppError } from '../../common/errors.js';
 import { HTTP_STATUS } from '../../common/http.js';
 import { canSeeCost } from '../../common/value-visibility.js';
@@ -56,8 +56,7 @@ function inventoryCtx(request: FastifyRequest): { rc: RequestCtx; ctx: Inventory
 }
 
 async function effectivePermissions(rc: RequestCtx): Promise<string[]> {
-  const scope = permissionScopeOf(rc.tenancy);
-  return rbacService.getEffectivePermissions(rc.auth.userId, scope.scopeType, scope.scopeId);
+  return rbacService.getRequestPermissions(rc.auth.userId, rc.tenancy);
 }
 
 /** A second key on top of the route's own; fail-closed (a missing key denies). */

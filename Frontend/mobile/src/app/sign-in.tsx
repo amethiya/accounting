@@ -1,6 +1,7 @@
 import { useState } from 'react';
 
 import { login } from '../shared/api/endpoints';
+import { isTestBuild, savedServer, saveServer } from '../shared/config';
 import { errorText, useT } from '../shared/i18n';
 import { enter } from '../shared/session/start';
 import { useSession } from '../shared/session/store';
@@ -10,6 +11,7 @@ import { Button, Card, Field, Notice, Screen, Txt } from '../shared/ui';
 export default function SignIn() {
   const { t } = useT();
   const reason = useSession((s) => s.signOutReason);
+  const [server, setServer] = useState(savedServer);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [code, setCode] = useState('');
@@ -19,6 +21,7 @@ export default function SignIn() {
 
   async function submit() {
     if (busy) return;
+    if (isTestBuild && !saveServer(server)) return setError(t('testBuild.serverRequired'));
     if (!email.trim() || !password) return setError(t('signIn.required'));
     if (needsCode && !code.trim()) return setError(t('signIn.codeRequired'));
     setBusy(true);
@@ -39,6 +42,9 @@ export default function SignIn() {
       {reason ? <Notice tone="info">{t(`signIn.ended.${reason}`)}</Notice> : null}
       <Card style={{ gap: 16 }}>
         <Txt as="heading">{t('signIn.title')}</Txt>
+        {isTestBuild ? (
+          <Field label={t('testBuild.server')} hint={t('testBuild.serverHelp')} value={server} onChangeText={setServer} autoCapitalize="none" autoCorrect={false} keyboardType="url" />
+        ) : null}
         <Field label={t('signIn.email')} value={email} onChangeText={setEmail} autoCapitalize="none" autoCorrect={false} autoComplete="email" keyboardType="email-address" textContentType="username" />
         <Field label={t('signIn.password')} value={password} onChangeText={setPassword} secureTextEntry autoCapitalize="none" autoComplete="current-password" textContentType="password" onSubmitEditing={() => void submit()} />
         {needsCode ? (

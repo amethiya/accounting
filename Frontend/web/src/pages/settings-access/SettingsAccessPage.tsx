@@ -4,6 +4,7 @@ import { useState } from 'react';
 
 import { EngagementStatusBadge, useCompanyAccess } from '../../entities/engagement/index.js';
 import { MemberAvatar } from '../../entities/member/index.js';
+import { SupportAccessCard } from '../../features/answer-support-access/index.js';
 import { ChangeAccessDialog } from '../../features/revoke-company-access/index.js';
 import { ApiError } from '../../shared/api/client.js';
 import { useActingContext } from '../../shared/hooks/useActingContext.js';
@@ -41,12 +42,16 @@ export function SettingsAccessPage() {
   if (query.isError && !query.data) {
     if (query.error instanceof ApiError && query.error.status === 403) {
       return (
-        <div className="flex min-h-[50vh] items-center justify-center">
-          <EmptyState
-            icon={<ShieldCheck className="h-8 w-8" />}
-            title={t('practice:access.denied.title')}
-            description={translateApiError(query.error)}
-          />
+        <div className="flex flex-col gap-4">
+          {/* A firm cannot see who else has access, but it answers support while the company has nobody who can (M46). */}
+          {companyId ? <SupportAccessCard companyId={companyId} /> : null}
+          <div className="flex min-h-[50vh] items-center justify-center">
+            <EmptyState
+              icon={<ShieldCheck className="h-8 w-8" />}
+              title={t('practice:access.denied.title')}
+              description={translateApiError(query.error)}
+            />
+          </div>
         </div>
       );
     }
@@ -57,6 +62,7 @@ export function SettingsAccessPage() {
   return (
     <div className="flex flex-col gap-4">
       <PageHeader title={t('practice:access.title')} description={t('practice:access.description')} />
+      {companyId ? <SupportAccessCard companyId={companyId} /> : null}
 
       {query.isPending ? (
         <div className="flex flex-col gap-3" aria-busy="true">

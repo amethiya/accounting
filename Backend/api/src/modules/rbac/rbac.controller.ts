@@ -128,9 +128,9 @@ export async function getMyPermissions(request: FastifyRequest, reply: FastifyRe
     return reply.status(HTTP_STATUS.OK).send({ scope: null, companyId: null, via: null, permissions: [] });
   }
   const scope = permissionScopeOf(tenancy);
-  const permissions = await rbacService.getEffectivePermissions(request.auth.userId, scope.scopeType, scope.scopeId);
+  const permissions = await rbacService.getRequestPermissions(request.auth.userId, tenancy);
   const via = tenancy.via
     ? { ...tenancy.via, name: await tenancyService.scopeDisplayName(request.pg, request.auth.userId, tenancy, tenancy.via) }
     : null;
-  return reply.status(HTTP_STATUS.OK).send({ scope, companyId: tenancy.companyId, via, permissions });
+  return reply.status(HTTP_STATUS.OK).send({ scope, companyId: tenancy.companyId, via, permissions, supportAccess: tenancy.supportAccess ? { expiresAt: tenancy.supportAccess.expiresAt } : null });
 }
