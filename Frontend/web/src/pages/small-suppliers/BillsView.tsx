@@ -11,7 +11,7 @@ import { useSmallSuppliersTranslation } from '../../shared/i18n/index.js';
 import type { SmallSuppliersT } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
 import { formatMoney } from '../../shared/lib/money.js';
-import { Button, Can, Drawer, FilterBar, RecordForm, RecordTable, SegmentedControl, StatusChip, col, toast } from '../../shared/ui/index.js';
+import { Button, Can, Drawer, RecordForm, RecordTable, SegmentedControl, StatusChip, col, toast } from '../../shared/ui/index.js';
 
 const TONE = { late: 'danger', soon: 'warning', later: 'neutral' } as const;
 
@@ -37,28 +37,20 @@ export function BillsView({ list, onRecord }: { list: UseListQueryParamsResult; 
 
   return (
     <>
-      <FilterBar
-        search={{
-          value: list.searchInput,
-          onChange: list.setSearchInput,
-          placeholder: t('smallSuppliers:bills.search'),
-        }}
-      >
-        <SegmentedControl
-          aria-label={t('smallSuppliers:show.label')}
-          options={(['all', 'late', 'soon'] as const).map((v) => ({
-            value: v,
-            label: t(`smallSuppliers:show.${v}`),
-          }))}
-          value={show}
-          onValueChange={(v) => list.setFilter('show', v === 'all' ? null : v)}
-        />
-      </FilterBar>
       <RecordTable<SmallBillView>
         tableId="small-suppliers.bills"
         query={query}
         list={list}
         what={t('smallSuppliers:bills.what')}
+        searchPlaceholder={t('smallSuppliers:bills.search')}
+        toolbarStart={
+          <SegmentedControl
+            aria-label={t('smallSuppliers:show.label')}
+            options={(['all', 'late', 'soon'] as const).map((v) => ({ value: v, label: t(`smallSuppliers:show.${v}`) }))}
+            value={show}
+            onValueChange={(v) => list.setFilter('show', v === 'all' ? null : v)}
+          />
+        }
         emptyTitle={t('smallSuppliers:bills.emptyTitle')}
         emptyBody={t('smallSuppliers:bills.emptyBody')}
         emptyAction={

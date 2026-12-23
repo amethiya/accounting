@@ -1,9 +1,8 @@
 import { currentBrand, publicBrand } from '@books/shared';
 import type { CurrentBrand, PublicBrand } from '@books/shared';
 
-import { apiFetch } from './client.js';
-
 import { API_URL } from './apiUrl.js';
+import { apiFetch } from './client.js';
 
 /** `GET /public/brand?host=` (T-2302). Public, unauthenticated, so it bypasses the token interceptor on purpose.
  * Aborts after `timeoutMs`. The payload is validated against the shared contract. */

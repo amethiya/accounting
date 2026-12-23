@@ -5,12 +5,12 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import { NoticeForm } from './NoticeForm.js';
-import { NoticeCards, NoticeFilters, noticeColumns } from '../../entities/notice/index.js';
+import { NoticeCards, noticeColumns, noticeFilterFields } from '../../entities/notice/index.js';
 import { createNotice, getNoticeSummary, listNotices } from '../../shared/api/notices.js';
 import { useListQueryParams } from '../../shared/hooks/useListQueryParams.js';
 import { useModuleMutation, useModuleQuery } from '../../shared/hooks/useModuleData.js';
 import { useNoticesTranslation } from '../../shared/i18n/index.js';
-import { Button, Can, Checkbox, Drawer, FilterBar, PageContainer, PageHeader, RecordTable, toast } from '../../shared/ui/index.js';
+import { Button, Can, Drawer, PageContainer, PageHeader, RecordTable, toast } from '../../shared/ui/index.js';
 
 /** `/notices`: what the tax office sent, the most urgent reply first. */
 export function NoticesPage() {
@@ -46,21 +46,13 @@ export function NoticesPage() {
     <PageContainer width="wide">
       <PageHeader title={t('notices:page.title')} description={t('notices:page.description')} icon={MailWarning} primaryAction={add} />
       <NoticeCards summary={summary.data} loading={summary.isLoading} onShow={(v) => list.setFilters({ show: v === 'open' ? null : v })} />
-      <FilterBar
-        search={{
-          value: list.searchInput,
-          onChange: list.setSearchInput,
-          placeholder: t('notices:list.search'),
-        }}
-      >
-        <NoticeFilters list={list} shows={['open', 'late', 'soon', 'replied', 'closed', 'all']} />
-        <Checkbox label={t('notices:list.mine')} checked={mine} onChange={(e) => list.setFilter('mine', e.target.checked ? 'true' : null)} />
-      </FilterBar>
       <RecordTable<NoticeView>
         tableId="notices.list"
         query={query}
         list={list}
         what={t('notices:what')}
+        searchPlaceholder={t('notices:list.search')}
+        filterFields={[...noticeFilterFields(t, ['late', 'soon', 'replied', 'closed', 'all']), { type: 'checkbox', name: 'mine', label: t('notices:list.mine') }]}
         emptyTitle={t('notices:list.emptyTitle')}
         emptyBody={t('notices:list.emptyBody')}
         onRowClick={(r) => navigate(`/notices/${r.id}`)}

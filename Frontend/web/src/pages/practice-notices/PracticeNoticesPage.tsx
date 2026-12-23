@@ -3,13 +3,13 @@ import { useQuery, keepPreviousData } from '@tanstack/react-query';
 import { Briefcase, MailWarning } from 'lucide-react';
 import { useState } from 'react';
 
-import { NoticeCards, NoticeFilters, noticeColumns } from '../../entities/notice/index.js';
+import { NoticeCards, noticeColumns, noticeFilterFields } from '../../entities/notice/index.js';
 import { useFirmId } from '../../entities/review-queue/index.js';
 import { listPracticeNotices } from '../../shared/api/notices.js';
 import { useActingContext } from '../../shared/hooks/useActingContext.js';
 import { useListQueryParams } from '../../shared/hooks/useListQueryParams.js';
 import { translateApiError, useNoticesTranslation } from '../../shared/i18n/index.js';
-import { EmptyState, FilterBar, PageContainer, PageHeader, RecordTable, col, toast } from '../../shared/ui/index.js';
+import { EmptyState, PageContainer, PageHeader, RecordTable, col, toast } from '../../shared/ui/index.js';
 
 /** `/practice/notices`: every client's notices in one list; a row opens the notice in that client's books. */
 export function PracticeNoticesPage() {
@@ -53,20 +53,13 @@ export function PracticeNoticesPage() {
     <PageContainer width="wide">
       <PageHeader title={t('notices:page.practiceTitle')} description={t('notices:page.practiceDescription')} icon={MailWarning} />
       <NoticeCards summary={query.data?.summary} loading={query.isLoading} onShow={(v) => list.setFilters({ show: v === 'open' ? null : v })} />
-      <FilterBar
-        search={{
-          value: list.searchInput,
-          onChange: list.setSearchInput,
-          placeholder: t('notices:list.practiceSearch'),
-        }}
-      >
-        <NoticeFilters list={list} shows={['open', 'late', 'soon', 'replied', 'all']} />
-      </FilterBar>
       <RecordTable<PracticeNoticeRow>
         tableId="practice.notices"
         query={query}
         list={list}
         what={t('notices:what')}
+        searchPlaceholder={t('notices:list.practiceSearch')}
+        filterFields={noticeFilterFields(t, ['late', 'soon', 'replied', 'all'])}
         emptyTitle={t('notices:list.emptyTitle')}
         onRowClick={(r) => void open(r)}
         columns={[

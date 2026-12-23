@@ -7,7 +7,7 @@ import type { UseListQueryParamsResult } from '../../shared/hooks/useListQueryPa
 import { useModuleMutation, useModuleQuery } from '../../shared/hooks/useModuleData.js';
 import { useSmallSuppliersTranslation } from '../../shared/i18n/index.js';
 import { formatDate, todayIso } from '../../shared/lib/dates.js';
-import { Button, Can, Drawer, FilterBar, RecordForm, RecordTable, SegmentedControl, StatusChip, col, toast } from '../../shared/ui/index.js';
+import { Button, Can, Drawer, RecordForm, RecordTable, SegmentedControl, StatusChip, col, toast } from '../../shared/ui/index.js';
 
 const SIZES: EnterpriseSize[] = ['micro', 'small', 'medium', 'none'];
 const isCovered = (size: unknown): boolean => size === 'micro' || size === 'small';
@@ -94,28 +94,20 @@ export function SuppliersView({ list }: { list: UseListQueryParamsResult }) {
 
   return (
     <>
-      <FilterBar
-        search={{
-          value: list.searchInput,
-          onChange: list.setSearchInput,
-          placeholder: t('smallSuppliers:suppliers.search'),
-        }}
-      >
-        <SegmentedControl
-          aria-label={t('smallSuppliers:show.label')}
-          options={(['all', 'covered', 'not_asked'] as const).map((v) => ({
-            value: v,
-            label: t(`smallSuppliers:suppliersShow.${v}`),
-          }))}
-          value={show}
-          onValueChange={(v) => list.setFilter('show', v === 'all' ? null : v)}
-        />
-      </FilterBar>
       <RecordTable<SmallSupplierView>
         tableId="small-suppliers.suppliers"
         query={query}
         list={list}
         what={t('smallSuppliers:suppliers.what')}
+        searchPlaceholder={t('smallSuppliers:suppliers.search')}
+        toolbarStart={
+          <SegmentedControl
+            aria-label={t('smallSuppliers:show.label')}
+            options={(['all', 'covered', 'not_asked'] as const).map((v) => ({ value: v, label: t(`smallSuppliers:suppliersShow.${v}`) }))}
+            value={show}
+            onValueChange={(v) => list.setFilter('show', v === 'all' ? null : v)}
+          />
+        }
         emptyTitle={t('smallSuppliers:suppliers.emptyTitle')}
         columns={[
           col('name', t('smallSuppliers:field.supplier'), (r) => <span className="font-medium">{r.name}</span>, { mobile: 'title' }),

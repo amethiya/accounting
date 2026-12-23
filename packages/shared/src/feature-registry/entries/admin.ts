@@ -490,7 +490,7 @@ export const ADMIN_FEATURES: FeatureEntry[] = [
     kind: 'action',
     category: 'brand',
     status: 'available',
-    route: '/partners',
+    route: '/partners?own-address=1',
     mode: 'any',
     allOf: ['company.view', 'branding.view'],
     related: ['admin.commercial.partners', 'admin.brand.branding'],
