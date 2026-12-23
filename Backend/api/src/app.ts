@@ -9,6 +9,7 @@ import { authRoutes } from './modules/auth/auth.routes.js';
 import { bankingRoutes } from './modules/banking/banking.routes.js';
 import { brandingPublicRoutes } from './modules/branding/branding.public.routes.js';
 import { brandingRoutes } from './modules/branding/branding.routes.js';
+import { budgetsRoutes } from './modules/budgets/budgets.routes.js';
 import { clientPortalRoutes } from './modules/client-portal/client-portal.routes.js';
 import { clientRequestsRoutes } from './modules/client-requests/client-requests.routes.js';
 import { dashboardRoutes } from './modules/dashboard/dashboard.routes.js';
@@ -91,6 +92,7 @@ export function buildApp(): FastifyInstance {
   void app.register(numberingRoutes, { prefix: API_PREFIX });
   void app.register(reviewRoutes, { prefix: API_PREFIX });
   void app.register(approvalRulesRoutes, { prefix: API_PREFIX });
+  void app.register(budgetsRoutes, { prefix: API_PREFIX });
   void app.register(reviewQueueRoutes, { prefix: API_PREFIX });
   void app.register(inventoryRoutes, { prefix: API_PREFIX });
   void app.register(salesRoutes, { prefix: API_PREFIX });

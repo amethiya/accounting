@@ -79,6 +79,8 @@ export type NavLeafId =
   | 'ledgerMasters'
   | 'taxRates'
   | 'hsnCodes'
+  | 'costCentres'
+  | 'budgets'
   | 'accountingSettings'
   | 'reports'
   | 'gstOverview'
@@ -265,10 +267,12 @@ export const NAV_SECTIONS: NavSection[] = [
       { id: 'dayBook', path: '/accounting/day-book', permission: 'reports.view' },
       { id: 'ledgers', path: '/accounting/ledgers', permission: 'reports.view', allOf: PROFIT_FIGURE_KEYS },
       { id: 'trialBalance', path: '/accounting/trial-balance', permission: 'reports.view', allOf: PROFIT_FIGURE_KEYS },
+      { id: 'budgets', path: '/budgets', permission: 'budgets.view' },
       { id: 'chartOfAccounts', path: '/masters/ledger-groups', permission: 'masters.view' },
       { id: 'ledgerMasters', path: '/masters/ledgers', permission: 'masters.view' },
       { id: 'taxRates', path: '/masters/tax-rates', permission: 'masters.view' },
       { id: 'hsnCodes', path: '/masters/hsn-codes', permission: 'masters.view' },
+      { id: 'costCentres', path: '/masters/cost-centres', permission: 'masters.view' },
       { id: 'accountingSettings', path: '/accounting/settings', permission: 'accounting.view' },
     ],
   },

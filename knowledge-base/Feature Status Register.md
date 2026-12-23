@@ -58,7 +58,7 @@ Uncommitted work (T-0901, T-0902, T-1001, T-1002 backend; T-0807, T-0705, T-0706
 | M18 | CA Workspace [[CA Workspace]] | T2 | **Planned** | Practice clients/team pages (from M39) | Multi-client dashboard, bulk runs | M39, M41, M19 | — |
 | M19 | Tasks and compliance calendar [[Tasks]] | T2 | **Planned** | Nothing | Everything | M0.3 | — |
 | M20 | Approval rules (multi-level, value bands) [[Approval Rules]] | T3 | **Done (code), browser check pending** | Rules, chain on the review engine, Settings screen | Rules for voids, reversals and statement posting | M40 | T-5301 |
-| M21 | Budgets and cost centres [[Budgets and Cost Centres]] | T4 | **Planned** | Nothing | Everything | M3, M9 | — |
+| M21 | Budgets and cost centres [[Budgets and Cost Centres]] | T4 | **Done (code), browser check pending** | Budgets, budget against actual, cost centre master, tags on manual entries and expenses | Tags on sales invoices and purchase bills, report export | M3, M9 | T-5302 |
 | M22 | Payment collection (UPI on invoices) [[Payment Collection]] | T3 | **Planned** | Nothing | Everything | M5, M8 | — |
 | M23 | WhatsApp link and email sharing [[Integrations]] | T3 | **Planned** | Nothing | Everything | M5, M16 | — |
 | M24 | AI assistant [[AI Assistant]] | T3 | **Planned** | Nothing | Everything | M9 | — |

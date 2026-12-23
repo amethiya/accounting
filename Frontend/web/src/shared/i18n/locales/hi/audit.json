@@ -112,7 +112,8 @@
     "expenses": "खर्च",
     "gst": "GST",
     "reports": "रिपोर्ट",
-    "expense": "खर्च"
+    "expense": "खर्च",
+    "budget": "बजट"
   },
   "entity": {
     "company": "कंपनी",
@@ -137,7 +138,9 @@
     "audit_log": "ऑडिट लॉग",
     "ca_firm": "CA फ़र्म",
     "expense_receipt": "खर्च की रसीद",
-    "approval_rule": "मंज़ूरी नियम"
+    "approval_rule": "मंज़ूरी नियम",
+    "budget": "बजट",
+    "cost_centre": "लागत केंद्र"
   },
   "action": {
     "auth_login": "साइन इन किया",
@@ -197,7 +200,10 @@
     "review_level_approved": "एक स्तर की मंज़ूरी दी गई",
     "approval_rule_created": "मंज़ूरी नियम जोड़ा गया",
     "approval_rule_updated": "मंज़ूरी नियम बदला गया",
-    "approval_rule_deleted": "मंज़ूरी नियम हटाया गया"
+    "approval_rule_deleted": "मंज़ूरी नियम हटाया गया",
+    "budget_created": "बजट जोड़ा गया",
+    "budget_updated": "बजट बदला गया",
+    "budget_deleted": "बजट हटाया गया"
   },
   "field": {
     "gstin": "GSTIN",

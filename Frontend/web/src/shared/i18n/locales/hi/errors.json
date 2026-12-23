@@ -550,7 +550,16 @@
     "APPROVAL_RULE_VERSION_CONFLICT": "आपके खोलने के बाद यह नियम बदल गया। इसे बंद करके फिर खोलें और दोबारा कोशिश करें।",
     "APPROVAL_RULE_BAND_INVALID": "ऊपरी राशि निचली राशि से अधिक होनी चाहिए।",
     "APPROVAL_RULE_TYPE_INVALID": "इस दस्तावेज़ प्रकार पर मंज़ूरी नियम नहीं लग सकता।",
-    "APPROVAL_RULE_ROLE_INVALID": "स्तर {{level}} की भूमिका इन दस्तावेज़ों को मंज़ूर नहीं कर सकती।"
+    "APPROVAL_RULE_ROLE_INVALID": "स्तर {{level}} की भूमिका इन दस्तावेज़ों को मंज़ूर नहीं कर सकती।",
+    "MASTERS_COST_CENTRE_NOT_FOUND": "यह लागत केंद्र अब मौजूद नहीं है।",
+    "MASTERS_COST_CENTRE_NAME_TAKEN": "इस नाम या कोड का लागत केंद्र पहले से है।",
+    "ACCOUNTING_COST_CENTRE_INVALID": "इस एंट्री का लागत केंद्र मौजूद नहीं है या निष्क्रिय है।",
+    "BUDGET_NOT_FOUND": "यह बजट अब मौजूद नहीं है।",
+    "BUDGET_NAME_TAKEN": "इस वर्ष इस नाम का बजट पहले से है।",
+    "BUDGET_VERSION_CONFLICT": "आपके खोलने के बाद यह बजट बदला गया (अब संस्करण {{current}})। ताज़ा करके फिर कोशिश करें।",
+    "BUDGET_YEAR_INVALID": "बजट कंपनी के वित्त वर्ष के पहले दिन ({{month}}) से शुरू होना चाहिए।",
+    "BUDGET_LEDGER_INVALID": "बजट में सिर्फ़ सक्रिय आय और खर्च लेजर हो सकते हैं, हर एक सिर्फ़ एक बार।",
+    "BUDGET_RANGE_INVALID": "महीने बजट के वर्ष के भीतर हों, पहला महीना आख़िरी से पहले।"
   },
   "param": {
     "linkedKind": {

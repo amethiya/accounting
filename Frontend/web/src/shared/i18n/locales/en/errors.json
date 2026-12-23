@@ -550,7 +550,16 @@
     "APPROVAL_RULE_VERSION_CONFLICT": "This rule changed since you opened it. Close it, open it again and retry.",
     "APPROVAL_RULE_BAND_INVALID": "The upper amount must be greater than the lower amount.",
     "APPROVAL_RULE_TYPE_INVALID": "This document type cannot have an approval rule.",
-    "APPROVAL_RULE_ROLE_INVALID": "The role at level {{level}} cannot approve these documents."
+    "APPROVAL_RULE_ROLE_INVALID": "The role at level {{level}} cannot approve these documents.",
+    "MASTERS_COST_CENTRE_NOT_FOUND": "This cost centre no longer exists.",
+    "MASTERS_COST_CENTRE_NAME_TAKEN": "A cost centre with this name or code already exists.",
+    "ACCOUNTING_COST_CENTRE_INVALID": "A cost centre on this entry does not exist or is inactive.",
+    "BUDGET_NOT_FOUND": "This budget no longer exists.",
+    "BUDGET_NAME_TAKEN": "A budget with this name already exists for this year.",
+    "BUDGET_VERSION_CONFLICT": "This budget changed since you opened it (now version {{current}}). Refresh and try again.",
+    "BUDGET_YEAR_INVALID": "The budget must start on the first day of the company's financial year ({{month}}).",
+    "BUDGET_LEDGER_INVALID": "A budget can only hold active income and expense ledgers, each once.",
+    "BUDGET_RANGE_INVALID": "The months must be inside the budget's year, first before last."
   },
   "param": {
     "linkedKind": {

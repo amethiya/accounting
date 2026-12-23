@@ -170,6 +170,9 @@ export const AUDIT_ACTIONS = {
   // T-1101 — entity `review_firm_settings`, id = firm id. Summary: from/to slaHours, version.
   REVIEW_FIRM_SETTINGS_CHANGED: 'review.firm_settings_changed',
   // M20 - entity `approval_rule`. Summary: name, route, type, band, role slugs, active.
+  BUDGET_CREATED: 'budget.created',
+  BUDGET_UPDATED: 'budget.updated',
+  BUDGET_DELETED: 'budget.deleted',
   APPROVAL_RULE_CREATED: 'approval_rule.created',
   APPROVAL_RULE_UPDATED: 'approval_rule.updated',
   APPROVAL_RULE_DELETED: 'approval_rule.deleted',

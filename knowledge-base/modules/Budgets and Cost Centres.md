@@ -16,5 +16,7 @@ updated: 2026-10-21
 
 **Permission keys:** Proposed `budgets` module key (HANDOFF §5.2 amendment)
 
-**Feature record:** `docs/features/budgets-cost-centres/v1.md`. Plan: `docs/product-plan.md`. Roadmap: [[Module Roadmap]].
+**Feature record:** `docs/features/budgets-cost-centres/v2.md`. Plan: `docs/product-plan.md`. Roadmap: [[Module Roadmap]].
+
+**Built (T-5302):** `cost_centres`, `budgets`, `budget_lines` (migration 0054). Actual figures come from posted lines through the accounting reports service; budgets never write to the books.
 

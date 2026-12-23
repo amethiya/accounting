@@ -995,3 +995,4 @@ Append with: `echo "$(date '+%Y-%m-%d %H:%M') | T-XXXX | backend-dev | build-sta
 2026-10-29 | M0.4 | commit-agent | big-decisions-pending-sync | Q-AUD-01 (#72), Q-AUD-02 (#73)
 2026-12-23 | T-5301 | main-session | build-done | migration 0053; API run live on scratch data (levels, bands, direct-post block, bulk, return); web lint/typecheck/i18n:check/registry; no browser check (PO rule); tests: approval-rules.test.ts (13), ManageApprovalRules.test.tsx (5), pendingLevel.test.ts (2)
 2026-12-23 | M20 | main-session | big-decisions-pending-sync | Q-APR-01
+2026-12-23 | T-5302 | main-session | build-done | migration 0054 (down + up run in one transaction); tests: budgets.test.ts (13), BudgetForm.test.tsx (4), entryForm.costCentre.test.ts (2); web and api typecheck/lint, i18n:check, registry; no browser check (PO rule)

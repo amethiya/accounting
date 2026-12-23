@@ -22,6 +22,8 @@ export interface ExpenseVoucherDoc {
   paymentMode: 'paid' | 'payable';
   grandTotal: string;
   roundOff: string;
+  /** M21: the cost centre the expense lines carry (never the tax or payment lines). */
+  costCentreId?: string | null;
 }
 
 export interface ExpenseVoucherLine {
@@ -100,16 +102,16 @@ export function buildExpenseVoucher(
   lines: readonly ExpenseVoucherLine[],
   ledgers: ExpenseVoucherLedgers,
 ): Pick<VoucherInput, 'type' | 'date' | 'lines'> {
-  const debits: Array<{ ledgerId: string; amount: Decimal }> = [];
-  const credits: Array<{ ledgerId: string; amount: Decimal }> = [];
-  const put = (side: typeof debits, ledgerId: string, raw: string | Decimal): void => {
+  const debits: Array<{ ledgerId: string; amount: Decimal; costCentreId?: string | null }> = [];
+  const credits: typeof debits = [];
+  const put = (side: typeof debits, ledgerId: string, raw: string | Decimal, costCentreId?: string | null): void => {
     const amount = new Decimal(raw);
-    if (amount.gt(ZERO)) side.push({ ledgerId, amount });
+    if (amount.gt(ZERO)) side.push({ ledgerId, amount, ...(costCentreId ? { costCentreId } : {}) });
   };
 
   const { itc, rcm } = expenseTaxComponents(lines);
 
-  for (const lt of expenseLedgerTotals(lines)) put(debits, lt.ledgerId, lt.amount);
+  for (const lt of expenseLedgerTotals(lines)) put(debits, lt.ledgerId, lt.amount, doc.costCentreId);
   put(debits, ledgers.inputCgst, itc.cgst);
   put(debits, ledgers.inputSgst, itc.sgst);
   put(debits, ledgers.inputIgst, itc.igst);
@@ -127,10 +129,11 @@ export function buildExpenseVoucher(
     else put(credits, ledgers.roundOff, roundOff.abs());
   }
 
-  const toLine = (side: 'debit' | 'credit') => (e: { ledgerId: string; amount: Decimal }): VoucherLineInput => ({
+  const toLine = (side: 'debit' | 'credit') => (e: (typeof debits)[number]): VoucherLineInput => ({
     ledgerId: e.ledgerId,
     debit: side === 'debit' ? e.amount.toFixed(2) : '0.00',
     credit: side === 'credit' ? e.amount.toFixed(2) : '0.00',
+    ...(e.costCentreId ? { costCentreId: e.costCentreId } : {}),
   });
   return {
     type: doc.paymentMode === 'paid' ? 'payment' : 'journal',

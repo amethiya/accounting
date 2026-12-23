@@ -4,7 +4,7 @@ import { AmountInput } from './AmountInput.js';
 import { LedgerCombobox } from '../../../entities/ledger/index.js';
 import type { LedgerOption } from '../../../entities/ledger/index.js';
 import { enumLabel, useAccountingTranslation, useFieldErrorText } from '../../../shared/i18n/index.js';
-import { Button, Input } from '../../../shared/ui/index.js';
+import { Button, Input, Select } from '../../../shared/ui/index.js';
 import { cellId } from '../model/entryForm.js';
 import type { AmountColumn, EntryLine } from '../model/entryForm.js';
 
@@ -22,12 +22,18 @@ export interface EntryGridProps {
   onLedger: (row: number, ledger: LedgerOption | null) => void;
   onAmount: (row: number, column: AmountColumn, value: string) => void;
   onNarration: (row: number, value: string) => void;
+  /** Active cost centres; the column shows only when there is one to choose or a line already carries a tag. */
+  costCentres: readonly { id: string; name: string }[];
+  onCostCentre: (row: number, id: string) => void;
   onFillBalance: (row: number, column: AmountColumn) => void;
   onRemove: (row: number) => void;
 }
 
 const COLUMNS =
   'lg:grid-cols-[2rem_minmax(11rem,2.2fr)_9rem_9rem_minmax(8rem,1.6fr)_2rem]';
+const COLUMNS_WITH_CENTRE =
+  'lg:grid-cols-[2rem_minmax(11rem,2fr)_9rem_9rem_minmax(8rem,1.4fr)_10rem_2rem]';
+const NO_CENTRE = 'none';
 
 /**
  * The dense line grid. Four cells per line (ledger, debit, credit, line narration); at phone
@@ -46,6 +52,8 @@ export function EntryGrid({
   onLedger,
   onAmount,
   onNarration,
+  costCentres,
+  onCostCentre,
   onFillBalance,
   onRemove,
 }: EntryGridProps) {
@@ -53,10 +61,12 @@ export function EntryGrid({
   const fieldError = useFieldErrorText();
   const debitLabel = enumLabel(t, 'drCr', 'dr');
   const creditLabel = enumLabel(t, 'drCr', 'cr');
+  const withCentre = costCentres.length > 0 || lines.some((l) => l.costCentreId !== '');
+  const columns = withCentre ? COLUMNS_WITH_CENTRE : COLUMNS;
 
   return (
     <div role="table" aria-label={t('accounting:entry.grid.label')} className="flex flex-col">
-      <div role="row" className={`hidden gap-2 border-b border-border bg-surface-muted px-3 py-2.5 text-xs font-medium uppercase tracking-wide text-text-muted lg:grid ${COLUMNS}`}>
+      <div role="row" className={`hidden gap-2 border-b border-border bg-surface-muted px-3 py-2.5 text-xs font-medium uppercase tracking-wide text-text-muted lg:grid ${columns}`}>
         <span role="columnheader" className="text-center">
           {t('accounting:entry.grid.number')}
         </span>
@@ -68,6 +78,7 @@ export function EntryGrid({
           {creditLabel}
         </span>
         <span role="columnheader">{t('accounting:entry.grid.narration')}</span>
+        {withCentre ? <span role="columnheader">{t('accounting:entry.grid.costCentre')}</span> : null}
         <span role="columnheader">
           <span className="sr-only">{t('accounting:entry.grid.actions')}</span>
         </span>
@@ -78,13 +89,16 @@ export function EntryGrid({
         const debitError = fieldError(errors[`lines.${row}.debit`]);
         const creditError = fieldError(errors[`lines.${row}.credit`]);
         const narrationError = fieldError(errors[`lines.${row}.narration`]);
+        const centreError = fieldError(errors[`lines.${row}.costCentreId`]);
         const lineNumber = row + 1;
+        // A tag whose cost centre is no longer active stays visible until someone changes it.
+        const tagKnown = line.costCentreId === '' || costCentres.some((c) => c.id === line.costCentreId);
         return (
           <div
             key={rowKeys[row] ?? row}
             role="row"
             data-row={row}
-            className={`grid animate-in grid-cols-2 gap-x-2 gap-y-1.5 border-b border-border px-3 py-2 duration-fast fade-in lg:items-start lg:py-1.5 ${COLUMNS}`}
+            className={`grid animate-in grid-cols-2 gap-x-2 gap-y-1.5 border-b border-border px-3 py-2 duration-fast fade-in lg:items-start lg:py-1.5 ${columns}`}
           >
             <div className="col-span-2 flex items-center justify-between lg:hidden">
               <span className="text-xs font-medium text-text-muted">{t('accounting:entry.grid.lineN', { n: lineNumber })}</span>
@@ -160,6 +174,26 @@ export function EntryGrid({
               />
               {narrationError ? <CellError id={`${baseId}-r${row}-narration-err`} text={narrationError} /> : null}
             </div>
+
+            {withCentre ? (
+              <div role="cell" className="col-span-2 flex flex-col gap-0.5 lg:col-span-1">
+                <span className="text-xs text-text-muted lg:sr-only">{t('accounting:entry.grid.costCentre')}</span>
+                <Select
+                  value={line.costCentreId || NO_CENTRE}
+                  onValueChange={(v) => onCostCentre(row, v === NO_CENTRE ? '' : v)}
+                  disabled={disabled}
+                  options={[
+                    { value: NO_CENTRE, label: t('accounting:entry.grid.noCostCentre') },
+                    ...(tagKnown ? [] : [{ value: line.costCentreId, label: t('accounting:entry.grid.inactiveCostCentre') }]),
+                    ...costCentres.map((c) => ({ value: c.id, label: c.name })),
+                  ]}
+                  aria-label={t('accounting:entry.grid.costCentreOf', { n: lineNumber })}
+                  {...(centreError ? { 'aria-invalid': true, 'aria-describedby': `${baseId}-r${row}-centre-err` } : {})}
+                  className="h-8 py-1 text-sm"
+                />
+                {centreError ? <CellError id={`${baseId}-r${row}-centre-err`} text={centreError} /> : null}
+              </div>
+            ) : null}
 
             <div role="cell" className="hidden lg:flex lg:h-8 lg:items-center">
               <RemoveButton disabled={disabled} onClick={() => onRemove(row)} label={t('accounting:entry.grid.removeLine', { n: lineNumber })} />

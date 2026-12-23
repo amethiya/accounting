@@ -109,6 +109,8 @@ export interface ExpenseDraft {
   roundOffEnabled: boolean;
   reference: string;
   notes: string;
+  /** M21: the cost centre of the whole expense; empty for none. */
+  costCentreId: string;
   /** When false (the company has no GSTIN) reverse charge cannot be sent (T-1401 D6). */
   recipientRegistered: boolean;
   lines: ExpenseLineState[];
@@ -166,6 +168,7 @@ export function validateExpense(draft: ExpenseDraft): {
     roundOffEnabled: draft.roundOffEnabled,
     reference: draft.reference.trim() || null,
     notes: draft.notes.trim() || null,
+    ...(draft.costCentreId ? { costCentreId: draft.costCentreId } : {}),
     lines: lines.map((l): ExpenseLineInput => ({
       categoryId: l.categoryId,
       description: l.description.trim() || null,

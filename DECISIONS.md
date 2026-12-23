@@ -1426,3 +1426,9 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-5301 · A reviewer's edit restarts the chain — earlier approvals were for different figures.
 - T-5301 · Rules block direct posting and edits of posted vouchers into a band — otherwise a rule could be avoided by posting first.
 - T-5301 · Voids, reversals and statement posting are outside rules — they carry no comparable single amount today.
+
+## T-5302
+- T-5302 · New permission module `budgets` instead of reusing `reports` — planning figures need create and edit rights that reports do not have.
+- T-5302 · Budgets can be deleted — they are plans, not financial records; the deletion is audited.
+- T-5302 · The `cost_centres` settings toggle stays unused; the field appears once a cost centre exists — one less switch, and companies that do not use it never see it.
+- T-5302 · The voucher-line foreign key is added NOT VALID — old lines could hold any id, new ones are checked.

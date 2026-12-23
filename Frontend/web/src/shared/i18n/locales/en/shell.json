@@ -112,7 +112,9 @@
       "practiceTeam": "Team",
       "practiceActivity": "Activity log",
       "settings": "Settings",
-      "outstanding": "Outstanding"
+      "outstanding": "Outstanding",
+      "costCentres": "Cost centres",
+      "budgets": "Budgets"
     },
     "followUpsDue_one": "{{count}} follow-up due",
     "followUpsDue_other": "{{count}} follow-ups due",

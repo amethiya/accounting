@@ -13,6 +13,8 @@ export interface EntryLine {
   debit: string;
   credit: string;
   narration: string;
+  /** M21: the cost centre this line is tagged with; empty for none. */
+  costCentreId: string;
 }
 
 export interface EntryValues {
@@ -34,7 +36,7 @@ export function cellId(baseId: string, row: number, column: CellColumn): string 
 }
 
 export function blankLine(): EntryLine {
-  return { ledger: null, debit: '', credit: '', narration: '' };
+  return { ledger: null, debit: '', credit: '', narration: '', costCentreId: '' };
 }
 
 export function blankEntry(date: string): EntryValues {
@@ -57,6 +59,7 @@ export function voucherToEntry(voucher: VoucherDetailView): EntryValues {
       debit: sideText(line.debit),
       credit: sideText(line.credit),
       narration: line.narration ?? '',
+      costCentreId: line.costCentreId ?? '',
     })),
   };
 }
@@ -68,7 +71,7 @@ export function prefillToEntry(prefill: JournalPrefill): EntryValues {
     narration: prefill.narration,
     reference: '',
     referenceDate: '',
-    lines: prefill.lines.map((line) => ({ ledger: { ...line.ledger }, debit: sideText(line.debit), credit: sideText(line.credit), narration: '' })),
+    lines: prefill.lines.map((line) => ({ ledger: { ...line.ledger }, debit: sideText(line.debit), credit: sideText(line.credit), narration: '', costCentreId: '' })),
   };
 }
 
@@ -155,6 +158,7 @@ export function buildEntry(values: EntryValues): BuiltEntry {
       debit: cellAmount(line.debit),
       credit: cellAmount(line.credit),
       ...(narration ? { narration } : {}),
+      ...(line.costCentreId ? { costCentreId: line.costCentreId } : {}),
     });
   });
   const narration = values.narration.trim();
@@ -179,7 +183,8 @@ export type EntryErrorPath =
   | `lines.${number}.ledger`
   | `lines.${number}.debit`
   | `lines.${number}.credit`
-  | `lines.${number}.narration`;
+  | `lines.${number}.narration`
+  | `lines.${number}.costCentreId`;
 
 export interface EntryProblem {
   path: EntryErrorPath;
@@ -228,7 +233,7 @@ export function validateEntry(values: EntryValues, built: BuiltEntry): EntryProb
   return problems;
 }
 
-const LINE_PATH = /^lines\.(\d+)\.(ledgerId|debit|credit|narration)$/;
+const LINE_PATH = /^lines\.(\d+)\.(ledgerId|debit|credit|narration|costCentreId)$/;
 
 export interface ServerErrorMapping {
   /** Cell/field problems to show in place. */
@@ -295,6 +300,6 @@ export function entrySnapshot(values: Partial<EntryValues>): string {
     narration: values.narration ?? '',
     reference: values.reference ?? '',
     referenceDate: values.referenceDate ?? '',
-    lines: lines.map((l) => [l.ledger?.id ?? '', l.debit, l.credit, l.narration]),
+    lines: lines.map((l) => [l.ledger?.id ?? '', l.debit, l.credit, l.narration, l.costCentreId]),
   });
 }

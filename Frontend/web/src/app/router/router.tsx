@@ -28,6 +28,7 @@ function page<M extends Record<string, unknown>, K extends keyof M & string>(
 const loadAccounting = () => import('../../pages/accounting/index.js');
 const loadApprovals = () => import('../../pages/approvals/index.js');
 const loadApprovalsItem = () => import('../../pages/approvals-item/index.js');
+const loadBudgets = () => import('../../pages/budgets/index.js');
 const loadBankingCheques = () => import('../../pages/banking-cheques/index.js');
 const loadBankingContras = () => import('../../pages/banking-contras/index.js');
 const loadBankingDocument = () => import('../../pages/banking-document/index.js');
@@ -116,6 +117,11 @@ const VoucherPage = page(loadAccounting, 'VoucherPage');
 const VouchersPage = page(loadAccounting, 'VouchersPage');
 const ApprovalsPage = page(loadApprovals, 'ApprovalsPage');
 const ApprovalsItemPage = page(loadApprovalsItem, 'ApprovalsItemPage');
+const BudgetsLayout = page(loadBudgets, 'BudgetsLayout');
+const BudgetsPage = page(loadBudgets, 'BudgetsPage');
+const BudgetFormPage = page(loadBudgets, 'BudgetFormPage');
+const BudgetReportPage = page(loadBudgets, 'BudgetReportPage');
+const CostCentreSummaryPage = page(loadBudgets, 'CostCentreSummaryPage');
 const BankingChequesPage = page(loadBankingCheques, 'BankingChequesPage');
 const BankingContrasPage = page(loadBankingContras, 'BankingContrasPage');
 const BankingDocumentPage = page(loadBankingDocument, 'BankingDocumentPage');
@@ -142,6 +148,7 @@ const TransferPage = page(loadInventory, 'TransferPage');
 const TransfersPage = page(loadInventory, 'TransfersPage');
 const BankAccountsPage = page(loadMasters, 'BankAccountsPage');
 const CustomersPage = page(loadMasters, 'CustomersPage');
+const CostCentresPage = page(loadMasters, 'CostCentresPage');
 const ExpenseCategoriesPage = page(loadMasters, 'ExpenseCategoriesPage');
 const HsnCodesPage = page(loadMasters, 'HsnCodesPage');
 const ItemsPage = page(loadMasters, 'ItemsPage');
@@ -553,6 +560,43 @@ const router = createBrowserRouter([
           { path: 'tax-rates', element: <TaxRatesPage /> },
           { path: 'hsn-codes', element: <HsnCodesPage /> },
           { path: 'expense-categories', element: <ExpenseCategoriesPage /> },
+          { path: 'cost-centres', element: <CostCentresPage /> },
+        ],
+      },
+      {
+        path: 'budgets',
+        element: (
+          <RequirePermission permission="budgets.view">
+            <RequireMode mode="company">
+              <Outlet />
+            </RequireMode>
+          </RequirePermission>
+        ),
+        children: [
+          {
+            element: <BudgetsLayout />,
+            children: [
+              { index: true, element: <BudgetsPage /> },
+              { path: 'cost-centres', element: <CostCentreSummaryPage /> },
+            ],
+          },
+          {
+            path: 'new',
+            element: (
+              <RequirePermission permission="budgets.create">
+                <BudgetFormPage />
+              </RequirePermission>
+            ),
+          },
+          { path: ':id', element: <BudgetReportPage /> },
+          {
+            path: ':id/edit',
+            element: (
+              <RequirePermission permission="budgets.edit">
+                <BudgetFormPage />
+              </RequirePermission>
+            ),
+          },
         ],
       },
       {

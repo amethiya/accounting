@@ -46,6 +46,8 @@ export const MODULES = [
   'branding',
   'audit',
   'settings',
+  // M21 (HANDOFF §5.2 amendment, Q-ROLE-05): kept last so earlier keys keep their order.
+  'budgets',
 ] as const;
 
 export type Module = (typeof MODULES)[number];
@@ -183,6 +185,7 @@ export const ROLE_GRANTS: Record<string, Grant[]> = {
 
   // ---- CA firm ------------------------------------------------------------
   'ca-owner': [
+    { kind: 'modules', modules: ['budgets'], actions: FULL }, // M21: only roles that already see profit figures
     { kind: 'modules', modules: BOOKS, actions: FULL }, // §2.4 capability rows + approve / delete / export: Y
     { kind: 'modules', modules: ['reports'], actions: VIEW_EXPORT_PRINT }, // §2.4 view financial reports / export: Y
     { kind: 'modules', modules: ['imports'], actions: VIEW_CREATE_EDIT }, // §2.2 derived: can enter books
@@ -195,6 +198,7 @@ export const ROLE_GRANTS: Record<string, Grant[]> = {
   ],
 
   'ca-manager': [
+    { kind: 'modules', modules: ['budgets'], actions: FULL }, // M21: only roles that already see profit figures
     { kind: 'modules', modules: BOOKS, actions: FULL }, // §2.4 capability rows + approve: Y
     { kind: 'modules', modules: ['reports'], actions: VIEW_EXPORT_PRINT }, // §2.4 reports / export: Y
     { kind: 'modules', modules: ['imports'], actions: VIEW_CREATE_EDIT }, // §2.2 derived
@@ -206,6 +210,7 @@ export const ROLE_GRANTS: Record<string, Grant[]> = {
 
   // Delete is deferred (Q-ROLE-09 A): see DEFERRED_SCOPED_GRANTS.
   'ca-staff': [
+    { kind: 'modules', modules: ['budgets'], actions: ENTRY }, // M21: only roles that already see profit figures
     { kind: 'modules', modules: BOOKS, actions: [...CAPABILITY, 'export'] }, // §2.4 capability rows (V C E P S) + export: Y
     { kind: 'modules', modules: ['statement'], actions: ['approve'] }, // §2.4 group & post: Y (#3); nothing uses it until T-0803
     { kind: 'modules', modules: ['reports'], actions: VIEW_EXPORT_PRINT }, // §2.4 reports / export: Y
@@ -226,6 +231,7 @@ export const ROLE_GRANTS: Record<string, Grant[]> = {
 
   // ---- Company ------------------------------------------------------------
   'business-owner': [
+    { kind: 'modules', modules: ['budgets'], actions: FULL }, // M21: only roles that already see profit figures
     { kind: 'modules', modules: BOOKS, actions: FULL }, // §2.4 capability rows + approve / delete / export: Y
     { kind: 'modules', modules: ['reports'], actions: VIEW_EXPORT_PRINT }, // §2.4 reports / export: Y
     { kind: 'modules', modules: ['imports'], actions: VIEW_CREATE_EDIT }, // §2.2 derived
@@ -238,6 +244,7 @@ export const ROLE_GRANTS: Record<string, Grant[]> = {
 
   // §2.4 "—" on company settings and audit log.
   'accountant-manager': [
+    { kind: 'modules', modules: ['budgets'], actions: FULL }, // M21: only roles that already see profit figures
     { kind: 'modules', modules: BOOKS, actions: FULL }, // §2.4 capability rows + approve / delete / export: Y
     { kind: 'modules', modules: ['reports'], actions: VIEW_EXPORT_PRINT }, // §2.4 reports / export: Y
     { kind: 'modules', modules: ['imports'], actions: VIEW_CREATE_EDIT }, // §2.2 derived
@@ -274,6 +281,7 @@ export const ROLE_GRANTS: Record<string, Grant[]> = {
 
   // §2.4 export: Y (#4). Not books-editing, so no users, roles, plans, branding, settings or imports.
   auditor: [
+    { kind: 'modules', modules: ['budgets'], actions: VIEW_EXPORT_PRINT }, // M21: only roles that already see profit figures
     { kind: 'modules', modules: BOOKS, actions: VIEW_EXPORT_PRINT }, // §2.4 read-only Y; export: Y
     { kind: 'modules', modules: ['reports', 'audit', 'exports'], actions: VIEW_EXPORT_PRINT }, // §2.4 reports / audit log / export: Y
     { kind: 'modules', modules: ['company'], actions: ['view'] }, // R5

@@ -1000,6 +1000,16 @@ export const ERROR_CATALOG = {
   APPROVAL_RULE_BAND_INVALID: { code: C.VALIDATION_FAILED, status: 400, en: 'The upper amount must be greater than the lower amount.' },
   APPROVAL_RULE_TYPE_INVALID: { code: C.VALIDATION_FAILED, status: 400, en: 'This document type cannot have an approval rule.' },
   APPROVAL_RULE_ROLE_INVALID: { code: C.VALIDATION_FAILED, status: 400, en: 'The role at level {{level}} cannot approve these documents.' },
+  // ---------------------------------------------------------------- M21
+  MASTERS_COST_CENTRE_NOT_FOUND: { code: C.NOT_FOUND, status: 404, en: 'This cost centre no longer exists.' },
+  MASTERS_COST_CENTRE_NAME_TAKEN: { code: C.CONFLICT, status: 409, en: 'A cost centre with this name or code already exists.' },
+  ACCOUNTING_COST_CENTRE_INVALID: { code: C.VALIDATION_FAILED, status: 422, en: 'A cost centre on this entry does not exist or is inactive.' },
+  BUDGET_NOT_FOUND: { code: C.NOT_FOUND, status: 404, en: 'This budget no longer exists.' },
+  BUDGET_NAME_TAKEN: { code: C.CONFLICT, status: 409, en: 'A budget with this name already exists for this year.' },
+  BUDGET_VERSION_CONFLICT: { code: C.CONFLICT, status: 409, en: 'This budget changed since you opened it (now version {{current}}). Refresh and try again.' },
+  BUDGET_YEAR_INVALID: { code: C.VALIDATION_FAILED, status: 400, en: "The budget must start on the first day of the company's financial year ({{month}})." },
+  BUDGET_LEDGER_INVALID: { code: C.VALIDATION_FAILED, status: 400, en: 'A budget can only hold active income and expense ledgers, each once.' },
+  BUDGET_RANGE_INVALID: { code: C.VALIDATION_FAILED, status: 400, en: "The months must be inside the budget's year, first before last." },
   // ------------------------------------------------------------- T-1201
   INVENTORY_DISABLED: { code: C.CONFLICT, status: 409, en: 'Inventory is turned off for this company.' },
   INVENTORY_MULTI_GODOWN_DISABLED: { code: C.CONFLICT, status: 409, en: 'Multiple godowns are turned off for this company.' },

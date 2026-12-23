@@ -4,6 +4,7 @@ import type accounting from './locales/en/accounting.json';
 import type audit from './locales/en/audit.json';
 import type auth from './locales/en/auth.json';
 import type banking from './locales/en/banking.json';
+import type budgets from './locales/en/budgets.json';
 import type brand from './locales/en/brand.json';
 import type company from './locales/en/company.json';
 import type common from './locales/en/common.json';
@@ -60,6 +61,7 @@ declare module 'i18next' {
       reports: typeof reports;
       gst: typeof gst;
       requests: typeof requests;
+      budgets: typeof budgets;
       audit: typeof audit;
     };
   }

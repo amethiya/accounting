@@ -112,7 +112,8 @@
     "expenses": "Expenses",
     "gst": "GST",
     "reports": "Reports",
-    "expense": "Expenses"
+    "expense": "Expenses",
+    "budget": "Budgets"
   },
   "entity": {
     "company": "Company",
@@ -137,7 +138,9 @@
     "audit_log": "Audit log",
     "ca_firm": "CA firm",
     "expense_receipt": "Expense receipt",
-    "approval_rule": "Approval rule"
+    "approval_rule": "Approval rule",
+    "budget": "Budget",
+    "cost_centre": "Cost centre"
   },
   "action": {
     "auth_login": "Signed in",
@@ -197,7 +200,10 @@
     "review_level_approved": "Approval level given",
     "approval_rule_created": "Approval rule added",
     "approval_rule_updated": "Approval rule edited",
-    "approval_rule_deleted": "Approval rule deleted"
+    "approval_rule_deleted": "Approval rule deleted",
+    "budget_created": "Budget added",
+    "budget_updated": "Budget edited",
+    "budget_deleted": "Budget deleted"
   },
   "field": {
     "gstin": "GSTIN",

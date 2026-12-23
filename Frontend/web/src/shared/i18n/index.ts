@@ -21,6 +21,7 @@ export {
   STATEMENT_NAMESPACES,
   USERS_NAMESPACES,
   useAccountingTranslation,
+  useBudgetsTranslation,
   useCompanyTranslation,
   useGstTranslation,
   useInventoryTranslation,
