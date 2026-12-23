@@ -7,6 +7,7 @@ import { EditNumberSeries } from '../../features/edit-number-series/index.js';
 import { EditPrintSettingsForm } from '../../features/edit-print-settings/index.js';
 import { EditReviewPolicyForm } from '../../features/edit-review-policy/index.js';
 import { EditValuationMethod } from '../../features/edit-valuation-method/index.js';
+import { ManageApprovalRules } from '../../features/manage-approval-rules/index.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { useInventoryTranslation, useSettingsTranslation } from '../../shared/i18n/index.js';
 import { ApiErrorState, FadeIn, PageHeader, Skeleton } from '../../shared/ui/index.js';
@@ -38,6 +39,18 @@ export function SettingsReviewPage() {
     <SettingsSectionFrame title={t('settings:review.title')} description={t('settings:review.description')}>
       {(settings, canEdit) => <EditReviewPolicyForm settings={settings} canEdit={canEdit} />}
     </SettingsSectionFrame>
+  );
+}
+
+/** Settings, Approval rules (M20). */
+export function SettingsApprovalRulesPage() {
+  const { t } = useSettingsTranslation();
+  const canEdit = usePermission('settings.edit');
+  return (
+    <div className="flex flex-col gap-6">
+      <PageHeader title={t('settings:approvals.title')} description={t('settings:approvals.description')} />
+      <ManageApprovalRules canEdit={canEdit} />
+    </div>
   );
 }
 

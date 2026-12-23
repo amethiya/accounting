@@ -1,0 +1,55 @@
+{
+  "tabs": { "home": "Home", "approvals": "Approvals", "bills": "Bills", "capture": "Add bill", "account": "Account" },
+  "actions": {
+    "retry": "Try again", "cancel": "Cancel", "back": "Back", "close": "Close", "signIn": "Sign in", "signOut": "Sign out",
+    "loadMore": "Show more", "change": "Change", "sharePdf": "Share PDF", "openFile": "Open"
+  },
+  "state": { "loading": "Loading…", "offlineTitle": "Can't reach the server", "offlineBody": "You are still signed in. Check your connection and try again.", "empty": "Nothing here yet" },
+  "signIn": {
+    "title": "Sign in", "email": "Email", "password": "Password", "code": "6-digit code", "codeHelp": "Enter the code from your authenticator app.",
+    "required": "Enter your email and password.", "codeRequired": "Enter the 6-digit code.",
+    "oneDevice": "You can be signed in on one device at a time. Signing in here signs you out on your computer.",
+    "ended": {
+      "signedOutElsewhere": "You were signed out because this account signed in somewhere else.",
+      "sessionExpired": "Your session has expired. Please sign in again.",
+      "sessionEnded": "Your session has ended. Please sign in again."
+    }
+  },
+  "testBuild": {
+    "server": "Server address", "serverHelp": "Test version only. The address of the computer running BooksERP, for example 192.168.1.5.",
+    "serverRequired": "Enter the server address, for example 192.168.1.5."
+  },
+  "workspace": {
+    "title": "Choose what to open", "firm": "Your firm: all clients", "companies": "Companies", "search": "Search companies",
+    "none": "This account has no company to open. Ask the person who invited you.", "pickCompany": "Choose a company to see its bills.", "choose": "Choose a company"
+  },
+  "home": {
+    "hello": "Hello, {{name}}", "waiting_one": "{{count}} document is waiting for your approval", "waiting_other": "{{count}} documents are waiting for your approval",
+    "waitingNone": "Nothing is waiting for your approval", "late_one": "{{count}} is late", "late_other": "{{count}} are late", "review": "Review now",
+    "toCollect": "To collect", "toPay": "To pay", "overdue": "{{amount}} overdue", "noOverdue": "Nothing overdue",
+    "cashBank": "Cash and bank", "overdrawn": "Overdrawn", "sales": "Sales this year", "dueThisWeek": "Bills due this week",
+    "billCount_one": "{{count}} bill", "billCount_other": "{{count}} bills"
+  },
+  "approvals": {
+    "waiting": "Waiting for me", "sent": "Sent by me", "emptyWaiting": "You're all caught up. New documents to approve will show here.", "emptySent": "Documents you send for approval will show here.",
+    "late": "Late", "from": "From {{name}}", "blocked": "Fix before approving", "check": "Please check",
+    "details": "Details", "willPost": "What this adds to the books", "debit": "Debit", "credit": "Credit", "note": "Reviewer's note",
+    "approve": "Approve", "return": "Send back", "approveTitle": "Approve and post?", "approveBody": "This posts to {{client}}'s books.", "approveConfirm": "Yes, approve",
+    "returnTitle": "Send back for changes", "returnLabel": "What needs to change?", "returnHint": "{{name}} will see this.", "returnRequired": "Write what needs to change.",
+    "approved": "Approved", "approvedNumber": "Approved as {{number}}", "returned": "Sent back", "failedRefreshed": "This page now shows the latest version.",
+    "unsure": "The connection dropped, so check the status below before trying again."
+  },
+  "bills": {
+    "toPay": "Bills to pay", "toCollect": "Invoices to collect", "search": "Search by name or number", "overdueOnly": "Overdue only", "noBills": "No bills match.", "noInvoices": "No invoices match.",
+    "due": "Due {{date}}", "noDue": "No due date", "draft": "Draft, no number yet", "supplier": "Supplier", "customer": "Customer", "date": "Date", "dueDate": "Due date", "supplierBill": "Supplier's bill no.",
+    "items": "Items", "quantityRate": "{{quantity}} {{unit}} × {{rate}}", "taxable": "Before tax", "tax": "Tax", "discount": "Discount", "roundOff": "Round-off", "total": "Total", "files": "Attached files",
+    "submit": "Send for approval", "submitTitle": "Send for approval?", "submitBody": "{{number}} will go to your reviewer. You can't edit it while they check it.", "thisDocument": "This document", "submitted": "Sent for approval", "shareUnavailable": "This phone can't share files."
+  },
+  "capture": {
+    "title": "Add a bill", "body": "Take a photo of a bill. We read the amount and date, and you finish the entry on the web.", "camera": "Take a photo", "gallery": "Choose a photo",
+    "uploading": "Uploading…", "uploaded": "Bill added. We're reading it now.", "mine": "Bills you added", "none": "Bills you add will show here.",
+    "cameraDenied": "Allow the camera for this app in your phone's settings, then try again.", "noTotal": "Amount not found",
+    "status": { "queued": "Waiting to be read", "processing": "Reading", "extracted": "Ready to finish on the web", "failed": "Couldn't read it. Enter it on the web.", "linked": "Entered in the books" }
+  },
+  "account": { "workspace": "Open now", "language": "Language", "version": "Version {{version}}", "signOutBody": "You'll need your password to sign in again.", "signOutTitle": "Sign out?", "noAccess": "Your role doesn't include this." }
+}

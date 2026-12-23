@@ -49,12 +49,6 @@
     "title": "Admin areas",
     "description": "Every area of the admin portal and what it is for.",
     "empty": "No admin areas available.",
-    "partners": {
-      "description": "Onboard and manage the accounting practices and resellers who offer the product under their own name.",
-      "bullet1": "Invite and approve new partners",
-      "bullet2": "See each partner's clients and usage",
-      "bullet3": "Suspend or reactivate a partner without touching client data"
-    },
     "branding": {
       "description": "Control how the product looks for each partner: logo, colours and wording.",
       "bullet1": "Upload a logo and pick brand colours for a partner",

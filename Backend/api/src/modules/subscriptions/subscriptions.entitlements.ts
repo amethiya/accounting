@@ -246,8 +246,10 @@ export async function assertCanReactivateCompany(client: PoolClient, companyId: 
   if (company && company.status !== 'active') await assertCanAddCompany(client, company.partner_id);
 }
 
-/** Before someone is invited to, or brought back into, a company or a CA firm. */
-export async function assertCanAddUser(client: PoolClient, scope: { kind: 'company' | 'ca_firm'; id: string }): Promise<void> {
+/** Before someone is invited to, or brought back into, a company, a CA firm or a partner. */
+export async function assertCanAddUser(client: PoolClient, scope: { kind: 'company' | 'ca_firm' | 'partner'; id: string }): Promise<void> {
+  // A partner's own people take no seat: plans count people in companies and CA firms only.
+  if (scope.kind === 'partner') return;
   const pair = await loadCover(client, scope.kind === 'company' ? { companyId: scope.id } : { caFirmId: scope.id });
   const blocked = blockingCover(pair, scope.kind === 'ca_firm');
   if (blocked) throw new AppError('SUBSCRIPTION_READ_ONLY', { state: blocked.state });

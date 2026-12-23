@@ -19,6 +19,7 @@ import { gstPeriodsRoutes } from './gst.periods.routes.js';
 import { gstPracticeRoutes } from './gst.practice.routes.js';
 import { gstSetoffRoutes } from './gst.setoff.routes.js';
 import * as controller from './gst.settings.controller.js';
+import './gst.year-end-check.js';
 import type { FastifyPluginAsyncZod } from '../../common/http.js';
 
 /**

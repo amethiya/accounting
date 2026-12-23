@@ -1,7 +1,10 @@
 import { Worker, type Job } from 'bullmq';
 
+import { pool } from '../../db/client.js';
 import { getMailer } from '../../lib/mailer.js';
+import { deliverEmail, markEmailFailed } from '../../modules/notifications/notifications.service.js';
 import { markReminderFailed, markReminderSent, shouldDeliverReminder } from '../../modules/reports/reports.reminders.public.js';
+import { shouldDeliverShare } from '../../modules/sales/share/sales.share.public.js';
 import { shouldDeliverInvitation } from '../../modules/users/users.invitations.public.js';
 import { QUEUE_NAMES, redisConnection, type MailJobData } from '../queues.js';
 
@@ -25,6 +28,17 @@ async function processMailJob(job: Job<MailJobData>): Promise<void> {
     await markReminderSent(data.companyId, data.reminderId);
     return;
   }
+  if (data.kind === 'notification') {
+    // T-2601: only alerts still waiting are sent, worded from the rows now.
+    await deliverEmail(pool, data.notificationIds, (message) => getMailer().send(message));
+    return;
+  }
+  if (data.kind === 'sales_share') {
+    // M23: nothing goes out for a link that was switched off (or never committed).
+    if (!(await shouldDeliverShare(data.companyId, data.shareId))) return;
+    await getMailer().send(data.message);
+    return;
+  }
   if (!(await shouldDeliverInvitation(data.invitationId, data.tokenHash))) return;
   await getMailer().send(data.message);
 }
@@ -35,6 +49,11 @@ export function startMailWorker(): Worker<MailJobData> {
   const worker = new Worker<MailJobData>(QUEUE_NAMES.mail, processMailJob, { connection: redisConnection });
   worker.on('failed', (job, err) => {
     console.error(`mail job ${job?.id ?? '?'} failed: ${err.name}`);
+    if (job?.data.kind === 'notification' && isLastAttempt(job)) {
+      markEmailFailed(pool, job.data.notificationIds).catch((e: unknown) =>
+        console.error(`mail job ${job.id ?? '?'}: could not mark the alerts failed: ${e instanceof Error ? e.name : 'error'}`),
+      );
+    }
     // T-1712 D6: after the final attempt a reminder is marked `failed` with the error name only.
     if (job?.data.kind === 'payment_reminder' && isLastAttempt(job)) {
       markReminderFailed(job.data.companyId, job.data.reminderId, err.name).catch((e: unknown) =>

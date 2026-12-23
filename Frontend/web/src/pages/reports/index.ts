@@ -11,3 +11,5 @@ export * from './DueDatesPage.js';
 export * from './FollowUpsPage.js';
 export * from './PartyStatementPage.js';
 export * from './CashFlowPage.js';
+export * from './ItrPackPage.js';
+export * from './TaxFilingSummaryPages.js';

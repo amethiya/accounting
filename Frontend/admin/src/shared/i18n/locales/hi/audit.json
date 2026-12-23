@@ -129,6 +129,7 @@
     "statement": "स्टेटमेंट",
     "numbering": "नंबरिंग",
     "reports": "रिपोर्ट",
+    "tds": "TDS और TCS",
     "plans": "प्लान और बिलिंग"
   },
   "entity": {
@@ -138,6 +139,7 @@
     "ca_firm": "CA फ़र्म",
     "ca_firm_client": "CA फ़र्म क्लाइंट",
     "brand": "ब्रांड",
+    "website_lead": "वेबसाइट अनुरोध",
     "user": "यूज़र",
     "user_invitation": "आमंत्रण",
     "user_role_assignment": "भूमिका असाइनमेंट",
@@ -185,6 +187,7 @@
     "rbac_role_revoked": "भूमिका हटाई गई",
     "rbac_role_permissions_changed": "भूमिका की अनुमतियाँ बदलीं",
     "tenancy_partner_created": "पार्टनर बनाया",
+    "tenancy_partner_onboarded": "पार्टनर फर्म जोड़ी",
     "tenancy_partner_updated": "पार्टनर बदला",
     "tenancy_ca_firm_created": "CA फ़र्म बनाई",
     "tenancy_ca_firm_updated": "CA फ़र्म बदली",
@@ -208,6 +211,8 @@
     "users_member_deactivated": "यूज़र निष्क्रिय किया",
     "users_member_reactivated": "यूज़र फिर सक्रिय किया",
     "gst_rule_added": "GST नियम जोड़ा",
+    "website_lead_status_changed": "वेबसाइट अनुरोध की स्थिति बदली",
+    "website_lead_deleted": "वेबसाइट अनुरोध हटाया गया",
     "plans_plan_created": "प्लान बना",
     "plans_plan_updated": "प्लान बदला",
     "plans_plan_status_changed": "प्लान बिक्री पर डाला या आर्काइव किया",

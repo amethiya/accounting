@@ -21,7 +21,7 @@ import * as rbacService from '../rbac/rbac.service.js';
 import type { MemberAssignment, ScopeRef } from '../rbac/rbac.service.js';
 import { assertCanAddUser } from '../subscriptions/subscriptions.entitlements.js';
 import { resolveFirmReach } from '../tenancy/tenancy.engagements.service.js';
-import { parseSort, toPaginated } from '../tenancy/tenancy.service.js';
+import { getPartnerInScope, parseSort, toPaginated } from '../tenancy/tenancy.service.js';
 
 /**
  * Company users and firm staff (T-0702). One implementation serves both scopes:
@@ -80,6 +80,12 @@ export function resolveCompanyScope(tenancy: TenancyContext, companyId: string):
 export async function resolveFirmScope(client: PoolClient, userId: string, tenancy: TenancyContext, firmId: string): Promise<MemberScope> {
   const firm = await resolveFirmReach(client, userId, tenancy, firmId);
   return { kind: 'ca_firm', id: firm.id, ref: { scopeType: 'ca_firm', scopeId: firm.id }, partnerId: firm.partnerId };
+}
+
+/** M44: a partner's own people. Platform staff, or someone acting as exactly this partner; anyone else gets 404. */
+export async function resolvePartnerScope(client: PoolClient, tenancy: TenancyContext, partnerId: string): Promise<MemberScope> {
+  const partner = await getPartnerInScope(client, tenancy, partnerId);
+  return { kind: 'partner', id: partner.id, ref: { scopeType: 'partner', scopeId: partner.id }, partnerId: partner.id };
 }
 
 // ------------------------------------------------------------------ reads

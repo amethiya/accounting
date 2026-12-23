@@ -47,6 +47,7 @@ export async function create(request: FastifyRequest, reply: FastifyReply): Prom
     await reply.status(HTTP_STATUS.OK).send({ document, warnings: document.issues.warnings });
     return;
   }
+  if (shouldPost) await reviewService.assertNoApprovalRule(policyCtxOf(ctx), DOC_TYPE, created.id);
   const warnings = shouldPost ? (await core.post(ctx, DOC_TYPE, created.id, { expectedVersion: 1 })).warnings : undefined;
   const document = await core.getDetail(ctx, created.id, DOC_TYPE);
   await reply.status(HTTP_STATUS.CREATED).send({ document, warnings: warnings ?? document.issues.warnings });
@@ -64,6 +65,7 @@ export async function update(request: FastifyRequest, reply: FastifyReply): Prom
   }
   if (shouldPost) await bankingReview.assertNotUnderReview(ctx, DOC_TYPE, id);
   await bankingReview.editDraft(ctx, DOC_TYPE, id, () => core.updateContraDraft(ctx, id, body, expectedVersion));
+  if (shouldPost) await reviewService.assertNoApprovalRule(policyCtxOf(ctx), DOC_TYPE, id);
   const warnings = shouldPost ? (await core.post(ctx, DOC_TYPE, id, { expectedVersion: expectedVersion + 1 })).warnings : undefined;
   const document = await core.getDetail(ctx, id, DOC_TYPE);
   await reply.status(HTTP_STATUS.OK).send({ document, warnings: warnings ?? document.issues.warnings });
@@ -75,6 +77,7 @@ export async function post(request: FastifyRequest, reply: FastifyReply): Promis
   const { id } = request.params as IdParams;
   await bankingReview.assertNotUnderReview(ctx, DOC_TYPE, id);
   await reviewService.assertDirectPostAllowed(policyCtxOf(ctx), DOC_TYPE);
+  await reviewService.assertNoApprovalRule(policyCtxOf(ctx), DOC_TYPE, id);
   const { warnings } = await core.post(ctx, DOC_TYPE, id, { expectedVersion: (request.body as BankingPostBody).expectedVersion });
   await reply.status(HTTP_STATUS.OK).send({ document: await core.getDetail(ctx, id, DOC_TYPE), warnings });
 }

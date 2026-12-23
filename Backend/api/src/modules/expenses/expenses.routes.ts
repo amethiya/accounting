@@ -1,6 +1,7 @@
 import { expensesDocumentsRoutes } from './expenses.documents.routes.js';
 import { expensesReceiptsRoutes } from './expenses.receipts.routes.js';
 import { expensesRecurringRoutes } from './expenses.recurring.routes.js';
+import './expenses.year-end-check.js';
 import type { FastifyPluginAsyncZod } from '../../common/http.js';
 
 /**

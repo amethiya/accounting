@@ -4,12 +4,14 @@ import { RequireAuth } from './RequireAuth.js';
 import { LoginPage } from '../../pages/auth/LoginPage.js';
 import { BrandEditorPage, BrandListPage, NewBrandPage } from '../../pages/branding/index.js';
 import { FeatureDirectoryPage } from '../../pages/feature-directory/index.js';
+import { NewPartnerPage, PartnerDetailPage, PartnerListPage } from '../../pages/partners/index.js';
 import { ComingSoonPage } from '../../pages/placeholder/ComingSoonPage.js';
 import { BillingSettingsPage, BillsPage, CustomerDetailPage, CustomersPage, PlanEditorPage, PlansPage } from '../../pages/plans/index.js';
 import { AuditLogPage } from '../../pages/platform/AuditLogPage.js';
 import { DataRetentionPage } from '../../pages/platform/DataRetentionPage.js';
 import { GstRulesPage } from '../../pages/platform/GstRulesPage.js';
 import { PlatformOverviewPage } from '../../pages/platform/PlatformOverviewPage.js';
+import { WebsiteLeadsPage } from '../../pages/platform/WebsiteLeadsPage.js';
 import { AppShell } from '../../widgets/app-shell/AppShell.js';
 
 const router = createBrowserRouter([
@@ -35,12 +37,10 @@ const router = createBrowserRouter([
       { path: 'plans/bills', element: <BillsPage /> },
       { path: 'plans/settings', element: <BillingSettingsPage /> },
       { path: 'plans/:planId', element: <PlanEditorPage /> },
-      {
-        path: 'partners',
-        element: (
-          <ComingSoonPage module="partners" />
-        ),
-      },
+      { path: 'partners', element: <PartnerListPage /> },
+      { path: 'partners/new', element: <NewPartnerPage /> },
+      { path: 'partners/:partnerId', element: <PartnerDetailPage /> },
+      { path: 'website-leads', element: <WebsiteLeadsPage /> },
       { path: 'branding', element: <BrandListPage /> },
       { path: 'branding/new', element: <NewBrandPage /> },
       { path: 'branding/:brandId', element: <BrandEditorPage /> },

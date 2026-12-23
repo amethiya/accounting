@@ -129,6 +129,7 @@
     "statement": "Statements",
     "numbering": "Numbering",
     "reports": "Reports",
+    "tds": "TDS and TCS",
     "plans": "Plans and billing"
   },
   "entity": {
@@ -138,6 +139,7 @@
     "ca_firm": "CA firm",
     "ca_firm_client": "CA firm client",
     "brand": "Brand",
+    "website_lead": "Website request",
     "user": "User",
     "user_invitation": "Invitation",
     "user_role_assignment": "Role assignment",
@@ -185,6 +187,7 @@
     "rbac_role_revoked": "Role removed",
     "rbac_role_permissions_changed": "Role permissions changed",
     "tenancy_partner_created": "Partner created",
+    "tenancy_partner_onboarded": "Partner firm signed up",
     "tenancy_partner_updated": "Partner edited",
     "tenancy_ca_firm_created": "CA firm created",
     "tenancy_ca_firm_updated": "CA firm edited",
@@ -208,6 +211,8 @@
     "users_member_deactivated": "User deactivated",
     "users_member_reactivated": "User reactivated",
     "gst_rule_added": "GST rule added",
+    "website_lead_status_changed": "Website request status changed",
+    "website_lead_deleted": "Website request deleted",
     "plans_plan_created": "Plan created",
     "plans_plan_updated": "Plan edited",
     "plans_plan_status_changed": "Plan put on sale or archived",

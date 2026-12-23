@@ -1,0 +1,131 @@
+{
+  "page": {
+    "title": "Loans",
+    "description": "Loans the business has taken, what is left to pay and when."
+  },
+  "tab": {
+    "loans": "Loans",
+    "due": "Due soon",
+    "interest": "Interest by year"
+  },
+  "kind": {
+    "business": "Business loan",
+    "personal": "Personal loan (only followed here)"
+  },
+  "status": {
+    "active": "Running",
+    "closed": "Paid off",
+    "all": "All"
+  },
+  "repaymentKind": {
+    "emi": "Instalment",
+    "prepayment": "Early payment"
+  },
+  "summary": {
+    "count": "Running loans",
+    "outstanding": "Left to pay",
+    "due": "Due in 30 days",
+    "overdue": "Overdue instalments"
+  },
+  "field": {
+    "name": "Loan name",
+    "kind": "Type",
+    "code": "Code",
+    "lender": "Lender",
+    "accountNumber": "Loan account number",
+    "principal": "Amount borrowed",
+    "annualRate": "Interest per year (%)",
+    "months": "Number of monthly instalments",
+    "emi": "Monthly instalment",
+    "startDate": "Loan date",
+    "firstDueDate": "First instalment on",
+    "secured": "Given against security",
+    "ledger": "Loan account in the books",
+    "receivedIn": "Money received in",
+    "notes": "Notes",
+    "outstanding": "Left to pay",
+    "paid": "Instalments paid",
+    "next": "Next instalment",
+    "status": "Status"
+  },
+  "hint": {
+    "principal": "For an older loan, enter what is still to be paid.",
+    "emi": "Leave blank to work it out.",
+    "ledger": "Leave blank to create one with this name.",
+    "receivedIn": "Pick this only if the money came in now and is not in your books yet."
+  },
+  "list": {
+    "new": "Add loan",
+    "search": "Search by name, lender or account number",
+    "emptyTitle": "No loans yet",
+    "emptyBody": "Add a loan to see its instalments and how much of each is interest."
+  },
+  "detail": {
+    "back": "All loans",
+    "edit": "Edit",
+    "interestPaid": "Interest paid so far",
+    "interestToCome": "Interest still to come",
+    "upcoming": "Instalments to come",
+    "noUpcoming": "Nothing left to pay",
+    "repayments": "Payments made",
+    "noRepayments": "No payments yet",
+    "rates": "Interest rate changes",
+    "receipt": "Money received",
+    "personalNote": "This is a personal loan. It is only followed here and never touches the company books."
+  },
+  "col": {
+    "number": "No.",
+    "dueDate": "Due on",
+    "interest": "Interest",
+    "principal": "Principal",
+    "amount": "Amount",
+    "charges": "Charges",
+    "balance": "Left after this",
+    "date": "Date",
+    "loan": "Loan",
+    "effectiveOn": "From",
+    "oldRate": "Old rate",
+    "newRate": "New rate",
+    "newEmi": "New instalment",
+    "opening": "At the start",
+    "borrowed": "Borrowed",
+    "closing": "At the end",
+    "overdue": "Overdue"
+  },
+  "repay": {
+    "emi": "Pay instalment",
+    "prepayment": "Pay early",
+    "title": "Record an instalment",
+    "earlyTitle": "Record an early payment",
+    "date": "Paid on",
+    "principal": "Principal part",
+    "interest": "Interest part",
+    "charges": "Late or other fees",
+    "from": "Paid from",
+    "splitHint": "Change the split if your bank statement shows a different one.",
+    "after": "After this payment",
+    "shorter": "Keep the instalment, finish sooner",
+    "smaller": "Keep the months, pay less each time",
+    "done": "Payment recorded",
+    "undo": "Undo",
+    "undoTitle": "Undo this payment?",
+    "undoBody": "Its accounting entry is cancelled and the loan goes back to how it was.",
+    "undone": "Payment undone"
+  },
+  "rate": {
+    "action": "Change rate",
+    "title": "Change the interest rate",
+    "effectiveOn": "New rate from",
+    "done": "Rate changed"
+  },
+  "due": {
+    "empty": "Nothing due in the next 30 days",
+    "intro": "Overdue instalments and everything due in the next 30 days."
+  },
+  "interest": {
+    "year": "Year",
+    "empty": "No loans in this year",
+    "total": "Total interest paid"
+  },
+  "what": "loans"
+}

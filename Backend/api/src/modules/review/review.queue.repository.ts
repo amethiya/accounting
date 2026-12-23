@@ -1,7 +1,7 @@
 import type { PoolClient } from 'pg';
 
-import { ITEM_COLUMNS, toItem, type ItemDbRow } from './review.repository.js';
-import type { ReviewItemRow } from './review.types.js';
+import { ITEM_COLUMNS, levelIsMine, toItem, type ItemDbRow } from './review.repository.js';
+import type { Approver, ReviewItemRow } from './review.types.js';
 import { escapeLike } from '../../lib/sql.js';
 
 /**
@@ -111,6 +111,7 @@ export async function listQueue(
   sort: { column: QueueSortColumn; dir: 'asc' | 'desc' },
   after: { value: string; id: string } | null,
   approveModules: string[],
+  approver: Approver,
   limit: number,
 ): Promise<QueueRow[]> {
   const p = new Params();
@@ -123,6 +124,8 @@ export async function listQueue(
     clauses.push(`(${col}, review_items.id) ${sort.dir === 'asc' ? '>' : '<'} (${p.add(after.value)}::${SORT_CAST[sort.column]}, ${p.add(after.id)}::uuid)`);
   }
   const approve = p.add(approveModules);
+  const owner = p.add(approver.isOwner);
+  const roles = p.add(approver.roleIds);
   const lim = p.add(limit);
   const { rows } = await client.query<QueueDbRow>(
     `WITH ${SLA_CTE(firm)},
@@ -136,7 +139,8 @@ export async function listQueue(
      SELECT page.*, c.name AS company_name, c.gstin AS company_gstin, u.full_name AS submitter_name,
             GREATEST(0, floor(extract(epoch FROM (now() - page.submitted_at)) / 3600))::int AS age_hours,
             (page.state = 'submitted' AND page.submitted_at < now() - make_interval(hours => (SELECT h FROM sla))) AS over_sla,
-            (page.state = 'submitted' AND page.module = ANY(${approve}::text[]) AND page.submitted_by <> ${me}::uuid AND page.created_by <> ${me}::uuid) AS can_approve
+            (page.state = 'submitted' AND page.module = ANY(${approve}::text[]) AND page.submitted_by <> ${me}::uuid AND page.created_by <> ${me}::uuid
+             AND ${levelIsMine('page', owner, roles, me)}) AS can_approve
        FROM page
        JOIN companies c ON c.id = page.company_id
        LEFT JOIN users u ON u.id = page.submitted_by

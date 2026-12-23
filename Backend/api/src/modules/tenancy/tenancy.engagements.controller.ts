@@ -1,5 +1,6 @@
 import type {
   AccessListQuery,
+  BulkClientsBody,
   CreateClientBody,
   EngagementListQuery,
   LinkClientBody,
@@ -8,6 +9,7 @@ import type {
 import type { FastifyReply, FastifyRequest } from 'fastify';
 import type { PoolClient } from 'pg';
 
+import { bulkCreateClients as runBulkCreateClients } from './tenancy.clients-bulk.service.js';
 import * as service from './tenancy.engagements.service.js';
 import type { Actor } from './tenancy.service.js';
 import type { AuthContext, TenancyContext } from '../../common/context.js';
@@ -48,6 +50,11 @@ export async function createClient(request: FastifyRequest<{ Params: FirmParams;
   const { pg, auth, tenancy } = requireCtx(request);
   const result = await service.createClient(pg, auth.userId, tenancy, request.params.firmId, request.body, actorFrom(request));
   return reply.status(HTTP_STATUS.CREATED).send(result);
+}
+
+export async function bulkCreateClients(request: FastifyRequest<{ Params: FirmParams; Body: BulkClientsBody }>, reply: FastifyReply) {
+  const { pg, auth, tenancy } = requireCtx(request);
+  return reply.status(HTTP_STATUS.OK).send(await runBulkCreateClients(pg, auth.userId, tenancy, request.params.firmId, request.body, actorFrom(request)));
 }
 
 export async function linkClient(request: FastifyRequest<{ Params: FirmParams; Body: LinkClientBody }>, reply: FastifyReply) {

@@ -95,7 +95,7 @@ async function queueInvitationMail(
 ): Promise<void> {
   const summary = await describeScope(client, { scopeType: scope.kind, scopeId: scope.id });
   const [inviter] = await authService.getUserBasics([inviterUserId]);
-  const roleNames = (await rbacService.getRolesByIds(client, row.roleIds)).map((role) => role.name);
+  const roleNames = (await rbacService.getRolesByIds(client, [...row.roleIds, ...(row.companion?.roleIds ?? [])])).map((role) => role.name);
   const message = renderInvitationEmail({
     to: row.email,
     token,
@@ -131,9 +131,20 @@ async function checkRoles(client: PoolClient, scope: MemberScope, actorUserId: s
 
 // ------------------------------------------------------------- mutations
 
-/** `POST …/invitations`. */
-export async function createInvitation(client: PoolClient, scope: MemberScope, actorUserId: string, body: CreateInvitationBody, actor: Actor): Promise<Invitation> {
+/**
+ * `POST …/invitations`. `companion` (M44, never from a request body) is the CA firm created together with a partner:
+ * accepting the partner invitation also grants these firm roles. The inviter must be able to grant them there too.
+ */
+export async function createInvitation(
+  client: PoolClient,
+  scope: MemberScope,
+  actorUserId: string,
+  body: CreateInvitationBody,
+  actor: Actor,
+  companion?: { firm: MemberScope; roleIds: string[] },
+): Promise<Invitation> {
   const roles = await checkRoles(client, scope, actorUserId, body.roleIds, INVITE_KEY);
+  if (companion) roles.push(...(await checkRoles(client, companion.firm, actorUserId, companion.roleIds, INVITE_KEY)));
 
   const pending = await repo.findPendingByEmail(client, scope.kind, scope.id, body.email);
   if (pending) throw new AppError('USERS_INVITATION_PENDING', { invitationId: pending.id });
@@ -158,6 +169,7 @@ export async function createInvitation(client: PoolClient, scope: MemberScope, a
     ttlHours: env.INVITE_TTL_HOURS,
     invitedUserId: user.id,
     invitedBy: actorUserId,
+    ...(companion ? { companion: { caFirmId: companion.firm.id, roleIds: companion.roleIds } } : {}),
   });
   if (!row) {
     // Lost a race with a concurrent identical invite.

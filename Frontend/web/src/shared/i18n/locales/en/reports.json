@@ -13,7 +13,8 @@
       "searchHint": "Try another word, such as the name of the book or register you want.",
       "none": "No reports available",
       "noneHint": "Your role has no reports yet. Ask the company owner if you need one."
-    }
+    },
+    "taxFilingHint": "What your accountant needs for the income-tax return."
   },
   "viewer": {
     "actions": "Report actions",
@@ -92,7 +93,8 @@
     "party": "Parties and outstanding",
     "registers": "Sales, purchase and expense registers",
     "inventory": "Inventory",
-    "banking": "Banking"
+    "banking": "Banking",
+    "tax_filing": "Tax-filing support"
   },
   "items": {
     "day_book": {
@@ -226,6 +228,14 @@
     "cheque_register": {
       "title": "Cheque register",
       "description": "Cheques issued and received with their status."
+    },
+    "statement_category_summary": {
+      "title": "Statement category summary",
+      "description": "Bank transactions totalled by the group you assigned."
+    },
+    "interest_charges_summary": {
+      "title": "Interest and charges summary",
+      "description": "Interest and bank charges paid, and interest received."
     }
   },
   "cashBook": {
@@ -310,7 +320,9 @@
       "profitLossPriorYears": "Previous years",
       "profitLossCurrentPeriod": "Current period",
       "openingDifference": "Difference in opening balances",
-      "stockChange": "Change in stock"
+      "stockChange": "Change in stock",
+      "profitLossTransferred": "Transferred to capital / reserves",
+      "profitLossAppropriation": "Profit & Loss Appropriation A/c"
     }
   },
   "pnl": {
@@ -1025,5 +1037,140 @@
     "classification": "Classification: standard (Q-RPT-03 A)",
     "helpLabel": "How cash is counted",
     "help": "Cash means cash plus bank balances, minus bank overdraft or cash credit. Moving money between cash and bank is not shown as a cash flow."
+  },
+  "itrPack": {
+    "title": "ITR working papers",
+    "description": "Download a year-end workbook to prepare the income-tax return. Filing is done on the Income Tax portal.",
+    "tile": "One Excel workbook for the year: final accounts, schedules, ledgers and summaries.",
+    "what": "the ITR working papers",
+    "year": "Financial year",
+    "assessmentYear": "AY {{year}}",
+    "books": "Books",
+    "sheets": "Sheets",
+    "final": "Final",
+    "provisional": "Provisional",
+    "finalBanner": "Final: year closed on {{date}} by {{name}}",
+    "provisionalBanner": "Provisional: this year is not closed",
+    "provisionalHint": "The workbook will be marked PROVISIONAL.",
+    "closeYear": "Close the year",
+    "noYear": "No financial year yet",
+    "noYearHint": "The first year appears when you post your first voucher.",
+    "sheetsTitle": "Sheets in the workbook",
+    "rows_one": "{{formatted}} row",
+    "rows_other": "{{formatted}} rows",
+    "always": "Always included",
+    "reason": {
+      "no_access": "You don't have access to this data.",
+      "no_data": "Nothing to show for this year.",
+      "too_large": "Too many entries, so only totals are included."
+    },
+    "interestTitle": "Interest and charges ledgers",
+    "interestHint": "These ledgers go on the Interest and charges sheet.",
+    "interestWhyLabel": "Why these?",
+    "interestWhy": "Picked by name, such as interest, bank charges or processing fee. Add or remove any ledger.",
+    "interestNone": "No ledger chosen, so this sheet will be left out.",
+    "download": "Download workbook",
+    "pickOne": "Tick at least one sheet to download.",
+    "confirmTitle": "Download the ITR working papers?",
+    "confirmBody": "This file contains the full year's books of {{company}}. Share it only with people who should see them.",
+    "downloaded": "Workbook downloaded",
+    "recentTitle": "Recent downloads",
+    "recentEmpty": "Nobody has downloaded this year's workbook yet.",
+    "section": {
+      "cover": {
+        "title": "Cover",
+        "description": "Business details, year and contents."
+      },
+      "profit_and_loss": {
+        "title": "Profit and loss",
+        "description": "Trading and profit and loss account for the year."
+      },
+      "balance_sheet": {
+        "title": "Balance sheet",
+        "description": "What the business owns and owes on the last day."
+      },
+      "trial_balance": {
+        "title": "Trial balance",
+        "description": "Opening, movement and closing of every ledger."
+      },
+      "schedules": {
+        "title": "Schedules",
+        "description": "Ledgers behind each balance sheet group."
+      },
+      "capital_accounts": {
+        "title": "Capital accounts",
+        "description": "Capital brought in, share of profit and drawings."
+      },
+      "debtors": {
+        "title": "Debtors",
+        "description": "Customers who owe money at year end."
+      },
+      "creditors": {
+        "title": "Creditors",
+        "description": "Suppliers to be paid at year end."
+      },
+      "expense_summary": {
+        "title": "Expenses",
+        "description": "Spending by category."
+      },
+      "interest_charges": {
+        "title": "Interest and charges",
+        "description": "Interest and bank charges paid, interest received."
+      },
+      "statement_summary": {
+        "title": "Bank statement summary",
+        "description": "Bank transactions by group."
+      },
+      "ledger_entries": {
+        "title": "Ledger entries",
+        "description": "Every entry of the year, ledger by ledger."
+      },
+      "year_end_record": {
+        "title": "Year-end record",
+        "description": "How the year was closed, or what is still open."
+      }
+    }
+  },
+  "ledgerSelect": {
+    "add": "Add a ledger",
+    "empty": "No other ledger matches",
+    "remove": "Remove {{name}}",
+    "reset": "Use suggested"
+  },
+  "taxFiling": {
+    "bankAccount": "Bank account",
+    "allBankAccounts": "All bank accounts",
+    "col": {
+      "group": "Group",
+      "linkedTo": "Linked to",
+      "transactions": "Transactions",
+      "posted": "Posted",
+      "payments": "Payments",
+      "receipts": "Receipts",
+      "net": "Net",
+      "ledger": "Ledger",
+      "ledgerGroup": "Ledger group",
+      "debit": "Debit",
+      "credit": "Credit"
+    },
+    "side": {
+      "purchase": "Money out",
+      "sales": "Money in"
+    },
+    "notLinked": "Not linked",
+    "notGrouped": "Not grouped",
+    "total": "Total",
+    "statementEmpty": "No bank transactions in this period",
+    "ledgers": "Ledgers included",
+    "ledgersSuggested": "Suggested by name",
+    "ledgersChosen_one": "{{count}} chosen",
+    "ledgersChosen_other": "{{count}} chosen",
+    "byName": "Ledgers were picked by name. Add or remove any that don't fit.",
+    "byChoice": "Showing the ledgers you chose.",
+    "paid": "Interest and charges paid",
+    "paidTotal": "Total paid",
+    "received": "Interest received",
+    "receivedTotal": "Total received",
+    "noLedgers": "No ledger here."
   }
 }

@@ -1,6 +1,6 @@
 ---
 tags: [module, backend, ai]
-status: not-started
+status: built
 ---
 
 # AI Assistant
@@ -23,7 +23,9 @@ status: not-started
 
 **Ships in Milestone M5** (PRD §9: "Inventory & warehouses, one-click BRS + cheque register, receipt scanning, AI assistant (guide level), dashboard KPIs" — 6–8 weeks indicative), alongside [[Banking]] and [[Inventory]] work, not alongside the other CA/platform-tier modules in M4.
 
-**Lives in:** not yet created — likely `Backend/api/src/modules/ai` per HANDOFF's Node-owns-everything design, reusing `pgvector` search that's plain SQL against the existing Postgres database.
+**Lives in:** `Backend/api/src/modules/assistant`, matching in `packages/shared/src/feature-registry/ask.ts`, screen `/ask`.
+
+**Built (T-5304):** Matches a question to the feature registry guides on the server, limited by the person's permissions. No pgvector: about 115 short guides need none. Nothing is stored. Not built from the PRD's v1: highlighting the steps on the target screen. **Feature record:** `docs/features/ai-assistant/v2.md`
 
 **Depends on:** [[RBAC]] (must only surface/guide to actions the caller's role permits), effectively read access across most modules (to ground answers), the same LLM/embedding infrastructure as [[Statement Engine]]'s "learning" categorization (worth checking with `architect` whether these should share infrastructure or stay separate)
 
@@ -31,7 +33,7 @@ status: not-started
 
 **Permission module key:** not yet defined — likely doesn't need its own module key if it strictly defers to the permissions of whatever it's guiding toward, worth an `architect` call when this phase starts.
 
-**Status:** Not started — PRD M5 / Phase 7 ("AI assistant, guide level, role-aware" per HANDOFF §8).
+**Status:** Built as Ask for help (T-5304), with a local stand-in instead of a language model.
 
 **Portal:** User Portal — PRD §4.16 scopes it to helping a user do their work; no admin-portal assistant in v1.
 

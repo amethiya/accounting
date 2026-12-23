@@ -25,6 +25,8 @@ export interface ApproveSummary {
   number: string | null;
   totalDebit: string | null;
   totalCredit: string | null;
+  /** Set when approving gives one of several approvals and is not the last: nothing posts yet. */
+  level?: { level: number; total: number; next: string } | null;
 }
 
 export interface ApproveReviewDialogProps {
@@ -42,6 +44,7 @@ export interface ApproveReviewDialogProps {
  */
 export function ApproveReviewDialog({ open, onOpenChange, summary, onConfirm }: ApproveReviewDialogProps) {
   const { t } = useReviewTranslation();
+  const level = summary.level ?? null;
   const confirmRef = useRef<HTMLButtonElement>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -73,8 +76,10 @@ export function ApproveReviewDialog({ open, onOpenChange, summary, onConfirm }: 
         }}
       >
         <DialogHeader>
-          <DialogTitle>{t('review:approve.title')}</DialogTitle>
-          <DialogDescription>{t('review:approve.postsTo', { client: summary.client })}</DialogDescription>
+          <DialogTitle>{level ? t('review:approve.levelTitle', { level: level.level, total: level.total }) : t('review:approve.title')}</DialogTitle>
+          <DialogDescription>
+            {level ? t('review:approve.levelBody', { client: summary.client, next: level.next }) : t('review:approve.postsTo', { client: summary.client })}
+          </DialogDescription>
         </DialogHeader>
         {error ? <Alert tone="danger" title={error} /> : null}
         <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-sm">
@@ -102,7 +107,7 @@ export function ApproveReviewDialog({ open, onOpenChange, summary, onConfirm }: 
             {t('common:actions.cancel')}
           </Button>
           <Button ref={confirmRef} type="button" loading={busy} onClick={() => void confirm()}>
-            {t('review:approve.confirm')}
+            {level ? t('review:approve.levelConfirm') : t('review:approve.confirm')}
           </Button>
         </DialogFooter>
       </DialogContent>

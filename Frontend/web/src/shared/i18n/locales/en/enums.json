@@ -216,7 +216,15 @@
     "inventory": "Inventory",
     "multi_godown": "Multiple godowns",
     "cost_centres": "Cost centres",
-    "projects": "Projects"
+    "projects": "Job costing (projects)",
+    "fixed_assets": "Fixed assets",
+    "loans": "Loans",
+    "crm": "Sales leads",
+    "payroll": "Payroll",
+    "procurement": "Procurement",
+    "manufacturing": "Manufacturing",
+    "pos": "Shop billing (POS)",
+    "multi_currency": "Foreign currency"
   },
   "paperSize": {
     "a4": "A4",
@@ -240,7 +248,8 @@
     "returned": "Returned",
     "approved": "Approved",
     "discarded": "Discarded",
-    "voided": "Voided"
+    "voided": "Voided",
+    "level_approved": "Approval given"
   },
   "stockMovementKind": {
     "transfer_out": "Transfer out",

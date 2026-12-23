@@ -157,7 +157,11 @@
       "tax": "Tax",
       "taxHint": "How the amounts include GST and where the supply is treated as made.",
       "notes": "Notes"
-    }
+    },
+    "costCentre": "Cost centre",
+    "noCostCentre": "None",
+    "inactiveCostCentre": "Inactive cost centre",
+    "costCentreHint": "The whole expense counts towards this branch, department or project."
   },
   "vendor": {
     "unregistered": "Unregistered",

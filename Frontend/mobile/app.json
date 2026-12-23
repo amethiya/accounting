@@ -1,0 +1,31 @@
+{
+  "expo": {
+    "name": "BooksERP",
+    "slug": "bookserp-mobile",
+    "version": "0.1.0",
+    "scheme": "bookserp",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "icon": "./assets/icon.png",
+    "android": {
+      "package": "com.bookserp.mobile",
+      "allowBackup": false,
+      "adaptiveIcon": { "foregroundImage": "./assets/adaptive-icon.png", "backgroundColor": "#2451D6" }
+    },
+    "ios": { "bundleIdentifier": "com.bookserp.mobile", "supportsTablet": false },
+    "web": { "bundler": "metro", "output": "single" },
+    "plugins": [
+      "expo-router",
+      "expo-localization",
+      ["expo-secure-store", { "configureAndroidBackup": true, "faceIDPermission": false }],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Take a photo of a bill to add it to your books.",
+          "photosPermission": "Choose a photo of a bill to add it to your books.",
+          "microphonePermission": false
+        }
+      ]
+    ]
+  }
+}

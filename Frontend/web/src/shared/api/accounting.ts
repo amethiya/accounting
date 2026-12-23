@@ -1,14 +1,18 @@
 import {
   accountingSettingsView,
+  carryForwardView,
   financialYearView,
   paginated,
   voucherDetailView,
   voucherSummaryView,
   voucherVersionView,
   voucherWriteView,
+  yearEndOverview,
 } from '@books/shared';
 import type {
   AccountingSettingsView,
+  CarryForwardView,
+  CloseYearBody,
   CreateVoucherBody,
   FinancialYearView,
   Paginated,
@@ -22,6 +26,7 @@ import type {
   VoucherSummaryView,
   VoucherVersionView,
   VoucherWriteView,
+  YearEndOverview,
 } from '@books/shared';
 import { z } from 'zod';
 
@@ -137,6 +142,26 @@ export function setPeriodLock(body: SetPeriodLockBody): Promise<AccountingSettin
   return send('PUT', '/accounting/settings/period-lock', body, accountingSettingsView);
 }
 
+// ---------------------------------------------------- year-end closing (T-2001, T-2002)
+
+const yearPath = (financialYearId: string) => `/accounting/financial-years/${financialYearId}`;
+
+export function getYearEndOverview(financialYearId: string): Promise<YearEndOverview> {
+  return get(`${yearPath(financialYearId)}/year-end`, yearEndOverview);
+}
+
+export function closeFinancialYear(financialYearId: string, body: CloseYearBody): Promise<YearEndOverview> {
+  return send('POST', `${yearPath(financialYearId)}/close`, body, yearEndOverview);
+}
+
+export function reopenFinancialYear(financialYearId: string, reason: string): Promise<YearEndOverview> {
+  return send('POST', `${yearPath(financialYearId)}/reopen`, { reason }, yearEndOverview);
+}
+
+export function getCarryForward(financialYearId: string): Promise<CarryForwardView> {
+  return get(`${yearPath(financialYearId)}/carry-forward`, carryForwardView);
+}
+
 /**
  * Query keys for the whole accounting area. `accountingKeys.all` is the root `QueryProvider`
  * clears on a company change and every write invalidates, because one voucher write changes the
@@ -148,6 +173,8 @@ export const accountingKeys = {
   voucher: (companyKey: string, id: string) => ['accounting', companyKey, 'voucher', id] as const,
   history: (companyKey: string, id: string) => ['accounting', companyKey, 'history', id] as const,
   years: (companyKey: string) => ['accounting', companyKey, 'years'] as const,
+  yearEnd: (companyKey: string, id: string) => ['accounting', companyKey, 'year-end', id] as const,
+  carryForward: (companyKey: string, id: string) => ['accounting', companyKey, 'carry-forward', id] as const,
   settings: (companyKey: string) => ['accounting', companyKey, 'settings'] as const,
   dayBook: (companyKey: string, query: object) => ['accounting', companyKey, 'day-book', query] as const,
   statement: (companyKey: string, ledgerId: string, query: object) =>

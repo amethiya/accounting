@@ -48,7 +48,7 @@ export interface ExportFile {
   disposition: 'attachment' | 'inline';
 }
 
-const XLSX_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+export const XLSX_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 
 /** Query strings reach a definition as strings; a JSON body may carry booleans and numbers for the same fields. */
 function normalise(params: Record<string, unknown>): Record<string, unknown> {
@@ -56,7 +56,7 @@ function normalise(params: Record<string, unknown>): Record<string, unknown> {
 }
 
 /** The requester's UI locale (`Accept-Language`), else the company default, else `en`. */
-async function localeOf(ctx: ReportCtx, header: string | undefined): Promise<string> {
+export async function localeOf(ctx: ReportCtx, header: string | undefined): Promise<string> {
   for (const part of (header ?? '').split(',')) {
     const primary = part.split(';')[0]?.trim().toLowerCase().split('-')[0];
     if (primary === 'en' || primary === 'hi') return primary;
@@ -64,7 +64,7 @@ async function localeOf(ctx: ReportCtx, header: string | undefined): Promise<str
   return settingsService.getDefaultLocale(ctx.client, ctx.companyId).catch(() => 'en');
 }
 
-function sheetModel(table: ReportTable, t: TFunction, headerLines: string[]): ReportSheetModel {
+export function sheetModel(table: ReportTable, t: TFunction, headerLines: string[]): ReportSheetModel {
   return {
     headerLines,
     sheetName: t('header.sheetName'),

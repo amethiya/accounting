@@ -4,6 +4,7 @@ import './inventory.guards.js';
 import { inventoryItemsRoutes } from './inventory.items.routes.js';
 import { inventoryStockRoutes } from './inventory.stock.routes.js';
 import { closingStockValue, openingStockValue } from './inventory.valuation.service.js';
+import './inventory.year-end-check.js';
 import type { FastifyPluginAsyncZod } from '../../common/http.js';
 import { registerPeriodicStockValuer } from '../accounting/accounting.service.js';
 

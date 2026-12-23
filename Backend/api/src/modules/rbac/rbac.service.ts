@@ -372,6 +372,11 @@ export async function getRolesByIds(client: PoolClient, roleIds: string[]): Prom
   return rbacRepository.getRolesByIdsTx(client, roleIds);
 }
 
+/** M20: every role that exists for a scope type (platform-owned plus `partnerId`'s custom ones) with its permission keys. */
+export async function listRolesWithKeys(client: PoolClient, scopeType: ScopeType, partnerId: string | null): Promise<{ role: RoleRow; permissionKeys: string[] }[]> {
+  return rbacRepository.listRolesForScopeType(client, scopeType, partnerId);
+}
+
 export interface AssignableRoleRow {
   role: RoleRow;
   assignable: boolean;

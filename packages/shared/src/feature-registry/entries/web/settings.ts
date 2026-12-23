@@ -157,12 +157,13 @@ export const settingsEntries: FeatureEntry[] = [
     en: {
       title: 'Printing',
       description: 'How documents look when printed or sent as PDF: logo, bank details, terms and footer.',
-      synonyms: ['invoice print settings', 'bank details on invoice', 'terms on invoice', 'invoice layout', 'paper size', 'invoice logo', 'print settings'],
+      synonyms: ['invoice print settings', 'bank details on invoice', 'terms on invoice', 'invoice layout', 'paper size', 'invoice logo', 'print settings', 'upi id', 'upi qr code', 'qr code on invoice', 'scan to pay'],
       guide: {
         steps: [
           'Open Settings, then Printing.',
           'Choose the Paper size and whether to Show the company logo.',
           'Turn on Show bank details and pick the Bank account to show.',
+          'Type your UPI ID under Payment to print a scan-to-pay code on unpaid invoices.',
           'Type Terms and conditions and Footer text.',
           'Choose Save changes.',
         ],
@@ -172,12 +173,13 @@ export const settingsEntries: FeatureEntry[] = [
     hi: {
       title: 'प्रिंटिंग',
       description: 'प्रिंट या PDF में दस्तावेज़ कैसे दिखें: लोगो, बैंक विवरण, शर्तें और फ़ुटर।',
-      synonyms: ['इनवॉइस प्रिंट', 'invoice print settings', 'bank details invoice par', 'print setting'],
+      synonyms: ['इनवॉइस प्रिंट', 'invoice print settings', 'bank details invoice par', 'print setting', 'upi id', 'यूपीआई कोड', 'qr code on invoice', 'scan to pay'],
       guide: {
         steps: [
           'Settings खोलें, फिर Printing।',
           'Paper size चुनें और तय करें कि Show the company logo चाहिए या नहीं।',
           'Show bank details चालू करें और दिखाने वाला Bank account चुनें।',
+          'बिना भुगतान वाले इनवॉइस पर स्कैन कोड छापने के लिए भुगतान में अपनी UPI ID लिखें।',
           'Terms and conditions और Footer text लिखें।',
           'Save changes दबाएँ।',
         ],
@@ -216,6 +218,40 @@ export const settingsEntries: FeatureEntry[] = [
           'पूछे जाने पर बदलाव की पुष्टि करें।',
         ],
         tips: ['Inherit का मतलब कंपनी की नीति लागू है।', 'Currently applies कॉलम में लागू नीति दिखती है।'],
+      },
+    },
+  }),
+  e({
+    id: 'web.settings.approvalRules',
+    route: '/settings/approval-rules',
+    allOf: SV,
+    related: ['web.settings.review', 'web.home.approvals'],
+    en: {
+      title: 'Approval rules',
+      description: 'Ask for one or more approvals, by amount and document type, before a document posts.',
+      synonyms: ['approval levels', 'two level approval', 'approval limit', 'approval chain', 'payment approval limit'],
+      guide: {
+        steps: [
+          'Open Settings, then Approval rules.',
+          'Choose New rule and give it a name.',
+          'Pick the document type and the amounts it covers.',
+          'Add one role per level, in the order they approve, then save.',
+        ],
+        tips: ['Each level needs a different person.', 'Documents already waiting keep the levels they were submitted with.'],
+      },
+    },
+    hi: {
+      title: 'मंज़ूरी नियम',
+      description: 'दस्तावेज़ पोस्ट होने से पहले राशि और प्रकार के अनुसार एक या अधिक मंज़ूरियाँ माँगें।',
+      synonyms: ['मंज़ूरी के स्तर', 'approval level', 'do level ki manzoori', 'approval limit'],
+      guide: {
+        steps: [
+          'सेटिंग खोलें, फिर मंज़ूरी नियम।',
+          'नया नियम चुनें और उसे नाम दें।',
+          'दस्तावेज़ प्रकार और राशि सीमा चुनें।',
+          'हर स्तर के लिए क्रम से एक भूमिका जोड़ें, फिर सहेजें।',
+        ],
+        tips: ['हर स्तर पर अलग व्यक्ति चाहिए।', 'पहले से प्रतीक्षा में दस्तावेज़ अपने पुराने स्तर रखते हैं।'],
       },
     },
   }),

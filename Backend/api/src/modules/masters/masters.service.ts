@@ -1,9 +1,10 @@
-import type { Paginated, PartyType } from '@books/shared';
+import type { CostCentreResponse, CreateCostCentreBody, ListCostCentresQuery, Paginated, PartyType, UpdateCostCentreBody } from '@books/shared';
 import { Decimal } from 'decimal.js';
 import type { PoolClient } from 'pg';
 
 import * as bankAccountsRepo from './masters.bank-accounts.repository.js';
 import type { CreateBankAccountBody, BankAccountResponse, ListBankAccountsQuery, UpdateBankAccountBody } from './masters.bank-accounts.schema.js';
+import * as costCentresRepo from './masters.cost-centres.repository.js';
 import * as expenseCategoriesRepo from './masters.expense-categories.repository.js';
 import type { CreateExpenseCategoryBody, ExpenseCategoryResponse, ListExpenseCategoriesQuery, UpdateExpenseCategoryBody } from './masters.expense-categories.schema.js';
 import * as hsnCodesRepo from './masters.hsn-codes.repository.js';
@@ -85,6 +86,7 @@ type UniqueReason =
   | 'MASTERS_BANK_ACCOUNT_LEDGER_NAME_TAKEN'
   | 'MASTERS_TAX_RATE_NAME_TAKEN'
   | 'MASTERS_HSN_CODE_TAKEN'
+  | 'MASTERS_COST_CENTRE_NAME_TAKEN'
   | 'MASTERS_EXPENSE_CATEGORY_NAME_TAKEN'
   | 'MASTERS_EXPENSE_CATEGORY_LEDGER_NAME_TAKEN';
 
@@ -781,8 +783,15 @@ export async function getItemsByIds(client: PoolClient, companyId: string, ids: 
   return itemsRepo.findItemsByIds(client, companyId, [...new Set(ids)]);
 }
 
-export async function createItem(client: PoolClient, companyId: string, body: CreateItemBody, actor: Actor): Promise<ItemRecord> {
-  assertItemHsnRule(body.itemType, body.hsnCode);
+/** `opts.allowMissingHsn`: old books often carry no HSN (M15 import). The item is created and the next edit asks for it. */
+export async function createItem(
+  client: PoolClient,
+  companyId: string,
+  body: CreateItemBody,
+  actor: Actor,
+  opts: { allowMissingHsn?: boolean } = {},
+): Promise<ItemRecord> {
+  if (body.hsnCode || !opts.allowMissingHsn) assertItemHsnRule(body.itemType, body.hsnCode);
   if (body.taxRateId) {
     const rate = await taxRatesRepo.findTaxRateById(client, companyId, body.taxRateId);
     if (!rate) throw new AppError('MASTERS_TAX_RATE_NOT_FOUND');
@@ -883,13 +892,20 @@ function toStockItem(r: itemsRepo.ItemRow): StockItem {
   };
 }
 
-export async function updateItem(client: PoolClient, companyId: string, id: string, body: UpdateItemBody, actor: Actor): Promise<ItemRecord> {
+export async function updateItem(
+  client: PoolClient,
+  companyId: string,
+  id: string,
+  body: UpdateItemBody,
+  actor: Actor,
+  opts: { allowMissingHsn?: boolean } = {},
+): Promise<ItemRecord> {
   const existing = await itemsRepo.findItemById(client, companyId, id);
   if (!existing) throw new AppError('MASTERS_ITEM_NOT_FOUND');
 
   const effectiveItemType = body.itemType ?? existing.itemType;
   const effectiveHsnCode = body.hsnCode !== undefined ? body.hsnCode : existing.hsnCode;
-  assertItemHsnRule(effectiveItemType, effectiveHsnCode);
+  if (effectiveHsnCode || !opts.allowMissingHsn) assertItemHsnRule(effectiveItemType, effectiveHsnCode);
 
   if (body.taxRateId) {
     const rate = await taxRatesRepo.findTaxRateById(client, companyId, body.taxRateId);
@@ -1330,6 +1346,66 @@ export async function setExpenseCategoryStatus(client: PoolClient, companyId: st
   return updated;
 }
 
+// ---------------------------------------------------------------- cost_centres (M21)
+
+const COST_CENTRE_SORT: Record<string, string> = { name: 'name', code: 'code', createdAt: 'created_at' };
+
+export async function listCostCentres(client: PoolClient, companyId: string, query: ListCostCentresQuery): Promise<Paginated<CostCentreResponse>> {
+  const { column, dir } = parseSort(query.sort, COST_CENTRE_SORT, 'name');
+  const { rows, total } = await costCentresRepo.listCostCentres(client, {
+    companyId,
+    status: query.status,
+    search: query.search ?? null,
+    page: query.page,
+    pageSize: query.pageSize,
+    sortColumn: column as 'name' | 'code' | 'created_at',
+    sortDir: dir,
+  });
+  return toPaginated(rows, total, query.page, query.pageSize);
+}
+
+export async function getCostCentre(client: PoolClient, companyId: string, id: string): Promise<CostCentreResponse> {
+  const [row] = await costCentresRepo.findCostCentresByIds(client, companyId, [id]);
+  if (!row) throw new AppError('MASTERS_COST_CENTRE_NOT_FOUND');
+  return row;
+}
+
+const costCentreGuarded = <T>(run: () => Promise<T>): Promise<T> => uniqueGuarded(run, 'MASTERS_COST_CENTRE_NAME_TAKEN', ['name']);
+
+export async function createCostCentre(client: PoolClient, companyId: string, body: CreateCostCentreBody, actor: Actor): Promise<CostCentreResponse> {
+  const created = await costCentreGuarded(() => costCentresRepo.insertCostCentre(client, companyId, body.name, body.code ?? null));
+  await auditMaster(client, companyId, actor, AUDIT_ACTIONS.MASTER_CREATED, 'cost_centre', created.id, { name: created.name });
+  return created;
+}
+
+export async function updateCostCentre(client: PoolClient, companyId: string, id: string, body: UpdateCostCentreBody, actor: Actor): Promise<CostCentreResponse> {
+  const current = await getCostCentre(client, companyId, id);
+  const updated = await costCentreGuarded(() =>
+    costCentresRepo.updateCostCentre(client, companyId, id, {
+      name: body.name ?? current.name,
+      code: body.code === undefined ? current.code : body.code,
+      status: current.status,
+    }),
+  );
+  if (!updated) throw new AppError('MASTERS_COST_CENTRE_NOT_FOUND');
+  await auditMaster(client, companyId, actor, AUDIT_ACTIONS.MASTER_UPDATED, 'cost_centre', id, { patch: body });
+  return updated;
+}
+
+/** An inactive cost centre keeps its history and its budgets; it can no longer be put on a new entry. */
+export async function setCostCentreStatus(client: PoolClient, companyId: string, id: string, status: MasterStatusValue, actor: Actor): Promise<CostCentreResponse> {
+  const { name, code } = await getCostCentre(client, companyId, id);
+  const updated = await costCentresRepo.updateCostCentre(client, companyId, id, { name, code, status });
+  if (!updated) throw new AppError('MASTERS_COST_CENTRE_NOT_FOUND');
+  await auditMaster(client, companyId, actor, AUDIT_ACTIONS.MASTER_STATUS_CHANGED, 'cost_centre', id, { status });
+  return updated;
+}
+
+/** By id, any status, for modules that tag or report by cost centre. Read-only. */
+export async function getCostCentresByIds(client: PoolClient, companyId: string, ids: string[]): Promise<costCentresRepo.CostCentreRow[]> {
+  return costCentresRepo.findCostCentresByIds(client, companyId, ids);
+}
+
 // ----------------------------------------------------- default provisioning
 
 export interface ProvisionCounts {
@@ -1423,6 +1499,13 @@ export async function listPartiesWithLedgers(client: PoolClient, companyId: stri
   return partiesRepo.listWithLedgers(client, companyId, partyId);
 }
 
+/** T-4901: name, PAN, ledger and active flag of each party, for the tds module. Read-only; absent ids are simply missing. */
+export type PartyTaxIdentity = partiesRepo.PartyTaxIdentityRow;
+
+export async function getPartyTaxIdentities(client: PoolClient, companyId: string, partyIds: string[]): Promise<PartyTaxIdentity[]> {
+  return partiesRepo.listTaxIdentities(client, companyId, partyIds);
+}
+
 /** The control ledger of each party, for a module that posts against a party. Read-only; absent ids are simply missing. */
 export async function getPartyPostingTargets(client: PoolClient, companyId: string, partyIds: string[]): Promise<PartyPostingTarget[]> {
   return partiesRepo.findPostingTargets(client, companyId, partyIds);
@@ -1480,6 +1563,16 @@ export async function listReportLedgers(client: PoolClient, companyId: string, i
 
 export async function listReportGroups(client: PoolClient, companyId: string): Promise<ReportGroup[]> {
   return ledgerGroupsRepo.listReportGroups(client, companyId);
+}
+
+/** M15: every item (active and inactive) by name, so an import can match the ones that exist. Read-only. */
+export async function listAllItems(client: PoolClient, companyId: string): Promise<ItemRecord[]> {
+  return itemsRepo.listAllItems(client, companyId);
+}
+
+/** M15: every active tax rate. Read-only. */
+export async function listActiveTaxRates(client: PoolClient, companyId: string): Promise<Array<{ id: string; rate: string }>> {
+  return taxRatesRepo.listActiveRates(client, companyId);
 }
 
 export type ReportParty = partiesRepo.ReportPartyRow;

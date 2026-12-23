@@ -1,0 +1,309 @@
+{
+  "page": {
+    "title": "Tasks",
+    "description": "Your firm's work and due dates. Clients never see this."
+  },
+  "tab": {
+    "tasks": "Tasks",
+    "clients": "Every client",
+    "repeating": "Repeating work"
+  },
+  "what": {
+    "task": "this task",
+    "tasks": "tasks",
+    "clients": "clients",
+    "rules": "repeating work"
+  },
+  "status": {
+    "pending": "To do",
+    "in_progress": "In progress",
+    "done": "Done"
+  },
+  "priority": {
+    "low": "Low",
+    "normal": "Normal",
+    "high": "High"
+  },
+  "priorityChip": {
+    "low": "Low priority",
+    "high": "High priority"
+  },
+  "frequency": {
+    "monthly": "Every month",
+    "quarterly": "Every quarter",
+    "yearly": "Every year"
+  },
+  "due": {
+    "none": "No due date",
+    "overdue": "Overdue",
+    "soon": "Due soon"
+  },
+  "ownWork": "Firm's own work",
+  "unassigned": "Unassigned",
+  "people": {
+    "me": "{{name}} (you)",
+    "open_one": "{{count}} open task",
+    "open_other": "{{count}} open tasks",
+    "none": "No one in your firm can take this task."
+  },
+  "action": {
+    "new": "Add task",
+    "create": "Add task",
+    "delete": "Delete",
+    "menu": "Actions for {{name}}",
+    "take": "Take it",
+    "takeNamed": "Take {{title}}",
+    "to": {
+      "in_progress": "Start",
+      "done": "Mark done",
+      "pending": "Reopen"
+    },
+    "toNamed": {
+      "in_progress": "Start {{title}}",
+      "done": "Mark {{title}} as done",
+      "pending": "Reopen {{title}}"
+    }
+  },
+  "toast": {
+    "created": "Task added",
+    "saved": "Task saved",
+    "deleted": "Task deleted",
+    "taken": "The task is now yours",
+    "conflict": "Someone else changed this task just now. You are seeing the latest version, so make your change again.",
+    "status": {
+      "in_progress": "Task started",
+      "done": "Task done",
+      "pending": "Task reopened"
+    }
+  },
+  "delete": {
+    "title": "Delete this task?",
+    "body": "It disappears from every list and cannot be brought back.",
+    "repeatingBody": "It disappears from every list, and the repeating work will not create it again for this period."
+  },
+  "form": {
+    "newTitle": "Add a task",
+    "newDescription": "Say what has to be done, for whom and by when.",
+    "editTitle": "Task",
+    "readOnly": "Only a manager or the person who created this task can change its details.",
+    "title": "What has to be done",
+    "titlePlaceholder": "For example, reconcile the bank account",
+    "titleInvalid": "Enter {{min}} to {{max}} characters.",
+    "client": "Client",
+    "clientHint": "Leave empty for your firm's own work. This cannot be changed later.",
+    "clientEmpty": "No client found.",
+    "period": "For the period",
+    "status": "Status",
+    "statusIs": "Status: {{status}}",
+    "assignee": "Who does it",
+    "assigneeHint": "Only people who can work on this client are listed.",
+    "assigneeHintSelf": "A manager can give this task to someone else.",
+    "due": "Due date",
+    "duePast": "The due date cannot be in the past.",
+    "priority": "Priority",
+    "notes": "Notes",
+    "notesHint": "Do not write passwords here.",
+    "createdBy": "Created by {{name}} on {{when}}.",
+    "completed": "Done on {{when}}."
+  },
+  "stat": {
+    "mine": {
+      "label": "My open tasks",
+      "hint": "Given to you and not done"
+    },
+    "overdue": {
+      "label": "Overdue",
+      "hint": "Past the due date"
+    },
+    "soon": {
+      "label": "Due soon",
+      "hint": "Due today or in the next {{days}} days"
+    },
+    "unassigned": {
+      "label": "Unassigned",
+      "hint": "Nobody is doing these yet"
+    }
+  },
+  "view": {
+    "label": "View",
+    "board": "Board",
+    "list": "List"
+  },
+  "filter": {
+    "search": "Search tasks or clients",
+    "client": "Client",
+    "clientPlaceholder": "All clients",
+    "clientUnknown": "Selected client",
+    "assignee": "Who does it",
+    "anyone": "Anyone",
+    "me": "Me",
+    "personUnknown": "Selected person",
+    "priority": "Priority",
+    "anyPriority": "Any priority",
+    "open": "Not done",
+    "due": {
+      "overdue": "Overdue",
+      "soon": "Due within {{days}} days"
+    }
+  },
+  "board": {
+    "empty": {
+      "pending": "Nothing waiting to be started.",
+      "in_progress": "Nothing in progress.",
+      "done": "Nothing finished yet."
+    }
+  },
+  "list": {
+    "loadMore": "Load more",
+    "shown": "Showing {{shown}} of {{total}}"
+  },
+  "empty": {
+    "filtered": "No tasks match these filters.",
+    "open": "No open tasks",
+    "done": "No finished tasks yet",
+    "hint": "Add a task and give it a due date, so nothing is forgotten."
+  },
+  "col": {
+    "task": "Task",
+    "client": "Client",
+    "due": "Due",
+    "assignee": "Who does it",
+    "status": "Status",
+    "priority": "Priority"
+  },
+  "clients": {
+    "noGstin": "No GSTIN",
+    "noDates": "No due dates set",
+    "noTasks": "Nothing planned",
+    "noStaff": "Nobody",
+    "search": "Search by client name or GSTIN",
+    "count_one": "{{count}} client",
+    "count_other": "{{count}} clients",
+    "orderLabel": "Order",
+    "order": {
+      "urgency": "Most urgent first",
+      "name": "By name"
+    },
+    "card": {
+      "overdue": {
+        "label": "Clients with overdue work",
+        "hint": "At least one due date missed"
+      },
+      "soon": {
+        "label": "Clients with work due soon",
+        "hint": "Something is due within {{days}} days"
+      },
+      "unassigned": {
+        "label": "Clients with unassigned work",
+        "hint": "Work that nobody has taken"
+      },
+      "none": {
+        "label": "Clients with nothing planned",
+        "hint": "No open task, so check they are not forgotten"
+      }
+    },
+    "col": {
+      "next": "Next due",
+      "overdue": "Overdue",
+      "soon": "Due soon",
+      "open": "Open tasks",
+      "unassigned": "Unassigned",
+      "done": "Done this month",
+      "review": "To review",
+      "requests": "Open requests",
+      "staff": "Staff"
+    },
+    "action": {
+      "tasks": "See tasks",
+      "books": "Open books"
+    },
+    "empty": {
+      "title": "No clients yet",
+      "hint": "Clients you are assigned to appear here.",
+      "filtered": "No clients match.",
+      "card": "No client is in this group right now."
+    }
+  },
+  "rule": {
+    "intro": "Set up a job once and the tasks for each client appear on their own, a few days before they are due.",
+    "new": "Add repeating work",
+    "create": "Add repeating work",
+    "newTitle": "Add repeating work",
+    "newDescription": "One task is created for each client, every time it comes due.",
+    "editTitle": "Change repeating work",
+    "editDescription": "Changes apply to tasks created from now on. Tasks that already exist stay as they are.",
+    "titlePlaceholder": "For example, monthly bookkeeping",
+    "frequency": "How often",
+    "dueDay": "Due on day",
+    "dueDayInvalid": "Enter a day from 1 to 31.",
+    "offset": "In which month",
+    "offsetSame": {
+      "monthly": "The same month",
+      "quarterly": "The quarter's last month",
+      "yearly": "March, the last month"
+    },
+    "offsetAfter_one": "{{count}} month after",
+    "offsetAfter_other": "{{count}} months after",
+    "preview": "Next one: {{period}}, due {{due}}.",
+    "previewWaiting": "Enter the due day to see the next date.",
+    "appliesTo": "For which clients",
+    "applies": {
+      "all": {
+        "label": "Every client",
+        "hint": "New clients are included on their own."
+      },
+      "gst": {
+        "label": "Clients with a GSTIN",
+        "hint": "Registered for GST, now or later."
+      },
+      "selected": {
+        "label": "Chosen clients",
+        "hint": "Only the ones you pick."
+      }
+    },
+    "companies": "Clients",
+    "companiesPlaceholder": "Search and add a client",
+    "companiesRequired": "Choose at least one client.",
+    "companiesChosen_one": "{{count}} client chosen",
+    "companiesChosen_other": "{{count}} clients chosen",
+    "removeCompany": "Remove {{name}}",
+    "assignTo": "Who does it",
+    "assign": {
+      "none": "Leave unassigned",
+      "client_staff": "The client's staff member",
+      "person": "One person"
+    },
+    "assignStaffHint": "Stays unassigned when a client has no staff member, or more than one.",
+    "person": "Person",
+    "personPlaceholder": "Choose a person",
+    "assigneeRequired": "Choose who does it.",
+    "leadDays": "Show the task this many days before",
+    "leadDaysHint": "Counted back from the due date.",
+    "leadDaysInvalid": "Enter 1 to {{max}} days.",
+    "notesHint": "Copied to every task. Do not write passwords here.",
+    "saved": "Repeating work saved",
+    "savedWithTasks_one": "Saved. {{count}} task created now.",
+    "savedWithTasks_other": "Saved. {{count}} tasks created now.",
+    "pause": "Pause",
+    "resume": "Resume",
+    "paused": "Paused. No new tasks will be created.",
+    "resumed": "Running again",
+    "on": "Running",
+    "off": "Paused",
+    "deleted": "Repeating work deleted",
+    "deleteTitle": "Delete {{title}}?",
+    "deleteBody": "No new tasks will be created. Tasks that already exist stay.",
+    "suggestions": "GST returns you may want to add",
+    "suggestionsHint": "Due days come from the GST rules kept in this system. Use the quarterly ones for clients who file every quarter.",
+    "suggestion": "{{title}}, {{frequency}}, by day {{day}}",
+    "empty": "No repeating work yet",
+    "emptyHint": "Add the jobs you do for clients every month, quarter or year.",
+    "col": {
+      "work": "Work",
+      "frequency": "How often",
+      "clients": "Clients",
+      "assign": "Who does it",
+      "next": "Next due"
+    }
+  }
+}

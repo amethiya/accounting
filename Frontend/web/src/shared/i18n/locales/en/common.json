@@ -90,5 +90,27 @@
     }
   },
   "yes": "Yes",
-  "no": "No"
+  "no": "No",
+  "record": {
+    "versionConflict": "Someone else changed this record. The latest version is loaded now.",
+    "reason": "Reason",
+    "saved": "Saved",
+    "none": "None",
+    "searchParty": "Search by name",
+    "noMatch": "No match found",
+    "addRow": "Add row",
+    "removeRow": "Remove row",
+    "viewVoucher": "View entry",
+    "actions": "Actions",
+    "disabledTitle": "{{name}} is switched off",
+    "disabledBody": "Turn it on under Settings, Features to start using it. Nothing is lost when it is off.",
+    "openFeatures": "Open Features",
+    "item": "Item",
+    "searchItem": "Search items",
+    "quantity": "Quantity",
+    "rate": "Rate",
+    "state": "State",
+    "pickState": "Choose a state",
+    "total": "Total"
+  }
 }

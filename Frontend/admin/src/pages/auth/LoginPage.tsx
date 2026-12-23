@@ -2,7 +2,7 @@ import { BarChart3, ShieldCheck, Layers } from 'lucide-react';
 import { useState } from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 
-import { CredentialsForm, useLoginFlow } from '../../features/login/index.js';
+import { CredentialsForm, ScopeChooser, useLoginFlow } from '../../features/login/index.js';
 import { LanguageSelect } from '../../features/switch-language/index.js';
 import { useBrandMeta, useTheme } from '../../shared/hooks/useTheme.js';
 import { useAppTranslation } from '../../shared/i18n/index.js';
@@ -92,18 +92,25 @@ export function LoginPage() {
 
           <Card>
             <CardHeader>
-              <CardTitle>{flow.needsMfaCode ? t('auth:signIn.mfaTitle') : t('auth:signIn.title')}</CardTitle>
+              <CardTitle>{flow.scopes ? t('auth:chooseScope.title') : flow.needsMfaCode ? t('auth:signIn.mfaTitle') : t('auth:signIn.title')}</CardTitle>
               <CardDescription>
-                {flow.needsMfaCode ? t('auth:signIn.mfaDescription') : t('brand:loginSubheadline')}
+                {flow.scopes ? t('auth:chooseScope.description') : flow.needsMfaCode ? t('auth:signIn.mfaDescription') : t('brand:loginSubheadline')}
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <CredentialsForm
-                needsMfaCode={flow.needsMfaCode}
-                onSubmit={flow.submit}
-                isSubmitting={flow.isSubmitting}
-                error={flow.error}
-              />
+              {flow.scopes ? (
+                <ScopeChooser scopes={flow.scopes} onChoose={flow.choose} busy={flow.isChoosing} error={flow.chooseError} />
+              ) : (
+                <div className="flex flex-col gap-4">
+                  {flow.noAccess ? <Alert tone="warning" title={t('auth:noAccess.title')} description={t('auth:noAccess.description')} /> : null}
+                  <CredentialsForm
+                    needsMfaCode={flow.needsMfaCode}
+                    onSubmit={flow.submit}
+                    isSubmitting={flow.isSubmitting}
+                    error={flow.error}
+                  />
+                </div>
+              )}
             </CardContent>
           </Card>
 

@@ -1,0 +1,40 @@
+import type { NotificationLink } from '@books/shared';
+
+import { practiceRequestRoute, requestRoute } from '../../../entities/client-request/index.js';
+import { reviewDocumentRoute } from '../../../entities/review-item/index.js';
+import type { ActingContext } from '../../../shared/model/session.store.js';
+
+export interface NotificationDestination {
+  /** The company or firm the page belongs to; the app switches to it first when the user is somewhere else. */
+  context: ActingContext;
+  path: string;
+}
+
+const inCompany = (companyId: string, path: string): NotificationDestination => ({ context: { kind: 'company', companyId }, path });
+const inFirm = (firmId: string, path: string): NotificationDestination => ({ context: { kind: 'scope', scopeType: 'ca_firm', scopeId: firmId }, path });
+
+/** Where an alert opens. The server sends what it is about; the portal owns the routes. */
+export function notificationDestination(link: NotificationLink): NotificationDestination {
+  switch (link.to) {
+    case 'approval':
+      return inCompany(link.companyId, `/approvals/${link.itemId}`);
+    case 'practiceReview':
+      return inFirm(link.firmId, `/practice/review/${link.companyId}/${link.itemId}`);
+    case 'document':
+      return inCompany(link.companyId, reviewDocumentRoute(link.documentType, link.documentId) ?? '/submissions');
+    case 'request':
+      return inCompany(link.companyId, requestRoute(link.requestId));
+    case 'practiceRequest':
+      return inFirm(link.firmId, practiceRequestRoute(link.companyId, link.requestId));
+    case 'followUps':
+      return inCompany(link.companyId, '/outstanding/follow-ups');
+    case 'payables':
+      return inCompany(link.companyId, '/outstanding/payables');
+    case 'receivables':
+      return inCompany(link.companyId, '/outstanding/receivables');
+    case 'gst':
+      return inCompany(link.companyId, '/gst');
+    case 'practiceClients':
+      return inFirm(link.firmId, '/practice/clients');
+  }
+}

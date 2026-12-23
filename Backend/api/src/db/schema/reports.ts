@@ -19,6 +19,22 @@ export const reportFavourites = pgTable(
 );
 
 /**
+ * T-2005 - who exported which income-tax working papers. Typing only; `0042_year_end_closings.sql` is the source of truth
+ * (composite FK, forced RLS, append-only trigger). The file itself is never stored.
+ */
+export const itrPackExports = pgTable('itr_pack_exports', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  companyId: uuid('company_id').notNull().references(() => companies.id),
+  financialYearId: uuid('financial_year_id').notNull(),
+  provisional: boolean('provisional').notNull(),
+  sections: text('sections').array().notNull(),
+  sha256: text('sha256').notNull(),
+  bytes: integer('bytes').notNull(),
+  exportedBy: uuid('exported_by').notNull().references(() => users.id),
+  exportedAt: timestamp('exported_at', { withTimezone: true }).notNull().defaultNow(),
+});
+
+/**
  * T-1712 - payment reminders and follow-ups. Typing/inference only; `0031_payment_tracking.sql` is the source
  * of truth (composite FK to parties, CHECKs, forced RLS). Only the `reports` module writes here.
  */
