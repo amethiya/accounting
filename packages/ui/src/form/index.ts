@@ -1,4 +1,5 @@
 export * from './Form.js';
+export * from './FormDialog.js';
 export * from './FieldControl.js';
 export * from './FormProblem.js';
 export * from './FormRuntime.js';

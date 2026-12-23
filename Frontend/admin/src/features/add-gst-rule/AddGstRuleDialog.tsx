@@ -1,27 +1,13 @@
 import { GST_RULE_DEFS, gstRuleDef, isValidGstRuleValue, normalizeGstRuleValue } from '@books/shared';
-import type { GstRuleDef, GstRuleView } from '@books/shared';
+import type { GstRuleView } from '@books/shared';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useEffect, useMemo, useState } from 'react';
+import { useState } from 'react';
 
 import { addGstRule } from '../../shared/api/index.js';
 import { translateApiError, useAppTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
 import { formatRuleValue, monthName, todayIst } from '../../shared/lib/gst-rule-format.js';
-import {
-  Alert,
-  Button,
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  FormField,
-  Input,
-  Select,
-  Textarea,
-  toast,
-} from '../../shared/ui/index.js';
+import { Alert, Button, Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, Form, toast } from '../../shared/ui/index.js';
 
 /** The earliest GST effective date (GST launch, T-1916 D3). */
 export const GST_MIN_EFFECTIVE_DATE = '2017-07-01';
@@ -38,222 +24,185 @@ export interface AddGstRuleDialogProps {
   ruleName: (key: string) => string;
 }
 
-type Errors = Partial<Record<'key' | 'value' | 'date' | 'note', string>>;
+const twoDigits = (count: number) => Array.from({ length: count }, (_, i) => String(i + 1).padStart(2, '0'));
 
-const DAYS = Array.from({ length: 31 }, (_, i) => String(i + 1).padStart(2, '0'));
-const MONTHS = Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(2, '0'));
+interface Values {
+  key: string;
+  value: string;
+  month: string;
+  day: string;
+  effectiveFrom: string;
+  note: string;
+}
+
+/** The value as the server stores it: a rule about a day of the year is "month-day". */
+const typedValue = ({ key, value, month, day }: Values) => (gstRuleDef(key)?.kind === 'monthDay' ? `${month}-${day}` : value.trim());
 
 /**
  * Add an effective-dated GST rule value (T-1916 D3). Two steps: fill in, then confirm old to new.
  * Append-only: the dialog never edits or deletes a row. The server stays the authority on every check.
  */
-export function AddGstRuleDialog({ open, onOpenChange, initialKey, currentByKey, ruleKeys, ruleName }: AddGstRuleDialogProps) {
+export function AddGstRuleDialog({ open, onOpenChange, ...rest }: AddGstRuleDialogProps) {
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className="max-h-[calc(100dvh-2rem)] max-w-xl overflow-y-auto">
+        <Steps {...rest} onClose={() => onOpenChange(false)} />
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+function Steps({ initialKey, currentByKey, ruleKeys, ruleName, onClose }: Omit<AddGstRuleDialogProps, 'open' | 'onOpenChange'> & { onClose: () => void }) {
   const { t, i18n } = useAppTranslation(['gstRules', 'common']);
   const lang = i18n.language;
   const queryClient = useQueryClient();
+  const [typed, setTyped] = useState<Values>({ key: initialKey ?? '', value: '', month: '01', day: '01', effectiveFrom: '', note: '' });
+  const [confirming, setConfirming] = useState(false);
 
-  const [step, setStep] = useState<'form' | 'confirm'>('form');
-  const [key, setKey] = useState<string>('');
-  const [value, setValue] = useState('');
-  const [month, setMonth] = useState('01');
-  const [day, setDay] = useState('01');
-  const [date, setDate] = useState('');
-  const [note, setNote] = useState('');
-  const [errors, setErrors] = useState<Errors>({});
-  const [serverError, setServerError] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (!open) return;
-    setStep('form');
-    setKey(initialKey ?? '');
-    setValue('');
-    setMonth('01');
-    setDay('01');
-    setDate('');
-    setNote('');
-    setErrors({});
-    setServerError(null);
-  }, [open, initialKey]);
-
-  const def: GstRuleDef | undefined = key ? gstRuleDef(key) : undefined;
-  const today = todayIst();
-  const isPast = date !== '' && date < today;
-  const offered = useMemo(() => ruleKeys.filter((k) => GST_RULE_DEFS.some((d) => d.key === k)), [ruleKeys]);
-
-  const submittedValue = (): string => {
-    if (!def) return '';
-    return def.kind === 'monthDay' ? `${month}-${day}` : value.trim();
-  };
-
-  const mutation = useMutation({
+  const save = useMutation({
     mutationFn: () => {
+      const def = gstRuleDef(typed.key);
       if (!def) throw new Error('rule');
-      return addGstRule({ key, effectiveFrom: date, value: normalizeGstRuleValue(def, submittedValue()), note: note.trim() });
+      return addGstRule({ key: typed.key, effectiveFrom: typed.effectiveFrom, value: normalizeGstRuleValue(def, typedValue(typed)), note: typed.note.trim() });
     },
     onSuccess: (data) => {
       queryClient.setQueryData(['platform', 'gst-rules'], data);
       toast({ tone: 'success', title: t('gstRules:dialog.added') });
-      onOpenChange(false);
+      onClose();
     },
-    onError: (error) => {
-      setServerError(translateApiError(error));
-      setStep('form');
-    },
+    onError: () => setConfirming(false),
   });
 
-  const validate = (): Errors => {
-    const next: Errors = {};
-    if (!def) {
-      next.key = t('gstRules:dialog.errors.ruleRequired');
-      return next;
-    }
-    const v = submittedValue();
-    if (def.kind === 'money' && v.startsWith('-')) next.value = t('gstRules:dialog.errors.valueNegative');
-    else if (!isValidGstRuleValue(def, v)) next.value = t('gstRules:dialog.errors.valueInvalid');
-    if (date === '') next.date = t('gstRules:dialog.errors.dateRequired');
-    else if (date < GST_MIN_EFFECTIVE_DATE) next.date = t('gstRules:dialog.errors.dateTooEarly');
-    if (note.trim().length < 3 || note.trim().length > 300) next.note = t('gstRules:dialog.errors.noteLength');
-    return next;
+  const pastWarning = (date: string) =>
+    date !== '' && date < todayIst() ? <Alert tone="warning" title={t('gstRules:dialog.pastWarningTitle')} description={t('gstRules:dialog.pastWarning')} /> : null;
+
+  const valueHint = ({ key }: Values) => {
+    const def = gstRuleDef(key);
+    if (def?.kind === 'money') return t('gstRules:dialog.valueMoney');
+    if (def?.kind === 'integer') return t('gstRules:dialog.valueInteger', { min: def.min ?? 0, max: def.max ?? 999 });
+    return t('gstRules:dialog.valueText');
   };
-
-  const onReview = () => {
-    setServerError(null);
-    const next = validate();
-    setErrors(next);
-    if (Object.keys(next).length === 0) setStep('confirm');
+  const checkValue = (_: unknown, now: Values) => {
+    const def = gstRuleDef(now.key);
+    if (!def) return undefined;
+    const value = typedValue(now);
+    if (def.kind === 'money' && value.startsWith('-')) return t('gstRules:dialog.errors.valueNegative');
+    return isValidGstRuleValue(def, value) ? undefined : t('gstRules:dialog.errors.valueInvalid');
   };
+  const isDay = ({ key }: Values) => gstRuleDef(key)?.kind === 'monthDay';
+  const noteLength = t('gstRules:dialog.errors.noteLength');
 
-  const current = key ? currentByKey[key] : undefined;
-  const newDisplay = def && step === 'confirm' ? formatRuleValue(key, normalizeGstRuleValue(def, submittedValue()), lang) : '';
-
-  const valueHint =
-    def?.kind === 'money'
-      ? t('gstRules:dialog.valueMoney')
-      : def?.kind === 'integer'
-        ? t('gstRules:dialog.valueInteger', { min: def.min ?? 0, max: def.max ?? 999 })
-        : def?.kind === 'text'
-          ? t('gstRules:dialog.valueText')
-          : undefined;
-
-  return (
-    <Dialog open={open} onOpenChange={(o) => (mutation.isPending ? undefined : onOpenChange(o))}>
-      <DialogContent className="max-h-[calc(100dvh-2rem)] max-w-xl overflow-y-auto max-sm:inset-0 max-sm:m-0 max-sm:h-full max-sm:max-h-none max-sm:w-full max-sm:max-w-none max-sm:rounded-none">
+  if (!confirming) {
+    return (
+      <>
         <DialogHeader>
-          <DialogTitle>{step === 'confirm' ? t('gstRules:dialog.confirmTitle') : t('gstRules:dialog.title')}</DialogTitle>
+          <DialogTitle>{t('gstRules:dialog.title')}</DialogTitle>
           <DialogDescription>{t('gstRules:dialog.description')}</DialogDescription>
         </DialogHeader>
+        <Form
+          onCancel={onClose}
+          submitLabel={t('gstRules:dialog.review')}
+          notice={save.error ? <Alert tone="danger" title={translateApiError(save.error)} /> : null}
+          // Coming back from the second step shows what was typed.
+          initialValues={typed}
+          derive={(patch) => (patch.key !== undefined ? { ...patch, value: '' } : patch)}
+          onSubmit={(_, { values }) => {
+            save.reset();
+            setTyped(values);
+            setConfirming(true);
+          }}
+          fields={[
+            {
+              name: 'key',
+              type: 'select',
+              wide: true,
+              label: t('gstRules:dialog.rule'),
+              placeholder: t('gstRules:dialog.rulePlaceholder'),
+              required: t('gstRules:dialog.errors.ruleRequired'),
+              options: ruleKeys.filter((k) => GST_RULE_DEFS.some((d) => d.key === k)).map((k) => ({ value: k, label: ruleName(k) })),
+            },
+            { name: 'month', type: 'select', label: t('gstRules:dialog.month'), required: true, show: isDay, options: twoDigits(12).map((m) => ({ value: m, label: monthName(Number(m), lang) })) },
+            {
+              name: 'day',
+              type: 'select',
+              label: t('gstRules:dialog.day'),
+              required: true,
+              show: isDay,
+              options: twoDigits(31).map((d) => ({ value: d, label: String(Number(d)) })),
+              validation: { custom: checkValue },
+            },
+            {
+              name: 'value',
+              type: 'text',
+              wide: true,
+              autoComplete: 'off',
+              label: t('gstRules:dialog.value'),
+              hint: valueHint,
+              required: t('gstRules:dialog.errors.valueInvalid'),
+              show: (v) => gstRuleDef(v.key) !== undefined && !isDay(v),
+              validation: { custom: checkValue },
+            },
+            {
+              name: 'effectiveFrom',
+              type: 'date',
+              wide: true,
+              label: t('gstRules:dialog.effectiveFrom'),
+              hint: t('gstRules:dialog.effectiveHint'),
+              required: t('gstRules:dialog.errors.dateRequired'),
+              validation: { min: GST_MIN_EFFECTIVE_DATE, message: t('gstRules:dialog.errors.dateTooEarly') },
+            },
+            {
+              name: 'note',
+              type: 'textarea',
+              label: t('gstRules:dialog.note'),
+              hint: t('gstRules:dialog.noteHint'),
+              placeholder: t('gstRules:dialog.notePlaceholder'),
+              required: noteLength,
+              validation: { minLength: 3, maxLength: 300, message: noteLength },
+            },
+          ]}
+        >
+          {({ values }) => pastWarning(values.effectiveFrom)}
+        </Form>
+      </>
+    );
+  }
 
-        {serverError ? <Alert tone="danger" title={serverError} /> : null}
-
-        {step === 'form' ? (
-          <div className="flex flex-col gap-4">
-            <FormField label={t('gstRules:dialog.rule')} required {...(errors.key ? { error: errors.key } : {})}>
-              <Select
-                value={key}
-                onValueChange={(k) => {
-                  setKey(k);
-                  setValue('');
-                }}
-                placeholder={t('gstRules:dialog.rulePlaceholder')}
-                options={offered.map((k) => ({ value: k, label: ruleName(k) }))}
-              />
-            </FormField>
-
-            {def?.kind === 'monthDay' ? (
-              <div className="grid grid-cols-2 gap-3">
-                <FormField label={t('gstRules:dialog.month')} required>
-                  <Select value={month} onValueChange={setMonth} options={MONTHS.map((m) => ({ value: m, label: monthName(Number(m), lang) }))} />
-                </FormField>
-                <FormField label={t('gstRules:dialog.day')} required {...(errors.value ? { error: errors.value } : {})}>
-                  <Select value={day} onValueChange={setDay} options={DAYS.map((d) => ({ value: d, label: String(Number(d)) }))} />
-                </FormField>
-              </div>
-            ) : def ? (
-              <FormField
-                label={t('gstRules:dialog.value')}
-                required
-                {...(valueHint ? { hint: valueHint } : {})}
-                {...(errors.value ? { error: errors.value } : {})}
-              >
-                <Input
-                  value={value}
-                  onChange={(e) => setValue(e.target.value)}
-                  inputMode={def.kind === 'text' ? 'text' : 'decimal'}
-                  autoComplete="off"
-                />
-              </FormField>
-            ) : null}
-
-            <FormField
-              label={t('gstRules:dialog.effectiveFrom')}
-              required
-              hint={t('gstRules:dialog.effectiveHint')}
-              {...(errors.date ? { error: errors.date } : {})}
-            >
-              <Input type="date" min={GST_MIN_EFFECTIVE_DATE} value={date} onChange={(e) => setDate(e.target.value)} />
-            </FormField>
-
-            {isPast ? <Alert tone="warning" title={t('gstRules:dialog.pastWarningTitle')} description={t('gstRules:dialog.pastWarning')} /> : null}
-
-            <FormField
-              label={t('gstRules:dialog.note')}
-              required
-              hint={t('gstRules:dialog.noteHint')}
-              {...(errors.note ? { error: errors.note } : {})}
-            >
-              <Textarea
-                value={note}
-                onChange={(e) => setNote(e.target.value)}
-                placeholder={t('gstRules:dialog.notePlaceholder')}
-                rows={3}
-                maxLength={300}
-              />
-            </FormField>
+  const def = gstRuleDef(typed.key);
+  const current = currentByKey[typed.key];
+  return (
+    <>
+      <DialogHeader>
+        <DialogTitle>{t('gstRules:dialog.confirmTitle')}</DialogTitle>
+        <DialogDescription>{t('gstRules:dialog.description')}</DialogDescription>
+      </DialogHeader>
+      <div className="flex flex-col gap-3">
+        <p className="text-sm font-medium text-text">{ruleName(typed.key)}</p>
+        <dl className="grid grid-cols-1 gap-3 rounded-md border border-border bg-surface-muted p-4 text-sm sm:grid-cols-3">
+          <div className="flex flex-col gap-1">
+            <dt className="text-text-muted">{t('gstRules:dialog.from')}</dt>
+            <dd className="font-medium tabular-nums text-text">{current ? formatRuleValue(typed.key, current.value, lang) : t('gstRules:dialog.noCurrent')}</dd>
           </div>
-        ) : (
-          <div className="flex flex-col gap-3">
-            <p className="text-sm font-medium text-text">{ruleName(key)}</p>
-            <dl className="grid grid-cols-1 gap-3 rounded-md border border-border bg-surface-muted p-4 text-sm sm:grid-cols-3">
-              <div className="flex flex-col gap-1">
-                <dt className="text-text-muted">{t('gstRules:dialog.from')}</dt>
-                <dd className="font-medium tabular-nums text-text">
-                  {current ? formatRuleValue(key, current.value, lang) : t('gstRules:dialog.noCurrent')}
-                </dd>
-              </div>
-              <div className="flex flex-col gap-1">
-                <dt className="text-text-muted">{t('gstRules:dialog.to')}</dt>
-                <dd className="font-semibold tabular-nums text-primary">{newDisplay}</dd>
-              </div>
-              <div className="flex flex-col gap-1">
-                <dt className="text-text-muted">{t('gstRules:dialog.takesEffect')}</dt>
-                <dd className="font-medium tabular-nums text-text">{formatDate(date)}</dd>
-              </div>
-            </dl>
-            <p className="text-sm text-text-muted">{note.trim()}</p>
-            {isPast ? <Alert tone="warning" title={t('gstRules:dialog.pastWarningTitle')} description={t('gstRules:dialog.pastWarning')} /> : null}
+          <div className="flex flex-col gap-1">
+            <dt className="text-text-muted">{t('gstRules:dialog.to')}</dt>
+            <dd className="font-semibold tabular-nums text-primary">{def ? formatRuleValue(typed.key, normalizeGstRuleValue(def, typedValue(typed)), lang) : ''}</dd>
           </div>
-        )}
-
-        <DialogFooter className="max-sm:mt-auto">
-          {step === 'form' ? (
-            <>
-              <Button variant="secondary" onClick={() => onOpenChange(false)}>
-                {t('gstRules:dialog.cancel')}
-              </Button>
-              <Button onClick={onReview}>{t('gstRules:dialog.review')}</Button>
-            </>
-          ) : (
-            <>
-              <Button variant="secondary" onClick={() => setStep('form')} disabled={mutation.isPending}>
-                {t('gstRules:dialog.back')}
-              </Button>
-              <Button onClick={() => mutation.mutate()} disabled={mutation.isPending}>
-                {mutation.isPending ? t('gstRules:dialog.saving') : t('gstRules:dialog.confirm')}
-              </Button>
-            </>
-          )}
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+          <div className="flex flex-col gap-1">
+            <dt className="text-text-muted">{t('gstRules:dialog.takesEffect')}</dt>
+            <dd className="font-medium tabular-nums text-text">{formatDate(typed.effectiveFrom)}</dd>
+          </div>
+        </dl>
+        <p className="text-sm text-text-muted">{typed.note.trim()}</p>
+        {pastWarning(typed.effectiveFrom)}
+      </div>
+      <DialogFooter>
+        <Button variant="secondary" onClick={() => setConfirming(false)} disabled={save.isPending}>
+          {t('gstRules:dialog.back')}
+        </Button>
+        <Button onClick={() => save.mutate()} loading={save.isPending}>
+          {save.isPending ? t('gstRules:dialog.saving') : t('gstRules:dialog.confirm')}
+        </Button>
+      </DialogFooter>
+    </>
   );
 }

@@ -37,20 +37,21 @@ export function checkField<V extends object>(field: FormFieldConfig<V>, values: 
       return { code: field.type === 'file' ? 'FILE_REQUIRED' : 'REQUIRED' };
     }
   } else if (typeof value === 'string') {
-    const text = value.trim();
-    if (rules.minLength !== undefined && text.length < rules.minLength) return { code: 'TOO_SHORT', params: { min: rules.minLength } };
-    if (rules.maxLength !== undefined && text.length > rules.maxLength) return { code: 'TOO_LONG', params: { max: rules.maxLength } };
-    if (rules.pattern && !new RegExp(rules.pattern.source, rules.pattern.flags.replace('g', '')).test(text)) {
-      return rules.message ? { text: rules.message } : { code: 'FORMAT_INVALID' };
-    }
-    if (rules.min !== undefined || rules.max !== undefined) {
-      const problem = checkRange(field.type, text, rules.min, rules.max);
-      if (problem) return problem;
-    }
+    const broken = checkText(field, value.trim());
+    const message = resolveDynamic(rules.message, values);
+    if (broken) return message ? { text: message } : broken;
   }
 
   const custom = rules.custom?.(value, values);
   return custom ? { text: custom } : undefined;
+}
+
+function checkText<V extends object>({ type, validation: rules = {} }: FormFieldConfig<V>, text: string): FieldProblem | undefined {
+  if (rules.minLength !== undefined && text.length < rules.minLength) return { code: 'TOO_SHORT', params: { min: rules.minLength } };
+  if (rules.maxLength !== undefined && text.length > rules.maxLength) return { code: 'TOO_LONG', params: { max: rules.maxLength } };
+  if (rules.pattern && !new RegExp(rules.pattern.source, rules.pattern.flags.replace('g', '')).test(text)) return { code: 'FORMAT_INVALID' };
+  if (rules.min !== undefined || rules.max !== undefined) return checkRange(type, text, rules.min, rules.max);
+  return undefined;
 }
 
 function checkRange(type: string, text: string, min: string | number | undefined, max: string | number | undefined): FieldProblem | undefined {

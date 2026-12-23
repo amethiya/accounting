@@ -61,7 +61,7 @@ function PlainControl<V extends object>({ value, onChange, ...rest }: FieldContr
   const text = typeof value === 'string' ? value : '';
   const type = (typed: string) => onChange(field.uppercase ? typed.toUpperCase() : typed);
   const rules = field.validation ?? {};
-  const shared = { ...wiring, name: field.name, disabled: off, ...given({ placeholder: field.placeholder }) };
+  const shared = { ...wiring, name: field.name, disabled: off, ...given({ placeholder: resolveDynamic(field.placeholder, all) }) };
   const typing = { ...shared, value: text, ...given({ maxLength: rules.maxLength, autoComplete: field.autoComplete, autoFocus: field.autoFocus, inputMode: field.inputMode }) };
 
   switch (field.type) {
@@ -116,6 +116,7 @@ function ListControl<V extends object>({ value, onChange, ...rest }: FieldContro
   const { field } = rest;
   const { all, off: turnedOff, wiring } = useShared(rest);
   const words = useUiText();
+  const placeholderText = resolveDynamic(field.placeholder, all);
   const list = useFieldOptions(field, value, all);
   const options = list.options.map((o): Choice => given(o) as Choice);
   const one = typeof value === 'string' ? value : '';
@@ -139,7 +140,7 @@ function ListControl<V extends object>({ value, onChange, ...rest }: FieldContro
       return (
         <Combobox
           {...labelled}
-          {...given({ placeholder: field.placeholder, emptyText: field.emptyText, clearable: field.clearable, onSearchChange: list.onSearch })}
+          {...given({ placeholder: placeholderText, emptyText: field.emptyText, clearable: field.clearable, onSearchChange: list.onSearch })}
           options={options}
           loading={list.loading}
           value={one || null}
@@ -154,7 +155,7 @@ function ListControl<V extends object>({ value, onChange, ...rest }: FieldContro
           options={options}
           value={many}
           onValueChange={onChange}
-          addLabel={list.loading ? words.combobox.loading : (field.addLabel ?? field.placeholder ?? words.select.placeholder)}
+          addLabel={list.loading ? words.combobox.loading : (field.addLabel ?? placeholderText ?? words.select.placeholder)}
         />
       );
     case 'checkboxGroup':
@@ -167,7 +168,7 @@ function ListControl<V extends object>({ value, onChange, ...rest }: FieldContro
       return <SegmentedControl {...labelled} options={options} value={one} onValueChange={onChange} />;
     default: {
       const hasEmptyChoice = options.some((o) => o.value === '');
-      const placeholder = list.loading ? words.combobox.loading : field.placeholder;
+      const placeholder = list.loading ? words.combobox.loading : placeholderText;
       return (
         <Select
           {...labelled}

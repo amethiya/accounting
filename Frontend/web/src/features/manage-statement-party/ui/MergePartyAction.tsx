@@ -9,19 +9,7 @@ import { mergeStatementParty } from '../../../shared/api/statement.js';
 import { useInvalidateStatement } from '../../../shared/hooks/useInvalidateStatement.js';
 import { usePermission } from '../../../shared/hooks/usePermission.js';
 import { translateApiFieldError, useStatementTranslation } from '../../../shared/i18n/index.js';
-import { withDefined } from '../../../shared/lib/optional-props.js';
-import {
-  Button,
-  ConfirmDialog,
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  FormField,
-  toast,
-} from '../../../shared/ui/index.js';
+import { Alert, Button, ConfirmDialog, FormDialog, toast } from '../../../shared/ui/index.js';
 
 /** "Merge into…" (`statement.edit`): pick the target, confirm, and land on the target party. One-way. */
 export function MergePartyAction({ party }: { party: StatementPartyResponse }) {
@@ -67,42 +55,40 @@ export function MergePartyAction({ party }: { party: StatementPartyResponse }) {
       >
         {t('statement:parties.merge.action')}
       </Button>
-      <Dialog open={pickOpen} onOpenChange={setPickOpen}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>{t('statement:parties.merge.title', { name: party.name })}</DialogTitle>
-            <DialogDescription>{t('statement:parties.merge.description')}</DialogDescription>
-          </DialogHeader>
-          <FormField label={t('statement:parties.merge.label')} required {...withDefined('error', error)}>
-            <StatementPartyCombobox
-              value={target}
-              excludeId={party.id}
-              aria-label={t('statement:parties.merge.label')}
-              placeholder={t('statement:parties.merge.placeholder')}
-              onChange={(next) => {
-                setTarget(next);
-                setError(undefined);
-              }}
-            />
-          </FormField>
-          <DialogFooter>
-            <Button type="button" variant="secondary" onClick={() => setPickOpen(false)}>
-              {t('common:actions.cancel')}
-            </Button>
-            <Button
-              type="button"
-              variant="danger"
-              disabled={!targetParty}
-              onClick={() => {
-                setPickOpen(false);
-                setConfirmOpen(true);
-              }}
-            >
-              {t('statement:parties.merge.continue')}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+      <FormDialog
+        open={pickOpen}
+        onClose={() => setPickOpen(false)}
+        title={t('statement:parties.merge.title', { name: party.name })}
+        description={t('statement:parties.merge.description')}
+        submitLabel={t('statement:parties.merge.continue')}
+        submitVariant="danger"
+        notice={error ? <Alert tone="danger" title={error} /> : null}
+        initialValues={{ target }}
+        onSubmit={(_, { values }) => {
+          setTarget(values.target);
+          setPickOpen(false);
+          setConfirmOpen(true);
+        }}
+        fields={[
+          {
+            name: 'target',
+            type: 'custom',
+            label: t('statement:parties.merge.label'),
+            required: true,
+            // Merging needs a party that is already here, not a new name.
+            validation: { custom: (value) => (value && (value as PartyChoice).kind !== 'existing' ? t('statement:parties.merge.placeholder') : undefined) },
+            render: ({ value, onChange }) => (
+              <StatementPartyCombobox
+                value={value as PartyChoice | null}
+                excludeId={party.id}
+                aria-label={t('statement:parties.merge.label')}
+                placeholder={t('statement:parties.merge.placeholder')}
+                onChange={onChange}
+              />
+            ),
+          },
+        ]}
+      />
       <ConfirmDialog
         open={confirmOpen}
         onOpenChange={setConfirmOpen}

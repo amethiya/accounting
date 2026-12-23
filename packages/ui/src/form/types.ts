@@ -60,8 +60,8 @@ export interface FieldRules<V> {
   /** Largest number, amount or date allowed. */
   max?: string | number | undefined;
   pattern?: RegExp | undefined;
-  /** What to say when `pattern` does not match. */
-  message?: string | undefined;
+  /** Your own words for when a rule above is broken, instead of the built-in ones. */
+  message?: Dynamic<string, V> | undefined;
   /** Any other rule. Answer the text to show, or nothing when the value is fine. */
   custom?: ((value: unknown, values: V) => string | undefined) | undefined;
 }
@@ -75,7 +75,7 @@ export interface FormFieldConfig<V extends object = Record<string, unknown>> {
   /** The id in the page. Made from the name when left out. */
   id?: string | undefined;
   hint?: Dynamic<string | undefined, V> | undefined;
-  placeholder?: string | undefined;
+  placeholder?: Dynamic<string, V> | undefined;
   /** Shows the red star and refuses a blank. Give text instead of `true` to say it in your own words ("Choose a company."). */
   required?: Dynamic<boolean | string, V> | undefined;
   disabled?: Dynamic<boolean, V> | undefined;

@@ -8,7 +8,8 @@ import { useFormRuntime } from './FormRuntime.js';
 import type { SchemaIssue } from './FormRuntime.js';
 import { sameValue, toRequestBody } from './requestBody.js';
 import type { RequestBody } from './requestBody.js';
-import type { FieldProblem, FormFieldConfig } from './types.js';
+import { resolveDynamic } from './types.js';
+import type { Dynamic, FieldProblem, FormFieldConfig } from './types.js';
 import { Alert } from '../components/Alert.js';
 import { Button } from '../components/Button.js';
 import { ConfirmDialog } from '../components/ConfirmDialog.js';
@@ -75,7 +76,9 @@ export interface FormProps<V extends object, B> {
   handle?: Ref<FormHandle> | undefined;
 
   columns?: 1 | 2 | 3 | undefined;
-  submitLabel?: string | undefined;
+  submitLabel?: Dynamic<string, V> | undefined;
+  /** 'danger' turns the save button red, for something that cannot be taken back. */
+  submitVariant?: 'primary' | 'danger' | undefined;
   /**
    * The buttons at the end. 'inline' (the default) puts Cancel and Save on the right, 'bar' is the full-width bar that stays
    * in view, and a function draws your own. `false` shows none, for a dialog that has its own button with `form={id}`.
@@ -108,6 +111,7 @@ export function Form<V extends object, B = RequestBody>({
   handle,
   columns = 2,
   submitLabel,
+  submitVariant = 'primary',
   actions = 'inline',
   readOnly = false,
   notice,
@@ -246,8 +250,8 @@ export function Form<V extends object, B = RequestBody>({
     </Button>
   ) : null;
   const save = (
-    <Button type="submit" loading={busy}>
-      {submitLabel ?? words.save}
+    <Button type="submit" variant={submitVariant} loading={busy}>
+      {resolveDynamic(submitLabel, values) ?? words.save}
     </Button>
   );
 

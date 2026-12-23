@@ -309,3 +309,40 @@ describe('Form lists from the server', () => {
     expect(onCancel).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('FormDialog', () => {
+  it('asks before the X throws typed work away, and starts afresh when opened again', async () => {
+    const onClose = vi.fn();
+    const user = userEvent.setup();
+    const dialog = (open: boolean) => (
+      <FormDialog open={open} onClose={onClose} title="Rename" initialValues={{ name: 'Old' }} onSubmit={vi.fn()} fields={[{ name: 'name', type: 'text', label: 'Name' }]} />
+    );
+    const { rerender } = renderWithText(dialog(true));
+    await user.type(screen.getByLabelText('Name'), ' and new');
+    await user.click(screen.getByRole('button', { name: 'Close' }));
+    expect(onClose).not.toHaveBeenCalled();
+    await user.click(await screen.findByRole('button', { name: /discard/i }));
+    expect(onClose).toHaveBeenCalledTimes(1);
+    rerender(dialog(false));
+    rerender(dialog(true));
+    expect(screen.getByLabelText('Name')).toHaveValue('Old');
+  });
+
+  it('says a broken rule in the words it was given', async () => {
+    const onSubmit = vi.fn();
+    const user = userEvent.setup();
+    renderWithText(
+      <FormDialog
+        onClose={vi.fn()}
+        title="Due day"
+        submitLabel={({ day }) => `Save ${day}`}
+        initialValues={{ day: '32' }}
+        onSubmit={onSubmit}
+        fields={[{ name: 'day', type: 'number', label: 'Day', validation: { min: 1, max: 31, message: 'Enter a day from 1 to 31.' } }]}
+      />,
+    );
+    await user.click(screen.getByRole('button', { name: 'Save 32' }));
+    expect(screen.getByText('Enter a day from 1 to 31.')).toBeInTheDocument();
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+});

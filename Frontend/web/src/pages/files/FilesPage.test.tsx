@@ -172,7 +172,8 @@ describe('FilesPage', () => {
     await openRowAction('Edit details');
     const name = await screen.findByDisplayValue('paper-1.pdf');
     await userEvent.clear(name);
-    expect(screen.getByRole('button', { name: 'Save changes' })).toBeDisabled();
+    await userEvent.click(screen.getByRole('button', { name: 'Save changes' }));
+    expect(api.updateFile).not.toHaveBeenCalled();
     await userEvent.type(name, 'Shop lease.pdf');
     await userEvent.click(screen.getByRole('button', { name: 'Save changes' }));
     await waitFor(() => expect(api.updateFile).toHaveBeenCalledWith(`${ID}1`, { fileName: 'Shop lease.pdf' }));

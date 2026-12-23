@@ -1,7 +1,6 @@
 import { FOLLOW_UP_NOTE_MAX } from '@books/shared';
 import type { FollowUpView, OutstandingSide } from '@books/shared';
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { useEffect, useState } from 'react';
 
 import { useInvalidatePaymentTracking } from '../../../entities/payment-tracking/index.js';
 import { ApiError } from '../../../shared/api/client.js';
@@ -9,23 +8,9 @@ import { createFollowUp, updateFollowUp } from '../../../shared/api/paymentTrack
 import { listMembers, usersKeys } from '../../../shared/api/users.js';
 import { usePermission } from '../../../shared/hooks/usePermission.js';
 import { useSession } from '../../../shared/hooks/useSession.js';
-import { translateApiError, useAppTranslation } from '../../../shared/i18n/index.js';
-import { isIsoDate, todayIso } from '../../../shared/lib/dates.js';
-import {
-  Alert,
-  Button,
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  FormField,
-  Input,
-  Select,
-  Textarea,
-  toast,
-} from '../../../shared/ui/index.js';
+import { useAppTranslation } from '../../../shared/i18n/index.js';
+import { todayIso } from '../../../shared/lib/dates.js';
+import { FormDialog, toast } from '../../../shared/ui/index.js';
 
 export interface FollowUpDialogProps {
   side: OutstandingSide;
@@ -50,13 +35,6 @@ export function FollowUpDialog({ side, party, followUp, open, onOpenChange }: Fo
   const partyId = followUp?.partyId ?? party?.id ?? '';
   const partyName = followUp?.partyName ?? party?.name ?? '';
 
-  const [dueOn, setDueOn] = useState(todayIso());
-  const [note, setNote] = useState('');
-  const [assignee, setAssignee] = useState(user?.id ?? '');
-  const [showProblems, setShowProblems] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [conflict, setConflict] = useState(false);
-
   const members = useQuery({
     queryKey: [...usersKeys.members({ kind: 'company', companyId: activeCompanyId ?? '' }, { pageSize: 100 }), 'followup-assignee'],
     queryFn: ({ signal }) => listMembers({ kind: 'company', companyId: activeCompanyId ?? '' }, { pageSize: 100 }, signal),
@@ -65,23 +43,10 @@ export function FollowUpDialog({ side, party, followUp, open, onOpenChange }: Fo
     retry: false,
   });
 
-  useEffect(() => {
-    if (!open) return;
-    setDueOn(followUp?.dueOn ?? todayIso());
-    setNote(followUp?.note ?? '');
-    setAssignee(followUp?.assignedTo.userId ?? user?.id ?? '');
-    setShowProblems(false);
-    setError(null);
-    setConflict(false);
-  }, [open, followUp, user?.id]);
-
   const mutation = useMutation({
-    mutationFn: async () => {
-      if (followUp) return updateFollowUp(side, followUp.id, { dueOn, note: note.trim(), assignedTo: assignee, expectedVersion: followUp.version });
-      return createFollowUp(side, { partyId, dueOn, note: note.trim(), assignedTo: assignee });
-    },
+    mutationFn: async (values: { dueOn: string; note: string; assignedTo: string }) =>
+      followUp ? updateFollowUp(side, followUp.id, { ...values, expectedVersion: followUp.version }) : createFollowUp(side, { partyId, ...values }),
   });
-  const busy = mutation.isPending;
 
   const memberOptions = (() => {
     const base = (members.data?.data ?? [])
@@ -94,60 +59,40 @@ export function FollowUpDialog({ side, party, followUp, open, onOpenChange }: Fo
     return [...mine, ...current, ...base];
   })();
 
-  async function submit() {
-    setShowProblems(true);
-    setError(null);
-    if (!isIsoDate(dueOn) || note.trim() === '' || assignee === '') return;
-    try {
-      await mutation.mutateAsync();
-    } catch (e) {
-      if (e instanceof ApiError && e.reason === 'PAYMENT_FOLLOW_UP_VERSION_CONFLICT') {
-        setConflict(true);
-        void invalidate();
-        return;
-      }
-      setError(translateApiError(e));
-      return;
-    }
-    toast({ tone: 'success', title: editing ? t('followUps.dialog.updated') : t('followUps.dialog.added') });
-    void invalidate();
-    onOpenChange(false);
-  }
-
   return (
-    <Dialog open={open} onOpenChange={(next) => !busy && onOpenChange(next)}>
-      <DialogContent className="grid-cols-[minmax(0,1fr)] max-h-[100dvh] overflow-y-auto max-sm:h-[100dvh] max-sm:w-screen max-sm:max-w-none max-sm:rounded-none">
-        <DialogHeader>
-          <DialogTitle>{editing ? t('followUps.dialog.editTitle') : t('followUps.dialog.addTitle')}</DialogTitle>
-          <DialogDescription>{t('followUps.dialog.description', { party: partyName })}</DialogDescription>
-        </DialogHeader>
-        <div className="flex flex-col gap-4">
-          <FormField label={t('followUps.dialog.dueOn')} required {...(showProblems && !isIsoDate(dueOn) ? { error: t('followUps.dialog.dueRequired') } : {})}>
-            <Input type="date" value={dueOn} onChange={(e) => setDueOn(e.target.value)} className="sm:w-48" />
-          </FormField>
-          <FormField
-            label={t('followUps.dialog.note')}
-            required
-            hint={t('followUps.dialog.noteHint', { count: note.length, max: FOLLOW_UP_NOTE_MAX })}
-            {...(showProblems && note.trim() === '' ? { error: t('followUps.dialog.noteRequired') } : {})}
-          >
-            <Textarea rows={4} maxLength={FOLLOW_UP_NOTE_MAX} value={note} placeholder={t('followUps.dialog.notePlaceholder')} onChange={(e) => setNote(e.target.value)} />
-          </FormField>
-          <FormField label={t('followUps.dialog.assignee')} required>
-            <Select value={assignee} onValueChange={setAssignee} options={memberOptions} disabled={memberOptions.length <= 1} />
-          </FormField>
-          {conflict ? <Alert tone="warning" title={t('followUps.dialog.conflict')} /> : null}
-          {error ? <Alert tone="danger" title={error} /> : null}
-        </div>
-        <DialogFooter>
-          <Button type="button" variant="secondary" disabled={busy} onClick={() => onOpenChange(false)}>
-            {t('followUps.dialog.cancel')}
-          </Button>
-          <Button type="button" disabled={busy || conflict} onClick={() => void submit()}>
-            {editing ? t('followUps.dialog.save') : t('followUps.dialog.add')}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+    <FormDialog
+      open={open}
+      onClose={() => onOpenChange(false)}
+      title={editing ? t('followUps.dialog.editTitle') : t('followUps.dialog.addTitle')}
+      description={t('followUps.dialog.description', { party: partyName })}
+      submitLabel={editing ? t('followUps.dialog.save') : t('followUps.dialog.add')}
+      initialValues={{ dueOn: followUp?.dueOn ?? todayIso(), note: followUp?.note ?? '', assignedTo: followUp?.assignedTo.userId ?? user?.id ?? '' }}
+      onSubmit={async (_, { values }) => {
+        try {
+          await mutation.mutateAsync({ ...values, note: values.note.trim() });
+        } catch (error) {
+          // Someone else changed it: the list behind the dialog fetches the newer one.
+          if (error instanceof ApiError && error.reason === 'PAYMENT_FOLLOW_UP_VERSION_CONFLICT') void invalidate();
+          throw error;
+        }
+        toast({ tone: 'success', title: editing ? t('followUps.dialog.updated') : t('followUps.dialog.added') });
+        void invalidate();
+        onOpenChange(false);
+      }}
+      fields={[
+        { name: 'dueOn', type: 'date', label: t('followUps.dialog.dueOn'), required: t('followUps.dialog.dueRequired') },
+        {
+          name: 'note',
+          type: 'textarea',
+          rows: 4,
+          label: t('followUps.dialog.note'),
+          placeholder: t('followUps.dialog.notePlaceholder'),
+          hint: ({ note }) => t('followUps.dialog.noteHint', { count: note.length, max: FOLLOW_UP_NOTE_MAX }),
+          required: t('followUps.dialog.noteRequired'),
+          validation: { maxLength: FOLLOW_UP_NOTE_MAX },
+        },
+        { name: 'assignedTo', type: 'select', label: t('followUps.dialog.assignee'), required: true, options: memberOptions, disabled: memberOptions.length <= 1 },
+      ]}
+    />
   );
 }

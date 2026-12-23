@@ -20,11 +20,15 @@ export interface UiText {
   search: { placeholder: string; clear: string };
   pagination: {
     label: string;
+    first: string;
     previous: string;
     next: string;
-    /** The words on the two buttons; `previous` and `next` are what they are called aloud. */
+    last: string;
+    /** The words on the buttons; the four above are what they are called aloud. */
+    firstShort: string;
     previousShort: string;
     nextShort: string;
+    lastShort: string;
     rowsPerPage: string;
     summary: (values: { from: number; to: number; total: number }) => string;
     pageOf: (values: { page: number; totalPages: number }) => string;
@@ -47,6 +51,12 @@ export interface UiText {
     activeFilters: (values: { count: number }) => string;
     apply: string;
     removeFilter: string;
+    /** Takes off one tag; `label` is what the tag says. */
+    removeNamed: (values: { label: string }) => string;
+    /** The first line of a filter's list: no filter. */
+    any: string;
+    /** The button of a filter that takes several choices. */
+    choose: string;
   };
   multiSelect: { remove: (values: { label: string }) => string };
   emptyState: { clearFilters: string };
