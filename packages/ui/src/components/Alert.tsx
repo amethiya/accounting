@@ -39,7 +39,7 @@ export function Alert({ tone = 'info', title, description, className, ...props }
       <Icon aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0" />
       <div className="flex flex-col gap-0.5 text-sm">
         <p className="font-medium">{title}</p>
-        {description ? <p className="text-text-muted">{description}</p> : null}
+        {description ? <div className="text-text-muted">{description}</div> : null}
       </div>
     </div>
   );
