@@ -114,6 +114,10 @@ export const isTdsWriteRoute = (r: EnumeratedRoute): boolean => r.url.startsWith
 /** `rbac-matrix-books-transfer.test.ts` — T-2101..T-2104: whole books in and out. */
 export const isBooksTransferRoute = (r: EnumeratedRoute): boolean => r.url.startsWith('/api/v1/imports/books') || r.url === '/api/v1/exports/books';
 
+/** `rbac-matrix-sales-share.test.ts` — T-2702: sharing an invoice, and the customer's public side of it. */
+export const isSalesShareRoute = (r: EnumeratedRoute): boolean =>
+  r.url === '/api/v1/sales/invoices/:id/share' || r.url.startsWith('/api/v1/sales/invoices/:id/share/') || r.url.startsWith('/api/v1/public/shared-invoice/');
+
 /**
  * Every partition, in one place — this array IS the coverage contract.
  * Adding a ninth matrix file means adding its predicate here too, or the
@@ -140,4 +144,5 @@ export const ALL_ROUTE_PARTITIONS: RoutePartition[] = [
   { name: 'tds-reads', predicate: isTdsReadRoute },
   { name: 'tds-writes', predicate: isTdsWriteRoute },
   { name: 'books-transfer (imports/exports of whole books)', predicate: isBooksTransferRoute },
+  { name: 'sales-share (share/public shared invoice)', predicate: isSalesShareRoute },
 ];
