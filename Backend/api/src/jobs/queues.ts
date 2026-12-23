@@ -26,6 +26,7 @@ export const QUEUE_NAMES = {
   expensesRecurring: 'expenses-recurring',
   fileRetention: 'file-retention',
   gst2bImport: 'gst-2b-import',
+  firmTasks: 'firm-tasks',
 } as const;
 
 /**
@@ -188,3 +189,17 @@ export const gst2bImportQueue = new Queue<Gst2bImportJobData>(QUEUE_NAMES.gst2bI
 export async function enqueueGst2bImport(data: Gst2bImportJobData, round: number | string): Promise<void> {
   await gst2bImportQueue.add('import', data, { jobId: `gst2b:${data.uploadId}:${round}` });
 }
+
+/**
+ * BullMQ queue for repeating firm work (T-2602). One job kind, `scan`: the daily one (05:30 Asia/Kolkata) and one at
+ * start-up for catch-up. The payload is empty; nothing about a firm or a client travels through Redis.
+ */
+export const firmTasksQueue = new Queue(QUEUE_NAMES.firmTasks, {
+  connection: redisConnection,
+  defaultJobOptions: {
+    attempts: 3,
+    backoff: { type: 'exponential', delay: 2000 },
+    removeOnComplete: true,
+    removeOnFail: true,
+  },
+});

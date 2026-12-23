@@ -111,6 +111,7 @@
     "banking": "Banking",
     "expenses": "Expenses",
     "gst": "GST",
+    "firm_task": "Tasks",
     "reports": "Reports",
     "expense": "Expenses"
   },
@@ -136,7 +137,9 @@
     "user_session": "Session",
     "audit_log": "Audit log",
     "ca_firm": "CA firm",
-    "expense_receipt": "Expense receipt"
+    "expense_receipt": "Expense receipt",
+    "firm_task": "Task",
+    "firm_task_rule": "Repeating work"
   },
   "action": {
     "auth_login": "Signed in",
@@ -192,7 +195,13 @@
     "review_returned": "Review returned",
     "statement_exported": "Statement exported",
     "statement_txns_posted": "Statement entries posted",
-    "inventory_valuation_method_set": "Stock valuation method set"
+    "inventory_valuation_method_set": "Stock valuation method set",
+    "firm_task_created": "Task added",
+    "firm_task_updated": "Task changed",
+    "firm_task_deleted": "Task deleted",
+    "firm_task_rule_created": "Repeating work added",
+    "firm_task_rule_updated": "Repeating work changed",
+    "firm_task_rule_deleted": "Repeating work deleted"
   },
   "field": {
     "gstin": "GSTIN",

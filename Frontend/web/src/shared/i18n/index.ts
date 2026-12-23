@@ -19,6 +19,7 @@ export {
   SALES_NAMESPACES,
   SETTINGS_NAMESPACES,
   STATEMENT_NAMESPACES,
+  TASKS_NAMESPACES,
   USERS_NAMESPACES,
   useAccountingTranslation,
   useCompanyTranslation,
@@ -33,6 +34,7 @@ export {
   useSalesTranslation,
   useSettingsTranslation,
   useStatementTranslation,
+  useTasksTranslation,
   useUsersTranslation,
 } from './useAppTranslation.js';
 export type { AccountingT, BankingT, CompanyT, ExpensesT, GstT, InventoryT, MastersT, PurchaseT, RequestsT, ReviewT, SalesT, SettingsT, StatementT, UsersT } from './useAppTranslation.js';

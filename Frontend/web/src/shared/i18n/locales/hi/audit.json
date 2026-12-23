@@ -112,7 +112,8 @@
     "expenses": "खर्च",
     "gst": "GST",
     "reports": "रिपोर्ट",
-    "expense": "खर्च"
+    "expense": "खर्च",
+    "firm_task": "कार्य"
   },
   "entity": {
     "company": "कंपनी",
@@ -136,7 +137,9 @@
     "user_session": "सत्र",
     "audit_log": "ऑडिट लॉग",
     "ca_firm": "CA फ़र्म",
-    "expense_receipt": "खर्च की रसीद"
+    "expense_receipt": "खर्च की रसीद",
+    "firm_task": "कार्य",
+    "firm_task_rule": "दोहराया जाने वाला काम"
   },
   "action": {
     "auth_login": "साइन इन किया",
@@ -192,7 +195,13 @@
     "review_returned": "समीक्षा लौटाई",
     "statement_exported": "स्टेटमेंट एक्सपोर्ट किया",
     "statement_txns_posted": "स्टेटमेंट प्रविष्टियाँ पोस्ट कीं",
-    "inventory_valuation_method_set": "स्टॉक मूल्यांकन विधि तय की"
+    "inventory_valuation_method_set": "स्टॉक मूल्यांकन विधि तय की",
+    "firm_task_created": "कार्य जोड़ा गया",
+    "firm_task_updated": "कार्य बदला गया",
+    "firm_task_deleted": "कार्य हटाया गया",
+    "firm_task_rule_created": "दोहराया जाने वाला काम जोड़ा गया",
+    "firm_task_rule_updated": "दोहराया जाने वाला काम बदला गया",
+    "firm_task_rule_deleted": "दोहराया जाने वाला काम हटाया गया"
   },
   "field": {
     "gstin": "GSTIN",

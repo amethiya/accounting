@@ -25,6 +25,8 @@ Full history: `docs/progress-history.md` · Ticket-level events: `docs/build-log
 ## In progress
 - Nothing building. Architect tickets for step 20 (T-2001–T-2013, year-end + ITR) are written but uncommitted.
 
+- M19 Tasks and due dates, step 26: built on a feature branch, not yet reviewed or looked at in a browser (T-2601 to T-2613; migration 0047). As built: `docs/features/tasks/v2.md`.
+
 ## Phase 2 (deferred by PO, 2026-10-29)
 - T-1915 web practice GST status board (ticket committed, not built; API T-1908 is built). Other remaining GST extras also move to Phase 2.
 

@@ -24,6 +24,7 @@ import type sales from './locales/en/sales.json';
 import type settings from './locales/en/settings.json';
 import type shell from './locales/en/shell.json';
 import type statement from './locales/en/statement.json';
+import type tasks from './locales/en/tasks.json';
 import type ui from './locales/en/ui.json';
 import type users from './locales/en/users.json';
 import type validation from './locales/en/validation.json';
@@ -61,6 +62,7 @@ declare module 'i18next' {
       gst: typeof gst;
       requests: typeof requests;
       audit: typeof audit;
+      tasks: typeof tasks;
     };
   }
 }

@@ -48,6 +48,7 @@ const loadPracticeClients = () => import('../../pages/practice-clients/index.js'
 const loadPracticeReview = () => import('../../pages/practice-review/index.js');
 const loadPracticeRequests = () => import('../../pages/practice-requests/index.js');
 const loadPracticeReviewItem = () => import('../../pages/practice-review-item/index.js');
+const loadPracticeTasks = () => import('../../pages/practice-tasks/index.js');
 const loadPracticeTeam = () => import('../../pages/practice-team/index.js');
 const loadPracticeActivity = () => import('../../pages/practice-activity/index.js');
 const loadPurchaseBill = () => import('../../pages/purchase-bill/index.js');
@@ -156,6 +157,10 @@ const PracticeReviewPage = page(loadPracticeReview, 'PracticeReviewPage');
 const PracticeReviewItemPage = page(loadPracticeReviewItem, 'PracticeReviewItemPage');
 const PracticeRequestsPage = page(loadPracticeRequests, 'PracticeRequestsPage');
 const PracticeRequestPage = page(loadPracticeRequests, 'PracticeRequestPage');
+const TasksLayout = page(loadPracticeTasks, 'TasksLayout');
+const TasksPage = page(loadPracticeTasks, 'TasksPage');
+const EveryClientPage = page(loadPracticeTasks, 'EveryClientPage');
+const RepeatingWorkPage = page(loadPracticeTasks, 'RepeatingWorkPage');
 const PracticeTeamPage = page(loadPracticeTeam, 'PracticeTeamPage');
 const PracticeActivityPage = page(loadPracticeActivity, 'PracticeActivityPage');
 const PurchaseBillPage = page(loadPurchaseBill, 'PurchaseBillPage');
@@ -888,6 +893,21 @@ const router = createBrowserRouter([
         children: [
           { index: true, element: <PracticeRequestsPage /> },
           { path: ':companyId/:requestId', element: <PracticeRequestPage /> },
+        ],
+      },
+      {
+        path: 'practice/tasks',
+        element: (
+          <RequirePermission permission="tasks.view">
+            <RequireMode mode="practice">
+              <TasksLayout />
+            </RequireMode>
+          </RequirePermission>
+        ),
+        children: [
+          { index: true, element: <TasksPage /> },
+          { path: 'clients', element: <EveryClientPage /> },
+          { path: 'repeating', element: <RepeatingWorkPage /> },
         ],
       },
       {

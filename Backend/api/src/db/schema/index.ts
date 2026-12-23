@@ -20,6 +20,7 @@ export * from './audit.ts';
 export * from './banking.ts';
 export * from './branding.ts';
 export * from './client-requests.ts';
+export * from './tasks.ts';
 export * from './enums.ts';
 export * from './expenses.ts';
 export * from './gst.ts';

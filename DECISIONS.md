@@ -1417,3 +1417,14 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-4712 · Removed the synonym "activity log" (en, hi) from `web.settings.audit` — it is the title of `web.practice.activity` and the registry rejects ambiguous phrases; also dropped "edit log" from the history entry for the same reason.
 - T-4712 · "Open in Audit log" uses `range=custom` with no dates (all time) — the default 30-day window would hide older document history.
 - T-4712 · Activity log uses April as the financial-year start for its "This financial year" preset — a firm has no single company settings.
+
+## T-2601 to T-2613 (firm tasks)
+- T-2601 · Tasks belong to the accounting firm only; clients never see them and there is no company-side list yet — the PRD describes this for CA offices, and asking a client for something is already Client requests.
+- T-2601 · A task with no client is the firm's own work, seen only by its maker, its assignee and firm-wide people — it may be private.
+- T-2601 · `tasks.approve` means "may give work to others"; staff can take an unassigned task and edit only what they created — PRD 2.2 gives assignment to managers.
+- T-2602 · Only firm-wide holders of `tasks.approve` manage repeating work — one rule makes work for every client.
+- T-2602 · Suggestions cover GST returns only, with due days read from `gst_rules`; the user picks monthly or quarterly clients — no other tax dates are kept as data, and none are invented.
+- T-2602 · A deleted generated task is not made again, past-due work is never created, and editing a rule leaves existing tasks as they are — nobody's list changes by surprise.
+- T-2602 · "The client's staff member" assigns only when exactly one person is on the client — choosing between several would be a guess.
+- T-2603 · The every-client list carries no GST filing columns — the GST status board (T-1915) owns those.
+- T-2611 · Added `shared/ui/RowActionsMenu` and `entities/engagement` `ClientPicker` — both patterns existed only inside one screen each.
