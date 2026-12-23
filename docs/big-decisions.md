@@ -1013,3 +1013,55 @@ Small and medium decisions are in `DECISIONS.md`. Full option wording for each I
 - **Why it is big:** who can see and change real books.
 - **Status:** `built-on-recommendation`
 - **Affects:** T-5305, and Q-PLAN-07, whose automatic move is not built.
+
+### 87. Q-PAY-RUN-01 · Which PF and ESI rates does payroll use, and does it file anything?
+
+- A. Dated rates kept as data, checked by an accountant; amounts are worked out and posted, nothing is filed **(recommended)**
+- B. File PF and ESI from the app
+- C. Leave PF and ESI out
+
+- **Recommendation:** A.
+- **Why it is big:** wrong rates mean wrong pay and penalties. The PF wage limit of ₹25,000 from 17 September 2026 needs an accountant's check.
+- **Status:** `built-on-recommendation`
+- **Affects:** M31, table `payroll_rates`.
+
+### 88. Q-PROC-01 · When do bought goods enter stock?
+
+- A. When they are received, if procurement is on; with the bill otherwise **(recommended)**
+- B. Always with the bill
+
+- **Recommendation:** A.
+- **Why it is big:** it changes stock quantity and value between delivery and bill.
+- **Status:** `built-on-recommendation`
+- **Affects:** M34, M6, M14.
+
+### 89. Q-MFG-01 · Does production post to the books?
+
+- A. No; finished stock carries its material and making cost, and the year-end stock value picks it up **(recommended)**
+- B. Yes, a journal for each step with a work-in-progress ledger
+
+- **Recommendation:** A.
+- **Why it is big:** it changes how profit is shown during the year. Work in progress is not in the stock value today.
+- **Status:** `built-on-recommendation`
+- **Affects:** M36, M9.
+
+### 90. Q-POS-01 · May a cashier's bill post without a review?
+
+- A. Yes, with the shop billing permission; refused where the company's invoices need a review or approval **(recommended)**
+- B. Shop bills always skip the review
+- C. Shop bills wait in the review queue
+
+- **Recommendation:** A.
+- **Why it is big:** who may put sales in the books.
+- **Status:** `built-on-recommendation`
+- **Affects:** M35, M40.
+
+### 91. Q-FX-01 · How are foreign amounts kept?
+
+- A. The books stay in rupees; the foreign amount sits beside each document **(recommended)**
+- B. Every ledger entry carries a currency, with foreign bank accounts
+
+- **Recommendation:** A.
+- **Why it is big:** B changes the core of the books. A leaves out foreign-currency bank accounts.
+- **Status:** `built-on-recommendation`
+- **Affects:** M32, M3, M8.

@@ -146,7 +146,8 @@
       "practiceRoles": "भूमिकाएँ",
       "procurement": "खरीद प्रबंधन",
       "manufacturing": "उत्पादन",
-      "counter": "दुकान बिलिंग"
+      "counter": "दुकान बिलिंग",
+      "foreignCurrency": "विदेशी मुद्रा"
     },
     "followUpsDue_one": "{{count}} फॉलो-अप देय",
     "followUpsDue_other": "{{count}} फॉलो-अप देय",

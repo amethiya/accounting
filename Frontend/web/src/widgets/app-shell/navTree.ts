@@ -126,6 +126,7 @@ export type NavLeafId =
   | 'procurement'
   | 'manufacturing'
   | 'counter'
+  | 'foreignCurrency'
   | 'settings';
 
 /** A specialist feature, gated straight on its company switch (`GET /settings/document-defaults`). */
@@ -333,6 +334,7 @@ export const NAV_SECTIONS: NavSection[] = [
       { id: 'importBooks', path: '/import-books', permission: 'imports.view' },
       { id: 'exportBooks', path: '/export-books', permission: 'exports.export' },
       { id: 'accountingSettings', path: '/accounting/settings', permission: 'accounting.view' },
+      { id: 'foreignCurrency', path: '/multicurrency/documents', permission: 'multicurrency.view', feature: 'module.multi_currency', matchPrefixes: ['/multicurrency'] },
     ],
   },
   {

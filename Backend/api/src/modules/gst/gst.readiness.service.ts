@@ -71,7 +71,7 @@ export function computeChecks(source: GstSource, working: Gstr1Working): Readine
         const unit = l.unit.trim().toUpperCase();
         unitUnmapped.add(unit, { kind: 'unit', id: null, label: unit, date: null, detail: null });
       }
-      if (isZeroLine(l) && !input.classifications.has(l.taxRateId)) {
+      if (d.placeOfSupply !== '96' && isZeroLine(l) && !input.classifications.has(l.taxRateId)) {
         unclassified.add(l.taxRateId, { kind: 'tax_rate', id: l.taxRateId, label: source.zeroRateNames.get(l.taxRateId) ?? '0%', date: null, detail: null });
       }
     }

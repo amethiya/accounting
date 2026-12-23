@@ -146,7 +146,8 @@
       "practiceRoles": "Roles",
       "procurement": "Procurement",
       "manufacturing": "Manufacturing",
-      "counter": "Shop billing"
+      "counter": "Shop billing",
+      "foreignCurrency": "Foreign currency"
     },
     "followUpsDue_one": "{{count}} follow-up due",
     "followUpsDue_other": "{{count}} follow-ups due",

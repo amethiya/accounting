@@ -444,6 +444,13 @@
       "breakpoints": true
     },
     {
+      "idx": 66,
+      "version": "7",
+      "when": 1787483700066,
+      "tag": "0066_multicurrency",
+      "breakpoints": true
+    },
+    {
       "idx": 67,
       "version": "7",
       "when": 1787483700067,

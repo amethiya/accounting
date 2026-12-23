@@ -255,7 +255,7 @@ const ITEM_CTE = `
 const itemArgs = (f: ItemFilter): unknown[] => [f.companyId, f.dateFrom, f.dateTo, f.customerId ?? null];
 
 export async function listItems(client: PoolClient, f: ItemFilter, paging: Paging): Promise<ItemRowRecord[]> {
-  const order = f.sort === 'name' ? 'item_name, item_id' : 'net_taxable DESC, item_name, item_id';
+  const order = f.sort === 'name' ? 'item_name, item_id' : '(sales_taxable - return_taxable) DESC, item_name, item_id';
   const { rows } = await client.query<ItemRowRecord>(
     `${ITEM_CTE}
      SELECT item_id, item_name, hsn_code, unit, sales_qty::text, sales_taxable::text, return_qty::text, return_taxable::text,
