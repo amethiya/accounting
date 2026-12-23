@@ -23,7 +23,7 @@
       "label": "Legal name"
     },
     "entityType": {
-      "label": "Type of entity",
+      "label": "Type of business",
       "none": "Not set"
     },
     "financialYearStartMonth": {

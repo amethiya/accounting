@@ -341,7 +341,7 @@
       "unit": {
         "label": "Unit",
         "hint": "Up to 12 characters",
-        "hintGst": "Pick a GST unit (UQC) so the HSN summary is correct; any other unit can be mapped later in GST settings."
+        "hintGst": "Pick a GST unit (UQC) so the HSN summary is correct. For any other unit you can choose its GST unit later in GST settings."
       },
       "hsnCode": {
         "label": "HSN code"
