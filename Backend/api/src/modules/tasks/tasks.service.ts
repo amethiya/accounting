@@ -125,6 +125,18 @@ export async function summary(ctx: TasksCtx): Promise<TaskSummaryView> {
   };
 }
 
+/** T-2731: open work by the week it is due; week -1 is late work. */
+export async function openByWeek(ctx: TasksCtx, weeks: number): Promise<Map<number, number>> {
+  requireKey(ctx, 'tasks.view');
+  return new Map((await repo.openByWeek(ctx.client, scopeOf(ctx), weeks)).map((r) => [r.week, r.count]));
+}
+
+/** T-2731: open work per person. Only someone who gives work to others sees other people's (as in `people`), else `null`. */
+export async function openByPerson(ctx: TasksCtx) {
+  requireKey(ctx, 'tasks.view');
+  return has(ctx, 'tasks.approve') ? repo.openByPerson(ctx.client, scopeOf(ctx)) : null;
+}
+
 async function load(ctx: TasksCtx, id: string, forUpdate = false): Promise<TaskRow> {
   const row = await repo.findVisible(ctx.client, scopeOf(ctx), id, forUpdate);
   if (!row) throw new AppError('TASK_NOT_FOUND');

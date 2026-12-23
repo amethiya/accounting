@@ -1687,3 +1687,11 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-5601 · Two DNS records, one for ownership and one for the route — a firm can't claim a domain it does not own.
 - T-5601 · Three failed daily checks before an address is dropped — a short DNS fault must not break links.
 - T-5601 · The phone keeps the firm's look after sign-out, the web does not — a phone belongs to one person, a computer is often shared.
+## Dashboard charts (T-2731 to T-2733)
+- T-2731 · One answer shape and one component for every chart — a new chart is a loader and a line, not a new screen.
+- T-2731 · Six company charts are on at first and four are off (GST by month, sales by state, ways to pay, stock) — a first look stays readable; the rest are one tick away.
+- T-2731 · Money moved between a company's own accounts counts as neither money in nor money out — otherwise a transfer looks like income.
+- T-2731 · "Open work by person" only for those who may manage the firm's tasks — staff do not see how much colleagues have.
+- T-2731 · The client home shows the business charts too, without the second row of tiles — before, an owner whose accountant keeps the books saw no charts.
+- T-2732 · The choice of cards belongs to the person and is the same for every company — an accountant with many clients sets it once.
+- T-2733 · Admin income by month is money received (bills paid), and busy firms are ranked by what they saved in 30 days, never by person.

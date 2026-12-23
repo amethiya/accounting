@@ -153,5 +153,18 @@
     "noPlans": "Nobody is paying for a plan yet",
     "planLine_one": "{{count}} customer, {{amount}} a month",
     "planLine_other": "{{count}} customers, {{amount}} a month"
+  },
+  "income": {
+    "title": "Income by month",
+    "description": "Payments received on your bills in the last 12 months.",
+    "series": "Received",
+    "empty": "No bill has been paid yet"
+  },
+  "busiest": {
+    "title": "Busiest accounting firms",
+    "description": "The five firms that saved the most work in the last 30 days.",
+    "saved_one": "{{shown}} saved",
+    "saved_other": "{{shown}} saved",
+    "empty": "No firm has saved anything in the last 30 days"
   }
 }
