@@ -742,7 +742,17 @@
     "RECEIPT_ORDER_BILLED": "The goods of this order entered stock with its bill, so they cannot be received again.",
     "RECEIPT_ORDER_HAS_GOODS": "Goods were received against this order. Undo those receipts first.",
     "BILL_MATCH_DIFFERENCE": "This bill differs from its order or from the goods received. Accept the difference in Bill check, or correct the bill.",
-    "NOTHING_TO_BILL": "Everything received on this order is already billed."
+    "NOTHING_TO_BILL": "Everything received on this order is already billed.",
+    "STATEMENT_RULE_NOT_FOUND": "This bank rule no longer exists.",
+    "STATEMENT_RULE_EXISTS": "A rule for “{{matchText}}” already sends lines to {{goesTo}}. Change that rule instead.",
+    "STATEMENT_RULE_PARTY_NOT_LINKED": "{{partyName}} is not linked to an account, customer or supplier yet.",
+    "TDS_HELD_EXCEEDS_INVOICE": "Only {{unpaid}} is unpaid on this invoice.",
+    "SMALL_BALANCE_CHANGED": "The balance of {{number}} has changed. Refresh the list and try again.",
+    "SMALL_BALANCE_PERMISSION": "You need permission to make vouchers to do this.",
+    "SMALL_BALANCE_LEDGER_INVALID": "Choose an active income or expense account.",
+    "SMALL_BALANCE_NOT_FOUND": "This cleared balance was not found.",
+    "SMALL_BALANCE_STATE_INVALID": "This has already been undone or is not in the books yet.",
+    "SMALL_BALANCE_VOUCHER_LINKED": "This voucher cleared small balances. Undo it from Small balances instead."
   },
   "param": {
     "linkedKind": {

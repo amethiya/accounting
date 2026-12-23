@@ -24,13 +24,11 @@ import type { TdsCtx } from './tds.types.js';
 import { AUDIT_ACTIONS } from '../../common/audit-contract.js';
 import { AppError } from '../../common/errors.js';
 import * as accountingService from '../accounting/accounting.service.js';
-import type { AccountingCtx, VoucherInput } from '../accounting/accounting.types.js';
+import type { AccountingCtx } from '../accounting/accounting.types.js';
 import { recordOn } from '../audit/audit.service.js';
-import * as onAccount from '../banking/banking.on-account.service.js';
-import * as settlements from '../banking/banking.settlement.service.js';
+import * as journal from '../banking/banking.journal.service.js';
 import { todayIst } from '../gst/gst.rules.service.js';
 import * as masters from '../masters/masters.service.js';
-import * as reviewService from '../review/review.service.js';
 
 /**
  * T-4901 (M13) - the write side. Recording tax makes one journal (party against TDS or TCS Payable); paying it makes one
@@ -39,10 +37,8 @@ import * as reviewService from '../review/review.service.js';
  */
 
 const ZERO = new Decimal(0);
-const VOUCHER = 'manual_voucher' as const;
 
 const acctOf = (ctx: TdsCtx): AccountingCtx => ({ client: ctx.client, companyId: ctx.companyId, actor: ctx.actor });
-const policyOf = (ctx: TdsCtx): reviewService.PolicyCtx => ({ client: ctx.client, companyId: ctx.companyId, via: ctx.via });
 
 async function audit(ctx: TdsCtx, action: (typeof AUDIT_ACTIONS)[keyof typeof AUDIT_ACTIONS], entityType: string, entityId: string, summary: Record<string, unknown>): Promise<void> {
   await recordOn(ctx.client, { action, scopeType: 'company', scopeId: ctx.companyId, companyId: ctx.companyId, entityType, entityId, summary }, ctx.actor);
@@ -106,36 +102,9 @@ export async function include(ctx: TdsCtx, p: TdsExclusionParams): Promise<void>
 
 const latest = (a: string, b: string): string => (a > b ? a : b);
 
-function assertVoucherRights(ctx: TdsCtx, post: boolean): void {
+export function assertVoucherRights(ctx: TdsCtx, post: boolean): void {
   if (!ctx.permissions.has('accounting.create')) throw new AppError('TDS_ACCOUNTING_PERMISSION');
   if (post && !ctx.permissions.has('accounting.approve')) throw new AppError('RBAC_PERMISSION_MISSING', { permission: 'accounting.approve' });
-}
-
-async function writeVoucher(ctx: TdsCtx, input: VoucherInput, post: boolean): Promise<string> {
-  const acctx = acctOf(ctx);
-  if (post) {
-    await reviewService.assertDirectPostAllowed(policyOf(ctx), VOUCHER);
-    return (await accountingService.postVoucher(acctx, input, { approvedBy: ctx.actor.userId })).id;
-  }
-  // A draft skips the period check, so a locked month is refused here instead of at approval.
-  await accountingService.assertDocumentDate(acctx, input.date, { dryRun: true });
-  return (await accountingService.createDraftVoucher(acctx, input)).id;
-}
-
-/** Takes the entry's or deposit's voucher out of the books: a draft is discarded, a posted one is voided. */
-async function cancelVoucher(ctx: TdsCtx, v: { id: string; status: string; version: number }, reason: string): Promise<void> {
-  const acctx = acctOf(ctx);
-  if (v.status === 'draft') {
-    if (!ctx.permissions.has('accounting.edit')) throw new AppError('RBAC_PERMISSION_MISSING', { permission: 'accounting.edit' });
-    // Under review, the reviewer decides (the same rule the voucher screens apply).
-    if (await reviewService.getReviewHead(ctx.client, ctx.companyId, VOUCHER, v.id)) throw new AppError('REVIEW_USE_REVIEW_ACTION');
-    await accountingService.discardDraftVoucher(acctx, v.id, v.version);
-    return;
-  }
-  if (!ctx.permissions.has('accounting.delete')) throw new AppError('RBAC_PERMISSION_MISSING', { permission: 'accounting.delete' });
-  await reviewService.assertPostedChangeAllowed(policyOf(ctx), VOUCHER);
-  await accountingService.voidVoucher(acctx, v.id, { expectedVersion: v.version, reason });
-  await reviewService.markVoided(ctx, VOUCHER, v.id, reason);
 }
 
 async function loadEntry(ctx: TdsCtx, id: string): Promise<read.LoadedEntry> {
@@ -167,17 +136,7 @@ export async function hasLiveEntry(ctx: TdsCtx, sourceId: string): Promise<boole
 /** Sets a posted deduction against the bill it was made from, so the bill shows only what is left to pay. */
 async function matchToBill(ctx: TdsCtx, entry: read.LoadedEntry): Promise<boolean> {
   if (entry.kind !== 'tds' || entry.sourceId === null || entry.sourceType === 'manual' || entry.sourceType === 'sales_invoice') return false;
-  if (entry.voucherStatus !== 'posted' || !ctx.permissions.has('banking.edit') || (await onAccount.postedChangeBlocked(ctx, 'payment'))) return false;
-  const current = await onAccount.getVoucherSettlements(ctx, entry.voucherId);
-  if (current.settlements.length > 0) return true;
-  const [bill] = await settlements.getSettlements(ctx, entry.sourceType, [entry.sourceId]);
-  const amount = Decimal.min(entry.tax, bill?.balance ?? 0);
-  if (!amount.gt(0)) return false;
-  await onAccount.putVoucherSettlements(ctx, entry.voucherId, {
-    token: current.token,
-    allocations: [{ targetType: entry.sourceType, targetId: entry.sourceId, amount: amount.toFixed(2) }],
-  });
-  return true;
+  return journal.matchVoucher(ctx, { id: entry.voucherId, status: entry.voucherStatus }, 'payment', [{ targetType: entry.sourceType, targetId: entry.sourceId, amount: entry.tax }]);
 }
 
 export async function matchEntry(ctx: TdsCtx, id: string): Promise<TdsEntryResult> {
@@ -231,7 +190,7 @@ export async function createEntry(ctx: TdsCtx, body: CreateTdsEntryBody): Promis
   const payableKey = PAYABLE[body.kind];
   const payable = (await accountingService.resolveLedgerDefaults(acctOf(ctx), [payableKey]))[payableKey];
   const label = body.kind === 'tds' ? 'TDS deducted' : 'TCS collected';
-  const voucherId = await writeVoucher(
+  const voucherId = await journal.writeVoucher(
     ctx,
     {
       type: 'journal',
@@ -280,15 +239,7 @@ export async function cancelEntry(ctx: TdsCtx, id: string, body: CancelTdsBody):
   const entry = await loadEntry(ctx, id);
   if (entry.view.state === 'depositing' || entry.view.state === 'deposited') throw new AppError('TDS_ENTRY_IN_DEPOSIT');
   if (entry.view.state === 'cancelled') throw new AppError('TDS_ENTRY_STATE_INVALID', { state: entry.view.state });
-  if (entry.voucherStatus === 'posted') {
-    const current = await onAccount.getVoucherSettlements(ctx, entry.voucherId);
-    if (current.settlements.length > 0) {
-      if (!ctx.permissions.has('banking.edit')) throw new AppError('RBAC_PERMISSION_MISSING', { permission: 'banking.edit' });
-      await reviewService.assertPostedChangeAllowed(policyOf(ctx), await onAccount.settlementDocType(ctx, entry.voucherId));
-      await onAccount.putVoucherSettlements(ctx, entry.voucherId, { token: current.token, allocations: [] });
-    }
-  }
-  await cancelVoucher(ctx, { id: entry.voucherId, status: entry.voucherStatus, version: entry.voucherVersion }, body.reason);
+  await journal.cancelVoucher(ctx, { id: entry.voucherId, status: entry.voucherStatus, version: entry.voucherVersion }, body.reason);
   await audit(ctx, AUDIT_ACTIONS.TDS_ENTRY_CANCELLED, 'tds_entry', id, { kind: entry.kind, tax: entry.tax, voucherId: entry.voucherId, reason: body.reason });
   return { entry: (await loadEntry(ctx, id)).view, matchedToBill: false };
 }
@@ -320,7 +271,7 @@ export async function createDeposit(ctx: TdsCtx, body: CreateTdsDepositBody): Pr
   const extra = interest.plus(fee);
   const payableKey = PAYABLE[body.kind];
   const refs = await accountingService.resolveLedgerDefaults(acctOf(ctx), extra.gt(0) ? [payableKey, 'tds_interest'] : [payableKey]);
-  const voucherId = await writeVoucher(
+  const voucherId = await journal.writeVoucher(
     ctx,
     {
       type: 'payment',
@@ -371,7 +322,7 @@ export async function cancelDeposit(ctx: TdsCtx, id: string, body: CancelTdsBody
   await repo.lockCompany(ctx.client, ctx.companyId);
   const deposit = await loadDeposit(ctx, id);
   if (deposit.state === 'cancelled') throw new AppError('TDS_DEPOSIT_STATE_INVALID');
-  await cancelVoucher(ctx, { id: deposit.voucherId, status: deposit.state === 'draft' ? 'draft' : 'posted', version: deposit.voucherVersion }, body.reason);
+  await journal.cancelVoucher(ctx, { id: deposit.voucherId, status: deposit.state === 'draft' ? 'draft' : 'posted', version: deposit.voucherVersion }, body.reason);
   await audit(ctx, AUDIT_ACTIONS.TDS_DEPOSIT_CANCELLED, 'tds_deposit', id, { kind: deposit.kind, tax: deposit.tax, voucherId: deposit.voucherId, reason: body.reason });
   return depositView(ctx, id);
 }

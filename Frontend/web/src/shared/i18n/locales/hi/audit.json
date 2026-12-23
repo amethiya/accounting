@@ -192,7 +192,10 @@
     "fx_settlement": "विदेशी भुगतान",
     "fx_revaluation": "अवधि के अंत का मूल्य",
     "fx_rate": "विनिमय दर",
-    "fx_lut": "लेटर ऑफ़ अंडरटेकिंग"
+    "fx_lut": "लेटर ऑफ़ अंडरटेकिंग",
+    "statement_rule": "बैंक नियम",
+    "tds_held_back": "ग्राहक का काटा टैक्स",
+    "small_balance_write_off": "छोटे बैलेंस"
   },
   "action": {
     "auth_login": "साइन इन किया",
@@ -306,7 +309,19 @@
     "rbac_custom_role_created": "भूमिका बनाई गई",
     "rbac_custom_role_updated": "भूमिका बदली गई",
     "rbac_custom_role_deleted": "भूमिका हटाई गई",
-    "rbac_partner_client_roles_changed": "क्लाइंट को दी जाने वाली भूमिकाएँ बदलीं"
+    "rbac_partner_client_roles_changed": "क्लाइंट को दी जाने वाली भूमिकाएँ बदलीं",
+    "statement_rule_created": "बैंक नियम जोड़ा",
+    "statement_rule_updated": "बैंक नियम बदला",
+    "statement_rule_paused": "बैंक नियम रोका",
+    "statement_rule_resumed": "बैंक नियम चालू किया",
+    "statement_rule_removed": "बैंक नियम हटाया",
+    "statement_rule_applied": "नियम से बैंक लाइनें भरी गईं",
+    "tds_held_recorded": "ग्राहक का काटा टैक्स दर्ज हुआ",
+    "tds_held_proof_set": "काटे गए टैक्स का प्रमाण सहेजा गया",
+    "tds_held_cancelled": "काटे गए टैक्स की प्रविष्टि रद्द हुई",
+    "tds_held_exported": "काटे गए टैक्स की सूची डाउनलोड हुई",
+    "banking_small_balance_written_off": "छोटे बैलेंस बंद किए",
+    "banking_small_balance_cancelled": "छोटे बैलेंस बंद करना वापस लिया"
   },
   "field": {
     "gstin": "GSTIN",

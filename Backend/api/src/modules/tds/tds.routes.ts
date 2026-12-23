@@ -2,7 +2,9 @@ import {
   cancelTdsBody,
   createTdsDepositBody,
   createTdsEntryBody,
+  createTdsHeldBody,
   setTdsChallanBody,
+  setTdsHeldProofBody,
   setTdsPartySectionBody,
   tdsDepositsResponse,
   tdsDepositView,
@@ -11,6 +13,12 @@ import {
   tdsExclusionBody,
   tdsExclusionParams,
   tdsExportQuery,
+  tdsHeldExportQuery,
+  tdsHeldInvoicesQuery,
+  tdsHeldInvoicesResponse,
+  tdsHeldResponse,
+  tdsHeldResult,
+  tdsHeldYearQuery,
   tdsIdParams,
   tdsPartiesResponse,
   tdsPartyParams,
@@ -25,6 +33,7 @@ import {
 import { z } from 'zod';
 
 import * as controller from './tds.controller.js';
+import * as held from './tds.held.controller.js';
 import type { FastifyPluginAsyncZod } from '../../common/http.js';
 import './tds.guards.js';
 
@@ -115,4 +124,37 @@ export const tdsRoutes: FastifyPluginAsyncZod = async (app) => {
     controller.cancelDeposit,
   );
   app.get('/tds/export', { config: { requiredPermission: 'tds.export' }, preValidation, schema: { tags, querystring: tdsExportQuery } }, controller.exportQuarter);
+
+  // T-5502: tax customers held back before paying us.
+  app.get(
+    '/tds/held-back',
+    { config: { requiredPermission: 'tds.view' }, preValidation, schema: { tags, querystring: tdsHeldYearQuery, response: { 200: tdsHeldResponse } } },
+    held.list,
+  );
+  app.get(
+    '/tds/held-back/invoices',
+    { config: { requiredPermission: 'tds.view' }, preValidation, schema: { tags, querystring: tdsHeldInvoicesQuery, response: { 200: tdsHeldInvoicesResponse } } },
+    held.invoices,
+  );
+  app.get('/tds/held-back/export', { config: { requiredPermission: 'tds.export' }, preValidation, schema: { tags, querystring: tdsHeldExportQuery } }, held.exportYear);
+  app.post(
+    '/tds/held-back',
+    { config: { requiredPermission: 'tds.create' }, preValidation, schema: { tags, body: createTdsHeldBody, response: { 201: tdsHeldResult } } },
+    held.create,
+  );
+  app.put(
+    '/tds/held-back/:id/proof',
+    { config: { requiredPermission: 'tds.edit' }, preValidation, schema: { tags, params: tdsIdParams, body: setTdsHeldProofBody, response: { 200: tdsHeldResult } } },
+    held.proof,
+  );
+  app.post(
+    '/tds/held-back/:id/match',
+    { config: { requiredPermission: 'tds.edit' }, preValidation, schema: { tags, params: tdsIdParams, response: { 200: tdsHeldResult } } },
+    held.match,
+  );
+  app.post(
+    '/tds/held-back/:id/cancel',
+    { config: { requiredPermission: 'tds.edit' }, preValidation, schema: { tags, params: tdsIdParams, body: cancelTdsBody, response: { 200: tdsHeldResult } } },
+    held.cancel,
+  );
 };

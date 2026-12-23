@@ -18,3 +18,8 @@ export interface TdsDocument {
 export async function listTdsDocuments(client: PoolClient, companyId: string, filter: { from: string; to: string } | { id: string }): Promise<TdsDocument[]> {
   return (await repo.listTdsDocuments(client, companyId, filter)).map((r) => ({ id: r.id, number: r.number, date: r.date, partyId: r.party_id, amount: r.amount }));
 }
+
+/** T-5502: value before GST by invoice id. */
+export async function getTaxableTotals(client: PoolClient, companyId: string, ids: string[]): Promise<Map<string, string>> {
+  return new Map((await repo.listTaxableTotals(client, companyId, ids)).map((r) => [r.id, r.taxable]));
+}

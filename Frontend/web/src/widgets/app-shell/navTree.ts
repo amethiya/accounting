@@ -107,6 +107,7 @@ export type NavLeafId =
   | 'gstGstr2b'
   | 'gstSettings'
   | 'tdsOverview'
+  | 'tdsHeldBack'
   | 'tdsParties'
   | 'tdsSettings'
   | 'practiceOverview'
@@ -366,6 +367,7 @@ export const NAV_SECTIONS: NavSection[] = [
     mode: 'company',
     items: [
       { id: 'tdsOverview', path: '/tds', permission: 'tds.view' },
+      { id: 'tdsHeldBack', path: '/tds/held-back', permission: 'tds.view' },
       { id: 'tdsParties', path: '/tds/parties', permission: 'tds.view' },
       { id: 'tdsSettings', path: '/tds/settings', icon: Settings2, permission: 'tds.view' },
     ],

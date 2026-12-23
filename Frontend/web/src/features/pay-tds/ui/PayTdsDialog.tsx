@@ -81,11 +81,13 @@ export function PayTdsDialog({ kind, entries, canPost, onClose }: PayTdsDialogPr
         ...(serial ? { challanSerial: serial } : {}),
         post: canPost,
       });
+      // An amount limit can turn a posting into a draft, so the answer decides what is said.
+      const booked = deposit.state !== 'draft';
       onClose();
       toast({
         tone: 'success',
-        title: t(canPost ? 'tds:pay.done' : 'tds:pay.draftDone', { total: formatMoney(deposit.total) }),
-        ...(canPost ? {} : { description: t('tds:draftNext') }),
+        title: t(booked ? 'tds:pay.done' : 'tds:pay.draftDone', { total: formatMoney(deposit.total) }),
+        ...(booked ? {} : { description: t('tds:draftNext') }),
         action: { label: t('tds:openVoucher'), onClick: () => void navigate(`/accounting/vouchers/${deposit.voucherId}`) },
       });
     } catch {

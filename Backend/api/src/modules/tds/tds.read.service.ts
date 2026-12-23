@@ -28,12 +28,12 @@ import * as repo from './tds.repository.js';
 import type { TdsCtx } from './tds.types.js';
 import { AppError } from '../../common/errors.js';
 import * as accountingService from '../accounting/accounting.service.js';
+import * as journal from '../banking/banking.journal.service.js';
 import * as onAccount from '../banking/banking.on-account.service.js';
 import * as expensesTds from '../expenses/expenses.tds.service.js';
 import { todayIst } from '../gst/gst.rules.service.js';
 import * as masters from '../masters/masters.service.js';
 import * as purchaseTds from '../purchase/purchase.tds.service.js';
-import * as reviewService from '../review/review.service.js';
 import * as salesTds from '../sales/sales.tds.service.js';
 
 /**
@@ -324,18 +324,6 @@ export async function getDeposits(ctx: TdsCtx, query: TdsPeriodQuery): Promise<T
   return depositViews(ctx, await loadDeposits(ctx, await repo.listDeposits(ctx.client, ctx.companyId, { ids })));
 }
 
-/** Whether this caller may post straight to the books. The same rule the accounting screens apply to a manual voucher. */
-export async function canPostDirect(ctx: TdsCtx): Promise<boolean> {
-  if (!ctx.permissions.has('accounting.approve')) return false;
-  try {
-    await reviewService.assertDirectPostAllowed({ client: ctx.client, companyId: ctx.companyId, via: ctx.via }, 'manual_voucher');
-    return true;
-  } catch (error) {
-    if (error instanceof AppError && error.reason === 'REVIEW_SUBMISSION_REQUIRED') return false;
-    throw error;
-  }
-}
-
 export async function getSummary(ctx: TdsCtx, query: TdsPeriodQuery): Promise<TdsSummaryView> {
   const { kind, taxYear, quarter } = query;
   const range = tdsQuarterRange(taxYear, quarter);
@@ -387,6 +375,6 @@ export async function getSummary(ctx: TdsCtx, query: TdsPeriodQuery): Promise<Td
       const list = booked.filter((e) => e.sectionCode === code);
       return { code, name: names.get(code)?.name ?? code, base: sum(list.map((e) => e.base)), tax: taxOf(list), entryCount: list.length };
     }),
-    canPost: await canPostDirect(ctx),
+    canPost: await journal.canPostDirect(ctx),
   };
 }

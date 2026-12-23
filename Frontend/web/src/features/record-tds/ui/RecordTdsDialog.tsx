@@ -89,11 +89,13 @@ export function RecordTdsDialog({ kind, row, canPost, onClose }: RecordTdsDialog
         ...(note.trim() ? { note: note.trim() } : {}),
         post: canPost,
       });
+      // An amount limit can turn a posting into a draft, so the answer decides what is said.
+      const booked = result.entry.state !== 'draft';
       onClose();
       toast({
         tone: 'success',
-        title: t(canPost ? 'tds:record.done' : 'tds:record.draftDone', { tax: formatMoney(result.entry.tax) }),
-        ...(canPost ? (result.matchedToBill ? { description: t('tds:record.matched') } : {}) : { description: t('tds:draftNext') }),
+        title: t(booked ? 'tds:record.done' : 'tds:record.draftDone', { tax: formatMoney(result.entry.tax) }),
+        ...(booked ? (result.matchedToBill ? { description: t('tds:record.matched') } : {}) : { description: t('tds:draftNext') }),
         action: { label: t('tds:openVoucher'), onClick: () => void navigate(`/accounting/vouchers/${result.entry.voucherId}`) },
       });
     } catch {

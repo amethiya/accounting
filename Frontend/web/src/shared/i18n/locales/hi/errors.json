@@ -742,7 +742,17 @@
     "RECEIPT_ORDER_BILLED": "इस ऑर्डर का माल बिल के साथ ही स्टॉक में आ चुका है, इसलिए दोबारा नहीं लिया जा सकता।",
     "RECEIPT_ORDER_HAS_GOODS": "इस ऑर्डर पर माल लिया जा चुका है। पहले वे प्राप्तियाँ वापस लें।",
     "BILL_MATCH_DIFFERENCE": "यह बिल ऑर्डर या मिले माल से अलग है। Bill check में अंतर स्वीकार करें या बिल ठीक करें।",
-    "NOTHING_TO_BILL": "इस ऑर्डर का सारा मिला माल पहले ही बिल हो चुका है।"
+    "NOTHING_TO_BILL": "इस ऑर्डर का सारा मिला माल पहले ही बिल हो चुका है।",
+    "STATEMENT_RULE_NOT_FOUND": "यह बैंक नियम अब मौजूद नहीं है।",
+    "STATEMENT_RULE_EXISTS": "“{{matchText}}” का नियम पहले से लाइनें {{goesTo}} में भेजता है। उसी नियम को बदलें।",
+    "STATEMENT_RULE_PARTY_NOT_LINKED": "{{partyName}} अभी किसी खाते, ग्राहक या सप्लायर से नहीं जुड़ा है।",
+    "TDS_HELD_EXCEEDS_INVOICE": "इस इनवॉइस पर केवल {{unpaid}} बाकी है।",
+    "SMALL_BALANCE_CHANGED": "{{number}} का बैलेंस बदल गया है। सूची रिफ़्रेश करके फिर कोशिश करें।",
+    "SMALL_BALANCE_PERMISSION": "इसके लिए आपके पास वाउचर बनाने की अनुमति होनी चाहिए।",
+    "SMALL_BALANCE_LEDGER_INVALID": "आय या खर्च का चालू खाता चुनें।",
+    "SMALL_BALANCE_NOT_FOUND": "यह बंद किया बैलेंस नहीं मिला।",
+    "SMALL_BALANCE_STATE_INVALID": "यह पहले ही वापस लिया जा चुका है या अभी बहियों में नहीं है।",
+    "SMALL_BALANCE_VOUCHER_LINKED": "इस वाउचर ने छोटे बैलेंस बंद किए हैं। इसे छोटे बैलेंस पेज से वापस लें।"
   },
   "param": {
     "linkedKind": {

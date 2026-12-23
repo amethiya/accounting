@@ -1,4 +1,4 @@
-import { date, integer, numeric, pgTable, primaryKey, text, timestamp, uuid } from 'drizzle-orm/pg-core';
+import { boolean, date, integer, numeric, pgTable, primaryKey, text, timestamp, uuid } from 'drizzle-orm/pg-core';
 
 import { users } from './identity.ts';
 import { companies } from './tenancy.ts';
@@ -120,3 +120,26 @@ export const tdsDepositEntries = pgTable(
   },
   (t) => [primaryKey({ columns: [t.depositId, t.entryId] })],
 );
+
+/** T-5502. Typing only: constraints, RLS and grants are hand-written in 0089_tds_held_back.sql. */
+export const tdsHeldBack = pgTable('tds_held_back', {
+  id: uuid('id').primaryKey(),
+  companyId: uuid('company_id').notNull().references(() => companies.id),
+  partyId: uuid('party_id').notNull(),
+  partyName: text('party_name').notNull(),
+  invoiceId: uuid('invoice_id'),
+  invoiceNumber: text('invoice_number'),
+  heldOn: date('held_on').notNull(),
+  taxAmount: numeric('tax_amount', { precision: 18, scale: 2 }).notNull(),
+  note: text('note'),
+  voucherId: uuid('voucher_id').notNull(),
+  clientRef: uuid('client_ref').notNull(),
+  customerTan: text('customer_tan'),
+  certificateNumber: text('certificate_number'),
+  certificateDate: date('certificate_date'),
+  inTaxStatement: boolean('in_tax_statement').notNull().default(false),
+  createdBy: uuid('created_by').notNull().references(() => users.id),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  updatedBy: uuid('updated_by').references(() => users.id),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+});

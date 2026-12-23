@@ -103,6 +103,7 @@ const loadStatement = () => import('../../pages/statement/index.js');
 const loadFiles = () => import('../../pages/files/index.js');
 const loadRequests = () => import('../../pages/requests/index.js');
 const loadSubmissions = () => import('../../pages/submissions/index.js');
+const loadBankingSmallBalances = () => import('../../pages/banking-small-balances/index.js');
 const loadBankingLayout = () => import('../../widgets/banking-layout/index.js');
 const loadExpensesLayout = () => import('../../widgets/expenses-layout/index.js');
 const loadPurchaseLayout = () => import('../../widgets/purchase-layout/index.js');
@@ -225,6 +226,7 @@ const CostCentreSummaryPage = page(loadBudgets, 'CostCentreSummaryPage');
 const BankingChequesPage = page(loadBankingCheques, 'BankingChequesPage');
 const BankingContrasPage = page(loadBankingContras, 'BankingContrasPage');
 const BankingDocumentPage = page(loadBankingDocument, 'BankingDocumentPage');
+const BankingSmallBalancesPage = page(loadBankingSmallBalances, 'BankingSmallBalancesPage');
 const BankingOnAccountPage = page(loadBankingOnAccount, 'BankingOnAccountPage');
 const BankingPaymentsPage = page(loadBankingPayments, 'BankingPaymentsPage');
 const BankingReceiptsPage = page(loadBankingReceipts, 'BankingReceiptsPage');
@@ -307,6 +309,7 @@ const SettingsAccessPage = page(loadSettingsAccess, 'SettingsAccessPage');
 const SettingsBillingPage = page(loadSettingsBilling, 'SettingsBillingPage');
 const SettingsAuditPage = page(loadSettingsAudit, 'SettingsAuditPage');
 const TdsOverviewPage = page(loadTds, 'TdsOverviewPage');
+const TdsHeldBackPage = page(loadTds, 'TdsHeldBackPage');
 const TdsPartiesPage = page(loadTds, 'TdsPartiesPage');
 const TdsSettingsPage = page(loadTds, 'TdsSettingsPage');
 const BookImportPage = page(loadBookImports, 'BookImportPage');
@@ -321,6 +324,7 @@ const HsnSummaryPage = page(loadGstHsnSummary, 'HsnSummaryPage');
 const SettingsCompanyPage = page(loadSettingsCompany, 'SettingsCompanyPage');
 const SettingsRolesPage = page(loadSettingsRoles, 'SettingsRolesPage');
 const SettingsUsersPage = page(loadSettingsUsers, 'SettingsUsersPage');
+const BankRulesPage = page(loadStatement, 'BankRulesPage');
 const PartiesPage = page(loadStatement, 'PartiesPage');
 const PartyDetailPage = page(loadStatement, 'PartyDetailPage');
 const StatementLayout = page(loadStatement, 'StatementLayout');
@@ -558,6 +562,7 @@ const router = createBrowserRouter([
               { path: 'receipts', element: <BankingReceiptsPage /> },
               { path: 'payments', element: <BankingPaymentsPage /> },
               { path: 'on-account', element: <BankingOnAccountPage /> },
+              { path: 'small-balances', element: <BankingSmallBalancesPage /> },
               { path: 'contras', element: <BankingContrasPage /> },
               { path: 'cheques', element: <BankingChequesPage /> },
               { path: 'reconciliation', element: <BankingReconciliationPage /> },
@@ -605,6 +610,7 @@ const router = createBrowserRouter([
           { path: 'transactions', element: <TransactionsPage /> },
           { path: 'parties', element: <PartiesPage /> },
           { path: 'parties/:id', element: <PartyDetailPage /> },
+          { path: 'rules', element: <BankRulesPage /> },
           { path: 'uploads', element: <UploadsPage /> },
         ],
       },
@@ -1007,6 +1013,14 @@ const router = createBrowserRouter([
         element: (
           <RequirePermission permission="tds.view">
             <TdsOverviewPage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'tds/held-back',
+        element: (
+          <RequirePermission permission="tds.view">
+            <TdsHeldBackPage />
           </RequirePermission>
         ),
       },

@@ -192,7 +192,10 @@
     "fx_settlement": "Foreign payment",
     "fx_revaluation": "Period-end value",
     "fx_rate": "Exchange rate",
-    "fx_lut": "Letter of undertaking"
+    "fx_lut": "Letter of undertaking",
+    "statement_rule": "Bank rule",
+    "tds_held_back": "Tax held back by a customer",
+    "small_balance_write_off": "Small balances"
   },
   "action": {
     "auth_login": "Signed in",
@@ -306,7 +309,19 @@
     "rbac_custom_role_created": "Role made",
     "rbac_custom_role_updated": "Role changed",
     "rbac_custom_role_deleted": "Role deleted",
-    "rbac_partner_client_roles_changed": "Roles offered to clients changed"
+    "rbac_partner_client_roles_changed": "Roles offered to clients changed",
+    "statement_rule_created": "Bank rule added",
+    "statement_rule_updated": "Bank rule changed",
+    "statement_rule_paused": "Bank rule paused",
+    "statement_rule_resumed": "Bank rule turned on",
+    "statement_rule_removed": "Bank rule deleted",
+    "statement_rule_applied": "Bank lines filled in by a rule",
+    "tds_held_recorded": "Tax held back by a customer recorded",
+    "tds_held_proof_set": "Proof of tax held back saved",
+    "tds_held_cancelled": "Tax held back cancelled",
+    "tds_held_exported": "List of tax held back downloaded",
+    "banking_small_balance_written_off": "Small balances cleared",
+    "banking_small_balance_cancelled": "Small balance clearing undone"
   },
   "field": {
     "gstin": "GSTIN",

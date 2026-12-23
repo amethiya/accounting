@@ -191,6 +191,8 @@ export const statementTxns = pgTable(
     assignedPartyId: uuid('assigned_party_id').references(() => statementParties.id, { onDelete: 'restrict' }),
     assignedBy: uuid('assigned_by').references(() => users.id),
     assignedAt: timestamp('assigned_at', { withTimezone: true }),
+    /** T-5501 (0088): the bank rule that filled the line in; (company_id, assigned_rule_id) is a composite FK. */
+    assignedRuleId: uuid('assigned_rule_id'),
     side: statementSide('side').notNull(),
     sideSource: statementValueSource('side_source').notNull().default('auto'),
     duplicateOfTxnId: uuid('duplicate_of_txn_id').references((): AnyPgColumn => statementTxns.id, { onDelete: 'restrict' }),
@@ -218,6 +220,32 @@ export const statementTxns = pgTable(
     index('statement_txns_upload_idx').on(table.uploadId),
   ],
 );
+
+/** T-5501. Typing only: constraints, RLS and grants are hand-written in 0088_bank_rules.sql. */
+export const statementBankRules = pgTable('statement_bank_rules', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  companyId: uuid('company_id')
+    .notNull()
+    .references(() => companies.id),
+  matchText: text('match_text').notNull(),
+  matchKey: text('match_key').notNull(),
+  direction: text('direction').notNull().default('any'),
+  bankAccountId: uuid('bank_account_id'),
+  amountMin: numeric('amount_min', { precision: 18, scale: 2 }),
+  amountMax: numeric('amount_max', { precision: 18, scale: 2 }),
+  statementPartyId: uuid('statement_party_id')
+    .notNull()
+    .references(() => statementParties.id),
+  status: text('status').notNull().default('active'),
+  createdBy: uuid('created_by')
+    .notNull()
+    .references(() => users.id),
+  updatedBy: uuid('updated_by')
+    .notNull()
+    .references(() => users.id),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+});
 
 export const statementColumnMappings = pgTable(
   'statement_column_mappings',

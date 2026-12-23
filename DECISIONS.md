@@ -1670,3 +1670,10 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-5402 · The palette is worked out in the browser and saved as full values, so the server, emails and PDFs need no change.
 - T-5402 · Status colours do not follow the theme colour — paid must look paid and overdue must look overdue in every theme.
 - T-5402 · Plain words instead of software words on screens (review time limit for SLA, choose columns for column mapping, stop working with client for end engagement) — accountants should not need to learn the product's own terms.
+- T-5501 · A bank rule fills lines in and never posts them — HANDOFF section 9: nothing reaches the books without a person confirming.
+- T-5501 · Two equally exact rules that disagree fill nothing — money must not go to a guess.
+- T-5501 · "Remember this for next time" starts unticked — a rule changes future lines, so it is a choice.
+- T-5502 · Tax a customer held back is a journal to a new TDS Receivable account, made when first needed — companies without it see nothing new.
+- T-5502 · Certificate and tax statement are ticked by hand — reading them from the government needs outside access (phase 2).
+- T-5503 · Only partly paid documents count as small balances, and one journal per party — matches how the existing one-by-one write-off is matched.
+- T-5502 · Recording tax and tax payments now respects approval limits by amount, as other vouchers do; it saves a draft when a limit applies — it used to post past the limit.

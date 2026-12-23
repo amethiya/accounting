@@ -484,6 +484,27 @@
       "when": 1787483700071,
       "tag": "0071_vitta_name_and_look",
       "breakpoints": true
+    },
+    {
+      "idx": 88,
+      "version": "7",
+      "when": 1787483700088,
+      "tag": "0088_bank_rules",
+      "breakpoints": true
+    },
+    {
+      "idx": 89,
+      "version": "7",
+      "when": 1787483700089,
+      "tag": "0089_tds_held_back",
+      "breakpoints": true
+    },
+    {
+      "idx": 90,
+      "version": "7",
+      "when": 1787483700090,
+      "tag": "0090_small_balance_write_offs",
+      "breakpoints": true
     }
   ]
 }

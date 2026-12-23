@@ -50,6 +50,10 @@ export const LEDGER_DEFAULT_KEYS = [
   { key: 'tds_payable', groupKey: 'duties_taxes', name: 'TDS Payable' },
   { key: 'tcs_payable', groupKey: 'duties_taxes', name: 'TCS Payable' },
   { key: 'tds_interest', groupKey: 'indirect_expenses', name: 'Interest and Late Fees on TDS/TCS' },
+  // T-5502: tax customers held back before paying us, claimed in the company's own return. T-5503: small balances written off.
+  { key: 'tds_receivable', groupKey: 'loans_advances_asset', name: 'TDS Receivable', onDemand: true },
+  { key: 'discount_allowed', groupKey: 'indirect_expenses', name: 'Discount Allowed', onDemand: true },
+  { key: 'discount_received', groupKey: 'indirect_income', name: 'Discount Received', onDemand: true },
   // Payroll
   { key: 'salary_expense', groupKey: 'indirect_expenses', name: 'Salaries and Wages', onDemand: true },
   { key: 'salary_contributions', groupKey: 'indirect_expenses', name: 'Employer PF and ESI', onDemand: true },

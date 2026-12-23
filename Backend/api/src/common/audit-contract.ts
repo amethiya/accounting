@@ -133,6 +133,21 @@ export const AUDIT_ACTIONS = {
   // T-0803 — posting. TXNS_POSTED: entity statement_post_batch. TXNS_UNPOSTED: entity statement_txn (the first row; the summary lists them).
   STATEMENT_TXNS_POSTED: 'statement.txns_posted',
   STATEMENT_TXNS_UNPOSTED: 'statement.txns_unposted',
+  // T-5501 - bank rules. Entity `statement_rule`.
+  STATEMENT_RULE_CREATED: 'statement.rule_created',
+  STATEMENT_RULE_UPDATED: 'statement.rule_updated',
+  STATEMENT_RULE_PAUSED: 'statement.rule_paused',
+  STATEMENT_RULE_RESUMED: 'statement.rule_resumed',
+  STATEMENT_RULE_REMOVED: 'statement.rule_removed',
+  STATEMENT_RULE_APPLIED: 'statement.rule_applied',
+  // T-5502 - tax customers held back. Entity `tds_held_back`.
+  TDS_HELD_RECORDED: 'tds.held.recorded',
+  TDS_HELD_PROOF_SET: 'tds.held.proof_set',
+  TDS_HELD_CANCELLED: 'tds.held.cancelled',
+  TDS_HELD_EXPORTED: 'tds.held.exported',
+  // T-5503 - small balances cleared together. Entity `small_balance_write_off`.
+  SMALL_BALANCES_WRITTEN_OFF: 'banking.small_balance.written_off',
+  SMALL_BALANCE_CANCELLED: 'banking.small_balance.cancelled',
   // T-1202 — inventory valuation. Entity `financial_year`.
   INVENTORY_VALUATION_METHOD_SET: 'inventory.valuation_method.set',
   // T-1203 - godowns. Entity `godown`. Summary: name, code, previous/new status; never the address.

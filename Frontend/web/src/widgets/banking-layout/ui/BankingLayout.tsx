@@ -11,6 +11,7 @@ import {
 } from "../../../entities/banking-document/index.js";
 import { BANKING_ON_ACCOUNT_PATH } from "../../../entities/banking-on-account/index.js";
 import { BANKING_RECONCILIATION_PATH } from "../../../entities/recon-match/index.js";
+import { BANKING_SMALL_BALANCES_PATH } from "../../../entities/small-balance/index.js";
 import { useBankingTranslation } from "../../../shared/i18n/index.js";
 import { usePageCopy } from '../../../shared/lib/page-copy.js';
 import {
@@ -25,6 +26,7 @@ const TABS = [
   { path: BANKING_RECEIPTS_PATH, key: "receipts" },
   { path: BANKING_PAYMENTS_PATH, key: "payments" },
   { path: BANKING_ON_ACCOUNT_PATH, key: "onAccount" },
+  { path: BANKING_SMALL_BALANCES_PATH, key: "smallBalances" },
   { path: BANKING_CONTRAS_PATH, key: "contras" },
   { path: BANKING_CHEQUES_PATH, key: "cheques" },
   { path: BANKING_RECONCILIATION_PATH, key: "reconciliation" },

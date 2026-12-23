@@ -6,3 +6,4 @@ export * from './documents.js';
 export * from './on-account.js';
 export * from './reconciliation.js';
 export * from './sales-receipts.js';
+export * from './small-balances.js';

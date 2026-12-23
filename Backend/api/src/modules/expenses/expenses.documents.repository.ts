@@ -617,8 +617,8 @@ export async function listPayableSettlementBases(client: PoolClient, companyId: 
             d.status::text AS status, d.grand_total::text AS grand_total
        FROM expenses d
       WHERE ${where.join(' AND ')}
-      ORDER BY d.due_date NULLS LAST, d.date, d.number
-      LIMIT ${SETTLEMENT_BASE_LIMIT}`,
+      ORDER BY d.due_date NULLS LAST, d.date, d.number, d.id
+      LIMIT ${SETTLEMENT_BASE_LIMIT} OFFSET ${Number(f.offset ?? 0)}`,
     args,
   );
   return rows.map((r) => ({

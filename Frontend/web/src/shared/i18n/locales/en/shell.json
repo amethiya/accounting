@@ -147,7 +147,8 @@
       "procurement": "Procurement",
       "manufacturing": "Manufacturing",
       "counter": "Shop billing",
-      "foreignCurrency": "Foreign currency"
+      "foreignCurrency": "Foreign currency",
+      "tdsHeldBack": "Tax customers held back"
     },
     "followUpsDue_one": "{{count}} follow-up due",
     "followUpsDue_other": "{{count}} follow-ups due",

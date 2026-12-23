@@ -15,7 +15,8 @@ import { Decimal } from 'decimal.js';
 import type { PoolClient } from 'pg';
 
 import * as partiesRepo from './statement.parties.repository.js';
-import { ensureMastersLink } from './statement.parties.service.js';
+import { ensureMastersLink, lockRegister } from './statement.parties.service.js';
+import { rememberRule } from './statement.rules.service.js';
 import * as txnsRepo from './statement.txns.repository.js';
 import type { Actor } from './statement.types.js';
 import * as uploadsRepo from './statement.uploads.repository.js';
@@ -94,6 +95,7 @@ function toTxnResponse(row: txnsRepo.TxnRow, refs: VoucherRefs): StatementTxnRes
     assignedParty: row.assignedPartyId !== null && row.assignedPartyName !== null ? { id: row.assignedPartyId, name: row.assignedPartyName } : null,
     assignedBy: row.assignedById !== null && row.assignedByName !== null ? { id: row.assignedById, name: row.assignedByName } : null,
     assignedAt: row.assignedAt,
+    filledByRule: row.assignedRuleId !== null && row.assignedRuleText !== null ? { id: row.assignedRuleId, matchText: row.assignedRuleText } : null,
     side: row.side,
     sideSource: row.sideSource,
     duplicateOf: row.duplicateOfTxnId !== null && row.duplicateOfUploadId !== null ? { txnId: row.duplicateOfTxnId, uploadId: row.duplicateOfUploadId } : null,
@@ -232,6 +234,9 @@ export async function assignTxns(
 ): Promise<BulkTxnResult> {
   if (!actor.userId) throw new AppError('STATEMENT_CALLER_NOT_FOUND');
 
+  // The register lock always comes before any row lock (see `lockRegister`).
+  if (body.remember) await lockRegister(client, companyId);
+
   // 1. The target must be an active statement party.
   const target = await partiesRepo.findRegisterPartyById(client, companyId, body.partyId, true);
   if (!target) throw new AppError('STATEMENT_PARTY_NOT_FOUND', undefined, { fieldIssues: { partyId: [{ code: 'NOT_FOUND' }] } });
@@ -248,6 +253,8 @@ export async function assignTxns(
   if (moved.length !== resolved.ids.length) {
     throw new AppError('STATEMENT_TXNS_CHANGED_ASSIGN');
   }
+
+  if (body.remember) await rememberRule(client, companyId, actor, target.id, body.remember);
 
   // 5. One audit row, then the result.
   const sums = totals(moved);

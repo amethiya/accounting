@@ -43,6 +43,43 @@ export const tdsEntries: FeatureEntry[] = [
     },
   }),
   webEntry({
+    id: 'web.tds.heldBack',
+    category: 'gst',
+    route: '/tds/held-back',
+    allOf: TV,
+    related: ['web.tds.home', 'web.sales.invoices'],
+    en: {
+      title: 'Tax customers held back',
+      description: 'Some customers deduct tax (TDS) before they pay you. Track it here so you can claim it.',
+      synonyms: ['TDS receivable', 'TDS deducted by customer', 'customer deducted TDS', 'claim TDS', 'TDS certificate', 'Form 16A', 'Form 131', '26AS', 'Form 168', 'short payment by customer', 'tax credit'],
+      guide: {
+        steps: [
+          'Open Tax customers held back under TDS and TCS and pick the tax year.',
+          'Under Paid short, use Record on an invoice once the customer confirms they deducted tax. For anything else use Record tax held back.',
+          'When the certificate comes, use Add proof and enter its number.',
+          'Tick that it shows in your yearly tax statement. The amount is then ready to claim.',
+          'Download the list for whoever prepares your income tax return.',
+        ],
+        tips: ['The invoice shows as paid by the tax held back, so you do not chase the customer for it.', 'This app does not file your income tax return.'],
+      },
+    },
+    hi: {
+      title: 'ग्राहकों का काटा टैक्स',
+      description: 'कुछ ग्राहक भुगतान से पहले टैक्स (TDS) काटते हैं। उसे यहाँ रखें ताकि आप वापस माँग सकें।',
+      synonyms: ['ग्राहक ने टीडीएस काटा', 'टीडीएस वापसी', 'टीडीएस प्रमाणपत्र', 'फ़ॉर्म 16A', 'customer ne tds kata', 'tds claim karna'],
+      guide: {
+        steps: [
+          'TDS और TCS में ग्राहकों का काटा टैक्स खोलें और कर वर्ष चुनें।',
+          'कम भुगतान वाली सूची में दर्ज करें दबाएँ, जब ग्राहक बता दे कि उसने टैक्स काटा। बाकी के लिए काटा गया टैक्स दर्ज करें दबाएँ।',
+          'प्रमाणपत्र मिलने पर प्रमाण जोड़ें दबाकर उसका नंबर भरें।',
+          'सालाना टैक्स स्टेटमेंट में दिखे तो वह चुनें। अब यह राशि माँगने को तैयार है।',
+          'आयकर रिटर्न बनाने वाले के लिए सूची डाउनलोड करें।',
+        ],
+        tips: ['काटे गए टैक्स जितना इनवॉइस चुकाया दिखता है, ताकि ग्राहक से दोबारा न माँगें।', 'यह ऐप आयकर रिटर्न नहीं भरता।'],
+      },
+    },
+  }),
+  webEntry({
     id: 'web.tds.parties',
     category: 'gst',
     route: '/tds/parties',

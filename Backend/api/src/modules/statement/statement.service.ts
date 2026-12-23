@@ -542,6 +542,7 @@ export async function discardUpload(
     throw new AppError('STATEMENT_UPLOAD_HAS_ASSIGNED_TXNS', { count: assigned });
   }
 
+  await txnsRepo.clearRuleFillsForUpload(client, companyId, id);
   await uploadsRepo.markDiscarded(client, companyId, id, actor.userId);
   const clearedDuplicates = await txnsRepo.clearDuplicatesPointingInto(client, companyId, id);
   await auditUpload(client, companyId, actor, AUDIT_ACTIONS.STATEMENT_UPLOAD_DISCARDED, id, { clearedDuplicates });

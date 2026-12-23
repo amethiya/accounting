@@ -15,6 +15,7 @@ import type { PoolClient } from 'pg';
 import { normalisePartyKey } from './statement.detection.js';
 import { isUniqueViolation } from './statement.errors.js';
 import * as partiesRepo from './statement.parties.repository.js';
+import * as rulesRepo from './statement.rules.repository.js';
 import * as txnsRepo from './statement.txns.repository.js';
 import type { Actor } from './statement.types.js';
 import { AUDIT_ACTIONS } from '../../common/audit-contract.js';
@@ -163,7 +164,7 @@ export async function getParty(client: PoolClient, companyId: string, id: string
  * merge committing mid-ingest can leave new rows detected as the merged party.
  * Always taken BEFORE any row lock, the same order the ingest uses.
  */
-async function lockRegister(client: PoolClient, companyId: string): Promise<void> {
+export async function lockRegister(client: PoolClient, companyId: string): Promise<void> {
   await client.query('SELECT pg_advisory_xact_lock(hashtext($1))', [`statement_ingest:${companyId}`]);
 }
 
@@ -211,7 +212,7 @@ export async function createParty(
 
 // ------------------------------------------------------------ Masters links
 
-async function loadActiveMastersParty(client: PoolClient, companyId: string, mastersPartyId: string, field: string) {
+export async function loadActiveMastersParty(client: PoolClient, companyId: string, mastersPartyId: string, field: string) {
   let masters;
   try {
     masters = await mastersService.getParty(client, companyId, mastersPartyId);
@@ -315,7 +316,7 @@ async function createAndLink(
  * Validates a settle-to ledger (T-0804 D2) and returns its name. Reached only
  * through `mastersService.getPostingLedgers` (HANDOFF §3.1, §9.12).
  */
-async function loadSettleLedger(client: PoolClient, companyId: string, ledgerId: string, field: string): Promise<{ id: string; name: string }> {
+export async function loadSettleLedger(client: PoolClient, companyId: string, ledgerId: string, field: string): Promise<{ id: string; name: string }> {
   const ledger = (await mastersService.getPostingLedgers(client, companyId, [ledgerId]))[0];
   if (!ledger) throw new AppError('MASTERS_LEDGER_NOT_FOUND', undefined, { fieldIssues: { [field]: [{ code: 'NOT_FOUND' }] } });
   const refuse = (why: 'inactive' | 'party_control' | 'duties_taxes'): never => {
@@ -575,6 +576,7 @@ export async function mergeParty(
   const txnsRepointed = await txnsRepo.countTxnsTouchingParty(client, companyId, source.id);
   const aliasesMoved = await partiesRepo.repointAliases(client, companyId, source.id, target.id);
   await txnsRepo.repointTxnParty(client, companyId, source.id, target.id);
+  await rulesRepo.repointRules(client, companyId, source.id, target.id);
 
   // The target inherits the source's Masters link if it has none. The source
   // gives its link up first: one active statement party per Masters party.
