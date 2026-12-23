@@ -62,7 +62,7 @@ Uncommitted work (T-0901, T-0902, T-1001, T-1002 backend; T-0807, T-0705, T-0706
 | M22 | Payment collection (UPI on invoices) [[Payment Collection]] | T3 | **Planned** | Nothing | Everything | M5, M8 | — |
 | M23 | WhatsApp link and email sharing [[Integrations]] | T3 | **Planned** | Nothing | Everything | M5, M16 | — |
 | M24 | AI assistant [[AI Assistant]] | T3 | **Planned** | Nothing | Everything | M9 | — |
-| M25 | Multi-company consolidation [[Consolidation]] | T4 | **Planned** | Nothing | Everything | M9 | — |
+| M25 | Multi-company consolidation [[Consolidation]] | T4 | **Done (code), browser check pending** | Private company groups, combined P&L, balance sheet and trial balance, manual adjustments | Export, part ownership, automatic matching of inter-company entries | M9 | T-5303 |
 | M26 | Subscriptions and entitlements [[Subscriptions]] | T2 | **Planned** | Nothing: no plan/entitlement tables, plugin, or `FEATURE_NOT_IN_PLAN`; admin `/plans` is ComingSoon | Plans, entitlement keys, limits, trials, mock gateway, admin screens | M0.3, M4, M39 | — |
 | M27 | Branding and white-label [[Branding]] | T2 | **Done (E2E)** | `brands` table (migrations 0024, 0039); `modules/branding` (management API `/branding/brands`, public `GET /public/brand` and logo/favicon, host resolution, Powered-by helper, branded invitation emails and PDF footers); web and admin runtime brand by host; admin `/branding` list, create and editor with live preview. Reviewer PASS T-2301, T-2302, T-2303, T-2311, T-2312, T-2313 | Custom domains and SSL (infrastructure); partner onboarding wizard (M44); Q-WL-08/09/10 PO answers | M0.5 | T-0101 (theme), T-2301–T-2303, T-2311–T-2313 |
 | M28 | Fixed assets [[Fixed Assets]] | T4 | **Planned** | Nothing | Everything | M3 | — |

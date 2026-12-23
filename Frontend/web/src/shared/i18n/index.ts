@@ -22,6 +22,7 @@ export {
   USERS_NAMESPACES,
   useAccountingTranslation,
   useBudgetsTranslation,
+  useGroupReportsTranslation,
   useCompanyTranslation,
   useGstTranslation,
   useInventoryTranslation,

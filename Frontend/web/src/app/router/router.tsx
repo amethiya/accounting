@@ -29,6 +29,7 @@ const loadAccounting = () => import('../../pages/accounting/index.js');
 const loadApprovals = () => import('../../pages/approvals/index.js');
 const loadApprovalsItem = () => import('../../pages/approvals-item/index.js');
 const loadBudgets = () => import('../../pages/budgets/index.js');
+const loadGroupReports = () => import('../../pages/group-reports/index.js');
 const loadBankingCheques = () => import('../../pages/banking-cheques/index.js');
 const loadBankingContras = () => import('../../pages/banking-contras/index.js');
 const loadBankingDocument = () => import('../../pages/banking-document/index.js');
@@ -117,6 +118,9 @@ const VoucherPage = page(loadAccounting, 'VoucherPage');
 const VouchersPage = page(loadAccounting, 'VouchersPage');
 const ApprovalsPage = page(loadApprovals, 'ApprovalsPage');
 const ApprovalsItemPage = page(loadApprovalsItem, 'ApprovalsItemPage');
+const GroupReportsPage = page(loadGroupReports, 'GroupReportsPage');
+const GroupFormPage = page(loadGroupReports, 'GroupFormPage');
+const GroupReportPage = page(loadGroupReports, 'GroupReportPage');
 const BudgetsLayout = page(loadBudgets, 'BudgetsLayout');
 const BudgetsPage = page(loadBudgets, 'BudgetsPage');
 const BudgetFormPage = page(loadBudgets, 'BudgetFormPage');
@@ -561,6 +565,22 @@ const router = createBrowserRouter([
           { path: 'hsn-codes', element: <HsnCodesPage /> },
           { path: 'expense-categories', element: <ExpenseCategoriesPage /> },
           { path: 'cost-centres', element: <CostCentresPage /> },
+        ],
+      },
+      {
+        path: 'group-reports',
+        element: (
+          <RequirePermission permission="reports.view" allOf={PROFIT_FIGURE_KEYS}>
+            <RequireMode mode="company">
+              <Outlet />
+            </RequireMode>
+          </RequirePermission>
+        ),
+        children: [
+          { index: true, element: <GroupReportsPage /> },
+          { path: 'new', element: <GroupFormPage /> },
+          { path: ':id', element: <GroupReportPage /> },
+          { path: ':id/edit', element: <GroupFormPage /> },
         ],
       },
       {

@@ -1432,3 +1432,9 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-5302 · Budgets can be deleted — they are plans, not financial records; the deletion is audited.
 - T-5302 · The `cost_centres` settings toggle stays unused; the field appears once a cost centre exists — one less switch, and companies that do not use it never see it.
 - T-5302 · The voucher-line foreign key is added NOT VALID — old lines could hold any id, new ones are checked.
+
+## T-5303
+- T-5303 · A report is refused when one company of the group is closed to the person — leaving it out would give a wrong total.
+- T-5303 · Adjustments are made on standard account groups, not ledgers — ledgers differ per company, standard groups do not.
+- T-5303 · Companies whose financial years start in different months cannot be grouped — their yearly figures cover different periods.
+- T-5303 · No new permission — reading a group is reading each company's reports, so the same keys apply in each.

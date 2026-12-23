@@ -559,7 +559,16 @@
     "BUDGET_VERSION_CONFLICT": "This budget changed since you opened it (now version {{current}}). Refresh and try again.",
     "BUDGET_YEAR_INVALID": "The budget must start on the first day of the company's financial year ({{month}}).",
     "BUDGET_LEDGER_INVALID": "A budget can only hold active income and expense ledgers, each once.",
-    "BUDGET_RANGE_INVALID": "The months must be inside the budget's year, first before last."
+    "BUDGET_RANGE_INVALID": "The months must be inside the budget's year, first before last.",
+    "GROUP_NOT_FOUND": "This company group no longer exists.",
+    "GROUP_NAME_TAKEN": "You already have a company group with this name.",
+    "GROUP_VERSION_CONFLICT": "This group changed since you opened it (now version {{current}}). Refresh and try again.",
+    "GROUP_COMPANY_FORBIDDEN": "You need full report access in every company of the group.",
+    "GROUP_COMPANY_REPEATED": "A company can be in the group only once.",
+    "GROUP_YEAR_DIFFERS": "The companies in this group start their financial year in different months, so their figures cannot be combined.",
+    "GROUP_ADJUSTMENT_NOT_FOUND": "This adjustment no longer exists.",
+    "GROUP_ADJUSTMENT_UNBALANCED": "The debits and credits of an adjustment must be equal and above zero.",
+    "GROUP_ADJUSTMENT_LINE_INVALID": "Each adjustment line needs a standard account group and either a debit or a credit."
   },
   "param": {
     "linkedKind": {

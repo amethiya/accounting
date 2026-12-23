@@ -117,7 +117,7 @@ Rules in force: one module at a time, no PO stop between modules (decision 2026-
 | ID | Module | Status | Step | Depends on |
 |---|---|---|---|---|
 | M21 | [[Budgets and Cost Centres]] — Budgets and cost centres | Done (T-5302) | 27+ | M3, M9 |
-| M25 | [[Consolidation]] — Multi-company consolidation | Planned | 27+ | M9 |
+| M25 | [[Consolidation]] — Multi-company consolidation | Done (T-5303) | 27+ | M9 |
 | M28 | [[Fixed Assets]] — Fixed assets | Planned | 27+ | M3 |
 | M29 | [[CRM - Lead and Customer Pipeline]] — CRM — lead and customer pipeline | Planned | 27+ | M1, M5 |
 | M30 | [[Loan and EMI Tracker]] — Loan and EMI tracker | Planned | 27+ | M3, M2 |

@@ -114,7 +114,8 @@
       "settings": "सेटिंग्स",
       "outstanding": "बकाया",
       "costCentres": "लागत केंद्र",
-      "budgets": "बजट"
+      "budgets": "बजट",
+      "groupReports": "समूह रिपोर्ट"
     },
     "followUpsDue_one": "{{count}} फॉलो-अप देय",
     "followUpsDue_other": "{{count}} फॉलो-अप देय",

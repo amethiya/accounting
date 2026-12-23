@@ -114,7 +114,8 @@
       "settings": "Settings",
       "outstanding": "Outstanding",
       "costCentres": "Cost centres",
-      "budgets": "Budgets"
+      "budgets": "Budgets",
+      "groupReports": "Group reports"
     },
     "followUpsDue_one": "{{count}} follow-up due",
     "followUpsDue_other": "{{count}} follow-ups due",

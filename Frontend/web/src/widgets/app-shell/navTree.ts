@@ -83,6 +83,7 @@ export type NavLeafId =
   | 'budgets'
   | 'accountingSettings'
   | 'reports'
+  | 'groupReports'
   | 'gstOverview'
   | 'gstGstr1'
   | 'gstGstr3b'
@@ -280,7 +281,10 @@ export const NAV_SECTIONS: NavSection[] = [
     id: 'reports',
     icon: BarChart3,
     mode: 'company',
-    items: [{ id: 'reports', path: '/reports', permission: 'reports.view' }],
+    items: [
+      { id: 'reports', path: '/reports', permission: 'reports.view' },
+      { id: 'groupReports', path: '/group-reports', permission: 'reports.view', allOf: PROFIT_FIGURE_KEYS },
+    ],
   },
   {
     id: 'gst',
