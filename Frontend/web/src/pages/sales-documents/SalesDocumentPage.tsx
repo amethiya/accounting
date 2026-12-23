@@ -20,6 +20,7 @@ import { VoidSalesDocumentAction } from '../../features/void-sales-document/inde
 import { ApiError } from '../../shared/api/client.js';
 import type { SalesOrderLikeType } from '../../shared/api/sales.js';
 import { translateApiError, useSalesTranslation } from '../../shared/i18n/index.js';
+import { formatDate } from '../../shared/lib/dates.js';
 import { usePageCrumb } from '../../shared/lib/page-crumb.js';
 import { Alert, ApiErrorState, Button, Can, FadeIn, MoreActions, PageContainer, PageHeader, PageSkeleton, toast } from '../../shared/ui/index.js';
 import { ReviewActions } from '../../widgets/review-panel/index.js';
@@ -158,6 +159,7 @@ function ViewDocument({ type, id }: { type: SalesOrderLikeType; id: string }) {
 
       <PageHeader
         title={`${t(`sales:${k}.type`)} · ${doc.number ?? t('sales:list.draft')}`}
+        description={`${doc.customer.name} · ${formatDate(doc.date)}`}
         meta={<SalesStatusChip status={doc.status} review={doc.review} size="md" />}
         actions={
           <div className="flex flex-wrap items-center gap-2">

@@ -10,7 +10,7 @@
     "android": {
       "package": "com.bookserp.mobile",
       "allowBackup": false,
-      "adaptiveIcon": { "foregroundImage": "./assets/adaptive-icon.png", "backgroundColor": "#2451D6" }
+      "adaptiveIcon": { "foregroundImage": "./assets/adaptive-icon.png", "backgroundColor": "#0B6B4F" }
     },
     "ios": { "bundleIdentifier": "com.bookserp.mobile", "supportsTablet": false },
     "web": { "bundler": "metro", "output": "single" },

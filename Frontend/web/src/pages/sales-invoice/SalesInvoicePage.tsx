@@ -182,6 +182,7 @@ function ViewInvoice({ id }: { id: string }) {
 
       <PageHeader
         title={`${t('sales:invoice.type')} · ${doc.number ?? t('sales:list.draft')}`}
+        description={`${doc.customer.name} · ${formatDate(doc.date)}`}
         meta={<SalesStatusChip status={doc.status} review={doc.review} size="md" />}
         actions={
           <div className="flex flex-wrap items-center gap-2">

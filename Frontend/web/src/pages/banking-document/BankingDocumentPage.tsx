@@ -324,6 +324,7 @@ function ViewDocument({ kind, id }: { kind: BankingKind; id: string }) {
 
         <PageHeader
           title={`${typeLabel} · ${doc.number ?? t("banking:list.draft")}`}
+          description={[doc.counterparty?.name, formatDate(doc.date)].filter(Boolean).join(" · ")}
           meta={
             <BankingStatusChip
               status={doc.status}
