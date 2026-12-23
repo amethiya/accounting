@@ -10,6 +10,7 @@ import {
   AttentionCard,
   CardError,
   GrowthTrendCard,
+  HomeCharts,
   isForbidden,
   MoneyCards,
   OverviewStats,
@@ -108,6 +109,7 @@ export function PlatformOverviewPage() {
       {home.isLoading ? <Skeleton className="h-40 w-full" /> : null}
       {home.data ? <AttentionCard items={home.data.attention} /> : null}
       {home.data?.money ? <MoneyCards money={home.data.money} /> : null}
+      {home.data ? <HomeCharts home={home.data} /> : null}
 
       {hideAnalytics ? null : (
         <>
