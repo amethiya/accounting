@@ -1,0 +1,97 @@
+{
+  "what": "The 90-day plan",
+  "summary": {
+    "opening": "Money today",
+    "in": "Expected to come in",
+    "out": "Has to be paid",
+    "lowest": "Lowest point",
+    "openingHint": "In the bank and in cash, by your books",
+    "onDate": "on {{date}}"
+  },
+  "alert": {
+    "below": "On {{date}} your money falls to {{balance}}, below your limit of {{limit}}",
+    "belowZero": "On {{date}} your money runs out: {{balance}}",
+    "belowBody": "Collect from customers sooner, or move a payment to a later day.",
+    "fine": "Your money stays above {{limit}} for the next 90 days",
+    "lateTitle_one": "{{count}} late customer invoice of {{amount}} is not counted",
+    "lateTitle_other": "{{count}} late customer invoices of {{amount}} are not counted",
+    "lateBody": "Nobody knows when they will be paid. Remind these customers first.",
+    "lateAction": "See who has not paid"
+  },
+  "chart": {
+    "title": "Money at the end of each day",
+    "description": "From {{from}} to {{to}}",
+    "day": "Day",
+    "balance": "Money left",
+    "limit": "Your limit"
+  },
+  "weeks": {
+    "title": "Week by week",
+    "week": "Week",
+    "in": "Coming in",
+    "out": "Going out",
+    "balance": "Left at the end",
+    "range": "{{from}} to {{to}}"
+  },
+  "entries": {
+    "title": "What is counted",
+    "description": "Every amount with the day it is expected.",
+    "label": "Show",
+    "all": "All",
+    "in": "Coming in",
+    "out": "Going out",
+    "date": "Day",
+    "name": "From or to",
+    "kind": "What it is",
+    "amount": "Amount",
+    "late": "Late, counted today",
+    "empty": "Nothing is due in the next 90 days"
+  },
+  "kind": {
+    "customer": "Customer invoice",
+    "bill": "Purchase bill",
+    "expense": "Expense to pay",
+    "loan": "Loan instalment",
+    "recurring": "Recurring expense",
+    "planned": "Added by you"
+  },
+  "items": {
+    "title": "Regular money in and out",
+    "description": "Add what is not in your bills yet, such as salaries, rent, tax or a deposit.",
+    "add": "Add an amount",
+    "editTitle": "Change this amount",
+    "empty": "Nothing added yet",
+    "name": "Name",
+    "direction": "Direction",
+    "in": "Comes in",
+    "out": "Goes out",
+    "amount": "Amount",
+    "repeat": "How often",
+    "startsOn": "First day",
+    "endsOn": "Last day",
+    "next": "Next on",
+    "edit": "Change",
+    "remove": "Remove",
+    "removeTitle": "Remove this amount?",
+    "removeBody": "{{name}} will no longer be counted in the plan.",
+    "over": "Finished",
+    "startsOnHint": "It repeats from this day.",
+    "endsOnHint": "Leave blank if it goes on."
+  },
+  "repeat": {
+    "once": "One time",
+    "week": "Every week",
+    "month": "Every month",
+    "quarter": "Every 3 months",
+    "year": "Every year"
+  },
+  "settings": {
+    "action": "Set limit",
+    "title": "Limit and warning",
+    "minBalance": "Warn when money falls below",
+    "minBalanceHint": "The least you want to keep in the bank and in cash.",
+    "delay": "Days customers usually pay late",
+    "delayHint": "0 means they pay on the due date. 10 moves every invoice 10 days later.",
+    "warn": "Send me an alert, at most once a week"
+  }
+}

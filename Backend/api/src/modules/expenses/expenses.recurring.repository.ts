@@ -105,6 +105,11 @@ export async function listProfiles(client: PoolClient, companyId: string, q: Exp
   return { rows: rows.map(map), total: Number(total.rows[0]?.n ?? '0') };
 }
 
+export async function listActive(client: PoolClient, companyId: string): Promise<ProfileRow[]> {
+  const { rows } = await client.query(`SELECT ${SELECT} WHERE p.company_id = $1 AND p.status = 'active' ORDER BY p.name, p.id`, [companyId]);
+  return rows.map(map);
+}
+
 export interface ProfileWrite {
   name: string;
   partyId: string | null;

@@ -12,6 +12,7 @@ import { brandingPublicRoutes } from './modules/branding/branding.public.routes.
 import { brandingRoutes } from './modules/branding/branding.routes.js';
 import { budgetsRoutes } from './modules/budgets/budgets.routes.js';
 import { caWorkspaceRoutes } from './modules/ca-workspace/ca-workspace.routes.js';
+import { cashPlanRoutes } from './modules/cash-plan/cash-plan.routes.js';
 import { clientPortalRoutes } from './modules/client-portal/client-portal.routes.js';
 import { clientRequestsRoutes } from './modules/client-requests/client-requests.routes.js';
 import { consolidationRoutes } from './modules/consolidation/consolidation.routes.js';
@@ -32,6 +33,7 @@ import { loansRoutes } from './modules/loans/loans.routes.js';
 import { manufacturingRoutes } from './modules/manufacturing/manufacturing.routes.js';
 import { mastersRoutes } from './modules/masters/masters.routes.js';
 import { multicurrencyRoutes } from './modules/multicurrency/multicurrency.routes.js';
+import { noticesRoutes } from './modules/notices/notices.routes.js';
 import { notificationsRoutes } from './modules/notifications/notifications.routes.js';
 import { numberingRoutes } from './modules/numbering/numbering.routes.js';
 import { partnersRoutes } from './modules/partners/partners.routes.js';
@@ -51,6 +53,7 @@ import { reviewQueueRoutes } from './modules/review/review.queue.routes.js';
 import { reviewRoutes } from './modules/review/review.routes.js';
 import { salesRoutes } from './modules/sales/sales.routes.js';
 import { settingsRoutes } from './modules/settings/settings.routes.js';
+import { smallSuppliersRoutes } from './modules/small-suppliers/small-suppliers.routes.js';
 import { statementRoutes } from './modules/statement/statement.routes.js';
 import { billingPublicRoutes } from './modules/subscriptions/billing.public.routes.js';
 import { subscriptionsRoutes } from './modules/subscriptions/subscriptions.routes.js';
@@ -160,6 +163,9 @@ export function buildApp(): FastifyInstance {
   // Specialist features: each answers 409 until the company switches it on.
   void app.register(fixedAssetsRoutes, { prefix: API_PREFIX });
   void app.register(loansRoutes, { prefix: API_PREFIX });
+  void app.register(smallSuppliersRoutes, { prefix: API_PREFIX });
+  void app.register(noticesRoutes, { prefix: API_PREFIX });
+  void app.register(cashPlanRoutes, { prefix: API_PREFIX });
   void app.register(crmRoutes, { prefix: API_PREFIX });
   void app.register(payrollRoutes, { prefix: API_PREFIX });
   void app.register(projectsRoutes, { prefix: API_PREFIX });

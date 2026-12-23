@@ -26,6 +26,9 @@ export {
   ASSETS_NAMESPACES,
   useAssetsTranslation,
   LOANS_NAMESPACES,
+  useSmallSuppliersTranslation,
+  useNoticesTranslation,
+  useCashPlanTranslation,
   useLoansTranslation,
   LEADS_NAMESPACES,
   useLeadsTranslation,
@@ -66,7 +69,7 @@ export {
   useYearEndTranslation,
   YEAR_END_NAMESPACES,
 } from './useAppTranslation.js';
-export type { AssetsT, LoansT, LeadsT, PayrollT, ProjectsT, ProcurementT, ManufacturingT, PosT, FxT, AccountingT, BankingT, CompanyT, ExpensesT, GstT, InventoryT, MastersT, PurchaseT, RequestsT, ReviewT, SalesT, SettingsT, StatementT, UsersT, FilesT, YearEndT, BookImportT } from './useAppTranslation.js';
+export type { AssetsT, SmallSuppliersT, NoticesT, CashPlanT, LoansT, LeadsT, PayrollT, ProjectsT, ProcurementT, ManufacturingT, PosT, FxT, AccountingT, BankingT, CompanyT, ExpensesT, GstT, InventoryT, MastersT, PurchaseT, RequestsT, ReviewT, SalesT, SettingsT, StatementT, UsersT, FilesT, YearEndT, BookImportT } from './useAppTranslation.js';
 export { decodeFieldIssue, encodeFieldIssue, translateFieldToken, useFieldErrorText, zodIssueToken } from './fieldErrors.js';
 export { enumLabel, stateName } from './enums.js';
 export type { AnyT, EnumName, EnumValues } from './enums.js';

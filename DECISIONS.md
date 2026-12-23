@@ -1690,3 +1690,11 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-2731 · The client home shows the business charts too, without the second row of tiles — before, an owner whose accountant keeps the books saw no charts.
 - T-2732 · The choice of cards belongs to the person and is the same for every company — an accountant with many clients sets it once.
 - T-2733 · Admin income by month is money received (bills paid), and busy firms are ranked by what they saved in 30 days, never by person.
+
+## Small suppliers, tax notices and cash plan (T-5701 to T-5703)
+- T-5701..T-5703 · The three features reuse the purchase, GST and banking permissions and are always on — no new roles to set up and nothing to switch on.
+- T-5701 · Supplier alerts go 3 days before the last day and once when late — early enough to pay, not a daily nag.
+- T-5702 · Notice alerts go to the person handling it, else to everyone who can edit GST there — a notice with no owner must still reach someone.
+- T-5703 · Late customer invoices are shown but not counted — nobody knows when they will be paid, and a plan that is too hopeful is worse than none.
+- T-5703 · Overdue bills count today; personal loans are left out — the bill can be asked for any day, and personal loans are not the company's money.
+- T-5703 · The low cash alert is off until turned on, and comes at most once a week.

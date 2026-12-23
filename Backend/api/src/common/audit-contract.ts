@@ -395,6 +395,20 @@ export const AUDIT_ACTIONS = {
   LOAN_REPAID: 'loans.repaid',
   LOAN_REPAYMENT_UNDONE: 'loans.repayment_undone',
   LOAN_RATE_CHANGED: 'loans.rate_changed',
+  // Small suppliers - entity `party` or the bill; summaries carry the size, days and dates.
+  SMALL_SUPPLIER_SAVED: 'small_suppliers.supplier_saved',
+  SMALL_SUPPLIER_BILL_DATE_SAVED: 'small_suppliers.bill_date_saved',
+  // Tax notices - entity `tax_notice`; summaries carry code, subject and dates, never the reply or file content.
+  NOTICE_SAVED: 'notices.saved',
+  NOTICE_REPLIED: 'notices.replied',
+  NOTICE_CLOSED: 'notices.closed',
+  NOTICE_REOPENED: 'notices.reopened',
+  NOTICE_FILE_ADDED: 'notices.file_added',
+  NOTICE_FILE_REMOVED: 'notices.file_removed',
+  // Cash plan - entities `cash_plan_item`, `cash_plan_settings`.
+  CASH_PLAN_ITEM_SAVED: 'cash_plan.item_saved',
+  CASH_PLAN_ITEM_REMOVED: 'cash_plan.item_removed',
+  CASH_PLAN_SETTINGS_SAVED: 'cash_plan.settings_saved',
   // Sales leads - entities `lead`, `lead_stage`; summaries carry code, name and stage names, never phone or email.
   LEAD_SAVED: 'crm.lead_saved',
   LEAD_STAGE_CHANGED: 'crm.stage_changed',

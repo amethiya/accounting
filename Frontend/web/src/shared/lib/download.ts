@@ -23,3 +23,21 @@ export function saveBlob(blob: Blob, contentDisposition: string | null, fallback
   link.remove();
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
+
+/**
+ * Shows a file in a new tab. The tab is opened first, inside the click, so a popup blocker allows it, and is pointed at
+ * the file once the bytes arrive; without a tab the file is saved instead. A failed load closes the tab and is thrown.
+ */
+export async function openInNewTab(load: () => Promise<{ blob: Blob; contentDisposition: string | null }>, fallbackName: string): Promise<void> {
+  const tab = window.open('', '_blank');
+  try {
+    const result = await load();
+    const url = URL.createObjectURL(result.blob);
+    if (tab) tab.location.href = url;
+    else saveBlob(result.blob, result.contentDisposition, fallbackName);
+    window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  } catch (e) {
+    tab?.close();
+    throw e;
+  }
+}

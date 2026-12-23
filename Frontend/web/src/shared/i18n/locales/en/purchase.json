@@ -5,6 +5,7 @@
     "tabs": {
       "bills": "Bills",
       "orders": "Orders",
+      "smallSuppliers": "Small suppliers",
       "debitNotes": "Debit notes"
     }
   },

@@ -1,5 +1,5 @@
 import { FILE_MAX_BYTES, FILES_PER_UPLOAD } from '@books/shared';
-import type { FileContentParams, FileContentQuery, FileIdParams, FileListQuery, FileUploadFields, UpdateFileBody } from '@books/shared';
+import type { FileContentParams, FileContentQuery, FileIdParams, FileListQuery, UpdateFileBody } from '@books/shared';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 import { createReadStream } from 'node:fs';
 import { stat } from 'node:fs/promises';
@@ -35,16 +35,20 @@ export async function folders(request: FastifyRequest, reply: FastifyReply): Pro
 const invalid = () => new AppError('DOCUMENT_FILE_MULTIPART_INVALID');
 
 /**
- * `POST`: multipart. Text fields (`folder`, `note`) first, then 1-10 parts named `file`, each streamed straight to
- * storage. If anything fails, every file already stored is removed.
+ * Reads a multipart upload: text fields first, then 1-10 parts named `file`, each streamed straight to storage. `begin`
+ * checks the fields before the first byte is written. If anything fails, every file already stored is removed.
  */
-export async function upload(request: FastifyRequest, reply: FastifyReply): Promise<void> {
-  const ctx = await ctxOf(request);
+export async function receiveFiles<F, R>(
+  request: FastifyRequest,
+  companyId: string,
+  begin: (raw: Record<string, string>) => F,
+  commit: (fields: F, stored: service.StoredUpload[]) => Promise<R>,
+): Promise<R> {
   if (!request.isMultipart()) throw invalid();
 
   const raw: Record<string, string> = {};
   const stored: service.StoredUpload[] = [];
-  let fields: FileUploadFields | null = null;
+  let fields: { value: F } | null = null;
   try {
     for await (const part of request.parts({ limits: { fileSize: FILE_MAX_BYTES + 1, files: FILES_PER_UPLOAD + 1, fields: 5 } })) {
       if (part.type === 'field') {
@@ -55,9 +59,9 @@ export async function upload(request: FastifyRequest, reply: FastifyReply): Prom
       const stream = part.file;
       try {
         if (part.fieldname !== 'file' || stored.length >= FILES_PER_UPLOAD) throw invalid();
-        fields ??= service.beginUpload(ctx, raw);
+        fields ??= { value: begin(raw) };
         stored.push(
-          await service.storeFile(ctx, {
+          await service.storeFile({ companyId }, {
             filename: part.filename,
             mimetype: part.mimetype,
             stream,
@@ -69,8 +73,7 @@ export async function upload(request: FastifyRequest, reply: FastifyReply): Prom
       }
     }
     if (fields === null) throw invalid();
-    const result = await service.commitUpload(ctx, fields, stored);
-    await reply.status(HTTP_STATUS.CREATED).send(result);
+    return await commit(fields.value, stored);
   } catch (error) {
     await service.abandonUploads(stored.map((s) => s.storageKey), (m) => request.log.warn(m));
     if (error instanceof AppError) throw error;
@@ -81,33 +84,47 @@ export async function upload(request: FastifyRequest, reply: FastifyReply): Prom
   }
 }
 
+export async function upload(request: FastifyRequest, reply: FastifyReply): Promise<void> {
+  const ctx = await ctxOf(request);
+  const result = await receiveFiles(request, ctx.companyId, (raw) => service.beginUpload(ctx, raw), (fields, stored) => service.commitUpload(ctx, fields, stored));
+  await reply.status(HTTP_STATUS.CREATED).send(result);
+}
+
 const SAFE_INLINE = new Set(['application/pdf', 'image/jpeg', 'image/png', 'image/webp']);
 
-/** The stored file, never rendered by the server: attachment by default, nosniff, sandboxed CSP, private no-store. */
-export async function content(request: FastifyRequest, reply: FastifyReply): Promise<void> {
-  const ctx = await ctxOf(request);
-  const { source, id } = request.params as FileContentParams;
-  const { inline } = request.query as FileContentQuery;
-  const row = await service.getForContent(ctx, source, id);
-  const path = resolveStorageKey(row.storageKey);
+/** A stored file, never rendered by the server: attachment by default, nosniff, sandboxed CSP, private no-store. */
+export async function sendStoredFile(
+  request: FastifyRequest,
+  reply: FastifyReply,
+  file: { id: string; storageKey: string; fileName: string; contentType: string },
+  inline: boolean,
+): Promise<void> {
+  const path = resolveStorageKey(file.storageKey);
   const size = await stat(path).then(
     (s) => s.size,
     () => {
-      request.log.error({ source, fileId: id }, 'Stored file missing from storage');
+      request.log.error({ fileId: file.id }, 'Stored file missing from storage');
       throw new AppError('DOCUMENT_FILE_NOT_FOUND');
     },
   );
-  const disposition = inline === '1' && SAFE_INLINE.has(row.contentType) ? 'inline' : 'attachment';
-  const encoded = encodeURIComponent(row.fileName).replace(/['()*]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`);
+  const disposition = inline && SAFE_INLINE.has(file.contentType) ? 'inline' : 'attachment';
+  const encoded = encodeURIComponent(file.fileName).replace(/['()*]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`);
   await reply
     .status(HTTP_STATUS.OK)
-    .header('Content-Type', row.contentType)
+    .header('Content-Type', file.contentType)
     .header('Content-Length', size)
     .header('Content-Disposition', `${disposition}; filename*=UTF-8''${encoded}`)
     .header('X-Content-Type-Options', 'nosniff')
     .header('Cache-Control', 'private, no-store')
     .header('Content-Security-Policy', "sandbox; default-src 'none'")
     .send(createReadStream(path));
+}
+
+export async function content(request: FastifyRequest, reply: FastifyReply): Promise<void> {
+  const ctx = await ctxOf(request);
+  const { source, id } = request.params as FileContentParams;
+  const { inline } = request.query as FileContentQuery;
+  await sendStoredFile(request, reply, await service.getForContent(ctx, source, id), inline === '1');
 }
 
 export async function update(request: FastifyRequest, reply: FastifyReply): Promise<void> {

@@ -20,6 +20,9 @@ describe('notificationDestination', () => {
     [{ to: 'gst', companyId: 'c1' }, company, '/gst'],
     [{ to: 'papers', companyId: 'c1' }, company, '/papers'],
     [{ to: 'practicePapers', firmId: 'f1', companyId: 'c1' }, firm, '/practice/papers?customer=c1'],
+    [{ to: 'smallSuppliers', companyId: 'c1' }, company, '/purchase/small-suppliers'],
+    [{ to: 'notice', companyId: 'c1', noticeId: 'n1' }, company, '/notices/n1'],
+    [{ to: 'cashPlan', companyId: 'c1' }, company, '/banking/cash-plan'],
     [{ to: 'practiceClients', firmId: 'f1' }, firm, '/practice/clients'],
   ];
   it.each(cases)('%j', (link, context, path) => {

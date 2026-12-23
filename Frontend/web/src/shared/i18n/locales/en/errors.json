@@ -704,6 +704,7 @@
     "BOOKS_EXPORT_RANGE_INVALID": "The end date must be on or after the start date.",
     "LEAD_STAGE_IN_USE": "This stage is still needed: it has leads on it, or it is the won or lost stage.",
     "LEAD_HAS_NO_ITEMS": "Add the items the lead wants before starting a quotation.",
+    "NOTICE_FILES_FULL": "A notice can hold up to {{max}} papers. Remove one first.",
     "LOAN_PAYMENT_TOO_LARGE": "Only {{outstanding}} is left to pay on this loan.",
     "LOAN_REPAYMENT_NOT_LATEST": "Only the latest repayment can be undone, and not after the interest rate was changed.",
     "GROUP_NOT_FOUND": "This company group no longer exists.",

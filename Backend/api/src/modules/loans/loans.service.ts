@@ -243,3 +243,10 @@ export async function interestReport(ctx: ModuleCtx, fyStart: string | undefined
   const rows = await repo.yearFigures(ctx, fy.startDate, fy.endDate);
   return { fyStart: fy.startDate, fyEnd: fy.endDate, rows, totalInterest: sum(rows.map((r) => r.interestPaid)) };
 }
+
+/** Instalments of active business loans due up to `until`, overdue ones included. A personal loan is not the business's money. */
+export async function instalmentsDue(ctx: Pick<ModuleCtx, 'client' | 'companyId'>, until: string): Promise<Array<{ loanId: string; name: string; dueDate: string; amount: string }>> {
+  return (await repo.listActive(ctx))
+    .filter((l) => l.kind === 'business')
+    .flatMap((l) => upcoming(l).filter((i) => i.dueDate <= until).map((i) => ({ loanId: l.id, name: l.name, dueDate: i.dueDate, amount: i.amount })));
+}

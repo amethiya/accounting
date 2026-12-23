@@ -44,6 +44,11 @@ export const NOTIFICATION_KIND_TOPIC = {
   gst_overdue: 'due',
   practice_gst_due: 'due',
   practice_gst_overdue: 'due',
+  small_supplier_due: 'due',
+  small_supplier_late: 'due',
+  notice_due: 'due',
+  notice_late: 'due',
+  cash_low: 'due',
 } as const satisfies Record<string, NotificationTopic>;
 export type NotificationKind = keyof typeof NOTIFICATION_KIND_TOPIC;
 export const NOTIFICATION_KINDS = Object.keys(NOTIFICATION_KIND_TOPIC) as [NotificationKind, ...NotificationKind[]];
@@ -82,6 +87,9 @@ export const notificationLink = z.discriminatedUnion('to', [
   z.object({ to: z.literal('practiceClients'), firmId: id }),
   z.object({ to: z.literal('papers'), companyId: id }),
   z.object({ to: z.literal('practicePapers'), firmId: id, companyId: id }),
+  z.object({ to: z.literal('smallSuppliers'), companyId: id }),
+  z.object({ to: z.literal('notice'), companyId: id, noticeId: id }),
+  z.object({ to: z.literal('cashPlan'), companyId: id }),
 ]);
 export type NotificationLink = z.infer<typeof notificationLink>;
 

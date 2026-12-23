@@ -168,7 +168,7 @@ export function beginUpload(ctx: DocumentsCtx, rawFields: Record<string, string>
 }
 
 /** Streams one file to storage and checks it. On any failure its bytes (and `.part`) are gone. */
-export async function storeFile(ctx: DocumentsCtx, file: UploadFileInput): Promise<StoredUpload> {
+export async function storeFile(ctx: Pick<DocumentsCtx, 'companyId'>, file: UploadFileInput): Promise<StoredUpload> {
   const id = randomUUID();
   const storageKey = `documents/${ctx.companyId}/${id}`;
   const tooLarge = () => new AppError('DOCUMENT_FILE_TOO_LARGE', { maxBytes: FILE_MAX_BYTES });

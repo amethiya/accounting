@@ -29,6 +29,11 @@ export function featureGuard(feature: CompanyFeatureKey) {
   };
 }
 
+/** Route `preValidation` for a feature with no company switch: an acting company is all it needs. */
+export async function companyGuard(request: FastifyRequest): Promise<void> {
+  requireCompanyScope(request);
+}
+
 export async function moduleCtx(request: FastifyRequest): Promise<ModuleCtx> {
   const rc = requireCompanyScope(request);
   return reviewService.buildReviewCtx({
@@ -118,6 +123,9 @@ export const likeTerm = (search: string | undefined): string | null => (search ?
 
 export const isoTime = (v: Date | string): string => new Date(v).toISOString();
 export const money = (v: Decimal.Value): string => new Decimal(v).toFixed(2, Decimal.ROUND_HALF_UP);
+
+/** Whole days from `from` to `to`; below zero when `to` is earlier. */
+export const daysBetween = (from: string, to: string): number => Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86_400_000);
 
 export interface PostingLine {
   ledgerId: string;

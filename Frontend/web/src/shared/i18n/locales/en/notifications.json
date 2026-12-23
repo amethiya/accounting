@@ -60,7 +60,7 @@
       },
       "due": {
         "label": "Something is due",
-        "hint": "Requests, payment follow-ups, bills, unpaid invoices and GST returns. Checked every morning."
+        "hint": "Requests, payment follow-ups, bills, unpaid invoices, GST returns, small suppliers' bills, tax notices and low cash. Checked every morning."
       },
       "papers_new": {
         "label": "A customer sends papers",
@@ -117,6 +117,13 @@
     "papers_sent_one": "{{count}} new paper from your customer",
     "papers_sent_other": "{{count}} new papers from your customer",
     "papers_resend_one": "Your accountant asks you to send {{count}} paper again",
-    "papers_resend_other": "Your accountant asks you to send {{count}} papers again"
+    "papers_resend_other": "Your accountant asks you to send {{count}} papers again",
+    "small_supplier_due_one": "{{count}} bill of a small supplier must be paid by {{dueOn}}",
+    "small_supplier_due_other": "{{count}} bills of small suppliers must be paid by {{dueOn}}",
+    "small_supplier_late_one": "{{count}} bill of a small supplier had to be paid by {{dueOn}} and is unpaid",
+    "small_supplier_late_other": "{{count}} bills of small suppliers had to be paid by {{dueOn}} and are unpaid",
+    "notice_due": "Reply to tax notice {{ref}} by {{dueOn}}: {{title}}",
+    "notice_late": "The reply to tax notice {{ref}} was due on {{dueOn}}: {{title}}",
+    "cash_low": "Cash may go below your limit on {{dueOn}}"
   }
 }

@@ -28,6 +28,7 @@ const TABS = [
   { path: BANKING_CONTRAS_PATH, key: "contras" },
   { path: BANKING_CHEQUES_PATH, key: "cheques" },
   { path: BANKING_RECONCILIATION_PATH, key: "reconciliation" },
+  { path: "/banking/cash-plan", key: "cashPlan" },
 ] as const;
 
 /** The header's one primary action by tab (T-4010 D1); Cheques and Reconciliation have none, because nothing is created there. */

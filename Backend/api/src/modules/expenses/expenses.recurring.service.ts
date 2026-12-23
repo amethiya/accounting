@@ -353,3 +353,31 @@ export async function runNow(ctx: ExpensesCtx, id: string): Promise<RunNowResult
     return { ok: false, error: err };
   }
 }
+
+/**
+ * What the active recurring expenses will cost, by the day the money goes out, up to `until`. Runs still to come only: an
+ * expense already made is in the books. A template that no longer resolves is left out (its own page says so).
+ */
+export async function paymentsPlanned(ctx: ExpensesCtx, until: string): Promise<Array<{ profileId: string; name: string; date: string; amount: string }>> {
+  const out: Array<{ profileId: string; name: string; date: string; amount: string }> = [];
+  for (const row of await repo.listActive(ctx.client, ctx.companyId)) {
+    const template = templateOf(row);
+    let amount: string;
+    try {
+      amount = (await resolveTemplate(ctx, template)).grandTotal;
+    } catch (err) {
+      if (!(err instanceof AppError)) throw err;
+      continue;
+    }
+    const wait = template.paymentMode === 'payable' ? (template.dueInDays ?? 0) : 0;
+    const s = scheduleOf(row);
+    let generated = row.generatedCount;
+    let date = row.nextRunDate;
+    while (date !== null && addDaysIso(date, wait) <= until) {
+      out.push({ profileId: row.id, name: row.name, date: addDaysIso(date, wait), amount });
+      generated += 1;
+      date = schedule.nextRunAfter(s, date, generated);
+    }
+  }
+  return out;
+}

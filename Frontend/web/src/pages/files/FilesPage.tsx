@@ -14,7 +14,7 @@ import { fetchFileContent } from '../../shared/api/files.js';
 import { useListQueryParams } from '../../shared/hooks/useListQueryParams.js';
 import { translateApiError, useFilesTranslation } from '../../shared/i18n/index.js';
 import { formatDate, formatDateTime } from '../../shared/lib/dates.js';
-import { saveBlob } from '../../shared/lib/download.js';
+import { openInNewTab, saveBlob } from '../../shared/lib/download.js';
 import { splitFileSize } from '../../shared/lib/file-size.js';
 import {
   ApiErrorState,
@@ -42,16 +42,9 @@ async function download(file: FileView): Promise<void> {
 }
 
 async function view(file: FileView): Promise<void> {
-  // Opened first, inside the click, so a popup blocker allows it; pointed at the file once the bytes arrive.
-  const tab = window.open('', '_blank');
   try {
-    const result = await fetchFileContent(file.source, file.id, { inline: true });
-    const url = URL.createObjectURL(result.blob);
-    if (tab) tab.location.href = url;
-    else saveBlob(result.blob, result.contentDisposition, file.fileName);
-    window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    await openInNewTab(() => fetchFileContent(file.source, file.id, { inline: true }), file.fileName);
   } catch (e) {
-    tab?.close();
     toast({ tone: 'danger', title: translateApiError(e) });
   }
 }

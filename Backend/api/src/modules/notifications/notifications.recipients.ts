@@ -40,3 +40,10 @@ export function requestAudience(people: CompanyPerson[], side: ClientRequestSide
   const able = people.filter(may);
   return side === 'client' ? clientSide(able) : preferAssigned(firmSide(able, firmId));
 }
+
+/** Who works on one job for a company: its own people and the firm's staff put on it, else the firm-wide people. */
+export function workersOn(people: CompanyPerson[], ...keys: string[]): CompanyPerson[] {
+  const able = holding(people, ...keys);
+  const near = [...clientSide(able), ...firmSide(able).filter((p) => p.assigned)];
+  return near.length > 0 ? near : firmSide(able);
+}

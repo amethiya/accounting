@@ -38,6 +38,12 @@ export function notificationDestination(link: NotificationLink): NotificationDes
       return inCompany(link.companyId, '/papers');
     case 'practicePapers':
       return inFirm(link.firmId, `/practice/papers?customer=${link.companyId}`);
+    case 'smallSuppliers':
+      return inCompany(link.companyId, '/purchase/small-suppliers');
+    case 'notice':
+      return inCompany(link.companyId, `/notices/${link.noticeId}`);
+    case 'cashPlan':
+      return inCompany(link.companyId, '/banking/cash-plan');
     case 'practiceClients':
       return inFirm(link.firmId, '/practice/clients');
   }

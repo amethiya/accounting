@@ -91,6 +91,10 @@ const loadSettingsCompany = () => import('../../pages/settings-company/index.js'
 const loadSettingsRoles = () => import('../../pages/settings-roles/index.js');
 const loadSettingsUsers = () => import('../../pages/settings-users/index.js');
 const loadFixedAssets = () => import('../../pages/fixed-assets/index.js');
+const loadSmallSuppliers = () => import('../../pages/small-suppliers/index.js');
+const loadNotices = () => import('../../pages/notices/index.js');
+const loadPracticeNotices = () => import('../../pages/practice-notices/index.js');
+const loadCashPlan = () => import('../../pages/cash-plan/index.js');
 const loadLoans = () => import('../../pages/loans/index.js');
 const loadLeads = () => import('../../pages/leads/index.js');
 const loadPayroll = () => import('../../pages/payroll/index.js');
@@ -115,6 +119,11 @@ const AssetPage = page(loadFixedAssets, 'AssetPage');
 const DepreciationPage = page(loadFixedAssets, 'DepreciationPage');
 const AssetCategoriesPage = page(loadFixedAssets, 'AssetCategoriesPage');
 const AssetTaxPage = page(loadFixedAssets, 'AssetTaxPage');
+const SmallSuppliersPage = page(loadSmallSuppliers, 'SmallSuppliersPage');
+const NoticesPage = page(loadNotices, 'NoticesPage');
+const NoticePage = page(loadNotices, 'NoticePage');
+const PracticeNoticesPage = page(loadPracticeNotices, 'PracticeNoticesPage');
+const CashPlanPage = page(loadCashPlan, 'CashPlanPage');
 const LoansLayout = page(loadLoans, 'LoansLayout');
 const LoansPage = page(loadLoans, 'LoansPage');
 const LoanPage = page(loadLoans, 'LoanPage');
@@ -489,6 +498,7 @@ const router = createBrowserRouter([
               { path: 'bills', element: <PurchaseBillsPage /> },
               { path: 'orders', element: <PurchaseOrdersPage /> },
               { path: 'debit-notes', element: <PurchaseDebitNotesPage /> },
+              { path: 'small-suppliers', element: <SmallSuppliersPage /> },
             ],
           },
           {
@@ -564,6 +574,7 @@ const router = createBrowserRouter([
               { path: 'receipts', element: <BankingReceiptsPage /> },
               { path: 'payments', element: <BankingPaymentsPage /> },
               { path: 'on-account', element: <BankingOnAccountPage /> },
+              { path: 'cash-plan', element: <CashPlanPage /> },
               { path: 'contras', element: <BankingContrasPage /> },
               { path: 'cheques', element: <BankingChequesPage /> },
               { path: 'reconciliation', element: <BankingReconciliationPage /> },
@@ -1139,6 +1150,22 @@ const router = createBrowserRouter([
         ],
       },
       {
+        path: 'notices',
+        element: (
+          <RequirePermission permission="gst.view">
+            <NoticesPage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'notices/:id',
+        element: (
+          <RequirePermission permission="gst.view">
+            <NoticePage />
+          </RequirePermission>
+        ),
+      },
+      {
         path: 'loans',
         element: (
           <RequirePermission permission="loans.view">
@@ -1428,6 +1455,16 @@ const router = createBrowserRouter([
           { index: true, element: <PracticeReviewPage /> },
           { path: ':companyId/:itemId', element: <PracticeReviewItemPage /> },
         ],
+      },
+      {
+        path: 'practice/notices',
+        element: (
+          <RequirePermission permission="gst.view">
+            <RequireMode mode="practice">
+              <PracticeNoticesPage />
+            </RequireMode>
+          </RequirePermission>
+        ),
       },
       {
         path: 'practice/gst',
