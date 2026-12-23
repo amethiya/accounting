@@ -1,5 +1,7 @@
 import { z } from 'zod';
 
+import { lotPicks, lotPickView } from '../inventory/lots.js';
+import { itemTracking } from '../inventory/tracking.js';
 import { isoDay, moneyOrZero, optionalId, optionalPercent, optionalText, positiveMoney, positiveQuantity, recordListQuery, recordName, refView } from '../module-common/index.js';
 import { VALIDATION_CODES } from '../validation-codes.js';
 
@@ -91,7 +93,7 @@ export type PosCounter = z.infer<typeof posCounter>;
 
 export const posItemQuery = z.object({ search: z.string().trim().max(100).optional() });
 export type PosItemQuery = z.infer<typeof posItemQuery>;
-export const posItem = z.object({ id: z.string().uuid(), name: z.string(), code: z.string().nullable(), unit: z.string(), rate: z.string(), taxRate: z.string().nullable() });
+export const posItem = z.object({ id: z.string().uuid(), name: z.string(), code: z.string().nullable(), unit: z.string(), rate: z.string(), taxRate: z.string().nullable(), tracking: itemTracking.optional() });
 export type PosItem = z.infer<typeof posItem>;
 /** `exact` is the item whose code was typed or scanned in full. */
 export const posItemList = z.object({ items: z.array(posItem), exact: z.string().uuid().nullable() });
@@ -108,6 +110,7 @@ const cartLine = z
     /** Left out = the item's own selling price. */
     rate: z.string().pipe(moneyOrZero).nullable().default(null),
     discountPercent: optionalPercent,
+    lots: lotPicks.optional(),
   })
   .strict();
 export type PosCartLine = z.infer<typeof cartLine>;
@@ -149,7 +152,7 @@ export const posReturnBody = z
     method: posMethod,
     reference: optionalText(40),
     reason: recordName(300),
-    lines: z.array(z.object({ lineId: requiredId, quantity: positiveQuantity }).strict()).min(1, VALIDATION_CODES.TOO_FEW).max(200, VALIDATION_CODES.TOO_MANY),
+    lines: z.array(z.object({ lineId: requiredId, quantity: positiveQuantity, lots: lotPicks.optional() }).strict()).min(1, VALIDATION_CODES.TOO_FEW).max(200, VALIDATION_CODES.TOO_MANY),
   })
   .strict();
 export type PosReturnBody = z.infer<typeof posReturnBody>;
@@ -195,6 +198,7 @@ export const posSaleDetail = posSaleView.extend({
       discount: z.string(),
       taxRate: z.string(),
       total: z.string(),
+      lots: z.array(lotPickView).optional(),
       /** What can still be brought back. */
       returnable: z.string(),
     }),

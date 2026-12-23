@@ -1,4 +1,4 @@
-import { boolean, date, integer, numeric, pgEnum, pgTable, text, timestamp, uuid } from 'drizzle-orm/pg-core';
+import { boolean, date, integer, jsonb, numeric, pgEnum, pgTable, text, timestamp, uuid } from 'drizzle-orm/pg-core';
 
 import { masterStatus } from './enums.ts';
 import { users } from './identity.ts';
@@ -68,6 +68,7 @@ export const stockTransferLines = pgTable('stock_transfer_lines', {
   itemId: uuid('item_id').notNull(),
   quantity: numeric('quantity', { precision: 18, scale: 4 }).notNull(),
   narration: text('narration'),
+  lots: jsonb('lots').notNull().default([]),
 });
 
 export const stockAdjustments = pgTable('stock_adjustments', { ...documentColumns });
@@ -84,6 +85,7 @@ export const stockAdjustmentLines = pgTable('stock_adjustment_lines', {
   unitCost: numeric('unit_cost', { precision: 18, scale: 4 }),
   reason: stockAdjustmentReason('reason').notNull(),
   narration: text('narration'),
+  lots: jsonb('lots').notNull().default([]),
 });
 
 export const stockMovements = pgTable('stock_movements', {
@@ -114,4 +116,34 @@ export const inventoryValuationMethods = pgTable('inventory_valuation_methods', 
   method: valuationMethod('method').notNull(),
   setBy: uuid('set_by').notNull().references(() => users.id),
   setAt: timestamp('set_at', { withTimezone: true }).notNull().defaultNow(),
+});
+
+/** `0098_batches_and_serials.sql`: a batch of an item, or one unit of it when the item is tracked by serial number. */
+export const stockLots = pgTable('stock_lots', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  companyId: uuid('company_id').notNull().references(() => companies.id),
+  itemId: uuid('item_id').notNull(),
+  code: text('code').notNull(),
+  madeOn: date('made_on'),
+  expiryOn: date('expiry_on'),
+  note: text('note'),
+  version: integer('version').notNull().default(1),
+  createdBy: uuid('created_by').references(() => users.id),
+  updatedBy: uuid('updated_by').references(() => users.id),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+});
+
+/** What went in or out of a lot. Append-only. Without a movement: a batch given to stock that was already held. */
+export const stockLotEntries = pgTable('stock_lot_entries', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  companyId: uuid('company_id').notNull().references(() => companies.id),
+  lotId: uuid('lot_id').notNull(),
+  itemId: uuid('item_id').notNull(),
+  godownId: uuid('godown_id').notNull(),
+  movementId: uuid('movement_id').references(() => stockMovements.id),
+  direction: stockDirection('direction').notNull(),
+  quantity: numeric('quantity', { precision: 18, scale: 4 }).notNull(),
+  createdBy: uuid('created_by').references(() => users.id),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 });

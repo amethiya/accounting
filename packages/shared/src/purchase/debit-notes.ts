@@ -2,6 +2,7 @@ import { z } from 'zod';
 
 import { settleAmountString, settlePrefill } from '../documents/settle-split.js';
 import { isoDateString, quantityString, unitCostString } from '../inventory/kinds.js';
+import { lotPicks } from '../inventory/lots.js';
 import { paginated } from '../pagination.js';
 import { expectedVersion } from '../sales/common.js';
 import { VALIDATION_CODES } from '../validation-codes.js';
@@ -21,6 +22,8 @@ export const debitNoteLineInput = z
     amount: unitCostString.optional(),
     description: z.string().trim().max(500, VALIDATION_CODES.TOO_LONG).nullish(),
     godownId: z.string().uuid().nullish(),
+    /** `return` notes: the batches or serial numbers going back. */
+    lots: lotPicks.optional(),
   })
   .strict();
 export type DebitNoteLineInput = z.infer<typeof debitNoteLineInput>;

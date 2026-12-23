@@ -13,6 +13,8 @@ export interface StockSourceDef {
    * the whole page (no N+1). Optional; a source without one renders no number.
    */
   documentNumbers?: (client: PoolClient, companyId: string, ids: string[]) => Promise<Map<string, string>>;
+  /** Document id -> customer or supplier name, for a batch's history (who received it). */
+  partyNames?: (client: PoolClient, companyId: string, ids: string[]) => Promise<Map<string, string>>;
 }
 
 const registry = new Map<string, StockSourceDef>();

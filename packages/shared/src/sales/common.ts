@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 import { isoDateString, quantityString, unitCostString } from '../inventory/kinds.js';
+import { lotPicks, lotPickView } from '../inventory/lots.js';
 import { listQuery } from '../pagination.js';
 import { reviewHeadView, reviewState } from '../review/engine.js';
 import { VALIDATION_CODES } from '../validation-codes.js';
@@ -83,6 +84,8 @@ export const salesLineInput = z
     godownId: z.string().uuid().nullish(),
     /** The line this one converts from (quotation to order, order to challan, challan to invoice, ...). */
     sourceLineId: z.string().uuid().nullish(),
+    /** Batches or serial numbers. Left out, a sale takes the batch that expires first. */
+    lots: lotPicks.optional(),
   })
   .strict();
 export type SalesLineInput = z.infer<typeof salesLineInput>;
@@ -141,6 +144,8 @@ export const SALES_WARNING_CODES = [
   'SALES_QUOTATION_EXPIRED',
   'SALES_CONVERSION_EXCEEDS_REMAINING',
   'STOCK_GOES_NEGATIVE',
+  'STOCK_LOT_MISSING',
+  'STOCK_LOT_PROBLEM',
   'DATE_IN_FUTURE',
 ] as const;
 
@@ -242,6 +247,7 @@ export const salesDocumentLineView = z.object({
   igstAmount: amount,
   cessAmount: amount,
   lineTotal: amount,
+  lots: z.array(lotPickView).optional(),
   source: z.object({ documentId: z.string().uuid(), docType: salesDocType, number: z.string().nullable(), lineId: z.string().uuid() }).nullable(),
   fulfilledQuantity: z.string().nullable(),
   creditedQuantity: z.string().nullable(),

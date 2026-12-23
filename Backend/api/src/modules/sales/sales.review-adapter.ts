@@ -7,6 +7,7 @@ import { INVOICE_SPEC, post as postInvoice } from './sales.invoices.service.js';
 import type { SalesTypeSpec } from './sales.types.js';
 import { AppError } from '../../common/errors.js';
 import * as accountingService from '../accounting/accounting.service.js';
+import { lotsLabel } from '../inventory/inventory.service.js';
 import * as mastersService from '../masters/masters.service.js';
 import { registerReviewAdapter, type ReviewAdapter, type ReviewCtx } from '../review/review.service.js';
 
@@ -105,6 +106,8 @@ function snapshotOf(type: SalesDocType, header: repo.HeaderRow, lines: repo.Line
           { key: 'tax', labelKey: `${L}.column.tax`, kind: 'money' },
           { key: 'cess', labelKey: `${L}.column.cess`, kind: 'money' },
           { key: 'total', labelKey: `${L}.column.total`, kind: 'money' },
+          // Only when used, so a company without batches never sees an empty column.
+          ...(lines.some((l) => l.lots.length > 0) ? [{ key: 'lots', labelKey: 'review.common.column.lots', kind: 'text' as const }] : []),
           ...(ext.columns ?? []),
         ],
         // Stable row keys across edits: the line number (the lines are replaced, never re-ordered silently).
@@ -125,6 +128,7 @@ function snapshotOf(type: SalesDocType, header: repo.HeaderRow, lines: repo.Line
             },
             cess: { value: l.cessAmount, display: null },
             total: { value: l.lineTotal, display: null },
+            ...(l.lots.length > 0 ? { lots: { value: lotsLabel(l.lots), display: null } } : {}),
             ...(ext.cells?.get(l.lineNo) ?? {}),
           },
         })),

@@ -1,4 +1,4 @@
-import type { BillMatchQuery, GoodsReceiptView, OpenOrderQuery, ProcurementSettings, RecordListQuery, RequisitionListQuery, RequisitionStatus, SupplierScoreQuery } from '@books/shared';
+import type { BillMatchQuery, GoodsReceiptView, LotPickView, OpenOrderQuery, ProcurementSettings, RecordListQuery, RequisitionListQuery, RequisitionStatus, SupplierScoreQuery } from '@books/shared';
 
 import { likeTerm, many, one, pageQuery, type ModuleCtx } from '../../common/module-kit.js';
 
@@ -187,14 +187,23 @@ export interface ReceiptLineRecord {
   received: string;
   rejected: string;
   reason: string | null;
+  lots: LotPickView[];
 }
 export const listReceiptLines = (db: Db, id: string) =>
   many<ReceiptLineRecord>(
     db,
-    `SELECT g.id, l.item_id AS "itemId", l.item_name AS "itemName", l.unit, ${qty('g.received', 'received')}, ${qty('g.rejected', 'rejected')}, g.reason
+    `SELECT g.id, l.item_id AS "itemId", l.item_name AS "itemName", l.unit, ${qty('g.received', 'received')}, ${qty('g.rejected', 'rejected')}, g.reason, g.lots
        FROM goods_receipt_lines g JOIN purchase_document_lines l ON l.company_id = g.company_id AND l.id = g.order_line_id WHERE g.company_id = $1 AND g.receipt_id = $2 ORDER BY l.line_no`,
     [db.companyId, id],
   );
+export async function receiptSuppliers(client: ModuleCtx['client'], companyId: string, ids: string[]): Promise<Map<string, string>> {
+  const rows = await many<{ id: string; name: string }>(
+    { client },
+    `SELECT r.id, h.supplier_name AS name FROM goods_receipts r JOIN purchase_documents h ON h.company_id = r.company_id AND h.id = r.order_id WHERE r.company_id = $1 AND r.id = ANY($2::uuid[])`,
+    [companyId, ids],
+  );
+  return new Map(rows.map((r) => [r.id, r.name]));
+}
 export async function receiptNumbers(client: ModuleCtx['client'], companyId: string, ids: string[]): Promise<Map<string, string>> {
   const rows = await many<{ id: string; code: string }>({ client }, `SELECT id, code FROM goods_receipts WHERE company_id = $1 AND id = ANY($2::uuid[])`, [companyId, ids]);
   return new Map(rows.map((r) => [r.id, r.code]));

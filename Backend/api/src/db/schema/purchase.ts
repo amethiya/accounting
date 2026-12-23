@@ -1,4 +1,4 @@
-import { boolean, char, date, integer, numeric, pgEnum, pgTable, text, timestamp, uuid } from 'drizzle-orm/pg-core';
+import { boolean, char, date, integer, jsonb, numeric, pgEnum, pgTable, text, timestamp, uuid } from 'drizzle-orm/pg-core';
 
 import { itemType } from './enums.ts';
 import { users } from './identity.ts';
@@ -125,6 +125,7 @@ export const purchaseDocumentLines = pgTable('purchase_document_lines', {
   lineTotal: money('line_total').notNull(),
   sourceDocumentId: uuid('source_document_id'),
   sourceLineId: uuid('source_line_id'),
+  lots: jsonb('lots').notNull().default([]),
 });
 
 export const purchaseAttachments = pgTable('purchase_attachments', {

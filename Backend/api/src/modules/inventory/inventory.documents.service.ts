@@ -1,4 +1,4 @@
-import { INVENTORY_DOC_TYPES, KIND_META, type FieldIssue, type InventoryDocType, type StockWarning } from '@books/shared';
+import { INVENTORY_DOC_TYPES, KIND_META, type FieldIssue, type InventoryDocType, type LotPickView, type StockWarning } from '@books/shared';
 
 import * as docRepo from './inventory.documents.repository.js';
 import { withInventoryErrors } from './inventory.errors.js';
@@ -29,7 +29,7 @@ export interface TransferDoc {
   narration: string | null;
   fromGodownId: string;
   toGodownId: string;
-  lines: Array<{ id?: string; itemId: string; quantity: string; narration: string | null }>;
+  lines: Array<{ id?: string; itemId: string; quantity: string; narration: string | null; lots: LotPickView[] }>;
 }
 
 export interface AdjustmentDoc {
@@ -45,6 +45,7 @@ export interface AdjustmentDoc {
     unitCost: string | null;
     reason: docRepo.AdjustmentLineRow['reason'];
     narration: string | null;
+    lots: LotPickView[];
   }>;
 }
 
@@ -108,7 +109,7 @@ export async function loadDoc(ctx: InventoryCtx, header: docRepo.HeaderRow): Pro
       narration: header.narration,
       fromGodownId: header.fromGodownId!,
       toGodownId: header.toGodownId!,
-      lines: lines.map((l) => ({ id: l.id, itemId: l.itemId, quantity: l.quantity, narration: l.narration })),
+      lines: lines.map((l) => ({ id: l.id, itemId: l.itemId, quantity: l.quantity, narration: l.narration, lots: l.lots })),
     };
   }
   const lines = await docRepo.listAdjustmentLines(ctx.client, ctx.companyId, header.id);
@@ -125,6 +126,7 @@ export async function loadDoc(ctx: InventoryCtx, header: docRepo.HeaderRow): Pro
       unitCost: l.unitCost,
       reason: l.reason,
       narration: l.narration,
+      lots: l.lots,
     })),
   };
 }
@@ -162,8 +164,8 @@ function lineIssue(index: number, field: string, code: FieldIssue['code']): AppE
 export function toMovementLines(doc: StockDoc): MovementLineInput[] {
   if (doc.type === 'stock_transfer') {
     return doc.lines.flatMap((l) => [
-      { itemId: l.itemId, godownId: doc.fromGodownId, direction: 'out' as const, kind: 'transfer_out' as const, quantity: l.quantity, sourceLineId: l.id ?? null },
-      { itemId: l.itemId, godownId: doc.toGodownId, direction: 'in' as const, kind: 'transfer_in' as const, quantity: l.quantity, sourceLineId: l.id ?? null },
+      { itemId: l.itemId, godownId: doc.fromGodownId, direction: 'out' as const, kind: 'transfer_out' as const, quantity: l.quantity, sourceLineId: l.id ?? null, lots: l.lots },
+      { itemId: l.itemId, godownId: doc.toGodownId, direction: 'in' as const, kind: 'transfer_in' as const, quantity: l.quantity, sourceLineId: l.id ?? null, sameLotsAsPrevious: true },
     ]);
   }
   return doc.lines.map((l) => {
@@ -177,6 +179,7 @@ export function toMovementLines(doc: StockDoc): MovementLineInput[] {
       // Only an inflow of a valued kind carries a cost (Q-INV-14 A).
       unitCost: l.direction === 'in' && KIND_META[kind].valued ? l.unitCost : null,
       sourceLineId: l.id ?? null,
+      lots: l.lots,
     };
   });
 }
@@ -185,7 +188,7 @@ export function toMovementLines(doc: StockDoc): MovementLineInput[] {
  * D4: the one validation every caller shares (create, edit, post, T-1205's `validate`).
  * Read-only. Blocking problems throw; the returned warnings never block.
  */
-export async function validateDocument(ctx: InventoryCtx, doc: StockDoc, docId: string = NEW_DOC_ID): Promise<{ warnings: StockWarning[] }> {
+export async function validateDocument(ctx: InventoryCtx, doc: StockDoc, docId: string = NEW_DOC_ID): Promise<{ warnings: StockWarning[]; lotError: AppError | null }> {
   if (!(await settingsService.isFeatureEnabled(ctx.client, ctx.companyId, 'inventory'))) throw new AppError('INVENTORY_DISABLED');
   if (doc.lines.length < 1) throw new AppError('REQUEST_VALIDATION_FAILED', undefined, { fieldIssues: { lines: [{ code: 'TOO_FEW', params: { min: 1 } }] } });
   if (doc.lines.length > MAX_LINES) throw new AppError('REQUEST_VALIDATION_FAILED', undefined, { fieldIssues: { lines: [{ code: 'TOO_MANY', params: { max: MAX_LINES } }] } });
@@ -212,7 +215,7 @@ export async function validateDocument(ctx: InventoryCtx, doc: StockDoc, docId: 
   const warnings: StockWarning[] = [];
   if (doc.date > (await docRepo.today(ctx.client))) warnings.push({ code: 'DATE_IN_FUTURE', params: { date: doc.date } });
   warnings.push(...preview.warnings);
-  return { warnings };
+  return { warnings, lotError: preview.lotError };
 }
 
 /** Warnings shown on a draft's detail view: validation problems are not this view's business, so they yield none. */
@@ -258,6 +261,8 @@ export async function postDocument(
   });
   // The one stock write for this document.
   const recorded = await recordMovements(ctx, { module: 'inventory', type, id }, { date: doc.date, lines: toMovementLines(doc) });
+  // The lines keep the batches that really moved, the automatic choices included.
+  await docRepo.saveLineLots(ctx.client, ctx.companyId, type, recorded.lots);
   await withInventoryErrors(() =>
     docRepo.markPosted(ctx.client, ctx.companyId, type, id, {
       number: allocated.number,

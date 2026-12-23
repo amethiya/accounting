@@ -13,6 +13,7 @@ import {
   type TransferDoc,
 } from './inventory.documents.service.js';
 import { withInventoryErrors } from './inventory.errors.js';
+import { cleanLots } from './inventory.lots.service.js';
 import * as repo from './inventory.repository.js';
 import type { InventoryCtx } from './inventory.types.js';
 import { AppError } from '../../common/errors.js';
@@ -26,14 +27,15 @@ import * as reviewService from '../review/review.service.js';
 const TYPE = 'stock_transfer' as const;
 const fixed4 = (v: string): string => new Decimal(v).toFixed(4);
 
-function docOf(body: TransferBody): TransferDoc {
+async function docOf(ctx: InventoryCtx, body: TransferBody): Promise<TransferDoc> {
+  const lots = await cleanLots(ctx, body.lines);
   return {
     type: TYPE,
     date: body.date,
     narration: body.narration?.length ? body.narration : null,
     fromGodownId: body.fromGodownId,
     toGodownId: body.toGodownId,
-    lines: body.lines.map((l) => ({ itemId: l.itemId, quantity: fixed4(l.quantity), narration: l.narration?.length ? l.narration : null })),
+    lines: body.lines.map((l, i) => ({ itemId: l.itemId, quantity: fixed4(l.quantity), narration: l.narration?.length ? l.narration : null, lots: lots[i]! })),
   };
 }
 
@@ -78,6 +80,7 @@ async function detailOf(ctx: InventoryCtx, header: docRepo.HeaderRow, doc: Trans
         item: { id: l.itemId, name: item?.name ?? '', code: item?.code ?? null, unit: item?.unit ?? '' },
         quantity: l.quantity,
         narration: l.narration,
+        lots: l.lots,
       };
     }),
     warnings: await draftWarnings(ctx, header, doc),
@@ -112,7 +115,7 @@ export async function getTransfer(ctx: InventoryCtx, id: string, valuesVisible: 
 // ------------------------------------------------------------------ writes
 
 async function insertLines(ctx: InventoryCtx, id: string, doc: TransferDoc): Promise<void> {
-  await docRepo.insertTransferLines(ctx.client, ctx.companyId, id, doc.lines.map((l) => ({ itemId: l.itemId, quantity: l.quantity, narration: l.narration })));
+  await docRepo.insertTransferLines(ctx.client, ctx.companyId, id, doc.lines.map((l) => ({ itemId: l.itemId, quantity: l.quantity, narration: l.narration, lots: l.lots })));
 }
 
 /** D1/D5: always saved as a draft; with `post` the shared posting path runs right after (the controller has passed the gates). */
@@ -121,7 +124,7 @@ export async function createTransfer(
   body: TransferBody & { post?: boolean },
   opts: { valuesVisible: boolean },
 ): Promise<{ transfer: TransferDetail; warnings: StockWarning[] }> {
-  const doc = docOf(body);
+  const doc = await docOf(ctx, body);
   await validateDocument(ctx, doc);
   const id = await withInventoryErrors(async () => {
     const newId = await docRepo.insertTransferHeader(ctx.client, ctx.companyId, {
@@ -150,7 +153,7 @@ export async function updateTransfer(
   opts: { valuesVisible: boolean },
 ): Promise<{ transfer: TransferDetail; warnings: StockWarning[] }> {
   const header = await lockHeader(ctx, TYPE, id, { status: 'draft', expectedVersion: body.expectedVersion, action: 'edited' });
-  const doc = docOf(body);
+  const doc = await docOf(ctx, body);
   await validateDocument(ctx, doc, id);
   await withInventoryErrors(async () => {
     await docRepo.deleteLines(ctx.client, ctx.companyId, TYPE, id);

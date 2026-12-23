@@ -1,4 +1,6 @@
 import type {
+  LotPick,
+  LotPickView,
   FinishBody,
   MaterialMoveBody,
   ProductionReport,
@@ -262,7 +264,7 @@ interface Step {
   scrapped?: string;
   extraCost?: string;
   absorbed?: string;
-  lines: Array<{ itemId: string; quantity: string; unitCost: string; byproduct?: boolean }>;
+  lines: Array<{ itemId: string; quantity: string; unitCost: string; byproduct?: boolean; lots?: readonly LotPick[] }>;
 }
 /** Records one step and moves its stock. Steps go forward in time, so each is costed after everything before it. */
 async function record(ctx: ModuleCtx, w: repo.WorkOrderRecord, step: Step): Promise<string> {
@@ -288,7 +290,7 @@ async function record(ctx: ModuleCtx, w: repo.WorkOrderRecord, step: Step): Prom
     movements.push(
       step.kind === 'issue'
         ? { itemId: l.itemId, godownId, direction: 'out' as const, kind: 'production_out' as const, quantity, sourceLineId: lineId }
-        : { itemId: l.itemId, godownId, direction: 'in' as const, kind: 'production_in' as const, quantity, unitCost: l.unitCost, sourceLineId: lineId },
+        : { itemId: l.itemId, godownId, direction: 'in' as const, kind: 'production_in' as const, quantity, unitCost: l.unitCost, sourceLineId: lineId, ...(l.lots ? { lots: l.lots } : {}) },
     );
   }
   if (movements.length > 0) await inventory.recordMovements(ctx, SOURCE(id), { date: step.date, lines: movements });
@@ -323,6 +325,14 @@ export async function moveMaterials(ctx: ModuleCtx, id: string, body: MaterialMo
   return getOrder(ctx, id);
 }
 
+/** The batch or serial numbers of the goods made. A batch nobody named takes the work order's own number. */
+async function lotsMade(ctx: ModuleCtx, w: repo.WorkOrderRecord, body: FinishBody): Promise<LotPickView[]> {
+  const [lots = []] = await inventory.cleanLots(ctx, [{ itemId: w.itemId, quantity: body.quantity, lots: body.lots }]);
+  if (lots.length > 0 || !(await inventory.lotsEnabled(ctx))) return lots;
+  const [item] = await masters.getStockItems(ctx.client, ctx.companyId, [w.itemId]);
+  return item?.tracking === 'batch' && !item.tracksExpiry ? [{ code: w.code, expiryOn: null, quantity: body.quantity }] : [];
+}
+
 export async function finish(ctx: ModuleCtx, id: string, body: FinishBody): Promise<WorkOrderDetail> {
   const w = await openOrder(ctx, id);
   if (body.byproduct?.itemId === w.itemId) throw fieldError('byproduct.itemId', 'NOT_ALLOWED');
@@ -349,7 +359,7 @@ export async function finish(ctx: ModuleCtx, id: string, body: FinishBody): Prom
     scrapped: body.scrapped,
     extraCost: extra,
     absorbed: materials,
-    lines: [...(Number(body.quantity) > 0 ? [{ itemId: w.itemId, quantity: body.quantity, unitCost }] : []), ...(b ? [{ itemId: b.itemId, quantity: b.quantity, unitCost: b.rate, byproduct: true }] : [])],
+    lines: [...(Number(body.quantity) > 0 ? [{ itemId: w.itemId, quantity: body.quantity, unitCost, lots: await lotsMade(ctx, w, body) }] : []), ...(b ? [{ itemId: b.itemId, quantity: b.quantity, unitCost: b.rate, byproduct: true }] : [])],
   });
   await updateRow(ctx, 'work_orders', id, { status: body.last || before.plus(processed).gte(w.quantity) ? 'done' : 'in_progress', ...changedBy(ctx) });
   return getOrder(ctx, id);

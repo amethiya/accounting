@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { lotPicks } from '../inventory/lots.js';
 import { isoDay, moneyOrZero, optionalDay, optionalId, optionalText, percentString, positiveQuantity, quantityOrZero, recordListQuery, recordName, recordVersion, refView } from '../module-common/index.js';
 import { VALIDATION_CODES } from '../validation-codes.js';
 
@@ -162,6 +163,8 @@ export const finishBody = z
     takeMaterials: z.boolean().default(true),
     /** Nothing more will be made on this order. */
     last: z.boolean().default(false),
+    /** The batch or serial numbers of the goods made. A batch left out takes the order's own number. */
+    lots: lotPicks.optional(),
     /** Scrap worth keeping, for example metal offcuts. */
     byproduct: z.object({ itemId: requiredId, quantity: positiveQuantity, rate: quantityOrZero }).strict().nullable().default(null),
     note: optionalText(300),

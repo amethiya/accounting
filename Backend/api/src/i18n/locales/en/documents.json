@@ -115,5 +115,10 @@
     "title": "Scan to pay",
     "hint": "Scan with any UPI app",
     "upiId": "UPI ID"
+  },
+  "lots": {
+    "batches": "Batch {{list}}",
+    "serials": "Serial no. {{list}}",
+    "expiry": "exp {{month}}"
   }
 }

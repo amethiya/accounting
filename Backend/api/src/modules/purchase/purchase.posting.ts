@@ -145,4 +145,5 @@ registerVoucherSource('purchase_bill', { ownerModule: 'purchase' });
 registerStockSource('purchase_bill', {
   ownerModule: 'purchase',
   documentNumbers: (client, companyId, ids) => repo.documentNumbers(client, companyId, 'purchase_bill', ids),
+  partyNames: repo.partyNames,
 });

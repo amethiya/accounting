@@ -1,4 +1,4 @@
-import { SETTLEMENT_BASE_LIMIT, type PurchaseDocStatus, type PurchaseDocType, type SettlementBase, type SettlementBaseFilter } from '@books/shared';
+import { SETTLEMENT_BASE_LIMIT, type LotPickView, type PurchaseDocStatus, type PurchaseDocType, type SettlementBase, type SettlementBaseFilter } from '@books/shared';
 import type { PoolClient } from 'pg';
 
 /**
@@ -107,6 +107,8 @@ export interface LineRow {
   lineTotal: string;
   sourceDocumentId: string | null;
   sourceLineId: string | null;
+  /** Batches or serial numbers; once posted, the ones that really moved. */
+  lots: LotPickView[];
   /** Joined: the source document's type and number. */
   sourceDocType: PurchaseDocType | null;
   sourceNumber: string | null;
@@ -231,6 +233,7 @@ const LINE_COLS = [
   'line_total',
   'source_document_id',
   'source_line_id',
+  'lots',
 ] as const;
 const LINE_NUMERIC = new Set([
   'quantity',
@@ -409,6 +412,7 @@ export interface LineWrite {
   lineTotal: string;
   sourceDocumentId: string | null;
   sourceLineId: string | null;
+  lots: LotPickView[];
 }
 
 export async function listLines(client: PoolClient, companyId: string, documentId: string): Promise<LineRow[]> {
@@ -461,12 +465,14 @@ const WRITE_LINE_KEYS = [
   'lineTotal',
   'sourceDocumentId',
   'sourceLineId',
+  'lots',
 ] as const satisfies ReadonlyArray<keyof LineWrite>;
 
 const CAST: Partial<Record<(typeof WRITE_LINE_KEYS)[number], string>> = {
   lineKind: '::sales_line_kind',
   itemType: '::item_type',
   discountKind: '::sales_discount_kind',
+  lots: '::jsonb',
   itcEligibility: '::purchase_itc_eligibility',
 };
 
@@ -476,13 +482,22 @@ export async function insertLines(client: PoolClient, companyId: string, documen
   const tuples: string[] = [];
   for (const line of lines) {
     const ph = WRITE_LINE_KEYS.map((key) => {
-      params.push(line[key]);
+      params.push(key === 'lots' ? JSON.stringify(line.lots) : line[key]);
       const isNum = LINE_NUMERIC.has(snake(key));
       return `$${params.length}${CAST[key] ?? (isNum ? '::numeric' : '')}`;
     });
     tuples.push(`($1, $2, ${ph.join(', ')})`);
   }
   await client.query(`INSERT INTO purchase_document_lines (company_id, document_id, ${WRITE_LINE_KEYS.map(snake).join(', ')}) VALUES ${tuples.join(', ')}`, params);
+}
+
+/** The batches that really moved, written to the lines while the document is still a draft (posting closes it last). */
+export async function saveLineLots(client: PoolClient, companyId: string, lots: ReadonlyMap<string, LotPickView[]>): Promise<void> {
+  if (lots.size === 0) return;
+  await client.query(
+    `UPDATE purchase_document_lines l SET lots = t.lots FROM unnest($2::uuid[], $3::jsonb[]) AS t(id, lots) WHERE l.company_id = $1 AND l.id = t.id`,
+    [companyId, [...lots.keys()], [...lots.values()].map((v) => JSON.stringify(v))],
+  );
 }
 
 // ------------------------------------------------------------------- list
@@ -634,6 +649,12 @@ export async function partyHasDocuments(client: PoolClient, companyId: string, p
     [companyId, partyId],
   );
   return rows.length > 0;
+}
+
+/** Document id -> supplier name, for a batch's history (stock source lookup). */
+export async function partyNames(client: PoolClient, companyId: string, ids: string[]): Promise<Map<string, string>> {
+  const { rows } = await client.query<{ id: string; name: string }>(`SELECT id, supplier_name AS name FROM purchase_documents WHERE company_id = $1 AND id = ANY($2::uuid[])`, [companyId, ids]);
+  return new Map(rows.map((r) => [r.id, r.name]));
 }
 
 /** Document id -> number for the item ledger's label (stock source lookup). */

@@ -20,6 +20,9 @@ export async function getDefaultGodown(ctx: GodownCtx): Promise<GodownRef | null
 }
 
 export { previewMovements, quantityOnHand, recordMovements, voidMovements } from './inventory.ledger.js';
+// Batches and serial numbers: `cleanLots` is what a document runs on the picks typed on its lines.
+export { carryLots, lotsLabel } from './inventory.lots.rules.js';
+export { cleanLots, lotsEnabled } from './inventory.lots.service.js';
 export { DEFAULT_GODOWN_NAME, provisionCompanyDefaults } from './inventory.provisioning.js';
 export { registerStockSource } from './inventory.sources.js';
 export type {

@@ -192,7 +192,9 @@
     "fx_settlement": "Foreign payment",
     "fx_revaluation": "Period-end value",
     "fx_rate": "Exchange rate",
-    "fx_lut": "Letter of undertaking"
+    "fx_lut": "Letter of undertaking",
+    "stock_lot": "Batch or serial number",
+    "item": "Item"
   },
   "action": {
     "auth_login": "Signed in",
@@ -306,7 +308,9 @@
     "rbac_custom_role_created": "Role made",
     "rbac_custom_role_updated": "Role changed",
     "rbac_custom_role_deleted": "Role deleted",
-    "rbac_partner_client_roles_changed": "Roles offered to clients changed"
+    "rbac_partner_client_roles_changed": "Roles offered to clients changed",
+    "inventory_lot_updated": "Batch or serial number corrected",
+    "inventory_lots_assigned": "Batches given to existing stock"
   },
   "field": {
     "gstin": "GSTIN",

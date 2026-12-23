@@ -39,7 +39,7 @@ function linesTable(m: PdfModel): Raw {
   const body = m.lines.map(
     (l) => html`<tr>
       <td class="left">${l.serial}</td>
-      <td class="left item">${l.item}${l.description ? html`<span class="sub pre">${l.description}</span>` : ''}</td>
+      <td class="left item">${l.item}${l.description ? html`<span class="sub pre">${l.description}</span>` : ''}${l.lotsText ? html`<span class="sub">${l.lotsText}</span>` : ''}</td>
       <td>${l.hsn}</td>
       <td>${l.quantity}</td>
       <td>${l.unit}</td>

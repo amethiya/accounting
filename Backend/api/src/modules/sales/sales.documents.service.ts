@@ -1,6 +1,7 @@
 import {
   PLACE_OF_SUPPLY_CODES,
   SALES_MAX_LINES,
+  type LotPickView,
   type Paginated,
   type SalesDefaultsView,
   type SalesDocumentDetail,
@@ -168,6 +169,8 @@ export async function prepare(ctx: SalesCtx, spec: SalesTypeSpec, body: SalesBod
 
   // A challan line keeps its godown even when it converts from an order (stock leaves from it, T-1304 D4); other linked lines carry none (D9).
   const keepsLineGodown = spec.stock?.kind === 'challan_out';
+  // Batches belong to goods that move with this document, so an order or a quotation keeps none.
+  const lots = spec.stock ? await inventoryService.cleanLots(ctx, body.lines) : [];
   const taxInputs: TaxLineInput[] = [];
   const lineBases = body.lines.map((l, i) => {
     const lineNo = i + 1;
@@ -230,6 +233,7 @@ export async function prepare(ctx: SalesCtx, spec: SalesTypeSpec, body: SalesBod
       lineTotal: r.lineTotal,
       sourceDocumentId: b.source?.documentId ?? null,
       sourceLineId: b.l.sourceLineId ?? null,
+      lots: lots[i] ?? [],
     };
   });
 
@@ -399,7 +403,7 @@ export async function stockLinesOf(
   spec: SalesTypeSpec,
   header: repo.HeaderRow,
   lines: repo.LineRow[],
-): Promise<Array<{ itemId: string; godownId: string; direction: 'in' | 'out'; kind: 'sale_out' | 'challan_out' | 'sales_return_in'; quantity: string; sourceLineId: string }>> {
+): Promise<Array<{ itemId: string; godownId: string; direction: 'in' | 'out'; kind: 'sale_out' | 'challan_out' | 'sales_return_in'; quantity: string; sourceLineId: string; lots: LotPickView[] }>> {
   if (!spec.stock) return [];
   const fallback = header.godownId ?? (await inventoryService.getDefaultGodown(ctx))?.id ?? null;
   const out = [];
@@ -408,7 +412,7 @@ export async function stockLinesOf(
     if (l.sourceDocType === 'delivery_challan') continue; // Q-INV-06 A: the challan already moved it
     const godownId = l.godownId ?? fallback;
     if (!godownId) throw new AppError('SALES_GODOWN_INVALID', { lineNo: l.lineNo });
-    out.push({ itemId: l.itemId, godownId, direction: spec.stock.direction, kind: spec.stock.kind, quantity: l.quantity, sourceLineId: l.id });
+    out.push({ itemId: l.itemId, godownId, direction: spec.stock.direction, kind: spec.stock.kind, quantity: l.quantity, sourceLineId: l.id, lots: l.lots });
   }
   return out;
 }
@@ -522,6 +526,7 @@ export async function validate(
         { module: 'sales', type: spec.reviewType, id: header.id },
         { date: header.date, lines: movement },
       );
+      if (preview.lotError && mode === 'post') throw preview.lotError;
       for (const w of preview.warnings) warnings.push({ code: w.code, params: w.params });
     });
   }
@@ -713,6 +718,7 @@ export async function getDetail(ctx: SalesCtx, spec: SalesTypeSpec, id: string, 
       igstAmount: l.igstAmount,
       cessAmount: l.cessAmount,
       lineTotal: l.lineTotal,
+      lots: l.lots,
       source: l.sourceDocumentId && l.sourceLineId && l.sourceDocType ? { documentId: l.sourceDocumentId, docType: l.sourceDocType, number: l.sourceNumber, lineId: l.sourceLineId } : null,
       fulfilledQuantity: spec.docType === 'sales_order' || spec.docType === 'delivery_challan' ? sum(['delivery_challan', 'sales_invoice']).toFixed(4) : null,
       creditedQuantity: isCredited ? (credited?.quantity ?? ZERO).toFixed(4) : null,

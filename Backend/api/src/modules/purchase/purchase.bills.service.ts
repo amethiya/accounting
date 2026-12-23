@@ -69,11 +69,12 @@ export async function post(ctx: PurchaseCtx, id: string, body: { expectedVersion
     { makerUserId: header.createdBy, approvedBy: ctx.actor.userId },
   );
 
-  const warnings: PurchaseIssue[] = [...issues.warnings.filter((w) => w.code !== 'STOCK_GOES_NEGATIVE')];
+  const warnings: PurchaseIssue[] = [...issues.warnings.filter((w) => !w.code.startsWith('STOCK_'))];
   if (env.inventoryEnabled) {
     const movement = await core.stockLinesOf(ctx, BILL_SPEC, header, lines.filter((l) => !l.sourceDocumentId || !receivedApart.has(l.sourceDocumentId)));
     if (movement.length > 0) {
       const recorded = await inventoryService.recordMovements(ctx, SOURCE(id), { date: header.date, lines: movement });
+      await repo.saveLineLots(ctx.client, ctx.companyId, recorded.lots);
       for (const w of recorded.warnings) warnings.push({ code: w.code, params: w.params });
     }
   }

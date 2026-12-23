@@ -1,3 +1,4 @@
+import type { ItemTracking } from '@books/shared';
 import type { PoolClient } from 'pg';
 
 export interface ItemRow {
@@ -17,6 +18,8 @@ export interface ItemRow {
   openingStock: string;
   openingStockRate: string;
   reorderLevel: string;
+  tracking: ItemTracking;
+  tracksExpiry: boolean;
 }
 
 interface ItemDbRow {
@@ -36,6 +39,8 @@ interface ItemDbRow {
   opening_stock: string;
   opening_stock_rate: string;
   reorder_level: string;
+  tracking: ItemTracking;
+  tracks_expiry: boolean;
 }
 
 function mapRow(row: ItemDbRow): ItemRow {
@@ -56,11 +61,13 @@ function mapRow(row: ItemDbRow): ItemRow {
     openingStock: row.opening_stock,
     openingStockRate: row.opening_stock_rate,
     reorderLevel: row.reorder_level,
+    tracking: row.tracking,
+    tracksExpiry: row.tracks_expiry,
   };
 }
 
 const COLUMNS = `id, status, is_system, created_at, updated_at, name, code, item_type, unit, hsn_code,
-  tax_rate_id, sale_rate, purchase_rate, opening_stock, opening_stock_rate, reorder_level`;
+  tax_rate_id, sale_rate, purchase_rate, opening_stock, opening_stock_rate, reorder_level, tracking, tracks_expiry`;
 
 export interface ListItemsFilter {
   companyId: string;
@@ -145,13 +152,15 @@ export interface InsertItemInput {
   openingStock: string;
   openingStockRate: string;
   reorderLevel: string;
+  tracking: ItemTracking;
+  tracksExpiry: boolean;
 }
 
 export async function insertItem(client: PoolClient, input: InsertItemInput): Promise<ItemRow> {
   const { rows } = await client.query<ItemDbRow>(
     `INSERT INTO items (company_id, name, code, item_type, unit, hsn_code, tax_rate_id, sale_rate, purchase_rate,
-       opening_stock, opening_stock_rate, reorder_level)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)
+       opening_stock, opening_stock_rate, reorder_level, tracking, tracks_expiry)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)
      RETURNING ${COLUMNS}`,
     [
       input.companyId,
@@ -166,6 +175,8 @@ export async function insertItem(client: PoolClient, input: InsertItemInput): Pr
       input.openingStock,
       input.openingStockRate,
       input.reorderLevel,
+      input.tracking,
+      input.tracksExpiry,
     ],
   );
   const row = rows[0];
@@ -185,6 +196,8 @@ export interface UpdateItemInput {
   openingStock?: string;
   openingStockRate?: string;
   reorderLevel?: string;
+  tracking?: ItemTracking;
+  tracksExpiry?: boolean;
 }
 
 export async function updateItem(client: PoolClient, companyId: string, id: string, patch: UpdateItemInput): Promise<ItemRow | null> {
@@ -207,6 +220,8 @@ export async function updateItem(client: PoolClient, companyId: string, id: stri
   if (patch.openingStock !== undefined) assign('opening_stock', patch.openingStock);
   if (patch.openingStockRate !== undefined) assign('opening_stock_rate', patch.openingStockRate);
   if (patch.reorderLevel !== undefined) assign('reorder_level', patch.reorderLevel);
+  if (patch.tracking !== undefined) assign('tracking', patch.tracking);
+  if (patch.tracksExpiry !== undefined) assign('tracks_expiry', patch.tracksExpiry);
   if (sets.length === 0) return findItemById(client, companyId, id);
   sets.push('updated_at = now()');
   values.push(id, companyId);

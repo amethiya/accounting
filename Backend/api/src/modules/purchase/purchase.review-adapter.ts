@@ -7,6 +7,7 @@ import * as core from './purchase.documents.service.js';
 import type { PurchaseTypeSpec } from './purchase.types.js';
 import { AppError } from '../../common/errors.js';
 import * as accountingService from '../accounting/accounting.service.js';
+import { lotsLabel } from '../inventory/inventory.service.js';
 import * as mastersService from '../masters/masters.service.js';
 import { registerReviewAdapter, type ReviewAdapter, type ReviewCtx } from '../review/review.service.js';
 
@@ -109,6 +110,8 @@ function snapshotOf(
           { key: 'rcm', labelKey: `${L}.column.rcm`, kind: 'enum' },
           { key: 'itc', labelKey: `${L}.column.itc`, kind: 'enum' },
           { key: 'total', labelKey: `${L}.column.total`, kind: 'money' },
+          // Only when used, so a company without batches never sees an empty column.
+          ...(lines.some((l) => l.lots.length > 0) ? [{ key: 'lots', labelKey: 'review.common.column.lots', kind: 'text' as const }] : []),
           ...(ext.columns ?? []),
         ],
         rows: lines.map((l) => ({
@@ -130,6 +133,7 @@ function snapshotOf(
             rcm: { value: yesNo(l.reverseCharge), display: null },
             itc: { value: l.itcEligibility, display: null },
             total: { value: l.lineTotal, display: null },
+            ...(l.lots.length > 0 ? { lots: { value: lotsLabel(l.lots), display: null } } : {}),
             ...(ext.cells?.get(l.lineNo) ?? {}),
           },
         })),

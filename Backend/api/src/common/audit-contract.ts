@@ -164,6 +164,9 @@ export const AUDIT_ACTIONS = {
   INVENTORY_STOCK_ADJUSTMENT_POSTED: 'inventory.stock_adjustment.posted',
   INVENTORY_STOCK_ADJUSTMENT_DISCARDED: 'inventory.stock_adjustment.discarded',
   INVENTORY_STOCK_ADJUSTMENT_VOIDED: 'inventory.stock_adjustment.voided',
+  // Batches and serial numbers. Entity `stock_lot`, or `item` when existing stock is given its batches.
+  INVENTORY_LOT_UPDATED: 'inventory.lot.updated',
+  INVENTORY_LOTS_ASSIGNED: 'inventory.lots.assigned',
   // T-0901 — company settings. Entity `company_settings`, id = company id. No free text (terms, footer) in summaries.
   SETTINGS_GENERAL_CHANGED: 'settings.general_changed',
   SETTINGS_DOCUMENT_DEFAULTS_CHANGED: 'settings.document_defaults_changed',

@@ -1,4 +1,4 @@
-import { INDIAN_STATES, type CompanyProfile, type PrintView, type SalesDocType, type SalesDocumentDetail } from '@books/shared';
+import { INDIAN_STATES, type CompanyProfile, type LotPickView, type PrintView, type SalesDocType, type SalesDocumentDetail } from '@books/shared';
 import { Decimal } from 'decimal.js';
 import type { TFunction } from 'i18next';
 
@@ -52,6 +52,8 @@ export interface PdfLine {
   serial: string;
   item: string;
   description: string | null;
+  /** "Batch B12, exp 03-2027" or "Serial no. A1, A2", printed under the item. Null when the item has none. */
+  lotsText?: string | null;
   hsn: string;
   quantity: string;
   unit: string;
@@ -184,6 +186,15 @@ function metaOf(input: PdfModelInput): PdfModel['meta'] {
   return rows;
 }
 
+/** Units that each stand for one read as serial numbers; anything else as batches, with the month they expire. */
+function lotsText(t: TFunction, lots: readonly LotPickView[]): string | null {
+  if (lots.length === 0) return null;
+  const exp = (l: LotPickView): string => (l.expiryOn ? `, ${t('lots.expiry', { month: `${l.expiryOn.slice(5, 7)}-${l.expiryOn.slice(0, 4)}` })}` : '');
+  if (lots.every((l) => new Decimal(l.quantity).eq(1) && !l.expiryOn)) return t('lots.serials', { list: lots.map((l) => l.code).join(', ') });
+  const amount = (l: LotPickView): string => (lots.length > 1 ? ` × ${formatQuantity(l.quantity)}` : '');
+  return t('lots.batches', { list: lots.map((l) => `${l.code}${exp(l)}${amount(l)}`).join('; ') });
+}
+
 export function buildPdfModel(input: PdfModelInput): PdfModel {
   const { t, detail, print, bank, brand } = input;
   const intra = detail.taxRegime === 'intra';
@@ -196,6 +207,7 @@ export function buildPdfModel(input: PdfModelInput): PdfModel {
       serial: String(i + 1),
       item: l.item.name,
       description: l.description,
+      lotsText: lotsText(t, l.lots ?? []),
       hsn: l.hsnCode ?? '',
       quantity: isQuantity && l.quantity !== null ? formatQuantity(l.quantity) : '',
       unit: isQuantity ? l.item.unit : '',

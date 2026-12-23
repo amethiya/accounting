@@ -115,5 +115,10 @@
     "title": "स्कैन करके भुगतान करें",
     "hint": "किसी भी UPI ऐप से स्कैन करें",
     "upiId": "UPI ID"
+  },
+  "lots": {
+    "batches": "बैच {{list}}",
+    "serials": "सीरियल नं. {{list}}",
+    "expiry": "एक्सपायरी {{month}}"
   }
 }

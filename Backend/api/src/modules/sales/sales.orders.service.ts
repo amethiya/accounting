@@ -73,6 +73,7 @@ export function specOf(type: SalesDocType): SalesTypeSpec {
 inventoryService.registerStockSource('delivery_challan', {
   ownerModule: 'sales',
   documentNumbers: (client, companyId, ids) => repo.documentNumbers(client, companyId, 'delivery_challan', ids),
+  partyNames: repo.partyNames,
 });
 
 const SOURCE = (id: string) => ({ module: 'sales', type: 'delivery_challan', id });
@@ -115,11 +116,12 @@ export async function issue(ctx: SalesCtx, spec: SalesTypeSpec, id: string, body
   const assigned = await core.allocateNumber(ctx, spec, header, financialYear);
 
   // The stock warning comes from the movement itself below, so the preview's copy is dropped.
-  const warnings: SalesIssue[] = issues.warnings.filter((w) => w.code !== 'STOCK_GOES_NEGATIVE');
+  const warnings: SalesIssue[] = issues.warnings.filter((w) => !w.code.startsWith('STOCK_'));
   if (spec.stock && env.inventoryEnabled) {
     const movement = await core.stockLinesOf(ctx, spec, header, lines);
     if (movement.length > 0) {
       const recorded = await inventoryService.recordMovements(ctx, SOURCE(id), { date: header.date, lines: movement });
+      await repo.saveLineLots(ctx.client, ctx.companyId, recorded.lots);
       for (const w of recorded.warnings) warnings.push({ code: w.code, params: w.params });
     }
   }

@@ -1022,5 +1022,10 @@
     "openDocument": "Open document",
     "what": "this submission",
     "close": "Close"
+  },
+  "common": {
+    "column": {
+      "lots": "Batches or serial numbers"
+    }
   }
 }
