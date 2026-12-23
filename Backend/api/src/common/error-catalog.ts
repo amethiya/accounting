@@ -1172,6 +1172,7 @@ export const ERROR_CATALOG = {
   PAYMENT_FOLLOW_UP_STATE_INVALID: { code: C.CONFLICT, status: 409, en: 'This follow-up is already {{status}} and can no longer be changed.' },
   PAYMENT_FOLLOW_UP_VERSION_CONFLICT: { code: C.CONFLICT, status: 409, en: 'Someone else changed this follow-up. Refresh and try again.' },
   // ------------------------------------------------------------ client requests (T-1801)
+  NOTIFICATION_NOT_FOUND: { code: C.NOT_FOUND, status: 404, en: 'This alert is no longer available.' },
   CLIENT_REQUEST_NOT_FOUND: { code: C.NOT_FOUND, status: 404, en: 'Request not found.' },
   CLIENT_REQUEST_SIDE_INVALID: { code: C.FORBIDDEN, status: 403, en: 'Your access does not allow this action on client requests.' },
   CLIENT_REQUEST_KIND_NOT_ALLOWED: { code: C.FORBIDDEN, status: 403, en: 'A {{side}} user cannot do this on a {{kind}} request.' },

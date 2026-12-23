@@ -12,6 +12,7 @@ export * from './gst/index.js';
 export * from './health.js';
 export * from './inventory/index.js';
 export * from './masters/index.js';
+export * from './notifications/index.js';
 export * from './pagination.js';
 export * from './parser-contract.js';
 export * from './platform/index.js';

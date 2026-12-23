@@ -7,6 +7,7 @@ import { startExtractReceiptWorker } from './jobs/workers/extract-receipt.worker
 import { startFileRetentionWorker } from './jobs/workers/file-retention.worker.js';
 import { startGst2bImportWorker } from './jobs/workers/gst-2b-import.worker.js';
 import { startMailWorker } from './jobs/workers/mail.worker.js';
+import { startNotificationsWorker } from './jobs/workers/notifications.worker.js';
 import { startParseStatementWorker } from './jobs/workers/parse-statement.worker.js';
 import { startSalesRecurringWorker } from './jobs/workers/sales-recurring.worker.js';
 
@@ -19,6 +20,7 @@ async function main(): Promise<void> {
   const expensesRecurringWorker = startExpensesRecurringWorker();
   const fileRetentionWorker = startFileRetentionWorker();
   const gst2bImportWorker = startGst2bImportWorker();
+  const notificationsWorker = startNotificationsWorker();
 
   try {
     await app.listen({ port: env.PORT, host: '0.0.0.0' });
@@ -40,6 +42,7 @@ async function main(): Promise<void> {
     await expensesRecurringWorker.close();
     await fileRetentionWorker.close();
     await gst2bImportWorker.close();
+    await notificationsWorker.close();
     await redisConnection.quit().catch(() => redisConnection.disconnect());
     await pool.end();
     process.exit(0);

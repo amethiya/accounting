@@ -1425,3 +1425,11 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-1915 · Previous rows stay on screen only within the same firm and month — one month's statuses must not show under another month's label.
 - T-1915 · Dropped the Hindi synonym "रिटर्न स्थिति" — it already belongs to `web.gst.home` and the registry rejects ambiguous phrases.
 - T-1915 · Verified by typecheck, lint, registry check, i18n:check, web build and live API calls on a scratch database; no browser check (PO instruction 2026-10-29).
+## T-2601
+- T-2601 · Alerts belong to the user, not a company, and are fetched without a company header — one bell must cover every company; RLS is on `app.user_id`.
+- T-2601 · No SMTP client was added; email copies use the existing file transport — the choice of provider is open and real sending is infrastructure (HANDOFF).
+- T-2601 · Email is on by default only for returned work, new requests and due dates — these need the person to act.
+- T-2601 · Emails and alerts never carry amounts, comments or rejection reasons — mail gets forwarded.
+- T-2601 · Firm owners are told only when no staff member on the client can act — an owner of many clients would otherwise get everything.
+- T-2601 · The bell polls every 60 seconds — simplest thing that works; the count is one indexed query.
+- T-2601 · `notifications.kind` has no database CHECK — later modules add a kind without a migration.

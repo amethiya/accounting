@@ -4,6 +4,7 @@ import { lazy, Suspense, type ReactNode } from 'react';
 import { AppBreadcrumbs } from './AppBreadcrumbs.js';
 import { BrandMark } from './BrandMark.js';
 import { HeaderSearch } from './HeaderSearch.js';
+import { NotificationBell } from './NotificationBell.js';
 import { UserMenu } from './UserMenu.js';
 import { useAppTranslation } from '../../shared/i18n/index.js';
 import { Button } from '../../shared/ui/index.js';
@@ -23,8 +24,8 @@ export interface TopbarProps {
 
 /**
  * The 56px topbar (T-4004 D7). Left: hamburger and logo below `lg`, breadcrumbs from `lg`. Next to
- * it the header search trigger, then on the right the scope switcher and the user menu. At 360px the
- * row shows the hamburger, logo, search icon, switcher and avatar and never scrolls sideways. Brand
+ * it the header search trigger, then on the right the scope switcher, the alerts bell and the user menu. At 360px the
+ * row shows the hamburger, logo, search icon, switcher, bell and avatar and never scrolls sideways. Brand
  * name and logo come from the resolved brand, never a literal.
  */
 export function Topbar({ onOpenNav, help, currentFeature }: TopbarProps) {
@@ -52,6 +53,10 @@ export function Topbar({ onOpenNav, help, currentFeature }: TopbarProps) {
         {help}
         <Suspense fallback={null}>
           <ActingContextSwitcher />
+        </Suspense>
+        {/* Its texts load on their own: the rest of the bar never waits for them. */}
+        <Suspense fallback={<span className="h-9 w-9 shrink-0" />}>
+          <NotificationBell />
         </Suspense>
         <UserMenu />
       </div>

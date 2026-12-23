@@ -26,6 +26,7 @@ function page<M extends Record<string, unknown>, K extends keyof M & string>(
   return lazy(() => load().then((m) => ({ default: m[key] as never })));
 }
 const loadAccounting = () => import('../../pages/accounting/index.js');
+const loadNotifications = () => import('../../pages/notifications/index.js');
 const loadApprovals = () => import('../../pages/approvals/index.js');
 const loadApprovalsItem = () => import('../../pages/approvals-item/index.js');
 const loadBankingCheques = () => import('../../pages/banking-cheques/index.js');
@@ -130,6 +131,7 @@ const ExpenseReceiptsPage = page(loadExpenseReceipts, 'ExpenseReceiptsPage');
 const ExpenseRecurringPage = page(loadExpenseRecurring, 'ExpenseRecurringPage');
 const ExpenseRecurringListPage = page(loadExpenseRecurringList, 'ExpenseRecurringListPage');
 const ExpensesPage = page(loadExpenses, 'ExpensesPage');
+const NotificationsPage = page(loadNotifications, 'NotificationsPage');
 const FeatureDirectoryPage = page(loadFeatureDirectory, 'FeatureDirectoryPage');
 const AdjustmentPage = page(loadInventory, 'AdjustmentPage');
 const AdjustmentsPage = page(loadInventory, 'AdjustmentsPage');
@@ -1020,6 +1022,8 @@ const router = createBrowserRouter([
           },
         ],
       },
+      // The user's own alerts, from every company: login only, any mode (T-2601).
+      { path: 'notifications', element: <NotificationsPage /> },
       // The All features directory: login only, any mode (T-4106 D1).
       { path: 'features', element: <FeatureDirectoryPage /> },
       // Any other address: "not found" inside the shell (T-4006 D6). A signed-out visitor is sent to sign in first.

@@ -995,3 +995,4 @@ Append with: `echo "$(date '+%Y-%m-%d %H:%M') | T-XXXX | backend-dev | build-sta
 2026-10-29 | M0.4 | commit-agent | big-decisions-pending-sync | Q-AUD-01 (#72), Q-AUD-02 (#73)
 2026-12-23 13:10 | T-1915 | frontend-dev | build-done | practice GST status board; typecheck, lint (registry 0 issues), build, i18n:check green; API filters checked live; no browser check (PO rule 2026-10-29); no reviewer verdict yet
 2026-12-23 13:24 | T-1915 | test-engineer | tests-added | 17 API unit tests, 13 web component tests, all passing (PO asked for tests 2026-12-23)
+2026-12-23 13:25 | T-2601 | builder | build-done | alerts API, worker, migration 0045, web bell/list/choices; live API checks on demo data; new unit, integration and web tests pass; lint, typecheck, build, i18n:check, registry 0 issues; no browser check (PO rule); not reviewed yet

@@ -27,5 +27,55 @@
   "email": {
     "needHelp": "Need help?",
     "poweredBy": "Powered by {{platformName}}"
+  },
+  "notification": {
+    "greeting": "Hello {{fullName}},",
+    "intro": "Here is what needs your attention:",
+    "open": "Open it in the app",
+    "why": "You can choose which alerts are emailed to you under Alerts in the app.",
+    "digestSubject": "{{count}} alerts need your attention",
+    "document": {
+      "manual_voucher": "Voucher",
+      "statement_batch": "Statement posting",
+      "sales_invoice": "Sales invoice",
+      "credit_note": "Credit note",
+      "quotation": "Quotation",
+      "sales_order": "Sales order",
+      "delivery_challan": "Delivery challan",
+      "purchase_order": "Purchase order",
+      "purchase_bill": "Purchase bill",
+      "debit_note": "Debit note",
+      "expense": "Expense",
+      "stock_transfer": "Stock transfer",
+      "stock_adjustment": "Stock adjustment",
+      "receipt": "Receipt",
+      "payment": "Payment",
+      "contra": "Contra entry",
+      "other": "Document"
+    },
+    "text": {
+      "review_submitted": "{{document}} is waiting for your review",
+      "review_returned": "{{document}} was sent back to you for changes",
+      "review_approved": "{{document}} was approved",
+      "review_edited": "{{document}} was changed by the reviewer",
+      "review_commented": "New comment on {{document}}",
+      "request_raised": "New request {{ref}}: {{title}}",
+      "request_reopened": "Request {{ref}} was reopened: {{title}}",
+      "request_replied": "New reply on {{ref}}: {{title}}",
+      "request_resolved": "Request {{ref}} was resolved: {{title}}",
+      "request_cancelled": "Request {{ref}} was cancelled: {{title}}",
+      "request_due": "Request {{ref}} is due on {{dueOn}}: {{title}}",
+      "follow_up_due": "Payment follow-up with {{party}} is due on {{dueOn}}",
+      "bills_to_pay_one": "{{count}} bill is due for payment on {{dueOn}}",
+      "bills_to_pay_other": "{{count}} bills are due for payment on {{dueOn}}",
+      "payments_overdue_one": "{{count}} customer invoice was due on {{dueOn}} and is unpaid",
+      "payments_overdue_other": "{{count}} customer invoices were due on {{dueOn}} and are unpaid",
+      "gst_due": "{{returnType}} is due on {{dueOn}} and is not marked as filed",
+      "gst_overdue": "{{returnType}} was due on {{dueOn}} and is not marked as filed",
+      "practice_gst_due_one": "{{returnType}} is due on {{dueOn}}: {{count}} client is not marked as filed",
+      "practice_gst_due_other": "{{returnType}} is due on {{dueOn}}: {{count}} clients are not marked as filed",
+      "practice_gst_overdue_one": "{{returnType}} was due on {{dueOn}}: {{count}} client is not marked as filed",
+      "practice_gst_overdue_other": "{{returnType}} was due on {{dueOn}}: {{count}} clients are not marked as filed"
+    }
   }
 }
