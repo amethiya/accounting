@@ -13,7 +13,7 @@ import type { Pool, PoolClient } from 'pg';
 
 import { todayIst } from './notifications.dates.js';
 import { companyDueAlerts, FirmGstTally, listCompanyIds } from './notifications.due.js';
-import { requestAlerts, reviewAlerts } from './notifications.events.js';
+import { paperAlerts, requestAlerts, reviewAlerts } from './notifications.events.js';
 import { renderAlertMail } from './notifications.mail.js';
 import * as repo from './notifications.repository.js';
 import type { AlertDraft, AlertJobData, AlertRow } from './notifications.types.js';
@@ -141,7 +141,10 @@ export async function store(client: PoolClient, drafts: AlertDraft[]): Promise<n
 export async function runJob(pool: Pool, data: AlertJobData, now: Date = new Date()): Promise<{ stored: number; failed: number }> {
   if (data.kind !== 'due_scan') {
     const stored = await inPlatformTx(pool, async (client) =>
-      store(client, data.kind === 'review' ? await reviewAlerts(client, data.event) : await requestAlerts(client, data.event, data.at)),
+      store(
+        client,
+        data.kind === 'review' ? await reviewAlerts(client, data.event) : data.kind === 'papers' ? await paperAlerts(client, data.event, data.at) : await requestAlerts(client, data.event, data.at),
+      ),
     );
     return { stored, failed: 0 };
   }

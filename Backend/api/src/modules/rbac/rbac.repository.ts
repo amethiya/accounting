@@ -622,3 +622,11 @@ export async function replaceBlockedRoles(client: PoolClient, partnerId: string,
     [partnerId, roleIds, actorUserId],
   );
 }
+
+export async function listAssignmentsOf(client: PoolClient, userId: string): Promise<{ scopeType: ScopeType; scopeId: string | null; slug: string }[]> {
+  const { rows } = await client.query<{ scope_type: ScopeType; scope_id: string | null; slug: string }>(
+    `SELECT a.scope_type, a.scope_id, r.slug FROM user_role_assignments a JOIN roles r ON r.id = a.role_id WHERE a.user_id = $1`,
+    [userId],
+  );
+  return rows.map((r) => ({ scopeType: r.scope_type, scopeId: r.scope_id, slug: r.slug }));
+}
