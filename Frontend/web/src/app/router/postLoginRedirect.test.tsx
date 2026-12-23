@@ -66,7 +66,7 @@ describe('post-login redirect', () => {
     expect(await screen.findByRole('heading', { name: 'Sign in' })).toBeInTheDocument();
     expect(screen.queryByText('GST summary content')).not.toBeInTheDocument();
 
-    await user.type(screen.getByLabelText('Email'), 'demo@booksERP.dev');
+    await user.type(screen.getByLabelText('Email or mobile number'), 'demo@booksERP.dev');
     await user.type(screen.getByLabelText('Password'), 'Demo@1234');
     await user.click(screen.getByRole('button', { name: 'Sign in' }));
 
@@ -83,7 +83,7 @@ describe('post-login redirect', () => {
 
     renderApp('/login');
 
-    await user.type(screen.getByLabelText('Email'), 'demo@booksERP.dev');
+    await user.type(screen.getByLabelText('Email or mobile number'), 'demo@booksERP.dev');
     await user.type(screen.getByLabelText('Password'), 'Demo@1234');
     await user.click(screen.getByRole('button', { name: 'Sign in' }));
 

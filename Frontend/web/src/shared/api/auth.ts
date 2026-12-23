@@ -43,10 +43,13 @@ export const loginResponse = z.union([authSuccess, mfaChallenge]);
 export type LoginResponse = z.infer<typeof loginResponse>;
 
 export interface LoginRequest {
+  /** An email, or a mobile number. */
   email: string;
   password: string;
   /** Only sent once the user has entered it, after a first attempt came back `mfaRequired`. */
   mfaCode?: string;
+  /** The person's own password, sent once with a starting password someone else made. */
+  newPassword?: string;
 }
 
 /** `POST /api/v1/auth/login` — credentials, with `mfaCode` included once known. */

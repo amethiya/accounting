@@ -1673,3 +1673,14 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-5601 · The API tells a browser portal from other clients by the `X-Session-Client` header, and only a portal gets the cookie — the phone app keeps working unchanged.
 - T-5601 · Everyone signed in to a portal before this change signs in once more; the old stored token is not carried over — simpler, and it leaves browser storage at once.
 - T-5601 · The HSN summary reads the API's pages until it has every row, instead of raising the page limit for all lists.
+- T-5501 · A mobile number is a login name kept as an address under a reserved domain — sign-in, lockout and audit stay one path, and no mail goes to it.
+- T-5501 · The first password lasts 14 days and must be replaced at the first sign-in — it travels over WhatsApp.
+- T-5501 · Sending the same file twice leaves it out and says so — customers resend whole folders.
+- T-5501 · The side menu folds while a paper is open beside a bill — both need the room on a laptop.
+
+## M46 (admin portal: customers, income and use)
+- M46 · `modules/platform-admin` reads other modules' tables directly, read-only — one list joins firms, plans, people and use; changes still go through the owning module.
+- M46 · Use is counted after each answer, in memory, and written every 30 seconds — no request waits for it; a crash loses at most half a minute of counts.
+- M46 · Counted in our own table, no outside analytics service — customer activity stays in our database.
+- M46 · A firm is "quiet" after 14 days without use — long enough to skip a holiday week.
+- M46 · The home page's area cards show only to people who see no numbers — they repeat the menu.

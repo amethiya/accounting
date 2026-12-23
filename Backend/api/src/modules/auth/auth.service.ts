@@ -6,6 +6,7 @@ import { authAuditEvent, buildActor, recordAudit } from './audit.js';
 import * as repo from './auth.repository.js';
 import { deriveDeviceLabel } from './device-label.js';
 import { decryptMfaSecret, encryptMfaSecret } from './mfa-crypto.js';
+import { afterCommit } from '../../common/after-commit.js';
 import { AUDIT_ACTIONS } from '../../common/audit-contract.js';
 import type { ScopeType, TenancyContext } from '../../common/context.js';
 import { AppError } from '../../common/errors.js';
@@ -93,6 +94,7 @@ export async function login(
   password: string,
   mfaCode: string | undefined,
   meta: RequestMeta,
+  newPassword?: string,
 ): Promise<LoginResult> {
   const user = await repo.findUserByEmail(email);
 
@@ -101,7 +103,7 @@ export async function login(
     throw invalidCredentials();
   }
 
-  await verifyCredentials(user, password, mfaCode, meta);
+  await verifyCredentials(user, password, mfaCode, meta, newPassword);
   return (await startSession(user, meta)).finish();
 }
 
@@ -112,7 +114,7 @@ export async function login(
  * when the surrounding request later rolls back. Throws `AUTH_*` on any failure;
  * on success resets the failed-attempt counter.
  */
-async function verifyCredentials(user: repo.UserRow, password: string, mfaCode: string | undefined, meta: RequestMeta): Promise<void> {
+async function verifyCredentials(user: repo.UserRow, password: string, mfaCode: string | undefined, meta: RequestMeta, newPassword?: string): Promise<void> {
   if (!user.passwordHash) {
     // An invited user who never set a password — same outward error (no enumeration).
     throw invalidCredentials();
@@ -154,6 +156,15 @@ async function verifyCredentials(user: repo.UserRow, password: string, mfaCode: 
       );
       throw invalidCredentials();
     }
+  }
+
+  // A starting password only proves who the person is; nothing opens until they choose their own.
+  if (user.passwordExpiresAt) {
+    if (user.passwordExpiresAt.getTime() <= Date.now()) throw new AppError('AUTH_PASSWORD_EXPIRED');
+    if (newPassword === undefined) throw new AppError('AUTH_PASSWORD_CHANGE_REQUIRED');
+    if (newPassword === password) throw new AppError('AUTH_PASSWORD_SAME');
+    await repo.setPasswordHash(user.id, await hashPassword(newPassword));
+    await recordAudit(authAuditEvent(AUDIT_ACTIONS.PASSWORD_CHANGED, { entityType: 'user', entityId: user.id }), buildActor(actorContext(meta), user.id));
   }
 
   await repo.resetFailedLogin(user.id);
@@ -267,6 +278,27 @@ export async function ensureInvitedUser(
 /** T-0703: sets the first password of an invited account and activates it, on the caller's transaction. False when the account already has one. */
 export async function setInitialPassword(client: PoolClient, userId: string, password: string, fullName: string | null): Promise<boolean> {
   return repo.setInitialPassword(client, userId, await hashPassword(password), fullName);
+}
+
+/** An account for someone an accountant gives a login to. Null when the email or mobile number is already used. */
+export async function createSharedAccount(
+  client: PoolClient,
+  input: { email: string; fullName: string; phone: string | null; password: string; expiresAt: Date },
+): Promise<string | null> {
+  const { password, ...rest } = input;
+  return repo.insertSharedAccount(client, { ...rest, passwordHash: await hashPassword(password) });
+}
+
+/** A new starting password. Everyone signed in with the old one is signed out once this is saved. The caller proves its right to do this. */
+export async function resetToStartingPassword(client: PoolClient, userId: string, password: string, expiresAt: Date): Promise<void> {
+  await repo.setStartingPassword(client, userId, await hashPassword(password), expiresAt);
+  afterCommit(client, () => revokeEverySessionFor(userId, 'password_change', { userAgent: null, ipAddress: null }));
+}
+
+/** The account behind an email, for the login screens of the customer portal. No hash, no secret. */
+export async function findAccountByEmail(client: PoolClient, email: string): Promise<{ id: string } | null> {
+  const id = await repo.findUserIdByEmail(client, email);
+  return id ? { id } : null;
 }
 
 export interface InvitedAccountState {
@@ -409,8 +441,9 @@ export async function logout(sessionId: string, userId: string, meta: RequestMet
 
 async function revokeEverySessionFor(
   userId: string,
-  reason: 'password_change' | 'mfa_reset',
+  reason: 'password_change' | 'mfa_reset' | 'admin',
   meta: RequestMeta,
+  actorUserId: string = userId,
 ): Promise<void> {
   const revokedIds = await repo.revokeAllSessions(userId, reason);
   for (const sid of revokedIds) {
@@ -418,7 +451,7 @@ async function revokeEverySessionFor(
     await publishSessionRevoked(sid, reason);
     await recordAudit(
       authAuditEvent(AUDIT_ACTIONS.SESSION_REVOKED, { entityType: 'user_session', entityId: sid, summary: { reason } }),
-      buildActor(actorContext(meta), userId),
+      buildActor(actorContext(meta), actorUserId),
     );
   }
 }
@@ -672,4 +705,26 @@ export async function adminRevokeSession(
       buildActor(actorContext(meta), actorUserId),
     );
   }
+}
+
+// ---------------------------------------------------------------- the platform's own controls (M46)
+
+/** Signs a person out of every device. Runs after COMMIT when `client` is the request's, so a rollback signs nobody out. */
+export function signOutEverywhere(client: PoolClient, userId: string, meta: RequestMeta, actorUserId: string): void {
+  afterCommit(client, () => revokeEverySessionFor(userId, 'admin', meta, actorUserId));
+}
+
+/**
+ * Stops or allows a person's sign-in on the whole platform; roles stay as they are. Returns false when there was nothing
+ * to change. The caller has already proven platform authority over this person.
+ */
+export async function setSignInAllowed(client: PoolClient, userId: string, allowed: boolean, meta: RequestMeta, actorUserId: string): Promise<boolean> {
+  const changed = await repo.setSignInAllowed(client, userId, allowed);
+  if (changed && !allowed) signOutEverywhere(client, userId, meta, actorUserId);
+  return changed;
+}
+
+/** Ends the wait after too many wrong passwords. */
+export async function unlockAccount(client: PoolClient, userId: string): Promise<boolean> {
+  return repo.unlockAccount(client, userId);
 }

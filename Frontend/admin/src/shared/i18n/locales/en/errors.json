@@ -151,6 +151,7 @@
     "SUPPORT_ACCESS_NOT_OPEN": "This access has already ended.",
     "SUPPORT_ACCESS_NOT_YOURS": "Only the person who asked can do this.",
     "USERS_MEMBER_NOT_FOUND": "This person is not a member here.",
+    "USERS_PLATFORM_STAFF_ELSEWHERE": "This person is on the platform team. Change their access under Platform users.",
     "USERS_MANAGED_BY_CLIENT": "This company's users are managed by the company itself.",
     "USERS_CANNOT_DEACTIVATE_SELF": "You can't deactivate yourself.",
     "USERS_MEMBER_ALREADY_DEACTIVATED": "This person is already deactivated.",
@@ -195,7 +196,10 @@
     "BILLING_FEE_ALREADY_INVOICED": "Bill {{number}} already has an invoice. Reload the list.",
     "BILLING_FEE_CLIENT_STATE_MISSING": "The state of {{client}} isn't filled in. Add it in that company's profile: the invoice needs it to work out the GST.",
     "WEBSITE_LEAD_NOT_FOUND": "This request no longer exists.",
-    "CLIENT_ROLE_ALWAYS_OFFERED": "The role \"{{role}}\" must stay available, because every company needs someone who manages its users."
+    "CLIENT_ROLE_ALWAYS_OFFERED": "The role \"{{role}}\" must stay available, because every company needs someone who manages its users.",
+    "AUTH_PASSWORD_CHANGE_REQUIRED": "Choose your own password to sign in.",
+    "AUTH_PASSWORD_EXPIRED": "This first password has expired. Ask the person who gave it to you for a new one.",
+    "AUTH_PASSWORD_SAME": "Choose a password that is different from the one you were given."
   },
   "client": {
     "unknown": "Something went wrong. Please try again.",
