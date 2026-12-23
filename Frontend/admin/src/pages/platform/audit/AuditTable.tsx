@@ -6,9 +6,9 @@ import { formatAuditTime, useAuditLabels } from './labels.js';
 import { auditSummaryParts } from './summary.js';
 import { useAppTranslation } from '../../../shared/i18n/index.js';
 import { DataTable, StatusChip } from '../../../shared/ui/index.js';
-import type { DataTableProps, SortState, StatusChipTone } from '../../../shared/ui/index.js';
+import type { DataTableProps, StatusChipTone, TableControls } from '../../../shared/ui/index.js';
 
-export interface AuditTableProps {
+export interface AuditTableProps extends TableControls {
   rows: readonly AuditEntryView[];
   loading: boolean;
   /** Platform scope adds the Scope and Company columns. */
@@ -16,20 +16,15 @@ export interface AuditTableProps {
   onOpen: (entry: AuditEntryView) => void;
   /** "Filter to this company" (platform scope). */
   onFilterCompany: (companyId: string) => void;
-  emptyState: React.ReactNode;
-  /** Dims the rows while the next page loads. */
-  refreshing?: boolean;
 }
 
 /** The table's column type, taken from the shared DataTable so this app needs no direct table dependency. */
 type ColumnDef<T> = DataTableProps<T>['columns'][number];
 
-const NO_SORT = (_next: SortState | null): void => undefined;
-
 const SCOPE_TONE: Record<string, StatusChipTone> = { platform: 'primary', partner: 'info', ca_firm: 'warning', company: 'neutral' };
 
 /** The paged table (D3). Server order only (newest first), so no column sorts. Below md the table becomes cards. */
-export function AuditTable({ rows, loading, platform, onOpen, onFilterCompany, emptyState, refreshing }: AuditTableProps) {
+export function AuditTable({ rows, loading, platform, onOpen, onFilterCompany, ...controls }: AuditTableProps) {
   const { t, i18n } = useAppTranslation('audit');
   const labels = useAuditLabels();
   const language = i18n.language;
@@ -154,17 +149,13 @@ export function AuditTable({ rows, loading, platform, onOpen, onFilterCompany, e
   }, [t, labels, language, platform, onFilterCompany]);
 
   return (
-    <div className={`transition-opacity duration-fast ease-standard ${refreshing ? 'opacity-60' : ''}`} aria-busy={refreshing || loading}>
-      <DataTable<AuditEntryView>
-        columns={columns}
-        data={[...rows]}
-        loading={loading}
-        sort={null}
-        onSortChange={NO_SORT}
-        onRowClick={onOpen}
-        getRowId={(row) => row.id}
-        emptyState={emptyState}
-      />
-    </div>
+    <DataTable<AuditEntryView>
+      {...controls}
+      columns={columns}
+      data={[...rows]}
+      loading={loading}
+      onRowClick={onOpen}
+      getRowId={(row) => row.id}
+    />
   );
 }

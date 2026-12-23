@@ -8,7 +8,7 @@ import { useCreateGstVoucher } from '../../../entities/gst/index.js';
 import { useAllPermissions } from '../../../shared/hooks/useAllPermissions.js';
 import { useGstTranslation } from '../../../shared/i18n/index.js';
 import { formatMoney, sumMoney } from '../../../shared/lib/money.js';
-import { Alert, Button, FormDialog } from '../../../shared/ui/index.js';
+import { Alert, Button, FormDialog, Table, TableBody, TableCell, TableColumn, TableFooter, TableHeader, TableRow } from '../../../shared/ui/index.js';
 import type { PlannedLineKind } from '../model/setoffPlan.js';
 import { planSetoffLines } from '../model/setoffPlan.js';
 
@@ -72,34 +72,32 @@ export function CreateSetoffAction({ view, period }: CreateSetoffActionProps) {
             {lines.length === 0 ? (
               <Alert tone="info" title={t('gst:vouchers.setoff.nothing')} />
             ) : (
-              <div className="overflow-hidden rounded-md border border-border">
-                <table className="w-full text-sm">
-                  <caption className="sr-only">{t('gst:vouchers.setoff.linesCaption')}</caption>
-                  <thead className="bg-header text-xs font-semibold text-header-foreground">
-                    <tr>
-                      <th scope="col" className="px-3 py-2 text-left font-medium">{t('gst:vouchers.setoff.account')}</th>
-                      <th scope="col" className="px-3 py-2 text-right font-medium">{t('gst:vouchers.debit')}</th>
-                      <th scope="col" className="px-3 py-2 text-right font-medium">{t('gst:vouchers.credit')}</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-border">
-                    {lines.map((l) => (
-                      <tr key={`${l.kind}-${l.head ?? 'cash'}`}>
-                        <td className="px-3 py-1.5 text-text">{label(l.kind, l.head)}</td>
-                        <td className="px-3 py-1.5 text-right tabular-nums">{l.debit === '0.00' ? '' : formatMoney(l.debit)}</td>
-                        <td className="px-3 py-1.5 text-right tabular-nums">{l.credit === '0.00' ? '' : formatMoney(l.credit)}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                  <tfoot className="border-t border-border bg-surface-muted font-semibold">
-                    <tr>
-                      <td className="px-3 py-2 text-text">{t('gst:vouchers.total')}</td>
-                      <td className="px-3 py-2 text-right tabular-nums">{formatMoney(debit)}</td>
-                      <td className="px-3 py-2 text-right tabular-nums">{formatMoney(credit)}</td>
-                    </tr>
-                  </tfoot>
-                </table>
-              </div>
+              <Table density="compact" maxHeight="none">
+                <caption className="sr-only">{t('gst:vouchers.setoff.linesCaption')}</caption>
+                <TableHeader>
+                  <tr>
+                    <TableColumn>{t('gst:vouchers.setoff.account')}</TableColumn>
+                    <TableColumn align="right">{t('gst:vouchers.debit')}</TableColumn>
+                    <TableColumn align="right">{t('gst:vouchers.credit')}</TableColumn>
+                  </tr>
+                </TableHeader>
+                <TableBody>
+                  {lines.map((l) => (
+                    <TableRow key={`${l.kind}-${l.head ?? 'cash'}`}>
+                      <TableCell>{label(l.kind, l.head)}</TableCell>
+                      <TableCell kind="money">{l.debit === '0.00' ? '' : formatMoney(l.debit)}</TableCell>
+                      <TableCell kind="money">{l.credit === '0.00' ? '' : formatMoney(l.credit)}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+                <TableFooter>
+                  <tr>
+                    <TableCell>{t('gst:vouchers.total')}</TableCell>
+                    <TableCell kind="money">{formatMoney(debit)}</TableCell>
+                    <TableCell kind="money">{formatMoney(credit)}</TableCell>
+                  </tr>
+                </TableFooter>
+              </Table>
             )}
             <p className="text-sm text-text-muted">{t('gst:vouchers.draftNote')}</p>
           </>

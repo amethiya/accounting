@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
 
+import type { ComboboxOption } from '../components/Combobox.js';
+
 /** Every filter in use, by name. All text, so it can live in the page's address: a tick is `"true"`, several choices are joined by commas. */
 export type FilterValues = Record<string, string | undefined>;
 
@@ -12,13 +14,20 @@ interface FieldBase {
   name: string;
   label: string;
   placeholder?: string | undefined;
+  /** Leaves the filter out, for one that only some lists have. */
+  hidden?: boolean | undefined;
 }
 
 export type FilterField =
-  | (FieldBase & { type: 'text' | 'date' | 'checkbox' })
+  | (FieldBase & { type: 'text' })
+  | (FieldBase & { type: 'date'; max?: string | undefined })
+  /** `on` is the value of a tick; default `"true"`. */
+  | (FieldBase & { type: 'checkbox'; on?: string | undefined })
   /** One choice. The first line of the list, "Any" unless `placeholder` says otherwise, means no filter. */
   | (FieldBase & { type: 'select'; options: readonly FilterOption[] })
   | (FieldBase & { type: 'multiselect'; options: readonly FilterOption[] })
+  /** One choice from a long list, found by typing. */
+  | (FieldBase & { type: 'combobox'; options: readonly ComboboxOption[]; loading?: boolean | undefined; emptyText?: string | undefined })
   /** Two dates, kept under two names of their own, e.g. `dateFrom` and `dateTo`. */
   | (Omit<FieldBase, 'name'> & { type: 'daterange'; from: string; to: string })
   /** Any other control, such as a customer picker that searches the server. `format` words its tag. */
@@ -32,7 +41,7 @@ export type FilterField =
 export type FilterFields = readonly FilterField[] | ((picked: FilterValues) => readonly FilterField[]);
 
 export function fieldsFor(fields: FilterFields, picked: FilterValues): readonly FilterField[] {
-  return typeof fields === 'function' ? fields(picked) : fields;
+  return (typeof fields === 'function' ? fields(picked) : fields).filter((field) => !field.hidden);
 }
 
 export function fieldNames(field: FilterField): string[] {
@@ -54,7 +63,8 @@ export function toApply(fields: FilterFields, picked: FilterValues, inUse: Filte
   for (const field of fieldsFor(fields, picked)) {
     for (const name of fieldNames(field)) {
       const value = picked[name]?.trim() || null;
-      const gone = value !== null && field.type === 'select' && !field.options.some((o) => o.value === value);
+      // An empty list is one that has not arrived yet, so it says nothing about the choice.
+      const gone = value !== null && field.type === 'select' && field.options.length > 0 && !field.options.some((o) => o.value === value);
       out[name] = gone ? null : value;
     }
   }
@@ -83,8 +93,12 @@ export function filterTags(fields: FilterFields, values: FilterValues, range: (f
       case 'checkbox':
         return [{ names: [field.name], label: field.label }];
       case 'select':
-      case 'multiselect':
-        return tag(splitChoices(value).map((v) => field.options.find((o) => o.value === v)?.label ?? v).join(', '));
+      case 'combobox':
+      case 'multiselect': {
+        const names = splitChoices(value).flatMap((v) => field.options.find((o) => o.value === v)?.label ?? []);
+        // A choice the list does not know still filters, so it still gets a tag to take off.
+        return names.length ? tag(names.join(', ')) : [{ names: [field.name], label: field.label }];
+      }
       case 'date':
         return tag(showDate(value));
       case 'custom':

@@ -35,19 +35,15 @@ const query = useParties({ page: list.page, pageSize: list.pageSize, search: lis
   filters={{ fields, values: list.filters, onApply: list.setFilters, onClear: list.clearFilters }}
   sort={list.sort}
   onSortChange={list.setSort}
-  pagination={{
-    page: list.page,
-    pageSize: list.pageSize,
-    total: query.data?.total ?? 0,
-    totalPages: query.data?.totalPages ?? 1,
-    onPageChange: list.setPage,
-    onPageSizeChange: list.setPageSize,
-  }}
+  refreshing={query.isPlaceholderData}
+  pagination={tablePages(query.data, list)}
   columnChooser
 />
 ```
 
 `useListQueryParams` (in each portal) keeps all of it in the page's address, so Back and a shared link work.
+`tablePages` turns the server's answer into the `pagination` setting. `notice` puts a message or a strip of figures between
+the toolbar and the rows. A shared list that lets its page add filters takes `TableControls` as a prop and passes it on.
 
 ## A short list that is already in the browser
 
@@ -84,7 +80,8 @@ const fields: FilterField[] = [
 ];
 ```
 
-- Also `text` and `date`. Values are text: a tick is `"true"`, several choices are joined by commas.
+- Also `text`, `date` and `combobox` (one choice from a long list). Values are text: a tick is `"true"`, several choices are joined by commas.
+- `hidden: true` leaves a filter out for now, for example when the person may not use it. `on` is the value a tick stands for, `max` the last date to pick.
 - Nothing changes until Apply. The tags under the toolbar are made for you.
 - When one filter decides what another offers, pass a function: `fields: (picked) => [...]`.
 - Options that come from the server: load them with a query and pass them as `options`.
@@ -92,6 +89,7 @@ const fields: FilterField[] = [
 ## A table of an unusual shape
 
 A report with groups or a grid with inputs uses the parts directly: `Table`, `TableHeader`, `TableColumn`,
-`TableBody`, `TableRow`, `TableCell`, `TableFooter`. Do not write a bare `<table>` with its own classes.
+`TableBody`, `TableRow`, `TableCell`, `TableFooter`. `TableRow tone="muted"` colours a heading row, `TableCell rowHeader` names
+its row, and `Table maxHeight="fit"` keeps the titles and totals in view while the rows scroll. Do not write a bare `<table>` with its own classes.
 
 Colours come from the theme only, so a new theme reaches every table by itself.

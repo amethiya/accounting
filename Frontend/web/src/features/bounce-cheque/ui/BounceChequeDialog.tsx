@@ -28,8 +28,14 @@ import {
   DialogTitle,
   Input,
   Select,
+  Table,
+  TableBody,
+  TableCell,
+  TableColumn,
+  TableHeader,
+  TableRow,
   toast,
-} from "../../../shared/ui/index.js";
+} from '../../../shared/ui/index.js';
 import {
   useBounceCheque,
   useBounceChequePreview,
@@ -339,39 +345,37 @@ export function BounceChequeDialog({
                     date: formatDate(date),
                   })}
                 </p>
-                <div className="overflow-x-auto rounded-md border border-border bg-surface">
-                  <table className="w-full border-collapse text-sm">
-                    <thead className="bg-header text-xs font-semibold text-header-foreground">
-                      <tr>
-                        <th scope="col" className="px-2 py-1 text-left font-medium">
-                          {t("banking:confirmPost.side")}
-                        </th>
-                        <th scope="col" className="px-2 py-1 text-left font-medium">
-                          {t("banking:confirmPost.ledger")}
-                        </th>
-                        <th scope="col" className="px-2 py-1 text-right font-medium">
-                          {t("banking:confirmPost.voucherAmount")}
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {parsedVoucher.data.lines.map((line, i) => {
-                        const isDebit = isPositiveMoney(line.debit);
-                        return (
-                          <tr key={`${line.ledgerId}-${i}`} className="border-t border-border">
-                            <td className="px-2 py-1 text-text-muted">
-                              {enumLabel(t, "drCr", isDebit ? "dr" : "cr")}
-                            </td>
-                            <td className="px-2 py-1">{line.ledgerName}</td>
-                            <td className="px-2 py-1 text-right tabular-nums">
-                              {formatMoney(isDebit ? line.debit : line.credit)}
-                            </td>
-                          </tr>
-                        );
-                      })}
-                    </tbody>
-                  </table>
-                </div>
+                <Table density="compact" maxHeight="none">
+                  <TableHeader>
+                    <tr>
+                      <TableColumn>
+                        {t("banking:confirmPost.side")}
+                      </TableColumn>
+                      <TableColumn>
+                        {t("banking:confirmPost.ledger")}
+                      </TableColumn>
+                      <TableColumn align="right">
+                        {t("banking:confirmPost.voucherAmount")}
+                      </TableColumn>
+                    </tr>
+                  </TableHeader>
+                  <TableBody>
+                    {parsedVoucher.data.lines.map((line, i) => {
+                      const isDebit = isPositiveMoney(line.debit);
+                      return (
+                        <TableRow key={`${line.ledgerId}-${i}`}>
+                          <TableCell className="text-text-muted">
+                            {enumLabel(t, "drCr", isDebit ? "dr" : "cr")}
+                          </TableCell>
+                          <TableCell>{line.ledgerName}</TableCell>
+                          <TableCell kind="money">
+                            {formatMoney(isDebit ? line.debit : line.credit)}
+                          </TableCell>
+                        </TableRow>
+                      );
+                    })}
+                  </TableBody>
+                </Table>
               </div>
             ) : null}
             <div className="flex flex-col gap-1">
@@ -379,36 +383,34 @@ export function BounceChequeDialog({
                 {t("banking:cheques.bounce.reopenTitle")}
               </p>
               {preview.releasedAllocations.length > 0 ? (
-                <div className="overflow-x-auto rounded-md border border-border bg-surface">
-                  <table className="w-full border-collapse text-sm">
-                    <thead className="bg-header text-xs font-semibold text-header-foreground">
-                      <tr>
-                        <th scope="col" className="px-2 py-1 text-left font-medium">
-                          {t("banking:allocation.col.document")}
-                        </th>
-                        <th scope="col" className="px-2 py-1 text-right font-medium">
-                          {t("banking:cheques.bounce.reopens")}
-                        </th>
-                        <th scope="col" className="px-2 py-1 text-right font-medium">
-                          {t("banking:cheques.bounce.balanceAfter")}
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {preview.releasedAllocations.map((r) => (
-                        <tr key={`${r.targetType}-${r.number}`} className="border-t border-border">
-                          <td className="px-2 py-1">{r.number}</td>
-                          <td className="px-2 py-1 text-right tabular-nums">
-                            {formatMoney(r.amount)}
-                          </td>
-                          <td className="px-2 py-1 text-right tabular-nums">
-                            {formatMoney(r.balanceAfter)}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
+                <Table density="compact" maxHeight="none">
+                  <TableHeader>
+                    <tr>
+                      <TableColumn>
+                        {t("banking:allocation.col.document")}
+                      </TableColumn>
+                      <TableColumn align="right">
+                        {t("banking:cheques.bounce.reopens")}
+                      </TableColumn>
+                      <TableColumn align="right">
+                        {t("banking:cheques.bounce.balanceAfter")}
+                      </TableColumn>
+                    </tr>
+                  </TableHeader>
+                  <TableBody>
+                    {preview.releasedAllocations.map((r) => (
+                      <TableRow key={`${r.targetType}-${r.number}`}>
+                        <TableCell>{r.number}</TableCell>
+                        <TableCell kind="money">
+                          {formatMoney(r.amount)}
+                        </TableCell>
+                        <TableCell kind="money">
+                          {formatMoney(r.balanceAfter)}
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
               ) : (
                 <p className="text-sm text-text-muted">
                   {t("banking:cheques.bounce.reopenNone")}

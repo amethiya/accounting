@@ -74,8 +74,6 @@ export function TaskTable({ filters, done, onOpen, emptyState }: TaskTableProps)
           columns={columns}
           data={list.rows}
           loading={list.isLoading}
-          sort={null}
-          onSortChange={() => undefined}
           getRowId={(row) => row.id}
           onRowClick={(row) => onOpen(row.id)}
           emptyState={emptyState}

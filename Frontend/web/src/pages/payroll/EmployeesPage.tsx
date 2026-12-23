@@ -10,7 +10,7 @@ import { useModuleMutation, useModuleQuery } from '../../shared/hooks/useModuleD
 import { usePayrollTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
 import { formatMoney } from '../../shared/lib/money.js';
-import { Button, Can, Drawer, FilterBar, RecordTable, SegmentedControl, col, toast } from '../../shared/ui/index.js';
+import { Button, Can, Drawer, RecordTable, SegmentedControl, col, toast } from '../../shared/ui/index.js';
 
 /** `/payroll/employees`: the people who are paid a salary. */
 export function EmployeesPage() {
@@ -32,19 +32,21 @@ export function EmployeesPage() {
   );
   return (
     <div className="flex flex-col gap-4">
-      <FilterBar search={{ value: list.searchInput, onChange: list.setSearchInput, placeholder: t('payroll:employees.search') }} actions={add}>
-        <SegmentedControl
-          aria-label={t('payroll:field.status')}
-          options={(['working', 'left', 'all'] as const).map((v) => ({ value: v, label: t(`payroll:employment.${v}`) }))}
-          value={status}
-          onValueChange={(v) => list.setFilter('show', v === 'working' ? null : v)}
-        />
-      </FilterBar>
       <RecordTable<EmployeeView>
         tableId="payroll.employees"
         query={query}
         list={list}
         what={t('payroll:tab.employees')}
+        searchPlaceholder={t('payroll:employees.search')}
+        toolbarStart={
+          <SegmentedControl
+            aria-label={t('payroll:field.status')}
+            options={(['working', 'left', 'all'] as const).map((v) => ({ value: v, label: t(`payroll:employment.${v}`) }))}
+            value={status}
+            onValueChange={(v) => list.setFilter('show', v === 'working' ? null : v)}
+          />
+        }
+        toolbarEnd={add}
         emptyTitle={t('payroll:employees.emptyTitle')}
         emptyBody={t('payroll:employees.emptyBody')}
         onRowClick={(r) => navigate(`/payroll/employees/${r.id}`)}

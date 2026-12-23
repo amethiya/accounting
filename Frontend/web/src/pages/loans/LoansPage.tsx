@@ -16,7 +16,7 @@ import { usePermission } from '../../shared/hooks/usePermission.js';
 import { useLoansTranslation } from '../../shared/i18n/index.js';
 import { formatDate, todayIso } from '../../shared/lib/dates.js';
 import { formatMoney } from '../../shared/lib/money.js';
-import { Button, Can, Drawer, FilterBar, Form, RecordTable, SegmentedControl, StatCard, StatusChip, col, toast } from '../../shared/ui/index.js';
+import { Button, Can, Drawer, Form, RecordTable, SegmentedControl, StatCard, StatusChip, col, toast } from '../../shared/ui/index.js';
 
 /** `/loans/list`: every loan with what is left to pay and the next instalment. */
 export function LoansPage() {
@@ -40,9 +40,21 @@ export function LoansPage() {
         <StatCard tone="warning" icon={CalendarClock} label={t('loans:summary.due')} value={formatMoney(s?.dueIn30Days ?? '0')} loading={summary.isLoading} />
         <StatCard tone="danger" icon={AlertTriangle} label={t('loans:summary.overdue')} value={String(s?.overdueCount ?? 0)} loading={summary.isLoading} />
       </div>
-      <FilterBar
-        search={{ value: list.searchInput, onChange: list.setSearchInput, placeholder: t('loans:list.search') }}
-        actions={
+      <RecordTable<LoanView>
+        tableId="loans.list"
+        query={query}
+        list={list}
+        what={t('loans:what')}
+        searchPlaceholder={t('loans:list.search')}
+        toolbarStart={
+          <SegmentedControl
+            aria-label={t('loans:field.status')}
+            options={(['active', 'closed', 'all'] as const).map((v) => ({ value: v, label: t(`loans:status.${v}`) }))}
+            value={status}
+            onValueChange={(v) => list.setFilter('show', v === 'active' ? null : v)}
+          />
+        }
+        toolbarEnd={
           <Can permission="loans.create">
             <Button type="button" onClick={() => setAdding(true)}>
               <Plus aria-hidden="true" className="h-4 w-4" />
@@ -50,19 +62,6 @@ export function LoansPage() {
             </Button>
           </Can>
         }
-      >
-        <SegmentedControl
-          aria-label={t('loans:field.status')}
-          options={(['active', 'closed', 'all'] as const).map((v) => ({ value: v, label: t(`loans:status.${v}`) }))}
-          value={status}
-          onValueChange={(v) => list.setFilter('show', v === 'active' ? null : v)}
-        />
-      </FilterBar>
-      <RecordTable<LoanView>
-        tableId="loans.list"
-        query={query}
-        list={list}
-        what={t('loans:what')}
         emptyTitle={t('loans:list.emptyTitle')}
         emptyBody={t('loans:list.emptyBody')}
         onRowClick={(row) => navigate(`/loans/list/${row.id}`)}

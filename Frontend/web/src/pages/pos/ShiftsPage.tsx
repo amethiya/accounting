@@ -7,7 +7,7 @@ import { useModuleQuery } from '../../shared/hooks/useModuleData.js';
 import { usePosTranslation } from '../../shared/i18n/index.js';
 import { formatDateTime } from '../../shared/lib/dates.js';
 import { compareMoney, formatMoney } from '../../shared/lib/money.js';
-import { FilterBar, RecordTable, SegmentedControl, StatusChip, col } from '../../shared/ui/index.js';
+import { RecordTable, SegmentedControl, StatusChip, col } from '../../shared/ui/index.js';
 
 const SHOW = ['all', 'open', 'differences'] as const;
 
@@ -35,14 +35,15 @@ export function ShiftsPage() {
   const amount = (v: string | null) => (v === null ? '—' : formatMoney(v));
   return (
     <div className="flex flex-col gap-4">
-      <FilterBar search={{ value: list.searchInput, onChange: list.setSearchInput, placeholder: t('pos:shift.search') }}>
-        <SegmentedControl aria-label={t('pos:field.status')} options={SHOW.map((v) => ({ value: v, label: t(`pos:shift.${v}`) }))} value={show} onValueChange={(v) => list.setFilter('show', v === 'all' ? null : v)} />
-      </FilterBar>
       <RecordTable<PosShiftView>
         tableId="pos.shifts"
         query={query}
         list={list}
         what={t('pos:tab.shifts')}
+        searchPlaceholder={t('pos:shift.search')}
+        toolbarStart={
+          <SegmentedControl aria-label={t('pos:field.status')} options={SHOW.map((v) => ({ value: v, label: t(`pos:shift.${v}`) }))} value={show} onValueChange={(v) => list.setFilter('show', v === 'all' ? null : v)} />
+        }
         emptyTitle={t('pos:shift.emptyTitle')}
         emptyBody={t('pos:shift.emptyBody')}
         onRowClick={(r) => navigate(`/pos/shifts/${r.id}`)}

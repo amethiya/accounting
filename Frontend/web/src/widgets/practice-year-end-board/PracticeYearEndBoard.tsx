@@ -17,24 +17,20 @@ import {
   ApiErrorState,
   BREAKPOINTS,
   Button,
+  cn,
   DataTable,
   DropdownMenuItem,
   EmptyState,
-  FormField,
   PageContainer,
   PageHeader,
-  Pagination,
-  SearchInput,
-  Select,
   StatCard,
   StatusChip,
-  cn,
+  tablePages,
   toast,
   useMediaQuery,
 } from '../../shared/ui/index.js';
-import type { StatCardTone } from '../../shared/ui/index.js';
+import type { FilterField, StatCardTone } from '../../shared/ui/index.js';
 
-const ALL = 'all';
 const PAGE_SIZE = 50;
 /** The year in progress and the five before it. */
 const YEARS_OFFERED = 6;
@@ -173,6 +169,24 @@ export function PracticeYearEndBoard({ firmId }: { firmId: string }) {
   const rows = data?.data ?? [];
   const filtered = params.search !== '' || status !== null;
 
+  const yearLabel = (year: number) => t('practice:yearEnd.yearOption', { label: fyLabelOf(year) });
+  const filterFields: FilterField[] = [
+    {
+      type: 'select',
+      name: 'fy',
+      label: t('practice:yearEnd.year'),
+      placeholder: yearLabel(defaultFy),
+      options: years.filter((year) => year !== defaultFy).map((year) => ({ value: String(year), label: yearLabel(year) })),
+    },
+    {
+      type: 'select',
+      name: 'status',
+      label: t('practice:yearEnd.filterLabel'),
+      placeholder: t('practice:yearEnd.filter.all'),
+      options: PRACTICE_YEAR_END_FILTERS.map((value) => ({ value, label: t(`practice:yearEnd.filter.${value}`) })),
+    },
+  ];
+
   return (
     <PageContainer width="wide">
       <PageHeader icon={CalendarCheck} title={t('practice:yearEnd.title')} description={t('practice:yearEnd.description')} />
@@ -191,54 +205,29 @@ export function PracticeYearEndBoard({ firmId }: { firmId: string }) {
           </li>
         ))}
       </ul>
-
-      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end">
-        <FormField label={t('practice:yearEnd.year')} className="w-full sm:w-40">
-          <Select
-            options={years.map((y) => ({ value: String(y), label: t('practice:yearEnd.yearOption', { label: fyLabelOf(y) }) }))}
-            value={String(fy)}
-            onValueChange={(v) => params.setFilter('fy', v === String(defaultFy) ? null : v)}
-          />
-        </FormField>
-        <FormField label={t('practice:yearEnd.filterLabel')} className="w-full sm:w-56">
-          <Select
-            options={[ALL, ...PRACTICE_YEAR_END_FILTERS].map((f) => ({ value: f, label: t(`practice:yearEnd.filter.${f as 'all' | PracticeYearEndFilter}`) }))}
-            value={status ?? ALL}
-            onValueChange={(v) => params.setFilter('status', v === ALL ? null : v)}
-          />
-        </FormField>
-        <SearchInput
-          value={params.searchInput}
-          onChange={params.setSearchInput}
-          placeholder={t('practice:yearEnd.search')}
-          aria-label={t('practice:yearEnd.search')}
-          className="w-full sm:w-72"
-        />
-      </div>
-
-      {query.isError && !data ? (
-        <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('practice:yearEnd.loadError')} />
-      ) : (
-        <>
-          <div
-            className={cn(
-              'transition-opacity duration-fast ease-standard',
-              query.isPlaceholderData && 'opacity-60',
-            )}
-            aria-busy={query.isPlaceholderData}
-          >
             <DataTable
               tableId="practice.yearEnd"
               density="compact"
               columns={columns}
               data={rows}
+              refreshing={query.isPlaceholderData}
+              error={
+                query.isError && !data ? (
+                  <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('practice:yearEnd.loadError')} />
+                ) : undefined
+              }
+              search={{ value: params.searchInput, onChange: params.setSearchInput, placeholder: t('practice:yearEnd.search') }}
+              filters={{ fields: filterFields, values: params.filters, onApply: params.setFilters }}
+              pagination={tablePages(data, params)}
               loading={query.isPending}
-              sort={null}
-              onSortChange={() => undefined}
               getRowId={(row) => row.company.id}
               onRowClick={(row) => void open(row)}
               rowActions={(row) => (
-                <OpenAction busy={opening !== null || contextStatus === 'syncing'} opening={opening === row.company.id} onOpen={() => void open(row)} />
+                <OpenAction
+                  busy={opening !== null || contextStatus === 'syncing'}
+                  opening={opening === row.company.id}
+                  onOpen={() => void open(row)}
+                />
               )}
               emptyState={
                 filtered ? (
@@ -265,19 +254,6 @@ export function PracticeYearEndBoard({ firmId }: { firmId: string }) {
                 )
               }
             />
-          </div>
-          {rows.length > 0 && data ? (
-            <Pagination
-              page={data.page}
-              pageSize={data.pageSize}
-              total={data.total}
-              totalPages={data.totalPages}
-              onPageChange={params.setPage}
-              onPageSizeChange={params.setPageSize}
-            />
-          ) : null}
-        </>
-      )}
     </PageContainer>
   );
 }

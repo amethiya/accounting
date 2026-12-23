@@ -33,14 +33,12 @@ import {
   DialogHeader,
   DialogTitle,
   EmptyState,
-  FadeIn,
-  Pagination,
-  SearchInput,
+  rowChangedClass,
+  rowSettledClass,
   SectionCard,
   Select,
   StatusChip,
-  rowChangedClass,
-  rowSettledClass,
+  tablePages,
 } from '../../shared/ui/index.js';
 
 export interface MemberDirectoryProps {
@@ -272,7 +270,6 @@ export function MemberDirectory({ scope, scopeName }: MemberDirectoryProps) {
     return () => window.removeEventListener('keydown', onKey);
   }, [canInvite]);
 
-  const memberStatusOptions = MEMBER_STATUSES.map((value) => ({ value, label: t(`users:members.status.${value}`) }));
   const invitationStatusOptions = INVITATION_STATUSES.map((value) => ({ value, label: t(`users:invitations.status.${value}`) }));
 
   const inviteButton = canInvite ? (
@@ -303,61 +300,46 @@ export function MemberDirectory({ scope, scopeName }: MemberDirectoryProps) {
           </>
         }
       >
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-          <SearchInput
-            ref={searchRef}
-            value={params.searchInput}
-            onChange={params.setSearchInput}
-            placeholder={t('users:search.placeholder')}
-            aria-label={t('users:search.label')}
-            className="w-full sm:w-80"
-          />
-          <Select
-            aria-label={t('users:filter.status')}
-            className="w-full sm:w-48"
-            options={memberStatusOptions}
-            value={memberStatus}
-            onValueChange={(v) => params.setFilter('status', v === 'active' ? null : v)}
-          />
-          {hasFilters ? (
-            <Button type="button" variant="ghost" onClick={() => { params.setFilter('status', null); params.setSearchInput(''); }}>
-              {t('common:actions.clearFilters')}
-            </Button>
-          ) : null}
-        </div>
-
-        {members.error && !members.data ? (
-          <ApiErrorState error={members.error} onRetry={() => void members.refetch()} what={t('users:what')} />
-        ) : (
-          <FadeIn className="flex flex-col gap-3">
-            <DataTable
-              columns={memberColumns}
-              data={(members.data?.data ?? []) as MemberRow[]}
-              loading={members.isLoading}
-              sort={null}
-              onSortChange={() => undefined}
-              getRowId={(row) => row.userId}
-              rowClassName={(row) => (flash && flash.id === row.userId ? (flash.state === 'changed' ? rowChangedClass : rowSettledClass) : undefined)}
-              emptyState={
-                <EmptyState
-                  title={hasFilters ? t('users:members.empty.noMatch') : t('users:members.empty.title')}
-                  description={hasFilters ? t('users:members.empty.noMatchBody') : t('users:members.empty.body')}
-                  action={!hasFilters ? (inviteButton ?? undefined) : undefined}
-                />
-              }
+        <DataTable
+          columns={memberColumns}
+          data={(members.data?.data ?? []) as MemberRow[]}
+          loading={members.isLoading}
+          error={
+            members.error && !members.data ? (
+              <ApiErrorState error={members.error} onRetry={() => void members.refetch()} what={t('users:what')} />
+            ) : undefined
+          }
+          search={{
+            value: params.searchInput,
+            onChange: params.setSearchInput,
+            placeholder: t('users:search.placeholder'),
+            label: t('users:search.label'),
+            inputRef: searchRef,
+          }}
+          filters={{
+            fields: [
+              {
+                type: 'select',
+                name: 'status',
+                label: t('users:filter.status'),
+                placeholder: t('users:members.status.active'),
+                options: (['deactivated', 'all'] as const).map((value) => ({ value, label: t(`users:members.status.${value}`) })),
+              },
+            ],
+            values: params.filters,
+            onApply: params.setFilters,
+          }}
+          pagination={tablePages(members.data, params)}
+          getRowId={(row) => row.userId}
+          rowClassName={(row) => (flash && flash.id === row.userId ? (flash.state === 'changed' ? rowChangedClass : rowSettledClass) : undefined)}
+          emptyState={
+            <EmptyState
+              title={hasFilters ? t('users:members.empty.noMatch') : t('users:members.empty.title')}
+              description={hasFilters ? t('users:members.empty.noMatchBody') : t('users:members.empty.body')}
+              action={!hasFilters ? (inviteButton ?? undefined) : undefined}
             />
-            {members.data && members.data.total > 0 ? (
-              <Pagination
-                page={members.data.page}
-                pageSize={members.data.pageSize}
-                total={members.data.total}
-                totalPages={members.data.totalPages}
-                onPageChange={params.setPage}
-                onPageSizeChange={params.setPageSize}
-              />
-            ) : null}
-          </FadeIn>
-        )}
+          }
+        />
       </SectionCard>
 
       <SectionCard
@@ -377,39 +359,32 @@ export function MemberDirectory({ scope, scopeName }: MemberDirectoryProps) {
           />
         }
       >
-        {invitations.error && !invitations.data ? (
-          <ApiErrorState error={invitations.error} onRetry={() => void invitations.refetch()} what={t('users:what')} />
-        ) : (
-          <FadeIn className="flex flex-col gap-3">
-            <DataTable
-              columns={invitationColumns}
-              data={invitations.data?.data ?? []}
-              loading={invitations.isLoading}
-              sort={null}
-              onSortChange={() => undefined}
-              getRowId={(row) => row.id}
-              emptyState={
-                <EmptyState
-                  title={hasInvitationFilters ? t('users:invitations.empty.noMatch') : t('users:invitations.empty.title')}
-                  description={hasInvitationFilters ? t('users:invitations.empty.noMatchBody') : t('users:invitations.empty.body')}
-                />
-              }
+        <DataTable
+          columns={invitationColumns}
+          data={invitations.data?.data ?? []}
+          loading={invitations.isLoading}
+          error={
+            invitations.error && !invitations.data ? (
+              <ApiErrorState error={invitations.error} onRetry={() => void invitations.refetch()} what={t('users:what')} />
+            ) : undefined
+          }
+          pagination={tablePages(invitations.data, {
+            page: invitationPage,
+            pageSize: invitationPageSize,
+            setPage: setInvitationPage,
+            setPageSize: (size) => {
+              setInvitationPageSize(size);
+              setInvitationPage(1);
+            },
+          })}
+          getRowId={(row) => row.id}
+          emptyState={
+            <EmptyState
+              title={hasInvitationFilters ? t('users:invitations.empty.noMatch') : t('users:invitations.empty.title')}
+              description={hasInvitationFilters ? t('users:invitations.empty.noMatchBody') : t('users:invitations.empty.body')}
             />
-            {invitations.data && invitations.data.total > invitationPageSize ? (
-              <Pagination
-                page={invitations.data.page}
-                pageSize={invitations.data.pageSize}
-                total={invitations.data.total}
-                totalPages={invitations.data.totalPages}
-                onPageChange={setInvitationPage}
-                onPageSizeChange={(size) => {
-                  setInvitationPageSize(size);
-                  setInvitationPage(1);
-                }}
-              />
-            ) : null}
-          </FadeIn>
-        )}
+          }
+        />
       </SectionCard>
 
       {inviteOpen ? <InviteMemberDialog open={inviteOpen} onOpenChange={setInviteOpen} scope={scope} /> : null}

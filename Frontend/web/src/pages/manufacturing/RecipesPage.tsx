@@ -9,7 +9,7 @@ import { useListQueryParams } from '../../shared/hooks/useListQueryParams.js';
 import { useModuleMutation, useModuleQuery } from '../../shared/hooks/useModuleData.js';
 import { useManufacturingTranslation } from '../../shared/i18n/index.js';
 import { formatMoney, formatQuantity } from '../../shared/lib/money.js';
-import { Button, Can, Drawer, FilterBar, RecordTable, StatusChip, col, toast } from '../../shared/ui/index.js';
+import { Button, Can, Drawer, RecordTable, StatusChip, col, toast } from '../../shared/ui/index.js';
 
 /** `/manufacturing/recipes`. */
 export function RecipesPage() {
@@ -22,9 +22,13 @@ export function RecipesPage() {
   const create = useModuleMutation(createRecipe);
   return (
     <div className="flex flex-col gap-4">
-      <FilterBar
-        search={{ value: list.searchInput, onChange: list.setSearchInput, placeholder: t('manufacturing:recipe.search') }}
-        actions={
+      <RecordTable<RecipeView>
+        tableId="manufacturing.recipes"
+        query={query}
+        list={list}
+        what={t('manufacturing:tab.recipes')}
+        searchPlaceholder={t('manufacturing:recipe.search')}
+        toolbarEnd={
           <Can permission="manufacturing.create">
             <Button onClick={() => setAdding(true)}>
               <Plus aria-hidden="true" className="h-4 w-4" />
@@ -32,12 +36,6 @@ export function RecipesPage() {
             </Button>
           </Can>
         }
-      />
-      <RecordTable<RecipeView>
-        tableId="manufacturing.recipes"
-        query={query}
-        list={list}
-        what={t('manufacturing:tab.recipes')}
         emptyTitle={t('manufacturing:recipe.emptyTitle')}
         emptyBody={t('manufacturing:recipe.emptyBody')}
         onRowClick={(r) => navigate(`/manufacturing/recipes/${r.id}`)}
