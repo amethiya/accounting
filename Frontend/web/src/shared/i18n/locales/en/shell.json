@@ -140,7 +140,8 @@
       "payRuns": "Pay runs",
       "employees": "Employees",
       "projects": "Projects",
-      "procurement": "Procurement"
+      "procurement": "Procurement",
+      "manufacturing": "Manufacturing"
     },
     "followUpsDue_one": "{{count}} follow-up due",
     "followUpsDue_other": "{{count}} follow-ups due",

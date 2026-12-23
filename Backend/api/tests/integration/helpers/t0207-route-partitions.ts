@@ -141,6 +141,8 @@ export const isPayrollRoute = specialistPrefix('payroll');
 export const isProjectsRoute = specialistPrefix('projects');
 /** `rbac-matrix-procurement.test.ts` — procurement. */
 export const isProcurementRoute = specialistPrefix('procurement');
+/** `rbac-matrix-manufacturing.test.ts` — manufacturing. */
+export const isManufacturingRoute = specialistPrefix('manufacturing');
 
 /**
  * Every partition, in one place — this array IS the coverage contract.
@@ -177,4 +179,5 @@ export const ALL_ROUTE_PARTITIONS: RoutePartition[] = [
   { name: 'payroll', predicate: isPayrollRoute },
   { name: 'projects', predicate: isProjectsRoute },
   { name: 'procurement', predicate: isProcurementRoute },
+  { name: 'manufacturing', predicate: isManufacturingRoute },
 ];

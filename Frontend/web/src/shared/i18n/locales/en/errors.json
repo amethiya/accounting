@@ -17,6 +17,10 @@
     "INTERNAL": "Something went wrong on our side. Please try again."
   },
   "reason": {
+    "RECIPE_LOOP": "{{item}} would end up being made from itself. Remove it from the materials.",
+    "RECIPE_EXISTS": "{{item}} already has a recipe in use. Change that one, or switch it off first.",
+    "WORK_ORDER_STARTED": "This order has already started. Undo its steps first.",
+    "PRODUCTION_UNDO_LATEST_ONLY": "Only the newest step can be undone. Undo the later ones first.",
     "REQUISITION_OWN_APPROVAL": "Someone else has to approve your own request.",
     "REQUISITION_ALREADY_ORDERED": "These items are already on a purchase order.",
     "RECEIPT_ORDER_NOT_OPEN": "Goods can be received only against an issued purchase order that is still open.",

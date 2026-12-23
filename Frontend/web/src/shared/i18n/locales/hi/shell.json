@@ -140,7 +140,8 @@
       "payRuns": "वेतन रन",
       "employees": "कर्मचारी",
       "projects": "प्रोजेक्ट",
-      "procurement": "खरीद प्रबंधन"
+      "procurement": "खरीद प्रबंधन",
+      "manufacturing": "उत्पादन"
     },
     "followUpsDue_one": "{{count}} फॉलो-अप देय",
     "followUpsDue_other": "{{count}} फॉलो-अप देय",

@@ -382,4 +382,10 @@ export const AUDIT_ACTIONS = {
   GOODS_RECEIPT_VOIDED: 'procurement.goods_receipt_voided',
   BILL_DIFFERENCE_ACCEPTED: 'procurement.bill_difference_accepted',
   PROCUREMENT_SETTINGS_SAVED: 'procurement.settings_saved',
+  // Manufacturing - entities `recipe`, `work_order`; summaries carry quantities, never costs.
+  RECIPE_SAVED: 'manufacturing.recipe_saved',
+  WORK_ORDER_SAVED: 'manufacturing.work_order_saved',
+  WORK_ORDER_CANCELLED: 'manufacturing.work_order_cancelled',
+  PRODUCTION_MOVED: 'manufacturing.production_moved',
+  PRODUCTION_UNDONE: 'manufacturing.production_undone',
 } as const;

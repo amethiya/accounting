@@ -256,3 +256,13 @@ export type ProcurementT = TFunction<typeof PROCUREMENT_NAMESPACES>;
 export function useProcurementTranslation() {
   return useTranslation(PROCUREMENT_NAMESPACES);
 }
+
+/** Namespaces the Manufacturing screens read: their own strings, enum labels, generic actions, field-error codes and error reasons. */
+export const MANUFACTURING_NAMESPACES = ['manufacturing', 'enums', 'common', 'validation', 'errors'] as const;
+
+/** `t` as the Manufacturing screens receive it. Keys are written with the namespace prefix. */
+export type ManufacturingT = TFunction<typeof MANUFACTURING_NAMESPACES>;
+
+export function useManufacturingTranslation() {
+  return useTranslation(MANUFACTURING_NAMESPACES);
+}

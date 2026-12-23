@@ -123,7 +123,8 @@
     "exports": "Taking books out",
     "payroll": "Payroll",
     "projects": "Job costing",
-    "procurement": "Procurement"
+    "procurement": "Procurement",
+    "manufacturing": "Manufacturing"
   },
   "entity": {
     "company": "Company",
@@ -173,7 +174,9 @@
     "project_person": "Project person",
     "purchase_requisition": "Request to buy",
     "goods_receipt": "Goods receipt",
-    "procurement_settings": "Procurement settings"
+    "procurement_settings": "Procurement settings",
+    "recipe": "Recipe",
+    "work_order": "Work order"
   },
   "action": {
     "auth_login": "Signed in",

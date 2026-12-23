@@ -1390,6 +1390,11 @@ export const ERROR_CATALOG = {
   RECEIPT_ORDER_HAS_GOODS: { code: C.CONFLICT, status: 409, en: "Goods were received against this order. Undo those receipts first." },
   BILL_MATCH_DIFFERENCE: { code: C.CONFLICT, status: 409, en: "This bill differs from its order or from the goods received. Accept the difference in Bill check, or correct the bill." },
   NOTHING_TO_BILL: { code: C.CONFLICT, status: 409, en: "Everything received on this order is already billed." },
+  // Manufacturing
+  RECIPE_LOOP: { code: C.CONFLICT, status: 409, en: "{{item}} would end up being made from itself. Remove it from the materials." },
+  RECIPE_EXISTS: { code: C.CONFLICT, status: 409, en: "{{item}} already has a recipe in use. Change that one, or switch it off first." },
+  WORK_ORDER_STARTED: { code: C.CONFLICT, status: 409, en: "This order has already started. Undo its steps first." },
+  PRODUCTION_UNDO_LATEST_ONLY: { code: C.CONFLICT, status: 409, en: "Only the newest step can be undone. Undo the later ones first." },
 } as const satisfies { [R in ErrorReason]: CatalogEntry };
 
 export type { ErrorReasonParams };

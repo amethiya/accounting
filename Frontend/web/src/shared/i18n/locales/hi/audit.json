@@ -123,7 +123,8 @@
     "exports": "बहीखाते बाहर ले जाना",
     "payroll": "वेतन",
     "projects": "प्रोजेक्ट लागत",
-    "procurement": "खरीद प्रबंधन"
+    "procurement": "खरीद प्रबंधन",
+    "manufacturing": "उत्पादन"
   },
   "entity": {
     "company": "कंपनी",
@@ -173,7 +174,9 @@
     "project_person": "प्रोजेक्ट का व्यक्ति",
     "purchase_requisition": "खरीद की मांग",
     "goods_receipt": "माल प्राप्ति",
-    "procurement_settings": "खरीद प्रबंधन सेटिंग"
+    "procurement_settings": "खरीद प्रबंधन सेटिंग",
+    "recipe": "रेसिपी",
+    "work_order": "कार्य आदेश"
   },
   "action": {
     "auth_login": "साइन इन किया",

@@ -260,7 +260,9 @@
     "challan_out": "Delivery challan",
     "sales_return_in": "Sales return",
     "purchase_in": "Purchase receipt",
-    "purchase_return_out": "Purchase return"
+    "purchase_return_out": "Purchase return",
+    "production_out": "उत्पादन में लगा",
+    "production_in": "उत्पादन से मिला"
   },
   "stockAdjustmentReason": {
     "shortage": "Shortage",
