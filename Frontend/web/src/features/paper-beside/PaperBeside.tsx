@@ -35,7 +35,7 @@ function Panel({ paper, close }: { paper: PaperItem; close: () => void }) {
     }
   }
   return (
-    <aside aria-label={t('portal:beside.title')} className="hidden w-[26rem] shrink-0 flex-col gap-3 border-l border-border bg-surface p-4 lg:flex xl:w-[32rem]">
+    <aside aria-label={t('portal:beside.title')} className="hidden w-[24rem] shrink-0 flex-col gap-3 border-l border-border bg-surface p-4 lg:flex xl:w-[27rem] 2xl:w-[36rem]">
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           <h2 className="truncate text-sm font-semibold text-text" title={paper.fileName}>
