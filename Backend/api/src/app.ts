@@ -17,8 +17,8 @@ import { clientRequestsRoutes } from './modules/client-requests/client-requests.
 import { consolidationRoutes } from './modules/consolidation/consolidation.routes.js';
 import { crmRoutes } from './modules/crm/crm.routes.js';
 import { customRolesRoutes } from './modules/custom-roles/custom-roles.routes.js';
-import { dashboardRoutes } from './modules/dashboard/dashboard.routes.js';
 import { customerPortalRoutes } from './modules/customer-portal/customer-portal.routes.js';
+import { dashboardRoutes } from './modules/dashboard/dashboard.routes.js';
 import { documentsRoutes } from './modules/documents/documents.routes.js';
 import { expensesRoutes } from './modules/expenses/expenses.routes.js';
 import { exportsRoutes } from './modules/exports/exports.routes.js';
