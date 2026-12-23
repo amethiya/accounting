@@ -1592,3 +1592,9 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-5304 · Word matching over the feature registry instead of pgvector — about 115 short guides, and no embedding model to run locally.
 - T-5304 · Steps are always copied from the guide, never written by the model — a wrong step in accounts is worse than no answer.
 - T-5304 · No permission key for asking — the answers are already limited by the person's own keys.
+
+## Old failing tests
+- Tests · Two sets of ten database connections: one held by each request, one for the short permission, session and audit reads made meanwhile — with a single set, ten requests at once waited on each other and failed with 500s. The API can now open up to 20 connections.
+- Tests · The `/companies/:id/memberships` tests are replaced by tests of `/companies/:id/members`, which replaced those addresses in T-0702.
+- Tests · Undoing an old migration is tested in a throwaway database that stops at that migration — later migrations build on it, so it can no longer be undone in the full one.
+- Tests · `TEST_DATABASE_NAME` and `TEST_REDIS_DB` pick the test database — demo users allow one session each, so a parallel run (`vitest run --shard=1/4`) needs one seeded copy per part.

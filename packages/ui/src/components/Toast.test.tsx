@@ -1,22 +1,28 @@
 import { act, screen, waitFor } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { ToastProvider } from './Toast.js';
 import { toast } from '../lib/toastStore.js';
 import { renderWithText } from '../testing/renderWithText.js';
 
 describe('ToastProvider / toast', () => {
-  it('renders a queued toast with its tone and auto-dismisses after its duration', async () => {
-    renderWithText(<ToastProvider duration={50} />);
+  it('renders a queued toast with its tone and auto-dismisses after its duration', () => {
+    // A held clock: with a real one, a busy machine can let the toast close before the first check.
+    vi.useFakeTimers();
+    try {
+      renderWithText(<ToastProvider duration={3000} />);
+      act(() => {
+        toast({ tone: 'success', title: 'Customer saved', description: 'Acme Traders was created.' });
+      });
+      act(() => vi.advanceTimersByTime(2900));
+      expect(screen.getByText('Customer saved')).toBeInTheDocument();
+      expect(screen.getByText('Acme Traders was created.')).toBeInTheDocument();
 
-    act(() => {
-      toast({ tone: 'success', title: 'Customer saved', description: 'Acme Traders was created.' });
-    });
-
-    expect(await screen.findByText('Customer saved')).toBeInTheDocument();
-    expect(screen.getByText('Acme Traders was created.')).toBeInTheDocument();
-
-    await waitFor(() => expect(screen.queryByText('Customer saved')).not.toBeInTheDocument(), { timeout: 2000 });
+      act(() => vi.advanceTimersByTime(1000));
+      expect(screen.queryByText('Customer saved')).not.toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('can be dismissed via the close button', async () => {
