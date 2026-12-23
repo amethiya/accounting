@@ -28,6 +28,7 @@ export const QUEUE_NAMES = {
   fileRetention: 'file-retention',
   gst2bImport: 'gst-2b-import',
   notifications: 'notifications',
+  firmTasks: 'firm-tasks',
 } as const;
 
 /**
@@ -210,6 +211,19 @@ export async function enqueueGst2bImport(data: Gst2bImportJobData, round: number
  * Asia/Kolkata). Payloads carry ids and codes only. Every alert has a dedupe key, so a retry never repeats one.
  */
 export const notificationsQueue = new Queue<AlertJobData>(QUEUE_NAMES.notifications, {
+  connection: redisConnection,
+  defaultJobOptions: {
+    attempts: 3,
+    backoff: { type: 'exponential', delay: 2000 },
+    removeOnComplete: true,
+    removeOnFail: true,
+  },
+});
+/**
+ * BullMQ queue for repeating firm work (T-2602). One job kind, `scan`: the daily one (05:30 Asia/Kolkata) and one at
+ * start-up for catch-up. The payload is empty; nothing about a firm or a client travels through Redis.
+ */
+export const firmTasksQueue = new Queue(QUEUE_NAMES.firmTasks, {
   connection: redisConnection,
   defaultJobOptions: {
     attempts: 3,

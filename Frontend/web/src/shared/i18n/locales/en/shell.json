@@ -117,7 +117,8 @@
       "files": "Files",
       "yearEnd": "Year-end closing",
       "itrPack": "ITR working papers",
-      "practiceYearEnd": "Year-end status"
+      "practiceYearEnd": "Year-end status",
+      "practiceTasks": "Tasks"
     },
     "followUpsDue_one": "{{count}} follow-up due",
     "followUpsDue_other": "{{count}} follow-ups due",

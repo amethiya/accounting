@@ -10,6 +10,7 @@ export * from './DisabledReason.js';
 export * from './DecimalField.js';
 export * from './MoreActions.js';
 export * from './ReasonDialog.js';
+export * from './RowActionsMenu.js';
 export * from './ReportErrorState.js';
 export * from './MasterStatusChip.js';
 export * from './PoweredBy.js';

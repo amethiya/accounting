@@ -1,7 +1,7 @@
 import { type CompanyWithVia, type DiscoverCompaniesQuery, type DiscoveredCompany, type ListQuery, type MyScopeEntry, type Paginated } from '@books/shared';
 import type { PoolClient } from 'pg';
 
-import { filterReachable, hasFirmWideReach as firmWideReach, listCompanyPeople, listReachableCompanies, nameOfVia, resolveCompanyAdmission, type RestoreVars } from './tenancy.admission.js';
+import { filterReachable, hasFirmWideReach as firmWideReach, listCompanyPeople, listFirmPeople as firmPeople, listReachableCompanies, nameOfVia, resolveCompanyAdmission, type FirmPerson, type RestoreVars } from './tenancy.admission.js';
 import { withCompanyDbErrors } from './tenancy.errors.js';
 import * as repo from './tenancy.repository.js';
 import { setSessionVars } from './tenancy.session.js';
@@ -304,6 +304,11 @@ export async function openJobCompanySession(client: PoolClient, userId: string, 
   await setSessionVars(client, restore);
   const admission = await resolveCompanyAdmission(client, userId, companyId, restore);
   return { scopeType: 'company', scopeId: companyId, companyId, partnerId: company.partnerId, caFirmId: null, via: admission?.via ?? null };
+}
+
+/** T-2602: for a background job acting inside one CA firm (no request, no user). The caller's transaction ends it. */
+export async function openJobFirmSession(client: PoolClient, firmId: string): Promise<void> {
+  await setSessionVars(client, { userId: null, scopeType: 'ca_firm', companyId: null, partnerId: null, caFirmId: firmId });
 }
 
 /** T-1306: a platform-scope read for a background job's scan (ids only). The caller's transaction ends it. */
@@ -864,3 +869,9 @@ export async function getManagingEngagement(
 export async function hasFirmWideReach(client: PoolClient, userId: string, firmId: string): Promise<boolean> {
   return firmWideReach(client, userId, firmId);
 }
+
+/** T-2601: the people of a firm who hold `permission`, with the clients each can reach. Read-only. */
+export async function listFirmPeople(client: PoolClient, firmId: string, permission: string): Promise<FirmPerson[]> {
+  return firmPeople(client, firmId, permission);
+}
+export type { FirmPerson };

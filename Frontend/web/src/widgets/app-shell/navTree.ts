@@ -11,6 +11,7 @@ import {
   Hourglass,
   LayoutDashboard,
   Landmark,
+  ListTodo,
   MessagesSquare,
   Package,
   Send,
@@ -97,6 +98,7 @@ export type NavLeafId =
   | 'practiceReview'
   | 'practiceGst'
   | 'practiceYearEnd'
+  | 'practiceTasks'
   | 'practiceTeam'
   | 'settings';
 
@@ -314,6 +316,7 @@ export const NAV_SECTIONS: NavSection[] = [
       { id: 'practiceGst', path: '/practice/gst', icon: BadgeIndianRupee, permission: 'company.view' },
       { id: 'practiceRequests', path: '/practice/requests', icon: MessagesSquare, permission: 'tasks.view', badge: 'practiceRequestCount' },
       { id: 'practiceYearEnd', path: '/practice/year-end', icon: CalendarCheck, permission: 'company.view' },
+      { id: 'practiceTasks', path: '/practice/tasks', icon: ListTodo, permission: 'tasks.view' },
       { id: 'practiceTeam', path: '/practice/team', permission: 'users.view' },
       { id: 'practiceActivity', path: '/practice/activity', permission: 'audit.view' },
     ],

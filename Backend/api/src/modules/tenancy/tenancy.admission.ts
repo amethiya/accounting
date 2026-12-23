@@ -69,6 +69,39 @@ export async function hasFirmWideReach(client: PoolClient, userId: string, firmI
   return rows[0]?.wide === true;
 }
 
+export interface FirmPerson {
+  userId: string;
+  fullName: string;
+  /** Reaches every client of the firm; otherwise only the clients in `companyIds`. */
+  firmWide: boolean;
+  companyIds: string[];
+}
+
+/**
+ * T-2601: the people of a firm who hold `permission` there, and which clients each can reach. The same reach rule as
+ * admission (firm-wide = `company.create` at the firm, else a staff row on an active engagement).
+ */
+export async function listFirmPeople(client: PoolClient, firmId: string, permission: string): Promise<FirmPerson[]> {
+  const { rows } = await client.query<{ user_id: string; full_name: string; firm_wide: boolean; company_ids: string[] }>(
+    `SELECT u.id AS user_id, u.full_name,
+            bool_or(p.key = 'company.create') AS firm_wide,
+            ARRAY(SELECT st.company_id::text
+                    FROM ca_firm_client_staff st
+                    JOIN ca_firm_clients e ON e.id = st.engagement_id AND e.status = 'active'
+                   WHERE st.ca_firm_id = $1::uuid AND st.user_id = u.id) AS company_ids
+       FROM user_role_assignments a
+       JOIN users u ON u.id = a.user_id AND u.status = 'active'
+       JOIN role_permissions rp ON rp.role_id = a.role_id
+       JOIN permissions p ON p.id = rp.permission_id
+      WHERE a.scope_type = 'ca_firm' AND a.scope_id = $1::uuid AND p.key IN ('company.create', $2)
+      GROUP BY u.id, u.full_name
+     HAVING bool_or(p.key = $2)
+      ORDER BY u.full_name, u.id`,
+    [firmId, permission],
+  );
+  return rows.map((r) => ({ userId: r.user_id, fullName: r.full_name, firmWide: r.firm_wide, companyIds: r.company_ids }));
+}
+
 export interface Admission {
   via: AdmissionVia;
 }

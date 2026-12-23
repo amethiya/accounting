@@ -1213,6 +1213,17 @@ export const ERROR_CATALOG = {
   DOCUMENT_FILE_REMOVE_NOT_ALLOWED: { code: C.FORBIDDEN, status: 403, en: 'Only the person who added a file, or someone who can delete accounting entries, can remove it.' },
   DOCUMENT_FILE_OPEN_NOT_ALLOWED: { code: C.FORBIDDEN, status: 403, en: 'Your role can see that this file exists but cannot download it.' },
   DOCUMENT_FILE_MULTIPART_INVALID: { code: C.VALIDATION_FAILED, status: 400, en: 'The upload must have the text fields first, then 1 to 10 files in the "file" field.' },
+  // ------------------------------------------------------------- firm tasks (T-2601, T-2602)
+  TASK_NOT_FOUND: { code: C.NOT_FOUND, status: 404, en: 'Task not found.' },
+  TASK_NOT_ALLOWED: { code: C.FORBIDDEN, status: 403, en: 'Only the person this task is assigned to, the person who created it or a manager can do this.' },
+  TASK_VERSION_CONFLICT: { code: C.CONFLICT, status: 409, en: 'Someone else changed this just now. Refresh and try again.' },
+  TASK_DUE_DATE_PAST: { code: C.VALIDATION_FAILED, status: 422, en: 'The due date cannot be in the past.' },
+  TASK_CLIENT_INVALID: { code: C.VALIDATION_FAILED, status: 422, en: 'Choose a client your firm is working with and that you have access to.' },
+  TASK_ASSIGNEE_INVALID: { code: C.VALIDATION_FAILED, status: 422, en: 'This person cannot take the task. They must be in your firm and assigned to this client.' },
+  TASK_ASSIGN_NOT_ALLOWED: { code: C.FORBIDDEN, status: 403, en: 'Only a manager can give work to someone else. You can take an unassigned task yourself.' },
+  TASK_RULE_NOT_FOUND: { code: C.NOT_FOUND, status: 404, en: 'Repeating work not found.' },
+  TASK_RULE_NOT_ALLOWED: { code: C.FORBIDDEN, status: 403, en: 'Only the firm owner can set up repeating work, because it creates tasks for every client.' },
+  TASK_RULE_LIMIT: { code: C.CONFLICT, status: 409, en: 'A firm can have at most {{max}} kinds of repeating work. Delete one you no longer use.' },
   STATEMENT_TXN_RECONCILED: { code: C.CONFLICT, status: 409, en: 'This transaction is reconciled with the books. Undo the match first.' },
   // ------------------------------------------------------------- T-1901
   GST_COMPANY_NOT_REGISTERED: { code: C.CONFLICT, status: 409, en: 'Add the GSTIN and state of this company before preparing GST returns.' },

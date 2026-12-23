@@ -136,6 +136,13 @@ export function useRequestsTranslation() {
   return useTranslation(REQUESTS_NAMESPACES);
 }
 
+/** Namespaces the firm's Tasks screens read (T-2611): their own strings, generic actions and error reasons. */
+export const TASKS_NAMESPACES = ['tasks', 'common', 'errors'] as const;
+
+export function useTasksTranslation() {
+  return useTranslation(TASKS_NAMESPACES);
+}
+
 /** Namespaces the GST screens read (T-1911): their own strings, enum labels, generic actions, field-error codes and error reasons. */
 export const GST_NAMESPACES = ['gst', 'enums', 'common', 'validation', 'errors'] as const;
 

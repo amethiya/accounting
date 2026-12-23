@@ -30,6 +30,8 @@ Full history: `docs/progress-history.md` · Ticket-level events: `docs/build-log
 - M11 Year-end closing + M47 ITR working papers, step 20: T-2001–T-2006 and T-2011–T-2013 built 2026-12-23, awaiting review in pull request #1. Built on Q-YE-01..04 and Q-ITR-01 A (#74–78); Q-ACC-07 is built on A, not the recommended B (see #19). Screens not yet tried in a browser.
 - The other feature items are being built in parallel branches. Migration numbers are reserved per feature: 0042 belongs to step 20.
 
+- M19 Tasks and due dates, step 26: built on a feature branch, not yet reviewed or looked at in a browser (T-2601 to T-2613; migration 0047). As built: `docs/features/tasks/v2.md`.
+
 ## Phase 2 (deferred by PO, 2026-10-29)
 - T-1915 web practice GST status board: built 2026-12-23 (`/practice/gst`), awaiting review. Other remaining GST extras stay in Phase 2.
 

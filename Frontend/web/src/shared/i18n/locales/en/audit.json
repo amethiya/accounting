@@ -111,6 +111,7 @@
     "banking": "Banking",
     "expenses": "Expenses",
     "gst": "GST",
+    "firm_task": "Tasks",
     "reports": "Reports",
     "expense": "Expenses"
   },
@@ -138,7 +139,9 @@
     "ca_firm": "CA firm",
     "expense_receipt": "Expense receipt",
     "document_file": "File",
-    "approval_rule": "Approval rule"
+    "approval_rule": "Approval rule",
+    "firm_task": "Task",
+    "firm_task_rule": "Repeating work"
   },
   "action": {
     "documents_file_added": "File added",
@@ -203,7 +206,13 @@
     "approval_rule_updated": "Approval rule edited",
     "approval_rule_deleted": "Approval rule deleted",
     "sales_document_shared": "Invoice shared",
-    "sales_document_share_revoked": "Invoice links turned off"
+    "sales_document_share_revoked": "Invoice links turned off",
+    "firm_task_created": "Task added",
+    "firm_task_updated": "Task changed",
+    "firm_task_deleted": "Task deleted",
+    "firm_task_rule_created": "Repeating work added",
+    "firm_task_rule_updated": "Repeating work changed",
+    "firm_task_rule_deleted": "Repeating work deleted"
   },
   "field": {
     "gstin": "GSTIN",

@@ -56,7 +56,7 @@ Uncommitted work (T-0901, T-0902, T-1001, T-1002 backend; T-0807, T-0705, T-0706
 | M16 | Notifications and reminders [[Notifications]] | T2 | **Partial** | T-2601: `modules/notifications` (alerts, choices, daily due check, email copies through the local transport; migration 0045); web bell, `/notifications`, Choose alerts | Reviewer verdict; real mail provider | M40, M5 | — |
 | M17 | Document vault and document requests [[Document Vault]] | T2 | **In progress** | `modules/documents` (file store, migration 0051); web Files page; document requests via M42 | Review of T-2601; turning a received file into a bill, expense or statement upload | M3, M42 | — |
 | M18 | CA Workspace [[CA Workspace]] | T2 | **Planned** | Practice clients/team pages (from M39) | Multi-client dashboard, bulk runs | M39, M41, M19 | — |
-| M19 | Tasks and compliance calendar [[Tasks]] | T2 | **Planned** | Nothing | Everything | M0.3 | — |
+| M19 | Tasks and compliance calendar [[Tasks]] | T2 | **In progress** | Firm tasks, repeating work, every-client list (API + web), not reviewed | Reminders (M16), company-side tasks | M0.3 | — |
 | M20 | Approval rules (multi-level, value bands) [[Approval Rules]] | T3 | **Done (code), browser check pending** | Rules, chain on the review engine, Settings screen | Rules for voids, reversals and statement posting | M40 | T-5301 |
 | M21 | Budgets and cost centres [[Budgets and Cost Centres]] | T4 | **Planned** | Nothing | Everything | M3, M9 | — |
 | M22 | Payment collection (UPI on invoices) [[Payment Collection]] | T3 | **Built, in review** | UPI ID in settings, code on unpaid invoice PDFs and the shared page (T-2701) | PO testing round | M5, M8 | — |

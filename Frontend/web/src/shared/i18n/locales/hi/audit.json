@@ -112,7 +112,8 @@
     "expenses": "खर्च",
     "gst": "GST",
     "reports": "रिपोर्ट",
-    "expense": "खर्च"
+    "expense": "खर्च",
+    "firm_task": "कार्य"
   },
   "entity": {
     "company": "कंपनी",
@@ -138,7 +139,9 @@
     "ca_firm": "CA फ़र्म",
     "expense_receipt": "खर्च की रसीद",
     "document_file": "फ़ाइल",
-    "approval_rule": "मंज़ूरी नियम"
+    "approval_rule": "मंज़ूरी नियम",
+    "firm_task": "कार्य",
+    "firm_task_rule": "दोहराया जाने वाला काम"
   },
   "action": {
     "documents_file_added": "फ़ाइल जोड़ी गई",
@@ -203,7 +206,13 @@
     "approval_rule_updated": "मंज़ूरी नियम बदला गया",
     "approval_rule_deleted": "मंज़ूरी नियम हटाया गया",
     "sales_document_shared": "इनवॉइस शेयर किया",
-    "sales_document_share_revoked": "इनवॉइस के लिंक बंद किए"
+    "sales_document_share_revoked": "इनवॉइस के लिंक बंद किए",
+    "firm_task_created": "कार्य जोड़ा गया",
+    "firm_task_updated": "कार्य बदला गया",
+    "firm_task_deleted": "कार्य हटाया गया",
+    "firm_task_rule_created": "दोहराया जाने वाला काम जोड़ा गया",
+    "firm_task_rule_updated": "दोहराया जाने वाला काम बदला गया",
+    "firm_task_rule_deleted": "दोहराया जाने वाला काम हटाया गया"
   },
   "field": {
     "gstin": "GSTIN",
