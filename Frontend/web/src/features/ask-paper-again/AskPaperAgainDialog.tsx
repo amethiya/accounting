@@ -52,10 +52,10 @@ export function AskPaperAgainDialog({ papers, onClose, onDone }: AskPaperAgainDi
           <DialogTitle>{t('portal:again.title')}</DialogTitle>
           <DialogDescription>{t('portal:again.description', { count: papers?.length ?? 1 })}</DialogDescription>
         </DialogHeader>
-        <div className="flex flex-col gap-4">
+        <div className="flex min-w-0 flex-col gap-4">
           <div className="flex flex-wrap gap-2">
             {REASONS.map((key) => (
-              <Button key={key} type="button" size="sm" variant="outline" onClick={() => setReason(t(`portal:again.reason.${key}`))}>
+              <Button key={key} type="button" size="sm" variant="outline" className="h-auto min-h-9 max-w-full whitespace-normal py-1.5 text-left" onClick={() => setReason(t(`portal:again.reason.${key}`))}>
                 {t(`portal:again.reason.${key}`)}
               </Button>
             ))}

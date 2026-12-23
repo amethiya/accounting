@@ -23,6 +23,13 @@ Everything is white-label: a partner changes the look by editing one brand JSON 
 
 40 semantic tokens (`COLOR_TOKENS`). Each is a CSS variable (`--color-surface-muted`) and a Tailwind colour (`bg-surface-muted`, `text-text-muted`, `fill-chart-3`). Both modes (`colors`, `darkColors`) supply every token.
 
+**Changing the theme is one step.** Choose one colour and every token with the brand's hue is worked out from it (`withThemeColor`, `packages/theme/src/palette.ts`), readable in both modes. Status colours stay, so paid is always green and overdue always red.
+
+- In a running product: admin portal, Branding, open the brand, Theme colour, Save changes. Screens, emails and PDFs follow within a minute.
+- The colour it ships with: `pnpm theme:color blue` or `pnpm theme:color "#1D4ED8"`. The website and phone app follow.
+
+Everyday names (`COLOR_ALIASES`) point at the tokens and work like any other colour class: `secondary`, `error`, `error-subtle`, `enabled`, `disabled`, `disabled-foreground`, `highlight`, `highlight-foreground`. Example: `bg-secondary text-secondary-foreground`, `text-error`, `bg-highlight`.
+
 | Token | Purpose | Used for | Never used for |
 |---|---|---|---|
 | `background` | App canvas behind cards | Page body | Card or input fill |
