@@ -42,6 +42,7 @@ import {
   Can,
   DescriptionList,
   FadeIn,
+  LotList,
   MoreActions,
   PageContainer,
   PageHeader,
@@ -514,6 +515,7 @@ function Details({ doc }: { doc: SalesDocumentDetail }) {
                         )}
                       </span>
                     ) : null}
+                    <LotList lots={line.lots} />
                   </td>
                   <td className="px-3 py-2 tabular-nums">{line.hsnCode ?? dash}</td>
                   <td className="px-3 py-2 text-right tabular-nums">{line.quantity ? `${formatQuantity(line.quantity)} ${line.item.unit}` : dash}</td>

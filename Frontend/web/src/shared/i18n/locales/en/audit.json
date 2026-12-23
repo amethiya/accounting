@@ -128,7 +128,8 @@
     "procurement": "Procurement",
     "manufacturing": "Manufacturing",
     "pos": "Shop billing",
-    "multicurrency": "Foreign currency"
+    "multicurrency": "Foreign currency",
+    "job_work": "Job work"
   },
   "entity": {
     "company": "Company",
@@ -194,7 +195,8 @@
     "fx_rate": "Exchange rate",
     "fx_lut": "Letter of undertaking",
     "stock_lot": "Batch or serial number",
-    "item": "Item"
+    "item": "Item",
+    "job_order": "Job"
   },
   "action": {
     "auth_login": "Signed in",
@@ -310,7 +312,12 @@
     "rbac_custom_role_deleted": "Role deleted",
     "rbac_partner_client_roles_changed": "Roles offered to clients changed",
     "inventory_lot_updated": "Batch or serial number corrected",
-    "inventory_lots_assigned": "Batches given to existing stock"
+    "inventory_lots_assigned": "Batches given to existing stock",
+    "job_work_order_saved": "Job saved",
+    "job_work_order_cancelled": "Job cancelled",
+    "job_work_order_closed": "Job finished early",
+    "job_work_goods_moved": "Job work goods moved",
+    "job_work_step_undone": "Job work step undone"
   },
   "field": {
     "gstin": "GSTIN",

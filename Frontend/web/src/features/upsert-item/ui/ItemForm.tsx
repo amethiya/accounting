@@ -1,9 +1,11 @@
+import { ITEM_TRACKING } from '@books/shared';
 import type { ItemResponse } from '@books/shared';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMemo, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 
 import { UnitField } from './UnitField.js';
+import { useDocumentDefaults } from '../../../entities/company-settings/index.js';
 import { useUqcCodes } from '../../../entities/gst/index.js';
 import { itemTypeOptions } from '../../../entities/item/index.js';
 import { taxRateOptionsWithCurrent, useAllTaxRates } from '../../../entities/tax-rate/index.js';
@@ -15,6 +17,7 @@ import { withDefined } from '../../../shared/lib/optional-props.js';
 import {
   Alert,
   Button,
+  Checkbox,
   ConfirmDialog,
   FormActions,
   FormField,
@@ -81,6 +84,8 @@ export function ItemForm({ mode, item, onSaved, onCancel }: ItemFormProps) {
   });
 
   const itemType = watch('itemType');
+  const tracking = watch('tracking');
+  const batchesOn = useDocumentDefaults().data?.features.find((f) => f.key === 'stock_batches')?.enabled === true;
   // Through the stock-keeping door only goods exist (T-1207 D7), whatever the hidden field holds.
   const isGoods = viaInventory || itemType === 'goods';
 
@@ -115,6 +120,8 @@ export function ItemForm({ mode, item, onSaved, onCancel }: ItemFormProps) {
         'openingStock',
         'openingStockRate',
         'reorderLevel',
+        'tracking',
+        'tracksExpiry',
       ] as const;
       const result = applyApiError(error, setError, knownFields);
       if (result.notFound) {
@@ -243,6 +250,27 @@ export function ItemForm({ mode, item, onSaved, onCancel }: ItemFormProps) {
             <FormField label={t('masters:item.field.reorderLevel.label')} {...withDefined('error', fieldError(errors.reorderLevel?.message))}>
               <Controller name="reorderLevel" control={control} render={({ field }) => <QuantityField {...field} />} />
             </FormField>
+            {isGoods && batchesOn ? (
+              <FormField label={t('masters:item.field.tracking.label')} hint={t('masters:item.field.tracking.hint')} {...withDefined('error', fieldError(errors.tracking?.message))}>
+                <Controller
+                  name="tracking"
+                  control={control}
+                  render={({ field }) => (
+                    <Select
+                      aria-label={t('masters:item.field.tracking.label')}
+                      options={ITEM_TRACKING.map((v) => ({ value: v, label: t(`masters:item.field.tracking.${v}`) }))}
+                      value={field.value}
+                      onValueChange={field.onChange}
+                    />
+                  )}
+                />
+              </FormField>
+            ) : null}
+            {isGoods && batchesOn && tracking !== 'none' ? (
+              <FormField label={t('masters:item.field.tracksExpiry.label')} hint={t('masters:item.field.tracksExpiry.hint')} {...withDefined('error', fieldError(errors.tracksExpiry?.message))}>
+                <Controller name="tracksExpiry" control={control} render={({ field: { value, onChange, ...field } }) => <Checkbox {...field} checked={value} onChange={(e) => onChange(e.target.checked)} />} />
+              </FormField>
+            ) : null}
           </FormGrid>
         </FormSection>
       </fieldset>

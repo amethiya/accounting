@@ -1,4 +1,4 @@
-import type { PosCounter, PosItem, PosQuoteBody, PosSaleDetail } from '@books/shared';
+import type { LotPick, PosCounter, PosItem, PosQuoteBody, PosSaleDetail } from '@books/shared';
 import { shiftOpenBody } from '@books/shared';
 import { Minus, Plus, X } from 'lucide-react';
 import { useMemo, useRef, useState } from 'react';
@@ -8,11 +8,13 @@ import { PaymentPanel } from './PaymentPanel.js';
 import { Receipt } from './Receipt.js';
 import { PartySelect } from '../../entities/party/index.js';
 import type { PartyOption } from '../../entities/party/index.js';
+import { LotPicker } from '../../features/pick-lots/index.js';
 import { getCounter, listPosItems, makePosSale, openShift, quoteSale } from '../../shared/api/pos.js';
 import { useDebouncedValue } from '../../shared/hooks/useDebouncedValue.js';
 import { useModuleMutation, useModuleQuery } from '../../shared/hooks/useModuleData.js';
 import { translateApiError, usePosTranslation } from '../../shared/i18n/index.js';
 import { newIdempotencyKey } from '../../shared/lib/idempotency.js';
+import { lotsBody } from '../../shared/lib/lots.js';
 import { compareMoney, formatMoney, isPositiveMoney, normalizeDecimalInput } from '../../shared/lib/money.js';
 import { Alert, ApiErrorState, Button, Drawer, EmptyState, FormField, Input, QuantityField, RateField, RecordForm, SectionCard, Skeleton } from '../../shared/ui/index.js';
 
@@ -21,6 +23,7 @@ interface CartRow {
   quantity: string;
   rate: string;
   discount: string;
+  lots: LotPick[];
 }
 const EXTRAS = ['discount', 'tax', 'roundOff'] as const;
 const step = (quantity: string, by: number): string => String(Number((Number(quantity) + by).toFixed(4)));
@@ -32,7 +35,7 @@ function cartBody(rows: CartRow[], customer: PartyOption | null): PosQuoteBody |
     const quantity = normalizeDecimalInput(r.quantity, 4);
     const rate = normalizeDecimalInput(r.rate, 2);
     if (!quantity || !isPositiveMoney(quantity) || rate === null) return null;
-    lines.push({ itemId: r.item.id, quantity, rate, discountPercent: r.discount ? normalizeDecimalInput(r.discount, 4) : null });
+    lines.push({ itemId: r.item.id, quantity, rate, discountPercent: r.discount ? normalizeDecimalInput(r.discount, 4) : null, ...lotsBody(r.lots) });
   }
   return lines.length > 0 ? { customerId: customer?.id ?? null, lines } : null;
 }
@@ -124,7 +127,7 @@ function Till({ counter }: { counter: PosCounter }) {
   const add = (item: PosItem) =>
     setRows((prev) => {
       const at = prev.findIndex((r) => r.item.id === item.id);
-      return at < 0 ? [...prev, { item, quantity: '1', rate: item.rate, discount: '' }] : prev.map((r, i) => (i === at ? { ...r, quantity: step(r.quantity, 1) } : r));
+      return at < 0 ? [...prev, { item, quantity: '1', rate: item.rate, discount: '', lots: [] }] : prev.map((r, i) => (i === at ? { ...r, quantity: step(r.quantity, 1) } : r));
     });
   const reset = () => {
     setRows([]);
@@ -191,6 +194,7 @@ function Till({ counter }: { counter: PosCounter }) {
                     <QuantityField aria-label={t('pos:field.discount')} placeholder={t('pos:field.discount')} value={r.discount} onChange={(discount) => change(i, { discount })} />
                   </div>
                 </div>
+                <LotPicker item={r.item.tracking === 'none' ? null : r.item} quantity={r.quantity} direction="out" value={r.lots} onChange={(lots) => change(i, { lots })} />
               </li>
             ))}
           </ul>

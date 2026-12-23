@@ -41,6 +41,7 @@ import type leads from './locales/en/leads.json';
 import type payroll from './locales/en/payroll.json';
 import type projects from './locales/en/projects.json';
 import type procurement from './locales/en/procurement.json';
+import type jobWork from './locales/en/jobWork.json';
 import type manufacturing from './locales/en/manufacturing.json';
 import type pos from './locales/en/pos.json';
 import type multicurrency from './locales/en/multicurrency.json';
@@ -94,6 +95,7 @@ declare module 'i18next' {
       audit: typeof audit;
       multicurrency: typeof multicurrency;
       pos: typeof pos;
+      jobWork: typeof jobWork;
       manufacturing: typeof manufacturing;
       procurement: typeof procurement;
       projects: typeof projects;

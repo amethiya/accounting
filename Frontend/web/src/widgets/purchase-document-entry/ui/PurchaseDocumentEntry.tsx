@@ -31,6 +31,7 @@ import {
 import type { FormErrors, PurchaseItemOption, PurchaseLineState, PurchaseSupplierOption } from '../../../entities/purchase-document/index.js';
 import { useFetchReviewStatus, useReviewerName } from '../../../entities/review-item/index.js';
 import { IssuePurchaseOrderDialog, useIssuePurchaseOrder } from '../../../features/issue-purchase-order/index.js';
+import { LotPicker } from '../../../features/pick-lots/index.js';
 import { PostPurchaseDocumentDialog, usePostPurchaseBill } from '../../../features/post-purchase-document/index.js';
 import { SubmitForReviewDialog, useSubmissionRequired, useSubmitForReview } from '../../../features/submit-for-review/index.js';
 import { PartyForm } from '../../../features/upsert-party/index.js';
@@ -251,12 +252,13 @@ export function PurchaseDocumentEntry({
   const pickItem = (row: number, item: PurchaseItemOption | null) => {
     setErrors((e) => ({ ...e, [`lines.${row}.itemId`]: '', [`lines.${row}.taxRateId`]: '' }));
     if (!item) {
-      setLine(row, { item: null });
+      setLine(row, { item: null, lots: [] });
       return;
     }
     // The item fills what it knows: HSN/SAC, GST rate and (where the caller may see cost rates) the purchase rate.
     setLine(row, {
       item,
+      lots: [],
       hsnCode: item.hsnCode ?? '',
       taxRateId: item.taxRateId ?? '',
       // A zero purchase rate means none was set on the item, so the rate stays blank for the user to type.
@@ -860,6 +862,9 @@ export function PurchaseDocumentEntry({
                     />
                     {line.item ? <span className="text-right text-xs text-text-subtle">{line.item.unit}</span> : null}
                     {qtyError ? <span className="text-xs text-danger">{qtyError}</span> : null}
+                    {!order && line.item?.itemType === 'goods' ? (
+                      <LotPicker item={line.item} quantity={line.quantity} godownId={multiGodown ? line.godownId || godownId : undefined} direction="in" value={line.lots} onChange={(lots) => setLine(row, { lots })} disabled={disabled} companyId={companyId} />
+                    ) : null}
                     {line.sourceLabel ? (
                       <span className="text-xs text-text-muted" data-testid={`source-${row}`}>
                         {t('purchase:entry.grid.fromSource', { number: line.sourceLabel })}

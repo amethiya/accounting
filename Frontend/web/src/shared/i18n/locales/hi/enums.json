@@ -224,7 +224,9 @@
     "procurement": "खरीद प्रक्रिया",
     "manufacturing": "उत्पादन",
     "pos": "दुकान बिलिंग (POS)",
-    "multi_currency": "विदेशी मुद्रा"
+    "multi_currency": "विदेशी मुद्रा",
+    "stock_batches": "बैच, एक्सपायरी तारीख और सीरियल नंबर",
+    "job_work": "जॉब वर्क"
   },
   "paperSize": {
     "a4": "A4",

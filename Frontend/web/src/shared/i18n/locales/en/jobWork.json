@@ -1,0 +1,196 @@
+{
+  "page": {
+    "title": "Job work",
+    "description": "Material sent to a workshop, or received from a customer, and what is still out."
+  },
+  "tab": {
+    "orders": "Jobs",
+    "out": "Still out",
+    "register": "Register"
+  },
+  "field": {
+    "side": "Kind of job",
+    "party": "Workshop or customer",
+    "item": "What is made",
+    "quantity": "Quantity to make",
+    "finished": "Finished",
+    "delivered": "Delivered",
+    "ready": "Ready to deliver",
+    "rate": "Work charge per unit",
+    "charge": "Work charge",
+    "dueOn": "Due on",
+    "from": "Take material from",
+    "to": "Keep finished goods in",
+    "notes": "Notes",
+    "note": "Note",
+    "code": "Job number",
+    "status": "Status",
+    "date": "Date",
+    "reference": "Their challan number",
+    "goods": "Goods",
+    "used": "Used",
+    "lost": "Lost or spoiled",
+    "challan": "Challan"
+  },
+  "side": {
+    "all": "All",
+    "sent": "Sent to a workshop",
+    "received": "Done for a customer"
+  },
+  "status": {
+    "open": "Open",
+    "planned": "Not started",
+    "in_progress": "In progress",
+    "done": "Finished",
+    "cancelled": "Cancelled",
+    "all": "All"
+  },
+  "order": {
+    "new": "New job",
+    "edit": "Change",
+    "back": "All jobs",
+    "search": "Search by number, name or item",
+    "emptyTitle": "No jobs here",
+    "emptyBody": "Add a job when you send material to a workshop, or when a customer sends you material to work on.",
+    "late": "Late",
+    "cancel": "Cancel job",
+    "close": "Finish early",
+    "closeBody": "Less was made than planned, and no more will be. Nothing is out, so the job can end.",
+    "progress": "{{finished}} of {{total}}",
+    "mainStore": "Main store",
+    "rateHint": "Before GST.",
+    "materials": {
+      "sent": "Material you will send",
+      "received": "Material the customer will send"
+    }
+  },
+  "cost": {
+    "materials": "Material used and lost",
+    "charge": "Work charge",
+    "perUnit": "Cost of one finished unit"
+  },
+  "material": {
+    "title": "Material",
+    "planned": "Planned",
+    "body": {
+      "sent": "It stays part of your stock until it is used.",
+      "received": "It belongs to the customer, so it is not counted in your stock."
+    },
+    "given": {
+      "sent": "Sent",
+      "received": "Received"
+    },
+    "returned": {
+      "sent": "Came back",
+      "received": "Given back"
+    },
+    "out": {
+      "sent": "With the workshop",
+      "received": "With you"
+    }
+  },
+  "step": {
+    "title": "Steps so far",
+    "empty": "Nothing has moved yet",
+    "what": "What happened",
+    "undo": "Undo",
+    "undoBody": "The goods this step moved go back to where they were.",
+    "referenceHint": "If they sent one with the goods.",
+    "lost": "{{quantity}} lost",
+    "charge": "Work charge {{amount}}",
+    "theirChallan": "Their challan {{number}}",
+    "sent": {
+      "material": {
+        "action": "Send material",
+        "body": "Makes a delivery challan to print and send along.",
+        "done": "Material sent"
+      },
+      "return": {
+        "action": "Take back unused",
+        "body": "Material the workshop did not use goes back into your store.",
+        "done": "Unused material came back"
+      },
+      "finish": {
+        "action": "Receive finished goods",
+        "body": "Finished goods go into stock at the cost of the material plus the work charge. Enter the workshop's bill under Purchases as usual.",
+        "done": "Finished goods received"
+      }
+    },
+    "received": {
+      "material": {
+        "action": "Receive material",
+        "body": "Records what the customer sent. It is not added to your stock.",
+        "done": "Material received"
+      },
+      "return": {
+        "action": "Give back unused",
+        "body": "Makes a delivery challan to print and send along.",
+        "done": "Unused material given back"
+      },
+      "finish": {
+        "action": "Record finished work",
+        "body": "Records what was made and what it took. Bill your work charge under Sales as usual.",
+        "done": "Work finished"
+      },
+      "deliver": {
+        "action": "Deliver finished goods",
+        "body": "Makes a delivery challan to print and send along.",
+        "done": "Finished goods delivered"
+      }
+    }
+  },
+  "finish": {
+    "good": "Good units finished",
+    "used": "Material used",
+    "own": "Your own material used",
+    "stillOut": "{{quantity}} left on this job",
+    "nothingOut": "No material is left on this job.",
+    "chargeHint": {
+      "sent": "What the workshop charges for these units. Left empty, the job's charge per unit is used.",
+      "received": "What you charge for these units. Left empty, the job's charge per unit is used."
+    }
+  },
+  "role": {
+    "material": "Material used",
+    "product": "Finished goods",
+    "own": "Own material used"
+  },
+  "out": {
+    "sent": "With workshops",
+    "received": "With you",
+    "body": {
+      "sent": "Under GST, material sent for job work should come back within one year. After that, tax is due as if it had been sold.",
+      "received": "Customers' material you still hold. Under GST it should go back within one year of the day it was sent."
+    },
+    "empty": "Nothing is out",
+    "totalValue": "Value with workshops",
+    "since": "Sent on",
+    "returnBy": "Due back by",
+    "left": "Time left",
+    "overdue": "Over one year",
+    "daysLeft_one": "{{count}} day left",
+    "daysLeft_other": "{{count}} days left"
+  },
+  "register": {
+    "from": "From",
+    "to": "To",
+    "empty": "Nothing moved in these dates"
+  },
+  "challan": {
+    "title": "Delivery challan",
+    "number": "Challan number",
+    "from": "From",
+    "to": "To",
+    "gstin": "GSTIN",
+    "hsn": "HSN",
+    "value": "Value",
+    "notSale": "Goods sent for job work. This is not a sale.",
+    "receivedBy": "Received by",
+    "signature": "For {{name}}",
+    "purpose": {
+      "material": "Material sent for job work",
+      "return": "Unused material returned after job work",
+      "deliver": "Finished goods returned after job work"
+    }
+  }
+}

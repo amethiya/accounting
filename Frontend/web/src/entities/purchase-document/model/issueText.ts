@@ -2,6 +2,7 @@ import type { PurchaseIssue } from '@books/shared';
 
 import { i18n } from '../../../shared/i18n/index.js';
 import { formatDate } from '../../../shared/lib/dates.js';
+import { lotWarningText } from '../../../shared/lib/lots.js';
 import { formatMoney, formatQuantity } from '../../../shared/lib/money.js';
 
 type Params = Record<string, string | number>;
@@ -35,6 +36,8 @@ export function purchaseIssueText(issue: PurchaseIssue, names?: PurchaseIssueNam
   if (context === 'debit_note' && issue.code === 'PURCHASE_TOTAL_ZERO') return dynamicT('purchase:debitNote.banner.zeroTotal');
   const p: Params = { ...(issue.params ?? {}) };
   if (issue.lineNo !== undefined && p['lineNo'] === undefined) p['lineNo'] = issue.lineNo;
+  const aboutLots = lotWarningText(issue.code, p);
+  if (aboutLots) return aboutLots;
   const warningKey = `purchase:warning.${issue.code}`;
   if (i18n.exists(warningKey)) {
     switch (issue.code) {

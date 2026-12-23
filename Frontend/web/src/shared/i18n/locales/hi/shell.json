@@ -147,7 +147,9 @@
       "procurement": "खरीद प्रबंधन",
       "manufacturing": "उत्पादन",
       "counter": "दुकान बिलिंग",
-      "foreignCurrency": "विदेशी मुद्रा"
+      "foreignCurrency": "विदेशी मुद्रा",
+      "batches": "बैच और सीरियल नंबर",
+      "jobWork": "जॉब वर्क"
     },
     "followUpsDue_one": "{{count}} फॉलो-अप देय",
     "followUpsDue_other": "{{count}} फॉलो-अप देय",

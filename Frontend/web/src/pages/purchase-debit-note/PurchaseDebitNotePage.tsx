@@ -31,7 +31,7 @@ import { enumLabel, stateName, translateApiError, usePurchaseTranslation } from 
 import { formatDate, formatDateTime } from '../../shared/lib/dates.js';
 import { formatMoney, formatPercent, formatQuantity, formatRate, sumMoney } from '../../shared/lib/money.js';
 import { usePageCrumb } from '../../shared/lib/page-crumb.js';
-import { Alert, ApiErrorState, Button, Can, DescriptionList, FadeIn, MoreActions, PageContainer, PageHeader, PageSkeleton, SectionCard, StatusChip, toast } from '../../shared/ui/index.js';
+import { Alert, ApiErrorState, Button, Can, DescriptionList, FadeIn, LotList, MoreActions, PageContainer, PageHeader, PageSkeleton, SectionCard, StatusChip, toast } from '../../shared/ui/index.js';
 import { DebitNoteEntry } from '../../widgets/debit-note-entry/index.js';
 import type { DebitNoteEntryOutcome } from '../../widgets/debit-note-entry/index.js';
 import { PurchaseAttachmentsPane } from '../../widgets/purchase-attachments/index.js';
@@ -455,6 +455,7 @@ function Details({ doc }: { doc: PurchaseDocumentDetail }) {
                     {line.lineKind === 'value' ? <span className="block text-xs text-text-muted">{t('purchase:debitNote.grid.valueLine')}</span> : null}
                     {line.description ? <span className="block text-xs text-text-muted">{line.description}</span> : null}
                     {line.godown ? <span className="block text-xs text-text-subtle">{line.godown.name}</span> : null}
+                    <LotList lots={line.lots} />
                   </td>
                   <td className="px-3 py-2 text-right tabular-nums">{line.quantity ? `${formatQuantity(line.quantity)} ${line.item.unit}` : dash}</td>
                   <td className="px-3 py-2 text-right tabular-nums">{line.rate ? formatRate(line.rate) : dash}</td>

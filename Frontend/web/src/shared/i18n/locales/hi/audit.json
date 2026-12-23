@@ -128,7 +128,8 @@
     "procurement": "खरीद प्रबंधन",
     "manufacturing": "उत्पादन",
     "pos": "दुकान बिलिंग",
-    "multicurrency": "विदेशी मुद्रा"
+    "multicurrency": "विदेशी मुद्रा",
+    "job_work": "जॉब वर्क"
   },
   "entity": {
     "company": "कंपनी",
@@ -194,7 +195,8 @@
     "fx_rate": "विनिमय दर",
     "fx_lut": "लेटर ऑफ़ अंडरटेकिंग",
     "stock_lot": "बैच या सीरियल नंबर",
-    "item": "आइटम"
+    "item": "आइटम",
+    "job_order": "जॉब"
   },
   "action": {
     "auth_login": "साइन इन किया",
@@ -310,7 +312,12 @@
     "rbac_custom_role_deleted": "भूमिका हटाई गई",
     "rbac_partner_client_roles_changed": "क्लाइंट को दी जाने वाली भूमिकाएँ बदलीं",
     "inventory_lot_updated": "बैच या सीरियल नंबर ठीक किया गया",
-    "inventory_lots_assigned": "मौजूदा स्टॉक को बैच दिए गए"
+    "inventory_lots_assigned": "मौजूदा स्टॉक को बैच दिए गए",
+    "job_work_order_saved": "जॉब सेव की",
+    "job_work_order_cancelled": "जॉब रद्द की",
+    "job_work_order_closed": "जॉब पहले पूरी की",
+    "job_work_goods_moved": "जॉब वर्क का माल हिला",
+    "job_work_step_undone": "जॉब वर्क का कदम वापस लिया"
   },
   "field": {
     "gstin": "GSTIN",

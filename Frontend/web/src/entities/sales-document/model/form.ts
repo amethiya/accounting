@@ -1,5 +1,6 @@
 import { PLACE_OF_SUPPLY_CODES, computeSalesTax } from '@books/shared';
 import type {
+  LotPick,
   SalesDiscountKind,
   SalesInvoiceTemplate,
   SalesDocumentDetail,
@@ -12,6 +13,7 @@ import type {
 import type { SalesDocumentWriteBody } from '../../../shared/api/sales.js';
 import { encodeFieldIssue } from '../../../shared/i18n/index.js';
 import { todayIso } from '../../../shared/lib/dates.js';
+import { lotsBody, lotsFromView } from '../../../shared/lib/lots.js';
 import { completeTypedAmount, normalizeDecimalInput } from '../../../shared/lib/money.js';
 
 /** What a picked item carries into a line: unit, kind, HSN/SAC, GST rate and the sale rate (null when the caller may not see rates). */
@@ -46,6 +48,8 @@ export interface SalesLineState {
   taxRateId: string;
   /** Empty = inherit the header godown (multi-godown only). */
   godownId: string;
+  /** The batches or serial numbers chosen for this line. */
+  lots: LotPick[];
   /** Kept through an edit so a converted line stays linked (T-1312 sets it). */
   sourceLineId: string;
   /** Display only: the source document's number ("from QT/.../00003"), set on a converted line. */
@@ -68,6 +72,7 @@ export const newSalesLine = (): SalesLineState => ({
   discountValue: '',
   taxRateId: '',
   godownId: '',
+  lots: [],
   sourceLineId: '',
   sourceLabel: '',
   serverLineNo: 0,
@@ -104,6 +109,7 @@ export function linesFromDetail(doc: SalesDocumentDetail): SalesLineState[] {
     discountValue: l.discount ? trimDecimal(l.discount.value) : '',
     taxRateId: l.taxRate.id,
     godownId: l.godown?.id ?? '',
+    lots: lotsFromView(l.lots),
     sourceLineId: l.source?.lineId ?? '',
     sourceLabel: l.source?.number ?? '',
     serverLineNo: l.lineNo,
@@ -207,6 +213,7 @@ export function validateInvoice(draft: InvoiceDraft): { body: SalesDocumentWrite
         discount,
         ...(l.taxRateId ? { taxRateId: l.taxRateId } : {}),
         ...(draft.multiGodown && l.godownId ? { godownId: l.godownId } : {}),
+        ...lotsBody(l.lots),
         ...(l.sourceLineId ? { sourceLineId: l.sourceLineId } : {}),
       };
     }),

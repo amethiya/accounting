@@ -224,7 +224,9 @@
     "procurement": "Procurement",
     "manufacturing": "Manufacturing",
     "pos": "Shop billing (POS)",
-    "multi_currency": "Foreign currency"
+    "multi_currency": "Foreign currency",
+    "stock_batches": "Batches, expiry dates and serial numbers",
+    "job_work": "Job work"
   },
   "paperSize": {
     "a4": "A4",

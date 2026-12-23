@@ -119,6 +119,43 @@ export const inventoryEntries: FeatureEntry[] = [
     },
   }),
   webEntry({
+    id: 'web.inventory.batches',
+    category: 'inventory',
+    route: '/inventory/batches',
+    allOf: VIEW,
+    featureGate: 'stock_batches',
+    related: ['web.inventory.stock'],
+    en: {
+      title: 'Batches and serial numbers',
+      description: 'Stock by batch or serial number, what is about to expire, and who received each one.',
+      synonyms: ['batch', 'lot number', 'expiry date', 'expired stock', 'serial number', 'imei', 'medicine expiry', 'recall', 'warranty lookup'],
+      guide: {
+        steps: [
+          'Turn on Batches, expiry dates and serial numbers under Settings, Features.',
+          'Open an item and set Keep track by to Batch or Serial number.',
+          'Enter the batches or serial numbers on purchase bills.',
+          'Open Inventory, then Batches, to see what is left and what is expiring.',
+          'Choose a batch to see its suppliers and customers.',
+        ],
+        tips: ['On a sale, the batch that expires first is used unless you choose another.'],
+      },
+    },
+    hi: {
+      title: 'बैच और सीरियल नंबर',
+      description: 'बैच या सीरियल नंबर से स्टॉक, क्या जल्द एक्सपायर होगा, और किसे कौन सा मिला।',
+      synonyms: ['बैच', 'एक्सपायरी', 'सीरियल नंबर', 'dawa ki expiry'],
+      guide: {
+        steps: [
+          'Settings, Features में Batches, expiry dates and serial numbers चालू करें।',
+          'आइटम खोलें और Keep track by में Batch या Serial number चुनें।',
+          'खरीद बिल पर बैच या सीरियल नंबर लिखें।',
+          'Inventory में Batches खोलें और देखें क्या बचा है।',
+          'सप्लायर और ग्राहक देखने के लिए बैच चुनें।',
+        ],
+      },
+    },
+  }),
+  webEntry({
     id: 'web.inventory.adjustments',
     category: 'inventory',
     route: '/inventory/adjustments',

@@ -108,6 +108,8 @@ export const testItem = (id: string, name: string, over: Partial<ItemResponse> =
   openingStock: '0',
   openingStockRate: null,
   reorderLevel: '0',
+  tracking: 'none',
+  tracksExpiry: false,
   ratesVisible: { cost: true, sale: true },
   status: 'active',
   isSystem: false,

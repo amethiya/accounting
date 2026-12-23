@@ -9,6 +9,7 @@ export * from './Can.js';
 export * from './DisabledReason.js';
 export * from './DecimalField.js';
 export * from './LineEditor.js';
+export * from './LotList.js';
 export * from './MoreActions.js';
 export * from './PrintSheet.js';
 export * from './ReasonDialog.js';

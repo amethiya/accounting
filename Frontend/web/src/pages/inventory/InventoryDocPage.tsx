@@ -33,6 +33,7 @@ import {
   Can,
   DescriptionList,
   FadeIn,
+  LotList,
   PageHeader,
   SectionCard,
   Skeleton,
@@ -457,6 +458,7 @@ function Details({ kind, doc }: { kind: InventoryDocKind; doc: Detail }) {
                       {line.item.name}
                     </Link>
                     {line.item.code ? <span className="block text-xs text-text-subtle">{line.item.code}</span> : null}
+                    <LotList lots={line.lots} />
                   </td>
                   {a ? (
                     <>

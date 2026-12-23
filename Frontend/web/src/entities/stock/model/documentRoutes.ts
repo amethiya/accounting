@@ -7,7 +7,10 @@ const STOCK_DOCUMENT_ROUTES: Readonly<Record<string, (id: string) => string>> = 
   stock_transfer: (id) => `/inventory/transfers/${id}`,
   stock_adjustment: (id) => `/inventory/adjustments/${id}`,
   sales_invoice: (id) => `/sales/invoices/${id}`,
+  delivery_challan: (id) => `/sales/challans/${id}`,
+  credit_note: (id) => `/sales/credit-notes/${id}`,
   purchase_bill: (id) => `/purchase/bills/${id}`,
+  debit_note: (id) => `/purchase/debit-notes/${id}`,
 };
 
 /** The page for a stock document, or `null` when no page exists for its type yet. */
