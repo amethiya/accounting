@@ -60,7 +60,7 @@
       },
       "due": {
         "label": "Something is due",
-        "hint": "Requests, payment follow-ups, bills, unpaid invoices and GST returns. Checked every morning."
+        "hint": "Monthly papers, requests, payment follow-ups, bills, unpaid invoices and GST returns. Checked every morning."
       },
       "papers_new": {
         "label": "A customer sends papers",
@@ -69,6 +69,10 @@
       "papers_resend": {
         "label": "A paper is needed again",
         "hint": "Your accountant could not use a paper you sent."
+      },
+      "sign_off": {
+        "label": "Figures are sent for approval or answered",
+        "hint": "The final accounts or a GST return is waiting, was approved, or changed after it was approved."
       }
     }
   },
@@ -117,6 +121,26 @@
     "papers_sent_one": "{{count}} new paper from your customer",
     "papers_sent_other": "{{count}} new papers from your customer",
     "papers_resend_one": "Your accountant asks you to send {{count}} paper again",
-    "papers_resend_other": "Your accountant asks you to send {{count}} papers again"
-  }
+    "papers_resend_other": "Your accountant asks you to send {{count}} papers again",
+    "months_due_one": "Papers for {{period}}: {{count}} kind is still missing. Please send it by {{dueOn}}",
+    "months_due_other": "Papers for {{period}}: {{count}} kinds are still missing. Please send them by {{dueOn}}",
+    "months_late_one": "Papers for {{period}} are late: {{count}} kind is still missing. It was due on {{dueOn}}",
+    "months_late_other": "Papers for {{period}} are late: {{count}} kinds are still missing. They were due on {{dueOn}}",
+    "months_again": "Something is missing for {{period}}: {{paper}}. See what your accountant wrote",
+    "months_complete": "All papers for {{period}} are in",
+    "practice_months_late_one": "{{count}} customer is late with monthly papers",
+    "practice_months_late_other": "{{count}} customers are late with monthly papers",
+    "sign_off_asked": "Please check and approve: {{figures}}",
+    "sign_off_due": "Still waiting for your approval: {{figures}}",
+    "sign_off_approved": "Approved by your customer: {{figures}}",
+    "sign_off_changes": "Your customer asks for changes: {{figures}}",
+    "sign_off_outdated": "The figures changed, so the approval no longer counts: {{figures}}"
+  },
+  "paper": {
+    "sales_bill": "Sales bills",
+    "purchase_bill": "Purchase bills",
+    "expense": "Expense bills",
+    "bank_statement": "Bank statement"
+  },
+  "yearAccounts": "Accounts of the year {{period}}"
 }

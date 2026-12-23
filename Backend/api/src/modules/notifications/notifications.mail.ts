@@ -1,4 +1,4 @@
-import type { NotificationParams } from '@books/shared';
+import { gstPeriod, periodLabel, type NotificationParams } from '@books/shared';
 
 import type { AlertRow } from './notifications.types.js';
 import { env } from '../../config/env.js';
@@ -23,6 +23,10 @@ export interface AlertMailInput {
 
 type T = ReturnType<typeof translatorFor>['t'];
 
+const RETURN_NAME = { gstr1: 'GSTR-1', gstr3b: 'GSTR-3B' } as const;
+/** "Nov 2026", "Jul-Sep 2026", or a financial year as it is. */
+const periodText = (period: string | undefined, locale: string): string => (period && gstPeriod.safeParse(period).success ? periodLabel(period, locale) : (period ?? ''));
+
 function valuesOf(t: T, locale: string, p: NotificationParams): Record<string, string | number> {
   const document = p.documentType ? t(`notification.document.${p.documentType}` as never, { defaultValue: t('notification.document.other' as never) }) : '';
   const [y, m, d] = (p.dueOn ?? '').split('-').map(Number);
@@ -32,7 +36,10 @@ function valuesOf(t: T, locale: string, p: NotificationParams): Record<string, s
     ref: p.ref ?? '',
     title: p.title ?? '',
     count: p.count ?? 0,
-    returnType: p.returnType === 'gstr1' ? 'GSTR-1' : 'GSTR-3B',
+    period: periodText(p.period, locale),
+    figures: p.returnType ? `${RETURN_NAME[p.returnType]}, ${periodText(p.period, locale)}` : t('notification.yearAccounts' as never, { period: p.period ?? '' }),
+    paper: p.paperKind ? t(`notification.paper.${p.paperKind}` as never) : '',
+    returnType: RETURN_NAME[p.returnType ?? 'gstr3b'],
     dueOn: p.dueOn ? new Intl.DateTimeFormat(locale === 'hi' ? 'hi-IN' : 'en-GB', { dateStyle: 'medium', timeZone: 'UTC' }).format(Date.UTC(y!, m! - 1, d!)) : '',
   };
 }

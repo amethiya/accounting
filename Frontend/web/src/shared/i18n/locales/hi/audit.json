@@ -129,7 +129,8 @@
     "manufacturing": "उत्पादन",
     "pos": "दुकान बिलिंग",
     "multicurrency": "विदेशी मुद्रा",
-    "portal": "ग्राहक के कागज़ात"
+    "portal": "ग्राहक के कागज़ात",
+    "sign_off": "मंज़ूरियाँ"
   },
   "entity": {
     "company": "कंपनी",
@@ -195,7 +196,10 @@
     "fx_rate": "विनिमय दर",
     "fx_lut": "लेटर ऑफ़ अंडरटेकिंग",
     "customer_upload": "ग्राहक का कागज़",
-    "portal_login": "ग्राहक का लॉगिन"
+    "portal_login": "ग्राहक का लॉगिन",
+    "paper_list": "कागज़ों की मासिक सूची",
+    "paper_month": "एक महीने के कागज़",
+    "sign_off": "मंज़ूरी"
   },
   "action": {
     "auth_login": "साइन इन किया",
@@ -317,7 +321,16 @@
     "portal_login_created": "ग्राहक का लॉगिन बनाया गया",
     "portal_login_reset": "ग्राहक का पासवर्ड बदला गया",
     "portal_login_turned_off": "ग्राहक का लॉगिन बंद किया गया",
-    "portal_login_turned_on": "ग्राहक का लॉगिन चालू किया गया"
+    "portal_login_turned_on": "ग्राहक का लॉगिन चालू किया गया",
+    "portal_papers_moved": "कागज़ दूसरे महीने या प्रकार में डाले गए",
+    "portal_list_changed": "कागज़ों की मासिक सूची बदली गई",
+    "portal_month_marked": "महीने की स्थिति दर्ज की गई",
+    "portal_month_reminded": "याद दिलाया गया",
+    "sign_off_asked": "आँकड़े मंज़ूरी के लिए भेजे गए",
+    "sign_off_approved": "आँकड़े मंज़ूर किए गए",
+    "sign_off_changes_asked": "ग्राहक ने बदलाव माँगे",
+    "sign_off_cancelled": "मंज़ूरी का अनुरोध रद्द किया गया",
+    "sign_off_outdated": "मंज़ूरी अब मान्य नहीं: आँकड़े बदल गए"
   },
   "field": {
     "gstin": "GSTIN",

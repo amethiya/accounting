@@ -13,8 +13,8 @@ import {
 import type { Pool, PoolClient } from 'pg';
 
 import { todayIst } from './notifications.dates.js';
-import { companyDueAlerts, FirmGstTally, listCompanyIds } from './notifications.due.js';
-import { paperAlerts, requestAlerts, reviewAlerts } from './notifications.events.js';
+import { companyDueAlerts, FirmTally, listCompanyIds } from './notifications.due.js';
+import { paperAlerts, requestAlerts, reviewAlerts, signOffAlerts } from './notifications.events.js';
 import { renderAlertMail } from './notifications.mail.js';
 import * as repo from './notifications.repository.js';
 import type { AlertDraft, AlertJobData, AlertRow } from './notifications.types.js';
@@ -138,20 +138,30 @@ export async function store(client: PoolClient, drafts: AlertDraft[]): Promise<n
   return stored;
 }
 
+function eventAlerts(client: PoolClient, data: Exclude<AlertJobData, { kind: 'due_scan' }>): Promise<AlertDraft[]> {
+  switch (data.kind) {
+    case 'review':
+      return reviewAlerts(client, data.event);
+    case 'papers':
+      return paperAlerts(client, data.event, data.at);
+    case 'sign_off':
+      return signOffAlerts(client, data.event);
+    case 'request':
+      return requestAlerts(client, data.event, data.at);
+  }
+}
+
 /** One background job. Safe to repeat: every alert has a key, so a retry adds nothing twice. */
 export async function runJob(pool: Pool, data: AlertJobData, now: Date = new Date()): Promise<{ stored: number; failed: number }> {
   if (data.kind !== 'due_scan') {
     const stored = await inPlatformTx(pool, async (client) =>
-      store(
-        client,
-        data.kind === 'review' ? await reviewAlerts(client, data.event) : data.kind === 'papers' ? await paperAlerts(client, data.event, data.at) : await requestAlerts(client, data.event, data.at),
-      ),
+      store(client, await eventAlerts(client, data)),
     );
     return { stored, failed: 0 };
   }
 
   const today = todayIst(now);
-  const firms = new FirmGstTally();
+  const firms = new FirmTally();
   let stored = 0;
   let failed = 0;
   for (const companyId of await listCompanyIds(pool)) {
@@ -164,7 +174,7 @@ export async function runJob(pool: Pool, data: AlertJobData, now: Date = new Dat
   }
   stored += await inPlatformTx(pool, async (client) => {
     await repo.purgeOlderThan(client, KEEP_DAYS);
-    return store(client, firms.drafts());
+    return store(client, firms.drafts(today));
   });
   return { stored, failed };
 }

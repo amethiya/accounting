@@ -105,6 +105,8 @@ export const portalUploadView = z.object({
   /** Why it must be sent again. */
   statusReason: z.string().nullable(),
   statusAt: z.string().nullable(),
+  /** Sent in the app, or as a WhatsApp message. */
+  source: z.enum(['app', 'whatsapp']),
   /** What it became in the books, when it was put to use from here. */
   used: z.object({ as: z.enum(['statement', 'expense_receipt']), id }).nullable(),
   uploadedBy: reviewActor,

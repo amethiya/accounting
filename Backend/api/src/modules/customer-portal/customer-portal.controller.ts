@@ -29,12 +29,12 @@ interface IdParams {
   id: string;
 }
 
-async function companyCtx(request: FastifyRequest): Promise<uploads.PortalCtx> {
+export async function companyCtx(request: FastifyRequest): Promise<uploads.PortalCtx> {
   if (!request.pg || !request.auth || !request.tenancy) throw new AppError('TENANCY_SCOPE_REQUIRED');
   if (request.tenancy.companyId === null) throw new AppError('TENANCY_COMPANY_REQUIRED');
   return buildCtx({ client: request.pg, companyId: request.tenancy.companyId, userId: request.auth.userId, ip: request.ip, requestId: request.id, tenancy: request.tenancy });
 }
-async function firmCtx(request: FastifyRequest): Promise<practice.FirmCtx> {
+export async function firmCtx(request: FastifyRequest): Promise<practice.FirmCtx> {
   if (!request.pg || !request.auth || !request.tenancy) throw new AppError('TENANCY_SCOPE_REQUIRED');
   return practice.buildCtx({ client: request.pg, userId: request.auth.userId, tenancy: request.tenancy, ip: request.ip, requestId: request.id });
 }

@@ -59,7 +59,21 @@ const envSchema = z.object({
   PAYMENT_GATEWAY: z.enum(['none', 'mock']).default('none'),
   /** Signs payment notifications. Optional for `mock`, which otherwise makes its own secret at every start. */
   PAYMENT_WEBHOOK_SECRET: z.string().min(16).optional(),
-}).refine((e) => (e.BACKUP_PATH === undefined) === (e.BACKUP_KEY === undefined), { path: ['BACKUP_KEY'], message: 'BACKUP_PATH and BACKUP_KEY must be set together' });
+  /** Bills by WhatsApp: the number customers write to, in digits with country code. The five below go together; without them WhatsApp is off. */
+  WHATSAPP_NUMBER: z.string().regex(/^[1-9][0-9]{7,14}$/, 'WHATSAPP_NUMBER must be digits with country code, such as 919876543210').optional(),
+  /** Meta's own id of that number (WhatsApp > API setup). */
+  WHATSAPP_PHONE_NUMBER_ID: z.string().min(1).optional(),
+  /** A permanent system user token with the whatsapp_business_messaging permission. */
+  WHATSAPP_ACCESS_TOKEN: z.string().min(1).optional(),
+  /** The Meta app's secret: it proves that a message really came from WhatsApp. */
+  WHATSAPP_APP_SECRET: z.string().min(1).optional(),
+  /** Any long random text; typed once into Meta's webhook form so it knows this server is yours. */
+  WHATSAPP_VERIFY_TOKEN: z.string().min(16).optional(),
+  WHATSAPP_API_URL: z.string().url().default('https://graph.facebook.com/v25.0'),
+}).refine((e) => {
+  const set = [e.WHATSAPP_NUMBER, e.WHATSAPP_PHONE_NUMBER_ID, e.WHATSAPP_ACCESS_TOKEN, e.WHATSAPP_APP_SECRET, e.WHATSAPP_VERIFY_TOKEN].filter((v) => v !== undefined).length;
+  return set === 0 || set === 5;
+}, { path: ['WHATSAPP_NUMBER'], message: 'Set all five WHATSAPP_ values together, or none' }).refine((e) => (e.BACKUP_PATH === undefined) === (e.BACKUP_KEY === undefined), { path: ['BACKUP_KEY'], message: 'BACKUP_PATH and BACKUP_KEY must be set together' });
 
 export type Env = z.infer<typeof envSchema>;
 

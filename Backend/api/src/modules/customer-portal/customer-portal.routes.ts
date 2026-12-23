@@ -1,6 +1,7 @@
 import {
   bulkCustomerLoginBody,
   bulkCustomerLoginResponse,
+  companyMonthListBody,
   createCustomerLoginBody,
   customerLoginList,
   customerLoginParams,
@@ -8,8 +9,12 @@ import {
   customerLoginView,
   customerSizeBody,
   customerSizeResponse,
+  firmMonthList,
+  firmMonthListView,
+  markMonthBody,
   portalContentQuery,
   portalDownloadBody,
+  portalMonthsView,
   portalStatusBody,
   portalStatusResponse,
   portalSummaryView,
@@ -21,11 +26,16 @@ import {
   portalUseBody,
   practiceCustomerListQuery,
   practiceCustomerListResponse,
+  practiceMonthListQuery,
+  practiceMonthListResponse,
   practiceUploadListQuery,
   practiceUploadListResponse,
+  remindMonthBody,
+  remindMonthResponse,
 } from '@books/shared';
 
 import * as c from './customer-portal.controller.js';
+import * as m from './customer-portal.months.controller.js';
 import type { FastifyPluginAsyncZod } from '../../common/http.js';
 import type { PermissionKey } from '../../db/seeds/permission-matrix.js';
 import { firmGuard } from '../ca-workspace/ca-workspace.controller.js';
@@ -48,6 +58,15 @@ export const customerPortalRoutes: FastifyPluginAsyncZod = async (app) => {
   app.post('/portal/uploads/status', { ...company('portal.approve'), schema: { tags, body: portalStatusBody, response: { 200: portalStatusResponse } } }, c.mark);
   app.post('/portal/uploads/:id/use', { ...company('portal.approve'), schema: { tags, params: portalUploadIdParams, body: portalUseBody, response: { 200: portalUploadView } } }, c.use);
   app.delete('/portal/uploads/:id', { ...company('portal.create'), schema: { tags, params: portalUploadIdParams } }, c.remove);
+
+  app.get('/portal/months', { ...company('portal.view'), schema: { tags, response: { 200: portalMonthsView } } }, m.months);
+  app.post('/portal/months/mark', { ...company('portal.create'), schema: { tags, body: markMonthBody, response: { 200: portalMonthsView } } }, m.mark);
+  app.put('/portal/month-list', { ...company('portal.approve'), schema: { tags, body: companyMonthListBody, response: { 200: portalMonthsView } } }, m.setCompanyList);
+
+  app.get('/practice/portal/months', { ...firm('portal.view'), schema: { tags, querystring: practiceMonthListQuery, response: { 200: practiceMonthListResponse } } }, m.practiceMonths);
+  app.post('/practice/portal/months/remind', { ...firm('portal.approve'), schema: { tags, body: remindMonthBody, response: { 200: remindMonthResponse } } }, m.remind);
+  app.get('/practice/portal/month-list', { ...firm('portal.view'), schema: { tags, response: { 200: firmMonthListView } } }, m.firmList);
+  app.put('/practice/portal/month-list', { ...firm('portal.share'), schema: { tags, body: firmMonthList, response: { 200: firmMonthListView } } }, m.saveFirmList);
 
   app.get('/practice/portal/uploads', { ...firm('portal.view'), schema: { tags, querystring: practiceUploadListQuery, response: { 200: practiceUploadListResponse } } }, c.practiceUploads);
   app.post('/practice/portal/uploads/download', { ...firm('portal.view'), schema: { tags, body: portalDownloadBody } }, c.practiceDownload);

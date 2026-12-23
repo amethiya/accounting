@@ -29,6 +29,7 @@ export interface UploadRow {
   uploaderName: string;
   viaType: string;
   viaId: string | null;
+  source: 'app' | 'whatsapp';
   createdAt: string;
 }
 
@@ -52,11 +53,12 @@ interface Db {
   uploader_name: string;
   uploaded_via_type: string;
   uploaded_via_id: string | null;
+  source: 'app' | 'whatsapp';
   created_at: Date;
 }
 
 const SELECT = `SELECT u.id, u.company_id, c.name AS company_name, u.kind, u.period, u.note, u.storage_key, u.file_name, u.content_type, u.size_bytes, u.status,
-         u.status_reason, u.status_at, u.used_as, u.used_id, u.uploaded_by, p.full_name AS uploader_name, u.uploaded_via_type, u.uploaded_via_id, u.created_at
+         u.status_reason, u.status_at, u.used_as, u.used_id, u.uploaded_by, p.full_name AS uploader_name, u.uploaded_via_type, u.uploaded_via_id, u.source, u.created_at
     FROM customer_uploads u
     JOIN companies c ON c.id = u.company_id
     JOIN users p ON p.id = u.uploaded_by`;
@@ -81,6 +83,7 @@ const map = (r: Db): UploadRow => ({
   uploaderName: r.uploader_name,
   viaType: r.uploaded_via_type,
   viaId: r.uploaded_via_id,
+  source: r.source,
   createdAt: r.created_at.toISOString(),
 });
 
@@ -186,15 +189,16 @@ export interface NewUpload {
   uploadedBy: string;
   viaType: string;
   viaId: string | null;
+  source: 'app' | 'whatsapp';
 }
 
 /** False when this company already sent the same bytes. */
 export async function insert(client: PoolClient, u: NewUpload): Promise<boolean> {
   const { rowCount } = await client.query(
-    `INSERT INTO customer_uploads (id, company_id, kind, period, note, storage_key, file_name, content_type, size_bytes, sha256, uploaded_by, uploaded_via_type, uploaded_via_id)
-     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)
+    `INSERT INTO customer_uploads (id, company_id, kind, period, note, storage_key, file_name, content_type, size_bytes, sha256, uploaded_by, uploaded_via_type, uploaded_via_id, source)
+     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)
      ON CONFLICT (company_id, sha256) WHERE deleted_at IS NULL DO NOTHING`,
-    [u.id, u.companyId, u.fields.kind, u.fields.period, u.fields.note || null, u.storageKey, u.fileName, u.contentType, u.sizeBytes, u.sha256, u.uploadedBy, u.viaType, u.viaId],
+    [u.id, u.companyId, u.fields.kind, u.fields.period, u.fields.note || null, u.storageKey, u.fileName, u.contentType, u.sizeBytes, u.sha256, u.uploadedBy, u.viaType, u.viaId, u.source],
   );
   return rowCount === 1;
 }
@@ -222,6 +226,16 @@ export async function markUsed(client: PoolClient, companyId: string, id: string
       WHERE company_id = $1 AND id = $2`,
     [companyId, id, used.as, used.id, used.userId],
   );
+}
+
+/** Moves papers nobody has worked on yet to another kind or month. Returns the ones that moved. */
+export async function relabel(client: PoolClient, companyId: string, ids: string[], next: { kind: PortalUploadKind | null; period: string | null }): Promise<string[]> {
+  const { rows } = await client.query<{ id: string }>(
+    `UPDATE customer_uploads SET kind = coalesce($3, kind), period = coalesce($4, period), updated_at = now()
+      WHERE company_id = $1 AND id = ANY($2::uuid[]) AND deleted_at IS NULL AND status = 'new' RETURNING id`,
+    [companyId, ids, next.kind, next.period],
+  );
+  return rows.map((r) => r.id);
 }
 
 /** Soft delete; the bytes stay on disk. */

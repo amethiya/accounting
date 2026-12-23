@@ -38,6 +38,7 @@ export * from './retention.ts';
 export * from './review.ts';
 export * from './sales.ts';
 export * from './settings.ts';
+export * from './sign-offs.ts';
 export * from './statement.ts';
 export * from './tds.ts';
 export * from './subscriptions.ts';

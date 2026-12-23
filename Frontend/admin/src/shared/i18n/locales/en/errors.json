@@ -212,7 +212,18 @@
     "PORTAL_LOGIN_TAKEN": "Someone else already uses this mobile number or email. Use another one.",
     "PORTAL_LOGIN_EXISTS": "This person already has a login for this customer.",
     "PORTAL_LOGIN_HAS_OWNER": "This company already has an owner, who gives full access to others.",
-    "PORTAL_LOGIN_NOT_YOURS": "This person manages their own password."
+    "PORTAL_LOGIN_NOT_YOURS": "This person manages their own password.",
+    "PORTAL_MONTH_NOT_ASKED": "Your accountant does not ask for this paper in this month.",
+    "PORTAL_MONTH_NOTHING_SENT": "No papers of this kind were sent for this month yet. Send them first, or say there is nothing this month.",
+    "PORTAL_LIST_PRACTICE_ONLY": "Only the accounting firm can change what it asks for.",
+    "SIGN_OFF_NOT_FOUND": "This sign-off was not found.",
+    "SIGN_OFF_PRACTICE_ONLY": "Only the accounting firm can send figures for approval.",
+    "SIGN_OFF_CLIENT_ONLY": "Only the customer can approve these figures. Nobody at the accounting firm can do it for them.",
+    "SIGN_OFF_ALREADY_ASKED": "These figures were already sent for approval.",
+    "SIGN_OFF_STATE_INVALID": "This was already answered or cancelled. Open it again to see how it stands.",
+    "SIGN_OFF_FIGURES_CHANGED": "The figures changed after they were sent, so they cannot be approved. Your accountant will send the new ones.",
+    "SIGN_OFF_PERIOD_INVALID": "Choose a year or month that has ended.",
+    "WHATSAPP_SIGNATURE_INVALID": "This message did not come from WhatsApp."
   },
   "client": {
     "unknown": "Something went wrong. Please try again.",

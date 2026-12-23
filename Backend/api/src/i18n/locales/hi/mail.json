@@ -79,13 +79,58 @@
       "papers_sent_one": "आपके ग्राहक से {{count}} नया कागज़ आया है",
       "papers_sent_other": "आपके ग्राहक से {{count}} नए कागज़ आए हैं",
       "papers_resend_one": "आपके अकाउंटेंट ने {{count}} कागज़ फिर से भेजने को कहा है",
-      "papers_resend_other": "आपके अकाउंटेंट ने {{count}} कागज़ फिर से भेजने को कहा है"
-    }
+      "papers_resend_other": "आपके अकाउंटेंट ने {{count}} कागज़ फिर से भेजने को कहा है",
+      "months_due_one": "{{period}} के कागज़: {{count}} तरह का कागज़ बाकी है। कृपया {{dueOn}} तक भेजें",
+      "months_due_other": "{{period}} के कागज़: {{count}} तरह के कागज़ बाकी हैं। कृपया {{dueOn}} तक भेजें",
+      "months_late_one": "{{period}} के कागज़ों में देरी है: {{count}} तरह का कागज़ बाकी है। तिथि {{dueOn}} थी",
+      "months_late_other": "{{period}} के कागज़ों में देरी है: {{count}} तरह के कागज़ बाकी हैं। तिथि {{dueOn}} थी",
+      "months_again": "{{period}} के लिए कुछ बाकी है: {{paper}}। देखें कि आपके अकाउंटेंट ने क्या लिखा है",
+      "months_complete": "{{period}} के सभी कागज़ आ गए हैं",
+      "practice_months_late_one": "{{count}} ग्राहक के मासिक कागज़ों में देरी है",
+      "practice_months_late_other": "{{count}} ग्राहकों के मासिक कागज़ों में देरी है",
+      "sign_off_asked": "कृपया जाँचें और मंज़ूर करें: {{figures}}",
+      "sign_off_due": "आपकी मंज़ूरी का इंतज़ार है: {{figures}}",
+      "sign_off_approved": "आपके ग्राहक ने मंज़ूर किया: {{figures}}",
+      "sign_off_changes": "आपके ग्राहक ने बदलाव माँगे हैं: {{figures}}",
+      "sign_off_outdated": "आँकड़े बदल गए हैं, इसलिए मंज़ूरी अब मान्य नहीं है: {{figures}}"
+    },
+    "paper": {
+      "sales_bill": "बिक्री के बिल",
+      "purchase_bill": "खरीद के बिल",
+      "expense": "खर्च के बिल",
+      "bank_statement": "बैंक स्टेटमेंट"
+    },
+    "yearAccounts": "साल {{period}} के खाते"
   },
   "invoiceShare": {
     "subject": "{{companyName}} की ओर से इनवॉइस {{number}}",
     "message": "प्रिय {{partyName}},\n\n{{companyName}} की ओर से इनवॉइस {{number}} (दिनांक {{date}}), कुल {{amount}}।",
     "messageDue": "प्रिय {{partyName}},\n\n{{companyName}} की ओर से इनवॉइस {{number}} (दिनांक {{date}}), कुल {{amount}}। देय राशि: {{amountDue}}।",
     "open": "इनवॉइस देखें"
+  },
+  "whatsapp": {
+    "whichCompany": "ये कागज़ किस कंपनी के हैं? नंबर लिखकर भेजें:",
+    "companyPicked": "अब कागज़ {{company}} के लिए जाएँगे। दूसरी कंपनी चुनने के लिए CHANGE लिखें।",
+    "help": "बिल या बैंक स्टेटमेंट की फ़ोटो या PDF भेजें, वह {{company}} के अकाउंटेंट को मिल जाएगी। यहाँ लिखे संदेश कोई व्यक्ति नहीं पढ़ता।",
+    "nothingToMark": "बदलने के लिए कोई नया कागज़ नहीं है। पहले फ़ोटो या PDF भेजें। जो कागज़ अकाउंटेंट देख चुके हैं, वे वैसे ही रहेंगे।",
+    "marked_one": "हो गया। {{count}} कागज़ अब {{kind}}, {{period}} में है।",
+    "marked_other": "हो गया। {{count}} कागज़ अब {{kind}}, {{period}} में हैं।",
+    "saved_one": "{{company}} के लिए {{count}} कागज़ मिला ({{period}})।",
+    "saved_other": "{{company}} के लिए {{count}} कागज़ मिले ({{period}})।",
+    "duplicate_one": "{{count}} फ़ाइल पहले भेजी जा चुकी थी, इसलिए दोबारा नहीं जोड़ी गई।",
+    "duplicate_other": "{{count}} फ़ाइलें पहले भेजी जा चुकी थीं, इसलिए दोबारा नहीं जोड़ी गईं।",
+    "refused": "भेजी गई कुछ चीज़ें काम में नहीं आ सकतीं। कृपया फ़ोटो, या 10 MB तक की PDF, Excel या CSV फ़ाइल भेजें।",
+    "failed_one": "{{count}} फ़ाइल नहीं मिल पाई। कृपया फिर से भेजें।",
+    "failed_other": "{{count}} फ़ाइलें नहीं मिल पाईं। कृपया फिर से भेजें।",
+    "whichKind": "यह क्या है? नंबर लिखकर भेजें:",
+    "otherMonth": "किसी और महीने के लिए उसका नाम लिखें, जैसे अक्टूबर।",
+    "stranger": "यह नंबर यहाँ दर्ज नहीं है, इसलिए कुछ सहेजा नहीं गया। अपने अकाउंटेंट से इस मोबाइल नंबर का लॉगिन बनवाएँ, फिर कागज़ दोबारा भेजें।",
+    "kind": {
+      "sales_bill": "बिक्री के बिल",
+      "purchase_bill": "खरीद के बिल",
+      "expense": "खर्च के बिल",
+      "bank_statement": "बैंक स्टेटमेंट",
+      "other": "अन्य कागज़"
+    }
   }
 }

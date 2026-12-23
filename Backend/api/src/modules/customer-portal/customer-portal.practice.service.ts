@@ -55,10 +55,13 @@ export async function buildCtx(input: { client: PoolClient; userId: string; tena
   };
 }
 
-async function assertReach(ctx: FirmCtx, companyIds: string[]): Promise<void> {
+export async function assertReach(ctx: FirmCtx, companyIds: string[]): Promise<void> {
   const ids = [...new Set(companyIds)];
   if ((await repo.reachable(ctx.client, ctx.scope, ids)).size !== ids.length) throw new AppError('PORTAL_CUSTOMER_NOT_FOUND');
 }
+
+/** Every customer this person can work on. */
+export const reachableCompanies = (ctx: FirmCtx): Promise<string[]> => repo.listReach(ctx.client, ctx.scope);
 
 // ----------------------------------------------------------------- customers and papers
 

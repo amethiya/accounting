@@ -32,6 +32,7 @@ export const QUEUE_NAMES = {
   bookImport: 'book-import',
   backup: 'backup',
   billingRenewals: 'billing-renewals',
+  whatsapp: 'whatsapp',
 } as const;
 
 /**
@@ -278,3 +279,17 @@ export const backupQueue = new Queue(QUEUE_NAMES.backup, {
   connection: redisConnection,
   defaultJobOptions: { attempts: 3, backoff: { type: 'fixed', delay: 30 * 60_000 }, removeOnComplete: true, removeOnFail: true },
 });
+
+/** Bills by WhatsApp: deal with one message, or answer one person once their photos are in. Ids only. */
+export type WhatsAppJobData = { kind: 'message'; messageId: string } | { kind: 'answer'; userId: string };
+export const whatsappQueue = new Queue<WhatsAppJobData>(QUEUE_NAMES.whatsapp, {
+  connection: redisConnection,
+  defaultJobOptions: { attempts: 5, backoff: { type: 'exponential', delay: 5000 }, removeOnComplete: true, removeOnFail: true },
+});
+
+/** One answer for a run of photos: while one is waiting to go out, asking again changes nothing. */
+const ANSWER_AFTER_MS = 15_000;
+export async function enqueueWhatsApp(data: WhatsAppJobData): Promise<void> {
+  if (data.kind === 'message') await whatsappQueue.add('message', data, { jobId: `message-${data.messageId}` });
+  else await whatsappQueue.add('answer', data, { jobId: `answer-${data.userId}`, delay: ANSWER_AFTER_MS });
+}

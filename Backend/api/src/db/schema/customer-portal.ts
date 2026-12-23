@@ -1,4 +1,4 @@
-import { char, integer, pgTable, text, timestamp, unique, uuid } from 'drizzle-orm/pg-core';
+import { boolean, char, integer, pgTable, primaryKey, text, timestamp, unique, uuid } from 'drizzle-orm/pg-core';
 
 import { scopeType } from './enums.ts';
 import { users } from './identity.ts';
@@ -55,6 +55,7 @@ export const customerUploads = pgTable(
       .references(() => users.id),
     uploadedViaType: scopeType('uploaded_via_type').notNull(),
     uploadedViaId: uuid('uploaded_via_id'),
+    source: text('source').notNull().default('app'),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
     deletedAt: timestamp('deleted_at', { withTimezone: true }),
@@ -62,3 +63,67 @@ export const customerUploads = pgTable(
   },
   (t) => [unique('customer_uploads_company_id_id_key').on(t.companyId, t.id)],
 );
+
+/** The monthly paper list. `0078_monthly_paper_list.sql` is the source of truth. */
+export const firmPaperLists = pgTable('firm_paper_lists', {
+  caFirmId: uuid('ca_firm_id')
+    .primaryKey()
+    .references(() => caFirms.id),
+  enabled: boolean('enabled').notNull().default(false),
+  kinds: text('kinds').array().notNull(),
+  dueDay: integer('due_day').notNull(),
+  startMonth: char('start_month', { length: 7 }).notNull(),
+  updatedBy: uuid('updated_by')
+    .notNull()
+    .references(() => users.id),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const companyPaperLists = pgTable('company_paper_lists', {
+  companyId: uuid('company_id')
+    .primaryKey()
+    .references(() => companies.id),
+  mode: text('mode').notNull(),
+  kinds: text('kinds').array(),
+  dueDay: integer('due_day'),
+  startMonth: char('start_month', { length: 7 }),
+  updatedBy: uuid('updated_by')
+    .notNull()
+    .references(() => users.id),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const paperMonths = pgTable(
+  'paper_months',
+  {
+    companyId: uuid('company_id')
+      .notNull()
+      .references(() => companies.id),
+    period: char('period', { length: 7 }).notNull(),
+    kind: text('kind').notNull(),
+    state: text('state').notNull(),
+    note: text('note'),
+    markedBy: uuid('marked_by')
+      .notNull()
+      .references(() => users.id),
+    markedAt: timestamp('marked_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.companyId, t.period, t.kind] })],
+);
+
+/** Messages received by WhatsApp. `0080_whatsapp_papers.sql` is the source of truth. */
+export const whatsappMessages = pgTable('whatsapp_messages', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  providerId: text('provider_id').notNull().unique(),
+  fromMobile: text('from_mobile'),
+  type: text('type').notNull(),
+  body: text('body'),
+  mediaId: text('media_id'),
+  fileName: text('file_name'),
+  state: text('state').notNull().default('received'),
+  userId: uuid('user_id').references(() => users.id),
+  companyId: uuid('company_id').references(() => companies.id),
+  uploadId: uuid('upload_id'),
+  answeredAt: timestamp('answered_at', { withTimezone: true }),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+});
