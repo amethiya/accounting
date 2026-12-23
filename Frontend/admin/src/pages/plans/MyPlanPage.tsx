@@ -59,7 +59,8 @@ function MyPlan({ overview }: { overview: BillingOverview }) {
   if (!s) return <EmptyState icon={Wallet} title={t('mine.none')} description={t('mine.noneHint')} />;
   const open = s.invoices.filter((b) => b.status === 'open');
   const waiting = open.find((b) => b.kind === 'activation');
-  const paidTimeRuns = s.currentPeriodEnd !== null && s.state !== 'ended';
+  // Cancelled, and then stopped over an unpaid bill: that bill comes first.
+  const canPick = canEdit && !(s.cancelled && s.state === 'suspended');
   const failure = change.error ?? pay.error;
 
   return (
@@ -71,7 +72,7 @@ function MyPlan({ overview }: { overview: BillingOverview }) {
         <SectionCard title={t('mine.current')} actions={<StateChip state={s.state} />}>
           <div className="flex flex-col gap-4">
             <SubscriptionFacts subscription={s} />
-            {canEdit && s.state !== 'cancelled' && s.state !== 'ended' ? (
+            {canEdit && !s.cancelled ? (
               <div>
                 <Button size="sm" variant="outline" onClick={() => setCancelling(true)}>
                   {t('mine.cancel')}
@@ -126,7 +127,7 @@ function MyPlan({ overview }: { overview: BillingOverview }) {
                     ))}
                     <li>{offer.features.map(text.feature).join(', ')}</li>
                   </ul>
-                  {canEdit && !(current && s.state === 'active' && !s.nextPlan) ? (
+                  {canPick && !(current && s.state === 'active' && !s.nextPlan) ? (
                     <Button className="mt-auto" size="sm" variant="secondary" onClick={() => setPicking(offer)}>
                       {t(current ? 'mine.keep' : 'mine.pick')}
                     </Button>
@@ -141,7 +142,7 @@ function MyPlan({ overview }: { overview: BillingOverview }) {
         open={picking !== null}
         onOpenChange={(o) => (o ? undefined : setPicking(null))}
         title={t('mine.pickTitle', { plan: picking?.name ?? '' })}
-        description={t(paidTimeRuns ? 'mine.pickPaid' : 'mine.pickBill')}
+        description={t(overview.pickStarts === 'renewal' || picking?.id === s.plan.id ? 'mine.pickPaid' : 'mine.pickBill')}
         confirmLabel={t('mine.pick')}
         pending={change.isPending}
         onConfirm={() => (picking ? change.mutate(picking) : undefined)}

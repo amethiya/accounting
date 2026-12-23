@@ -41,6 +41,7 @@ export function toSummary(row: SubscriptionRow): SubscriptionSummary {
     plan: { id: row.plan_id, name: row.plan_name, billingCycle: row.billing_cycle },
     nextPlan: row.next_plan_id ? { id: row.next_plan_id, name: row.next_plan_name ?? '' } : null,
     state: row.state,
+    cancelled: row.status === 'cancelled',
     readOnly: isReadOnlyState(row.state),
     trialEndsAt: row.trial_ends_at && row.current_period_start === null ? row.trial_ends_at.toISOString() : null,
     currentPeriodStart: row.current_period_start,
@@ -131,6 +132,12 @@ export async function lockSubscription(ctx: BillingCtx, id: string, version?: nu
 }
 
 const stateInvalid = (row: SubscriptionRow) => new AppError('SUBSCRIPTION_STATE_INVALID', { state: row.state });
+
+/** A plan that costs nothing: its time is not paid for, so nobody has to wait for it to run out. */
+export async function isFreePlan(ctx: BillingCtx, planId: string): Promise<boolean> {
+  const plan = await mustFindPlan(ctx, planId);
+  return new Decimal(plan.base_price).isZero() && new Decimal(plan.price_per_client).isZero();
+}
 
 /** Null when there is nothing to pay. The client companies are counted now; ones added later are on the next bill. */
 export async function issueBill(ctx: BillingCtx, sub: SubscriptionRow, planId: string, kind: 'activation' | 'period', period: { start: string; end: string } | null): Promise<BillRow | null> {

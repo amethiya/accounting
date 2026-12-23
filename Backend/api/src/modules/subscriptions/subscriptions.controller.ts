@@ -29,6 +29,9 @@ function customerOf(request: FastifyRequest, type: Subject['type']): customer.Cu
   if (!request.pg || !request.auth || !request.tenancy) throw new AppError('TENANCY_SCOPE_REQUIRED');
   const { scopeType, scopeId } = request.tenancy;
   if (scopeType !== type || !scopeId) throw new AppError('TENANCY_SCOPE_FORBIDDEN');
+  // An accountant working in the client's books holds `settings.*` there, but what the client pays is the client's own business.
+  const admittedAs = request.tenancy.via?.scopeType;
+  if (type === 'company' && (admittedAs === 'ca_firm' || admittedAs === 'partner')) throw new AppError('TENANCY_SCOPE_FORBIDDEN');
   return { client: request.pg, subject: { type, id: scopeId }, actor: actorOf(request) };
 }
 

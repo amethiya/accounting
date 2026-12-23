@@ -82,6 +82,10 @@ async function newWorld(): Promise<World> {
 
 const ALL = ['feature.sales', 'feature.purchase', 'feature.expenses', 'feature.banking', 'feature.statement', 'feature.inventory', 'feature.gst_working', 'feature.posting'];
 
+/** The firm keeps this client's books. */
+const engage = (w: World) =>
+  owner.query('INSERT INTO ca_firm_clients (ca_firm_id, company_id, partner_id) VALUES ($1, $2, $3)', [w.foreignCaFirmId, w.foreignCompanyId, w.foreignPartnerId]);
+
 async function newPlan(over: Record<string, unknown> = {}, publish = true): Promise<PlanView> {
   const plan = await okBody<PlanView>(
     call(finance, 'post', '/admin/plans', {
@@ -328,6 +332,26 @@ describe('from trial to paid', () => {
     expect(now.subscription).toMatchObject({ state: 'active', invoices: [], plan: { id: free.id } });
   });
 
+  it('starts an upgrade from a free plan when its bill is paid, and never stops the free plan over that bill', async () => {
+    const w = await newWorld();
+    const free = await newPlan({ basePrice: '0', pricePerClient: '0', billingCycle: 'year' });
+    const paid = await newPlan();
+    const sub = await assign('partner', w.foreignPartnerId, free.id, 'bill_now');
+    expect((await overview(w.partner)).pickStarts).toBe('payment');
+    const pick = async (planId: string) => {
+      const { version } = await reload(sub.id);
+      return okBody<BillingOverview>(call(w.partner, 'post', '/partner/billing/choose-plan', { version, planId }));
+    };
+    expect((await pick(paid.id)).subscription).toMatchObject({ plan: { id: free.id }, nextPlan: null, invoices: [{ kind: 'activation', status: 'open' }] });
+    expect((await pick(free.id)).subscription).toMatchObject({ plan: { id: free.id }, invoices: [{ status: 'void' }] });
+    const bill = (await pick(paid.id)).subscription!.invoices.find((i) => i.status === 'open')!;
+    await owner.query('UPDATE billing_invoices SET due_on = due_on - 90, issued_on = issued_on - 90 WHERE id = $1', [bill.id]);
+    expect(await reload(sub.id)).toMatchObject({ state: 'active', readOnly: false });
+    await okBody(call(finance, 'post', `/admin/billing/invoices/${bill.id}/mark-paid`, { paidOn: await today(), reference: 'UPI' }));
+    expect(await reload(sub.id)).toMatchObject({ state: 'active', plan: { id: paid.id }, currentPeriodStart: await today() });
+    expect((await overview(w.partner)).pickStarts).toBe('renewal');
+  });
+
   it('does not let a customer pick a plan that is not offered', async () => {
     const w = await newWorld();
     const { version } = await assign('partner', w.foreignPartnerId, (await newPlan()).id);
@@ -403,6 +427,57 @@ describe('bills over time', () => {
   });
 });
 
+describe('documents that change without a route of their own feature', () => {
+  /** A document of company `w` waiting for review. The plan is checked before the document itself is read. */
+  async function waiting(w: World, documentType: string, module: string): Promise<string> {
+    const author = (await owner.query<{ user_id: string }>("SELECT user_id FROM user_role_assignments WHERE scope_type = 'company' AND scope_id = $1", [w.foreignCompanyId])).rows[0]!.user_id;
+    const { rows } = await owner.query<{ id: string }>(
+      `INSERT INTO review_items (company_id, document_type, document_id, module, state, policy, policy_source, route, ca_firm_id, created_by, submitted_by, submitted_at, document_date, amount)
+       VALUES ($1, $2, gen_random_uuid(), $3, 'submitted', 'practice', 'company', 'practice', $4, $5, $5, now(), current_date, 100) RETURNING id`,
+      [w.foreignCompanyId, documentType, module, w.foreignCaFirmId, author],
+    );
+    return rows[0]!.id;
+  }
+
+  it('stops a firm from deciding reviews when its partner has not paid, and leaves the business alone', async () => {
+    const w = await newWorld();
+    await engage(w);
+    const inBooks = { 'x-company-id': w.foreignCompanyId };
+    await endTrial((await assign('partner', w.foreignPartnerId, (await newPlan()).id)).id);
+    const item = await waiting(w, 'manual_voucher', 'accounting');
+    await refused(call(w.firmOwner, 'post', `/review/items/${item}/approve`, { expectedVersion: 1, confirmed: true }, inBooks), 403, 'SUBSCRIPTION_READ_ONLY');
+    await refused(call(w.firmOwner, 'post', `/review/items/${item}/reject`, { expectedVersion: 1, comment: 'No' }, inBooks), 403, 'SUBSCRIPTION_READ_ONLY');
+    const own = await call(w.business, 'post', `/review/items/${item}/withdraw`, { expectedVersion: 1 });
+    expect(own.body.error?.reason).not.toBe('SUBSCRIPTION_READ_ONLY');
+  });
+
+  it('refuses a review decision on a feature the plan leaves out', async () => {
+    const w = await newWorld();
+    await assign('partner', w.foreignPartnerId, (await newPlan({ features: ['feature.purchase'] })).id);
+    const item = await waiting(w, 'sales_invoice', 'sales');
+    await refused(call(w.business, 'post', `/review/items/${item}/withdraw`, { expectedVersion: 1 }), 403, 'PLAN_FEATURE_NOT_INCLUDED');
+  });
+
+  it('skips a repeating expense while the plan is stopped, without pausing it', async () => {
+    const scan = await import('../../src/modules/expenses/expenses.recurring.scan.js');
+    const w = await newWorld();
+    const user = (await owner.query<{ user_id: string }>("SELECT user_id FROM user_role_assignments WHERE scope_type = 'company' AND scope_id = $1", [w.foreignCompanyId])).rows[0]!.user_id;
+    await owner.query("INSERT INTO company_feature_toggles (company_id, feature_key, enabled, updated_by) VALUES ($1, 'recurring_expenses', true, $2)", [w.foreignCompanyId, user]);
+    const { rows } = await owner.query<{ id: string }>(
+      `INSERT INTO expense_recurring_profiles (company_id, name, template, interval_unit, interval_count, day_of_month, start_date, next_run_date, owner_user_id, created_by)
+       VALUES ($1, 'Rent', '{}', 'month', 1, 1, current_date - 40, current_date - 1, $2, $2) RETURNING id`,
+      [w.foreignCompanyId, user],
+    );
+    const id = rows[0]!.id;
+    await endTrial((await assign('company', w.foreignCompanyId, (await newPlan({ audience: 'company', pricePerClient: '0' })).id)).id);
+    expect(await scan.processProfile(pool, { id, companyId: w.foreignCompanyId, ownerUserId: user })).toBe('skipped_plan');
+    const after = (await owner.query<{ status: string }>('SELECT status FROM expense_recurring_profiles WHERE id = $1', [id])).rows[0]!;
+    expect(after.status).toBe('active');
+    // Not left behind for the real scan of the shared test database.
+    await owner.query("UPDATE expense_recurring_profiles SET status = 'ended', next_run_date = NULL WHERE id = $1", [id]);
+  });
+});
+
 describe('separation between customers', () => {
   it('never shows or pays another customer\'s bill', async () => {
     const [a, b] = [await newWorld(), await newWorld()];
@@ -413,6 +488,29 @@ describe('separation between customers', () => {
     expect((await overview(b.partner)).subscription).toBeNull();
     // Nor may a client company see what its partner pays.
     expect(await okBody<BillingOverview>(call(a.business, 'get', '/billing/overview'))).toMatchObject({ subscription: null, managedByPartner: expect.stringContaining('Foreign Partner') as string, offers: [] });
+  });
+
+  it('keeps a client\'s own plan and bills away from the accountant working in its books', async () => {
+    const w = await newWorld();
+    const sub = await assign('company', w.foreignCompanyId, (await newPlan({ audience: 'company', pricePerClient: '0' })).id, 'bill_now');
+    await engage(w);
+    const inBooks = { 'x-company-id': w.foreignCompanyId };
+    expect((await call(w.firmOwner, 'get', '/masters/ledger-groups', undefined, inBooks)).status).toBe(200);
+    await refused(call(w.firmOwner, 'get', '/billing/overview', undefined, inBooks), 403, 'TENANCY_SCOPE_FORBIDDEN');
+    await refused(call(w.firmOwner, 'post', '/billing/cancel', { version: sub.version }, inBooks), 403, 'TENANCY_SCOPE_FORBIDDEN');
+    expect((await okBody<BillingOverview>(call(w.business, 'get', '/billing/overview'))).subscription).toMatchObject({ id: sub.id, cancelled: false });
+  });
+
+  it('checks authority before it says anything about another customer\'s plan', async () => {
+    const [a, b] = [await newWorld(), await newWorld()];
+    await endTrial((await assign('company', b.foreignCompanyId, (await newPlan({ audience: 'company', pricePerClient: '0' })).id)).id);
+    const role = (await owner.query<{ id: string }>("SELECT id FROM roles WHERE slug = 'business-owner' AND partner_id IS NULL")).rows[0]!.id;
+    const user = (await owner.query<{ user_id: string }>("SELECT user_id FROM user_role_assignments WHERE scope_type = 'company' AND scope_id = $1", [a.foreignCompanyId])).rows[0]!.user_id;
+    await refused(call(a.business, 'post', `/users/${user}/role-assignments`, { roleId: role, scopeType: 'company', scopeId: b.foreignCompanyId }), 403, 'RBAC_AUTHORITY_MISSING');
+    await owner.query("UPDATE companies SET status = 'suspended' WHERE id = $1", [b.foreignCompanyId]);
+    const r = await call(a.partner, 'patch', `/companies/${b.foreignCompanyId}`, { status: 'active' });
+    expect(r.status).toBeGreaterThanOrEqual(403);
+    expect(r.body.error?.reason).not.toMatch(/PLAN|SUBSCRIPTION/);
   });
 
   it('refuses, in the database itself, a customer writing its own subscription or bill', async () => {

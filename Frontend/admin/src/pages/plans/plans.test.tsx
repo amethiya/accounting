@@ -70,7 +70,7 @@ describe('PlansPage', () => {
   });
 
   it('shows a partner its own plan instead, and never asks for the seller list', async () => {
-    fetchMock.mockImplementation(() => Promise.resolve(jsonResponse(200, { subscription: null, managedByPartner: null, offers: [], paymentInstructions: null, onlinePayment: 'off' })));
+    fetchMock.mockImplementation(() => Promise.resolve(jsonResponse(200, { subscription: null, managedByPartner: null, offers: [], pickStarts: 'payment', paymentInstructions: null, onlinePayment: 'off' })));
     signIn('partner', ['plans.view']);
     show(<PlansPage />);
     expect(await screen.findByText('You have no plan yet')).toBeInTheDocument();
@@ -153,9 +153,11 @@ describe('BillActions', () => {
 
 describe('rules', () => {
   it('offers only the actions the server allows in each state', () => {
-    const of = (state: Parameters<typeof actionsFor>[0]['state']) => actionsFor({ state, currentPeriodEnd: null });
+    const of = (state: Parameters<typeof actionsFor>[0]['state']) => actionsFor({ state, cancelled: state === 'cancelled' });
     expect(of('trialing')).toEqual({ simple: ['activate', 'cancel', 'end'], changePlan: true, extend: true });
     expect(of('active')).toEqual({ simple: ['cancel', 'end'], changePlan: true, extend: false });
+    // Cancelled first, then stopped over an unpaid bill: the server refuses a second cancel and a change of plan.
+    expect(actionsFor({ state: 'suspended', cancelled: true })).toEqual({ simple: ['end'], changePlan: false, extend: false });
     expect(of('cancelled')).toEqual({ simple: ['resume', 'end'], changePlan: false, extend: false });
   });
 

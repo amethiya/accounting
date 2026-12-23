@@ -3,7 +3,7 @@ import type { BillingChoosePlanRequest, BillingInvoiceView, BillingOverview, Pla
 import { onlinePaymentMode } from './billing.gateway.js';
 import * as repo from './billing.repository.js';
 import type { SubscriptionRow } from './billing.repository.js';
-import { cancelLocked, issueBill, lockSubscription, resumeLocked, sellablePlan, startPaidTime, switchPlan, toBillView, toDetail, voidOpenActivation } from './billing.service.js';
+import { cancelLocked, isFreePlan, issueBill, lockSubscription, resumeLocked, sellablePlan, startPaidTime, switchPlan, toBillView, toDetail, voidOpenActivation } from './billing.service.js';
 import type { BillingActor, BillingCtx, Issuer, Subject } from './billing.types.js';
 import * as plansRepo from './plans.repository.js';
 import { toPlanView } from './plans.service.js';
@@ -32,13 +32,18 @@ async function offersFor(seller: BillingCtx, subject: Subject): Promise<PlanOffe
   }));
 }
 
+/** The customer has time it paid for. A free plan has none, so an upgrade from it starts as soon as it is paid. */
+async function paidTimeRuns(seller: BillingCtx, sub: SubscriptionRow): Promise<boolean> {
+  return sub.current_period_end !== null && sub.state !== 'ended' && !(await isFreePlan(seller, sub.plan_id));
+}
+
 async function load(ctx: CustomerCtx): Promise<BillingOverview> {
   const row = await repo.findLiveBySubject(ctx.client, ctx.subject);
   if (!row) {
     // Covered by the partner's own plan: say who to ask, not what the partner pays.
     const partner = ctx.subject.type === 'company' ? await repo.partnerNameOfCompany(ctx.client, ctx.subject.id) : null;
     const covered = partner ? await repo.findLiveBySubject(ctx.client, { type: 'partner', id: partner.id }) : null;
-    return { subscription: null, managedByPartner: covered && partner ? partner.name : null, offers: [], paymentInstructions: null, onlinePayment: 'off' };
+    return { subscription: null, managedByPartner: covered && partner ? partner.name : null, offers: [], pickStarts: 'payment', paymentInstructions: null, onlinePayment: 'off' };
   }
   const seller = sellerCtx(ctx, row);
   const settings = await repo.getSettings(ctx.client, seller.issuer);
@@ -47,6 +52,7 @@ async function load(ctx: CustomerCtx): Promise<BillingOverview> {
     subscription: await toDetail(seller, row),
     managedByPartner: partner?.name ?? null,
     offers: await offersFor(seller, ctx.subject),
+    pickStarts: (await paidTimeRuns(seller, row)) ? 'renewal' : 'payment',
     paymentInstructions: settings.payment_instructions,
     onlinePayment: row.issuer_type === 'platform' ? onlinePaymentMode() : 'off',
   };
@@ -67,6 +73,7 @@ async function own(ctx: CustomerCtx, version: number): Promise<{ seller: Billing
 /**
  * - On a trial, or after it or a cancelled period ran out: a bill is issued, and the plan starts the day it is paid.
  *   Nothing to pay means it starts at once.
+ * - From a free plan: the same, because no paid time is lost (Q-PLAN-14).
  * - While paid time runs: the plan changes at the next renewal (Q-PLAN-14). A cancelled subscription is resumed first.
  */
 export function choosePlan(ctx: CustomerCtx, body: BillingChoosePlanRequest): Promise<BillingOverview> {
@@ -80,9 +87,10 @@ export function choosePlan(ctx: CustomerCtx, body: BillingChoosePlanRequest): Pr
     }
     if (sub.status === 'cancelled' && sub.state === 'suspended') throw new AppError('SUBSCRIPTION_STATE_INVALID', { state: sub.state });
 
-    const paidTimeRuns = sub.current_period_end !== null && sub.state !== 'ended';
-    if (paidTimeRuns) {
+    if ((await paidTimeRuns(seller, sub)) || (keeps && sub.current_period_end !== null)) {
       if (sub.state === 'cancelled') await resumeLocked(seller, sub);
+      // Keeping a free plan withdraws the bill of an upgrade that was asked for and not paid.
+      await voidOpenActivation(seller, sub.id, 'Replaced');
       await switchPlan(seller, sub, body.planId, 'renewal');
       return load(ctx);
     }

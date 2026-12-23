@@ -26,11 +26,11 @@ const bill: BillingInvoiceView = {
   taxLabel: null, taxRate: null, taxAmount: '0.00', total: '500.00', currency: 'INR', paidOn: null, paidVia: null, paymentReference: null, voidReason: null, seller: { name: null, address: null, taxId: null },
 };
 const subscription: SubscriptionDetail = {
-  id: id(3), subject: bill.subject, plan: { id: id(10), name: 'Solo', billingCycle: 'month' }, nextPlan: null, state: 'active', readOnly: false, trialEndsAt: null,
+  id: id(3), subject: bill.subject, plan: { id: id(10), name: 'Solo', billingCycle: 'month' }, nextPlan: null, state: 'active', cancelled: false, readOnly: false, trialEndsAt: null,
   currentPeriodStart: '2026-12-01', currentPeriodEnd: '2026-12-31', readOnlyFrom: null, amountDue: '500.00', version: 4, createdAt: '2026-12-01T00:00:00.000Z',
   usage: [{ key: 'limit.users', used: 4, limit: 5, level: 'warning' }], features: ['feature.sales'], invoices: [bill],
 };
-const overview: BillingOverview = { subscription, managedByPartner: null, offers: [offer], paymentInstructions: 'UPI: books@bank', onlinePayment: 'off' };
+const overview: BillingOverview = { subscription, managedByPartner: null, offers: [offer], pickStarts: 'renewal', paymentInstructions: 'UPI: books@bank', onlinePayment: 'off' };
 
 let fetchMock: ReturnType<typeof vi.fn>;
 function show(body: BillingOverview, permissions = ['settings.view', 'settings.edit']) {
@@ -54,7 +54,7 @@ describe('SettingsBillingPage', () => {
   beforeAll(() => initI18n({ brand: TEST_BRAND }));
   beforeEach(() => {
     resetSessionForTest();
-    useSessionStore.setState({ status: 'authenticated', accessToken: 'token', user: TEST_USER, activeCompanyId: COMPANY, actingContext: { kind: 'company', companyId: COMPANY } });
+    useSessionStore.setState({ status: 'authenticated', accessToken: 'token', user: TEST_USER, activeCompanyId: COMPANY, actingContext: { kind: 'company', companyId: COMPANY }, via: { scopeType: 'company', name: 'Acme' } as never });
     fetchMock = vi.fn();
     vi.stubGlobal('fetch', fetchMock);
   });
@@ -100,6 +100,19 @@ describe('SettingsBillingPage', () => {
     show({ ...overview, subscription: null, offers: [], managedByPartner: 'Sharma & Co', paymentInstructions: null });
     expect(await screen.findByText('Your plan is managed by Sharma & Co')).toBeInTheDocument();
     expect(screen.queryByText('Plans you can choose')).not.toBeInTheDocument();
+  });
+
+  it('neither asks for nor shows the plan to the accountant working in the books', async () => {
+    useSessionStore.setState({ via: { scopeType: 'ca_firm', name: 'Sharma & Co' } as never });
+    show(overview);
+    expect(await screen.findByText('Only the client can see this page')).toBeInTheDocument();
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('hides cancel and change on a cancelled plan that was stopped over an unpaid bill', async () => {
+    show({ ...overview, subscription: { ...subscription, state: 'suspended', cancelled: true, readOnly: true } });
+    expect(await screen.findByText('SUB-000007')).toBeInTheDocument();
+    for (const name of ['Choose this plan', 'Cancel plan']) expect(screen.queryByRole('button', { name })).not.toBeInTheDocument();
   });
 
   it('says plainly when there is no plan at all', async () => {

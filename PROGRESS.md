@@ -24,7 +24,7 @@ Full history: `docs/progress-history.md` · Ticket-level events: `docs/build-log
 
 ## In progress
 - Nothing building. Architect tickets for step 20 (T-2001–T-2013, year-end + ITR) are written but uncommitted.
-- Step 22 (M26 plans, trials, limits, bills, test payments; T-2201–T-2204) is built with tests on `claude/project-thread-e88n3i`, waiting for the combined pull request. No separate reviewer run yet. Q-PLAN-12/13/14 are pending sync to the PO artifact.
+- Step 22 (M26 plans, trials, limits, bills, test payments; T-2201–T-2204) is built with tests on `claude/project-thread-e88n3i`, waiting for the combined pull request. Reviewed once: five findings, all fixed with tests; no second review round. Q-PLAN-12/13/14 are pending sync to the PO artifact.
 
 ## Phase 2 (deferred by PO, 2026-10-29)
 - T-1915 web practice GST status board (ticket committed, not built; API T-1908 is built). Other remaining GST extras also move to Phase 2.

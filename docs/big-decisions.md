@@ -489,6 +489,7 @@ Small and medium decisions are in `DECISIONS.md`. Full option wording for each I
 - **Recommendation:** A. Easy to explain, and no credit notes.
 - **Why it is big:** Pricing.
 - **Status:** `built-on-recommendation` (2026-12-23, artifact sync pending)
+- **As built:** a free plan has no paid time, so an upgrade from it starts as soon as its bill is paid.
 - **Affects:** T-2203
 
 ## White-label (M27, M44)

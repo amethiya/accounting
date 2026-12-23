@@ -164,6 +164,8 @@ export const subscriptionSummary = z.object({
   plan: z.object({ id: uuid, name: z.string(), billingCycle: planBillingCycle }),
   nextPlan: z.object({ id: uuid, name: z.string() }).nullable(),
   state: subscriptionState,
+  /** Cancelled earlier, whatever the state is now (an unpaid bill can make it `past_due` or `suspended`). */
+  cancelled: z.boolean(),
   readOnly: z.boolean(),
   trialEndsAt: z.string().nullable(),
   currentPeriodStart: day.nullable(),
@@ -285,6 +287,8 @@ export const billingOverview = z.object({
   /** Set when a partner holds the plan that covers this company. */
   managedByPartner: z.string().nullable(),
   offers: z.array(planOffer),
+  /** When a newly picked plan starts: at the next renewal, or once its bill is paid. */
+  pickStarts: z.enum(['renewal', 'payment']),
   paymentInstructions: z.string().nullable(),
   onlinePayment: z.enum(['off', 'test']),
 });

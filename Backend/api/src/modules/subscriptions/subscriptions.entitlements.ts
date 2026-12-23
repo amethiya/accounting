@@ -1,4 +1,4 @@
-import { PLAN_FEATURE_KEYS, PLAN_LIMIT_WARNING_RATIO, PLAN_LIMITS, type EntitlementsView, type PlanLimitKey, type SubscriptionState, type UsageMeter } from '@books/shared';
+import { PLAN_FEATURE_KEYS, PLAN_LIMIT_WARNING_RATIO, PLAN_LIMITS, planFeatureForModule, type EntitlementsView, type PlanLimitKey, type SubscriptionState, type UsageMeter } from '@books/shared';
 import type { PoolClient } from 'pg';
 
 import { asPlatform } from './subscriptions.scope.js';
@@ -180,6 +180,18 @@ export async function assertPostingAllowed(client: PoolClient, companyId: string
   if (!hasFeature(pair, 'feature.posting')) throw new AppError('PLAN_FEATURE_NOT_INCLUDED', { feature: 'feature.posting' });
 }
 
+/**
+ * For changes to a document that do not arrive on a route of its own module: review decisions, and drafts made by a
+ * background job. Same rules as the route check; `via` is the assignment that admitted the person acting.
+ */
+export async function assertDocumentChangeAllowed(client: PoolClient, companyId: string, via: { scopeType: string }, module: string): Promise<void> {
+  const pair = await loadCover(client, { companyId });
+  const blocked = blockingCover(pair, via.scopeType === 'ca_firm' || via.scopeType === 'partner');
+  if (blocked) throw new AppError('SUBSCRIPTION_READ_ONLY', { state: blocked.state });
+  const feature = planFeatureForModule(module);
+  if (feature && !hasFeature(pair, feature.key)) throw new AppError('PLAN_FEATURE_NOT_INCLUDED', { feature: feature.key });
+}
+
 /** True when the plan of this company includes the feature. For code that adapts instead of refusing. */
 export async function companyHasFeature(client: PoolClient, companyId: string, key: string): Promise<boolean> {
   return hasFeature(await loadCover(client, { companyId }), key);
@@ -225,11 +237,12 @@ export async function assertCanAddCompany(client: PoolClient, partnerId: string 
 }
 
 /** Before a client company is made active again. A company that is active already takes no new place. */
-export async function assertCanReactivateCompany(client: PoolClient, companyId: string): Promise<void> {
+export async function assertCanReactivateCompany(client: PoolClient, companyId: string, onlyOfPartner?: string): Promise<void> {
   const company = await asPlatform(client, async () => {
     const { rows } = await client.query<{ partner_id: string | null; status: string }>('SELECT partner_id, status FROM companies WHERE id = $1', [companyId]);
     return rows[0];
   });
+  if (onlyOfPartner !== undefined && company?.partner_id !== onlyOfPartner) return;
   if (company && company.status !== 'active') await assertCanAddCompany(client, company.partner_id);
 }
 

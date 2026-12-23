@@ -994,3 +994,5 @@ Append with: `echo "$(date '+%Y-%m-%d %H:%M') | T-XXXX | backend-dev | build-sta
 2026-10-29 | M0.4 | commit-agent | committed a7e23cf | step 47 done
 2026-10-29 | M0.4 | commit-agent | big-decisions-pending-sync | Q-AUD-01 (#72), Q-AUD-02 (#73)
 2026-12-23 | T-2201–T-2204 | feature thread | build-done | plans, entitlements, bills, test payments; API + admin + web; migration 0044; tests added; lint, typecheck, builds, i18n:check, registry check pass; no browser check (PO rule); no separate reviewer run; handed to the combined PR
+2026-12-23 | T-2201–T-2204 | reviewer | review-FAIL | round 1: firm could see and cancel a client's own plan; review decisions and repeating drafts skipped the plan check; plan state answered before the authority check; buttons shown that the server refuses
+2026-12-23 | T-2201–T-2204 | feature thread | fixes-done | all round 1 findings fixed with tests (subscriptions + billing matrix 512/512, web 20/20, admin 9/9); upgrades from a free plan now start on payment; lint, typecheck, i18n:check pass; no second review round
