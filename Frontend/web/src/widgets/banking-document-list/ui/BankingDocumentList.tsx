@@ -31,6 +31,7 @@ import type {
 } from "../../../entities/banking-document/index.js";
 import type { BankingKind } from "../../../shared/api/banking.js";
 import { useListQueryParams } from "../../../shared/hooks/useListQueryParams.js";
+import { usePickedOptions } from "../../../shared/hooks/usePickedOptions.js";
 import {
   enumLabel,
   useBankingTranslation,
@@ -41,10 +42,17 @@ import {
   isPositiveMoney,
   sumMoney,
 } from "../../../shared/lib/money.js";
-import { Button, Can, DataTable, DateRangePicker, EmptyState, FadeIn, FilterBar, Pagination, ReportErrorState, rowChangedClass, rowSettledClass, Select } from "../../../shared/ui/index.js";
-import type { FilterChip } from "../../../shared/ui/index.js";
-
-const ALL = "all";
+import {
+  Button,
+  Can,
+  DataTable,
+  EmptyState,
+  ReportErrorState,
+  rowChangedClass,
+  rowSettledClass,
+  tablePages,
+} from "../../../shared/ui/index.js";
+import type { FilterField } from "../../../shared/ui/index.js";
 
 /**
  * The receipts or payments list (T-1611 D3, `kind` by prop): number (or "Draft" / "Numbered on approval"), date, party or ledger, mode
@@ -71,18 +79,13 @@ export function BankingDocumentList({ kind }: { kind: BankingKind }) {
   const dateFrom = parseBankingDate(params.filters["dateFrom"]);
   const dateTo = parseBankingDate(params.filters["dateTo"]);
   const onAccountOnly = params.filters["onAccount"] === "true";
-  const [picked, setPicked] = useState<BankingCounterpartyValue | null>(null);
-  const partyValue: BankingCounterpartyValue | null = partyId
-    ? picked?.kind === "party" && picked.id === partyId
-      ? picked
-      : {
-          kind: "party",
-          id: partyId,
-          name: t("banking:list.filter.partyActive"),
-          gstin: null,
-          type: null,
-        }
-    : null;
+  const parties = usePickedOptions<BankingCounterpartyValue>((id) => ({
+    kind: "party",
+    id,
+    name: t("banking:list.filter.partyActive"),
+    gstin: null,
+    type: null,
+  }));
 
   const query = useBankingList(kind, {
     page: params.page,
@@ -303,44 +306,6 @@ export function BankingDocumentList({ kind }: { kind: BankingKind }) {
         : columns,
     [columns, isContra],
   );
-
-  const statusOptions = [
-    { value: ALL, label: t("banking:list.filter.allStatuses") },
-    ...BANKING_STATUS_FILTERS.map((v) => ({
-      value: v,
-      label: enumLabel(t, "bankingDocStatus", v),
-    })),
-  ];
-  const reviewOptions = [
-    { value: ALL, label: t("banking:list.filter.allReview") },
-    ...BANKING_REVIEW_FILTERS.map((v) => ({
-      value: v,
-      label: enumLabel(t, "reviewState", v),
-    })),
-  ];
-  const modeOptions = [
-    { value: ALL, label: t("banking:list.filter.allModes") },
-    ...BANKING_INSTRUMENT_FILTERS.filter(
-      (v) =>
-        !isContra ||
-        v === "cash" ||
-        v === "cheque" ||
-        v === "bank_transfer" ||
-        v === "other",
-    ).map((v) => ({ value: v, label: enumLabel(t, "bankingInstrument", v) })),
-  ];
-  const bankOptions = [
-    {
-      value: ALL,
-      label: isContra
-        ? t("banking:contra.allLedgers")
-        : t("banking:list.filter.allBanks"),
-    },
-    ...(defaults?.cashBankLedgers ?? []).map((l) => ({
-      value: l.id,
-      label: l.name,
-    })),
-  ];
   const hasFilters = Boolean(
     status ||
     reviewState ||
@@ -359,243 +324,190 @@ export function BankingDocumentList({ kind }: { kind: BankingKind }) {
       ? t("banking:list.newReceipt")
       : t("banking:list.newPayment");
 
-  const chips: FilterChip[] = [];
-  if (status)
-    chips.push({
-      key: "status",
-      label: `${t("banking:list.filter.status")}: ${enumLabel(t, "bankingDocStatus", status)}`,
-      onRemove: () => params.setFilter("status", null),
-    });
-  if (reviewState)
-    chips.push({
-      key: "review",
-      label: `${t("banking:list.filter.review")}: ${enumLabel(t, "reviewState", reviewState)}`,
-      onRemove: () => params.setFilter("reviewState", null),
-    });
-  if (instrument)
-    chips.push({
-      key: "mode",
-      label: `${t("banking:list.filter.mode")}: ${enumLabel(t, "bankingInstrument", instrument)}`,
-      onRemove: () => params.setFilter("instrument", null),
-    });
-  if (cashBankLedgerId)
-    chips.push({
-      key: "bank",
-      label: `${isContra ? t("banking:contra.filterLedger") : t("banking:list.filter.bank")}: ${defaults?.cashBankLedgers.find((l) => l.id === cashBankLedgerId)?.name ?? ""}`,
-      onRemove: () => params.setFilter("cashBankLedgerId", null),
-    });
-  if (partyId && !isContra)
-    chips.push({
-      key: "party",
-      label: `${t("banking:list.filter.party")}: ${partyValue?.name ?? ""}`,
-      onRemove: () => {
-        setPicked(null);
-        params.setFilter("partyId", null);
-      },
-    });
-  if (dateFrom)
-    chips.push({
-      key: "from",
-      label: `${t("banking:list.filter.from")}: ${formatDate(dateFrom)}`,
-      onRemove: () => params.setFilter("dateFrom", null),
-    });
-  if (dateTo)
-    chips.push({
-      key: "to",
-      label: `${t("banking:list.filter.to")}: ${formatDate(dateTo)}`,
-      onRemove: () => params.setFilter("dateTo", null),
-    });
-  if (onAccountOnly)
-    chips.push({
-      key: "onAccount",
-      label: t("banking:list.filter.onAccountOnly"),
-      onRemove: () => params.setFilter("onAccount", null),
-    });
   const whatLabel = isContra
     ? t("banking:list.whatContras")
     : isReceipt
       ? t("banking:list.whatReceipts")
       : t("banking:list.whatPayments");
 
+  const filterFields: FilterField[] = [
+    {
+      type: "select",
+      name: "status",
+      label: t("banking:list.filter.status"),
+      placeholder: t("banking:list.filter.allStatuses"),
+      options: BANKING_STATUS_FILTERS.map((v) => ({
+        value: v,
+        label: enumLabel(t, "bankingDocStatus", v),
+      })),
+    },
+    {
+      type: "select",
+      name: "reviewState",
+      label: t("banking:list.filter.review"),
+      placeholder: t("banking:list.filter.allReview"),
+      options: BANKING_REVIEW_FILTERS.map((v) => ({
+        value: v,
+        label: enumLabel(t, "reviewState", v),
+      })),
+    },
+    {
+      type: "select",
+      name: "instrument",
+      label: t("banking:list.filter.mode"),
+      placeholder: t("banking:list.filter.allModes"),
+      options: BANKING_INSTRUMENT_FILTERS.filter(
+        (v) =>
+          !isContra ||
+          v === "cash" ||
+          v === "cheque" ||
+          v === "bank_transfer" ||
+          v === "other",
+      ).map((v) => ({ value: v, label: enumLabel(t, "bankingInstrument", v) })),
+    },
+    {
+      type: "select",
+      name: "cashBankLedgerId",
+      label: isContra
+        ? t("banking:contra.filterLedger")
+        : t("banking:list.filter.bank"),
+      placeholder: isContra
+        ? t("banking:contra.allLedgers")
+        : t("banking:list.filter.allBanks"),
+      options: (defaults?.cashBankLedgers ?? []).map((l) => ({
+        value: l.id,
+        label: l.name,
+      })),
+    },
+    {
+      type: "custom",
+      hidden: isContra,
+      name: "partyId",
+      label: t("banking:list.filter.party"),
+      format: (id) => parties.find(id)?.name ?? "",
+      render: ({ value, onChange }) => (
+        <BankingCounterpartyCombobox
+          value={parties.find(value)}
+          onChange={(v) => {
+            parties.remember(v);
+            onChange(v?.kind === "party" ? v.id : null);
+          }}
+          placeholder={t("banking:list.filter.party")}
+          aria-label={t("banking:list.filter.party")}
+          clearable
+        />
+      ),
+    },
+    {
+      type: "daterange",
+      label: t("banking:list.filter.dates"),
+      from: "dateFrom",
+      to: "dateTo",
+    },
+    {
+      type: "checkbox",
+      hidden: !isReceipt,
+      name: "onAccount",
+      label: t("banking:list.filter.onAccountOnly"),
+    },
+  ];
+
   return (
     <div className="flex flex-col gap-4">
-      <FilterBar
+      <DataTable
+        columns={shownColumns}
+        data={rows}
+        loading={query.isLoading}
+        sort={params.sort}
+        onSortChange={params.setSort}
+        getRowId={(row) => row.id}
+        tableId={`banking.${kind}`}
+        columnChooser
+        {...(rows.length
+          ? {
+              totals: {
+                label: t("banking:list.pageTotal"),
+                cells: {
+                  amount: formatMoney(sumMoney(rows.map((r) => r.amount))),
+                },
+              },
+            }
+          : {})}
+        onRowClick={(row) => void navigate(bankingDocumentPath(kind, row.id))}
+        rowClassName={(row) =>
+          row.id === changedId && flash
+            ? flash === "changed"
+              ? rowChangedClass
+              : rowSettledClass
+            : undefined
+        }
+        emptyState={
+          <EmptyState
+            variant={hasFilters ? "search" : "page"}
+            title={
+              hasFilters
+                ? t("banking:list.empty.noMatch")
+                : isContra
+                  ? t("banking:list.empty.titleContras")
+                  : isReceipt
+                    ? t("banking:list.empty.titleReceipts")
+                    : t("banking:list.empty.titlePayments")
+            }
+            description={
+              hasFilters
+                ? t("banking:list.empty.noMatchBody")
+                : isContra
+                  ? t("banking:list.empty.bodyContras")
+                  : isReceipt
+                    ? t("banking:list.empty.bodyReceipts")
+                    : t("banking:list.empty.bodyPayments")
+            }
+            action={
+              hasFilters ? (
+                <Button
+                  type="button"
+                  variant="secondary"
+                  onClick={params.clearFilters}
+                >
+                  {t("common:actions.clearFilters")}
+                </Button>
+              ) : (
+                <Can permission="banking.create">
+                  <Button asChild variant="secondary">
+                    <Link to={newBankingPath(kind)}>{newLabel}</Link>
+                  </Button>
+                </Can>
+              )
+            }
+          />
+        }
+        error={
+          query.error ? (
+            <ReportErrorState
+              error={query.error}
+              onRetry={() => void query.refetch()}
+              what={whatLabel}
+            />
+          ) : undefined
+        }
         search={{
           value: params.searchInput,
           onChange: params.setSearchInput,
           placeholder: t("banking:list.searchPlaceholder"),
         }}
-        chips={chips}
-        onClearAll={params.clearFilters}
+        filters={{
+          fields: filterFields,
+          values: params.filters,
+          onApply: params.setFilters,
+          onClear: params.clearFilters,
+        }}
         resultCount={
           query.data
             ? t("banking:list.resultCount", { count: query.data.total })
             : undefined
         }
-      >
-        <Select
-          aria-label={t("banking:list.filter.status")}
-          options={statusOptions}
-          value={status ?? ALL}
-          onValueChange={(v) =>
-            params.setFilter("status", v === ALL ? null : v)
-          }
-          className="w-full md:w-40"
-        />
-        <Select
-          aria-label={t("banking:list.filter.review")}
-          options={reviewOptions}
-          value={reviewState ?? ALL}
-          onValueChange={(v) =>
-            params.setFilter("reviewState", v === ALL ? null : v)
-          }
-          className="w-full md:w-44"
-        />
-        <Select
-          aria-label={t("banking:list.filter.mode")}
-          options={modeOptions}
-          value={instrument ?? ALL}
-          onValueChange={(v) =>
-            params.setFilter("instrument", v === ALL ? null : v)
-          }
-          className="w-full md:w-40"
-        />
-        <Select
-          aria-label={
-            isContra
-              ? t("banking:contra.filterLedger")
-              : t("banking:list.filter.bank")
-          }
-          options={bankOptions}
-          value={cashBankLedgerId ?? ALL}
-          onValueChange={(v) =>
-            params.setFilter("cashBankLedgerId", v === ALL ? null : v)
-          }
-          className="w-full md:w-48"
-        />
-        {isContra ? null : (
-          <BankingCounterpartyCombobox
-            value={partyValue}
-            onChange={(v) => {
-              setPicked(v);
-              params.setFilter("partyId", v?.kind === "party" ? v.id : null);
-            }}
-            placeholder={t("banking:list.filter.party")}
-            aria-label={t("banking:list.filter.party")}
-            clearable
-            className="w-full md:w-56"
-          />
-        )}
-        <DateRangePicker
-          label={t("banking:list.filter.dates")}
-          from={dateFrom ?? null}
-          to={dateTo ?? null}
-          onChange={(range) => params.setFilters({ dateFrom: range.from, dateTo: range.to })}
-        />
-        {isReceipt ? (
-          <Button
-            type="button"
-            variant={onAccountOnly ? "secondary" : "outline"}
-            aria-pressed={onAccountOnly}
-            onClick={() =>
-              params.setFilter("onAccount", onAccountOnly ? null : "true")
-            }
-          >
-            {t("banking:list.filter.onAccountOnly")}
-          </Button>
-        ) : null}
-      </FilterBar>
-
-      {query.error ? (
-        <ReportErrorState
-          error={query.error}
-          onRetry={() => void query.refetch()}
-          what={whatLabel}
-        />
-      ) : (
-        <FadeIn className="flex flex-col gap-3">
-          <DataTable
-            columns={shownColumns}
-            data={rows}
-            loading={query.isLoading}
-            sort={params.sort}
-            onSortChange={params.setSort}
-            getRowId={(row) => row.id}
-            tableId={`banking.${kind}`}
-            columnChooser
-            {...(rows.length
-              ? {
-                  totals: {
-                    label: t("banking:list.pageTotal"),
-                    cells: {
-                      amount: formatMoney(sumMoney(rows.map((r) => r.amount))),
-                    },
-                  },
-                }
-              : {})}
-            onRowClick={(row) =>
-              void navigate(bankingDocumentPath(kind, row.id))
-            }
-            rowClassName={(row) =>
-              row.id === changedId && flash
-                ? flash === "changed"
-                  ? rowChangedClass
-                  : rowSettledClass
-                : undefined
-            }
-            emptyState={
-              <EmptyState
-                variant={hasFilters ? "search" : "page"}
-                title={
-                  hasFilters
-                    ? t("banking:list.empty.noMatch")
-                    : isContra
-                      ? t("banking:list.empty.titleContras")
-                      : isReceipt
-                        ? t("banking:list.empty.titleReceipts")
-                        : t("banking:list.empty.titlePayments")
-                }
-                description={
-                  hasFilters
-                    ? t("banking:list.empty.noMatchBody")
-                    : isContra
-                      ? t("banking:list.empty.bodyContras")
-                      : isReceipt
-                        ? t("banking:list.empty.bodyReceipts")
-                        : t("banking:list.empty.bodyPayments")
-                }
-                action={
-                  hasFilters ? (
-                    <Button
-                      type="button"
-                      variant="secondary"
-                      onClick={params.clearFilters}
-                    >
-                      {t("common:actions.clearFilters")}
-                    </Button>
-                  ) : (
-                    <Can permission="banking.create">
-                      <Button asChild variant="secondary">
-                        <Link to={newBankingPath(kind)}>{newLabel}</Link>
-                      </Button>
-                    </Can>
-                  )
-                }
-              />
-            }
-          />
-          {query.data ? (
-            <Pagination
-              page={query.data.page}
-              pageSize={query.data.pageSize}
-              total={query.data.total}
-              totalPages={query.data.totalPages}
-              onPageChange={params.setPage}
-              onPageSizeChange={params.setPageSize}
-            />
-          ) : null}
-        </FadeIn>
-      )}
+        pagination={tablePages(query.data, params)}
+      />
     </div>
   );
 }

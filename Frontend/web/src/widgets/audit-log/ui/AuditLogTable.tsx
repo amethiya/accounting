@@ -5,21 +5,16 @@ import { useMemo } from 'react';
 import { AuditActionLabel, auditSummaryParts, formatAuditTime, useAuditLabels } from '../../../entities/audit-entry/index.js';
 import { useAppTranslation } from '../../../shared/i18n/index.js';
 import { DataTable } from '../../../shared/ui/index.js';
-import type { SortState } from '../../../shared/ui/index.js';
+import type { TableControls } from '../../../shared/ui/index.js';
 
-export interface AuditLogTableProps {
+export interface AuditLogTableProps extends TableControls {
   rows: readonly AuditEntryView[];
   loading: boolean;
   onOpen: (entry: AuditEntryView) => void;
-  emptyState: React.ReactNode;
-  /** Dims the rows while the next page loads. */
-  refreshing?: boolean;
 }
 
-const NO_SORT = (_next: SortState | null): void => undefined;
-
-/** The paged table (D3). Server order only (newest first), so no column sorts. Below md the table becomes cards. */
-export function AuditLogTable({ rows, loading, onOpen, emptyState, refreshing }: AuditLogTableProps) {
+/** The paged table (D3). Server order only (newest first), so no column sorts. */
+export function AuditLogTable({ rows, loading, onOpen, ...controls }: AuditLogTableProps) {
   const { t, i18n } = useAppTranslation('audit');
   const labels = useAuditLabels();
   const language = i18n.language;
@@ -99,17 +94,13 @@ export function AuditLogTable({ rows, loading, onOpen, emptyState, refreshing }:
   );
 
   return (
-    <div className={`transition-opacity duration-fast ease-standard ${refreshing ? 'opacity-60' : ''}`} aria-busy={refreshing || loading}>
-      <DataTable<AuditEntryView>
-        columns={columns}
-        data={[...rows]}
-        loading={loading}
-        sort={null}
-        onSortChange={NO_SORT}
-        onRowClick={onOpen}
-        getRowId={(row) => row.id}
-        emptyState={emptyState}
-      />
-    </div>
+    <DataTable<AuditEntryView>
+      {...controls}
+      columns={columns}
+      data={[...rows]}
+      loading={loading}
+      onRowClick={onOpen}
+      getRowId={(row) => row.id}
+    />
   );
 }

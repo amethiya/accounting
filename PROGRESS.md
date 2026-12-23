@@ -26,6 +26,7 @@ Full history: `docs/progress-history.md` · Ticket-level events: `docs/build-log
 - M50 Public website (`Frontend/site`), demo-request API and admin page: T-5001 to T-5003, built with tests 2026-12-23, awaiting review in the combined pull request. Pending: what each plan includes, final name, legal check, hosting.
 - M50 Public website (`Frontend/site`), demo-request API and admin page: T-5001 to T-5003, built with tests 2026-12-23, awaiting review in the combined pull request. Pending: final name, legal check, hosting.
 - M42 Customer portal, T-5501: customer logins, papers inbox, simple customer home; built with tests 2026-12-23 (migration 0077), tried in a browser, awaiting review.
+- M15 and M12, T-5701 to T-5703: sales and purchases from Excel, online shop sales, draft bills from GSTR-2B; built with tests 2026-12-23 (migrations 0086, 0087), tried in a browser, awaiting review. Waiting for real files from the shops.
 
 ## In progress
 - M16 Alerts and email copies, step 26 (T-2601): built, no reviewer verdict yet. Real email waits for a mail provider.

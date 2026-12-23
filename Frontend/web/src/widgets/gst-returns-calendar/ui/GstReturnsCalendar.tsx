@@ -7,7 +7,20 @@ import { Link } from 'react-router-dom';
 import { GstReturnStatusChip, availableFinancialYears, fyLabel, fyStartOf, periodRoute, useGstReturns } from '../../../entities/gst/index.js';
 import { useGstTranslation } from '../../../shared/i18n/index.js';
 import { formatDate, todayIso } from '../../../shared/lib/dates.js';
-import { ApiErrorState, SectionCard, Select, Skeleton, Tooltip, cn } from '../../../shared/ui/index.js';
+import {
+  ApiErrorState,
+  cn,
+  SectionCard,
+  Select,
+  Skeleton,
+  Table,
+  TableBody,
+  TableCell,
+  TableColumn,
+  TableHeader,
+  TableRow,
+  Tooltip,
+} from '../../../shared/ui/index.js';
 
 export interface GstReturnsCalendarProps {
   /** The period the centre is showing; its financial year is the one the calendar opens on. */
@@ -81,35 +94,35 @@ export function GstReturnsCalendar({ period }: GstReturnsCalendarProps) {
           <Skeleton className="h-10 w-full" />
         </div>
       ) : (
-        <table className="w-full table-fixed text-sm">
+        <Table bare maxHeight="none" className="table-fixed">
           <caption className="sr-only">{t('gst:calendar.title')}</caption>
-          <thead className="bg-header text-xs font-semibold text-header-foreground">
+          <TableHeader>
             <tr>
-              <th scope="col" className="w-[28%] px-3 py-2 text-left font-medium">{t('gst:calendar.period')}</th>
-              <th scope="col" className="px-2 py-2 text-left font-medium">{t('gst:cards.gstr1.title')}</th>
-              <th scope="col" className="px-2 py-2 text-left font-medium">{t('gst:cards.gstr3b.title')}</th>
+              <TableColumn className="w-[28%]">{t('gst:calendar.period')}</TableColumn>
+              <TableColumn>{t('gst:cards.gstr1.title')}</TableColumn>
+              <TableColumn>{t('gst:cards.gstr3b.title')}</TableColumn>
             </tr>
-          </thead>
-          <tbody className="divide-y divide-border">
+          </TableHeader>
+          <TableBody>
             {query.data.periods.map((row) => {
               const allowed = isPeriodAllowed(row.period, today);
               const current = row.period === period;
               return (
-                <tr key={row.period} className={cn(current && 'bg-primary-subtle')}>
-                  <th scope="row" className="px-3 py-2 text-left align-top font-medium text-text">
+                <TableRow key={row.period} tone={current ? 'primary' : undefined}>
+                  <TableCell rowHeader className="align-top font-medium">
                     {row.label}
-                  </th>
-                  <td className="px-2 py-1.5 align-top">
+                  </TableCell>
+                  <TableCell className="align-top">
                     <Cell view={row.gstr1} to={periodRoute('/gst/gstr1', row.period)} enabled={allowed} />
-                  </td>
-                  <td className="px-2 py-1.5 align-top">
+                  </TableCell>
+                  <TableCell className="align-top">
                     <Cell view={row.gstr3b} to={periodRoute('/gst/gstr3b', row.period)} enabled={allowed} />
-                  </td>
-                </tr>
+                  </TableCell>
+                </TableRow>
               );
             })}
-          </tbody>
-        </table>
+          </TableBody>
+        </Table>
       )}
     </SectionCard>
   );

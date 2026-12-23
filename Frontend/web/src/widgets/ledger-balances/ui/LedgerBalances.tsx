@@ -5,9 +5,20 @@ import type { LedgerBalancesParams } from '../../../shared/api/accountingReports
 import { enumLabel, useAccountingTranslation } from '../../../shared/i18n/index.js';
 import { formatDate } from '../../../shared/lib/dates.js';
 import { formatDrCr } from '../../../shared/lib/money.js';
-import { ReportScroll } from '../../../shared/lib/ReportScroll.js';
-import { REPORT_NUM, REPORT_ROW, REPORT_TABLE, REPORT_TH, REPORT_TH_STICKY, REPORT_THEAD } from '../../../shared/lib/reportTable.js';
-import { Badge, EmptyState, FadeIn, Pagination, ReportErrorState, Skeleton } from '../../../shared/ui/index.js';
+import {
+  Badge,
+  EmptyState,
+  FadeIn,
+  Pagination,
+  ReportErrorState,
+  Skeleton,
+  Table,
+  TableBody,
+  TableCell,
+  TableColumn,
+  TableHeader,
+  TableRow,
+} from '../../../shared/ui/index.js';
 
 export interface LedgerBalancesProps {
   params: LedgerBalancesParams;
@@ -45,46 +56,44 @@ export function LedgerBalances({ params, statementFrom, onPageChange, onPageSize
 
   return (
     <FadeIn className="flex flex-col gap-3">
-      <ReportScroll>
-        <table className={`${REPORT_TABLE} min-w-[34rem]`}>
-          <caption className="sr-only">{t('accounting:ledgers.caption', { date: formatDate(params.asOf) })}</caption>
-          <thead className={REPORT_THEAD}>
-            <tr>
-              <th scope="col" className={`${REPORT_TH_STICKY} text-left`}>
-                {t('accounting:trialBalance.col.ledger')}
-              </th>
-              <th scope="col" className={`${REPORT_TH} text-left`}>
-                {t('accounting:trialBalance.col.group')}
-              </th>
-              <th scope="col" className={`${REPORT_TH} text-left`}>
-                {t('accounting:ledgers.col.nature')}
-              </th>
-              <th scope="col" className={`${REPORT_TH} w-44 text-right`}>
-                {t('accounting:ledgers.col.balance')}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {data.map((row) => (
-              <tr key={row.ledgerId} className={REPORT_ROW}>
-                <th scope="row" className="sticky left-0 z-[1] bg-surface px-3 py-2 text-left font-normal">
-                  <Link
-                    to={`/accounting/ledgers/${row.ledgerId}?dateFrom=${statementFrom}&dateTo=${params.asOf}`}
-                    className={LINK_CLASS}
-                  >
-                    {row.name}
-                  </Link>
-                </th>
-                <td className="px-3 py-2 text-text-muted">{row.groupName}</td>
-                <td className="px-3 py-2">
-                  <Badge variant="neutral">{enumLabel(t, 'ledgerNature', row.nature)}</Badge>
-                </td>
-                <td className={`${REPORT_NUM} font-medium`}>{formatDrCr(row.balance.amount, row.balance.side)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </ReportScroll>
+      <Table maxHeight="fit" className="min-w-[34rem]">
+        <caption className="sr-only">{t('accounting:ledgers.caption', { date: formatDate(params.asOf) })}</caption>
+        <TableHeader>
+          <tr>
+            <TableColumn sticky="first">
+              {t('accounting:trialBalance.col.ledger')}
+            </TableColumn>
+            <TableColumn>
+              {t('accounting:trialBalance.col.group')}
+            </TableColumn>
+            <TableColumn>
+              {t('accounting:ledgers.col.nature')}
+            </TableColumn>
+            <TableColumn align="right" className="w-44">
+              {t('accounting:ledgers.col.balance')}
+            </TableColumn>
+          </tr>
+        </TableHeader>
+        <TableBody>
+          {data.map((row) => (
+            <TableRow key={row.ledgerId}>
+              <TableCell sticky="first" rowHeader>
+                <Link
+                  to={`/accounting/ledgers/${row.ledgerId}?dateFrom=${statementFrom}&dateTo=${params.asOf}`}
+                  className={LINK_CLASS}
+                >
+                  {row.name}
+                </Link>
+              </TableCell>
+              <TableCell className="text-text-muted">{row.groupName}</TableCell>
+              <TableCell>
+                <Badge variant="neutral">{enumLabel(t, 'ledgerNature', row.nature)}</Badge>
+              </TableCell>
+              <TableCell kind="money" className="font-medium">{formatDrCr(row.balance.amount, row.balance.side)}</TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
       <Pagination
         page={page}
         pageSize={pageSize}

@@ -240,8 +240,6 @@ export function GstRulesPage() {
           columns={uqcColumns}
           data={uqcRows}
           loading={uqcQuery.isLoading}
-          sort={null}
-          onSortChange={() => undefined}
           getRowId={(c) => c.code}
           maxHeight="24rem"
           emptyState={<EmptyState variant="inline" icon={Ruler} title={t('gstRules:uqc.empty')} />}

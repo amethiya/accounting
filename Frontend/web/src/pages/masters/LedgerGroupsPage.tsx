@@ -14,7 +14,7 @@ import type { MasterStatusFilter } from '../../shared/hooks/useListQueryParams.j
 import { usePanelParam } from '../../shared/hooks/usePanelParam.js';
 import { enumLabel, useMastersTranslation } from '../../shared/i18n/index.js';
 import { withDefined } from '../../shared/lib/optional-props.js';
-import { Alert, Button, Can, FilterBar, PageHeader, SegmentedControl, Select } from '../../shared/ui/index.js';
+import { Alert, Button, Can, PageHeader, SegmentedControl, TableToolbar } from '../../shared/ui/index.js';
 import { LedgerGroupTree } from '../../widgets/ledger-group-tree/index.js';
 import { MasterDetailPanel } from '../../widgets/master-detail-panel/index.js';
 import { MastersErrorState } from '../../widgets/masters-list/index.js';
@@ -33,10 +33,6 @@ export function LedgerGroupsPage() {
       { value: 'active', label: enumLabel(t, 'masterStatusValue', 'active') },
       { value: 'inactive', label: enumLabel(t, 'masterStatusValue', 'inactive') },
     ],
-    [t],
-  );
-  const natureFilterOptions = useMemo(
-    () => [{ value: 'all', label: t('masters:ledgerGroup.list.filter.allNatures') }, ...natureOptions(t)],
     [t],
   );
   const listParams = useListQueryParams({ allowedSortKeys: [], filterKeys: ['nature'] });
@@ -87,23 +83,34 @@ export function LedgerGroupsPage() {
         />
       ) : null}
 
-      <FilterBar
-        search={{ value: listParams.searchInput, onChange: listParams.setSearchInput, placeholder: t('masters:ledgerGroup.list.searchPlaceholder') }}
-      >
-        <SegmentedControl
-          aria-label={t('masters:common.filter.status.label')}
-          options={statusOptions}
-          value={listParams.status}
-          onValueChange={(v) => listParams.setStatus(v as MasterStatusFilter)}
-        />
-        <Select
-          aria-label={t('masters:ledgerGroup.field.nature.label')}
-          className="w-40"
-          options={natureFilterOptions}
-          value={natureFilter ?? 'all'}
-          onValueChange={(v) => listParams.setFilter('nature', v === 'all' ? null : v)}
-        />
-      </FilterBar>
+      <TableToolbar
+        search={{
+          value: listParams.searchInput,
+          onChange: listParams.setSearchInput,
+          placeholder: t('masters:ledgerGroup.list.searchPlaceholder'),
+        }}
+        filters={{
+          fields: [
+            {
+              type: 'select',
+              name: 'nature',
+              label: t('masters:ledgerGroup.field.nature.label'),
+              placeholder: t('masters:ledgerGroup.list.filter.allNatures'),
+              options: natureOptions(t),
+            },
+          ],
+          values: listParams.filters,
+          onApply: listParams.setFilters,
+        }}
+        start={
+          <SegmentedControl
+            aria-label={t('masters:common.filter.status.label')}
+            options={statusOptions}
+            value={listParams.status}
+            onValueChange={(v) => listParams.setStatus(v as MasterStatusFilter)}
+          />
+        }
+      />
 
       <LedgerGroupTree
         groups={groups}

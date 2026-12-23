@@ -4,7 +4,7 @@ import { htmlLang, useBookImportTranslation } from '../../../shared/i18n/index.j
 import { formatMonth } from '../../../shared/lib/dates.js';
 import { formatCount } from '../../../shared/lib/format-count.js';
 import { compareMoney, formatMoney, subMoney, sumMoney } from '../../../shared/lib/money.js';
-import { REPORT_NUM, REPORT_TABLE, REPORT_TH, REPORT_THEAD, REPORT_WRAP } from '../../../shared/lib/reportTable.js';
+import { Table, TableBody, TableCell, TableColumn, TableHeader, TableRow } from '../../../shared/ui/index.js';
 
 type Heads = ShopImportSummary['months'][number]['sales'];
 const taxOf = (h: Heads): string => sumMoney([h.igst, h.cgst, h.sgst, h.cess]);
@@ -15,31 +15,28 @@ export function DocumentTotals({ documents }: { documents: NonNullable<BookImpor
   const rows = (['sales', 'purchases'] as const).filter((side) => documents[side].count > 0);
   if (rows.length === 0) return null;
   return (
-    <div className={REPORT_WRAP}>
-      <table className={REPORT_TABLE}>
-        <caption className="sr-only">{t('bookImport:preview.title')}</caption>
-        <thead className={REPORT_THEAD}>
+    <Table aria-label={t('bookImport:preview.title')}>
+        <TableHeader>
           <tr>
-            <th scope="col" className={`${REPORT_TH} text-left`}>{t('bookImport:preview.side')}</th>
-            <th scope="col" className={`${REPORT_TH} text-right`}>{t('bookImport:preview.number')}</th>
-            <th scope="col" className={`${REPORT_TH} text-right`}>{t('bookImport:preview.taxable')}</th>
-            <th scope="col" className={`${REPORT_TH} text-right`}>{t('bookImport:preview.tax')}</th>
-            <th scope="col" className={`${REPORT_TH} text-right`}>{t('bookImport:preview.total')}</th>
+            <TableColumn>{t('bookImport:preview.side')}</TableColumn>
+            <TableColumn align="right">{t('bookImport:preview.number')}</TableColumn>
+            <TableColumn align="right">{t('bookImport:preview.taxable')}</TableColumn>
+            <TableColumn align="right">{t('bookImport:preview.tax')}</TableColumn>
+            <TableColumn align="right">{t('bookImport:preview.total')}</TableColumn>
           </tr>
-        </thead>
-        <tbody>
+        </TableHeader>
+        <TableBody>
           {rows.map((side) => (
-            <tr key={side} className="border-t border-border">
-              <th scope="row" className="px-3 py-2 text-left font-medium text-text">{t(`bookImport:preview.${side}`)}</th>
-              <td className={REPORT_NUM}>{formatCount(documents[side].count)}</td>
-              <td className={REPORT_NUM}>{formatMoney(documents[side].taxable)}</td>
-              <td className={REPORT_NUM}>{formatMoney(documents[side].tax)}</td>
-              <td className={REPORT_NUM}>{formatMoney(documents[side].total)}</td>
-            </tr>
+            <TableRow key={side}>
+              <TableCell rowHeader>{t(`bookImport:preview.${side}`)}</TableCell>
+              <TableCell kind="money">{formatCount(documents[side].count)}</TableCell>
+              <TableCell kind="money">{formatMoney(documents[side].taxable)}</TableCell>
+              <TableCell kind="money">{formatMoney(documents[side].tax)}</TableCell>
+              <TableCell kind="money">{formatMoney(documents[side].total)}</TableCell>
+            </TableRow>
           ))}
-        </tbody>
-      </table>
-    </div>
+        </TableBody>
+      </Table>
   );
 }
 
@@ -50,39 +47,36 @@ export function ShopMonths({ shop }: { shop: ShopImportSummary }) {
   return (
     <div className="flex flex-col gap-2">
       <h4 className="text-sm font-semibold text-text">{t('bookImport:shop.months')}</h4>
-      <div className={REPORT_WRAP}>
-        <table className={REPORT_TABLE}>
-          <caption className="sr-only">{t('bookImport:shop.months')}</caption>
-          <thead className={REPORT_THEAD}>
+      <Table aria-label={t('bookImport:shop.months')}>
+          <TableHeader>
             <tr>
-              <th scope="col" className={`${REPORT_TH} text-left`}>{t('bookImport:shop.month')}</th>
-              <th scope="col" className={`${REPORT_TH} text-right`}>{t('bookImport:shop.sold')}</th>
-              <th scope="col" className={`${REPORT_TH} text-right`}>{t('bookImport:shop.returned')}</th>
-              <th scope="col" className={`${REPORT_TH} text-right`}>{t('bookImport:shop.taxable')}</th>
-              <th scope="col" className={`${REPORT_TH} text-right`}>{t('bookImport:shop.tax')}</th>
-              <th scope="col" className={`${REPORT_TH} text-right`}>{t('bookImport:shop.net')}</th>
+              <TableColumn>{t('bookImport:shop.month')}</TableColumn>
+              <TableColumn align="right">{t('bookImport:shop.sold')}</TableColumn>
+              <TableColumn align="right">{t('bookImport:shop.returned')}</TableColumn>
+              <TableColumn align="right">{t('bookImport:shop.taxable')}</TableColumn>
+              <TableColumn align="right">{t('bookImport:shop.tax')}</TableColumn>
+              <TableColumn align="right">{t('bookImport:shop.net')}</TableColumn>
             </tr>
-          </thead>
-          <tbody>
+          </TableHeader>
+          <TableBody>
             {shop.months.map((m) => (
-              <tr key={m.month} className="border-t border-border">
-                <th scope="row" className="px-3 py-2 text-left font-medium text-text">{formatMonth(m.month, htmlLang(i18n.language))}</th>
-                <td className={REPORT_NUM}>
+              <TableRow key={m.month}>
+                <TableCell rowHeader>{formatMonth(m.month, htmlLang(i18n.language))}</TableCell>
+                <TableCell kind="money">
                   {formatMoney(m.sales.taxable)}
                   <span className="block text-xs text-text-muted">{t('bookImport:shop.count', { count: m.invoices })}</span>
-                </td>
-                <td className={REPORT_NUM}>
+                </TableCell>
+                <TableCell kind="money">
                   {formatMoney(m.returned.taxable)}
                   <span className="block text-xs text-text-muted">{t('bookImport:shop.returns', { count: m.returns })}</span>
-                </td>
-                <td className={REPORT_NUM}>{formatMoney(subMoney(m.sales.taxable, m.returned.taxable))}</td>
-                <td className={REPORT_NUM}>{formatMoney(subMoney(taxOf(m.sales), taxOf(m.returned)))}</td>
-                <td className={REPORT_NUM}>{formatMoney(m.net)}</td>
-              </tr>
+                </TableCell>
+                <TableCell kind="money">{formatMoney(subMoney(m.sales.taxable, m.returned.taxable))}</TableCell>
+                <TableCell kind="money">{formatMoney(subMoney(taxOf(m.sales), taxOf(m.returned)))}</TableCell>
+                <TableCell kind="money">{formatMoney(m.net)}</TableCell>
+              </TableRow>
             ))}
-          </tbody>
-        </table>
-      </div>
+          </TableBody>
+        </Table>
       {compareMoney(shop.tcs, '0.00') !== 0 ? <p className="text-sm text-text-muted">{t('bookImport:shop.tcs', { amount: formatMoney(shop.tcs) })}</p> : null}
     </div>
   );

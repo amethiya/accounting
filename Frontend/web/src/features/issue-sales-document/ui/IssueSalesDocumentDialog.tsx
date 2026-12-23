@@ -8,7 +8,22 @@ import type { SalesOrderLikeType } from '../../../shared/api/sales.js';
 import { translateApiError, useSalesTranslation } from '../../../shared/i18n/index.js';
 import { formatDate } from '../../../shared/lib/dates.js';
 import { formatMoney, formatQuantity } from '../../../shared/lib/money.js';
-import { Alert, Button, Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '../../../shared/ui/index.js';
+import {
+  Alert,
+  Button,
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  Table,
+  TableBody,
+  TableCell,
+  TableColumn,
+  TableHeader,
+  TableRow,
+} from '../../../shared/ui/index.js';
 
 export interface IssueSalesDocumentDialogProps {
   open: boolean;
@@ -91,34 +106,32 @@ export function IssueSalesDocumentDialog({ open, onOpenChange, type, doc, warnin
           <section aria-label={t('sales:confirmIssue.stockTitle')} className="flex flex-col gap-1">
             <p className="text-sm font-medium text-text">{t('sales:confirmIssue.stockTitle')}</p>
             <p className="text-xs text-text-muted">{t('sales:confirmIssue.stockBody')}</p>
-            <div className="overflow-x-auto rounded-md border border-border bg-surface">
-              <table className="w-full border-collapse text-sm">
-                <thead className="bg-header text-xs font-semibold text-header-foreground">
-                  <tr>
-                    <th scope="col" className="px-2 py-1 text-left font-medium">
-                      {t('sales:confirmIssue.item')}
-                    </th>
-                    <th scope="col" className="px-2 py-1 text-left font-medium">
-                      {t('sales:confirmIssue.godown')}
-                    </th>
-                    <th scope="col" className="px-2 py-1 text-right font-medium">
-                      {t('sales:confirmIssue.quantity')}
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {stockLines.map((line) => (
-                    <tr key={line.id} className="border-t border-border">
-                      <td className="px-2 py-1">{line.item.name}</td>
-                      <td className="px-2 py-1 text-text-muted">{(line.godown ?? doc.godown)?.name ?? '—'}</td>
-                      <td className="px-2 py-1 text-right tabular-nums">
-                        {formatQuantity(line.quantity ?? '0')} {line.item.unit}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <Table density="compact" maxHeight="none">
+              <TableHeader>
+                <tr>
+                  <TableColumn>
+                    {t('sales:confirmIssue.item')}
+                  </TableColumn>
+                  <TableColumn>
+                    {t('sales:confirmIssue.godown')}
+                  </TableColumn>
+                  <TableColumn align="right">
+                    {t('sales:confirmIssue.quantity')}
+                  </TableColumn>
+                </tr>
+              </TableHeader>
+              <TableBody>
+                {stockLines.map((line) => (
+                  <TableRow key={line.id}>
+                    <TableCell>{line.item.name}</TableCell>
+                    <TableCell className="text-text-muted">{(line.godown ?? doc.godown)?.name ?? '—'}</TableCell>
+                    <TableCell kind="money">
+                      {formatQuantity(line.quantity ?? '0')} {line.item.unit}
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
           </section>
         ) : null}
 

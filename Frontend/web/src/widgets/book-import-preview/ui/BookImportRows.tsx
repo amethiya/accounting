@@ -9,7 +9,23 @@ import type { BookImportT } from '../../../shared/i18n/index.js';
 import { formatDate, isIsoDate } from '../../../shared/lib/dates.js';
 import { formatCount } from '../../../shared/lib/format-count.js';
 import { formatDrCr, formatMoney, formatPercent, formatQuantity } from '../../../shared/lib/money.js';
-import { ApiErrorState, EmptyState, Pagination, SearchInput, SectionCard, SegmentedControl, Skeleton, StatusChip, cn } from '../../../shared/ui/index.js';
+import {
+  ApiErrorState,
+  cn,
+  EmptyState,
+  Pagination,
+  SearchInput,
+  SectionCard,
+  SegmentedControl,
+  Skeleton,
+  StatusChip,
+  Table,
+  TableBody,
+  TableCell,
+  TableColumn,
+  TableHeader,
+  TableRow,
+} from '../../../shared/ui/index.js';
 
 const SHOW = ['all', 'errors', 'warnings'] as const;
 type Show = (typeof SHOW)[number];
@@ -70,55 +86,53 @@ function Row({ row }: { row: BookImportRowView }) {
       {row.lines.length > 0 ? (
         <details className="text-sm">
           <summary className="cursor-pointer text-primary">{t('bookImport:rows.lines')}</summary>
-          <table className="mt-1 w-full max-w-xl text-left">
-            <thead className="text-xs text-text-muted">
+          <Table bare maxHeight="none" className="mt-1 max-w-xl">
+            <TableHeader>
               <tr>
-                <th scope="col" className="py-1 font-medium">{t('bookImport:rows.account')}</th>
-                <th scope="col" className="py-1 text-right font-medium">{t('bookImport:rows.debit')}</th>
-                <th scope="col" className="py-1 text-right font-medium">{t('bookImport:rows.credit')}</th>
+                <TableColumn>{t('bookImport:rows.account')}</TableColumn>
+                <TableColumn align="right">{t('bookImport:rows.debit')}</TableColumn>
+                <TableColumn align="right">{t('bookImport:rows.credit')}</TableColumn>
               </tr>
-            </thead>
-            <tbody>
+            </TableHeader>
+            <TableBody>
               {row.lines.map((line, i) => (
-                <tr key={i} className="border-t border-border">
-                  <td className="py-1 text-text">{line.account}</td>
-                  <td className="py-1 text-right tabular-nums text-text">{Number(line.debit) === 0 ? '' : formatMoney(line.debit)}</td>
-                  <td className="py-1 text-right tabular-nums text-text">{Number(line.credit) === 0 ? '' : formatMoney(line.credit)}</td>
-                </tr>
+                <TableRow key={i}>
+                  <TableCell>{line.account}</TableCell>
+                  <TableCell kind="money">{Number(line.debit) === 0 ? '' : formatMoney(line.debit)}</TableCell>
+                  <TableCell kind="money">{Number(line.credit) === 0 ? '' : formatMoney(line.credit)}</TableCell>
+                </TableRow>
               ))}
-            </tbody>
-          </table>
+            </TableBody>
+          </Table>
         </details>
       ) : null}
       {row.items.length > 0 ? (
         <details className="text-sm">
           <summary className="cursor-pointer text-primary">{t('bookImport:rows.items')}</summary>
-          <div className="mt-1 overflow-x-auto">
-            <table className="w-full max-w-3xl text-left">
-              <thead className="text-xs text-text-muted">
+          <Table bare maxHeight="none" className="mt-1 max-w-3xl">
+              <TableHeader>
                 <tr>
-                  <th scope="col" className="py-1 pr-3 font-medium">{t('bookImport:rows.item')}</th>
-                  <th scope="col" className="py-1 pr-3 font-medium">{t('bookImport:rows.hsn')}</th>
-                  <th scope="col" className="py-1 pr-3 text-right font-medium">{t('bookImport:rows.quantity')}</th>
-                  <th scope="col" className="py-1 pr-3 text-right font-medium">{t('bookImport:rows.rate')}</th>
-                  <th scope="col" className="py-1 pr-3 text-right font-medium">{t('bookImport:rows.taxable')}</th>
-                  <th scope="col" className="py-1 text-right font-medium">{t('bookImport:rows.tax')}</th>
+                  <TableColumn>{t('bookImport:rows.item')}</TableColumn>
+                  <TableColumn>{t('bookImport:rows.hsn')}</TableColumn>
+                  <TableColumn align="right">{t('bookImport:rows.quantity')}</TableColumn>
+                  <TableColumn align="right">{t('bookImport:rows.rate')}</TableColumn>
+                  <TableColumn align="right">{t('bookImport:rows.taxable')}</TableColumn>
+                  <TableColumn align="right">{t('bookImport:rows.tax')}</TableColumn>
                 </tr>
-              </thead>
-              <tbody>
+              </TableHeader>
+              <TableBody>
                 {row.items.map((line, i) => (
-                  <tr key={i} className="border-t border-border">
-                    <td className="py-1 pr-3 text-text">{line.item}</td>
-                    <td className="py-1 pr-3 tabular-nums text-text">{line.hsn ?? '—'}</td>
-                    <td className="py-1 pr-3 text-right tabular-nums text-text">{formatQuantity(line.quantity)}</td>
-                    <td className="py-1 pr-3 text-right tabular-nums text-text">{formatPercent(line.gstRate)}</td>
-                    <td className="py-1 pr-3 text-right tabular-nums text-text">{formatMoney(line.taxable)}</td>
-                    <td className="py-1 text-right tabular-nums text-text">{formatMoney(line.tax)}</td>
-                  </tr>
+                  <TableRow key={i}>
+                    <TableCell>{line.item}</TableCell>
+                    <TableCell>{line.hsn ?? '—'}</TableCell>
+                    <TableCell kind="money">{formatQuantity(line.quantity)}</TableCell>
+                    <TableCell kind="money">{formatPercent(line.gstRate)}</TableCell>
+                    <TableCell kind="money">{formatMoney(line.taxable)}</TableCell>
+                    <TableCell kind="money">{formatMoney(line.tax)}</TableCell>
+                  </TableRow>
                 ))}
-              </tbody>
-            </table>
-          </div>
+              </TableBody>
+            </Table>
         </details>
       ) : null}
     </li>

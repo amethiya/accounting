@@ -1,10 +1,12 @@
+import type { Paginated } from '@books/shared';
+import type { UseQueryResult } from '@tanstack/react-query';
 import type { ColumnDef } from '@tanstack/react-table';
 import { Plus } from 'lucide-react';
-import type { ReactNode } from 'react';
 
-import type { ListSort, MasterStatusFilter } from '../../shared/hooks/useListQueryParams.js';
+import type { MasterStatusFilter, UseListQueryParamsResult } from '../../shared/hooks/useListQueryParams.js';
 import { enumLabel, useMastersTranslation } from '../../shared/i18n/index.js';
-import { ApiErrorState, Button, CanAny, DataTable, EmptyState, FilterBar, PageHeader, Pagination, SegmentedControl } from '../../shared/ui/index.js';
+import { ApiErrorState, Button, CanAny, DataTable, EmptyState, PageHeader, SegmentedControl, tablePages } from '../../shared/ui/index.js';
+import type { FilterField } from '../../shared/ui/index.js';
 
 const DEFAULT_CREATE_PERMISSIONS: readonly string[] = ['masters.create'];
 
@@ -14,31 +16,12 @@ export interface MastersListViewProps<T> {
   tableId: string;
   rows: T[];
   getRowId: (row: T) => string;
-  loading: boolean;
-  error: unknown;
-  onRetry: () => void;
-
-  sort: ListSort | null;
-  onSortChange: (sort: ListSort | null) => void;
-
-  page: number;
-  pageSize: number;
-  total: number;
-  totalPages: number;
-  onPageChange: (page: number) => void;
-  onPageSizeChange: (pageSize: number) => void;
-
-  searchInput: string;
-  onSearchChange: (value: string) => void;
-  committedSearch: string;
-
-  status: MasterStatusFilter;
-  onStatusChange: (status: MasterStatusFilter) => void;
-
-  /** Resource-specific filter controls (a `Select`/`Combobox`), rendered after the status control. */
-  filters?: ReactNode;
-  hasActiveFilters: boolean;
-  onClearFilters: () => void;
+  /** The request behind `rows`: its state and page figures. */
+  list: Pick<UseQueryResult<Paginated<unknown>>, 'data' | 'isLoading' | 'error' | 'refetch'>;
+  /** Search, status, sort, filters and page, from the address bar. */
+  params: UseListQueryParamsResult;
+  /** This resource's own filters, behind the Filters button. */
+  filterFields?: FilterField[];
 
   onRowClick: (row: T) => void;
 
@@ -71,36 +54,17 @@ export function MastersErrorState({
 }
 
 /**
- * The generic masters list screen (T-0311 WP-E1): toolbar (search, status
- * filter, resource filters, a permission-gated New button), a `DataTable`
- * and `Pagination`. Every resource page (`pages/masters/*Page.tsx`)
- * configures this once with its columns and `useListQueryParams` wiring —
- * WP-E2's five remaining resources reuse it unchanged.
+ * The list screen every master shares (customers, items, ledgers…): title, New button and the table with search,
+ * status switch, filters and pages. A page passes its columns, its request and `useListQueryParams`.
  */
 export function MastersListView<T>({
   columns,
   tableId,
   rows,
   getRowId,
-  loading,
-  error,
-  onRetry,
-  sort,
-  onSortChange,
-  page,
-  pageSize,
-  total,
-  totalPages,
-  onPageChange,
-  onPageSizeChange,
-  searchInput,
-  onSearchChange,
-  committedSearch,
-  status,
-  onStatusChange,
-  filters,
-  hasActiveFilters,
-  onClearFilters,
+  list,
+  params,
+  filterFields,
   onRowClick,
   title,
   description,
@@ -112,78 +76,60 @@ export function MastersListView<T>({
   resourceLabelPlural,
 }: MastersListViewProps<T>) {
   const { t } = useMastersTranslation();
-  const header = (
-    <PageHeader
-      title={title}
-      description={description}
-      primaryAction={
-        <CanAny permissions={createPermissions}>
-          <Button type="button" onClick={onNew} className="shrink-0">
-            <Plus aria-hidden="true" className="h-4 w-4" />
-            {newLabel}
-          </Button>
-        </CanAny>
-      }
-    />
-  );
-  if (error) {
-    return (
-      <div className="flex flex-col gap-6">
-        {header}
-        <MastersErrorState error={error} onRetry={onRetry} resourceLabelPlural={resourceLabelPlural} />
-      </div>
-    );
-  }
-
   const statusOptions = [
     { value: 'all', label: t('masters:common.filter.all') },
     { value: 'active', label: enumLabel(t, 'masterStatusValue', 'active') },
     { value: 'inactive', label: enumLabel(t, 'masterStatusValue', 'inactive') },
   ];
-  const isNoResults = !loading && rows.length === 0 && hasActiveFilters;
 
   return (
     <div className="flex flex-col gap-6">
-      {header}
-      <FilterBar
-        search={{ value: searchInput, onChange: onSearchChange, placeholder: searchPlaceholder }}
-        chips={[
-          ...(committedSearch !== ''
-            ? [{ key: 'search', label: `“${committedSearch}”`, onRemove: () => onSearchChange('') }]
-            : []),
-          ...(status !== 'all'
-            ? [{ key: 'status', label: enumLabel(t, 'masterStatusValue', status), onRemove: () => onStatusChange('all') }]
-            : []),
-        ]}
-        {...(hasActiveFilters ? { onClearAll: onClearFilters } : {})}
-        resultCount={loading ? undefined : t('masters:common.list.resultCount', { count: total, what: resourceLabelPlural })}
-      >
-        <SegmentedControl
-          aria-label={t('masters:common.filter.status.label')}
-          options={statusOptions}
-          value={status}
-          onValueChange={(v) => onStatusChange(v as MasterStatusFilter)}
-        />
-        {filters}
-      </FilterBar>
-
+      <PageHeader
+        title={title}
+        description={description}
+        primaryAction={
+          <CanAny permissions={createPermissions}>
+            <Button type="button" onClick={onNew} className="shrink-0">
+              <Plus aria-hidden="true" className="h-4 w-4" />
+              {newLabel}
+            </Button>
+          </CanAny>
+        }
+      />
       <DataTable
         columns={columns}
         tableId={tableId}
         columnChooser
         data={rows}
-        loading={loading}
-        sort={sort}
-        onSortChange={onSortChange}
+        loading={list.isLoading}
+        error={
+          list.error ? (
+            <MastersErrorState error={list.error} onRetry={() => void list.refetch()} resourceLabelPlural={resourceLabelPlural} />
+          ) : undefined
+        }
+        search={{ value: params.searchInput, onChange: params.setSearchInput, placeholder: searchPlaceholder }}
+        filters={filterFields && { fields: filterFields, values: params.filters, onApply: params.setFilters }}
+        toolbarStart={
+          <SegmentedControl
+            aria-label={t('masters:common.filter.status.label')}
+            options={statusOptions}
+            value={params.status}
+            onValueChange={(v) => params.setStatus(v as MasterStatusFilter)}
+          />
+        }
+        resultCount={list.data && t('masters:common.list.resultCount', { count: list.data.total, what: resourceLabelPlural })}
+        sort={params.sort}
+        onSortChange={params.setSort}
+        pagination={tablePages(list.data, params)}
         onRowClick={onRowClick}
         getRowId={getRowId}
         emptyState={
-          isNoResults ? (
+          params.isFiltered ? (
             <EmptyState
-              title={t('masters:common.list.noResults.title', { search: committedSearch })}
+              title={t('masters:common.list.noResults.title', { search: params.search })}
               description={t('masters:common.list.noResults.body')}
               action={
-                <Button variant="secondary" onClick={onClearFilters}>
+                <Button variant="secondary" onClick={params.clearFilters}>
                   {t('common:actions.clearFilters')}
                 </Button>
               }
@@ -200,17 +146,6 @@ export function MastersListView<T>({
           )
         }
       />
-
-      {rows.length > 0 || loading ? (
-        <Pagination
-          page={page}
-          pageSize={pageSize}
-          total={total}
-          totalPages={totalPages}
-          onPageChange={onPageChange}
-          onPageSizeChange={onPageSizeChange}
-        />
-      ) : null}
     </div>
   );
 }

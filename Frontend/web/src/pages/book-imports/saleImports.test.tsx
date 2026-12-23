@@ -243,4 +243,26 @@ describe('online shop sales', () => {
     await user.click(screen.getByRole('button', { name: 'Save answers and check again' }));
     await waitFor(() => expect(calls.find((c) => c.method === 'PUT')?.body).toMatchObject({ mapping: { shop: { platform: 'other', name: 'Myntra', gstin: null } } }));
   });
+
+  it('says who can bring shop sales in when the company checks papers first', async () => {
+    const user = userEvent.setup();
+    serve({
+      [`GET ${ONE}`]: shopImport({ analysis: shopAnalysis({ sheets: [testSheet({ kind: 'shop_sales' })] }) }),
+      [`GET ${ONE}/rows`]: page([]),
+      [`POST ${ONE}/confirm`]: jsonResponse(409, { error: { code: 'REVIEW_SUBMISSION_REQUIRED', message: 'x', details: { policy: 'internal' } } }),
+    });
+    open(`/online-sales/${TEST_IMPORT_ID}`);
+    await user.click(await screen.findByRole('button', { name: 'Add these sales' }));
+    expect(await screen.findByText(/shop sales have no draft to check/)).toBeInTheDocument();
+  });
+
+  it('keeps the import on screen when one of its repeated reads fails', async () => {
+    serve({
+      [`GET ${ONE}`]: (n) => (n === 1 ? shopImport({ status: 'importing' }) : n === 2 ? jsonResponse(429, { error: { code: 'RATE_LIMITED', message: 'x' } }) : shopImport({ status: 'importing' })),
+    });
+    open(`/online-sales/${TEST_IMPORT_ID}`);
+    await screen.findByRole('heading', { name: 'Online shop sales' });
+    await waitFor(() => expect(calls.filter((c) => c.path === ONE).length).toBeGreaterThan(1), { timeout: 5000 });
+    expect(screen.queryByRole('button', { name: 'Retry' })).not.toBeInTheDocument();
+  }, 10_000);
 });

@@ -19,6 +19,12 @@ import {
   DialogHeader,
   DialogTitle,
   Skeleton,
+  Table,
+  TableBody,
+  TableCell,
+  TableColumn,
+  TableHeader,
+  TableRow,
 } from '../../../shared/ui/index.js';
 
 export type ConversionTarget = ConversionBody['targetType'];
@@ -114,55 +120,53 @@ export function ConvertSalesDocumentDialog({ open, onOpenChange, targetType, cus
               <p className="text-sm font-medium text-text">
                 {source.number ?? t('sales:list.draft')} <span className="font-normal text-text-muted">· {formatDate(source.date)}</span>
               </p>
-              <div className="overflow-x-auto rounded-md border border-border bg-surface">
-                <table className="w-full min-w-[30rem] border-collapse text-sm">
-                  <thead className="bg-header text-xs font-semibold text-header-foreground">
-                    <tr>
-                      <th scope="col" className="w-10 px-2 py-1 text-center font-medium">
-                        {t('sales:entry.grid.number')}
-                      </th>
-                      <th scope="col" className="px-2 py-1 text-left font-medium">
-                        {t('sales:entry.grid.item')}
-                      </th>
-                      <th scope="col" className="px-2 py-1 text-right font-medium">
-                        {t('sales:convert.col.quantity')}
-                      </th>
-                      <th scope="col" className="px-2 py-1 text-right font-medium">
-                        {t('sales:convert.col.remaining')}
-                      </th>
-                      <th scope="col" className="w-32 px-2 py-1 text-right font-medium">
-                        {t('sales:convert.col.convert')}
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {source.lines.map((line) => {
-                      const value = quantities[line.lineId] ?? '';
-                      const picked = chosen(line.lineId);
-                      const over = picked !== null && compareMoney(picked, line.remaining) === 1;
-                      return (
-                        <tr key={line.lineId} className="border-t border-border align-top">
-                          <td className="px-2 py-1 text-center text-xs tabular-nums text-text-subtle">{line.lineNo}</td>
-                          <td className="px-2 py-1">{line.item.name}</td>
-                          <td className="px-2 py-1 text-right tabular-nums">{formatQuantity(line.quantity)}</td>
-                          <td className="px-2 py-1 text-right tabular-nums">{formatQuantity(line.remaining)}</td>
-                          <td className="px-2 py-1">
-                            <DecimalField
-                              value={value}
-                              onChange={(v) => setQuantities((prev) => ({ ...prev, [line.lineId]: v }))}
-                              maxDp={4}
-                              preview={() => null}
-                              aria-label={t('sales:convert.quantityOf', { n: line.lineNo })}
-                              className="h-8 py-1 text-sm"
-                            />
-                            {over ? <span className="mt-0.5 block text-xs text-warning">{t('sales:convert.overRemaining')}</span> : null}
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
+              <Table density="compact" maxHeight="none" className="min-w-[30rem]">
+                <TableHeader>
+                  <tr>
+                    <TableColumn className="w-10 text-center">
+                      {t('sales:entry.grid.number')}
+                    </TableColumn>
+                    <TableColumn>
+                      {t('sales:entry.grid.item')}
+                    </TableColumn>
+                    <TableColumn align="right">
+                      {t('sales:convert.col.quantity')}
+                    </TableColumn>
+                    <TableColumn align="right">
+                      {t('sales:convert.col.remaining')}
+                    </TableColumn>
+                    <TableColumn align="right" className="w-32">
+                      {t('sales:convert.col.convert')}
+                    </TableColumn>
+                  </tr>
+                </TableHeader>
+                <TableBody>
+                  {source.lines.map((line) => {
+                    const value = quantities[line.lineId] ?? '';
+                    const picked = chosen(line.lineId);
+                    const over = picked !== null && compareMoney(picked, line.remaining) === 1;
+                    return (
+                      <TableRow key={line.lineId} className="align-top">
+                        <TableCell className="tabular-nums text-center text-xs text-text-subtle">{line.lineNo}</TableCell>
+                        <TableCell>{line.item.name}</TableCell>
+                        <TableCell kind="money">{formatQuantity(line.quantity)}</TableCell>
+                        <TableCell kind="money">{formatQuantity(line.remaining)}</TableCell>
+                        <TableCell>
+                          <DecimalField
+                            value={value}
+                            onChange={(v) => setQuantities((prev) => ({ ...prev, [line.lineId]: v }))}
+                            maxDp={4}
+                            preview={() => null}
+                            aria-label={t('sales:convert.quantityOf', { n: line.lineNo })}
+                            className="h-8 py-1 text-sm"
+                          />
+                          {over ? <span className="mt-0.5 block text-xs text-warning">{t('sales:convert.overRemaining')}</span> : null}
+                        </TableCell>
+                      </TableRow>
+                    );
+                  })}
+                </TableBody>
+              </Table>
             </section>
           ))
         )}

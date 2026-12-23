@@ -26,22 +26,8 @@ export function UploadsPage() {
   return (
     <>
       <UploadListView
-        rows={list.data?.data ?? []}
-        loading={list.isLoading}
-        error={list.error}
-        onRetry={() => void list.refetch()}
-        page={list.data?.page ?? listParams.page}
-        pageSize={list.data?.pageSize ?? listParams.pageSize}
-        total={list.data?.total ?? 0}
-        totalPages={list.data?.totalPages ?? 1}
-        onPageChange={listParams.setPage}
-        onPageSizeChange={listParams.setPageSize}
-        status={status}
-        onStatusChange={(next) => listParams.setFilter('status', next === 'active' ? null : next)}
-        bankAccountId={bankAccountId}
-        onBankAccountChange={(id) => listParams.setFilter('bankAccountId', id)}
-        hasActiveFilters={status !== 'active' || Boolean(bankAccountId)}
-        onClearFilters={listParams.clearFilters}
+        list={list}
+        params={listParams}
         onRowClick={(row) => openEdit(row.id)}
         onUpload={openUpload}
       />

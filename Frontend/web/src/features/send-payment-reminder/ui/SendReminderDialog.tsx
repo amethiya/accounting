@@ -27,6 +27,13 @@ import {
   Input,
   Label,
   Skeleton,
+  Table,
+  TableBody,
+  TableCell,
+  TableColumn,
+  TableFooter,
+  TableHeader,
+  TableRow,
   Textarea,
   toast,
 } from '../../../shared/ui/index.js';
@@ -265,37 +272,35 @@ export function SendReminderDialog({ party, open, onOpenChange }: SendReminderDi
 
             {includeOpenItems ? (
               <section aria-label={t('reminders.send.itemsTitle')} className="overflow-hidden rounded-lg border border-border">
-                <div className="overflow-x-auto">
-                  <table className="w-full text-sm">
-                    <caption className="sr-only">{t('reminders.send.itemsTitle')}</caption>
-                    <thead className="bg-header text-xs font-semibold text-header-foreground">
-                      <tr>
-                        <th scope="col" className="px-3 py-2 text-left font-medium">{t('outstanding.col.number')}</th>
-                        <th scope="col" className="px-3 py-2 text-left font-medium">{t('outstanding.col.date')}</th>
-                        <th scope="col" className="px-3 py-2 text-left font-medium">{t('outstanding.col.dueDate')}</th>
-                        <th scope="col" className="px-3 py-2 text-right font-medium">{t('outstanding.col.daysOverdue')}</th>
-                        <th scope="col" className="px-3 py-2 text-right font-medium">{t('outstanding.col.balance')}</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-border">
-                      {items.map((item) => (
-                        <tr key={`${item.targetType}:${item.targetId}`}>
-                          <td className="px-3 py-2">{item.number ?? '-'}</td>
-                          <td className="whitespace-nowrap px-3 py-2 tabular-nums">{formatDate(item.date)}</td>
-                          <td className="whitespace-nowrap px-3 py-2 tabular-nums">{item.dueDate ? formatDate(item.dueDate) : '-'}</td>
-                          <td className="px-3 py-2 text-right tabular-nums">{item.overdueDays > 0 ? item.overdueDays : '-'}</td>
-                          <td className="px-3 py-2 text-right tabular-nums">{formatMoney(item.balance)}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                    <tfoot>
-                      <tr className="border-t border-border-strong font-semibold">
-                        <th scope="row" colSpan={4} className="px-3 py-2 text-left">{t('reminders.send.total')}</th>
-                        <td className="px-3 py-2 text-right tabular-nums" data-testid="reminder-total">{formatMoney(preview.data.totalDue)}</td>
-                      </tr>
-                    </tfoot>
-                  </table>
-                </div>
+                <Table bare density="compact" maxHeight="none">
+                  <caption className="sr-only">{t('reminders.send.itemsTitle')}</caption>
+                  <TableHeader>
+                    <tr>
+                      <TableColumn>{t('outstanding.col.number')}</TableColumn>
+                      <TableColumn>{t('outstanding.col.date')}</TableColumn>
+                      <TableColumn>{t('outstanding.col.dueDate')}</TableColumn>
+                      <TableColumn align="right">{t('outstanding.col.daysOverdue')}</TableColumn>
+                      <TableColumn align="right">{t('outstanding.col.balance')}</TableColumn>
+                    </tr>
+                  </TableHeader>
+                  <TableBody>
+                    {items.map((item) => (
+                      <TableRow key={`${item.targetType}:${item.targetId}`}>
+                        <TableCell>{item.number ?? '-'}</TableCell>
+                        <TableCell kind="date">{formatDate(item.date)}</TableCell>
+                        <TableCell kind="date">{item.dueDate ? formatDate(item.dueDate) : '-'}</TableCell>
+                        <TableCell kind="money">{item.overdueDays > 0 ? item.overdueDays : '-'}</TableCell>
+                        <TableCell kind="money">{formatMoney(item.balance)}</TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                  <TableFooter>
+                    <tr className="font-semibold">
+                      <TableCell rowHeader colSpan={4}>{t('reminders.send.total')}</TableCell>
+                      <TableCell kind="money" data-testid="reminder-total">{formatMoney(preview.data.totalDue)}</TableCell>
+                    </tr>
+                  </TableFooter>
+                </Table>
               </section>
             ) : null}
 

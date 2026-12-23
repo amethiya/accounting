@@ -5,8 +5,7 @@ import type { ShareDraft } from '../../../entities/financial-year/index.js';
 import { useYearEndTranslation } from '../../../shared/i18n/index.js';
 import { formatDate } from '../../../shared/lib/dates.js';
 import { absMoney, formatMoney, isPositiveMoney } from '../../../shared/lib/money.js';
-import { REPORT_NUM, REPORT_ROW, REPORT_TABLE, REPORT_TH, REPORT_THEAD } from '../../../shared/lib/reportTable.js';
-import { Alert, SectionCard } from '../../../shared/ui/index.js';
+import { Alert, SectionCard, Table, TableBody, TableCell, TableColumn, TableFooter, TableHeader, TableRow } from '../../../shared/ui/index.js';
 
 interface Line {
   key: string;
@@ -36,34 +35,32 @@ export function JournalPreview({ overview, shares }: { overview: YearEndOverview
 
   return (
     <SectionCard title={t('yearEnd:journal.title')} description={t('yearEnd:journal.description', { date: formatDate(overview.transferDate) })} bodyClassName="p-0">
-      <div className="overflow-x-auto">
-        <table className={`${REPORT_TABLE} min-w-[26rem]`}>
-          <caption className="sr-only">{t('yearEnd:journal.title')}</caption>
-          <thead className={REPORT_THEAD}>
-            <tr>
-              <th scope="col" className={`${REPORT_TH} text-left`}>{t('yearEnd:col.ledger')}</th>
-              <th scope="col" className={`${REPORT_TH} text-right`}>{t('yearEnd:col.debit')}</th>
-              <th scope="col" className={`${REPORT_TH} text-right`}>{t('yearEnd:col.credit')}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {lines.map((line) => (
-              <tr key={line.key} className={REPORT_ROW}>
-                <th scope="row" className="px-3 py-2 text-left font-normal">{line.name}</th>
-                <td className={REPORT_NUM}>{line.debit ? formatMoney(line.amount) : '—'}</td>
-                <td className={REPORT_NUM}>{line.debit ? '—' : formatMoney(line.amount)}</td>
-              </tr>
-            ))}
-          </tbody>
-          <tfoot>
-            <tr className="border-t border-border-strong font-semibold">
-              <th scope="row" className="px-3 py-2 text-left">{t('yearEnd:col.total')}</th>
-              <td className={REPORT_NUM}>{formatMoney(total)}</td>
-              <td className={REPORT_NUM}>{formatMoney(total)}</td>
-            </tr>
-          </tfoot>
-        </table>
-      </div>
+      <Table bare maxHeight="none" className="min-w-[26rem]">
+        <caption className="sr-only">{t('yearEnd:journal.title')}</caption>
+        <TableHeader>
+          <tr>
+            <TableColumn>{t('yearEnd:col.ledger')}</TableColumn>
+            <TableColumn align="right">{t('yearEnd:col.debit')}</TableColumn>
+            <TableColumn align="right">{t('yearEnd:col.credit')}</TableColumn>
+          </tr>
+        </TableHeader>
+        <TableBody>
+          {lines.map((line) => (
+            <TableRow key={line.key}>
+              <TableCell rowHeader>{line.name}</TableCell>
+              <TableCell kind="money">{line.debit ? formatMoney(line.amount) : '—'}</TableCell>
+              <TableCell kind="money">{line.debit ? '—' : formatMoney(line.amount)}</TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+        <TableFooter>
+          <tr className="font-semibold">
+            <TableCell rowHeader>{t('yearEnd:col.total')}</TableCell>
+            <TableCell kind="money">{formatMoney(total)}</TableCell>
+            <TableCell kind="money">{formatMoney(total)}</TableCell>
+          </tr>
+        </TableFooter>
+      </Table>
     </SectionCard>
   );
 }

@@ -8,8 +8,7 @@ import { usePermission } from '../../../shared/hooks/usePermission.js';
 import { htmlLang, useBookImportTranslation } from '../../../shared/i18n/index.js';
 import { formatDate, formatMonth } from '../../../shared/lib/dates.js';
 import { formatMoney } from '../../../shared/lib/money.js';
-import { REPORT_NUM, REPORT_TABLE, REPORT_TH, REPORT_THEAD, REPORT_WRAP } from '../../../shared/lib/reportTable.js';
-import { ApiErrorState, EmptyState, SectionCard, Skeleton } from '../../../shared/ui/index.js';
+import { ApiErrorState, EmptyState, SectionCard, Skeleton, Table, TableBody, TableCell, TableColumn, TableHeader, TableRow } from '../../../shared/ui/index.js';
 
 function Shop({ shop }: { shop: OnlineShopView }) {
   const { t, i18n } = useBookImportTranslation();
@@ -32,29 +31,26 @@ function Shop({ shop }: { shop: OnlineShopView }) {
         </div>
       </div>
       {shop.months.length > 0 ? (
-        <div className={REPORT_WRAP}>
-          <table className={REPORT_TABLE}>
-            <caption className="sr-only">{shop.name}</caption>
-            <thead className={REPORT_THEAD}>
+        <Table aria-label={shop.name}>
+            <TableHeader>
               <tr>
-                <th scope="col" className={`${REPORT_TH} text-left`}>{t('bookImport:shops.month')}</th>
-                <th scope="col" className={`${REPORT_TH} text-right`}>{t('bookImport:shops.sales')}</th>
-                <th scope="col" className={`${REPORT_TH} text-right`}>{t('bookImport:shops.returns')}</th>
-                <th scope="col" className={`${REPORT_TH} text-right`}>{t('bookImport:shops.tax')}</th>
+                <TableColumn>{t('bookImport:shops.month')}</TableColumn>
+                <TableColumn align="right">{t('bookImport:shops.sales')}</TableColumn>
+                <TableColumn align="right">{t('bookImport:shops.returns')}</TableColumn>
+                <TableColumn align="right">{t('bookImport:shops.tax')}</TableColumn>
               </tr>
-            </thead>
-            <tbody>
+            </TableHeader>
+            <TableBody>
               {shop.months.map((m) => (
-                <tr key={m.month} className="border-t border-border">
-                  <td className="px-3 py-2 text-text">{formatMonth(m.month, htmlLang(i18n.language))}</td>
-                  <td className={REPORT_NUM}>{formatMoney(m.sales)}</td>
-                  <td className={REPORT_NUM}>{formatMoney(m.returned)}</td>
-                  <td className={REPORT_NUM}>{formatMoney(m.tax)}</td>
-                </tr>
+                <TableRow key={m.month}>
+                  <TableCell>{formatMonth(m.month, htmlLang(i18n.language))}</TableCell>
+                  <TableCell kind="money">{formatMoney(m.sales)}</TableCell>
+                  <TableCell kind="money">{formatMoney(m.returned)}</TableCell>
+                  <TableCell kind="money">{formatMoney(m.tax)}</TableCell>
+                </TableRow>
               ))}
-            </tbody>
-          </table>
-        </div>
+            </TableBody>
+          </Table>
       ) : null}
     </li>
   );
