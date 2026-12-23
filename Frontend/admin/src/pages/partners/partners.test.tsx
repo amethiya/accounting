@@ -240,3 +240,34 @@ describe('one partner', () => {
     expect(calls.map((call) => call.path)).toEqual([`/admin/partners/${ID}`]);
   });
 });
+
+describe('roles the clients can use', () => {
+  const OWNER = { id: '44444444-4444-4444-8444-444444444444', name: 'Business Owner', description: null, offered: true, alwaysOffered: true };
+  const AUDITOR = { id: '55555555-5555-4555-8555-555555555555', name: 'Auditor', description: 'Reads everything', offered: true, alwaysOffered: false };
+  const serveRoles = (canEdit: boolean) =>
+    serve(({ method, path }) => {
+      if (path === `/partners/${ID}/client-roles`) {
+        return jsonResponse(200, { roles: [OWNER, { ...AUDITOR, offered: method === 'GET' }], canEdit });
+      }
+      return path === `/admin/partners/${ID}` ? jsonResponse(200, detail) : undefined;
+    });
+
+  it('stops offering a role, and never the one that manages users', async () => {
+    actAs('partner', [...ALL_KEYS, 'roles.view', 'roles.edit']);
+    serveRoles(true);
+    const user = open(`/partners/${ID}`);
+    expect(await screen.findByRole('checkbox', { name: 'Business Owner' })).toBeDisabled();
+    await user.click(screen.getByRole('checkbox', { name: 'Auditor' }));
+    const card = screen.getByRole('checkbox', { name: 'Auditor' }).closest('section') ?? document.body;
+    await user.click(within(card).getByRole('button', { name: 'Save' }));
+    await waitFor(() => expect(calls).toContainEqual({ method: 'PUT', path: `/partners/${ID}/client-roles`, body: { blockedRoleIds: [AUDITOR.id] } }));
+    await waitFor(() => expect(screen.getByRole('checkbox', { name: 'Auditor' })).not.toBeChecked());
+  });
+
+  it('only shows the list to someone who may look but not change', async () => {
+    actAs('partner', [...ALL_KEYS, 'roles.view']);
+    serveRoles(false);
+    open(`/partners/${ID}`);
+    expect(await screen.findByRole('checkbox', { name: 'Auditor' })).toBeDisabled();
+  });
+});

@@ -3,7 +3,7 @@ import type { PoolClient } from 'pg';
 
 import { renderInvitationEmail } from './users.invitations.mail.js';
 import * as repo from './users.invitations.repository.js';
-import { auditEvent, rejectRoles, roleProblem, type Actor, type MemberScope } from './users.members.service.js';
+import { auditEvent, rejectRoles, roleProblem, rolesNotOffered, type Actor, type MemberScope } from './users.members.service.js';
 import { afterCommit } from '../../common/after-commit.js';
 import { AUDIT_ACTIONS } from '../../common/audit-contract.js';
 import { AppError } from '../../common/errors.js';
@@ -119,14 +119,20 @@ async function queueInvitationMail(
 async function checkRoles(client: PoolClient, scope: MemberScope, actorUserId: string, roleIds: string[], key: PermissionKey) {
   const found = new Map((await rbacService.getRolesByIds(client, roleIds)).map((role) => [role.id, role]));
   const issues: Record<string, FieldIssue[]> = {};
+  const notOffered = await rolesNotOffered(client, scope);
   roleIds.forEach((roleId, index) => {
-    const problem = roleProblem(found.get(roleId), scope);
+    const problem = roleProblem(found.get(roleId), scope, notOffered);
     if (problem) issues[`roleIds.${index}`] = [problem];
   });
   if (Object.keys(issues).length > 0) rejectRoles(issues);
   const roles = roleIds.map((id) => found.get(id)!);
   for (const role of roles) await rbacService.assertCanManageRoleAt(client, actorUserId, scope.ref, role, key);
   return roles;
+}
+
+/** M48: an open invitation that would give this role. */
+export async function hasPendingInvitationWithRole(client: PoolClient, scope: MemberScope, roleId: string): Promise<boolean> {
+  return repo.hasPendingWithRole(client, scope.kind, scope.id, roleId);
 }
 
 // ------------------------------------------------------------- mutations

@@ -270,7 +270,11 @@
     "company_group_updated": "Company group edited",
     "company_group_deleted": "Company group deleted",
     "company_group_adjustment_created": "Group adjustment added",
-    "company_group_adjustment_deleted": "Group adjustment deleted"
+    "company_group_adjustment_deleted": "Group adjustment deleted",
+    "rbac_custom_role_created": "Role made",
+    "rbac_custom_role_updated": "Role changed",
+    "rbac_custom_role_deleted": "Role deleted",
+    "rbac_partner_client_roles_changed": "Roles offered to clients changed"
   },
   "field": {
     "gstin": "GSTIN",

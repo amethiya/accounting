@@ -149,6 +149,9 @@ export const isPlanningRoute = (r: EnumeratedRoute): boolean =>
   ['/api/v1/settings/approval-rules', '/api/v1/budgets', '/api/v1/masters/cost-centres'].some((base) => r.url === base || r.url.startsWith(`${base}/`));
 export const isCompanyGroupsRoute = (r: EnumeratedRoute): boolean => r.url === '/api/v1/company-groups' || r.url.startsWith('/api/v1/company-groups/');
 
+/** `rbac-matrix-custom-roles.test.ts` — M48: a company's and a firm's own roles. The partner's list is in the partners partition. */
+export const isCustomRolesRoute = (r: EnumeratedRoute): boolean => /^\/api\/v1\/(companies\/:id|ca-firms\/:firmId)\/roles(\/:roleId)?$/.test(r.url);
+
 /** `rbac-matrix-assistant.test.ts` — M24, the helper every signed-in person may ask. */
 export const isAssistantRoute = (r: EnumeratedRoute): boolean => r.url.startsWith('/api/v1/assistant/');
 
@@ -189,4 +192,5 @@ export const ALL_ROUTE_PARTITIONS: RoutePartition[] = [
   { name: 'planning (approval rules/budgets/cost centres)', predicate: isPlanningRoute },
   { name: 'company-groups (group reports)', predicate: isCompanyGroupsRoute },
   { name: 'assistant', predicate: isAssistantRoute },
+  { name: 'custom-roles', predicate: isCustomRolesRoute },
 ];

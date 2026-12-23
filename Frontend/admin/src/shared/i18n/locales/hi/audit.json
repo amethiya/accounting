@@ -223,7 +223,11 @@
     "plans_bill_paid": "प्लान के बिल का भुगतान हुआ",
     "plans_bill_voided": "प्लान का बिल रद्द हुआ",
     "plans_bill_payment_unapplied": "भुगतान मिला पर किसी बिल से मेल नहीं खाया",
-    "plans_settings_updated": "बिलिंग सेटिंग्स बदलीं"
+    "plans_settings_updated": "बिलिंग सेटिंग्स बदलीं",
+    "rbac_custom_role_created": "भूमिका बनाई गई",
+    "rbac_custom_role_updated": "भूमिका बदली गई",
+    "rbac_custom_role_deleted": "भूमिका हटाई गई",
+    "rbac_partner_client_roles_changed": "क्लाइंट को दी जाने वाली भूमिकाएँ बदलीं"
   },
   "field": {
     "gstin": "GSTIN",

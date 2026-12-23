@@ -223,7 +223,11 @@
     "plans_bill_paid": "Plan bill paid",
     "plans_bill_voided": "Plan bill cancelled",
     "plans_bill_payment_unapplied": "Payment received but not matched to a bill",
-    "plans_settings_updated": "Billing settings edited"
+    "plans_settings_updated": "Billing settings edited",
+    "rbac_custom_role_created": "Role made",
+    "rbac_custom_role_updated": "Role changed",
+    "rbac_custom_role_deleted": "Role deleted",
+    "rbac_partner_client_roles_changed": "Roles offered to clients changed"
   },
   "field": {
     "gstin": "GSTIN",

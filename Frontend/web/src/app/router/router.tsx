@@ -55,6 +55,7 @@ const loadPracticeRequests = () => import('../../pages/practice-requests/index.j
 const loadPracticeReviewItem = () => import('../../pages/practice-review-item/index.js');
 const loadPracticeYearEnd = () => import('../../pages/practice-year-end/index.js');
 const loadPracticeTasks = () => import('../../pages/practice-tasks/index.js');
+const loadPracticeRoles = () => import('../../pages/practice-roles/index.js');
 const loadPracticeTeam = () => import('../../pages/practice-team/index.js');
 const loadPracticeActivity = () => import('../../pages/practice-activity/index.js');
 const loadPurchaseBill = () => import('../../pages/purchase-bill/index.js');
@@ -84,6 +85,7 @@ const loadGstGstr2b = () => import('../../pages/gst-gstr2b/index.js');
 const loadGstHsnSummary = () => import('../../pages/gst-hsn-summary/index.js');
 const loadSettingsBilling = () => import('../../pages/settings-billing/index.js');
 const loadSettingsCompany = () => import('../../pages/settings-company/index.js');
+const loadSettingsRoles = () => import('../../pages/settings-roles/index.js');
 const loadSettingsUsers = () => import('../../pages/settings-users/index.js');
 const loadFixedAssets = () => import('../../pages/fixed-assets/index.js');
 const loadLoans = () => import('../../pages/loans/index.js');
@@ -212,6 +214,7 @@ const TasksLayout = page(loadPracticeTasks, 'TasksLayout');
 const TasksPage = page(loadPracticeTasks, 'TasksPage');
 const EveryClientPage = page(loadPracticeTasks, 'EveryClientPage');
 const RepeatingWorkPage = page(loadPracticeTasks, 'RepeatingWorkPage');
+const PracticeRolesPage = page(loadPracticeRoles, 'PracticeRolesPage');
 const PracticeTeamPage = page(loadPracticeTeam, 'PracticeTeamPage');
 const PracticeActivityPage = page(loadPracticeActivity, 'PracticeActivityPage');
 const PurchaseBillPage = page(loadPurchaseBill, 'PurchaseBillPage');
@@ -257,6 +260,7 @@ const Gstr2bPage = page(loadGstGstr2b, 'Gstr2bPage');
 const Gstr3bPage = page(loadGstGstr3b, 'Gstr3bPage');
 const HsnSummaryPage = page(loadGstHsnSummary, 'HsnSummaryPage');
 const SettingsCompanyPage = page(loadSettingsCompany, 'SettingsCompanyPage');
+const SettingsRolesPage = page(loadSettingsRoles, 'SettingsRolesPage');
 const SettingsUsersPage = page(loadSettingsUsers, 'SettingsUsersPage');
 const PartiesPage = page(loadStatement, 'PartiesPage');
 const PartyDetailPage = page(loadStatement, 'PartyDetailPage');
@@ -1212,6 +1216,16 @@ const router = createBrowserRouter([
         ),
       },
       {
+        path: 'practice/roles',
+        element: (
+          <RequirePermission permission="roles.view">
+            <RequireMode mode="practice">
+              <PracticeRolesPage />
+            </RequireMode>
+          </RequirePermission>
+        ),
+      },
+      {
         path: 'practice/activity',
         element: (
           <RequirePermission permission="audit.view">
@@ -1242,6 +1256,14 @@ const router = createBrowserRouter([
             element: (
               <RequirePermission permission="users.view">
                 <SettingsUsersPage />
+              </RequirePermission>
+            ),
+          },
+          {
+            path: 'roles',
+            element: (
+              <RequirePermission permission="roles.view">
+                <SettingsRolesPage />
               </RequirePermission>
             ),
           },

@@ -1592,3 +1592,9 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-5304 · Word matching over the feature registry instead of pgvector — about 115 short guides, and no embedding model to run locally.
 - T-5304 · Steps are always copied from the guide, never written by the model — a wrong step in accounts is worse than no answer.
 - T-5304 · No permission key for asking — the answers are already limited by the person's own keys.
+
+## T-5305
+- T-5305 · A partner's choice is stored as roles NOT offered — nothing changes for existing clients, and a new ready-made role is offered by default.
+- T-5305 · Custom roles are for companies and CA firms only — a partner has two kinds of staff, and a partner cannot safely make a role with rights over client books that it does not hold.
+- T-5305 · A person who can make roles still cannot change a role that allows more than they have — otherwise they could weaken or take over a stronger one.
+- T-5305 · Deleting a role is a real delete, with its name and rights kept in the audit log — a role nobody holds is not a financial record.

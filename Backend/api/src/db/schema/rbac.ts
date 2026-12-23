@@ -1,9 +1,9 @@
 import { relations } from 'drizzle-orm';
-import { boolean, index, pgTable, primaryKey, text, timestamp, uniqueIndex, uuid } from 'drizzle-orm/pg-core';
+import { type AnyPgColumn, boolean, index, integer, pgTable, primaryKey, text, timestamp, uniqueIndex, uuid } from 'drizzle-orm/pg-core';
 
 import { permissionAction, scopeType } from './enums.ts';
 import { users } from './identity.ts';
-import { partners } from './tenancy.ts';
+import { caFirms, companies, partners } from './tenancy.ts';
 
 /**
  * RBAC (HANDOFF §5). Built before any business module, because every route in
@@ -30,7 +30,7 @@ export const permissions = pgTable(
 
 /**
  * The 16 system roles are seeded with `is_system = true`: clonable, not editable.
- * A partner may later own custom roles, which is why `partner_id` exists.
+ * A custom role belongs to one company or one CA firm (M48, migration 0057); `partner_id` is a role shared by a partner's clients.
  */
 export const roles = pgTable(
   'roles',
@@ -42,6 +42,10 @@ export const roles = pgTable(
     isSystem: boolean('is_system').notNull().default(false),
     partnerId: uuid('partner_id').references(() => partners.id, { onDelete: 'cascade' }),
     description: text('description'),
+    ownerCompanyId: uuid('owner_company_id').references(() => companies.id, { onDelete: 'cascade' }),
+    ownerCaFirmId: uuid('owner_ca_firm_id').references(() => caFirms.id, { onDelete: 'cascade' }),
+    basedOnRoleId: uuid('based_on_role_id').references((): AnyPgColumn => roles.id, { onDelete: 'set null' }),
+    version: integer('version').notNull().default(1),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
   },
@@ -66,6 +70,22 @@ export const rolePermissions = pgTable(
     primaryKey({ columns: [table.roleId, table.permissionId] }),
     index('role_permissions_permission_id_idx').on(table.permissionId),
   ],
+);
+
+/** M48: built-in roles a partner does not offer its client companies. No row = offered. */
+export const partnerBlockedRoles = pgTable(
+  'partner_blocked_roles',
+  {
+    partnerId: uuid('partner_id')
+      .notNull()
+      .references(() => partners.id, { onDelete: 'cascade' }),
+    roleId: uuid('role_id')
+      .notNull()
+      .references(() => roles.id, { onDelete: 'cascade' }),
+    createdBy: uuid('created_by').references(() => users.id, { onDelete: 'set null' }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [primaryKey({ columns: [table.partnerId, table.roleId] })],
 );
 
 /**

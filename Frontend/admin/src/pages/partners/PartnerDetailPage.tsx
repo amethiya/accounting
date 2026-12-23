@@ -6,6 +6,7 @@ import { Link, useParams } from 'react-router-dom';
 
 import { PartnerStatusChip, usePartnerDetail } from '../../entities/partner/index.js';
 import { BulkAddClientsDrawer } from '../../features/bulk-add-clients/index.js';
+import { ClientRolesCard } from '../../features/edit-client-roles/index.js';
 import { PartnerStatusButton, RenamePartnerDialog } from '../../features/edit-partner/index.js';
 import { ApiError } from '../../shared/api/index.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
@@ -34,6 +35,7 @@ function PartnerView({ partner }: { partner: PartnerDetail }) {
   const canEdit = usePermission('company.edit');
   const canSeeBrand = usePermission('branding.view');
   const canSeePeople = usePermission('users.view');
+  const canSeeRoles = usePermission('roles.view');
   const canAddClients = usePermission('company.create') && partner.status === 'active';
   const [renaming, setRenaming] = useState(false);
   const [adding, setAdding] = useState(false);
@@ -106,6 +108,7 @@ function PartnerView({ partner }: { partner: PartnerDetail }) {
       </SectionCard>
 
       {canSeePeople ? <PartnerPeopleCard partnerId={partner.id} partnerName={partner.name} /> : null}
+      {canSeeRoles ? <ClientRolesCard partnerId={partner.id} /> : null}
 
       <SectionCard title={t('firms.title')} description={t('firms.description')} {...(addButton ? { actions: addButton } : {})}>
         {partner.firms.length === 0 ? <p className="text-sm text-text-muted">{t('firms.empty')}</p> : null}

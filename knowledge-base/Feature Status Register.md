@@ -85,7 +85,7 @@ Uncommitted work (T-0901, T-0902, T-1001, T-1002 backend; T-0807, T-0705, T-0706
 | M45 | Company and user management [[Company and User Management]] | T1 | **Done (E2E)** | Backend done and reviewed: `modules/users` (members, roles, invitations, `/me/profile`), company profile API with logo. Web partially built (uncommitted): `accept-invite`, `settings-company`, `settings-users`, `member-directory`, invite/role features | T-0705 users/team web and T-0706 company-profile web to finish and review | M0.1–M0.3, M38, M39 | T-0701–T-0704, T-0708 done; T-0705, T-0706 in progress |
 | M46 | Admin portal core [[Admin Portal Core]] | T2 | **Planned** | Admin shell: login, platform overview, ComingSoon pages | Global settings, tax library, support access, usage | M26 | — |
 | M47 | ITR working papers [[ITR Working Papers]] | T1 | **Built, in review** | Excel workbook, statement category and interest summaries | Browser test | M9, M11, M2 | — |
-| M48 | Custom roles and partner role policy [[Custom Roles]] | T3 | **Planned** | RBAC engine supports role rows; no custom-role UI/API | Role builder, partner policy | M0.2, M26 | — |
+| M48 | Custom roles and partner role policy [[Custom Roles]] | T3 | **Done (code), browser check pending** | `modules/custom-roles`, Settings and Practice Roles, partner choice in admin | Custom roles for partner staff; automatic move on plan change (Q-CRL-01) | M0.2, M26 | T-5305 |
 | M49 | Payment tracking (outstanding, ageing, reminders) [[Payment Tracking]] | T1 | **Done (E2E)** | Receivables, payables, due dates (four ageing buckets, as-at date, On account column), reminder emails with log, template and too-soon guard, in-app follow-ups with nav badge; migration 0031; web `/outstanding/*`. Reviewer PASS T-1710, T-1712, T-1725, T-1727; uncommitted | Automatic reminders and default wording (Q-RPT-02 open); WhatsApp links (M23); notification centre (M16) | M5, M6, M8, M9 | T-1710, T-1712, T-1725, T-1727 |
 | M50 | Public product website (feature record only, no note) | T1 | **Partial** | `Frontend/site` (9 pages, en + hi, prerendered, 3D ledger); `modules/website-leads`, migration 0067; admin Commercial > Website requests; tests for all three | Prices (M26), final name and address, lawyer's check of Privacy and Terms, hosting | M26 (prices) | T-5001, T-5002, T-5003 |
 | X1 | GST return filing with GSTN [[Excluded Scope]] | — | **Excluded** | — | — | — | — |
@@ -109,7 +109,7 @@ The product owner's stated priorities, mapped to features.
 - [[RBAC]] (M0.2): **Done.** 16 roles, fail-closed, PRD section 2.4 matrix, grant/revoke containment.
 - [[Practice Access]] (M39): **Done.** Engagements, staff assignment, client revoke.
 - [[Company and User Management]] (M45): **In progress.** Members, roles, invitations API done; users/team web unfinished.
-- [[Custom Roles]] (M48): Planned (needs M26).
+- [[Custom Roles]] (M48): Done (T-5305), browser check pending.
 
 ### Document parsing
 - [[Statement Engine]] (M2) and [[Parser Service]] (M2.1): **Done.** Digital PDF, scanned PDF, CSV, spreadsheet extraction; party detection; review; export; posting API.

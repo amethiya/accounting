@@ -226,6 +226,20 @@ describe('what a plan allows', () => {
     expect(view.lockedFeatures).toContain('feature.sales');
     expect(view.lockedFeatures).not.toContain('feature.purchase');
   });
+  it('stops new and changed roles without custom roles in the plan, but still lets one be deleted (M48)', async () => {
+    const w = await newWorld();
+    const path = `/companies/${w.foreignCompanyId}/roles`;
+    const body = { name: 'Front desk', permissionKeys: ['sales.view'] };
+    const made = await okBody<{ roles: { id: string; kind: string }[] }>(call(w.business, 'post', path, body));
+    const role = made.roles.find((r) => r.kind === 'own')!;
+    await assign('partner', w.foreignPartnerId, (await newPlan()).id);
+    await refused(call(w.business, 'post', path, { ...body, name: 'Another' }), 403, 'PLAN_FEATURE_NOT_INCLUDED');
+    await refused(call(w.business, 'put', `${path}/${role.id}`, { ...body, expectedVersion: 1 }), 403, 'PLAN_FEATURE_NOT_INCLUDED');
+    await okBody(call(w.business, 'get', path));
+    const res = await request(app.server).delete(`/api/v1${path}/${role.id}`).set('authorization', `Bearer ${w.business}`);
+    expect(res.status).toBe(200);
+  });
+
 
   it('refuses posting on a plan that only lets people prepare work', async () => {
     const w = await newWorld();

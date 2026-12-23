@@ -1002,3 +1002,13 @@ Small and medium decisions are in `DECISIONS.md`. Full option wording for each I
 - **Why it is big:** what leaves the app once a real model is connected, and its cost.
 - **Status:** `built-on-recommendation`
 - **Affects:** T-5304. Isolated in `assistant.provider.ts` and the route's `selfService` flag.
+
+### Q-CRL-01 · What happens to a custom role when the plan no longer includes custom roles, or the partner stops offering a role?
+
+- A. People keep the role they have; it can be deleted but not changed or newly made **(recommended)**
+- B. Move them to the nearest ready-made role and tell the owner (as Q-PLAN-07 suggested before custom roles existed)
+
+- **Recommendation:** A. The nearest ready-made role usually allows more than the trimmed copy, so moving people could quietly give them rights nobody chose.
+- **Why it is big:** who can see and change real books.
+- **Status:** `built-on-recommendation`
+- **Affects:** T-5305, and Q-PLAN-07, whose automatic move is not built.

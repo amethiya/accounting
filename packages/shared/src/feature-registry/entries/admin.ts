@@ -217,7 +217,7 @@ export const ADMIN_FEATURES: FeatureEntry[] = [
       en: {
         title: 'Partners',
         description: 'Firms that offer the product under their own name: their web address, people, clients and set-up progress.',
-        synonyms: ['white label partners', 'resellers', 'channel partners', 'accountant partners', 'partner firms', 'suspend partner', 'partner staff', 'invite partner staff', 'import clients', 'add many clients'],
+        synonyms: ['white label partners', 'resellers', 'channel partners', 'accountant partners', 'partner firms', 'suspend partner', 'partner staff', 'invite partner staff', 'import clients', 'add many clients', 'roles clients can use'],
         keywords: ['onboarding', 'web address', 'bulk clients'],
         guide: {
           steps: [
@@ -233,7 +233,7 @@ export const ADMIN_FEATURES: FeatureEntry[] = [
       hi: {
         title: 'पार्टनर',
         description: 'वे फर्में जो अपने नाम से प्रोडक्ट देती हैं: उनका वेब पता, लोग, क्लाइंट और सेटअप की प्रगति।',
-        synonyms: ['पार्टनर', 'रीसेलर', 'white label partner', 'channel partner', 'पार्टनर फर्म', 'पार्टनर निलंबित करें', 'क्लाइंट इंपोर्ट'],
+        synonyms: ['पार्टनर', 'रीसेलर', 'white label partner', 'channel partner', 'पार्टनर फर्म', 'पार्टनर निलंबित करें', 'क्लाइंट इंपोर्ट', 'क्लाइंट की भूमिकाएँ'],
         keywords: ['ऑनबोर्डिंग', 'वेब पता'],
         guide: {
           steps: [

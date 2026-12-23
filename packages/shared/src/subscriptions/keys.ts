@@ -26,7 +26,7 @@ export const PLAN_FEATURES = [
   /** Posting into the books. A free client's accountant can prepare work but not post it (Q-PLAN-10 A). Checked in the one posting path. */
   { key: 'feature.posting', modules: [], blocksReading: false, paths: [], built: true },
   { key: 'feature.white_label', modules: ['branding'], blocksReading: false, paths: [], built: true },
-  { key: 'feature.custom_roles', modules: [], blocksReading: false, paths: [], built: false },
+  { key: 'feature.custom_roles', modules: [], blocksReading: false, paths: [], built: true },
   { key: 'feature.itr_papers', modules: [], blocksReading: false, paths: [], built: false },
   { key: 'feature.einvoice', modules: ['einvoice', 'ewaybill'], blocksReading: false, paths: [], built: false },
 ] as const satisfies readonly PlanFeatureDefinition[];

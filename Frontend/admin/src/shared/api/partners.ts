@@ -5,6 +5,7 @@ import {
   invitationList,
   memberList,
   onboardPartnerResult,
+  partnerClientRoles,
   partnerDetail,
   partnerSlugCheck,
   partnerSummaryList,
@@ -18,6 +19,7 @@ import type {
   Member,
   OnboardPartnerBody,
   OnboardPartnerResult,
+  PartnerClientRoles,
   PartnerDetail,
   PartnerSlugCheck,
   PartnerStatus,
@@ -64,6 +66,15 @@ export async function listPartnerInvitations(partnerId: string, signal?: AbortSi
 
 export async function listPartnerRoles(partnerId: string, signal?: AbortSignal): Promise<AssignableRole[]> {
   return assignableRoleList.parse(await apiFetch<unknown>(`/partners/${partnerId}/assignable-roles`, withSignal(signal)));
+}
+
+/** M48: built-in roles and whether the partner offers them to its client companies. */
+export async function getPartnerClientRoles(partnerId: string, signal?: AbortSignal): Promise<PartnerClientRoles> {
+  return partnerClientRoles.parse(await apiFetch<unknown>(`/partners/${partnerId}/client-roles`, withSignal(signal)));
+}
+
+export async function setPartnerClientRoles(partnerId: string, blockedRoleIds: string[]): Promise<PartnerClientRoles> {
+  return partnerClientRoles.parse(await apiFetch<unknown>(`/partners/${partnerId}/client-roles`, { method: 'PUT', body: { blockedRoleIds } }));
 }
 
 export async function invitePartnerMember(partnerId: string, body: CreateInvitationBody): Promise<Invitation> {

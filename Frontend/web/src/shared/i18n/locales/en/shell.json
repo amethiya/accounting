@@ -134,7 +134,8 @@
       "importBooks": "Bring in old books",
       "exportBooks": "Take books out",
       "groupReports": "Group reports",
-      "assistant": "Ask for help"
+      "assistant": "Ask for help",
+      "practiceRoles": "Roles"
     },
     "followUpsDue_one": "{{count}} follow-up due",
     "followUpsDue_other": "{{count}} follow-ups due",
@@ -206,7 +207,8 @@
       "inventory": "Inventory",
       "audit": "Audit log",
       "approvals": "Approval rules",
-      "billing": "Plan and billing"
+      "billing": "Plan and billing",
+      "roles": "Roles"
     },
     "description": "Everything about how your company is set up.",
     "desc": {
@@ -222,7 +224,8 @@
       "language": "Language for documents and new members",
       "audit": "Who changed what, and when",
       "approvals": "Who must approve, by amount",
-      "billing": "Your plan, what you use and your bills"
+      "billing": "Your plan, what you use and your bills",
+      "roles": "What each role lets people do"
     }
   },
   "crumb": {

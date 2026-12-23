@@ -151,6 +151,14 @@ export async function findPendingByEmail(client: PoolClient, kind: MembershipKin
   return rows[0] ? toRow(rows[0]) : null;
 }
 
+export async function hasPendingWithRole(client: PoolClient, kind: MembershipKind, scopeId: string, roleId: string): Promise<boolean> {
+  const { rowCount } = await client.query(
+    `SELECT 1 FROM user_invitations WHERE ${SCOPE_COLUMN[kind]} = $1 AND status = 'pending' AND expires_at > now() AND $2::uuid = ANY(role_ids) LIMIT 1`,
+    [scopeId, roleId],
+  );
+  return (rowCount ?? 0) > 0;
+}
+
 /** One invitation of a scope, optionally locked FOR UPDATE. */
 export async function findInScope(
   client: PoolClient,
