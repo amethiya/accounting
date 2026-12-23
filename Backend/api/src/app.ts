@@ -12,6 +12,7 @@ import { brandingRoutes } from './modules/branding/branding.routes.js';
 import { clientPortalRoutes } from './modules/client-portal/client-portal.routes.js';
 import { clientRequestsRoutes } from './modules/client-requests/client-requests.routes.js';
 import { dashboardRoutes } from './modules/dashboard/dashboard.routes.js';
+import { documentsRoutes } from './modules/documents/documents.routes.js';
 import { expensesRoutes } from './modules/expenses/expenses.routes.js';
 import { gstPlatformRoutes } from './modules/gst/gst.platform.routes.js';
 import { gstRoutes } from './modules/gst/gst.routes.js';
@@ -103,6 +104,7 @@ export function buildApp(): FastifyInstance {
   void app.register(clientRequestsRoutes, { prefix: API_PREFIX });
   void app.register(notificationsRoutes, { prefix: API_PREFIX });
   void app.register(clientPortalRoutes, { prefix: API_PREFIX });
+  void app.register(documentsRoutes, { prefix: API_PREFIX });
   void app.register(gstRoutes, { prefix: API_PREFIX });
   void app.register(gstPlatformRoutes, { prefix: API_PREFIX });
   void app.register(brandingRoutes, { prefix: API_PREFIX });

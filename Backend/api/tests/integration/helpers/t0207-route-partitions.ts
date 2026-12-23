@@ -94,6 +94,9 @@ export const isMastersHsnCodesOrExpenseCategoriesRoute = (r: EnumeratedRoute): b
 /** `rbac-matrix-notifications.test.ts` — the signed-in user's own alerts and choices (T-2601). */
 export const isNotificationsRoute = (r: EnumeratedRoute): boolean => r.url.startsWith('/api/v1/notifications');
 
+/** `rbac-matrix-files.test.ts` — the company file store (T-2601). */
+export const isFilesRoute = (r: EnumeratedRoute): boolean => r.url === '/api/v1/files' || r.url.startsWith('/api/v1/files/');
+
 /**
  * Every partition, in one place — this array IS the coverage contract.
  * Adding a ninth matrix file means adding its predicate here too, or the
@@ -113,4 +116,5 @@ export const ALL_ROUTE_PARTITIONS: RoutePartition[] = [
   { name: 'masters-b (parties/items)', predicate: isMastersPartiesOrItemsRoute },
   { name: 'masters-c (bank-accounts/tax-rates)', predicate: isMastersBankAccountsOrTaxRatesRoute },
   { name: 'masters-d (hsn-codes/expense-categories)', predicate: isMastersHsnCodesOrExpenseCategoriesRoute },
+  { name: 'files (company file store)', predicate: isFilesRoute },
 ];

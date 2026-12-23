@@ -78,6 +78,9 @@ export function requireKey(ctx: ClientRequestCtx, key: PermissionKey): void {
   if (!has(ctx, key)) throw new AppError('RBAC_PERMISSION_MISSING', { permission: key });
 }
 
+/** For the file store (T-2601): which linked items' requests the caller may see. */
+export { visibleLinkTypes };
+
 export const other = (side: ClientRequestSide): ClientRequestSide => (side === 'client' ? 'practice' : 'client');
 export const refOf = (row: Pick<ClientRequestRow, 'seq'>): string => `REQ-${row.seq}`;
 

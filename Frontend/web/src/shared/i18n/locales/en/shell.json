@@ -113,7 +113,8 @@
       "practiceTeam": "Team",
       "practiceActivity": "Activity log",
       "settings": "Settings",
-      "outstanding": "Outstanding"
+      "outstanding": "Outstanding",
+      "files": "Files"
     },
     "followUpsDue_one": "{{count}} follow-up due",
     "followUpsDue_other": "{{count}} follow-ups due",

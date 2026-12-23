@@ -113,7 +113,8 @@
       "practiceTeam": "टीम",
       "practiceActivity": "गतिविधि लॉग",
       "settings": "सेटिंग्स",
-      "outstanding": "बकाया"
+      "outstanding": "बकाया",
+      "files": "फ़ाइलें"
     },
     "followUpsDue_one": "{{count}} फॉलो-अप देय",
     "followUpsDue_other": "{{count}} फॉलो-अप देय",

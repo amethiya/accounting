@@ -16,7 +16,7 @@ import { announce, detailOf, loadVisible, other, refOf, requireKey, sideOf, toFi
 import type { ClientRequestCtx, ClientRequestRow } from './client-requests.types.js';
 import { AUDIT_ACTIONS } from '../../common/audit-contract.js';
 import { AppError } from '../../common/errors.js';
-import { sniffPdfOrImage, sniffSpreadsheetOrCsv } from '../../lib/file-signature.js';
+import { sniffAttachment } from '../../lib/file-signature.js';
 import { FileTooLargeError, removeStorageKey, writeStreamToStorage } from '../../lib/file-storage.js';
 import { recordOn } from '../audit/audit.service.js';
 
@@ -57,30 +57,6 @@ export function safeFileName(raw: string, extension: string): string {
   const base = (raw.split(/[\\/]/).pop() ?? '').replace(/[\u0000-\u001f\u007f]/g, '').trim();
   const name = base === '' || base === '.' || base === '..' ? `file.${extension}` : base;
   return name.length > 200 ? name.slice(0, 200) : name;
-}
-
-const GENERIC_TYPES = new Set(['', 'application/octet-stream']);
-const DECLARED_OK: Record<string, string[]> = {
-  'application/pdf': ['application/pdf', 'application/x-pdf'],
-  'image/jpeg': ['image/jpeg', 'image/jpg', 'image/pjpeg'],
-  'image/png': ['image/png'],
-  'image/webp': ['image/webp'],
-  'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': ['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'],
-  'application/vnd.ms-excel': ['application/vnd.ms-excel'],
-  'text/csv': ['text/csv', 'application/csv', 'text/plain', 'text/comma-separated-values', 'application/vnd.ms-excel'],
-};
-const EXTENSIONS: Record<string, string[]> = { pdf: ['pdf'], jpg: ['jpg', 'jpeg'], png: ['png'], webp: ['webp'], xlsx: ['xlsx'], xls: ['xls'], csv: ['csv'] };
-
-/** D2: the sniffed type decides; the declared content type and the extension must agree with it. */
-function sniff(head: Buffer, fileName: string, declared: string): { contentType: string; extension: string } | null {
-  const found = sniffPdfOrImage(head) ?? sniffSpreadsheetOrCsv(head, fileName);
-  if (!found) return null;
-  const dot = fileName.lastIndexOf('.');
-  const ext = dot >= 0 ? fileName.slice(dot + 1).toLowerCase() : '';
-  if (ext !== '' && !EXTENSIONS[found.extension]!.includes(ext)) return null;
-  const type = (declared.split(';')[0] ?? '').trim().toLowerCase();
-  if (!GENERIC_TYPES.has(type) && !DECLARED_OK[found.contentType]!.includes(type)) return null;
-  return found;
 }
 
 async function auditFile(ctx: ClientRequestCtx, action: string, request: ClientRequestRow, f: { id: string; fileName: string; sizeBytes: number; contentType: string }): Promise<void> {
@@ -146,7 +122,7 @@ export async function storeFile(ctx: ClientRequestCtx, requestId: string, file: 
     if (file.isTruncated()) throw tooLarge();
     if (stored.sizeBytes === 0) throw new AppError('CLIENT_REQUEST_FILE_EMPTY');
     const fileName = safeFileName(file.filename, 'bin');
-    const sniffed = sniff(stored.head, fileName, file.mimetype);
+    const sniffed = sniffAttachment(stored.head, fileName, file.mimetype);
     if (!sniffed) throw new AppError('CLIENT_REQUEST_FILE_TYPE_UNSUPPORTED', { fileName });
     return { id, storageKey, fileName: safeFileName(file.filename, sniffed.extension), contentType: sniffed.contentType, sizeBytes: stored.sizeBytes, sha256: stored.sha256 };
   } catch (error) {

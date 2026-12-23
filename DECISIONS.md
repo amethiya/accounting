@@ -1433,3 +1433,9 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-2601 · Firm owners are told only when no staff member on the client can act — an owner of many clients would otherwise get everything.
 - T-2601 · The bell polls every 60 seconds — simplest thing that works; the count is one indexed query.
 - T-2601 · `notifications.kind` has no database CHECK — later modules add a kind without a migration.
+## T-2601
+- T-2601 · Files of other modules are listed through a read-only `security_invoker` view, not copied into `document_files` — one source of truth and each table's own row level security still applies.
+- T-2601 · A download re-reads the row through the module's own rules (internal notes, linked items) — the list alone must not grant access.
+- T-2601 · `sniffAttachment` moved from client-requests to `lib/file-signature.ts` — both uploads need the same content check.
+- T-2601 · An upload with one bad or duplicate file is refused whole — a half-finished upload is hard to notice.
+- T-2601 · No Word files — same allowed types as request files.

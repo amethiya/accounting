@@ -839,3 +839,16 @@ Small and medium decisions are in `DECISIONS.md`. Full option wording for each I
 - **Why it is big:** privacy of client businesses' books (same stance as Q-DASH-01).
 - **Status:** `built-on-recommendation`
 - **Affects:** T-4701, T-4702, T-4711, T-4712, T-4721. Isolated in `visibleSummary()` in `audit.visibility.ts`, used by list, detail and export.
+
+## Document vault (M17)
+
+### 74. Q-VLT-01 · Who may see the papers in a company's file store?
+
+- A. Everyone who may see the books (`accounting.view`); tax returns and financial statements only for those who may see the profit figures; files from another module only with that module's own right **(recommended)**
+- B. A new permission key for the file store, granted role by role
+- C. Only the owner and the accounting firm
+
+- **Recommendation:** A.
+- **Why it is big:** access to a business's private papers.
+- **Status:** `built-on-recommendation` (not yet added to the PO artifact)
+- **Affects:** T-2601. Isolated in `documents.service.ts`.

@@ -100,7 +100,7 @@
     "PARSER_BAD_RESPONSE": "The statement reader returned something we couldn't use. Please try again.",
     "PARSER_CONTRACT_MISMATCH": "The statement reader returned something we couldn't use. Please try again.",
     "MASTERS_LEDGER_GROUP_NOT_FOUND": "This ledger group no longer exists.",
-    "MASTERS_LEDGER_NON_CASH_NOT_EXPENSE": "केवल व्यय खातों को गैर-नकद चिह्नित किया जा सकता है।",
+    "MASTERS_LEDGER_NON_CASH_NOT_EXPENSE": "Only a ledger under an expense group can be marked as a non-cash expense.",
     "MASTERS_LEDGER_NOT_FOUND": "This ledger no longer exists.",
     "MASTERS_PARTY_NOT_FOUND": "This party no longer exists.",
     "MASTERS_ITEM_NOT_FOUND": "This item no longer exists.",
@@ -130,7 +130,6 @@
     "MASTERS_LEDGER_GROUP_PARENT_INACTIVE": "The parent group is inactive.",
     "MASTERS_LEDGER_GROUP_CHAIN_TOO_DEEP": "Groups can't be nested more than {{max}} levels deep.",
     "MASTERS_LEDGER_NATURE_MISMATCH": "A ledger can't be moved to a group with a different nature.",
-    "MASTERS_LEDGER_NON_CASH_NOT_EXPENSE": "Only a ledger under an expense group can be marked as a non-cash expense.",
     "MASTERS_LEDGER_GROUP_INACTIVE": "The selected ledger group is inactive.",
     "MASTERS_LEDGER_IS_CONTROL_LEDGER": "This ledger is in use by an active party, bank account or expense category.",
     "MASTERS_PARTY_GSTIN_STATE_MISMATCH": "The state in the GSTIN doesn't match the selected state.",
@@ -544,7 +543,16 @@
     "BRAND_ASSET_NOT_FOUND": "इस ब्रांड में इस प्रकार की कोई अपलोड की गई फ़ाइल नहीं है।",
     "AUDIT_ENTRY_NOT_FOUND": "यह ऑडिट प्रविष्टि नहीं मिली।",
     "AUDIT_EXPORT_NOT_CONFIRMED": "ऑडिट लॉग डाउनलोड करने से पहले एक्सपोर्ट की पुष्टि करें।",
-    "AUDIT_EXPORT_TOO_LARGE": "इस एक्सपोर्ट में {{rows}} पंक्तियाँ हैं; सीमा {{limit}} है। फ़िल्टर घटाकर फिर कोशिश करें।"
+    "AUDIT_EXPORT_TOO_LARGE": "इस एक्सपोर्ट में {{rows}} पंक्तियाँ हैं; सीमा {{limit}} है। फ़िल्टर घटाकर फिर कोशिश करें।",
+    "DOCUMENT_FILE_NOT_FOUND": "फ़ाइल नहीं मिली।",
+    "DOCUMENT_FILE_TYPE_UNSUPPORTED": "{{fileName}} समर्थित फ़ाइल नहीं है। PDF, चित्र (JPG, PNG, WebP), Excel (XLSX, XLS) या CSV फ़ाइल जोड़ें।",
+    "DOCUMENT_FILE_TOO_LARGE": "एक फ़ाइल {{maxBytes}} बाइट की सीमा से बड़ी है (प्रति फ़ाइल 10 MB)।",
+    "DOCUMENT_FILE_EMPTY": "{{fileName}} खाली है।",
+    "DOCUMENT_FILE_DUPLICATE": "{{fileName}} पहले से Files में है।",
+    "DOCUMENT_FILE_FOLDER_NOT_ALLOWED": "आपकी भूमिका इस फ़ोल्डर का उपयोग नहीं कर सकती।",
+    "DOCUMENT_FILE_REMOVE_NOT_ALLOWED": "फ़ाइल को केवल जोड़ने वाला व्यक्ति, या लेखा प्रविष्टियाँ हटा सकने वाला व्यक्ति हटा सकता है।",
+    "DOCUMENT_FILE_OPEN_NOT_ALLOWED": "आपकी भूमिका यह फ़ाइल सूची में देख सकती है, पर डाउनलोड नहीं कर सकती।",
+    "DOCUMENT_FILE_MULTIPART_INVALID": "अपलोड में पहले टेक्स्ट फ़ील्ड और फिर \"file\" फ़ील्ड में 1 से 10 फ़ाइलें होनी चाहिए।"
   },
   "param": {
     "linkedKind": {

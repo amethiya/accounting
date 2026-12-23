@@ -136,9 +136,13 @@
     "user_session": "सत्र",
     "audit_log": "ऑडिट लॉग",
     "ca_firm": "CA फ़र्म",
-    "expense_receipt": "खर्च की रसीद"
+    "expense_receipt": "खर्च की रसीद",
+    "document_file": "फ़ाइल"
   },
   "action": {
+    "documents_file_added": "फ़ाइल जोड़ी गई",
+    "documents_file_updated": "फ़ाइल का विवरण बदला गया",
+    "documents_file_removed": "फ़ाइल हटाई गई",
     "auth_login": "साइन इन किया",
     "auth_login_failed": "साइन इन विफल",
     "auth_logout": "साइन आउट किया",
