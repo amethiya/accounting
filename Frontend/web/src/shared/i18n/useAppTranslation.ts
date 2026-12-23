@@ -133,6 +133,13 @@ export function useGroupReportsTranslation() {
   return useTranslation(GROUP_REPORTS_NAMESPACES);
 }
 
+/** Namespaces the Ask for help screen reads (T-5304). */
+export const ASSISTANT_NAMESPACES = ['assistant', 'common', 'errors'] as const;
+
+export function useAssistantTranslation() {
+  return useTranslation(ASSISTANT_NAMESPACES);
+}
+
 /** Namespaces the Budgets screens read (T-5302): their own strings, generic actions, field-error codes and error reasons. */
 export const BUDGETS_NAMESPACES = ['budgets', 'common', 'validation', 'errors'] as const;
 

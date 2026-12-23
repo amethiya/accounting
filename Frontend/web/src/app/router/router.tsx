@@ -29,6 +29,7 @@ const loadAccounting = () => import('../../pages/accounting/index.js');
 const loadNotifications = () => import('../../pages/notifications/index.js');
 const loadApprovals = () => import('../../pages/approvals/index.js');
 const loadApprovalsItem = () => import('../../pages/approvals-item/index.js');
+const loadAssistant = () => import('../../pages/assistant/index.js');
 const loadBudgets = () => import('../../pages/budgets/index.js');
 const loadGroupReports = () => import('../../pages/group-reports/index.js');
 const loadBankingCheques = () => import('../../pages/banking-cheques/index.js');
@@ -157,6 +158,7 @@ const ApprovalsItemPage = page(loadApprovalsItem, 'ApprovalsItemPage');
 const GroupReportsPage = page(loadGroupReports, 'GroupReportsPage');
 const GroupFormPage = page(loadGroupReports, 'GroupFormPage');
 const GroupReportPage = page(loadGroupReports, 'GroupReportPage');
+const AssistantPage = page(loadAssistant, 'AssistantPage');
 const BudgetsLayout = page(loadBudgets, 'BudgetsLayout');
 const BudgetsPage = page(loadBudgets, 'BudgetsPage');
 const BudgetFormPage = page(loadBudgets, 'BudgetFormPage');
@@ -1337,6 +1339,8 @@ const router = createBrowserRouter([
       { path: 'notifications', element: <NotificationsPage /> },
       // The All features directory: login only, any mode (T-4106 D1).
       { path: 'features', element: <FeatureDirectoryPage /> },
+      // The helper (T-5304): login only, any mode; what it answers is limited by permission on the server.
+      { path: 'ask', element: <AssistantPage /> },
       // Any other address: "not found" inside the shell (T-4006 D6). A signed-out visitor is sent to sign in first.
       { path: '*', element: <NotFoundPage /> },
     ],

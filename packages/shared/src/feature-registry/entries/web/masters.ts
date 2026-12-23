@@ -50,7 +50,7 @@ export const mastersEntries: FeatureEntry[] = [
     en: {
       title: 'Customers',
       description: 'People and businesses you sell to: contact, GSTIN, credit terms and opening balance.',
-      synonyms: ['customer list', 'debtors', 'sundry debtors', 'clients', 'buyers', 'party list customers', 'add customer', 'customer master'],
+      synonyms: ['customer list', 'debtors', 'sundry debtors', 'clients', 'buyers', 'party list customers', 'add customer', 'new customer', 'customer master'],
       guide: {
         steps: [
           'Open Sales, then Customers.',

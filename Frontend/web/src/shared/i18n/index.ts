@@ -30,6 +30,7 @@ export {
   LEADS_NAMESPACES,
   useLeadsTranslation,
   useAccountingTranslation,
+  useAssistantTranslation,
   useBudgetsTranslation,
   useGroupReportsTranslation,
   useBookImportTranslation,

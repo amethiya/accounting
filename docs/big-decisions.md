@@ -991,3 +991,14 @@ Small and medium decisions are in `DECISIONS.md`. Full option wording for each I
 - **Why it is big:** filing needs a paid provider, credentials and legal responsibility.
 - **Status:** `built-on-recommendation`
 - **Affects:** T-4901, T-4902.
+
+### Q-AI-01 · Who may use Ask for help, and what is shared with a language model?
+
+- A. Every signed-in person; a model would see only the question and the app's own guides; nothing is stored **(recommended)**
+- B. Only roles given a new permission
+- C. A model may also read the company's figures to answer questions about them
+
+- **Recommendation:** A.
+- **Why it is big:** what leaves the app once a real model is connected, and its cost.
+- **Status:** `built-on-recommendation`
+- **Affects:** T-5304. Isolated in `assistant.provider.ts` and the route's `selfService` flag.

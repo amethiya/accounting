@@ -7,6 +7,8 @@ export type * from './types.js';
 export { normalisePhrase, tokenise } from './normalise.js';
 export { buildFeatureIndex, searchFeatures } from './search.js';
 export type { FeatureHit, FeatureIndex, MatchField, SearchOptions, SearchResult } from './search.js';
+export { buildAskIndex, rankForQuestion } from './ask.js';
+export type { AskHit, AskIndex } from './ask.js';
 export { findFeatureForPath } from './match-path.js';
 export { validateRegistry } from './validate.js';
 export type { RegistryIssue } from './validate.js';

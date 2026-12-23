@@ -1,0 +1,17 @@
+{
+  "title": "Ask for help",
+  "description": "Ask how to do something and get the steps, with a link to the right screen. Answers come from the app's own guides, and your questions are not saved.",
+  "question": "Your question",
+  "placeholder": "For example, how do I raise a credit note?",
+  "ask": "Ask",
+  "answers": "Answers",
+  "open": "Open {{title}}",
+  "unsure": "I could not find a guide for that among the things you can do here. Try other words, or ask the person who manages your account.",
+  "allFeatures": "See all features",
+  "others": "You may also mean:",
+  "example": {
+    "creditNote": "How do I raise a credit note?",
+    "owes": "Who owes me money?",
+    "statement": "How do I import a bank statement?"
+  }
+}

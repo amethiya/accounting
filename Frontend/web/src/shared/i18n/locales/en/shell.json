@@ -133,7 +133,8 @@
       "budgets": "Budgets",
       "importBooks": "Bring in old books",
       "exportBooks": "Take books out",
-      "groupReports": "Group reports"
+      "groupReports": "Group reports",
+      "assistant": "Ask for help"
     },
     "followUpsDue_one": "{{count}} follow-up due",
     "followUpsDue_other": "{{count}} follow-ups due",
