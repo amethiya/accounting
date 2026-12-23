@@ -11,12 +11,14 @@ import { OverSlaTile, WaitingReviewTile } from './practice/ReviewSlaCard.js';
 import { usePracticeDashboard } from '../../entities/dashboard/index.js';
 import { useEngagements } from '../../entities/engagement/index.js';
 import { useFirmId } from '../../entities/review-queue/index.js';
+import { ChooseCardsButton } from '../../features/choose-dashboard-cards/index.js';
 import { useMyScopes } from '../../features/switch-acting-context/index.js';
 import { useAppTranslation } from '../../shared/i18n/index.js';
 import { formatDate, todayIso } from '../../shared/lib/dates.js';
 import { useSessionStore } from '../../shared/model/session.store.js';
 import { Button, PageHeader, StatCard } from '../../shared/ui/index.js';
 import { useVisibleNav } from '../../widgets/app-shell/index.js';
+import { DashboardCards } from '../../widgets/dashboard-charts/index.js';
 
 const CLIENTS_LEAF = 'practiceClients' as const;
 const REVIEW_LEAF = 'practiceReview' as const;
@@ -98,17 +100,26 @@ export function PracticeHome() {
             {/* `requests` is null without tasks.view: the tile is not rendered at all (D4). */}
             {dashboard.data?.requests ? <PracticeRequestsCard requests={dashboard.data.requests} /> : null}
           </div>
-          <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2 xl:grid-cols-3">
-            <ReviewAgeingChart review={dashboard.data?.review} isError={dashboard.isError} onRetry={() => void dashboard.refetch()} />
-            <div className="xl:col-span-2">
-              <ClientHealthCard
-                clients={dashboard.data?.clients}
-                showRequests={dashboard.data ? dashboard.data.requests !== null : false}
-                isError={dashboard.isError}
-                onRetry={() => void dashboard.refetch()}
-              />
-            </div>
+          <div className="flex justify-end">
+            <ChooseCardsButton dashboard="practice" />
           </div>
+          <DashboardCards
+            dashboard="practice"
+            firmId={firmId}
+            cards={{
+              reviewAge: <ReviewAgeingChart review={dashboard.data?.review} isError={dashboard.isError} onRetry={() => void dashboard.refetch()} />,
+              clientHealth: (
+                <div className="lg:col-span-2">
+                  <ClientHealthCard
+                    clients={dashboard.data?.clients}
+                    showRequests={dashboard.data ? dashboard.data.requests !== null : false}
+                    isError={dashboard.isError}
+                    onRetry={() => void dashboard.refetch()}
+                  />
+                </div>
+              ),
+            }}
+          />
         </>
       )}
       <ExploreGrid sections={practiceSections} title={t('practice.sectionsTitle')} description={t('practice.sectionsDescription')} />

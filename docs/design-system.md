@@ -144,6 +144,8 @@ A chip is an icon plus a text label on the `*-subtle` background, fully rounded;
 - Positive and negative, or in and out, use `success` and `danger`, not chart colours.
 - Gridlines `border`; axis labels `textSubtle` at `xs`. No 3D, no gradients, no pie with more than 6 slices.
 - Values formatted with the same money helpers as tables; tooltips show the full figure.
+- Two or more series get a `ChartLegend` above the plot. On narrow cards the value axis uses `axisFormatter` (`₹12 L`).
+- Dashboard charts are drawn by one component: `<DashboardChart chart="topCustomers" />` (`widgets/dashboard-charts`).
 - Every chart has a visually hidden data table for screen readers.
 - Chart colours are read from CSS variables (`var(--color-chart-1)`) so a brand or mode change restyles them.
 

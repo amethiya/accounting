@@ -221,6 +221,20 @@ export async function customerSummary(ctx: SalesReportCtx, q: CustomerSummaryQue
   };
 }
 
+/** T-2731: net total of each of these customers in a range; one without sales is absent. */
+export async function customerNetTotals(ctx: SalesReportCtx, q: { dateFrom: string; dateTo: string; customerIds: string[] }): Promise<Map<string, string>> {
+  assertRegisterRange(q.dateFrom, q.dateTo);
+  const rows = await repo.customerNetTotals(ctx.client, { companyId: ctx.companyId, dateFrom: q.dateFrom, dateTo: q.dateTo }, q.customerIds);
+  return new Map(rows.map((r) => [r.customer_id, amount(r.net_total)]));
+}
+
+/** T-2731: invoice value before GST per state of supply, largest first. The rows add up to the sales register's total. */
+export async function salesByState(ctx: SalesReportCtx, q: { dateFrom: string; dateTo: string }): Promise<{ stateCode: string; taxable: string }[]> {
+  assertRegisterRange(q.dateFrom, q.dateTo);
+  const rows = await repo.salesByPlaceOfSupply(ctx.client, { companyId: ctx.companyId, ...q });
+  return rows.map((r) => ({ stateCode: r.state_code, taxable: amount(r.taxable) }));
+}
+
 export async function quotationRegister(ctx: SalesReportCtx, q: QuotationRegisterQuery): Promise<QuotationRegisterResponse> {
   assertRegisterRange(q.dateFrom, q.dateTo);
   const f: repo.QuotationFilter = { companyId: ctx.companyId, dateFrom: q.dateFrom, dateTo: q.dateTo, customerId: q.customerId, outcome: q.outcome };
