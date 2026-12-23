@@ -1670,6 +1670,10 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-5402 · The palette is worked out in the browser and saved as full values, so the server, emails and PDFs need no change.
 - T-5402 · Status colours do not follow the theme colour — paid must look paid and overdue must look overdue in every theme.
 - T-5402 · Plain words instead of software words on screens (review time limit for SLA, choose columns for column mapping, stop working with client for end engagement) — accountants should not need to learn the product's own terms.
+- T-5501 · A mobile number is a login name kept as an address under a reserved domain — sign-in, lockout and audit stay one path, and no mail goes to it.
+- T-5501 · The first password lasts 14 days and must be replaced at the first sign-in — it travels over WhatsApp.
+- T-5501 · Sending the same file twice leaves it out and says so — customers resend whole folders.
+- T-5501 · The side menu folds while a paper is open beside a bill — both need the room on a laptop.
 
 ## M46 (admin portal: customers, income and use)
 - M46 · `modules/platform-admin` reads other modules' tables directly, read-only — one list joins firms, plans, people and use; changes still go through the owning module.
@@ -1677,10 +1681,6 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - M46 · Counted in our own table, no outside analytics service — customer activity stays in our database.
 - M46 · A firm is "quiet" after 14 days without use — long enough to skip a holiday week.
 - M46 · The home page's area cards show only to people who see no numbers — they repeat the menu.
-- T-5501 · A mobile number is a login name kept as an address under a reserved domain — sign-in, lockout and audit stay one path, and no mail goes to it.
-- T-5501 · The first password lasts 14 days and must be replaced at the first sign-in — it travels over WhatsApp.
-- T-5501 · Sending the same file twice leaves it out and says so — customers resend whole folders.
-- T-5501 · The side menu folds while a paper is open beside a bill — both need the room on a laptop.
 
 ## Dashboard charts (T-2731 to T-2733)
 - T-2731 · One answer shape and one component for every chart — a new chart is a loader and a line, not a new screen.

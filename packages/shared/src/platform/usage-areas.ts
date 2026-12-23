@@ -10,7 +10,7 @@ export const USAGE_AREAS = [
 export type UsageArea = (typeof USAGE_AREAS)[number];
 
 /** Path beginnings after `/api/v1/`, first match wins. `*` stands for one path part (an id). */
-const RULES: readonly (readonly [string, UsageArea])[] = [
+const RULES: readonly (readonly [string, UsageArea, 'saves only'?])[] = [
   ['dashboard', 'dashboard'],
   ['practice/tasks', 'firm_tasks'],
   ['practice/client-requests', 'client_requests'],
@@ -22,6 +22,8 @@ const RULES: readonly (readonly [string, UsageArea])[] = [
   ['accounting/financial-years', 'year_end'],
   ['reports/itr-pack', 'year_end'],
   ['practice/gst', 'gst'],
+  // The menu's paper counts ask for these every minute, so reading them is not use.
+  ['practice/portal', 'client_portal', 'saves only'],
   ['practice', 'client_overview'],
   ['ca-firms/*/clients', 'client_overview'],
   ['ca-firms/*/members', 'team'],
@@ -30,6 +32,7 @@ const RULES: readonly (readonly [string, UsageArea])[] = [
   ['companies/*/invitations', 'team'],
   ['companies/*/access', 'team'],
   ['client-portal', 'client_portal'],
+  ['portal', 'client_portal', 'saves only'],
   ['statement', 'statements'],
   ['sales', 'sales'],
   ['purchase', 'purchases'],
@@ -59,7 +62,7 @@ const RULES: readonly (readonly [string, UsageArea])[] = [
   ['multicurrency', 'foreign_currency'],
   ['settings', 'settings'],
 ];
-const COMPILED = RULES.map(([prefix, area]) => ({ parts: prefix.split('/'), area }));
+const COMPILED = RULES.map(([prefix, area, only]) => ({ parts: prefix.split('/'), area, savesOnly: only !== undefined }));
 
 /** Other screens read these for their pickers and defaults, so only saving counts as using them. */
 const COUNTS_ONLY_SAVES: ReadonlySet<UsageArea> = new Set(['masters', 'settings']);
@@ -69,5 +72,5 @@ export function usageAreaOf(route: string, method: string): UsageArea | null {
   const parts = route.replace(/^\/api\/v1\//, '').split('/');
   const rule = COMPILED.find((r) => r.parts.every((part, i) => (part === '*' ? parts[i] !== undefined && parts[i] !== '' : part === parts[i])));
   if (!rule) return null;
-  return COUNTS_ONLY_SAVES.has(rule.area) && (method === 'GET' || method === 'HEAD') ? null : rule.area;
+  return (rule.savesOnly || COUNTS_ONLY_SAVES.has(rule.area)) && (method === 'GET' || method === 'HEAD') ? null : rule.area;
 }
