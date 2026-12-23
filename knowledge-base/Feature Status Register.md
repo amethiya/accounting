@@ -17,7 +17,7 @@ The single answer to "how many features do we have, which are finished end to en
 | Status | Count | IDs |
 |---|---|---|
 | Done (E2E) | 29 | UX (step 40), SEARCH (step 41), M0.1, M0.2, M0.3, M0.4, M0.5, M0.6, M1, M2, M2.1, M3, M4, M5, M6, M7, M8, M9, M10, M12, M14, M27, M38, M39, M40, M41, M42, M45, M49 |
-| Partial | 1 | M50 (built; prices, final name, legal check and hosting pending) |
+| Partial | 1 | M50 (built; plan contents, final name, legal check and hosting pending) |
 | Planned (queued) | 29 | M11, M13, M15, M16, M17, M18, M19, M20, M21, M22, M23, M24, M25, M26, M28, M29, M30, M31, M32, M33, M34, M35, M36, M37, M43, M44, M46, M47, M48 |
 | Excluded | 7 | X1–X7 |
 
@@ -87,7 +87,7 @@ Uncommitted work (T-0901, T-0902, T-1001, T-1002 backend; T-0807, T-0705, T-0706
 | M47 | ITR working papers [[ITR Working Papers]] | T1 | **Planned** | Nothing | Year pack export | M9, M11, M2 | — |
 | M48 | Custom roles and partner role policy [[Custom Roles]] | T3 | **Planned** | RBAC engine supports role rows; no custom-role UI/API | Role builder, partner policy | M0.2, M26 | — |
 | M49 | Payment tracking (outstanding, ageing, reminders) [[Payment Tracking]] | T1 | **Done (E2E)** | Receivables, payables, due dates (four ageing buckets, as-at date, On account column), reminder emails with log, template and too-soon guard, in-app follow-ups with nav badge; migration 0031; web `/outstanding/*`. Reviewer PASS T-1710, T-1712, T-1725, T-1727; uncommitted | Automatic reminders and default wording (Q-RPT-02 open); WhatsApp links (M23); notification centre (M16) | M5, M6, M8, M9 | T-1710, T-1712, T-1725, T-1727 |
-| M50 | Public product website (feature record only, no note) | T1 | **Partial** | `Frontend/site` (9 pages, en + hi, prerendered, 3D ledger); `modules/website-leads`, migration 0067; admin Commercial > Website requests; tests for all three | Prices (M26), final name and address, lawyer's check of Privacy and Terms, hosting | M26 (prices) | T-5001, T-5002, T-5003 |
+| M50 | Public product website (feature record only, no note) | T1 | **Partial** | `Frontend/site` (9 pages, en + hi, prerendered, 3D ledger); `modules/website-leads`, migration 0067; admin Commercial > Website requests; tests for all three | What each plan includes (M26), final name and address, lawyer's check of Privacy and Terms, hosting | M26 (prices) | T-5001, T-5002, T-5003 |
 | X1 | GST return filing with GSTN [[Excluded Scope]] | — | **Excluded** | — | — | — | — |
 | X2 | e-Invoice IRN [[Excluded Scope]] | — | **Excluded** | — | — | — | — |
 | X3 | e-Way bill API [[Excluded Scope]] | — | **Excluded** | — | — | — | — |

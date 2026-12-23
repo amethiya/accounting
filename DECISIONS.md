@@ -1420,7 +1420,7 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 
 ## T-5001 to T-5004 (M50 public website)
 - T-5001 · Pages are finished HTML files made at build time, not rendered in the browser or on a server — search engines read them and any static host works.
-- T-5001 · Plans show no prices until the M26 catalogue has them (`PLAN_CARDS`) — Q-WEB-02 B.
+- T-5001 · Pricing shows Silver ₹1,000, Gold ₹2,500 and Diamond ₹5,000 (PO, 2026-12-23; now Q-WEB-02 A). Per month and before GST are assumptions to confirm (`PLAN_PERIOD`, `PLAN_TAX` in `plans.ts`). What each plan includes is undecided, so the page does not list it.
 - T-5001 · Privacy and Terms are published as visible drafts — a lawyer has not checked them.
 - T-5002 · Reused `tasks.view` / `tasks.edit` limited to platform scope instead of new keys — platform staff and support already hold them.
 - T-5002 · Requests are kept 12 months, then deleted — the shortest period that still covers a yearly sales cycle; change `WEBSITE_LEAD_RETENTION_MONTHS` and the Privacy text together.
