@@ -56,6 +56,8 @@ export const REPORT_ACCESS: Record<ReportKey, Row> = {
   item_wise_sales: sales,
   customer_summary: sales,
   quotation_register: sales,
+  agent_summary: sales,
+  agent_sales: sales,
   receivables: sales,
   purchase_register: purchase,
   purchase_returns_register: purchase,

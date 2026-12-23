@@ -1,9 +1,9 @@
-import { issue, CHALLAN_SPEC, QUOTATION_SPEC, SALES_ORDER_SPEC } from './sales.orders.service.js';
+import { issue, CHALLAN_SPEC, PROFORMA_SPEC, QUOTATION_SPEC, SALES_ORDER_SPEC } from './sales.orders.service.js';
 import { registerSalesReviewType, type SalesReviewOps, type SalesSnapshotExtension } from './sales.review-adapter.js';
 import * as inventoryService from '../inventory/inventory.service.js';
 
 /**
- * T-1304 D3: registers the three non-posting sales types with the review engine through the T-1303
+ * T-1304 D3: registers the non-posting sales types with the review engine through the T-1303
  * factory. Numbered on submit; approval IS the issue (`-> approved`, no voucher: `toVoucher` is null
  * because the specs have no voucher direction). The challan writes its stock inside `issue`, in the
  * engine's transaction. Importing this module registers the adapters (the routes and the review
@@ -14,9 +14,9 @@ import * as inventoryService from '../inventory/inventory.service.js';
  */
 const NOT_POSTING = ['dueDate', 'salesLedger'];
 
-const quotationExtension: NonNullable<SalesReviewOps['snapshotExtension']> = async (_ctx, header) => ({
+const validityExtension: NonNullable<SalesReviewOps['snapshotExtension']> = async (_ctx, header) => ({
   omitFields: NOT_POSTING,
-  fields: [{ key: 'validUntil', labelKey: 'review.quotation.field.validUntil', kind: 'date', value: header.validUntil, display: null }],
+  fields: [{ key: 'validUntil', labelKey: `review.${header.docType}.field.validUntil`, kind: 'date', value: header.validUntil, display: null }],
 });
 
 const orderExtension: NonNullable<SalesReviewOps['snapshotExtension']> = async () => ({ omitFields: NOT_POSTING });
@@ -40,7 +40,11 @@ const challanExtension: NonNullable<SalesReviewOps['snapshotExtension']> = async
 
 export const quotationAdapter = registerSalesReviewType('quotation', QUOTATION_SPEC, {
   post: (ctx, id, body) => issue(ctx, QUOTATION_SPEC, id, body),
-  snapshotExtension: quotationExtension,
+  snapshotExtension: validityExtension,
+});
+export const proformaAdapter = registerSalesReviewType('proforma_invoice', PROFORMA_SPEC, {
+  post: (ctx, id, body) => issue(ctx, PROFORMA_SPEC, id, body),
+  snapshotExtension: validityExtension,
 });
 export const salesOrderAdapter = registerSalesReviewType('sales_order', SALES_ORDER_SPEC, {
   post: (ctx, id, body) => issue(ctx, SALES_ORDER_SPEC, id, body),

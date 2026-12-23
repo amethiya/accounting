@@ -10,6 +10,7 @@ import {
   DocumentNumber,
   DocumentSummaryCard,
   INVOICES_PATH,
+  PackingListLink,
   SalesIssuesBanner,
   SALES_SEGMENT_TYPES,
   SalesStatusChip,
@@ -25,6 +26,7 @@ import { PostSalesDocumentAction } from '../../features/post-sales-document/inde
 import { PrintSalesDocument } from '../../features/print-sales-document/index.js';
 import { RecordDocumentPaymentAction } from '../../features/record-document-payment/index.js';
 import { RecordInvoiceReceiptAction } from '../../features/record-invoice-receipt/index.js';
+import { SetInvoiceAgentAction } from '../../features/set-invoice-agent/index.js';
 import { ShareSalesDocument } from '../../features/share-sales-document/index.js';
 import { useSubmitForReview } from '../../features/submit-for-review/index.js';
 import { VoidSalesDocumentAction } from '../../features/void-sales-document/index.js';
@@ -187,6 +189,7 @@ function ViewInvoice({ id }: { id: string }) {
         actions={
           <div className="flex flex-wrap items-center gap-2">
             <RecordHistoryButton entityType="sales_document" entityId={doc.id} hasReviewPanel={Boolean(reviewItem)} />
+            <PackingListLink doc={doc} />
             <PrintSalesDocument type="sales_invoice" doc={doc} />
             <ShareSalesDocument doc={doc} />
             <Actions
@@ -361,6 +364,7 @@ function Actions({ doc, status, statusReady, editAllowed, onEdit, onChanged, onS
       {/* Secondary and destructive actions live behind "More"; the page's one next action stays visible, last. */}
       <MoreActions label={t('sales:actions.more')}>
         {doc.status !== 'discarded' ? <CopyInvoiceAction id={doc.id} onCopied={(copy) => onNavigate(invoicePath(copy.id), { outcome: 'draft', changedId: copy.id })} /> : null}
+        <SetInvoiceAgentAction doc={doc} onChanged={onChanged} />
         {posted ? <CreateCreditNoteAction invoice={doc} onCreated={(result) => onNavigate(`${creditNotePath(result.document.id)}?edit=1`)} /> : null}
         {/* Only an unnumbered draft with no review item can be discarded here; a numbered one is abandoned through review. */}
         {discardable ? (
@@ -441,6 +445,7 @@ function Details({ doc }: { doc: SalesDocumentDetail }) {
               : []),
             ...(doc.salesLedger && canSeeLedger ? [{ label: t('sales:invoice.field.salesLedger'), value: doc.salesLedger.name }] : []),
             ...(doc.godown ? [{ label: t('sales:invoice.field.godown'), value: doc.godown.name }] : []),
+            ...(doc.agent ? [{ label: t('sales:agent.field'), value: t('sales:agent.withRate', { name: doc.agent.name, percent: doc.agent.commissionPercent }) }] : []),
             { label: t('sales:invoice.field.createdBy'), value: doc.createdBy.name },
             { label: t('sales:invoice.field.issuedAt'), value: doc.issuedAt ? <span className="tabular-nums">{formatDateTime(doc.issuedAt)}</span> : dash },
           ]}

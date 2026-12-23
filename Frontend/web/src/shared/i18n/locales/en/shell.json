@@ -147,7 +147,9 @@
       "procurement": "Procurement",
       "manufacturing": "Manufacturing",
       "counter": "Shop billing",
-      "foreignCurrency": "Foreign currency"
+      "foreignCurrency": "Foreign currency",
+      "proformas": "Proforma invoices",
+      "agents": "Agents"
     },
     "followUpsDue_one": "{{count}} follow-up due",
     "followUpsDue_other": "{{count}} follow-ups due",

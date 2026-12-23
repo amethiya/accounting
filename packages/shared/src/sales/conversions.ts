@@ -5,19 +5,20 @@ import { VALIDATION_CODES } from '../validation-codes.js';
 import { salesDocType } from './common.js';
 
 /**
- * Document conversion (T-1304). The allowed pairs are quotation to order or
- * invoice, order to challan or invoice, challan to invoice (T-1302 D9); credit
+ * Document conversion (T-1304). The allowed pairs are quotation to proforma,
+ * order or invoice, proforma to invoice, order to challan or invoice, challan to invoice (T-1302 D9); credit
  * notes start from an invoice (T-1305) and are not conversions.
  */
-export const CONVERSION_TARGET_TYPES = ['sales_order', 'delivery_challan', 'sales_invoice'] as const;
+export const CONVERSION_TARGET_TYPES = ['proforma_invoice', 'sales_order', 'delivery_challan', 'sales_invoice'] as const;
 export const conversionTargetType = z.enum(CONVERSION_TARGET_TYPES);
 export type ConversionTargetType = z.infer<typeof conversionTargetType>;
 
 /** Which source types may feed which target (T-1302 D9). */
 export const CONVERSION_PAIRS = {
+  proforma_invoice: ['quotation'],
   sales_order: ['quotation'],
   delivery_challan: ['sales_order'],
-  sales_invoice: ['quotation', 'sales_order', 'delivery_challan'],
+  sales_invoice: ['quotation', 'proforma_invoice', 'sales_order', 'delivery_challan'],
 } as const satisfies Record<ConversionTargetType, readonly z.infer<typeof salesDocType>[]>;
 
 /** One source document; without `lines`, every line with a remaining quantity is taken in full. */

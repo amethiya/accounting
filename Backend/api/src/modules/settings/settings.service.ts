@@ -6,6 +6,9 @@ import {
   type DocumentDefaultsResponse,
   type DocumentDefaultsView,
   type FeatureView,
+  DEFAULT_PRINT_DESIGN,
+  printDesign,
+  type PrintDesign,
   type PrintView,
   type PutDocumentDefaultsBody,
   type PutFeaturesBody,
@@ -80,6 +83,12 @@ async function documentDefaultsOf(client: PoolClient, companyId: string, s: Sett
   };
 }
 
+/** Parts added to the designer later are switched on for a design saved before them; an unreadable one falls back to the shipped look. */
+function designOf(s: SettingsRow): PrintDesign {
+  const parsed = printDesign.safeParse(s.printDesign ?? {});
+  return parsed.success ? parsed.data : DEFAULT_PRINT_DESIGN;
+}
+
 async function printOf(client: PoolClient, companyId: string, s: SettingsRow): Promise<PrintView> {
   return {
     paperSize: s.printPaperSize,
@@ -92,6 +101,7 @@ async function printOf(client: PoolClient, companyId: string, s: SettingsRow): P
     footer: s.printFooter,
     watermarkPendingReview: s.printWatermarkPendingReview,
     upiId: s.upiId,
+    design: designOf(s),
   };
 }
 
@@ -309,6 +319,7 @@ export async function putPrint(ctx: SettingsCtx, body: PutPrintBody): Promise<Se
     }
   }
   const upiId = body.upiId === undefined ? before.upiId : body.upiId;
+  const design = body.design ?? designOf(before);
   await repo.updatePrint(ctx.client, ctx.companyId, ctx.actor.userId, {
     paperSize: body.paperSize,
     showLogo: body.showLogo,
@@ -320,6 +331,7 @@ export async function putPrint(ctx: SettingsCtx, body: PutPrintBody): Promise<Se
     footer: body.footer,
     watermarkPendingReview: body.watermarkPendingReview,
     upiId,
+    design,
   });
   // No free text in the audit log: terms, footer, the signatory label and the UPI ID (often a phone number) appear only as "changed".
   await audit(ctx, AUDIT_ACTIONS.SETTINGS_PRINT_CHANGED, {
@@ -329,6 +341,7 @@ export async function putPrint(ctx: SettingsCtx, body: PutPrintBody): Promise<Se
       showBankDetails: before.printShowBankDetails,
       bankAccountId: before.printBankAccountId,
       showSignature: before.printShowSignature,
+      design: designOf(before),
       watermarkPendingReview: before.printWatermarkPendingReview,
     },
     to: {
@@ -337,6 +350,7 @@ export async function putPrint(ctx: SettingsCtx, body: PutPrintBody): Promise<Se
       showBankDetails: body.showBankDetails,
       bankAccountId: body.bankAccountId,
       showSignature: body.showSignature,
+      design,
       watermarkPendingReview: body.watermarkPendingReview,
     },
     signatoryLabelChanged: before.printSignatoryLabel !== body.signatoryLabel,

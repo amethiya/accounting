@@ -192,7 +192,8 @@
     "fx_settlement": "विदेशी भुगतान",
     "fx_revaluation": "अवधि के अंत का मूल्य",
     "fx_rate": "विनिमय दर",
-    "fx_lut": "लेटर ऑफ़ अंडरटेकिंग"
+    "fx_lut": "लेटर ऑफ़ अंडरटेकिंग",
+    "sales_agent": "एजेंट"
   },
   "action": {
     "auth_login": "साइन इन किया",
@@ -306,7 +307,11 @@
     "rbac_custom_role_created": "भूमिका बनाई गई",
     "rbac_custom_role_updated": "भूमिका बदली गई",
     "rbac_custom_role_deleted": "भूमिका हटाई गई",
-    "rbac_partner_client_roles_changed": "क्लाइंट को दी जाने वाली भूमिकाएँ बदलीं"
+    "rbac_partner_client_roles_changed": "क्लाइंट को दी जाने वाली भूमिकाएँ बदलीं",
+    "sales_agent_created": "एजेंट जोड़ा गया",
+    "sales_agent_updated": "एजेंट बदला गया",
+    "sales_document_agent_set": "इनवॉइस पर एजेंट चुना गया",
+    "sales_packing_list_saved": "पैकिंग लिस्ट सहेजी गई"
   },
   "field": {
     "gstin": "GSTIN",

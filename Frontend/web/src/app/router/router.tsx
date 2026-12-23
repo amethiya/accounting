@@ -72,7 +72,9 @@ const loadSharedInvoice = () => import('../../pages/shared-invoice/index.js');
 const loadSalesCreditNote = () => import('../../pages/sales-credit-note/index.js');
 const loadSalesCreditNotes = () => import('../../pages/sales-credit-notes/index.js');
 const loadSalesDocuments = () => import('../../pages/sales-documents/index.js');
+const loadSalesAgents = () => import('../../pages/sales-agents/index.js');
 const loadSalesInvoice = () => import('../../pages/sales-invoice/index.js');
+const loadSalesPackingList = () => import('../../pages/sales-packing-list/index.js');
 const loadSalesInvoices = () => import('../../pages/sales-invoices/index.js');
 const loadSalesRecurring = () => import('../../pages/sales-recurring/index.js');
 const loadSettings = () => import('../../pages/settings/index.js');
@@ -187,6 +189,8 @@ const PartyStatementPage = page(loadReports, 'PartyStatementPage');
 const SalesReturnsRegisterPage = page(loadReports, 'SalesReturnsRegisterPage');
 const ItemWiseSalesPage = page(loadReports, 'ItemWiseSalesPage');
 const CustomerSummaryPage = page(loadReports, 'CustomerSummaryPage');
+const AgentSummaryPage = page(loadReports, 'AgentSummaryPage');
+const AgentSalesPage = page(loadReports, 'AgentSalesPage');
 const QuotationRegisterPage = page(loadReports, 'QuotationRegisterPage');
 const PurchaseRegisterPage = page(loadReports, 'PurchaseRegisterPage');
 const PurchaseReturnsRegisterPage = page(loadReports, 'PurchaseReturnsRegisterPage');
@@ -286,10 +290,14 @@ const SalesClientFeesPage = page(loadSalesClientFees, 'SalesClientFeesPage');
 const SalesCreditNotesPage = page(loadSalesCreditNotes, 'SalesCreditNotesPage');
 const SalesChallanPage = page(loadSalesDocuments, 'SalesChallanPage');
 const SalesChallansPage = page(loadSalesDocuments, 'SalesChallansPage');
+const SalesProformaPage = page(loadSalesDocuments, 'SalesProformaPage');
+const SalesProformasPage = page(loadSalesDocuments, 'SalesProformasPage');
 const SalesOrderPage = page(loadSalesDocuments, 'SalesOrderPage');
 const SalesOrdersPage = page(loadSalesDocuments, 'SalesOrdersPage');
 const SalesQuotationPage = page(loadSalesDocuments, 'SalesQuotationPage');
 const SalesQuotationsPage = page(loadSalesDocuments, 'SalesQuotationsPage');
+const SalesAgentsPage = page(loadSalesAgents, 'SalesAgentsPage');
+const SalesPackingListPage = page(loadSalesPackingList, 'SalesPackingListPage');
 const SalesInvoicePage = page(loadSalesInvoice, 'SalesInvoicePage');
 const SalesInvoicesPage = page(loadSalesInvoices, 'SalesInvoicesPage');
 const SalesRecurringListPage = page(loadSalesRecurring, 'SalesRecurringListPage');
@@ -413,10 +421,12 @@ const router = createBrowserRouter([
             children: [
               { path: 'invoices', element: <SalesInvoicesPage /> },
               { path: 'quotations', element: <SalesQuotationsPage /> },
+              { path: 'proformas', element: <SalesProformasPage /> },
               { path: 'orders', element: <SalesOrdersPage /> },
               { path: 'challans', element: <SalesChallansPage /> },
               { path: 'credit-notes', element: <SalesCreditNotesPage /> },
               { path: 'recurring', element: <SalesRecurringListPage /> },
+              { path: 'agents', element: <SalesAgentsPage /> },
               { path: 'client-fees', element: <SalesClientFeesPage /> },
             ],
           },
@@ -438,6 +448,16 @@ const router = createBrowserRouter([
             ),
           },
           { path: 'quotations/:id', element: <SalesQuotationPage /> },
+          {
+            path: 'proformas/new',
+            element: (
+              <RequirePermission permission="sales.create">
+                <SalesProformaPage />
+              </RequirePermission>
+            ),
+          },
+          { path: 'proformas/:id', element: <SalesProformaPage /> },
+          { path: 'documents/:id/packing-list', element: <SalesPackingListPage /> },
           {
             path: 'orders/new',
             element: (
@@ -911,6 +931,22 @@ const router = createBrowserRouter([
         element: (
           <RequirePermission permission="reports.view">
             <CustomerSummaryPage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'reports/agent-summary',
+        element: (
+          <RequirePermission permission="reports.view">
+            <AgentSummaryPage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'reports/agent-sales',
+        element: (
+          <RequirePermission permission="reports.view">
+            <AgentSalesPage />
           </RequirePermission>
         ),
       },

@@ -54,13 +54,13 @@ export function assertRegisterRange(dateFrom: string, dateTo: string): void {
   }
 }
 
-const paging = (page: number, pageSize: number): repo.Paging => ({ limit: pageSize, offset: (page - 1) * pageSize });
+export const paging = (page: number, pageSize: number): repo.Paging => ({ limit: pageSize, offset: (page - 1) * pageSize });
 
-function envelope(total: number, page: number, pageSize: number): { page: number; pageSize: number; total: number; totalPages: number } {
+export function envelope(total: number, page: number, pageSize: number): { page: number; pageSize: number; total: number; totalPages: number } {
   return { page, pageSize, total, totalPages: Math.max(1, Math.ceil(total / pageSize)) };
 }
 
-function metaOf(key: ReportKey, dateFrom: string, dateTo: string): ReportMeta {
+export function metaOf(key: ReportKey, dateFrom: string, dateTo: string): ReportMeta {
   return { key, generatedAt: new Date().toISOString(), range: { from: dateFrom, to: dateTo }, currency: 'INR', warnings: [] };
 }
 

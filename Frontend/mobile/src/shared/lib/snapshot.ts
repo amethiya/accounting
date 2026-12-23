@@ -13,6 +13,7 @@ export const SNAPSHOT_ENUMS: Readonly<Record<string, Readonly<Record<string, str
   stock_adjustment: STOCK,
   sales_invoice: {},
   quotation: {},
+  proforma_invoice: {},
   sales_order: {},
   delivery_challan: {},
   credit_note: { kind: 'creditNoteKind' },

@@ -101,7 +101,7 @@ export async function derivedStatuses(
   today: string,
 ): Promise<Map<string, string>> {
   const out = new Map<string, string>();
-  if (docType !== 'quotation' && docType !== 'sales_order' && docType !== 'delivery_challan') return out;
+  if (docType === 'sales_invoice' || docType === 'credit_note') return out;
   if (ids !== null && ids.length === 0) return out;
   const { rows } = await client.query<{
     id: string;
@@ -165,7 +165,9 @@ function statusOf(docType: SalesDocType, a: Aggregate, today: string): string {
     return a.anyTaken > 0 ? 'partial' : 'open';
   }
   if (a.lineCount > 0 && a.fullyTaken === a.lineCount) return 'invoiced';
-  return a.anyTaken > 0 ? 'partial' : 'pending';
+  if (a.anyTaken > 0) return 'partial';
+  if (docType === 'proforma_invoice') return a.validUntil !== null && a.validUntil < today ? 'expired' : 'open';
+  return 'pending';
 }
 
 // ------------------------------------------------------------------ candidates

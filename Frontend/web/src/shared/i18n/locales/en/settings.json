@@ -42,10 +42,11 @@
     "description": "How your documents look when printed or sent as PDF.",
     "counter": "{{used}} of {{max}} characters",
     "section": {
-      "layout": "Layout",
+      "layout": "Paper and logo",
       "payment": "Payment",
       "text": "Terms and footer",
-      "review": "Review"
+      "review": "Review",
+      "design": "Design"
     },
     "paperSize": {
       "label": "Paper size"
@@ -82,6 +83,53 @@
       "label": "UPI ID",
       "hint": "Unpaid invoices then print a code your customers scan to pay you. The money goes straight to your bank account. Leave empty for no code.",
       "invalid": "Enter a UPI ID like yourshop@bank."
+    },
+    "design": {
+      "body": "Choose how invoices, quotations, proforma invoices and other sales papers look. The page beside shows your choices before you save.",
+      "layout": "Layout",
+      "layouts": {
+        "classic": "Classic",
+        "banner": "Banner",
+        "boxed": "Boxed",
+        "minimal": "Minimal"
+      },
+      "color": "Colour",
+      "appColor": "App colour",
+      "ownColor": "Your own colour",
+      "textSize": "Text size",
+      "sizes": {
+        "small": "Small",
+        "normal": "Normal",
+        "large": "Large"
+      },
+      "parts": "What to print",
+      "partsHint": "What GST law needs on an invoice is always printed, so it is not listed here.",
+      "part": {
+        "companyContact": "Your phone and email",
+        "companyPan": "Your PAN",
+        "customerReference": "Customer reference",
+        "itemDescription": "Item descriptions",
+        "emptyDiscount": "Discount column, even when no discount is given",
+        "taxSummary": "Tax summary table",
+        "amountInWords": "Amount in words",
+        "notes": "Notes",
+        "terms": "Terms and conditions"
+      },
+      "colors": {
+        "evergreen": "Evergreen",
+        "blue": "Blue",
+        "navy": "Navy",
+        "teal": "Teal",
+        "purple": "Purple",
+        "plum": "Plum",
+        "brown": "Brown",
+        "graphite": "Graphite"
+      }
+    },
+    "preview": {
+      "title": "Preview",
+      "body": "A sample invoice with your company details.",
+      "larger": "Open larger"
     }
   },
   "review": {
@@ -186,7 +234,8 @@
       "purchase_order": "Purchase order",
       "purchase_bill": "Purchase bill",
       "purchase_debit_note": "Debit note",
-      "expenses_expense": "Expense"
+      "expenses_expense": "Expense",
+      "sales_proforma_invoice": "Proforma invoice"
     }
   },
   "unsaved": "Unsaved changes",

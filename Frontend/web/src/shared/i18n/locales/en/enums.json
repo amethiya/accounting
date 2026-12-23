@@ -204,7 +204,8 @@
     "stock_adjustment": "Stock adjustments",
     "receipt": "Receipts",
     "payment": "Payments",
-    "contra": "Contra entries"
+    "contra": "Contra entries",
+    "proforma_invoice": "Proforma invoices"
   },
   "companyFeature": {
     "quotations": "Quotations",
@@ -224,7 +225,9 @@
     "procurement": "Procurement",
     "manufacturing": "Manufacturing",
     "pos": "Shop billing (POS)",
-    "multi_currency": "Foreign currency"
+    "multi_currency": "Foreign currency",
+    "proforma_invoices": "Proforma invoices",
+    "sales_agents": "Agents and brokers"
   },
   "paperSize": {
     "a4": "A4",
@@ -332,6 +335,12 @@
       "pending": "Not invoiced",
       "partial": "Partly invoiced",
       "invoiced": "Invoiced"
+    },
+    "proforma_invoice": {
+      "open": "Open",
+      "partial": "Partly invoiced",
+      "invoiced": "Invoiced",
+      "expired": "Expired"
     }
   },
   "salesDocStatus": {

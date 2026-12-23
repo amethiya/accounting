@@ -48,6 +48,10 @@ export const quotationBody = z
   .strict();
 export type QuotationBody = z.infer<typeof quotationBody>;
 
+/** A proforma invoice is a bill sent before the sale: same fields as a quotation, no effect on the books. */
+export const proformaBody = quotationBody;
+export type ProformaBody = z.infer<typeof proformaBody>;
+
 export const salesOrderBody = z.object({ ...salesHeaderFields }).strict();
 export type SalesOrderBody = z.infer<typeof salesOrderBody>;
 
@@ -57,9 +61,11 @@ export type ChallanBody = z.infer<typeof challanBody>;
 
 /** `issue: true` issues at once, under the same key and gate as the issue endpoint (T-1304 D2). */
 export const createQuotationBody = quotationBody.extend({ issue: z.boolean().default(false) });
+export const createProformaBody = proformaBody.extend({ issue: z.boolean().default(false) });
 export const createSalesOrderBody = salesOrderBody.extend({ issue: z.boolean().default(false) });
 export const createChallanBody = challanBody.extend({ issue: z.boolean().default(false) });
 export const updateQuotationBody = quotationBody.extend({ expectedVersion });
+export const updateProformaBody = proformaBody.extend({ expectedVersion });
 export const updateSalesOrderBody = salesOrderBody.extend({ expectedVersion });
 export const updateChallanBody = challanBody.extend({ expectedVersion });
 export type CreateQuotationBody = z.infer<typeof createQuotationBody>;

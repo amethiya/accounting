@@ -1,7 +1,9 @@
+import { salesAgentsRoutes } from './sales.agents.routes.js';
 import { salesConversionsRoutes } from './sales.conversions.routes.js';
 import { salesCreditNotesRoutes } from './sales.credit-notes.routes.js';
 import { salesInvoicesRoutes } from './sales.invoices.routes.js';
 import { salesOrdersRoutes } from './sales.orders.routes.js';
+import { salesPackingRoutes } from './sales.packing.routes.js';
 import { salesPdfRoutes } from './sales.pdf.routes.js';
 import { salesRecurringRoutes } from './sales.recurring.routes.js';
 import { salesSharePublicRoutes, salesShareRoutes } from './share/sales.share.routes.js';
@@ -20,6 +22,8 @@ export const salesRoutes: FastifyPluginAsyncZod = async (app) => {
   await app.register(salesCreditNotesRoutes);
   await app.register(salesRecurringRoutes);
   await app.register(salesPdfRoutes);
+  await app.register(salesPackingRoutes);
+  await app.register(salesAgentsRoutes);
   await app.register(salesShareRoutes);
   await app.register(salesSharePublicRoutes);
 };

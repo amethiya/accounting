@@ -5,11 +5,13 @@ import { permissionsForRole, type PermissionKey } from './permission-matrix.js';
 import { userIdOf, type SeedDb } from './seed-demo.js';
 import { takeAfterCommit, trackRequestClient } from '../../common/after-commit.js';
 import type * as review from '../../modules/review/review.service.js';
+import * as agents from '../../modules/sales/sales.agents.service.js';
 import * as conversions from '../../modules/sales/sales.conversions.service.js';
 import * as core from '../../modules/sales/sales.documents.service.js';
-import { post as postInvoice } from '../../modules/sales/sales.invoices.service.js';
+import { INVOICE_SPEC, post as postInvoice } from '../../modules/sales/sales.invoices.service.js';
 import * as orders from '../../modules/sales/sales.orders.service.js';
 import '../../modules/sales/sales.orders.review.js';
+import * as packing from '../../modules/sales/sales.packing.service.js';
 import * as settings from '../../modules/settings/settings.service.js';
 
 /**
@@ -22,7 +24,9 @@ import * as settings from '../../modules/settings/settings.service.js';
  *     line, stock out of the default godown), and that challan is invoiced by a POSTED invoice (the
  *     invoice writes no second stock-out);
  *   - an issued, still-open quotation whose validity has passed (shows as expired);
- *   - a draft quotation by demo-sales-user.
+ *   - a draft quotation by demo-sales-user;
+ *   - an agent who brought the posted invoice, and a fourth quotation turned into an issued proforma invoice with a
+ *     packing list.
  * Idempotent: the three quotations carry a fixed idempotency key and the conversion chain runs only
  * when QT1 is new. Needs `seed-sales.ts` to have run first (customers, items, GSTIN).
  */
@@ -88,7 +92,7 @@ async function seedCompanyA(client: PoolClient, companyId: string, sales: Actor,
 
   const settingsCtx = { client, companyId, actor: { userId: owner.userId } };
   const view = await settings.getSettings(settingsCtx);
-  const off = ['sales_orders', 'delivery_challans'].filter((k) => !view.features.find((f) => f.key === k)?.enabled);
+  const off = ['sales_orders', 'delivery_challans', 'proforma_invoices', 'sales_agents'].filter((k) => !view.features.find((f) => f.key === k)?.enabled);
   if (off.length > 0) await settings.putFeatures(settingsCtx, { expectedVersion: view.version, features: off.map((key) => ({ key, enabled: true })) });
 
   const today = await one(client, "SELECT ((now() AT TIME ZONE 'Asia/Kolkata')::date)::text AS v", []);
@@ -139,6 +143,9 @@ async function seedCompanyA(client: PoolClient, companyId: string, sales: Actor,
     // The challan is invoiced and the invoice posted: no second stock-out (Q-INV-06 A).
     const toInvoice = await conversions.convert(ownerCtx, { targetType: 'sales_invoice', sources: [{ documentId: toChallan.id }] });
     await postInvoice(ownerCtx, toInvoice.id, { expectedVersion: 1 });
+    const agent = await agents.create(ownerCtx, { name: 'Ravi Mehta', phone: '98200 11223', email: null, commissionPercent: '2.5', notes: null, status: 'active' });
+    const posted = await core.getDetail(ownerCtx, INVOICE_SPEC, toInvoice.id);
+    await agents.setInvoiceAgent(ownerCtx, toInvoice.id, { expectedVersion: posted.version, agentId: agent.id });
     documents += 1;
   }
 
@@ -159,6 +166,40 @@ async function seedCompanyA(client: PoolClient, companyId: string, sales: Actor,
   if (!expired.replayed) {
     documents += 1;
     await orders.issue(salesCtx, orders.QUOTATION_SPEC, expired.id, { expectedVersion: 1 });
+  }
+
+  // A quotation billed ahead of the sale: an issued proforma invoice, packed in five cartons.
+  const ahead = await core.createDraft(
+    salesCtx,
+    orders.QUOTATION_SPEC,
+    {
+      date: today,
+      customerId: customer,
+      validUntil: await day(30),
+      customerReference: 'SEED-QT4',
+      notes: 'Payment before dispatch',
+      lines: [
+        { itemId: widget, quantity: '40', rate: '150.00', taxRateId: r18 },
+        { itemId: gadget, quantity: '10', rate: '300.00', taxRateId: r12 },
+      ],
+    },
+    { idempotency: idem('QT4') },
+  );
+  if (!ahead.replayed) {
+    documents += 2;
+    await orders.issue(salesCtx, orders.QUOTATION_SPEC, ahead.id, { expectedVersion: 1 });
+    const proforma = await conversions.convert(salesCtx, { targetType: 'proforma_invoice', sources: [{ documentId: ahead.id }] });
+    await orders.issue(salesCtx, orders.PROFORMA_SPEC, proforma.id, { expectedVersion: 1 });
+    const { lines } = await packing.get(ownerCtx, proforma.id);
+    const carton = { packageType: 'carton', lengthCm: '60', widthCm: '40', heightCm: '40' } as const;
+    await packing.save(ownerCtx, proforma.id, {
+      expectedVersion: 0,
+      notes: 'Keep dry',
+      boxes: [
+        { ...carton, boxFrom: 1, boxTo: 4, netWeightKg: '12.5', grossWeightKg: '13.2', marks: 'WIDGETS', items: [{ lineId: lines[0]!.lineId, quantity: '10' }] },
+        { ...carton, boxFrom: 5, boxTo: 5, netWeightKg: '8', grossWeightKg: '8.6', marks: null, items: [{ lineId: lines[1]!.lineId, quantity: '10' }] },
+      ],
+    });
   }
 
   // A draft quotation by the sales user.

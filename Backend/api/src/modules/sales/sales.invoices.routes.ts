@@ -10,6 +10,7 @@ import {
   salesPostBody,
   salesVoidBody,
   salesWriteResponse,
+  setInvoiceAgentBody,
   updateInvoiceBody,
 } from '@books/shared';
 import { z } from 'zod';
@@ -77,5 +78,10 @@ export const salesInvoicesRoutes: FastifyPluginAsyncZod = async (app) => {
     '/sales/invoices/:id/copy',
     { config: { requiredPermission: 'sales.create' }, preValidation, schema: { tags, params: salesIdParams, body: copyInvoiceBody, response: { 201: discardResult } } },
     invoiceController.copy,
+  );
+  app.put(
+    '/sales/invoices/:id/agent',
+    { config: { requiredPermission: 'sales.edit' }, preValidation, schema: { tags, params: salesIdParams, body: setInvoiceAgentBody, response: { 200: discardResult } } },
+    invoiceController.setAgent,
   );
 };

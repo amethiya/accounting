@@ -8,7 +8,7 @@ import { SalesDocumentDetails, SalesDocumentSummary } from './SalesDocumentDetai
 import { KIND_KEY } from './salesDocumentKind.js';
 import { SalesDocumentReviewPanel } from './SalesDocumentReviewPanel.js';
 import { isReviewConflict, postedChangeBlocked, useFetchReviewStatus, useReviewStatus, useReviewerName } from '../../entities/review-item/index.js';
-import { SalesIssuesBanner, SalesStatusChip, salesDocumentPath, salesListPath, useSalesDocument } from '../../entities/sales-document/index.js';
+import { PackingListLink, SalesIssuesBanner, SalesStatusChip, salesDocumentPath, salesListPath, useSalesDocument } from '../../entities/sales-document/index.js';
 import { CloseSalesOrderActions } from '../../features/close-sales-order/index.js';
 import { ConvertSalesDocumentActions } from '../../features/convert-sales-document/index.js';
 import { DiscardSalesDocumentAction } from '../../features/discard-sales-document/index.js';
@@ -43,7 +43,7 @@ interface ArrivalState {
 }
 
 /**
- * `/sales/{quotations|orders|challans}/new` and `/:id` (T-1312 D1, D3, D4): the entry form for a new document, or the
+ * `/sales/{quotations|proformas|orders|challans}/new` and `/:id` (T-1312 D1, D3, D4): the entry form for a new document, or the
  * document with its actions per permission, state and review state. One implementation for the three types; the
  * routes pass the type. A draft or returned document is edited in place; an issued one is cancelled and re-issued,
  * never edited (T-1304 D2).
@@ -163,6 +163,7 @@ function ViewDocument({ type, id }: { type: SalesOrderLikeType; id: string }) {
         meta={<SalesStatusChip status={doc.status} review={doc.review} size="md" />}
         actions={
           <div className="flex flex-wrap items-center gap-2">
+          <PackingListLink doc={doc} />
           <PrintSalesDocument type={type} doc={doc} />
           <Actions
             type={type}

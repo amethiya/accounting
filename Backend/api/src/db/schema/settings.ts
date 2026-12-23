@@ -1,4 +1,4 @@
-import { boolean, integer, pgEnum, pgTable, primaryKey, smallint, text, timestamp, uuid } from 'drizzle-orm/pg-core';
+import { boolean, integer, jsonb, pgEnum, pgTable, primaryKey, smallint, text, timestamp, uuid } from 'drizzle-orm/pg-core';
 
 import { users } from './identity.ts';
 import { companies } from './tenancy.ts';
@@ -34,6 +34,7 @@ export const companySettings = pgTable('company_settings', {
   printFooter: text('print_footer'),
   printWatermarkPendingReview: boolean('print_watermark_pending_review').notNull().default(false),
   upiId: text('upi_id'),
+  printDesign: jsonb('print_design'),
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
   updatedBy: uuid('updated_by').references(() => users.id),
 });

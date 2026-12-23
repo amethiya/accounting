@@ -29,6 +29,7 @@ export const parseSalesId = (raw: string | undefined): string | undefined => (ra
 /** The derived-status filter values per type (T-1304 D5), the same words as `enums:salesDerivedStatus.<type>`. */
 export const DERIVED_STATUS_VALUES = {
   quotation: ['open', 'accepted', 'declined', 'expired', 'converted'],
+  proforma_invoice: ['open', 'partial', 'invoiced', 'expired'],
   sales_order: ['open', 'partial', 'fulfilled', 'closed'],
   delivery_challan: ['pending', 'partial', 'invoiced'],
 } as const;

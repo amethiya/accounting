@@ -192,7 +192,8 @@
     "fx_settlement": "Foreign payment",
     "fx_revaluation": "Period-end value",
     "fx_rate": "Exchange rate",
-    "fx_lut": "Letter of undertaking"
+    "fx_lut": "Letter of undertaking",
+    "sales_agent": "Agent"
   },
   "action": {
     "auth_login": "Signed in",
@@ -306,7 +307,11 @@
     "rbac_custom_role_created": "Role made",
     "rbac_custom_role_updated": "Role changed",
     "rbac_custom_role_deleted": "Role deleted",
-    "rbac_partner_client_roles_changed": "Roles offered to clients changed"
+    "rbac_partner_client_roles_changed": "Roles offered to clients changed",
+    "sales_agent_created": "Agent added",
+    "sales_agent_updated": "Agent changed",
+    "sales_document_agent_set": "Agent set on an invoice",
+    "sales_packing_list_saved": "Packing list saved"
   },
   "field": {
     "gstin": "GSTIN",

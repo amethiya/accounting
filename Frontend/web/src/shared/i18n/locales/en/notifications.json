@@ -81,7 +81,8 @@
     "receipt": "Receipt",
     "payment": "Payment",
     "contra": "Contra entry",
-    "other": "Document"
+    "other": "Document",
+    "proforma_invoice": "Proforma invoice"
   },
   "text": {
     "review_submitted": "{{document}} is waiting for your review",

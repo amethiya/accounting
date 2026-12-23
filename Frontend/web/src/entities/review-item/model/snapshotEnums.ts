@@ -18,6 +18,7 @@ export const SNAPSHOT_ENUMS_BY_DOCUMENT: Readonly<Record<string, SnapshotEnumMap
   stock_adjustment: STOCK,
   sales_invoice: {},
   quotation: {},
+  proforma_invoice: {},
   sales_order: {},
   delivery_challan: {},
   credit_note: { kind: 'creditNoteKind' },

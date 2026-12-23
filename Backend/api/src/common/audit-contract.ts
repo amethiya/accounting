@@ -207,6 +207,11 @@ export const AUDIT_ACTIONS = {
   SALES_DOCUMENT_CLOSED: 'sales.document.closed',
   SALES_DOCUMENT_REOPENED: 'sales.document.reopened',
   SALES_DOCUMENT_OUTCOME_SET: 'sales.document.outcome_set',
+  SALES_DOCUMENT_AGENT_SET: 'sales.document.agent_set',
+  SALES_PACKING_LIST_SAVED: 'sales.packing_list.saved',
+  // Entity `sales_agent`. Summary: name, commission percent, status; never the phone or email.
+  SALES_AGENT_CREATED: 'sales.agent.created',
+  SALES_AGENT_UPDATED: 'sales.agent.updated',
   // M23 — summaries hold the channel and counts only, never a link, a recipient or the message.
   SALES_DOCUMENT_SHARED: 'sales.document.shared',
   SALES_DOCUMENT_SHARE_REVOKED: 'sales.document.share_revoked',

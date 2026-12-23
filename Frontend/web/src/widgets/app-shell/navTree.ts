@@ -57,10 +57,12 @@ export type NavLeafId =
   | 'practiceActivity'
   | 'invoices'
   | 'quotations'
+  | 'proformas'
   | 'salesOrders'
   | 'challans'
   | 'creditNotes'
   | 'recurringInvoices'
+  | 'agents'
   | 'customers'
   | 'bills'
   | 'purchaseOrders'
@@ -138,9 +140,11 @@ export type SpecialistGate = `module.${CompanyFeatureKey}`;
  */
 export type NavFeatureGate =
   | 'sales.quotations'
+  | 'sales.proformaInvoices'
   | 'sales.salesOrders'
   | 'sales.deliveryChallans'
   | 'sales.recurringInvoices'
+  | 'sales.salesAgents'
   | 'purchase.purchaseOrders'
   | 'expenses.recurringExpenses'
   | 'inventory.enabled'
@@ -238,10 +242,12 @@ export const NAV_SECTIONS: NavSection[] = [
     items: [
       { id: 'invoices', path: '/sales/invoices', permission: 'sales.view' },
       { id: 'quotations', path: '/sales/quotations', permission: 'sales.view', feature: 'sales.quotations' },
+      { id: 'proformas', path: '/sales/proformas', permission: 'sales.view', feature: 'sales.proformaInvoices' },
       { id: 'salesOrders', path: '/sales/orders', permission: 'sales.view', feature: 'sales.salesOrders' },
       { id: 'challans', path: '/sales/challans', permission: 'sales.view', feature: 'sales.deliveryChallans' },
       { id: 'creditNotes', path: '/sales/credit-notes', permission: 'sales.view' },
       { id: 'recurringInvoices', path: '/sales/recurring', permission: 'sales.view', feature: 'sales.recurringInvoices' },
+      { id: 'agents', path: '/sales/agents', permission: 'sales.view', feature: 'sales.salesAgents' },
       { id: 'counter', path: '/pos/counter', permission: 'pos.view', feature: 'module.pos', matchPrefixes: ['/pos'] },
       { id: 'leads', path: '/leads/board', permission: 'crm.view', feature: 'module.crm', matchPrefixes: ['/leads'] },
       { id: 'projects', path: '/projects/list', permission: 'projects.view', feature: 'module.projects', matchPrefixes: ['/projects'] },

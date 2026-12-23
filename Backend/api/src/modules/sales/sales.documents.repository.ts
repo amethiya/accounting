@@ -60,6 +60,8 @@ export interface HeaderRow {
   recurringOccurrence: string | null;
   copiedFromId: string | null;
   voucherId: string | null;
+  agentId: string | null;
+  agentCommissionPercent: string | null;
   idempotencyKey: string | null;
   idempotencyHash: string | null;
   createdBy: string;
@@ -156,6 +158,8 @@ const HEADER_COLS: Record<keyof HeaderRow, ColKind> = {
   recurringOccurrence: 'date',
   copiedFromId: 'text',
   voucherId: 'text',
+  agentId: 'text',
+  agentCommissionPercent: 'num',
   idempotencyKey: 'text',
   idempotencyHash: 'text',
   createdBy: 'text',

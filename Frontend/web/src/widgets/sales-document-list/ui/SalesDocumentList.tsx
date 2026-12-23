@@ -41,8 +41,8 @@ export interface SalesDocumentListProps {
   type?: SalesSegmentType | undefined;
 }
 
-const TABLE_IDS = { sales_invoice: 'sales.invoices', quotation: 'sales.quotations', sales_order: 'sales.orders', delivery_challan: 'sales.challans' } as const;
-const KEY_OF = { quotation: 'quotation', sales_order: 'order', delivery_challan: 'challan' } as const;
+const TABLE_IDS = { sales_invoice: 'sales.invoices', quotation: 'sales.quotations', proforma_invoice: 'sales.proformas', sales_order: 'sales.orders', delivery_challan: 'sales.challans' } as const;
+const KEY_OF = { quotation: 'quotation', proforma_invoice: 'proforma', sales_order: 'order', delivery_challan: 'challan' } as const;
 
 /**
  * The sales document list (T-1311 D3 for invoices; T-1312 D2 adds the derived-status chip and filter for quotations,

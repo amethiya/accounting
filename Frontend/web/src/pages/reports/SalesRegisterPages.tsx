@@ -406,7 +406,7 @@ function CustomerSummaryBody() {
 // ------------------------------------------------------------ quotation register
 
 const OUTCOME_TONE = { open: 'info', accepted: 'success', declined: 'danger' } as const;
-const CONVERTED_PATH = { sales_order: 'orders', delivery_challan: 'challans', sales_invoice: 'invoices' } as const;
+const CONVERTED_PATH = { proforma_invoice: 'proformas', sales_order: 'orders', delivery_challan: 'challans', sales_invoice: 'invoices' } as const;
 
 /** `/reports/quotation-register` (T-1723 D1): issued quotations with outcome, expiry and what each became. */
 export function QuotationRegisterPage() {

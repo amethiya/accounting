@@ -742,7 +742,14 @@
     "RECEIPT_ORDER_BILLED": "इस ऑर्डर का माल बिल के साथ ही स्टॉक में आ चुका है, इसलिए दोबारा नहीं लिया जा सकता।",
     "RECEIPT_ORDER_HAS_GOODS": "इस ऑर्डर पर माल लिया जा चुका है। पहले वे प्राप्तियाँ वापस लें।",
     "BILL_MATCH_DIFFERENCE": "यह बिल ऑर्डर या मिले माल से अलग है। Bill check में अंतर स्वीकार करें या बिल ठीक करें।",
-    "NOTHING_TO_BILL": "इस ऑर्डर का सारा मिला माल पहले ही बिल हो चुका है।"
+    "NOTHING_TO_BILL": "इस ऑर्डर का सारा मिला माल पहले ही बिल हो चुका है।",
+    "SALES_AGENT_NOT_FOUND": "यह एजेंट नहीं मिला।",
+    "SALES_AGENT_NAME_TAKEN": "इस नाम का एजेंट पहले से है।",
+    "SALES_PACKING_NOT_ALLOWED": "पैकिंग लिस्ट तभी बनती है जब प्रोफॉर्मा, इनवॉइस या चालान जारी हो चुका हो।",
+    "SALES_PACKING_LINE_INVALID": "बॉक्स {{box}} में ऐसा कुछ है जो इस दस्तावेज़ के सामान में नहीं है।",
+    "SALES_PACKING_BOX_OVERLAP": "बॉक्स नंबर {{box}} दो बार आया है।",
+    "SALES_PACKING_EXCEEDS_QUANTITY": "पंक्ति {{lineNo}} में मात्रा {{quantity}} है, पर {{packed}} पैक हुआ है।",
+    "SALES_PACKING_EMPTY": "छापने से पहले पैकिंग लिस्ट सहेजें।"
   },
   "param": {
     "linkedKind": {

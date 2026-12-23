@@ -7,12 +7,13 @@ import type { BlobDownload } from './client.js';
  * file's contents or touches money.
  */
 
-export type SalesPdfType = 'sales_invoice' | 'quotation' | 'sales_order' | 'delivery_challan' | 'credit_note';
+export type SalesPdfType = 'sales_invoice' | 'quotation' | 'proforma_invoice' | 'sales_order' | 'delivery_challan' | 'credit_note';
 export type SalesPdfCopy = 'original' | 'duplicate' | 'triplicate';
 
 const PDF_SEGMENT = {
   sales_invoice: 'invoices',
   quotation: 'quotations',
+  proforma_invoice: 'proformas',
   sales_order: 'orders',
   delivery_challan: 'challans',
   credit_note: 'credit-notes',
@@ -31,3 +32,7 @@ export function fetchSalesPdf(
   if (options.download) query.download = '1';
   return apiFetchBlob(`/sales/${PDF_SEGMENT[type]}/${encodeURIComponent(id)}/pdf`, query, options.signal);
 }
+
+/** The packing list of a proforma, an invoice or a challan. */
+export const fetchPackingListPdf = (documentId: string, download: boolean): Promise<BlobDownload> =>
+  apiFetchBlob(`/sales/documents/${encodeURIComponent(documentId)}/packing-list/pdf`, download ? { download: '1' } : {});

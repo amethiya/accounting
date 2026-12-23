@@ -1,4 +1,5 @@
-import { INDIAN_STATES, type CompanyProfile, type PrintView, type SalesDocType, type SalesDocumentDetail } from '@books/shared';
+import { INDIAN_STATES, type CompanyProfile, type PrintDesign, type PrintLayout, type PrintTextSize, type PrintView, type SalesDocType, type SalesDocumentDetail } from '@books/shared';
+import { withThemeColor } from '@books/theme/core';
 import { Decimal } from 'decimal.js';
 import type { TFunction } from 'i18next';
 
@@ -81,6 +82,10 @@ export interface PdfModel {
   brand: DocumentBrand;
   docType: SalesDocType;
   title: string;
+  layout: PrintLayout;
+  textSize: PrintTextSize;
+  /** A line under the title, such as what a proforma is not. */
+  titleNote: string | null;
   copyLabel: string | null;
   watermark: string | null;
   paper: 'A4' | 'A5';
@@ -93,10 +98,12 @@ export interface PdfModel {
   firstTaxLabel: string;
   halfTaxLabel: string;
   showCess: boolean;
+  showDiscount: boolean;
   lines: PdfLine[];
   totals: Array<{ label: string; value: string; strong: boolean }>;
-  breakup: PdfBreakupRow[];
-  amountInWords: string;
+  /** Null when the design leaves the tax summary out. */
+  breakup: PdfBreakupRow[] | null;
+  amountInWords: string | null;
   notes: string | null;
   terms: string | null;
   bank: Array<{ label: string; value: string }> | null;
@@ -109,6 +116,7 @@ const TITLE_KEY = {
   sales_invoice: 'title.taxInvoice',
   credit_note: 'title.creditNote',
   quotation: 'title.quotation',
+  proforma_invoice: 'title.proformaInvoice',
   sales_order: 'title.salesOrder',
   delivery_challan: 'title.deliveryChallan',
 } as const satisfies Record<SalesDocType, string>;
@@ -117,6 +125,7 @@ const NUMBER_LABEL_KEY = {
   sales_invoice: 'label.invoiceNumber',
   credit_note: 'label.creditNoteNumber',
   quotation: 'label.quotationNumber',
+  proforma_invoice: 'label.proformaNumber',
   sales_order: 'label.salesOrderNumber',
   delivery_challan: 'label.challanNumber',
 } as const satisfies Record<SalesDocType, string>;
@@ -138,17 +147,23 @@ export function stateText(code: string | null | undefined): string | null {
 const splitLines = (text: string | null | undefined): string[] =>
   (text ?? '').split(/\r?\n/).map((l) => l.trim()).filter((l) => l !== '');
 
-function supplierOf(input: PdfModelInput): PdfParty {
-  const { profile, detail } = input;
+/** The brand's palette, or the same palette worked out from the colour chosen in the invoice designer. */
+export function designedBrand(brand: DocumentBrand, design: PrintDesign): DocumentBrand {
+  if (!design.color) return brand;
+  return { ...brand, colors: withThemeColor({ colors: brand.colors, darkColors: brand.colors }, design.color).colors };
+}
+
+/** The company as printed at the top of a document. */
+export function supplierOf(profile: CompanyProfile, supplier: { gstin: string | null; stateCode: string | null }, design: PrintDesign): PdfParty {
   const cityLine = [profile.city, profile.pincode].filter((x): x is string => !!x).join(' ');
   return {
     name: profile.legalName ?? profile.name,
     addressLines: [profile.addressLine1, profile.addressLine2, cityLine].filter((x): x is string => !!x && x !== ''),
-    gstin: detail.supplier.gstin ?? profile.gstin,
-    pan: profile.pan,
-    stateText: stateText(detail.supplier.stateCode ?? profile.stateCode),
-    phone: profile.phone,
-    email: profile.email,
+    gstin: supplier.gstin ?? profile.gstin,
+    pan: design.parts.companyPan ? profile.pan : null,
+    stateText: stateText(supplier.stateCode ?? profile.stateCode),
+    phone: design.parts.companyContact ? profile.phone : null,
+    email: design.parts.companyContact ? profile.email : null,
   };
 }
 
@@ -171,10 +186,12 @@ function metaOf(input: PdfModelInput): PdfModel['meta'] {
   add(t(NUMBER_LABEL_KEY[detail.docType]), detail.number);
   add(t('label.date'), formatDate(detail.date));
   if (detail.docType === 'sales_invoice') add(t('label.dueDate'), formatDate(detail.dueDate));
-  if (detail.docType === 'quotation') add(t('label.validUntil'), formatDate(detail.validUntil));
+  if (detail.docType === 'quotation' || detail.docType === 'proforma_invoice') add(t('label.validUntil'), formatDate(detail.validUntil));
   add(t('label.placeOfSupply'), stateText(detail.placeOfSupply));
-  add(t('label.customerReference'), detail.customerReference);
-  add(t('label.customerReferenceDate'), formatDate(detail.customerReferenceDate));
+  if (input.print.design.parts.customerReference) {
+    add(t('label.customerReference'), detail.customerReference);
+    add(t('label.customerReferenceDate'), formatDate(detail.customerReferenceDate));
+  }
   if (detail.docType === 'credit_note' && detail.originalInvoice) {
     add(t('label.originalInvoice'), detail.originalInvoice.number);
     add(t('label.originalInvoiceDate'), formatDate(detail.originalInvoice.date));
@@ -185,7 +202,9 @@ function metaOf(input: PdfModelInput): PdfModel['meta'] {
 }
 
 export function buildPdfModel(input: PdfModelInput): PdfModel {
-  const { t, detail, print, bank, brand } = input;
+  const { t, detail, print, bank } = input;
+  const { design } = print;
+  const { parts } = design;
   const intra = detail.taxRegime === 'intra';
   const halfLabel = detail.stateHalfLabel === 'UTGST' ? t('table.utgst') : t('table.sgst');
   const showCess = detail.lines.some((l) => !isZero(l.cessAmount)) || !isZero(detail.totals.cessTotal);
@@ -195,7 +214,7 @@ export function buildPdfModel(input: PdfModelInput): PdfModel {
     return {
       serial: String(i + 1),
       item: l.item.name,
-      description: l.description,
+      description: parts.itemDescription ? l.description : null,
       hsn: l.hsnCode ?? '',
       quantity: isQuantity && l.quantity !== null ? formatQuantity(l.quantity) : '',
       unit: isQuantity ? l.item.unit : '',
@@ -247,14 +266,17 @@ export function buildPdfModel(input: PdfModelInput): PdfModel {
   return {
     t,
     locale: input.locale,
-    brand,
+    brand: designedBrand(input.brand, design),
+    layout: design.layout,
+    textSize: design.textSize,
     docType: detail.docType,
     title: t(TITLE_KEY[detail.docType]),
+    titleNote: detail.docType === 'proforma_invoice' ? t('proformaNote') : null,
     copyLabel: COPY_TYPES.includes(detail.docType) ? t(`copy.${input.copy}`) : null,
     watermark: watermarkOf(input),
     paper: print.paperSize === 'a5' ? 'A5' : 'A4',
     logoDataUri: print.showLogo ? input.logoDataUri : null,
-    supplier: supplierOf(input),
+    supplier: supplierOf(input.profile, detail.supplier, design),
     customer: {
       name: detail.customerSnapshot.name,
       addressLines: splitLines(detail.customerSnapshot.billingAddress),
@@ -270,12 +292,13 @@ export function buildPdfModel(input: PdfModelInput): PdfModel {
     firstTaxLabel: intra ? t('table.cgst') : t('table.igst'),
     halfTaxLabel: halfLabel,
     showCess,
+    showDiscount: parts.emptyDiscount || lines.some((l) => l.discount !== ''),
     lines,
     totals,
-    breakup,
-    amountInWords: amountInWords(detail.totals.grandTotal),
-    notes: detail.notes,
-    terms: detail.terms ?? print.terms,
+    breakup: parts.taxSummary ? breakup : null,
+    amountInWords: parts.amountInWords ? amountInWords(detail.totals.grandTotal) : null,
+    notes: parts.notes ? detail.notes : null,
+    terms: parts.terms ? (detail.terms ?? print.terms) : null,
     bank:
       print.showBankDetails && bank
         ? [

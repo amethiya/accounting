@@ -11,7 +11,7 @@ import { VALIDATION_CODES } from '../validation-codes.js';
  * (HANDOFF section 9.7). The server computes every amount; a body carries inputs only.
  */
 
-export const SALES_DOC_TYPES = ['quotation', 'sales_order', 'delivery_challan', 'sales_invoice', 'credit_note'] as const;
+export const SALES_DOC_TYPES = ['quotation', 'proforma_invoice', 'sales_order', 'delivery_challan', 'sales_invoice', 'credit_note'] as const;
 export const salesDocType = z.enum(SALES_DOC_TYPES);
 export type SalesDocType = z.infer<typeof salesDocType>;
 
@@ -39,6 +39,7 @@ export type CreditNoteKind = z.infer<typeof creditNoteKind>;
 /** The Sales feature flags a document type depends on (Settings, T-0902). Invoices and credit notes are always on. */
 export const SALES_TYPE_FEATURE = {
   quotation: 'quotations',
+  proforma_invoice: 'proforma_invoices',
   sales_order: 'sales_orders',
   delivery_challan: 'delivery_challans',
   sales_invoice: null,
@@ -48,6 +49,7 @@ export const SALES_TYPE_FEATURE = {
 /** Number-series key per document type (T-1301 D13). */
 export const SALES_SERIES_KEY = {
   quotation: 'sales.quotation',
+  proforma_invoice: 'sales.proforma_invoice',
   sales_order: 'sales.sales_order',
   delivery_challan: 'sales.delivery_challan',
   sales_invoice: 'sales.invoice',
@@ -98,6 +100,12 @@ export type SalesShipTo = z.infer<typeof salesShipTo>;
 
 export const SALES_MAX_LINES = 500;
 
+/** 0 to 100, up to 4 decimals, as a decimal string. */
+export const agentCommissionPercent = z
+  .string()
+  .regex(/^\d{1,3}(\.\d{1,4})?$/, VALIDATION_CODES.RATE_FORMAT_INVALID)
+  .refine((v) => Number(v) <= 100, VALIDATION_CODES.TOO_LARGE);
+
 export const salesHeaderFields = {
   date: isoDateString,
   customerId: z.string().uuid(),
@@ -110,6 +118,10 @@ export const salesHeaderFields = {
   notes: text2000.nullish(),
   terms: text2000.nullish(),
   godownId: z.string().uuid().nullish(),
+  /** The agent or broker who brought the sale. Kept inside the company: never printed on the document. */
+  agentId: z.string().uuid().nullish(),
+  /** The commission agreed for this sale; left out, the agent's usual rate. */
+  agentCommissionPercent: agentCommissionPercent.nullish(),
   lines: z.array(salesLineInput).min(1, VALIDATION_CODES.TOO_FEW).max(SALES_MAX_LINES, VALIDATION_CODES.TOO_MANY),
 };
 
@@ -311,6 +323,7 @@ export const salesDocumentDetail = salesDocumentSummary.extend({
   creditNoteKind: creditNoteKind.nullable(),
   reason: z.string().nullable(),
   recurringProfileId: z.string().uuid().nullable(),
+  agent: nameRef.extend({ commissionPercent: z.string() }).nullable(),
 });
 export type SalesDocumentDetail = z.infer<typeof salesDocumentDetail>;
 
@@ -327,6 +340,6 @@ export const salesDefaultsView = z.object({
   inventoryEnabled: z.boolean(),
   multiGodown: z.boolean(),
   defaultGodown: nameRef.nullable(),
-  features: z.object({ quotations: z.boolean(), salesOrders: z.boolean(), deliveryChallans: z.boolean(), recurringInvoices: z.boolean() }),
+  features: z.object({ quotations: z.boolean(), proformaInvoices: z.boolean(), salesAgents: z.boolean(), salesOrders: z.boolean(), deliveryChallans: z.boolean(), recurringInvoices: z.boolean() }),
 });
 export type SalesDefaultsView = z.infer<typeof salesDefaultsView>;
