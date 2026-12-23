@@ -11,7 +11,7 @@ import { useModuleMutation, useModuleQuery } from '../../shared/hooks/useModuleD
 import { useJobWorkTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
 import { formatQuantity } from '../../shared/lib/money.js';
-import { Button, Can, Drawer, FilterBar, RecordTable, SegmentedControl, StatusChip, col, toast } from '../../shared/ui/index.js';
+import { Button, Can, Drawer, RecordTable, SegmentedControl, StatusChip, col, toast } from '../../shared/ui/index.js';
 
 export const JOB_TONE = { planned: 'neutral', in_progress: 'info', done: 'success', cancelled: 'neutral' } as const satisfies Record<JobStatus, string>;
 const SIDES = ['all', ...JOB_SIDES] as const;
@@ -30,9 +30,18 @@ export function JobOrdersPage() {
   const create = useModuleMutation(createJobOrder);
   return (
     <div className="flex flex-col gap-4">
-      <FilterBar
-        search={{ value: list.searchInput, onChange: list.setSearchInput, placeholder: t('jobWork:order.search') }}
-        actions={
+      <RecordTable<JobOrderView>
+        tableId="job-work.orders"
+        query={query}
+        list={list}
+        searchPlaceholder={t('jobWork:order.search')}
+        toolbarStart={
+          <>
+            <SegmentedControl aria-label={t('jobWork:field.side')} options={SIDES.map((v) => ({ value: v, label: t(`jobWork:side.${v}`) }))} value={side} onValueChange={(v) => list.setFilter('side', v === 'all' ? null : v)} />
+            <SegmentedControl aria-label={t('jobWork:field.status')} options={STATUSES.map((v) => ({ value: v, label: t(`jobWork:status.${v}`) }))} value={status} onValueChange={(v) => list.setFilter('show', v === 'open' ? null : v)} />
+          </>
+        }
+        toolbarEnd={
           <Can permission="manufacturing.create">
             <Button onClick={() => setAdding(true)}>
               <Plus aria-hidden="true" className="h-4 w-4" />
@@ -40,14 +49,6 @@ export function JobOrdersPage() {
             </Button>
           </Can>
         }
-      >
-        <SegmentedControl aria-label={t('jobWork:field.side')} options={SIDES.map((v) => ({ value: v, label: t(`jobWork:side.${v}`) }))} value={side} onValueChange={(v) => list.setFilter('side', v === 'all' ? null : v)} />
-        <SegmentedControl aria-label={t('jobWork:field.status')} options={STATUSES.map((v) => ({ value: v, label: t(`jobWork:status.${v}`) }))} value={status} onValueChange={(v) => list.setFilter('show', v === 'open' ? null : v)} />
-      </FilterBar>
-      <RecordTable<JobOrderView>
-        tableId="job-work.orders"
-        query={query}
-        list={list}
         what={t('jobWork:tab.orders')}
         emptyTitle={t('jobWork:order.emptyTitle')}
         emptyBody={t('jobWork:order.emptyBody')}

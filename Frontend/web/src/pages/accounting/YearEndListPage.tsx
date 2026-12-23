@@ -98,8 +98,6 @@ export function YearEndListPage() {
         columns={columns}
         data={rows}
         loading={years.isPending}
-        sort={null}
-        onSortChange={() => undefined}
         getRowId={(row) => row.id}
         emptyState={<EmptyState icon={CalendarCheck} title={t('yearEnd:list.empty')} description={t('yearEnd:list.emptyHint')} />}
       />

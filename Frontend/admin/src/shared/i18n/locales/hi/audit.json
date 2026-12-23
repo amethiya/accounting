@@ -71,6 +71,7 @@
     "entityType": "रिकॉर्ड का प्रकार",
     "allRecordTypes": "सभी रिकॉर्ड प्रकार",
     "entityId": "रिकॉर्ड ID",
+    "dates": "तारीख़ें",
     "entityIdPlaceholder": "रिकॉर्ड ID पेस्ट करें",
     "scope": "कहाँ",
     "allScopes": "सभी दायरे",

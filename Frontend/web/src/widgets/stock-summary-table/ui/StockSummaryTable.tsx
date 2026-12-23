@@ -1,10 +1,10 @@
 import type { StockByGodownResponse, StockRow, StockSummaryResponse } from '@books/shared';
 import type { ColumnDef } from '@tanstack/react-table';
 import { AlertTriangle, Boxes, Wallet } from 'lucide-react';
-import { useId, useMemo } from 'react';
+import { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-import { GodownSelect } from '../../../entities/godown/index.js';
+import { useGodownOptions } from '../../../entities/godown/index.js';
 import {
   CostMissingIcon,
   LowStockChip,
@@ -21,19 +21,14 @@ import { formatDate, todayIso } from '../../../shared/lib/dates.js';
 import { formatMoney, formatRate, sumMoney } from '../../../shared/lib/money.js';
 import {
   ApiErrorState,
-  Checkbox,
   DataTable,
   EmptyState,
-  FadeIn,
-  FilterBar,
-  Input,
-  Label,
-  Pagination,
   SegmentedControl,
   StatCard,
   StatusChip,
+  tablePages,
 } from '../../../shared/ui/index.js';
-import type { FilterChip } from '../../../shared/ui/index.js';
+import type { TableControls } from '../../../shared/ui/index.js';
 import { useStockFilters } from '../model/useStockFilters.js';
 
 type GodownRow = StockByGodownResponse['rows'][number];
@@ -49,10 +44,10 @@ export function StockSummaryTable() {
   const { t } = useInventoryTranslation();
   const { t: tr } = useAppTranslation('reports');
   const navigate = useNavigate();
-  const asOfId = useId();
   const summary = useInventorySummary();
   const filters = useStockFilters();
   const { list } = filters;
+  const godowns = useGodownOptions();
   const multiGodown = summary.data?.multiGodown === true;
   // A godown filter or the godown view without the feature on is ignored, not sent.
   const godownId = multiGodown ? filters.godownId : undefined;
@@ -162,30 +157,11 @@ export function StockSummaryTable() {
 
   const hasFilters = Boolean(list.search) || filters.lowOnly || Boolean(godownId);
   const filterSuffix = godownId ? `?godownId=${godownId}` : '';
-  const total = view === 'items' ? (itemsData?.total ?? 0) : (godownData?.total ?? 0);
-  const pageSize = view === 'items' ? (itemsData?.pageSize ?? list.pageSize) : (godownData?.pageSize ?? list.pageSize);
-  const totalPages = Math.max(1, Math.ceil(total / Math.max(1, pageSize)));
-
-  if (active.isError) {
-    return <ApiErrorState error={active.error} onRetry={() => void active.refetch()} what={t('inventory:stock.what')} />;
-  }
+  const page = view === 'items' ? itemsData : godownData;
+  const total = page?.total ?? 0;
 
   const asOfShown = (itemsData ?? godownData)?.asOf ?? filters.asOf ?? today;
 
-  const chips: FilterChip[] = [];
-  if (filters.lowOnly && view === 'items') {
-    chips.push({ key: 'low', label: t('inventory:stock.lowOnly'), onRemove: () => filters.setLowOnly(false) });
-  }
-  if (godownId) {
-    chips.push({ key: 'godown', label: t('inventory:stock.chip.godown'), onRemove: () => filters.setGodownId(undefined) });
-  }
-  if (filters.asOf) {
-    chips.push({
-      key: 'asOf',
-      label: t('inventory:stock.chip.asOf', { date: formatDate(filters.asOf) }),
-      onRemove: () => filters.setAsOf(undefined),
-    });
-  }
   // The value total sums only the rows on this page (design system section 6); shown only when values are visible.
   const pageValueTotal =
     view === 'items' && valuesVisible && itemsData && itemsData.items.length > 0
@@ -211,6 +187,41 @@ export function StockSummaryTable() {
     ...(list.search && view === 'items' ? [{ label: tr('export.summary.search'), value: list.search }] : []),
     ...(filters.lowOnly && view === 'items' ? [{ label: t('inventory:stock.lowOnly'), value: t('inventory:reports.yes') }] : []),
   ];
+
+  // What both tables share: only the search differs, because the godown view has none.
+  const controls: TableControls = {
+    error: active.isError ? <ApiErrorState error={active.error} onRetry={() => void active.refetch()} what={t('inventory:stock.what')} /> : undefined,
+    filters: {
+      fields: [
+        { type: 'date', name: 'asOf', label: t('inventory:stock.asOf'), max: today },
+        {
+          type: 'select',
+          name: 'godownId',
+          hidden: !multiGodown,
+          label: t('inventory:godown.select'),
+          placeholder: t('inventory:godown.all'),
+          options: (godowns.data?.data ?? []).map((g) => ({ value: g.id, label: g.name })),
+        },
+        { type: 'checkbox', name: 'low', on: '1', hidden: view !== 'items', label: t('inventory:stock.lowOnly') },
+      ],
+      values: list.filters,
+      onApply: list.setFilters,
+    },
+    toolbarStart: multiGodown ? (
+      <SegmentedControl
+        aria-label={t('inventory:stock.view.label')}
+        options={[
+          { value: 'items', label: t('inventory:stock.view.items') },
+          { value: 'godown', label: t('inventory:stock.view.godown') },
+        ]}
+        value={view}
+        onValueChange={(v) => filters.setView(v === 'godown' ? 'godown' : 'items')}
+      />
+    ) : undefined,
+    resultCount: t('inventory:docs.list.resultCount', { count: total }),
+    notice: <p className="text-sm text-text-muted">{t('inventory:stock.asOfLine', { date: formatDate(asOfShown) })}</p>,
+    pagination: tablePages(page && { ...page, totalPages: Math.ceil(page.total / page.pageSize) }, list),
+  };
 
   return (
     <div className="flex flex-col gap-6">
@@ -259,63 +270,11 @@ export function StockSummaryTable() {
         </div>
       ) : null}
 
-      <div className="flex flex-col gap-3">
-        <FilterBar
-          {...(view === 'items'
-            ? { search: { value: list.searchInput, onChange: list.setSearchInput, placeholder: t('inventory:stock.searchPlaceholder') } }
-            : {})}
-          chips={chips}
-          onClearAll={() => {
-            filters.setLowOnly(false);
-            filters.setGodownId(undefined);
-            filters.setAsOf(undefined);
-            list.setSearchInput('');
-          }}
-          resultCount={t('inventory:docs.list.resultCount', { count: total })}
-        >
-          <div className="flex flex-col gap-1 md:flex-row md:items-center md:gap-2">
-            <Label htmlFor={asOfId}>{t('inventory:stock.asOf')}</Label>
-            <Input
-              id={asOfId}
-              type="date"
-              value={filters.asOf ?? today}
-              max={today}
-              className="h-9 w-full text-sm md:w-40"
-              onChange={(e) => filters.setAsOf(e.target.value && e.target.value !== today ? e.target.value : undefined)}
-            />
-          </div>
-          {multiGodown ? (
-            <div className="flex flex-col gap-1 md:w-48">
-              <Label className="md:sr-only">{t('inventory:godown.select')}</Label>
-              <GodownSelect value={godownId} onChange={filters.setGodownId} />
-            </div>
-          ) : null}
-          {view === 'items' ? (
-            <Checkbox
-              label={t('inventory:stock.lowOnly')}
-              checked={filters.lowOnly}
-              onChange={(e) => filters.setLowOnly(e.target.checked)}
-            />
-          ) : null}
-          {multiGodown ? (
-            <SegmentedControl
-              aria-label={t('inventory:stock.view.label')}
-              options={[
-                { value: 'items', label: t('inventory:stock.view.items') },
-                { value: 'godown', label: t('inventory:stock.view.godown') },
-              ]}
-              value={view}
-              onValueChange={(v) => filters.setView(v === 'godown' ? 'godown' : 'items')}
-            />
-          ) : null}
-        </FilterBar>
-        <p className="text-sm text-text-muted">{t('inventory:stock.asOfLine', { date: formatDate(asOfShown) })}</p>
-      </div>
-
-      <FadeIn className="flex flex-col gap-3">
-        {view === 'items' ? (
+      {view === 'items' ? (
           <DataTable<StockRow>
+            {...controls}
             tableId="inventory.stock"
+            search={{ value: list.searchInput, onChange: list.setSearchInput, placeholder: t('inventory:stock.searchPlaceholder') }}
             columnChooser
             columns={itemColumns}
             data={itemsData?.items ?? []}
@@ -324,7 +283,9 @@ export function StockSummaryTable() {
             onSortChange={list.setSort}
             getRowId={(row) => row.itemId}
             onRowClick={(row) => void navigate(`/inventory/stock/${row.itemId}${filterSuffix}`)}
-            {...(pageValueTotal !== null ? { totals: { label: t('inventory:stock.pageTotal'), cells: { value: formatMoney(pageValueTotal) } } } : {})}
+            {...(pageValueTotal !== null
+              ? { totals: { label: t('inventory:stock.pageTotal'), cells: { value: formatMoney(pageValueTotal) } } }
+              : {})}
             emptyState={
               hasFilters ? (
                 <EmptyState variant="search" title={t('inventory:stock.noResults.title')} description={t('inventory:stock.noResults.body')} />
@@ -335,29 +296,17 @@ export function StockSummaryTable() {
           />
         ) : (
           <DataTable<GodownRow>
+            {...controls}
             tableId="inventory.stock.godown"
             columnChooser
             columns={godownColumns}
             data={godownData?.rows ?? []}
             loading={godownQuery.isLoading}
-            sort={null}
-            onSortChange={() => undefined}
             getRowId={(row) => `${row.godownId}:${row.itemId}`}
             onRowClick={(row) => void navigate(`/inventory/stock/${row.itemId}?godownId=${row.godownId}`)}
             emptyState={<EmptyState title={t('inventory:stock.empty.title')} description={t('inventory:stock.empty.body')} />}
           />
         )}
-        {total > 0 || active.isLoading ? (
-          <Pagination
-            page={list.page}
-            pageSize={pageSize}
-            total={total}
-            totalPages={totalPages}
-            onPageChange={list.setPage}
-            onPageSizeChange={list.setPageSize}
-          />
-        ) : null}
-      </FadeIn>
     </div>
   );
 }

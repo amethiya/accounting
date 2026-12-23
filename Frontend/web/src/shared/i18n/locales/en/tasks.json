@@ -133,6 +133,7 @@
     "search": "Search tasks or clients",
     "client": "Client",
     "clientPlaceholder": "All clients",
+    "dueLabel": "Due",
     "clientUnknown": "Selected client",
     "assignee": "Who does it",
     "anyone": "Anyone",
@@ -179,6 +180,7 @@
     "search": "Search by client name or GSTIN",
     "count_one": "{{count}} client",
     "count_other": "{{count}} clients",
+    "showLabel": "Show clients",
     "orderLabel": "Order",
     "order": {
       "urgency": "Most urgent first",

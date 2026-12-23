@@ -85,8 +85,6 @@ export function TdsPartiesPage() {
           columns={columns}
           data={parties.data ?? []}
           loading={parties.isPending}
-          sort={null}
-          onSortChange={() => undefined}
           getRowId={(r) => r.partyId}
           emptyState={<EmptyState icon={Users} title={t('tds:parties.empty')} description={t(`tds:parties.emptyHint.${kind}`)} />}
         />

@@ -7,7 +7,7 @@ import { useModuleQuery } from '../../shared/hooks/useModuleData.js';
 import { usePosTranslation } from '../../shared/i18n/index.js';
 import { formatDateTime } from '../../shared/lib/dates.js';
 import { formatMoney } from '../../shared/lib/money.js';
-import { FilterBar, RecordTable, SegmentedControl, StatusChip, col } from '../../shared/ui/index.js';
+import { RecordTable, SegmentedControl, StatusChip, col } from '../../shared/ui/index.js';
 
 const KINDS = ['all', 'sale', 'return'] as const;
 
@@ -21,14 +21,15 @@ export function PosSalesPage() {
   const query = useModuleQuery(['pos', 'sales', params], (signal) => listPosSales(params, signal));
   return (
     <div className="flex flex-col gap-4">
-      <FilterBar search={{ value: list.searchInput, onChange: list.setSearchInput, placeholder: t('pos:sale.search') }}>
-        <SegmentedControl aria-label={t('pos:tab.sales')} options={KINDS.map((v) => ({ value: v, label: t(`pos:kind.${v}`) }))} value={kind} onValueChange={(v) => list.setFilter('kind', v === 'all' ? null : v)} />
-      </FilterBar>
       <RecordTable<PosSaleView>
         tableId="pos.sales"
         query={query}
         list={list}
         what={t('pos:tab.sales')}
+        searchPlaceholder={t('pos:sale.search')}
+        toolbarStart={
+          <SegmentedControl aria-label={t('pos:tab.sales')} options={KINDS.map((v) => ({ value: v, label: t(`pos:kind.${v}`) }))} value={kind} onValueChange={(v) => list.setFilter('kind', v === 'all' ? null : v)} />
+        }
         emptyTitle={t('pos:sale.emptyTitle')}
         emptyBody={t('pos:sale.emptyBody')}
         onRowClick={(r) => navigate(`/pos/sales/${r.id}`)}

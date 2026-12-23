@@ -6,7 +6,7 @@ import { useModuleQuery } from '../../shared/hooks/useModuleData.js';
 import { stateName, useJobWorkTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
 import { formatMoney, formatQuantity } from '../../shared/lib/money.js';
-import { ApiErrorState, BackLink, LotList, PrintSheet, Skeleton } from '../../shared/ui/index.js';
+import { ApiErrorState, BackLink, LotList, PrintSheet, Skeleton, Table, TableBody, TableCell, TableColumn, TableFooter, TableHeader, TableRow } from '../../shared/ui/index.js';
 
 function Party({ title, party: p }: { title: string; party: JobChallan['from'] }) {
   const { t } = useJobWorkTranslation();
@@ -53,41 +53,37 @@ export function JobChallanPage() {
             <Party title={t('jobWork:challan.from')} party={c.from} />
             <Party title={t('jobWork:challan.to')} party={c.to} />
           </div>
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm text-text">
-              <thead>
-                <tr className="border-b border-border-strong text-left">
-                  <th className="py-2 pr-3 font-semibold">{t('common:record.item')}</th>
-                  <th className="px-3 py-2 font-semibold">{t('jobWork:challan.hsn')}</th>
-                  <th className="px-3 py-2 text-right font-semibold">{t('common:record.quantity')}</th>
-                  {priced ? <th className="py-2 pl-3 text-right font-semibold">{t('jobWork:challan.value')}</th> : null}
+          <Table bare maxHeight="none">
+            <TableHeader>
+              <TableRow>
+                <TableColumn>{t('common:record.item')}</TableColumn>
+                <TableColumn>{t('jobWork:challan.hsn')}</TableColumn>
+                <TableColumn kind="number">{t('common:record.quantity')}</TableColumn>
+                {priced ? <TableColumn kind="money">{t('jobWork:challan.value')}</TableColumn> : null}
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {c.lines.map((l, i) => (
+                <TableRow key={i}>
+                  <TableCell>
+                    {l.name}
+                    <LotList lots={l.lots} />
+                  </TableCell>
+                  <TableCell>{l.hsnCode ?? '—'}</TableCell>
+                  <TableCell kind="number">{`${formatQuantity(l.quantity)} ${l.unit}`}</TableCell>
+                  {priced ? <TableCell kind="money">{l.value === null ? '—' : formatMoney(l.value)}</TableCell> : null}
+                </TableRow>
+              ))}
+            </TableBody>
+            {c.total !== null ? (
+              <TableFooter>
+                <tr>
+                  <TableCell colSpan={3}>{t('common:record.total')}</TableCell>
+                  <TableCell kind="money">{formatMoney(c.total)}</TableCell>
                 </tr>
-              </thead>
-              <tbody>
-                {c.lines.map((l, i) => (
-                  <tr key={i} className="border-b border-border align-top">
-                    <td className="py-2 pr-3">
-                      {l.name}
-                      <LotList lots={l.lots} />
-                    </td>
-                    <td className="px-3 py-2">{l.hsnCode ?? '—'}</td>
-                    <td className="num px-3 py-2 text-right">{`${formatQuantity(l.quantity)} ${l.unit}`}</td>
-                    {priced ? <td className="num py-2 pl-3 text-right">{l.value === null ? '—' : formatMoney(l.value)}</td> : null}
-                  </tr>
-                ))}
-              </tbody>
-              {c.total !== null ? (
-                <tfoot>
-                  <tr>
-                    <td className="py-2 font-semibold" colSpan={3}>
-                      {t('common:record.total')}
-                    </td>
-                    <td className="num py-2 pl-3 text-right font-semibold">{formatMoney(c.total)}</td>
-                  </tr>
-                </tfoot>
-              ) : null}
-            </table>
-          </div>
+              </TableFooter>
+            ) : null}
+          </Table>
           {c.note ? <p className="text-sm text-text">{c.note}</p> : null}
           <p className="text-sm text-text-muted">{t('jobWork:challan.notSale')}</p>
           <div className="flex justify-between gap-8 pt-10 text-sm text-text-muted">

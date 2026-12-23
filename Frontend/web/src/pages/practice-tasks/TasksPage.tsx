@@ -1,5 +1,4 @@
 import { TASK_DUE_SOON_DAYS, TASK_PRIORITIES } from '@books/shared';
-import type { TaskPriority } from '@books/shared';
 import { AlarmClock, CalendarClock, ListTodo, Plus, UserRound, UserRoundX } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { useLocation, useSearchParams } from 'react-router-dom';
@@ -13,11 +12,11 @@ import { useTaskFirmId, useTaskPeople, useTaskSummary } from '../../entities/fir
 import { TaskDrawer } from '../../features/manage-firm-task/index.js';
 import { useDebouncedValue } from '../../shared/hooks/useDebouncedValue.js';
 import { useTasksTranslation } from '../../shared/i18n/index.js';
-import { Button, EmptyState, FilterBar, SegmentedControl, Select, StatCard } from '../../shared/ui/index.js';
+import { Button, EmptyState, SegmentedControl, StatCard, TableToolbar } from '../../shared/ui/index.js';
+import type { FilterField } from '../../shared/ui/index.js';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const SEARCH_MIN = 2;
-const ANY = 'any';
 const ACTIVE_CARD = 'ring-2 ring-primary';
 const FILTER_KEYS = ['client', 'assignee', 'due', 'priority', 'q'] as const;
 
@@ -119,18 +118,58 @@ export function TasksPage() {
     });
 
   const personName = (id: string) => people.data?.people.find((p) => p.id === id)?.name ?? t('tasks:filter.personUnknown');
-  const assigneeOptions = [
-    { value: ANY, label: t('tasks:filter.anyone') },
-    { value: 'me', label: t('tasks:filter.me') },
-    { value: 'none', label: t('tasks:unassigned') },
-    ...(can?.assign ? (people.data?.people ?? []).map((p) => ({ value: p.id, label: p.name })) : []),
-    ...(assignee && assignee !== 'me' && assignee !== 'none' && !(can?.assign && people.data?.people.some((p) => p.id === assignee)) ? [{ value: assignee, label: personName(assignee) }] : []),
-  ];
-  const chips = [
-    ...(client ? [{ key: 'client', label: client.name, onRemove: () => put('client', null) }] : []),
-    ...(assignee ? [{ key: 'assignee', label: assignee === 'me' ? t('tasks:filter.me') : assignee === 'none' ? t('tasks:unassigned') : personName(assignee), onRemove: () => put('assignee', null) }] : []),
-    ...(due ? [{ key: 'due', label: t(`tasks:filter.due.${due}`, { days: TASK_DUE_SOON_DAYS }), onRemove: () => put('due', null) }] : []),
-    ...(priority ? [{ key: 'priority', label: t(`tasks:priority.${priority}`), onRemove: () => put('priority', null) }] : []),
+  const staff = can?.assign ? (people.data?.people ?? []) : [];
+  const filterFields: FilterField[] = [
+    {
+      type: 'custom',
+      name: 'client',
+      label: t('tasks:filter.client'),
+      format: (id) => (picked?.id === id ? picked.name : clientName),
+      render: ({ value, onChange }) => (
+        <ClientPicker
+          aria-label={t('tasks:filter.client')}
+          firmId={firmId}
+          value={value ? { id: value, name: picked?.id === value ? picked.name : clientName } : null}
+          clearable
+          placeholder={t('tasks:filter.clientPlaceholder')}
+          emptyText={t('tasks:form.clientEmpty')}
+          onChange={(next) => {
+            if (next) setPicked(next);
+            onChange(next?.id ?? null);
+          }}
+        />
+      ),
+    },
+    {
+      type: 'select',
+      name: 'assignee',
+      label: t('tasks:filter.assignee'),
+      placeholder: t('tasks:filter.anyone'),
+      options: [
+        { value: 'me', label: t('tasks:filter.me') },
+        { value: 'none', label: t('tasks:unassigned') },
+        ...staff.map((p) => ({ value: p.id, label: p.name })),
+        ...(assignee && assignee !== 'me' && assignee !== 'none' && !staff.some((p) => p.id === assignee)
+          ? [{ value: assignee, label: personName(assignee) }]
+          : []),
+      ],
+    },
+    {
+      type: 'select',
+      name: 'due',
+      label: t('tasks:filter.dueLabel'),
+      options: (['overdue', 'soon'] as const).map((value) => ({
+        value,
+        label: t(`tasks:filter.due.${value}`, { days: TASK_DUE_SOON_DAYS }),
+      })),
+    },
+    {
+      type: 'select',
+      name: 'priority',
+      label: t('tasks:filter.priority'),
+      placeholder: t('tasks:filter.anyPriority'),
+      options: TASK_PRIORITIES.map((value) => ({ value, label: t(`tasks:priority.${value}`) })),
+    },
   ];
 
   const newButton = can?.create ? (
@@ -164,11 +203,34 @@ export function TasksPage() {
         ))}
       </div>
 
-      <FilterBar
+      <TableToolbar
         search={{ value: searchText, onChange: setSearchText, placeholder: t('tasks:filter.search') }}
-        chips={chips}
-        onClearAll={clearAll}
-        actions={
+        filters={{
+          fields: filterFields,
+          values: { client: clientId ?? undefined, assignee: assignee ?? undefined, due: due ?? undefined, priority: priority ?? undefined },
+          onApply: (values) =>
+            patch((next) => {
+              for (const [name, value] of Object.entries(values)) {
+                if (value) next.set(name, value);
+                else next.delete(name);
+              }
+            }),
+          onClear: clearAll,
+        }}
+        start={
+          view === 'list' ? (
+            <SegmentedControl
+              aria-label={t('tasks:col.status')}
+              options={[
+                { value: 'open', label: t('tasks:filter.open') },
+                { value: 'done', label: t('tasks:status.done') },
+              ]}
+              value={done ? 'done' : 'open'}
+              onValueChange={(value) => put('done', value === 'done' ? '1' : null)}
+            />
+          ) : null
+        }
+        end={
           <>
             <SegmentedControl
               aria-label={t('tasks:view.label')}
@@ -179,44 +241,7 @@ export function TasksPage() {
             {newButton}
           </>
         }
-      >
-        <div className="w-56">
-          <ClientPicker
-            aria-label={t('tasks:filter.client')}
-            firmId={firmId}
-            value={client}
-            clearable
-            placeholder={t('tasks:filter.clientPlaceholder')}
-            emptyText={t('tasks:form.clientEmpty')}
-            onChange={(next) => {
-              setPicked(next);
-              put('client', next?.id ?? null);
-            }}
-          />
-        </div>
-        <div className="w-44">
-          <Select aria-label={t('tasks:filter.assignee')} options={assigneeOptions} value={assignee ?? ANY} onValueChange={(value) => put('assignee', value === ANY ? null : value)} />
-        </div>
-        <div className="w-44">
-          <Select
-            aria-label={t('tasks:filter.priority')}
-            options={[{ value: ANY, label: t('tasks:filter.anyPriority') }, ...TASK_PRIORITIES.map((value: TaskPriority) => ({ value, label: t(`tasks:priority.${value}`) }))]}
-            value={priority ?? ANY}
-            onValueChange={(value) => put('priority', value === ANY ? null : value)}
-          />
-        </div>
-        {view === 'list' ? (
-          <SegmentedControl
-            aria-label={t('tasks:col.status')}
-            options={[
-              { value: 'open', label: t('tasks:filter.open') },
-              { value: 'done', label: t('tasks:status.done') },
-            ]}
-            value={done ? 'done' : 'open'}
-            onValueChange={(value) => put('done', value === 'done' ? '1' : null)}
-          />
-        ) : null}
-      </FilterBar>
+      />
 
       {view === 'board' ? (
         <TaskBoard filters={filters} onOpen={openTask} />

@@ -1,102 +1,53 @@
-import type { StatementUploadResponse } from '@books/shared';
+import type { Paginated, StatementUploadResponse } from '@books/shared';
+import type { UseQueryResult } from '@tanstack/react-query';
 import { UploadCloud } from 'lucide-react';
 
 import { useMasterList } from '../../entities/master/index.js';
 import { useUploadColumns } from '../../entities/statement-upload/index.js';
+import type { UseListQueryParamsResult } from '../../shared/hooks/useListQueryParams.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { enumLabel, useStatementTranslation } from '../../shared/i18n/index.js';
 import { formatCount } from '../../shared/lib/format-count.js';
-import {
-  ApiErrorState,
-  Button,
-  Can,
-  DataTable,
-  EmptyState,
-  FilterBar,
-  Pagination,
-  Select,
-} from '../../shared/ui/index.js';
+import { ApiErrorState, Button, Can, DataTable, EmptyState, tablePages } from '../../shared/ui/index.js';
+import type { FilterField } from '../../shared/ui/index.js';
 
-
-const ALL = 'all';
-
-/** Bank-account filter. Only mounted with `masters.view`, so the account list is never requested without it. */
-function BankAccountFilter({ value, onChange }: { value: string | undefined; onChange: (id: string | null) => void }) {
-  const { t } = useStatementTranslation();
-  const accounts = useMasterList('bank-accounts', { status: 'all', pageSize: 200 });
-  return (
-    <Select
-      aria-label={t('statement:upload.list.filter.bankAccount')}
-      className="w-full sm:w-56"
-      options={[
-        { value: ALL, label: t('statement:upload.list.filter.allBankAccounts') },
-        ...(accounts.data?.data ?? []).map((account) => ({ value: account.id, label: account.name })),
-      ]}
-      value={value ?? ALL}
-      onValueChange={(next) => onChange(next === ALL ? null : next)}
-    />
-  );
-}
+const STATUSES = ['queued', 'processing', 'needs_mapping', 'parsed', 'failed', 'discarded'] as const;
 
 export interface UploadListViewProps {
-  rows: StatementUploadResponse[];
-  loading: boolean;
-  error: unknown;
-  onRetry: () => void;
-
-  page: number;
-  pageSize: number;
-  total: number;
-  totalPages: number;
-  onPageChange: (page: number) => void;
-  onPageSizeChange: (pageSize: number) => void;
-
-  status: string;
-  onStatusChange: (status: string) => void;
-  bankAccountId: string | undefined;
-  onBankAccountChange: (id: string | null) => void;
-  hasActiveFilters: boolean;
-  onClearFilters: () => void;
-
+  /** The request behind the list. */
+  list: Pick<UseQueryResult<Paginated<StatementUploadResponse>>, 'data' | 'isLoading' | 'error' | 'refetch'>;
+  /** Filters and page, from the address bar. */
+  params: UseListQueryParamsResult;
   onRowClick: (row: StatementUploadResponse) => void;
   onUpload: () => void;
 }
 
-/** The uploads list (T-0411 WP-B): bank-account and status filters, the table, pagination. */
-export function UploadListView({
-  rows,
-  loading,
-  error,
-  onRetry,
-  page,
-  pageSize,
-  total,
-  totalPages,
-  onPageChange,
-  onPageSizeChange,
-  status,
-  onStatusChange,
-  bankAccountId,
-  onBankAccountChange,
-  hasActiveFilters,
-  onClearFilters,
-  onRowClick,
-  onUpload,
-}: UploadListViewProps) {
-  const canViewMasters = usePermission('masters.view');
+/** The uploads list (T-0411 WP-B). */
+export function UploadListView({ list, params, onRowClick, onUpload }: UploadListViewProps) {
   const { t } = useStatementTranslation();
   const columns = useUploadColumns();
-  const statusOptions = [
-    { value: 'active', label: t('statement:upload.list.filter.allStatuses') },
-    ...(['queued', 'processing', 'needs_mapping', 'parsed', 'failed', 'discarded'] as const).map((value) => ({
-      value,
-      label: enumLabel(t, 'statementUploadStatus', value),
-    })),
-  ];
+  const canViewMasters = usePermission('masters.view');
+  // Never asked for without the permission: the server would refuse.
+  const accounts = useMasterList('bank-accounts', { status: 'all', pageSize: 200 }, { enabled: canViewMasters });
+  const total = list.data?.total ?? 0;
 
-  if (error) {
-    return <ApiErrorState error={error} onRetry={onRetry} what={t('statement:upload.what')} />;
-  }
+  const filterFields: FilterField[] = [
+    {
+      type: 'select',
+      name: 'bankAccountId',
+      hidden: !canViewMasters && !params.filters.bankAccountId,
+      label: t('statement:upload.list.filter.bankAccount'),
+      placeholder: t('statement:upload.list.filter.allBankAccounts'),
+      options: (accounts.data?.data ?? []).map((account) => ({ value: account.id, label: account.name })),
+    },
+    {
+      type: 'select',
+      name: 'status',
+      label: t('statement:upload.list.filter.status'),
+      placeholder: t('statement:upload.list.filter.allStatuses'),
+      options: STATUSES.map((value) => ({ value, label: enumLabel(t, 'statementUploadStatus', value) })),
+    },
+  ];
 
   return (
     <div className="flex flex-col gap-4">
@@ -113,45 +64,26 @@ export function UploadListView({
           <span className="text-sm text-text-muted">{t('statement:upload.dropzone.card.hint')}</span>
         </button>
       </Can>
-
-      <FilterBar
-        chips={[
-          ...(status !== 'active'
-            ? [{ key: 'status', label: enumLabel(t, 'statementUploadStatus', status as 'queued'), onRemove: () => onStatusChange('active') }]
-            : []),
-          ...(bankAccountId
-            ? [{ key: 'bankAccount', label: t('statement:upload.list.filter.bankAccountChip'), onRemove: () => onBankAccountChange(null) }]
-            : []),
-        ]}
-        onClearAll={onClearFilters}
-        resultCount={t('statement:upload.list.resultCount', { count: total, n: formatCount(total) })}
-      >
-        {canViewMasters ? <BankAccountFilter value={bankAccountId} onChange={onBankAccountChange} /> : null}
-        <Select
-          aria-label={t('statement:upload.list.filter.status')}
-          className="w-full sm:w-56"
-          options={statusOptions}
-          value={status}
-          onValueChange={onStatusChange}
-        />
-      </FilterBar>
-
       <DataTable
         tableId="statement.uploads"
         density="compact"
         columns={columns}
-        data={rows}
-        loading={loading}
-        sort={null}
-        onSortChange={() => undefined}
+        data={list.data?.data ?? []}
+        loading={list.isLoading}
+        error={
+          list.error ? <ApiErrorState error={list.error} onRetry={() => void list.refetch()} what={t('statement:upload.what')} /> : undefined
+        }
+        filters={{ fields: filterFields, values: params.filters, onApply: params.setFilters, onClear: params.clearFilters }}
+        resultCount={t('statement:upload.list.resultCount', { count: total, n: formatCount(total) })}
+        pagination={tablePages(list.data, params)}
         onRowClick={onRowClick}
         getRowId={(row) => row.id}
         emptyState={
-          hasActiveFilters ? (
+          params.isFiltered ? (
             <EmptyState
               title={t('statement:upload.list.empty.filtered')}
               action={
-                <Button variant="secondary" onClick={onClearFilters}>
+                <Button variant="secondary" onClick={params.clearFilters}>
                   {t('common:actions.clearFilters')}
                 </Button>
               }
@@ -169,17 +101,6 @@ export function UploadListView({
           )
         }
       />
-
-      {rows.length > 0 || loading ? (
-        <Pagination
-          page={page}
-          pageSize={pageSize}
-          total={total}
-          totalPages={totalPages}
-          onPageChange={onPageChange}
-          onPageSizeChange={onPageSizeChange}
-        />
-      ) : null}
     </div>
   );
 }

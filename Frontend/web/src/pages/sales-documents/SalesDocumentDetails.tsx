@@ -8,11 +8,10 @@ import { stateName, useSalesTranslation } from '../../shared/i18n/index.js';
 import { formatDate, formatDateTime } from '../../shared/lib/dates.js';
 import { compareMoney, formatMoney, formatPercent, formatQuantity, formatRate, subMoney, sumMoney } from '../../shared/lib/money.js';
 import { statusTone } from '../../shared/lib/status-tone.js';
-import { DescriptionList, LotList, SectionCard, StatusChip } from '../../shared/ui/index.js';
+import { DescriptionList, LotList, SectionCard, StatusChip, Table, TableBody, TableCell, TableColumn, TableHeader, TableRow } from '../../shared/ui/index.js';
 import { SalesTotalsPanel } from '../../widgets/sales-document-entry/index.js';
 
 const LINK_CLASS = 'font-medium text-primary underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
-const TABLE = 'w-full border-collapse text-sm';
 const dash = '—';
 
 /** Quantity still open on a line: what was ordered less what the live documents made from it carry (never below zero). */
@@ -98,61 +97,60 @@ export function SalesDocumentDetails({ doc, type }: { doc: SalesDocumentDetail; 
       </SectionCard>
 
       <SectionCard title={t('sales:summary.items')} className="overflow-hidden" bodyClassName="p-0">
-        <div className="overflow-x-auto">
-        <table className={`${TABLE} ${showProgress ? 'min-w-[66rem]' : 'min-w-[56rem]'}`}>
+        <Table bare maxHeight="none" className={showProgress ? 'min-w-[66rem]' : 'min-w-[56rem]'}>
           <caption className="sr-only">{t(`sales:entry.grid.labelOf.${type}`)}</caption>
-          <thead className="bg-header text-xs font-semibold text-header-foreground">
+          <TableHeader>
             <tr>
-              <th scope="col" className="w-10 px-3 py-2 text-center font-medium">
+              <TableColumn className="w-10 text-center">
                 {t('sales:entry.grid.number')}
-              </th>
-              <th scope="col" className="px-3 py-2 text-left font-medium">
+              </TableColumn>
+              <TableColumn>
                 {t('sales:entry.grid.item')}
-              </th>
-              <th scope="col" className="px-3 py-2 text-left font-medium">
+              </TableColumn>
+              <TableColumn>
                 {t('sales:entry.grid.hsn')}
-              </th>
-              <th scope="col" className="px-3 py-2 text-right font-medium">
+              </TableColumn>
+              <TableColumn align="right">
                 {t('sales:entry.grid.quantity')}
-              </th>
+              </TableColumn>
               {showProgress ? (
                 <>
-                  <th scope="col" className="px-3 py-2 text-right font-medium">
+                  <TableColumn align="right">
                     {t(`sales:${k}.col.fulfilled`)}
-                  </th>
-                  <th scope="col" className="px-3 py-2 text-right font-medium">
+                  </TableColumn>
+                  <TableColumn align="right">
                     {t('sales:view.remaining')}
-                  </th>
+                  </TableColumn>
                 </>
               ) : null}
-              <th scope="col" className="px-3 py-2 text-right font-medium">
+              <TableColumn align="right">
                 {t('sales:entry.grid.rate')}
-              </th>
-              <th scope="col" className="px-3 py-2 text-right font-medium">
+              </TableColumn>
+              <TableColumn align="right">
                 {t('sales:entry.grid.discount')}
-              </th>
-              <th scope="col" className="px-3 py-2 text-right font-medium">
+              </TableColumn>
+              <TableColumn align="right">
                 {t('sales:entry.grid.taxable')}
-              </th>
-              <th scope="col" className="px-3 py-2 text-right font-medium">
+              </TableColumn>
+              <TableColumn align="right">
                 {t('sales:entry.grid.gst')}
-              </th>
-              <th scope="col" className="px-3 py-2 text-right font-medium">
+              </TableColumn>
+              <TableColumn align="right">
                 {inter ? t('sales:totals.igst') : `${t('sales:totals.cgst')} + ${half}`}
-              </th>
-              <th scope="col" className="px-3 py-2 text-right font-medium">
+              </TableColumn>
+              <TableColumn align="right">
                 {t('sales:entry.grid.total')}
-              </th>
+              </TableColumn>
             </tr>
-          </thead>
-          <tbody>
+          </TableHeader>
+          <TableBody>
             {doc.lines.map((line) => {
               const tax = sumMoney([line.cgstAmount, line.sgstAmount, line.igstAmount, line.cessAmount]);
               const remaining = remainingOf(line.quantity, line.fulfilledQuantity);
               return (
-                <tr key={line.id} className="border-t border-border align-top">
-                  <td className="px-3 py-2 text-center text-xs tabular-nums text-text-subtle">{line.lineNo}</td>
-                  <td className="px-3 py-2">
+                <TableRow key={line.id} className="align-top">
+                  <TableCell className="tabular-nums text-center text-xs text-text-subtle">{line.lineNo}</TableCell>
+                  <TableCell>
                     <Link to={`/inventory/stock/${line.item.id}`} className={LINK_CLASS}>
                       {line.item.name}
                     </Link>
@@ -170,29 +168,28 @@ export function SalesDocumentDetails({ doc, type }: { doc: SalesDocumentDetail; 
                       </span>
                     ) : null}
                     <LotList lots={line.lots} />
-                  </td>
-                  <td className="px-3 py-2 tabular-nums">{line.hsnCode ?? dash}</td>
-                  <td className="px-3 py-2 text-right tabular-nums">{line.quantity ? `${formatQuantity(line.quantity)} ${line.item.unit}` : dash}</td>
+                  </TableCell>
+                  <TableCell className="tabular-nums">{line.hsnCode ?? dash}</TableCell>
+                  <TableCell kind="money">{line.quantity ? `${formatQuantity(line.quantity)} ${line.item.unit}` : dash}</TableCell>
                   {showProgress ? (
                     <>
-                      <td className="px-3 py-2 text-right tabular-nums">{line.quantity ? formatQuantity(line.fulfilledQuantity ?? '0') : dash}</td>
-                      <td className="px-3 py-2 text-right font-medium tabular-nums">{remaining !== null ? formatQuantity(remaining) : dash}</td>
+                      <TableCell kind="money">{line.quantity ? formatQuantity(line.fulfilledQuantity ?? '0') : dash}</TableCell>
+                      <TableCell kind="money" className="font-medium">{remaining !== null ? formatQuantity(remaining) : dash}</TableCell>
                     </>
                   ) : null}
-                  <td className="px-3 py-2 text-right tabular-nums">{line.rate ? formatRate(line.rate) : dash}</td>
-                  <td className="px-3 py-2 text-right tabular-nums">
+                  <TableCell kind="money">{line.rate ? formatRate(line.rate) : dash}</TableCell>
+                  <TableCell kind="money">
                     {line.discount ? (line.discount.kind === 'percent' ? formatPercent(line.discount.value) : formatMoney(line.discountAmount)) : dash}
-                  </td>
-                  <td className="px-3 py-2 text-right tabular-nums">{formatMoney(line.taxableAmount)}</td>
-                  <td className="px-3 py-2 text-right tabular-nums">{formatPercent(line.taxRate.rate)}</td>
-                  <td className="px-3 py-2 text-right tabular-nums">{formatMoney(tax)}</td>
-                  <td className="px-3 py-2 text-right font-medium tabular-nums">{formatMoney(line.lineTotal)}</td>
-                </tr>
+                  </TableCell>
+                  <TableCell kind="money">{formatMoney(line.taxableAmount)}</TableCell>
+                  <TableCell kind="money">{formatPercent(line.taxRate.rate)}</TableCell>
+                  <TableCell kind="money">{formatMoney(tax)}</TableCell>
+                  <TableCell kind="money" className="font-medium">{formatMoney(line.lineTotal)}</TableCell>
+                </TableRow>
               );
             })}
-          </tbody>
-        </table>
-        </div>
+          </TableBody>
+        </Table>
       </SectionCard>
 
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">

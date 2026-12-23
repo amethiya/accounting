@@ -5,7 +5,7 @@ import { reviewIssueText, snapshotCellText, snapshotLabelText } from '../../../e
 import { enumLabel, useReviewTranslation } from '../../../shared/i18n/index.js';
 import { formatDate } from '../../../shared/lib/dates.js';
 import { formatMoney } from '../../../shared/lib/money.js';
-import { StatusChip, cn } from '../../../shared/ui/index.js';
+import { StatusChip, Table, TableBody, TableCell, TableColumn, TableFooter, TableHeader, TableRow } from '../../../shared/ui/index.js';
 
 /** A zero side of a line is left blank, so the Dr/Cr columns read at a glance. */
 const amountText = (amount: string): string => (/^0+(\.0+)?$/.test(amount) ? '' : formatMoney(amount));
@@ -50,34 +50,32 @@ function StockMovement({ snapshot, documentType }: { snapshot: ReviewSnapshot | 
         </p>
       ) : null}
       {lines && lines.rows.length > 0 ? (
-        <div className="overflow-x-auto rounded-md border border-border bg-surface">
-          <table className="w-full min-w-[20rem] border-collapse text-sm">
-            <thead className="bg-header text-xs font-semibold text-header-foreground">
-              <tr>
+        <Table maxHeight="none" className="min-w-[20rem]">
+          <TableHeader>
+            <tr>
+              {lines.columns
+                .filter((c) => shown(c.key))
+                .map((c) => (
+                  <TableColumn key={c.key} align={c.key === 'quantity' ? 'right' : 'left'}>
+                    {snapshotLabelText(t, c.labelKey)}
+                  </TableColumn>
+                ))}
+            </tr>
+          </TableHeader>
+          <TableBody>
+            {lines.rows.map((row) => (
+              <TableRow key={row.key} className="align-top">
                 {lines.columns
                   .filter((c) => shown(c.key))
                   .map((c) => (
-                    <th key={c.key} scope="col" className={cn('px-3 py-1.5 font-medium', c.key === 'quantity' ? 'text-right' : 'text-left')}>
-                      {snapshotLabelText(t, c.labelKey)}
-                    </th>
+                    <TableCell key={c.key} align={c.key === 'quantity' ? 'right' : 'left'}>
+                      {snapshotCellText(t, c.kind, c.key, row.cells[c.key])}
+                    </TableCell>
                   ))}
-              </tr>
-            </thead>
-            <tbody>
-              {lines.rows.map((row) => (
-                <tr key={row.key} className="border-t border-border align-top">
-                  {lines.columns
-                    .filter((c) => shown(c.key))
-                    .map((c) => (
-                      <td key={c.key} className={cn('px-3 py-1.5', c.key === 'quantity' ? 'text-right tabular-nums' : 'text-left')}>
-                        {snapshotCellText(t, c.kind, c.key, row.cells[c.key])}
-                      </td>
-                    ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
       ) : null}
     </section>
   );
@@ -108,44 +106,42 @@ export function WillPost({ preview, validation, snapshot = null, documentType }:
             {enumLabel(t, 'voucherType', preview.type as never)} · {formatDate(preview.date)}
             {preview.narration ? ` · ${preview.narration}` : ''}
           </p>
-          <div className="overflow-x-auto rounded-md border border-border bg-surface">
-            <table className="w-full min-w-[22rem] border-collapse text-sm">
-              <thead className="bg-header text-xs font-semibold text-header-foreground">
-                <tr>
-                  <th scope="col" className="px-3 py-1.5 text-left font-medium">
-                    {t('review:reviewScreen.willPost.ledger')}
-                  </th>
-                  <th scope="col" className="px-3 py-1.5 text-right font-medium">
-                    {t('review:reviewScreen.willPost.debit')}
-                  </th>
-                  <th scope="col" className="px-3 py-1.5 text-right font-medium">
-                    {t('review:reviewScreen.willPost.credit')}
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {preview.lines.map((line, index) => (
-                  <tr key={`${line.ledgerId}-${index}`} className="border-t border-border align-top">
-                    <td className="px-3 py-1.5">
-                      <div className="text-text">{line.ledgerName}</div>
-                      <div className="text-xs text-text-muted">{line.groupName}</div>
-                    </td>
-                    <td className="px-3 py-1.5 text-right tabular-nums">{amountText(line.debit)}</td>
-                    <td className="px-3 py-1.5 text-right tabular-nums">{amountText(line.credit)}</td>
-                  </tr>
-                ))}
-              </tbody>
-              <tfoot>
-                <tr className="border-t border-border-strong bg-surface-muted font-semibold">
-                  <th scope="row" className="px-3 py-1.5 text-left">
-                    {t('review:reviewScreen.willPost.total')}
-                  </th>
-                  <td className="px-3 py-1.5 text-right tabular-nums">{formatMoney(preview.totalDebit)}</td>
-                  <td className="px-3 py-1.5 text-right tabular-nums">{formatMoney(preview.totalCredit)}</td>
-                </tr>
-              </tfoot>
-            </table>
-          </div>
+          <Table maxHeight="none" className="min-w-[22rem]">
+            <TableHeader>
+              <tr>
+                <TableColumn>
+                  {t('review:reviewScreen.willPost.ledger')}
+                </TableColumn>
+                <TableColumn align="right">
+                  {t('review:reviewScreen.willPost.debit')}
+                </TableColumn>
+                <TableColumn align="right">
+                  {t('review:reviewScreen.willPost.credit')}
+                </TableColumn>
+              </tr>
+            </TableHeader>
+            <TableBody>
+              {preview.lines.map((line, index) => (
+                <TableRow key={`${line.ledgerId}-${index}`} className="align-top">
+                  <TableCell>
+                    <div className="text-text">{line.ledgerName}</div>
+                    <div className="text-xs text-text-muted">{line.groupName}</div>
+                  </TableCell>
+                  <TableCell kind="money">{amountText(line.debit)}</TableCell>
+                  <TableCell kind="money">{amountText(line.credit)}</TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+            <TableFooter>
+              <tr className="bg-surface-muted font-semibold">
+                <TableCell rowHeader>
+                  {t('review:reviewScreen.willPost.total')}
+                </TableCell>
+                <TableCell kind="money">{formatMoney(preview.totalDebit)}</TableCell>
+                <TableCell kind="money">{formatMoney(preview.totalCredit)}</TableCell>
+              </tr>
+            </TableFooter>
+          </Table>
           <StatusChip tone={preview.balanced ? 'success' : 'danger'} size="md" className="self-start">
             {preview.balanced ? t('review:reviewScreen.willPost.balanced') : t('review:reviewScreen.willPost.unbalanced')}
           </StatusChip>

@@ -13,14 +13,14 @@ import { usePageCrumb } from '../../shared/lib/page-crumb.js';
 import {
   Button,
   Card,
+  cn,
   EmptyState,
-  FilterBar,
   PageHeader,
   SectionCard,
   SegmentedControl,
   Skeleton,
   StatusChip,
-  cn,
+  TableToolbar,
 } from '../../shared/ui/index.js';
 import { NAV_SECTIONS, useFeatureAccessContext } from '../../widgets/app-shell/index.js';
 
@@ -232,18 +232,18 @@ function DirectoryBody({ onRetry }: { onRetry: () => void }) {
   return (
     <div className="flex flex-col gap-6">
       {header}
-      <FilterBar
+      <TableToolbar
         search={{ value: query, onChange: setQuery, placeholder: t('directory.filterPlaceholder') }}
         resultCount={t('directory.resultCount', { count: total })}
-        {...(searching || status !== 'all' ? { onClearAll: clearFilters } : {})}
-      >
-        <SegmentedControl
-          aria-label={t('directory.status.label')}
-          options={statusOptions}
-          value={status}
-          onValueChange={(value) => setStatus(value as StatusFilter)}
-        />
-      </FilterBar>
+        start={
+          <SegmentedControl
+            aria-label={t('directory.status.label')}
+            options={statusOptions}
+            value={status}
+            onValueChange={(value) => setStatus(value as StatusFilter)}
+          />
+        }
+      />
 
       {searching && result.exact && !expanded && result.total > 1 ? (
         <div className="flex flex-wrap items-center gap-3 text-sm text-text-muted">

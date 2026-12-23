@@ -1,5 +1,5 @@
 export { DataTable } from './DataTable.js';
-export type { DataTableProps, TablePaginationConfig } from './DataTable.js';
+export type { DataTableProps, TableControls, TablePaginationConfig } from './DataTable.js';
 export { useLocalTable } from './useLocalTable.js';
 export type { LocalTable, LocalTableOptions } from './useLocalTable.js';
 
@@ -16,6 +16,7 @@ export * from './TableToolbar.js';
 export * from './TableFilter.js';
 export * from './TableColumnChooser.js';
 export * from './Pagination.js';
+export * from './tablePages.js';
 export type { TableTotals } from './TableCards.js';
 export type { DataTableSelection } from './tableSelection.js';
 export type { CellLook, ColumnAlign, ColumnKind } from './columnMeta.js';

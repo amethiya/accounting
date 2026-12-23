@@ -8,7 +8,22 @@ import { enumLabel, translateFieldIssue, useInventoryTranslation } from '../../.
 import { formatDate } from '../../../shared/lib/dates.js';
 import { formatMoney, formatRate } from '../../../shared/lib/money.js';
 import { usePageCrumb } from '../../../shared/lib/page-crumb.js';
-import { Alert, ApiErrorState, EmptyState, FadeIn, Pagination, Skeleton, StatusChip } from '../../../shared/ui/index.js';
+import {
+  Alert,
+  ApiErrorState,
+  EmptyState,
+  FadeIn,
+  Pagination,
+  Skeleton,
+  StatusChip,
+  Table,
+  TableBody,
+  TableCell,
+  TableColumn,
+  TableFooter,
+  TableHeader,
+  TableRow,
+} from '../../../shared/ui/index.js';
 
 export interface ItemStockLedgerProps {
   itemId: string;
@@ -107,127 +122,125 @@ export function ItemStockLedger({ itemId, params, enabled, onPageChange, onPageS
       {rows.length === 0 && page === 1 ? (
         <EmptyState title={t('inventory:ledger.empty.title')} description={t('inventory:ledger.empty.body')} />
       ) : (
-        <div className="overflow-x-auto rounded-lg border border-border bg-surface shadow-card">
-          <table className="w-full min-w-[48rem] border-collapse text-sm">
-            <caption className="sr-only">{t('inventory:ledger.caption', { name: item.name })}</caption>
-            <thead className="bg-header text-xs font-semibold text-header-foreground">
-              <tr>
-                <th scope="col" className="sticky left-0 z-[1] w-28 bg-surface-muted px-3 py-2 text-left font-medium">
-                  {t('inventory:ledger.col.date')}
-                </th>
-                <th scope="col" className="px-3 py-2 text-left font-medium">
-                  {t('inventory:ledger.col.document')}
-                </th>
-                <th scope="col" className="px-3 py-2 text-left font-medium">
-                  {t('inventory:ledger.col.kind')}
-                </th>
-                <th scope="col" className="px-3 py-2 text-left font-medium">
-                  {t('inventory:ledger.col.godown')}
-                </th>
-                <th scope="col" className="px-3 py-2 text-right font-medium">
-                  {t('inventory:ledger.col.in')}
-                </th>
-                <th scope="col" className="px-3 py-2 text-right font-medium">
-                  {t('inventory:ledger.col.out')}
-                </th>
-                <th scope="col" className="px-3 py-2 text-right font-medium">
-                  {t('inventory:ledger.col.balance')}
-                </th>
-                {valuesVisible ? (
-                  <>
-                    <th scope="col" className="px-3 py-2 text-right font-medium">
-                      {t('inventory:ledger.col.unitCost')}
-                    </th>
-                    <th scope="col" className="px-3 py-2 text-right font-medium">
-                      {t('inventory:ledger.col.inValue')}
-                    </th>
-                    <th scope="col" className="px-3 py-2 text-right font-medium">
-                      {t('inventory:ledger.col.outValue')}
-                    </th>
-                    <th scope="col" className="px-3 py-2 text-right font-medium">
-                      {t('inventory:ledger.col.balanceValue')}
-                    </th>
-                  </>
-                ) : null}
-              </tr>
-            </thead>
-            <tbody>
-              <tr className="border-t border-border bg-surface-muted text-text-muted" data-testid="ledger-page-opening">
-                <th scope="row" colSpan={6} className="sticky left-0 z-[1] bg-surface-muted px-3 py-2 text-left font-medium">
-                  {page === 1 ? t('inventory:ledger.openingRow') : t('inventory:ledger.openingForPage')}
-                </th>
-                <td className="px-3 py-2 text-right tabular-nums">
-                  <QuantityCell value={page === 1 ? opening.quantity : openingForPage.quantity} />
-                </td>
-                {valuesVisible ? (
-                  <>
-                    <td colSpan={3} />
-                    <td className="px-3 py-2 text-right tabular-nums">
-                      {balanceValue(page === 1 ? opening : openingForPage)}
-                    </td>
-                  </>
-                ) : null}
-              </tr>
-              {rows.map((row, index) => {
-                const path = stockDocumentPath(row.documentType, row.documentId);
-                const number = row.documentNumber ?? '';
-                return (
-                  <tr key={row.movementId ?? `${row.date}-${index}`} className="border-t border-border hover:bg-surface-muted">
-                    <td className="sticky left-0 z-[1] bg-surface px-3 py-2 tabular-nums whitespace-nowrap">{formatDate(row.date)}</td>
-                    <td className="px-3 py-2">
-                      {path && number ? (
-                        <Link to={path} className={LINK_CLASS}>
-                          {number}
-                        </Link>
-                      ) : (
-                        number
-                      )}
-                    </td>
-                    <td className="px-3 py-2">
-                      {row.kind ? enumLabel(t, 'stockMovementKind', row.kind) : t('inventory:ledger.kind.opening')}
-                    </td>
-                    <td className="px-3 py-2">{row.godownName}</td>
-                    <td className="px-3 py-2 text-right tabular-nums">
-                      {/[1-9]/.test(row.inQty) ? <QuantityCell value={row.inQty} className="text-success" /> : '—'}
-                    </td>
-                    <td className="px-3 py-2 text-right tabular-nums">
-                      {/[1-9]/.test(row.outQty) ? <QuantityCell value={row.outQty} className="text-danger" /> : '—'}
-                    </td>
-                    <td className="px-3 py-2 text-right tabular-nums">
-                      <QuantityCell value={row.balanceQty} />
-                    </td>
-                    {valuesVisible ? (
-                      <>
-                        <td className="px-3 py-2 text-right tabular-nums">{row.unitCost === null ? '' : formatRate(row.unitCost)}</td>
-                        <td className="px-3 py-2 text-right tabular-nums">{row.inValue === null ? '' : formatMoney(row.inValue)}</td>
-                        <td className="px-3 py-2 text-right tabular-nums">{row.outValue === null ? '' : formatMoney(row.outValue)}</td>
-                        <td className="px-3 py-2 text-right tabular-nums">
-                          {row.balanceValue === null ? '' : formatMoney(row.balanceValue)}
-                        </td>
-                      </>
-                    ) : null}
-                  </tr>
-                );
-              })}
-            </tbody>
-            <tfoot className="border-t-2 border-border-strong bg-surface-muted font-semibold">
-              <tr>
-                <th scope="row" colSpan={6} className="sticky left-0 z-[1] bg-surface-muted px-3 py-2 text-left">
-                  {t('inventory:ledger.closingRow')}
-                </th>
-                <td className="px-3 py-2 text-right tabular-nums">
-                  <QuantityCell value={closing.quantity} />
-                </td>
-                {valuesVisible ? (
-                  <>
-                    <td colSpan={3} />
-                    <td className="px-3 py-2 text-right tabular-nums">{balanceValue(closing)}</td>
-                  </>
-                ) : null}
-              </tr>
-            </tfoot>
-          </table>
-        </div>
+        <Table maxHeight="none" className="min-w-[48rem]">
+          <caption className="sr-only">{t('inventory:ledger.caption', { name: item.name })}</caption>
+          <TableHeader>
+            <tr>
+              <TableColumn sticky="first" className="w-28">
+                {t('inventory:ledger.col.date')}
+              </TableColumn>
+              <TableColumn>
+                {t('inventory:ledger.col.document')}
+              </TableColumn>
+              <TableColumn>
+                {t('inventory:ledger.col.kind')}
+              </TableColumn>
+              <TableColumn>
+                {t('inventory:ledger.col.godown')}
+              </TableColumn>
+              <TableColumn align="right">
+                {t('inventory:ledger.col.in')}
+              </TableColumn>
+              <TableColumn align="right">
+                {t('inventory:ledger.col.out')}
+              </TableColumn>
+              <TableColumn align="right">
+                {t('inventory:ledger.col.balance')}
+              </TableColumn>
+              {valuesVisible ? (
+                <>
+                  <TableColumn align="right">
+                    {t('inventory:ledger.col.unitCost')}
+                  </TableColumn>
+                  <TableColumn align="right">
+                    {t('inventory:ledger.col.inValue')}
+                  </TableColumn>
+                  <TableColumn align="right">
+                    {t('inventory:ledger.col.outValue')}
+                  </TableColumn>
+                  <TableColumn align="right">
+                    {t('inventory:ledger.col.balanceValue')}
+                  </TableColumn>
+                </>
+              ) : null}
+            </tr>
+          </TableHeader>
+          <TableBody>
+            <tr data-testid="ledger-page-opening" className="bg-surface-muted text-text-muted">
+              <TableCell sticky="first" rowHeader colSpan={6} className="font-medium">
+                {page === 1 ? t('inventory:ledger.openingRow') : t('inventory:ledger.openingForPage')}
+              </TableCell>
+              <TableCell kind="money">
+                <QuantityCell value={page === 1 ? opening.quantity : openingForPage.quantity} />
+              </TableCell>
+              {valuesVisible ? (
+                <>
+                  <TableCell colSpan={3} />
+                  <TableCell kind="money">
+                    {balanceValue(page === 1 ? opening : openingForPage)}
+                  </TableCell>
+                </>
+              ) : null}
+            </tr>
+            {rows.map((row, index) => {
+              const path = stockDocumentPath(row.documentType, row.documentId);
+              const number = row.documentNumber ?? '';
+              return (
+                <TableRow key={row.movementId ?? `${row.date}-${index}`}>
+                  <TableCell sticky="first" kind="date">{formatDate(row.date)}</TableCell>
+                  <TableCell>
+                    {path && number ? (
+                      <Link to={path} className={LINK_CLASS}>
+                        {number}
+                      </Link>
+                    ) : (
+                      number
+                    )}
+                  </TableCell>
+                  <TableCell>
+                    {row.kind ? enumLabel(t, 'stockMovementKind', row.kind) : t('inventory:ledger.kind.opening')}
+                  </TableCell>
+                  <TableCell>{row.godownName}</TableCell>
+                  <TableCell kind="money">
+                    {/[1-9]/.test(row.inQty) ? <QuantityCell value={row.inQty} className="text-success" /> : '—'}
+                  </TableCell>
+                  <TableCell kind="money">
+                    {/[1-9]/.test(row.outQty) ? <QuantityCell value={row.outQty} className="text-danger" /> : '—'}
+                  </TableCell>
+                  <TableCell kind="money">
+                    <QuantityCell value={row.balanceQty} />
+                  </TableCell>
+                  {valuesVisible ? (
+                    <>
+                      <TableCell kind="money">{row.unitCost === null ? '' : formatRate(row.unitCost)}</TableCell>
+                      <TableCell kind="money">{row.inValue === null ? '' : formatMoney(row.inValue)}</TableCell>
+                      <TableCell kind="money">{row.outValue === null ? '' : formatMoney(row.outValue)}</TableCell>
+                      <TableCell kind="money">
+                        {row.balanceValue === null ? '' : formatMoney(row.balanceValue)}
+                      </TableCell>
+                    </>
+                  ) : null}
+                </TableRow>
+              );
+            })}
+          </TableBody>
+          <TableFooter>
+            <tr>
+              <TableCell sticky="first" rowHeader colSpan={6}>
+                {t('inventory:ledger.closingRow')}
+              </TableCell>
+              <TableCell kind="money">
+                <QuantityCell value={closing.quantity} />
+              </TableCell>
+              {valuesVisible ? (
+                <>
+                  <TableCell colSpan={3} />
+                  <TableCell kind="money">{balanceValue(closing)}</TableCell>
+                </>
+              ) : null}
+            </tr>
+          </TableFooter>
+        </Table>
       )}
 
       <Pagination

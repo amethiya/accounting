@@ -2,7 +2,7 @@ import type { PracticeClientSummaryRow } from '@books/shared';
 import type { ColumnDef } from '@tanstack/react-table';
 import { MoreVertical } from 'lucide-react';
 import { useMemo } from 'react';
-import type { ReactNode, SyntheticEvent } from 'react';
+import type { SyntheticEvent } from 'react';
 import { Link } from 'react-router-dom';
 
 import { clientTasksRoute } from '../../entities/firm-task/index.js';
@@ -22,10 +22,11 @@ import {
   StatusChip,
   useMediaQuery,
 } from '../../shared/ui/index.js';
+import type { TableControls } from '../../shared/ui/index.js';
 
 export const CLIENT_STATEMENTS_PATH = '/statement/uploads';
 
-export interface PracticeClientTableProps {
+export interface PracticeClientTableProps extends TableControls {
   rows: PracticeClientSummaryRow[];
   loading: boolean;
   /** A client is being opened: every action that opens one waits for it. */
@@ -35,7 +36,6 @@ export interface PracticeClientTableProps {
   onOpen: (row: PracticeClientSummaryRow, landing?: string) => void;
   /** Left out when the caller may not export. */
   onExport?: ((row: PracticeClientSummaryRow) => void) | undefined;
-  emptyState: ReactNode;
 }
 
 const LINK = 'font-medium text-primary underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60';
@@ -100,7 +100,7 @@ function YearEndCell({ yearEnd }: { yearEnd: PracticeClientSummaryRow['yearEnd']
 }
 
 /** One row per client with the state of all their work (T-2621). A dash means the caller may not see that part, or it does not apply. */
-export function PracticeClientTable({ rows, loading, busy, openingId, onOpen, onExport, emptyState }: PracticeClientTableProps) {
+export function PracticeClientTable({ rows, loading, busy, openingId, onOpen, onExport, ...controls }: PracticeClientTableProps) {
   const { t, i18n } = useAppTranslation('clientOverview');
   const reasonText = useClientHealthReasons();
   const language = htmlLang(i18n.language);
@@ -247,6 +247,7 @@ export function PracticeClientTable({ rows, loading, busy, openingId, onOpen, on
 
   return (
     <DataTable
+      {...controls}
       tableId="practice.overview"
       columnChooser
       stickyFirstColumn
@@ -254,11 +255,8 @@ export function PracticeClientTable({ rows, loading, busy, openingId, onOpen, on
       columns={columns}
       data={rows}
       loading={loading}
-      sort={null}
-      onSortChange={() => undefined}
       getRowId={(row) => row.company.id}
       onRowClick={(row) => onOpen(row)}
-      emptyState={emptyState}
       rowActions={(row) => <RowActions row={row} busy={busy} opening={openingId === row.company.id} onOpen={onOpen} onExport={onExport} />}
     />
   );

@@ -435,6 +435,7 @@
       "clientEmpty": "प्रतीक्षा में दस्तावेज़ वाला कोई ग्राहक नहीं",
       "clientWaiting_one": "{{count}} प्रतीक्षा में",
       "clientWaiting_other": "{{count}} प्रतीक्षा में",
+      "removeClient": "{{name}} हटाएँ",
       "clientUnknown": "चयनित ग्राहक",
       "type": "प्रकार",
       "typePlaceholder": "प्रकार जोड़ें…",

@@ -29,7 +29,14 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "../../../shared/ui/index.js";
+  Table,
+  TableBody,
+  TableCell,
+  TableColumn,
+  TableFooter,
+  TableHeader,
+  TableRow,
+} from '../../../shared/ui/index.js';
 
 export interface PostBankingDialogProps {
   open: boolean;
@@ -209,72 +216,58 @@ export function PostBankingDialog({
               {t("banking:confirmPost.allocations")}
             </p>
             {doc.allocations.length > 0 ? (
-              <div className="overflow-x-auto rounded-lg border border-border bg-surface">
-                <table className="w-full border-collapse text-sm">
-                  <thead className="bg-header text-xs font-semibold text-header-foreground">
-                    <tr>
-                      <th
-                        scope="col"
-                        className="px-3 py-2 text-left font-medium"
-                      >
-                        {t("banking:allocation.col.document")}
-                      </th>
-                      <th
-                        scope="col"
-                        className="px-3 py-2 text-right font-medium"
-                      >
-                        {t("banking:confirmPost.allocated")}
-                      </th>
-                      <th
-                        scope="col"
-                        className="px-3 py-2 text-right font-medium"
-                      >
-                        {t("banking:confirmPost.balanceAfter")}
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {doc.allocations.map((a) => (
-                      <tr
-                        key={a.id}
-                        className="border-t border-border hover:bg-surface-muted"
-                      >
-                        <td className="px-3 py-2">
-                          {a.number}
-                          {a.effect === "refund" ? (
-                            <span className="ml-1 text-xs text-text-muted">
-                              (
-                              {enumLabel(
-                                t,
-                                "bankingAllocationEffect",
-                                "refund",
-                              )}
-                              )
-                            </span>
-                          ) : null}
-                        </td>
-                        <td className="px-3 py-2 text-right tabular-nums">
-                          {formatMoney(a.amount)}
-                        </td>
-                        <td className="px-3 py-2 text-right tabular-nums">
-                          {formatMoney(balanceAfter(a))}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                  <tfoot>
-                    <tr className="border-t border-border-strong font-semibold">
-                      <td className="px-3 py-2">
-                        {t("banking:confirmPost.allocatedTotal")}
-                      </td>
-                      <td className="px-3 py-2 text-right tabular-nums">
-                        {formatMoney(allocated)}
-                      </td>
-                      <td />
-                    </tr>
-                  </tfoot>
-                </table>
-              </div>
+              <Table density="compact" maxHeight="none">
+                <TableHeader>
+                  <tr>
+                    <TableColumn>
+                      {t("banking:allocation.col.document")}
+                    </TableColumn>
+                    <TableColumn align="right">
+                      {t("banking:confirmPost.allocated")}
+                    </TableColumn>
+                    <TableColumn align="right">
+                      {t("banking:confirmPost.balanceAfter")}
+                    </TableColumn>
+                  </tr>
+                </TableHeader>
+                <TableBody>
+                  {doc.allocations.map((a) => (
+                    <TableRow key={a.id}>
+                      <TableCell>
+                        {a.number}
+                        {a.effect === "refund" ? (
+                          <span className="ml-1 text-xs text-text-muted">
+                            (
+                            {enumLabel(
+                              t,
+                              "bankingAllocationEffect",
+                              "refund",
+                            )}
+                            )
+                          </span>
+                        ) : null}
+                      </TableCell>
+                      <TableCell kind="money">
+                        {formatMoney(a.amount)}
+                      </TableCell>
+                      <TableCell kind="money">
+                        {formatMoney(balanceAfter(a))}
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+                <TableFooter>
+                  <tr className="font-semibold">
+                    <TableCell>
+                      {t("banking:confirmPost.allocatedTotal")}
+                    </TableCell>
+                    <TableCell kind="money">
+                      {formatMoney(allocated)}
+                    </TableCell>
+                    <TableCell />
+                  </tr>
+                </TableFooter>
+              </Table>
             ) : (
               <p className="text-sm text-text-muted">
                 {t("banking:confirmPost.noAllocations")}
@@ -309,45 +302,37 @@ export function PostBankingDialog({
                 type: enumLabel(t, "bankingDocType", doc.docType),
               })}
             </p>
-            <div className="overflow-x-auto rounded-lg border border-border bg-surface">
-              <table className="w-full border-collapse text-sm">
-                <thead className="bg-header text-xs font-semibold text-header-foreground">
-                  <tr>
-                    <th scope="col" className="px-3 py-2 text-left font-medium">
-                      {t("banking:confirmPost.side")}
-                    </th>
-                    <th scope="col" className="px-3 py-2 text-left font-medium">
-                      {t("banking:confirmPost.ledger")}
-                    </th>
-                    <th
-                      scope="col"
-                      className="px-3 py-2 text-right font-medium"
-                    >
-                      {t("banking:confirmPost.voucherAmount")}
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {preview.lines.map((line, i) => {
-                    const isDebit = isPositiveMoney(line.debit);
-                    return (
-                      <tr
-                        key={`${line.ledgerId}-${i}`}
-                        className="border-t border-border"
-                      >
-                        <td className="px-3 py-2 text-text-muted">
-                          {enumLabel(t, "drCr", isDebit ? "dr" : "cr")}
-                        </td>
-                        <td className="px-3 py-2">{line.ledgerName}</td>
-                        <td className="px-3 py-2 text-right tabular-nums">
-                          {formatMoney(isDebit ? line.debit : line.credit)}
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
+            <Table density="compact" maxHeight="none">
+              <TableHeader>
+                <tr>
+                  <TableColumn>
+                    {t("banking:confirmPost.side")}
+                  </TableColumn>
+                  <TableColumn>
+                    {t("banking:confirmPost.ledger")}
+                  </TableColumn>
+                  <TableColumn align="right">
+                    {t("banking:confirmPost.voucherAmount")}
+                  </TableColumn>
+                </tr>
+              </TableHeader>
+              <TableBody>
+                {preview.lines.map((line, i) => {
+                  const isDebit = isPositiveMoney(line.debit);
+                  return (
+                    <TableRow key={`${line.ledgerId}-${i}`}>
+                      <TableCell className="text-text-muted">
+                        {enumLabel(t, "drCr", isDebit ? "dr" : "cr")}
+                      </TableCell>
+                      <TableCell>{line.ledgerName}</TableCell>
+                      <TableCell kind="money">
+                        {formatMoney(isDebit ? line.debit : line.credit)}
+                      </TableCell>
+                    </TableRow>
+                  );
+                })}
+              </TableBody>
+            </Table>
           </section>
         ) : null}
 

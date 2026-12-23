@@ -435,6 +435,7 @@
       "clientEmpty": "No client with documents waiting",
       "clientWaiting_one": "{{count}} waiting",
       "clientWaiting_other": "{{count}} waiting",
+      "removeClient": "Remove {{name}}",
       "clientUnknown": "Selected client",
       "type": "Type",
       "typePlaceholder": "Add a type…",

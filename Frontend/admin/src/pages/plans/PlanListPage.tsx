@@ -9,7 +9,7 @@ import { BILLING_KEY, usePlanText } from '../../entities/billing/index.js';
 import { listPlans } from '../../shared/api/index.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { useAppTranslation } from '../../shared/i18n/index.js';
-import { Alert, Button, DataTable, EmptyState, FilterBar, SegmentedControl, StatusChip } from '../../shared/ui/index.js';
+import { Alert, Button, DataTable, EmptyState, SegmentedControl, StatusChip } from '../../shared/ui/index.js';
 import type { DataTableProps, StatusChipTone } from '../../shared/ui/index.js';
 
 const PLAN_TONE: Record<PlanStatus, StatusChipTone> = { draft: 'warning', active: 'success', archived: 'neutral' };
@@ -68,30 +68,35 @@ export function PlanListPage() {
       }
     >
       {plans.some((p) => p.status === 'draft') ? <Alert tone="info" title={t('list.draftHint')} /> : null}
-      <FilterBar>
-        <SegmentedControl
-          aria-label={t('list.filter')}
-          value={status}
-          onValueChange={(v) => setStatus(v as PlanStatus | 'all')}
-          options={[{ value: 'all', label: t('list.all') }, ...(['active', 'draft', 'archived'] as const).map((s) => ({ value: s, label: t(`status.${s}`) }))]}
-        />
-      </FilterBar>
-      {query.isError ? (
-        <LoadFailed query={query} />
-      ) : (
-        <DataTable<PlanView>
-          tableId="admin-plans"
-          columns={columns}
-          data={plans.filter((p) => status === 'all' || p.status === status)}
-          loading={query.isLoading}
-          sort={null}
-          onSortChange={() => undefined}
-          getRowId={(p) => p.id}
-          onRowClick={(p) => navigate(`/plans/${p.id}`)}
-          maxHeight="none"
-          emptyState={<EmptyState variant="inline" icon={Wallet} title={t('list.empty')} description={t(isPartner ? 'list.partnerEmptyHint' : 'list.emptyHint')} />}
-        />
-      )}
+      <DataTable<PlanView>
+        tableId="admin-plans"
+        columns={columns}
+        data={plans.filter((p) => status === 'all' || p.status === status)}
+        loading={query.isLoading}
+        error={query.isError ? <LoadFailed query={query} /> : undefined}
+        toolbarStart={
+          <SegmentedControl
+            aria-label={t('list.filter')}
+            value={status}
+            onValueChange={(v) => setStatus(v as PlanStatus | 'all')}
+            options={[
+              { value: 'all', label: t('list.all') },
+              ...(['active', 'draft', 'archived'] as const).map((s) => ({ value: s, label: t(`status.${s}`) })),
+            ]}
+          />
+        }
+        getRowId={(p) => p.id}
+        onRowClick={(p) => navigate(`/plans/${p.id}`)}
+        maxHeight="none"
+        emptyState={
+          <EmptyState
+            variant="inline"
+            icon={Wallet}
+            title={t('list.empty')}
+            description={t(isPartner ? 'list.partnerEmptyHint' : 'list.emptyHint')}
+          />
+        }
+      />
     </PlansFrame>
   );
 }

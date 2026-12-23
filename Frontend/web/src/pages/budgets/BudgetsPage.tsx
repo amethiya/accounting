@@ -4,8 +4,20 @@ import { Link } from 'react-router-dom';
 import { useBudgetList } from '../../entities/budget/index.js';
 import { useBudgetsTranslation } from '../../shared/i18n/index.js';
 import { formatMoney } from '../../shared/lib/money.js';
-import { REPORT_NUM, REPORT_ROW, REPORT_TABLE, REPORT_TH, REPORT_TH_STICKY, REPORT_THEAD, REPORT_WRAP } from '../../shared/lib/reportTable.js';
-import { ApiErrorState, Button, Can, Card, EmptyState, Skeleton } from '../../shared/ui/index.js';
+import {
+  ApiErrorState,
+  Button,
+  Can,
+  Card,
+  EmptyState,
+  Skeleton,
+  Table,
+  TableBody,
+  TableCell,
+  TableColumn,
+  TableHeader,
+  TableRow,
+} from '../../shared/ui/index.js';
 
 const LINK_CLASS = 'font-medium text-primary underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
 
@@ -35,44 +47,42 @@ export function BudgetsPage() {
     );
   }
   return (
-    <div className={REPORT_WRAP}>
-      <table className={`${REPORT_TABLE} min-w-[42rem]`}>
-        <caption className="sr-only">{t('budgets:page.title')}</caption>
-        <thead className={REPORT_THEAD}>
-          <tr>
-            <th scope="col" className={`${REPORT_TH_STICKY} text-left`}>
-              {t('budgets:form.name')}
-            </th>
-            <th scope="col" className={`${REPORT_TH} text-left`}>
-              {t('budgets:form.year')}
-            </th>
-            <th scope="col" className={`${REPORT_TH} text-left`}>
-              {t('budgets:form.scope')}
-            </th>
-            <th scope="col" className={`${REPORT_TH} text-right`}>
-              {t('budgets:list.income')}
-            </th>
-            <th scope="col" className={`${REPORT_TH} text-right`}>
-              {t('budgets:list.expense')}
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {budgets.map((b) => (
-            <tr key={b.id} className={REPORT_ROW}>
-              <th scope="row" className="sticky left-0 z-[1] bg-surface px-3 py-2 text-left font-normal">
-                <Link to={`/budgets/${b.id}`} className={LINK_CLASS}>
-                  {b.name}
-                </Link>
-              </th>
-              <td className="px-3 py-2">{b.yearLabel}</td>
-              <td className="px-3 py-2 text-text-muted">{b.costCentre?.name ?? t('budgets:wholeCompany')}</td>
-              <td className={REPORT_NUM}>{formatMoney(b.income)}</td>
-              <td className={REPORT_NUM}>{formatMoney(b.expense)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <Table maxHeight="none" className="min-w-[42rem]">
+      <caption className="sr-only">{t('budgets:page.title')}</caption>
+      <TableHeader>
+        <tr>
+          <TableColumn sticky="first">
+            {t('budgets:form.name')}
+          </TableColumn>
+          <TableColumn>
+            {t('budgets:form.year')}
+          </TableColumn>
+          <TableColumn>
+            {t('budgets:form.scope')}
+          </TableColumn>
+          <TableColumn align="right">
+            {t('budgets:list.income')}
+          </TableColumn>
+          <TableColumn align="right">
+            {t('budgets:list.expense')}
+          </TableColumn>
+        </tr>
+      </TableHeader>
+      <TableBody>
+        {budgets.map((b) => (
+          <TableRow key={b.id}>
+            <TableCell sticky="first" rowHeader>
+              <Link to={`/budgets/${b.id}`} className={LINK_CLASS}>
+                {b.name}
+              </Link>
+            </TableCell>
+            <TableCell>{b.yearLabel}</TableCell>
+            <TableCell className="text-text-muted">{b.costCentre?.name ?? t('budgets:wholeCompany')}</TableCell>
+            <TableCell kind="money">{formatMoney(b.income)}</TableCell>
+            <TableCell kind="money">{formatMoney(b.expense)}</TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
   );
 }

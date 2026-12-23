@@ -33,26 +33,8 @@ export function PartiesPage() {
 
   return (
     <PartyListView
-      rows={list.data?.data ?? []}
-      loading={list.isLoading}
-      error={list.error}
-      onRetry={() => void list.refetch()}
-      sort={params.sort}
-      onSortChange={params.setSort}
-      page={list.data?.page ?? params.page}
-      pageSize={list.data?.pageSize ?? params.pageSize}
-      total={list.data?.total ?? 0}
-      totalPages={list.data?.totalPages ?? 1}
-      onPageChange={params.setPage}
-      onPageSizeChange={params.setPageSize}
-      searchInput={params.searchInput}
-      onSearchChange={params.setSearchInput}
-      hasUnassigned={hasUnassigned}
-      hasAssigned={hasAssigned}
-      linked={linked}
-      onFilterChange={params.setFilter}
-      hasActiveFilters={params.search !== '' || Boolean(hasUnassigned || hasAssigned || linked)}
-      onClearFilters={params.clearFilters}
+      list={list}
+      params={params}
       onRowClick={(row) => void navigate(`/statement/parties/${row.id}`)}
       toolbarActions={<ExportStatementLedger scope={{ kind: 'all', linked: linkedValue }} />}
     />

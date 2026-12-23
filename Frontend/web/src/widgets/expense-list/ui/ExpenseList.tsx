@@ -28,13 +28,12 @@ import type { ExpensePartyOption, ExpenseSortKey } from '../../../entities/expen
 import { newExpenseFromReceiptPath } from '../../../entities/expense-receipt/index.js';
 import { ScanReceiptButton } from '../../../features/upload-expense-receipt/index.js';
 import { useListQueryParams } from '../../../shared/hooks/useListQueryParams.js';
+import { usePickedOptions } from '../../../shared/hooks/usePickedOptions.js';
 import { enumLabel, useExpensesTranslation } from '../../../shared/i18n/index.js';
 import { formatDate } from '../../../shared/lib/dates.js';
 import { formatMoney, sumMoney } from '../../../shared/lib/money.js';
-import { Button, Can, DataTable, DateRangePicker, EmptyState, FadeIn, FilterBar, Pagination, ReportErrorState, rowChangedClass, rowSettledClass, Select } from '../../../shared/ui/index.js';
-import type { FilterChip } from '../../../shared/ui/index.js';
-
-const ALL = 'all';
+import { Button, Can, DataTable, EmptyState, ReportErrorState, rowChangedClass, rowSettledClass, tablePages } from '../../../shared/ui/index.js';
+import type { FilterField } from '../../../shared/ui/index.js';
 
 /**
  * The expense list (T-1511 D3): number (or "Draft" / "Numbered on approval"), date, vendor, categories (first, "+n"),
@@ -57,8 +56,7 @@ export function ExpenseList() {
   const dateFrom = parseExpenseDate(params.filters['dateFrom']);
   const dateTo = parseExpenseDate(params.filters['dateTo']);
   const hasReceipt = params.filters['hasReceipt'] === 'true';
-  const [picked, setPicked] = useState<ExpensePartyOption | null>(null);
-  const partyValue: ExpensePartyOption | null = partyId ? (picked?.id === partyId ? picked : { id: partyId, name: t('expenses:list.filter.partyActive'), gstin: null, stateCode: '', creditDays: null }) : null;
+  const parties = usePickedOptions<ExpensePartyOption>((id) => ({ id, name: t('expenses:list.filter.partyActive'), gstin: null, stateCode: '', creditDays: null }));
 
   const query = useExpenseList({
     page: params.page,
@@ -192,106 +190,122 @@ export function ExpenseList() {
     ],
     [t],
   );
-
-  const statusOptions = [{ value: ALL, label: t('expenses:list.filter.allStatuses') }, ...EXPENSE_STATUS_FILTERS.map((v) => ({ value: v, label: enumLabel(t, 'expenseStatus', v) }))];
-  const reviewOptions = [{ value: ALL, label: t('expenses:list.filter.allReview') }, ...EXPENSE_REVIEW_FILTERS.map((v) => ({ value: v, label: enumLabel(t, 'reviewState', v) }))];
-  const paymentOptions = [{ value: ALL, label: t('expenses:list.filter.allPayments') }, ...EXPENSE_PAYMENT_FILTERS.map((v) => ({ value: v, label: enumLabel(t, 'expensePaymentMode', v) }))];
-  const categoryOptions = [{ value: ALL, label: t('expenses:list.filter.allCategories') }, ...(defaults?.categories ?? []).map((c) => ({ value: c.id, label: c.name }))];
-  const paidFromOptions = [{ value: ALL, label: t('expenses:list.filter.allPaidFrom') }, ...(defaults?.paidFromLedgers ?? []).map((l) => ({ value: l.id, label: l.name }))];
   const hasFilters = Boolean(status || reviewState || paymentMode || categoryId || partyId || paidFromLedgerId || dateFrom || dateTo || hasReceipt || params.search);
   const rows = query.data?.data ?? [];
 
-  const chips: FilterChip[] = [];
-  if (status) chips.push({ key: 'status', label: `${t('expenses:list.filter.status')}: ${enumLabel(t, 'expenseStatus', status)}`, onRemove: () => params.setFilter('status', null) });
-  if (reviewState) chips.push({ key: 'review', label: `${t('expenses:list.filter.review')}: ${enumLabel(t, 'reviewState', reviewState)}`, onRemove: () => params.setFilter('reviewState', null) });
-  if (paymentMode) chips.push({ key: 'payment', label: `${t('expenses:list.filter.payment')}: ${enumLabel(t, 'expensePaymentMode', paymentMode)}`, onRemove: () => params.setFilter('paymentMode', null) });
-  if (categoryId) chips.push({ key: 'category', label: `${t('expenses:list.filter.category')}: ${defaults?.categories.find((c) => c.id === categoryId)?.name ?? ''}`, onRemove: () => params.setFilter('categoryId', null) });
-  if (paidFromLedgerId) chips.push({ key: 'paidFrom', label: `${t('expenses:list.filter.paidFrom')}: ${defaults?.paidFromLedgers.find((l) => l.id === paidFromLedgerId)?.name ?? ''}`, onRemove: () => params.setFilter('paidFromLedgerId', null) });
-  if (partyId) chips.push({ key: 'party', label: `${t('expenses:list.filter.party')}: ${partyValue?.name ?? ''}`, onRemove: () => { setPicked(null); params.setFilter('partyId', null); } });
-  if (dateFrom) chips.push({ key: 'from', label: `${t('expenses:list.filter.from')}: ${formatDate(dateFrom)}`, onRemove: () => params.setFilter('dateFrom', null) });
-  if (dateTo) chips.push({ key: 'to', label: `${t('expenses:list.filter.to')}: ${formatDate(dateTo)}`, onRemove: () => params.setFilter('dateTo', null) });
-  if (hasReceipt) chips.push({ key: 'hasReceipt', label: t('expenses:list.filter.hasReceipt'), onRemove: () => params.setFilter('hasReceipt', null) });
-
-  return (
-    <div className="flex flex-col gap-4">
-      <FilterBar
-        search={{ value: params.searchInput, onChange: params.setSearchInput, placeholder: t('expenses:list.searchPlaceholder') }}
-        chips={chips}
-        onClearAll={params.clearFilters}
-        resultCount={query.data ? t('expenses:list.resultCount', { count: query.data.total }) : undefined}
-      >
-        <Select aria-label={t('expenses:list.filter.status')} options={statusOptions} value={status ?? ALL} onValueChange={(v) => params.setFilter('status', v === ALL ? null : v)} className="w-full md:w-40" />
-        <Select aria-label={t('expenses:list.filter.review')} options={reviewOptions} value={reviewState ?? ALL} onValueChange={(v) => params.setFilter('reviewState', v === ALL ? null : v)} className="w-full md:w-44" />
-        <Select aria-label={t('expenses:list.filter.payment')} options={paymentOptions} value={paymentMode ?? ALL} onValueChange={(v) => params.setFilter('paymentMode', v === ALL ? null : v)} className="w-full md:w-40" />
-        <Select aria-label={t('expenses:list.filter.category')} options={categoryOptions} value={categoryId ?? ALL} onValueChange={(v) => params.setFilter('categoryId', v === ALL ? null : v)} className="w-full md:w-48" />
-        <Select aria-label={t('expenses:list.filter.paidFrom')} options={paidFromOptions} value={paidFromLedgerId ?? ALL} onValueChange={(v) => params.setFilter('paidFromLedgerId', v === ALL ? null : v)} className="w-full md:w-44" />
+  const filterFields: FilterField[] = [
+    {
+      type: 'select',
+      name: 'status',
+      label: t('expenses:list.filter.status'),
+      placeholder: t('expenses:list.filter.allStatuses'),
+      options: EXPENSE_STATUS_FILTERS.map((v) => ({ value: v, label: enumLabel(t, 'expenseStatus', v) })),
+    },
+    {
+      type: 'select',
+      name: 'reviewState',
+      label: t('expenses:list.filter.review'),
+      placeholder: t('expenses:list.filter.allReview'),
+      options: EXPENSE_REVIEW_FILTERS.map((v) => ({ value: v, label: enumLabel(t, 'reviewState', v) })),
+    },
+    {
+      type: 'select',
+      name: 'paymentMode',
+      label: t('expenses:list.filter.payment'),
+      placeholder: t('expenses:list.filter.allPayments'),
+      options: EXPENSE_PAYMENT_FILTERS.map((v) => ({ value: v, label: enumLabel(t, 'expensePaymentMode', v) })),
+    },
+    {
+      type: 'select',
+      name: 'categoryId',
+      label: t('expenses:list.filter.category'),
+      placeholder: t('expenses:list.filter.allCategories'),
+      options: (defaults?.categories ?? []).map((c) => ({ value: c.id, label: c.name })),
+    },
+    {
+      type: 'select',
+      name: 'paidFromLedgerId',
+      label: t('expenses:list.filter.paidFrom'),
+      placeholder: t('expenses:list.filter.allPaidFrom'),
+      options: (defaults?.paidFromLedgers ?? []).map((l) => ({ value: l.id, label: l.name })),
+    },
+    {
+      type: 'custom',
+      name: 'partyId',
+      label: t('expenses:list.filter.party'),
+      format: (id) => parties.find(id)?.name ?? '',
+      render: ({ value, onChange }) => (
         <ExpensePartyCombobox
-          value={{ party: partyValue, typedName: '' }}
+          value={{ party: parties.find(value), typedName: '' }}
           onChange={(v) => {
-            setPicked(v.party);
-            params.setFilter('partyId', v.party?.id ?? null);
+            parties.remember(v.party);
+            onChange(v.party?.id ?? null);
           }}
           placeholder={t('expenses:list.filter.party')}
           aria-label={t('expenses:list.filter.party')}
           clearable
-          className="w-full md:w-56"
         />
-        <DateRangePicker
-          label={t('expenses:list.filter.dates')}
-          from={dateFrom ?? null}
-          to={dateTo ?? null}
-          onChange={(range) => params.setFilters({ dateFrom: range.from, dateTo: range.to })}
-        />
-        <Button type="button" variant={hasReceipt ? 'secondary' : 'outline'} aria-pressed={hasReceipt} onClick={() => params.setFilter('hasReceipt', hasReceipt ? null : 'true')}>
-          {t('expenses:list.filter.hasReceipt')}
-        </Button>
-      </FilterBar>
+      ),
+    },
+    { type: 'daterange', label: t('expenses:list.filter.dates'), from: 'dateFrom', to: 'dateTo' },
+    { type: 'checkbox', name: 'hasReceipt', label: t('expenses:list.filter.hasReceipt') },
+  ];
 
-      {query.error ? (
-        <ReportErrorState error={query.error} onRetry={() => void query.refetch()} what={t('expenses:list.what')} />
-      ) : (
-        <FadeIn className="flex flex-col gap-3">
-          <DataTable
-            columns={columns}
-            data={rows}
-            loading={query.isLoading}
-            sort={params.sort}
-            onSortChange={params.setSort}
-            getRowId={(row) => row.id}
-            tableId="expenses.list"
-            columnChooser
-            {...(rows.length ? { totals: { label: t('expenses:list.pageTotal'), cells: { grandTotal: formatMoney(sumMoney(rows.map((r) => r.grandTotal))), itc: formatMoney(sumMoney(rows.map((r) => r.itcTotal))) } } } : {})}
-            onRowClick={(row) => void navigate(expensePath(row.id))}
-            rowClassName={(row) => (row.id === changedId && flash ? (flash === 'changed' ? rowChangedClass : rowSettledClass) : undefined)}
-            emptyState={
-              <EmptyState
-                variant={hasFilters ? 'search' : 'page'}
-                title={hasFilters ? t('expenses:list.empty.noMatch') : t('expenses:list.empty.title')}
-                description={hasFilters ? t('expenses:list.empty.noMatchBody') : t('expenses:list.empty.body')}
-                action={
-                  hasFilters ? (
-                    <Button type="button" variant="secondary" onClick={params.clearFilters}>
-                      {t('common:actions.clearFilters')}
+  return (
+    <div className="flex flex-col gap-4">
+      <DataTable
+        columns={columns}
+        data={rows}
+        loading={query.isLoading}
+        sort={params.sort}
+        onSortChange={params.setSort}
+        getRowId={(row) => row.id}
+        tableId="expenses.list"
+        columnChooser
+        {...(rows.length
+          ? {
+              totals: {
+                label: t('expenses:list.pageTotal'),
+                cells: {
+                  grandTotal: formatMoney(sumMoney(rows.map((r) => r.grandTotal))),
+                  itc: formatMoney(sumMoney(rows.map((r) => r.itcTotal))),
+                },
+              },
+            }
+          : {})}
+        onRowClick={(row) => void navigate(expensePath(row.id))}
+        rowClassName={(row) => (row.id === changedId && flash ? (flash === 'changed' ? rowChangedClass : rowSettledClass) : undefined)}
+        emptyState={
+          <EmptyState
+            variant={hasFilters ? 'search' : 'page'}
+            title={hasFilters ? t('expenses:list.empty.noMatch') : t('expenses:list.empty.title')}
+            description={hasFilters ? t('expenses:list.empty.noMatchBody') : t('expenses:list.empty.body')}
+            action={
+              hasFilters ? (
+                <Button type="button" variant="secondary" onClick={params.clearFilters}>
+                  {t('common:actions.clearFilters')}
+                </Button>
+              ) : (
+                <div className="flex flex-wrap items-start justify-center gap-2">
+                  <ScanReceiptButton variant="primary" onUploaded={(receipt) => void navigate(newExpenseFromReceiptPath(receipt.id))} />
+                  <Can permission="expenses.create">
+                    <Button asChild variant="secondary">
+                      <Link to={NEW_EXPENSE_PATH}>{t('expenses:layout.record')}</Link>
                     </Button>
-                  ) : (
-                    <div className="flex flex-wrap items-start justify-center gap-2">
-                      <ScanReceiptButton variant="primary" onUploaded={(receipt) => void navigate(newExpenseFromReceiptPath(receipt.id))} />
-                      <Can permission="expenses.create">
-                        <Button asChild variant="secondary">
-                          <Link to={NEW_EXPENSE_PATH}>{t('expenses:layout.record')}</Link>
-                        </Button>
-                      </Can>
-                    </div>
-                  )
-                }
-              />
+                  </Can>
+                </div>
+              )
             }
           />
-          {query.data ? (
-            <Pagination page={query.data.page} pageSize={query.data.pageSize} total={query.data.total} totalPages={query.data.totalPages} onPageChange={params.setPage} onPageSizeChange={params.setPageSize} />
-          ) : null}
-        </FadeIn>
-      )}
+        }
+        error={
+          query.error ? <ReportErrorState error={query.error} onRetry={() => void query.refetch()} what={t('expenses:list.what')} /> : undefined
+        }
+        search={{ value: params.searchInput, onChange: params.setSearchInput, placeholder: t('expenses:list.searchPlaceholder') }}
+        filters={{ fields: filterFields, values: params.filters, onApply: params.setFilters, onClear: params.clearFilters }}
+        resultCount={query.data ? t('expenses:list.resultCount', { count: query.data.total }) : undefined}
+        pagination={tablePages(query.data, params)}
+      />
     </div>
   );
 }

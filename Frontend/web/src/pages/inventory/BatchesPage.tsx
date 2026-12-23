@@ -1,6 +1,7 @@
 import type { LotStatus, LotView, WithoutLotRow } from '@books/shared';
 import { CircleAlert, Clock, Package, PackageX } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import type { ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import { LotEditor, useLotChoices } from '../../features/pick-lots/index.js';
@@ -19,7 +20,6 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
-  FilterBar,
   PlainTable,
   RecordTable,
   SegmentedControl,
@@ -85,7 +85,7 @@ function AssignDialog({ row, onClose }: { row: WithoutLotRow; onClose: () => voi
   );
 }
 
-function WithoutBatch() {
+function WithoutBatch({ toolbarStart }: { toolbarStart: ReactNode }) {
   const { t } = useInventoryTranslation();
   const query = useModuleQuery(['inventory', 'lots', 'without'], listStockWithoutLot);
   const [picked, setPicked] = useState<WithoutLotRow | null>(null);
@@ -111,6 +111,7 @@ function WithoutBatch() {
       <p className="text-sm text-text-muted">{t('inventory:batches.withoutBody')}</p>
       <PlainTable<WithoutLotRow>
         tableId="inventory.batches.without"
+        toolbarStart={toolbarStart}
         rows={query.data?.rows ?? []}
         loading={query.isLoading}
         getRowId={(r) => `${r.item.id}${r.godown.id}`}
@@ -140,6 +141,10 @@ export function BatchesPage() {
     { view: 'without', tone: 'info', icon: PackageX, value: summary?.withoutLot },
   ] as const;
 
+  const views = (
+    <SegmentedControl aria-label={t('inventory:batches.col.status')} options={VIEWS.map((v) => ({ value: v, label: t(`inventory:batches.show.${v}`) }))} value={view} onValueChange={(v) => show(VIEWS.find((x) => x === v) ?? 'in_stock')} />
+  );
+
   return (
     <div className="flex flex-col gap-4">
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -147,16 +152,15 @@ export function BatchesPage() {
           <StatCard key={c.view} tone={c.tone} icon={c.icon} label={t(`inventory:batches.card.${c.view}`, { days: SOON_DAYS })} value={c.value === undefined ? '…' : String(c.value)} />
         ))}
       </div>
-      <FilterBar {...(view === 'without' ? {} : { search: { value: list.searchInput, onChange: list.setSearchInput, placeholder: t('inventory:batches.search') } })}>
-        <SegmentedControl aria-label={t('inventory:batches.col.status')} options={VIEWS.map((v) => ({ value: v, label: t(`inventory:batches.show.${v}`) }))} value={view} onValueChange={(v) => show(VIEWS.find((x) => x === v) ?? 'in_stock')} />
-      </FilterBar>
       {view === 'without' ? (
-        <WithoutBatch />
+        <WithoutBatch toolbarStart={views} />
       ) : (
         <RecordTable<LotView>
           tableId="inventory.batches"
           query={query}
           list={list}
+          searchPlaceholder={t('inventory:batches.search')}
+          toolbarStart={views}
           what={t('inventory:nav.batches')}
           emptyTitle={t('inventory:batches.emptyTitle')}
           emptyBody={t('inventory:batches.emptyBody')}
