@@ -1,6 +1,6 @@
 import {
   billingCheckoutResponse, billingChoosePlanRequest, billingIdParams, billingInvoiceListQuery, billingInvoiceListResponse, billingInvoiceView, billingMarkPaidRequest, billingOverview, billingSettingsRequest,
-  billingSettingsView, billingVoidRequest, entitlementsView, planCreateRequest, planListQuery, planListResponse, planStatusRequest, planUpdateRequest, planView, subscriptionCandidateQuery,
+  billingSettingsView, billingVoidRequest, clientFeeInvoicesRequest, clientFeeInvoicesResponse, clientFeeListQuery, clientFeeListResponse, entitlementsView, planCreateRequest, planListQuery, planListResponse, planStatusRequest, planUpdateRequest, planView, subscriptionBulkCreateRequest, subscriptionBulkCreateResponse, subscriptionCandidateQuery,
   subscriptionCandidateResponse, subscriptionChangePlanRequest, subscriptionCreateRequest, subscriptionDetail, subscriptionExtendTrialRequest, subscriptionListQuery, subscriptionListResponse,
   subscriptionVersionRequest,
 } from '@books/shared';
@@ -11,7 +11,7 @@ import type { FastifyPluginAsyncZod } from '../../common/http.js';
 
 /**
  * T-2201..T-2204 (M26). Keys: seeing = `plans.view`; prices and plans = `plans.create` (finance); giving a customer a plan = `plans.edit`
- * (also platform admin, without prices); recording or cancelling a bill's payment = `plans.approve`; archiving = `plans.delete`.
+ * (also platform admin, without prices), a partner has all of them for its own clients (M43); recording or cancelling a bill's payment = `plans.approve`; archiving = `plans.delete`.
  */
 export const subscriptionsRoutes: FastifyPluginAsyncZod = async (app) => {
   const tags = ['plans'];
@@ -36,6 +36,7 @@ export const subscriptionsRoutes: FastifyPluginAsyncZod = async (app) => {
   app.get('/admin/subscriptions/candidates', { config: assign, schema: { tags, summary: 'Customers without a plan', querystring: subscriptionCandidateQuery, response: { 200: subscriptionCandidateResponse } } }, c.listCandidates);
   app.get('/admin/subscriptions/:id', { config: view, schema: { tags, summary: 'Subscription detail', params, response: one } }, c.getSubscription);
   app.post('/admin/subscriptions', { config: assign, schema: { tags, summary: 'Give a customer a plan', body: subscriptionCreateRequest, response: { 201: subscriptionDetail } } }, c.createSubscription);
+  app.post('/admin/subscriptions/bulk', { config: assign, schema: { tags, summary: 'Give many client companies the same plan', body: subscriptionBulkCreateRequest, response: { 201: subscriptionBulkCreateResponse } } }, c.createSubscriptions);
   app.post('/admin/subscriptions/:id/change-plan', { config: assign, schema: { tags, summary: 'Change the plan now or at renewal', params, body: subscriptionChangePlanRequest, response: one } }, c.changePlan);
   app.post('/admin/subscriptions/:id/cancel', { config: assign, schema: { tags, summary: 'Stop at the end of the period', params, body: subscriptionVersionRequest, response: one } }, c.cancel);
   app.post('/admin/subscriptions/:id/resume', { config: assign, schema: { tags, summary: 'Take a cancellation back', params, body: subscriptionVersionRequest, response: one } }, c.resume);
@@ -49,6 +50,10 @@ export const subscriptionsRoutes: FastifyPluginAsyncZod = async (app) => {
   app.post('/admin/billing/invoices/:id/void', { config: money, schema: { tags, summary: 'Cancel an unpaid bill', params, body: billingVoidRequest, response: { 200: billingInvoiceView } } }, c.voidBill);
   app.get('/admin/billing/settings', { config: view, schema: { tags, summary: 'Seller details, tax and payment terms', response: { 200: billingSettingsView } } }, c.getSettings);
   app.put('/admin/billing/settings', { config: money, schema: { tags, summary: 'Change billing settings', body: billingSettingsRequest, response: { 200: billingSettingsView } } }, c.updateSettings);
+
+  // ---- a partner's own company (M43): the GST invoices for what it billed its clients. Sales keys, because they are sales invoices.
+  app.get('/billing/client-fees', { config: { requiredPermission: 'sales.view' }, schema: { tags, summary: 'Bills to clients, with or without a GST invoice', querystring: clientFeeListQuery, response: { 200: clientFeeListResponse } } }, c.listClientFees);
+  app.post('/billing/client-fees/invoices', { config: { requiredPermission: 'sales.create' }, schema: { tags, summary: 'Make draft sales invoices for bills', body: clientFeeInvoicesRequest, response: { 201: clientFeeInvoicesResponse } } }, c.invoiceClientFees);
 
   // ---- the customer's own plan and bills
   for (const [base, type, read, write] of [

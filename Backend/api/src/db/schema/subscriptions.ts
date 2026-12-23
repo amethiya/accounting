@@ -106,3 +106,17 @@ export const paymentAttempts = pgTable('payment_attempts', {
   payload: jsonb('payload'),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 });
+
+/** M43: which sales invoice was made for which bill of a partner (`0069_partner_client_billing.sql`). */
+export const billingFeeInvoices = pgTable('billing_fee_invoices', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  billingInvoiceId: uuid('billing_invoice_id')
+    .notNull()
+    .references(() => billingInvoices.id),
+  companyId: uuid('company_id')
+    .notNull()
+    .references(() => companies.id),
+  salesDocumentId: uuid('sales_document_id').notNull(),
+  createdBy: uuid('created_by'),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+});

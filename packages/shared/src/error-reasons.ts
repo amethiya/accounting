@@ -564,6 +564,8 @@ export const ERROR_REASONS = [
   'PLAN_ARCHIVED',
   'PLAN_NOT_AVAILABLE',
   'PLAN_PRICE_NOT_ALLOWED',
+  'PLAN_FEATURE_NOT_OWNED',
+  'PLAN_LIMIT_NOT_OWNED',
   'SUBSCRIPTION_READ_ONLY',
   'SUBSCRIPTION_NOT_FOUND',
   'SUBSCRIPTION_EXISTS',
@@ -576,6 +578,9 @@ export const ERROR_REASONS = [
   'BILLING_SETTINGS_VERSION_CONFLICT',
   'BILLING_ONLINE_PAYMENT_OFF',
   'BILLING_WEBHOOK_INVALID',
+  'BILLING_HOUSE_COMPANY_INVALID',
+  'BILLING_FEE_ALREADY_INVOICED',
+  'BILLING_FEE_CLIENT_STATE_MISSING',
 ] as const;
 
 export type ErrorReason = (typeof ERROR_REASONS)[number];
@@ -797,6 +802,10 @@ export interface ReasonsWithParams {
   BRAND_ASSET_TOO_LARGE: { maxBytes: number };
   AUDIT_EXPORT_TOO_LARGE: { rows: number; limit: number };
   PLAN_FEATURE_NOT_INCLUDED: { feature: string };
+  PLAN_FEATURE_NOT_OWNED: { feature: string };
+  PLAN_LIMIT_NOT_OWNED: { key: string; max: number };
+  BILLING_FEE_ALREADY_INVOICED: { number: string };
+  BILLING_FEE_CLIENT_STATE_MISSING: { client: string };
   PLAN_LIMIT_COMPANIES: { max: number };
   PLAN_LIMIT_PRACTICE_SEATS: { max: number };
   PLAN_LIMIT_USERS: { max: number };

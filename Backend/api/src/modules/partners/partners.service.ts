@@ -17,6 +17,8 @@ import { recordOn } from '../audit/audit.service.js';
 import { brandedAppUrl } from '../branding/branding.app-url.js';
 import * as brandsService from '../branding/branding.manage.service.js';
 import * as rbacService from '../rbac/rbac.service.js';
+import { createSubscription } from '../subscriptions/billing.service.js';
+import { PLATFORM } from '../subscriptions/billing.types.js';
 import * as tenancyService from '../tenancy/tenancy.service.js';
 import * as invitationsService from '../users/users.invitations.service.js';
 import type { MemberScope } from '../users/users.members.service.js';
@@ -159,6 +161,8 @@ export async function onboardPartner(ctx: PartnersCtx, body: OnboardPartnerBody)
     { firm: firmScope, roleIds: [ownerRoles.firmRoleId] },
   );
 
+  if (body.plan) await createSubscription({ client, issuer: PLATFORM, actor }, { subjectType: 'partner', subjectId: partner.id, ...body.plan });
+
   await recordOn(
     client,
     {
@@ -167,7 +171,7 @@ export async function onboardPartner(ctx: PartnersCtx, body: OnboardPartnerBody)
       scopeId: null,
       entityType: 'partner',
       entityId: partner.id,
-      summary: { name: partner.name, slug: partner.slug, caFirmId: firm.id, brandId: brand.id, invitationId: invitation.id },
+      summary: { name: partner.name, slug: partner.slug, caFirmId: firm.id, brandId: brand.id, invitationId: invitation.id, planId: body.plan?.planId ?? null },
     },
     actor,
   );

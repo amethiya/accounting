@@ -1279,6 +1279,8 @@ export const ERROR_CATALOG = {
   PLAN_ARCHIVED: { code: C.CONFLICT, status: 409, en: 'This plan is archived. Restore it first.' },
   PLAN_NOT_AVAILABLE: { code: C.VALIDATION_FAILED, status: 422, en: 'This plan cannot be given to this customer: it is a draft, archived, or for another kind of customer.' },
   PLAN_PRICE_NOT_ALLOWED: { code: C.VALIDATION_FAILED, status: 422, en: 'Only a plan for accounting firms can have a price per client.' },
+  PLAN_FEATURE_NOT_OWNED: { code: C.VALIDATION_FAILED, status: 422, en: 'Your own plan does not include {{feature}}, so you cannot sell it.' },
+  PLAN_LIMIT_NOT_OWNED: { code: C.VALIDATION_FAILED, status: 422, en: 'Your own plan allows {{max}} here, so a plan for clients cannot allow more.' },
   SUBSCRIPTION_READ_ONLY: { code: C.FORBIDDEN, status: 403, en: 'The subscription is {{state}}: records can be read and exported but not changed.' },
   SUBSCRIPTION_NOT_FOUND: { code: C.NOT_FOUND, status: 404, en: 'Subscription not found.' },
   SUBSCRIPTION_EXISTS: { code: C.CONFLICT, status: 409, en: 'This customer already has a plan.' },
@@ -1291,6 +1293,9 @@ export const ERROR_CATALOG = {
   BILLING_SETTINGS_VERSION_CONFLICT: { code: C.CONFLICT, status: 409, en: 'The billing settings were changed by someone else. Reload and try again.' },
   BILLING_ONLINE_PAYMENT_OFF: { code: C.CONFLICT, status: 409, en: 'Online payment is not switched on.' },
   BILLING_WEBHOOK_INVALID: { code: C.VALIDATION_FAILED, status: 400, en: 'The payment notification is not valid.' },
+  BILLING_HOUSE_COMPANY_INVALID: { code: C.VALIDATION_FAILED, status: 422, en: 'Choose one of your own active companies.' },
+  BILLING_FEE_ALREADY_INVOICED: { code: C.CONFLICT, status: 409, en: 'Bill {{number}} already has an invoice.' },
+  BILLING_FEE_CLIENT_STATE_MISSING: { code: C.VALIDATION_FAILED, status: 422, en: 'The state of {{client}} is not filled in. The invoice needs it to work out the GST.' },
 } as const satisfies { [R in ErrorReason]: CatalogEntry };
 
 export type { ErrorReasonParams };

@@ -189,9 +189,13 @@ export const subscriptionListResponse = paginated(subscriptionSummary);
 export type SubscriptionListResponse = z.infer<typeof subscriptionListResponse>;
 
 /** Customers without a subscription, for the "give a plan" picker. */
-export const subscriptionCandidateQuery = z.object({ subjectType: planAudience, search: z.string().trim().max(100).optional() });
+export const subscriptionCandidateQuery = z.object({ subjectType: planAudience, search: z.string().trim().max(100).optional(), limit: z.coerce.number().int().min(1).max(100).default(20) });
 export type SubscriptionCandidateQuery = z.infer<typeof subscriptionCandidateQuery>;
-export const subscriptionCandidateResponse = z.object({ items: z.array(subscriptionSubject) });
+export const subscriptionCandidateResponse = z.object({
+  items: z.array(subscriptionSubject),
+  /** Everyone who matches, also beyond `limit`. */
+  total: z.number().int(),
+});
 export type SubscriptionCandidateResponse = z.infer<typeof subscriptionCandidateResponse>;
 
 export const subscriptionCreateRequest = z.object({
@@ -202,6 +206,21 @@ export const subscriptionCreateRequest = z.object({
   start: z.enum(['trial', 'bill_now']),
 });
 export type SubscriptionCreateRequest = z.infer<typeof subscriptionCreateRequest>;
+
+/** M43: the same plan for many client companies at once. Every one of them gets it, or none does. */
+export const SUBSCRIPTION_BULK_MAX = 100;
+export const subscriptionBulkCreateRequest = z.object({
+  subjectIds: z
+    .array(uuid)
+    .min(1)
+    .max(SUBSCRIPTION_BULK_MAX)
+    .refine((ids) => new Set(ids).size === ids.length, 'Duplicate customer.'),
+  planId: uuid,
+  start: z.enum(['trial', 'bill_now']),
+});
+export type SubscriptionBulkCreateRequest = z.infer<typeof subscriptionBulkCreateRequest>;
+export const subscriptionBulkCreateResponse = z.object({ created: z.number().int() });
+export type SubscriptionBulkCreateResponse = z.infer<typeof subscriptionBulkCreateResponse>;
 
 export const subscriptionVersionRequest = z.object({ version: z.number().int().min(1) });
 export type SubscriptionVersionRequest = z.infer<typeof subscriptionVersionRequest>;
@@ -235,6 +254,8 @@ export const billingSettingsView = z.object({
   /** How to pay by bank transfer, shown on every open bill. */
   paymentInstructions: z.string().nullable(),
   onlinePayment: z.enum(['off', 'test']),
+  /** M43, partners only: its own company, in whose books its fees are invoiced with GST (Q-PLAN-06 A). */
+  houseCompany: z.object({ id: uuid, name: z.string() }).nullable(),
   version: z.number().int(),
 });
 export type BillingSettingsView = z.infer<typeof billingSettingsView>;
@@ -255,6 +276,7 @@ export const billingSettingsRequest = z
       .nullish()
       .transform((v) => v ?? null),
     paymentInstructions: optionalText(1000),
+    houseCompanyId: uuid.nullish().transform((v) => v ?? null),
   })
   .superRefine((v, ctx) => {
     if ((v.taxLabel === null) !== (v.taxRate === null)) ctx.addIssue({ code: z.ZodIssueCode.custom, path: [v.taxLabel === null ? 'taxLabel' : 'taxRate'], message: 'Set the tax name and rate together.' });
@@ -296,3 +318,48 @@ export const billingCheckoutResponse = z.object({ checkoutUrl: z.string() });
 export type BillingCheckoutResponse = z.infer<typeof billingCheckoutResponse>;
 
 export const billingIdParams = z.object({ id: uuid });
+
+// ----------------------------------------------- M43: a partner's fees in its own books
+
+/** What a client was billed, seen from the partner's own company: does it have a GST invoice yet? */
+export const clientFeeView = z.object({
+  billId: uuid,
+  billNumber: z.string(),
+  clientName: z.string(),
+  planName: z.string(),
+  issuedOn: day,
+  periodStart: day.nullable(),
+  periodEnd: day.nullable(),
+  /** Before tax: the invoice line. The GST comes from the item the user picks. */
+  subtotal: z.string(),
+  /** What the client was asked to pay. */
+  total: z.string(),
+  billStatus: billingInvoiceStatus,
+  invoice: z.object({ id: uuid, number: z.string().nullable(), status: z.enum(['draft', 'posted']), total: z.string() }).nullable(),
+});
+export type ClientFeeView = z.infer<typeof clientFeeView>;
+export const clientFeeListQuery = z.object({
+  page: z.coerce.number().int().min(1).default(1),
+  pageSize: z.coerce.number().int().min(1).max(100).default(50),
+  status: z.enum(['waiting', 'invoiced']).default('waiting'),
+});
+export type ClientFeeListQuery = z.infer<typeof clientFeeListQuery>;
+export const clientFeeListResponse = paginated(clientFeeView).extend({
+  /** False when this company is not a partner's own company: the page has nothing to show. */
+  isHouseCompany: z.boolean(),
+});
+export type ClientFeeListResponse = z.infer<typeof clientFeeListResponse>;
+
+export const CLIENT_FEE_INVOICES_MAX = 50;
+export const clientFeeInvoicesRequest = z.object({
+  billIds: z
+    .array(uuid)
+    .min(1)
+    .max(CLIENT_FEE_INVOICES_MAX)
+    .refine((ids) => new Set(ids).size === ids.length, 'Duplicate bill.'),
+  /** The service item for the fee: its HSN/SAC code and GST rate are what the invoice uses. */
+  itemId: uuid,
+});
+export type ClientFeeInvoicesRequest = z.infer<typeof clientFeeInvoicesRequest>;
+export const clientFeeInvoicesResponse = z.object({ created: z.number().int() });
+export type ClientFeeInvoicesResponse = z.infer<typeof clientFeeInvoicesResponse>;

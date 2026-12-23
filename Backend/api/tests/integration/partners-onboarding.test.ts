@@ -98,6 +98,20 @@ describe('onboarding', () => {
     expect((await call('get', `/admin/partners/slug-check?slug=free-${run}`, superToken)).body.available).toBe(true);
   });
 
+  it('gives the partner its plan in the same step, and creates nothing when that plan is not on sale', async () => {
+    const add = async (status: string) =>
+      (await db.query<{ id: string }>("INSERT INTO plans (owner_type, code, name, audience, billing_cycle, base_price, trial_days, status) VALUES ('platform', $1, 'Firm plan', 'partner', 'month', 900, 14, $2) RETURNING id", [`onb-${status}-${run}`, status])).rows[0]!.id;
+    const refused = await call('post', '/admin/partners/onboard', superToken, undefined, { ...onboardBody(`noplan-${run}`), plan: { planId: await add('draft'), start: 'trial' } });
+    expect(refused.body.error?.reason, JSON.stringify(refused.body)).toBe('PLAN_NOT_AVAILABLE');
+    expect((await db.query('SELECT 1 FROM partners WHERE slug = $1', [`noplan-${run}`])).rowCount).toBe(0);
+
+    const planId = await add('active');
+    const done = await call('post', '/admin/partners/onboard', superToken, undefined, { ...onboardBody(`plan-${run}`), plan: { planId, start: 'bill_now' } });
+    expect(done.status, JSON.stringify(done.body)).toBe(201);
+    const { rows } = await db.query('SELECT s.status, i.total::text FROM subscriptions s JOIN billing_invoices i ON i.subscription_id = s.id WHERE s.partner_id = $1', [done.body.partnerId]);
+    expect(rows).toEqual([{ status: 'active', total: '900.00' }]);
+  });
+
   it('an invalid owner creates no partner', async () => {
     const slug = `rollback-${run}`;
     const res = await call('post', '/admin/partners/onboard', superToken, undefined, { ...onboardBody(slug), owner: { ...onboardBody(slug).owner, phone: '12' } });

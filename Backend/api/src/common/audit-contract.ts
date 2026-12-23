@@ -308,4 +308,6 @@ export const AUDIT_ACTIONS = {
   BILLING_INVOICE_VOIDED: 'plans.bill.voided',
   BILLING_PAYMENT_UNAPPLIED: 'plans.bill.payment_unapplied',
   BILLING_SETTINGS_UPDATED: 'plans.settings.updated',
+  // M43 - scope company (the partner's own company), entity `billing_invoice`, id = bill id; summary carries bill number, client, sales invoice id and amount before tax.
+  BILLING_FEE_INVOICED: 'plans.bill.fee_invoiced',
 } as const;

@@ -316,6 +316,13 @@
       "when": 1787483700068,
       "tag": "0068_platform_staff_support_access",
       "breakpoints": true
+    },
+    {
+      "idx": 45,
+      "version": "7",
+      "when": 1787483700069,
+      "tag": "0069_partner_client_billing",
+      "breakpoints": true
     }
   ]
 }

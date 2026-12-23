@@ -215,6 +215,11 @@ async function assertRoom(client: PoolClient, cover: Cover, countedOn: { type: '
   if ((await usageOf(client, countedOn.type, countedOn.id, key)) >= max) throw limitError(key, max);
 }
 
+/** M43: what a partner may sell on, or null when it has no plan of its own and so no restriction (Q-PLAN-12 A). */
+export async function sellableBy(client: PoolClient, partnerId: string): Promise<{ features: ReadonlySet<string>; limits: ReadonlyMap<string, number> } | null> {
+  return (await loadCover(client, { partnerId })).partner;
+}
+
 /** Before a client company is added to a partner, or made active again. */
 export async function assertCanAddCompany(client: PoolClient, partnerId: string | null): Promise<void> {
   if (!partnerId) return;
