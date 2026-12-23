@@ -90,6 +90,8 @@ export type NavLeafId =
   | 'yearEnd'
   | 'costCentres'
   | 'budgets'
+  | 'importBooks'
+  | 'exportBooks'
   | 'accountingSettings'
   | 'reports'
   | 'itrPack'
@@ -297,6 +299,8 @@ export const NAV_SECTIONS: NavSection[] = [
       { id: 'hsnCodes', path: '/masters/hsn-codes', permission: 'masters.view' },
       { id: 'yearEnd', path: '/accounting/year-end', icon: CalendarCheck, permission: 'accounting.view' },
       { id: 'costCentres', path: '/masters/cost-centres', permission: 'masters.view' },
+      { id: 'importBooks', path: '/import-books', permission: 'imports.view' },
+      { id: 'exportBooks', path: '/export-books', permission: 'exports.export' },
       { id: 'accountingSettings', path: '/accounting/settings', permission: 'accounting.view' },
     ],
   },

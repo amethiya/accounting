@@ -128,7 +128,9 @@
       "tdsParties": "पार्टियाँ और प्रकार",
       "tdsSettings": "TDS सेटिंग",
       "costCentres": "लागत केंद्र",
-      "budgets": "बजट"
+      "budgets": "बजट",
+      "importBooks": "पुराने बहीखाते लाएँ",
+      "exportBooks": "बहीखाते बाहर ले जाएँ"
     },
     "followUpsDue_one": "{{count}} फॉलो-अप देय",
     "followUpsDue_other": "{{count}} फॉलो-अप देय",

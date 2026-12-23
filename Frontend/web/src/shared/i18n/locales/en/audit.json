@@ -116,7 +116,9 @@
     "expense": "Expenses",
     "fixedassets": "Fixed assets",
     "tds": "TDS and TCS",
-    "budget": "Budgets"
+    "budget": "Budgets",
+    "imports": "Bringing in books",
+    "exports": "Taking books out"
   },
   "entity": {
     "company": "Company",
@@ -154,7 +156,8 @@
     "tds_document": "Document",
     "tds_settings": "TDS settings",
     "budget": "Budget",
-    "cost_centre": "Cost centre"
+    "cost_centre": "Cost centre",
+    "book_import": "Old books import"
   },
   "action": {
     "documents_file_added": "File added",
@@ -238,7 +241,14 @@
     "tds_working_exported": "Tax working file downloaded",
     "budget_created": "Budget added",
     "budget_updated": "Budget edited",
-    "budget_deleted": "Budget deleted"
+    "budget_deleted": "Budget deleted",
+    "imports_books_uploaded": "Old books uploaded",
+    "imports_books_mapped": "Import answers changed",
+    "imports_books_confirmed": "Import started",
+    "imports_books_completed": "Old books brought in",
+    "imports_books_discarded": "Import discarded",
+    "imports_books_undone": "Import undone",
+    "exports_books_exported": "Books downloaded"
   },
   "field": {
     "gstin": "GSTIN",

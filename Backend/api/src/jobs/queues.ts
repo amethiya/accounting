@@ -29,6 +29,8 @@ export const QUEUE_NAMES = {
   gst2bImport: 'gst-2b-import',
   notifications: 'notifications',
   firmTasks: 'firm-tasks',
+  bookImport: 'book-import',
+  backup: 'backup',
 } as const;
 
 /**
@@ -231,4 +233,36 @@ export const firmTasksQueue = new Queue(QUEUE_NAMES.firmTasks, {
     removeOnComplete: true,
     removeOnFail: true,
   },
+});
+
+/** Payload of a `book-import` job (T-2101): ids and the step only; nothing about the company or its books travels through Redis. */
+export interface BookImportJobData {
+  companyId: string;
+  importId: string;
+  step: 'read' | 'apply' | 'undo';
+}
+
+/**
+ * BullMQ queue for book imports (T-2101). Enqueued after the request commits and by the start-up sweep; consumed only by
+ * `workers/book-import.worker.ts`. Each step claims the import first, so a repeated job does nothing.
+ */
+export const bookImportQueue = new Queue<BookImportJobData>(QUEUE_NAMES.bookImport, {
+  connection: redisConnection,
+  defaultJobOptions: {
+    attempts: 2,
+    backoff: { type: 'exponential', delay: 3000 },
+    removeOnComplete: true,
+    removeOnFail: true,
+  },
+});
+
+/** The job id (`books:<id>:<step>-<round>`) makes a second enqueue of the same round a no-op. */
+export async function enqueueBookImport(data: BookImportJobData, round: number): Promise<void> {
+  await bookImportQueue.add(data.step, data, { jobId: `books:${data.importId}:${data.step}-${round}` });
+}
+
+/** T-2105: the nightly encrypted backup. Tried again twice, half an hour apart, then left for the next night. */
+export const backupQueue = new Queue(QUEUE_NAMES.backup, {
+  connection: redisConnection,
+  defaultJobOptions: { attempts: 3, backoff: { type: 'fixed', delay: 30 * 60_000 }, removeOnComplete: true, removeOnFail: true },
 });

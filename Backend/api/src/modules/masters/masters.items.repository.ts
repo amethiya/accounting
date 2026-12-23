@@ -101,6 +101,11 @@ export async function listItems(client: PoolClient, filter: ListItemsFilter): Pr
   return { rows: rowsResult.rows.map(mapRow), total: Number(totalResult.rows[0]?.count ?? '0') };
 }
 
+export async function listAllItems(client: PoolClient, companyId: string): Promise<ItemRow[]> {
+  const { rows } = await client.query<ItemDbRow>(`SELECT ${COLUMNS} FROM items WHERE company_id = $1 ORDER BY name, id`, [companyId]);
+  return rows.map(mapRow);
+}
+
 export async function findItemById(client: PoolClient, companyId: string, id: string): Promise<ItemRow | null> {
   const { rows } = await client.query<ItemDbRow>(`SELECT ${COLUMNS} FROM items WHERE id = $1 AND company_id = $2`, [id, companyId]);
   return rows[0] ? mapRow(rows[0]) : null;

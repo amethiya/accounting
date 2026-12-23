@@ -73,6 +73,8 @@ const loadSettings = () => import('../../pages/settings/index.js');
 const loadSettingsAccess = () => import('../../pages/settings-access/index.js');
 const loadSettingsAudit = () => import('../../pages/settings-audit/index.js');
 const loadTds = () => import('../../pages/tds/index.js');
+const loadBookImports = () => import('../../pages/book-imports/index.js');
+const loadBooksExport = () => import('../../pages/books-export/index.js');
 const loadGst = () => import('../../pages/gst/index.js');
 const loadGstGstr1 = () => import('../../pages/gst-gstr1/index.js');
 const loadGstGstr3b = () => import('../../pages/gst-gstr3b/index.js');
@@ -223,6 +225,9 @@ const SettingsAuditPage = page(loadSettingsAudit, 'SettingsAuditPage');
 const TdsOverviewPage = page(loadTds, 'TdsOverviewPage');
 const TdsPartiesPage = page(loadTds, 'TdsPartiesPage');
 const TdsSettingsPage = page(loadTds, 'TdsSettingsPage');
+const BookImportPage = page(loadBookImports, 'BookImportPage');
+const BookImportsPage = page(loadBookImports, 'BookImportsPage');
+const BooksExportPage = page(loadBooksExport, 'BooksExportPage');
 const GstCentrePage = page(loadGst, 'GstCentrePage');
 const GstSettingsPage = page(loadGst, 'GstSettingsPage');
 const Gstr1Page = page(loadGstGstr1, 'Gstr1Page');
@@ -916,6 +921,38 @@ const router = createBrowserRouter([
         element: (
           <RequirePermission permission="tds.view">
             <TdsSettingsPage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'gst',
+        element: (
+          <RequirePermission permission="gst.view">
+            <GstCentrePage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'import-books',
+        element: (
+          <RequirePermission permission="imports.view">
+            <RequireMode mode="company">
+              <Outlet />
+            </RequireMode>
+          </RequirePermission>
+        ),
+        children: [
+          { index: true, element: <BookImportsPage /> },
+          { path: ':id', element: <BookImportPage /> },
+        ],
+      },
+      {
+        path: 'export-books',
+        element: (
+          <RequirePermission permission="exports.export">
+            <RequireMode mode="company">
+              <BooksExportPage />
+            </RequireMode>
           </RequirePermission>
         ),
       },

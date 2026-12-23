@@ -128,7 +128,9 @@
       "tdsParties": "Parties and types",
       "tdsSettings": "TDS settings",
       "costCentres": "Cost centres",
-      "budgets": "Budgets"
+      "budgets": "Budgets",
+      "importBooks": "Bring in old books",
+      "exportBooks": "Take books out"
     },
     "followUpsDue_one": "{{count}} follow-up due",
     "followUpsDue_other": "{{count}} follow-ups due",

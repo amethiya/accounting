@@ -2,6 +2,8 @@ import { buildApp } from './app.js';
 import { env } from './config/env.js';
 import { pool } from './db/client.js';
 import { redisConnection } from './jobs/queues.js';
+import { startBackupWorker } from './jobs/workers/backup.worker.js';
+import { startBookImportWorker } from './jobs/workers/book-import.worker.js';
 import { startExpensesRecurringWorker } from './jobs/workers/expenses-recurring.worker.js';
 import { startExtractReceiptWorker } from './jobs/workers/extract-receipt.worker.js';
 import { startFileRetentionWorker } from './jobs/workers/file-retention.worker.js';
@@ -23,6 +25,8 @@ async function main(): Promise<void> {
   const gst2bImportWorker = startGst2bImportWorker();
   const notificationsWorker = startNotificationsWorker();
   const firmTasksWorker = startFirmTasksWorker();
+  const bookImportWorker = startBookImportWorker();
+  const backupWorker = startBackupWorker();
 
   try {
     await app.listen({ port: env.PORT, host: '0.0.0.0' });
@@ -46,6 +50,8 @@ async function main(): Promise<void> {
     await gst2bImportWorker.close();
     await notificationsWorker.close();
     await firmTasksWorker.close();
+    await bookImportWorker.close();
+    await backupWorker?.close();
     await redisConnection.quit().catch(() => redisConnection.disconnect());
     await pool.end();
     process.exit(0);

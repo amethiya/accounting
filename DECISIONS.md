@@ -1544,3 +1544,20 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-5302 · Budgets can be deleted — they are plans, not financial records; the deletion is audited.
 - T-5302 · The `cost_centres` settings toggle stays unused; the field appears once a cost centre exists — one less switch, and companies that do not use it never see it.
 - T-5302 · The voucher-line foreign key is added NOT VALID — old lines could hold any id, new ones are checked.
+
+## T-2101 to T-2105
+- T-2101 · Spreadsheets are read in the Node worker with `exceljs`, not in the Python parser — the library is already there and the parser is built for bank statements.
+- T-2101 · Unknown groups are kept as the company's own groups under the app group the person picks — old report headings stay recognisable.
+- T-2101 · Goods without an HSN code may come in (with a warning); the item form still asks for one. A 0% rate is left for the person to classify, since nil-rated, exempt and non-GST look the same in old books.
+- T-2101 · Opening balances are left out when the books already start on another date and have entries — changing them would move every later balance.
+- T-2101 · A stock-in-hand account's opening is dropped when the items bring their own opening stock — otherwise it counts twice.
+- T-2101 · Changing what a sheet holds, or its title row, sends no columns and the server recognises them again.
+- T-2102 · An import posts in one transaction; entries are ordinary editable vouchers numbered `IMP/<TYPE>/<FY>/<old number>`, outside the company's own number series.
+- T-2102 · Confirm needs `accounting.approve` and undo needs `accounting.delete` — they post and void vouchers, so `imports.*` alone must not be enough. In a company its CA firm controls, only the firm may do either.
+- T-2102 · Undo voids entries and restores opening balances but keeps the new accounts and items — someone may already use them, and a second try then matches them.
+- T-2102 · Uploaded files are deleted when the import completes or is discarded; preview rows can be deleted only before completion (trigger).
+- T-2103 · Screens live at `/import-books` and `/export-books`, under Accounting in the menu — their permission keys differ from `accounting.view`.
+- T-2104 · Exports hold accounting entries only, not item movements — Tally would otherwise need every godown and batch to match.
+- T-2105 · Backups are for whoever runs the server, set in `.env`, not a company screen — one file holds every company. Off until `BACKUP_PATH` and `BACKUP_KEY` are set.
+- T-2105 · Own file format on Node's AES-256-GCM (numbered chunks, scrypt key) — no new dependency, and a cut-short or reordered file is refused.
+- T-2105 · The outgoing mail folder is left out of backups — it holds one-time sign-in links. Restore refuses a database or folder that is not empty.

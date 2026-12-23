@@ -111,6 +111,9 @@ export const isWebsiteLeadsRoute = (r: EnumeratedRoute): boolean => r.url.includ
 export const isTdsReadRoute = (r: EnumeratedRoute): boolean => r.url.startsWith('/api/v1/tds/') && r.method === 'GET';
 export const isTdsWriteRoute = (r: EnumeratedRoute): boolean => r.url.startsWith('/api/v1/tds/') && r.method !== 'GET';
 
+/** `rbac-matrix-books-transfer.test.ts` — T-2101..T-2104: whole books in and out. */
+export const isBooksTransferRoute = (r: EnumeratedRoute): boolean => r.url.startsWith('/api/v1/imports/books') || r.url === '/api/v1/exports/books';
+
 /**
  * Every partition, in one place — this array IS the coverage contract.
  * Adding a ninth matrix file means adding its predicate here too, or the
@@ -136,4 +139,5 @@ export const ALL_ROUTE_PARTITIONS: RoutePartition[] = [
   { name: 'website-leads', predicate: isWebsiteLeadsRoute },
   { name: 'tds-reads', predicate: isTdsReadRoute },
   { name: 'tds-writes', predicate: isTdsWriteRoute },
+  { name: 'books-transfer (imports/exports of whole books)', predicate: isBooksTransferRoute },
 ];

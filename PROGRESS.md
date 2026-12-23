@@ -22,6 +22,7 @@ Full history: `docs/progress-history.md` · Ticket-level events: `docs/build-log
 - M10 Dashboard and analytics, both portals, step 27: `89cf290` (8 of 8 PASS; business summary, trends, top lists, alerts, GST snapshot APIs; practice dashboard API; platform analytics API with migration 0040; web business and practice dashboards, client KPI strip; admin platform overview; Q-DASH-01/02 built on recommendation, #70–71). Follow-ups: `docs/progress-history.md` (2026-10-29 step 27).
 - M0.4 Audit log viewer, both portals, step 47: `a7e23cf` (5 of 5 PASS; audit read API with filters, names, detail diff, facets and own-scope RLS (0041); CSV/XLSX export; web Settings > Audit log, document History and practice activity log; admin platform audit viewer; Q-AUD-01/02 built on recommendation, #72–73). Follow-ups: `docs/progress-history.md` (2026-10-29 step 47).
 - M50 Public website (`Frontend/site`), demo-request API and admin page: T-5001 to T-5003, built with tests 2026-12-23, awaiting review in the combined pull request. Pending: prices (M26), final name, legal check, hosting.
+- M15 Imports and exports, step 21: T-2101 to T-2105 built (whole books in from Tally, BUSY, Miracle and spreadsheets with preview and undo; out to Tally and Excel; nightly encrypted backups with restore, `docs/backups.md`; migration 0043). Not yet through review or the PO testing round. Left: Tally Connector, GSTR-1 sales import.
 
 ## In progress
 - M16 Alerts and email copies, step 26 (T-2601): built, no reviewer verdict yet. Real email waits for a mail provider.

@@ -83,7 +83,7 @@ Status re-verified against the code on 2026-10-22 (M14, M5, M6, M7 updated 2026-
 | M12 | [GST tax engine and return working data](gst-working-data/v2.md) | T1 | Done (E2E; practice board web screen T-1915 deferred to Phase 2) | M5, M6, M7 | M13, M32, M35, M37 |
 | M13 | [TDS / TCS](tds-tcs/v2.md) | T3 | Built, not merged | M6, M8, M12 | M31 |
 | M14 | [Inventory — godowns, stock ledger, transfers, valuation](inventory/v2.md) | T1 | Done (core; T-1206 stock value in books pending) | M1, M3, M4, M40 | M5, M6, M9, M34, M35, M36 |
-| M15 | [Imports and exports — Tally, BUSY, Miracle, smart import, backups](imports-exports/v1.md) | T2 | Planned | M3, M9 | — |
+| M15 | [Imports and exports — Tally, BUSY, Miracle, smart import, backups](imports-exports/v2.md) | T2 | Partial | M3, M9 | — |
 | M16 | [Notifications and reminders](notifications/v1.md) | T2 | Planned | M40, M41, M5 | M23 |
 | M17 | [Document vault and document requests](document-vault/v2.md) | T2 | In progress (T-2601 built) | M3 | M42 |
 | M18 | [CA Workspace — multi-client control room](ca-workspace/v1.md) | T2 | Planned | M39, M41, M19 | — |

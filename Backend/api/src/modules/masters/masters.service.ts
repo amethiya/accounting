@@ -783,8 +783,15 @@ export async function getItemsByIds(client: PoolClient, companyId: string, ids: 
   return itemsRepo.findItemsByIds(client, companyId, [...new Set(ids)]);
 }
 
-export async function createItem(client: PoolClient, companyId: string, body: CreateItemBody, actor: Actor): Promise<ItemRecord> {
-  assertItemHsnRule(body.itemType, body.hsnCode);
+/** `opts.allowMissingHsn`: old books often carry no HSN (M15 import). The item is created and the next edit asks for it. */
+export async function createItem(
+  client: PoolClient,
+  companyId: string,
+  body: CreateItemBody,
+  actor: Actor,
+  opts: { allowMissingHsn?: boolean } = {},
+): Promise<ItemRecord> {
+  if (body.hsnCode || !opts.allowMissingHsn) assertItemHsnRule(body.itemType, body.hsnCode);
   if (body.taxRateId) {
     const rate = await taxRatesRepo.findTaxRateById(client, companyId, body.taxRateId);
     if (!rate) throw new AppError('MASTERS_TAX_RATE_NOT_FOUND');
@@ -885,13 +892,20 @@ function toStockItem(r: itemsRepo.ItemRow): StockItem {
   };
 }
 
-export async function updateItem(client: PoolClient, companyId: string, id: string, body: UpdateItemBody, actor: Actor): Promise<ItemRecord> {
+export async function updateItem(
+  client: PoolClient,
+  companyId: string,
+  id: string,
+  body: UpdateItemBody,
+  actor: Actor,
+  opts: { allowMissingHsn?: boolean } = {},
+): Promise<ItemRecord> {
   const existing = await itemsRepo.findItemById(client, companyId, id);
   if (!existing) throw new AppError('MASTERS_ITEM_NOT_FOUND');
 
   const effectiveItemType = body.itemType ?? existing.itemType;
   const effectiveHsnCode = body.hsnCode !== undefined ? body.hsnCode : existing.hsnCode;
-  assertItemHsnRule(effectiveItemType, effectiveHsnCode);
+  if (effectiveHsnCode || !opts.allowMissingHsn) assertItemHsnRule(effectiveItemType, effectiveHsnCode);
 
   if (body.taxRateId) {
     const rate = await taxRatesRepo.findTaxRateById(client, companyId, body.taxRateId);
@@ -1549,6 +1563,16 @@ export async function listReportLedgers(client: PoolClient, companyId: string, i
 
 export async function listReportGroups(client: PoolClient, companyId: string): Promise<ReportGroup[]> {
   return ledgerGroupsRepo.listReportGroups(client, companyId);
+}
+
+/** M15: every item (active and inactive) by name, so an import can match the ones that exist. Read-only. */
+export async function listAllItems(client: PoolClient, companyId: string): Promise<ItemRecord[]> {
+  return itemsRepo.listAllItems(client, companyId);
+}
+
+/** M15: every active tax rate. Read-only. */
+export async function listActiveTaxRates(client: PoolClient, companyId: string): Promise<Array<{ id: string; rate: string }>> {
+  return taxRatesRepo.listActiveRates(client, companyId);
 }
 
 export type ReportParty = partiesRepo.ReportPartyRow;

@@ -8,6 +8,7 @@ export { buildUiText } from './uiText.js';
 export {
   ACCOUNTING_NAMESPACES,
   BANKING_NAMESPACES,
+  BOOK_IMPORT_NAMESPACES,
   useBankingTranslation,
   COMPANY_NAMESPACES,
   INVENTORY_NAMESPACES,
@@ -26,6 +27,7 @@ export {
   useAssetsTranslation,
   useAccountingTranslation,
   useBudgetsTranslation,
+  useBookImportTranslation,
   useCompanyTranslation,
   useFilesTranslation,
   useGstTranslation,
@@ -45,7 +47,7 @@ export {
   useYearEndTranslation,
   YEAR_END_NAMESPACES,
 } from './useAppTranslation.js';
-export type { AccountingT, BankingT, CompanyT, ExpensesT, FilesT, GstT, InventoryT, MastersT, PurchaseT, RequestsT, ReviewT, SalesT, SettingsT, StatementT, UsersT, YearEndT, AssetsT } from './useAppTranslation.js';
+export type { AccountingT, BankingT, CompanyT, ExpensesT, FilesT, GstT, InventoryT, MastersT, PurchaseT, RequestsT, ReviewT, SalesT, SettingsT, StatementT, UsersT, YearEndT, AssetsT, BookImportT } from './useAppTranslation.js';
 export { decodeFieldIssue, encodeFieldIssue, translateFieldToken, useFieldErrorText, zodIssueToken } from './fieldErrors.js';
 export { enumLabel, stateName } from './enums.js';
 export type { AnyT, EnumName, EnumValues } from './enums.js';

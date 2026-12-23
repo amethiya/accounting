@@ -836,6 +836,23 @@ export async function getVoucherRefs(client: AccountingCtx['client'], companyId:
   return repo.findVoucherRefs(client, companyId, ids);
 }
 
+/** M15: whether anything was ever posted (the books start is then fixed), and the voucher numbers already used under `prefix`. */
+export async function getImportState(ctx: AccountingCtx, prefix: string): Promise<{ hasVouchers: boolean; usedNumbers: string[] }> {
+  return repo.findImportState(ctx.client, ctx.companyId, prefix);
+}
+
+/** M15: each ledger's posted movement (debit less credit) before `date`, optionally only from `since` on. Read-only. */
+export async function getLedgerNetsBefore(ctx: AccountingCtx, date: string, since: string | null = null): Promise<Map<string, string>> {
+  return repo.sumLedgersBefore(ctx.client, ctx.companyId, date, since);
+}
+
+export type ExportVoucher = repo.ExportVoucherRow;
+
+/** M15: the posted vouchers of a period with their lines, oldest first, at most `limit`. Read-only. */
+export async function listVouchersForExport(ctx: AccountingCtx, q: { from: string; to: string; limit: number }): Promise<ExportVoucher[]> {
+  return repo.listVouchersForExport(ctx.client, ctx.companyId, q);
+}
+
 export async function getVoucherHistory(ctx: AccountingCtx, id: string): Promise<VoucherVersion[]> {
   const row = await repo.findVoucher(ctx.client, ctx.companyId, id);
   if (!row) throw new AppError('ACCOUNTING_VOUCHER_NOT_FOUND');
