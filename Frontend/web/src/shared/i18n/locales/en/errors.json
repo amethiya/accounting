@@ -590,7 +590,16 @@
     "TENANCY_PARTNER_SLUG_TAKEN": "That web address is already in use. Choose another one.",
     "TENANCY_PARTNER_STATUS_FORBIDDEN": "Only the platform team can suspend, close or reactivate a partner.",
     "TENANCY_BULK_CLIENTS_INVALID": "Some rows still have problems. Fix them and try again. Nothing was added.",
-    "WEBSITE_LEAD_NOT_FOUND": "This request no longer exists."
+    "WEBSITE_LEAD_NOT_FOUND": "This request no longer exists.",
+    "ASSET_NOTHING_DUE": "There is no depreciation to charge up to this date.",
+    "ASSET_FIGURES_LOCKED": "Depreciation is already posted for this asset. Undo it before changing cost, dates or method.",
+    "ASSET_RUN_NOT_LATEST": "Only the latest depreciation run can be undone, and not after one of its assets was disposed of.",
+    "ASSET_DISPOSAL_DATE_INVALID": "The disposal date must be after {{after}}, the last day depreciation was charged.",
+    "MODULE_FEATURE_DISABLED": "This feature is switched off for this company. Turn it on under Settings, Features.",
+    "MODULE_RECORD_NOT_FOUND": "This record no longer exists.",
+    "MODULE_VERSION_CONFLICT": "Someone else changed this record. Reload it and try again.",
+    "MODULE_STATE_INVALID": "This action is not possible in the record's current status.",
+    "MODULE_NAME_TAKEN": "\"{{name}}\" is already used by another record."
   },
   "param": {
     "linkedKind": {

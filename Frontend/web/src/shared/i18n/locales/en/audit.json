@@ -113,7 +113,8 @@
     "gst": "GST",
     "firm_task": "Tasks",
     "reports": "Reports",
-    "expense": "Expenses"
+    "expense": "Expenses",
+    "fixedassets": "Fixed assets"
   },
   "entity": {
     "company": "Company",
@@ -141,7 +142,10 @@
     "document_file": "File",
     "approval_rule": "Approval rule",
     "firm_task": "Task",
-    "firm_task_rule": "Repeating work"
+    "firm_task_rule": "Repeating work",
+    "fixed_asset": "Fixed asset",
+    "asset_category": "Asset category",
+    "depreciation_run": "Depreciation run"
   },
   "action": {
     "documents_file_added": "File added",

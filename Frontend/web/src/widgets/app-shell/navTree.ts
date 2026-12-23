@@ -1,4 +1,5 @@
 import { PROFIT_FIGURE_KEYS, REVIEW_DOCUMENT_TYPES } from '@books/shared';
+import type { CompanyFeatureKey } from '@books/shared';
 import {
   BadgeIndianRupee,
   BarChart3,
@@ -100,7 +101,11 @@ export type NavLeafId =
   | 'practiceYearEnd'
   | 'practiceTasks'
   | 'practiceTeam'
+  | 'fixedAssets'
   | 'settings';
+
+/** A specialist feature, gated straight on its company switch (`GET /settings/document-defaults`). */
+export type SpecialistGate = `module.${CompanyFeatureKey}`;
 
 /**
  * A feature a company switches on or off. A leaf carrying one is shown only once the same query its
@@ -114,7 +119,8 @@ export type NavFeatureGate =
   | 'purchase.purchaseOrders'
   | 'expenses.recurringExpenses'
   | 'inventory.enabled'
-  | 'inventory.multiGodown';
+  | 'inventory.multiGodown'
+  | SpecialistGate;
 
 export interface NavLeaf {
   id: NavLeafId;
@@ -278,6 +284,7 @@ export const NAV_SECTIONS: NavSection[] = [
       { id: 'trialBalance', path: '/accounting/trial-balance', permission: 'reports.view', allOf: PROFIT_FIGURE_KEYS },
       { id: 'chartOfAccounts', path: '/masters/ledger-groups', permission: 'masters.view' },
       { id: 'ledgerMasters', path: '/masters/ledgers', permission: 'masters.view' },
+      { id: 'fixedAssets', path: '/fixed-assets/register', permission: 'fixedassets.view', feature: 'module.fixed_assets', matchPrefixes: ['/fixed-assets'] },
       { id: 'taxRates', path: '/masters/tax-rates', permission: 'masters.view' },
       { id: 'hsnCodes', path: '/masters/hsn-codes', permission: 'masters.view' },
       { id: 'yearEnd', path: '/accounting/year-end', icon: CalendarCheck, permission: 'accounting.view' },

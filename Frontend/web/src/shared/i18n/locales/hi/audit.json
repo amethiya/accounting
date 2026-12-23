@@ -113,7 +113,8 @@
     "gst": "GST",
     "reports": "रिपोर्ट",
     "expense": "खर्च",
-    "firm_task": "कार्य"
+    "firm_task": "कार्य",
+    "fixedassets": "स्थायी संपत्तियाँ"
   },
   "entity": {
     "company": "कंपनी",
@@ -141,7 +142,10 @@
     "document_file": "फ़ाइल",
     "approval_rule": "मंज़ूरी नियम",
     "firm_task": "कार्य",
-    "firm_task_rule": "दोहराया जाने वाला काम"
+    "firm_task_rule": "दोहराया जाने वाला काम",
+    "fixed_asset": "स्थायी संपत्ति",
+    "asset_category": "संपत्ति श्रेणी",
+    "depreciation_run": "मूल्यह्रास"
   },
   "action": {
     "documents_file_added": "फ़ाइल जोड़ी गई",

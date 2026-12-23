@@ -1306,6 +1306,17 @@ export const ERROR_CATALOG = {
   ITR_PACK_SECTION_UNKNOWN: { code: C.VALIDATION_FAILED, status: 422, en: 'There is no section called "{{key}}" in the working papers.' },
   ITR_PACK_NOTHING_TO_EXPORT: { code: C.VALIDATION_FAILED, status: 422, en: 'None of the chosen sections can be exported.' },
   PRACTICE_YEAR_END_FY_INVALID: { code: C.VALIDATION_FAILED, status: 422, en: 'Choose a financial year that starts between 2000 and 2100.' },
+  // Specialist features (fixed assets, loans, leads, payroll, projects, procurement, manufacturing, shop billing, foreign currency): shared refusals
+  MODULE_FEATURE_DISABLED: { code: C.FORBIDDEN, status: 403, en: "This feature is switched off for this company. Turn it on under Settings, Features." },
+  MODULE_RECORD_NOT_FOUND: { code: C.NOT_FOUND, status: 404, en: "This record no longer exists." },
+  MODULE_VERSION_CONFLICT: { code: C.CONFLICT, status: 409, en: "Someone else changed this record. Reload it and try again." },
+  MODULE_STATE_INVALID: { code: C.CONFLICT, status: 409, en: "This action is not possible in the record's current status." },
+  MODULE_NAME_TAKEN: { code: C.CONFLICT, status: 409, en: "\"{{name}}\" is already used by another record." },
+  // Fixed assets
+  ASSET_NOTHING_DUE: { code: C.CONFLICT, status: 409, en: "There is no depreciation to charge up to this date." },
+  ASSET_FIGURES_LOCKED: { code: C.CONFLICT, status: 409, en: "Depreciation is already posted for this asset. Undo it before changing cost, dates or method." },
+  ASSET_RUN_NOT_LATEST: { code: C.CONFLICT, status: 409, en: "Only the latest depreciation run can be undone, and not after one of its assets was disposed of." },
+  ASSET_DISPOSAL_DATE_INVALID: { code: C.CONFLICT, status: 409, en: "The disposal date must be after {{after}}, the last day depreciation was charged." },
 } as const satisfies { [R in ErrorReason]: CatalogEntry };
 
 export type { ErrorReasonParams };

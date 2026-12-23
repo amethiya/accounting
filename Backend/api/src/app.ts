@@ -14,6 +14,7 @@ import { clientRequestsRoutes } from './modules/client-requests/client-requests.
 import { dashboardRoutes } from './modules/dashboard/dashboard.routes.js';
 import { documentsRoutes } from './modules/documents/documents.routes.js';
 import { expensesRoutes } from './modules/expenses/expenses.routes.js';
+import { fixedAssetsRoutes } from './modules/fixed-assets/fixed-assets.routes.js';
 import { gstPlatformRoutes } from './modules/gst/gst.platform.routes.js';
 import { gstRoutes } from './modules/gst/gst.routes.js';
 import { healthRoutes } from './modules/health/health.routes.js';
@@ -118,6 +119,8 @@ export function buildApp(): FastifyInstance {
   void app.register(platformAnalyticsRoutes, { prefix: API_PREFIX });
   void app.register(partnersRoutes, { prefix: API_PREFIX });
   void app.register(websiteLeadsRoutes, { prefix: API_PREFIX });
+  // Specialist features: each answers 403 until the company switches it on.
+  void app.register(fixedAssetsRoutes, { prefix: API_PREFIX });
 
   return app;
 }

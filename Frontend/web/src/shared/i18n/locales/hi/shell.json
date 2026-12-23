@@ -118,7 +118,8 @@
       "yearEnd": "वर्ष समापन",
       "itrPack": "ITR वर्किंग पेपर",
       "practiceYearEnd": "वर्ष समापन की स्थिति",
-      "practiceTasks": "कार्य"
+      "practiceTasks": "कार्य",
+      "fixedAssets": "स्थायी संपत्तियाँ"
     },
     "followUpsDue_one": "{{count}} फॉलो-अप देय",
     "followUpsDue_other": "{{count}} फॉलो-अप देय",

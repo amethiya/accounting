@@ -315,4 +315,12 @@ export const AUDIT_ACTIONS = {
   // T-5002 — website demo requests. Entity type `website_lead`. Summaries never hold the visitor's details.
   WEBSITE_LEAD_STATUS_CHANGED: 'website.lead.status_changed',
   WEBSITE_LEAD_DELETED: 'website.lead.deleted',
+  // Fixed assets - entities `asset_category`, `fixed_asset`, `depreciation_run`; summaries carry code, name, date and amount.
+  ASSET_CATEGORY_SAVED: 'fixedassets.category_saved',
+  ASSET_SAVED: 'fixedassets.asset_saved',
+  ASSET_DISPOSED: 'fixedassets.asset_disposed',
+  ASSET_DISPOSAL_UNDONE: 'fixedassets.disposal_undone',
+  DEPRECIATION_POSTED: 'fixedassets.depreciation_posted',
+  DEPRECIATION_UNDONE: 'fixedassets.depreciation_undone',
+  ASSET_TAX_OPENING_SET: 'fixedassets.tax_opening_set',
 } as const;

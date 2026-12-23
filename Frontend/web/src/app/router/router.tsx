@@ -78,6 +78,7 @@ const loadGstGstr2b = () => import('../../pages/gst-gstr2b/index.js');
 const loadGstHsnSummary = () => import('../../pages/gst-hsn-summary/index.js');
 const loadSettingsCompany = () => import('../../pages/settings-company/index.js');
 const loadSettingsUsers = () => import('../../pages/settings-users/index.js');
+const loadFixedAssets = () => import('../../pages/fixed-assets/index.js');
 const loadStatement = () => import('../../pages/statement/index.js');
 const loadFiles = () => import('../../pages/files/index.js');
 const loadRequests = () => import('../../pages/requests/index.js');
@@ -86,6 +87,12 @@ const loadBankingLayout = () => import('../../widgets/banking-layout/index.js');
 const loadExpensesLayout = () => import('../../widgets/expenses-layout/index.js');
 const loadPurchaseLayout = () => import('../../widgets/purchase-layout/index.js');
 const loadSalesLayout = () => import('../../widgets/sales-layout/index.js');
+const FixedAssetsLayout = page(loadFixedAssets, 'FixedAssetsLayout');
+const AssetsPage = page(loadFixedAssets, 'AssetsPage');
+const AssetPage = page(loadFixedAssets, 'AssetPage');
+const DepreciationPage = page(loadFixedAssets, 'DepreciationPage');
+const AssetCategoriesPage = page(loadFixedAssets, 'AssetCategoriesPage');
+const AssetTaxPage = page(loadFixedAssets, 'AssetTaxPage');
 const ReportsCentrePage = page(loadReports, 'ReportsCentrePage');
 const OutstandingLayout = page(loadReports, 'OutstandingLayout');
 const OutstandingIndexRedirect = page(loadReports, 'OutstandingIndexRedirect');
@@ -879,6 +886,22 @@ const router = createBrowserRouter([
             <GstSettingsPage />
           </RequirePermission>
         ),
+      },
+      {
+        path: 'fixed-assets',
+        element: (
+          <RequirePermission permission="fixedassets.view">
+            <FixedAssetsLayout />
+          </RequirePermission>
+        ),
+        children: [
+          { index: true, element: <Navigate to="/fixed-assets/register" replace /> },
+          { path: 'register', element: <AssetsPage /> },
+          { path: 'register/:id', element: <AssetPage /> },
+          { path: 'depreciation', element: <DepreciationPage /> },
+          { path: 'categories', element: <AssetCategoriesPage /> },
+          { path: 'income-tax', element: <AssetTaxPage /> },
+        ],
       },
       {
         path: 'inventory',

@@ -11,8 +11,10 @@ export interface LedgerDefaultDef {
   /** `system_key` of the ledger group the ledger belongs under. */
   groupKey: string;
   name: string;
-  /** T-2001 D4: created on first use only, never when a company is provisioned. */
-  lazy?: boolean;
+  /** Created on first use only, never for every new company (year-end transfer, a specialist feature's ledger). */
+  onDemand?: boolean;
+  /** Marks the created ledger as a non-cash expense (depreciation). */
+  isNonCashExpense?: boolean;
 }
 
 export const LEDGER_DEFAULT_KEYS = [
@@ -34,8 +36,13 @@ export const LEDGER_DEFAULT_KEYS = [
   // T-1909: the cash left to pay after the monthly GST set-off; the challan payment clears it.
   { key: 'gst_cash_payable', groupKey: 'duties_taxes', name: 'GST Payable' },
   // T-2001 D4: used by the year-end profit transfer only, so they do not clutter a new company's chart of accounts.
-  { key: 'pnl_appropriation', groupKey: 'reserves_surplus', name: 'Profit & Loss Appropriation A/c', lazy: true },
-  { key: 'pnl_surplus', groupKey: 'reserves_surplus', name: 'Surplus in Profit & Loss', lazy: true },
+  { key: 'pnl_appropriation', groupKey: 'reserves_surplus', name: 'Profit & Loss Appropriation A/c', onDemand: true },
+  { key: 'pnl_surplus', groupKey: 'reserves_surplus', name: 'Surplus in Profit & Loss', onDemand: true },
+  // Fixed assets
+  { key: 'depreciation', groupKey: 'indirect_expenses', name: 'Depreciation', onDemand: true, isNonCashExpense: true },
+  { key: 'accumulated_depreciation', groupKey: 'fixed_assets', name: 'Accumulated Depreciation', onDemand: true },
+  { key: 'asset_sale_gain', groupKey: 'indirect_income', name: 'Profit on Sale of Assets', onDemand: true },
+  { key: 'asset_sale_loss', groupKey: 'indirect_expenses', name: 'Loss on Sale of Assets', onDemand: true },
 ] as const satisfies readonly LedgerDefaultDef[];
 
 export type LedgerDefaultKey = (typeof LEDGER_DEFAULT_KEYS)[number]['key'];

@@ -118,7 +118,8 @@
       "yearEnd": "Year-end closing",
       "itrPack": "ITR working papers",
       "practiceYearEnd": "Year-end status",
-      "practiceTasks": "Tasks"
+      "practiceTasks": "Tasks",
+      "fixedAssets": "Fixed assets"
     },
     "followUpsDue_one": "{{count}} follow-up due",
     "followUpsDue_other": "{{count}} follow-ups due",

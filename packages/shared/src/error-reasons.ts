@@ -590,6 +590,17 @@ export const ERROR_REASONS = [
   'ITR_PACK_SECTION_UNKNOWN',
   'ITR_PACK_NOTHING_TO_EXPORT',
   'PRACTICE_YEAR_END_FY_INVALID',
+  // Specialist features (fixed assets, loans, leads, payroll, projects, procurement, manufacturing, shop billing, foreign currency): shared refusals
+  'MODULE_FEATURE_DISABLED',
+  'MODULE_RECORD_NOT_FOUND',
+  'MODULE_VERSION_CONFLICT',
+  'MODULE_STATE_INVALID',
+  'MODULE_NAME_TAKEN',
+  // Fixed assets
+  'ASSET_NOTHING_DUE',
+  'ASSET_FIGURES_LOCKED',
+  'ASSET_RUN_NOT_LATEST',
+  'ASSET_DISPOSAL_DATE_INVALID',
 ] as const;
 
 export type ErrorReason = (typeof ERROR_REASONS)[number];
@@ -825,6 +836,9 @@ export interface ReasonsWithParams {
   YEAR_END_LATER_YEAR_CLOSED: { label: string };
   YEAR_END_REASON_REQUIRED: { min: number; max: number };
   ITR_PACK_SECTION_UNKNOWN: { key: string };
+  MODULE_VERSION_CONFLICT: { current: number };
+  MODULE_NAME_TAKEN: { name: string };
+  ASSET_DISPOSAL_DATE_INVALID: { after: string };
 }
 
 /** Compile-time guard: every key above must be a real reason. */
