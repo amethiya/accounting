@@ -14,7 +14,7 @@ import { useFxTranslation } from '../../shared/i18n/index.js';
 import { blankToNull } from '../../shared/lib/blank-to-null.js';
 import { todayIso } from '../../shared/lib/dates.js';
 import { formatMoney } from '../../shared/lib/money.js';
-import { BackLink, LineEditor, QuantityField, RateField, RecordForm, SectionCard, toast } from '../../shared/ui/index.js';
+import { BackLink, LineEditor, QuantityField, PlainNumberField, RecordForm, SectionCard, toast } from '../../shared/ui/index.js';
 
 interface Row {
   itemId: ItemOption | null;
@@ -93,8 +93,8 @@ function DocumentForm({ kind }: { kind: FxKind }) {
               columns={[
                 { key: 'itemId', label: t('common:record.item'), render: (l, change, label, error) => <ItemPicker aria-label={label} aria-invalid={error !== undefined} value={l.itemId} onChange={(item) => change({ itemId: item })} /> },
                 { key: 'quantity', label: t('common:record.quantity'), width: 'md:w-24', render: (l, change, label) => <QuantityField aria-label={label} value={l.quantity} onChange={(quantity) => change({ quantity })} /> },
-                { key: 'rate', label: `${t('multicurrency:field.price')} (${values.currency})`, width: 'md:w-36', render: (l, change, label) => <RateField aria-label={label} value={l.rate} onChange={(rate) => change({ rate })} /> },
-                { key: 'discountPercent', label: t('multicurrency:field.discount'), width: 'md:w-28', render: (l, change, label) => <RateField aria-label={label} value={l.discountPercent} onChange={(discountPercent) => change({ discountPercent })} /> },
+                { key: 'rate', label: `${t('multicurrency:field.price')} (${values.currency})`, width: 'md:w-36', render: (l, change, label) => <PlainNumberField aria-label={label} value={l.rate} onChange={(rate) => change({ rate })} /> },
+                { key: 'discountPercent', label: t('multicurrency:field.discount'), width: 'md:w-28', render: (l, change, label) => <PlainNumberField aria-label={label} value={l.discountPercent} onChange={(discountPercent) => change({ discountPercent })} /> },
               ]}
               footer={
                 <p className="flex flex-wrap justify-end gap-x-3 text-sm text-text">

@@ -675,6 +675,10 @@ export function directPostAllowedBy(
   return res.policy === 'practice' && !!res.managingFirm && via?.scopeType === 'ca_firm' && via.scopeId === res.managingFirm.id;
 }
 
+export async function isDirectPostAllowed(ctx: PolicyCtx, documentType: ReviewDocumentType | string): Promise<boolean> {
+  return directPostAllowedBy(await settingsService.resolveReviewPolicy(ctx.client, ctx.companyId, documentType), ctx.via);
+}
+
 export async function assertDirectPostAllowed(ctx: PolicyCtx, documentType: ReviewDocumentType | string): Promise<void> {
   const res = await settingsService.resolveReviewPolicy(ctx.client, ctx.companyId, documentType);
   if (directPostAllowedBy(res, ctx.via)) return;

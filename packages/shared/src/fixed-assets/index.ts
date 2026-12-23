@@ -80,10 +80,11 @@ const assetFields = z.object({
 });
 type AssetFields = z.infer<typeof assetFields>;
 function checkAsset(v: AssetFields, ctx: z.RefinementCtx): void {
-  const issue = (path: string, message: string) => ctx.addIssue({ code: z.ZodIssueCode.custom, path: [path], message });
+  const issue = (path: string, message: string, params?: Record<string, string>) =>
+    ctx.addIssue({ code: z.ZodIssueCode.custom, path: [path], message, ...(params ? { params } : {}) });
   if (v.putToUseDate < v.purchaseDate) issue('putToUseDate', VALIDATION_CODES.DATE_RANGE_INVALID);
-  if (new Decimal(v.residualValue).gt(v.cost)) issue('residualValue', VALIDATION_CODES.TOO_LARGE);
-  if (new Decimal(v.openingAccumulated).plus(v.residualValue).gt(v.cost)) issue('openingAccumulated', VALIDATION_CODES.TOO_LARGE);
+  if (new Decimal(v.residualValue).gt(v.cost)) issue('residualValue', VALIDATION_CODES.TOO_LARGE, { max: v.cost });
+  if (new Decimal(v.openingAccumulated).plus(v.residualValue).gt(v.cost)) issue('openingAccumulated', VALIDATION_CODES.TOO_LARGE, { max: new Decimal(v.cost).minus(v.residualValue).toFixed(2) });
   if (Number(v.openingAccumulated) > 0 && v.openingAsOf === null) issue('openingAsOf', VALIDATION_CODES.REQUIRED);
   if (v.openingAsOf !== null && v.openingAsOf < v.putToUseDate) issue('openingAsOf', VALIDATION_CODES.DATE_RANGE_INVALID);
 }

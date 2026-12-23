@@ -109,7 +109,7 @@ export const goodsReceiptBody = z
   .strict()
   .superRefine((v, ctx) => {
     v.lines.forEach((l, i) => {
-      if (Number(l.rejected) > Number(l.received)) ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['lines', i, 'rejected'], message: VALIDATION_CODES.TOO_LARGE });
+      if (Number(l.rejected) > Number(l.received)) ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['lines', i, 'rejected'], message: VALIDATION_CODES.TOO_LARGE, params: { max: Number(l.received) } });
     });
     if (!v.lines.some((l) => Number(l.received) > 0)) ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['lines'], message: VALIDATION_CODES.REQUIRED });
   });

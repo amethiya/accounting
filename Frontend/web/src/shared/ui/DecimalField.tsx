@@ -188,3 +188,9 @@ export const QuantityField = forwardRef<HTMLInputElement, MoneyRateFieldProps>((
   />
 ));
 QuantityField.displayName = 'QuantityField';
+
+/** A price in a currency other than rupees: up to 4 decimals and no ₹ sign or preview, because the field's label names the currency. Also right for a plain percentage. */
+export const PlainNumberField = forwardRef<HTMLInputElement, MoneyRateFieldProps>((props, ref) => (
+  <DecimalField ref={ref} {...props} maxDp={4} preview={() => null} />
+));
+PlainNumberField.displayName = 'PlainNumberField';

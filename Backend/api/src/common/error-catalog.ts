@@ -1455,6 +1455,7 @@ export const ERROR_CATALOG = {
   // Shop billing
   POS_SHIFT_REQUIRED: { code: C.CONFLICT, status: 409, en: "Start your shift before you make a sale." },
   POS_SHIFT_OPEN: { code: C.CONFLICT, status: 409, en: "You already have a shift open. Close it first." },
+  POS_REVIEW_ON: { code: C.CONFLICT, status: 409, en: "Shop billing posts each bill at once, but this company checks sales invoices before they post. Ask an owner to turn that off for sales invoices under Settings, Review." },
   POS_NOT_READY: { code: C.CONFLICT, status: 409, en: "Choose the counter's cash account in the shop settings first." },
   POS_METHOD_OFF: { code: C.CONFLICT, status: 409, en: "This way of paying has no bank account yet. Choose one in the shop settings." },
   POS_TOTAL_CHANGED: { code: C.CONFLICT, status: 409, en: "The total is now {{total}}. Tell the customer and try again." },

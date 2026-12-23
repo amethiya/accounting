@@ -15,6 +15,7 @@ export const VALIDATION_MESSAGES_EN = {
   TOO_LONG: 'Must be at most {{max}} characters.',
   TOO_SMALL: 'Must be at least {{min}}.',
   TOO_LARGE: 'Must be at most {{max}}.',
+  NOT_POSITIVE: 'Must be more than 0.',
   TOO_FEW: 'Must contain at least {{min}} items.',
   TOO_MANY: 'Must contain at most {{max}} items.',
   EMAIL_INVALID: 'Must be a valid email address.',

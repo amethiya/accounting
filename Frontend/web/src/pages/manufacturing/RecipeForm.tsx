@@ -6,7 +6,7 @@ import type { ItemOption } from '../../entities/item/index.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { useManufacturingTranslation } from '../../shared/i18n/index.js';
 import { blankToNull } from '../../shared/lib/blank-to-null.js';
-import { LineEditor, QuantityField, RateField, RecordForm } from '../../shared/ui/index.js';
+import { LineEditor, QuantityField, PlainNumberField, RecordForm } from '../../shared/ui/index.js';
 
 interface Row {
   itemId: ItemOption | null;
@@ -61,7 +61,7 @@ export function RecipeForm({ recipe: r, onSubmit, onCancel }: { recipe?: RecipeD
               render: (l, change, label, error) => <ItemPicker itemType="goods" aria-label={label} aria-invalid={error !== undefined} value={l.itemId} onChange={(item) => change({ itemId: item })} />,
             },
             { key: 'quantity', label: t('common:record.quantity'), width: 'md:w-28', render: (l, change, label) => <QuantityField aria-label={label} value={l.quantity} onChange={(quantity) => change({ quantity })} /> },
-            { key: 'wastePercent', label: t('manufacturing:field.waste'), width: 'md:w-28', render: (l, change, label) => <RateField aria-label={label} value={l.wastePercent} onChange={(wastePercent) => change({ wastePercent })} /> },
+            { key: 'wastePercent', label: t('manufacturing:field.waste'), width: 'md:w-28', render: (l, change, label) => <PlainNumberField aria-label={label} value={l.wastePercent} onChange={(wastePercent) => change({ wastePercent })} /> },
           ]}
         />
       )}

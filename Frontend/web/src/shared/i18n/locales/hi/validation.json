@@ -6,6 +6,7 @@
     "TOO_LONG": "Enter at most {{max}} characters.",
     "TOO_SMALL": "Enter a value of at least {{min}}.",
     "TOO_LARGE": "Enter a value of at most {{max}}.",
+    "NOT_POSITIVE": "Enter a value more than 0.",
     "TOO_FEW": "Add {{min}} or more.",
     "TOO_MANY": "Add at most {{max}} items.",
     "EMAIL_INVALID": "Enter a valid email address.",
@@ -52,7 +53,7 @@
     "FILE_TYPE_UNSUPPORTED": "This file type is not supported.",
     "FILE_TOO_LARGE": "The file is larger than {{maxMb}} MB.",
     "FILE_EMPTY": "The file is empty.",
-    "MONEY_NEGATIVE": "An amount cannot be negative. Use the Dr/Cr side instead.",
+    "MONEY_NEGATIVE": "An amount cannot be negative.",
     "RATE_NEGATIVE": "A rate or quantity cannot be negative.",
     "LINE_ONE_SIDE": "A line must have either a debit or a credit, not both and not neither."
   }
