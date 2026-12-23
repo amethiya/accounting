@@ -442,3 +442,19 @@ export async function setInitialPassword(client: PoolClient, userId: string, pas
   );
   return rowCount === 1;
 }
+
+/** M46: `suspended` = the platform stopped this person's sign-in. Somebody who never set a password goes back to `invited`. */
+export async function setSignInAllowed(client: PoolClient, userId: string, allowed: boolean): Promise<boolean> {
+  const { rowCount } = await client.query(
+    allowed
+      ? `UPDATE users SET status = CASE WHEN password_hash IS NULL THEN 'invited' ELSE 'active' END::user_status, updated_at = now() WHERE id = $1 AND status IN ('suspended', 'disabled')`
+      : `UPDATE users SET status = 'suspended', updated_at = now() WHERE id = $1 AND status IN ('active', 'invited')`,
+    [userId],
+  );
+  return (rowCount ?? 0) > 0;
+}
+
+export async function unlockAccount(client: PoolClient, userId: string): Promise<boolean> {
+  const { rowCount } = await client.query('UPDATE users SET locked_until = NULL, failed_login_count = 0, updated_at = now() WHERE id = $1 AND locked_until > now()', [userId]);
+  return (rowCount ?? 0) > 0;
+}

@@ -151,6 +151,7 @@
     "SUPPORT_ACCESS_NOT_OPEN": "यह पहुँच पहले ही समाप्त हो चुकी है।",
     "SUPPORT_ACCESS_NOT_YOURS": "यह केवल वही कर सकता है जिसने पूछा था।",
     "USERS_MEMBER_NOT_FOUND": "This person is not a member here.",
+    "USERS_PLATFORM_STAFF_ELSEWHERE": "यह व्यक्ति प्लेटफ़ॉर्म टीम में है। उनकी पहुँच Platform users पेज पर बदलें।",
     "USERS_MANAGED_BY_CLIENT": "This company's users are managed by the company itself.",
     "USERS_CANNOT_DEACTIVATE_SELF": "You can't deactivate yourself.",
     "USERS_MEMBER_ALREADY_DEACTIVATED": "This person is already deactivated.",

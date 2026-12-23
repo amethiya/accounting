@@ -1,6 +1,6 @@
 {
   "title": "Platform overview",
-  "subtitle": "All partners, firms, companies and users in one view.",
+  "subtitle": "What needs you today, what the platform earns, and how it is growing.",
   "stats": {
     "label": "Key figures",
     "partners": {
@@ -112,5 +112,46 @@
       "users": "Users",
       "empty": "No partners yet."
     }
+  },
+  "attention": {
+    "title": "Needs your attention",
+    "description": "Open a line to deal with it.",
+    "none": "Nothing needs you right now",
+    "bills_overdue_one": "{{count}} bill is overdue",
+    "bills_overdue_other": "{{count}} bills are overdue",
+    "trials_ending_one": "{{count}} free trial ends soon",
+    "trials_ending_other": "{{count}} free trials end soon",
+    "trials_ended_one": "{{count}} trial ended without a plan",
+    "trials_ended_other": "{{count}} trials ended without a plan",
+    "website_requests_one": "{{count}} website request to answer",
+    "website_requests_other": "{{count}} website requests to answer",
+    "support_waiting_one": "{{count}} support request waits for a customer's approval",
+    "support_waiting_other": "{{count}} support requests wait for a customer's approval",
+    "firms_not_started_one": "{{count}} accounting firm has not started",
+    "firms_not_started_other": "{{count}} accounting firms have not started",
+    "firms_quiet_one": "{{count}} accounting firm has gone quiet",
+    "firms_quiet_other": "{{count}} accounting firms have gone quiet",
+    "invitations_expired_one": "{{count}} invitation expired unused",
+    "invitations_expired_other": "{{count}} invitations expired unused",
+    "users_locked_one": "{{count}} person is locked out",
+    "users_locked_other": "{{count}} people are locked out"
+  },
+  "money": {
+    "title": "Money",
+    "monthly": "Monthly income",
+    "monthlyHint": "From plans being paid for, before tax",
+    "collected": "Received this month",
+    "collectedHint": "Payments on your bills since the 1st",
+    "customers": "Paying customers",
+    "trials_one": "and {{count}} on a free trial",
+    "trials_other": "and {{count}} on a free trial",
+    "overdue": "Overdue",
+    "overdueBills_one": "on {{count}} bill",
+    "overdueBills_other": "on {{count}} bills",
+    "byPlan": "Customers by plan",
+    "byPlanHint": "Paying customers on each plan, and what they bring in.",
+    "noPlans": "Nobody is paying for a plan yet",
+    "planLine_one": "{{count}} customer, {{amount}} a month",
+    "planLine_other": "{{count}} customers, {{amount}} a month"
   }
 }
