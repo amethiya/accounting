@@ -96,15 +96,15 @@ Status re-verified against the code on 2026-10-22 (M14, M5, M6, M7 updated 2026-
 | M25 | [Multi-company consolidation](consolidation/v1.md) | T4 | Planned | M9 | — |
 | M26 | [Subscriptions and entitlements](subscriptions-entitlements/v1.md) | T2 | Planned | M0.3, M4, M39 | M43, M44, M46, M48 |
 | M27 | [Branding and white-label](branding-white-label/v2.md) | T2 | Done (branding only; no custom domains or SSL) | M0.5 | M44 |
-| M28 | [Fixed assets](fixed-assets/v1.md) | T4 | Planned | M3 | — |
-| M29 | [CRM — lead and customer pipeline](crm/v1.md) | T4 | Planned | M1, M5 | — |
-| M30 | [Loan and EMI tracker](loan-emi-tracker/v1.md) | T4 | Planned | M3, M2 | — |
-| M31 | [Payroll and HR](payroll-hr/v1.md) | T4 | Planned | M3, M13 | — |
-| M32 | [Multi-currency and export billing](multi-currency/v1.md) | T4 | Planned | M12 | — |
-| M33 | [Project and job costing](project-job-costing/v1.md) | T4 | Planned | M19 | — |
-| M34 | [Procurement and vendor management](procurement/v1.md) | T4 | Planned | M6, M14 | — |
-| M35 | [POS](pos/v1.md) | T4 | Planned | M5, M12, M14 | — |
-| M36 | [Manufacturing — BOM and work orders](manufacturing/v1.md) | T4 | Planned | M14 | — |
+| M28 | [Fixed assets](fixed-assets/v2.md) | T4 | Built, not merged | M3 | — |
+| M29 | [CRM — lead and customer pipeline](crm/v2.md) | T4 | Built, not merged | M1, M5 | — |
+| M30 | [Loan and EMI tracker](loan-emi-tracker/v2.md) | T4 | Built, not merged | M3, M2 | — |
+| M31 | [Payroll and HR](payroll-hr/v2.md) | T4 | Built, not merged | M3, M13 | — |
+| M32 | [Multi-currency and export billing](multi-currency/v2.md) | T4 | Built, not merged | M12 | — |
+| M33 | [Project and job costing](project-job-costing/v2.md) | T4 | Built, not merged | M19 | — |
+| M34 | [Procurement and vendor management](procurement/v2.md) | T4 | Built, not merged | M6, M14 | — |
+| M35 | [POS](pos/v2.md) | T4 | Built, not merged | M5, M12, M14 | — |
+| M36 | [Manufacturing — BOM and work orders](manufacturing/v2.md) | T4 | Built, not merged | M14 | — |
 | M37 | [Mobile app](mobile-app/v1.md) | T3 | Planned | M3, M5, M9, M12, M40, M41 | — |
 | M38 | [i18n foundation and motion system](i18n-motion-foundation/v1.md) | T0 | Done | M0.5 | M3, M4, M45 |
 | M39 | [Practice access and client engagements](practice-access/v1.md) | T0 | Done | M0.3 | M3, M4, M18, M26, M40, M41, M42, M44, M45 |

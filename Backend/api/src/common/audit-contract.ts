@@ -429,4 +429,16 @@ export const AUDIT_ACTIONS = {
   POS_SALE_MADE: 'pos.sale_made',
   POS_SALE_RETURNED: 'pos.sale_returned',
   POS_SALE_UNDONE: 'pos.sale_undone',
+  // Foreign currency - entities `fx_document`, `fx_settlement`, `fx_revaluation`, `fx_rate`, `fx_lut`; summaries carry numbers, currency and totals.
+  FX_RATE_SAVED: 'multicurrency.rate_saved',
+  FX_RATE_REMOVED: 'multicurrency.rate_removed',
+  FX_LUT_SAVED: 'multicurrency.lut_saved',
+  FX_LUT_REMOVED: 'multicurrency.lut_removed',
+  FX_DOCUMENT_MADE: 'multicurrency.document_made',
+  FX_DOCUMENT_UNDONE: 'multicurrency.document_undone',
+  FX_SHIPPING_SAVED: 'multicurrency.shipping_saved',
+  FX_SETTLED: 'multicurrency.settled',
+  FX_SETTLEMENT_UNDONE: 'multicurrency.settlement_undone',
+  FX_REVALUED: 'multicurrency.revalued',
+  FX_REVALUATION_UNDONE: 'multicurrency.revaluation_undone',
 } as const;

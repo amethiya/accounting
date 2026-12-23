@@ -127,7 +127,8 @@
     "projects": "Job costing",
     "procurement": "Procurement",
     "manufacturing": "Manufacturing",
-    "pos": "Shop billing"
+    "pos": "Shop billing",
+    "multicurrency": "Foreign currency"
   },
   "entity": {
     "company": "Company",
@@ -186,7 +187,12 @@
     "work_order": "Work order",
     "pos_shift": "Counter shift",
     "pos_sale": "Counter sale",
-    "pos_settings": "Shop settings"
+    "pos_settings": "Shop settings",
+    "fx_document": "Foreign invoice or bill",
+    "fx_settlement": "Foreign payment",
+    "fx_revaluation": "Period-end value",
+    "fx_rate": "Exchange rate",
+    "fx_lut": "Letter of undertaking"
   },
   "action": {
     "auth_login": "Signed in",

@@ -111,7 +111,7 @@ export function toOfflineSheets(working: Gstr1Working): TemplateSheet[] {
     ],
     rows: perRate(
       rows.cdnur,
-      (d) => [d.subType === 'EXPWP' ? 'EXPWP' : 'B2CL', d.number, d.date, 'C', d.original?.number ?? null, d.original?.date ?? null, REASON, d.subType === 'B2CL' ? posText(d.placeOfSupply) : null, d.invoiceValue, EMPTY_PERCENT],
+      (d) => [d.subType ?? 'B2CL', d.number, d.date, 'C', d.original?.number ?? null, d.original?.date ?? null, REASON, d.subType === 'B2CL' ? posText(d.placeOfSupply) : null, d.invoiceValue, EMPTY_PERCENT],
       (_d, i) => [i.rate, i.taxable, i.cess],
     ),
   };
@@ -121,7 +121,7 @@ export function toOfflineSheets(working: Gstr1Working): TemplateSheet[] {
     columns: [text('Export Type'), text('Invoice Number'), date('Invoice date'), money('Invoice Value'), text('Port Code'), text('Shipping Bill Number'), date('Shipping Bill Date'), text('Applicable % of Tax Rate', 16), rateColumn(), money('Taxable Value'), money('Cess Amount')],
     rows: perRate(
       rows.exp,
-      (d) => ['WPAY', d.number, d.date, d.invoiceValue, null, null, null, EMPTY_PERCENT],
+      (d) => [d.subType ?? 'WPAY', d.number, d.date, d.invoiceValue, null, null, null, EMPTY_PERCENT],
       (_d, i) => [i.rate, i.taxable, i.cess],
     ),
   };

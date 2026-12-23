@@ -17,6 +17,24 @@
     "INTERNAL": "Something went wrong on our side. Please try again."
   },
   "reason": {
+    "FX_PARTY_NOT_ABROAD": "{{name}} is not marked as abroad. Set their state to Foreign Country first.",
+    "FX_LUT_MISSING": "No letter of undertaking covers {{date}}. Add it, or charge IGST.",
+    "FX_ZERO_RATE_MISSING": "This company has no active 0% GST rate. Add one under Tax rates.",
+    "FX_OVER_OPEN": "Only {{open}} is still open.",
+    "FX_PAID_FIRST": "Money is already recorded against it. Undo those payments first.",
+    "FX_RATE_MISSING": "There is no {{currency}} rate for {{date}} or before. Add one first.",
+    "FX_RATE_IN_USE": "This is already in use, so it stays.",
+    "FX_NOTHING_TO_REVALUE": "There is no difference to write on this date.",
+    "FX_REVALUED_LATER": "A value for {{date}} is already written. Undo it first.",
+    "POS_SHIFT_REQUIRED": "Start your shift before you make a sale.",
+    "POS_SHIFT_OPEN": "You already have a shift open. Close it first.",
+    "POS_NOT_READY": "Choose the counter's cash account in the shop settings first.",
+    "POS_METHOD_OFF": "This way of paying has no bank account yet. Choose one in the shop settings.",
+    "POS_TOTAL_CHANGED": "The total is now {{total}}. Tell the customer and try again.",
+    "POS_PAYMENT_SHORT": "{{amount}} is still to be paid.",
+    "POS_PAYMENT_OVER": "Card and UPI payments are more than the total. Only cash can be given back as change.",
+    "POS_DISCOUNT_LIMIT": "You can take at most {{percent}}% off {{item}}. Ask a manager for more.",
+    "POS_PRICE_MISSING": "{{item}} has no selling price. Type one.",
     "REQUEST_VALIDATION_FAILED": "Some of the information entered isn't valid. Check the highlighted fields.",
     "REQUEST_BODY_INVALID_JSON": "We couldn't read that request. Please try again.",
     "REQUEST_SORT_FIELD_INVALID": "That list can't be sorted by this column.",
@@ -723,16 +741,7 @@
     "RECEIPT_ORDER_BILLED": "The goods of this order entered stock with its bill, so they cannot be received again.",
     "RECEIPT_ORDER_HAS_GOODS": "Goods were received against this order. Undo those receipts first.",
     "BILL_MATCH_DIFFERENCE": "This bill differs from its order or from the goods received. Accept the difference in Bill check, or correct the bill.",
-    "NOTHING_TO_BILL": "Everything received on this order is already billed.",
-    "POS_SHIFT_REQUIRED": "Start your shift before you make a sale.",
-    "POS_SHIFT_OPEN": "You already have a shift open. Close it first.",
-    "POS_NOT_READY": "Choose the counter's cash account in the shop settings first.",
-    "POS_METHOD_OFF": "This way of paying has no bank account yet. Choose one in the shop settings.",
-    "POS_TOTAL_CHANGED": "The total is now {{total}}. Tell the customer and try again.",
-    "POS_PAYMENT_SHORT": "{{amount}} is still to be paid.",
-    "POS_PAYMENT_OVER": "Card and UPI payments are more than the total. Only cash can be given back as change.",
-    "POS_DISCOUNT_LIMIT": "You can take at most {{percent}}% off {{item}}. Ask a manager for more.",
-    "POS_PRICE_MISSING": "{{item}} has no selling price. Type one."
+    "NOTHING_TO_BILL": "Everything received on this order is already billed."
   },
   "param": {
     "linkedKind": {
