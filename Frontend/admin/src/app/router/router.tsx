@@ -38,12 +38,6 @@ const router = createBrowserRouter([
       { path: 'partners', element: <PartnerListPage /> },
       { path: 'partners/new', element: <NewPartnerPage /> },
       { path: 'partners/:partnerId', element: <PartnerDetailPage /> },
-      {
-        path: 'partners',
-        element: (
-          <ComingSoonPage module="partners" />
-        ),
-      },
       { path: 'website-leads', element: <WebsiteLeadsPage /> },
       { path: 'branding', element: <BrandListPage /> },
       { path: 'branding/new', element: <NewBrandPage /> },

@@ -5,8 +5,7 @@ import type { LucideIcon } from 'lucide-react';
 export type NavSectionId = 'overview' | 'commercial' | 'brand' | 'platform';
 export type NavLeafId = 'overview' | 'plans' | 'partners' | 'websiteLeads' | 'branding' | 'platformUsers' | 'audit' | 'dataRetention' | 'gstRules';
 /** The placeholder modules (each has `dashboard:modules.<id>.*` copy). */
-export type PlaceholderModule = Exclude<NavLeafId, 'overview' | 'dataRetention' | 'gstRules' | 'branding' | 'audit' | 'partners'>;
-export type PlaceholderModule = Exclude<NavLeafId, 'overview' | 'websiteLeads' | 'dataRetention' | 'gstRules' | 'branding' | 'audit'>;
+export type PlaceholderModule = Exclude<NavLeafId, 'overview' | 'websiteLeads' | 'dataRetention' | 'gstRules' | 'branding' | 'audit' | 'partners'>;
 
 export interface NavLeaf {
   id: NavLeafId;
@@ -41,7 +40,6 @@ export const NAV_TREE: NavSection[] = [
     items: [
       { id: 'plans', path: '/plans', icon: Wallet },
       { id: 'partners', path: '/partners', icon: Handshake, permission: 'company.view' },
-      { id: 'partners', path: '/partners', icon: Handshake },
       { id: 'websiteLeads', path: '/website-leads', icon: Inbox, permission: 'tasks.view' },
     ],
   },
