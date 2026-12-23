@@ -1,6 +1,8 @@
 import { accountingEntries } from './accounting.js';
 import { bankingEntries } from './banking.js';
+import { booksTransferEntries } from './books-transfer.js';
 import { expensesEntries } from './expenses.js';
+import { fixedAssetsEntries } from './fixed-assets.js';
 import { gstEntries } from './gst.js';
 import { helpEntries } from './help.js';
 import { homeEntries } from './home.js';
@@ -12,6 +14,7 @@ import { reportsEntries } from './reports.js';
 import { salesEntries } from './sales.js';
 import { settingsEntries } from './settings.js';
 import { statementEntries } from './statement.js';
+import { tdsEntries } from './tds.js';
 import type { FeatureEntry, RouteExclusion } from '../../types.js';
 
 export const WEB_FEATURES: FeatureEntry[] = [
@@ -23,11 +26,14 @@ export const WEB_FEATURES: FeatureEntry[] = [
   ...statementEntries,
   ...inventoryEntries,
   ...accountingEntries,
+  ...booksTransferEntries,
   ...mastersEntries,
   ...reportsEntries,
   ...gstEntries,
+  ...tdsEntries,
   ...practiceEntries,
   ...settingsEntries,
+  ...fixedAssetsEntries,
   ...helpEntries,
 ];
 
@@ -35,6 +41,7 @@ export const WEB_FEATURES: FeatureEntry[] = [
 export const WEB_ROUTE_EXCLUSIONS: RouteExclusion[] = [
   { path: '/login', reason: 'Sign-in page, outside the app shell' },
   { path: '/accept-invite', reason: 'Invitation acceptance, public' },
+  { path: '/shared/invoice', reason: 'Invoice opened from a shared link by a customer, public' },
   { path: '/outstanding', reason: 'Redirects to the first Outstanding tab the user may open; each tab has its own entry' },
   { path: '/__design', reason: 'Design-system gallery, developer only' },
 ];

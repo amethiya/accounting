@@ -9,9 +9,14 @@ import {
   quotationRegisterResponse,
   salesRegisterResponse,
   salesReturnsRegisterResponse,
+  interestChargesSummaryResponse,
+  statementCategorySummaryResponse,
   supplierSummaryResponse,
 } from '@books/shared';
 import type {
+  InterestChargesSummaryResponse,
+  StatementCategorySummaryQuery,
+  StatementCategorySummaryResponse,
   CustomerSummaryQuery,
   CustomerSummaryResponse,
   ExpenseCategorySummaryQuery,
@@ -89,3 +94,17 @@ export const getSupplierSummary = (p: SupplierSummaryParams) => get<SupplierSumm
 export const getExpenseRegister = (p: ExpenseRegisterParams) => get<ExpenseRegisterResponse>('/reports/expense-register', expenseRegisterResponse, p);
 export const getExpenseCategorySummary = (p: ExpenseCategorySummaryParams) =>
   get<ExpenseCategorySummaryResponse>('/reports/expense-category-summary', expenseCategorySummaryResponse, p);
+
+// ---------------------------------------------------------------- tax-filing support (T-2004)
+
+export type StatementCategorySummaryParams = Lean<StatementCategorySummaryQuery>;
+export interface InterestChargesSummaryParams {
+  dateFrom: string;
+  dateTo: string;
+  /** Comma-separated ledger ids; left out, the server picks the ledgers by name. */
+  ledgerIds?: string;
+}
+export const getStatementCategorySummary = (p: StatementCategorySummaryParams) =>
+  get<StatementCategorySummaryResponse>('/reports/statement-category-summary', statementCategorySummaryResponse, p);
+export const getInterestChargesSummary = (p: InterestChargesSummaryParams) =>
+  get<InterestChargesSummaryResponse>('/reports/interest-charges-summary', interestChargesSummaryResponse, p);

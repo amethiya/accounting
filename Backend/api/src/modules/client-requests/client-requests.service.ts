@@ -78,6 +78,9 @@ export function requireKey(ctx: ClientRequestCtx, key: PermissionKey): void {
   if (!has(ctx, key)) throw new AppError('RBAC_PERMISSION_MISSING', { permission: key });
 }
 
+/** For the file store (T-2601): which linked items' requests the caller may see. */
+export { visibleLinkTypes };
+
 export const other = (side: ClientRequestSide): ClientRequestSide => (side === 'client' ? 'practice' : 'client');
 export const refOf = (row: Pick<ClientRequestRow, 'seq'>): string => `REQ-${row.seq}`;
 
@@ -422,4 +425,21 @@ export async function homeActivity(ctx: ClientRequestCtx, days: number, limit: n
     actor: actor({ userId: r.authorId, viaType: r.viaType, viaId: r.viaId }),
     target: { kind: 'request' as const, id: r.requestId, label: `REQ-${r.seq} ${r.title}`.slice(0, 200) },
   }));
+}
+
+// ------------------------------------------------------------------- alerts (T-2601)
+
+/** The request row for the alert job (its own company session, no caller). */
+export async function findRequestForAlert(client: PoolClient, companyId: string, id: string): Promise<ClientRequestRow | null> {
+  return repo.findById(client, companyId, id);
+}
+
+/** Open requests whose due date lies in `from`..`to` (inclusive), for the daily due-date check. */
+export async function listDueForAlert(client: PoolClient, companyId: string, from: string, to: string): Promise<ClientRequestRow[]> {
+  return repo.listOpenDueBetween(client, companyId, from, to);
+}
+
+/** Whether a person with these permission keys may see the request (D6), for choosing alert recipients. */
+export function mayBeAlerted(keys: ReadonlySet<string>, row: Pick<ClientRequestRow, 'linkType'>): boolean {
+  return keys.has('tasks.edit') && keys.has('tasks.view') && canSeeLink({ permissions: keys as ReadonlySet<PermissionKey> }, row.linkType);
 }

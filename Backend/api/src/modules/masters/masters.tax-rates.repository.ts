@@ -153,3 +153,11 @@ export async function isReferencedByActiveHsnCode(client: PoolClient, companyId:
   );
   return rows.length > 0;
 }
+
+export async function listActiveRates(client: PoolClient, companyId: string): Promise<Array<{ id: string; rate: string }>> {
+  const { rows } = await client.query<{ id: string; rate: string }>(
+    `SELECT id, rate::text AS rate FROM tax_rates WHERE company_id = $1 AND status = 'active' ORDER BY cess_rate, name`,
+    [companyId],
+  );
+  return rows;
+}

@@ -6,6 +6,7 @@ import { provisionCompanyDefaults as provisionDefaults } from './accounting.prov
 import * as reportsRepo from './accounting.reports.repository.js';
 import * as repo from './accounting.repository.js';
 import {
+  addDays,
   assertBalanced,
   assertHeaderShape,
   assertPostableLedgers,
@@ -34,6 +35,7 @@ import type {
   VoucherVersion,
   VoucherWarning,
 } from './accounting.types.js';
+import { findClosedYearEndingFrom } from './accounting.year-end.repository.js';
 import { AUDIT_ACTIONS } from '../../common/audit-contract.js';
 import { AppError } from '../../common/errors.js';
 import { recordOn } from '../audit/audit.service.js';
@@ -565,6 +567,7 @@ export async function updateDraftVoucher(
   const current = await lockVoucher(ctx, id);
   assertStatus(current, 'draft', 'edited');
   assertNotOwnedBySource(current.sourceType, opts.viaSourceModule);
+  await runVoucherChangeGuards(ctx, id, 'edit');
   assertVersion(current, expectedVersion);
   const env = await environment(ctx);
   const prepared = await prepare(ctx, env, input, { full: false, dryRun: false });
@@ -833,6 +836,23 @@ export async function getVoucherRefs(client: AccountingCtx['client'], companyId:
   return repo.findVoucherRefs(client, companyId, ids);
 }
 
+/** M15: whether anything was ever posted (the books start is then fixed), and the voucher numbers already used under `prefix`. */
+export async function getImportState(ctx: AccountingCtx, prefix: string): Promise<{ hasVouchers: boolean; usedNumbers: string[] }> {
+  return repo.findImportState(ctx.client, ctx.companyId, prefix);
+}
+
+/** M15: each ledger's posted movement (debit less credit) before `date`, optionally only from `since` on. Read-only. */
+export async function getLedgerNetsBefore(ctx: AccountingCtx, date: string, since: string | null = null): Promise<Map<string, string>> {
+  return repo.sumLedgersBefore(ctx.client, ctx.companyId, date, since);
+}
+
+export type ExportVoucher = repo.ExportVoucherRow;
+
+/** M15: the posted vouchers of a period with their lines, oldest first, at most `limit`. Read-only. */
+export async function listVouchersForExport(ctx: AccountingCtx, q: { from: string; to: string; limit: number }): Promise<ExportVoucher[]> {
+  return repo.listVouchersForExport(ctx.client, ctx.companyId, q);
+}
+
 export async function getVoucherHistory(ctx: AccountingCtx, id: string): Promise<VoucherVersion[]> {
   const row = await repo.findVoucher(ctx.client, ctx.companyId, id);
   if (!row) throw new AppError('ACCOUNTING_VOUCHER_NOT_FOUND');
@@ -888,6 +908,9 @@ export async function setPeriodLock(
   if (input.lockedThrough !== null && input.lockedThrough > (await repo.today(ctx.client))) {
     throw new AppError('ACCOUNTING_LOCK_IN_FUTURE');
   }
+  // T-2002: the lock never drops below a closed year (voiding is not date-guarded by the year itself). Reopen the year instead.
+  const closedYear = await findClosedYearEndingFrom(ctx.client, ctx.companyId, input.lockedThrough === null ? '0001-01-01' : addDays(input.lockedThrough, 1));
+  if (closedYear) throw new AppError('ACCOUNTING_FY_CLOSED', { label: closedYear.label });
   await repo.updateLockedThrough(ctx.client, ctx.companyId, input.lockedThrough, ctx.actor.userId);
   await recordOn(
     ctx.client,

@@ -159,6 +159,11 @@ export function isReviewerWith(ctx: Pick<ReviewCtx, 'via'>, item: ReviewItemRow,
   return true;
 }
 
+/** T-2601: the item row for the alert job (its own company session, no caller). Never returned to a client as is. */
+export async function findItemForAlert(client: PoolClient, companyId: string, itemId: string): Promise<ReviewItemRow | null> {
+  return repo.findById(client, companyId, itemId);
+}
+
 const managingOf = async (ctx: ReviewCtx, item: ReviewItemRow) =>
   item.route === 'practice' ? tenancyService.getManagingEngagement(ctx.client, ctx.companyId) : null;
 
@@ -692,10 +697,14 @@ export async function approvalRuleFor(ctx: PolicyCtx, documentType: string, amou
  * practice with no engaged firm the existing permission keys decide.
  */
 export async function assertPracticeControlled(ctx: PolicyCtx, documentType: ReviewDocumentType | string): Promise<void> {
+  if (await isPracticeControlled(ctx, documentType)) throw new AppError('REVIEW_PRACTICE_CONTROLLED');
+}
+
+/** The same rule as a question, for a screen that says so before the caller tries. */
+export async function isPracticeControlled(ctx: PolicyCtx, documentType: ReviewDocumentType | string): Promise<boolean> {
   const res = await settingsService.resolveReviewPolicy(ctx.client, ctx.companyId, documentType);
-  if (res.policy !== 'practice' || !res.managingFirm) return;
-  if (ctx.via?.scopeType === 'ca_firm' && ctx.via.scopeId === res.managingFirm.id) return;
-  throw new AppError('REVIEW_PRACTICE_CONTROLLED');
+  if (res.policy !== 'practice' || !res.managingFirm) return false;
+  return !(ctx.via?.scopeType === 'ca_firm' && ctx.via.scopeId === res.managingFirm.id);
 }
 
 /** T-1002 D4: editing, voiding or reversing a POSTED document. */

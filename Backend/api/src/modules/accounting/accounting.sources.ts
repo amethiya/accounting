@@ -11,7 +11,11 @@ interface VoucherSource {
   ownerModule: string;
 }
 
-const registry = new Map<string, VoucherSource>();
+/** T-2002 D8: the profit-transfer journal of a year-end close. Accounting owns it; only a reopen may void it. */
+export const YEAR_END_SOURCE_MODULE = 'accounting';
+export const YEAR_END_SOURCE_TYPE = 'year_end_close';
+
+const registry = new Map<string, VoucherSource>([[YEAR_END_SOURCE_TYPE, { ownerModule: YEAR_END_SOURCE_MODULE }]]);
 
 export function registerVoucherSource(sourceType: string, source: VoucherSource): void {
   const existing = registry.get(sourceType);
@@ -29,6 +33,7 @@ export function getVoucherSource(sourceType: string | null): VoucherSource | und
 export function assertNotOwnedBySource(sourceType: string | null, viaSourceModule: string | undefined): void {
   const source = getVoucherSource(sourceType);
   if (source && source.ownerModule !== viaSourceModule) {
+    if (sourceType === YEAR_END_SOURCE_TYPE) throw new AppError('ACCOUNTING_YEAR_END_VOUCHER_PROTECTED');
     throw new AppError('ACCOUNTING_VOUCHER_OWNED_BY_SOURCE', { module: source.ownerModule });
   }
 }

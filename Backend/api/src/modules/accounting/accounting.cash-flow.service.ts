@@ -124,6 +124,11 @@ export async function cashFlow(ctx: AccountingCtx, query: CashFlowQuery): Promis
     });
   }
 
+  // T-2002: the year-end profit transfer moves no cash; without this it would show as two equal and opposite financing lines.
+  for (const [ledgerId, amount] of await reports.yearEndTransferByLedger(ctx.client, ctx.companyId, { from: dateFrom, to: dateTo })) {
+    counterOn.set(ledgerId, (counterOn.get(ledgerId) ?? ZERO).plus(amount));
+  }
+
   const adjustments: CashFlowRow[] = [];
   for (const l of [...flagged].sort(byName)) {
     const amount = addBack.get(l.id) ?? ZERO;

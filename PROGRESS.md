@@ -21,12 +21,25 @@ Full history: `docs/progress-history.md` · Ticket-level events: `docs/build-log
 - M27 Branding and white-label (branding only), step 23: `3f67fe0` (6 of 6 PASS; brands model and management API, host/scope resolution, public brand endpoints, Powered by, branded emails and PDF footers, runtime brand in both portals, admin branding screen; Q-WL-08/09/10 built on recommendation, #67–69). M44 domain step still to do. Follow-ups: `docs/progress-history.md` (2026-10-29 step 23).
 - M10 Dashboard and analytics, both portals, step 27: `89cf290` (8 of 8 PASS; business summary, trends, top lists, alerts, GST snapshot APIs; practice dashboard API; platform analytics API with migration 0040; web business and practice dashboards, client KPI strip; admin platform overview; Q-DASH-01/02 built on recommendation, #70–71). Follow-ups: `docs/progress-history.md` (2026-10-29 step 27).
 - M0.4 Audit log viewer, both portals, step 47: `a7e23cf` (5 of 5 PASS; audit read API with filters, names, detail diff, facets and own-scope RLS (0041); CSV/XLSX export; web Settings > Audit log, document History and practice activity log; admin platform audit viewer; Q-AUD-01/02 built on recommendation, #72–73). Follow-ups: `docs/progress-history.md` (2026-10-29 step 47).
+- M50 Public website (`Frontend/site`), demo-request API and admin page: T-5001 to T-5003, built with tests 2026-12-23, awaiting review in the combined pull request. Pending: prices (M26), final name, legal check, hosting.
+- M15 Imports and exports, step 21: T-2101 to T-2105 built (whole books in from Tally, BUSY, Miracle and spreadsheets with preview and undo; out to Tally and Excel; nightly encrypted backups with restore, `docs/backups.md`; migration 0043). Not yet through review or the PO testing round. Left: Tally Connector, GSTR-1 sales import.
 
 ## In progress
+- M16 Alerts and email copies, step 26 (T-2601): built, no reviewer verdict yet. Real email waits for a mail provider.
+- M17 file store, step 26: T-2601 built (Files page, migration 0051), in a PR to `develop`, not reviewed. Merge migrations in number order: the migrator skips one whose `when` is older than the newest applied.
+- M22 Scan-to-pay UPI code and M23 invoice sharing (T-2701, T-2702, migration 0050): built and live-checked against the API; branch ready for the combined pull request.
+- M37 Mobile app, `Frontend/mobile`: T-5201 built (bills, approvals, bill by photo). Needs a reviewer pass and a check on a real phone.
+- M13 TDS and TCS: T-4901 and T-4902 built with tests on branch `claude/project-thread-xdm92d` (migration 0049). Waiting for the combined pull request and a review.
 - Nothing building. Architect tickets for step 20 (T-2001–T-2013, year-end + ITR) are written but uncommitted.
+- M11 Year-end closing + M47 ITR working papers, step 20: T-2001–T-2006 and T-2011–T-2013 built 2026-12-23, awaiting review in pull request #1. Built on Q-YE-01..04 and Q-ITR-01 A (#74–78); Q-ACC-07 is built on A, not the recommended B (see #19). Screens not yet tried in a browser.
+- The other feature items are being built in parallel branches. Migration numbers are reserved per feature: 0042 belongs to step 20.
+
+- M19 Tasks and due dates, step 26: built on a feature branch, not yet reviewed or looked at in a browser (T-2601 to T-2613; migration 0047). As built: `docs/features/tasks/v2.md`.
+- M44 White-label partner onboarding: onboarding, partner admin pages, partner people and bulk client add are built with tests (`docs/features/partner-onboarding/v2.md`). Left: the plan step (needs M26), custom domains.
+- Nothing else building. Architect tickets for step 20 (T-2001–T-2013, year-end + ITR) are written but uncommitted.
 
 ## Phase 2 (deferred by PO, 2026-10-29)
-- T-1915 web practice GST status board (ticket committed, not built; API T-1908 is built). Other remaining GST extras also move to Phase 2.
+- T-1915 web practice GST status board: built 2026-12-23 (`/practice/gst`), awaiting review. Other remaining GST extras stay in Phase 2.
 
 ## Blocked (waiting on PO big decisions)
 - None. `docs/blocked.md` is fully unblocked (2026-10-24); step 47 adds no blocked tickets. Q-WL-08/09/10 (#67–69), Q-DASH-01/02 (#70–71) and Q-AUD-01/02 (#72–73) are built on recommendation, pending sync to the PO artifact.
@@ -38,7 +51,7 @@ Full history: `docs/progress-history.md` · Ticket-level events: `docs/build-log
 
 ## Next
 - PO instruction 2026-10-29 complete: branding (step 23), dashboard (step 27) and audit log viewer (step 47) are done. PO testing round of these three is due (browser testing was paused until then).
-- Next build step: **step 20** (M11 year-end + M47 ITR working papers, T-2001–T-2013, tickets written), then steps 21–22, 24–26, 28–29, 33–39, 43–46, then 99. Queue: `.claude/workflows/booksErp-modules.queue.json` (drop steps 16–19, 23, 27, 40–42, 47).
+- Next build step after step 20 is merged: steps 21–22, 24–26, 28–29, 33–39, 43–46, then 99. Queue: `.claude/workflows/booksErp-modules.queue.json` (drop steps 16–19, 23, 27, 40–42, 47).
 - Migration journal: 0034–0036 now committed with `when` before 0037. A dev database already on 0037 needs a fresh DB or those three applied by hand.
 
 ## How to resume

@@ -1,6 +1,6 @@
 ---
 tags: [module, backend, ca-workspace]
-status: not-started
+status: in-progress
 ---
 
 # Tasks
@@ -26,7 +26,7 @@ The full text of §4.13 is one sentence: "Create tasks with due date & priority 
 
 **Permission module key:** `tasks`. Article/Intern role: no delete, no export, submit-for-review only (HANDOFF §5.3, confirmed against PRD §2.2's role descriptions above).
 
-**Status:** Not started — PRD M4 / Phase 6, shipping alongside [[CA Workspace]] and [[Integrations]] per PRD §9's Milestone M4 grouping.
+**Status:** Built 2026-12-23, not reviewed (`docs/features/tasks/v2.md`): firm tasks, repeating work, every-client list. Priorities are low, normal and high; reminders belong to [[Notifications]]. Originally PRD M4 / Phase 6, shipping alongside [[CA Workspace]] and [[Integrations]] per PRD §9's Milestone M4 grouping.
 
 **Portal:** User Portal — surfaced inside [[CA Workspace]], which is itself a web page.
 

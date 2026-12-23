@@ -653,3 +653,14 @@ export async function findLatestTxnDate(client: PoolClient, companyId: string, b
   );
   return new Map(rows.map((r) => [r.id, r.d]));
 }
+
+/** T-2003: visible, non-duplicate lines dated in the range that are not posted to the books. */
+export async function countUnpostedInRange(client: PoolClient, companyId: string, from: string, to: string): Promise<{ count: number; amount: string }> {
+  const { rows } = await client.query<{ count: number; amount: string }>(
+    `SELECT COUNT(*)::int AS count, COALESCE(SUM(COALESCE(t.debit, t.credit)), 0)::numeric(38,2)::text AS amount
+       FROM ${VISIBLE_TXNS}
+      WHERE t.company_id = $1 AND t.duplicate_of_txn_id IS NULL AND t.voucher_id IS NULL AND t.txn_date BETWEEN $2::date AND $3::date`,
+    [companyId, from, to],
+  );
+  return rows[0] ?? { count: 0, amount: '0.00' };
+}

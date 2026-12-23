@@ -1,0 +1,91 @@
+import { render, waitFor } from '@testing-library/react';
+import { Suspense } from 'react';
+import type { ReactElement } from 'react';
+import { I18nextProvider } from 'react-i18next';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import { expect, vi } from 'vitest';
+
+import { TestProviders } from './renderTestUtils.js';
+import { jsonResponse, resetSessionForTest, TEST_USER } from './sessionTestUtils.js';
+import { TEST_BRAND } from './testBrand.js';
+import { i18n, initI18n } from '../i18n/index.js';
+import { useSessionStore } from '../model/session.store.js';
+
+export interface SentRequest {
+  method: string;
+  /** Path after `/api/v1`, without the query. */
+  path: string;
+  query: URLSearchParams;
+  body: unknown;
+}
+
+type Answer = unknown | ((request: SentRequest) => unknown);
+
+/** Wraps an answer that is a refusal, shaped as the API sends it. */
+export const refusal = (status: number, code: string, reason: string, extra: object = {}): Response =>
+  jsonResponse(status, { error: { code, reason, message: reason, ...extra } });
+
+export interface RenderedModulePage {
+  /** Every call the page made, oldest first. */
+  requests: SentRequest[];
+  /** The calls that change something. */
+  sent: () => SentRequest[];
+}
+
+/**
+ * Renders one specialist page signed in with the given permissions. `api` maps `METHOD /path` to the answer; a call the
+ * test did not expect fails with 404, so a typo in a path cannot pass unnoticed.
+ */
+export async function renderModulePage(
+  element: ReactElement,
+  { permissions, api, path = '/', route = path }: { permissions: string[]; api: Record<string, Answer>; path?: string; route?: string },
+): Promise<RenderedModulePage> {
+  resetSessionForTest();
+  window.localStorage.clear();
+  if (!i18n.isInitialized) await initI18n({ brand: TEST_BRAND });
+  useSessionStore.setState({
+    status: 'authenticated',
+    accessToken: 'token',
+    user: TEST_USER,
+    permissions,
+    activeCompanyId: '00000000-0000-4000-8000-000000000001',
+  });
+  // A wide screen, so tables show as tables and filters sit in the row.
+  vi.stubGlobal('matchMedia', (query: string) => ({
+    matches: query.includes('min-width'),
+    media: query,
+    addEventListener: () => undefined,
+    removeEventListener: () => undefined,
+  }));
+  const requests: SentRequest[] = [];
+  vi.stubGlobal('fetch', async (input: RequestInfo | URL, init?: RequestInit) => {
+    const url = new URL(String(input), 'http://localhost');
+    const request: SentRequest = {
+      method: init?.method ?? 'GET',
+      path: url.pathname.replace(/^.*\/api\/v1/, ''),
+      query: url.searchParams,
+      body: typeof init?.body === 'string' ? JSON.parse(init.body) : undefined,
+    };
+    requests.push(request);
+    const answer = api[`${request.method} ${request.path}`];
+    if (answer === undefined) return refusal(404, 'NOT_FOUND', 'MODULE_RECORD_NOT_FOUND');
+    const value: unknown = typeof answer === 'function' ? (answer as (r: SentRequest) => unknown)(request) : answer;
+    return value instanceof Response ? value : jsonResponse(200, value);
+  });
+  render(
+    <I18nextProvider i18n={i18n}>
+      <TestProviders>
+        <Suspense fallback={null}>
+          <MemoryRouter initialEntries={[path]}>
+            <Routes>
+              <Route path={route} element={element} />
+              <Route path="*" element={<div data-testid="elsewhere" />} />
+            </Routes>
+          </MemoryRouter>
+        </Suspense>
+      </TestProviders>
+    </I18nextProvider>,
+  );
+  await waitFor(() => expect(document.body.textContent).not.toBe(''));
+  return { requests, sent: () => requests.filter((r) => r.method !== 'GET') };
+}

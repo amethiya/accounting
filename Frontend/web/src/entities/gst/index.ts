@@ -14,3 +14,4 @@ export * from './ui/ItcMatchStatusChip.js';
 export * from './model/returnQueries.js';
 export * from './model/returnMutations.js';
 export * from './ui/GstReturnStatusChip.js';
+export * from './model/practiceQueries.js';

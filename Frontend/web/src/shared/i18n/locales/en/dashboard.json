@@ -176,6 +176,11 @@
       },
       "loadFailed": "Could not load {{label}}.",
       "retry": "Retry"
+    },
+    "gst": {
+      "label": "GST overdue",
+      "hint_one": "{{count}} client still to file for {{period}}",
+      "hint_other": "{{count}} clients still to file for {{period}}"
     }
   },
   "noContext": {

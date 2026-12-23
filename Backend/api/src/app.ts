@@ -14,13 +14,19 @@ import { clientPortalRoutes } from './modules/client-portal/client-portal.routes
 import { clientRequestsRoutes } from './modules/client-requests/client-requests.routes.js';
 import { consolidationRoutes } from './modules/consolidation/consolidation.routes.js';
 import { dashboardRoutes } from './modules/dashboard/dashboard.routes.js';
+import { documentsRoutes } from './modules/documents/documents.routes.js';
 import { expensesRoutes } from './modules/expenses/expenses.routes.js';
+import { exportsRoutes } from './modules/exports/exports.routes.js';
+import { fixedAssetsRoutes } from './modules/fixed-assets/fixed-assets.routes.js';
 import { gstPlatformRoutes } from './modules/gst/gst.platform.routes.js';
 import { gstRoutes } from './modules/gst/gst.routes.js';
 import { healthRoutes } from './modules/health/health.routes.js';
+import { importsRoutes } from './modules/imports/imports.routes.js';
 import { inventoryRoutes } from './modules/inventory/inventory.routes.js';
 import { mastersRoutes } from './modules/masters/masters.routes.js';
+import { notificationsRoutes } from './modules/notifications/notifications.routes.js';
 import { numberingRoutes } from './modules/numbering/numbering.routes.js';
+import { partnersRoutes } from './modules/partners/partners.routes.js';
 import { platformAnalyticsRoutes } from './modules/platform-analytics/platform-analytics.routes.js';
 import { purchaseRoutes } from './modules/purchase/purchase.routes.js';
 import { rbacRoutes } from './modules/rbac/rbac.routes.js';
@@ -33,9 +39,12 @@ import { reviewRoutes } from './modules/review/review.routes.js';
 import { salesRoutes } from './modules/sales/sales.routes.js';
 import { settingsRoutes } from './modules/settings/settings.routes.js';
 import { statementRoutes } from './modules/statement/statement.routes.js';
+import { tasksRoutes } from './modules/tasks/tasks.routes.js';
+import { tdsRoutes } from './modules/tds/tds.routes.js';
 import { tenancyEngagementRoutes } from './modules/tenancy/tenancy.engagements.routes.js';
 import { tenancyRoutes } from './modules/tenancy/tenancy.routes.js';
 import { usersRoutes } from './modules/users/users.routes.js';
+import { websiteLeadsRoutes } from './modules/website-leads/website-leads.routes.js';
 import { auditPlugin } from './plugins/audit.plugin.js';
 import { authPlugin } from './plugins/auth.plugin.js';
 import { errorHandlerPlugin } from './plugins/error-handler.plugin.js';
@@ -106,12 +115,22 @@ export function buildApp(): FastifyInstance {
   void app.register(dashboardRoutes, { prefix: API_PREFIX });
   void app.register(retentionRoutes, { prefix: API_PREFIX });
   void app.register(clientRequestsRoutes, { prefix: API_PREFIX });
+  void app.register(notificationsRoutes, { prefix: API_PREFIX });
+  void app.register(tasksRoutes, { prefix: API_PREFIX });
   void app.register(clientPortalRoutes, { prefix: API_PREFIX });
+  void app.register(documentsRoutes, { prefix: API_PREFIX });
   void app.register(gstRoutes, { prefix: API_PREFIX });
   void app.register(gstPlatformRoutes, { prefix: API_PREFIX });
+  void app.register(tdsRoutes, { prefix: API_PREFIX });
+  void app.register(importsRoutes, { prefix: API_PREFIX });
+  void app.register(exportsRoutes, { prefix: API_PREFIX });
   void app.register(brandingRoutes, { prefix: API_PREFIX });
   void app.register(brandingPublicRoutes, { prefix: API_PREFIX });
   void app.register(platformAnalyticsRoutes, { prefix: API_PREFIX });
+  void app.register(partnersRoutes, { prefix: API_PREFIX });
+  void app.register(websiteLeadsRoutes, { prefix: API_PREFIX });
+  // Specialist features: each answers 403 until the company switches it on.
+  void app.register(fixedAssetsRoutes, { prefix: API_PREFIX });
 
   return app;
 }

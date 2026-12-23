@@ -400,15 +400,42 @@ export interface FinancialYearRow {
   startDate: string;
   endDate: string;
   status: 'open' | 'closed';
+  /** T-2001 D9: the live closing, null while the year is open. */
+  closing: { closedAt: string; closedByName: string; transferVoucherId: string | null; transferVoucherNumber: string | null } | null;
 }
 
 export async function listFinancialYears(client: PoolClient, companyId: string): Promise<FinancialYearRow[]> {
-  const { rows } = await client.query<{ id: string; label: string; start_date: string; end_date: string; status: 'open' | 'closed' }>(
-    `SELECT id, label, start_date::text AS start_date, end_date::text AS end_date, status
-       FROM financial_years WHERE company_id = $1 ORDER BY start_date DESC`,
+  const { rows } = await client.query<{
+    id: string; label: string; start_date: string; end_date: string; status: 'open' | 'closed';
+    closed_at: Date | null; closed_by_name: string | null; voucher_id: string | null; voucher_number: string | null;
+  }>(
+    `SELECT f.id, f.label, f.start_date::text AS start_date, f.end_date::text AS end_date, f.status,
+            c.closed_at, u.full_name AS closed_by_name, c.transfer_voucher_id AS voucher_id, v.number AS voucher_number
+       FROM financial_years f
+       LEFT JOIN financial_year_closings c ON c.company_id = f.company_id AND c.financial_year_id = f.id AND c.status = 'closed'
+       LEFT JOIN users u ON u.id = c.closed_by
+       LEFT JOIN vouchers v ON v.company_id = c.company_id AND v.id = c.transfer_voucher_id
+      WHERE f.company_id = $1 ORDER BY f.start_date DESC`,
     [companyId],
   );
-  return rows.map((r) => ({ id: r.id, label: r.label, startDate: r.start_date, endDate: r.end_date, status: r.status }));
+  return rows.map((r) => ({
+    id: r.id, label: r.label, startDate: r.start_date, endDate: r.end_date, status: r.status,
+    closing: r.closed_at
+      ? { closedAt: r.closed_at.toISOString(), closedByName: r.closed_by_name ?? '', transferVoucherId: r.voucher_id, transferVoucherNumber: r.voucher_number }
+      : null,
+  }));
+}
+
+/** T-2002: net (debit - credit) per ledger of the year-end transfer journals in the range. They move no cash, so the cash flow leaves them out. */
+export async function yearEndTransferByLedger(client: PoolClient, companyId: string, range: { from: string; to: string }): Promise<Map<string, string>> {
+  const { rows } = await client.query<{ ledger_id: string; net: string }>(
+    `SELECT l.ledger_id, sum(l.debit - l.credit)::text AS net
+       FROM vouchers v JOIN voucher_lines l ON l.company_id = v.company_id AND l.voucher_id = v.id AND l.superseded_at IS NULL
+      WHERE v.company_id = $1 AND v.status = 'posted' AND v.source_type = 'year_end_close' AND v.voucher_date BETWEEN $2::date AND $3::date
+      GROUP BY l.ledger_id`,
+    [companyId, range.from, range.to],
+  );
+  return new Map(rows.map((r) => [r.ledger_id, r.net]));
 }
 
 // ------------------------------------------------- T-1703: cash and bank books
@@ -526,4 +553,36 @@ export async function countPostedVouchers(client: PoolClient, companyId: string,
     [companyId, q.dateFrom, q.dateTo, q.type],
   );
   return Number.parseInt(rows[0]?.n ?? '0', 10);
+}
+
+/** T-2005: how many posted lines the range holds, over every ledger. */
+export async function countPostedLines(client: PoolClient, companyId: string, range: { from: string; to: string }): Promise<number> {
+  const { rows } = await client.query<{ n: string }>(
+    `SELECT count(*)::text AS n FROM posted_voucher_lines WHERE company_id = $1 AND voucher_date BETWEEN $2::date AND $3::date`,
+    [companyId, range.from, range.to],
+  );
+  return Number.parseInt(rows[0]?.n ?? '0', 10);
+}
+
+/** T-2005: every posted line of the range per ledger, in the ledger statement's order. The caller has checked the count. */
+export async function listPostedLinesByLedger(
+  client: PoolClient,
+  companyId: string,
+  range: { from: string; to: string },
+): Promise<Map<string, { date: string; number: string | null; type: string; narration: string | null; debit: string; credit: string }[]>> {
+  const { rows } = await client.query<{ ledger_id: string; date: string; number: string | null; type: string; narration: string | null; debit: string; credit: string }>(
+    `SELECT l.ledger_id, l.voucher_date::text AS date, l.number, l.voucher_type AS type, COALESCE(l.line_narration, v.narration) AS narration,
+            l.debit::text AS debit, l.credit::text AS credit
+       FROM posted_voucher_lines l JOIN vouchers v ON v.company_id = l.company_id AND v.id = l.voucher_id
+      WHERE l.company_id = $1 AND l.voucher_date BETWEEN $2::date AND $3::date
+      ORDER BY l.ledger_id, l.voucher_date, l.voucher_id, l.line_no`,
+    [companyId, range.from, range.to],
+  );
+  const out = new Map<string, { date: string; number: string | null; type: string; narration: string | null; debit: string; credit: string }[]>();
+  for (const { ledger_id: id, ...entry } of rows) {
+    const list = out.get(id);
+    if (list) list.push(entry);
+    else out.set(id, [entry]);
+  }
+  return out;
 }

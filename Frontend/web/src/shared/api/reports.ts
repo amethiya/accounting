@@ -1,5 +1,5 @@
-import { reportCatalogResponse } from '@books/shared';
-import type { ReportCatalogResponse, ReportExportFormat } from '@books/shared';
+import { itrPackInfo, reportCatalogResponse } from '@books/shared';
+import type { ItrPackInfo, ReportCatalogResponse, ReportExportFormat } from '@books/shared';
 
 import { assertAccountingShape } from './accounting.js';
 import { apiFetch } from './client.js';
@@ -15,6 +15,7 @@ import { i18n } from '../i18n/instance.js';
 export const reportKeys = {
   all: (companyKey: string) => ['reports', companyKey] as const,
   catalog: (companyKey: string) => ['reports', companyKey, 'catalog'] as const,
+  itrPack: (companyKey: string, financialYearId: string) => ['reports', companyKey, 'itr-pack', financialYearId] as const,
 };
 
 export async function getReportCatalog(): Promise<ReportCatalogResponse> {
@@ -56,6 +57,29 @@ export function printReport(key: string, stock: boolean, params: Record<string, 
   return apiFetch<BlobDownload>(`${base(key, stock)}/print`, {
     method: 'POST',
     body: { params },
+    responseType: 'blob',
+    headers: languageHeaders(),
+  });
+}
+
+/** T-2005 #1: what the income-tax workbook of one year would hold, and its last downloads. */
+export async function getItrPackInfo(financialYearId: string): Promise<ItrPackInfo> {
+  const data = await apiFetch<ItrPackInfo>(`/reports/itr-pack?financialYearId=${encodeURIComponent(financialYearId)}`);
+  assertAccountingShape('GET /reports/itr-pack', itrPackInfo, data);
+  return data;
+}
+
+export interface ItrPackExportRequest {
+  financialYearId: string;
+  sections: string[];
+  interestLedgerIds?: string[];
+}
+
+/** `confirmed: true` is only ever sent from the download dialog (HANDOFF 9.4). */
+export function exportItrPack(request: ItrPackExportRequest): Promise<BlobDownload> {
+  return apiFetch<BlobDownload>('/reports/itr-pack/export', {
+    method: 'POST',
+    body: { ...request, confirmed: true },
     responseType: 'blob',
     headers: languageHeaders(),
   });

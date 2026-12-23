@@ -17,12 +17,14 @@ export type InvitationDbStatus = 'pending' | 'accepted' | 'revoked';
 
 export interface InvitationRow {
   id: string;
-  scopeType: 'company' | 'ca_firm';
+  scopeType: MembershipKind;
   scopeId: string;
   email: string;
   fullName: string;
   phone: string;
   roleIds: string[];
+  /** M44: a partner owner also joins the CA firm created with the partner. Set by onboarding only. */
+  companion: { caFirmId: string; roleIds: string[] } | null;
   locale: string | null;
   tokenHash: string;
   status: InvitationDbStatus;
@@ -40,9 +42,12 @@ export interface InvitationRow {
 
 interface InvitationSqlRow {
   id: string;
-  scope_type: 'company' | 'ca_firm';
+  scope_type: MembershipKind;
   company_id: string | null;
   ca_firm_id: string | null;
+  partner_id: string | null;
+  companion_ca_firm_id: string | null;
+  companion_role_ids: string[];
   email: string;
   full_name: string;
   phone: string;
@@ -61,7 +66,7 @@ interface InvitationSqlRow {
   created_at: Date;
 }
 
-const COLUMNS = `id, scope_type, company_id, ca_firm_id, email, full_name, phone, role_ids, locale, token_hash, status,
+const COLUMNS = `id, scope_type, company_id, ca_firm_id, partner_id, companion_ca_firm_id, companion_role_ids, email, full_name, phone, role_ids, locale, token_hash, status,
   expires_at, (status = 'pending' AND expires_at < now()) AS is_expired, send_count, last_sent_at,
   invited_user_id, invited_by, accepted_at, revoked_at, created_at`;
 
@@ -69,11 +74,12 @@ function toRow(row: InvitationSqlRow): InvitationRow {
   return {
     id: row.id,
     scopeType: row.scope_type,
-    scopeId: (row.scope_type === 'company' ? row.company_id : row.ca_firm_id) as string,
+    scopeId: { company: row.company_id, ca_firm: row.ca_firm_id, partner: row.partner_id }[row.scope_type] as string,
     email: row.email,
     fullName: row.full_name,
     phone: row.phone,
     roleIds: row.role_ids,
+    companion: row.companion_ca_firm_id ? { caFirmId: row.companion_ca_firm_id, roleIds: row.companion_role_ids } : null,
     locale: row.locale,
     tokenHash: row.token_hash.trim(),
     status: row.status,
@@ -89,7 +95,7 @@ function toRow(row: InvitationSqlRow): InvitationRow {
   };
 }
 
-const SCOPE_COLUMN: Record<MembershipKind, string> = { company: 'company_id', ca_firm: 'ca_firm_id' };
+const SCOPE_COLUMN: Record<MembershipKind, string> = { company: 'company_id', ca_firm: 'ca_firm_id', partner: 'partner_id' };
 
 export interface InsertInvitationInput {
   kind: MembershipKind;
@@ -103,14 +109,16 @@ export interface InsertInvitationInput {
   ttlHours: number;
   invitedUserId: string;
   invitedBy: string;
+  companion?: { caFirmId: string; roleIds: string[] } | undefined;
 }
 
 /** Inserts a pending invitation, or returns null when a pending one for this scope and e-mail already exists (the partial unique index). */
 export async function insertInvitation(client: PoolClient, input: InsertInvitationInput): Promise<InvitationRow | null> {
   const { rows } = await client.query<InvitationSqlRow>(
     `INSERT INTO user_invitations
-       (scope_type, company_id, ca_firm_id, email, full_name, phone, role_ids, locale, token_hash, expires_at, invited_user_id, invited_by)
-     VALUES ($1, $2, $3, $4, $5, $6, $7::uuid[], $8, $9, now() + ($10::int * interval '1 hour'), $11, $12)
+       (scope_type, company_id, ca_firm_id, email, full_name, phone, role_ids, locale, token_hash, expires_at, invited_user_id, invited_by,
+        partner_id, companion_ca_firm_id, companion_role_ids)
+     VALUES ($1, $2, $3, $4, $5, $6, $7::uuid[], $8, $9, now() + ($10::int * interval '1 hour'), $11, $12, $13, $14, $15::uuid[])
      ON CONFLICT DO NOTHING
      RETURNING ${COLUMNS}`,
     [
@@ -126,6 +134,9 @@ export async function insertInvitation(client: PoolClient, input: InsertInvitati
       input.ttlHours,
       input.invitedUserId,
       input.invitedBy,
+      input.kind === 'partner' ? input.scopeId : null,
+      input.companion?.caFirmId ?? null,
+      input.companion?.roleIds ?? [],
     ],
   );
   return rows[0] ? toRow(rows[0]) : null;

@@ -183,3 +183,34 @@ export const accountingLedgerDefaults = pgTable(
   },
   (table) => [uniqueIndex('accounting_ledger_defaults_pkey_typing').on(table.companyId, table.key)],
 );
+
+/**
+ * T-2001: one row per close of a financial year. Typing only; `0042_year_end_closings.sql` is the source of truth (one live
+ * close per year, forced RLS, and a trigger that allows no change but the reopen fields).
+ */
+export const financialYearClosings = pgTable(
+  'financial_year_closings',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    companyId: uuid('company_id').notNull(),
+    financialYearId: uuid('financial_year_id').notNull(),
+    status: text('status').notNull().default('closed'),
+    entityType: text('entity_type').notNull(),
+    netProfit: numeric('net_profit', { precision: 18, scale: 2 }).notNull(),
+    closingStock: numeric('closing_stock', { precision: 18, scale: 2 }).notNull(),
+    transferVoucherId: uuid('transfer_voucher_id').references(() => vouchers.id),
+    appropriation: jsonb('appropriation').notNull(),
+    acknowledgedWarnings: jsonb('acknowledged_warnings').notNull(),
+    snapshot: jsonb('snapshot').notNull(),
+    snapshotHash: text('snapshot_hash').notNull(),
+    lockBeforeClose: date('lock_before_close'),
+    lockAfterClose: date('lock_after_close').notNull(),
+    note: text('note'),
+    closedBy: uuid('closed_by').notNull().references(() => users.id),
+    closedAt: timestamp('closed_at', { withTimezone: true }).notNull().defaultNow(),
+    reopenedBy: uuid('reopened_by').references(() => users.id),
+    reopenedAt: timestamp('reopened_at', { withTimezone: true }),
+    reopenReason: text('reopen_reason'),
+  },
+  (table) => [uniqueIndex('financial_year_closings_one_closed').on(table.companyId, table.financialYearId).where(sql`${table.status} = 'closed'`)],
+);

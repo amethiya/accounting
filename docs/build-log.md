@@ -993,7 +993,33 @@ Append with: `echo "$(date '+%Y-%m-%d %H:%M') | T-XXXX | backend-dev | build-sta
 2026-10-29 15:06 | T-4712 | reviewer | review-PASS | ACs 1-7 walked in code; D2 writers record entityId=header.id on all 6 pages; web lint (registry 0 issues), shared lint/typecheck, web build, i18n:check green; no live check (PO rule 2026-10-28)
 2026-10-29 | M0.4 | commit-agent | committed a7e23cf | step 47 done
 2026-10-29 | M0.4 | commit-agent | big-decisions-pending-sync | Q-AUD-01 (#72), Q-AUD-02 (#73)
+2026-12-23 13:10 | T-1915 | frontend-dev | build-done | practice GST status board; typecheck, lint (registry 0 issues), build, i18n:check green; API filters checked live; no browser check (PO rule 2026-10-29); no reviewer verdict yet
+2026-12-23 13:24 | T-1915 | test-engineer | tests-added | 17 API unit tests, 13 web component tests, all passing (PO asked for tests 2026-12-23)
+2026-12-23 13:25 | T-2601 | builder | build-done | alerts API, worker, migration 0045, web bell/list/choices; live API checks on demo data; new unit, integration and web tests pass; lint, typecheck, build, i18n:check, registry 0 issues; no browser check (PO rule); not reviewed yet
+2026-12-23 | T-2601 | orchestrator | build-done | migration 0051, modules/documents; lint/typecheck ok; scripts/dev/company-files.sh passes on a scratch stack; client-request files re-checked after moving sniffAttachment
+2026-12-23 | T-2601 | orchestrator | build-done | web Files page; lint/typecheck/build/i18n:check/registry and the page's own tests pass; no browser check (PO rule 2026-10-29); no reviewer verdict yet
+2026-12-23 | T-2601 | orchestrator | big-decisions-pending-sync | Q-VLT-01 (#74)
+2026-12-23 13:24 | T-2601 | orchestrator | tests-done | server: files-t2601 (20), rbac-matrix-files (96), file-signature (11); web: FilesPage + file rules (22); all pass on a scratch stack
 2026-12-23 | T-5301 | main-session | build-done | migration 0053; API run live on scratch data (levels, bands, direct-post block, bulk, return); web lint/typecheck/i18n:check/registry; no browser check (PO rule); tests: approval-rules.test.ts (13), ManageApprovalRules.test.tsx (5), pendingLevel.test.ts (2)
 2026-12-23 | M20 | main-session | big-decisions-pending-sync | Q-APR-01
+2026-12-23 | T-2701 | backend-dev | build-done | lint/typecheck/build/i18n:check/registry pass; live: printed codes decoded, amount = balance due; no code on paid, cancelled, quotation or without a UPI ID
+2026-12-23 | T-2702 | backend-dev | build-done | live: link, PDF, email, expiry, switch-off, suspended company, cross-company 404, auditor 403, per-link limit; web screens checked in code only (PO rule 2026-10-29)
+2026-12-23 | T-2701, T-2702 | test-engineer | tests-added | shared, API (unit and live) and web tests pass; no other test newly fails except 6 rbac-matrix-partition-coverage cases (one per new route, as for every route since M2)
+2026-12-23 | T-2001 | project-thread | build-done | year-end schema, checklist API; live-checked with curl on a scratch stack; api typecheck and lint pass
+2026-12-23 | T-2002 | project-thread | build-done | close, reopen, carry-forward; live-checked with curl on a scratch stack; api typecheck and lint pass
+2026-12-23 | T-2003 | project-thread | build-done | module checks; live-checked with curl on a scratch stack; api typecheck and lint pass
+2026-12-23 | T-2004 | project-thread | build-done | statement category and interest summaries; live-checked with curl on a scratch stack; api typecheck and lint pass
+2026-12-23 | T-2005 | project-thread | build-done | ITR working papers workbook; live-checked with curl on a scratch stack; api typecheck and lint pass
+2026-12-23 | T-2006 | project-thread | build-done | practice year-end board API; live-checked with curl on a scratch stack; api typecheck and lint pass
+2026-12-23 | T-2011 | project-thread | build-done | web year-end wizard; ACs walked in code; web lint (registry 0 issues), typecheck, build, i18n:check pass; no browser check (PO rule 2026-10-29)
+2026-12-23 | T-2012 | project-thread | build-done | web ITR page and two reports; ACs walked in code; web lint (registry 0 issues), typecheck, build, i18n:check pass; no browser check (PO rule 2026-10-29)
+2026-12-23 | T-2013 | project-thread | build-done | web practice year-end board; ACs walked in code; web lint (registry 0 issues), typecheck, build, i18n:check pass; no browser check (PO rule 2026-10-29)
+2026-12-23 | T-2001..T-2013 | project-thread | tests-pass | bhagyesh asked for tests: API 36 (2 unit files, tests/integration/year-end-lifecycle.test.ts, also run on a freshly migrated and seeded database), web 22 (shares, YearEndPage, ItrPackPage, PracticeYearEndPage in jsdom); eslint and typecheck pass
+2026-12-23 | T-2601..T-2613 | project-thread | build-done | firm tasks, repeating work, every-client list, API + web; lint, typecheck, build, i18n:check, registry and new tests pass; no reviewer pass, no browser check
+2026-12-23 | M44 | project thread | build-done | onboarding, partner admin pages, partner people, bulk clients; migration 0048 applied, reverted and re-applied; API tests 233/233, admin 17/17, web 2/2 new tests pass; lint/typecheck/i18n:check/registry pass; no browser check
+2026-12-23 | T-5201 | build-done | typecheck/lint/i18n:check/tests (21, 7 of them live against a seeded API) and Android+iOS bundles pass; not run on a real phone; reviewer pass pending
+2026-12-23 | T-5001..T-5003 | build | build-done | site 34 tests, admin 5, API 34, shared 6 pass; lint/typecheck/build/i18n:check pass; browser check approved by PO for this site
+2026-12-23 | T-4901 | backend | build-done | migration 0049, modules/tds; typecheck, lint, live API checks and integration tests pass
+2026-12-23 | T-4902 | frontend | build-done | /tds screens; typecheck, lint, build, i18n:check, registry check and screen tests pass; no browser check (PO rule); no reviewer verdict yet
 2026-12-23 | T-5302 | main-session | build-done | migration 0054 (down + up run in one transaction); tests: budgets.test.ts (13), BudgetForm.test.tsx (4), entryForm.costCentre.test.ts (2); web and api typecheck/lint, i18n:check, registry; no browser check (PO rule)
 2026-12-23 | T-5303 | main-session | build-done | migration 0055 (down + up run in one transaction); tests: consolidation.test.ts (16), consolidation.combine.test.ts (4), GroupStatement (5), CompanyGroupForm (4), GroupAdjustments (3); typecheck/lint, web build, i18n:check, registry; no browser check (PO rule)

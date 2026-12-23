@@ -3,6 +3,8 @@ import {
   accessList,
   accessListQuery,
   accessParams,
+  bulkClientsBody,
+  bulkClientsResult,
   companyIdPathParams,
   createClientBody,
   engagement,
@@ -53,6 +55,21 @@ export const tenancyEngagementRoutes: FastifyPluginAsyncZod = async (app) => {
       },
     },
     controller.createClient,
+  );
+
+  app.post(
+    '/ca-firms/:firmId/clients/bulk',
+    {
+      config: { requiredPermission: 'company.create' },
+      schema: {
+        tags: ['practice'],
+        summary: 'Check, then create, many client companies at once (all or none)',
+        params: firmIdParams,
+        body: bulkClientsBody,
+        response: { 200: bulkClientsResult },
+      },
+    },
+    controller.bulkCreateClients,
   );
 
   app.post(

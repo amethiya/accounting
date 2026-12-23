@@ -125,7 +125,13 @@ export type GstDriftView = z.infer<typeof gstDriftView>;
 
 // ----------------------------------------------------------------------------------- practice board
 
-export const PRACTICE_GST_STATUS_FILTERS = ['pending', 'prepared', 'filed', 'overdue'] as const;
+/**
+ * `pending` = a return still open, `prepared` = a return prepared, `filed` = every return filed, `overdue` = a return past due.
+ * The rest (T-1915) match the `summary` counts one to one, so a tile lists exactly the clients it counts:
+ * `unfiled` (open or prepared), `gstr1_filed`, `gstr3b_filed`, `not_registered`.
+ */
+export const PRACTICE_GST_STATUS_FILTERS = ['pending', 'prepared', 'filed', 'overdue', 'unfiled', 'gstr1_filed', 'gstr3b_filed', 'not_registered'] as const;
+export type PracticeGstStatusFilter = (typeof PRACTICE_GST_STATUS_FILTERS)[number];
 
 export const practiceGstStatusQuery = z.object({
   /** `YYYY-MM` or `YYYY-Qn`; default the previous month (the return currently being filed). */

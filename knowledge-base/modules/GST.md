@@ -35,7 +35,7 @@ The PRD itself flags these as current-as-of-mid-2026 and subject to change by no
 - **Rules from data:** platform GST rules and UQC codes are managed in the Admin Portal (`/gst-rules`, [[Admin Portal Core]]); per-company settings, rate classifications and unit mappings in the user portal. Nothing is hard-coded (HANDOFF §9 rule 5).
 - **Tables:** `gst_rules`, `gst_uqc_codes`, `gst_company_settings`, `gst_rate_classifications`, `gst_unit_mappings`, `gst_2b_uploads`, `gst_2b_rows`, `gst_itc_decisions`, `gst_return_periods`, `gst_return_period_events`.
 - **Cross-module calls (real):** `sales.gst.*`, `purchase.gst.*` and `expenses.gst.*` repositories/services supply outward and inward tax lines to `modules/gst`; the Practice board read (`GET /practice/gst/status`) serves [[Practice Access]] clients.
-- **Phase 2 (PO deferral):** practice GST status board web screen (T-1915). Not built: amendment tables, Table 11 advances, interest and late fee, IFF, GSTR-3B JSON, composition scheme. e-invoice, e-way bill and GSP fetch are out of scope ([[Excluded Scope]]); the PRD text above describes them for context only.
+- **Practice GST status board (T-1915, built 2026-12-23, awaiting review):** web `/practice/gst`, plus a card on the practice home. Not built: amendment tables, Table 11 advances, interest and late fee, IFF, GSTR-3B JSON, composition scheme. e-invoice, e-way bill and GSP fetch are out of scope ([[Excluded Scope]]); the PRD text above describes them for context only.
 - Q-GST-13 to Q-GST-19 are big decisions built on recommendation, pending PO.
 
 **Lives in:** `Backend/api/src/modules/gst`; parser `Backend/parser/app/gstr2b`; web `Frontend/web/src/pages/gst*`; admin `Frontend/admin/src/pages/platform/GstRulesPage.tsx`
@@ -46,6 +46,6 @@ The PRD itself flags these as current-as-of-mid-2026 and subject to change by no
 
 **Permission module key:** `gst` (`view|create|edit|approve|export|print|delete`)
 
-**Status:** Done (E2E), reviewer PASS 2026-10-29 (T-1901–T-1909, T-1911–T-1914, T-1916); T-1915 is Phase 2. Feature story: `docs/features/gst-working-data/v2.md`.
+**Status:** Done (E2E), reviewer PASS 2026-10-29 (T-1901–T-1909, T-1911–T-1914, T-1916); T-1915 built 2026-12-23, awaiting review. Feature story: `docs/features/gst-working-data/v2.md`.
 
 **Portal:** User Portal (company and practice) + Admin Portal

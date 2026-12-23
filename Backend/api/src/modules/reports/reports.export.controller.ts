@@ -7,7 +7,7 @@ import type { ExportFamily } from './reports.export.service.js';
 import { HTTP_STATUS } from '../../common/http.js';
 
 /** HTTP translation only (T-1702). The family comes from the route, never the client; the company from the session. */
-function send(reply: FastifyReply, file: exportService.ExportFile): FastifyReply {
+export function send(reply: FastifyReply, file: exportService.ExportFile): FastifyReply {
   return reply
     .status(HTTP_STATUS.OK)
     .header('Content-Type', file.contentType)

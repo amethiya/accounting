@@ -336,7 +336,7 @@ user_role_assignments    (user_id, role_id, scope_type, scope_id)
 
 ### 5.2 Permission keys
 `<module>.<action>`, actions ∈ `view | create | edit | delete | approve | export | print | share`.
-Modules: `company, users, roles, masters, sales, purchase, banking, statement, accounting, inventory, expenses, gst, einvoice, ewaybill, reports, tasks, imports, exports, plans, branding, audit, settings, budgets` (`budgets` added by M21, Q-ROLE-05).
+Modules: `company, users, roles, masters, sales, purchase, banking, statement, accounting, inventory, expenses, gst, tds, einvoice, ewaybill, reports, tasks, imports, exports, plans, branding, audit, settings, budgets` (`budgets` added by M21, Q-ROLE-05).
 Seed every valid combination. **Permission keys are a contract shared with the frontend** — do not rename unilaterally.
 
 ### 5.3 The 16 system roles

@@ -297,6 +297,62 @@
       "breakpoints": true
     },
     {
+      "idx": 42,
+      "version": "7",
+      "when": 1787483700042,
+      "tag": "0042_year_end_closings",
+      "breakpoints": true
+    },
+    {
+      "idx": 43,
+      "version": "7",
+      "when": 1787483700043,
+      "tag": "0043_book_imports",
+      "breakpoints": true
+    },
+    {
+      "idx": 45,
+      "version": "7",
+      "when": 1787483700045,
+      "tag": "0045_notifications",
+      "breakpoints": true
+    },
+    {
+      "idx": 47,
+      "version": "7",
+      "when": 1787483700047,
+      "tag": "0047_firm_tasks",
+      "breakpoints": true
+    },
+    {
+      "idx": 48,
+      "version": "7",
+      "when": 1787483700048,
+      "tag": "0048_partner_onboarding",
+      "breakpoints": true
+    },
+    {
+      "idx": 49,
+      "version": "7",
+      "when": 1787483700049,
+      "tag": "0049_tds_tcs",
+      "breakpoints": true
+    },
+    {
+      "idx": 50,
+      "version": "7",
+      "when": 1787483700050,
+      "tag": "0050_invoice_sharing",
+      "breakpoints": true
+    },
+    {
+      "idx": 51,
+      "version": "7",
+      "when": 1787483700051,
+      "tag": "0051_document_files",
+      "breakpoints": true
+    },
+    {
       "idx": 53,
       "version": "7",
       "when": 1787483700053,
@@ -315,6 +371,20 @@
       "version": "7",
       "when": 1787483700055,
       "tag": "0055_company_groups",
+      "breakpoints": true
+    },
+    {
+      "idx": 58,
+      "version": "7",
+      "when": 1787483700058,
+      "tag": "0058_fixed_assets",
+      "breakpoints": true
+    },
+    {
+      "idx": 67,
+      "version": "7",
+      "when": 1787483700067,
+      "tag": "0067_website_leads",
       "breakpoints": true
     }
   ]

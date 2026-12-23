@@ -176,6 +176,11 @@
       },
       "loadFailed": "{{label}} लोड नहीं हो सका।",
       "retry": "फिर कोशिश करें"
+    },
+    "gst": {
+      "label": "GST में देर",
+      "hint_one": "{{period}} के लिए {{count}} क्लाइंट का दाखिल करना बाकी",
+      "hint_other": "{{period}} के लिए {{count}} क्लाइंट का दाखिल करना बाकी"
     }
   },
   "noContext": {
