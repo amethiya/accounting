@@ -18,8 +18,7 @@ import { useListQueryParams } from '../../shared/hooks/useListQueryParams.js';
 import { usePickedOptions } from '../../shared/hooks/usePickedOptions.js';
 import { enumLabel, useSalesTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
-import { tablePages } from '../../shared/lib/tablePages.js';
-import { Button, DataTable, EmptyState, ReportErrorState, PageSkeleton } from '../../shared/ui/index.js';
+import { Button, DataTable, EmptyState, PageSkeleton, ReportErrorState, tablePages } from '../../shared/ui/index.js';
 import type { FilterField } from '../../shared/ui/index.js';
 
 const STATUSES = ['active', 'paused', 'ended'] as const;

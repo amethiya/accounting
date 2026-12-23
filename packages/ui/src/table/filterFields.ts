@@ -19,7 +19,8 @@ interface FieldBase {
 }
 
 export type FilterField =
-  | (FieldBase & { type: 'text' | 'date' })
+  | (FieldBase & { type: 'text' })
+  | (FieldBase & { type: 'date'; max?: string | undefined })
   /** `on` is the value of a tick; default `"true"`. */
   | (FieldBase & { type: 'checkbox'; on?: string | undefined })
   /** One choice. The first line of the list, "Any" unless `placeholder` says otherwise, means no filter. */

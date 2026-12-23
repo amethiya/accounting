@@ -8,7 +8,7 @@ import { usePermission } from '../../shared/hooks/usePermission.js';
 import { translateApiError, useAppTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
 import { useSessionStore } from '../../shared/model/session.store.js';
-import { Alert, Button, DataTable, EmptyState, FilterBar, PageContainer, PageHeader, Pagination } from '../../shared/ui/index.js';
+import { Alert, Button, DataTable, EmptyState, PageContainer, PageHeader, tablePages } from '../../shared/ui/index.js';
 import type { DataTableProps } from '../../shared/ui/index.js';
 
 type Columns = DataTableProps<PartnerSummary>['columns'];
@@ -91,7 +91,23 @@ export function PartnerListPage() {
     <PageContainer width="wide">
       {header}
       {query.data && !canOnboard ? <Alert tone="info" title={t('list.cannotAdd')} description={t('list.cannotAddHint')} /> : null}
-      <FilterBar
+      <DataTable<PartnerSummary>
+        tableId="admin-partners"
+        columns={columns}
+        data={query.data?.data ?? []}
+        loading={query.isLoading}
+        error={
+          query.isError ? (
+            <>
+              <Alert tone="danger" title={t('loadFailed')} description={translateApiError(query.error)} />
+              <div>
+                <Button variant="secondary" onClick={() => void query.refetch()}>
+                  {t('retry')}
+                </Button>
+              </div>
+            </>
+          ) : undefined
+        }
         search={{
           value: search,
           onChange: (value) => {
@@ -100,51 +116,26 @@ export function PartnerListPage() {
           },
           placeholder: t('list.search'),
         }}
+        pagination={tablePages(query.data, {
+          page,
+          pageSize,
+          setPage,
+          setPageSize: (size) => {
+            setPageSize(size);
+            setPage(1);
+          },
+        })}
+        getRowId={(p) => p.id}
+        onRowClick={(p) => navigate(`/partners/${p.id}`)}
+        maxHeight="none"
+        emptyState={
+          q.trim() !== '' ? (
+            <EmptyState variant="search" icon={SearchX} title={t('list.noMatch')} description={t('list.noMatchHint')} />
+          ) : (
+            <EmptyState variant="inline" icon={Handshake} title={t('list.empty')} description={t('list.emptyHint')} />
+          )
+        }
       />
-      {query.isError ? (
-        <>
-          <Alert tone="danger" title={t('loadFailed')} description={translateApiError(query.error)} />
-          <div>
-            <Button variant="secondary" onClick={() => void query.refetch()}>
-              {t('retry')}
-            </Button>
-          </div>
-        </>
-      ) : (
-        <>
-          <DataTable<PartnerSummary>
-            tableId="admin-partners"
-            columns={columns}
-            data={query.data?.data ?? []}
-            loading={query.isLoading}
-            sort={null}
-            onSortChange={() => undefined}
-            getRowId={(p) => p.id}
-            onRowClick={(p) => navigate(`/partners/${p.id}`)}
-            maxHeight="none"
-            emptyState={
-              q.trim() !== '' ? (
-                <EmptyState variant="search" icon={SearchX} title={t('list.noMatch')} description={t('list.noMatchHint')} />
-              ) : (
-                <EmptyState variant="inline" icon={Handshake} title={t('list.empty')} description={t('list.emptyHint')} />
-              )
-            }
-          />
-          {query.data && query.data.total > pageSize ? (
-            <Pagination
-              page={query.data.page}
-              pageSize={query.data.pageSize}
-              total={query.data.total}
-              totalPages={query.data.totalPages}
-              onPageChange={setPage}
-              onPageSizeChange={(size) => {
-                setPageSize(size);
-                setPage(1);
-              }}
-            />
-          ) : null}
-        </>
-      )}
     </PageContainer>
   );
 }

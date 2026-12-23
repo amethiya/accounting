@@ -13,7 +13,7 @@ import {
 } from '../../entities/gst/index.js';
 import { ExportGstReturnMenu } from '../../features/export-gst-return/index.js';
 import { htmlLang, useGstTranslation } from '../../shared/i18n/index.js';
-import { ApiErrorState, FadeIn, FilterBar, PageHeader, Skeleton } from '../../shared/ui/index.js';
+import { ApiErrorState, FadeIn, PageHeader, Skeleton, TableToolbar } from '../../shared/ui/index.js';
 import { Gstr1SectionTable, HsnSplitToggle, filterHsnRows } from '../../widgets/gstr1-section-table/index.js';
 import type { HsnSplitFilter } from '../../widgets/gstr1-section-table/index.js';
 
@@ -93,12 +93,11 @@ export function HsnSummaryPage() {
                 {t('gst:hsn.openInGstr1')}
               </Link>
             </p>
-            <FilterBar
+            <TableToolbar
               search={{ value: prefix, onChange: (v) => setPrefix(v.replace(/\D/g, '')), placeholder: t('gst:hsn.filter') }}
-              {...(data ? { resultCount: t('gst:hsn.count', { count: filterHsnRows(data.rows, split, prefix).length }) } : {})}
-            >
-              {showSplit ? <HsnSplitToggle value={split} onChange={setSplit} /> : null}
-            </FilterBar>
+              start={showSplit ? <HsnSplitToggle value={split} onChange={setSplit} /> : null}
+              resultCount={data ? t('gst:hsn.count', { count: filterHsnRows(data.rows, split, prefix).length }) : undefined}
+            />
             {query.isError ? (
               <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('gst:what')} />
             ) : (

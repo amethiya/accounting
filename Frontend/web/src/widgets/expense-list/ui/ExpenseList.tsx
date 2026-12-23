@@ -32,8 +32,7 @@ import { usePickedOptions } from '../../../shared/hooks/usePickedOptions.js';
 import { enumLabel, useExpensesTranslation } from '../../../shared/i18n/index.js';
 import { formatDate } from '../../../shared/lib/dates.js';
 import { formatMoney, sumMoney } from '../../../shared/lib/money.js';
-import { tablePages } from '../../../shared/lib/tablePages.js';
-import { Button, Can, DataTable, EmptyState, ReportErrorState, rowChangedClass, rowSettledClass } from '../../../shared/ui/index.js';
+import { Button, Can, DataTable, EmptyState, ReportErrorState, rowChangedClass, rowSettledClass, tablePages } from '../../../shared/ui/index.js';
 import type { FilterField } from '../../../shared/ui/index.js';
 
 /**

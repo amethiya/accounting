@@ -10,8 +10,7 @@ import { useListQueryParams } from '../../shared/hooks/useListQueryParams.js';
 import { enumLabel, useReviewTranslation } from '../../shared/i18n/index.js';
 import { isIsoDate } from '../../shared/lib/dates.js';
 import { formatMoney, sumMoney } from '../../shared/lib/money.js';
-import { tablePages } from '../../shared/lib/tablePages.js';
-import { Button, Can, DataTable, EmptyState, ReportErrorState, rowChangedClass, rowSettledClass, SegmentedControl } from '../../shared/ui/index.js';
+import { Button, Can, DataTable, EmptyState, ReportErrorState, rowChangedClass, rowSettledClass, SegmentedControl, tablePages } from '../../shared/ui/index.js';
 import type { FilterField } from '../../shared/ui/index.js';
 
 const SORT_KEYS = ['date', 'number', 'createdAt'] as const;

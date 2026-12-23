@@ -44,7 +44,6 @@ import {
 } from "../../../shared/i18n/index.js";
 import { formatDate } from "../../../shared/lib/dates.js";
 import { formatMoney, sumMoney } from "../../../shared/lib/money.js";
-import { tablePages } from "../../../shared/lib/tablePages.js";
 import { useSessionStore } from "../../../shared/model/session.store.js";
 import {
   Button,
@@ -53,6 +52,7 @@ import {
   EmptyState,
   ReportErrorState,
   SegmentedControl,
+  tablePages,
 } from "../../../shared/ui/index.js";
 import type { FilterField } from "../../../shared/ui/index.js";
 

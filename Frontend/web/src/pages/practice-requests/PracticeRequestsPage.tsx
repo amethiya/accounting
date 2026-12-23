@@ -1,7 +1,7 @@
 import { CLIENT_REQUEST_KINDS } from '@books/shared';
 import type { ClientRequestKind, PracticeClientRequestRow } from '@books/shared';
 import type { ColumnDef } from '@tanstack/react-table';
-import { CheckCheck, ChevronDown, Clock, Hourglass, MessagesSquare, Paperclip } from 'lucide-react';
+import { CheckCheck, Clock, Hourglass, MessagesSquare, Paperclip } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 
@@ -23,20 +23,14 @@ import { formatRelative } from '../../shared/lib/relativeTime.js';
 import {
   ApiErrorState,
   Button,
-  Checkbox,
-  Combobox,
   DataTable,
   EmptyState,
-  FilterBar,
   PageContainer,
   PageHeader,
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-  Select,
   StatCard,
   StatusChip,
 } from '../../shared/ui/index.js';
+import type { FilterField } from '../../shared/ui/index.js';
 
 type WaitingFilter = 'all' | 'practice' | 'client';
 const WAITING_VALUES: readonly WaitingFilter[] = ['all', 'practice', 'client'];
@@ -48,31 +42,6 @@ export interface PracticeRequestNavState {
   queue?: { companyId: string; id: string }[];
   /** The list's own query string, so the back link returns to the same filter. */
   from?: string;
-}
-
-/** The kind filter: a popover of checkboxes (a request has one kind, so any ticked kind matches). */
-function KindFilter({ value, onChange }: { value: readonly ClientRequestKind[]; onChange: (next: ClientRequestKind[]) => void }) {
-  const { t } = useRequestsTranslation();
-  return (
-    <Popover>
-      <PopoverTrigger asChild>
-        <Button type="button" variant="outline" aria-label={t('requests:filters.kind')}>
-          {value.length > 0 ? t('requests:filters.kindCount', { count: value.length }) : t('requests:filters.kind')}
-          <ChevronDown aria-hidden="true" className="h-4 w-4" />
-        </Button>
-      </PopoverTrigger>
-      <PopoverContent align="start" className="flex w-60 flex-col gap-1 p-2">
-        {CLIENT_REQUEST_KINDS.map((kind) => (
-          <Checkbox
-            key={kind}
-            checked={value.includes(kind)}
-            onChange={(e) => onChange(e.target.checked ? [...value, kind] : value.filter((k) => k !== kind))}
-            label={enumLabel(t, 'clientRequestKind', kind)}
-          />
-        ))}
-      </PopoverContent>
-    </Popover>
-  );
 }
 
 const ACTIVE_CARD = 'ring-2 ring-primary';
@@ -166,7 +135,6 @@ export function PracticeRequestsPage() {
       })),
     [clients, t],
   );
-  const waitingOptions = WAITING_VALUES.map((value) => ({ value, label: t(`requests:practice.filters.waiting.${value}`) }));
 
   const filtering = search !== '' || kinds.length > 0 || overdue || clientId !== null;
   const clearAll = () => {
@@ -176,18 +144,9 @@ export function PracticeRequestsPage() {
       next.delete('kind');
       next.delete('overdue');
       next.delete('client');
+      next.set('waitingOn', 'all');
     });
   };
-  const clientName = (id: string) => clients.find((c) => c.companyId === id)?.name ?? t('requests:practice.filters.clientUnknown');
-  const chips = [
-    ...(clientId ? [{ key: 'client', label: clientName(clientId), onRemove: () => patch((next) => next.delete('client')) }] : []),
-    ...kinds.map((kind) => ({
-      key: `kind-${kind}`,
-      label: enumLabel(t, 'clientRequestKind', kind),
-      onRemove: () => patch((next) => (kinds.length > 1 ? next.set('kind', kinds.filter((k) => k !== kind).join(',')) : next.delete('kind'))),
-    })),
-    ...(overdue ? [{ key: 'overdue', label: t('requests:filters.overdue'), onRemove: () => patch((next) => next.delete('overdue')) }] : []),
-  ];
 
   const open = (row: PracticeClientRequestRow) => {
     const state: PracticeRequestNavState = {
@@ -288,6 +247,41 @@ export function PracticeRequestsPage() {
     <EmptyState icon={MessagesSquare} title={t('requests:practice.empty.all')} description={t('requests:practice.empty.allHint')} />
   );
 
+  const filterFields: FilterField[] = [
+    {
+      type: 'combobox',
+      name: 'client',
+      label: t('requests:practice.filters.client'),
+      placeholder: t('requests:practice.filters.clientPlaceholder'),
+      options: clientOptions,
+      loading: facet.isLoading,
+      emptyText: t('requests:practice.filters.clientEmpty'),
+    },
+    {
+      type: 'select',
+      name: 'waitingOn',
+      label: t('requests:practice.filters.waitingLabel'),
+      placeholder: t('requests:practice.filters.waiting.all'),
+      options: (['practice', 'client'] as const).map((value) => ({ value, label: t(`requests:practice.filters.waiting.${value}`) })),
+    },
+    {
+      type: 'multiselect',
+      name: 'kind',
+      label: t('requests:filters.kind'),
+      options: CLIENT_REQUEST_KINDS.map((kind) => ({ value: kind, label: enumLabel(t, 'clientRequestKind', kind) })),
+    },
+    { type: 'checkbox', name: 'overdue', on: '1', label: t('requests:filters.overdue') },
+  ];
+  const applyFilters = (values: Record<string, string | null>) =>
+    patch((next) => {
+      for (const [name, value] of Object.entries(values)) {
+        if (value) next.set(name, value);
+        // The address must say "all": without it the page opens on what clients have answered.
+        else if (name === 'waitingOn') next.set(name, 'all');
+        else next.delete(name);
+      }
+    });
+
   return (
     <PageContainer width="wide">
       <PageHeader
@@ -335,74 +329,45 @@ export function PracticeRequestsPage() {
         />
       </div>
 
-      <FilterBar
-        search={{ value: searchText, onChange: setSearchText, placeholder: t('requests:filters.searchPlaceholder') }}
-        chips={chips}
-        onClearAll={clearAll}
-        resultCount={!loading && !list.error ? t('requests:filters.results', { count: list.total }) : undefined}
-      >
-        <div className="w-60">
-          <Combobox
-            aria-label={t('requests:practice.filters.client')}
-            options={clientOptions}
-            value={clientId}
-            clearable
-            loading={facet.isLoading}
-            placeholder={t('requests:practice.filters.clientPlaceholder')}
-            emptyText={t('requests:practice.filters.clientEmpty')}
-            onValueChange={(next) => patch((p) => (next ? p.set('client', next) : p.delete('client')))}
-          />
-        </div>
-        <div className="w-52">
-          <Select
-            aria-label={t('requests:practice.filters.waitingLabel')}
-            options={waitingOptions}
-            value={overdue ? 'all' : waitingOn}
-            onValueChange={(value) =>
-              patch((p) => {
-                p.set('waitingOn', value);
-                p.delete('overdue');
-              })
-            }
-          />
-        </div>
-        <KindFilter value={kinds} onChange={(next) => patch((p) => (next.length > 0 ? p.set('kind', next.join(',')) : p.delete('kind')))} />
-        <Checkbox checked={overdue} onChange={(e) => patch((p) => (e.target.checked ? p.set('overdue', '1') : p.delete('overdue')))} label={t('requests:filters.overdue')} />
-      </FilterBar>
       {facet.data?.truncated ? <p className="text-xs text-text-muted">{t('requests:practice.filters.truncated')}</p> : null}
-
-      {list.error ? (
-        <ApiErrorState error={list.error} onRetry={() => void list.refetch()} what={t('requests:what')} />
-      ) : (
-        <div className="flex flex-col gap-2">
-          <div>
-            <DataTable
-              tableId="practice.requests.list"
-              density="compact"
-              columns={columns}
-              data={list.rows}
-              loading={loading}
-              sort={null}
-              onSortChange={() => undefined}
-              getRowId={(row) => row.id}
-              onRowClick={open}
-              emptyState={empty}
-            />
+      <div className="flex flex-col gap-2">
+        <DataTable
+          tableId="practice.requests.list"
+          density="compact"
+          columns={columns}
+          data={list.rows}
+          loading={loading}
+          getRowId={(row) => row.id}
+          onRowClick={open}
+          error={list.error ? <ApiErrorState error={list.error} onRetry={() => void list.refetch()} what={t('requests:what')} /> : undefined}
+          search={{ value: searchText, onChange: setSearchText, placeholder: t('requests:filters.searchPlaceholder') }}
+          filters={{
+            fields: filterFields,
+            values: {
+              client: clientId ?? undefined,
+              waitingOn: waitingOn === 'all' ? undefined : waitingOn,
+              kind: kinds.join(','),
+              overdue: overdue ? '1' : undefined,
+            },
+            onApply: applyFilters,
+            onClear: clearAll,
+          }}
+          resultCount={!loading && !list.error ? t('requests:filters.results', { count: list.total }) : undefined}
+          emptyState={empty}
+        />
+        {!loading && !list.error && list.rows.length > 0 ? (
+          <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-text-muted">
+            <span aria-live="polite">{t('requests:table.loaded', { count: list.rows.length })}</span>
+            {list.hasNextPage ? (
+              <Button type="button" variant="outline" size="sm" loading={list.isFetchingNextPage} onClick={() => void list.fetchNextPage()}>
+                {t('requests:table.loadMore')}
+              </Button>
+            ) : (
+              <span>{t('requests:table.end')}</span>
+            )}
           </div>
-          {!loading && list.rows.length > 0 ? (
-            <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-text-muted">
-              <span aria-live="polite">{t('requests:table.loaded', { count: list.rows.length })}</span>
-              {list.hasNextPage ? (
-                <Button type="button" variant="outline" size="sm" loading={list.isFetchingNextPage} onClick={() => void list.fetchNextPage()}>
-                  {t('requests:table.loadMore')}
-                </Button>
-              ) : (
-                <span>{t('requests:table.end')}</span>
-              )}
-            </div>
-          ) : null}
-        </div>
-      )}
+        ) : null}
+      </div>
     </PageContainer>
   );
 }

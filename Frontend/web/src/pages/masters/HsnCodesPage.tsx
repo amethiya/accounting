@@ -10,7 +10,8 @@ import { useListQueryParams } from '../../shared/hooks/useListQueryParams.js';
 import { usePanelParam } from '../../shared/hooks/usePanelParam.js';
 import { useMastersTranslation } from '../../shared/i18n/index.js';
 import { withDefined } from '../../shared/lib/optional-props.js';
-import { Alert, SegmentedControl } from '../../shared/ui/index.js';
+import { Alert } from '../../shared/ui/index.js';
+import type { FilterField } from '../../shared/ui/index.js';
 import { MasterDetailPanel } from '../../widgets/master-detail-panel/index.js';
 import { MastersListView } from '../../widgets/masters-list/index.js';
 
@@ -26,10 +27,15 @@ export function HsnCodesPage() {
   const taxRateIndex = useMemo(() => buildTaxRateIndex(taxRates), [taxRates]);
   const resolveLabel = useMemo(() => (id: string | null) => resolveTaxRateLabel(id, taxRateIndex), [taxRateIndex]);
 
-  const kindFilterOptions = useMemo(
-    () => [{ value: '', label: t('masters:common.filter.all') }, ...hsnKindOptions(t)],
-    [t],
-  );
+  const filterFields: FilterField[] = [
+    {
+      type: 'select',
+      name: 'kind',
+      label: t('masters:hsnCode.list.filter.kind'),
+      placeholder: t('masters:common.filter.all'),
+      options: hsnKindOptions(t),
+    },
+  ];
   const kindFilterResult = hsnKindEnum.safeParse(listParams.filters.kind);
   const query = {
     page: listParams.page,
@@ -46,7 +52,6 @@ export function HsnCodesPage() {
     () => (list.data?.data ?? []).map((hsnCode) => ({ ...hsnCode, defaultTaxRateLabel: resolveLabel(hsnCode.defaultTaxRateId) })),
     [list.data, resolveLabel],
   );
-  const hasActiveFilters = listParams.search !== '' || listParams.status !== 'all' || Boolean(listParams.filters.kind);
 
   return (
     <>
@@ -63,32 +68,9 @@ export function HsnCodesPage() {
         columns={columns}
         rows={rows}
         getRowId={(row) => row.id}
-        loading={list.isLoading}
-        error={list.error}
-        onRetry={() => void list.refetch()}
-        sort={listParams.sort}
-        onSortChange={listParams.setSort}
-        page={list.data?.page ?? listParams.page}
-        pageSize={list.data?.pageSize ?? listParams.pageSize}
-        total={list.data?.total ?? 0}
-        totalPages={list.data?.totalPages ?? 1}
-        onPageChange={listParams.setPage}
-        onPageSizeChange={listParams.setPageSize}
-        searchInput={listParams.searchInput}
-        onSearchChange={listParams.setSearchInput}
-        committedSearch={listParams.search}
-        status={listParams.status}
-        onStatusChange={listParams.setStatus}
-        filters={
-          <SegmentedControl
-            aria-label={t('masters:hsnCode.list.filter.kind')}
-            options={kindFilterOptions}
-            value={listParams.filters.kind ?? ''}
-            onValueChange={(v) => listParams.setFilter('kind', v || null)}
-          />
-        }
-        hasActiveFilters={hasActiveFilters}
-        onClearFilters={listParams.clearFilters}
+        list={list}
+        params={listParams}
+        filterFields={filterFields}
         onRowClick={(row) => openEdit(row.id)}
         title={t('masters:common.pages.hsnCodes.title')}
         description={t('masters:common.pages.hsnCodes.description')}

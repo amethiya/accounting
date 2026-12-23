@@ -1,12 +1,11 @@
 import type { Paginated } from '@books/shared';
-import { DataTable, EmptyState } from '@books/ui';
+import { DataTable, EmptyState, tablePages } from '@books/ui';
 import type { DataTableProps, FilterFields } from '@books/ui';
 import type { UseQueryResult } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 
 import { ApiErrorState } from './ApiErrorState.js';
 import type { UseListQueryParamsResult } from '../hooks/useListQueryParams.js';
-import { tablePages } from '../lib/tablePages.js';
 
 export interface PlainTableProps<T> extends Pick<DataTableProps<T>, 'columns' | 'loading' | 'error' | 'search' | 'filters' | 'pagination' | 'toolbarStart' | 'toolbarEnd'> {
   tableId: string;
@@ -28,7 +27,9 @@ export function PlainTable<T>({ rows, emptyTitle, emptyBody, emptyAction, onRowC
       getRowId={getRowId ?? ((row) => (row as { id: string }).id)}
       {...(onRowClick ? { onRowClick } : {})}
       {...(totals ? { totals } : {})}
-      emptyState={<EmptyState title={emptyTitle} {...(emptyBody ? { description: emptyBody } : {})} {...(emptyAction ? { action: emptyAction } : {})} />}
+      emptyState={
+        <EmptyState title={emptyTitle} {...(emptyBody ? { description: emptyBody } : {})} {...(emptyAction ? { action: emptyAction } : {})} />
+      }
     />
   );
 }

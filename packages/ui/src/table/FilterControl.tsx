@@ -88,7 +88,7 @@ export function FilterControl({ field, picked, onPick }: FilterControlProps) {
       ) : field.type === 'custom' ? (
         field.render({ id, value, onChange: pick })
       ) : (
-        <Input id={id} type={field.type} value={value ?? ''} placeholder={field.placeholder} onChange={(e) => pick(e.target.value || null)} />
+        <Input id={id} type={field.type} value={value ?? ''} max={field.type === 'date' ? field.max : undefined} placeholder={field.placeholder} onChange={(e) => pick(e.target.value || null)} />
       )}
     </div>
   );

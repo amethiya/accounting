@@ -32,10 +32,8 @@ import { usePickedOptions } from '../../../shared/hooks/usePickedOptions.js';
 import { enumLabel, stateName, useBankingTranslation, useSalesTranslation } from '../../../shared/i18n/index.js';
 import { formatDate, todayIso } from '../../../shared/lib/dates.js';
 import { formatMoney, sumMoney } from '../../../shared/lib/money.js';
-import { tablePages } from '../../../shared/lib/tablePages.js';
-import { Button, DataTable, EmptyState, ReportErrorState, rowChangedClass, rowSettledClass, StatusChip } from '../../../shared/ui/index.js';
+import { Button, DataTable, EmptyState, ReportErrorState, rowChangedClass, rowSettledClass, StatusChip, tablePages } from '../../../shared/ui/index.js';
 import type { FilterField } from '../../../shared/ui/index.js';
-
 
 export interface SalesDocumentListProps {
   /** The document type listed: invoices, or (T-1312) quotations, orders and challans. T-1313 adds its own. */
@@ -241,7 +239,10 @@ export function SalesDocumentList({ type = 'sales_invoice' }: SalesDocumentListP
       label: text.derivedFilter,
       placeholder: text.allDerived,
       options: orderType
-        ? DERIVED_STATUS_VALUES[orderType].map((v) => ({ value: v, label: t(`enums:salesDerivedStatus.${orderType}.${v}` as never) as string }))
+        ? DERIVED_STATUS_VALUES[orderType].map((v) => ({
+            value: v,
+            label: t(`enums:salesDerivedStatus.${orderType}.${v}` as never) as string,
+          }))
         : [],
     },
     {

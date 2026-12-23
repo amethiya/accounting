@@ -16,7 +16,6 @@ import { translateApiError, useFilesTranslation } from '../../shared/i18n/index.
 import { formatDate, formatDateTime } from '../../shared/lib/dates.js';
 import { saveBlob } from '../../shared/lib/download.js';
 import { splitFileSize } from '../../shared/lib/file-size.js';
-import { tablePages } from '../../shared/lib/tablePages.js';
 import {
   ApiErrorState,
   Button,
@@ -24,6 +23,7 @@ import {
   EmptyState,
   PageContainer,
   PageHeader,
+  tablePages,
   toast,
 } from '../../shared/ui/index.js';
 

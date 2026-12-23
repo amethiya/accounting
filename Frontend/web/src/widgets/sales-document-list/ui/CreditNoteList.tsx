@@ -25,8 +25,7 @@ import { usePickedOptions } from '../../../shared/hooks/usePickedOptions.js';
 import { enumLabel, useSalesTranslation } from '../../../shared/i18n/index.js';
 import { formatDate } from '../../../shared/lib/dates.js';
 import { formatMoney, sumMoney } from '../../../shared/lib/money.js';
-import { tablePages } from '../../../shared/lib/tablePages.js';
-import { Button, DataTable, EmptyState, ReportErrorState, rowChangedClass, rowSettledClass } from '../../../shared/ui/index.js';
+import { Button, DataTable, EmptyState, ReportErrorState, rowChangedClass, rowSettledClass, tablePages } from '../../../shared/ui/index.js';
 import type { FilterField } from '../../../shared/ui/index.js';
 
 const KINDS = ['return', 'adjustment'] as const;

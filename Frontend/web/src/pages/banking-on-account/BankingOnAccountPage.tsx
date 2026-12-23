@@ -23,13 +23,13 @@ import { usePickedOptions } from "../../shared/hooks/usePickedOptions.js";
 import { useBankingTranslation } from "../../shared/i18n/index.js";
 import { formatDate } from "../../shared/lib/dates.js";
 import { formatMoney, isPositiveMoney } from "../../shared/lib/money.js";
-import { tablePages } from "../../shared/lib/tablePages.js";
 import {
   Button,
   DataTable,
   EmptyState,
   ReportErrorState,
   StatCard,
+  tablePages,
 } from "../../shared/ui/index.js";
 import type { FilterField } from "../../shared/ui/index.js";
 import {

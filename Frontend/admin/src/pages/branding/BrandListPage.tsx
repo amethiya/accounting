@@ -15,7 +15,6 @@ import {
   Button,
   DataTable,
   EmptyState,
-  FilterBar,
   PageContainer,
   PageHeader,
   SegmentedControl,
@@ -137,51 +136,51 @@ export function BrandListPage() {
   return (
     <PageContainer width="wide">
       {header}
-      <FilterBar search={{ value: search, onChange: setSearch, placeholder: t('branding:list.search') }}>
-        <SegmentedControl
-          aria-label={t('branding:list.statusFilter')}
-          value={status}
-          onValueChange={(v) => setStatus(v as BrandStatusFilter)}
-          options={[
-            { value: 'active', label: t('branding:status.active') },
-            { value: 'archived', label: t('branding:status.archived') },
-          ]}
-        />
-      </FilterBar>
-      {query.isError ? (
-        <>
-          <Alert tone="danger" title={t('branding:loadFailed')} description={translateApiError(query.error)} />
-          <div>
-            <Button variant="secondary" onClick={() => void query.refetch()}>
-              {t('branding:retry')}
-            </Button>
-          </div>
-        </>
-      ) : (
-        <DataTable<BrandListItem>
-          tableId="admin-brands"
-          columns={columns}
-          data={items}
-          loading={query.isLoading}
-          sort={null}
-          onSortChange={() => undefined}
-          getRowId={(b) => b.id}
-          onRowClick={(b) => navigate(`/branding/${b.id}`)}
-          maxHeight="none"
-          emptyState={
-            q.trim() !== '' ? (
-              <EmptyState variant="search" icon={SearchX} title={t('branding:list.noMatch')} description={t('branding:list.noMatchHint')} />
-            ) : (
-              <EmptyState
-                variant="inline"
-                icon={Palette}
-                title={status === 'active' ? t('branding:list.empty') : t('branding:list.emptyArchived')}
-                {...(status === 'active' ? { description: t('branding:list.emptyHint') } : {})}
-              />
-            )
-          }
-        />
-      )}
+      <DataTable<BrandListItem>
+        tableId="admin-brands"
+        columns={columns}
+        data={items}
+        loading={query.isLoading}
+        error={
+          query.isError ? (
+            <>
+              <Alert tone="danger" title={t('branding:loadFailed')} description={translateApiError(query.error)} />
+              <div>
+                <Button variant="secondary" onClick={() => void query.refetch()}>
+                  {t('branding:retry')}
+                </Button>
+              </div>
+            </>
+          ) : undefined
+        }
+        search={{ value: search, onChange: setSearch, placeholder: t('branding:list.search') }}
+        toolbarStart={
+          <SegmentedControl
+            aria-label={t('branding:list.statusFilter')}
+            value={status}
+            onValueChange={(v) => setStatus(v as BrandStatusFilter)}
+            options={[
+              { value: 'active', label: t('branding:status.active') },
+              { value: 'archived', label: t('branding:status.archived') },
+            ]}
+          />
+        }
+        getRowId={(b) => b.id}
+        onRowClick={(b) => navigate(`/branding/${b.id}`)}
+        maxHeight="none"
+        emptyState={
+          q.trim() !== '' ? (
+            <EmptyState variant="search" icon={SearchX} title={t('branding:list.noMatch')} description={t('branding:list.noMatchHint')} />
+          ) : (
+            <EmptyState
+              variant="inline"
+              icon={Palette}
+              title={status === 'active' ? t('branding:list.empty') : t('branding:list.emptyArchived')}
+              {...(status === 'active' ? { description: t('branding:list.emptyHint') } : {})}
+            />
+          )
+        }
+      />
     </PageContainer>
   );
 }

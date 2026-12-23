@@ -10,8 +10,7 @@ import { usePickedOptions } from '../../../shared/hooks/usePickedOptions.js';
 import { enumLabel, useExpensesTranslation } from '../../../shared/i18n/index.js';
 import { formatDate } from '../../../shared/lib/dates.js';
 import { formatMoney } from '../../../shared/lib/money.js';
-import { tablePages } from '../../../shared/lib/tablePages.js';
-import { Button, Can, DataTable, EmptyState, ReportErrorState } from '../../../shared/ui/index.js';
+import { Button, Can, DataTable, EmptyState, ReportErrorState, tablePages } from '../../../shared/ui/index.js';
 import type { FilterField } from '../../../shared/ui/index.js';
 
 const STATUSES = ['active', 'paused', 'ended'] as const;

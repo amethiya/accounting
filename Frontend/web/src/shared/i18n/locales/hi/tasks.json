@@ -133,6 +133,7 @@
     "search": "कार्य या क्लाइंट खोजें",
     "client": "क्लाइंट",
     "clientPlaceholder": "सभी क्लाइंट",
+    "dueLabel": "नियत तारीख़",
     "clientUnknown": "चुना हुआ क्लाइंट",
     "assignee": "कौन करेगा",
     "anyone": "कोई भी",
@@ -179,6 +180,7 @@
     "search": "क्लाइंट के नाम या GSTIN से खोजें",
     "count_one": "{{count}} क्लाइंट",
     "count_other": "{{count}} क्लाइंट",
+    "showLabel": "कौन-से क्लाइंट",
     "orderLabel": "क्रम",
     "order": {
       "urgency": "सबसे ज़रूरी पहले",

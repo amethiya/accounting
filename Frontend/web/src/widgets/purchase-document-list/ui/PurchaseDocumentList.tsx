@@ -38,8 +38,7 @@ import { usePickedOptions } from '../../../shared/hooks/usePickedOptions.js';
 import { enumLabel, useBankingTranslation, usePurchaseTranslation } from '../../../shared/i18n/index.js';
 import { formatDate, todayIso } from '../../../shared/lib/dates.js';
 import { formatMoney, sumMoney } from '../../../shared/lib/money.js';
-import { tablePages } from '../../../shared/lib/tablePages.js';
-import { Button, DataTable, EmptyState, ReportErrorState, rowChangedClass, rowSettledClass, StatusChip } from '../../../shared/ui/index.js';
+import { Button, DataTable, EmptyState, ReportErrorState, rowChangedClass, rowSettledClass, StatusChip, tablePages } from '../../../shared/ui/index.js';
 import type { FilterField } from '../../../shared/ui/index.js';
 
 /** An order has no supplier bill or due date; a bill has no billing state (T-1413 D2). */

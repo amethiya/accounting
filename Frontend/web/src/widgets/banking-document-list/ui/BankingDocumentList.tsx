@@ -42,7 +42,6 @@ import {
   isPositiveMoney,
   sumMoney,
 } from "../../../shared/lib/money.js";
-import { tablePages } from "../../../shared/lib/tablePages.js";
 import {
   Button,
   Can,
@@ -51,6 +50,7 @@ import {
   ReportErrorState,
   rowChangedClass,
   rowSettledClass,
+  tablePages,
 } from "../../../shared/ui/index.js";
 import type { FilterField } from "../../../shared/ui/index.js";
 

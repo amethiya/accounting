@@ -12,7 +12,6 @@ import { usePanelParam } from '../../../shared/hooks/usePanelParam.js';
 import { usePermission } from '../../../shared/hooks/usePermission.js';
 import { enumLabel, useInventoryTranslation } from '../../../shared/i18n/index.js';
 import { statusTone } from '../../../shared/lib/status-tone.js';
-import { tablePages } from '../../../shared/lib/tablePages.js';
 import {
   ApiErrorState,
   Button,
@@ -22,6 +21,7 @@ import {
   SegmentedControl,
   Skeleton,
   StatusChip,
+  tablePages,
 } from '../../../shared/ui/index.js';
 
 const SORT_KEYS = ['name', 'code'] as const;

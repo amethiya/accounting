@@ -33,24 +33,8 @@ export function CostCentresPage() {
         columns={columns}
         rows={list.data?.data ?? []}
         getRowId={(row) => row.id}
-        loading={list.isLoading}
-        error={list.error}
-        onRetry={() => void list.refetch()}
-        sort={listParams.sort}
-        onSortChange={listParams.setSort}
-        page={list.data?.page ?? listParams.page}
-        pageSize={list.data?.pageSize ?? listParams.pageSize}
-        total={list.data?.total ?? 0}
-        totalPages={list.data?.totalPages ?? 1}
-        onPageChange={listParams.setPage}
-        onPageSizeChange={listParams.setPageSize}
-        searchInput={listParams.searchInput}
-        onSearchChange={listParams.setSearchInput}
-        committedSearch={listParams.search}
-        status={listParams.status}
-        onStatusChange={listParams.setStatus}
-        hasActiveFilters={listParams.search !== '' || listParams.status !== 'all'}
-        onClearFilters={listParams.clearFilters}
+        list={list}
+        params={listParams}
         onRowClick={(row) => openEdit(row.id)}
         title={t('masters:common.pages.costCentres.title')}
         description={t('masters:common.pages.costCentres.description')}

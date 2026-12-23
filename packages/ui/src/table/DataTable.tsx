@@ -32,6 +32,8 @@ export interface DataTableProps<T> {
   data: T[];
   getRowId: (row: T) => string;
   loading?: boolean;
+  /** Dims the rows while the next ones load. */
+  refreshing?: boolean | undefined;
   /** Takes the place of the rows when loading failed. Search and filters stay, so the person can try something else. */
   error?: ReactNode;
   /** Shown when there are no rows. */
@@ -75,6 +77,12 @@ export interface DataTableProps<T> {
   className?: string;
 }
 
+/** The settings that differ from page to page; a table shared by several pages takes these and passes them on. */
+export type TableControls = Pick<
+  DataTableProps<never>,
+  'search' | 'filters' | 'resultCount' | 'toolbarStart' | 'toolbarEnd' | 'notice' | 'pagination' | 'refreshing' | 'error' | 'emptyState'
+>;
+
 /**
  * The one table of both portals: toolbar on top, rows in the middle, pages below, each switched on by its
  * setting. The page fetches the rows and holds the state; `useLocalTable` does both for a short list. How to use
@@ -85,6 +93,7 @@ export function DataTable<T>({
   data,
   getRowId,
   loading = false,
+  refreshing = false,
   error,
   emptyState,
   search,
@@ -165,24 +174,28 @@ export function DataTable<T>({
       {notice}
       {error ? (
         error
-      ) : isDesktop ? (
-        <TableGrid
-          {...parts}
-          headerGroups={table.getHeaderGroups()}
-          loading={loading}
-          empty={empty}
-          sort={sort}
-          onSortChange={onSortChange}
-          stickyFirstColumn={stickyFirstColumn}
-          maxHeight={maxHeight ?? (totals ? 'fit' : undefined)}
-          density={density}
-        />
-      ) : loading ? (
-        <TableLoadingCards />
-      ) : isEmpty ? (
-        <div>{empty}</div>
       ) : (
-        <TableCards {...parts} />
+        <div className={cn('transition-opacity duration-fast ease-standard', refreshing && 'opacity-60')} aria-busy={loading || refreshing}>
+          {isDesktop ? (
+            <TableGrid
+              {...parts}
+              headerGroups={table.getHeaderGroups()}
+              loading={loading}
+              empty={empty}
+              sort={sort}
+              onSortChange={onSortChange}
+              stickyFirstColumn={stickyFirstColumn}
+              maxHeight={maxHeight ?? (totals ? 'fit' : undefined)}
+              density={density}
+            />
+          ) : loading ? (
+            <TableLoadingCards />
+          ) : isEmpty ? (
+            <div>{empty}</div>
+          ) : (
+            <TableCards {...parts} />
+          )}
+        </div>
       )}
       {showPages ? <Pagination {...pagination} /> : null}
     </div>

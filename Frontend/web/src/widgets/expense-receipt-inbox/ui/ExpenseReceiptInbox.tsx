@@ -14,12 +14,11 @@ import { useExpensesTranslation } from '../../../shared/i18n/index.js';
 import { formatDate, formatDateTime } from '../../../shared/lib/dates.js';
 import { formatMoney } from '../../../shared/lib/money.js';
 import { useSessionStore } from '../../../shared/model/session.store.js';
-import { Button, Can, DataTable, DateRangePicker, EmptyState, FadeIn, FilterBar, Pagination, ReportErrorState, rowChangedClass, SegmentedControl, Select, Skeleton } from '../../../shared/ui/index.js';
-import type { FilterChip } from '../../../shared/ui/index.js';
+import { Button, Can, DataTable, EmptyState, Pagination, ReportErrorState, rowChangedClass, SegmentedControl, Skeleton, tablePages, TableToolbar } from '../../../shared/ui/index.js';
+import type { FilterField } from '../../../shared/ui/index.js';
 
 const LINKED_VALUES = ['unlinked', 'used', 'all'] as const;
 const STATUS_VALUES = ['queued', 'processing', 'extracted', 'failed'] as const;
-const ALL = '__all__';
 const FILTER_KEYS = ['linked', 'receiptStatus', 'dateFrom', 'dateTo', 'focus', 'uploadedBy'] as const;
 const LINK_CLASS = 'font-medium text-primary underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -208,30 +207,39 @@ export function ExpenseReceiptInbox() {
     return list;
   }, [t, userId]);
 
-  const linkedOptions = [
-    { value: 'unlinked', label: t('expenses:receipts.inbox.filter.unlinked') },
-    { value: 'used', label: t('expenses:receipts.inbox.filter.used') },
-    { value: 'all', label: t('expenses:receipts.inbox.filter.all') },
-  ];
-  // Anyone (default), Me, then everyone who uploaded under the other filters with their counts (T-4211 D1). A chosen uploader
-  // who is not in the list (no receipts under the other filters) stays selectable so the select never shows a blank value.
-  const uploaderOptions = [
-    { value: ALL, label: t('expenses:receipts.inbox.filter.anyone') },
+  const whoOptions = [
     { value: 'me', label: t('expenses:receipts.inbox.filter.me') },
-    ...uploaders.filter((u) => u.id !== userId).map((u) => ({ value: u.id, label: t('expenses:receipts.inbox.filter.uploaderOption', { name: u.name, count: u.count }) })),
-    ...(uploadedBy && uploadedBy !== 'me' && uploadedBy !== userId && !uploaders.some((u) => u.id === uploadedBy) ? [{ value: uploadedBy, label: t('expenses:receipts.inbox.col.uploadedBy') }] : []),
+    ...uploaders
+      .filter((u) => u.id !== userId)
+      .map((u) => ({ value: u.id, label: t('expenses:receipts.inbox.filter.uploaderOption', { name: u.name, count: u.count }) })),
   ];
-  const statusOptions = [{ value: ALL, label: t('expenses:receipts.inbox.filter.allStatuses') }, ...STATUS_VALUES.map((s) => ({ value: s, label: t(`expenses:receipts.status.${s}`) }))];
-
-  const chips: FilterChip[] = [];
-  if (linked !== 'unlinked') chips.push({ key: 'linked', label: linkedOptions.find((o) => o.value === linked)?.label ?? '', onRemove: () => params.setFilter('linked', null) });
-  if (status) chips.push({ key: 'status', label: `${t('expenses:receipts.inbox.filter.status')}: ${t(`expenses:receipts.status.${status}`)}`, onRemove: () => params.setFilter('receiptStatus', null) });
-  if (from) chips.push({ key: 'from', label: `${t('expenses:receipts.inbox.filter.from')}: ${formatDate(from)}`, onRemove: () => params.setFilter('dateFrom', null) });
-  if (to) chips.push({ key: 'to', label: `${t('expenses:receipts.inbox.filter.to')}: ${formatDate(to)}`, onRemove: () => params.setFilter('dateTo', null) });
-  if (uploadedBy) {
-    const who = uploadedBy === 'me' ? t('expenses:receipts.inbox.filter.me') : (uploaders.find((u) => u.id === uploadedBy)?.name ?? t('expenses:receipts.inbox.col.uploadedBy'));
-    chips.push({ key: 'uploadedBy', label: t('expenses:receipts.inbox.filter.uploaderChip', { name: who }), onRemove: () => params.setFilter('uploadedBy', null) });
-  }
+  const filterFields: FilterField[] = [
+    {
+      type: 'select',
+      name: 'linked',
+      label: t('expenses:receipts.inbox.filter.used_label'),
+      placeholder: t('expenses:receipts.inbox.filter.unlinked'),
+      options: [
+        { value: 'used', label: t('expenses:receipts.inbox.filter.used') },
+        { value: 'all', label: t('expenses:receipts.inbox.filter.all') },
+      ],
+    },
+    {
+      type: 'select',
+      name: 'uploadedBy',
+      label: t('expenses:receipts.inbox.filter.uploadedBy'),
+      placeholder: t('expenses:receipts.inbox.filter.anyone'),
+      options: whoOptions,
+    },
+    {
+      type: 'select',
+      name: 'receiptStatus',
+      label: t('expenses:receipts.inbox.filter.status'),
+      placeholder: t('expenses:receipts.inbox.filter.allStatuses'),
+      options: STATUS_VALUES.map((value) => ({ value, label: t(`expenses:receipts.status.${value}`) })),
+    },
+    { type: 'daterange', label: t('expenses:receipts.inbox.filter.dates'), from: 'dateFrom', to: 'dateTo' },
+  ];
 
   const emptyState = (
     <EmptyState
@@ -252,11 +260,10 @@ export function ExpenseReceiptInbox() {
     <div className="flex flex-col gap-4">
       <ReceiptDropZone onUploaded={() => undefined} />
 
-      <FilterBar
-        chips={chips}
-        onClearAll={params.clearFilters}
+      <TableToolbar
+        filters={{ fields: filterFields, values: params.filters, onApply: params.setFilters, onClear: params.clearFilters }}
         resultCount={query.data ? t('expenses:receipts.inbox.resultCount', { count: query.data.total }) : undefined}
-        actions={
+        end={
           <SegmentedControl
             aria-label={t('expenses:receipts.inbox.view.label')}
             value={view}
@@ -267,63 +274,39 @@ export function ExpenseReceiptInbox() {
             ]}
           />
         }
-      >
-        <Select aria-label={t('expenses:receipts.inbox.filter.used_label')} options={linkedOptions} value={linked} onValueChange={(v) => params.setFilter('linked', v === 'unlinked' ? null : v)} className="w-full md:w-44" />
-        <Select
-          aria-label={t('expenses:receipts.inbox.filter.uploadedBy')}
-          options={uploaderOptions}
-          value={uploadedBy ?? ALL}
-          onValueChange={(v) => params.setFilter('uploadedBy', v === ALL ? null : v)}
-          className="w-full md:w-52"
-        />
-        <Select aria-label={t('expenses:receipts.inbox.filter.status')} options={statusOptions} value={status ?? ALL} onValueChange={(v) => params.setFilter('receiptStatus', v === ALL ? null : v)} className="w-full md:w-40" />
-        <DateRangePicker
-          label={t('expenses:receipts.inbox.filter.dates')}
-          from={from ?? null}
-          to={to ?? null}
-          onChange={(range) => params.setFilters({ dateFrom: range.from, dateTo: range.to })}
-        />
-      </FilterBar>
+      />
 
       {query.error ? (
         <ReportErrorState error={query.error} onRetry={() => void query.refetch()} what={t('expenses:receipts.inbox.what')} />
+      ) : view === 'list' ? (
+        <DataTable
+          columns={columns}
+          data={rows}
+          loading={query.isLoading}
+          getRowId={(row) => row.id}
+          tableId="expenses.receipts"
+          columnChooser
+          rowClassName={(row) => (row.id === focus ? rowChangedClass : undefined)}
+          emptyState={emptyState}
+        />
+      ) : query.isLoading ? (
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4" aria-busy="true">
+          {[0, 1, 2, 3].map((i) => (
+            <Skeleton key={i} className="h-64 w-full rounded-lg" />
+          ))}
+        </div>
+      ) : rows.length === 0 ? (
+        <div className="rounded-lg border border-border bg-surface shadow-card">{emptyState}</div>
       ) : (
-        <FadeIn className="flex flex-col gap-3">
-          {view === 'list' ? (
-            <DataTable
-              columns={columns}
-              data={rows}
-              loading={query.isLoading}
-              sort={null}
-              onSortChange={() => undefined}
-              getRowId={(row) => row.id}
-              tableId="expenses.receipts"
-              columnChooser
-              rowClassName={(row) => (row.id === focus ? rowChangedClass : undefined)}
-              emptyState={emptyState}
-            />
-          ) : query.isLoading ? (
-            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4" aria-busy="true">
-              {[0, 1, 2, 3].map((i) => (
-                <Skeleton key={i} className="h-64 w-full rounded-lg" />
-              ))}
-            </div>
-          ) : rows.length === 0 ? (
-            <div className="rounded-lg border border-border bg-surface shadow-card">{emptyState}</div>
-          ) : (
-            <ul className="grid list-none gap-4 p-0 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4" data-testid="receipt-grid">
-              {rows.map((r) => (
-                <li key={r.id}>
-                  <ReceiptCard receipt={r} focused={r.id === focus} />
-                </li>
-              ))}
-            </ul>
-          )}
-          {query.data ? (
-            <Pagination page={query.data.page} pageSize={query.data.pageSize} total={query.data.total} totalPages={query.data.totalPages} onPageChange={params.setPage} onPageSizeChange={params.setPageSize} />
-          ) : null}
-        </FadeIn>
+        <ul className="grid list-none gap-4 p-0 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4" data-testid="receipt-grid">
+          {rows.map((r) => (
+            <li key={r.id}>
+              <ReceiptCard receipt={r} focused={r.id === focus} />
+            </li>
+          ))}
+        </ul>
       )}
+      {query.data && query.data.total > 0 ? <Pagination {...tablePages(query.data, params)} /> : null}
     </div>
   );
 }

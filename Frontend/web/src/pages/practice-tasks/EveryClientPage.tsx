@@ -10,8 +10,8 @@ import { TaskDue, clientTasksRoute, useTaskClients, useTaskSummary } from '../..
 import { useActingContext } from '../../shared/hooks/useActingContext.js';
 import { useListQueryParams } from '../../shared/hooks/useListQueryParams.js';
 import { translateApiError, useTasksTranslation } from '../../shared/i18n/index.js';
-import { ApiErrorState, Button, DataTable, DropdownMenuItem, EmptyState, FilterBar, Pagination, RowActionsMenu, Select, StatCard, StatusChip, cn, toast } from '../../shared/ui/index.js';
-import type { StatusChipTone } from '../../shared/ui/index.js';
+import { ApiErrorState, Button, cn, DataTable, DropdownMenuItem, EmptyState, RowActionsMenu, StatCard, StatusChip, tablePages, toast } from '../../shared/ui/index.js';
+import type { FilterField, StatusChipTone } from '../../shared/ui/index.js';
 
 type Show = (typeof TASK_CLIENT_FILTERS)[number];
 const SEARCH_MIN = 2;
@@ -126,6 +126,22 @@ export function EveryClientPage() {
   const filtering = search !== '' || show !== 'all';
   const canCreate = summary.data?.can.create === true;
 
+  const filterFields: FilterField[] = [
+    {
+      type: 'select',
+      name: 'show',
+      label: t('tasks:clients.showLabel'),
+      options: CARDS.map(({ show: value }) => ({ value, label: t(`tasks:clients.card.${value}.label`) })),
+    },
+    {
+      type: 'select',
+      name: 'order',
+      label: t('tasks:clients.orderLabel'),
+      placeholder: t('tasks:clients.order.urgency'),
+      options: [{ value: 'name', label: t('tasks:clients.order.name') }],
+    },
+  ];
+
   return (
     <div className="flex flex-col gap-4">
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
@@ -143,70 +159,53 @@ export function EveryClientPage() {
         ))}
       </div>
 
-      <FilterBar
-        search={{ value: params.searchInput, onChange: params.setSearchInput, placeholder: t('tasks:clients.search') }}
-        chips={show !== 'all' ? [{ key: 'show', label: t(`tasks:clients.card.${show}.label`), onRemove: () => params.setFilter('show', null) }] : []}
-        onClearAll={params.clearFilters}
-        resultCount={query.data ? t('tasks:clients.count', { count: query.data.total }) : undefined}
-      >
-        <div className="w-56">
-          <Select
-            aria-label={t('tasks:clients.orderLabel')}
-            options={(['urgency', 'name'] as const).map((value) => ({ value, label: t(`tasks:clients.order.${value}`) }))}
-            value={order}
-            onValueChange={(value) => params.setFilter('order', value === 'name' ? 'name' : null)}
-          />
-        </div>
-      </FilterBar>
+      
 
-      {query.isError && !query.data ? (
-        <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('tasks:what.clients')} />
-      ) : (
-        <>
-          <div className={cn(query.isPlaceholderData && 'opacity-60')} aria-busy={query.isPlaceholderData}>
-            <DataTable
-              tableId="practice.tasks.clients"
-              columnChooser
-              stickyFirstColumn
-              density="compact"
-              columns={columns}
-              data={rows}
-              loading={query.isPending}
-              sort={null}
-              onSortChange={() => undefined}
-              getRowId={(row) => row.company.id}
-              onRowClick={(row) => openTasks(row)}
-              rowActions={(row) => (
-                <RowActionsMenu label={t('tasks:action.menu', { name: row.company.name })}>
-                  <DropdownMenuItem onSelect={() => openTasks(row)}>{t('tasks:clients.action.tasks')}</DropdownMenuItem>
-                  {canCreate ? <DropdownMenuItem onSelect={() => openTasks(row, true)}>{t('tasks:action.new')}</DropdownMenuItem> : null}
-                  <DropdownMenuItem disabled={opening || contextStatus === 'syncing'} onSelect={() => void openBooks(row)}>
-                    {t('tasks:clients.action.books')}
-                  </DropdownMenuItem>
-                </RowActionsMenu>
-              )}
-              emptyState={
-                filtering ? (
-                  <EmptyState
-                    variant="search"
-                    title={t(show !== 'all' && !search ? 'tasks:clients.empty.card' : 'tasks:clients.empty.filtered')}
-                    action={
-                      <Button type="button" variant="outline" onClick={params.clearFilters}>
-                        {t('common:actions.clearFilters')}
-                      </Button>
-                    }
-                  />
-                ) : (
-                  <EmptyState icon={Users} title={t('tasks:clients.empty.title')} description={t('tasks:clients.empty.hint')} />
-                )
+      <DataTable
+        tableId="practice.tasks.clients"
+        columnChooser
+        stickyFirstColumn
+        density="compact"
+        columns={columns}
+        data={rows}
+        loading={query.isPending}
+        getRowId={(row) => row.company.id}
+        onRowClick={(row) => openTasks(row)}
+        rowActions={(row) => (
+          <RowActionsMenu label={t('tasks:action.menu', { name: row.company.name })}>
+            <DropdownMenuItem onSelect={() => openTasks(row)}>{t('tasks:clients.action.tasks')}</DropdownMenuItem>
+            {canCreate ? <DropdownMenuItem onSelect={() => openTasks(row, true)}>{t('tasks:action.new')}</DropdownMenuItem> : null}
+            <DropdownMenuItem disabled={opening || contextStatus === 'syncing'} onSelect={() => void openBooks(row)}>
+              {t('tasks:clients.action.books')}
+            </DropdownMenuItem>
+          </RowActionsMenu>
+        )}
+        emptyState={
+          filtering ? (
+            <EmptyState
+              variant="search"
+              title={t(show !== 'all' && !search ? 'tasks:clients.empty.card' : 'tasks:clients.empty.filtered')}
+              action={
+                <Button type="button" variant="outline" onClick={params.clearFilters}>
+                  {t('common:actions.clearFilters')}
+                </Button>
               }
             />
-          </div>
-          {rows.length > 0 && query.data ? (
-            <Pagination page={query.data.page} pageSize={query.data.pageSize} total={query.data.total} totalPages={query.data.totalPages} onPageChange={params.setPage} onPageSizeChange={params.setPageSize} />
-          ) : null}
-        </>
-      )}
+          ) : (
+            <EmptyState icon={Users} title={t('tasks:clients.empty.title')} description={t('tasks:clients.empty.hint')} />
+          )
+        }
+        refreshing={query.isPlaceholderData}
+        filters={{ fields: filterFields, values: params.filters, onApply: params.setFilters, onClear: params.clearFilters }}
+        error={
+          query.isError && !query.data ? (
+            <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('tasks:what.clients')} />
+          ) : undefined
+        }
+        search={{ value: params.searchInput, onChange: params.setSearchInput, placeholder: t('tasks:clients.search') }}
+        resultCount={query.data ? t('tasks:clients.count', { count: query.data.total }) : undefined}
+        pagination={tablePages(query.data, params)}
+      />
     </div>
   );
 }
