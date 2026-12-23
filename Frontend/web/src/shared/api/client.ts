@@ -1,11 +1,13 @@
 import { ERROR_CODES, errorEnvelope } from '@books/shared';
 import type { ErrorCode } from '@books/shared';
 
+import { API_URL } from './apiUrl.js';
 import { refreshSession } from './session-refresh.js';
 import { useSessionStore } from '../model/session.store.js';
 import type { ActingContext } from '../model/session.store.js';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3200/api/v1';
+/** Tells the API to keep this portal's refresh token in an httpOnly cookie (its `common/session-tokens.ts`). */
+const SESSION_CLIENT = 'web';
 
 /**
  * `/auth/login` and `/auth/refresh` never go through the refresh/retry
@@ -112,7 +114,7 @@ export function scopeHeaderValue(scope: Extract<ActingContext, { kind: 'scope' }
 }
 
 function buildHeaders(options: ApiFetchOptions): Record<string, string> {
-  const headers: Record<string, string> = { Accept: options.responseType === 'blob' ? '*/*' : 'application/json' };
+  const headers: Record<string, string> = { Accept: options.responseType === 'blob' ? '*/*' : 'application/json', 'X-Session-Client': SESSION_CLIENT };
   // A FormData body is sent unchanged and WITHOUT a Content-Type: the browser
   // must add `multipart/form-data; boundary=…` itself (T-0411 WP-B).
   if (options.body !== undefined && !(options.body instanceof FormData)) {
@@ -151,7 +153,7 @@ async function rawFetch<T>(path: string, options: ApiFetchOptions, headers: Reco
     // Built up conditionally rather than passing `undefined` for absent
     // options: `exactOptionalPropertyTypes` treats an explicit undefined as a
     // different thing from an omitted property.
-    const init: RequestInit = { method: options.method ?? 'GET', headers };
+    const init: RequestInit = { method: options.method ?? 'GET', headers, credentials: 'include' };
     if (options.body !== undefined) {
       init.body = options.body instanceof FormData ? options.body : JSON.stringify(options.body);
     }

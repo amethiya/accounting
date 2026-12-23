@@ -1,1 +1,0 @@
-const t="/banking/reconciliation",n=(a,s)=>{const c=new URLSearchParams;s?.asOf&&c.set("asOf",s.asOf),s?.focus&&c.set("focus",s.focus);const o=c.toString();return`${t}/${a}${o?`?${o}`:""}`},f=(a,s)=>`${t}?ledgerId=${a}&focus=${s}`;export{t as B,n as a,f as r};

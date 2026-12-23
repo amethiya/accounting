@@ -1670,6 +1670,9 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-5402 · The palette is worked out in the browser and saved as full values, so the server, emails and PDFs need no change.
 - T-5402 · Status colours do not follow the theme colour — paid must look paid and overdue must look overdue in every theme.
 - T-5402 · Plain words instead of software words on screens (review time limit for SLA, choose columns for column mapping, stop working with client for end engagement) — accountants should not need to learn the product's own terms.
+- T-5601 · The API tells a browser portal from other clients by the `X-Session-Client` header, and only a portal gets the cookie — the phone app keeps working unchanged.
+- T-5601 · Everyone signed in to a portal before this change signs in once more; the old stored token is not carried over — simpler, and it leaves browser storage at once.
+- T-5601 · The HSN summary reads the API's pages until it has every row, instead of raising the page limit for all lists.
 - T-5403 · Filters take effect when the person presses Apply, as the PO asked; search still works while typing.
 - T-5403 · A short list already in the browser pages there (`useLocalTable`); long ones are paged by the server.
 - T-5501 · A mobile number is a login name kept as an address under a reserved domain — sign-in, lockout and audit stay one path, and no mail goes to it.
