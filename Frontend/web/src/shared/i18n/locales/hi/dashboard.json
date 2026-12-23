@@ -109,9 +109,9 @@
           "total": "{{amount}} जमा"
         },
         "overSla": {
-          "label": "SLA से अधिक",
-          "hint": "फर्म के SLA से ज़्यादा प्रतीक्षा में",
-          "slaHint": "SLA {{hours}} घंटे"
+          "label": "जाँच में देरी",
+          "hint": "आपकी फर्म की जाँच समय सीमा से ज़्यादा प्रतीक्षा में",
+          "slaHint": "समय सीमा: {{hours}} घंटे"
         },
         "requests": {
           "label": "खुले अनुरोध",
@@ -130,10 +130,10 @@
           "d3to7": "3-7 दिन",
           "gt7d": "7 दिन से अधिक"
         },
-        "overSla_one": "{{count}} दस्तावेज़ फर्म के {{hours}} घंटे के SLA से अधिक है",
-        "overSla_other": "{{count}} दस्तावेज़ फर्म के {{hours}} घंटे के SLA से अधिक हैं",
-        "overSlaNone": "फर्म के {{hours}} घंटे के SLA से कुछ भी अधिक नहीं है",
-        "viewOverSla": "SLA से अधिक दस्तावेज़ देखें",
+        "overSla_one": "{{count}} दस्तावेज़ फर्म की {{hours}} घंटे की समय सीमा पार कर चुका है",
+        "overSla_other": "{{count}} दस्तावेज़ फर्म की {{hours}} घंटे की समय सीमा पार कर चुके हैं",
+        "overSlaNone": "{{hours}} घंटे की समय सीमा किसी दस्तावेज़ ने पार नहीं की है",
+        "viewOverSla": "देरी वाले दस्तावेज़ देखें",
         "viewAll": "समीक्षा कतार खोलें",
         "byType": "दस्तावेज़ के प्रकार के अनुसार",
         "empty": "समीक्षा की प्रतीक्षा में कुछ नहीं है।"
@@ -158,7 +158,7 @@
         "open": "{{name}} की बही खोलें",
         "opening": "खुल रहा है...",
         "reason": {
-          "over_sla": "{{count}} SLA से अधिक",
+          "over_sla": "{{count}} की जाँच में देरी",
           "overdue_requests_one": "{{count}} अतिदेय अनुरोध",
           "overdue_requests_other": "{{count}} अतिदेय अनुरोध",
           "overdue_tasks_one": "{{count}} अतिदेय कार्य",

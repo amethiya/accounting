@@ -16,7 +16,7 @@
     "when": "कब (IST)",
     "user": "यूज़र",
     "action": "कार्रवाई",
-    "scope": "दायरा",
+    "scope": "कहाँ",
     "company": "कंपनी",
     "record": "रिकॉर्ड",
     "summary": "सारांश"
@@ -44,7 +44,7 @@
     "email": "ईमेल",
     "ip": "IP पता",
     "requestId": "रिक्वेस्ट ID",
-    "scope": "दायरा",
+    "scope": "कहाँ",
     "company": "कंपनी",
     "record": "रिकॉर्ड"
   },
@@ -72,7 +72,7 @@
     "allRecordTypes": "सभी रिकॉर्ड प्रकार",
     "entityId": "रिकॉर्ड ID",
     "entityIdPlaceholder": "रिकॉर्ड ID पेस्ट करें",
-    "scope": "दायरा",
+    "scope": "कहाँ",
     "allScopes": "सभी दायरे",
     "company": "कंपनी",
     "companyChip": "कंपनी {{id}}",

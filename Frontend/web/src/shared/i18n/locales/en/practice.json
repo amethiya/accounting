@@ -21,7 +21,7 @@
     "descriptionNoFirm": "The companies your practice keeps books for.",
     "assignedNote": "Showing the clients assigned to you.",
     "search": "Search clients by name or GSTIN…",
-    "statusLabel": "Engagement status",
+    "statusLabel": "Client status",
     "filter": {
       "all": "All",
       "active": "Active",
@@ -45,7 +45,7 @@
       "add": "Add client",
       "open": "Open books",
       "assign": "Assign staff",
-      "end": "End engagement",
+      "end": "Stop working with client",
       "menu": "Actions for {{name}}"
     },
     "empty": {
@@ -65,7 +65,7 @@
   },
   "addClient": {
     "title": "Add a client",
-    "description": "Creates the company, its starter masters and your firm's engagement in one step.",
+    "description": "Creates the company with its starter ledgers and masters, and adds it to your firm's clients.",
     "section": {
       "basic": "Client",
       "tax": "Tax details"
@@ -108,10 +108,10 @@
     "toast": "Staff updated for {{company}}"
   },
   "endEngagement": {
-    "title": "End engagement with {{company}}?",
+    "title": "Stop working with {{company}}?",
     "body": "{{firm}} and its staff lose access to these books immediately.",
-    "confirm": "End engagement",
-    "toast": "Engagement with {{company}} ended",
+    "confirm": "Stop working with client",
+    "toast": "You no longer work with {{company}}",
     "consequence": {
       "access": "{{firm}} and its staff lose access to this company's books immediately.",
       "queue": "Documents of this company leave the review queue.",

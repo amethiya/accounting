@@ -22,14 +22,14 @@
   },
   "system": {
     "title": "System health",
-    "description": "Live result of the platform health check, including the document parser service.",
+    "description": "Whether the main service and the document reader are working right now.",
     "checking": "Checking system health…",
-    "unreachableTitle": "The API is unreachable",
+    "unreachableTitle": "The main service cannot be reached",
     "unknownError": "Unknown error",
-    "api": "API",
+    "api": "Main service",
     "db": "Database",
     "redis": "Cache",
-    "parser": "Document parser",
+    "parser": "Document reader",
     "ok": "Healthy",
     "okLatency": "Healthy · {{ms}} ms",
     "checkUnreachable": "Unreachable",
@@ -87,7 +87,7 @@
       "caFirms": "New CA firms"
     },
     "mix": {
-      "title": "Tenant mix",
+      "title": "Companies by type",
       "description": "Companies with a CA firm and companies that work directly.",
       "withFirm": "With a CA firm",
       "direct": "Direct",

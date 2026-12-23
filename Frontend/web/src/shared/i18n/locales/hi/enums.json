@@ -70,7 +70,7 @@
   "statementUploadStatus": {
     "queued": "Queued",
     "processing": "Processing",
-    "needs_mapping": "Needs column mapping",
+    "needs_mapping": "Choose columns",
     "parsed": "Read",
     "failed": "Failed",
     "discarded": "Discarded"
@@ -479,7 +479,7 @@
     "company_not_registered": "GSTIN नहीं है",
     "hsn_missing": "HSN या SAC नहीं है",
     "invoice_number_too_long": "इनवॉइस नंबर बहुत लंबा",
-    "customer_gstin_invalid": "ग्राहक का GSTIN अमान्य",
+    "customer_gstin_invalid": "ग्राहक का GSTIN सही नहीं है",
     "hsn_too_short": "HSN कोड बहुत छोटा",
     "unit_unmapped": "यूनिट का UQC तय नहीं",
     "unclassified_zero_rate": "0% दर का वर्ग तय नहीं",
