@@ -34,8 +34,8 @@ const unique = (rows: AlertDraft[]) => [...new Map(rows.map((r) => [r.dedupeKey,
 beforeAll(async () => {
   h = await startHarness();
   ({ pool } = await import('../../src/db/client.js'));
-  const { companyDueAlerts, FirmGstTally } = await import('../../src/modules/notifications/notifications.due.js');
-  check = (client, on) => companyDueAlerts(client, companyId, on, new FirmGstTally());
+  const { companyDueAlerts, FirmTally } = await import('../../src/modules/notifications/notifications.due.js');
+  check = (client, on) => companyDueAlerts(client, companyId, on, new FirmTally());
   owner = await h.as('business-owner');
   companyId = (await good(owner.get('/companies'))).data[0].id;
 }, 60_000);

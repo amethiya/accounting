@@ -12,8 +12,8 @@ import * as gstAlerts from '../gst/gst.alerts.service.js';
 import * as notices from '../notices/notices.service.js';
 import * as followUps from '../reports/reports.followups.service.js';
 import * as outstanding from '../reports/reports.outstanding.service.js';
-import * as smallSuppliers from '../small-suppliers/small-suppliers.service.js';
 import * as signOffs from '../sign-offs/sign-offs.service.js';
+import * as smallSuppliers from '../small-suppliers/small-suppliers.service.js';
 import * as tenancyService from '../tenancy/tenancy.service.js';
 import { setSessionVars } from '../tenancy/tenancy.session.js';
 
