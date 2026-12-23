@@ -9,7 +9,7 @@ export const PLANS = [
 ] as const;
 
 /** Sold in a plan but not in the app yet: shown as "coming soon". Take a feature out of here once it is built. */
-export const COMING_SOON: readonly string[] = ['roles'];
+export const COMING_SOON: readonly string[] = [];
 
 export const PLAN_PERIOD: 'month' | 'year' = 'month';
 export const PLAN_TAX: 'excluded' | 'included' = 'excluded';
