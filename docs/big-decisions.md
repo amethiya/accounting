@@ -1107,7 +1107,7 @@ Small and medium decisions are in `DECISIONS.md`. Full option wording for each I
 - **Why it is big:** it decides what agents are told they are owed.
 - **Status:** `built-on-recommendation`
 - **Affects:** M5, M9.
-### 95. Q-SGN-01 · May a GST return be marked as filed without the customer's approval?
+### 96. Q-SGN-01 · May a GST return be marked as filed without the customer's approval?
 
 - A. Yes; the Sign-off page shows how the approval stands, and the accountant decides **(recommended)**
 - B. No; it is blocked until the customer approves
@@ -1117,7 +1117,7 @@ Small and medium decisions are in `DECISIONS.md`. Full option wording for each I
 - **Status:** `built-on-recommendation`
 - **Affects:** M42, M12.
 
-### 96. Q-WAP-01 · Whose WhatsApp number do customers write to?
+### 97. Q-WAP-01 · Whose WhatsApp number do customers write to?
 
 - A. One number for the whole app **(recommended)**
 - B. One number for each accounting firm
