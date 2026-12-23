@@ -135,7 +135,7 @@ export function TrialBalance({ dateFrom, dateTo, view, showZero, toggled, onTogg
         <TableBody>
           {model.visible.flatMap((row) => [row, ...(!ledgerView && !model.collapsed.has(row.id) ? (model.stockByParent.get(row.id) ?? []) : [])]).map((row) => {
             if (row.kind === 'stock') {
-              return <StockRow key={row.id} row={row} ledgerView={false} dateTo={dateTo} indentRem={0.75 + row.depth * 1.25} />;
+              return <StockRow key={row.id} row={row} ledgerView={false} dateTo={dateTo} indentRem={1 + row.depth * 1.25} />;
             }
             const isLedger = row.kind === 'ledger';
             const hasChildren = model.parents.has(row.id);
@@ -154,7 +154,7 @@ export function TrialBalance({ dateFrom, dateTo, view, showZero, toggled, onTogg
                 <TableCell
                   sticky="first"
                   rowHeader
-                  style={{ paddingLeft: ledgerView ? undefined : `${0.75 + row.depth * 1.25}rem` }}
+                  style={{ paddingLeft: ledgerView ? undefined : `${1 + row.depth * 1.25}rem` }}
                   className={isLedger ? undefined : 'font-semibold'}
                 >
                   {isLedger ? (

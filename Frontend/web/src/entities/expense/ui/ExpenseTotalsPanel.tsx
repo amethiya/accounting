@@ -144,7 +144,7 @@ export function ExpenseTotalsPanel({ totals, regime, stateHalfLabel, breakup, pa
               <TableBody>
                 {breakup.map((b) => (
                   <TableRow key={`${b.taxRate}-${b.cessRate}-${b.reverseCharge ? 'r' : 'n'}`}>
-                    <TableCell kind="date">
+                    <TableCell className="tabular-nums">
                       {formatPercent(b.taxRate)}
                       {b.reverseCharge ? <span className="ml-1 text-text-muted">{t('expenses:totals.rcmShort')}</span> : null}
                     </TableCell>

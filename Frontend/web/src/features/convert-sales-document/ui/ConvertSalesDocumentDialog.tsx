@@ -147,7 +147,7 @@ export function ConvertSalesDocumentDialog({ open, onOpenChange, targetType, cus
                     const over = picked !== null && compareMoney(picked, line.remaining) === 1;
                     return (
                       <TableRow key={line.lineId} className="align-top">
-                        <TableCell kind="date" className="text-center text-xs text-text-subtle">{line.lineNo}</TableCell>
+                        <TableCell className="tabular-nums text-center text-xs text-text-subtle">{line.lineNo}</TableCell>
                         <TableCell>{line.item.name}</TableCell>
                         <TableCell kind="money">{formatQuantity(line.quantity)}</TableCell>
                         <TableCell kind="money">{formatQuantity(line.remaining)}</TableCell>

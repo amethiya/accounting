@@ -91,7 +91,7 @@ export function SalesTotalsPanel({ totals, regime, stateHalfLabel, breakup, live
               <TableBody>
                 {breakup.map((b) => (
                   <TableRow key={`${b.taxRate}-${b.cessRate}`}>
-                    <TableCell kind="date">{formatPercent(b.taxRate)}</TableCell>
+                    <TableCell className="tabular-nums">{formatPercent(b.taxRate)}</TableCell>
                     <TableCell kind="money">{formatMoney(b.taxable)}</TableCell>
                     {regime === 'inter' ? (
                       <TableCell kind="money">{formatMoney(b.igst)}</TableCell>

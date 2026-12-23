@@ -5,7 +5,7 @@ import { reviewIssueText, snapshotCellText, snapshotLabelText } from '../../../e
 import { enumLabel, useReviewTranslation } from '../../../shared/i18n/index.js';
 import { formatDate } from '../../../shared/lib/dates.js';
 import { formatMoney } from '../../../shared/lib/money.js';
-import { cn, StatusChip, Table, TableBody, TableCell, TableColumn, TableFooter, TableHeader, TableRow } from '../../../shared/ui/index.js';
+import { StatusChip, Table, TableBody, TableCell, TableColumn, TableFooter, TableHeader, TableRow } from '../../../shared/ui/index.js';
 
 /** A zero side of a line is left blank, so the Dr/Cr columns read at a glance. */
 const amountText = (amount: string): string => (/^0+(\.0+)?$/.test(amount) ? '' : formatMoney(amount));

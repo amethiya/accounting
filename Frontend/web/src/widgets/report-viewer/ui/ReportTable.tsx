@@ -37,7 +37,7 @@ export interface ReportTableProps<T> {
 
 const NUMERIC: readonly ReportColumnKind[] = ['money', 'signed_money', 'balance', 'quantity', 'count', 'percent'];
 
-const INDENT = ['pl-3', 'pl-6', 'pl-9', 'pl-12', 'pl-14', 'pl-16', 'pl-20'] as const;
+const INDENT = ['pl-4', 'pl-7', 'pl-9', 'pl-12', 'pl-14', 'pl-16', 'pl-20'] as const;
 
 const ROW_LOOK: Partial<Record<ReportRowKind, string>> = { group: 'font-medium', subtotal: 'font-semibold', total: 'font-semibold' };
 
@@ -67,7 +67,7 @@ export function ReportTable<T extends Record<string, unknown>>({ columns, rows, 
         className={cn(
           kind !== 'text' && 'whitespace-nowrap',
           col.align === 'center' && 'text-center',
-          first && (INDENT[Math.min(row.depth ?? 0, 6)] ?? 'pl-3'),
+          first && (INDENT[Math.min(row.depth ?? 0, 6)] ?? 'pl-4'),
         )}
       >
         {content}

@@ -23,7 +23,7 @@ import { buildStatementTree, isZeroMoney } from '../model/statementModel.js';
 
 const LINK_CLASS =
   'font-medium text-primary underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
-const INDENT = ['pl-3', 'pl-7', 'pl-11', 'pl-14', 'pl-16', 'pl-20'] as const;
+const INDENT = ['pl-4', 'pl-8', 'pl-11', 'pl-14', 'pl-16', 'pl-20'] as const;
 
 export interface StatementSideProps {
   title: string;

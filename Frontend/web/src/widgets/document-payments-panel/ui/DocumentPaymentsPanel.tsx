@@ -108,7 +108,7 @@ export function DocumentPaymentsPanel({ targetType, targetId, party, className }
           {view.allocations.length === 0 ? (
             <p className="text-sm text-text-muted">{t('banking:payments.empty')}</p>
           ) : (
-            <Table maxHeight="none" className="table-auto sm:text-sm">
+            <Table density="compact" maxHeight="none" className="table-auto sm:text-sm">
               <caption className="sr-only">{t('banking:payments.caption')}</caption>
               <TableHeader>
                 <tr>

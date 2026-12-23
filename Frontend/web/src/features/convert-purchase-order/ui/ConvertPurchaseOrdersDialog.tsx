@@ -245,7 +245,7 @@ export function ConvertPurchaseOrdersDialog({ open, onOpenChange, supplier: fixe
                     {selectedOrders.flatMap((order) =>
                       order.lines.map((line) => (
                         <TableRow key={line.lineId} className="align-top">
-                          <TableCell kind="date">{order.number}</TableCell>
+                          <TableCell className="tabular-nums">{order.number}</TableCell>
                           <TableCell>{line.item.name}</TableCell>
                           <TableCell kind="money">{formatQuantity(line.quantity)}</TableCell>
                           <TableCell kind="money">{formatQuantity(line.remaining)}</TableCell>

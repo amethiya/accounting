@@ -24,7 +24,7 @@ import {
 import { buildRowTree, isNegative, isZero, statementAmount } from '../model/cashFlowModel.js';
 
 const LINK_CLASS = 'font-medium text-primary underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
-const INDENT = ['pl-3', 'pl-8', 'pl-12'] as const;
+const INDENT = ['pl-4', 'pl-8', 'pl-12'] as const;
 
 export interface CashFlowStatementProps {
   data: CashFlowResponse;
@@ -218,7 +218,7 @@ function Heading({ label }: { label: string }) {
 function SubHeading({ label }: { label: string }) {
   return (
     <tr className="bg-surface">
-      <TableCell rowHeader scope="colgroup" colSpan={2} className="pl-5 font-medium italic text-text-muted">
+      <TableCell rowHeader scope="colgroup" colSpan={2} className="pl-6 font-medium italic text-text-muted">
         {label}
       </TableCell>
     </tr>
@@ -228,7 +228,7 @@ function SubHeading({ label }: { label: string }) {
 function Empty({ label }: { label: string }) {
   return (
     <tr className="bg-surface">
-      <TableCell colSpan={2} className="pl-5 text-text-muted">
+      <TableCell colSpan={2} className="pl-6 text-text-muted">
         {label}
       </TableCell>
     </tr>
