@@ -143,8 +143,6 @@ export function RepeatingWorkPage() {
           columns={columns}
           data={rules}
           loading={query.isPending}
-          sort={null}
-          onSortChange={() => undefined}
           getRowId={(row) => row.id}
           onRowClick={(row) => setEditing({ rule: row, suggestion: null })}
           rowActions={(row) => (

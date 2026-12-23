@@ -11,7 +11,7 @@ import { useModuleMutation, useModuleQuery } from '../../shared/hooks/useModuleD
 import { useProcurementTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
 import { formatMoney } from '../../shared/lib/money.js';
-import { Button, Can, Drawer, FilterBar, RecordTable, Select, StatusChip, col, toast } from '../../shared/ui/index.js';
+import { Button, Can, Drawer, RecordTable, StatusChip, col, toast } from '../../shared/ui/index.js';
 
 export const REQUEST_TONE = { draft: 'neutral', submitted: 'warning', approved: 'info', ordered: 'success', rejected: 'danger', cancelled: 'neutral' } as const satisfies Record<RequisitionStatus, string>;
 
@@ -27,9 +27,22 @@ export function RequisitionsPage() {
   const create = useModuleMutation(createRequisition);
   return (
     <div className="flex flex-col gap-4">
-      <FilterBar
-        search={{ value: list.searchInput, onChange: list.setSearchInput, placeholder: t('procurement:request.search') }}
-        actions={
+      <RecordTable<RequisitionView>
+        tableId="procurement.requests"
+        query={query}
+        list={list}
+        what={t('procurement:tab.requests')}
+        searchPlaceholder={t('procurement:request.search')}
+        filterFields={[
+          {
+            type: 'select',
+            name: 'show',
+            label: t('procurement:field.status'),
+            placeholder: t('procurement:status.all'),
+            options: REQUISITION_STATUSES.map((v) => ({ value: v, label: t(`procurement:status.${v}`) })),
+          },
+        ]}
+        toolbarEnd={
           <Can permission="procurement.create">
             <Button onClick={() => setAdding(true)}>
               <Plus aria-hidden="true" className="h-4 w-4" />
@@ -37,19 +50,6 @@ export function RequisitionsPage() {
             </Button>
           </Can>
         }
-      >
-        <Select
-          aria-label={t('procurement:field.status')}
-          options={(['all', ...REQUISITION_STATUSES] as const).map((v) => ({ value: v, label: t(`procurement:status.${v}`) }))}
-          value={status}
-          onValueChange={(v) => list.setFilter('show', v === 'all' ? null : v)}
-        />
-      </FilterBar>
-      <RecordTable<RequisitionView>
-        tableId="procurement.requests"
-        query={query}
-        list={list}
-        what={t('procurement:tab.requests')}
         emptyTitle={t('procurement:request.emptyTitle')}
         emptyBody={t('procurement:request.emptyBody')}
         onRowClick={(r) => navigate(`/procurement/requests/${r.id}`)}

@@ -112,6 +112,7 @@ describe('accounting firms', () => {
     expect(home.attention.find((a: { kind: string }) => a.kind === 'trials_ending').count).toBeGreaterThanOrEqual(1);
     expect(home.attention.map((a: { kind: string }) => a.kind)).not.toContain('firms_quiet');
     expect(home.money.trials).toBeGreaterThanOrEqual(1);
+    expect(home.busiestFirms).toBeNull();
     await db.query('DELETE FROM subscriptions WHERE id = $1', [sub.id]);
   });
 
@@ -124,6 +125,27 @@ describe('accounting firms', () => {
     expect((await open(boss)).status).toBe(200);
     await call('patch', `/ca-firms/${fx.foreignCaFirmId}`, admin, { body: { status: 'active' } });
     expect((await open(owner)).status).toBe(200);
+  });
+});
+
+describe('charts on the home page', () => {
+  it('adds up what was paid in each of twelve months, ending with what this month\'s tile says', async () => {
+    const { money } = (await call('get', '/admin/home', finance)).body;
+    expect(money.receivedByMonth).toHaveLength(12);
+    expect(money.receivedByMonth.at(-1).amount).toBe(money.collectedThisMonth);
+  });
+
+  it('ranks accounting firms by what they saved in 30 days, only for those who may see use', async () => {
+    const add = (day: string, changes: number) =>
+      db.query(`INSERT INTO usage_daily (day, user_id, audience, ca_firm_id, area, changes) VALUES ((now() AT TIME ZONE 'Asia/Kolkata')::date - $1::int, $2, 'accountant', $3, $4, $5)`, [day, owner.userId, fx.foreignCaFirmId, 'sales', changes]);
+    await add('1', 900_000);
+    await add('29', 100_000);
+    await add('30', 5);
+    const top = (await call('get', '/admin/home', superUser)).body.busiestFirms[0];
+    expect(top).toMatchObject({ id: fx.foreignCaFirmId, changes: 1_000_000 });
+    expect(Object.keys(top).sort()).toEqual(['changes', 'id', 'name']);
+    expect((await call('get', '/admin/home', support)).body.busiestFirms).toBeNull();
+    await db.query('DELETE FROM usage_daily WHERE ca_firm_id = $1', [fx.foreignCaFirmId]);
   });
 });
 

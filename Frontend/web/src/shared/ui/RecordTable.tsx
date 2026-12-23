@@ -1,74 +1,62 @@
 import type { Paginated } from '@books/shared';
-import { DataTable, EmptyState, Pagination } from '@books/ui';
+import { DataTable, EmptyState, tablePages } from '@books/ui';
+import type { DataTableProps, FilterFields } from '@books/ui';
 import type { UseQueryResult } from '@tanstack/react-query';
-import type { ColumnDef } from '@tanstack/react-table';
 import type { ReactNode } from 'react';
 
 import { ApiErrorState } from './ApiErrorState.js';
 import type { UseListQueryParamsResult } from '../hooks/useListQueryParams.js';
 
-export interface RecordTableProps<T> {
+export interface PlainTableProps<T> extends Pick<DataTableProps<T>, 'columns' | 'loading' | 'error' | 'search' | 'filters' | 'pagination' | 'toolbarStart' | 'toolbarEnd'> {
   tableId: string;
-  columns: ColumnDef<T, unknown>[];
-  /** What the list is called in an error message. */
-  what: string;
+  rows: T[];
   emptyTitle: string;
   emptyBody?: string | undefined;
   emptyAction?: ReactNode;
   onRowClick?: ((row: T) => void) | undefined;
   getRowId?: ((row: T) => string) | undefined;
+  totals?: DataTableProps<T>['totals'] | undefined;
 }
 
-/** A server-paged list with its loading, empty and failed states. */
-export function RecordTable<T extends { id: string }>({
-  query,
-  list,
-  ...props
-}: RecordTableProps<T> & { query: UseQueryResult<Paginated<T>>; list: Pick<UseListQueryParamsResult, 'page' | 'pageSize' | 'setPage' | 'setPageSize'> }) {
-  if (query.isError) return <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={props.what} />;
-  const rows = query.data?.data ?? [];
-  return (
-    <div className="flex flex-col gap-4">
-      <PlainTable {...props} rows={rows} loading={query.isLoading} />
-      {rows.length > 0 ? (
-        <Pagination
-          page={query.data?.page ?? list.page}
-          pageSize={query.data?.pageSize ?? list.pageSize}
-          total={query.data?.total ?? 0}
-          totalPages={query.data?.totalPages ?? 1}
-          onPageChange={list.setPage}
-          onPageSizeChange={list.setPageSize}
-        />
-      ) : null}
-    </div>
-  );
-}
-
-/** A short, unpaged table (schedule lines, report rows). */
-export function PlainTable<T>({
-  tableId,
-  columns,
-  rows,
-  loading,
-  emptyTitle,
-  emptyBody,
-  emptyAction,
-  onRowClick,
-  getRowId,
-  totals,
-}: Omit<RecordTableProps<T>, 'what'> & { rows: T[]; loading?: boolean; totals?: { label: ReactNode; cells: Partial<Record<string, ReactNode>> } | undefined }) {
+/** A short table that comes in one piece (schedule lines, report rows). */
+export function PlainTable<T>({ rows, emptyTitle, emptyBody, emptyAction, onRowClick, getRowId, totals, ...table }: PlainTableProps<T>) {
   return (
     <DataTable<T>
-      tableId={tableId}
-      columns={columns}
+      {...table}
       data={rows}
-      loading={loading ?? false}
-      sort={null}
-      onSortChange={() => undefined}
       getRowId={getRowId ?? ((row) => (row as { id: string }).id)}
       {...(onRowClick ? { onRowClick } : {})}
       {...(totals ? { totals } : {})}
-      emptyState={<EmptyState title={emptyTitle} {...(emptyBody ? { description: emptyBody } : {})} {...(emptyAction ? { action: emptyAction } : {})} />}
+      emptyState={
+        <EmptyState title={emptyTitle} {...(emptyBody ? { description: emptyBody } : {})} {...(emptyAction ? { action: emptyAction } : {})} />
+      }
+    />
+  );
+}
+
+export interface RecordTableProps<T> extends Omit<PlainTableProps<T>, 'rows' | 'loading' | 'error' | 'totals' | 'search' | 'filters' | 'pagination'> {
+  query: UseQueryResult<Paginated<T>>;
+  /** From `useListQueryParams`: the page, the search and the filters, all kept in the address. */
+  list: UseListQueryParamsResult;
+  /** What the list is called in an error message. */
+  what: string;
+  /** Turns the search box on, and says what can be searched. */
+  searchPlaceholder?: string | undefined;
+  /** Turns the Filters button on. Name each field in the `filterKeys` of `useListQueryParams`. */
+  filterFields?: FilterFields | undefined;
+}
+
+/** A list that the server searches, filters and pages, with its loading, empty and failed states. */
+export function RecordTable<T>({ query, list, what, searchPlaceholder, filterFields, ...table }: RecordTableProps<T>) {
+  return (
+    <PlainTable<T>
+      {...table}
+      rows={query.data?.data ?? []}
+      loading={query.isLoading}
+      error={query.isError ? <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={what} /> : undefined}
+      search={searchPlaceholder ? { value: list.searchInput, onChange: list.setSearchInput, placeholder: searchPlaceholder } : undefined}
+      filters={filterFields ? { fields: filterFields, values: list.filters, onApply: list.setFilters } : undefined}
+      pagination={tablePages(query.data, list)}
     />
   );
 }

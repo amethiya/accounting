@@ -16,6 +16,12 @@ import {
   SheetHeader,
   SheetTitle,
   Skeleton,
+  Table,
+  TableBody,
+  TableCell,
+  TableColumn,
+  TableHeader,
+  TableRow,
   toast,
 } from '../../../shared/ui/index.js';
 
@@ -73,43 +79,43 @@ export function NotificationPreferencesSheet({ open, onOpenChange }: Notificatio
         <SheetBody>
           {error ? <Alert tone="danger" className="mb-4" title={translateApiError(error)} /> : null}
           {rows ? (
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b border-border text-left text-xs text-text-muted">
-                  <th scope="col" className="py-2 pr-2 font-medium">
+            <Table bare maxHeight="none">
+              <TableHeader>
+                <tr>
+                  <TableColumn>
                     {t('notifications:preferences.topic')}
-                  </th>
+                  </TableColumn>
                   {columns.map((column) => (
-                    <th key={column.channel} scope="col" className="w-20 px-1 py-2 text-center font-medium">
+                    <TableColumn key={column.channel} className="w-20 text-center">
                       {column.label}
-                    </th>
+                    </TableColumn>
                   ))}
                 </tr>
-              </thead>
-              <tbody className="divide-y divide-border">
+              </TableHeader>
+              <TableBody>
                 {rows.map((row) => {
                   return (
-                    <tr key={row.topic}>
-                      <th scope="row" className="py-3 pr-2 text-left font-normal">
+                    <TableRow key={row.topic}>
+                      <TableCell rowHeader>
                         <span className="block font-medium text-text">
                           {t(`notifications:preferences.topics.${row.topic}.label`)}
                         </span>
                         <span className="block text-xs text-text-muted">{t(`notifications:preferences.topics.${row.topic}.hint`)}</span>
-                      </th>
+                      </TableCell>
                       {columns.map((column) => (
-                        <td key={column.channel} className="p-0 text-center align-middle">
+                        <TableCell key={column.channel} className="text-center">
                           {/* The label fills the cell, so the target is comfortable to tap. */}
                           <label className="flex min-h-11 cursor-pointer items-center justify-center">
                             <span className="sr-only">{`${t(`notifications:preferences.topics.${row.topic}.label`)}: ${column.label}`}</span>
                             <Checkbox checked={row[column.channel]} disabled={busy} onChange={(event) => change(row.topic, column.channel, event.target.checked)} />
                           </label>
-                        </td>
+                        </TableCell>
                       ))}
-                    </tr>
+                    </TableRow>
                   );
                 })}
-              </tbody>
-            </table>
+              </TableBody>
+            </Table>
           ) : query.isError ? (
             <Alert tone="danger" title={translateApiError(query.error)} />
           ) : (

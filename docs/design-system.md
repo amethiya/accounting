@@ -112,7 +112,7 @@ Number rules:
 
 ## 6. Data tables
 
-- Header: `sm`, semibold, sentence case, `header-foreground` on `header`, sticky. Never uppercase. `DataTable`, `REPORT_THEAD` and the heads of entry grids all look the same.
+- Header: `sm`, semibold, sentence case, `header-foreground` on `header`, sticky. Never uppercase. Every table is built from `packages/ui/src/table` (its README shows how), so lists, reports and previews look the same.
 - Row height 36px compact, 44px comfortable (density by mode, Q-UI-02 A). List rows are striped (`surface`, `background`). Row hover `surfaceMuted`; selected row `primarySubtle`.
 - Sticky header always; sticky first column when the table is wider than its container.
 - Money columns right aligned, `tabular-nums`, grouped Indian style (lakh, crore) by `formatMoney`, Latin digits. Balances use `formatDrCr` (Dr/Cr suffix). Signed amounts carry a leading minus in `danger` tone.
@@ -144,6 +144,8 @@ A chip is an icon plus a text label on the `*-subtle` background, fully rounded;
 - Positive and negative, or in and out, use `success` and `danger`, not chart colours.
 - Gridlines `border`; axis labels `textSubtle` at `xs`. No 3D, no gradients, no pie with more than 6 slices.
 - Values formatted with the same money helpers as tables; tooltips show the full figure.
+- Two or more series get a `ChartLegend` above the plot. On narrow cards the value axis uses `axisFormatter` (`₹12 L`).
+- Dashboard charts are drawn by one component: `<DashboardChart chart="topCustomers" />` (`widgets/dashboard-charts`).
 - Every chart has a visually hidden data table for screen readers.
 - Chart colours are read from CSS variables (`var(--color-chart-1)`) so a brand or mode change restyles them.
 
@@ -180,7 +182,7 @@ Left: the company dropdown, then "Find anything" (records, pages and actions). R
 
 ### List page
 
-`PageHeader` (the path, then a slim band with icon, title, one-line description and the actions) then a section `TabNav` (folder tabs) if the area has sub-lists, then `FilterBar` (search, one Filters button that holds every filter, a removable tag per filter in use, Clear filters, result count), then `DataTable` (column chooser, page total where money), then `Pagination`.
+`PageHeader` (the path, then a slim band with icon, title, one-line description and the actions) then a section `TabNav` (folder tabs) if the area has sub-lists, then one `DataTable`, whose settings switch on the search, one Filters button that holds every filter until Apply, a removable tag per filter in use, the result count, the column chooser, the page total where money, and the pagination.
 
 States:
 

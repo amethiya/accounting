@@ -6,7 +6,7 @@ import { useListQueryParams } from '../../shared/hooks/useListQueryParams.js';
 import { useModuleQuery } from '../../shared/hooks/useModuleData.js';
 import { useProcurementTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
-import { FilterBar, RecordTable, StatusChip, col } from '../../shared/ui/index.js';
+import { RecordTable, StatusChip, col } from '../../shared/ui/index.js';
 
 /** `/procurement/receipts`. */
 export function GoodsReceiptsPage() {
@@ -17,12 +17,12 @@ export function GoodsReceiptsPage() {
   const query = useModuleQuery(['procurement', 'receipts', params], (signal) => listGoodsReceipts(params, signal));
   return (
     <div className="flex flex-col gap-4">
-      <FilterBar search={{ value: list.searchInput, onChange: list.setSearchInput, placeholder: t('procurement:receipt.search') }} />
       <RecordTable<GoodsReceiptView>
         tableId="procurement.receipts"
         query={query}
         list={list}
         what={t('procurement:tab.receipts')}
+        searchPlaceholder={t('procurement:receipt.search')}
         emptyTitle={t('procurement:receipt.emptyTitle')}
         emptyBody={t('procurement:receipt.emptyBody')}
         onRowClick={(r) => navigate(`/procurement/receipts/${r.id}`)}

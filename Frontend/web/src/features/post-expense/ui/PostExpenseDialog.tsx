@@ -7,7 +7,22 @@ import { ApiError } from '../../../shared/api/client.js';
 import { enumLabel, stateName, translateApiError, useExpensesTranslation } from '../../../shared/i18n/index.js';
 import { formatDate } from '../../../shared/lib/dates.js';
 import { formatMoney } from '../../../shared/lib/money.js';
-import { Alert, Button, Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '../../../shared/ui/index.js';
+import {
+  Alert,
+  Button,
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  Table,
+  TableBody,
+  TableCell,
+  TableColumn,
+  TableHeader,
+  TableRow,
+} from '../../../shared/ui/index.js';
 
 export interface PostExpenseDialogProps {
   open: boolean;
@@ -141,35 +156,33 @@ export function PostExpenseDialog({ open, onOpenChange, expense, warnings, onCon
         {preview && !reviewOn ? (
           <section aria-label={t('expenses:confirmPost.voucher')} className="flex flex-col gap-1">
             <p className="text-sm font-medium text-text">{t('expenses:confirmPost.voucherTitle', { type: enumLabel(t, 'voucherType', preview.type as never) })}</p>
-            <div className="overflow-x-auto rounded-md border border-border bg-surface">
-              <table className="w-full border-collapse text-sm">
-                <thead className="bg-header text-xs font-semibold text-header-foreground">
-                  <tr>
-                    <th scope="col" className="px-2 py-1 text-left font-medium">
-                      {t('expenses:confirmPost.side')}
-                    </th>
-                    <th scope="col" className="px-2 py-1 text-left font-medium">
-                      {t('expenses:confirmPost.ledger')}
-                    </th>
-                    <th scope="col" className="px-2 py-1 text-right font-medium">
-                      {t('expenses:confirmPost.amount')}
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {preview.lines.map((line, i) => {
-                    const isDebit = !isZero(line.debit);
-                    return (
-                      <tr key={`${line.ledgerId}-${i}`} className="border-t border-border">
-                        <td className="px-2 py-1 text-text-muted">{enumLabel(t, 'drCr', isDebit ? 'dr' : 'cr')}</td>
-                        <td className="px-2 py-1">{line.ledgerName}</td>
-                        <td className="px-2 py-1 text-right tabular-nums">{formatMoney(isDebit ? line.debit : line.credit)}</td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
+            <Table density="compact" maxHeight="none">
+              <TableHeader>
+                <tr>
+                  <TableColumn>
+                    {t('expenses:confirmPost.side')}
+                  </TableColumn>
+                  <TableColumn>
+                    {t('expenses:confirmPost.ledger')}
+                  </TableColumn>
+                  <TableColumn align="right">
+                    {t('expenses:confirmPost.amount')}
+                  </TableColumn>
+                </tr>
+              </TableHeader>
+              <TableBody>
+                {preview.lines.map((line, i) => {
+                  const isDebit = !isZero(line.debit);
+                  return (
+                    <TableRow key={`${line.ledgerId}-${i}`}>
+                      <TableCell className="text-text-muted">{enumLabel(t, 'drCr', isDebit ? 'dr' : 'cr')}</TableCell>
+                      <TableCell>{line.ledgerName}</TableCell>
+                      <TableCell kind="money">{formatMoney(isDebit ? line.debit : line.credit)}</TableCell>
+                    </TableRow>
+                  );
+                })}
+              </TableBody>
+            </Table>
           </section>
         ) : null}
 

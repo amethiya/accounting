@@ -8,8 +8,25 @@ import { DeleteBudgetDialog } from '../../features/delete-budget/index.js';
 import { monthsOfYear } from '../../features/upsert-budget/index.js';
 import { useBudgetsTranslation } from '../../shared/i18n/index.js';
 import { absMoney, compareMoney, formatMoney, formatMoneyCompact } from '../../shared/lib/money.js';
-import { REPORT_NUM, REPORT_ROW, REPORT_TABLE, REPORT_TH, REPORT_TH_STICKY, REPORT_THEAD, REPORT_WRAP } from '../../shared/lib/reportTable.js';
-import { ApiErrorState, BarChart, Button, Can, ChartCard, EmptyState, FormField, PageHeader, Select, Skeleton, StatCard } from '../../shared/ui/index.js';
+import {
+  ApiErrorState,
+  BarChart,
+  Button,
+  Can,
+  ChartCard,
+  EmptyState,
+  FormField,
+  PageHeader,
+  Select,
+  Skeleton,
+  StatCard,
+  Table,
+  TableBody,
+  TableCell,
+  TableColumn,
+  TableHeader,
+  TableRow,
+} from '../../shared/ui/index.js';
 
 const COLUMNS = ['budget', 'actual', 'variance', 'used'] as const;
 const NATURES = ['income', 'expense'] as const;
@@ -29,12 +46,12 @@ function Variance({ value }: { value: string }) {
 function FigureCells({ figures }: { figures: BudgetFigures }) {
   return (
     <>
-      <td className={REPORT_NUM}>{formatMoney(figures.budget)}</td>
-      <td className={REPORT_NUM}>{formatMoney(figures.actual)}</td>
-      <td className={REPORT_NUM}>
+      <TableCell kind="money">{formatMoney(figures.budget)}</TableCell>
+      <TableCell kind="money">{formatMoney(figures.actual)}</TableCell>
+      <TableCell kind="money">
         <Variance value={figures.variance} />
-      </td>
-      <td className={REPORT_NUM}>{figures.usedPercent === null ? '—' : `${figures.usedPercent}%`}</td>
+      </TableCell>
+      <TableCell kind="money">{figures.usedPercent === null ? '—' : `${figures.usedPercent}%`}</TableCell>
     </>
   );
 }
@@ -140,49 +157,47 @@ function ReportTable({ data }: { data: BudgetReportView }) {
   const { t } = useBudgetsTranslation();
   if (data.rows.length === 0) return <EmptyState title={t('budgets:report.empty')} />;
   return (
-    <div className={REPORT_WRAP}>
-      <table className={`${REPORT_TABLE} min-w-[46rem]`}>
-        <caption className="sr-only">{t('budgets:report.caption')}</caption>
-        <thead className={REPORT_THEAD}>
-          <tr>
-            <th scope="col" className={`${REPORT_TH_STICKY} min-w-52 text-left`}>
-              {t('budgets:col.ledger')}
-            </th>
-            {COLUMNS.map((col) => (
-              <th key={col} scope="col" className={`${REPORT_TH} text-right`}>
-                {t(`budgets:col.${col}`)}
-              </th>
+    <Table maxHeight="none" className="min-w-[46rem]">
+      <caption className="sr-only">{t('budgets:report.caption')}</caption>
+      <TableHeader>
+        <tr>
+          <TableColumn sticky="first" className="min-w-52">
+            {t('budgets:col.ledger')}
+          </TableColumn>
+          {COLUMNS.map((col) => (
+            <TableColumn key={col} align="right">
+              {t(`budgets:col.${col}`)}
+            </TableColumn>
+          ))}
+        </tr>
+      </TableHeader>
+      {NATURES.map((nature) => {
+        const rows = data.rows.filter((r) => r.ledger.nature === nature);
+        return rows.length === 0 ? null : (
+          <TableBody key={nature}>
+            <tr className="bg-surface-muted">
+              <TableCell rowHeader scope="rowgroup" colSpan={5} className="font-semibold">
+                {t(`budgets:nature.${nature}`)}
+              </TableCell>
+            </tr>
+            {rows.map((r) => (
+              <TableRow key={r.ledger.id}>
+                <TableCell sticky="first" rowHeader>
+                  {r.ledger.name}
+                  {r.budgeted ? null : <span className="block text-xs text-text-subtle">{t('budgets:report.notBudgeted')}</span>}
+                </TableCell>
+                <FigureCells figures={r} />
+              </TableRow>
             ))}
-          </tr>
-        </thead>
-        {NATURES.map((nature) => {
-          const rows = data.rows.filter((r) => r.ledger.nature === nature);
-          return rows.length === 0 ? null : (
-            <tbody key={nature}>
-              <tr className="border-t border-border bg-surface-muted">
-                <th scope="rowgroup" colSpan={5} className="px-3 py-2 text-left font-semibold">
-                  {t(`budgets:nature.${nature}`)}
-                </th>
-              </tr>
-              {rows.map((r) => (
-                <tr key={r.ledger.id} className={REPORT_ROW}>
-                  <th scope="row" className="sticky left-0 z-[1] bg-surface px-3 py-2 text-left font-normal">
-                    {r.ledger.name}
-                    {r.budgeted ? null : <span className="block text-xs text-text-subtle">{t('budgets:report.notBudgeted')}</span>}
-                  </th>
-                  <FigureCells figures={r} />
-                </tr>
-              ))}
-              <tr className="border-t border-border-strong font-semibold">
-                <th scope="row" className="sticky left-0 z-[1] bg-surface px-3 py-2 text-left">
-                  {t(`budgets:report.total.${nature}`)}
-                </th>
-                <FigureCells figures={data[nature]} />
-              </tr>
-            </tbody>
-          );
-        })}
-      </table>
-    </div>
+            <TableRow className="font-semibold">
+              <TableCell sticky="first" rowHeader>
+                {t(`budgets:report.total.${nature}`)}
+              </TableCell>
+              <FigureCells figures={data[nature]} />
+            </TableRow>
+          </TableBody>
+        );
+      })}
+    </Table>
   );
 }

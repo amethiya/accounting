@@ -15,16 +15,13 @@ import {
   ApiErrorState,
   Button,
   EmptyState,
-  FilterBar,
   PageContainer,
   PageHeader,
-  Pagination,
-  Select,
   StatCard,
-  cn,
+  tablePages,
   toast,
 } from '../../shared/ui/index.js';
-import type { StatCardTone } from '../../shared/ui/index.js';
+import type { FilterField, StatCardTone } from '../../shared/ui/index.js';
 import { PracticeGstTable } from '../../widgets/practice-gst-table/index.js';
 import type { PracticeGstTarget } from '../../widgets/practice-gst-table/index.js';
 
@@ -41,7 +38,6 @@ const TILES: { key: keyof Summary; filter: PracticeGstStatusFilter | null; icon:
 ];
 const FILTER_ORDER: PracticeGstStatusFilter[] = ['overdue', 'unfiled', 'pending', 'prepared', 'filed', 'gstr1_filed', 'gstr3b_filed', 'not_registered'];
 const GST_TONE: Record<string, StatCardTone> = { overdue: 'danger', pending: 'warning', gstr1Filed: 'success', gstr3bFiled: 'success', notRegistered: 'info', clients: 'primary' };
-const ALL = 'all';
 
 const TARGET_PATH: Record<Exclude<PracticeGstTarget, 'home'>, string> = { gst: '/gst', gstr1: '/gst/gstr1', gstr3b: '/gst/gstr3b' };
 
@@ -100,7 +96,6 @@ export function PracticeGstPage() {
   const summary = query.data?.summary;
   const rows = query.data?.data ?? [];
   const filtering = status !== null || params.search !== '';
-  const refining = query.isPlaceholderData;
 
   const emptyState = filtering ? (
     <EmptyState
@@ -124,6 +119,16 @@ export function PracticeGstPage() {
       }
     />
   );
+
+  const filterFields: FilterField[] = [
+    {
+      type: 'select',
+      name: 'status',
+      label: t('gst:practice.filterLabel'),
+      placeholder: t('gst:practice.filter.all'),
+      options: FILTER_ORDER.map((value) => ({ value, label: t(`gst:practice.filter.${value}`) })),
+    },
+  ];
 
   return (
     <PageContainer width="wide">
@@ -158,45 +163,19 @@ export function PracticeGstPage() {
             })}
           </div>
 
-          <FilterBar
+          <PracticeGstTable
+            rows={rows}
+            refreshing={query.isPlaceholderData}
             search={{ value: params.searchInput, onChange: params.setSearchInput, placeholder: t('gst:practice.search') }}
-            chips={status ? [{ key: 'status', label: t(`gst:practice.filter.${status}`), onRemove: () => setStatus(null) }] : []}
-            onClearAll={params.clearFilters}
+            filters={{ fields: filterFields, values: params.filters, onApply: params.setFilters, onClear: params.clearFilters }}
             resultCount={query.data ? t('gst:practice.results', { count: query.data.total }) : undefined}
-          >
-            <div className="w-full md:w-60">
-              <Select
-                aria-label={t('gst:practice.filterLabel')}
-                value={status ?? ALL}
-                onValueChange={(next) => setStatus(statusOf(next))}
-                options={[{ value: ALL, label: t('gst:practice.filter.all') }, ...FILTER_ORDER.map((value) => ({ value, label: t(`gst:practice.filter.${value}`) }))]}
-              />
-            </div>
-          </FilterBar>
-
-          <div
-            className={cn('transition-opacity duration-fast ease-standard', refining && 'opacity-60')}
-            aria-busy={refining}
-          >
-            <PracticeGstTable
-              rows={rows}
-              loading={query.isPending}
-              busy={openingId !== null || contextStatus === 'syncing'}
-              openingId={openingId}
-              onOpen={(row, target) => void open(row, target)}
-              emptyState={emptyState}
-            />
-          </div>
-          {rows.length > 0 && query.data ? (
-            <Pagination
-              page={query.data.page}
-              pageSize={query.data.pageSize}
-              total={query.data.total}
-              totalPages={query.data.totalPages}
-              onPageChange={params.setPage}
-              onPageSizeChange={params.setPageSize}
-            />
-          ) : null}
+            pagination={tablePages(query.data, params)}
+            loading={query.isPending}
+            busy={openingId !== null || contextStatus === 'syncing'}
+            openingId={openingId}
+            onOpen={(row, target) => void open(row, target)}
+            emptyState={emptyState}
+          />
         </>
       )}
     </PageContainer>

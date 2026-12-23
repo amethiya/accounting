@@ -5,8 +5,22 @@ import { ResultAmount, shareAmounts, shareTotal, sharesProblem, splitEqually } f
 import type { ShareDraft } from '../../../entities/financial-year/index.js';
 import { useYearEndTranslation } from '../../../shared/i18n/index.js';
 import { formatMoney, normalizeDecimalInput } from '../../../shared/lib/money.js';
-import { REPORT_NUM, REPORT_TABLE, REPORT_TH, REPORT_THEAD } from '../../../shared/lib/reportTable.js';
-import { Alert, Button, Combobox, FormField, Input, SectionCard, cn } from '../../../shared/ui/index.js';
+import {
+  Alert,
+  Button,
+  cn,
+  Combobox,
+  FormField,
+  Input,
+  SectionCard,
+  Table,
+  TableBody,
+  TableCell,
+  TableColumn,
+  TableFooter,
+  TableHeader,
+  TableRow,
+} from '../../../shared/ui/index.js';
 
 export interface ProfitTransferPanelProps {
   overview: YearEndOverview;
@@ -77,78 +91,76 @@ export function ProfitTransferPanel({ overview, shares, onSharesChange, readOnly
           }
         >
           <div className="flex flex-col gap-3">
-            <div className="overflow-x-auto">
-              <table className={`${REPORT_TABLE} min-w-[30rem]`}>
-                <caption className="sr-only">{t('yearEnd:transfer.sharesCaption')}</caption>
-                <thead className={REPORT_THEAD}>
-                  <tr>
-                    <th scope="col" className={`${REPORT_TH} text-left`}>{t('yearEnd:transfer.partner')}</th>
-                    <th scope="col" className={`${REPORT_TH} w-32 text-right`}>{t('yearEnd:transfer.share')}</th>
-                    <th scope="col" className={`${REPORT_TH} w-40 text-right`}>{t('yearEnd:col.amount')}</th>
-                    {readOnly ? null : (
-                      <th scope="col" className={`${REPORT_TH} w-12`}>
-                        <span className="sr-only">{t('yearEnd:transfer.remove')}</span>
-                      </th>
-                    )}
-                  </tr>
-                </thead>
-                <tbody>
-                  {shares.map((share, index) => {
-                    const used = new Set(shares.filter((_, i) => i !== index).map((s) => s.ledgerId));
-                    const partner = nameOf(share.ledgerId) || t('yearEnd:transfer.partnerNumber', { number: index + 1 });
-                    return (
-                      <tr key={`partner-${index}`} className="border-t border-border">
-                        <td className="px-3 py-2">
-                          <Combobox
-                            aria-label={t('yearEnd:transfer.ledgerFor', { number: index + 1 })}
-                            options={options.filter((o) => !used.has(o.value))}
-                            value={share.ledgerId}
-                            disabled={readOnly}
-                            placeholder={t('yearEnd:transfer.chooseLedger')}
-                            onValueChange={(ledgerId) => update(index, { ledgerId })}
-                          />
-                        </td>
-                        <td className="px-3 py-2">
-                          <Input
-                            aria-label={t('yearEnd:transfer.shareFor', { partner })}
-                            inputMode="decimal"
-                            value={share.sharePercent}
-                            disabled={readOnly}
-                            className="text-right tabular-nums"
-                            onChange={(e) => update(index, { sharePercent: typedPercent(e.target.value) })}
-                            onBlur={() => {
-                              const clean = normalizeDecimalInput(share.sharePercent.replace(/\.$/, ''), 2);
-                              if (clean !== null) update(index, { sharePercent: clean });
-                            }}
-                          />
-                        </td>
-                        <td className={REPORT_NUM}>{amounts[index] ? formatMoney(amounts[index]) : '—'}</td>
-                        {readOnly ? null : (
-                          <td className="px-1 py-2">
-                            <Button
-                              type="button"
-                              size="icon"
-                              variant="ghost"
-                              aria-label={t('yearEnd:transfer.removePartner', { partner })}
-                              onClick={() => onSharesChange(shares.filter((_, i) => i !== index))}
-                            >
-                              <Trash2 aria-hidden="true" className="h-4 w-4" />
-                            </Button>
-                          </td>
-                        )}
-                      </tr>
-                    );
-                  })}
-                </tbody>
-                <tfoot>
-                  <tr className="border-t border-border-strong font-semibold">
-                    <th scope="row" className="px-3 py-2 text-left">{t('yearEnd:transfer.shareTotal')}</th>
-                    <td className={cn(REPORT_NUM, problem === 'total' && 'text-danger')}>{shareTotal(shares)}%</td>
-                    <td colSpan={readOnly ? 1 : 2} />
-                  </tr>
-                </tfoot>
-              </table>
-            </div>
+            <Table bare maxHeight="none" className="min-w-[30rem]">
+              <caption className="sr-only">{t('yearEnd:transfer.sharesCaption')}</caption>
+              <TableHeader>
+                <tr>
+                  <TableColumn>{t('yearEnd:transfer.partner')}</TableColumn>
+                  <TableColumn align="right" className="w-32">{t('yearEnd:transfer.share')}</TableColumn>
+                  <TableColumn align="right" className="w-40">{t('yearEnd:col.amount')}</TableColumn>
+                  {readOnly ? null : (
+                    <TableColumn className="w-12">
+                      <span className="sr-only">{t('yearEnd:transfer.remove')}</span>
+                    </TableColumn>
+                  )}
+                </tr>
+              </TableHeader>
+              <TableBody>
+                {shares.map((share, index) => {
+                  const used = new Set(shares.filter((_, i) => i !== index).map((s) => s.ledgerId));
+                  const partner = nameOf(share.ledgerId) || t('yearEnd:transfer.partnerNumber', { number: index + 1 });
+                  return (
+                    <TableRow key={`partner-${index}`}>
+                      <TableCell>
+                        <Combobox
+                          aria-label={t('yearEnd:transfer.ledgerFor', { number: index + 1 })}
+                          options={options.filter((o) => !used.has(o.value))}
+                          value={share.ledgerId}
+                          disabled={readOnly}
+                          placeholder={t('yearEnd:transfer.chooseLedger')}
+                          onValueChange={(ledgerId) => update(index, { ledgerId })}
+                        />
+                      </TableCell>
+                      <TableCell>
+                        <Input
+                          aria-label={t('yearEnd:transfer.shareFor', { partner })}
+                          inputMode="decimal"
+                          value={share.sharePercent}
+                          disabled={readOnly}
+                          className="text-right tabular-nums"
+                          onChange={(e) => update(index, { sharePercent: typedPercent(e.target.value) })}
+                          onBlur={() => {
+                            const clean = normalizeDecimalInput(share.sharePercent.replace(/\.$/, ''), 2);
+                            if (clean !== null) update(index, { sharePercent: clean });
+                          }}
+                        />
+                      </TableCell>
+                      <TableCell kind="money">{amounts[index] ? formatMoney(amounts[index]) : '—'}</TableCell>
+                      {readOnly ? null : (
+                        <TableCell>
+                          <Button
+                            type="button"
+                            size="icon"
+                            variant="ghost"
+                            aria-label={t('yearEnd:transfer.removePartner', { partner })}
+                            onClick={() => onSharesChange(shares.filter((_, i) => i !== index))}
+                          >
+                            <Trash2 aria-hidden="true" className="h-4 w-4" />
+                          </Button>
+                        </TableCell>
+                      )}
+                    </TableRow>
+                  );
+                })}
+              </TableBody>
+              <TableFooter>
+                <tr className="font-semibold">
+                  <TableCell rowHeader>{t('yearEnd:transfer.shareTotal')}</TableCell>
+                  <TableCell kind="money" className={cn(problem === 'total' && 'text-danger')}>{shareTotal(shares)}%</TableCell>
+                  <TableCell colSpan={readOnly ? 1 : 2} />
+                </tr>
+              </TableFooter>
+            </Table>
             {problem ? (
               <p role="alert" className="text-sm text-danger">
                 {t(`yearEnd:transfer.problem.${problem}`)}

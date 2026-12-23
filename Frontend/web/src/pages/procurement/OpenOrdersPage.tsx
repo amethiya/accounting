@@ -6,7 +6,7 @@ import { useListQueryParams } from '../../shared/hooks/useListQueryParams.js';
 import { useModuleQuery } from '../../shared/hooks/useModuleData.js';
 import { useProcurementTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
-import { FilterBar, RecordTable, SegmentedControl, StatusChip, col } from '../../shared/ui/index.js';
+import { RecordTable, SegmentedControl, StatusChip, col } from '../../shared/ui/index.js';
 
 /** `/procurement/receive`: issued orders goods are still coming on. */
 export function OpenOrdersPage() {
@@ -18,19 +18,20 @@ export function OpenOrdersPage() {
   const query = useModuleQuery(['procurement', 'orders', params], (signal) => listOpenOrders(params, signal));
   return (
     <div className="flex flex-col gap-4">
-      <FilterBar search={{ value: list.searchInput, onChange: list.setSearchInput, placeholder: t('procurement:receive.search') }}>
-        <SegmentedControl
-          aria-label={t('procurement:receive.show')}
-          options={(['open', 'late'] as const).map((v) => ({ value: v, label: t(`procurement:receive.${v}`) }))}
-          value={show}
-          onValueChange={(v) => list.setFilter('show', v === 'open' ? null : v)}
-        />
-      </FilterBar>
       <RecordTable<OpenOrderView>
         tableId="procurement.orders"
         query={query}
         list={list}
         what={t('procurement:tab.receive')}
+        searchPlaceholder={t('procurement:receive.search')}
+        toolbarStart={
+          <SegmentedControl
+            aria-label={t('procurement:receive.show')}
+            options={(['open', 'late'] as const).map((v) => ({ value: v, label: t(`procurement:receive.${v}`) }))}
+            value={show}
+            onValueChange={(v) => list.setFilter('show', v === 'open' ? null : v)}
+          />
+        }
         emptyTitle={t('procurement:receive.emptyTitle')}
         emptyBody={t('procurement:receive.emptyBody')}
         onRowClick={(r) => navigate(`/procurement/receive/${r.id}`)}

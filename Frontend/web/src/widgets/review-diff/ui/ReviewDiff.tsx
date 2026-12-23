@@ -4,15 +4,16 @@ import { ArrowRight } from 'lucide-react';
 import { snapshotCellText } from '../../../entities/review-item/index.js';
 import { useReviewTranslation } from '../../../shared/i18n/index.js';
 import { formatMoney } from '../../../shared/lib/money.js';
-import { cn } from '../../../shared/ui/index.js';
+import { cn, Table, TableBody, TableCell, TableColumn, TableHeader, TableRow } from '../../../shared/ui/index.js';
+import type { TableRowTone } from '../../../shared/ui/index.js';
 import type { RowChange, RowStatus, TableChange } from '../model/diff.js';
 import { diffSnapshots } from '../model/diff.js';
 import { snapshotLabel } from '../model/labels.js';
 
-const STATUS_TINT: Record<RowStatus, string> = {
-  added: 'bg-success-subtle',
-  removed: 'bg-danger-subtle',
-  changed: 'bg-warning-subtle',
+const ROW_TONE: Record<RowStatus, TableRowTone> = {
+  added: 'success',
+  removed: 'danger',
+  changed: 'warning',
 };
 
 function Change({ before, after, numeric }: { before: string; after: string; numeric?: boolean }) {
@@ -37,27 +38,25 @@ function TableDiff({ table, documentType }: { table: TableChange; documentType?:
   return (
     <section className="flex flex-col gap-2">
       <h4 className="text-sm font-semibold text-text">{snapshotLabel(t, table.labelKey)}</h4>
-      <div className="overflow-x-auto rounded-md border border-border bg-surface">
-        <table className="w-full min-w-[30rem] border-collapse text-sm">
-          <thead className="bg-header text-xs font-semibold text-header-foreground">
-            <tr>
-              <th scope="col" className="w-24 px-3 py-2 text-left font-medium">
-                {t('review:diff.column.change')}
-              </th>
-              {table.columns.map((c) => (
-                <th key={c.key} scope="col" className={cn('px-3 py-2 font-medium', c.kind === 'money' ? 'text-right' : 'text-left')}>
-                  {snapshotLabel(t, c.labelKey)}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {table.rows.map((row) => (
-              <RowDiff key={row.rowKey} row={row} table={table} documentType={documentType} />
+      <Table maxHeight="none" className="min-w-[30rem]">
+        <TableHeader>
+          <tr>
+            <TableColumn className="w-24">
+              {t('review:diff.column.change')}
+            </TableColumn>
+            {table.columns.map((c) => (
+              <TableColumn key={c.key} align={c.kind === 'money' ? 'right' : 'left'}>
+                {snapshotLabel(t, c.labelKey)}
+              </TableColumn>
             ))}
-          </tbody>
-        </table>
-      </div>
+          </tr>
+        </TableHeader>
+        <TableBody>
+          {table.rows.map((row) => (
+            <RowDiff key={row.rowKey} row={row} table={table} documentType={documentType} />
+          ))}
+        </TableBody>
+      </Table>
     </section>
   );
 }
@@ -65,32 +64,35 @@ function TableDiff({ table, documentType }: { table: TableChange; documentType?:
 function RowDiff({ row, table, documentType }: { row: RowChange; table: TableChange; documentType?: string | undefined }) {
   const { t } = useReviewTranslation();
   return (
-    <tr className={cn('border-t border-border align-top', STATUS_TINT[row.status])} data-testid={`diff-row-${row.status}`}>
-      <th scope="row" className="px-3 py-2 text-left text-xs font-semibold text-text">
+    <TableRow data-testid={`diff-row-${row.status}`} tone={ROW_TONE[row.status]} className="align-top">
+      <TableCell rowHeader className="text-xs font-semibold">
         {t(`review:diff.row.${row.status}`)}
-      </th>
+      </TableCell>
       {table.columns.map((c) => {
         const before = row.before?.[c.key] ?? null;
         const after = row.after?.[c.key] ?? null;
         const numeric = c.kind === 'money';
-        const cls = cn('px-3 py-2', numeric ? 'text-right tabular-nums' : 'text-left');
         const bt = snapshotCellText(t, c.kind, c.key, before, documentType);
         const at = snapshotCellText(t, c.kind, c.key, after, documentType);
         if (row.status === 'changed' && row.changedColumns.includes(c.key)) {
           return (
-            <td key={c.key} className={cls}>
+            <TableCell key={c.key} align={numeric ? 'right' : 'left'}>
               <Change before={bt} after={at} numeric={numeric} />
-            </td>
+            </TableCell>
           );
         }
         const shown = row.status === 'removed' ? bt : at;
         return (
-          <td key={c.key} className={cn(cls, row.status === 'removed' && 'text-text-muted line-through decoration-1', row.status === 'changed' && 'text-text-muted')}>
+          <TableCell
+            key={c.key}
+            align={numeric ? 'right' : 'left'}
+            className={cn(row.status === 'removed' && 'text-text-muted line-through decoration-1', row.status === 'changed' && 'text-text-muted')}
+          >
             {shown}
-          </td>
+          </TableCell>
         );
       })}
-    </tr>
+    </TableRow>
   );
 }
 

@@ -3,7 +3,7 @@ import type { BookImportSheetView, ImportSheetField, ImportSheetKind, ImportShee
 
 import { missingSheetFields, sheetFields, sheetNeedsReread, withColumn, withHeaderRow, withSheetKind } from '../../../entities/book-import/index.js';
 import { useBookImportTranslation } from '../../../shared/i18n/index.js';
-import { FormField, Input, Select } from '../../../shared/ui/index.js';
+import { FormField, Input, Select, Table, TableBody, TableCell, TableColumn, TableHeader, TableRow } from '../../../shared/ui/index.js';
 
 const NONE = 'none';
 
@@ -78,31 +78,29 @@ export function SheetAnswers({ saved, value, onChange, disabled }: SheetAnswersP
               </FormField>
             ))}
           </div>
-          <div className="overflow-x-auto rounded-md border border-border">
-            <table className="w-full text-left text-xs">
-              <caption className="sr-only">{t('bookImport:sheet.sample', { name: label })}</caption>
-              <thead className="bg-header font-semibold text-header-foreground">
-                <tr>
-                  {saved.headers.map((h, i) => (
-                    <th key={i} scope="col" className="whitespace-nowrap px-2 py-1.5 font-medium">
-                      {h || t('bookImport:sheet.column', { n: i + 1 })}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {saved.sample.map((row, r) => (
-                  <tr key={r} className="border-t border-border">
-                    {saved.headers.map((_, i) => (
-                      <td key={i} className="max-w-48 truncate px-2 py-1.5 text-text">
-                        {row[i] ?? ''}
-                      </td>
-                    ))}
-                  </tr>
+          <Table density="compact" maxHeight="none">
+            <caption className="sr-only">{t('bookImport:sheet.sample', { name: label })}</caption>
+            <TableHeader>
+              <tr>
+                {saved.headers.map((h, i) => (
+                  <TableColumn key={i}>
+                    {h || t('bookImport:sheet.column', { n: i + 1 })}
+                  </TableColumn>
                 ))}
-              </tbody>
-            </table>
-          </div>
+              </tr>
+            </TableHeader>
+            <TableBody>
+              {saved.sample.map((row, r) => (
+                <TableRow key={r}>
+                  {saved.headers.map((_, i) => (
+                    <TableCell key={i} className="max-w-48 truncate">
+                      {row[i] ?? ''}
+                    </TableCell>
+                  ))}
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
         </>
       )}
     </section>

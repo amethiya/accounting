@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
-import { toNumber } from './chartUtils.js';
-import type { ChartBaseProps, TooltipRow } from './chartUtils.js';
+import { NO_FIGURE, seriesColor, toNumber } from './chartUtils.js';
+import type { ChartBaseProps, ChartSeries, TooltipRow } from './chartUtils.js';
 import { cn } from '../lib/cn.js';
 
 export function ChartTooltipBox({ title, rows, formatter }: { title?: string | undefined; rows: TooltipRow[]; formatter: (v: number) => string }) {
@@ -20,6 +20,21 @@ export function ChartTooltipBox({ title, rows, formatter }: { title?: string | u
         ))}
       </ul>
     </div>
+  );
+}
+
+/** Names the colours of a chart with two or more series. `value` adds a figure beside a name (a donut's slices). */
+export function ChartLegend({ items, className }: { items: (ChartSeries & { value?: string | undefined })[]; className?: string | undefined }) {
+  return (
+    <ul className={cn('flex flex-wrap gap-x-4 gap-y-1 text-xs text-text-muted', className)}>
+      {items.map((item, index) => (
+        <li key={item.key} className="flex items-center gap-1.5">
+          <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-sm" style={{ backgroundColor: seriesColor(item, index) }} />
+          <span>{item.label}</span>
+          {item.value === undefined ? null : <span className="font-medium tabular-nums text-text">{item.value}</span>}
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -51,7 +66,7 @@ export function ChartDataTable({
           <tr key={i}>
             <th scope="row">{categoryFormatter ? categoryFormatter(String(row[categoryKey])) : String(row[categoryKey])}</th>
             {series.map((s) => (
-              <td key={s.key}>{valueFormatter(toNumber(row[s.key]))}</td>
+              <td key={s.key}>{row[s.key] === undefined ? NO_FIGURE : valueFormatter(toNumber(row[s.key]))}</td>
             ))}
           </tr>
         ))}

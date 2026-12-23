@@ -15,11 +15,16 @@ export interface ChartSeries {
 }
 
 export interface ChartBaseProps {
+  /** Leave a series out of a row when it has no figure there (a month still to come): nothing is drawn, the table says –. */
   data: Record<string, string | number>[];
   categoryKey: string;
   series: ChartSeries[];
   /** Required: portals pass a `formatMoney`/`formatCount` based function so lakh/crore grouping applies. */
   valueFormatter: (value: number) => string;
+  /** Shorter figures for the value axis (`₹12 L`); falls back to `valueFormatter`. */
+  axisFormatter?: ((value: number) => string) | undefined;
+  /** Counts: the value axis then shows no fractions. */
+  wholeNumbers?: boolean | undefined;
   categoryFormatter?: ((category: string) => string) | undefined;
   /** Translated header of the category column in the hidden data table; falls back to `categoryKey`. */
   categoryLabel?: string | undefined;
@@ -67,6 +72,9 @@ export function toNumber(value: unknown): number {
   return Number.isFinite(n) ? n : 0;
 }
 
+
+/** Shown where a row has no figure for a series. */
+export const NO_FIGURE = '–';
 
 export interface TooltipRow {
   name: string;

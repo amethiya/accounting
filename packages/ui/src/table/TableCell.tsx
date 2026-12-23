@@ -20,8 +20,7 @@ export function TableCell({ kind, align, rowHeader = false, sticky, className, .
     <Tag
       scope={rowHeader ? 'row' : undefined}
       className={cn(
-        'border-b border-border text-text',
-        rowHeader && 'font-normal',
+        'border-b border-border',
         sizes.padX,
         sizes.padY,
         cellLookClass({ kind, align }),

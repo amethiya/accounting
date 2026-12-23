@@ -243,6 +243,7 @@
         "label": "Flags",
         "duplicates": "Duplicates"
       },
+      "dates": "तारीख़ की अवधि",
       "dateFrom": {
         "label": "Date from",
         "invalid": "Start date is after the end date."
