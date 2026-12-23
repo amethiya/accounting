@@ -59,8 +59,8 @@ Uncommitted work (T-0901, T-0902, T-1001, T-1002 backend; T-0807, T-0705, T-0706
 | M19 | Tasks and compliance calendar [[Tasks]] | T2 | **Planned** | Nothing | Everything | M0.3 | — |
 | M20 | Approval rules (multi-level, value bands) [[Approval Rules]] | T3 | **Done (code), browser check pending** | Rules, chain on the review engine, Settings screen | Rules for voids, reversals and statement posting | M40 | T-5301 |
 | M21 | Budgets and cost centres [[Budgets and Cost Centres]] | T4 | **Planned** | Nothing | Everything | M3, M9 | — |
-| M22 | Payment collection (UPI on invoices) [[Payment Collection]] | T3 | **Planned** | Nothing | Everything | M5, M8 | — |
-| M23 | WhatsApp link and email sharing [[Integrations]] | T3 | **Planned** | Nothing | Everything | M5, M16 | — |
+| M22 | Payment collection (UPI on invoices) [[Payment Collection]] | T3 | **Built, in review** | UPI ID in settings, code on unpaid invoice PDFs and the shared page (T-2701) | PO testing round | M5, M8 | — |
+| M23 | WhatsApp link and email sharing [[Integrations]] | T3 | **Built for invoices, in review** | Share by WhatsApp, link and email, public invoice page (T-2702) | Reports and other documents; real mail service; PO testing round | M5 | — |
 | M24 | AI assistant [[AI Assistant]] | T3 | **Planned** | Nothing | Everything | M9 | — |
 | M25 | Multi-company consolidation [[Consolidation]] | T4 | **Planned** | Nothing | Everything | M9 | — |
 | M26 | Subscriptions and entitlements [[Subscriptions]] | T2 | **Planned** | Nothing: no plan/entitlement tables, plugin, or `FEATURE_NOT_IN_PLAN`; admin `/plans` is ComingSoon | Plans, entitlement keys, limits, trials, mock gateway, admin screens | M0.3, M4, M39 | — |

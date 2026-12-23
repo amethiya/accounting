@@ -201,7 +201,9 @@
     "review_level_approved": "एक स्तर की मंज़ूरी दी गई",
     "approval_rule_created": "मंज़ूरी नियम जोड़ा गया",
     "approval_rule_updated": "मंज़ूरी नियम बदला गया",
-    "approval_rule_deleted": "मंज़ूरी नियम हटाया गया"
+    "approval_rule_deleted": "मंज़ूरी नियम हटाया गया",
+    "sales_document_shared": "इनवॉइस शेयर किया",
+    "sales_document_share_revoked": "इनवॉइस के लिंक बंद किए"
   },
   "field": {
     "gstin": "GSTIN",

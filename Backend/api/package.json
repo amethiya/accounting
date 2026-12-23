@@ -40,12 +40,14 @@
     "otplib": "^12.0.1",
     "pg": "^8.13.1",
     "playwright": "1.56.1",
+    "qrcode": "^1.5.4",
     "zod": "^3.25.76"
   },
   "devDependencies": {
     "@books/config": "workspace:*",
     "@types/node": "^22.15.0",
     "@types/pg": "^8.11.10",
+    "@types/qrcode": "^1.5.6",
     "@types/supertest": "^6.0.2",
     "drizzle-kit": "^0.30.2",
     "supertest": "^7.0.0",

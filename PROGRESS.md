@@ -25,6 +25,7 @@ Full history: `docs/progress-history.md` · Ticket-level events: `docs/build-log
 ## In progress
 - M16 Alerts and email copies, step 26 (T-2601): built, no reviewer verdict yet. Real email waits for a mail provider.
 - M17 file store, step 26: T-2601 built (Files page, migration 0051), in a PR to `develop`, not reviewed. Merge migrations in number order: the migrator skips one whose `when` is older than the newest applied.
+- M22 Scan-to-pay UPI code and M23 invoice sharing (T-2701, T-2702, migration 0050): built and live-checked against the API; branch ready for the combined pull request.
 - Nothing building. Architect tickets for step 20 (T-2001–T-2013, year-end + ITR) are written but uncommitted.
 
 ## Phase 2 (deferred by PO, 2026-10-29)

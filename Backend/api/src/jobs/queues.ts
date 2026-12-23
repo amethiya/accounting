@@ -81,8 +81,16 @@ export interface NotificationMailJobData {
   notificationIds: string[];
 }
 
-/** What the mail worker delivers (T-0703 D8; T-1712 adds the payment reminder, T-2601 alerts). */
-export type MailJobData = InvitationMailJobData | PaymentReminderMailJobData | NotificationMailJobData;
+/** M23: an invoice shared by email. The message carries the link, so the worker sends it only while the link still works. */
+export interface SalesShareMailJobData {
+  kind: 'sales_share';
+  companyId: string;
+  shareId: string;
+  message: MailJobMessage;
+}
+
+/** What the mail worker delivers (T-0703 D8; T-1712 adds the payment reminder, M23 the shared invoice, T-2601 alerts). */
+export type MailJobData = InvitationMailJobData | PaymentReminderMailJobData | SalesShareMailJobData | NotificationMailJobData;
 
 /**
  * BullMQ queue for outgoing mail (T-0703 D8). The payload carries the rendered

@@ -26,6 +26,7 @@ export interface SettingsRow {
   printTerms: string | null;
   printFooter: string | null;
   printWatermarkPendingReview: boolean;
+  upiId: string | null;
   updatedAt: Date;
   updatedBy: string | null;
   updatedByName: string | null;

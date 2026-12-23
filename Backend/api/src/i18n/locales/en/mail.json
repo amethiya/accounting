@@ -77,5 +77,11 @@
       "practice_gst_overdue_one": "{{returnType}} was due on {{dueOn}}: {{count}} client is not marked as filed",
       "practice_gst_overdue_other": "{{returnType}} was due on {{dueOn}}: {{count}} clients are not marked as filed"
     }
+  },
+  "invoiceShare": {
+    "subject": "Invoice {{number}} from {{companyName}}",
+    "message": "Dear {{partyName}},\n\nPlease find invoice {{number}} dated {{date}} for {{amount}} from {{companyName}}.",
+    "messageDue": "Dear {{partyName}},\n\nPlease find invoice {{number}} dated {{date}} for {{amount}} from {{companyName}}. Amount due: {{amountDue}}.",
+    "open": "View invoice"
   }
 }

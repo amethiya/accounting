@@ -1002,3 +1002,6 @@ Append with: `echo "$(date '+%Y-%m-%d %H:%M') | T-XXXX | backend-dev | build-sta
 2026-12-23 13:24 | T-2601 | orchestrator | tests-done | server: files-t2601 (20), rbac-matrix-files (96), file-signature (11); web: FilesPage + file rules (22); all pass on a scratch stack
 2026-12-23 | T-5301 | main-session | build-done | migration 0053; API run live on scratch data (levels, bands, direct-post block, bulk, return); web lint/typecheck/i18n:check/registry; no browser check (PO rule); tests: approval-rules.test.ts (13), ManageApprovalRules.test.tsx (5), pendingLevel.test.ts (2)
 2026-12-23 | M20 | main-session | big-decisions-pending-sync | Q-APR-01
+2026-12-23 | T-2701 | backend-dev | build-done | lint/typecheck/build/i18n:check/registry pass; live: printed codes decoded, amount = balance due; no code on paid, cancelled, quotation or without a UPI ID
+2026-12-23 | T-2702 | backend-dev | build-done | live: link, PDF, email, expiry, switch-off, suspended company, cross-company 404, auditor 403, per-link limit; web screens checked in code only (PO rule 2026-10-29)
+2026-12-23 | T-2701, T-2702 | test-engineer | tests-added | shared, API (unit and live) and web tests pass; no other test newly fails except 6 rbac-matrix-partition-coverage cases (one per new route, as for every route since M2)

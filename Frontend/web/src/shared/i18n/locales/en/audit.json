@@ -201,7 +201,9 @@
     "review_level_approved": "Approval level given",
     "approval_rule_created": "Approval rule added",
     "approval_rule_updated": "Approval rule edited",
-    "approval_rule_deleted": "Approval rule deleted"
+    "approval_rule_deleted": "Approval rule deleted",
+    "sales_document_shared": "Invoice shared",
+    "sales_document_share_revoked": "Invoice links turned off"
   },
   "field": {
     "gstin": "GSTIN",

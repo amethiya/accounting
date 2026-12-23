@@ -304,6 +304,13 @@
       "breakpoints": true
     },
     {
+      "idx": 50,
+      "version": "7",
+      "when": 1787483700050,
+      "tag": "0050_invoice_sharing",
+      "breakpoints": true
+    },
+    {
       "idx": 51,
       "version": "7",
       "when": 1787483700051,

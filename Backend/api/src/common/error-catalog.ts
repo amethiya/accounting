@@ -1053,6 +1053,10 @@ export const ERROR_CATALOG = {
   SALES_RECURRING_STATE_INVALID: { code: C.CONFLICT, status: 409, en: 'This recurring invoice is {{status}}, so it cannot be {{action}}.' },
   SALES_RECURRING_SCHEDULE_INVALID: { code: C.VALIDATION_FAILED, status: 422, en: 'The recurring schedule is not valid.' },
   SALES_RECURRING_TEMPLATE_INVALID: { code: C.VALIDATION_FAILED, status: 422, en: 'The invoice template is not valid ({{reason}}).' },
+  // SALES_SHARE_INVALID is one reason for an unknown, expired or switched-off link (no oracle for which it was).
+  SALES_SHARE_NOT_SHAREABLE: { code: C.CONFLICT, status: 409, en: 'Only a numbered invoice that is not cancelled can be shared.' },
+  SALES_SHARE_INVALID: { code: C.NOT_FOUND, status: 404, en: 'This invoice link does not work any more. Ask the sender for a new one.' },
+  SALES_SHARE_RATE_LIMITED: { code: C.RATE_LIMITED, status: 429, en: 'Too many attempts. Please wait a moment and try again.' },
   SALES_PDF_UNAVAILABLE: { code: C.PARSER_UNAVAILABLE, status: 503, en: 'The PDF could not be produced right now. If the PDF browser is not installed, run: pnpm --filter @books/backend exec playwright install chromium' },
   PURCHASE_DOCUMENT_NOT_FOUND: { code: C.NOT_FOUND, status: 404, en: 'Purchase document not found.' },
   PURCHASE_DOCUMENT_STATE_INVALID: { code: C.CONFLICT, status: 409, en: 'This purchase document is {{status}}, so it cannot be {{action}}.' },

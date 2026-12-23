@@ -25,6 +25,7 @@ import { PostSalesDocumentAction } from '../../features/post-sales-document/inde
 import { PrintSalesDocument } from '../../features/print-sales-document/index.js';
 import { RecordDocumentPaymentAction } from '../../features/record-document-payment/index.js';
 import { RecordInvoiceReceiptAction } from '../../features/record-invoice-receipt/index.js';
+import { ShareSalesDocument } from '../../features/share-sales-document/index.js';
 import { useSubmitForReview } from '../../features/submit-for-review/index.js';
 import { VoidSalesDocumentAction } from '../../features/void-sales-document/index.js';
 import { ApiError } from '../../shared/api/client.js';
@@ -186,6 +187,7 @@ function ViewInvoice({ id }: { id: string }) {
           <div className="flex flex-wrap items-center gap-2">
             <RecordHistoryButton entityType="sales_document" entityId={doc.id} hasReviewPanel={Boolean(reviewItem)} />
             <PrintSalesDocument type="sales_invoice" doc={doc} />
+            <ShareSalesDocument doc={doc} />
             <Actions
               doc={doc}
               status={status ?? null}

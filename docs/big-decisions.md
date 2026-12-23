@@ -861,3 +861,13 @@ Small and medium decisions are in `DECISIONS.md`. Full option wording for each I
 - **Why it is big:** it widens who may approve client documents.
 - **Status:** `built-on-recommendation`
 - **Affects:** T-5301. Isolated in the role check of `review.approvals.service.ts`.
+### 74. Q-SHARE-01 · Who can open a shared invoice link?
+
+- A. Anyone holding the link, for 90 days or until it is switched off **(recommended)**
+- B. Only after a code sent to the customer's phone or email
+- C. Only customers with a login
+
+- **Recommendation:** A. It is how customers expect a bill to arrive; B and C need a messaging service or accounts for customers.
+- **Why it is big:** the invoice shows the customer's name, address, GSTIN and amounts to anyone the link is forwarded to.
+- **Status:** `built-on-recommendation` (not yet copied to the PO artifact)
+- **Affects:** T-2702. Isolated in `modules/sales/share/`; the lifetime is `INVOICE_SHARE_TTL_DAYS`.

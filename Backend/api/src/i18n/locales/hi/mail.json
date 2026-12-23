@@ -77,5 +77,11 @@
       "practice_gst_overdue_one": "{{returnType}} की देय तिथि {{dueOn}} थी: {{count}} क्लाइंट का रिटर्न दाखिल के रूप में दर्ज नहीं है",
       "practice_gst_overdue_other": "{{returnType}} की देय तिथि {{dueOn}} थी: {{count}} क्लाइंट के रिटर्न दाखिल के रूप में दर्ज नहीं हैं"
     }
+  },
+  "invoiceShare": {
+    "subject": "{{companyName}} की ओर से इनवॉइस {{number}}",
+    "message": "प्रिय {{partyName}},\n\n{{companyName}} की ओर से इनवॉइस {{number}} (दिनांक {{date}}), कुल {{amount}}।",
+    "messageDue": "प्रिय {{partyName}},\n\n{{companyName}} की ओर से इनवॉइस {{number}} (दिनांक {{date}}), कुल {{amount}}। देय राशि: {{amountDue}}।",
+    "open": "इनवॉइस देखें"
   }
 }

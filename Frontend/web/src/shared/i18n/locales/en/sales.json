@@ -861,5 +861,81 @@
     "details": "Details",
     "notesTerms": "Notes and terms",
     "party": "Customer"
+  },
+  "share": {
+    "button": "Share",
+    "title": "Share invoice {{number}}",
+    "description": "Your customer gets a private link to view, download and pay this invoice. It works for {{days}} days.",
+    "message": {
+      "label": "Message",
+      "hint": "The link is added at the end.",
+      "required": "Write a message."
+    },
+    "whatsapp": {
+      "placeholder": "+91 98765 43210",
+      "label": "WhatsApp number",
+      "hint": "Leave empty to pick the contact in WhatsApp.",
+      "invalid": "Enter a mobile number, with the country code if it is not Indian.",
+      "open": "Open WhatsApp"
+    },
+    "link": {
+      "copy": "Copy link",
+      "copied": "Link copied.",
+      "copyByHand": "The link is ready. Copy it from the box.",
+      "label": "Link",
+      "hint": "Works until {{date}}."
+    },
+    "email": {
+      "toggle": "Send by email",
+      "to": "To",
+      "toHint": "Up to {{max}} addresses, separated by commas.",
+      "toInvalid": "Enter 1 to {{max}} valid email addresses.",
+      "subject": "Subject",
+      "subjectRequired": "Write a subject.",
+      "send": "Send email",
+      "sending": "Sending…",
+      "queued": "The email is on its way."
+    },
+    "active_one": "{{count}} link is working.",
+    "active_other": "{{count}} links are working.",
+    "lastViewed": "Last opened {{when}}.",
+    "neverViewed": "Not opened yet.",
+    "revoke": {
+      "button": "Turn off links",
+      "confirm": "Every link to this invoice will stop working.",
+      "yes": "Turn off",
+      "no": "Keep",
+      "done": "The links no longer work."
+    },
+    "popupBlocked": "Your browser blocked the WhatsApp tab. Allow pop-ups and try again."
+  },
+  "shared": {
+    "title": "Invoice {{number}}",
+    "titlePlain": "Invoice",
+    "from": "From {{company}} to {{customer}}",
+    "amountDue": "Amount due",
+    "total": "Invoice total",
+    "date": "Invoice date",
+    "dueDate": "Due date",
+    "status": {
+      "due": "To pay",
+      "paid": "Paid",
+      "cancelled": "Cancelled"
+    },
+    "cancelled": "This invoice was cancelled. There is nothing to pay.",
+    "pay": {
+      "title": "Scan to pay with any UPI app",
+      "qrAlt": "UPI payment code for {{amount}}",
+      "upiId": "UPI ID: {{upiId}}",
+      "open": "Pay with a UPI app",
+      "note": "The money goes straight to {{company}}. This page shows it as paid once they record it. Large amounts may be over your bank's UPI limit."
+    },
+    "download": "Download PDF",
+    "downloading": "Preparing the PDF…",
+    "expires": "This link works until {{date}}.",
+    "invalid": {
+      "title": "This link does not work any more",
+      "body": "It may have expired or been turned off. Ask the business that sent it for a new one."
+    }
   }
 }

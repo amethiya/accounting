@@ -5,6 +5,7 @@ import type { TFunction } from 'i18next';
 import { amountInWords } from '../../../lib/amount-in-words.js';
 import { formatAmount, formatDate, formatPercent, formatQuantity, formatRate, formatRupees } from '../../../lib/format.js';
 import type { DocumentBrand } from '../../branding/branding.service.js';
+import type { ScanToPay } from '../sales.scan-to-pay.js';
 
 /**
  * T-1307 D7: the print model of a sales document. A pure function of what the service gathered (the document
@@ -28,6 +29,8 @@ export interface PdfModelInput {
   profile: CompanyProfile;
   print: PrintView;
   bank: PdfBankDetails | null;
+  /** M22: the payment code of an invoice with something still due, or null. */
+  scanToPay: ScanToPay | null;
   /** A `data:` URI of the company's logo, or null. */
   logoDataUri: string | null;
   brand: DocumentBrand;
@@ -97,6 +100,7 @@ export interface PdfModel {
   notes: string | null;
   terms: string | null;
   bank: Array<{ label: string; value: string }> | null;
+  scanToPay: { qr: string; amount: string; upiId: string } | null;
   signature: { forCompany: string; label: string } | null;
   footer: string | null;
 }
@@ -282,6 +286,7 @@ export function buildPdfModel(input: PdfModelInput): PdfModel {
             ...(bank.branch ? [{ label: t('bank.branch'), value: bank.branch }] : []),
           ]
         : null,
+    scanToPay: input.scanToPay ? { qr: input.scanToPay.qr, amount: formatRupees(input.scanToPay.amount), upiId: input.scanToPay.upiId } : null,
     signature: print.showSignature
       ? { forCompany: t('signature.for', { company: input.profile.legalName ?? input.profile.name }), label: print.signatoryLabel ?? t('signature.authorised') }
       : null,
