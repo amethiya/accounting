@@ -1,4 +1,5 @@
 import {
+  GSTR1_PAGE_SIZE_MAX,
   gstDriftView,
   practiceGstStatusResponse,
   gstRateClassificationsResponse,
@@ -140,6 +141,20 @@ export async function getGstr1Section(section: string, period: string, params: G
   if (params.pageSize) qs.set('pageSize', String(params.pageSize));
   if (params.search) qs.set('search', params.search);
   return checked(gstr1SectionResponse, await apiFetch<unknown>(`/gst/gstr1/${encodeURIComponent(section)}?${qs.toString()}`, { signal }), 'GET /gst/gstr1/:section');
+}
+
+/** Every row of the HSN summary, read page by page. The screens filter and total it in the browser, so part of it would show wrong figures. */
+export async function getAllGstr1HsnRows(period: string, signal?: AbortSignal): Promise<Gstr1SectionResponse> {
+  const load = (page: number) => getGstr1Section('hsn', period, { page, pageSize: GSTR1_PAGE_SIZE_MAX }, signal);
+  const first = await load(1);
+  if (first.section !== 'hsn') return first;
+  const rows = [...first.rows];
+  for (let page = 2; rows.length < first.total; page += 1) {
+    const next = await load(page);
+    if (next.section !== 'hsn' || next.rows.length === 0) break;
+    rows.push(...next.rows);
+  }
+  return { ...first, rows };
 }
 
 export type Gstr1ExportFormatValue = 'json' | 'offline_xlsx' | 'working_xlsx';
@@ -316,6 +331,7 @@ export const gstKeys = {
   uqcCodes: (companyKey: string) => ['gst', companyKey, 'uqc-codes'] as const,
   readiness: (companyKey: string, period: string) => ['gst', companyKey, 'readiness', period] as const,
   gstr1: (companyKey: string, period: string) => ['gst', companyKey, 'gstr1', period] as const,
+  gstr1Hsn: (companyKey: string, period: string) => ['gst', companyKey, 'gstr1', period, 'hsn-all'] as const,
   gstr1Section: (companyKey: string, period: string, section: string, params: Gstr1SectionParams) =>
     ['gst', companyKey, 'gstr1', period, 'section', section, params.page ?? 1, params.pageSize ?? 50, params.search ?? ''] as const,
   uploads: (companyKey: string, period: string) => ['gst', companyKey, 'gstr2b', 'uploads', period] as const,

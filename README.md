@@ -49,13 +49,13 @@ pnpm dev:all                  # api + web + admin + parser
 
 | Service | URL |
 |---|---|
-| API | http://localhost:3000/api/v1 |
-| API docs (Swagger) | http://localhost:3000/docs |
-| User Portal | http://localhost:5173 |
+| API | http://localhost:3200/api/v1 |
+| API docs (Swagger) | http://localhost:3200/docs |
+| User Portal | http://localhost:5175 |
 | Admin Portal | http://localhost:5174 |
 | Parser service | http://localhost:8100 |
 
-`GET http://localhost:3000/api/v1/health` reports the status of Postgres, Redis and the parser
+`GET http://localhost:3200/api/v1/health` reports the status of Postgres, Redis and the parser
 service in one payload — the fastest way to see whether the whole chain is up.
 
 ## Commands

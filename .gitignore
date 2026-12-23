@@ -1,7 +1,37 @@
-# Secrets. This repository is public: a real .env must never be committed.
+# Installed packages
+node_modules/
+.pnpm-store/
+
+# Build output
+dist/
+*.tsbuildinfo
+coverage/
+.vite/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Settings and secrets: copy .env.example to .env
 .env
 .env.*
 !.env.example
 !.env.docker.example
 
-node_modules/
+# Port changes for one computer only
+docker-compose.override.yml
+
+# Uploaded files, mail and backups (FILE_STORAGE_PATH). Never commit customer papers.
+/storage/
+storage-test/
+
+# Logs, dumps, editors and the operating system
+*.log
+/Backend/parser/ts.out
+.DS_Store
+.idea/
+.vscode/

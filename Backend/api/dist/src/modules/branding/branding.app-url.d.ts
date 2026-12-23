@@ -1,6 +1,0 @@
-/**
- * T-2303 D4 (Q-WL-01 A): a link into the web app that lands on the partner's own sub-domain. Applies only to a partner
- * brand when the base URL host is exactly PLATFORM_BASE_DOMAIN; anything else (custom domain, other host, no partner)
- * is returned unchanged. Custom domains plug in here later.
- */
-export declare function brandedAppUrl(baseUrl: string, partnerSlug: string | null, baseDomain?: string): string;

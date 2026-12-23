@@ -103,6 +103,12 @@ Ordering matters: the database is committed before Redis is cleared, so a crash 
 
 ### 3.4 On refresh
 
+The browser portals never see the refresh token. They send `X-Session-Client: web` or `admin`, and the API keeps the token in an httpOnly, `SameSite=Strict` cookie, one per portal, sent only to `/api/v1/auth` (`Backend/api/src/common/session-tokens.ts`). They also send the user id they expect, because another tab may have signed somebody else in. A client without that header, such as the phone app, gets the token in the answer and sends it in the body.
+
+The portals and the API must therefore share one site, for example `app.example.in` and `api.example.in`. A partner's own domain needs the API reachable on that same domain. Only pages on the platform's own hosts may use the cookie (`isPortalOrigin` in `plugins/security.plugin.ts`).
+
+A refresh renews the Redis entry only if it is still there, and a login checks its own row after registering, so a session that another login has just replaced cannot come back.
+
 The refresh endpoint looks the presented token up by hash, and rejects it if the session row is revoked. A superseded device therefore cannot silently mint itself a new access token.
 
 ---

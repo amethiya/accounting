@@ -22,6 +22,7 @@
   "dependencies": {
     "@books/shared": "workspace:*",
     "@books/theme": "workspace:*",
+    "@fastify/cookie": "^11.1.6",
     "@fastify/cors": "^10.0.2",
     "@fastify/helmet": "^13.0.1",
     "@fastify/jwt": "^9.0.4",
