@@ -1,12 +1,13 @@
-import type { Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 
 import { fillIn, finish, main, openWindow, pick, press, row, type } from '../support/screen.ts';
 import { expect, test, useCompany } from '../support/test.ts';
 
-/** Saves a section and waits until the app has kept it: the button goes grey when nothing is left to save. */
-async function save(page: Page): Promise<void> {
-  await press(main(page), 'Save changes');
-  await expect(main(page).getByRole('button', { name: 'Save changes' })).toBeDisabled();
+/** Saves a section and waits for the app's answer. Leaving the screen earlier would stop the saving half-way. */
+async function save(page: Page, area: Locator = main(page)): Promise<void> {
+  const answer = page.waitForResponse((r) => r.url().includes('/api/v1/') && r.request().method() !== 'GET');
+  await press(area, 'Save changes');
+  expect((await answer).ok()).toBe(true);
 }
 
 test.describe('Settings', () => {
@@ -34,8 +35,7 @@ test.describe('Settings', () => {
     await page.goto('/settings/numbering');
     const invoice = main(page).getByRole('form', { name: 'Sales invoice', exact: true });
     await type(invoice, 'Prefix', 'KB');
-    await press(invoice, 'Save changes');
-    await expect(invoice.getByRole('button', { name: 'Save changes' })).toBeDisabled();
+    await save(page, invoice);
     const customer = await company.customer('Numbering Customer');
     const pen = await company.item('Numbering Pen');
     expect((await company.invoice(customer.id, pen.id, '1', '100')).number).toMatch(/^KB\/.*00001$/);
