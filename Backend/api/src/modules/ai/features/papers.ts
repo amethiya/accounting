@@ -178,6 +178,7 @@ export const photoCheck: CompanyFeature = {
   over: 'company',
   needs: 'portal.create',
   sendsData: true,
+  check: async (ctx, { uploadId }: { uploadId: string }) => void (await portalUploads.getOne(ctx, uploadId)),
   prepare: async (ctx, { uploadId }: { uploadId: string }) => {
     const { kind, part } = await paper(ctx, uploadId);
     return question({
