@@ -60,7 +60,8 @@ function systemKeyFinder(groups: mastersService.ReportGroup[], systemGroups: Rec
 export async function caFormatBooks(ctx: AccountingCtx, asOf: string): Promise<CaBooks> {
   const books = await loadBooks(ctx);
   const financialYear = financialYearOf(asOf, books.startMonth);
-  const previousDate = addDays(financialYear.startDate, -1);
+  // Typing a year into the date box asks for the years 0002, 0020 and 0202 on the way; those have no year before to work out.
+  const previousDate = asOf < books.booksStartDate ? '' : addDays(financialYear.startDate, -1);
   const previous: 'books' | 'opening' | null = previousDate >= books.booksStartDate ? 'books' : financialYear.startDate === books.booksStartDate ? 'opening' : null;
 
   const sheet = await balanceSheet(ctx, { asOf, ...(previous === 'books' ? { compareAsOf: previousDate } : {}), showZero: true });

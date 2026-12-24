@@ -153,3 +153,12 @@ export async function setVoucherRef(client: PoolClient, companyId: string, id: s
   const column = kind === 'setoff' ? 'setoff_voucher_id' : 'payment_voucher_id';
   await client.query(`UPDATE gst_return_periods SET ${column} = $3, version = version + 1, updated_at = now() WHERE company_id = $1 AND id = $2`, [companyId, id, voucherId]);
 }
+
+/** Every set-off and payment entry made from a GSTR-3B of this company. */
+export async function listVoucherIds(client: PoolClient, companyId: string): Promise<string[]> {
+  const { rows } = await client.query<{ id: string }>(
+    `SELECT v.id FROM gst_return_periods p CROSS JOIN LATERAL unnest(ARRAY[p.setoff_voucher_id, p.payment_voucher_id]) AS v(id) WHERE p.company_id = $1 AND v.id IS NOT NULL`,
+    [companyId],
+  );
+  return rows.map((r) => r.id);
+}
