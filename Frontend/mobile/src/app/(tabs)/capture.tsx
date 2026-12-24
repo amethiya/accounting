@@ -6,12 +6,13 @@ import { Platform } from 'react-native';
 
 import { listMyReceipts, uploadReceipt } from '../../shared/api/endpoints';
 import { errorText, useT } from '../../shared/i18n';
+import { formatDate } from '../../shared/lib/dates';
 import { photoBody } from '../../shared/lib/files';
+import { formatMoney } from '../../shared/lib/money';
 import { useWorkspaceKey } from '../../shared/session/useAccess';
 import { useTheme } from '../../shared/theme';
 import { Button, CameraIcon, Card, Chip, Empty, Failed, ImageIcon, ListRow, Loading, Notice, Screen, Txt } from '../../shared/ui';
 import type { Tone } from '../../shared/ui';
-import { formatDate, formatMoney } from '../../shared/webShared';
 
 /** Small enough to upload on a phone signal and under the server's 10 MB limit, sharp enough to read. `Compatible` turns iPhone HEIC into JPEG. */
 const PHOTO: ImagePicker.ImagePickerOptions = {

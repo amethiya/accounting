@@ -1,6 +1,6 @@
 import { boolean, jsonb, pgTable, primaryKey, text, timestamp, unique, uuid } from 'drizzle-orm/pg-core';
 
-import { users } from './identity.ts';
+import { users, userSessions } from './identity.ts';
 import { caFirms, companies } from './tenancy.ts';
 
 /**
@@ -23,6 +23,7 @@ export const notifications = pgTable(
     dedupeKey: text('dedupe_key').notNull(),
     inApp: boolean('in_app').notNull().default(true),
     emailStatus: text('email_status').notNull().default('none'),
+    pushStatus: text('push_status').notNull().default('none'),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
     readAt: timestamp('read_at', { withTimezone: true }),
   },
@@ -42,3 +43,17 @@ export const notificationPreferences = pgTable(
   },
   (t) => [primaryKey({ columns: [t.userId, t.topic] })],
 );
+
+/** T-5902: where a signed-in phone gets its alerts. `0130_phone_app.sql`. */
+export const phoneDevices = pgTable('phone_devices', {
+  sessionId: uuid('session_id')
+    .primaryKey()
+    .references(() => userSessions.id, { onDelete: 'cascade' }),
+  userId: uuid('user_id')
+    .notNull()
+    .references(() => users.id, { onDelete: 'cascade' }),
+  token: text('token').notNull().unique(),
+  platform: text('platform').notNull(),
+  locale: text('locale').notNull(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+});

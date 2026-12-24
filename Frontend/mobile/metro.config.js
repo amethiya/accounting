@@ -2,18 +2,11 @@ const { getDefaultConfig } = require('expo/metro-config');
 const path = require('node:path');
 
 const repo = path.resolve(__dirname, '../..');
-const web = path.join(repo, 'Frontend/web/src');
 const config = getDefaultConfig(__dirname);
 
-// Only what the app reads outside its own folder: the shared packages (and the store their own
-// dependencies are linked from), and the web portal's wording, formatters and brand (see src/shared/webShared.ts).
-config.watchFolders = [
-  path.join(repo, 'packages'),
-  path.join(repo, 'node_modules/.pnpm'),
-  path.join(web, 'shared/i18n/locales'),
-  path.join(web, 'shared/lib'),
-  path.join(web, 'app/theme/brands'),
-];
+// What the app reads outside its own folder: the packages shared with the server, and the store their own dependencies
+// are linked from. Nothing comes from the website: the two are separate apps.
+config.watchFolders = [path.join(repo, 'packages'), path.join(repo, 'node_modules/.pnpm')];
 
 // The repo writes TypeScript imports as `./file.js`. Metro looks for a real .js file, so try the
 // TypeScript source first for relative imports.

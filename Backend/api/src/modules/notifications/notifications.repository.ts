@@ -33,16 +33,17 @@ const toRow = (r: Raw): AlertRow => ({
 });
 
 /** Inserts one alert; null when it is a repeat. Platform session. */
-export async function insert(client: PoolClient, d: AlertDraft, channels: NotificationChannels): Promise<string | null> {
+export async function insert(client: PoolClient, d: AlertDraft, channels: NotificationChannels, push: boolean): Promise<string | null> {
   const { rows } = await client.query<{ id: string }>(
-    `INSERT INTO notifications (user_id, company_id, ca_firm_id, kind, entity_id, params, link, dedupe_key, in_app, email_status)
-     SELECT $1::uuid, $2::uuid, $3::uuid, $4::text, $5::uuid, $6::jsonb, $7::jsonb, $8, $9, $10
+    `INSERT INTO notifications (user_id, company_id, ca_firm_id, kind, entity_id, params, link, dedupe_key, in_app, email_status, push_status)
+     SELECT $1::uuid, $2::uuid, $3::uuid, $4::text, $5::uuid, $6::jsonb, $7::jsonb, $8, $9, $10,
+            CASE WHEN $12::boolean AND EXISTS (SELECT 1 FROM phone_devices p WHERE p.user_id = $1::uuid) THEN 'queued' ELSE 'none' END
       WHERE NOT ($11::boolean AND EXISTS (
         SELECT 1 FROM notifications n
          WHERE n.user_id = $1::uuid AND n.kind = $4::text AND n.entity_id = $5::uuid AND n.created_at > now() - interval '${COLLAPSE_WINDOW}'))
      ON CONFLICT (user_id, dedupe_key) DO NOTHING
      RETURNING id`,
-    [d.userId, d.companyId, d.caFirmId, d.kind, d.entityId, JSON.stringify(d.params), JSON.stringify(d.link), d.dedupeKey, channels.inApp, channels.email ? 'queued' : 'none', d.collapse ?? false],
+    [d.userId, d.companyId, d.caFirmId, d.kind, d.entityId, JSON.stringify(d.params), JSON.stringify(d.link), d.dedupeKey, channels.inApp, channels.email ? 'queued' : 'none', d.collapse ?? false, push],
   );
   return rows[0]?.id ?? null;
 }
@@ -156,6 +157,64 @@ export async function findAddressee(client: PoolClient, userId: string): Promise
   );
   const r = rows[0];
   return r ? { email: r.email, fullName: r.full_name, locale: r.locale, active: r.status === 'active' } : null;
+}
+
+// ------------------------------------------------------------------- phones
+
+export interface Phone {
+  token: string;
+  platform: 'android' | 'ios';
+  locale: 'en' | 'hi';
+}
+
+/** Platform session: a phone that changed hands takes its address along, and only a platform session can move it. */
+export async function savePhone(client: PoolClient, userId: string, sessionId: string, p: Phone): Promise<void> {
+  await client.query(
+    `DELETE FROM phone_devices p USING user_sessions s
+      WHERE s.id = p.session_id AND p.session_id <> $2 AND (p.token = $1 OR (p.user_id = $3 AND (s.revoked_at IS NOT NULL OR s.expires_at < now())))`,
+    [p.token, sessionId, userId],
+  );
+  await client.query(
+    `INSERT INTO phone_devices (session_id, user_id, token, platform, locale) VALUES ($1, $2, $3, $4, $5)
+     ON CONFLICT (session_id) DO UPDATE SET token = excluded.token, platform = excluded.platform, locale = excluded.locale, updated_at = now()`,
+    [sessionId, userId, p.token, p.platform, p.locale],
+  );
+}
+
+export async function removePhone(client: PoolClient, sessionId: string): Promise<void> {
+  await client.query('DELETE FROM phone_devices WHERE session_id = $1', [sessionId]);
+}
+
+export async function removePhones(client: PoolClient, tokens: string[]): Promise<void> {
+  await client.query('DELETE FROM phone_devices WHERE token = ANY($1::text[])', [tokens]);
+}
+
+/** The person's phones that are still signed in. */
+export async function phonesOf(client: PoolClient, userId: string): Promise<{ token: string; locale: string }[]> {
+  const { rows } = await client.query<{ token: string; locale: string }>(
+    `SELECT p.token, p.locale FROM phone_devices p JOIN user_sessions s ON s.id = p.session_id JOIN users u ON u.id = p.user_id
+      WHERE p.user_id = $1 AND s.revoked_at IS NULL AND s.expires_at > now() AND u.status = 'active'`,
+    [userId],
+  );
+  return rows;
+}
+
+/** An alert older than a day is no news on a phone; it is still in the list. */
+export async function usersWithQueuedPushes(client: PoolClient): Promise<string[]> {
+  const { rows } = await client.query<{ user_id: string }>(`SELECT DISTINCT user_id FROM notifications WHERE push_status = 'queued' AND created_at > now() - interval '1 day'`);
+  return rows.map((r) => r.user_id);
+}
+
+export async function lockQueuedPushes(client: PoolClient, userId: string): Promise<AlertRow[]> {
+  const { rows } = await client.query<Raw>(
+    `SELECT ${COLUMNS} FROM notifications WHERE user_id = $1 AND push_status = 'queued' AND created_at > now() - interval '1 day' ORDER BY created_at, id FOR UPDATE SKIP LOCKED`,
+    [userId],
+  );
+  return rows.map(toRow);
+}
+
+export async function setPushStatus(client: PoolClient, ids: string[], status: 'sent' | 'skipped'): Promise<void> {
+  await client.query(`UPDATE notifications SET push_status = $2 WHERE id = ANY($1::uuid[]) AND push_status = 'queued'`, [ids, status]);
 }
 
 /** Alerts are a convenience, not a record (the audit log is): old ones are removed. */

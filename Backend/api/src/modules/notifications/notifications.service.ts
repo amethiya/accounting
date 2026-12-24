@@ -8,6 +8,7 @@ import {
   type NotificationListResponse,
   type NotificationPreferencesView,
   type NotificationView,
+  type PhoneBody,
   type UpdateNotificationPreferencesBody,
 } from '@books/shared';
 import type { Pool, PoolClient } from 'pg';
@@ -15,12 +16,14 @@ import type { Pool, PoolClient } from 'pg';
 import { todayIst } from './notifications.dates.js';
 import { companyDueAlerts, FirmTally, listCompanyIds } from './notifications.due.js';
 import { paperAlerts, requestAlerts, reviewAlerts, signOffAlerts } from './notifications.events.js';
-import { renderAlertMail } from './notifications.mail.js';
+import { alertSentence, renderAlertMail } from './notifications.mail.js';
 import * as repo from './notifications.repository.js';
 import type { AlertDraft, AlertJobData, AlertRow } from './notifications.types.js';
 import type { TenancyContext } from '../../common/context.js';
 import { AppError } from '../../common/errors.js';
+import { translatorFor } from '../../i18n/index.js';
 import type { MailMessage } from '../../lib/mailer.js';
+import { pushIsOn, type PushMessage } from '../../lib/phone-push.js';
 import { getScopeBrand } from '../branding/branding.service.js';
 import * as tenancyService from '../tenancy/tenancy.service.js';
 
@@ -36,6 +39,7 @@ const KEEP_DAYS = 180;
 export interface NotificationCtx {
   client: PoolClient;
   userId: string;
+  sessionId: string;
   tenancy: TenancyContext;
 }
 
@@ -106,6 +110,19 @@ export async function updatePreferences(ctx: NotificationCtx, body: UpdateNotifi
   return preferences(ctx);
 }
 
+// ------------------------------------------------------------------- the phone this session is on
+
+/** T-5902: from now on this signed-in phone gets the person's alerts. It ends with the session. */
+export async function savePhone(ctx: NotificationCtx, body: PhoneBody): Promise<void> {
+  await tenancyService.withTemporaryScope(ctx.client, ctx.userId, ctx.tenancy, { scopeType: 'platform', companyId: null, partnerId: null }, () =>
+    repo.savePhone(ctx.client, ctx.userId, ctx.sessionId, body),
+  );
+}
+
+export async function removePhone(ctx: NotificationCtx): Promise<void> {
+  await repo.removePhone(ctx.client, ctx.sessionId);
+}
+
 // ------------------------------------------------------------------- creating alerts (background)
 
 async function inPlatformTx<T>(pool: Pool, work: (client: PoolClient) => Promise<T>): Promise<T> {
@@ -133,7 +150,8 @@ export async function store(client: PoolClient, drafts: AlertDraft[]): Promise<n
     const topic = NOTIFICATION_KIND_TOPIC[d.kind];
     const channels = chosen.get(d.userId)?.get(topic) ?? NOTIFICATION_DEFAULTS[topic];
     if (!channels.inApp && !channels.email) continue;
-    if (await repo.insert(client, d, channels)) stored += 1;
+    // The phone shows what the app shows: one choice for both.
+    if (await repo.insert(client, d, channels, channels.inApp && pushIsOn())) stored += 1;
   }
   return stored;
 }
@@ -231,4 +249,45 @@ export async function deliverEmail(pool: Pool, ids: string[], send: (message: Ma
 /** After the queue's last attempt. */
 export async function markEmailFailed(pool: Pool, ids: string[]): Promise<void> {
   await inPlatformTx(pool, (client) => repo.setEmailStatus(client, ids, 'failed'));
+}
+
+// ------------------------------------------------------------------- phone copies (background)
+
+/** More than this many at once (the morning check) become one line, so a phone never buzzes ten times in a row. */
+const PUSHES_AT_ONCE = 3;
+
+/**
+ * T-5902: sends every alert still waiting for its phone copy. As with email, rows stay locked until they are handed over,
+ * and access is checked again just before.
+ */
+export async function deliverPushes(pool: Pool, send: (messages: PushMessage[]) => Promise<{ gone: string[] }>): Promise<void> {
+  for (const userId of await inPlatformTx(pool, (client) => repo.usersWithQueuedPushes(client))) {
+    await inPlatformTx(pool, async (client) => {
+      const rows = await repo.lockQueuedPushes(client, userId);
+      if (rows.length === 0) return;
+      const phones = await repo.phonesOf(client, userId);
+      const reach = await tenancyService.filterReachable(
+        client,
+        userId,
+        { companyIds: rows.flatMap((r) => r.companyId ?? []), firmIds: rows.flatMap((r) => r.caFirmId ?? []) },
+        { userId: null, scopeType: 'platform', companyId: null, partnerId: null, caFirmId: null },
+      );
+      const open = rows.filter((r) => r.readAt === null && (!r.companyId || reach.companyIds.includes(r.companyId)) && (!r.caFirmId || reach.firmIds.includes(r.caFirmId)));
+      if (phones.length > 0 && open.length > 0) {
+        const names = await tenancyService.getCompanyNames(client, [...new Set(open.flatMap((r) => r.companyId ?? []))]);
+        const lead = open[0]!;
+        const brand = lead.companyId ? await getScopeBrand(client, 'company', lead.companyId) : await getScopeBrand(client, 'ca_firm', lead.caFirmId);
+        const { gone } = await send(
+          phones.flatMap(({ token, locale }): PushMessage[] =>
+            open.length > PUSHES_AT_ONCE
+              ? [{ to: token, title: brand.name, body: translatorFor(locale).t('notification.digestSubject', { count: open.length }), data: { alertId: null } }]
+              : open.map((r) => ({ to: token, title: (r.companyId && names.get(r.companyId)) || brand.name, body: alertSentence(r, locale), data: { alertId: r.id } })),
+          ),
+        );
+        if (gone.length > 0) await repo.removePhones(client, gone);
+        await repo.setPushStatus(client, open.map((r) => r.id), 'sent');
+      }
+      await repo.setPushStatus(client, rows.map((r) => r.id), 'skipped'); // whatever was not sent just now
+    });
+  }
 }

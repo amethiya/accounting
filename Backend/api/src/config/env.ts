@@ -81,6 +81,11 @@ const envSchema = z.object({
   /** Any long random text; typed once into Meta's webhook form so it knows this server is yours. */
   WHATSAPP_VERIFY_TOKEN: z.string().min(16).optional(),
   WHATSAPP_API_URL: z.string().url().default('https://graph.facebook.com/v25.0'),
+  /** T-5902: alerts on the phone app. `expo` hands them to Expo's push service, which passes them to Google and Apple. */
+  PUSH_SERVICE: z.enum(['none', 'expo']).default('none'),
+  /** Only when "enhanced security for push" is switched on in the Expo account. */
+  PUSH_ACCESS_TOKEN: z.string().min(1).or(z.literal('')).optional(),
+  PUSH_API_URL: z.string().url().default('https://exp.host/--/api/v2/push/send'),
   /** Read only by src/scripts/setup.ts: the first Super Admin of a new server, created only while there is none. */
   FIRST_ADMIN_EMAIL: z.string().trim().email().or(z.literal('')).optional(),
   FIRST_ADMIN_PASSWORD: passwordPolicy.or(z.literal('')).optional(),

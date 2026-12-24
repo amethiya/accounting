@@ -101,3 +101,18 @@ export type ReportExportRequest = z.infer<typeof reportExportRequest>;
 
 export const reportPrintBody = z.object({ params: z.record(z.unknown()) });
 export type ReportPrintBody = z.infer<typeof reportPrintBody>;
+
+/** T-5903: the report table as text in the reader's language, for a client without a screen of its own per report. */
+export const REPORT_TABLE_ROWS = 300;
+export const reportTableView = z.object({
+  key: z.string(),
+  title: z.string(),
+  period: z.string().nullable(),
+  filters: z.array(z.string()),
+  columns: z.array(z.object({ key: z.string(), label: z.string(), kind: z.enum(REPORT_COLUMN_KINDS) })),
+  rows: z.array(z.object({ kind: z.enum(REPORT_ROW_KINDS), depth: z.number().int(), cells: z.record(z.string()) })),
+  footnotes: z.array(z.string()),
+  /** True when only the first rows are here; a PDF has them all. */
+  cut: z.boolean(),
+});
+export type ReportTableView = z.infer<typeof reportTableView>;

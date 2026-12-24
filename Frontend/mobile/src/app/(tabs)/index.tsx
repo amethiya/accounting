@@ -4,10 +4,10 @@ import { View } from 'react-native';
 
 import { businessAlerts, businessSummary, firmQueueSummary, listWaitingForMe } from '../../shared/api/endpoints';
 import { useT } from '../../shared/i18n';
+import { compareMoney, formatMoney, formatMoneyCompact } from '../../shared/lib/money';
 import { useSession } from '../../shared/session/store';
 import { useAccess, useWorkspaceKey } from '../../shared/session/useAccess';
 import { Button, Card, Chip, Failed, Loading, Notice, Screen, Txt } from '../../shared/ui';
-import { compareMoney, formatMoney, formatMoneyCompact } from '../../shared/webShared';
 
 function Waiting({ count, late }: { count: number; late: number }) {
   const { t } = useT();

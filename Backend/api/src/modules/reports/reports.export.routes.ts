@@ -1,4 +1,4 @@
-import { reportExportRequest, reportKeyParams, reportPrintBody } from '@books/shared';
+import { reportExportRequest, reportKeyParams, reportPrintBody, reportTableView } from '@books/shared';
 
 import { companyGuard } from './reports.controller.js';
 import * as controller from './reports.export.controller.js';
@@ -32,5 +32,16 @@ export const reportsExportRoutes: FastifyPluginAsyncZod = async (app) => {
     '/reports/stock/:key/print',
     { config: { requiredPermission: 'inventory.print' }, preValidation, schema: { tags, params: reportKeyParams, body: reportPrintBody } },
     controller.makePrintHandler('stock'),
+  );
+  // T-5903: the report as worded rows, for the phone app. POST because a report's parameters travel in the body, as above.
+  app.post(
+    '/reports/:key/table',
+    { config: { requiredPermission: 'reports.view' }, preValidation, schema: { tags, params: reportKeyParams, body: reportPrintBody, response: { 200: reportTableView } } },
+    controller.makeTableHandler('reports'),
+  );
+  app.post(
+    '/reports/stock/:key/table',
+    { config: { requiredPermission: 'inventory.view' }, preValidation, schema: { tags, params: reportKeyParams, body: reportPrintBody, response: { 200: reportTableView } } },
+    controller.makeTableHandler('stock'),
   );
 };

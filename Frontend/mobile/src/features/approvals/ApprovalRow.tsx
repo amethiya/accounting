@@ -2,9 +2,10 @@ import type { ReviewItemView } from '@books/shared';
 import { useRouter } from 'expo-router';
 
 import { enumText, useT, warningText } from '../../shared/i18n';
+import { formatDate } from '../../shared/lib/dates';
+import { formatMoney } from '../../shared/lib/money';
 import { Chip, ListRow } from '../../shared/ui';
 import type { Tone } from '../../shared/ui';
-import { formatDate, formatMoney } from '../../shared/webShared';
 
 const TONES: Partial<Record<ReviewItemView['state'], Tone>> = { submitted: 'info', returned: 'warning', approved: 'success', posted: 'success', discarded: 'neutral', voided: 'danger' };
 

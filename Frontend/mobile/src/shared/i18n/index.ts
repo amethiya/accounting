@@ -1,9 +1,12 @@
 import i18next from 'i18next';
 import { initReactI18next, useTranslation } from 'react-i18next';
 
-import { brandFile, formatIssueParams, webWording } from '../webShared';
 import en from './locales/en.json';
 import hi from './locales/hi.json';
+import termsEn from './locales/terms.en.json';
+import termsHi from './locales/terms.hi.json';
+import brandFile from '../brand/default.json';
+import { formatIssueParams } from '../lib/issueParams';
 
 export const LANGUAGES = [
   { code: 'en', name: 'English' },
@@ -27,9 +30,9 @@ export function initI18n(language: string | null | undefined): void {
   void i18n.use(initReactI18next).init({
     lng: language === 'hi' ? 'hi' : 'en',
     fallbackLng: 'en',
-    ns: ['app', ...Object.keys(webWording.en)],
+    ns: ['app', ...Object.keys(termsEn)],
     defaultNS: 'app',
-    resources: { en: { app: en, ...webWording.en }, hi: { app: hi, ...webWording.hi } },
+    resources: { en: { app: en, ...termsEn }, hi: { app: hi, ...termsHi } },
     initAsync: false,
     interpolation: { escapeValue: false, defaultVariables: { productName } },
     react: { useSuspense: false },

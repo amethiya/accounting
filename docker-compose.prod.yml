@@ -55,6 +55,9 @@ x-api-env: &api-env
   WHATSAPP_ACCESS_TOKEN:
   WHATSAPP_APP_SECRET:
   WHATSAPP_VERIFY_TOKEN:
+  # Alerts on the phone app: off until PUSH_SERVICE=expo is set in .env.
+  PUSH_SERVICE: ${PUSH_SERVICE:-none}
+  PUSH_ACCESS_TOKEN: ${PUSH_ACCESS_TOKEN:-}
 
 services:
   proxy:

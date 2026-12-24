@@ -9,8 +9,8 @@ import { ACCESS_TOKEN_TTL_SECONDS, REFRESH_TOKEN_TTL_SECONDS } from '../lib/toke
  * How a refresh token reaches the client.
  *
  * A browser portal names itself in `X-Session-Client`. It gets the refresh token in an httpOnly cookie that page scripts
- * cannot read, and never in the answer. Any other client (the phone app) sends no such header and gets the token in the
- * answer, to keep in the phone's own secure store.
+ * cannot read, and never in the answer. Any other client gets the token in the answer; the phone app, which calls itself
+ * `phone`, keeps it in the phone's own secure store.
  *
  * Each portal has its own cookie, so a person can be signed in to both in one browser. `SameSite=Strict` keeps the cookie
  * off requests started by other sites, so the API and the portals must share one site (`app.example.in`, `api.example.in`).
@@ -34,6 +34,9 @@ function sessionClient(request: FastifyRequest): SessionClient | null {
   const value = request.headers[SESSION_CLIENT_HEADER];
   return SESSION_CLIENTS.find((client) => client === value) ?? null;
 }
+
+/** One person can be signed in on one phone and one computer; a new sign-in replaces only its own kind (T-5901). */
+export const sessionKind = (request: FastifyRequest): 'web' | 'phone' => (request.headers[SESSION_CLIENT_HEADER] === 'phone' ? 'phone' : 'web');
 
 export interface IssuedTokens {
   accessToken: string;
