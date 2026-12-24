@@ -1,16 +1,15 @@
 import { PORTAL_ACCESS, loginId as loginIdSchema } from '@books/shared';
 import type { CustomerLoginSecret, CustomerLoginView, PortalAccess } from '@books/shared';
 import { useMutation } from '@tanstack/react-query';
-import { KeyRound, Power, PowerOff, RotateCcw } from 'lucide-react';
-import { useEffect, useState } from 'react';
-import type { FormEvent } from 'react';
+import { Power, PowerOff, RotateCcw } from 'lucide-react';
+import { useState } from 'react';
 
 import { LoginSecretCard } from './LoginSecretCard.js';
 import { useCustomerLogins, useInvalidatePapers } from '../../entities/customer-paper/index.js';
 import { createCustomerLogin, resetCustomerPassword, turnCustomerLogin } from '../../shared/api/customerPortal.js';
 import { translateApiError, useAppTranslation } from '../../shared/i18n/index.js';
 import { formatDateTime } from '../../shared/lib/dates.js';
-import { Alert, Button, Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, FormField, Input, RadioCards, Skeleton, StatusChip, toast } from '../../shared/ui/index.js';
+import { Alert, Button, Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Form, Skeleton, StatusChip, toast } from '../../shared/ui/index.js';
 import type { StatusChipTone } from '../../shared/ui/index.js';
 
 const STATE_TONE: Record<CustomerLoginView['state'], StatusChipTone> = { active: 'success', waiting: 'info', expired: 'warning', off: 'neutral' };
@@ -124,59 +123,52 @@ function Body({ firmId, customer }: { firmId: string; customer: { id: string; na
   );
 }
 
-function NewLogin({ firmId, companyId, canGiveFullAccess, onCreated }: { firmId: string; companyId: string; canGiveFullAccess: boolean; onCreated: (secret: CustomerLoginSecret) => void }) {
-  const { t } = useAppTranslation('portal');
-  const [fullName, setFullName] = useState('');
-  const [loginId, setLoginId] = useState('');
-  const [access, setAccess] = useState<PortalAccess>('simple');
-  const [tried, setTried] = useState(false);
-  const create = useMutation({ mutationFn: () => createCustomerLogin(firmId, companyId, { fullName: fullName.trim(), loginId: loginId.trim(), access }) });
-  const nameMissing = fullName.trim() === '';
-  const idWrong = !loginIdSchema.safeParse(loginId).success;
-  useEffect(() => setTried(false), [companyId]);
+interface NewLoginProps {
+  firmId: string;
+  companyId: string;
+  canGiveFullAccess: boolean;
+  onCreated: (secret: CustomerLoginSecret) => void;
+}
 
-  async function submit(event: FormEvent) {
-    event.preventDefault();
-    setTried(true);
-    if (nameMissing || idWrong) return;
-    try {
-      const created = await create.mutateAsync();
-      setFullName('');
-      setLoginId('');
-      setAccess('simple');
-      setTried(false);
-      onCreated(created);
-    } catch {
-      // Shown under the form.
-    }
-  }
+function NewLogin({ firmId, companyId, canGiveFullAccess, onCreated }: NewLoginProps) {
+  const { t } = useAppTranslation('portal');
+  const create = useMutation({ mutationFn: (body: { fullName: string; loginId: string; access: PortalAccess }) => createCustomerLogin(firmId, companyId, body) });
+  /** Goes up after each login made, which empties the form for the next one. */
+  const [made, setMade] = useState(0);
 
   return (
-    <form className="flex flex-col gap-4 border-t border-border pt-4" onSubmit={(e) => void submit(e)} noValidate>
+    <section className="flex flex-col gap-4 border-t border-border pt-4">
       <h3 className="text-sm font-semibold text-text">{t('logins.new')}</h3>
-      <div className="grid gap-4 sm:grid-cols-2">
-        <FormField label={t('logins.fullName')} required {...(tried && nameMissing ? { error: t('logins.fullNameMissing') } : {})}>
-          <Input value={fullName} maxLength={120} autoComplete="off" onChange={(e) => setFullName(e.target.value)} />
-        </FormField>
-        <FormField label={t('logins.loginIdLabel')} hint={t('logins.loginIdHint')} required {...(tried && idWrong ? { error: t('logins.loginIdWrong') } : {})}>
-          <Input value={loginId} maxLength={254} autoComplete="off" inputMode="email" onChange={(e) => setLoginId(e.target.value)} />
-        </FormField>
-      </div>
-      {canGiveFullAccess ? (
-        <RadioCards
-          aria-label={t('logins.accessLabel')}
-          value={access}
-          onValueChange={(value) => setAccess(value === 'full' ? 'full' : 'simple')}
-          options={PORTAL_ACCESS.map((value) => ({ value, label: t(`logins.access.${value}.label`), description: t(`logins.access.${value}.hint`) }))}
-        />
-      ) : null}
-      {create.isError ? <Alert tone="danger" title={translateApiError(create.error)} /> : null}
-      <div>
-        <Button type="submit" loading={create.isPending}>
-          <KeyRound aria-hidden="true" className="h-4 w-4" />
-          {t('logins.create')}
-        </Button>
-      </div>
-    </form>
+      <Form
+        key={made}
+        initialValues={{ fullName: '', loginId: '', access: 'simple' as PortalAccess }}
+        onSubmit={async (_, { values }) => {
+          const created = await create.mutateAsync({ fullName: values.fullName.trim(), loginId: values.loginId.trim(), access: values.access });
+          setMade((n) => n + 1);
+          onCreated(created);
+        }}
+        submitLabel={t('logins.create')}
+        fields={[
+          { name: 'fullName', type: 'text', label: t('logins.fullName'), required: t('logins.fullNameMissing'), autoComplete: 'off', validation: { maxLength: 120 } },
+          {
+            name: 'loginId',
+            type: 'email',
+            label: t('logins.loginIdLabel'),
+            hint: t('logins.loginIdHint'),
+            required: t('logins.loginIdWrong'),
+            autoComplete: 'off',
+            validation: { maxLength: 254, custom: (value) => (loginIdSchema.safeParse(value).success ? undefined : t('logins.loginIdWrong')) },
+          },
+          {
+            name: 'access',
+            type: 'radioCards',
+            wide: true,
+            label: t('logins.accessLabel'),
+            show: () => canGiveFullAccess,
+            options: PORTAL_ACCESS.map((value) => ({ value, label: t(`logins.access.${value}.label`), description: t(`logins.access.${value}.hint`) })),
+          },
+        ]}
+      />
+    </section>
   );
 }

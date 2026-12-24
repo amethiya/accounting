@@ -316,6 +316,7 @@
     "title": "Take your books out",
     "description": "Download your accounts, items and entries to open them in Tally, BUSY, Miracle or Excel.",
     "format": "Where will you use it?",
+    "software": "Accounting software",
     "tally_xml": "Tally",
     "tallyHint": "One .xml file. In TallyPrime press Alt+O and import Masters first, then Transactions, from this same file.",
     "excel": "BUSY, Miracle or Excel",

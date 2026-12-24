@@ -1,8 +1,5 @@
-import { companyEntityType, updateCompanyProfileBody } from '@books/shared';
+import { companyEntityType, gstinShape } from '@books/shared';
 import type { CompanyEntityType, CompanyProfile, UpdateCompanyProfileBody } from '@books/shared';
-import type { FieldErrors, Resolver } from 'react-hook-form';
-
-import { encodeFieldIssue, zodIssueToken } from '../../../shared/i18n/index.js';
 
 /** Every field is text in the form; `toPutBody` turns it into the typed body. */
 export interface ProfileFormValues {
@@ -20,25 +17,6 @@ export interface ProfileFormValues {
   financialYearStartMonth: string;
   entityType: string;
 }
-
-/** Marks the one client-side error that has no validation code; rendered as `company:error.gstinPanMismatch`. */
-export const GSTIN_PAN_MISMATCH = 'local:gstinPanMismatch';
-
-export const PROFILE_FIELDS = [
-  'name',
-  'legalName',
-  'gstin',
-  'pan',
-  'addressLine1',
-  'addressLine2',
-  'city',
-  'stateCode',
-  'pincode',
-  'phone',
-  'email',
-  'financialYearStartMonth',
-  'entityType',
-] as const satisfies ReadonlyArray<keyof ProfileFormValues>;
 
 export function toFormValues(profile: CompanyProfile): ProfileFormValues {
   return {
@@ -84,28 +62,20 @@ export function toPutBody(values: ProfileFormValues): UpdateCompanyProfileBody {
   };
 }
 
-/** The shared Zod schema (one catalogue of messages for client and server, D2) plus the two cross-field checks, shown before submit. */
-export const profileResolver: Resolver<ProfileFormValues> = (values) => {
-  const body = toPutBody(values);
-  const errors: Record<string, { type: string; message: string }> = {};
-  const parsed = updateCompanyProfileBody.safeParse(body);
-  if (!parsed.success) {
-    for (const issue of parsed.error.issues) {
-      const key = String(issue.path[0] ?? '');
-      if (key && !errors[key]) errors[key] = { type: 'validation', message: zodIssueToken(issue) };
-    }
-  }
-  const gstin = body.gstin ?? null;
-  if (gstin && !errors.gstin) {
-    if (/^\d{2}/.test(gstin) && body.stateCode && !errors.stateCode && gstin.slice(0, 2) !== body.stateCode) {
-      const message = encodeFieldIssue({ code: 'GSTIN_STATE_MISMATCH' });
-      errors.gstin = { type: 'validation', message };
-      errors.stateCode = { type: 'validation', message };
-    } else if (body.pan && !errors.pan && gstin.length === 15 && gstin.slice(2, 12) !== body.pan) {
-      errors.gstin = { type: 'validation', message: GSTIN_PAN_MISMATCH };
-      errors.pan = { type: 'validation', message: GSTIN_PAN_MISMATCH };
-    }
-  }
-  if (Object.keys(errors).length > 0) return { values: {}, errors: errors as FieldErrors<ProfileFormValues> };
-  return { values, errors: {} };
-};
+/** A complete GSTIN holds the state (characters 1-2) and the PAN (3-12): fill them in, but never over something typed. */
+export function fillFromGstin(patch: Partial<ProfileFormValues>, values: ProfileFormValues): Partial<ProfileFormValues> {
+  if (!patch.gstin || !gstinShape.safeParse(patch.gstin).success) return patch;
+  return {
+    ...patch,
+    ...(values.stateCode === '' ? { stateCode: patch.gstin.slice(0, 2) } : {}),
+    ...(values.pan === '' ? { pan: patch.gstin.slice(2, 12) } : {}),
+  };
+}
+
+export function gstinMatchesState({ gstin, stateCode }: ProfileFormValues): boolean {
+  return !gstinShape.safeParse(gstin).success || stateCode === '' || gstin.startsWith(stateCode);
+}
+
+export function gstinMatchesPan({ gstin, pan }: ProfileFormValues): boolean {
+  return !gstinShape.safeParse(gstin).success || pan.length !== 10 || gstin.slice(2, 12) === pan;
+}

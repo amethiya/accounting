@@ -7,7 +7,7 @@ import { listLeadPeople } from '../../shared/api/crm.js';
 import { useModuleQuery } from '../../shared/hooks/useModuleData.js';
 import { useLeadsTranslation } from '../../shared/i18n/index.js';
 import { blankToNull } from '../../shared/lib/blank-to-null.js';
-import { LineEditor, QuantityField, RateField, RecordForm } from '../../shared/ui/index.js';
+import { LineEditor, QuantityField, RateField, Form } from '../../shared/ui/index.js';
 
 interface WantedRow {
   itemId: ItemOption | null;
@@ -21,9 +21,9 @@ export function LeadForm({ lead, onSubmit, onCancel }: { lead?: LeadDetail | und
   const people = useModuleQuery(['leads', 'people'], listLeadPeople);
   const owners = people.data?.data ?? [];
   return (
-    <RecordForm
+    <Form
       schema={leadBody}
-      initial={{
+      initialValues={{
         name: lead?.name ?? '',
         contactName: lead?.contactName ?? '',
         phone: lead?.phone ?? '',
@@ -40,19 +40,19 @@ export function LeadForm({ lead, onSubmit, onCancel }: { lead?: LeadDetail | und
       onSubmit={onSubmit}
       onCancel={onCancel}
       fields={[
-        { name: 'name', label: t('leads:field.name'), kind: 'text', required: true, maxLength: 160 },
-        { name: 'contactName', label: t('leads:field.contactName'), kind: 'text', maxLength: 120 },
-        { name: 'phone', label: t('leads:field.phone'), kind: 'text', maxLength: 30 },
-        { name: 'email', label: t('leads:field.email'), kind: 'text' },
-        { name: 'city', label: t('leads:field.city'), kind: 'text', maxLength: 80 },
-        { name: 'source', label: t('leads:field.source'), kind: 'select', required: true, options: LEAD_SOURCES.map((s) => ({ value: s, label: t(`leads:source.${s}`) })) },
-        { name: 'ownerId', label: t('leads:field.owner'), kind: 'select', options: owners.map((p) => ({ value: p.id, label: p.name })) },
-        { name: 'expectedValue', label: t('leads:field.expectedValue'), kind: 'money' },
-        { name: 'expectedOn', label: t('leads:field.expectedOn'), kind: 'date' },
-        { name: 'notes', label: t('leads:field.notes'), kind: 'textarea' },
+        { name: 'name', label: t('leads:field.name'), type: 'text', required: true, validation: { maxLength: 160 } },
+        { name: 'contactName', label: t('leads:field.contactName'), type: 'text', validation: { maxLength: 120 } },
+        { name: 'phone', label: t('leads:field.phone'), type: 'phone', validation: { maxLength: 30 } },
+        { name: 'email', label: t('leads:field.email'), type: 'email' },
+        { name: 'city', label: t('leads:field.city'), type: 'text', validation: { maxLength: 80 } },
+        { name: 'source', label: t('leads:field.source'), type: 'select', required: true, options: LEAD_SOURCES.map((s) => ({ value: s, label: t(`leads:source.${s}`) })) },
+        { name: 'ownerId', label: t('leads:field.owner'), type: 'select', options: owners.map((p) => ({ value: p.id, label: p.name })) },
+        { name: 'expectedValue', label: t('leads:field.expectedValue'), type: 'money' },
+        { name: 'expectedOn', label: t('leads:field.expectedOn'), type: 'date' },
+        { name: 'notes', label: t('leads:field.notes'), type: 'textarea' },
       ]}
     >
-      {(values, set, errorOf) => (
+      {({ values, set, errorOf }) => (
         <LineEditor<WantedRow>
           title={t('leads:field.items')}
           path="items"
@@ -71,6 +71,6 @@ export function LeadForm({ lead, onSubmit, onCancel }: { lead?: LeadDetail | und
           ]}
         />
       )}
-    </RecordForm>
+    </Form>
   );
 }

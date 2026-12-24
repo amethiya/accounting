@@ -7,7 +7,7 @@ import { createLeadStage, listLeadStages, updateLeadStage } from '../../shared/a
 import { useModuleMutation, useModuleQuery } from '../../shared/hooks/useModuleData.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { useLeadsTranslation } from '../../shared/i18n/index.js';
-import { ApiErrorState, Button, Can, Drawer, PlainTable, RecordForm, StatusChip, col, toast } from '../../shared/ui/index.js';
+import { ApiErrorState, Button, Can, Drawer, PlainTable, Form, StatusChip, col, toast } from '../../shared/ui/index.js';
 
 /** `/leads/stages`: the steps leads go through. Won and Lost always stay last. */
 export function LeadStagesPage() {
@@ -40,10 +40,10 @@ export function LeadStagesPage() {
         ]}
       />
       <Drawer open={open !== null} onOpenChange={(o) => (o ? undefined : setOpen(null))} size="sm" title={t(current ? 'leads:stages.edit' : 'leads:stages.new')}>
-        <RecordForm
+        <Form
           columns={1}
           schema={leadStageBody}
-          initial={{ name: current?.name ?? '', position: String(current?.position ?? stages.filter((s) => s.kind === 'open').length + 1), active: current?.active ?? true }}
+          initialValues={{ name: current?.name ?? '', position: String(current?.position ?? stages.filter((s) => s.kind === 'open').length + 1), active: current?.active ?? true }}
           onCancel={() => setOpen(null)}
           onSubmit={async (body) => {
             await save.mutateAsync(body);
@@ -51,9 +51,9 @@ export function LeadStagesPage() {
             setOpen(null);
           }}
           fields={[
-            { name: 'name', label: t('leads:stages.name'), kind: 'text', required: true, maxLength: 60 },
-            { name: 'position', label: t('leads:stages.position'), kind: 'integer', required: true, maxLength: 2 },
-            { name: 'active', label: t('leads:stages.active'), kind: 'checkbox', show: () => current?.kind === 'open' },
+            { name: 'name', label: t('leads:stages.name'), type: 'text', required: true, validation: { maxLength: 60 } },
+            { name: 'position', label: t('leads:stages.position'), type: 'number', required: true, validation: { maxLength: 2 } },
+            { name: 'active', label: t('leads:stages.active'), type: 'checkbox', show: () => current?.kind === 'open' },
           ]}
         />
       </Drawer>

@@ -14,7 +14,7 @@ import { useModuleMutation, useModuleQuery } from '../../shared/hooks/useModuleD
 import { translateApiError, usePosTranslation } from '../../shared/i18n/index.js';
 import { newIdempotencyKey } from '../../shared/lib/idempotency.js';
 import { compareMoney, formatMoney, isPositiveMoney, normalizeDecimalInput } from '../../shared/lib/money.js';
-import { Alert, ApiErrorState, Button, Drawer, EmptyState, FormField, Input, QuantityField, RateField, RecordForm, SectionCard, Skeleton } from '../../shared/ui/index.js';
+import { Alert, ApiErrorState, Button, Drawer, EmptyState, FormField, Input, QuantityField, RateField, Form, SectionCard, Skeleton } from '../../shared/ui/index.js';
 
 interface CartRow {
   item: PosItem;
@@ -42,7 +42,7 @@ function StartShift() {
   const open = useModuleMutation(openShift);
   return (
     <SectionCard title={t('pos:counter.start')} description={t('pos:counter.startBody')}>
-      <RecordForm schema={shiftOpenBody} initial={{ openingCash: '' }} toBody={(v) => ({ openingCash: v.openingCash || null })} submitLabel={t('pos:counter.start')} onSubmit={(body) => open.mutateAsync(body)} fields={[{ name: 'openingCash', label: t('pos:counter.openingCash'), kind: 'money' }]} />
+      <Form schema={shiftOpenBody} initialValues={{ openingCash: '' }} toBody={(v) => ({ openingCash: v.openingCash || null })} submitLabel={t('pos:counter.start')} onSubmit={(body) => open.mutateAsync(body)} fields={[{ name: 'openingCash', label: t('pos:counter.openingCash'), type: 'money' }]} />
     </SectionCard>
   );
 }

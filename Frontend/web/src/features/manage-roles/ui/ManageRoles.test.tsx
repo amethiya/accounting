@@ -8,7 +8,7 @@ import { createCustomRole, deleteCustomRole, getRoleCatalogue, updateCustomRole 
 import { ApiError } from '../../../shared/api/index.js';
 import { useEntitlementsView } from '../../../shared/lib/entitlements.js';
 import { initTestI18n } from '../../../shared/testing/initTestI18n.js';
-import { TestProviders } from '../../../shared/testing/renderTestUtils.js';
+import { TranslatedTestProviders } from '../../../shared/testing/TranslatedTestProviders.js';
 
 vi.mock('../../../shared/api/customRoles.js', async (original) => ({
   ...(await original<object>()),
@@ -33,7 +33,7 @@ const scope = { kind: 'company', companyId: 'company-1' } as const;
 
 function show(data = catalogue()) {
   vi.mocked(getRoleCatalogue).mockResolvedValue(data);
-  render(<TestProviders><ManageRoles scope={scope} /></TestProviders>);
+  render(<TranslatedTestProviders><ManageRoles scope={scope} /></TranslatedTestProviders>);
   return userEvent.setup();
 }
 const drawer = () => screen.findByRole('dialog');

@@ -86,4 +86,18 @@ export const KEY_PATH_TEXT: UiText = {
     pickEnd: 'ui.calendar.pickEnd',
   },
   guide: { steps: 'ui.guide.steps', tips: 'ui.guide.tips', related: 'ui.guide.related' },
+  form: {
+    save: 'ui.form.save',
+    cancel: 'ui.form.cancel',
+    discard: 'ui.form.discard',
+    discardTitle: 'ui.form.discardTitle',
+    discardBody: 'ui.form.discardBody',
+    checkFields: 'ui.form.checkFields',
+    optionsFailed: 'ui.form.optionsFailed',
+    tryAgain: 'ui.form.tryAgain',
+    showPassword: 'ui.form.showPassword',
+    hidePassword: 'ui.form.hidePassword',
+    chooseFile: 'ui.form.chooseFile',
+    chooseFiles: 'ui.form.chooseFiles',
+  },
 };

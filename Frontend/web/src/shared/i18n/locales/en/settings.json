@@ -88,7 +88,8 @@
     "title": "Review",
     "description": "Whether entries need review before they post, and by whom.",
     "company": {
-      "heading": "Review policy for this company"
+      "heading": "Review policy for this company",
+      "label": "Who checks entries before they reach the books"
     },
     "option": {
       "auto": {

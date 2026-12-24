@@ -7,7 +7,7 @@ import { usePermission } from '../../shared/hooks/usePermission.js';
 import { usePayrollTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
 import { formatMoney } from '../../shared/lib/money.js';
-import { ApiErrorState, DescriptionList, PlainTable, RecordForm, SectionCard, Skeleton, col, toast } from '../../shared/ui/index.js';
+import { ApiErrorState, DescriptionList, PlainTable, Form, SectionCard, Skeleton, col, toast } from '../../shared/ui/index.js';
 
 /** `/payroll/settings`: which pay counts for PF and ESI, and the legal rates in use. */
 export function PayrollSettingsPage() {
@@ -22,10 +22,10 @@ export function PayrollSettingsPage() {
     <div className="flex flex-col gap-4">
       <SectionCard title={t('payroll:settings.title')}>
         {canEdit ? (
-          <RecordForm
+          <Form
             key={s.version}
             schema={payrollSettingsBody}
-            initial={{ wageRule: s.wageRule as string, pfNumber: s.pfNumber ?? '', esiNumber: s.esiNumber ?? '', version: s.version }}
+            initialValues={{ wageRule: s.wageRule as string, pfNumber: s.pfNumber ?? '', esiNumber: s.esiNumber ?? '', version: s.version }}
             onSubmit={async (body) => {
               await save.mutateAsync(body);
               toast({ tone: 'success', title: t('common:record.saved') });
@@ -34,14 +34,14 @@ export function PayrollSettingsPage() {
               {
                 name: 'wageRule',
                 label: t('payroll:settings.wageRule'),
-                kind: 'select',
+                type: 'select',
                 required: true,
                 wide: true,
                 hint: t('payroll:settings.ruleHint'),
                 options: (['labour_code', 'basic_only'] as const).map((v) => ({ value: v, label: t(`payroll:settings.${v}`) })),
               },
-              { name: 'pfNumber', label: t('payroll:settings.pfNumber'), kind: 'text', maxLength: 40 },
-              { name: 'esiNumber', label: t('payroll:settings.esiNumber'), kind: 'text', maxLength: 40 },
+              { name: 'pfNumber', label: t('payroll:settings.pfNumber'), type: 'text', validation: { maxLength: 40 } },
+              { name: 'esiNumber', label: t('payroll:settings.esiNumber'), type: 'text', validation: { maxLength: 40 } },
             ]}
           />
         ) : (

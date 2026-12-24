@@ -59,6 +59,7 @@
       "wrongMonth": "This is for a different month.",
       "password": "The file needs a password. Please send it with the password or without the lock."
     },
+    "common": "Common reasons",
     "reasonLabel": "Reason",
     "reasonMissing": "Write a short reason, so the customer knows what to fix.",
     "submit": "Ask again",

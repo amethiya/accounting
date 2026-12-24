@@ -2,16 +2,15 @@ import type { TaskClientRow, TaskRuleView, TaskSummaryView, TaskView } from '@bo
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Suspense } from 'react';
-import { I18nextProvider } from 'react-i18next';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { EveryClientPage, RepeatingWorkPage, TasksLayout, TasksPage } from './index.js';
 import { i18n, initI18n } from '../../shared/i18n/index.js';
 import { useSessionStore } from '../../shared/model/session.store.js';
-import { TestProviders } from '../../shared/testing/renderTestUtils.js';
 import { resetSessionForTest } from '../../shared/testing/sessionTestUtils.js';
 import { TEST_BRAND } from '../../shared/testing/testBrand.js';
+import { TranslatedTestProviders } from '../../shared/testing/TranslatedTestProviders.js';
 
 /** T-2611 / T-2612 / T-2613 - the three Tasks tabs against a stubbed API: what shows, what is sent, and what stays hidden. */
 
@@ -106,21 +105,19 @@ function respond(method: string, path: string, query: URLSearchParams): unknown 
 
 function renderAt(url: string) {
   render(
-    <I18nextProvider i18n={i18n}>
-      <TestProviders>
-        <MemoryRouter initialEntries={[url]}>
-          <Suspense fallback={<div>Loading</div>}>
-            <Routes>
-              <Route path="/practice/tasks" element={<TasksLayout />}>
-                <Route index element={<TasksPage />} />
-                <Route path="clients" element={<EveryClientPage />} />
-                <Route path="repeating" element={<RepeatingWorkPage />} />
-              </Route>
-            </Routes>
-          </Suspense>
-        </MemoryRouter>
-      </TestProviders>
-    </I18nextProvider>,
+    <TranslatedTestProviders>
+      <MemoryRouter initialEntries={[url]}>
+        <Suspense fallback={<div>Loading</div>}>
+          <Routes>
+            <Route path="/practice/tasks" element={<TasksLayout />}>
+              <Route index element={<TasksPage />} />
+              <Route path="clients" element={<EveryClientPage />} />
+              <Route path="repeating" element={<RepeatingWorkPage />} />
+            </Route>
+          </Routes>
+        </Suspense>
+      </MemoryRouter>
+    </TranslatedTestProviders>,
   );
   return userEvent.setup();
 }
@@ -129,7 +126,7 @@ const lastWrite = () => sent.filter((s) => s.method !== 'GET').at(-1);
 beforeAll(async () => {
   await initI18n({ brand: TEST_BRAND });
   await i18n.changeLanguage('en');
-  await i18n.loadNamespaces(['tasks']);
+  await i18n.loadNamespaces(['tasks', 'ui']);
 });
 
 beforeEach(() => {

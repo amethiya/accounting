@@ -1,9 +1,9 @@
-import { TooltipProvider, UiTextProvider } from '@books/ui';
+import { FormRuntimeProvider, TooltipProvider, UiTextProvider } from '@books/ui';
 import { useMemo } from 'react';
 import type { ReactNode } from 'react';
 import { I18nextProvider, useTranslation } from 'react-i18next';
 
-import { buildUiText, i18n } from '../../shared/i18n/index.js';
+import { buildUiText, formRuntime, i18n } from '../../shared/i18n/index.js';
 
 function UiTextBridge({ children }: { children: ReactNode }) {
   // `useTranslation` re-renders on `languageChanged`, so the dictionary is rebuilt in step.
@@ -11,7 +11,9 @@ function UiTextBridge({ children }: { children: ReactNode }) {
   const value = useMemo(() => buildUiText(t), [t]);
   return (
     <UiTextProvider value={value}>
-      <TooltipProvider>{children}</TooltipProvider>
+      <FormRuntimeProvider value={formRuntime}>
+        <TooltipProvider>{children}</TooltipProvider>
+      </FormRuntimeProvider>
     </UiTextProvider>
   );
 }

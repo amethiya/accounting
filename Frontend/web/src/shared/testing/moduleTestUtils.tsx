@@ -1,14 +1,12 @@
 import type { ItemResponse, PartyResponse } from '@books/shared';
 import { render, waitFor } from '@testing-library/react';
-import { Suspense } from 'react';
 import type { ReactElement } from 'react';
-import { I18nextProvider } from 'react-i18next';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { expect, vi } from 'vitest';
 
-import { TestProviders } from './renderTestUtils.js';
 import { jsonResponse, resetSessionForTest, TEST_USER } from './sessionTestUtils.js';
 import { TEST_BRAND } from './testBrand.js';
+import { TranslatedTestProviders } from './TranslatedTestProviders.js';
 import { i18n, initI18n } from '../i18n/index.js';
 import { useSessionStore } from '../model/session.store.js';
 
@@ -74,18 +72,14 @@ export async function renderModulePage(
     return value instanceof Response ? value : jsonResponse(200, value);
   });
   render(
-    <I18nextProvider i18n={i18n}>
-      <TestProviders>
-        <Suspense fallback={null}>
-          <MemoryRouter initialEntries={[path]}>
-            <Routes>
-              <Route path={route} element={element} />
-              <Route path="*" element={<div data-testid="elsewhere" />} />
-            </Routes>
-          </MemoryRouter>
-        </Suspense>
-      </TestProviders>
-    </I18nextProvider>,
+    <TranslatedTestProviders>
+      <MemoryRouter initialEntries={[path]}>
+        <Routes>
+          <Route path={route} element={element} />
+          <Route path="*" element={<div data-testid="elsewhere" />} />
+        </Routes>
+      </MemoryRouter>
+    </TranslatedTestProviders>,
   );
   await waitFor(() => expect(document.body.textContent).not.toBe(''));
   return { requests, sent: () => requests.filter((r) => r.method !== 'GET') };

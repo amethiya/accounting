@@ -9,7 +9,8 @@ import { createAssetCategory, listAssetCategories, listAssetTemplates, updateAss
 import { useModuleMutation, useModuleQuery } from '../../shared/hooks/useModuleData.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { useAssetsTranslation } from '../../shared/i18n/index.js';
-import { ApiErrorState, Button, Can, Drawer, PlainTable, RecordForm, col, toast } from '../../shared/ui/index.js';
+import { blankToNull } from '../../shared/lib/blank-to-null.js';
+import { ApiErrorState, Button, Can, Drawer, PlainTable, Form, col, toast } from '../../shared/ui/index.js';
 
 /** `/fixed-assets/categories`: groups of similar assets with their life, method and rates. */
 export function AssetCategoriesPage() {
@@ -52,10 +53,10 @@ export function AssetCategoriesPage() {
         ]}
       />
       <Drawer open={open !== null} onOpenChange={(o) => (o ? undefined : setOpen(null))} title={t(open === 'new' ? 'assets:category.new' : 'assets:category.edit')}>
-        <RecordForm
+        <Form
           key={current?.id ?? 'new'}
           schema={assetCategoryBody}
-          initial={{
+          initialValues={{
             template: '',
             name: current?.name ?? '',
             method: (current?.method ?? 'slm') as string,
@@ -65,7 +66,7 @@ export function AssetCategoriesPage() {
             taxRate: current?.taxRate ?? '',
             assetLedgerId: null as LedgerOption | null,
           }}
-          omit={['template']}
+          toBody={({ template: _template, assetLedgerId, ...v }) => ({ ...blankToNull(v), assetLedgerId: assetLedgerId?.id ?? null })}
           derive={(patch) => {
             const picked = templates.data?.data.find((x) => x.key === patch.template);
             if (!picked) return patch;
@@ -81,25 +82,25 @@ export function AssetCategoriesPage() {
             {
               name: 'template',
               label: t('assets:category.template'),
-              kind: 'select',
+              type: 'select',
               wide: true,
               hint: t('assets:hint.template'),
               show: () => open === 'new',
               options: (templates.data?.data ?? []).map((x) => ({ value: x.key, label: i18n.language === 'hi' ? x.nameHi : x.nameEn })),
             },
-            { name: 'name', label: t('assets:field.name'), kind: 'text', required: true, maxLength: 120 },
-            { name: 'method', label: t('assets:field.method'), kind: 'select', required: true, options: [{ value: 'slm', label: t('assets:method.slm') }, { value: 'wdv', label: t('assets:method.wdv') }] },
-            { name: 'lifeYears', label: t('assets:field.lifeYears'), kind: 'text', required: true, maxLength: 6 },
-            { name: 'residualPercent', label: t('assets:field.residualPercent'), kind: 'text', required: true, maxLength: 8 },
-            { name: 'wdvRate', label: t('assets:field.wdvRate'), kind: 'text', maxLength: 8, hint: t('assets:hint.wdvRate'), show: (v) => v.method === 'wdv' },
-            { name: 'taxRate', label: t('assets:field.taxRate'), kind: 'text', maxLength: 8, hint: t('assets:hint.taxRate') },
+            { name: 'name', label: t('assets:field.name'), type: 'text', required: true, validation: { maxLength: 120 } },
+            { name: 'method', label: t('assets:field.method'), type: 'select', required: true, options: [{ value: 'slm', label: t('assets:method.slm') }, { value: 'wdv', label: t('assets:method.wdv') }] },
+            { name: 'lifeYears', label: t('assets:field.lifeYears'), type: 'text', required: true, validation: { maxLength: 6 } },
+            { name: 'residualPercent', label: t('assets:field.residualPercent'), type: 'percent', required: true, validation: { maxLength: 8 } },
+            { name: 'wdvRate', label: t('assets:field.wdvRate'), type: 'text', validation: { maxLength: 8 }, hint: t('assets:hint.wdvRate'), show: (v) => v.method === 'wdv' },
+            { name: 'taxRate', label: t('assets:field.taxRate'), type: 'percent', validation: { maxLength: 8 }, hint: t('assets:hint.taxRate') },
             {
               name: 'assetLedgerId',
               label: t('assets:field.assetLedger'),
-              kind: 'custom',
+              type: 'custom',
               hint: t('assets:hint.assetLedger'),
               show: () => open === 'new',
-              render: (value, onChange) => <LedgerCombobox value={value as LedgerOption | null} onChange={onChange} clearable />,
+              render: ({ value, onChange }) => <LedgerCombobox value={value as LedgerOption | null} onChange={onChange} clearable />,
             },
           ]}
         />

@@ -11,7 +11,7 @@ import { usePosTranslation } from '../../shared/i18n/index.js';
 import { blankToNull } from '../../shared/lib/blank-to-null.js';
 import { formatDateTime } from '../../shared/lib/dates.js';
 import { compareMoney, formatMoney } from '../../shared/lib/money.js';
-import { ApiErrorState, BackLink, Button, Can, DescriptionList, Drawer, PlainTable, ReasonAction, RecordForm, SectionCard, Skeleton, StatCard, StatusChip, VoucherLink, col, toast } from '../../shared/ui/index.js';
+import { ApiErrorState, BackLink, Button, Can, DescriptionList, Drawer, PlainTable, ReasonAction, Form, SectionCard, Skeleton, StatCard, StatusChip, VoucherLink, col, toast } from '../../shared/ui/index.js';
 
 const DIRECTIONS = ['out', 'in'] as const;
 
@@ -97,9 +97,9 @@ export function ShiftPage() {
         />
       </SectionCard>
       <Drawer open={panel === 'move'} onOpenChange={(o) => (o ? undefined : hide())} title={t('pos:shift.move')} description={t('pos:shift.moveBody')}>
-        <RecordForm
+        <Form
           schema={shiftCashBody}
-          initial={{ direction: 'out' as string, ledgerId: '', amount: '', note: '' }}
+          initialValues={{ direction: 'out' as string, ledgerId: '', amount: '', note: '' }}
           toBody={(v) => blankToNull(v)}
           onCancel={hide}
           onSubmit={async (body) => {
@@ -107,17 +107,17 @@ export function ShiftPage() {
             saved();
           }}
           fields={[
-            { name: 'direction', label: t('pos:shift.direction'), kind: 'select', required: true, options: DIRECTIONS.map((d) => ({ value: d, label: t(`pos:shift.${d}`) })) },
-            { name: 'ledgerId', label: t('pos:shift.account'), kind: 'select', required: true, options: s.accounts.map((a) => ({ value: a.id, label: a.name })) },
-            { name: 'amount', label: t('pos:field.amount'), kind: 'money', required: true },
-            { name: 'note', label: t('pos:field.note'), kind: 'text', maxLength: 300 },
+            { name: 'direction', label: t('pos:shift.direction'), type: 'select', required: true, options: DIRECTIONS.map((d) => ({ value: d, label: t(`pos:shift.${d}`) })) },
+            { name: 'ledgerId', label: t('pos:shift.account'), type: 'select', required: true, options: s.accounts.map((a) => ({ value: a.id, label: a.name })) },
+            { name: 'amount', label: t('pos:field.amount'), type: 'money', required: true },
+            { name: 'note', label: t('pos:field.note'), type: 'text', validation: { maxLength: 300 } },
           ]}
         />
       </Drawer>
       <Drawer open={panel === 'close'} onOpenChange={(o) => (o ? undefined : hide())} title={t('pos:shift.close')} description={t('pos:shift.closeBody')}>
-        <RecordForm
+        <Form
           schema={shiftCloseBody}
-          initial={{ countedCash: '', note: '' }}
+          initialValues={{ countedCash: '', note: '' }}
           toBody={(v) => blankToNull(v)}
           submitLabel={t('pos:shift.close')}
           onCancel={hide}
@@ -126,8 +126,8 @@ export function ShiftPage() {
             saved();
           }}
           fields={[
-            { name: 'countedCash', label: t('pos:shift.counted'), kind: 'money', required: true },
-            { name: 'note', label: t('pos:field.note'), kind: 'text', maxLength: 500 },
+            { name: 'countedCash', label: t('pos:shift.counted'), type: 'money', required: true },
+            { name: 'note', label: t('pos:field.note'), type: 'text', validation: { maxLength: 500 } },
           ]}
         />
       </Drawer>

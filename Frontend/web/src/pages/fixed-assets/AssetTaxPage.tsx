@@ -7,7 +7,7 @@ import { useModuleMutation, useModuleQuery } from '../../shared/hooks/useModuleD
 import { useAssetsTranslation } from '../../shared/i18n/index.js';
 import { yearOptions } from '../../shared/lib/financial-years.js';
 import { formatMoney } from '../../shared/lib/money.js';
-import { Alert, ApiErrorState, Button, Can, Drawer, PlainTable, RecordForm, Select, col, toast } from '../../shared/ui/index.js';
+import { Alert, ApiErrorState, Button, Can, Drawer, PlainTable, Form, Select, col, toast } from '../../shared/ui/index.js';
 
 /** `/fixed-assets/income-tax`: the block-wise income-tax working of one year. Calculation only. */
 export function AssetTaxPage() {
@@ -52,10 +52,10 @@ export function AssetTaxPage() {
         ]}
       />
       <Drawer open={editing} onOpenChange={setEditing} size="sm" title={t('assets:tax.setOpening')} description={t('assets:tax.openingHint')}>
-        <RecordForm
+        <Form
           columns={1}
           schema={taxOpeningBody}
-          initial={{ fyStart: report?.fyStart ?? '', rate: '', opening: '' }}
+          initialValues={{ fyStart: report?.fyStart ?? '', rate: '', opening: '' }}
           onCancel={() => setEditing(false)}
           onSubmit={async (body) => {
             await save.mutateAsync(body);
@@ -63,9 +63,9 @@ export function AssetTaxPage() {
             setEditing(false);
           }}
           fields={[
-            { name: 'fyStart', label: t('assets:tax.year'), kind: 'select', required: true, options: years },
-            { name: 'rate', label: t('assets:field.taxRate'), kind: 'text', required: true, maxLength: 8 },
-            { name: 'opening', label: t('assets:tax.opening'), kind: 'money', required: true },
+            { name: 'fyStart', label: t('assets:tax.year'), type: 'select', required: true, options: years },
+            { name: 'rate', label: t('assets:field.taxRate'), type: 'text', required: true, validation: { maxLength: 8 } },
+            { name: 'opening', label: t('assets:tax.opening'), type: 'money', required: true },
           ]}
         />
       </Drawer>

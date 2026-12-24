@@ -12,7 +12,7 @@ import { useModuleMutation, useModuleQuery } from '../../shared/hooks/useModuleD
 import { useAssetsTranslation } from '../../shared/i18n/index.js';
 import { formatDate, todayIso } from '../../shared/lib/dates.js';
 import { absMoney, formatMoney } from '../../shared/lib/money.js';
-import { Alert, ApiErrorState, Button, Can, DescriptionList, Drawer, PlainTable, ReasonDialog, RecordForm, SectionCard, Skeleton, StatusChip, VoucherLink, col, toast } from '../../shared/ui/index.js';
+import { Alert, ApiErrorState, Button, Can, DescriptionList, Drawer, PlainTable, ReasonDialog, Form, SectionCard, Skeleton, StatusChip, VoucherLink, col, toast } from '../../shared/ui/index.js';
 
 /** `/fixed-assets/register/:id`: one asset, its depreciation, and selling or scrapping it. */
 export function AssetPage() {
@@ -122,10 +122,10 @@ export function AssetPage() {
         </div>
       </Drawer>
       <Drawer open={open === 'dispose'} onOpenChange={(o) => setOpen(o ? 'dispose' : null)} title={t('assets:dispose.title')} description={t('assets:dispose.body')}>
-        <RecordForm
+        <Form
           columns={1}
           schema={assetDisposeBody}
-          initial={{ date: todayIso(), saleAmount: '', proceedsLedgerId: null as LedgerOption | null, reason: '', version: a.version }}
+          initialValues={{ date: todayIso(), saleAmount: '', proceedsLedgerId: null as LedgerOption | null, reason: '', version: a.version }}
           submitLabel={t('assets:dispose.action')}
           onCancel={() => setOpen(null)}
           onSubmit={async (body) => {
@@ -134,16 +134,16 @@ export function AssetPage() {
             setOpen(null);
           }}
           fields={[
-            { name: 'date', label: t('assets:dispose.date'), kind: 'date', required: true },
-            { name: 'saleAmount', label: t('assets:dispose.saleAmount'), kind: 'money', hint: t('assets:dispose.saleHint') },
+            { name: 'date', label: t('assets:dispose.date'), type: 'date', required: true },
+            { name: 'saleAmount', label: t('assets:dispose.saleAmount'), type: 'money', hint: t('assets:dispose.saleHint') },
             {
               name: 'proceedsLedgerId',
               label: t('assets:dispose.proceeds'),
               hint: t('assets:dispose.proceedsHint'),
-              kind: 'custom',
-              render: (value, onChange) => <LedgerCombobox value={value as LedgerOption | null} onChange={onChange} clearable />,
+              type: 'custom',
+              render: ({ value, onChange }) => <LedgerCombobox value={value as LedgerOption | null} onChange={onChange} clearable />,
             },
-            { name: 'reason', label: t('assets:dispose.reason'), kind: 'textarea', maxLength: 500 },
+            { name: 'reason', label: t('assets:dispose.reason'), type: 'textarea', validation: { maxLength: 500 } },
           ]}
         />
       </Drawer>

@@ -1,10 +1,10 @@
 import { GST_ARN_RE, periodRange } from '@books/shared';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 
 import { ApiError } from '../../../shared/api/client.js';
-import { translateApiError, useGstTranslation } from '../../../shared/i18n/index.js';
+import { useGstTranslation } from '../../../shared/i18n/index.js';
 import { formatDate, todayIso } from '../../../shared/lib/dates.js';
-import { Alert, Button, Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, FormField, Input, Textarea } from '../../../shared/ui/index.js';
+import { Button, FormDialog } from '../../../shared/ui/index.js';
 
 export interface FileReturnDialogProps {
   open: boolean;
@@ -15,8 +15,6 @@ export interface FileReturnDialogProps {
   onReload: () => void;
 }
 
-const NOTE_MAX = 500;
-
 /**
  * "Mark as filed" (T-1914 D4, Q-GST-17 A): the user records that the return was filed on the GST portal, with the date and the ARN.
  * This does not file anything. The date cannot be before the period starts or after today.
@@ -25,99 +23,60 @@ export function FileReturnDialog({ open, onOpenChange, returnType, period, onSub
   const { t } = useGstTranslation();
   const today = todayIso();
   const min = periodRange(period).from;
-  const [filedOn, setFiledOn] = useState(today);
-  const [arn, setArn] = useState('');
-  const [note, setNote] = useState('');
-  const [touched, setTouched] = useState(false);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
   const [conflict, setConflict] = useState(false);
-
-  useEffect(() => {
-    if (open) {
-      setFiledOn(today);
-      setArn('');
-      setNote('');
-      setTouched(false);
-      setError(null);
-      setConflict(false);
-    }
-  }, [open, today]);
-
-  const dateError = !filedOn
-    ? t('gst:returnStatus.file.dateRequired')
-    : filedOn < min
-      ? t('gst:returnStatus.file.dateTooEarly', { date: formatDate(min) })
-      : filedOn > today
-        ? t('gst:returnStatus.file.dateFuture')
-        : undefined;
-  const arnError = arn !== '' && !GST_ARN_RE.test(arn) ? t('gst:returnStatus.file.arnInvalid') : undefined;
-
-  async function submit() {
-    setTouched(true);
-    if (dateError || arnError) return;
-    setBusy(true);
-    setError(null);
+  const close = () => {
     setConflict(false);
-    try {
-      await onSubmit({ filedOn, arn: arn === '' ? undefined : arn, note: note.trim() === '' ? undefined : note.trim() });
-      onOpenChange(false);
-    } catch (e) {
-      setError(translateApiError(e));
-      setConflict(e instanceof ApiError && e.reason === 'GST_RETURN_VERSION_CONFLICT');
-    } finally {
-      setBusy(false);
-    }
-  }
+    onOpenChange(false);
+  };
 
   return (
-    <Dialog open={open} onOpenChange={(next) => !busy && onOpenChange(next)}>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>{t('gst:returnStatus.file.title', { type: returnType === 'gstr1' ? 'GSTR-1' : 'GSTR-3B' })}</DialogTitle>
-          <DialogDescription>{t('gst:returnStatus.file.description')}</DialogDescription>
-        </DialogHeader>
-        <div className="flex flex-col gap-4">
-          <FormField label={t('gst:returnStatus.file.filedOn')} required {...(touched && dateError ? { error: dateError } : {})}>
-            <Input type="date" value={filedOn} min={min} max={today} onChange={(e) => setFiledOn(e.target.value)} disabled={busy} />
-          </FormField>
-          <FormField label={t('gst:returnStatus.file.arn')} hint={t('gst:returnStatus.file.arnHint')} {...(touched && arnError ? { error: arnError } : {})}>
-            <Input
-              value={arn}
-              maxLength={15}
-              autoComplete="off"
-              spellCheck={false}
-              className="font-mono uppercase tabular-nums"
-              onChange={(e) => setArn(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''))}
-              disabled={busy}
-            />
-          </FormField>
-          <FormField label={t('gst:returnStatus.file.note')}>
-            <Textarea value={note} maxLength={NOTE_MAX} rows={3} onChange={(e) => setNote(e.target.value)} disabled={busy} />
-          </FormField>
-          {error ? (
-            <Alert
-              tone="danger"
-              title={error}
-              description={
-                conflict ? (
-                  <Button size="sm" variant="outline" onClick={onReload}>
-                    {t('gst:returnStatus.reload')}
-                  </Button>
-                ) : undefined
-              }
-            />
-          ) : null}
-        </div>
-        <DialogFooter>
-          <Button type="button" variant="secondary" onClick={() => onOpenChange(false)} disabled={busy}>
-            {t('common:actions.cancel')}
+    <FormDialog
+      open={open}
+      onClose={close}
+      title={t('gst:returnStatus.file.title', { type: returnType === 'gstr1' ? 'GSTR-1' : 'GSTR-3B' })}
+      description={t('gst:returnStatus.file.description')}
+      submitLabel={t('gst:returnStatus.file.confirm')}
+      initialValues={{ filedOn: today, arn: '', note: '' }}
+      onSubmit={async (_, { values }) => {
+        setConflict(false);
+        try {
+          await onSubmit({ filedOn: values.filedOn, arn: values.arn || undefined, note: values.note.trim() || undefined });
+        } catch (error) {
+          setConflict(error instanceof ApiError && error.reason === 'GST_RETURN_VERSION_CONFLICT');
+          throw error;
+        }
+        close();
+      }}
+      notice={
+        conflict ? (
+          <Button type="button" size="sm" variant="outline" className="self-start" onClick={onReload}>
+            {t('gst:returnStatus.reload')}
           </Button>
-          <Button type="button" loading={busy} onClick={() => void submit()}>
-            {t('gst:returnStatus.file.confirm')}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+        ) : null
+      }
+      fields={[
+        {
+          name: 'filedOn',
+          type: 'date',
+          label: t('gst:returnStatus.file.filedOn'),
+          required: t('gst:returnStatus.file.dateRequired'),
+          validation: {
+            min,
+            max: today,
+            message: ({ filedOn }) => (filedOn < min ? t('gst:returnStatus.file.dateTooEarly', { date: formatDate(min) }) : t('gst:returnStatus.file.dateFuture')),
+          },
+        },
+        {
+          name: 'arn',
+          type: 'text',
+          label: t('gst:returnStatus.file.arn'),
+          hint: t('gst:returnStatus.file.arnHint'),
+          uppercase: true,
+          autoComplete: 'off',
+          validation: { maxLength: 15, pattern: GST_ARN_RE, message: t('gst:returnStatus.file.arnInvalid') },
+        },
+        { name: 'note', type: 'textarea', label: t('gst:returnStatus.file.note'), validation: { maxLength: 500 } },
+      ]}
+    />
   );
 }

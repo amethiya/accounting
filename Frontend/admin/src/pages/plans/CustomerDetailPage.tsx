@@ -11,9 +11,7 @@ import { BILLING_KEY, BillCards, StateChip, SubscriptionFacts, UsageList, usePla
 import { changeSubscriptionPlan, endSubscription, extendSubscriptionTrial, getSubscription, listPlans, runSubscriptionAction } from '../../shared/api/index.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { translateApiError, useAppTranslation } from '../../shared/i18n/index.js';
-import {
-  Alert, Button, ConfirmDialog, Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, FormField, Input, RadioCards, SectionCard, Select, toast,
-} from '../../shared/ui/index.js';
+import { Alert, Button, ConfirmDialog, FormDialog, SectionCard, toast } from '../../shared/ui/index.js';
 
 /** `/plans/customers/:subscriptionId`. */
 export function CustomerDetailPage() {
@@ -112,92 +110,57 @@ function useSaved(subscription: SubscriptionDetail, onClose: () => void) {
 }
 
 function ChangePlanDialog({ subscription, onClose }: { subscription: SubscriptionDetail; onClose: () => void }) {
-  const { t } = useAppTranslation(['plans', 'common']);
+  const { t } = useAppTranslation('plans');
   const text = usePlanText();
-  const [planId, setPlanId] = useState('');
-  const [when, setWhen] = useState<'now' | 'renewal'>('renewal');
-  const [tried, setTried] = useState(false);
+  const saved = useSaved(subscription, onClose);
   const plans = useQuery({ queryKey: [...BILLING_KEY, 'plans'], queryFn: ({ signal }) => listPlans(signal) });
   const options = (plans.data ?? []).filter((p) => p.status === 'active' && p.audience === subscription.subject.type && p.id !== subscription.plan.id);
   const onTrial = subscription.currentPeriodEnd === null;
-  const save = useMutation({
-    mutationFn: () => changeSubscriptionPlan(subscription.id, { version: subscription.version, planId, when: onTrial ? 'now' : when }),
-    onSuccess: useSaved(subscription, onClose),
-  });
   return (
-    <Dialog open onOpenChange={(open) => (open || save.isPending ? undefined : onClose())}>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>{t('plans:detail.changeTitle')}</DialogTitle>
-          <DialogDescription>{subscription.subject.name}</DialogDescription>
-        </DialogHeader>
-        {save.error ? <Alert tone="danger" title={translateApiError(save.error)} /> : null}
-        {plans.isSuccess && options.length === 0 ? <Alert tone="warning" title={t('plans:customers.noPlans')} /> : null}
-        <FormField label={t('plans:customers.pickPlan')} required {...(tried && !planId ? { error: t('plans:customers.required') } : {})}>
-          <Select value={planId} onValueChange={setPlanId} disabled={options.length === 0} options={options.map((p) => ({ value: p.id, label: `${p.name}: ${text.price(p)}` }))} />
-        </FormField>
-        {onTrial ? null : (
-          <RadioCards
-            aria-label={t('plans:detail.when')}
-            value={when}
-            onValueChange={(v) => setWhen(v as 'now' | 'renewal')}
-            options={[
-              { value: 'renewal', label: t('plans:detail.whenRenewal'), description: t('plans:detail.whenRenewalHint') },
-              { value: 'now', label: t('plans:detail.whenNow'), description: t('plans:detail.whenNowHint') },
-            ]}
-          />
-        )}
-        <DialogFooter>
-          <Button variant="secondary" onClick={onClose} disabled={save.isPending}>
-            {t('common:actions.cancel')}
-          </Button>
-          <Button
-            loading={save.isPending}
-            onClick={() => {
-              setTried(true);
-              if (planId) save.mutate();
-            }}
-          >
-            {t('plans:detail.changePlan')}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+    <FormDialog
+      onClose={onClose}
+      title={t('detail.changeTitle')}
+      description={subscription.subject.name}
+      submitLabel={t('detail.changePlan')}
+      notice={plans.isSuccess && options.length === 0 ? <Alert tone="warning" title={t('customers.noPlans')} /> : null}
+      initialValues={{ planId: '', when: (onTrial ? 'now' : 'renewal') as 'now' | 'renewal' }}
+      onSubmit={async (_, { values }) => saved(await changeSubscriptionPlan(subscription.id, { version: subscription.version, ...values }))}
+      fields={[
+        {
+          name: 'planId',
+          type: 'select',
+          label: t('customers.pickPlan'),
+          required: t('customers.required'),
+          disabled: options.length === 0,
+          options: options.map((p) => ({ value: p.id, label: `${p.name}: ${text.price(p)}` })),
+        },
+        {
+          name: 'when',
+          type: 'radioCards',
+          label: t('detail.when'),
+          show: () => !onTrial,
+          options: [
+            { value: 'renewal', label: t('detail.whenRenewal'), description: t('detail.whenRenewalHint') },
+            { value: 'now', label: t('detail.whenNow'), description: t('detail.whenNowHint') },
+          ],
+        },
+      ]}
+    />
   );
 }
 
 function ExtendTrialDialog({ subscription, onClose }: { subscription: SubscriptionDetail; onClose: () => void }) {
-  const { t } = useAppTranslation(['plans', 'common']);
-  const [days, setDays] = useState('7');
-  const [bad, setBad] = useState(false);
-  const save = useMutation({ mutationFn: () => extendSubscriptionTrial(subscription.id, subscription.version, Number(days)), onSuccess: useSaved(subscription, onClose) });
+  const { t } = useAppTranslation('plans');
+  const saved = useSaved(subscription, onClose);
   return (
-    <Dialog open onOpenChange={(open) => (open || save.isPending ? undefined : onClose())}>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>{t('plans:detail.extendTitle')}</DialogTitle>
-          <DialogDescription>{subscription.subject.name}</DialogDescription>
-        </DialogHeader>
-        {save.error ? <Alert tone="danger" title={translateApiError(save.error)} /> : null}
-        <FormField label={t('plans:detail.extendDays')} required {...(bad ? { error: t('plans:detail.extendError') } : {})}>
-          <Input inputMode="numeric" value={days} onChange={(e) => setDays(e.target.value)} />
-        </FormField>
-        <DialogFooter>
-          <Button variant="secondary" onClick={onClose} disabled={save.isPending}>
-            {t('common:actions.cancel')}
-          </Button>
-          <Button
-            loading={save.isPending}
-            onClick={() => {
-              const ok = /^\d{1,2}$/.test(days.trim()) && Number(days) >= 1 && Number(days) <= 90;
-              setBad(!ok);
-              if (ok) save.mutate();
-            }}
-          >
-            {t('plans:detail.extend')}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+    <FormDialog
+      onClose={onClose}
+      title={t('detail.extendTitle')}
+      description={subscription.subject.name}
+      submitLabel={t('detail.extend')}
+      initialValues={{ days: '7' }}
+      onSubmit={async (_, { values }) => saved(await extendSubscriptionTrial(subscription.id, subscription.version, Number(values.days)))}
+      fields={[{ name: 'days', type: 'number', label: t('detail.extendDays'), required: t('detail.extendError'), validation: { min: 1, max: 90, message: t('detail.extendError') } }]}
+    />
   );
 }

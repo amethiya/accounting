@@ -3,7 +3,7 @@ import { procurementSettingsBody } from '@books/shared';
 import { getProcurementSettings, saveProcurementSettings } from '../../shared/api/procurement.js';
 import { useModuleMutation, useModuleQuery } from '../../shared/hooks/useModuleData.js';
 import { useProcurementTranslation } from '../../shared/i18n/index.js';
-import { ApiErrorState, RecordForm, SectionCard, Skeleton, toast } from '../../shared/ui/index.js';
+import { ApiErrorState, Form, SectionCard, Skeleton, toast } from '../../shared/ui/index.js';
 
 /** `/procurement/settings`. */
 export function ProcurementSettingsPage() {
@@ -15,19 +15,19 @@ export function ProcurementSettingsPage() {
   if (!s) return <Skeleton className="h-64 w-full" />;
   return (
     <SectionCard title={t('procurement:settings.title')} description={t('procurement:settings.body')}>
-      <RecordForm
+      <Form
         schema={procurementSettingsBody}
-        initial={{ ...s, autoApproveBelow: s.autoApproveBelow ?? '' }}
+        initialValues={{ ...s, autoApproveBelow: s.autoApproveBelow ?? '' }}
         onSubmit={async (body) => {
           await save.mutateAsync(body);
           toast({ tone: 'success', title: t('common:record.saved') });
         }}
         fields={[
-          { name: 'autoApproveBelow', label: t('procurement:settings.autoApproveBelow'), kind: 'money', hint: t('procurement:settings.autoHint') },
-          { name: 'allowSelfApproval', label: t('procurement:settings.allowSelfApproval'), kind: 'checkbox' },
-          { name: 'quantityTolerance', label: t('procurement:settings.quantityTolerance'), kind: 'rate', required: true },
-          { name: 'rateTolerance', label: t('procurement:settings.rateTolerance'), kind: 'rate', required: true },
-          { name: 'holdBills', label: t('procurement:settings.holdBills'), kind: 'checkbox', wide: true },
+          { name: 'autoApproveBelow', label: t('procurement:settings.autoApproveBelow'), type: 'money', hint: t('procurement:settings.autoHint') },
+          { name: 'allowSelfApproval', label: t('procurement:settings.allowSelfApproval'), type: 'checkbox' },
+          { name: 'quantityTolerance', label: t('procurement:settings.quantityTolerance'), type: 'percent', required: true },
+          { name: 'rateTolerance', label: t('procurement:settings.rateTolerance'), type: 'percent', required: true },
+          { name: 'holdBills', label: t('procurement:settings.holdBills'), type: 'checkbox', wide: true },
         ]}
       />
     </SectionCard>

@@ -215,6 +215,7 @@ The title band with favourite, export and print, the period and company under it
 
 ## 11. Forms
 
+- Every form is drawn by the shared `Form`, or `FormDialog` in a window, from a list of inputs. Do not build one by hand. How to: `docs/reusable-form.md`.
 - Field width follows content: amount fields narrow with right-aligned input text, dates narrow, names and descriptions full width of their column.
 - Required fields carry a visible marker; optional fields are not marked.
 - Inline validation sits under the field in `danger`, in words ("Enter an amount greater than zero").

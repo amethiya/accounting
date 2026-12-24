@@ -8,7 +8,7 @@ import { useModuleMutation, useModuleQuery } from '../../shared/hooks/useModuleD
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { useProjectsTranslation } from '../../shared/i18n/index.js';
 import { formatMoney } from '../../shared/lib/money.js';
-import { ApiErrorState, Button, Can, Drawer, PlainTable, RecordForm, StatusChip, col, toast } from '../../shared/ui/index.js';
+import { ApiErrorState, Button, Can, Drawer, PlainTable, Form, StatusChip, col, toast } from '../../shared/ui/index.js';
 
 /** `/projects/people`: who works on projects and at what hourly rates. */
 export function ProjectPeoplePage() {
@@ -42,10 +42,10 @@ export function ProjectPeoplePage() {
         ]}
       />
       <Drawer open={open !== null} onOpenChange={(o) => (o ? undefined : setOpen(null))} size="sm" title={t(current ? 'projects:people.edit' : 'projects:people.new')} {...(current ? { description: t('projects:people.note') } : {})}>
-        <RecordForm
+        <Form
           columns={1}
           schema={projectPersonBody}
-          initial={{ name: current?.name ?? '', billRate: current?.billRate ?? '', costRate: current?.costRate ?? '', active: current?.active ?? true }}
+          initialValues={{ name: current?.name ?? '', billRate: current?.billRate ?? '', costRate: current?.costRate ?? '', active: current?.active ?? true }}
           onCancel={() => setOpen(null)}
           onSubmit={async (body) => {
             await save.mutateAsync(body);
@@ -53,10 +53,10 @@ export function ProjectPeoplePage() {
             setOpen(null);
           }}
           fields={[
-            { name: 'name', label: t('projects:field.person'), kind: 'text', required: true, maxLength: 120 },
-            { name: 'billRate', label: t('projects:people.billRate'), kind: 'rate' },
-            { name: 'costRate', label: t('projects:people.costRate'), kind: 'rate' },
-            { name: 'active', label: t('projects:people.active'), kind: 'checkbox', show: () => current !== undefined },
+            { name: 'name', label: t('projects:field.person'), type: 'text', required: true, validation: { maxLength: 120 } },
+            { name: 'billRate', label: t('projects:people.billRate'), type: 'rate' },
+            { name: 'costRate', label: t('projects:people.costRate'), type: 'rate' },
+            { name: 'active', label: t('projects:people.active'), type: 'checkbox', show: () => current !== undefined },
           ]}
         />
       </Drawer>

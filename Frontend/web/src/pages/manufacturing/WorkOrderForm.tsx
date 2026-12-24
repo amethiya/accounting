@@ -8,7 +8,7 @@ import { useDebouncedValue } from '../../shared/hooks/useDebouncedValue.js';
 import { useModuleQuery } from '../../shared/hooks/useModuleData.js';
 import { useManufacturingTranslation } from '../../shared/i18n/index.js';
 import { blankToNull } from '../../shared/lib/blank-to-null.js';
-import { Combobox, RecordForm } from '../../shared/ui/index.js';
+import { Combobox, Form } from '../../shared/ui/index.js';
 
 interface RecipeOption {
   id: string;
@@ -41,9 +41,9 @@ export function WorkOrderForm({ order: w, recipe, onSubmit, onCancel }: { order?
   const godowns = useGodownOptions();
   const stores = [{ value: MAIN, label: t('manufacturing:order.default') }, ...(godowns.data?.data ?? []).map((g) => ({ value: g.id, label: g.name }))];
   return (
-    <RecordForm
+    <Form
       schema={workOrderBody}
-      initial={{
+      initialValues={{
         recipeId: w ? { id: w.recipeId, name: w.item.name } : (recipe ?? (null as RecipeOption | null)),
         quantity: w?.quantity ?? '',
         dueOn: w?.dueOn ?? '',
@@ -55,12 +55,12 @@ export function WorkOrderForm({ order: w, recipe, onSubmit, onCancel }: { order?
       onSubmit={onSubmit}
       onCancel={onCancel}
       fields={[
-        { name: 'recipeId', label: t('manufacturing:field.recipe'), kind: 'custom', required: true, wide: true, render: (value, onChange) => <RecipePicker value={value as RecipeOption | null} onChange={onChange} /> },
-        { name: 'quantity', label: t('manufacturing:field.quantity'), kind: 'quantity', required: true },
-        { name: 'dueOn', label: t('manufacturing:field.dueOn'), kind: 'date' },
-        { name: 'fromGodownId', label: t('manufacturing:field.from'), kind: 'select', options: stores, show: () => stores.length > 2 },
-        { name: 'toGodownId', label: t('manufacturing:field.to'), kind: 'select', options: stores, show: () => stores.length > 2 },
-        { name: 'notes', label: t('manufacturing:field.notes'), kind: 'textarea', maxLength: 1000 },
+        { name: 'recipeId', label: t('manufacturing:field.recipe'), type: 'custom', required: true, wide: true, render: ({ value, onChange }) => <RecipePicker value={value as RecipeOption | null} onChange={onChange} /> },
+        { name: 'quantity', label: t('manufacturing:field.quantity'), type: 'quantity', required: true },
+        { name: 'dueOn', label: t('manufacturing:field.dueOn'), type: 'date' },
+        { name: 'fromGodownId', label: t('manufacturing:field.from'), type: 'select', options: stores, show: () => stores.length > 2 },
+        { name: 'toGodownId', label: t('manufacturing:field.to'), type: 'select', options: stores, show: () => stores.length > 2 },
+        { name: 'notes', label: t('manufacturing:field.notes'), type: 'textarea', validation: { maxLength: 1000 } },
       ]}
     />
   );

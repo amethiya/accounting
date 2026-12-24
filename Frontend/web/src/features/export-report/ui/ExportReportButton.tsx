@@ -1,17 +1,14 @@
 import type { ReportExportFormat, ReportKey } from '@books/shared';
-import { useMutation } from '@tanstack/react-query';
-import { Download, FileSpreadsheet, FileText } from 'lucide-react';
+import { Download } from 'lucide-react';
 import { useState } from 'react';
 
 import { reportIsStock, useReportCatalogItem } from '../../../entities/report/index.js';
-import { ApiError } from '../../../shared/api/client.js';
 import { exportReport } from '../../../shared/api/reports.js';
-import { translateApiError, useAppTranslation } from '../../../shared/i18n/index.js';
+import { useAppTranslation } from '../../../shared/i18n/index.js';
 import { saveBlob } from '../../../shared/lib/download.js';
 import { readReportExportFormat, writeReportExportFormat } from '../../../shared/lib/report-export-pref.js';
 import { useSessionStore } from '../../../shared/model/session.store.js';
 import {
-  Alert,
   Button,
   Dialog,
   DialogContent,
@@ -20,8 +17,8 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-  FormField,
-  SegmentedControl,
+  Form,
+  asTyped,
   toast,
 } from '../../../shared/ui/index.js';
 
@@ -43,72 +40,56 @@ export interface ExportReportButtonProps {
 function Body({ reportKey, title, params, summary, onClose }: ExportReportButtonProps & { onClose: () => void }) {
   const { t } = useAppTranslation('reports');
   const userId = useSessionStore((state) => state.user?.id ?? null);
-  const [format, setFormat] = useState<ReportExportFormat>(() => readReportExportFormat(userId));
 
-  const mutation = useMutation({
-    mutationFn: () => exportReport(reportKey, reportIsStock(reportKey), format, params),
-    onSuccess: ({ blob, contentDisposition }) => {
-      saveBlob(blob, contentDisposition, `${reportKey}.${format}`);
-      toast({ tone: 'success', title: t('export.toast.success') });
-      onClose();
-    },
-  });
+  async function download({ format }: { format: ReportExportFormat }) {
+    writeReportExportFormat(userId, format);
+    const { blob, contentDisposition } = await exportReport(reportKey, reportIsStock(reportKey), format, params);
+    saveBlob(blob, contentDisposition, `${reportKey}.${format}`);
+    toast({ tone: 'success', title: t('export.toast.success') });
+    onClose();
+  }
 
-  const error = mutation.error;
   return (
-    <form
-      className="flex flex-col gap-4"
-      onSubmit={(event) => {
-        event.preventDefault();
-        if (!mutation.isPending) mutation.mutate();
-      }}
-    >
-      {error ? (
-        <Alert
-          tone="danger"
-          title={t('export.error.title')}
-          description={error instanceof ApiError ? translateApiError(error) : t('export.error.generic')}
-        />
-      ) : null}
-
-      <div className="rounded-md border border-border bg-surface-muted p-3">
-        <p className="text-sm font-semibold text-text">{title}</p>
-        <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
-          {summary.map((line) => (
-            <div key={line.label} className="contents">
-              <dt className="text-text-muted">{line.label}</dt>
-              <dd className="text-text tabular-nums">{line.value}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-
-      <FormField label={t('export.format.label')}>
-        <SegmentedControl
-          aria-label={t('export.format.label')}
-          options={[
+    <Form
+      columns={1}
+      initialValues={{ format: readReportExportFormat(userId) }}
+      toBody={asTyped}
+      onSubmit={download}
+      notice={
+        <div className="rounded-md border border-border bg-surface-muted p-3">
+          <p className="text-sm font-semibold text-text">{title}</p>
+          <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
+            {summary.map((line) => (
+              <div key={line.label} className="contents">
+                <dt className="text-text-muted">{line.label}</dt>
+                <dd className="text-text tabular-nums">{line.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      }
+      fields={[
+        {
+          name: 'format',
+          type: 'segmented',
+          label: t('export.format.label'),
+          options: [
             { value: 'xlsx', label: t('export.format.xlsx') },
             { value: 'pdf', label: t('export.format.pdf') },
-          ]}
-          value={format}
-          onValueChange={(next) => {
-            const value = next as ReportExportFormat;
-            setFormat(value);
-            writeReportExportFormat(userId, value);
-          }}
-        />
-      </FormField>
-
-      <DialogFooter>
-        <Button type="button" variant="secondary" onClick={onClose} disabled={mutation.isPending}>
-          {t('export.cancel')}
-        </Button>
-        <Button type="submit" disabled={mutation.isPending}>
-          {format === 'pdf' ? <FileText aria-hidden="true" className="h-4 w-4" /> : <FileSpreadsheet aria-hidden="true" className="h-4 w-4" />}
-          {mutation.isPending ? t('export.downloading') : t('export.download')}
-        </Button>
-      </DialogFooter>
-    </form>
+          ],
+        },
+      ]}
+      actions={({ busy }) => (
+        <DialogFooter>
+          <Button type="button" variant="secondary" onClick={onClose} disabled={busy}>
+            {t('export.cancel')}
+          </Button>
+          <Button type="submit" loading={busy}>
+            {busy ? t('export.downloading') : t('export.download')}
+          </Button>
+        </DialogFooter>
+      )}
+    />
   );
 }
 
