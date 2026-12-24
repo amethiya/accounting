@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { ActivityIndicator, KeyboardAvoidingView, Modal, Platform, Pressable, RefreshControl, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import type { PressableProps, StyleProp, TextInputProps, TextProps, TextStyle, ViewStyle } from 'react-native';
@@ -62,7 +63,8 @@ export function Button({ label, onPress, kind = 'primary', busy = false, disable
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={label}
-      accessibilityState={{ disabled: off, busy }}
+      aria-disabled={off}
+      aria-busy={busy}
       disabled={off}
       onPress={onPress}
       style={({ pressed }) => [styles.button, { backgroundColor: look.bg, borderColor: look.border, opacity: off ? 0.55 : pressed ? 0.8 : 1 }, style]}
@@ -142,7 +144,7 @@ export function Segments<K extends string>({ options, value, onChange }: { optio
       {options.map((o) => {
         const on = o.key === value;
         return (
-          <Pressable key={o.key} accessibilityRole="tab" accessibilityState={{ selected: on }} onPress={() => onChange(o.key)} style={[styles.segment, on ? { backgroundColor: colors.surfaceElevated } : null]}>
+          <Pressable key={o.key} accessibilityRole="tab" aria-selected={on} onPress={() => onChange(o.key)} style={[styles.segment, on ? { backgroundColor: colors.surfaceElevated } : null]}>
             <Txt as="small" color={on ? 'text' : 'textMuted'} style={{ fontWeight: '600', textAlign: 'center' }}>{o.label}</Txt>
           </Pressable>
         );
@@ -165,7 +167,7 @@ export function Choices<K extends string>({ label, options, value, onChange }: {
               key={o.key}
               accessibilityRole="radio"
               accessibilityLabel={o.label}
-              accessibilityState={{ checked: on }}
+              aria-checked={on}
               onPress={() => onChange(o.key)}
               style={[styles.choice, { backgroundColor: on ? colors.primarySubtle : colors.surface, borderColor: on ? colors.primary : colors.borderStrong }]}
             >
@@ -182,7 +184,7 @@ export function Choices<K extends string>({ label, options, value, onChange }: {
 export function Tick({ label, checked, disabled = false, onChange }: { label: string; checked: boolean; disabled?: boolean; onChange: (checked: boolean) => void }) {
   const { colors } = useTheme();
   return (
-    <Pressable accessibilityRole="checkbox" accessibilityLabel={label} accessibilityState={{ checked, disabled }} disabled={disabled} onPress={() => onChange(!checked)} style={styles.tick}>
+    <Pressable accessibilityRole="checkbox" accessibilityLabel={label} aria-checked={checked} aria-disabled={disabled} disabled={disabled} onPress={() => onChange(!checked)} style={styles.tick}>
       <View style={[styles.box, { borderColor: checked ? colors.primary : colors.borderStrong, backgroundColor: checked ? colors.primary : colors.surface }]}>
         {checked ? <CheckIcon color={colors.primaryForeground} size={18} /> : null}
       </View>
@@ -191,15 +193,13 @@ export function Tick({ label, checked, disabled = false, onChange }: { label: st
   );
 }
 
-/** A tappable list line: title and amount on top, a caption and status below. */
+/** A tappable list line: title and amount on top, a caption and status below. A screen reader says all of them. */
 export function ListRow({ title, amount, caption, chips, onPress }: { title: string; amount?: string; caption?: string; chips?: ReactNode; onPress?: () => void }) {
   const { colors } = useTheme();
   const press: PressableProps = onPress ? { accessibilityRole: 'button', onPress } : {};
-  const label = [title, amount, caption].filter(Boolean).join(', ');
   return (
     <Pressable
       {...press}
-      accessibilityLabel={label}
       style={({ pressed }) => [styles.card, styles.listRow, { backgroundColor: pressed && onPress ? colors.surfaceMuted : colors.surface, borderColor: colors.border }]}
     >
       <View style={{ flex: 1, gap: space.xs }}>
@@ -263,6 +263,15 @@ export function Screen({ title, subtitle, action, children, onBack, onRefresh, r
   const { t } = useT();
   const insets = useSafeAreaInsets();
   const bottom = inTabs ? 0 : insets.bottom;
+  // Lists also load again by themselves. The turning wheel is only for the person who pulled.
+  const [pulled, setPulled] = useState(false);
+  useEffect(() => {
+    if (!refreshing) setPulled(false);
+  }, [refreshing]);
+  const pull = () => {
+    setPulled(true);
+    onRefresh?.();
+  };
   return (
     <SafeAreaView edges={['top', 'left', 'right']} style={{ flex: 1, backgroundColor: colors.background }}>
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
@@ -274,14 +283,14 @@ export function Screen({ title, subtitle, action, children, onBack, onRefresh, r
           ) : null}
           <View style={{ flex: 1 }}>
             {typeof title === 'string' ? <Txt as="title" numberOfLines={2}>{title}</Txt> : title}
-            {subtitle ? <Txt as="small" color="textMuted" numberOfLines={1}>{subtitle}</Txt> : null}
+            {subtitle ? <Txt as="small" color="textMuted" numberOfLines={2}>{subtitle}</Txt> : null}
           </View>
           {action}
         </View>
         <ScrollView
           keyboardShouldPersistTaps="handled"
           contentContainerStyle={[styles.content, { paddingBottom: space.xl + (footer ? 0 : bottom) }]}
-          {...(onRefresh ? { refreshControl: <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.primary} colors={[colors.primary]} /> } : {})}
+          {...(onRefresh ? { refreshControl: <RefreshControl refreshing={pulled && refreshing} onRefresh={pull} tintColor={colors.primary} colors={[colors.primary]} /> } : {})}
         >
           {children}
         </ScrollView>
@@ -321,7 +330,7 @@ const styles = StyleSheet.create({
   buttonText: { fontSize: 16, lineHeight: 22, fontWeight: '600', textAlign: 'center', flexShrink: 1 },
   card: { borderWidth: 1, borderRadius: radius + 4, padding: space.lg, gap: space.sm },
   input: { minHeight: TOUCH, borderWidth: 1, borderRadius: radius, paddingHorizontal: space.md, fontSize: 16 },
-  chip: { borderRadius: 999, paddingHorizontal: 10, paddingVertical: 3, alignSelf: 'flex-start' },
+  chip: { maxWidth: '100%', borderRadius: 12, paddingHorizontal: 10, paddingVertical: 3, alignSelf: 'flex-start' },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.xs + 2, marginTop: 2 },
   notice: { flexDirection: 'row', gap: space.sm, borderWidth: 1, borderRadius: radius, padding: space.md },
   row: { flexDirection: 'row', justifyContent: 'space-between', gap: space.md, paddingVertical: 3 },

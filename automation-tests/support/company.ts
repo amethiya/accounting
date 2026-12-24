@@ -3,7 +3,7 @@ import type { Answer, Api, Json } from './api.ts';
 export interface CompanyOptions {
   /** Switches from Settings > Features to turn on, such as 'loans' or 'payroll'. */
   features?: string[];
-  /** The partner the company belongs to. Needed only for a client of an accounting firm. */
+  /** The partner of the accounting firm that will keep these books. */
   partnerId?: string;
 }
 
@@ -22,16 +22,25 @@ export function dayFromToday(days: number): string {
   return date.toISOString().slice(0, 10);
 }
 
+/** Gives a person a role. Answers with the address where that can be ended again. */
+export async function giveRole(setup: Api, userId: string, slug: string, scopeType: string, scopeId: string): Promise<string> {
+  const roles: Json[] = await setup.must('GET', '/roles');
+  const address = `/users/${userId}/role-assignments`;
+  const { id } = await setup.must('POST', address, { roleId: roles.find((r) => r.slug === slug).id, scopeType, scopeId });
+  return `${address}/${id}`;
+}
+
 /** A company made for the tests, with short ways to put data into it. */
 export class TestCompany {
   id = '';
   name = '';
   private api!: Api;
 
-  async create(api: Api, ownerId: string, options: CompanyOptions): Promise<void> {
+  /** Answers with the place where the owner's role can be taken away again. */
+  async create(api: Api, ownerId: string, options: CompanyOptions, ownerRole = 'business-owner'): Promise<string> {
     this.api = api;
     this.name = `Test Traders ${Date.now().toString(36)}${Math.floor(Math.random() * 1e6).toString(36)}`;
-    this.id = (await api.must('POST', '/companies', { name: this.name, stateCode: '27', ...(options.partnerId ? { partnerId: options.partnerId } : {}) })).id;
+    this.id = (await api.must('POST', '/companies', { name: this.name, stateCode: '27', partnerId: options.partnerId })).id;
     await this.put(`/companies/${this.id}/profile`, {
       name: this.name,
       legalName: `${this.name} Private Limited`,
@@ -49,9 +58,7 @@ export class TestCompany {
       const { version } = await this.get('/settings');
       await this.put('/settings/features', { expectedVersion: version, features: options.features.map((key) => ({ key, enabled: true })) });
     }
-    const roles = await api.must('GET', '/roles?pageSize=100');
-    const role = (roles.data ?? roles.items ?? roles).find((r: Json) => r.slug === 'business-owner');
-    await api.must('POST', `/users/${ownerId}/role-assignments`, { roleId: role.id, scopeType: 'company', scopeId: this.id });
+    return giveRole(api, ownerId, ownerRole, 'company', this.id);
   }
 
   private readonly here = () => ({ 'x-company-id': this.id });

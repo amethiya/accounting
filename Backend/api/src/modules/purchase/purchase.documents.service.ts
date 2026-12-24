@@ -33,6 +33,7 @@ import { AUDIT_ACTIONS } from '../../common/audit-contract.js';
 import { AppError } from '../../common/errors.js';
 import * as accountingService from '../accounting/accounting.service.js';
 import { recordOn } from '../audit/audit.service.js';
+import * as bankingSettlement from '../banking/banking.settlement.service.js';
 import * as inventoryService from '../inventory/inventory.service.js';
 import * as mastersService from '../masters/masters.service.js';
 import * as numberingService from '../numbering/numbering.service.js';
@@ -734,6 +735,11 @@ export async function list(
     // The derived status is computed, not stored: resolve the matching ids first, then page over them.
     const matching = [...(await ordersRepo.derivedStatuses(ctx.client, ctx.companyId, null))].filter(([, status]) => status === query.derivedStatus).map(([id]) => id);
     onlyIds = onlyIds ? onlyIds.filter((id) => matching.includes(id)) : matching;
+  }
+  if (query.overdue && spec.docType === 'purchase_bill') {
+    // Whether it is paid is known to banking, so the due date alone is not enough.
+    const overdue = new Set(await bankingSettlement.listOverdueIds(ctx, 'purchase_bill'));
+    onlyIds = onlyIds ? onlyIds.filter((id) => overdue.has(id)) : [...overdue];
   }
   const { rows, total } = await repo.listHeaders(ctx.client, ctx.companyId, {
     docType: spec.docType,

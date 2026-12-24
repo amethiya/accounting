@@ -1811,3 +1811,5 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-6103 · Reports reach the phone as one table of text, at most 300 rows — no screen per report; the PDF has every row.
 - T-6103 · "Share PDF" on the phone uses the export address, not print — the customer role may export and may not print.
 - T-6104 · A task added on the phone is given to the person who adds it — giving work out stays on the website.
+- T-6201 · A document due today is "not due" in the ageing report too, changing T-1710 D3 — lists, counts and amounts now agree, and nobody is late on the due day itself.
+- T-6201 · The phone tests drive the browser version of the app — same screens and requests, and they run with the other automation tests; camera, fingerprint and share sheet stay manual.

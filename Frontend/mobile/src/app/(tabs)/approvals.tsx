@@ -7,6 +7,7 @@ import { listFirmQueue, listSentByMe, listWaitingForMe } from '../../shared/api/
 import { useT } from '../../shared/i18n';
 import { useSession } from '../../shared/session/store';
 import { useAccess, useWorkspaceKey } from '../../shared/session/useAccess';
+import { useReload } from '../../shared/session/useReload';
 import { Button, Empty, Failed, Loading, Screen, Segments } from '../../shared/ui';
 
 const nameOf = (actor: ReviewActor) => actor.name;
@@ -59,12 +60,13 @@ function FirmList() {
 
 export default function Approvals() {
   const { t } = useT();
+  const reload = useReload('review');
   const firm = useSession((s) => s.workspace?.kind === 'firm');
   const { canApprove, isPending } = useAccess();
   const [picked, setPicked] = useState<'waiting' | 'sent'>('waiting');
   const tab = canApprove ? picked : 'sent';
   return (
-    <Screen inTabs title={t('tabs.approvals')}>
+    <Screen inTabs title={t('tabs.approvals')} {...reload}>
       {!firm && canApprove ? (
         <Segments value={tab} onChange={setPicked} options={[{ key: 'waiting', label: t('approvals.waiting') }, { key: 'sent', label: t('approvals.sent') }]} />
       ) : null}

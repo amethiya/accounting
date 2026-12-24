@@ -160,11 +160,11 @@ export async function openItemsAsOf(
 
 const refDate = (i: Pick<OpenItem, 'date' | 'dueDate'>): string => i.dueDate ?? i.date;
 
-/** D3: days past the ageing reference (negative on the due-date basis = not yet due) and the bucket. */
+/** D3: days past the ageing reference and the bucket. A bill due today is not late yet (T-6201), as on the overdue lists. */
 function ageOf(item: OpenItem, asOf: string, basis: OutstandingBasis): { days: number; overdueDays: number; bucket: BillBucket } {
   const dueDays = daysBetween(refDate(item), asOf);
   const days = basis === 'due_date' ? dueDays : daysBetween(item.date, asOf);
-  const bucket: BillBucket = basis === 'due_date' && days < 0 ? 'not_due' : bucketOf(days);
+  const bucket: BillBucket = basis === 'due_date' && days <= 0 ? 'not_due' : bucketOf(days);
   return { days, overdueDays: Math.max(0, dueDays), bucket };
 }
 

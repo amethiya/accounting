@@ -15,6 +15,10 @@ import { useSession } from '../../shared/session/store';
 import { useWorkspaceKey } from '../../shared/session/useAccess';
 import { Button, Card, Failed, Field, Loading, Notice, Row, Screen, Sheet, Txt } from '../../shared/ui';
 
+const hasValue = (amount: string) => /[1-9]/.test(amount);
+/** A journal line has a debit or a credit, never both, so the empty side is left out. The same goes for a tax that does not apply. */
+const isNothing = (kind: string, value: string | null | undefined) => kind === 'money' && !!value && !hasValue(value);
+
 /** The document as it was sent for approval. Each table row becomes a small card, since a phone has no room for columns. */
 function Snapshot({ snapshot, documentType }: { snapshot: ReviewSnapshot; documentType: string }) {
   const { t } = useT();
@@ -34,7 +38,7 @@ function Snapshot({ snapshot, documentType }: { snapshot: ReviewSnapshot; docume
           <Card key={table.key}>
             <Txt as="heading">{snapshotLabel(table.labelKey)}</Txt>
             {table.rows.map((row, index) => {
-              const cells = table.columns.map((c) => ({ ...c, text: cellText(c.kind, c.key, row.cells[c.key], documentType) })).filter((c) => c.text);
+              const cells = table.columns.map((c) => ({ ...c, text: cellText(c.kind, c.key, row.cells[c.key], documentType) })).filter((c) => c.text && !isNothing(c.kind, row.cells[c.key]?.value));
               const [first, ...rest] = cells;
               return first ? (
                 <View key={row.key} style={{ paddingTop: index > 0 ? 12 : 0 }}>
@@ -50,16 +54,14 @@ function Snapshot({ snapshot, documentType }: { snapshot: ReviewSnapshot; docume
       )}
       {snapshot.totals.length > 0 ? (
         <Card>
-          {snapshot.totals.map((total, i) => (
-            <Row key={total.key} label={snapshotLabel(total.labelKey)} value={formatMoney(total.value)} strong={i === snapshot.totals.length - 1} />
+          {snapshot.totals.filter((total, i, all) => hasValue(total.value) || i === all.length - 1).map((total, i, all) => (
+            <Row key={total.key} label={snapshotLabel(total.labelKey)} value={formatMoney(total.value)} strong={i === all.length - 1} />
           ))}
         </Card>
       ) : null}
     </>
   );
 }
-
-const hasValue = (amount: string) => /[1-9]/.test(amount);
 
 function BooksEffect({ preview }: { preview: VoucherPreview }) {
   const { t } = useT();
@@ -183,7 +185,7 @@ export default function ApprovalScreen() {
         <>
           <Card>
             <Txt as="small" color="textMuted">{`${type} · ${formatDate(item.documentDate)}`}</Txt>
-            <Txt as="figure">{formatMoney(item.amount)}</Txt>
+            {hasValue(item.amount) ? <Txt as="figure">{formatMoney(item.amount)}</Txt> : null}
             <StateChip state={item.state} />
             <Txt as="small" color="textMuted">{t('approvals.from', { name: item.submittedBy.name })}</Txt>
           </Card>
@@ -200,7 +202,7 @@ export default function ApprovalScreen() {
             <Txt>{t('approvals.approveBody', { client: clientName ?? '' })}</Txt>
             <View>
               <Row label={type} value={item.counterpartyName ?? item.description ?? ''} />
-              <Row label={t('bills.total')} value={formatMoney(item.amount)} strong />
+              {hasValue(item.amount) ? <Row label={t('bills.total')} value={formatMoney(item.amount)} strong /> : null}
             </View>
             <Button label={t('approvals.approveConfirm')} busy={approve.isPending} onPress={() => approve.mutate(item.version)} />
             <Button kind="plain" label={t('actions.cancel')} disabled={busy} onPress={() => setSheet(null)} />

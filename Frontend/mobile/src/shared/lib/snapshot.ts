@@ -37,7 +37,8 @@ export function cellText(kind: ReviewFieldKind, key: string, cell: Cell, documen
   if (value === null || value === '') return key === 'gstRate' ? noGstText() : '';
   if (kind === 'money') return formatMoney(value);
   if (kind === 'date') return formatDate(value);
-  if (kind === 'number') return key === 'quantity' ? formatQuantity(value) : value;
+  // Rates and quantities come with four decimals: 18.0000 reads as 18.
+  if (kind === 'number') return /^-?\d+(\.\d+)?$/.test(value) ? formatQuantity(value) : value;
   if (kind === 'enum') {
     if (value === 'yes' || value === 'no') return yesNo(value);
     const name = SNAPSHOT_ENUMS[documentType]?.[key];

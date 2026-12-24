@@ -3,9 +3,9 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
 
-import { getDocument, isBill, isDocumentKind, partyOf, shownStatus, statusEnum, statusTone } from '../../../features/documents/kinds';
+import { getDocument, isBill, isDocumentKind, partyOf, settlementsOf, settlementTone, shownStatus, statusEnum, statusTone } from '../../../features/documents/kinds';
 import type { Detail } from '../../../features/documents/kinds';
-import { billAttachment, invoicePdf, reviewStatus, submitForReview } from '../../../shared/api/endpoints';
+import { billAttachment, invoicePdf, listComments, reviewStatus, submitForReview } from '../../../shared/api/endpoints';
 import { blockingText, enumText, errorText, useT, warningText } from '../../../shared/i18n';
 import { formatDate } from '../../../shared/lib/dates';
 import { shareFile } from '../../../shared/lib/files';
@@ -77,6 +77,15 @@ export default function DocumentScreen() {
     queryFn: ({ signal }) => reviewStatus(document?.docType ?? '', id, signal),
     enabled: document?.status === 'draft',
   });
+  const paid = useQuery({
+    queryKey: [...key, 'document', kind, id, 'paid'],
+    queryFn: async ({ signal }) => (document ? ((await settlementsOf(kind, [document], signal)).get(id) ?? null) : null),
+    enabled: document?.status === 'posted',
+  }).data;
+  // Sent back: the reviewer said why, and that is what the person came to read.
+  const returnedId = document?.status === 'draft' && document.review?.state === 'returned' ? document.review.itemId : null;
+  const comments = useQuery({ queryKey: [...key, 'review', 'comments', returnedId], queryFn: ({ signal }) => listComments(returnedId ?? '', undefined, signal), enabled: returnedId !== null });
+  const note = comments.data?.filter((c) => c.kind === 'rejection').at(-1);
   const refresh = () => queryClient.invalidateQueries({ queryKey: key });
 
   const failed = (error: unknown) => setMessage({ tone: 'danger', text: errorText(error) });
@@ -100,6 +109,8 @@ export default function DocumentScreen() {
   });
 
   const status = document ? shownStatus(document) : '';
+  const statusLabel = paid ? enumText('settlementStatus', paid.status) : enumText(statusEnum(kind), status);
+  const stillOpen = paid?.status === 'unpaid' || paid?.status === 'partly_paid';
   const canPrint = document && kind === 'invoice' && document.status === 'posted' && can('sales.print');
   const canSubmit = review.data?.capabilities.canSubmit === true && document?.status === 'draft';
   return (
@@ -107,6 +118,7 @@ export default function DocumentScreen() {
       title={document ? (document.number ?? t('bills.draft')) : ''}
       onBack={() => (router.canGoBack() ? router.back() : router.replace('/(tabs)/bills'))}
       onRefresh={() => void refresh()}
+      refreshing={query.isRefetching}
       footer={
         canPrint ? (
           <Button
@@ -130,8 +142,10 @@ export default function DocumentScreen() {
         <>
           <Card>
             <Txt as="figure">{formatMoney(document.grandTotal)}</Txt>
-            <Chip label={enumText(statusEnum(kind), status)} tone={statusTone(status)} />
+            <Chip label={statusLabel} tone={paid ? settlementTone[paid.status] : statusTone(status)} />
+            {stillOpen ? <Row label={t(kind === 'bill' ? 'bills.stillToPay' : 'bills.stillToCollect')} value={formatMoney(paid?.balance ?? '0')} strong /> : null}
           </Card>
+          {note ? <Notice tone="warning" title={t('approvals.note')}>{note.body}</Notice> : null}
           {document.issues.blocking.map((issue, i) => (
             <Notice key={`b${i}`} tone="danger" title={t('approvals.blocked')}>{blockingText(issue.code, issue.params)}</Notice>
           ))}

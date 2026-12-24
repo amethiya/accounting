@@ -68,7 +68,8 @@ export function MissingPapers({ view }: { view: PortalMonthsView }) {
     mutationFn: markMonth,
     onSuccess: (next) => queryClient.setQueryData([...key, 'paperMonths'], next),
   });
-  const open = view.months.filter((m) => m.state !== 'complete');
+  // The oldest first: it is the most urgent, and the one Home names.
+  const open = view.months.filter((m) => m.state !== 'complete').reverse();
   return (
     <>
       <Txt as="heading">{t('papers.missing')}</Txt>

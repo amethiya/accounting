@@ -56,6 +56,8 @@ type Column = ReportTableView['columns'][number];
 type TableRow = ReportTableView['rows'][number];
 const MONEY: readonly Column['kind'][] = ['money', 'signed_money', 'balance'];
 
+const SIDES = [['closingDr', 'Dr'], ['closingCr', 'Cr']] as const;
+
 export interface ReportLine {
   title: string;
   /** The figure this line is about: the last amount of the row, or the last number when it has none. */
@@ -68,10 +70,13 @@ export interface ReportLine {
 export function lineOf(columns: readonly Column[], row: TableRow): ReportLine {
   const filled = columns.filter((c) => row.cells[c.key]);
   const first = filled.find((c) => c.kind === 'text') ?? filled[0];
-  const main = columns.filter((c) => MONEY.includes(c.kind)).at(-1) ?? columns.filter((c) => c.kind === 'quantity' || c.kind === 'count').at(-1);
+  const money = columns.filter((c) => MONEY.includes(c.kind));
+  // A trial balance keeps its last figure in one of two columns, so the filled one counts and says which side it is.
+  const side = row.kind === 'total' ? undefined : SIDES.find(([key]) => row.cells[key] && money.some((c) => c.key === key));
+  const main = money.find((c) => c.key === side?.[0]) ?? money.at(-1) ?? columns.filter((c) => c.kind === 'quantity' || c.kind === 'count').at(-1);
   return {
     title: first ? (row.cells[first.key] ?? '') : '',
-    amount: main && main !== first ? (row.cells[main.key] ?? '') : '',
+    amount: main && main !== first ? [row.cells[main.key], side?.[1]].filter(Boolean).join(' ') : '',
     rest: filled.filter((c) => c !== first && c !== main).map((c) => ({ label: c.label, value: row.cells[c.key] ?? '' })),
   };
 }

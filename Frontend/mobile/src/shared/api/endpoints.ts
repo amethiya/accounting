@@ -35,6 +35,7 @@ import type {
   ReviewStatusView,
   SalesDocumentDetail,
   SalesDocumentSummary,
+  SettlementView,
   SignOffDetailView,
   SignOffListResponse,
   TaskDiscussionView,
@@ -127,6 +128,10 @@ export const getInvoice = (id: string, signal?: AbortSignal) =>
 export const invoicePdf = (id: string) => api<Uint8Array<ArrayBuffer>>(`/sales/invoices/${id}/pdf`, { accept: 'bytes' });
 export const billAttachment = (documentId: string, attachmentId: string) =>
   api<Uint8Array<ArrayBuffer>>(`/purchase/documents/${documentId}/attachments/${attachmentId}/content`, { accept: 'bytes' });
+
+/** What is still open of each posted document, by its id. Drafts are not in the answer. */
+export const openAmounts = (kind: 'bill' | 'invoice', ids: string[], signal?: AbortSignal) =>
+  api<{ items: SettlementView[] }>(query(`/banking/settlements/${kind === 'bill' ? 'purchase-bills' : 'sales-invoices'}`, { ids: ids.join(',') }), signal ? { signal } : {});
 
 // -------------------------------------------------------------- bill photos
 

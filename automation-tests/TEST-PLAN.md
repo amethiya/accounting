@@ -51,6 +51,12 @@ While any test runs, it also fails if a screen crashes or the server gives an er
 | Accounting firm: clients, review, tasks, requests, customer papers and logins, team | `accounting-firm` |
 | Admin portal: firms, businesses, users, plans, partners, brands, staff, support, GST rules, history | `admin-portal` |
 | Public website and demo requests | `website` |
+| Phone app, customer: send papers, what is missing, approve final figures, reports, bills | `phone-customer` |
+| Phone app, accountant: approve and send back, tasks, reports of a customer, changing company | `phone-accountant` |
+| Phone app, office clerk: send a bill for approval, photograph a bill | `phone-clerk` |
+| Phone app: what is overdue, partly paid and paid | `phone-bills` |
+| Phone app: signing in and out, first password, Hindi, two devices, no internet | `phone-account` |
+| Phone app: every screen in English and Hindi, and whether the words fit | `every-phone-screen` |
 
 All files are in `tests/` and end with `.spec.ts`.
 
@@ -58,7 +64,7 @@ All files are in `tests/` and end with `.spec.ts`.
 
 Check these by hand, or with their own tests:
 
-- **The phone app.** It has its own tests in `Frontend/mobile`.
+- **What only a real phone has:** the camera, fingerprint lock, share sheet and messages. The phone tests use the app in a browser window the size of a phone.
 - **Things outside the app:** real e-mail delivery, real online payment, WhatsApp, the GST portal and opening our file inside Tally. The tests check what the app makes, up to the point where it leaves the app.
 - **Only opened, not used from start to end:** proforma invoices, agents and brokers, batches and serial numbers, job work, rules for bank statement lines, sign-off, tax customers held back, GSTR-2B matching, TCS, changing the look of a brand, partner bills, cash moved to the bank from shop billing, stock wasted in manufacturing and period-end values in foreign currency.
 - **Looks.** The tests notice a missing button, not an ugly one.

@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { listCompanies, listScopes, openCompany } from '../shared/api/endpoints';
 import { errorText, useT } from '../shared/i18n';
 import { useDebounced } from '../shared/lib/useDebounced';
+import { signOut } from '../shared/session/start';
 import { useSession } from '../shared/session/store';
 import type { Workspace } from '../shared/session/types';
 import { Button, Empty, Failed, Field, ListRow, Loading, Notice, Screen, Txt } from '../shared/ui';
@@ -38,7 +39,8 @@ export default function WorkspaceScreen() {
     try {
       const next = await find();
       await useSession.getState().setWorkspace(next);
-      router.replace('/(tabs)');
+      // Back to the one home there is. A second one on top would bring the phone's back button to the first.
+      router.dismissTo('/(tabs)');
     } catch (e) {
       setError(errorText(e));
     } finally {
@@ -76,7 +78,7 @@ export default function WorkspaceScreen() {
         ))
       )}
       {companies.hasNextPage ? <Button kind="secondary" label={t('actions.loadMore')} busy={companies.isFetchingNextPage} onPress={() => void companies.fetchNextPage()} /> : null}
-      {current ? null : <Button kind="plain" label={t('actions.signOut')} onPress={() => void useSession.getState().end(null)} />}
+      {current ? null : <Button kind="plain" label={t('actions.signOut')} onPress={() => void signOut()} />}
     </Screen>
   );
 }

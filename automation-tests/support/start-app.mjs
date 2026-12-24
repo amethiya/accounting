@@ -7,7 +7,7 @@ import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import { delimiter, join } from 'node:path';
 
-import { ADMIN_URL, API_URL, DATABASE, OWN_SERVERS, PORTS, POSTGRES_URL, READY_URL, REDIS_URL, REPO_DIR, SITE_URL, TESTS_DIR, WEB_URL, WORK_DIR } from './settings.mjs';
+import { ADMIN_URL, API_URL, DATABASE, OWN_SERVERS, PHONE_URL, PORTS, POSTGRES_URL, READY_URL, REDIS_URL, REPO_DIR, SITE_URL, TESTS_DIR, WEB_URL, WORK_DIR } from './settings.mjs';
 
 const windows = process.platform === 'win32';
 const api = join(REPO_DIR, 'Backend', 'api');
@@ -113,7 +113,7 @@ function newestChange(path) {
   if (!existsSync(path)) return 0;
   const info = statSync(path);
   if (!info.isDirectory()) return info.mtimeMs;
-  return Math.max(0, ...readdirSync(path).filter((name) => !['node_modules', 'dist', 'dist-ssr'].includes(name) && !name.endsWith('.tsbuildinfo')).map((name) => newestChange(join(path, name))));
+  return Math.max(0, ...readdirSync(path).filter((name) => !['node_modules', 'dist', 'dist-ssr', '.expo', 'android', 'ios', 'tests'].includes(name) && !name.endsWith('.tsbuildinfo')).map((name) => newestChange(join(path, name))));
 }
 
 /** Builds one front end, only when its code changed since the last build. */
@@ -127,6 +127,20 @@ async function build(name, folder) {
   await step(`build-${name}`, process.execPath, [vite, 'build', '--outDir', target, '--emptyOutDir'], root, { NODE_ENV: 'production' });
   writeFileSync(stamp, change);
   say(`${name}: built`);
+}
+
+/** Builds the phone app the way a browser can open it, only when its code changed. It has its own packages, so it may not be installed. */
+async function buildPhone() {
+  const root = join(REPO_DIR, 'Frontend', 'mobile');
+  const expo = join(root, 'node_modules', 'expo', 'bin', 'cli');
+  if (!existsSync(expo)) return say('phone app: not installed, so its tests will be skipped (see README.md)');
+  const target = join(WORK_DIR, 'phone');
+  const stamp = join(WORK_DIR, 'phone.stamp');
+  const change = String(Math.max(newestChange(root), newestChange(join(REPO_DIR, 'packages'))));
+  if (existsSync(join(target, 'index.html')) && existsSync(stamp) && readFileSync(stamp, 'utf8') === change) return say('phone: nothing changed, using the last build');
+  await step('build-phone', process.execPath, [expo, 'export', '--platform', 'web', '--output-dir', target], root, { NODE_ENV: 'production', CI: '1', EXPO_NO_TELEMETRY: '1', EXPO_PUBLIC_API_URL: API_URL });
+  writeFileSync(stamp, change);
+  say('phone: built');
 }
 
 async function freshDatabase() {
@@ -158,6 +172,12 @@ async function freshDatabase() {
   await own.query(`
     INSERT INTO users (email, full_name, password_hash, status)
     SELECT 'autotest-owner' || n || '@example.com', 'Asha Owner', u.password_hash, u.status FROM users u, generate_series(0, 15) n WHERE u.email ILIKE 'demo-super-admin@%'`);
+  // People for each worker of the phone tests, who also start with no company. The partner stays in every firm made there,
+  // since a firm must keep one person who can manage it when the others leave.
+  await own.query(`
+    INSERT INTO users (email, full_name, password_hash, status)
+    SELECT 'autotest-phone-' || lower(w.name) || n || '@example.com', w.name || ' Phone', u.password_hash, u.status
+      FROM users u, generate_series(0, 15) n, (VALUES ('Accountant'), ('Customer'), ('Clerk'), ('Partner')) w(name) WHERE u.email ILIKE 'demo-super-admin@%'`);
   await own.end();
   say('database: ready with the demo data');
 }
@@ -200,7 +220,7 @@ async function main() {
   }
   say('preparing the test database and building the screens. The first run takes a few minutes...');
   startReader();
-  await Promise.all([freshDatabase(), pdfBrowser(), build('web', 'web'), build('admin', 'admin'), build('site', 'site')]);
+  await Promise.all([freshDatabase(), pdfBrowser(), build('web', 'web'), build('admin', 'admin'), build('site', 'site'), buildPhone()]);
 
   const tsx = join(api, 'node_modules', 'tsx', 'dist', 'cli.mjs');
   serve('api', process.execPath, [tsx, 'src/main.ts'], api, { PATH: `${join(api, 'node_modules', '.bin')}${delimiter}${process.env.PATH ?? ''}` });
@@ -208,10 +228,15 @@ async function main() {
     const root = join(REPO_DIR, 'Frontend', name);
     serve(name, process.execPath, [join(root, 'node_modules', 'vite', 'bin', 'vite.js'), 'preview', '--outDir', join(WORK_DIR, name), '--port', String(PORTS[name]), '--strictPort'], root);
   }
-  await Promise.all([waitFor('api', `${API_URL}/health`, 90), waitFor('web', WEB_URL, 60), waitFor('admin', ADMIN_URL, 60), waitFor('site', SITE_URL, 60)]);
+  const hasPhone = existsSync(join(WORK_DIR, 'phone', 'index.html'));
+  if (hasPhone) {
+    const vite = join(REPO_DIR, 'Frontend', 'web', 'node_modules', 'vite', 'bin', 'vite.js');
+    serve('phone', process.execPath, [vite, 'preview', '--outDir', join(WORK_DIR, 'phone'), '--port', String(PORTS.phone), '--strictPort'], WORK_DIR);
+  }
+  await Promise.all([...(hasPhone ? [waitFor('phone', PHONE_URL, 60)] : []), waitFor('api', `${API_URL}/health`, 90), waitFor('web', WEB_URL, 60), waitFor('admin', ADMIN_URL, 60), waitFor('site', SITE_URL, 60)]);
 
   createServer((_request, response) => response.end('ready')).listen(Number(new URL(READY_URL).port));
-  say(`ready. App ${WEB_URL}, admin portal ${ADMIN_URL}, website ${SITE_URL}`);
+  say(`ready. App ${WEB_URL}, admin portal ${ADMIN_URL}, website ${SITE_URL}${hasPhone ? `, phone app ${PHONE_URL}` : ''}`);
 }
 
 main().catch((error) => {
