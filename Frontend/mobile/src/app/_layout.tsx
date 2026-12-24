@@ -38,7 +38,6 @@ const queryClient = new QueryClient({
 useSession.subscribe((state, before) => {
   if (state.epoch !== before.epoch) queryClient.clear();
   if (before.user && !state.user) {
-    useLock.setState({ locked: false });
     clearFiles();
     clearShownAlerts();
   }

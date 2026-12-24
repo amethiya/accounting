@@ -5,6 +5,7 @@ import type { Workspace } from './types';
 import { refreshTokens } from '../api/client';
 import { listCompanies, listScopes, logout, openCompany } from '../api/endpoints';
 import type { LoginResult } from '../api/endpoints';
+import { useLock } from '../phone/lock';
 
 /** Resumes the saved session when the app opens, or after "Try again" on the offline screen. */
 export async function resumeSession(): Promise<void> {
@@ -43,6 +44,8 @@ async function firstWorkspace(scope: LoginResult['defaultScope']): Promise<Works
 /** Finishes a sign-in: keeps the session, then opens the first workspace. If that fails the person chooses one by hand. */
 export async function enter(result: LoginResult): Promise<void> {
   const { id, email, fullName } = result.user;
+  // The password was just typed, so the finger is not asked for as well.
+  useLock.setState({ locked: false });
   await useSession.getState().begin({ refreshToken: result.refreshToken, user: { id, email, fullName }, workspace: null }, result.accessToken);
   const { epoch } = useSession.getState();
   const workspace = await firstWorkspace(result.defaultScope).catch(() => null);

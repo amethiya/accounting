@@ -3,7 +3,7 @@ import { ActivityIndicator, KeyboardAvoidingView, Modal, Platform, Pressable, Re
 import type { PressableProps, StyleProp, TextInputProps, TextProps, TextStyle, ViewStyle } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { AlertIcon, BackIcon, CheckIcon, ChevronIcon } from './icons';
+import { AlertIcon, ApprovalsIcon, BackIcon, CheckIcon, ChevronIcon } from './icons';
 import { errorText, useT } from '../i18n';
 import { useLock } from '../phone/lock';
 import { radius, space, TOUCH, useTheme } from '../theme';
@@ -113,9 +113,10 @@ export function Chip({ label, tone = 'neutral' }: { label: string; tone?: Tone }
 
 export function Notice({ tone, title, children }: { tone: Exclude<Tone, 'neutral'>; title?: string; children: ReactNode }) {
   const { colors } = useTheme();
+  const Icon = tone === 'success' ? ApprovalsIcon : AlertIcon;
   return (
     <View accessibilityLiveRegion="polite" style={[styles.notice, { backgroundColor: colors[`${tone}Subtle`], borderColor: colors[tone] }]}>
-      <AlertIcon color={colors[tone]} size={20} />
+      <Icon color={colors[tone]} size={20} />
       <View style={{ flex: 1 }}>
         {title ? <Txt as="small" color={tone} style={{ fontWeight: '700' }}>{title}</Txt> : null}
         <Txt as="small">{children}</Txt>

@@ -34,7 +34,9 @@ export function LockScreen() {
   }, []);
   return (
     <View accessibilityViewIsModal style={{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0, backgroundColor: colors.background, justifyContent: 'center', padding: space.xl, gap: space.lg }}>
-      <BrandMark />
+      <View style={{ alignSelf: 'center' }}>
+        <BrandMark />
+      </View>
       <Txt as="heading" style={{ textAlign: 'center' }}>{t('phone.locked')}</Txt>
       {noWay ? <Notice tone="warning">{t('phone.lockNone')}</Notice> : null}
       <Button label={t('phone.unlock')} onPress={() => void ask()} />
