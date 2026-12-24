@@ -51,8 +51,10 @@ function scopeKey(scope: { scopeType: string; scopeId: string | null }): string 
  *
  * Keyboard: the search box owns focus (ARIA combobox). Arrow keys move the highlight, Enter
  * chooses, Escape closes.
+ *
+ * `landing` is the page to open for the chosen company, for a page that waits for one; left out, it is the company home.
  */
-export function ActingContextSwitcher() {
+export function ActingContextSwitcher({ landing }: { landing?: string }) {
   const { t } = useAppTranslation('shell');
   const { context, status, switchToCompany, switchToScope } = useActingContext();
   const [open, setOpen] = useState(false);
@@ -143,6 +145,7 @@ export function ActingContextSwitcher() {
   } else {
     triggerLabel = t('companySwitcher.select');
   }
+  if (landing) triggerLabel = t('companySwitcher.select');
   const switching = pending !== null || status === 'syncing';
   const TriggerIcon = context?.kind === 'scope' ? Briefcase : Building2;
 
@@ -156,7 +159,7 @@ export function ActingContextSwitcher() {
     setPending(item.key);
     try {
       if (item.kind === 'company' || item.kind === 'recent') {
-        await switchToCompany(item.id);
+        await switchToCompany(item.id, landing);
       } else if (item.kind === 'papers') {
         await switchToCompany(item.id, `${PAPERS_PATH}?show=new`);
       } else {
