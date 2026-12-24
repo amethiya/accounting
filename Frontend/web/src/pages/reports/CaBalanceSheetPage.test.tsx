@@ -2,7 +2,6 @@ import type { CaBalanceSheetResponse, CaFormatNoteRow } from '@books/shared';
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Suspense } from 'react';
-import { I18nextProvider } from 'react-i18next';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -12,9 +11,9 @@ import * as caApi from '../../shared/api/caBalanceSheet.js';
 import * as reportsApi from '../../shared/api/reports.js';
 import { i18n, initI18n } from '../../shared/i18n/index.js';
 import { useSessionStore } from '../../shared/model/session.store.js';
-import { TestProviders } from '../../shared/testing/renderTestUtils.js';
 import { resetSessionForTest } from '../../shared/testing/sessionTestUtils.js';
 import { TEST_BRAND } from '../../shared/testing/testBrand.js';
+import { TranslatedTestProviders } from '../../shared/testing/TranslatedTestProviders.js';
 
 /** T-5801 - the balance sheet in the CA format: what the page shows, and what moving a ledger and writing a note send. */
 const id = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
@@ -57,9 +56,9 @@ const catalog = vi.spyOn(reportsApi, 'getReportCatalog');
 
 function renderPage() {
   render(
-    <I18nextProvider i18n={i18n}><TestProviders>
+    <TranslatedTestProviders>
       <MemoryRouter initialEntries={['/reports/balance-sheet-ca']}><Suspense fallback={null}><CaBalanceSheetPage /></Suspense></MemoryRouter>
-    </TestProviders></I18nextProvider>,
+    </TranslatedTestProviders>,
   );
   return userEvent.setup();
 }

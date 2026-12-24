@@ -226,7 +226,7 @@ describe('the brand after signing in', () => {
   });
 
   it('names the authenticator entry after the firm, by address or by place of work', async () => {
-    const issuer = async (headers: Record<string, string>) => new URL((await call('post', '/auth/mfa/enroll', sharma.token, headers)).body.otpauthUrl).searchParams.get('issuer');
+    const issuer = async (headers: Record<string, string>) => new URL((await call('post', '/auth/mfa/enroll', sharma.token, headers, { password: PASSWORD })).body.otpauthUrl).searchParams.get('issuer');
     expect(await issuer({ Origin: 'https://app.test', ...asPartner(sharma) })).toBe(sharma.name);
     expect(await issuer({ Origin: `https://${gupta.slug}.app.test`, ...asPartner(sharma) })).toBe(gupta.name);
     expect(await issuer({})).not.toBeNull();

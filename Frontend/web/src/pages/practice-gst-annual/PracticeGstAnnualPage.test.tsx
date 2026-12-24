@@ -1,7 +1,6 @@
 import type { PracticeGstAnnualResponse, PracticeGstAnnualRow } from '@books/shared';
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { I18nextProvider } from 'react-i18next';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -9,9 +8,9 @@ import { PracticeGstAnnualPage } from './PracticeGstAnnualPage.js';
 import * as gstApi from '../../shared/api/gst.js';
 import { i18n, initI18n } from '../../shared/i18n/index.js';
 import { useSessionStore } from '../../shared/model/session.store.js';
-import { TestProviders } from '../../shared/testing/renderTestUtils.js';
 import { resetSessionForTest } from '../../shared/testing/sessionTestUtils.js';
 import { TEST_BRAND } from '../../shared/testing/testBrand.js';
+import { TranslatedTestProviders } from '../../shared/testing/TranslatedTestProviders.js';
 
 /** T-5803 - the yearly GST return board: what it says, how it filters, and exactly what an update sends. */
 
@@ -39,11 +38,11 @@ const lastParams = () => read.mock.calls.at(-1)?.[1];
 
 function renderPage(url = '/practice/gst-annual') {
   render(
-    <I18nextProvider i18n={i18n}><TestProviders>
+    <TranslatedTestProviders>
       <MemoryRouter initialEntries={[url]}>
         <PracticeGstAnnualPage />
       </MemoryRouter>
-    </TestProviders></I18nextProvider>,
+    </TranslatedTestProviders>,
   );
   return userEvent.setup();
 }

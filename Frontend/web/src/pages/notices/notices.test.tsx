@@ -101,7 +101,10 @@ describe('one notice', () => {
     const user = userEvent.setup();
     await user.click(await screen.findByRole('button', { name: 'Add papers' }));
     const form = within(await screen.findByRole('dialog'));
-    expect(form.getByRole('button', { name: 'Add papers' })).toBeDisabled();
+    // With no file chosen the form says so and sends nothing.
+    await user.click(form.getByRole('button', { name: 'Add papers' }));
+    expect(await form.findByRole('alert')).toBeInTheDocument();
+    expect(page.sent()).toHaveLength(0);
     await user.upload(screen.getByTestId('add-files-input'), new File(['x'], 'reply.pdf', { type: 'application/pdf' }));
     await user.click(form.getByRole('button', { name: 'Add papers' }));
     await waitFor(() => expect(page.sent()).toHaveLength(1));

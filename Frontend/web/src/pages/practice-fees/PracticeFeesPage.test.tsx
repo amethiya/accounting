@@ -1,7 +1,6 @@
 import type { FirmFeeListResponse, FirmFeeRow } from '@books/shared';
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { I18nextProvider } from 'react-i18next';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -10,9 +9,9 @@ import * as client from '../../shared/api/client.js';
 import * as feesApi from '../../shared/api/firm-fees.js';
 import { i18n, initI18n } from '../../shared/i18n/index.js';
 import { useSessionStore } from '../../shared/model/session.store.js';
-import { TestProviders } from '../../shared/testing/renderTestUtils.js';
 import { resetSessionForTest } from '../../shared/testing/sessionTestUtils.js';
 import { TEST_BRAND } from '../../shared/testing/testBrand.js';
+import { TranslatedTestProviders } from '../../shared/testing/TranslatedTestProviders.js';
 
 /** T-5802 - the client fees screen: what it says, what setting a fee sends, and exactly what the one billing press does. */
 
@@ -45,11 +44,11 @@ const done = (over: object = {}) => ({ created: 1, posted: 0, leftAsDraft: [], n
 
 function renderPage(url = '/practice/fees') {
   render(
-    <I18nextProvider i18n={i18n}><TestProviders>
+    <TranslatedTestProviders>
       <MemoryRouter initialEntries={[url]}>
         <PracticeFeesPage />
       </MemoryRouter>
-    </TestProviders></I18nextProvider>,
+    </TranslatedTestProviders>,
   );
   return userEvent.setup();
 }
