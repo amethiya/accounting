@@ -1,6 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 
-import { ActingContextSwitcher } from '../../features/switch-acting-context/index.js';
+import { ActingContextSwitcher, NothingOpen } from '../../features/switch-acting-context/index.js';
 import { modeOf } from '../../shared/hooks/useActingContext.js';
 import { useAppTranslation } from '../../shared/i18n/index.js';
 import { useSessionStore } from '../../shared/model/session.store.js';
@@ -12,7 +12,7 @@ export function ChooseCompany() {
   const { pathname, search } = useLocation();
   return (
     <div className="flex min-h-[60vh] items-center justify-center">
-      <EmptyState title={t('chooseCompany.title')} description={t('chooseCompany.description')} action={<ActingContextSwitcher landing={pathname + search} />} />
+      <NothingOpen title={t('chooseCompany.title')} description={t('chooseCompany.description')} action={<ActingContextSwitcher landing={pathname + search} />} />
     </div>
   );
 }

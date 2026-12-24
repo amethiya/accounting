@@ -16,6 +16,7 @@ import { announce, detailOf, loadVisible, other, refOf, requireKey, sideOf, toFi
 import type { ClientRequestCtx, ClientRequestRow } from './client-requests.types.js';
 import { AUDIT_ACTIONS } from '../../common/audit-contract.js';
 import { AppError } from '../../common/errors.js';
+import { cleanFileName } from '../../lib/file-name.js';
 import { sniffAttachment } from '../../lib/file-signature.js';
 import { FileTooLargeError, removeStorageKey, writeStreamToStorage } from '../../lib/file-storage.js';
 import { recordOn } from '../audit/audit.service.js';
@@ -51,13 +52,7 @@ function isTooLarge(error: unknown): boolean {
   return error instanceof FileTooLargeError || (typeof error === 'object' && error !== null && (error as { code?: string }).code === 'FST_REQ_FILE_TOO_LARGE');
 }
 
-/** The client's name without path segments or control characters, at most 200 characters; falls back to `file.<ext>`. */
-export function safeFileName(raw: string, extension: string): string {
-  // eslint-disable-next-line no-control-regex
-  const base = (raw.split(/[\\/]/).pop() ?? '').replace(/[\u0000-\u001f\u007f]/g, '').trim();
-  const name = base === '' || base === '.' || base === '..' ? `file.${extension}` : base;
-  return name.length > 200 ? name.slice(0, 200) : name;
-}
+export const safeFileName = (raw: string, extension: string): string => cleanFileName(raw, `file.${extension}`);
 
 async function auditFile(ctx: ClientRequestCtx, action: string, request: ClientRequestRow, f: { id: string; fileName: string; sizeBytes: number; contentType: string }): Promise<void> {
   // Never file content (D9).

@@ -7,6 +7,7 @@ import * as service from './purchase.attachments.service.js';
 import { purchaseCtxOf } from './purchase.documents.controller.js';
 import { AppError } from '../../common/errors.js';
 import { HTTP_STATUS } from '../../common/http.js';
+import { uploadName } from '../../common/upload-name.js';
 import { resolveStorageKey } from '../../lib/file-storage.js';
 
 /** HTTP translation for the attachment endpoints (T-1406). Rules live in the service. */
@@ -36,7 +37,7 @@ export async function upload(request: FastifyRequest, reply: FastifyReply): Prom
       const stream = part.file;
       try {
         outcome = await service.upload(ctx, id, {
-          filename: part.filename,
+          filename: uploadName(request, part.filename),
           stream,
           isTruncated: () => (stream as typeof stream & { truncated?: boolean }).truncated === true,
         });

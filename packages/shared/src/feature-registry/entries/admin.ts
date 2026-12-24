@@ -145,7 +145,7 @@ export const ADMIN_FEATURES: FeatureEntry[] = [
       en: {
         title: 'All users',
         description: 'Find anyone with a sign-in, see where they work, and stop, allow or unlock their sign-in.',
-        synonyms: ['user data', 'find a user', 'search people', 'block user', 'unlock account', 'locked out', 'cannot sign in', 'sign out everywhere', 'suspend user', 'user list'],
+        synonyms: ['user data', 'find a user', 'search people', 'block user', 'unlock account', 'locked out', 'cannot sign in', 'sign out everywhere', 'suspend user', 'stop user', 'stop sign-in', 'user list'],
         guide: {
           steps: [
             'Open All users.',

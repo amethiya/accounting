@@ -60,13 +60,28 @@ While any test runs, it also fails if a screen crashes or the server gives an er
 
 All files are in `tests/` and end with `.spec.ts`.
 
+## Customer portal and admin portal
+
+These two have test files of their own, with a helper each: `support/customer.ts` makes an accounting firm with a customer who signs in with a mobile number, and `support/admin.ts` gives every browser its own platform admin.
+
+| Portal | What is tested | Test file |
+| --- | --- | --- |
+| Customer | First sign-in, own password, forgotten password, the simple menu, a login turned off and on | `customer-login` |
+| Customer | Sending papers, refused files, file names, the same file twice, taking back, ZIP, "send again", phone size | `customer-papers` |
+| Customer | The monthly list: sent, "that is all", "nothing this month", reminders | `customer-monthly` |
+| Customer | Own sales and purchase bills, items, stock, reports, search, what a customer may not do | `customer-business` |
+| Customer | Approving final figures, asking for changes, answering a question with a file | `customer-approvals` |
+| Admin | Giving, changing, cancelling and removing a plan, trials, bills and payments, wrong values | `admin-billing` |
+| Admin | Stopping a firm, finding people, signing out everywhere, unlocking, search, phone size | `admin-customers` |
+| Admin | Team roles from invitation to removal, website requests, what a partner sees, brands, GST rules | `admin-team` |
+
 ## What these tests don't cover
 
 Check these by hand, or with their own tests:
 
 - **What only a real phone has:** the camera, fingerprint lock, share sheet and messages. The phone tests use the app in a browser window the size of a phone.
 - **Things outside the app:** real e-mail delivery, real online payment, WhatsApp, the GST portal and opening our file inside Tally. The tests check what the app makes, up to the point where it leaves the app.
-- **Only opened, not used from start to end:** proforma invoices, agents and brokers, batches and serial numbers, job work, rules for bank statement lines, sign-off, tax customers held back, GSTR-2B matching, TCS, changing the look of a brand, partner bills, cash moved to the bank from shop billing, stock wasted in manufacturing and period-end values in foreign currency.
+- **Only opened, not used from start to end:** proforma invoices, agents and brokers, batches and serial numbers, job work, rules for bank statement lines, tax customers held back, GSTR-2B matching, TCS, partner bills, cash moved to the bank from shop billing, stock wasted in manufacturing and period-end values in foreign currency.
 - **Looks.** The tests notice a missing button, not an ugly one.
 - **Speed with many users, and security attacks.**
 

@@ -45,7 +45,7 @@ export function Drawer({ open, onOpenChange, title, description, size = 'md', pl
             SIZE_CLASSES[size],
             placement === 'side'
               ? cn('inset-y-0 right-0 border-l', SHEET_MOTION.right)
-              : cn('inset-0 sm:inset-auto sm:left-1/2 sm:top-1/2 sm:max-h-[calc(100dvh-4rem)] sm:max-w-[calc(100vw-4rem)] sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-xl sm:border', POPUP_MOTION),
+              : cn('inset-0 sm:inset-auto sm:left-1/2 sm:top-1/2 sm:max-h-[calc(100dvh-4rem)] sm:max-w-[calc(100vw-4rem)] sm:-translate-x-1/2 sm:-translate-y-1/2 sm:overflow-hidden sm:rounded-xl sm:border', POPUP_MOTION),
             className,
           )}
         >

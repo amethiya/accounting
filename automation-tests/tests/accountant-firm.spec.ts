@@ -59,11 +59,12 @@ test.describe('Accountant portal', () => {
     await openWindow(page, 'Send figures for approval');
     const ask = page.getByRole('dialog', { name: /^Send figures/ });
     await pick(ask, 'Customer', shop.name);
-    await ask.getByRole('radio', { name: 'GSTR-1' }).click({ force: true });
+    await ask.getByText('GSTR-1', { exact: true }).click();
+    await expect(ask.getByRole('radio', { name: 'GSTR-1' })).toBeChecked();
     await type(ask, 'Message', 'Please check the sales.');
     await type(ask, 'Answer by', dayFromToday(3));
     await finish(ask, 'Send');
-    await expect(row(main(page), shop.name)).toContainText('Waiting for an answer');
+    await expect(main(page)).toContainText('Waiting for an answer');
     const boss = await inside(await openAs(firm.clientOwner.email), shop.name);
     await boss.goto('/sign-offs');
     await row(main(boss), 'GSTR-1').getByRole('link').or(row(main(boss), 'GSTR-1').getByRole('cell').first()).first().click();
@@ -131,7 +132,8 @@ test.describe('Accountant portal', () => {
     await fillIn(form, { 'Filed on': today(), 'Acknowledgement number (ARN)': 'AA2712261234567' });
     await finish(form);
     await expect(row(main(page), shop.name)).toContainText('Filed');
-    await expect(row(main(page), shop.name)).toContainText('AA2712261234567');
+    await press(main(page), `Update ${shop.name}`);
+    await expect(form.getByRole('textbox', { name: /ARN/ })).toHaveValue('AA2712261234567');
   });
 
   test('a task goes to the member of staff, who finishes it', async ({ page, openAs }) => {

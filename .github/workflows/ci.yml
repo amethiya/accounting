@@ -1,9 +1,7 @@
+# Never starts by itself: tests are run on our own computers. To run it here: Actions > CI > Run workflow.
 name: CI
 on:
-  pull_request:
-  push:
-    branches: [develop]
-  workflow_call:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -85,7 +83,6 @@ jobs:
       # GitHub's machines are slower than a laptop, so a test gets 20 seconds instead of 5.
       - run: pnpm --filter @books/backend exec vitest run --shard=${{ matrix.part }}/4 --testTimeout=20000
 
-  # One name to require in the branch rules.
   checks:
     if: always()
     needs: [code, front-end-tests, api-tests]

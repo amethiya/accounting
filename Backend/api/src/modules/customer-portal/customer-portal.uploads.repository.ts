@@ -160,7 +160,7 @@ const KIND_COUNTS = PORTAL_UPLOAD_KINDS.map((k) => `count(*) FILTER (WHERE u.kin
 export async function countByMonth(client: PoolClient, companyId: string, periods: string[]): Promise<Map<string, PortalKindCounts>> {
   const { rows } = await client.query<PortalKindCounts & { period: string }>(
     `SELECT u.period, ${KIND_COUNTS} FROM customer_uploads u
-      WHERE u.company_id = $1 AND u.deleted_at IS NULL AND u.period = ANY($2::text[]) GROUP BY u.period`,
+      WHERE u.company_id = $1 AND u.deleted_at IS NULL AND u.status <> 'resend' AND u.period = ANY($2::text[]) GROUP BY u.period`,
     [companyId, periods],
   );
   return new Map(rows.map(({ period, ...kinds }) => [period, kinds]));

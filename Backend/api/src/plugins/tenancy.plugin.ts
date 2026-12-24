@@ -8,7 +8,7 @@ import { AppError } from '../common/errors.js';
 import { pool } from '../db/client.js';
 import { findOpenWindow } from '../modules/support-access/support-access.service.js';
 import { resolveCompanyAdmission, type RestoreVars } from '../modules/tenancy/tenancy.admission.js';
-import { findCompanyById, holdsAssignmentInScope, mySingleAssignment } from '../modules/tenancy/tenancy.repository.js';
+import { findCaFirmById, findCompanyById, holdsAssignmentInScope, mySingleAssignment } from '../modules/tenancy/tenancy.repository.js';
 import { setSessionVars } from '../modules/tenancy/tenancy.session.js';
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -93,6 +93,13 @@ async function applyNonCompanyScope(
   const caFirmId = scopeType === 'ca_firm' ? scopeId : null;
   await setSessionVars(client, { userId, scopeType, companyId: null, partnerId, caFirmId });
   return { scopeType, scopeId, companyId: null, partnerId, caFirmId, via: null };
+}
+
+/** An accounting firm the platform has stopped. Read under the firm's own session, which may always see its own row. */
+async function isStoppedFirm(client: PoolClient, tenancy: TenancyContext): Promise<boolean> {
+  if (tenancy.scopeType !== 'ca_firm' || !tenancy.scopeId) return false;
+  const firm = await findCaFirmById(client, tenancy.scopeId);
+  return firm !== null && firm.status !== 'active';
 }
 
 /** Admission then session setup; `null` admission is the single, undifferentiated "no access". */
@@ -223,6 +230,7 @@ export const tenancyPlugin: FastifyPluginAsync = fp(async (app) => {
         const held = await holdsAssignmentInScope(client, request.auth.userId, wanted.scopeType, wanted.scopeId);
         if (!held) throw new AppError('TENANCY_SCOPE_FORBIDDEN');
         request.tenancy = await applyNonCompanyScope(client, request.auth.userId, wanted.scopeType, wanted.scopeId);
+        if (await isStoppedFirm(client, request.tenancy)) throw new AppError('TENANCY_FIRM_STOPPED');
       } else {
         // B7 fix: resolve the caller's own scope from their actual
         // assignments when no header selects one — the same single-assignment
@@ -236,14 +244,14 @@ export const tenancyPlugin: FastifyPluginAsync = fp(async (app) => {
           request.tenancy = await admitCompany(client, request.auth.userId, only.scopeId);
         } else if (only && only.scopeType !== 'company') {
           request.tenancy = await applyNonCompanyScope(client, request.auth.userId, only.scopeType, only.scopeId);
+          // Nobody chose the firm here, so a stopped one is not an error: the person can still read their own profile and
+          // `/me/scopes`, which says why nothing else opens.
+          if (await isStoppedFirm(client, request.tenancy)) {
+            await setSessionVars(client, bootstrapVars(request.auth.userId));
+            request.tenancy = NEUTRAL_TENANCY;
+          }
         } else {
-          await setSessionVars(client, {
-            userId: request.auth.userId,
-            scopeType: null,
-            companyId: null,
-            partnerId: null,
-            caFirmId: null,
-          });
+          await setSessionVars(client, bootstrapVars(request.auth.userId));
           request.tenancy = NEUTRAL_TENANCY;
         }
       }

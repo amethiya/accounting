@@ -1,4 +1,4 @@
-import { reloadForNewVersion } from '@books/ui';
+import { reloadForNewVersion, ToastProvider } from '@books/ui';
 import { StrictMode, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -64,10 +64,13 @@ initI18n({ brand: installed.brand })
             <QueryProvider>
               <AuthProvider>
                 <ContextBrandSync />
-                {/* A namespace not preloaded (auth, dashboard) suspends here on first use. */}
-                <Suspense fallback={null}>
-                  <AppRouter />
-                </Suspense>
+                {/* Without this every `toast()` of the portal ("Saved", "That did not work") stays unseen. */}
+                <ToastProvider>
+                  {/* A namespace not preloaded (auth, dashboard) suspends here on first use. */}
+                  <Suspense fallback={null}>
+                    <AppRouter />
+                  </Suspense>
+                </ToastProvider>
               </AuthProvider>
             </QueryProvider>
           </I18nProvider>

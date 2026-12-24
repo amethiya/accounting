@@ -55,7 +55,7 @@
     "stopped": "{{name}} is stopped",
     "allowed": "{{name}} can work again",
     "stoppedNote": "This firm is stopped. Its accountants cannot open their clients' books.",
-    "partnerStoppedNote": "Its partner account, {{name}}, is stopped, so the firm cannot work either.",
+    "partnerStoppedNote": "Its partner account, {{name}}, is stopped. This firm's accountants can still work.",
     "glance": "At a glance",
     "clients": "Clients",
     "clientsHint": "Businesses whose books it keeps",

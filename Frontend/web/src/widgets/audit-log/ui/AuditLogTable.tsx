@@ -1,3 +1,4 @@
+import { emailToLoginId } from '@books/shared';
 import type { AuditEntryView } from '@books/shared';
 import type { ColumnDef } from '@tanstack/react-table';
 import { useMemo } from 'react';
@@ -38,7 +39,7 @@ export function AuditLogTable({ rows, loading, onOpen, ...controls }: AuditLogTa
         cell: ({ row }) => {
           const actor = row.original.actor;
           if (!actor) return <span className="text-text-muted">{t('system')}</span>;
-          return <span title={actor.email ?? undefined}>{actor.name ?? actor.email ?? t('system')}</span>;
+          return <span title={actor.email ? emailToLoginId(actor.email) : undefined}>{actor.name ?? actor.email ?? t('system')}</span>;
         },
       },
       {

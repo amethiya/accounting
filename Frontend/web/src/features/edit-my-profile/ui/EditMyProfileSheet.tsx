@@ -1,4 +1,4 @@
-import { localeCode, updateProfileBody } from '@books/shared';
+import { canReceiveEmail, emailToLoginId, localeCode, updateProfileBody } from '@books/shared';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { getMyProfile, updateMyProfile, usersKeys } from '../../../shared/api/users.js';
@@ -47,13 +47,13 @@ export function EditMyProfileSheet({ open, onOpenChange }: EditMyProfileSheetPro
               actions="bar"
               columns={1}
               submitLabel={t('users:profile.save')}
-              initialValues={{ email: query.data.email, fullName: query.data.fullName, phone: query.data.phone ?? '', locale: query.data.locale ?? '' }}
+              initialValues={{ email: emailToLoginId(query.data.email), fullName: query.data.fullName, phone: query.data.phone ?? '', locale: query.data.locale ?? '' }}
               schema={updateProfileBody}
               toBody={({ fullName, phone, locale }) => ({ fullName, phone: phone.trim() || null, locale: locale || null })}
               onSubmit={save}
               onCancel={close}
               fields={[
-                { name: 'email', type: 'email', label: t('users:profile.field.email'), hint: t('users:profile.field.emailHint'), disabled: true },
+                { name: 'email', type: 'text', label: canReceiveEmail(query.data.email) ? t('users:profile.field.email') : t('users:profile.field.signIn'), hint: canReceiveEmail(query.data.email) ? t('users:profile.field.emailHint') : t('users:profile.field.signInHint'), disabled: true },
                 { name: 'fullName', type: 'text', label: t('users:profile.field.fullName'), required: true, autoComplete: 'name' },
                 { name: 'phone', type: 'phone', label: t('users:profile.field.phone'), autoComplete: 'tel' },
                 {

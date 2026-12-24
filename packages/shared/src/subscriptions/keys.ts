@@ -13,6 +13,8 @@ export interface PlanFeatureDefinition {
   paths: readonly string[];
   /** False while the feature is not built: the plan editor marks it "coming soon". */
   built: boolean;
+  /** Built, but not held back by any plan yet: the switch in the plan editor changes nothing. */
+  everyPlan?: true;
 }
 
 export const PLAN_FEATURES = [
@@ -32,7 +34,7 @@ export const PLAN_FEATURES = [
   { key: 'feature.group_reports', modules: [], blocksReading: true, paths: ['/group-reports'], built: true },
   { key: 'feature.assistant', modules: [], blocksReading: true, paths: ['/ask'], built: true },
   { key: 'feature.custom_roles', modules: [], blocksReading: false, paths: [], built: true },
-  { key: 'feature.itr_papers', modules: [], blocksReading: false, paths: [], built: false },
+  { key: 'feature.itr_papers', modules: [], blocksReading: false, paths: [], built: false, everyPlan: true },
   { key: 'feature.einvoice', modules: ['einvoice', 'ewaybill'], blocksReading: false, paths: [], built: false },
 ] as const satisfies readonly PlanFeatureDefinition[];
 

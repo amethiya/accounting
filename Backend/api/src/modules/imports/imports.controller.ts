@@ -6,6 +6,7 @@ import { importFileTooLarge } from './imports.errors.js';
 import type { ImportFile } from './imports.repository.js';
 import { AppError } from '../../common/errors.js';
 import { HTTP_STATUS } from '../../common/http.js';
+import { uploadName } from '../../common/upload-name.js';
 
 /** T-2101: HTTP translation only. The company always comes from the session, never from the client. */
 interface IdParams {
@@ -44,7 +45,7 @@ export async function upload(request: FastifyRequest, reply: FastifyReply): Prom
       const stream = part.file;
       try {
         if (part.fieldname !== 'file') throw fileProblem('FILE_COUNT_INVALID');
-        await service.storeFile(ctx, importId, { filename: part.filename, stream, isTruncated: () => (stream as typeof stream & { truncated?: boolean }).truncated === true }, files);
+        await service.storeFile(ctx, importId, { filename: uploadName(request, part.filename), stream, isTruncated: () => (stream as typeof stream & { truncated?: boolean }).truncated === true }, files);
       } finally {
         stream.resume();
       }

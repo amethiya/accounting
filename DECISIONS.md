@@ -1813,3 +1813,7 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-6104 · A task added on the phone is given to the person who adds it — giving work out stays on the website.
 - T-6201 · A document due today is "not due" in the ageing report too, changing T-1710 D3 — lists, counts and amounts now agree, and nobody is late on the due day itself.
 - T-6201 · The phone tests drive the browser version of the app — same screens and requests, and they run with the other automation tests; camera, fingerprint and share sheet stay manual.
+- Deploy · Merging into `develop` releases to one EC2 server, without tests on GitHub (PO asked for both, 2026-12-24); images are kept in AWS, not on GitHub, and the settings are repository-wide — so a collaborator can set it up without the repository owner.
+- T-6301 · Nobody can use their own mobile number or email as password — it is the first thing somebody else would try.
+- T-6301 · "That is all" ends by itself when every paper it was said about is gone — otherwise the month looks complete and is empty.
+- T-6301 · Stopping a partner leaves its firms working, as the partner page already says; only stopping the firm closes its desk.

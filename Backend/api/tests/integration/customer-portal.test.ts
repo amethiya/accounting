@@ -151,6 +151,7 @@ describe('giving a customer a login', () => {
     expect(first.body).not.toHaveProperty('accessToken');
     expect(reasonOf(await login(phone, customerLogin.password!, customerLogin.password!))).toBe('AUTH_PASSWORD_SAME');
     expect((await login(phone, customerLogin.password!, 'short')).status).toBe(400);
+    for (const guessable of [phone, `+91 ${phone}`]) expect(reasonOf(await login(phone, customerLogin.password!, guessable))).toBe('AUTH_PASSWORD_IS_LOGIN');
     expect(reasonOf(await login(phone, 'wrong-password', 'my-own-password-1'))).toBe('AUTH_INVALID_CREDENTIALS');
 
     const res = await login(phone, customerLogin.password!, 'my-own-password-1');

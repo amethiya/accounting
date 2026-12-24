@@ -1,3 +1,4 @@
+import { emailToLoginId } from '@books/shared';
 import type { Engagement } from '@books/shared';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useMemo, useState } from 'react';
@@ -161,7 +162,7 @@ function AssignStaffBody({ engagement, onClose }: { engagement: Engagement; onCl
                     label={member.fullName}
                     hint={
                       <span className="flex flex-col">
-                        <span className="truncate">{member.email}</span>
+                        <span className="truncate">{emailToLoginId(member.email)}</span>
                         {member.firmWide ? <span className="text-text-subtle">{t('practice:assignStaff.firmWide')}</span> : null}
                       </span>
                     }

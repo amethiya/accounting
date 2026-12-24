@@ -32,6 +32,7 @@ Full history: `docs/progress-history.md` · Ticket-level events: `docs/build-log
 - M15 and M12, T-5701 to T-5703: sales and purchases from Excel, online shop sales, draft bills from GSTR-2B; built with tests 2026-12-23 (migrations 0086, 0087), tried in a browser, awaiting review. Waiting for real files from the shops.
 - M9, M12, M18, M19 Tools for accounting firms, T-5801 to T-5804: balance sheet in ICAI's layout, monthly fees with one-press billing, yearly GST return tracker, steps and comments on tasks; built with tests 2026-12-23 (migrations 0091 to 0094), awaiting review. Pending: a CA's check of the balance sheet and of the GSTR-9 limits.
 - T-6001 Small gaps before launch: two-step sign-in screens, backups page in the admin portal, GST 40% (migration 0113), no asset sale with a future date, Hindi completed; built with tests 2026-12-24, awaiting review.
+- T-6301 Customer and admin portals tested end to end: 20 faults fixed and 58 browser tests written 2026-12-24 (no migration), awaiting review.
 
 ## In progress
 - M16 Alerts and email copies, step 26 (T-2601): built, no reviewer verdict yet. Real email waits for a mail provider.

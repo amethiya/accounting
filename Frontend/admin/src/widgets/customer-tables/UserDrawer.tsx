@@ -1,3 +1,4 @@
+import { emailToLoginId } from '@books/shared';
 import type { AdminUser } from '@books/shared';
 import { BookUser, Building2, Handshake, Server } from 'lucide-react';
 
@@ -14,7 +15,7 @@ const PLACE_ICON = { platform: Server, partner: Handshake, ca_firm: BookUser, co
 export function UserDrawer({ user, onChange, onClose }: { user: AdminUser; onChange: (user: AdminUser) => void; onClose: () => void }) {
   const { t, i18n } = useAppTranslation('customers');
   return (
-    <Drawer open onOpenChange={(open) => !open && onClose()} title={user.fullName} description={user.email} footer={user.canManage ? <FormActions sticky={false} className="border-t-0 bg-transparent" end={<UserActions user={user} onDone={onChange} />} /> : undefined}>
+    <Drawer open onOpenChange={(open) => !open && onClose()} title={user.fullName} description={emailToLoginId(user.email)} footer={user.canManage ? <FormActions sticky={false} className="border-t-0 bg-transparent" end={<UserActions user={user} onDone={onChange} />} /> : undefined}>
       <div className="flex flex-col gap-6">
         {user.state === 'active' ? null : <Alert tone={user.state === 'invited' ? 'info' : 'warning'} title={t(`user.note.${user.state}`)} />}
         <DescriptionList

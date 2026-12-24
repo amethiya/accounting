@@ -1,3 +1,4 @@
+import { mobileOf } from '@books/shared';
 import { useMutation } from '@tanstack/react-query';
 import { useState } from 'react';
 import type { FormEvent } from 'react';
@@ -39,7 +40,7 @@ export function ForgotPasswordPage() {
           {send.isSuccess ? null : (
             <form className="flex flex-col gap-4" noValidate onSubmit={submit}>
               {seconds !== null ? <RateLimitedNotice seconds={seconds} /> : send.error ? <Alert tone="danger" title={translateApiError(send.error)} /> : null}
-              <FormField label={t('fields.email')} hint={t('reset.mobile')} {...(wrong ? { error: t('validation.emailInvalid') } : {})}>
+              <FormField label={t('fields.email')} hint={t('reset.mobile')} {...(wrong ? { error: mobileOf(email) ? t('reset.mobile') : t('validation.emailInvalid') } : {})}>
                 <Input type="email" autoComplete="username" autoFocus value={email} onChange={(e) => setEmail(e.target.value)} />
               </FormField>
               <Button type="submit" loading={send.isPending}>

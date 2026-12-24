@@ -41,6 +41,16 @@ export function emailToLoginId(email: string): string {
   return email.endsWith(`@${MOBILE_DOMAIN}`) ? email.slice(0, -MOBILE_DOMAIN.length - 1) : email;
 }
 
+/**
+ * True when a password is only the person's own login ID, email or mobile number. Whoever knows the login would guess it
+ * first.
+ */
+export function isOwnLoginAsPassword(password: string, email: string): boolean {
+  const typed = password.trim().toLowerCase();
+  const mobile = mobileOf(emailToLoginId(email));
+  return typed === email.toLowerCase() || (mobile !== null && mobileOf(typed) === mobile);
+}
+
 /** False for an account that signs in with a mobile number: nothing can be mailed to it. */
 export const canReceiveEmail = (email: string): boolean => !email.endsWith(`@${MOBILE_DOMAIN}`);
 

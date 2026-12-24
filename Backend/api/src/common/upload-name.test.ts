@@ -13,4 +13,8 @@ describe('uploadName', () => {
   it('leaves a browser file name alone', () => {
     expect(uploadName(from('web'), 'a%20b.pdf')).toBe('a%20b.pdf');
   });
+  it('gives back the quotes a browser escapes, and drops line breaks', () => {
+    expect(uploadName(from('web'), 'Bill %22March%22.pdf')).toBe('Bill "March".pdf');
+    expect(uploadName(from(), 'a%0D%0Ab.pdf')).toBe('ab.pdf');
+  });
 });
