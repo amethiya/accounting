@@ -40,10 +40,14 @@ export class TestFirm {
     await this.setup.must('POST', `/users/${userId}/role-assignments`, { roleId: role.id, scopeType, scopeId });
   }
 
-  /** A client of the firm, with its own books. The firm's owner and the client's boss can open them. */
-  async client(features: string[] = []): Promise<TestCompany> {
+  /**
+   * A client of the firm, with its own books. The firm's owner and the client's boss can open them. Entries of a client
+   * wait for the firm's review, so what must already be in the books is entered in `before`.
+   */
+  async client(features: string[] = [], before?: (company: TestCompany) => Promise<unknown>): Promise<TestCompany> {
     const company = new TestCompany();
     await company.create(this.setup, this.clientOwner.id, { features, partnerId: this.partnerId });
+    await before?.(company);
     const link = await this.setup.must('POST', `/ca-firms/${this.id}/clients/link`, { companyId: company.id });
     this.engagements.set(company.id, link.id);
     this.clients.push(company);
