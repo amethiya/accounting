@@ -539,4 +539,10 @@ export const AUDIT_ACTIONS = {
   FX_SETTLEMENT_UNDONE: 'multicurrency.settlement_undone',
   FX_REVALUED: 'multicurrency.revalued',
   FX_REVALUATION_UNDONE: 'multicurrency.revaluation_undone',
+  // Help from AI (M57) - entities `ai_settings`, `ai_agreement`; summaries carry the company, limits and yes or no, never the key.
+  AI_SETTINGS_SAVED: 'ai.settings_saved',
+  AI_KEY_CHANGED: 'ai.key_changed',
+  AI_KEY_REMOVED: 'ai.key_removed',
+  AI_SWITCHED: 'ai.switched',
+  AI_AGREEMENT_CHANGED: 'ai.agreement_changed',
 } as const;

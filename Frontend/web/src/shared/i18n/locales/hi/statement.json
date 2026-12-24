@@ -468,7 +468,8 @@
       "heading": "Warnings ({{count}})",
       "parserHeading": "Notes from the statement reader",
       "ACCOUNT_NUMBER_MISMATCH": "The account number in the file ends in {{detectedLast4}}, but the bank account you chose ends in {{accountLast4}}. Check you picked the right account.",
-      "REMEMBERED_MAPPING_IGNORED": "The columns remembered from last time didn't fit this file, so they weren't used."
+      "REMEMBERED_MAPPING_IGNORED": "The columns remembered from last time didn't fit this file, so they weren't used.",
+      "READ_BY_AI": "यह स्कैन एआई ने पढ़ा है। इस्तेमाल करने से पहले पंक्तियों को काग़ज़ से मिला लें।"
     },
     "what": "uploads",
     "detail": {

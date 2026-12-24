@@ -1,6 +1,7 @@
 export * from './accounting/index.js';
 export * from './banking/index.js';
 export * from './branding/index.js';
+export * from './ai/index.js';
 export * from './assistant/index.js';
 export * from './budgets/index.js';
 export * from './consolidation/index.js';
