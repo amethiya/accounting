@@ -1057,5 +1057,6 @@ Append with: `echo "$(date '+%Y-%m-%d %H:%M') | T-XXXX | backend-dev | build-sta
 2026-12-23 | T-5803 | project thread | build-done | yearly GST return tracker for firms; migration 0093; API, service and screen tests; no reviewer verdict
 2026-12-23 | T-5804 | project thread | build-done | steps and comments on a firm's tasks; migration 0094; API and screen tests; no reviewer verdict
 2026-12-23 | T-5404 | project thread | build-done | one Form and FormDialog in packages/ui driven by a list of inputs; web and admin forms moved onto it; windows ask before losing typed work; ui, web and admin tests, looked at in a browser, wide and phone, English and Hindi; no reviewer verdict
+2026-12-23 | Docker | project thread | build-done | five images and docker-compose.prod.yml; first-admin setup, TRUST_PROXY, CORS for our own portals only in production; live in containers: sign-in on both portals, invoice PDF, receipt OCR, statement PDF, backup; docs/docker.md
 2026-12-23 | T-5601 | project thread | build-done | sign-in token in an httpOnly cookie for both portals, superseded sessions cannot come back, every HSN row loaded, generated and uploaded files out of git; no migration; not tried in a browser; no reviewer verdict
 2026-12-23 | T-5601 | project thread | build-done | sign-in tried in a browser on both portals: 17 of 17 checks pass (list in the ticket)

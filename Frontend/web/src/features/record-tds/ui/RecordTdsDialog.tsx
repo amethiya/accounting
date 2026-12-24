@@ -8,6 +8,7 @@ import type { BankingCounterpartyValue } from '../../../entities/banking-documen
 import { previewRate, sectionsFor, useCreateTdsEntry, useTdsSections } from '../../../entities/tds/index.js';
 import { translateApiError, useTdsTranslation } from '../../../shared/i18n/index.js';
 import { formatDate, todayIso } from '../../../shared/lib/dates.js';
+import { newIdempotencyKey } from '../../../shared/lib/idempotency.js';
 import { formatMoney, formatPercent, isPositiveMoney, normalizeDecimalInput } from '../../../shared/lib/money.js';
 import { Alert, FormDialog, toast } from '../../../shared/ui/index.js';
 
@@ -39,7 +40,7 @@ export function RecordTdsDialog({ kind, row, canPost, onClose }: RecordTdsDialog
   const sections = useTdsSections();
   const create = useCreateTdsEntry();
   // One reference per opened form: a double click or a retry after a lost reply never records the tax twice.
-  const clientRef = useRef(crypto.randomUUID());
+  const clientRef = useRef(newIdempotencyKey());
   const options = sectionsFor(sections.data ?? [], kind, row?.pan ?? null);
   const firstDate = row?.documentDate ?? TDS_FIRST_DATE;
   const dateWrong = t('tds:record.error.date', { from: formatDate(firstDate) });

@@ -1780,3 +1780,7 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-5404 · Save is never greyed out for missing values; pressing it shows what is missing — a grey button does not say why.
 - T-5404 · Closing any window with the X, Escape or a click outside asks first when something was typed — typed work was lost before.
 - T-5404 · Entries with lines, grids, chat boxes and the branding editor keep their own code — they are not lists of inputs, and a form that tried to cover them would be hard to follow.
+- Docker · The person asked for containers on EC2 (2026-12-23), which replaces "local only, no infrastructure" in HANDOFF §0 — `docker-compose.yml` stays the coding setup; `docker-compose.prod.yml` runs everything.
+- Docker · Every front end shares its address with the API through the proxy — no cross-site calls, so in production CORS answers only our own portals.
+- Docker · The sign-in cookie is `Secure` only when WEB_APP_URL is https — a server without a domain yet could not keep anyone signed in.
+- Docker · `db:setup` makes a server usable without `db:seed` — the demo logins share a published password.

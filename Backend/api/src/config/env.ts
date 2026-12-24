@@ -1,3 +1,4 @@
+import { passwordPolicy } from '@books/shared';
 import { config } from 'dotenv';
 import { isAbsolute, resolve } from 'node:path';
 import { z } from 'zod';
@@ -33,6 +34,8 @@ const envSchema = z.object({
   DEFAULT_BRAND: z.string().min(1, 'DEFAULT_BRAND is required'),
   /** Global per-IP request limit per minute (@fastify/rate-limit). */
   RATE_LIMIT_MAX: z.coerce.number().int().min(1).default(100),
+  /** The addresses of the reverse proxy in front of the API (IP, CIDR, or `uniquelocal` for a private network). With it the rate limit and the audit log see the visitor's address, not the proxy's. Unset when browsers call the API directly: they could then make up their own address. */
+  TRUST_PROXY: z.string().trim().min(1).optional(),
   /** T-0703: how long an invitation link stays valid. 168 hours = 7 days (Q-USR-01 A). */
   INVITE_TTL_HOURS: z.coerce.number().int().min(1).max(24 * 90).default(168),
   /** T-0703 D7: `file` is the only transport (HANDOFF §0, §9.11): .eml files under FILE_STORAGE_PATH/mail-outbox. */
@@ -74,6 +77,9 @@ const envSchema = z.object({
   /** Any long random text; typed once into Meta's webhook form so it knows this server is yours. */
   WHATSAPP_VERIFY_TOKEN: z.string().min(16).optional(),
   WHATSAPP_API_URL: z.string().url().default('https://graph.facebook.com/v25.0'),
+  /** Read only by src/scripts/setup.ts: the first Super Admin of a new server, created only while there is none. */
+  FIRST_ADMIN_EMAIL: z.string().trim().email().or(z.literal('')).optional(),
+  FIRST_ADMIN_PASSWORD: passwordPolicy.or(z.literal('')).optional(),
 }).refine((e) => {
   const set = [e.WHATSAPP_NUMBER, e.WHATSAPP_PHONE_NUMBER_ID, e.WHATSAPP_ACCESS_TOKEN, e.WHATSAPP_APP_SECRET, e.WHATSAPP_VERIFY_TOKEN].filter((v) => v !== undefined).length;
   return set === 0 || set === 5;

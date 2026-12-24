@@ -102,7 +102,7 @@ value in `default.json` and both portals restyle; no component contains a colour
 brand is one JSON file and nothing else. If it ever needs a code change, the theme system is wrong
 and gets fixed.
 
-## Local only
+## Docker
 
-No cloud, no Kubernetes, no CI/CD, no monitoring, no cloud SDKs. `docker-compose.yml` runs Postgres
-and Redis and nothing else. Infrastructure is a later, separate effort.
+`docker-compose.yml` runs only Postgres and Redis, for day-to-day coding. `docker-compose.prod.yml` runs the whole
+app in containers, on your computer or on a server: see [docs/docker.md](docs/docker.md).

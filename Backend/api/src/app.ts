@@ -98,6 +98,7 @@ import { usagePlugin } from './plugins/usage.plugin.js';
  */
 export function buildApp(): FastifyInstance {
   const app = Fastify({
+    trustProxy: env.TRUST_PROXY ?? false,
     logger: {
       level: env.NODE_ENV === 'test' ? 'silent' : env.API_LOG_LEVEL,
     },
