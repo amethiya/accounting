@@ -6,7 +6,7 @@ import type { ItemOption } from '../../entities/item/index.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { useManufacturingTranslation } from '../../shared/i18n/index.js';
 import { blankToNull } from '../../shared/lib/blank-to-null.js';
-import { LineEditor, QuantityField, PlainNumberField, RecordForm } from '../../shared/ui/index.js';
+import { LineEditor, QuantityField, PlainNumberField, Form } from '../../shared/ui/index.js';
 
 interface Row {
   itemId: ItemOption | null;
@@ -20,9 +20,9 @@ export function RecipeForm({ recipe: r, onSubmit, onCancel }: { recipe?: RecipeD
   const { t } = useManufacturingTranslation();
   const seesCost = usePermission('accounting.view');
   return (
-    <RecordForm
+    <Form
       schema={recipeBody}
-      initial={{
+      initialValues={{
         itemId: r ? option(r.item, r.unit) : (null as ItemOption | null),
         makes: r?.makes ?? '1',
         extraCost: r?.extraCost ?? '',
@@ -39,14 +39,14 @@ export function RecipeForm({ recipe: r, onSubmit, onCancel }: { recipe?: RecipeD
       onSubmit={onSubmit}
       onCancel={onCancel}
       fields={[
-        { name: 'itemId', label: t('manufacturing:field.item'), kind: 'custom', required: true, render: (value, onChange) => <ItemPicker itemType="goods" disabled={r !== undefined} value={value as ItemOption | null} onChange={onChange} /> },
-        { name: 'makes', label: t('manufacturing:field.makes'), kind: 'quantity', required: true },
-        { name: 'extraCost', label: t('manufacturing:field.extraCost'), kind: 'money', hint: t('manufacturing:recipe.extraHint'), show: () => seesCost },
-        { name: 'active', label: t('manufacturing:field.active'), kind: 'checkbox', show: () => r !== undefined },
-        { name: 'notes', label: t('manufacturing:field.notes'), kind: 'textarea', maxLength: 1000 },
+        { name: 'itemId', label: t('manufacturing:field.item'), type: 'custom', required: true, render: ({ value, onChange }) => <ItemPicker itemType="goods" disabled={r !== undefined} value={value as ItemOption | null} onChange={onChange} /> },
+        { name: 'makes', label: t('manufacturing:field.makes'), type: 'quantity', required: true },
+        { name: 'extraCost', label: t('manufacturing:field.extraCost'), type: 'money', hint: t('manufacturing:recipe.extraHint'), show: () => seesCost },
+        { name: 'active', label: t('manufacturing:field.active'), type: 'checkbox', show: () => r !== undefined },
+        { name: 'notes', label: t('manufacturing:field.notes'), type: 'textarea', validation: { maxLength: 1000 } },
       ]}
     >
-      {(values, set, errorOf) => (
+      {({ values, set, errorOf }) => (
         <LineEditor<Row>
           title={t('manufacturing:field.materials')}
           path="lines"
@@ -65,6 +65,6 @@ export function RecipeForm({ recipe: r, onSubmit, onCancel }: { recipe?: RecipeD
           ]}
         />
       )}
-    </RecordForm>
+    </Form>
   );
 }

@@ -10,7 +10,7 @@ import { useModuleMutation, useModuleQuery } from '../../shared/hooks/useModuleD
 import { enumLabel, useInventoryTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
 import { formatQuantity } from '../../shared/lib/money.js';
-import { ApiErrorState, BackLink, Button, Can, DescriptionList, Drawer, PlainTable, RecordForm, SectionCard, Skeleton, StatusChip, col, toast } from '../../shared/ui/index.js';
+import { ApiErrorState, BackLink, Button, Can, DescriptionList, Drawer, PlainTable, Form, SectionCard, Skeleton, StatusChip, col, toast } from '../../shared/ui/index.js';
 
 function Source({ source }: { source: NonNullable<LotEntryView['source']> }) {
   const path = stockDocumentPath(source.type, source.id);
@@ -99,9 +99,9 @@ export function BatchPage() {
         />
       </SectionCard>
       <Drawer open={editing} onOpenChange={setEditing} title={t('inventory:batches.edit')} description={t('inventory:batches.editBody')}>
-        <RecordForm
+        <Form
           schema={lotUpdateBody}
-          initial={{ code: lot.code, expiryOn: lot.expiryOn ?? '', madeOn: lot.madeOn ?? '', note: lot.note ?? '', version: lot.version }}
+          initialValues={{ code: lot.code, expiryOn: lot.expiryOn ?? '', madeOn: lot.madeOn ?? '', note: lot.note ?? '', version: lot.version }}
           onCancel={() => setEditing(false)}
           onSubmit={async (body) => {
             await update.mutateAsync(body);
@@ -109,10 +109,10 @@ export function BatchPage() {
             setEditing(false);
           }}
           fields={[
-            { name: 'code', label: codeLabel, kind: 'text', required: true, maxLength: 60 },
-            { name: 'expiryOn', label: t('common:lots.expiryDate'), kind: 'date' },
-            { name: 'madeOn', label: t('inventory:batches.madeOn'), kind: 'date' },
-            { name: 'note', label: t('inventory:batches.note'), kind: 'textarea', maxLength: 500 },
+            { name: 'code', label: codeLabel, type: 'text', required: true, validation: { maxLength: 60 } },
+            { name: 'expiryOn', label: t('common:lots.expiryDate'), type: 'date' },
+            { name: 'madeOn', label: t('inventory:batches.madeOn'), type: 'date' },
+            { name: 'note', label: t('inventory:batches.note'), type: 'textarea', validation: { maxLength: 500 } },
           ]}
         />
       </Drawer>

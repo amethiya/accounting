@@ -136,7 +136,8 @@
     "title": "Review",
     "description": "Whether entries need review before they post, and by whom.",
     "company": {
-      "heading": "Review policy for this company"
+      "heading": "Review policy for this company",
+      "label": "बहीखाते में जाने से पहले एंट्री कौन जाँचता है"
     },
     "option": {
       "auto": {

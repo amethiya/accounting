@@ -9,16 +9,16 @@ import { useModuleMutation, useModuleQuery } from '../../shared/hooks/useModuleD
 import { translateApiError, useCashPlanTranslation } from '../../shared/i18n/index.js';
 import { formatDate, todayIso } from '../../shared/lib/dates.js';
 import { formatMoney } from '../../shared/lib/money.js';
-import { ApiErrorState, Button, Can, ConfirmDialog, Drawer, PlainTable, RecordForm, SectionCard, col, toast } from '../../shared/ui/index.js';
+import { ApiErrorState, Button, Can, ConfirmDialog, Drawer, PlainTable, Form, SectionCard, col, toast } from '../../shared/ui/index.js';
 
 function ItemForm({ item, onDone }: { item: CashItemView | null; onDone: () => void }) {
   const { t } = useCashPlanTranslation();
   const save = useModuleMutation((body: CashItemBody & { version?: number }) => (item ? updateCashItem(item.id, { ...body, version: item.version }) : createCashItem(body)));
   const schema: ZodType<CashItemBody & { version?: number }, ZodTypeDef, unknown> = item ? cashItemUpdateBody : cashItemBody;
   return (
-    <RecordForm
+    <Form
       schema={schema}
-      initial={{
+      initialValues={{
         name: item?.name ?? '',
         direction: (item?.direction ?? 'out') as string,
         amount: item?.amount ?? '',
@@ -37,15 +37,15 @@ function ItemForm({ item, onDone }: { item: CashItemView | null; onDone: () => v
         {
           name: 'name',
           label: t('cashPlan:items.name'),
-          kind: 'text',
+          type: 'text',
           required: true,
           wide: true,
-          maxLength: 120,
+          validation: { maxLength: 120 },
         },
         {
           name: 'direction',
           label: t('cashPlan:items.direction'),
-          kind: 'select',
+          type: 'select',
           required: true,
           options: (['in', 'out'] as const).map((v) => ({
             value: v,
@@ -55,13 +55,13 @@ function ItemForm({ item, onDone }: { item: CashItemView | null; onDone: () => v
         {
           name: 'amount',
           label: t('cashPlan:items.amount'),
-          kind: 'money',
+          type: 'money',
           required: true,
         },
         {
           name: 'repeat',
           label: t('cashPlan:items.repeat'),
-          kind: 'select',
+          type: 'select',
           required: true,
           options: cashRepeat.options.map((v) => ({
             value: v,
@@ -71,14 +71,14 @@ function ItemForm({ item, onDone }: { item: CashItemView | null; onDone: () => v
         {
           name: 'startsOn',
           label: t('cashPlan:items.startsOn'),
-          kind: 'date',
+          type: 'date',
           required: true,
           hint: t('cashPlan:items.startsOnHint'),
         },
         {
           name: 'endsOn',
           label: t('cashPlan:items.endsOn'),
-          kind: 'date',
+          type: 'date',
           hint: t('cashPlan:items.endsOnHint'),
           show: (v) => v.repeat !== 'once',
         },

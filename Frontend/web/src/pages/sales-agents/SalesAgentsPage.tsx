@@ -9,15 +9,15 @@ import { useModuleMutation } from '../../shared/hooks/useModuleData.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { useSalesTranslation } from '../../shared/i18n/index.js';
 import { formatPercent } from '../../shared/lib/money.js';
-import { ApiErrorState, Button, Can, Drawer, PlainTable, RecordForm, SearchInput, SectionCard, Skeleton, StatusChip, col, toast } from '../../shared/ui/index.js';
+import { ApiErrorState, Button, Can, Drawer, PlainTable, Form, SearchInput, SectionCard, Skeleton, StatusChip, col, toast } from '../../shared/ui/index.js';
 
 function AgentForm({ agent, onDone }: { agent: AgentView | null; onDone: () => void }) {
   const { t } = useSalesTranslation();
   const save = useModuleMutation((body: Parameters<typeof createSalesAgent>[0]) => (agent ? updateSalesAgent(agent.id, body, agent.version) : createSalesAgent(body)));
   return (
-    <RecordForm
+    <Form
       schema={agentBody}
-      initial={{
+      initialValues={{
         name: agent?.name ?? '',
         phone: agent?.phone ?? '',
         email: agent?.email ?? '',
@@ -33,12 +33,12 @@ function AgentForm({ agent, onDone }: { agent: AgentView | null; onDone: () => v
         onDone();
       }}
       fields={[
-        { name: 'name', label: t('sales:agents.name'), kind: 'text', required: true, maxLength: 120, wide: true },
-        { name: 'commissionPercent', label: t('sales:agents.usualCommission'), kind: 'text', maxLength: 8, hint: t('sales:agents.usualCommissionHint') },
-        { name: 'phone', label: t('sales:agents.phone'), kind: 'text', maxLength: 20 },
-        { name: 'email', label: t('sales:agents.email'), kind: 'text', maxLength: 254 },
-        { name: 'notes', label: t('sales:agents.notes'), kind: 'textarea', maxLength: 500 },
-        ...(agent ? [{ name: 'active' as const, label: t('sales:agents.active'), kind: 'checkbox' as const, hint: t('sales:agents.activeHint') }] : []),
+        { name: 'name', label: t('sales:agents.name'), type: 'text', required: true, validation: { maxLength: 120 }, wide: true },
+        { name: 'commissionPercent', label: t('sales:agents.usualCommission'), type: 'text', validation: { maxLength: 8 }, hint: t('sales:agents.usualCommissionHint') },
+        { name: 'phone', label: t('sales:agents.phone'), type: 'text', validation: { maxLength: 20 } },
+        { name: 'email', label: t('sales:agents.email'), type: 'text', validation: { maxLength: 254 } },
+        { name: 'notes', label: t('sales:agents.notes'), type: 'textarea', validation: { maxLength: 500 } },
+        ...(agent ? [{ name: 'active' as const, label: t('sales:agents.active'), type: 'checkbox' as const, hint: t('sales:agents.activeHint') }] : []),
       ]}
     />
   );

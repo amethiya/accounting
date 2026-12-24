@@ -6,7 +6,7 @@ import { useState } from 'react';
 import { caBalanceSheetKeys, moveCaLedger } from '../../shared/api/caBalanceSheet.js';
 import { useCompanyKey } from '../../shared/hooks/useCompanyKey.js';
 import { translateApiError, useAppTranslation } from '../../shared/i18n/index.js';
-import { Alert, Button, Combobox, Drawer, RecordForm, toast } from '../../shared/ui/index.js';
+import { Alert, Button, Combobox, Drawer, Form, toast } from '../../shared/ui/index.js';
 
 /** Puts one ledger on another line of the layout, and lists the ones already moved so they can go back. */
 export function MoveLedgerDrawer({ data, onClose }: { data: CaBalanceSheetResponse; onClose: () => void }) {
@@ -34,10 +34,10 @@ export function MoveLedgerDrawer({ data, onClose }: { data: CaBalanceSheetRespon
   return (
     <Drawer open onOpenChange={(open) => !open && onClose()} title={t('caFormat.move.title')} description={t('caFormat.move.description')}>
       <div className="flex flex-col gap-6">
-        <RecordForm
+        <Form
           columns={1}
           schema={caFormatHeadBody}
-          initial={{ ledgerId: '', head: '' }}
+          initialValues={{ ledgerId: '', head: '' }}
           submitLabel={t('caFormat.move.submit')}
           onCancel={onClose}
           derive={(patch) => ({ ...patch, ...(patch.ledgerId ? { head: data.ledgers.find((l) => l.ledgerId === patch.ledgerId)?.head ?? '' } : {}) })}
@@ -52,9 +52,9 @@ export function MoveLedgerDrawer({ data, onClose }: { data: CaBalanceSheetRespon
             {
               name: 'ledgerId',
               label: t('caFormat.move.ledger'),
-              kind: 'custom',
+              type: 'custom',
               required: true,
-              render: (value, onChange) => (
+              render: ({ value, onChange }) => (
                 <Combobox
                   options={data.ledgers.map((l) => ({ value: l.ledgerId, label: l.name, hint: t(`caFormat.head.${l.head}`) }))}
                   value={(value as string) || null}
@@ -65,7 +65,7 @@ export function MoveLedgerDrawer({ data, onClose }: { data: CaBalanceSheetRespon
             {
               name: 'head',
               label: t('caFormat.move.line'),
-              kind: 'select',
+              type: 'select',
               required: true,
               options: CA_FORMAT_HEADS.map((head) => ({ value: head, label: `${t(`caFormat.head.${head}`)} (${t(`caFormat.move.${caFormatSideOf(head)}`)})` })),
             },

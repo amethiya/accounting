@@ -7,7 +7,7 @@ import type { UseListQueryParamsResult } from '../../shared/hooks/useListQueryPa
 import { useModuleMutation, useModuleQuery } from '../../shared/hooks/useModuleData.js';
 import { useSmallSuppliersTranslation } from '../../shared/i18n/index.js';
 import { formatDate, todayIso } from '../../shared/lib/dates.js';
-import { Button, Can, Drawer, RecordForm, RecordTable, SegmentedControl, StatusChip, col, toast } from '../../shared/ui/index.js';
+import { Button, Can, Drawer, Form, RecordTable, SegmentedControl, StatusChip, col, toast } from '../../shared/ui/index.js';
 
 const SIZES: EnterpriseSize[] = ['micro', 'small', 'medium', 'none'];
 const isCovered = (size: unknown): boolean => size === 'micro' || size === 'small';
@@ -17,10 +17,10 @@ function SupplierForm({ supplier, onDone }: { supplier: SmallSupplierView; onDon
   const { t } = useSmallSuppliersTranslation();
   const save = useModuleMutation((body: Parameters<typeof saveSmallSupplier>[1]) => saveSmallSupplier(supplier.id, body));
   return (
-    <RecordForm
+    <Form
       columns={1}
       schema={smallSupplierBody}
-      initial={{
+      initialValues={{
         size: (supplier.size ?? 'micro') as string,
         udyamNumber: supplier.udyamNumber ?? '',
         isTrader: supplier.isTrader,
@@ -38,7 +38,7 @@ function SupplierForm({ supplier, onDone }: { supplier: SmallSupplierView; onDon
         {
           name: 'size',
           label: t('smallSuppliers:field.size'),
-          kind: 'select',
+          type: 'select',
           required: true,
           options: SIZES.map((v) => ({
             value: v,
@@ -48,8 +48,8 @@ function SupplierForm({ supplier, onDone }: { supplier: SmallSupplierView; onDon
         {
           name: 'udyamNumber',
           label: t('smallSuppliers:field.udyamNumber'),
-          kind: 'text',
-          maxLength: 30,
+          type: 'text',
+          validation: { maxLength: 30 },
           hint: t('smallSuppliers:hint.udyamNumber'),
           show: (v) => isCovered(v.size),
           required: true,
@@ -57,22 +57,22 @@ function SupplierForm({ supplier, onDone }: { supplier: SmallSupplierView; onDon
         {
           name: 'isTrader',
           label: t('smallSuppliers:field.isTrader'),
-          kind: 'checkbox',
+          type: 'checkbox',
           hint: t('smallSuppliers:hint.isTrader'),
           show: (v) => isCovered(v.size),
         },
         {
           name: 'agreedDays',
           label: t('smallSuppliers:field.agreedDays'),
-          kind: 'integer',
-          maxLength: 3,
+          type: 'number',
+          validation: { maxLength: 3 },
           hint: t('smallSuppliers:hint.agreedDays'),
           show: (v) => isCovered(v.size) && v.isTrader !== true,
         },
         {
           name: 'checkedOn',
           label: t('smallSuppliers:field.checkedOn'),
-          kind: 'date',
+          type: 'date',
         },
       ]}
     />

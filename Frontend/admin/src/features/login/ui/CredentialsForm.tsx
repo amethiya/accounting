@@ -1,28 +1,17 @@
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 
 import type { LoginRequest } from '../../../shared/api/index.js';
 import { translateApiError, useAppTranslation } from '../../../shared/i18n/index.js';
-import { Alert, Button, Input, Label } from '../../../shared/ui/index.js';
+import { Alert, Button, Form, asTyped } from '../../../shared/ui/index.js';
 
-/** Validation messages are translation keys, translated where they are shown, so an error
- * already on screen follows a language switch. */
-type ValidationKey = 'validation.emailInvalid' | 'validation.passwordRequired';
-
-const formSchema = z.object({
-  email: z.string().email('validation.emailInvalid' satisfies ValidationKey),
-  password: z.string().min(1, 'validation.passwordRequired' satisfies ValidationKey),
-  mfaCode: z.string().optional(),
-});
-type FormValues = z.infer<typeof formSchema>;
+interface Values {
+  email: string;
+  password: string;
+  mfaCode: string;
+}
 
 /** UI-demo only — no backend account exists yet behind these credentials. */
-const SAMPLE_CREDENTIALS: FormValues = {
-  email: 'admin-demo@booksERP.dev',
-  password: 'Demo@1234',
-  mfaCode: '',
-};
+const SAMPLE_CREDENTIALS: Values = { email: 'admin-demo@booksERP.dev', password: 'Demo@1234', mfaCode: '' };
 
 interface CredentialsFormProps {
   needsMfaCode: boolean;
@@ -38,65 +27,65 @@ interface CredentialsFormProps {
  */
 export function CredentialsForm({ needsMfaCode, onSubmit, isSubmitting, error }: CredentialsFormProps) {
   const { t } = useAppTranslation('auth');
-  const {
-    register,
-    handleSubmit,
-    reset,
-    formState: { errors },
-  } = useForm<FormValues>({ resolver: zodResolver(formSchema) });
 
   return (
-    <form
-      className="flex flex-col gap-4"
-      onSubmit={handleSubmit((values) => onSubmit({ ...values, mfaCode: values.mfaCode || undefined }))}
-      noValidate
-    >
-      <div className="flex flex-col gap-1.5">
-        <Label htmlFor="email">{t('fields.email')}</Label>
-        <Input id="email" type="email" autoComplete="username" disabled={needsMfaCode} {...register('email')} />
-        {errors.email && <p className="text-sm text-danger">{t(errors.email.message as ValidationKey)}</p>}
-      </div>
-      <div className="flex flex-col gap-1.5">
-        <Label htmlFor="password">{t('fields.password')}</Label>
-        <Input
-          id="password"
-          type="password"
-          autoComplete="current-password"
-          disabled={needsMfaCode}
-          {...register('password')}
-        />
-        {errors.password && <p className="text-sm text-danger">{t(errors.password.message as ValidationKey)}</p>}
-      </div>
-      {needsMfaCode && (
-        <div className="flex flex-col gap-1.5">
-          <Label htmlFor="mfa-code">{t('fields.mfaLabel')}</Label>
-          <p className="text-sm text-text-muted">{t('fields.mfaHelp')}</p>
-          <Input
-            id="mfa-code"
-            inputMode="numeric"
-            autoComplete="one-time-code"
-            maxLength={10}
-            placeholder="000000"
-            autoFocus
-            {...register('mfaCode')}
-          />
-        </div>
+    <Form
+      className="gap-4"
+      bodyClassName="gap-4"
+      columns={1}
+      initialValues={{ email: '', password: '', mfaCode: '' }}
+      toBody={asTyped}
+      onSubmit={(values: Values) => onSubmit({ ...values, mfaCode: values.mfaCode || undefined })}
+      notice={error ? <Alert tone="danger" title={t('signIn.errorTitle')} description={translateApiError(error)} /> : null}
+      fields={[
+        {
+          name: 'email',
+          id: 'email',
+          type: 'email',
+          label: t('fields.email'),
+          autoComplete: 'username',
+          disabled: needsMfaCode,
+          validation: { custom: (value) => (z.string().email().safeParse(value).success ? undefined : t('validation.emailInvalid')) },
+        },
+        {
+          name: 'password',
+          id: 'password',
+          type: 'password',
+          label: t('fields.password'),
+          autoComplete: 'current-password',
+          disabled: needsMfaCode,
+          validation: { custom: (value) => (value === '' ? t('validation.passwordRequired') : undefined) },
+        },
+        {
+          name: 'mfaCode',
+          id: 'mfa-code',
+          type: 'text',
+          label: t('fields.mfaLabel'),
+          hint: t('fields.mfaHelp'),
+          placeholder: '000000',
+          inputMode: 'numeric',
+          autoComplete: 'one-time-code',
+          autoFocus: true,
+          show: () => needsMfaCode,
+          validation: { maxLength: 10 },
+        },
+      ]}
+      actions={({ set }) => (
+        <>
+          <Button type="submit" className="w-full" loading={isSubmitting}>
+            {isSubmitting ? t('signIn.submitting') : needsMfaCode ? t('signIn.verify') : t('signIn.submit')}
+          </Button>
+          {needsMfaCode ? null : (
+            <button
+              type="button"
+              className="text-center text-xs text-text-muted underline-offset-2 hover:text-primary hover:underline"
+              onClick={() => set(SAMPLE_CREDENTIALS)}
+            >
+              {t('sample', { email: SAMPLE_CREDENTIALS.email })}
+            </button>
+          )}
+        </>
       )}
-      {error !== null && error !== undefined && (
-        <Alert tone="danger" title={t('signIn.errorTitle')} description={translateApiError(error)} />
-      )}
-      <Button type="submit" className="w-full" disabled={isSubmitting}>
-        {isSubmitting ? t('signIn.submitting') : needsMfaCode ? t('signIn.verify') : t('signIn.submit')}
-      </Button>
-      {!needsMfaCode && (
-        <button
-          type="button"
-          className="text-center text-xs text-text-muted underline-offset-2 hover:text-primary hover:underline"
-          onClick={() => reset(SAMPLE_CREDENTIALS)}
-        >
-          {t('sample', { email: SAMPLE_CREDENTIALS.email })}
-        </button>
-      )}
-    </form>
+    />
   );
 }

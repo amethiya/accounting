@@ -12,7 +12,12 @@ export interface SegmentedControlProps {
   value: string;
   onValueChange: (value: string) => void;
   name?: string;
+  id?: string;
+  /** Turns every choice off. */
+  disabled?: boolean;
   'aria-label': string;
+  'aria-invalid'?: boolean;
+  'aria-describedby'?: string;
   className?: string;
 }
 
@@ -27,7 +32,11 @@ export function SegmentedControl({
   value,
   onValueChange,
   name,
+  id,
+  disabled = false,
   'aria-label': ariaLabel,
+  'aria-invalid': ariaInvalid,
+  'aria-describedby': ariaDescribedby,
   className,
 }: SegmentedControlProps) {
   const generatedName = useId();
@@ -35,8 +44,11 @@ export function SegmentedControl({
 
   return (
     <div
+      id={id}
       role="radiogroup"
       aria-label={ariaLabel}
+      aria-invalid={ariaInvalid}
+      aria-describedby={ariaDescribedby}
       className={cn(
         'inline-flex max-w-full flex-wrap items-center gap-0.5 rounded-md border border-border bg-surface-muted p-0.5',
         className,
@@ -50,6 +62,7 @@ export function SegmentedControl({
             className={cn(
               'relative flex cursor-pointer items-center whitespace-nowrap rounded-sm px-3 py-1 text-sm font-medium transition-colors',
               checked ? 'bg-primary text-primary-foreground shadow-sm' : 'text-text-muted hover:text-text',
+              disabled && 'cursor-not-allowed opacity-50',
             )}
           >
             <input
@@ -57,6 +70,7 @@ export function SegmentedControl({
               name={groupName}
               value={option.value}
               checked={checked}
+              disabled={disabled}
               onChange={() => onValueChange(option.value)}
               className={cn(
                 'absolute inset-0 h-full w-full cursor-pointer appearance-none rounded-sm',

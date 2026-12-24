@@ -22,7 +22,7 @@ import {
   Drawer,
   PageContainer,
   PageHeader,
-  RecordForm,
+  Form,
   SectionCard,
   Skeleton,
   toast,
@@ -182,10 +182,10 @@ export function NoticePage() {
         />
       </Drawer>
       <Drawer open={panel === 'reply'} onOpenChange={(o) => (o ? undefined : close())} title={t(n.reply ? 'notices:reply.edit' : 'notices:reply.add')}>
-        <RecordForm
+        <Form
           columns={1}
           schema={noticeReplyBody}
-          initial={{
+          initialValues={{
             repliedOn: n.repliedOn ?? todayIso(),
             reply: n.reply ?? '',
             replyReference: n.replyReference ?? '',
@@ -200,31 +200,31 @@ export function NoticePage() {
             {
               name: 'repliedOn',
               label: t('notices:field.repliedOn'),
-              kind: 'date',
+              type: 'date',
               required: true,
             },
             {
               name: 'reply',
               label: t('notices:field.reply'),
-              kind: 'textarea',
+              type: 'textarea',
               required: true,
-              maxLength: 10_000,
+              validation: { maxLength: 10_000 },
             },
             {
               name: 'replyReference',
               label: t('notices:field.replyReference'),
-              kind: 'text',
-              maxLength: 80,
+              type: 'text',
+              validation: { maxLength: 80 },
               hint: t('notices:hint.replyReference'),
             },
           ]}
         />
       </Drawer>
       <Drawer open={panel === 'close'} onOpenChange={(o) => (o ? undefined : close())} title={t('notices:close.title')}>
-        <RecordForm
+        <Form
           columns={1}
           schema={noticeCloseBody}
-          initial={{
+          initialValues={{
             outcome: 'no_demand' as string,
             closedOn: todayIso(),
             outcomeNote: '',
@@ -240,7 +240,7 @@ export function NoticePage() {
             {
               name: 'outcome',
               label: t('notices:field.outcome'),
-              kind: 'select',
+              type: 'select',
               required: true,
               options: noticeOutcome.options.map((v) => ({
                 value: v,
@@ -250,14 +250,14 @@ export function NoticePage() {
             {
               name: 'closedOn',
               label: t('notices:field.closedOn'),
-              kind: 'date',
+              type: 'date',
               required: true,
             },
             {
               name: 'outcomeNote',
               label: t('notices:field.outcomeNote'),
-              kind: 'textarea',
-              maxLength: 1000,
+              type: 'textarea',
+              validation: { maxLength: 1000 },
             },
           ]}
         />

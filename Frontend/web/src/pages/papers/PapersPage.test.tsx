@@ -90,6 +90,6 @@ describe('PapersPage', () => {
     await renderPage(<PapersPage />, '/papers', '/papers?send=bank_statement&month=2026-11');
     const dialog = await screen.findByRole('dialog');
     expect(within(dialog).getByRole('radio', { name: /Bank statements/ })).toBeChecked();
-    expect(within(dialog).getByText('November 2026')).toBeInTheDocument();
+    expect(within(dialog).getByRole('combobox', { name: /month/i })).toHaveTextContent('November 2026');
   });
 });

@@ -9,7 +9,7 @@ import type { PartyOption } from '../../entities/party/index.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { useJobWorkTranslation } from '../../shared/i18n/index.js';
 import { blankToNull } from '../../shared/lib/blank-to-null.js';
-import { LineEditor, QuantityField, RecordForm, SegmentedControl } from '../../shared/ui/index.js';
+import { LineEditor, QuantityField, Form, SegmentedControl } from '../../shared/ui/index.js';
 
 const MAIN = 'main';
 const store = (value: string): string | null => (value === MAIN ? null : value);
@@ -30,9 +30,9 @@ export function JobOrderForm({ order: o, onSubmit, onCancel }: { order?: JobOrde
   const severalStores = stores.length > 2;
   const [first = 'sent'] = JOB_SIDES;
   return (
-    <RecordForm
+    <Form
       schema={jobOrderBody}
-      initial={{
+      initialValues={{
         side: o?.side ?? (first as JobSide),
         partyId: o ? o.party : (null as PartyOption | null),
         itemId: o ? option(o.item, o.unit) : (null as ItemOption | null),
@@ -61,30 +61,30 @@ export function JobOrderForm({ order: o, onSubmit, onCancel }: { order?: JobOrde
         {
           name: 'side',
           label: t('jobWork:field.side'),
-          kind: 'custom',
+          type: 'custom',
           wide: true,
           disabled: o !== undefined,
           show: () => o === undefined,
-          render: (value, onChange) => <SegmentedControl aria-label={t('jobWork:field.side')} options={JOB_SIDES.map((s) => ({ value: s, label: t(`jobWork:side.${s}`) }))} value={value as JobSide} onValueChange={onChange} />,
+          render: ({ value, onChange }) => <SegmentedControl aria-label={t('jobWork:field.side')} options={JOB_SIDES.map((s) => ({ value: s, label: t(`jobWork:side.${s}`) }))} value={value as JobSide} onValueChange={onChange} />,
         },
         {
           name: 'partyId',
           label: t('jobWork:field.party'),
-          kind: 'custom',
+          type: 'custom',
           required: true,
           wide: true,
-          render: (value, onChange, values) => <PartySelect type={values.side === 'sent' ? 'supplier' : 'customer'} value={value as PartyOption | null} onChange={onChange} />,
+          render: ({ value, onChange, values }) => <PartySelect type={values.side === 'sent' ? 'supplier' : 'customer'} value={value as PartyOption | null} onChange={onChange} />,
         },
-        { name: 'itemId', label: t('jobWork:field.item'), kind: 'custom', required: true, render: (value, onChange) => <ItemPicker itemType="goods" value={value as ItemOption | null} onChange={onChange} /> },
-        { name: 'quantity', label: t('jobWork:field.quantity'), kind: 'quantity', required: true },
-        { name: 'rate', label: t('jobWork:field.rate'), kind: 'money', hint: t('jobWork:order.rateHint'), show: () => seesCost },
-        { name: 'dueOn', label: t('jobWork:field.dueOn'), kind: 'date' },
-        { name: 'fromGodownId', label: t('jobWork:field.from'), kind: 'select', options: stores, show: () => severalStores },
-        { name: 'toGodownId', label: t('jobWork:field.to'), kind: 'select', options: stores, show: (v) => severalStores && v.side === 'sent' },
-        { name: 'notes', label: t('jobWork:field.notes'), kind: 'textarea', maxLength: 1000 },
+        { name: 'itemId', label: t('jobWork:field.item'), type: 'custom', required: true, render: ({ value, onChange }) => <ItemPicker itemType="goods" value={value as ItemOption | null} onChange={onChange} /> },
+        { name: 'quantity', label: t('jobWork:field.quantity'), type: 'quantity', required: true },
+        { name: 'rate', label: t('jobWork:field.rate'), type: 'money', hint: t('jobWork:order.rateHint'), show: () => seesCost },
+        { name: 'dueOn', label: t('jobWork:field.dueOn'), type: 'date' },
+        { name: 'fromGodownId', label: t('jobWork:field.from'), type: 'select', options: stores, show: () => severalStores },
+        { name: 'toGodownId', label: t('jobWork:field.to'), type: 'select', options: stores, show: (v) => severalStores && v.side === 'sent' },
+        { name: 'notes', label: t('jobWork:field.notes'), type: 'textarea', validation: { maxLength: 1000 } },
       ]}
     >
-      {(values, set, errorOf) => (
+      {({ values, set, errorOf }) => (
         <LineEditor<Row>
           title={t(`jobWork:order.materials.${values.side}`)}
           path="materials"
@@ -98,6 +98,6 @@ export function JobOrderForm({ order: o, onSubmit, onCancel }: { order?: JobOrde
           ]}
         />
       )}
-    </RecordForm>
+    </Form>
   );
 }

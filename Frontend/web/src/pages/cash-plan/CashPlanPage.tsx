@@ -11,7 +11,7 @@ import { useModuleMutation, useModuleQuery } from '../../shared/hooks/useModuleD
 import { useCashPlanTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
 import { formatMoney, formatMoneyCompact } from '../../shared/lib/money.js';
-import { Alert, ApiErrorState, Button, Can, ChartCard, Drawer, LineChart, PlainTable, RecordForm, SectionCard, Skeleton, StatCard, col, toast } from '../../shared/ui/index.js';
+import { Alert, ApiErrorState, Button, Can, ChartCard, Drawer, LineChart, PlainTable, Form, SectionCard, Skeleton, StatCard, col, toast } from '../../shared/ui/index.js';
 
 /** `/banking/cash-plan`: money in the bank and in cash for each of the next 90 days, from what is already due. */
 export function CashPlanPage() {
@@ -145,10 +145,10 @@ export function CashPlanPage() {
         />
       </SectionCard>
       <Drawer open={limiting} onOpenChange={setLimiting} title={t('cashPlan:settings.title')}>
-        <RecordForm
+        <Form
           columns={1}
           schema={cashPlanSettingsBody}
-          initial={{
+          initialValues={{
             minBalance: limit,
             customerDelayDays: String(plan.settings.customerDelayDays),
             warn: plan.settings.warn,
@@ -164,22 +164,22 @@ export function CashPlanPage() {
             {
               name: 'minBalance',
               label: t('cashPlan:settings.minBalance'),
-              kind: 'money',
+              type: 'money',
               required: true,
               hint: t('cashPlan:settings.minBalanceHint'),
             },
             {
               name: 'customerDelayDays',
               label: t('cashPlan:settings.delay'),
-              kind: 'integer',
+              type: 'number',
               required: true,
-              maxLength: 2,
+              validation: { maxLength: 2 },
               hint: t('cashPlan:settings.delayHint'),
             },
             {
               name: 'warn',
               label: t('cashPlan:settings.warn'),
-              kind: 'checkbox',
+              type: 'checkbox',
             },
           ]}
         />

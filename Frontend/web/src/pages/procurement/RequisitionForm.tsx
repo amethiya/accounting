@@ -5,7 +5,7 @@ import { ItemPicker } from '../../entities/item/index.js';
 import type { ItemOption } from '../../entities/item/index.js';
 import { useProcurementTranslation } from '../../shared/i18n/index.js';
 import { blankToNull } from '../../shared/lib/blank-to-null.js';
-import { Input, LineEditor, QuantityField, RateField, RecordForm } from '../../shared/ui/index.js';
+import { Input, LineEditor, QuantityField, RateField, Form } from '../../shared/ui/index.js';
 
 interface Row {
   itemId: ItemOption | null;
@@ -18,9 +18,9 @@ const newRow = (): Row => ({ itemId: null, quantity: '1', rate: '', note: '' });
 export function RequisitionForm({ request: r, onSubmit, onCancel }: { request?: RequisitionDetail | undefined; onSubmit: (body: RequisitionBody) => Promise<unknown>; onCancel: () => void }) {
   const { t } = useProcurementTranslation();
   return (
-    <RecordForm
+    <Form
       schema={requisitionBody}
-      initial={{
+      initialValues={{
         title: r?.title ?? '',
         neededBy: r?.neededBy ?? '',
         notes: r?.notes ?? '',
@@ -30,12 +30,12 @@ export function RequisitionForm({ request: r, onSubmit, onCancel }: { request?: 
       onSubmit={onSubmit}
       onCancel={onCancel}
       fields={[
-        { name: 'title', label: t('procurement:field.title'), kind: 'text', required: true, maxLength: 160 },
-        { name: 'neededBy', label: t('procurement:field.neededBy'), kind: 'date' },
-        { name: 'notes', label: t('procurement:field.notes'), kind: 'textarea', maxLength: 1000 },
+        { name: 'title', label: t('procurement:field.title'), type: 'text', required: true, validation: { maxLength: 160 } },
+        { name: 'neededBy', label: t('procurement:field.neededBy'), type: 'date' },
+        { name: 'notes', label: t('procurement:field.notes'), type: 'textarea', validation: { maxLength: 1000 } },
       ]}
     >
-      {(values, set, errorOf) => (
+      {({ values, set, errorOf }) => (
         <LineEditor<Row>
           title={t('procurement:request.items')}
           path="lines"
@@ -57,6 +57,6 @@ export function RequisitionForm({ request: r, onSubmit, onCancel }: { request?: 
           ]}
         />
       )}
-    </RecordForm>
+    </Form>
   );
 }

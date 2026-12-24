@@ -114,5 +114,19 @@
   },
   "multiSelect": {
     "remove": "Remove {{label}}"
+  },
+  "form": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "discard": "Discard",
+    "discardTitle": "Discard changes?",
+    "discardBody": "You have unsaved changes. Closing now will lose them.",
+    "checkFields": "Please check these fields",
+    "optionsFailed": "The list could not be loaded.",
+    "tryAgain": "Try again",
+    "showPassword": "Show what you typed",
+    "hidePassword": "Hide what you typed",
+    "chooseFile": "Choose file",
+    "chooseFiles": "Choose files"
   }
 }

@@ -1,15 +1,12 @@
-import { INPUT_CLASSES, cn } from '@books/ui';
 import { forwardRef, useEffect, useState } from 'react';
 
-import { formatMoney, formatQuantity, formatRate, normalizeDecimalInput } from '../lib/money.js';
+import { INPUT_CLASSES } from './Input.js';
+import { cn } from '../lib/cn.js';
+import { formatMoney, formatPercent, formatQuantity, formatRate, normalizeDecimalInput } from '../lib/money.js';
 
 /**
- * Backs `MoneyField`/`RateField`/`QuantityField` (T-0311 WP-E1 — string-in,
- * string-out, never `Number()`/`parseFloat()`): a plain text input the user
- * can type into freely, normalised to the canonical `moneyString`/
- * `rateString` shape on blur (padded to `padTo` decimals when given, kept
- * as-is otherwise). Lives in `shared/ui`, not `packages/ui` — it is specific
- * to this app's money/rate/quantity convention, not a generic primitive.
+ * Backs every amount input (money, rate, quantity, percent). Text in, text out, never a JavaScript number: the person
+ * types freely and the value is tidied on leaving the field (`moneyString` / `rateString` shape).
  */
 export interface DecimalFieldProps {
   value: string;
@@ -21,6 +18,8 @@ export interface DecimalFieldProps {
   padTo?: number;
   /** A leading adornment, e.g. "₹" for money/rate. Quantity has none. */
   prefix?: string;
+  /** A trailing adornment, e.g. "%". */
+  suffix?: string;
   /** Formats the *canonical* value for the live preview shown under the field. `null` hides the preview (e.g. the value doesn't parse yet). */
   preview: (canonical: string) => string | null;
   id?: string;
@@ -48,6 +47,7 @@ export const DecimalField = forwardRef<HTMLInputElement, DecimalFieldProps>(
       maxDp,
       padTo,
       prefix,
+      suffix,
       preview,
       id,
       name,
@@ -68,7 +68,8 @@ export const DecimalField = forwardRef<HTMLInputElement, DecimalFieldProps>(
       setDisplayValue(value);
     }, [value]);
 
-    const previewText = preview(value);
+    // A blank is not a zero: it keeps the line's height, so the form does not jump, but shows no figure.
+    const previewText = value.trim() === '' ? '\u00a0' : preview(value);
 
     function handleChange(next: string) {
       const sanitized = sanitizeTyping(next);
@@ -112,8 +113,13 @@ export const DecimalField = forwardRef<HTMLInputElement, DecimalFieldProps>(
             aria-describedby={ariaDescribedby}
             aria-required={ariaRequired}
             aria-label={ariaLabel}
-            className={cn(INPUT_CLASSES, 'text-right tabular-nums', prefix ? 'pl-7' : undefined, className)}
+            className={cn(INPUT_CLASSES, 'text-right tabular-nums', prefix ? 'pl-7' : undefined, suffix ? 'pr-8' : undefined, className)}
           />
+          {suffix ? (
+            <span aria-hidden="true" className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-text-muted">
+              {suffix}
+            </span>
+          ) : null}
         </div>
         {previewText ? <p className="text-right text-sm text-text-subtle">{previewText}</p> : null}
       </div>
@@ -188,6 +194,24 @@ export const QuantityField = forwardRef<HTMLInputElement, MoneyRateFieldProps>((
   />
 ));
 QuantityField.displayName = 'QuantityField';
+
+/** A percentage (a tax rate): up to 4 decimals and a trailing % sign. */
+export const PercentField = forwardRef<HTMLInputElement, MoneyRateFieldProps>((props, ref) => (
+  <DecimalField
+    ref={ref}
+    {...props}
+    maxDp={4}
+    suffix="%"
+    preview={(v) => {
+      try {
+        return formatPercent(v || '0');
+      } catch {
+        return null;
+      }
+    }}
+  />
+));
+PercentField.displayName = 'PercentField';
 
 /** A price in a currency other than rupees: up to 4 decimals and no ₹ sign or preview, because the field's label names the currency. Also right for a plain percentage. */
 export const PlainNumberField = forwardRef<HTMLInputElement, MoneyRateFieldProps>((props, ref) => (

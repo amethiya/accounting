@@ -1773,3 +1773,10 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-5803 · GSTR-9 need comes from sales by PAN against the year's limits in `gst_rules`; the board shows over or under, not the figure.
 - T-5803 · Marking a yearly return as filed needs `gst.approve`, like the monthly ones.
 - T-5804 · A step is a name and a tick; no alert on comments; repeating work does not carry steps.
+
+## One reusable form (T-5404)
+- T-5404 · One `Form` in `packages/ui`, driven by a list of inputs, for both portals — a new input is one line, and every form checks and saves the same way.
+- T-5404 · No form library inside it — a list of inputs and plain React state are easier to follow.
+- T-5404 · Save is never greyed out for missing values; pressing it shows what is missing — a grey button does not say why.
+- T-5404 · Closing any window with the X, Escape or a click outside asks first when something was typed — typed work was lost before.
+- T-5404 · Entries with lines, grids, chat boxes and the branding editor keep their own code — they are not lists of inputs, and a form that tried to cover them would be hard to follow.

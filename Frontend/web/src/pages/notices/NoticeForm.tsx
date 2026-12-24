@@ -7,7 +7,7 @@ import { useModuleQuery } from '../../shared/hooks/useModuleData.js';
 import { useNoticesTranslation } from '../../shared/i18n/index.js';
 import { blankToNull } from '../../shared/lib/blank-to-null.js';
 import { todayIso } from '../../shared/lib/dates.js';
-import { RecordForm } from '../../shared/ui/index.js';
+import { Form } from '../../shared/ui/index.js';
 
 /** The select cannot hold an empty value, so "nobody" has its own. */
 const NOBODY = 'nobody';
@@ -27,9 +27,9 @@ export function NoticeForm<B extends NoticeBody>({ notice, schema, onSubmit, onC
   // Someone who has since left the company stays readable on their notices.
   const gone = notice?.handler && !people.some((p) => p.id === notice.handler?.id) ? [notice.handler] : [];
   return (
-    <RecordForm
+    <Form
       schema={schema}
-      initial={{
+      initialValues={{
         subject: notice?.subject ?? '',
         tax: (notice?.tax ?? 'income_tax') as string,
         reference: notice?.reference ?? '',
@@ -52,15 +52,15 @@ export function NoticeForm<B extends NoticeBody>({ notice, schema, onSubmit, onC
         {
           name: 'subject',
           label: t('notices:field.subject'),
-          kind: 'text',
+          type: 'text',
           required: true,
           wide: true,
-          maxLength: 200,
+          validation: { maxLength: 200 },
         },
         {
           name: 'tax',
           label: t('notices:field.tax'),
-          kind: 'select',
+          type: 'select',
           required: true,
           options: noticeTax.options.map((v) => ({
             value: v,
@@ -70,26 +70,26 @@ export function NoticeForm<B extends NoticeBody>({ notice, schema, onSubmit, onC
         {
           name: 'reference',
           label: t('notices:field.reference'),
-          kind: 'text',
-          maxLength: 80,
+          type: 'text',
+          validation: { maxLength: 80 },
         },
         {
           name: 'receivedOn',
           label: t('notices:field.receivedOn'),
-          kind: 'date',
+          type: 'date',
           required: true,
         },
         {
           name: 'replyBy',
           label: t('notices:field.replyBy'),
-          kind: 'date',
+          type: 'date',
           required: true,
           hint: t('notices:hint.replyBy'),
         },
         {
           name: 'handlerId',
           label: t('notices:field.handler'),
-          kind: 'select',
+          type: 'select',
           options: [
             { value: NOBODY, label: t('notices:nobody') },
             ...[...people, ...gone].map((p) => ({
@@ -98,27 +98,27 @@ export function NoticeForm<B extends NoticeBody>({ notice, schema, onSubmit, onC
             })),
           ],
         },
-        { name: 'demand', label: t('notices:field.demand'), kind: 'money' },
+        { name: 'demand', label: t('notices:field.demand'), type: 'money' },
         {
           name: 'section',
           label: t('notices:field.section'),
-          kind: 'text',
-          maxLength: 60,
+          type: 'text',
+          validation: { maxLength: 60 },
           hint: t('notices:hint.section'),
         },
         {
           name: 'period',
           label: t('notices:field.period'),
-          kind: 'text',
-          maxLength: 40,
+          type: 'text',
+          validation: { maxLength: 40 },
           hint: t('notices:hint.period'),
         },
         {
           name: 'notes',
           label: t('notices:field.notes'),
-          kind: 'textarea',
+          type: 'textarea',
           wide: true,
-          maxLength: 4000,
+          validation: { maxLength: 4000 },
         },
       ]}
     />

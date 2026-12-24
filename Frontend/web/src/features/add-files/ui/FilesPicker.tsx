@@ -7,20 +7,22 @@ import { useFilesTranslation } from '../../../shared/i18n/index.js';
 import { splitFileSize } from '../../../shared/lib/file-size.js';
 import { Button } from '../../../shared/ui/index.js';
 
-export interface FilePickerProps {
-  files: readonly File[];
-  onChange: (files: File[]) => void;
-  /** Why the last pick was not taken in full, or null. */
-  onProblem: (problem: string | null) => void;
-  disabled?: boolean | undefined;
-}
-
 const MAX_MB = FILE_MAX_BYTES / (1024 * 1024);
 
-/** A box to drop papers on or choose them from the device, with the chosen ones listed. Type, size and count are checked here first. */
-export function FilePicker({ files, onChange, onProblem, disabled = false }: FilePickerProps) {
+interface FilesPickerProps {
+  value: File[];
+  onChange: (next: File[]) => void;
+  /** Wired by the form. */
+  id?: string;
+  'aria-describedby'?: string;
+  'aria-invalid'?: boolean;
+}
+
+/** Pick or drop papers. A file of the wrong type or size is left out, and the reason is shown under the list. */
+export function FilesPicker({ value: files, onChange, ...wiring }: FilesPickerProps) {
   const { t } = useFilesTranslation();
   const inputRef = useRef<HTMLInputElement>(null);
+  const [problem, setProblem] = useState<string | null>(null);
   const [dragging, setDragging] = useState(false);
 
   function add(picked: File[]) {
@@ -38,23 +40,23 @@ export function FilePicker({ files, onChange, onProblem, disabled = false }: Fil
         break;
       } else next.push(file);
     }
-    onProblem(trouble);
+    setProblem(trouble);
     onChange(next);
   }
 
   return (
-    <>
+    <div className="flex flex-col gap-3">
       <div
         className={`flex flex-col items-center gap-2 rounded-lg border border-dashed px-4 py-6 text-center ${dragging ? 'border-primary bg-primary-subtle' : 'border-border-strong bg-surface-muted'}`}
         onDragOver={(e) => {
           e.preventDefault();
-          if (!disabled) setDragging(true);
+          setDragging(true);
         }}
         onDragLeave={() => setDragging(false)}
         onDrop={(e) => {
           e.preventDefault();
           setDragging(false);
-          if (!disabled) add([...e.dataTransfer.files]);
+          add([...e.dataTransfer.files]);
         }}
       >
         <UploadCloud aria-hidden="true" className="h-5 w-5 text-text-muted" />
@@ -71,7 +73,7 @@ export function FilePicker({ files, onChange, onProblem, disabled = false }: Fil
             e.target.value = '';
           }}
         />
-        <Button type="button" variant="outline" size="sm" disabled={disabled} onClick={() => inputRef.current?.click()}>
+        <Button {...wiring} type="button" variant="outline" size="sm" onClick={() => inputRef.current?.click()}>
           {t('files:add.choose')}
         </Button>
         <span className="text-xs text-text-muted">{t('files:add.hint', { max: MAX_MB, count: FILES_PER_UPLOAD })}</span>
@@ -87,8 +89,7 @@ export function FilePicker({ files, onChange, onProblem, disabled = false }: Fil
                 <span className="shrink-0 text-xs tabular-nums text-text-muted">{t(`files:size.${size.unit}`, { value: size.value })}</span>
                 <button
                   type="button"
-                  disabled={disabled}
-                  onClick={() => onChange(files.filter((f) => f !== file))}
+                      onClick={() => onChange(files.filter((f) => f !== file))}
                   aria-label={t('files:add.takeOut', { name: file.name })}
                   className="rounded-sm p-0.5 text-text-muted hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
@@ -99,6 +100,11 @@ export function FilePicker({ files, onChange, onProblem, disabled = false }: Fil
           })}
         </ul>
       ) : null}
-    </>
+      {problem ? (
+        <p role="alert" className="text-sm text-danger">
+          {problem}
+        </p>
+      ) : null}
+    </div>
   );
 }

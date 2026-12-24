@@ -4,7 +4,7 @@ import { useQueryClient } from '@tanstack/react-query';
 
 import { firmFeeKeys, setFirmFees } from '../../shared/api/firm-fees.js';
 import { useFirmFeesTranslation } from '../../shared/i18n/index.js';
-import { Drawer, RecordForm, toast } from '../../shared/ui/index.js';
+import { Drawer, Form, toast } from '../../shared/ui/index.js';
 
 export interface FeeDrawerProps {
   firmId: string;
@@ -28,10 +28,10 @@ export function FeeDrawer({ firmId, rows, month, onClose }: FeeDrawerProps) {
       title={only ? only.company.name : t('firmFees:form.titleMany', { count: rows.length })}
       description={only || replaced === 0 ? t('firmFees:form.description') : t('firmFees:form.replaces', { count: replaced })}
     >
-      <RecordForm
+      <Form
         columns={1}
         schema={setFirmFeesBody}
-        initial={{
+        initialValues={{
           amount: only?.fee?.amount ?? '',
           frequency: (only?.fee?.frequency ?? 'monthly') as string,
           startMonth: only?.fee?.startMonth ?? month,
@@ -56,11 +56,11 @@ export function FeeDrawer({ firmId, rows, month, onClose }: FeeDrawerProps) {
           onClose();
         }}
         fields={[
-          { name: 'amount', label: t('firmFees:form.amount'), hint: t('firmFees:form.amountHint'), kind: 'money', required: true },
-          { name: 'frequency', label: t('firmFees:form.frequency'), kind: 'select', required: true, options: FIRM_FEE_FREQUENCIES.map((value) => ({ value, label: t(`firmFees:frequency.${value}`) })) },
-          { name: 'startMonth', label: t('firmFees:form.startMonth'), hint: t('firmFees:form.startMonthHint'), kind: 'month', required: true },
-          { name: 'endMonth', label: t('firmFees:form.endMonth'), hint: t('firmFees:form.endMonthHint'), kind: 'month' },
-          { name: 'description', label: t('firmFees:form.line'), hint: t('firmFees:form.lineHint'), kind: 'text', maxLength: FIRM_FEE_NOTE_MAX },
+          { name: 'amount', label: t('firmFees:form.amount'), hint: t('firmFees:form.amountHint'), type: 'money', required: true },
+          { name: 'frequency', label: t('firmFees:form.frequency'), type: 'select', required: true, options: FIRM_FEE_FREQUENCIES.map((value) => ({ value, label: t(`firmFees:frequency.${value}`) })) },
+          { name: 'startMonth', label: t('firmFees:form.startMonth'), hint: t('firmFees:form.startMonthHint'), type: 'month', required: true },
+          { name: 'endMonth', label: t('firmFees:form.endMonth'), hint: t('firmFees:form.endMonthHint'), type: 'month' },
+          { name: 'description', label: t('firmFees:form.line'), hint: t('firmFees:form.lineHint'), type: 'text', validation: { maxLength: FIRM_FEE_NOTE_MAX } },
         ]}
       />
     </Drawer>

@@ -10,7 +10,7 @@ import { blankToNull } from '../../shared/lib/blank-to-null.js';
 import { todayIso } from '../../shared/lib/dates.js';
 import { lotsBody } from '../../shared/lib/lots.js';
 import { formatQuantity } from '../../shared/lib/money.js';
-import { LineEditor, QuantityField, RecordForm } from '../../shared/ui/index.js';
+import { LineEditor, QuantityField, Form } from '../../shared/ui/index.js';
 
 type GoodsKind = JobGoodsBody['kind'];
 interface GoodsRow {
@@ -37,20 +37,20 @@ export function GoodsForm({ order: o, kind, onSubmit, onCancel }: { order: JobOr
   // Only our own goods sit in our stock, so only they have batches to choose; unused material comes back from the worker's store.
   const store = kind === 'return' ? o.awayGodownId : o.fromGodownId;
   return (
-    <RecordForm
+    <Form
       schema={jobGoodsBody}
-      initial={{ date: todayIso(), reference: '', note: '', lines: rows.length > 0 ? rows : [{ itemId: null, quantity: '', lots: [] } as GoodsRow] }}
+      initialValues={{ date: todayIso(), reference: '', note: '', lines: rows.length > 0 ? rows : [{ itemId: null, quantity: '', lots: [] } as GoodsRow] }}
       toBody={({ lines, ...v }) => ({ ...blankToNull(v), kind, lines: lines.map((l) => ({ itemId: l.itemId?.id ?? null, quantity: l.quantity || null, ...lotsBody(l.lots) })) })}
       submitLabel={kind === 'deliver' ? t('jobWork:step.received.deliver.action') : t(`jobWork:step.${o.side}.${kind}.action`)}
       onSubmit={onSubmit}
       onCancel={onCancel}
       fields={[
-        { name: 'date', label: t('jobWork:field.date'), kind: 'date', required: true },
-        { name: 'reference', label: t('jobWork:field.reference'), kind: 'text', maxLength: 40, hint: t('jobWork:step.referenceHint') },
-        { name: 'note', label: t('jobWork:field.note'), kind: 'text', maxLength: 300, wide: true },
+        { name: 'date', label: t('jobWork:field.date'), type: 'date', required: true },
+        { name: 'reference', label: t('jobWork:field.reference'), type: 'text', validation: { maxLength: 40 }, hint: t('jobWork:step.referenceHint') },
+        { name: 'note', label: t('jobWork:field.note'), type: 'text', validation: { maxLength: 300 }, wide: true },
       ]}
     >
-      {(values, set, errorOf) => (
+      {({ values, set, errorOf }) => (
         <LineEditor<GoodsRow>
           title={t('jobWork:field.goods')}
           path="lines"
@@ -78,7 +78,7 @@ export function GoodsForm({ order: o, kind, onSubmit, onCancel }: { order: JobOr
           ]}
         />
       )}
-    </RecordForm>
+    </Form>
   );
 }
 
@@ -102,9 +102,9 @@ export function JobFinishForm({ order: o, onSubmit, onCancel }: { order: JobOrde
   const seesCost = usePermission('accounting.view');
   const left = tidy(Number(o.quantity) - Number(o.finished));
   return (
-    <RecordForm
+    <Form
       schema={jobFinishBody}
-      initial={{ date: todayIso(), quantity: left, charge: '', reference: '', note: '', lots: [] as LotPick[], used: usedFor(o, left), own: [] as GoodsRow[] }}
+      initialValues={{ date: todayIso(), quantity: left, charge: '', reference: '', note: '', lots: [] as LotPick[], used: usedFor(o, left), own: [] as GoodsRow[] }}
       derive={(patch) => (patch.quantity === undefined ? patch : { ...patch, used: usedFor(o, patch.quantity) })}
       toBody={({ lots, used, own, charge, ...v }) => ({
         ...blankToNull(v),
@@ -118,14 +118,14 @@ export function JobFinishForm({ order: o, onSubmit, onCancel }: { order: JobOrde
       onSubmit={onSubmit}
       onCancel={onCancel}
       fields={[
-        { name: 'date', label: t('jobWork:field.date'), kind: 'date', required: true },
-        { name: 'quantity', label: t('jobWork:finish.good'), kind: 'quantity', required: true },
-        { name: 'charge', label: t('jobWork:field.charge'), kind: 'money', hint: t(`jobWork:finish.chargeHint.${o.side}`), show: () => seesCost },
-        { name: 'reference', label: t('jobWork:field.reference'), kind: 'text', maxLength: 40, hint: t('jobWork:step.referenceHint') },
-        { name: 'note', label: t('jobWork:field.note'), kind: 'text', maxLength: 300, wide: true },
+        { name: 'date', label: t('jobWork:field.date'), type: 'date', required: true },
+        { name: 'quantity', label: t('jobWork:finish.good'), type: 'quantity', required: true },
+        { name: 'charge', label: t('jobWork:field.charge'), type: 'money', hint: t(`jobWork:finish.chargeHint.${o.side}`), show: () => seesCost },
+        { name: 'reference', label: t('jobWork:field.reference'), type: 'text', validation: { maxLength: 40 }, hint: t('jobWork:step.referenceHint') },
+        { name: 'note', label: t('jobWork:field.note'), type: 'text', validation: { maxLength: 300 }, wide: true },
       ]}
     >
-      {(values, set, errorOf) => (
+      {({ values, set, errorOf }) => (
         <div className="flex flex-col gap-6">
           {o.side === 'sent' ? <LotPicker item={o.tracking === 'none' ? null : o.item} quantity={values.quantity} direction="in" value={values.lots} onChange={(lots) => set({ lots })} /> : null}
           <section className="flex flex-col gap-3" aria-label={t('jobWork:finish.used')}>
@@ -179,6 +179,6 @@ export function JobFinishForm({ order: o, onSubmit, onCancel }: { order: JobOrde
           ) : null}
         </div>
       )}
-    </RecordForm>
+    </Form>
   );
 }

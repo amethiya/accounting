@@ -9,7 +9,7 @@ import { useModuleMutation, useModuleQuery } from '../../shared/hooks/useModuleD
 import { usePayrollTranslation } from '../../shared/i18n/index.js';
 import { formatMonth, todayIso } from '../../shared/lib/dates.js';
 import { formatMoney } from '../../shared/lib/money.js';
-import { ApiErrorState, Button, Can, Drawer, PlainTable, RecordForm, StatusChip, col } from '../../shared/ui/index.js';
+import { ApiErrorState, Button, Can, Drawer, PlainTable, Form, StatusChip, col } from '../../shared/ui/index.js';
 
 /** `/payroll/runs`: one line per month. */
 export function PayRunsPage() {
@@ -44,14 +44,14 @@ export function PayRunsPage() {
         ]}
       />
       <Drawer open={starting} onOpenChange={setStarting} size="sm" title={t('payroll:runs.new')}>
-        <RecordForm
+        <Form
           columns={1}
           schema={payrollRunBody}
-          initial={{ month: todayIso().slice(0, 7) }}
+          initialValues={{ month: todayIso().slice(0, 7) }}
           submitLabel={t('payroll:runs.new')}
           onCancel={() => setStarting(false)}
           onSubmit={async (body) => navigate(`/payroll/runs/${(await create.mutateAsync(body)).id}`)}
-          fields={[{ name: 'month', label: t('payroll:field.month'), kind: 'month', required: true }]}
+          fields={[{ name: 'month', label: t('payroll:field.month'), type: 'month', required: true }]}
         />
       </Drawer>
     </div>

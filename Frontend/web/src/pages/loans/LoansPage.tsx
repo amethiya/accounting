@@ -16,7 +16,7 @@ import { usePermission } from '../../shared/hooks/usePermission.js';
 import { useLoansTranslation } from '../../shared/i18n/index.js';
 import { formatDate, todayIso } from '../../shared/lib/dates.js';
 import { formatMoney } from '../../shared/lib/money.js';
-import { Button, Can, Drawer, RecordForm, RecordTable, SegmentedControl, StatCard, StatusChip, col, toast } from '../../shared/ui/index.js';
+import { Button, Can, Drawer, Form, RecordTable, SegmentedControl, StatCard, StatusChip, col, toast } from '../../shared/ui/index.js';
 
 /** `/loans/list`: every loan with what is left to pay and the next instalment. */
 export function LoansPage() {
@@ -76,9 +76,9 @@ export function LoansPage() {
         ]}
       />
       <Drawer open={adding} onOpenChange={setAdding} size="lg" title={t('loans:list.new')}>
-        <RecordForm
+        <Form
           schema={loanBody}
-          initial={{
+          initialValues={{
             name: '',
             kind: 'business' as string,
             lenderId: null as PartyOption | null,
@@ -103,34 +103,34 @@ export function LoansPage() {
             navigate(`/loans/list/${created.id}`);
           }}
           fields={[
-            { name: 'name', label: t('loans:field.name'), kind: 'text', required: true, maxLength: 120 },
-            { name: 'kind', label: t('loans:field.kind'), kind: 'select', required: true, options: (['business', 'personal'] as const).map((v) => ({ value: v, label: t(`loans:kind.${v}`) })) },
-            { name: 'principal', label: t('loans:field.principal'), kind: 'money', required: true, hint: t('loans:hint.principal') },
-            { name: 'annualRate', label: t('loans:field.annualRate'), kind: 'rate', required: true },
-            { name: 'months', label: t('loans:field.months'), kind: 'integer', required: true, maxLength: 3 },
-            { name: 'emi', label: t('loans:field.emi'), kind: 'money', hint: t('loans:hint.emi') },
-            { name: 'startDate', label: t('loans:field.startDate'), kind: 'date', required: true },
-            { name: 'firstDueDate', label: t('loans:field.firstDueDate'), kind: 'date', required: true },
-            { name: 'lenderId', label: t('loans:field.lender'), kind: 'custom', render: (value, onChange) => <PartySelect value={value as PartyOption | null} onChange={onChange} /> },
-            { name: 'accountNumber', label: t('loans:field.accountNumber'), kind: 'text', maxLength: 60 },
+            { name: 'name', label: t('loans:field.name'), type: 'text', required: true, validation: { maxLength: 120 } },
+            { name: 'kind', label: t('loans:field.kind'), type: 'select', required: true, options: (['business', 'personal'] as const).map((v) => ({ value: v, label: t(`loans:kind.${v}`) })) },
+            { name: 'principal', label: t('loans:field.principal'), type: 'money', required: true, hint: t('loans:hint.principal') },
+            { name: 'annualRate', label: t('loans:field.annualRate'), type: 'percent', required: true },
+            { name: 'months', label: t('loans:field.months'), type: 'number', required: true, validation: { maxLength: 3 } },
+            { name: 'emi', label: t('loans:field.emi'), type: 'money', hint: t('loans:hint.emi') },
+            { name: 'startDate', label: t('loans:field.startDate'), type: 'date', required: true },
+            { name: 'firstDueDate', label: t('loans:field.firstDueDate'), type: 'date', required: true },
+            { name: 'lenderId', label: t('loans:field.lender'), type: 'custom', render: ({ value, onChange }) => <PartySelect value={value as PartyOption | null} onChange={onChange} /> },
+            { name: 'accountNumber', label: t('loans:field.accountNumber'), type: 'text', validation: { maxLength: 60 } },
             {
               name: 'receivedInLedgerId',
               label: t('loans:field.receivedIn'),
-              kind: 'custom',
+              type: 'custom',
               hint: t('loans:hint.receivedIn'),
               show: (v) => canPost && v.kind === 'business',
-              render: (value, onChange) => <CashBankSelect optional value={value as string} onChange={onChange} />,
+              render: ({ value, onChange }) => <CashBankSelect optional value={value as string} onChange={onChange} />,
             },
             {
               name: 'ledgerId',
               label: t('loans:field.ledger'),
-              kind: 'custom',
+              type: 'custom',
               hint: t('loans:hint.ledger'),
               show: (v) => v.kind === 'business',
-              render: (value, onChange) => <LedgerCombobox clearable value={value as LedgerOption | null} onChange={onChange} />,
+              render: ({ value, onChange }) => <LedgerCombobox clearable value={value as LedgerOption | null} onChange={onChange} />,
             },
-            { name: 'secured', label: t('loans:field.secured'), kind: 'checkbox', show: (v) => v.kind === 'business' },
-            { name: 'notes', label: t('loans:field.notes'), kind: 'textarea' },
+            { name: 'secured', label: t('loans:field.secured'), type: 'checkbox', show: (v) => v.kind === 'business' },
+            { name: 'notes', label: t('loans:field.notes'), type: 'textarea' },
           ]}
         />
       </Drawer>

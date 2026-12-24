@@ -3,7 +3,7 @@ import type { PracticeGstAnnualResponse, PracticeGstAnnualRow } from '@books/sha
 
 import { useSaveGstAnnualReturn } from '../../../entities/gst/index.js';
 import { useGstTranslation } from '../../../shared/i18n/index.js';
-import { Drawer, RecordForm, toast } from '../../../shared/ui/index.js';
+import { Drawer, Form, toast } from '../../../shared/ui/index.js';
 
 export interface AnnualReturnDrawerProps {
   row: PracticeGstAnnualRow;
@@ -23,10 +23,10 @@ export function AnnualReturnDrawer({ row, fy, yearLabel, can, onClose }: AnnualR
 
   return (
     <Drawer open onOpenChange={(open) => !open && !save.isPending && onClose()} title={row.company.name} description={t('gst:annual.form.description', { year: yearLabel })}>
-      <RecordForm
+      <Form
         columns={1}
         schema={saveGstAnnualReturnBody}
-        initial={{ ...record, need: record.need as string, status: record.status as string, filedOn: record.filedOn ?? '', arn: record.arn ?? '', note: record.note ?? '', expectedVersion: version }}
+        initialValues={{ ...record, need: record.need as string, status: record.status as string, filedOn: record.filedOn ?? '', arn: record.arn ?? '', note: record.note ?? '', expectedVersion: version }}
         onCancel={onClose}
         onSubmit={async (body) => {
           await save.mutateAsync(body);
@@ -38,20 +38,20 @@ export function AnnualReturnDrawer({ row, fy, yearLabel, can, onClose }: AnnualR
             name: 'need',
             label: t('gst:annual.form.need'),
             hint: t('gst:annual.form.needHint'),
-            kind: 'select',
+            type: 'select',
             options: GST_ANNUAL_NEEDS.map((value) => ({ value, label: t(`gst:annual.form.needs.${value}`) })),
           },
           {
             name: 'status',
             label: t('gst:annual.form.status'),
-            kind: 'select',
+            type: 'select',
             options: statuses.map((value) => ({ value, label: t(`gst:annual.status.${value}`) })),
             ...(can.file ? {} : { hint: t('gst:annual.form.fileHint') }),
           },
-          { name: 'filedOn', label: t('gst:annual.form.filedOn'), kind: 'date', required: true, show: isFiled },
-          { name: 'arn', label: t('gst:annual.form.arn'), hint: t('gst:annual.form.arnHint'), kind: 'text', maxLength: 15, show: isFiled },
-          { name: 'reconciliationFiled', label: t('gst:annual.form.reconciliation'), kind: 'checkbox', show: isFiled },
-          { name: 'note', label: t('gst:annual.form.note'), kind: 'textarea', maxLength: GST_RETURN_NOTE_MAX },
+          { name: 'filedOn', label: t('gst:annual.form.filedOn'), type: 'date', required: true, show: isFiled },
+          { name: 'arn', label: t('gst:annual.form.arn'), hint: t('gst:annual.form.arnHint'), type: 'text', validation: { maxLength: 15 }, show: isFiled },
+          { name: 'reconciliationFiled', label: t('gst:annual.form.reconciliation'), type: 'checkbox', show: isFiled },
+          { name: 'note', label: t('gst:annual.form.note'), type: 'textarea', validation: { maxLength: GST_RETURN_NOTE_MAX } },
         ]}
       />
     </Drawer>

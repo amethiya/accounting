@@ -1,7 +1,7 @@
 import { REMINDER_BODY_MAX, REMINDER_SUBJECT_MAX } from '@books/shared';
 import type { LocaleCode } from '@books/shared';
 import { useMutation } from '@tanstack/react-query';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 
 import { useInvalidatePaymentTracking, useReminderTemplate } from '../../../entities/payment-tracking/index.js';
 import { putReminderTemplate, resetReminderTemplate } from '../../../shared/api/paymentTracking.js';
@@ -12,14 +12,11 @@ import {
   Dialog,
   DialogContent,
   DialogDescription,
-  DialogFooter,
   DialogHeader,
   DialogTitle,
-  FormField,
-  Input,
+  Form,
   SegmentedControl,
   Skeleton,
-  Textarea,
   toast,
 } from '../../../shared/ui/index.js';
 
@@ -37,35 +34,24 @@ export function ReminderTemplateDialog({ open, onOpenChange }: ReminderTemplateD
   const invalidate = useInvalidatePaymentTracking();
   const [locale, setLocale] = useState<LocaleCode>(i18n.language === 'hi' ? 'hi' : 'en');
   const template = useReminderTemplate(locale, open);
-  const [subject, setSubject] = useState('');
-  const [body, setBody] = useState('');
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (template.data) {
-      setSubject(template.data.subject);
-      setBody(template.data.body);
-      setError(null);
-    }
-  }, [template.data]);
-
-  const save = useMutation({ mutationFn: () => putReminderTemplate({ locale, subject: subject.trim(), body: body.trim() }) });
+  const save = useMutation({ mutationFn: (words: { subject: string; body: string }) => putReminderTemplate({ locale, ...words }) });
   const reset = useMutation({ mutationFn: () => resetReminderTemplate(locale) });
   const busy = save.isPending || reset.isPending;
-  const valid = subject.trim() !== '' && body.trim() !== '';
 
-  async function run(kind: 'save' | 'reset') {
-    setError(null);
-    try {
-      if (kind === 'save') await save.mutateAsync();
-      else await reset.mutateAsync();
-    } catch (e) {
-      setError(translateApiError(e));
-      return;
-    }
-    toast({ tone: 'success', title: kind === 'save' ? t('reminders.template.saved') : t('reminders.template.resetDone') });
+  async function refresh(message: string) {
+    toast({ tone: 'success', title: message });
     await invalidate();
     await template.refetch();
+  }
+
+  async function restoreStandardWords() {
+    try {
+      await reset.mutateAsync();
+    } catch (e) {
+      toast({ tone: 'danger', title: translateApiError(e) });
+      return;
+    }
+    await refresh(t('reminders.template.resetDone'));
   }
 
   return (
@@ -90,33 +76,44 @@ export function ReminderTemplateDialog({ open, onOpenChange }: ReminderTemplateD
           ) : template.error ? (
             <Alert tone="danger" title={translateApiError(template.error)} />
           ) : template.data ? (
-            <>
-              {template.data.isDefault ? <Alert tone="info" title={t('reminders.template.isDefault')} /> : null}
-              <FormField label={t('reminders.template.subject')} required>
-                <Input value={subject} maxLength={REMINDER_SUBJECT_MAX} onChange={(e) => setSubject(e.target.value)} />
-              </FormField>
-              <FormField
-                label={t('reminders.template.body')}
-                required
-                hint={t('reminders.template.placeholders', { list: template.data.placeholders.map((p) => `{{${p}}}`).join(', ') })}
-              >
-                <Textarea rows={8} value={body} maxLength={REMINDER_BODY_MAX} onChange={(e) => setBody(e.target.value)} />
-              </FormField>
-            </>
+            <Form
+              // Another language, or newly saved words, start the form afresh.
+              key={`${locale}:${template.data.subject}:${template.data.body}`}
+              columns={1}
+              initialValues={{ subject: template.data.subject, body: template.data.body }}
+              onSubmit={async (_, { values }) => {
+                await save.mutateAsync({ subject: values.subject.trim(), body: values.body.trim() });
+                await refresh(t('reminders.template.saved'));
+              }}
+              notice={template.data.isDefault ? <Alert tone="info" title={t('reminders.template.isDefault')} /> : null}
+              fields={[
+                { name: 'subject', type: 'text', label: t('reminders.template.subject'), required: true, validation: { maxLength: REMINDER_SUBJECT_MAX } },
+                {
+                  name: 'body',
+                  type: 'textarea',
+                  rows: 8,
+                  label: t('reminders.template.body'),
+                  hint: t('reminders.template.placeholders', { list: template.data.placeholders.map((p) => `{{${p}}}`).join(', ') }),
+                  required: true,
+                  validation: { maxLength: REMINDER_BODY_MAX },
+                },
+              ]}
+              actions={() => (
+                <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+                  <Button type="button" variant="ghost" disabled={busy || template.data.isDefault} onClick={() => void restoreStandardWords()}>
+                    {t('reminders.template.reset')}
+                  </Button>
+                  <Button type="button" variant="secondary" disabled={busy} onClick={() => onOpenChange(false)}>
+                    {t('reminders.template.cancel')}
+                  </Button>
+                  <Button type="submit" disabled={busy}>
+                    {t('reminders.template.save')}
+                  </Button>
+                </div>
+              )}
+            />
           ) : null}
-          {error ? <Alert tone="danger" title={error} /> : null}
         </div>
-        <DialogFooter>
-          <Button type="button" variant="ghost" disabled={busy || !template.data || template.data.isDefault} onClick={() => void run('reset')}>
-            {t('reminders.template.reset')}
-          </Button>
-          <Button type="button" variant="secondary" disabled={busy} onClick={() => onOpenChange(false)}>
-            {t('reminders.template.cancel')}
-          </Button>
-          <Button type="button" disabled={busy || !valid || !template.data} onClick={() => void run('save')}>
-            {t('reminders.template.save')}
-          </Button>
-        </DialogFooter>
       </DialogContent>
     </Dialog>
   );

@@ -125,6 +125,7 @@
     "public": "Customers can choose this plan themselves",
     "publicHint": "Otherwise only your team can give it.",
     "sortOrder": "Position in the list",
+    "featuresLabel": "Features",
     "featuresTitle": "What is included",
     "featuresHint": "Without a feature, customers can still read and export old records, but can't add or change them.",
     "comingSoon": "Not built yet",

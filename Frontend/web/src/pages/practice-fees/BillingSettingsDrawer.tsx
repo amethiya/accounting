@@ -5,7 +5,7 @@ import { useState } from 'react';
 
 import { firmFeeKeys, getFirmFeeOptions, saveFirmFeeSettings } from '../../shared/api/firm-fees.js';
 import { useFirmFeesTranslation } from '../../shared/i18n/index.js';
-import { Alert, ApiErrorState, Combobox, Drawer, RecordForm, toast } from '../../shared/ui/index.js';
+import { Alert, ApiErrorState, Combobox, Drawer, Form, toast } from '../../shared/ui/index.js';
 
 export interface BillingSettingsDrawerProps {
   firmId: string;
@@ -31,10 +31,10 @@ export function BillingSettingsDrawer({ firmId, settings, onClose }: BillingSett
       {options.isError ? (
         <ApiErrorState error={options.error} onRetry={() => void options.refetch()} what={t('firmFees:settings.title')} />
       ) : (
-        <RecordForm
+        <Form
           columns={1}
           schema={saveFirmFeeSettingsBody}
-          initial={{ companyId: settings?.company.id ?? null, itemId: settings?.item.id ?? null, version: settings?.version ?? 0 }}
+          initialValues={{ companyId: settings?.company.id ?? null, itemId: settings?.item.id ?? null, version: settings?.version ?? 0 }}
           derive={(patch) => ('companyId' in patch ? { ...patch, itemId: null } : patch)}
           onCancel={onClose}
           onSubmit={async (body) => {
@@ -49,8 +49,8 @@ export function BillingSettingsDrawer({ firmId, settings, onClose }: BillingSett
               label: t('firmFees:settings.company'),
               hint: t('firmFees:settings.companyHint'),
               required: true,
-              kind: 'custom',
-              render: (value, onChange) => (
+              type: 'custom',
+              render: ({ value, onChange }) => (
                 <Combobox
                   options={pick(options.data?.companies)}
                   value={value as string | null}
@@ -68,13 +68,13 @@ export function BillingSettingsDrawer({ firmId, settings, onClose }: BillingSett
               hint: t('firmFees:settings.serviceHint'),
               required: true,
               disabled: companyId === null,
-              kind: 'custom',
-              render: (value, onChange) => <Combobox options={pick(options.data?.services)} value={value as string | null} loading={options.isFetching} disabled={companyId === null} onValueChange={onChange} />,
+              type: 'custom',
+              render: ({ value, onChange }) => <Combobox options={pick(options.data?.services)} value={value as string | null} loading={options.isFetching} disabled={companyId === null} onValueChange={onChange} />,
             },
           ]}
         >
           {() => (noServices ? <Alert tone="warning" title={t('firmFees:settings.noServices')} description={t('firmFees:settings.noServicesHint')} /> : null)}
-        </RecordForm>
+        </Form>
       )}
     </Drawer>
   );

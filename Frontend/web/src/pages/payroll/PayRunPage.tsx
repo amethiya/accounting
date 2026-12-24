@@ -10,7 +10,7 @@ import { useModuleMutation, useModuleQuery } from '../../shared/hooks/useModuleD
 import { translateApiError, usePayrollTranslation } from '../../shared/i18n/index.js';
 import { formatDate, formatMonth, todayIso } from '../../shared/lib/dates.js';
 import { formatMoney } from '../../shared/lib/money.js';
-import { ApiErrorState, BackLink, Button, Can, ConfirmAction, Drawer, PlainTable, ReasonAction, RecordForm, SectionCard, Skeleton, StatCard, StatusChip, VoucherLink, col, toast } from '../../shared/ui/index.js';
+import { ApiErrorState, BackLink, Button, Can, ConfirmAction, Drawer, PlainTable, ReasonAction, Form, SectionCard, Skeleton, StatCard, StatusChip, VoucherLink, col, toast } from '../../shared/ui/index.js';
 
 type Due = PayrollRunDetail['dues'][number];
 
@@ -143,10 +143,10 @@ export function PayRunPage() {
 
       <Drawer open={slip !== null} onOpenChange={(o) => (o ? undefined : setSlip(null))} title={slip?.employee.name ?? ''}>
         {slip ? (
-          <RecordForm
+          <Form
             columns={1}
             schema={payslipUpdateBody}
-            initial={{
+            initialValues={{
               unpaidDays: slip.unpaidDays,
               extraPay: slip.extraPay,
               extraNote: slip.extraNote ?? '',
@@ -163,23 +163,23 @@ export function PayRunPage() {
               setSlip(null);
             }}
             fields={[
-              { name: 'unpaidDays', label: t('payroll:slip.unpaidDays'), kind: 'text', maxLength: 4 },
-              { name: 'extraPay', label: t('payroll:slip.extraPay'), kind: 'money', hint: t('payroll:slip.extraHint') },
-              { name: 'extraNote', label: t('payroll:slip.extraNote'), kind: 'text', maxLength: 120, show: (v) => Number(v.extraPay) > 0 },
-              { name: 'professionalTax', label: t('payroll:slip.professionalTax'), kind: 'money' },
-              { name: 'incomeTax', label: t('payroll:slip.incomeTax'), kind: 'money' },
-              { name: 'otherDeduction', label: t('payroll:slip.otherDeduction'), kind: 'money', hint: t('payroll:slip.deductionHint') },
-              { name: 'deductionNote', label: t('payroll:slip.deductionNote'), kind: 'text', maxLength: 120, show: (v) => Number(v.otherDeduction) > 0 },
+              { name: 'unpaidDays', label: t('payroll:slip.unpaidDays'), type: 'text', validation: { maxLength: 4 } },
+              { name: 'extraPay', label: t('payroll:slip.extraPay'), type: 'money', hint: t('payroll:slip.extraHint') },
+              { name: 'extraNote', label: t('payroll:slip.extraNote'), type: 'text', validation: { maxLength: 120 }, show: (v) => Number(v.extraPay) > 0 },
+              { name: 'professionalTax', label: t('payroll:slip.professionalTax'), type: 'money' },
+              { name: 'incomeTax', label: t('payroll:slip.incomeTax'), type: 'money' },
+              { name: 'otherDeduction', label: t('payroll:slip.otherDeduction'), type: 'money', hint: t('payroll:slip.deductionHint') },
+              { name: 'deductionNote', label: t('payroll:slip.deductionNote'), type: 'text', validation: { maxLength: 120 }, show: (v) => Number(v.otherDeduction) > 0 },
             ]}
           />
         ) : null}
       </Drawer>
       <Drawer open={due !== null} onOpenChange={(o) => (o ? undefined : setDue(null))} title={t('payroll:pay.title')} {...(due ? { description: `${t(`payroll:due.${due.what}`)}: ${formatMoney(due.amount)}` } : {})}>
         {due ? (
-          <RecordForm
+          <Form
             columns={1}
             schema={payrollPaymentBody}
-            initial={{ what: due.what as string, date: todayIso(), paidFromLedgerId: '', reference: '', version: run.version }}
+            initialValues={{ what: due.what as string, date: todayIso(), paidFromLedgerId: '', reference: '', version: run.version }}
             submitLabel={t('payroll:pay.action')}
             onCancel={() => setDue(null)}
             onSubmit={async (body) => {
@@ -188,9 +188,9 @@ export function PayRunPage() {
               setDue(null);
             }}
             fields={[
-              { name: 'date', label: t('payroll:pay.date'), kind: 'date', required: true },
-              { name: 'paidFromLedgerId', label: t('payroll:pay.from'), kind: 'custom', required: true, render: (value, onChange) => <CashBankSelect value={value as string} onChange={onChange} /> },
-              { name: 'reference', label: t('payroll:pay.reference'), kind: 'text', maxLength: 60 },
+              { name: 'date', label: t('payroll:pay.date'), type: 'date', required: true },
+              { name: 'paidFromLedgerId', label: t('payroll:pay.from'), type: 'custom', required: true, render: ({ value, onChange }) => <CashBankSelect value={value as string} onChange={onChange} /> },
+              { name: 'reference', label: t('payroll:pay.reference'), type: 'text', validation: { maxLength: 60 } },
             ]}
           />
         ) : null}

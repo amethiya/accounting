@@ -1,32 +1,14 @@
 import type { Gstr3bView } from '@books/shared';
 import { periodRange } from '@books/shared';
 import { BookOpenCheck } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 
 import { useVoucherOutcome } from './useVoucherOutcome.js';
 import { useCreateGstVoucher } from '../../../entities/gst/index.js';
 import { useAllPermissions } from '../../../shared/hooks/useAllPermissions.js';
 import { useGstTranslation } from '../../../shared/i18n/index.js';
 import { formatMoney, sumMoney } from '../../../shared/lib/money.js';
-import {
-  Alert,
-  Button,
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  FormField,
-  Input,
-  Table,
-  TableBody,
-  TableCell,
-  TableColumn,
-  TableFooter,
-  TableHeader,
-  TableRow,
-} from '../../../shared/ui/index.js';
+import { Alert, Button, FormDialog, Table, TableBody, TableCell, TableColumn, TableFooter, TableHeader, TableRow } from '../../../shared/ui/index.js';
 import type { PlannedLineKind } from '../model/setoffPlan.js';
 import { planSetoffLines } from '../model/setoffPlan.js';
 
@@ -46,20 +28,15 @@ export function CreateSetoffAction({ view, period }: CreateSetoffActionProps) {
   const mutation = useCreateGstVoucher(period);
   const end = periodRange(period).to;
   const [open, setOpen] = useState(false);
-  const [date, setDate] = useState(end);
   const lines = useMemo(() => (view ? planSetoffLines(view.t61) : []), [view]);
   const debit = sumMoney(lines.map((l) => l.debit));
   const credit = sumMoney(lines.map((l) => l.credit));
 
-  useEffect(() => {
-    if (open) setDate(end);
-  }, [open, end]);
-
   if (!allowed) return null;
 
-  async function create() {
+  async function create(date: string) {
     try {
-      const result = await mutation.mutateAsync({ kind: 'setoff', ...(date ? { date } : {}) });
+      const result = await mutation.mutateAsync({ kind: 'setoff', date });
       setOpen(false);
       outcome.created(result.voucherId, result.warnings);
     } catch (error) {
@@ -78,13 +55,20 @@ export function CreateSetoffAction({ view, period }: CreateSetoffActionProps) {
         <BookOpenCheck aria-hidden="true" className="size-4" />
         {t('gst:vouchers.setoff.button')}
       </Button>
-      <Dialog open={open} onOpenChange={(next) => !mutation.isPending && setOpen(next)}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>{t('gst:vouchers.setoff.title')}</DialogTitle>
-            <DialogDescription>{t('gst:vouchers.setoff.description')}</DialogDescription>
-          </DialogHeader>
-          <div className="flex flex-col gap-4">
+      <FormDialog
+        open={open}
+        onClose={() => setOpen(false)}
+        title={t('gst:vouchers.setoff.title')}
+        description={t('gst:vouchers.setoff.description')}
+        submitLabel={t('gst:vouchers.setoff.confirm')}
+        initialValues={{ date: end }}
+        onSubmit={(_, { values }) => create(values.date)}
+        // Nothing to set off: nothing to create.
+        {...(lines.length === 0 ? { actions: false } : {})}
+        fields={[{ name: 'date', type: 'date', label: t('gst:vouchers.date'), hint: t('gst:vouchers.setoff.dateHint'), required: true }]}
+      >
+        {() => (
+          <>
             {lines.length === 0 ? (
               <Alert tone="info" title={t('gst:vouchers.setoff.nothing')} />
             ) : (
@@ -115,21 +99,10 @@ export function CreateSetoffAction({ view, period }: CreateSetoffActionProps) {
                 </TableFooter>
               </Table>
             )}
-            <FormField label={t('gst:vouchers.date')} required hint={t('gst:vouchers.setoff.dateHint')}>
-              <Input type="date" value={date} onChange={(e) => setDate(e.target.value)} disabled={mutation.isPending} />
-            </FormField>
             <p className="text-sm text-text-muted">{t('gst:vouchers.draftNote')}</p>
-          </div>
-          <DialogFooter>
-            <Button type="button" variant="secondary" onClick={() => setOpen(false)} disabled={mutation.isPending}>
-              {t('common:actions.cancel')}
-            </Button>
-            <Button type="button" loading={mutation.isPending} disabled={lines.length === 0 || !date} onClick={() => void create()}>
-              {t('gst:vouchers.setoff.confirm')}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+          </>
+        )}
+      </FormDialog>
     </>
   );
 }

@@ -6,7 +6,7 @@ import { z } from 'zod';
 import { caBalanceSheetKeys, saveCaNote } from '../../shared/api/caBalanceSheet.js';
 import { useCompanyKey } from '../../shared/hooks/useCompanyKey.js';
 import { useAppTranslation } from '../../shared/i18n/index.js';
-import { Drawer, RecordForm, toast } from '../../shared/ui/index.js';
+import { Drawer, Form, toast } from '../../shared/ui/index.js';
 
 type Texts = Record<CaFormatTextKey, string>;
 const text = z.string().trim().max(CA_FORMAT_TEXT_MAX, VALIDATION_CODES.TOO_LONG);
@@ -28,10 +28,10 @@ export function WrittenNotesDrawer({ data, onClose }: { data: CaBalanceSheetResp
       title={t('caFormat.write.title')}
       description={t('caFormat.write.description', { year: data.financialYear.label })}
     >
-      <RecordForm<Texts, Texts>
+      <Form<Texts, Texts>
         columns={1}
         schema={schema}
-        initial={initial}
+        initialValues={initial}
         toBody={(v) => v}
         onCancel={onClose}
         onSubmit={async (body) => {
@@ -52,8 +52,8 @@ export function WrittenNotesDrawer({ data, onClose }: { data: CaBalanceSheetResp
             name: key,
             label: t(`caFormat.text.${key}`),
             hint: from ? t('caFormat.carried', { year: from }) : t(`caFormat.write.hint.${key}`),
-            kind: 'textarea' as const,
-            maxLength: CA_FORMAT_TEXT_MAX,
+            type: 'textarea' as const,
+            validation: { maxLength: CA_FORMAT_TEXT_MAX },
           };
         })}
       />

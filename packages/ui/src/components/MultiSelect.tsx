@@ -95,6 +95,7 @@ export function MultiSelect({ options, value, onValueChange, addLabel, id, disab
             type="button"
             id={id}
             disabled={disabled}
+            aria-describedby={aria['aria-describedby']}
             aria-haspopup="listbox"
             aria-expanded={open}
             aria-controls={open ? listId : undefined}

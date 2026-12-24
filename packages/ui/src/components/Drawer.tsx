@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 import { SheetOverlay } from './Sheet.js';
 import { cn } from '../lib/cn.js';
 import { POPUP_MOTION, SHEET_MOTION } from '../lib/motionClasses.js';
+import { WindowRoot } from '../lib/WindowRoot.js';
 import { useUiText } from '../text/useUiText.js';
 
 export type DrawerSize = 'sm' | 'md' | 'lg' | 'xl';
@@ -34,7 +35,7 @@ export interface DrawerProps {
 export function Drawer({ open, onOpenChange, title, description, size = 'md', placement = 'center', footer, className, children }: DrawerProps) {
   const text = useUiText();
   return (
-    <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
+    <WindowRoot open={open} onOpenChange={onOpenChange}>
       <DialogPrimitive.Portal>
         <SheetOverlay />
         <DialogPrimitive.Content
@@ -66,6 +67,6 @@ export function Drawer({ open, onOpenChange, title, description, size = 'md', pl
           {footer ? <div className="border-t border-border bg-surface-elevated sm:rounded-b-xl">{footer}</div> : null}
         </DialogPrimitive.Content>
       </DialogPrimitive.Portal>
-    </DialogPrimitive.Root>
+    </WindowRoot>
   );
 }

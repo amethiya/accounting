@@ -35,7 +35,7 @@ export function ledgerGroupUpdatePayload(values: LedgerGroupFormValues): UpdateL
   return updateLedgerGroupBody.parse(toPayload(values, 'edit'));
 }
 
-/** Mirrors `createLedgerGroupBody`/`updateLedgerGroupBody`. The cycle rule (a group can't be its own or a descendant's parent) is enforced by the parent `Combobox`'s option list, not here — the same-nature/cycle checks the server still runs land on the banner via `applyApiError` on a 409. */
+/** Mirrors `createLedgerGroupBody`/`updateLedgerGroupBody`. The cycle rule (a group can't be its own or a descendant's parent) is enforced by the parent `Combobox`'s option list, not here — the same-nature/cycle checks the server still runs land on the form's banner on a 409. */
 export function buildLedgerGroupFormSchema(mode: 'create' | 'edit') {
   return z
     .object({

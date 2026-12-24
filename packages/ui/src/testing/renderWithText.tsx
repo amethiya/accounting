@@ -72,6 +72,20 @@ export const ENGLISH_TEXT: UiText = {
     pickEnd: 'Now pick the last day.',
   },
   guide: { steps: 'Steps', tips: 'Tips', related: 'Related features' },
+  form: {
+    save: 'Save',
+    cancel: 'Cancel',
+    discard: 'Discard',
+    discardTitle: 'Discard changes?',
+    discardBody: 'You have unsaved changes.',
+    checkFields: 'Please check these fields',
+    optionsFailed: 'The list could not be loaded.',
+    tryAgain: 'Try again',
+    showPassword: 'Show what you typed',
+    hidePassword: 'Hide what you typed',
+    chooseFile: 'Choose file',
+    chooseFiles: 'Choose files',
+  },
 };
 
 /** `render`, inside the text provider every portal mounts. Without it, components show their key paths on purpose. */

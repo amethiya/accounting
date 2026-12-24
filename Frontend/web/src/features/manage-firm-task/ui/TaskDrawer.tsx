@@ -1,30 +1,17 @@
 import { TASK_NOTES_MAX, TASK_PRIORITIES, TASK_STATUSES, TASK_TITLE_MAX, TASK_TITLE_MIN } from '@books/shared';
-import type { TaskPriority, TaskStatus, TaskView } from '@books/shared';
+import type { TaskView } from '@books/shared';
 import { useState } from 'react';
 
+import { AssigneePicker } from './AssigneePicker.js';
 import { TaskDiscussion } from './TaskDiscussion.js';
 import { ClientPicker } from '../../../entities/engagement/index.js';
 import type { PickedClient } from '../../../entities/engagement/index.js';
-import { taskPeriodLabel, useTask, useTaskFirmId, useTaskPeople } from '../../../entities/firm-task/index.js';
+import { taskPeriodLabel, useTask, useTaskFirmId } from '../../../entities/firm-task/index.js';
 import { ApiError } from '../../../shared/api/client.js';
 import { translateApiError, useTasksTranslation } from '../../../shared/i18n/index.js';
-import { formatDateTime, isIsoDate, todayIso } from '../../../shared/lib/dates.js';
+import { formatDateTime, todayIso } from '../../../shared/lib/dates.js';
 import { useSessionStore } from '../../../shared/model/session.store.js';
-import {
-  Alert,
-  ApiErrorState,
-  Button,
-  Combobox,
-  ConfirmDialog,
-  Drawer,
-  FormField,
-  Input,
-  SegmentedControl,
-  Select,
-  Skeleton,
-  Textarea,
-  toast,
-} from '../../../shared/ui/index.js';
+import { ApiErrorState, Button, ConfirmDialog, Drawer, Form, FormActions, Skeleton, toast } from '../../../shared/ui/index.js';
 import { useTaskMutations } from '../model/useTaskMutations.js';
 import type { TaskPatch } from '../model/useTaskMutations.js';
 
@@ -70,64 +57,43 @@ interface TaskFormProps {
 }
 
 function TaskForm({ task, initialClient, canAssign, onClose }: TaskFormProps) {
-  const { t, i18n } = useTasksTranslation();
+  const { t } = useTasksTranslation();
   const firmId = useTaskFirmId();
   const userId = useSessionStore((state) => state.user?.id ?? null);
   const { create, update, remove } = useTaskMutations();
-
-  const [title, setTitle] = useState(task?.title ?? '');
-  const [client, setClient] = useState<PickedClient | null>(task ? task.company : initialClient);
-  const [assigneeId, setAssigneeId] = useState<string | null>(task ? (task.assignee?.id ?? null) : canAssign ? null : userId);
-  const [status, setStatus] = useState<TaskStatus>(task?.status ?? 'pending');
-  const [dueOn, setDueOn] = useState(task?.dueOn ?? '');
-  const [priority, setPriority] = useState<TaskPriority>(task?.priority ?? 'normal');
-  const [notes, setNotes] = useState(task?.notes ?? '');
-  const [showProblems, setShowProblems] = useState(false);
-  const [error, setError] = useState<string | null>(null);
   const [confirming, setConfirming] = useState(false);
 
-  const people = useTaskPeople(client?.id ?? null);
-  const busy = create.isPending || update.isPending || remove.isPending;
+  const initialValues = {
+    title: task?.title ?? '',
+    client: task ? task.company : initialClient,
+    status: task?.status ?? 'pending',
+    assigneeId: task ? (task.assignee?.id ?? null) : canAssign ? null : userId,
+    dueOn: task?.dueOn ?? '',
+    priority: task?.priority ?? 'normal',
+    notes: task?.notes ?? '',
+  };
+  type Values = typeof initialValues;
+
   const canEdit = task === null || task.can.edit;
   const canChangeAssignee = task === null || task.can.assign || task.can.claim;
   // Taking an unassigned task makes it theirs, so its status can change in the same save.
-  const canChangeStatus = task !== null && (task.can.changeStatus || (task.can.claim && assigneeId === userId));
-  const canSave = canEdit || canChangeAssignee || canChangeStatus;
+  const canChangeStatus = (v: Values) => task !== null && (task.can.changeStatus || (task.can.claim && v.assigneeId === userId));
 
-  const peopleOptions = (people.data?.people ?? []).map((p) => ({
-    value: p.id,
-    label: p.id === userId ? t('tasks:people.me', { name: p.name }) : p.name,
-    hint: t('tasks:people.open', { count: p.openTasks }),
-  }));
-  // Someone who has since left the client or the firm still shows as the current assignee.
-  if (task?.assignee && !peopleOptions.some((o) => o.value === task.assignee?.id)) {
-    peopleOptions.unshift({ value: task.assignee.id, label: task.assignee.name, hint: '' });
-  }
-
-  const titleProblem = title.trim().length < TASK_TITLE_MIN || title.trim().length > TASK_TITLE_MAX;
-  const dueChanged = (dueOn || null) !== (task?.dueOn ?? null);
-  const dueProblem = dueChanged && dueOn !== '' && (!isIsoDate(dueOn) || dueOn < todayIso());
-
-  function changeClient(next: PickedClient | null) {
-    setClient(next);
-    // Another client may not be open to the person chosen before; the user themselves can always reach a client they can pick.
-    if (assigneeId !== userId) setAssigneeId(null);
-  }
-
-  async function submit() {
-    setShowProblems(true);
-    setError(null);
-    if (titleProblem || dueProblem) return;
+  async function save(values: Values) {
+    const { client, priority, assigneeId, status } = values;
+    const title = values.title.trim();
+    const notes = values.notes.trim();
+    const dueOn = values.dueOn || null;
     try {
       if (task === null) {
-        await create.mutateAsync({ title: title.trim(), notes: notes.trim(), priority, dueOn: dueOn || null, companyId: client?.id ?? null, assigneeId });
+        await create.mutateAsync({ title, notes, priority, dueOn, companyId: client?.id ?? null, assigneeId });
         toast({ tone: 'success', title: t('tasks:toast.created') });
       } else {
         const patch: TaskPatch = {
-          ...(title.trim() !== task.title ? { title: title.trim() } : {}),
-          ...(notes.trim() !== (task.notes ?? '') ? { notes: notes.trim() || null } : {}),
+          ...(title !== task.title ? { title } : {}),
+          ...(notes !== (task.notes ?? '') ? { notes: notes || null } : {}),
           ...(priority !== task.priority ? { priority } : {}),
-          ...(dueChanged ? { dueOn: dueOn || null } : {}),
+          ...(dueOn !== task.dueOn ? { dueOn } : {}),
           ...(assigneeId !== (task.assignee?.id ?? null) ? { assigneeId } : {}),
           ...(status !== task.status ? { status } : {}),
         };
@@ -136,12 +102,13 @@ function TaskForm({ task, initialClient, canAssign, onClose }: TaskFormProps) {
           toast({ tone: 'success', title: t('tasks:toast.saved') });
         }
       }
-      onClose();
-    } catch (e) {
+    } catch (error) {
+      if (!(error instanceof ApiError && error.reason === 'TASK_VERSION_CONFLICT')) throw error;
       // After a conflict the newer version replaces this form, so the message has to outlive it.
-      if (e instanceof ApiError && e.reason === 'TASK_VERSION_CONFLICT') toast({ tone: 'danger', title: t('tasks:toast.conflict') });
-      else setError(translateApiError(e));
+      toast({ tone: 'danger', title: t('tasks:toast.conflict') });
+      return;
     }
+    onClose();
   }
 
   async function confirmDelete() {
@@ -152,120 +119,134 @@ function TaskForm({ task, initialClient, canAssign, onClose }: TaskFormProps) {
       onClose();
     } catch (e) {
       setConfirming(false);
-      setError(translateApiError(e));
+      toast({ tone: 'danger', title: translateApiError(e) });
     }
   }
 
+  const titleInvalid = t('tasks:form.titleInvalid', { min: TASK_TITLE_MIN, max: TASK_TITLE_MAX });
   return (
     <Drawer
       open
-      onOpenChange={(open) => !open && !busy && onClose()}
+      onOpenChange={onClose}
       title={task ? t('tasks:form.editTitle') : t('tasks:form.newTitle')}
       description={task ? task.ref : t('tasks:form.newDescription')}
-      footer={
-        <div className="flex w-full flex-wrap items-center justify-between gap-2">
-          {task?.can.delete ? (
-            <Button type="button" variant="ghost" className="text-danger" disabled={busy} onClick={() => setConfirming(true)}>
-              {t('tasks:action.delete')}
-            </Button>
-          ) : (
-            <span />
-          )}
-          <div className="flex gap-2">
-            <Button type="button" variant="secondary" disabled={busy} onClick={onClose}>
-              {canSave ? t('common:actions.cancel') : t('common:actions.close')}
-            </Button>
-            {canSave ? (
-              <Button type="button" loading={create.isPending || update.isPending} disabled={busy} onClick={() => void submit()}>
-                {task ? t('common:actions.save') : t('tasks:action.create')}
-              </Button>
-            ) : null}
-          </div>
-        </div>
-      }
     >
-      <div className="flex flex-col gap-4">
-        {error ? <Alert tone="danger" title={error} /> : null}
-        {task && !canEdit ? <p className="text-sm text-text-muted">{t('tasks:form.readOnly')}</p> : null}
-
-        <FormField label={t('tasks:form.title')} required {...(showProblems && titleProblem ? { error: t('tasks:form.titleInvalid', { min: TASK_TITLE_MIN, max: TASK_TITLE_MAX }) } : {})}>
-          <Input value={title} maxLength={TASK_TITLE_MAX} disabled={busy || !canEdit} placeholder={t('tasks:form.titlePlaceholder')} onChange={(e) => setTitle(e.target.value)} />
-        </FormField>
-
-        {task ? (
-          <dl className="grid grid-cols-2 gap-4 text-sm">
-            <div>
-              <dt className="text-text-muted">{t('tasks:form.client')}</dt>
-              <dd className="font-medium text-text">{task.company?.name ?? t('tasks:ownWork')}</dd>
-            </div>
-            {task.period ? (
-              <div>
-                <dt className="text-text-muted">{t('tasks:form.period')}</dt>
-                <dd className="font-medium text-text">{taskPeriodLabel(task.period.frequency, task.period.start, i18n.language)}</dd>
-              </div>
-            ) : null}
-          </dl>
-        ) : (
-          <FormField label={t('tasks:form.client')} hint={t('tasks:form.clientHint')}>
-            <ClientPicker firmId={firmId} value={client} onChange={changeClient} clearable disabled={busy} placeholder={t('tasks:ownWork')} emptyText={t('tasks:form.clientEmpty')} />
-          </FormField>
-        )}
-
-        {task ? (
-          canChangeStatus ? (
-            <div className="flex flex-col gap-1.5">
-              <span className="text-sm font-medium text-text">{t('tasks:form.status')}</span>
-              <SegmentedControl
-                aria-label={t('tasks:form.status')}
-                options={TASK_STATUSES.map((value) => ({ value, label: t(`tasks:status.${value}`) }))}
-                value={status}
-                onValueChange={(value) => setStatus(value as TaskStatus)}
-              />
-            </div>
-          ) : (
-            <p className="text-sm text-text-muted">{t('tasks:form.statusIs', { status: t(`tasks:status.${task.status}`) })}</p>
-          )
-        ) : null}
-
-        <FormField label={t('tasks:form.assignee')} hint={canAssign ? t('tasks:form.assigneeHint') : t('tasks:form.assigneeHintSelf')}>
-          <Combobox
-            options={peopleOptions}
-            value={assigneeId}
-            clearable
-            disabled={busy || !canChangeAssignee}
-            loading={people.isLoading}
-            placeholder={t('tasks:unassigned')}
-            emptyText={t('tasks:people.none')}
-            onValueChange={setAssigneeId}
-          />
-        </FormField>
-
-        <div className="grid gap-4 sm:grid-cols-2">
-          <FormField label={t('tasks:form.due')} {...(showProblems && dueProblem ? { error: t('tasks:form.duePast') } : {})}>
-            <Input type="date" value={dueOn} disabled={busy || !canEdit} onChange={(e) => setDueOn(e.target.value)} />
-          </FormField>
-          <FormField label={t('tasks:form.priority')}>
-            <Select
-              value={priority}
-              disabled={busy || !canEdit}
-              options={TASK_PRIORITIES.map((value) => ({ value, label: t(`tasks:priority.${value}`) }))}
-              onValueChange={(value) => setPriority(value as TaskPriority)}
+      <Form
+        onCancel={onClose}
+        initialValues={initialValues}
+        // Another client may not be open to the person chosen before; the user themselves can always reach a client they can pick.
+        derive={(patch, now) => ('client' in patch && now.assigneeId !== userId ? { ...patch, assigneeId: null } : patch)}
+        onSubmit={(_, { values }) => save(values)}
+        notice={
+          task ? (
+            <>
+              {canEdit ? null : <p className="text-sm text-text-muted">{t('tasks:form.readOnly')}</p>}
+              <TaskFacts task={task} />
+            </>
+          ) : null
+        }
+        fields={[
+          {
+            name: 'title',
+            type: 'text',
+            wide: true,
+            label: t('tasks:form.title'),
+            placeholder: t('tasks:form.titlePlaceholder'),
+            disabled: !canEdit,
+            required: titleInvalid,
+            validation: { minLength: TASK_TITLE_MIN, maxLength: TASK_TITLE_MAX, message: titleInvalid },
+          },
+          {
+            name: 'client',
+            type: 'custom',
+            wide: true,
+            label: t('tasks:form.client'),
+            hint: t('tasks:form.clientHint'),
+            show: () => task === null,
+            render: ({ value, onChange }) => (
+              <ClientPicker firmId={firmId} value={value as PickedClient | null} onChange={onChange} clearable placeholder={t('tasks:ownWork')} emptyText={t('tasks:form.clientEmpty')} />
+            ),
+          },
+          {
+            name: 'status',
+            type: 'segmented',
+            wide: true,
+            label: t('tasks:form.status'),
+            show: () => task !== null,
+            disabled: (v) => !canChangeStatus(v),
+            options: TASK_STATUSES.map((value) => ({ value, label: t(`tasks:status.${value}`) })),
+          },
+          {
+            name: 'assigneeId',
+            type: 'custom',
+            wide: true,
+            label: t('tasks:form.assignee'),
+            hint: canAssign ? t('tasks:form.assigneeHint') : t('tasks:form.assigneeHintSelf'),
+            disabled: !canChangeAssignee,
+            render: ({ value, onChange, values, disabled }) => (
+              <AssigneePicker companyId={values.client?.id ?? null} current={task?.assignee ?? null} value={value as string | null} onChange={onChange} disabled={disabled} />
+            ),
+          },
+          {
+            name: 'dueOn',
+            type: 'date',
+            label: t('tasks:form.due'),
+            disabled: !canEdit,
+            // A date already on the task may stay in the past; a new one may not.
+            validation: { custom: (value) => (value !== '' && value !== initialValues.dueOn && String(value) < todayIso() ? t('tasks:form.duePast') : undefined) },
+          },
+          {
+            name: 'priority',
+            type: 'select',
+            label: t('tasks:form.priority'),
+            disabled: !canEdit,
+            options: TASK_PRIORITIES.map((value) => ({ value, label: t(`tasks:priority.${value}`) })),
+          },
+          { name: 'notes', type: 'textarea', rows: 4, label: t('tasks:form.notes'), hint: t('tasks:form.notesHint'), disabled: !canEdit, validation: { maxLength: TASK_NOTES_MAX } },
+        ]}
+        actions={({ values, busy, cancel }) => {
+          const canSave = canEdit || canChangeAssignee || canChangeStatus(values);
+          return (
+            <FormActions
+              className={task ? '-mx-4 sm:-mx-6' : '-mx-4 -mb-4 sm:-mx-6'}
+              start={
+                task?.can.delete ? (
+                  <Button type="button" variant="ghost" className="text-danger" disabled={busy} onClick={() => setConfirming(true)}>
+                    {t('tasks:action.delete')}
+                  </Button>
+                ) : null
+              }
+              end={
+                <>
+                  <Button type="button" variant="secondary" disabled={busy} onClick={cancel}>
+                    {canSave ? t('common:actions.cancel') : t('common:actions.close')}
+                  </Button>
+                  {canSave ? (
+                    <Button type="submit" loading={busy}>
+                      {task ? t('common:actions.save') : t('tasks:action.create')}
+                    </Button>
+                  ) : null}
+                </>
+              }
             />
-          </FormField>
+          );
+        }}
+      >
+        {() =>
+          task ? (
+            <p className="text-xs text-text-muted">
+              {t('tasks:form.createdBy', { name: task.createdBy.name, when: formatDateTime(task.createdAt) })}
+              {task.completedAt ? ` ${t('tasks:form.completed', { when: formatDateTime(task.completedAt) })}` : ''}
+            </p>
+          ) : null
+        }
+      </Form>
+      {/* Outside the form: steps and comments save by themselves and have forms of their own. */}
+      {task ? (
+        <div className="mt-6">
+          <TaskDiscussion taskId={task.id} />
         </div>
-
-        <FormField label={t('tasks:form.notes')} hint={t('tasks:form.notesHint')}>
-          <Textarea value={notes} rows={4} maxLength={TASK_NOTES_MAX} disabled={busy || !canEdit} onChange={(e) => setNotes(e.target.value)} />
-        </FormField>
-
-        {task ? (
-          <p className="text-xs text-text-muted">
-            {t('tasks:form.createdBy', { name: task.createdBy.name, when: formatDateTime(task.createdAt) })}
-            {task.completedAt ? ` ${t('tasks:form.completed', { when: formatDateTime(task.completedAt) })}` : ''}
-          </p>
-        ) : null}
-        {task ? <TaskDiscussion taskId={task.id} /> : null}
-      </div>
+      ) : null}
 
       <ConfirmDialog
         open={confirming}
@@ -278,5 +259,24 @@ function TaskForm({ task, initialClient, canAssign, onClose }: TaskFormProps) {
         onConfirm={confirmDelete}
       />
     </Drawer>
+  );
+}
+
+/** What nobody can change on a saved task: its client and, for repeating work, the period it is for. */
+function TaskFacts({ task }: { task: TaskView }) {
+  const { t, i18n } = useTasksTranslation();
+  return (
+    <dl className="grid grid-cols-2 gap-4 text-sm">
+      <div>
+        <dt className="text-text-muted">{t('tasks:form.client')}</dt>
+        <dd className="font-medium text-text">{task.company?.name ?? t('tasks:ownWork')}</dd>
+      </div>
+      {task.period ? (
+        <div>
+          <dt className="text-text-muted">{t('tasks:form.period')}</dt>
+          <dd className="font-medium text-text">{taskPeriodLabel(task.period.frequency, task.period.start, i18n.language)}</dd>
+        </div>
+      ) : null}
+    </dl>
   );
 }

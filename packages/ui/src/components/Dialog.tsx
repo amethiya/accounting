@@ -5,9 +5,10 @@ import type { ComponentPropsWithoutRef, ElementRef, HTMLAttributes } from 'react
 
 import { cn } from '../lib/cn.js';
 import { DIALOG_MOTION, OVERLAY_MOTION } from '../lib/motionClasses.js';
+import { WindowRoot } from '../lib/WindowRoot.js';
 import { useUiText } from '../text/useUiText.js';
 
-export const Dialog = DialogPrimitive.Root;
+export const Dialog = WindowRoot;
 export const DialogTrigger = DialogPrimitive.Trigger;
 export const DialogClose = DialogPrimitive.Close;
 export const DialogPortal = DialogPrimitive.Portal;

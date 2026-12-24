@@ -12,15 +12,15 @@ import { useModuleMutation, useModuleQuery } from '../../shared/hooks/useModuleD
 import { useFxTranslation } from '../../shared/i18n/index.js';
 import { formatDate, todayIso } from '../../shared/lib/dates.js';
 import { formatMoney } from '../../shared/lib/money.js';
-import { ApiErrorState, BackLink, Button, Can, DescriptionList, Drawer, PlainTable, ReasonAction, RecordForm, SectionCard, Skeleton, StatusChip, VoucherLink, col, toast } from '../../shared/ui/index.js';
+import { ApiErrorState, BackLink, Button, Can, DescriptionList, Drawer, PlainTable, ReasonAction, Form, SectionCard, Skeleton, StatusChip, VoucherLink, col, toast } from '../../shared/ui/index.js';
 
 function PaymentForm({ doc: d, onDone }: { doc: FxDocumentDetail; onDone: () => void }) {
   const { t } = useFxTranslation();
   const save = useModuleMutation((body: Parameters<typeof settleFxDocument>[1]) => settleFxDocument(d.id, body));
   return (
-    <RecordForm
+    <Form
       schema={fxSettlementBody}
-      initial={{ date: todayIso(), foreignAmount: d.foreignOpen, rate: '', ledgerId: '', bankCharges: '', reference: '' }}
+      initialValues={{ date: todayIso(), foreignAmount: d.foreignOpen, rate: '', ledgerId: '', bankCharges: '', reference: '' }}
       onCancel={onDone}
       onSubmit={async (body) => {
         await save.mutateAsync(body);
@@ -28,16 +28,16 @@ function PaymentForm({ doc: d, onDone }: { doc: FxDocumentDetail; onDone: () => 
         onDone();
       }}
       fields={[
-        { name: 'date', label: t('multicurrency:field.date'), kind: 'date', required: true },
-        { name: 'foreignAmount', label: `${t('multicurrency:field.amount')} (${d.currency})`, kind: 'quantity', required: true, hint: t('multicurrency:doc.payHint', { open: fxMoney(d.currency, d.foreignOpen) }) },
-        { name: 'rate', label: t('multicurrency:field.rate'), kind: 'text', required: true, maxLength: 15 },
-        { name: 'ledgerId', label: t('multicurrency:field.account'), kind: 'custom', required: true, render: (value, onChange) => <CashBankSelect value={value as string} onChange={onChange} /> },
-        { name: 'bankCharges', label: t('multicurrency:field.charges'), kind: 'money' },
-        { name: 'reference', label: t('multicurrency:field.reference'), kind: 'text', maxLength: 60 },
+        { name: 'date', label: t('multicurrency:field.date'), type: 'date', required: true },
+        { name: 'foreignAmount', label: `${t('multicurrency:field.amount')} (${d.currency})`, type: 'quantity', required: true, hint: t('multicurrency:doc.payHint', { open: fxMoney(d.currency, d.foreignOpen) }) },
+        { name: 'rate', label: t('multicurrency:field.rate'), type: 'text', required: true, validation: { maxLength: 15 } },
+        { name: 'ledgerId', label: t('multicurrency:field.account'), type: 'custom', required: true, render: ({ value, onChange }) => <CashBankSelect value={value as string} onChange={onChange} /> },
+        { name: 'bankCharges', label: t('multicurrency:field.charges'), type: 'money' },
+        { name: 'reference', label: t('multicurrency:field.reference'), type: 'text', validation: { maxLength: 60 } },
       ]}
     >
-      {(values, set) => <SavedRate currency={d.currency} date={values.date} value={values.rate} onUse={(rate) => set({ rate })} />}
-    </RecordForm>
+      {({ values, set }) => <SavedRate currency={d.currency} date={values.date} value={values.rate} onUse={(rate) => set({ rate })} />}
+    </Form>
   );
 }
 
@@ -45,9 +45,9 @@ function ShippingForm({ doc: d, onDone }: { doc: FxDocumentDetail; onDone: () =>
   const { t } = useFxTranslation();
   const save = useModuleMutation((body: Parameters<typeof saveFxShipping>[1]) => saveFxShipping(d.id, body));
   return (
-    <RecordForm
+    <Form
       schema={fxShippingBody}
-      initial={{ country: d.country ?? '', portCode: d.portCode ?? '', shippingBillNumber: d.shippingBillNumber ?? '', shippingBillDate: d.shippingBillDate ?? '', version: d.version }}
+      initialValues={{ country: d.country ?? '', portCode: d.portCode ?? '', shippingBillNumber: d.shippingBillNumber ?? '', shippingBillDate: d.shippingBillDate ?? '', version: d.version }}
       onCancel={onDone}
       onSubmit={async (body) => {
         await save.mutateAsync(body);
@@ -55,10 +55,10 @@ function ShippingForm({ doc: d, onDone }: { doc: FxDocumentDetail; onDone: () =>
         onDone();
       }}
       fields={[
-        { name: 'country', label: t('multicurrency:field.country'), kind: 'text', maxLength: 60 },
-        { name: 'portCode', label: t('multicurrency:field.port'), kind: 'text', maxLength: 6 },
-        { name: 'shippingBillNumber', label: t('multicurrency:field.shippingBill'), kind: 'text', maxLength: 20 },
-        { name: 'shippingBillDate', label: t('multicurrency:field.shippingDate'), kind: 'date' },
+        { name: 'country', label: t('multicurrency:field.country'), type: 'text', validation: { maxLength: 60 } },
+        { name: 'portCode', label: t('multicurrency:field.port'), type: 'text', validation: { maxLength: 6 } },
+        { name: 'shippingBillNumber', label: t('multicurrency:field.shippingBill'), type: 'text', validation: { maxLength: 20 } },
+        { name: 'shippingBillDate', label: t('multicurrency:field.shippingDate'), type: 'date' },
       ]}
     />
   );

@@ -11,7 +11,7 @@ import { useSmallSuppliersTranslation } from '../../shared/i18n/index.js';
 import type { SmallSuppliersT } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
 import { formatMoney } from '../../shared/lib/money.js';
-import { Button, Can, Drawer, RecordForm, RecordTable, SegmentedControl, StatusChip, col, toast } from '../../shared/ui/index.js';
+import { Button, Can, Drawer, Form, RecordTable, SegmentedControl, StatusChip, col, toast } from '../../shared/ui/index.js';
 
 const TONE = { late: 'danger', soon: 'warning', later: 'neutral' } as const;
 
@@ -100,10 +100,10 @@ export function BillsView({ list, onRecord }: { list: UseListQueryParamsResult; 
         }
       >
         {changing ? (
-          <RecordForm
+          <Form
             columns={1}
             schema={smallBillAcceptedBody}
-            initial={{ acceptedOn: changing.acceptedOn ?? '' }}
+            initialValues={{ acceptedOn: changing.acceptedOn ?? '' }}
             onCancel={() => setChanging(null)}
             onSubmit={async (body) => {
               await save.mutateAsync({ bill: changing, body });
@@ -114,7 +114,7 @@ export function BillsView({ list, onRecord }: { list: UseListQueryParamsResult; 
               {
                 name: 'acceptedOn',
                 label: t('smallSuppliers:field.acceptedOn'),
-                kind: 'date',
+                type: 'date',
                 hint: t('smallSuppliers:hint.acceptedOn'),
               },
             ]}

@@ -1,8 +1,8 @@
 import { normalizeReferralCode, REFERRAL_CODE_PATTERN } from '@books/shared';
 import type { PlanAudience, SubscriptionState, SubscriptionSummary } from '@books/shared';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Plus, SearchX, Users } from 'lucide-react';
-import { useDeferredValue, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
 import { GivePlanToClientsDialog } from './GivePlanToClientsDialog.js';
@@ -12,12 +12,10 @@ import { createSubscription, listPlanCandidates, listPlans, listSubscriptions } 
 import { useListControls } from '../../shared/hooks/useListControls.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { useUrlFilter } from '../../shared/hooks/useUrlFilter.js';
-import { translateApiError, useAppTranslation } from '../../shared/i18n/index.js';
+import { useAppTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
 import { formatMoney } from '../../shared/lib/money.js';
-import {
-  Alert, Button, Combobox, DataTable, Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, EmptyState, FormField, Input, RadioCards, Select, toast,
-} from '../../shared/ui/index.js';
+import { Alert, Button, DataTable, EmptyState, FormDialog, toast } from '../../shared/ui/index.js';
 import type { DataTableProps } from '../../shared/ui/index.js';
 
 const STATES: SubscriptionState[] = ['trialing', 'trial_ended', 'active', 'past_due', 'suspended', 'cancelled', 'ended'];
@@ -109,98 +107,74 @@ export function CustomersPage() {
 }
 
 export function GivePlanDialog({ onClose }: { onClose: () => void }) {
-  const { t } = useAppTranslation(['plans', 'common']);
+  const { t } = useAppTranslation('plans');
   const text = usePlanText();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-  const [kind, setKind] = useState<PlanAudience>('partner');
-  const [customer, setCustomer] = useState<string | null>(null);
-  const [planId, setPlanId] = useState('');
-  const [start, setStart] = useState<'trial' | 'bill_now'>('trial');
-  const [search, setSearch] = useState('');
-  const [codeText, setCodeText] = useState('');
-  const [tried, setTried] = useState(false);
-  const q = useDeferredValue(search.trim());
-  const customers = useQuery({ queryKey: [...BILLING_KEY, 'candidates', kind, q], queryFn: ({ signal }) => listPlanCandidates(kind, q, signal), placeholderData: (previous) => previous });
   const plans = useQuery({ queryKey: [...BILLING_KEY, 'plans'], queryFn: ({ signal }) => listPlans(signal) });
-  const sellable = (plans.data ?? []).filter((p) => p.status === 'active' && p.audience === kind);
-  const plan = sellable.find((p) => p.id === planId);
-  const hasTrial = plan === undefined || plan.trialDays > 0;
-  const startWith = hasTrial ? start : 'bill_now';
-
-  const code = normalizeReferralCode(codeText);
-  const codeOk = code === '' || REFERRAL_CODE_PATTERN.test(code);
-
-  const create = useMutation({
-    mutationFn: () => createSubscription({ subjectType: kind, subjectId: customer!, planId, start: startWith, ...(code === '' ? {} : { referralCode: code }) }),
-    onSuccess: (subscription) => {
-      void queryClient.invalidateQueries({ queryKey: BILLING_KEY });
-      toast({ tone: 'success', title: t('plans:customers.given') });
-      navigate(`/plans/customers/${subscription.id}`);
-    },
-  });
-  const missing = tried ? { error: t('plans:customers.required') } : {};
+  const sellable = (plans.data ?? []).filter((p) => p.status === 'active');
+  const hasTrial = (planId: string) => (sellable.find((p) => p.id === planId)?.trialDays ?? 1) > 0;
 
   return (
-    <Dialog open onOpenChange={(open) => (open || create.isPending ? undefined : onClose())}>
-      <DialogContent className="max-h-[calc(100dvh-2rem)] max-w-xl overflow-y-auto">
-        <DialogHeader>
-          <DialogTitle>{t('plans:customers.giveTitle')}</DialogTitle>
-          <DialogDescription>{t('plans:customers.giveHint')}</DialogDescription>
-        </DialogHeader>
-        {create.error ? <Alert tone="danger" title={translateApiError(create.error)} /> : null}
-        {plans.isSuccess && sellable.length === 0 ? <Alert tone="warning" title={t('plans:customers.noPlans')} /> : null}
-        <RadioCards
-          aria-label={t('plans:customers.kind')}
-          value={kind}
-          onValueChange={(v) => {
-            setKind(v as PlanAudience);
-            setCustomer(null);
-            setPlanId('');
-          }}
-          options={(['partner', 'company'] as const).map((k) => ({ value: k, label: t(`plans:subjects.${k}`) }))}
-        />
-        <FormField label={t('plans:customers.pick')} required {...(customer ? {} : missing)}>
-          <Combobox
-            key={kind}
-            value={customer}
-            onValueChange={setCustomer}
-            onSearchChange={setSearch}
-            loading={customers.isFetching}
-            placeholder={t('plans:customers.pickPlaceholder')}
-            options={(customers.data ?? []).map((c) => ({ value: c.id, label: c.name }))}
-          />
-        </FormField>
-        <FormField label={t('plans:customers.pickPlan')} required {...(planId ? {} : missing)}>
-          <Select value={planId} onValueChange={setPlanId} disabled={sellable.length === 0} options={sellable.map((p) => ({ value: p.id, label: `${p.name}: ${text.price(p)}` }))} />
-        </FormField>
-        <RadioCards
-          aria-label={t('plans:customers.start')}
-          value={startWith}
-          onValueChange={(v) => setStart(v as 'trial' | 'bill_now')}
-          options={[
-            { value: 'trial', label: t('plans:customers.startTrial'), description: t('plans:customers.startTrialHint'), disabled: !hasTrial },
-            { value: 'bill_now', label: t('plans:customers.startBill'), description: t('plans:customers.startBillHint') },
-          ]}
-        />
-        <FormField label={t('plans:customers.code')} hint={t('plans:customers.codeHint')} {...(tried && !codeOk ? { error: t('plans:customers.codeError') } : {})}>
-          <Input value={codeText} maxLength={20} autoComplete="off" onChange={(e) => setCodeText(e.target.value)} />
-        </FormField>
-        <DialogFooter>
-          <Button variant="secondary" onClick={onClose} disabled={create.isPending}>
-            {t('common:actions.cancel')}
-          </Button>
-          <Button
-            loading={create.isPending}
-            onClick={() => {
-              setTried(true);
-              if (customer && planId && codeOk) create.mutate();
-            }}
-          >
-            {t('plans:customers.give')}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+    <FormDialog
+      onClose={onClose}
+      title={t('customers.giveTitle')}
+      description={t('customers.giveHint')}
+      submitLabel={t('customers.give')}
+      notice={plans.isSuccess && sellable.length === 0 ? <Alert tone="warning" title={t('customers.noPlans')} /> : null}
+      initialValues={{ kind: 'partner' as PlanAudience, subjectId: '', planId: '', start: 'trial' as 'trial' | 'bill_now', codeText: '' }}
+      // A plan with no trial can only be billed at once.
+      derive={(patch) => (patch.planId && !hasTrial(patch.planId) ? { ...patch, start: 'bill_now' as const } : patch)}
+      onSubmit={async (_, { values: { kind, codeText, ...rest } }) => {
+        const code = normalizeReferralCode(codeText);
+        const subscription = await createSubscription({ subjectType: kind, ...rest, ...(code === '' ? {} : { referralCode: code }) });
+        void queryClient.invalidateQueries({ queryKey: BILLING_KEY });
+        toast({ tone: 'success', title: t('customers.given') });
+        navigate(`/plans/customers/${subscription.id}`);
+      }}
+      fields={[
+        { name: 'kind', type: 'radioCards', label: t('customers.kind'), options: (['partner', 'company'] as const).map((k) => ({ value: k, label: t(`subjects.${k}`) })) },
+        {
+          name: 'subjectId',
+          type: 'combobox',
+          label: t('customers.pick'),
+          placeholder: t('customers.pickPlaceholder'),
+          required: t('customers.required'),
+          dependsOn: ['kind'],
+          searchOptions: async (search, { kind }, signal) => (await listPlanCandidates(kind, search, signal)).map((c) => ({ value: c.id, label: c.name })),
+        },
+        {
+          name: 'planId',
+          type: 'select',
+          label: t('customers.pickPlan'),
+          required: t('customers.required'),
+          dependsOn: ['kind'],
+          options: ({ kind }) => sellable.filter((p) => p.audience === kind).map((p) => ({ value: p.id, label: `${p.name}: ${text.price(p)}` })),
+        },
+        {
+          name: 'start',
+          type: 'radioCards',
+          label: t('customers.start'),
+          options: ({ planId }) => [
+            { value: 'trial', label: t('customers.startTrial'), description: t('customers.startTrialHint'), disabled: !hasTrial(planId) },
+            { value: 'bill_now', label: t('customers.startBill'), description: t('customers.startBillHint') },
+          ],
+        },
+        {
+          name: 'codeText',
+          type: 'text',
+          label: t('customers.code'),
+          hint: t('customers.codeHint'),
+          autoComplete: 'off',
+          validation: {
+            maxLength: 20,
+            custom: (value) => {
+              const code = normalizeReferralCode(String(value));
+              return code === '' || REFERRAL_CODE_PATTERN.test(code) ? undefined : t('customers.codeError');
+            },
+          },
+        },
+      ]}
+    />
   );
 }

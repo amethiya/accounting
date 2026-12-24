@@ -5,6 +5,7 @@ export type { LocaleCode, PersistedLocale, SupportedLocale } from './locales.js'
 export { LOCALE_STORAGE_KEY, applyDefaultLocale, htmlLang, resolveInitialLocale, setLocale, syncDocument } from './preference.js';
 export { ALLOW_SERVER_MESSAGE_FALLBACK, reasonText, translateApiError, translateApiFieldError, translateFieldIssue } from './errors.js';
 export { buildUiText } from './uiText.js';
+export { formRuntime } from './formRuntime.js';
 export {
   ACCOUNTING_NAMESPACES,
   BANKING_NAMESPACES,

@@ -6,7 +6,7 @@ import { SalesAgentCombobox, useInvalidateSales, useSalesDefaults } from '../../
 import type { SalesAgentOption } from '../../../entities/sales-document/index.js';
 import { setInvoiceAgent } from '../../../shared/api/salesAgents.js';
 import { useSalesTranslation } from '../../../shared/i18n/index.js';
-import { Button, Can, Drawer, RecordForm, toast } from '../../../shared/ui/index.js';
+import { Button, Can, Drawer, Form, toast } from '../../../shared/ui/index.js';
 
 interface AgentValues extends Record<string, unknown> {
   expectedVersion: number;
@@ -28,9 +28,9 @@ export function SetInvoiceAgentAction({ doc, onChanged }: { doc: SalesDocumentDe
         {title}
       </Button>
       <Drawer open={open} onOpenChange={setOpen} title={title} description={t('sales:agent.setBody')}>
-        <RecordForm<AgentValues, ReturnType<typeof setInvoiceAgentBody.parse>>
+        <Form<AgentValues, ReturnType<typeof setInvoiceAgentBody.parse>>
           schema={setInvoiceAgentBody}
-          initial={{ expectedVersion: doc.version, agentId: doc.agent, agentCommissionPercent: doc.agent?.commissionPercent ?? '' }}
+          initialValues={{ expectedVersion: doc.version, agentId: doc.agent, agentCommissionPercent: doc.agent?.commissionPercent ?? '' }}
           derive={(patch) => ('agentId' in patch ? { ...patch, agentCommissionPercent: patch.agentId?.commissionPercent ?? '' } : patch)}
           onCancel={() => setOpen(false)}
           onSubmit={async (body) => {
@@ -44,11 +44,11 @@ export function SetInvoiceAgentAction({ doc, onChanged }: { doc: SalesDocumentDe
             {
               name: 'agentId',
               label: t('sales:agent.field'),
-              kind: 'custom',
+              type: 'custom',
               wide: true,
-              render: (value, onChange) => <SalesAgentCombobox value={value as SalesAgentOption | null} onChange={onChange} />,
+              render: ({ value, onChange }) => <SalesAgentCombobox value={value as SalesAgentOption | null} onChange={onChange} />,
             },
-            { name: 'agentCommissionPercent', label: t('sales:agent.commission'), kind: 'text', maxLength: 8, hint: t('sales:agent.commissionHint'), show: (v) => v.agentId !== null },
+            { name: 'agentCommissionPercent', label: t('sales:agent.commission'), type: 'text', validation: { maxLength: 8 }, hint: t('sales:agent.commissionHint'), show: (v) => v.agentId !== null },
           ]}
         />
       </Drawer>

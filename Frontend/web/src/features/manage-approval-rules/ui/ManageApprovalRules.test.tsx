@@ -6,7 +6,7 @@ import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ManageApprovalRules } from './ManageApprovalRules.js';
 import { createApprovalRule, deleteApprovalRule, getApprovalRules } from '../../../shared/api/settings.js';
 import { initTestI18n } from '../../../shared/testing/initTestI18n.js';
-import { TestProviders } from '../../../shared/testing/renderTestUtils.js';
+import { TranslatedTestProviders } from '../../../shared/testing/TranslatedTestProviders.js';
 
 vi.mock('../../../shared/api/settings.js', async (original) => ({
   ...(await original<object>()),
@@ -29,7 +29,7 @@ const RULE: ApprovalRulesResponse['rules'][number] = {
   minAmount: '100000.00', maxAmount: null, isActive: true, version: 1,
   steps: [{ level: 1, role: MANAGER }, { level: 2, role: OWNER }],
 };
-const show = (canEdit = true) => render(<TestProviders><ManageApprovalRules canEdit={canEdit} /></TestProviders>);
+const show = (canEdit = true) => render(<TranslatedTestProviders><ManageApprovalRules canEdit={canEdit} /></TranslatedTestProviders>);
 
 describe('ManageApprovalRules', () => {
   beforeAll(() => initTestI18n('settings', 'enums'));

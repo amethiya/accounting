@@ -2,56 +2,34 @@ import { noticeFileKind } from '@books/shared';
 import type { NoticeDetail, NoticeFileKind, NoticeFileView } from '@books/shared';
 import { useState } from 'react';
 
-import { FilePicker } from '../../features/add-files/index.js';
+import { FilesPicker } from '../../features/add-files/index.js';
 import { addNoticeFiles, fetchNoticeFile, removeNoticeFile } from '../../shared/api/notices.js';
 import { useModuleMutation } from '../../shared/hooks/useModuleData.js';
 import { translateApiError, useNoticesTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
 import { openInNewTab } from '../../shared/lib/download.js';
 import { splitFileSize } from '../../shared/lib/file-size.js';
-import { Alert, Button, Can, ConfirmDialog, Drawer, FormField, PlainTable, SectionCard, Select, col, toast } from '../../shared/ui/index.js';
+import { Button, Can, ConfirmDialog, Drawer, Form, PlainTable, SectionCard, col, toast } from '../../shared/ui/index.js';
 
 function AddPapers({ noticeId, onDone }: { noticeId: string; onDone: () => void }) {
   const { t } = useNoticesTranslation();
-  const [kind, setKind] = useState<NoticeFileKind>('notice');
-  const [files, setFiles] = useState<File[]>([]);
-  const [problem, setProblem] = useState<string | null>(null);
-  const add = useModuleMutation(() => addNoticeFiles(noticeId, kind, files));
+  const add = useModuleMutation(({ kind, files }: { kind: NoticeFileKind; files: File[] }) => addNoticeFiles(noticeId, kind, files));
   return (
-    <div className="flex flex-col gap-4">
-      {problem ? <Alert tone="danger" title={problem} /> : null}
-      <FormField label={t('notices:files.kind')}>
-        <Select
-          options={noticeFileKind.options.map((v) => ({
-            value: v,
-            label: t(`notices:files.kinds.${v}`),
-          }))}
-          value={kind}
-          onValueChange={(v) => setKind(v as NoticeFileKind)}
-        />
-      </FormField>
-      <FilePicker files={files} onChange={setFiles} onProblem={setProblem} disabled={add.isPending} />
-      <div className="flex justify-end gap-2">
-        <Button variant="secondary" onClick={onDone} disabled={add.isPending}>
-          {t('common:actions.cancel')}
-        </Button>
-        <Button
-          disabled={files.length === 0}
-          loading={add.isPending}
-          onClick={() =>
-            add.mutate(undefined, {
-              onSuccess: () => {
-                toast({ tone: 'success', title: t('common:record.saved') });
-                onDone();
-              },
-              onError: (e) => setProblem(translateApiError(e)),
-            })
-          }
-        >
-          {t('notices:files.add')}
-        </Button>
-      </div>
-    </div>
+    <Form
+      columns={1}
+      initialValues={{ kind: 'notice' as NoticeFileKind, files: [] as File[] }}
+      submitLabel={t('notices:files.add')}
+      onCancel={onDone}
+      onSubmit={async (_, { values }) => {
+        await add.mutateAsync(values);
+        toast({ tone: 'success', title: t('common:record.saved') });
+        onDone();
+      }}
+      fields={[
+        { name: 'kind', type: 'select', label: t('notices:files.kind'), options: noticeFileKind.options.map((v) => ({ value: v, label: t(`notices:files.kinds.${v}`) })) },
+        { name: 'files', type: 'custom', label: t('files:add.chosen'), required: true, render: ({ value, onChange }) => <FilesPicker value={value as File[]} onChange={onChange} /> },
+      ]}
+    />
   );
 }
 
