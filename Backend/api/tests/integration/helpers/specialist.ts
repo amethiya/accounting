@@ -18,7 +18,8 @@ export interface Reply {
 export interface TestCompany {
   id: string;
   get(path: string): Promise<Reply>;
-  post(path: string, body?: object): Promise<Reply>;
+  /** `key` sends the same request again under the same Idempotency-Key. */
+  post(path: string, body?: object, key?: string): Promise<Reply>;
   put(path: string, body: object): Promise<Reply>;
   patch(path: string, body: object): Promise<Reply>;
   del(path: string): Promise<Reply>;
@@ -72,7 +73,6 @@ export async function startHarness(): Promise<Harness> {
     };
     return {
       get: (path: string) => send('get', path),
-      /** `key` sends the same request again under the same Idempotency-Key. */
       post: (path: string, body?: object, key?: string) => send('post', path, body, key),
       put: (path: string, body: object) => send('put', path, body),
       patch: (path: string, body: object) => send('patch', path, body),

@@ -1,7 +1,7 @@
-import { createHash } from 'node:crypto';
 
 import { idempotencyKeyHeader } from '@books/shared';
 import type { FastifyRequest } from 'fastify';
+import { createHash } from 'node:crypto';
 
 import { AppError } from './errors.js';
 
