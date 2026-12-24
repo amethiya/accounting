@@ -1,32 +1,31 @@
-# Setup steps: docs/deploy.md. Until the AWS_REGION variable exists, nothing here runs.
+# Every merge into develop builds the app and puts it on the server. Setup steps: docs/deploy.md
+# Until the AWS_REGION variable exists, nothing here runs.
 name: Deploy
 on:
   push:
-    branches: [main]
+    branches: [develop]
+    # Changes that never reach the server.
+    paths-ignore: ['**.md', 'docs/**', 'knowledge-base/**', '.claude/**', 'automation-tests/**', 'Frontend/mobile/**']
   workflow_dispatch:
     inputs:
       commit:
-        description: Older commit to go back to (full 40 characters)
-        required: true
+        description: Older commit to go back to (full 40 characters). Empty = build and deploy the latest code
+        required: false
 
 permissions:
   contents: read
+  id-token: write # signs in to AWS without a stored key
 
+# One deploy at a time. A newer merge waits for the one that is running.
 concurrency:
   group: production
   cancel-in-progress: false
 
 jobs:
-  checks:
-    if: github.event_name == 'push' && vars.AWS_REGION != ''
-    uses: ./.github/workflows/ci.yml
-
   build:
-    needs: checks
+    if: vars.AWS_REGION != '' && !inputs.commit
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      packages: write
+    timeout-minutes: 30
     strategy:
       matrix:
         include:
@@ -37,18 +36,22 @@ jobs:
           - { name: site, file: Frontend/Dockerfile }
     steps:
       - uses: actions/checkout@v6
+      - uses: aws-actions/configure-aws-credentials@v6
+        id: aws
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
       - uses: docker/setup-buildx-action@v4
       - uses: docker/login-action@v4
         with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
+          registry: ${{ steps.aws.outputs.aws-account-id }}.dkr.ecr.${{ vars.AWS_REGION }}.amazonaws.com
       - uses: docker/build-push-action@v7
         with:
           context: .
           file: ${{ matrix.file }}
           push: true
-          tags: ghcr.io/amethiya/accounting-${{ matrix.name }}:${{ github.sha }}
+          provenance: false # one stored image per build, so "keep the last 10" counts releases
+          tags: ${{ steps.aws.outputs.aws-account-id }}.dkr.ecr.${{ vars.AWS_REGION }}.amazonaws.com/accounting-${{ matrix.name }}:${{ github.sha }}
           build-args: |
             APP=${{ matrix.name }}
             VITE_WEB_APP_URL=${{ vars.VITE_WEB_APP_URL }}
@@ -60,12 +63,9 @@ jobs:
   deploy:
     needs: build
     # Runs after a good build, or on its own when you go back to an older commit.
-    if: ${{ !cancelled() && vars.AWS_REGION != '' && (needs.build.result == 'success' || github.event_name == 'workflow_dispatch') }}
+    if: ${{ !cancelled() && vars.AWS_REGION != '' && (needs.build.result == 'success' || inputs.commit) }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    environment: production
-    permissions:
-      id-token: write
     steps:
       - uses: aws-actions/configure-aws-credentials@v6
         with:
@@ -77,7 +77,8 @@ jobs:
           INSTANCE: ${{ secrets.EC2_INSTANCE_ID }}
         run: |
           [[ "$COMMIT" =~ ^[0-9a-f]{40}$ ]] || { echo "Not a full commit id"; exit 1; }
-          CMD="cd /opt/accounting && git fetch -q origin && git checkout -q --detach $COMMIT && sh deploy/deploy.sh $COMMIT"
+          # A new server may still be installing Docker, so wait for its first start to finish.
+          CMD="cloud-init status --wait >/dev/null; cd /opt/accounting && git fetch -q origin && git checkout -q --detach $COMMIT && sh deploy/deploy.sh $COMMIT"
           ID=$(aws ssm send-command --instance-ids "$INSTANCE" \
             --document-name AWS-RunShellScript \
             --parameters "{\"commands\":[\"$CMD\"],\"executionTimeout\":[\"1500\"]}" \
