@@ -1147,3 +1147,44 @@ Small and medium decisions are in `DECISIONS.md`. Full option wording for each I
 - **Why it is big:** fees are the firm's private business.
 - **Status:** `built-on-recommendation`
 - **Affects:** M18, M43.
+
+### 100. Q-AI-01 · Where may customers' papers and figures be sent?
+
+- A. Only to an AI company that keeps them on servers in India **(recommended)**
+- B. To any AI company
+
+- **Recommendation:** A. The admin screen offers Claude on Amazon's servers in India for this, and leaves the choice to the admin.
+- **Why it is big:** it is customers' financial data, and India's data protection rules apply in full from May 2027.
+- **Status:** `built-on-recommendation` (both can be chosen; nothing is sent until a key is entered)
+- **Affects:** M57.
+
+### 101. Q-AI-02 · Whose data may AI read?
+
+- A. Only customers who agreed; an accountant can agree for them with their written permission **(recommended)**
+- B. Everyone, with a note in the terms
+
+- **Recommendation:** A.
+- **Why it is big:** trust, and the law on consent.
+- **Status:** `built-on-recommendation`
+- **Affects:** M57.
+
+### 102. Q-AI-03 · May AI save anything by itself?
+
+- A. Never: a person checks and saves **(recommended)**
+- B. Yes, when it is very sure
+
+- **Recommendation:** A.
+- **Why it is big:** wrong entries reach tax returns.
+- **Status:** `built-on-recommendation`
+- **Affects:** M57, M5, M6, M2.
+
+### 103. Q-AI-04 · Who gets AI, and how much?
+
+- A. The Gold plan, with a monthly limit for each customer **(recommended)**
+- B. Every plan
+- C. A paid extra
+
+- **Recommendation:** A. It starts at ₹100 a customer and ₹2,000 in all a month; the admin can change both.
+- **Why it is big:** every question costs money.
+- **Status:** `built-on-recommendation`
+- **Affects:** M57, M26.

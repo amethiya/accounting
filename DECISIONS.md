@@ -1792,3 +1792,9 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-5701 · Cash from one person in a day at or above `CASH_RECEIPT_WARNING_AMOUNT` (default 200000) shows a reminder and never blocks — the limit is income-tax law, so it is a setting and the accountant decides.
 - T-5701 · A customer can be deactivated while money is owed — the debt stays in the books, and the question now says so.
 - T-5701 · Date fields show the day first in every browser; a browser that already does is left alone.
+- T-5901 · AI companies are called with plain HTTP from one file, not with each company's own library — the PO picks the company later, and changing it must not need new code.
+- T-5901 · Speaking a bill uses the phone keyboard's microphone — the browser's speech recognition would send the sound to a third company.
+- T-5901 · An AI answer is a row a worker fills in, and only the person who asked can see it — a slow AI company never holds a page.
+- T-5901 · The same paper or photo is not sent to the AI twice within 30 days — nobody pays twice for one answer.
+- T-5901 · Photos of papers are checked up to 10 at a time — one tap never costs a lot.
+- T-5901 · The key is encrypted with the server's secret and shown only by its last characters — changing that secret means typing the key again.

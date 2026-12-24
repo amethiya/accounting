@@ -9,6 +9,8 @@ import { renderPage } from '../../shared/testing/renderPage.js';
 import { signIn } from '../../shared/testing/yearEndFixtures.js';
 
 const SUMMARY = 'GET /practice/clients/summary';
+/** The page also asks other things, such as whether AI help is on. */
+const firstSummary = (sent: ReturnType<typeof stubRequests>) => sent.find((r) => `${r.method} ${r.path}` === SUMMARY);
 const ALL = ['company.view', 'tasks.view', 'statement.view', 'statement.create', 'exports.export'];
 const open = (query = '') => renderPage(<PracticeOverviewPage />, '/practice/overview', `/practice/overview${query}`);
 const summaries = (sent: SentRequest[]) => sent.filter((r) => r.path === '/practice/clients/summary');
@@ -35,7 +37,7 @@ describe('PracticeOverviewPage', () => {
     expect(row.getByText('1 account without any')).toBeInTheDocument();
     expect(row.getByText('Not closed')).toBeInTheDocument();
     expect(row.getByText('Meera Shah')).toBeInTheDocument();
-    expect(sent[0]?.headers['X-Scope']).toBe(`ca_firm:${FIRM_ID}`);
+    expect(firstSummary(sent)?.headers['X-Scope']).toBe(`ca_firm:${FIRM_ID}`);
   });
 
   it('shows a dash, never a zero, for what the caller may not see', async () => {
@@ -76,7 +78,7 @@ describe('PracticeOverviewPage', () => {
     const sent = stubRequests({ [SUMMARY]: () => summary([alpha]) });
     await open('?show=year_open&order=name&search=alp');
     await rowOf('Alpha Traders');
-    expect(Object.fromEntries(sent[0]?.query ?? [])).toMatchObject({ show: 'year_open', sort: 'name', search: 'alp' });
+    expect(Object.fromEntries(firstSummary(sent)?.query ?? [])).toMatchObject({ show: 'year_open', sort: 'name', search: 'alp' });
   });
 
   it('ignores a filter that does not exist', async () => {
@@ -84,7 +86,7 @@ describe('PracticeOverviewPage', () => {
     const sent = stubRequests({ [SUMMARY]: () => summary([alpha]) });
     await open('?show=nonsense');
     await rowOf('Alpha Traders');
-    expect(sent[0]?.query.has('show')).toBe(false);
+    expect(firstSummary(sent)?.query.has('show')).toBe(false);
   });
 
   it("exports one client's books with that client named, and stays on the firm's screen", async () => {

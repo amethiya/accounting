@@ -19,7 +19,7 @@ describe('AskAboutClients', () => {
     await renderPage(<AskAboutClients onOpen={onOpen} />, '/', '/');
     const user = userEvent.setup();
     await user.type(await screen.findByLabelText('Your question'), 'Who has not sent November bills?{Enter}');
-    await user.click(await screen.findByRole('button', { name: 'Asha Stores', gstin: null }));
+    await user.click(await screen.findByRole('button', { name: 'Asha Stores' }));
     expect(onOpen).toHaveBeenCalledWith(aiId(7));
     expect(screen.getByText('3 clients.')).toBeInTheDocument();
     expect(screen.getByText(/did not send purchase bills for .*2026, and Late GST returns at least 1/)).toBeInTheDocument();
