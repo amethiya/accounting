@@ -1,9 +1,10 @@
-import { ChevronDown, KeyRound, LayoutGrid, LogOut } from 'lucide-react';
+import { ChevronDown, KeyRound, LayoutGrid, LogOut, ShieldCheck } from 'lucide-react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 
 import { ChangePasswordDialog } from '../../features/change-password/index.js';
 import { LanguageMenuItems } from '../../features/switch-language/index.js';
 import { ThemeModeMenuItems } from '../../features/switch-theme-mode/index.js';
+import { TwoStepDialog } from '../../features/two-step-sign-in/index.js';
 import { logout } from '../../shared/api/index.js';
 import { useSession } from '../../shared/hooks/useSession.js';
 import { useAppTranslation } from '../../shared/i18n/index.js';
@@ -37,14 +38,14 @@ export function UserMenu() {
   const { t } = useAppTranslation('shell');
   const role = defaultScope ? t(`userMenu.roles.${defaultScope.scopeType}`) : null;
 
-  // The feature search opens this with `?change=password`.
+  // The feature search opens these with `?change=password` and `?change=two-step`.
   const [params, setParams] = useSearchParams();
-  const passwordOpen = params.get('change') === 'password';
-  const setPasswordOpen = (open: boolean) =>
+  const change = params.get('change');
+  const setChange = (what: 'password' | 'two-step' | null) =>
     setParams(
       (now) => {
         const next = new URLSearchParams(now);
-        if (open) next.set('change', 'password');
+        if (what) next.set('change', what);
         else next.delete('change');
         return next;
       },
@@ -92,9 +93,13 @@ export function UserMenu() {
           {role ? <p className="truncate text-xs text-text-subtle">{role}</p> : null}
         </div>
         <DropdownMenuSeparator />
-        <DropdownMenuItem onSelect={() => setPasswordOpen(true)}>
+        <DropdownMenuItem onSelect={() => setChange('password')}>
           <KeyRound className="h-4 w-4" aria-hidden="true" />
           {t('userMenu.changePassword')}
+        </DropdownMenuItem>
+        <DropdownMenuItem onSelect={() => setChange('two-step')}>
+          <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+          {t('userMenu.twoStep')}
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <LanguageMenuItems />
@@ -112,7 +117,8 @@ export function UserMenu() {
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
-    {passwordOpen ? <ChangePasswordDialog open onOpenChange={setPasswordOpen} /> : null}
+    {change === 'password' ? <ChangePasswordDialog open onOpenChange={() => setChange(null)} /> : null}
+    {change === 'two-step' ? <TwoStepDialog onClose={() => setChange(null)} /> : null}
     </>
   );
 }

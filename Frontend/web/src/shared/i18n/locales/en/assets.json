@@ -86,6 +86,7 @@
     "title": "Sell or scrap this asset",
     "body": "Depreciation is charged up to this date, the asset leaves the books, and the profit or loss is recorded.",
     "date": "Date",
+    "dateFuture": "Choose today or an earlier date.",
     "saleAmount": "Sold for (without GST)",
     "saleHint": "Leave at zero if it was scrapped.",
     "proceeds": "Money received in",

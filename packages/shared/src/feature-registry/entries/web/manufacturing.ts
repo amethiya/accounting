@@ -29,11 +29,11 @@ export const manufacturingEntries: FeatureEntry[] = [
       synonyms: ['उत्पादन आदेश', 'माल बनाना'],
       guide: {
         steps: [
-          'Settings, Features में Manufacturing और Inventory चालू करें।',
-          'Inventory में Manufacturing खोलें।',
-          'New work order में रेसिपी और मात्रा चुनें।',
-          'काम शुरू होने पर Take materials चुनें।',
-          'इकाइयाँ तैयार होने पर Finish goods चुनें।',
+          '“सेटिंग”, “सुविधाएँ” में “उत्पादन” और “इन्वेंटरी” चालू करें।',
+          '“इन्वेंटरी” में “उत्पादन” खोलें।',
+          '“नया कार्य आदेश” में रेसिपी और मात्रा चुनें।',
+          'काम शुरू होने पर “सामग्री लें” चुनें।',
+          'इकाइयाँ तैयार होने पर “माल तैयार करें” चुनें।',
         ],
       },
     },
@@ -64,10 +64,10 @@ export const manufacturingEntries: FeatureEntry[] = [
       synonyms: ['बीओएम', 'कच्चा माल सूची'],
       guide: {
         steps: [
-          'Inventory में Manufacturing खोलें।',
-          'Recipes चुनें, फिर Add recipe।',
+          '“इन्वेंटरी” में “उत्पादन” खोलें।',
+          '“रेसिपी” चुनें, फिर “रेसिपी जोड़ें”।',
           'क्या बनता है चुनें और सामग्री लिखें।',
-          'मज़दूरी और अन्य खर्च जोड़कर Save चुनें।',
+          'मज़दूरी और अन्य खर्च जोड़कर “सहेजें” चुनें।',
         ],
       },
     },
@@ -97,8 +97,8 @@ export const manufacturingEntries: FeatureEntry[] = [
       synonyms: ['उत्पादन लागत', 'खपत रिपोर्ट'],
       guide: {
         steps: [
-          'Inventory में Manufacturing खोलें।',
-          'Report चुनें।',
+          '“इन्वेंटरी” में “उत्पादन” खोलें।',
+          '“रिपोर्ट” चुनें।',
           'तारीखें चुनें।',
         ],
       },

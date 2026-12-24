@@ -18,6 +18,10 @@ Add these to `.env` and restart the API.
 
 A backup is read back in full before older ones are removed. A failed night is written to the API log as `backup: FAILED` and leaves the older backups alone.
 
+## From the admin portal
+
+**Platform > Backups** shows the last run, the next one and the files on the server. People who can change platform settings can make a backup now, or check that a file can be opened. Turning backups on and restoring are done on the server, as described here.
+
 ## By hand
 
 Run these in `Backend/api`.

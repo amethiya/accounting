@@ -1,93 +1,93 @@
 {
   "nav": {
-    "label": "Accounting sections",
+    "label": "लेखा अनुभाग",
     "tab": {
-      "vouchers": "Vouchers",
-      "dayBook": "Day book",
-      "ledgers": "Ledgers",
-      "trialBalance": "Trial balance",
+      "vouchers": "वाउचर",
+      "dayBook": "डे बुक",
+      "ledgers": "लेजर",
+      "trialBalance": "ट्रायल बैलेंस",
       "yearEnd": "वर्ष समापन",
-      "settings": "Settings",
+      "settings": "सेटिंग",
       "booksCheck": "एआई से जाँचें"
     }
   },
   "voucher": {
-    "noNumber": "Draft"
+    "noNumber": "ड्राफ़्ट"
   },
   "module": {
-    "statement": "Statement",
-    "accounting": "Accounting"
+    "statement": "स्टेटमेंट",
+    "accounting": "लेखा"
   },
   "typeRule": {
-    "payment_needs_cash_bank_credit": "A payment needs a cash or bank ledger on the credit side.",
-    "receipt_needs_cash_bank_debit": "A receipt needs a cash or bank ledger on the debit side.",
-    "contra_cash_bank_only": "A contra entry may only use cash and bank ledgers."
+    "payment_needs_cash_bank_credit": "भुगतान में क्रेडिट की ओर नकद या बैंक लेजर होना चाहिए।",
+    "receipt_needs_cash_bank_debit": "रसीद में डेबिट की ओर नकद या बैंक लेजर होना चाहिए।",
+    "contra_cash_bank_only": "कॉन्ट्रा एंट्री में केवल नकद और बैंक लेजर हो सकते हैं।"
   },
   "warning": {
-    "title_one": "Saved, with a note to check",
-    "title_other": "Saved, with notes to check",
-    "unknown": "Please check this entry.",
-    "JOURNAL_TOUCHES_CASH_BANK": "This journal touches a cash or bank ledger. Payments, receipts and contra entries keep the cash and bank books cleaner.",
-    "DATE_IN_FUTURE": "The date is in the future."
+    "title_one": "सहेजा गया, एक बात जाँच लें",
+    "title_other": "सहेजा गया, कुछ बातें जाँच लें",
+    "unknown": "कृपया यह एंट्री जाँचें।",
+    "JOURNAL_TOUCHES_CASH_BANK": "इस जर्नल में नकद या बैंक लेजर है। भुगतान, रसीद और कॉन्ट्रा एंट्री से नकद और बैंक की बही साफ़ रहती है।",
+    "DATE_IN_FUTURE": "यह तारीख आगे की है।"
   },
   "ledgerPicker": {
-    "placeholder": "Search ledgers…",
-    "empty": "No ledger found"
+    "placeholder": "लेजर खोजें…",
+    "empty": "कोई लेजर नहीं मिला"
   },
   "range": {
-    "from": "From",
-    "to": "To",
-    "asOf": "As of",
-    "presets": "Date range presets",
-    "filters": "Filters",
-    "filtersBody": "Changes apply as you make them.",
-    "apply": "Done",
-    "summary": "{{from}} to {{to}}",
-    "summaryAsOf": "As of {{date}}",
+    "from": "से",
+    "to": "तक",
+    "asOf": "इस तारीख तक",
+    "presets": "तैयार तारीख सीमाएँ",
+    "filters": "फ़िल्टर",
+    "filtersBody": "बदलाव करते ही लागू हो जाते हैं।",
+    "apply": "हो गया",
+    "summary": "{{from}} से {{to}}",
+    "summaryAsOf": "{{date}} तक",
     "preset": {
-      "today": "Today",
-      "thisMonth": "This month",
-      "lastMonth": "Last month",
-      "thisFy": "This FY",
-      "lastFy": "Last FY"
+      "today": "आज",
+      "thisMonth": "यह महीना",
+      "lastMonth": "पिछला महीना",
+      "thisFy": "यह वित्त वर्ष",
+      "lastFy": "पिछला वित्त वर्ष"
     }
   },
   "list": {
-    "title": "Vouchers",
-    "description": "Journal, payment, receipt and contra entries.",
-    "what": "vouchers",
-    "new": "New voucher",
-    "searchPlaceholder": "Search number or narration…",
-    "emptyAction": "Enter a journal",
+    "title": "वाउचर",
+    "description": "जर्नल, भुगतान, रसीद और कॉन्ट्रा एंट्री।",
+    "what": "वाउचर",
+    "new": "नया वाउचर",
+    "searchPlaceholder": "नंबर या विवरण खोजें…",
+    "emptyAction": "जर्नल दर्ज करें",
     "tab": {
-      "label": "Voucher status",
-      "posted": "Posted",
-      "draft": "Drafts",
-      "voided": "Voided"
+      "label": "वाउचर की स्थिति",
+      "posted": "पोस्ट किया गया",
+      "draft": "ड्राफ़्ट",
+      "voided": "निरस्त"
     },
     "filter": {
-      "type": "Type",
-      "allTypes": "All types",
-      "from": "From date",
-      "to": "To date",
+      "type": "प्रकार",
+      "allTypes": "सभी प्रकार",
+      "from": "इस तारीख से",
+      "to": "इस तारीख तक",
       "dates": "वाउचर की तारीख"
     },
     "column": {
-      "date": "Date",
-      "number": "Number",
-      "type": "Type",
-      "narration": "Narration",
-      "amount": "Amount",
-      "status": "Status",
-      "createdBy": "Created by"
+      "date": "तारीख",
+      "number": "नंबर",
+      "type": "प्रकार",
+      "narration": "विवरण",
+      "amount": "राशि",
+      "status": "स्थिति",
+      "createdBy": "बनाने वाला"
     },
     "empty": {
-      "posted": "No posted vouchers yet",
-      "draft": "No drafts",
-      "voided": "No voided vouchers",
-      "body": "Entries you post appear here.",
-      "noMatch": "No vouchers match these filters",
-      "noMatchBody": "Try a different date range, type or search."
+      "posted": "अभी कोई पोस्ट किया गया वाउचर नहीं है",
+      "draft": "कोई ड्राफ़्ट नहीं",
+      "voided": "कोई निरस्त वाउचर नहीं",
+      "body": "पोस्ट की गई एंट्री यहाँ दिखती हैं।",
+      "noMatch": "इन फ़िल्टर से कोई वाउचर मेल नहीं खाता",
+      "noMatchBody": "कोई और तारीख सीमा, प्रकार या खोज आज़माएँ।"
     },
     "resultCount_one": "{{count}} वाउचर",
     "resultCount_other": "{{count}} वाउचर",
@@ -95,80 +95,80 @@
   },
   "entry": {
     "title": {
-      "new": "New {{type}} voucher",
-      "edit": "Edit {{type}} voucher"
+      "new": "नया {{type}} वाउचर",
+      "edit": "{{type}} वाउचर बदलें"
     },
     "description": {
-      "create": "Enter the lines, balance the debits and credits, then save.",
-      "draft": "This draft is not in your books yet.",
-      "posted": "This voucher is posted. Your change is recorded with a reason in its history."
+      "create": "पंक्तियाँ भरें, डेबिट और क्रेडिट बराबर करें, फिर सहेजें।",
+      "draft": "यह ड्राफ़्ट अभी आपकी बही में नहीं है।",
+      "posted": "यह वाउचर पोस्ट हो चुका है। आपका बदलाव कारण के साथ इसके इतिहास में दर्ज होगा।"
     },
-    "readOnly": "You can view this entry but not change it.",
-    "reload": "Reload the voucher",
-    "shortcutsButton": "Shortcuts",
+    "readOnly": "आप यह एंट्री देख सकते हैं, पर बदल नहीं सकते।",
+    "reload": "वाउचर फिर लोड करें",
+    "shortcutsButton": "शॉर्टकट",
     "header": {
-      "label": "Voucher details"
+      "label": "वाउचर का ब्योरा"
     },
     "field": {
-      "type": "Voucher type",
-      "date": "Date",
-      "reference": "Reference",
-      "referenceDate": "Reference date",
-      "narration": "Narration",
+      "type": "वाउचर प्रकार",
+      "date": "तारीख",
+      "reference": "संदर्भ",
+      "referenceDate": "संदर्भ की तारीख",
+      "narration": "विवरण",
       "number": "संख्या",
       "numberPreview": "पोस्ट करने पर मिलेगी"
     },
     "typeHint": {
-      "journal": "A journal moves value between any ledgers. Debits must equal credits.",
-      "payment": "Money paid out: credit a cash or bank ledger, debit what it was paid for.",
-      "receipt": "Money received: debit a cash or bank ledger, credit where it came from.",
-      "contra": "A transfer between cash and bank ledgers only."
+      "journal": "जर्नल किसी भी लेजर के बीच राशि ले जाता है। डेबिट और क्रेडिट बराबर होने चाहिए।",
+      "payment": "दिया गया पैसा: नकद या बैंक लेजर को क्रेडिट करें, और जिसके लिए दिया उसे डेबिट करें।",
+      "receipt": "मिला हुआ पैसा: नकद या बैंक लेजर को डेबिट करें, और जहाँ से आया उसे क्रेडिट करें।",
+      "contra": "केवल नकद और बैंक लेजर के बीच ट्रांसफ़र।"
     },
     "grid": {
-      "label": "Voucher lines",
+      "label": "वाउचर की पंक्तियाँ",
       "number": "#",
-      "ledger": "Ledger",
-      "narration": "Narration",
-      "actions": "Actions",
-      "lineN": "Line {{n}}",
-      "ledgerPlaceholder": "Type to search a ledger",
-      "ledgerOf": "Ledger, line {{n}}",
-      "debitOf": "Debit, line {{n}}",
-      "creditOf": "Credit, line {{n}}",
-      "narrationOf": "Narration, line {{n}}",
-      "removeLine": "Remove line {{n}}",
-      "add": "Add line",
-      "hint": "Tab moves between cells. Press ? for all shortcuts.",
+      "ledger": "लेजर",
+      "narration": "विवरण",
+      "actions": "कार्रवाई",
+      "lineN": "पंक्ति {{n}}",
+      "ledgerPlaceholder": "लेजर खोजने के लिए लिखें",
+      "ledgerOf": "लेजर, पंक्ति {{n}}",
+      "debitOf": "डेबिट, पंक्ति {{n}}",
+      "creditOf": "क्रेडिट, पंक्ति {{n}}",
+      "narrationOf": "विवरण, पंक्ति {{n}}",
+      "removeLine": "पंक्ति {{n}} हटाएँ",
+      "add": "पंक्ति जोड़ें",
+      "hint": "Tab से एक खाने से दूसरे में जाएँ। सभी शॉर्टकट के लिए ? दबाएँ।",
       "costCentre": "लागत केंद्र",
       "costCentreOf": "लागत केंद्र, लाइन {{n}}",
       "noCostCentre": "कोई नहीं",
       "inactiveCostCentre": "निष्क्रिय लागत केंद्र"
     },
     "totals": {
-      "debit": "Total {{side}}",
-      "credit": "Total {{side}}",
-      "difference": "Difference",
-      "debitHigher": "debit is higher",
-      "creditHigher": "credit is higher",
-      "balanced": "balanced",
+      "debit": "कुल {{side}}",
+      "credit": "कुल {{side}}",
+      "difference": "अंतर",
+      "debitHigher": "डेबिट ज़्यादा है",
+      "creditHigher": "क्रेडिट ज़्यादा है",
+      "balanced": "बराबर",
       "balancedChip": "संतुलित"
     },
     "action": {
-      "saveDraft": "Save draft",
-      "saveAndPost": "Save and post",
-      "saveChanges": "Save changes"
+      "saveDraft": "ड्राफ़्ट सहेजें",
+      "saveAndPost": "सहेजें और पोस्ट करें",
+      "saveChanges": "बदलाव सहेजें"
     },
     "discard": {
-      "title": "Discard your changes?",
-      "body": "What you entered here will be lost.",
-      "confirm": "Discard changes"
+      "title": "बदलाव छोड़ दें?",
+      "body": "आपने यहाँ जो भरा है वह मिट जाएगा।",
+      "confirm": "बदलाव छोड़ें"
     },
     "blocked": {
-      "source": "This voucher was created in {{module}} and can only be changed there.",
-      "status": "This voucher can no longer be edited.",
-      "reversed": "This voucher has been reversed, so it can no longer be edited.",
-      "locked": "This voucher is in a locked period, so it can no longer be edited.",
-      "back": "Back to the voucher"
+      "source": "यह वाउचर {{module}} में बना है और केवल वहीं बदला जा सकता है।",
+      "status": "यह वाउचर अब बदला नहीं जा सकता।",
+      "reversed": "यह वाउचर उलटा जा चुका है, इसलिए अब बदला नहीं जा सकता।",
+      "locked": "यह वाउचर लॉक की गई अवधि में है, इसलिए अब बदला नहीं जा सकता।",
+      "back": "वाउचर पर वापस जाएँ"
     },
     "footer": {
       "saveDraft": "ड्राफ़्ट सहेजें",
@@ -177,340 +177,340 @@
     }
   },
   "shortcuts": {
-    "title": "Keyboard shortcuts",
-    "body": "Everything on this screen works without a mouse.",
+    "title": "कीबोर्ड शॉर्टकट",
+    "body": "इस स्क्रीन पर सब कुछ बिना माउस के चलता है।",
     "item": {
       "moveCell": {
         "keys": "Tab / Shift+Tab",
-        "label": "Move to the next or previous cell"
+        "label": "अगले या पिछले खाने में जाएँ"
       },
       "enter": {
         "keys": "Enter",
-        "label": "From a ledger, go to its amount; from anywhere else, go to the next line's ledger"
+        "label": "लेजर से उसकी राशि पर जाएँ; बाकी जगह से अगली पंक्ति के लेजर पर जाएँ"
       },
       "fillBalance": {
         "keys": "=",
-        "label": "In an empty Debit or Credit cell, fill the amount that balances the entry"
+        "label": "खाली डेबिट या क्रेडिट खाने में वह राशि भरें जिससे एंट्री बराबर हो जाए"
       },
       "addRow": {
         "keys": "Alt+N",
-        "label": "Add a line"
+        "label": "एक पंक्ति जोड़ें"
       },
       "removeRow": {
         "keys": "Alt+Backspace",
-        "label": "Remove the current line"
+        "label": "मौजूदा पंक्ति हटाएँ"
       },
       "saveDraft": {
         "keys": "Ctrl+S",
-        "label": "Save as a draft"
+        "label": "ड्राफ़्ट के रूप में सहेजें"
       },
       "post": {
         "keys": "Ctrl+Enter",
-        "label": "Post (asks you to confirm first), or save changes to a posted voucher"
+        "label": "पोस्ट करें (पहले पुष्टि माँगी जाती है), या पोस्ट किए गए वाउचर के बदलाव सहेजें"
       },
       "help": {
         "keys": "?",
-        "label": "Show this list"
+        "label": "यह सूची दिखाएँ"
       }
     }
   },
   "post": {
-    "title": "Post this voucher?",
-    "type": "Type",
-    "date": "Date",
-    "total": "Total",
-    "warning": "This enters your books. It can only be reversed or voided afterwards.",
-    "confirm": "Post voucher",
-    "toast": "Voucher posted"
+    "title": "यह वाउचर पोस्ट करें?",
+    "type": "प्रकार",
+    "date": "तारीख",
+    "total": "कुल",
+    "warning": "यह आपकी बही में दर्ज हो जाएगा। इसके बाद इसे केवल उलटा या निरस्त किया जा सकता है।",
+    "confirm": "वाउचर पोस्ट करें",
+    "toast": "वाउचर पोस्ट हो गया"
   },
   "edit": {
     "reason": {
-      "title": "Edit a posted voucher",
-      "body": "The change is saved with your reason in the voucher's history.",
-      "label": "Reason for the change",
-      "confirm": "Save change"
+      "title": "पोस्ट किया गया वाउचर बदलें",
+      "body": "बदलाव आपके कारण के साथ वाउचर के इतिहास में सहेजा जाता है।",
+      "label": "बदलाव का कारण",
+      "confirm": "बदलाव सहेजें"
     }
   },
   "discard": {
-    "title": "Discard this draft?",
-    "body": "The draft is removed from your list. Nothing in your books changes.",
-    "confirm": "Discard draft",
-    "toast": "Draft discarded"
+    "title": "यह ड्राफ़्ट हटाएँ?",
+    "body": "ड्राफ़्ट आपकी सूची से हट जाएगा। आपकी बही में कुछ नहीं बदलेगा।",
+    "confirm": "ड्राफ़्ट हटाएँ",
+    "toast": "ड्राफ़्ट हटा दिया गया"
   },
   "void": {
-    "title": "Void this voucher?",
-    "body": "The entry stays in your books as voided and stops counting in balances. This cannot be undone.",
-    "reason": "Reason for voiding",
-    "confirm": "Void voucher",
-    "toast": "Voucher voided",
+    "title": "यह वाउचर निरस्त करें?",
+    "body": "एंट्री आपकी बही में निरस्त के रूप में रहेगी और शेष में नहीं गिनी जाएगी। इसे वापस नहीं किया जा सकता।",
+    "reason": "निरस्त करने का कारण",
+    "confirm": "वाउचर निरस्त करें",
+    "toast": "वाउचर निरस्त हो गया",
     "consequences": "रद्द करने पर क्या होगा",
     "consequence1": "वाउचर रद्द हो जाता है और हर शेष और रिपोर्ट से बाहर हो जाता है; कोई नई प्रविष्टि पोस्ट नहीं होती।",
     "consequence2": "यह रोज़नामचे और इतिहास में रद्द के निशान के साथ बना रहता है।",
     "consequence3": "संख्या रजिस्टर में रहती है और दोबारा इस्तेमाल नहीं हो सकती।"
   },
   "reverse": {
-    "title": "Reverse this voucher",
-    "body": "A new journal that mirrors this entry is posted on the date you choose. The original stays as it is, and the two link to each other.",
-    "date": "Date of the reversal",
-    "narration": "Narration (optional)",
-    "confirm": "Post reversal",
-    "toast": "Reversal posted",
+    "title": "यह वाउचर उलटें",
+    "body": "आपकी चुनी तारीख पर इस एंट्री का उलटा नया जर्नल पोस्ट होगा। मूल एंट्री वैसी ही रहेगी और दोनों एक-दूसरे से जुड़े रहेंगे।",
+    "date": "उलटने की तारीख",
+    "narration": "विवरण (वैकल्पिक)",
+    "confirm": "उलटी एंट्री पोस्ट करें",
+    "toast": "उलटी एंट्री पोस्ट हो गई",
     "consequences": "उलटने पर क्या होगा",
     "consequence1": "{{date}} की तारीख़ वाली उलटी प्रविष्टि पोस्ट होती है, जिसमें नामे और जमा बदल जाते हैं।",
     "consequence1Undated": "आपकी चुनी तारीख़ पर उलटी प्रविष्टि पोस्ट होती है, जिसमें नामे और जमा बदल जाते हैं।",
     "consequence2": "मूल वाउचर जैसा है वैसा रहता है, और दोनों आपस में जुड़े रहते हैं।"
   },
   "viewer": {
-    "back": "Vouchers",
-    "backToVoucher": "Back to the voucher",
-    "what": "this voucher",
-    "postedAs": "Posted as {{number}}",
-    "draftSaved": "Draft saved",
-    "edited": "Change saved",
+    "back": "वाउचर",
+    "backToVoucher": "वाउचर पर वापस जाएँ",
+    "what": "यह वाउचर",
+    "postedAs": "{{number}} के रूप में पोस्ट किया गया",
+    "draftSaved": "ड्राफ़्ट सहेजा गया",
+    "edited": "बदलाव सहेजा गया",
     "tab": {
-      "label": "Voucher view",
-      "details": "Details",
-      "history": "History"
+      "label": "वाउचर का दृश्य",
+      "details": "ब्योरा",
+      "history": "इतिहास"
     },
     "action": {
-      "edit": "Edit",
-      "post": "Post",
-      "discard": "Discard draft",
-      "void": "Void",
-      "reverse": "Reverse"
+      "edit": "बदलें",
+      "post": "पोस्ट करें",
+      "discard": "ड्राफ़्ट हटाएँ",
+      "void": "निरस्त करें",
+      "reverse": "उलटें"
     },
     "field": {
-      "type": "Type",
-      "status": "Status",
-      "number": "Number",
-      "date": "Date",
-      "reference": "Reference",
-      "referenceDate": "Reference date",
-      "narration": "Narration",
-      "amount": "Amount",
-      "createdBy": "Created by",
-      "postedAt": "Posted",
-      "approvedBy": "Approved by"
+      "type": "प्रकार",
+      "status": "स्थिति",
+      "number": "नंबर",
+      "date": "तारीख",
+      "reference": "संदर्भ",
+      "referenceDate": "संदर्भ की तारीख",
+      "narration": "विवरण",
+      "amount": "राशि",
+      "createdBy": "बनाने वाला",
+      "postedAt": "पोस्ट किया गया",
+      "approvedBy": "मंज़ूर करने वाला"
     },
     "lines": {
-      "caption": "Voucher lines",
-      "total": "Total",
+      "caption": "वाउचर की पंक्तियाँ",
+      "total": "कुल",
       "title": "पंक्तियाँ",
       "costCentre": "लागत केंद्र: {{name}}"
     },
     "source": {
-      "title": "Created from {{module}}",
-      "body": "This entry belongs to its source, so it cannot be edited, voided or reversed here.",
-      "open": "Open the source"
+      "title": "{{module}} से बना",
+      "body": "यह एंट्री अपने मूल स्रोत की है, इसलिए इसे यहाँ बदला, निरस्त या उलटा नहीं जा सकता।",
+      "open": "स्रोत खोलें"
     },
     "voided": {
-      "title": "This voucher is voided",
-      "body": "Voided by {{who}} on {{when}}. Reason: {{reason}}"
+      "title": "यह वाउचर निरस्त है",
+      "body": "{{who}} ने {{when}} को निरस्त किया। कारण: {{reason}}"
     },
-    "reversedNotice": "This voucher has been reversed.",
-    "reversesNotice": "This voucher reverses an earlier one.",
-    "reversedBy": "Open the reversal",
-    "reverses": "Open the reversed voucher",
+    "reversedNotice": "यह वाउचर उलटा जा चुका है।",
+    "reversesNotice": "यह वाउचर एक पुराने वाउचर को उलटता है।",
+    "reversedBy": "उलटी एंट्री खोलें",
+    "reverses": "उलटा गया वाउचर खोलें",
     "locked": {
-      "title": "This voucher is in a locked period",
-      "body": "Entries in a locked period cannot be edited or voided. You can still reverse it with a new entry on an open date."
+      "title": "यह वाउचर लॉक की गई अवधि में है",
+      "body": "लॉक की गई अवधि की एंट्री बदली या निरस्त नहीं की जा सकतीं। आप इसे खुली तारीख पर नई एंट्री से उलट सकते हैं।"
     },
     "matchNow": "अब इसे {{number}} से मिलाएँ",
-    "matchNowLink": "मिलाने के लिए On account खोलें"
+    "matchNowLink": "मिलाने के लिए “खाते में” खोलें"
   },
   "history": {
-    "what": "the history",
-    "empty": "No history yet",
-    "timeline": "Versions",
-    "version": "Version {{n}}",
-    "by": "By {{name}} on {{when}}",
-    "reason": "Reason:",
-    "first": "The first version. Every line below was entered with it.",
-    "noChange": "The entry itself did not change in this version.",
-    "headerChanges": "Changes to the details",
-    "lineChanges": "Changes to the lines",
+    "what": "इतिहास",
+    "empty": "अभी कोई इतिहास नहीं है",
+    "timeline": "संस्करण",
+    "version": "संस्करण {{n}}",
+    "by": "{{name}} ने, {{when}} को",
+    "reason": "कारण:",
+    "first": "पहला संस्करण। नीचे की हर पंक्ति इसी के साथ दर्ज हुई थी।",
+    "noChange": "इस संस्करण में एंट्री खुद नहीं बदली।",
+    "headerChanges": "ब्योरे में बदलाव",
+    "lineChanges": "पंक्तियों में बदलाव",
     "col": {
-      "field": "Field",
-      "before": "Before",
-      "after": "After",
-      "change": "Change"
+      "field": "फ़ील्ड",
+      "before": "पहले",
+      "after": "बाद में",
+      "change": "बदलाव"
     },
     "field": {
-      "date": "Date",
-      "narration": "Narration",
-      "reference": "Reference",
-      "referenceDate": "Reference date"
+      "date": "तारीख",
+      "narration": "विवरण",
+      "reference": "संदर्भ",
+      "referenceDate": "संदर्भ की तारीख"
     },
     "kind": {
-      "added": "Added",
-      "removed": "Removed",
-      "changed": "Changed"
+      "added": "जोड़ा गया",
+      "removed": "हटाया गया",
+      "changed": "बदला गया"
     },
-    "showUnchanged_one": "Show {{count}} unchanged line",
-    "showUnchanged_other": "Show {{count}} unchanged lines",
-    "hideUnchanged": "Hide unchanged lines",
+    "showUnchanged_one": "{{count}} बिना बदली पंक्ति दिखाएँ",
+    "showUnchanged_other": "{{count}} बिना बदली पंक्तियाँ दिखाएँ",
+    "hideUnchanged": "बिना बदली पंक्तियाँ छिपाएँ",
     "title": "इतिहास",
     "cardDescription": "हर बदलाव, किसने और कब किया।"
   },
   "dayBook": {
-    "title": "Day book",
-    "description": "Every voucher in the range, with its lines.",
-    "what": "the day book",
-    "caption": "Vouchers in the date range with their lines",
+    "title": "डे बुक",
+    "description": "इस अवधि का हर वाउचर, अपनी पंक्तियों के साथ।",
+    "what": "डे बुक",
+    "caption": "इस अवधि के वाउचर, अपनी पंक्तियों के साथ",
     "col": {
-      "date": "Date",
-      "particulars": "Particulars"
+      "date": "तारीख",
+      "particulars": "ब्योरा"
     },
-    "totals": "Total",
-    "showVoided": "Show voided",
+    "totals": "कुल",
+    "showVoided": "निरस्त भी दिखाएँ",
     "empty": {
-      "title": "No vouchers in this range",
-      "body": "Pick another date range, or enter a voucher."
+      "title": "इस अवधि में कोई वाउचर नहीं है",
+      "body": "कोई और अवधि चुनें, या वाउचर दर्ज करें।"
     }
   },
   "ledgers": {
-    "title": "Ledgers",
-    "description": "Balance of every ledger as of a date. Open one to see its statement.",
-    "what": "the ledger balances",
-    "caption": "Ledger balances as of {{date}}",
-    "searchPlaceholder": "Search ledgers…",
-    "nonZeroOnly": "Hide zero balances",
+    "title": "लेजर",
+    "description": "किसी तारीख तक हर लेजर का शेष। स्टेटमेंट देखने के लिए लेजर खोलें।",
+    "what": "लेजर शेष",
+    "caption": "{{date}} तक लेजर शेष",
+    "searchPlaceholder": "लेजर खोजें…",
+    "nonZeroOnly": "शून्य शेष छिपाएँ",
     "col": {
-      "nature": "Nature",
-      "balance": "Balance"
+      "nature": "प्रकृति",
+      "balance": "शेष"
     },
     "empty": {
-      "title": "No ledgers to show",
-      "body": "Clear the search, or show zero balances."
+      "title": "दिखाने के लिए कोई लेजर नहीं",
+      "body": "खोज साफ़ करें, या शून्य शेष दिखाएँ।"
     }
   },
   "ledgerStatement": {
-    "title": "Ledger statement",
-    "description": "Every entry on one ledger with a running balance.",
-    "what": "the ledger statement",
-    "back": "All ledgers",
-    "pick": "Choose a ledger",
-    "ledger": "Ledger",
-    "opening": "Opening balance",
-    "closing": "Closing balance",
-    "openingRow": "Opening balance",
-    "broughtForward": "Brought forward",
-    "caption": "Statement of {{name}}",
-    "totals": "Total",
+    "title": "लेजर स्टेटमेंट",
+    "description": "एक लेजर की हर एंट्री, चालू शेष के साथ।",
+    "what": "लेजर स्टेटमेंट",
+    "back": "सभी लेजर",
+    "pick": "लेजर चुनें",
+    "ledger": "लेजर",
+    "opening": "प्रारंभिक शेष",
+    "closing": "अंतिम शेष",
+    "openingRow": "प्रारंभिक शेष",
+    "broughtForward": "पिछला शेष",
+    "caption": "{{name}} का स्टेटमेंट",
+    "totals": "कुल",
     "col": {
-      "voucher": "Voucher",
-      "particulars": "Particulars",
-      "balance": "Balance"
+      "voucher": "वाउचर",
+      "particulars": "ब्योरा",
+      "balance": "शेष"
     },
     "more": "+{{count}}",
     "empty": {
-      "title": "No entries in this range",
-      "body": "The opening and closing balances above still apply."
+      "title": "इस अवधि में कोई एंट्री नहीं है",
+      "body": "ऊपर दिए प्रारंभिक और अंतिम शेष फिर भी लागू हैं।"
     }
   },
   "trialBalance": {
-    "title": "Trial balance",
-    "description": "Opening, movement and closing for every group, inside one financial year.",
-    "what": "the trial balance",
-    "caption": "Trial balance from {{from}} to {{to}}",
+    "title": "ट्रायल बैलेंस",
+    "description": "एक वित्त वर्ष के भीतर हर समूह का प्रारंभिक शेष, लेनदेन और अंतिम शेष।",
+    "what": "ट्रायल बैलेंस",
+    "caption": "{{from}} से {{to}} तक का ट्रायल बैलेंस",
     "view": {
-      "label": "View",
-      "group": "By group",
-      "ledger": "By ledger"
+      "label": "दृश्य",
+      "group": "समूह के अनुसार",
+      "ledger": "लेजर के अनुसार"
     },
-    "showZero": "Show zero balances",
+    "showZero": "शून्य शेष दिखाएँ",
     "col": {
-      "particulars": "Particulars",
-      "ledger": "Ledger",
-      "group": "Group",
-      "opening": "Opening",
-      "debit": "Debit",
-      "credit": "Credit",
-      "closing": "Closing"
+      "particulars": "ब्योरा",
+      "ledger": "लेजर",
+      "group": "समूह",
+      "opening": "प्रारंभिक",
+      "debit": "डेबिट",
+      "credit": "क्रेडिट",
+      "closing": "अंतिम"
     },
-    "expand": "Expand {{name}}",
-    "collapse": "Collapse {{name}}",
-    "showLedgers": "Show the ledgers of {{name}}",
-    "filteredByGroup": "Showing the ledgers of one group. The totals below cover the whole trial balance.",
-    "clearGroup": "Show all ledgers",
-    "totals": "Total",
-    "balanced": "Balanced",
-    "notBalanced": "Does not balance",
+    "expand": "{{name}} खोलें",
+    "collapse": "{{name}} समेटें",
+    "showLedgers": "{{name}} के लेजर दिखाएँ",
+    "filteredByGroup": "एक समूह के लेजर दिख रहे हैं। नीचे के कुल पूरे ट्रायल बैलेंस के हैं।",
+    "clearGroup": "सभी लेजर दिखाएँ",
+    "totals": "कुल",
+    "balanced": "बराबर है",
+    "notBalanced": "बराबर नहीं है",
     "unbalanced": {
-      "title": "The trial balance does not balance",
-      "body": "This should never happen. Do not rely on these figures; please report it."
+      "title": "ट्रायल बैलेंस बराबर नहीं है",
+      "body": "ऐसा कभी नहीं होना चाहिए। इन आँकड़ों पर भरोसा न करें; कृपया इसकी सूचना दें।"
     },
     "empty": {
-      "title": "Nothing to show in this range",
-      "body": "Try another range, or show zero balances."
+      "title": "इस अवधि में दिखाने के लिए कुछ नहीं है",
+      "body": "कोई और अवधि आज़माएँ, या शून्य शेष दिखाएँ।"
     },
     "synthetic": {
-      "computed": "Computed",
-      "explainLabel": "What is {{name}}?",
+      "computed": "गणना से",
+      "explainLabel": "{{name}} क्या है?",
       "openingDifference": {
-        "label": "Difference in opening balances",
-        "explain": "Opening balances entered in Masters do not net to zero. The difference is shown here and never posted."
+        "label": "प्रारंभिक शेष में अंतर",
+        "explain": "मास्टर में भरे गए प्रारंभिक शेष का जोड़ शून्य नहीं है। अंतर यहाँ दिखाया जाता है और कभी पोस्ट नहीं होता।"
       },
       "priorYears": {
-        "label": "Profit and loss of earlier years",
-        "explain": "Net profit or loss of earlier years, until year-end closing transfers it."
+        "label": "पिछले वर्षों का लाभ-हानि",
+        "explain": "पिछले वर्षों का शुद्ध लाभ या हानि, जब तक वर्ष समाप्ति पर इसे ट्रांसफ़र न किया जाए।"
       }
     }
   },
   "settings": {
-    "title": "Accounting settings",
-    "description": "The start of your books, your financial years and the period lock.",
-    "what": "the accounting settings",
+    "title": "लेखा सेटिंग",
+    "description": "आपकी बही की शुरुआत, वित्त वर्ष और अवधि लॉक।",
+    "what": "लेखा सेटिंग",
     "booksStart": {
-      "title": "Books start date",
-      "label": "Books start date",
-      "hint": "Entries cannot be dated before this. It can be changed until the first voucher is posted.",
-      "fixed": "It cannot change now that a voucher has been posted.",
-      "saved": "Books start date saved",
+      "title": "बही शुरू होने की तारीख",
+      "label": "बही शुरू होने की तारीख",
+      "hint": "इससे पहले की तारीख की एंट्री नहीं हो सकती। पहला वाउचर पोस्ट होने तक इसे बदला जा सकता है।",
+      "fixed": "एक वाउचर पोस्ट हो चुका है, इसलिए अब यह नहीं बदल सकती।",
+      "saved": "बही शुरू होने की तारीख सहेजी गई",
       "description": "किसी प्रविष्टि की सबसे पहली तारीख़।"
     },
     "years": {
-      "title": "Financial years",
-      "description": "Created as entries need them.",
-      "label": "Year",
-      "start": "Starts",
-      "end": "Ends",
-      "status": "Status",
-      "current": "Current",
+      "title": "वित्त वर्ष",
+      "description": "एंट्री की ज़रूरत के अनुसार बनते हैं।",
+      "label": "वर्ष",
+      "start": "शुरू",
+      "end": "समाप्त",
+      "status": "स्थिति",
+      "current": "मौजूदा",
       "state": {
-        "open": "Open",
-        "closed": "Closed"
+        "open": "खुला",
+        "closed": "बंद"
       }
     },
     "lock": {
-      "title": "Period lock",
-      "current": "Current lock",
-      "through": "Locked through {{date}}",
-      "none": "No period is locked.",
-      "hint": "Entries dated in a locked period cannot be added, edited or voided.",
-      "readOnly": "Only someone who can approve entries can change the lock.",
-      "change": "Change lock",
-      "saved": "Period lock updated",
-      "reload": "Reload the current lock",
-      "conflict": "Someone else changed the period lock just now. It is now locked through {{date}}. Reload to see it before changing it again.",
-      "conflictNone": "Someone else changed the period lock just now, and no period is locked now. Reload to see it before changing it again.",
+      "title": "अवधि लॉक",
+      "current": "मौजूदा लॉक",
+      "through": "{{date}} तक लॉक है",
+      "none": "कोई अवधि लॉक नहीं है।",
+      "hint": "लॉक की गई अवधि की तारीख वाली एंट्री जोड़ी, बदली या निरस्त नहीं की जा सकतीं।",
+      "readOnly": "लॉक केवल वही बदल सकता है जिसे एंट्री मंज़ूर करने का अधिकार है।",
+      "change": "लॉक बदलें",
+      "saved": "अवधि लॉक अपडेट हो गया",
+      "reload": "मौजूदा लॉक फिर लोड करें",
+      "conflict": "किसी और ने अभी-अभी अवधि लॉक बदला है। अब यह {{date}} तक लॉक है। फिर बदलने से पहले इसे देखने के लिए दोबारा लोड करें।",
+      "conflictNone": "किसी और ने अभी-अभी अवधि लॉक बदला है, और अब कोई अवधि लॉक नहीं है। फिर बदलने से पहले इसे देखने के लिए दोबारा लोड करें।",
       "mode": {
-        "lock": "Lock through a date",
-        "unlock": "Remove the lock"
+        "lock": "एक तारीख तक लॉक करें",
+        "unlock": "लॉक हटाएँ"
       },
       "confirm": {
-        "lock": "Lock period",
-        "unlock": "Remove lock"
+        "lock": "अवधि लॉक करें",
+        "unlock": "लॉक हटाएँ"
       },
       "dialog": {
-        "title": "Change the period lock",
-        "body": "Everyone in this company is affected right away.",
-        "mode": "What to do",
-        "date": "Lock entries through"
+        "title": "अवधि लॉक बदलें",
+        "body": "इसका असर इस कंपनी के हर व्यक्ति पर तुरंत पड़ता है।",
+        "mode": "क्या करना है",
+        "date": "इस तारीख तक की एंट्री लॉक करें"
       },
       "effect": {
-        "lock": "Entries dated on or before {{date}} can no longer be added, edited or voided.",
-        "unlock": "Entries on or before {{date}} can be changed again."
+        "lock": "{{date}} या उससे पहले की एंट्री अब जोड़ी, बदली या निरस्त नहीं की जा सकेंगी।",
+        "unlock": "{{date}} या उससे पहले की एंट्री फिर बदली जा सकेंगी।"
       },
       "description": "किसी अवधि को बंद करें ताकि उसमें कुछ बदल न सके।"
     }

@@ -914,6 +914,46 @@ export const ADMIN_FEATURES: FeatureEntry[] = [
     },
   },
   {
+    id: 'admin.platform.backups',
+    portal: 'admin',
+    kind: 'screen',
+    category: 'platform',
+    status: 'available',
+    route: '/backups',
+    mode: 'any',
+    allOf: ['settings.view'],
+    text: {
+      en: {
+        title: 'Backups',
+        description: 'See whether the nightly backups work, make one now, and check that a backup can be opened.',
+        synonyms: ['backups', 'backup now', 'database backup', 'restore data', 'disaster recovery', 'data safety', 'copy of data'],
+        guide: {
+          steps: [
+            'Read the Last backup card: it says whether the last one worked and when the next one runs.',
+            'Press Back up now to make one straight away.',
+            'In Backups on the server, press Check to read a backup back in full.',
+            'If backups are off, follow the steps on the page with whoever runs the server.',
+          ],
+          tips: ['Keep the backup key somewhere other than the server. Without it no backup can be opened.', 'Restoring is done on the server, into a new, empty database.'],
+        },
+      },
+      hi: {
+        title: 'बैकअप',
+        description: 'देखें कि रात के बैकअप चल रहे हैं या नहीं, अभी बैकअप लें, और जाँचें कि बैकअप खुल सकता है।',
+        synonyms: ['बैकअप', 'अभी बैकअप लें', 'database backup', 'डेटा वापस लाना', 'डेटा सुरक्षा', 'data ki copy'],
+        guide: {
+          steps: [
+            'पिछला बैकअप कार्ड पढ़ें: उसमें लिखा है कि पिछला बैकअप सफल रहा या नहीं और अगला कब चलेगा।',
+            'तुरंत बैकअप के लिए अभी बैकअप लें दबाएँ।',
+            'सर्वर पर मौजूद बैकअप में जाँचें दबाएँ, ताकि बैकअप पूरा पढ़ा जाए।',
+            'बैकअप बंद हों तो सर्वर चलाने वाले व्यक्ति के साथ पेज पर दिए चरण पूरे करें।',
+          ],
+          tips: ['बैकअप की कुंजी सर्वर से अलग जगह रखें। उसके बिना कोई बैकअप नहीं खुलेगा।', 'डेटा वापस लाने का काम सर्वर पर, नए और खाली डेटाबेस में होता है।'],
+        },
+      },
+    },
+  },
+  {
     id: 'admin.platform.gstRules',
     portal: 'admin',
     kind: 'screen',
@@ -1097,6 +1137,46 @@ export const ADMIN_FEATURES: FeatureEntry[] = [
             'नए पासवर्ड से फिर साइन इन करें।',
           ],
           tips: ['जो भी फोन या कंप्यूटर साइन इन था, वह साइन आउट हो जाएगा।', 'पासवर्ड भूल गए हों तो साइन-इन पेज पर पासवर्ड भूल गए चुनें।'],
+        },
+      },
+    },
+  },
+  {
+    id: 'admin.help.two_step',
+    portal: 'admin',
+    kind: 'action',
+    category: 'help',
+    status: 'available',
+    route: '/?change=two-step',
+    mode: 'any',
+    allOf: [],
+    text: {
+      en: {
+        title: 'Two-step sign-in',
+        description: 'Ask for a code from your phone as well as your password when you sign in.',
+        synonyms: ['two-step sign-in', 'two factor', '2fa', 'mfa', 'authenticator app', 'otp login', 'recovery codes'],
+        guide: {
+          steps: [
+            'Open the menu with your name at the top right and choose Two-step sign-in.',
+            'Type your password and press Continue.',
+            'Scan the QR code with an authenticator app on your phone and type the 6 digits it shows.',
+            'Save the recovery codes somewhere safe. They are shown only once.',
+          ],
+          tips: ['A recovery code signs you in if you lose your phone. Each works once.', 'To change phones, turn it off and on again.'],
+        },
+      },
+      hi: {
+        title: 'दो-चरणीय साइन इन',
+        description: 'साइन इन करते समय पासवर्ड के साथ फ़ोन का कोड भी माँगें।',
+        synonyms: ['दो-चरणीय साइन इन', 'दो चरण लॉगिन', '2fa', 'otp login', 'ऑथेंटिकेटर ऐप', 'रिकवरी कोड'],
+        guide: {
+          steps: [
+            'ऊपर दाईं ओर अपने नाम वाला मेन्यू खोलें और दो-चरणीय साइन इन चुनें।',
+            'अपना पासवर्ड लिखें और आगे बढ़ें दबाएँ।',
+            'फ़ोन के ऑथेंटिकेटर ऐप से QR कोड स्कैन करें और ऐप में दिख रहे 6 अंक लिखें।',
+            'रिकवरी कोड सुरक्षित जगह सहेजें। ये केवल एक बार दिखते हैं।',
+          ],
+          tips: ['फ़ोन खो जाए तो रिकवरी कोड से साइन इन करें। हर कोड एक बार चलता है।', 'फ़ोन बदलना हो तो इसे बंद करके फिर चालू करें।'],
         },
       },
     },

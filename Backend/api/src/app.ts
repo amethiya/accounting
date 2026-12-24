@@ -8,6 +8,7 @@ import { aiAdminRoutes, aiRoutes } from './modules/ai/ai.routes.js';
 import { assistantRoutes } from './modules/assistant/assistant.routes.js';
 import { auditRoutes } from './modules/audit/audit.routes.js';
 import { authRoutes } from './modules/auth/auth.routes.js';
+import { backupRoutes } from './modules/backups/backups.routes.js';
 import { bankingRoutes } from './modules/banking/banking.routes.js';
 import { brandingPublicRoutes } from './modules/branding/branding.public.routes.js';
 import { brandingRoutes } from './modules/branding/branding.routes.js';
@@ -149,6 +150,7 @@ export function buildApp(): FastifyInstance {
   void app.register(reportsExportRoutes, { prefix: API_PREFIX });
   void app.register(dashboardRoutes, { prefix: API_PREFIX });
   void app.register(retentionRoutes, { prefix: API_PREFIX });
+  void app.register(backupRoutes, { prefix: API_PREFIX });
   void app.register(clientRequestsRoutes, { prefix: API_PREFIX });
   void app.register(notificationsRoutes, { prefix: API_PREFIX });
   void app.register(caWorkspaceRoutes, { prefix: API_PREFIX });

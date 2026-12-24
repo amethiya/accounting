@@ -219,7 +219,9 @@
     "AI_KEY_NOT_READY": "Enter the key and try it first. AI can be switched on once a try has worked.",
     "AI_NOT_AGREED": "This customer has not agreed to use AI yet. Turn it on in Company settings first.",
     "AI_RUN_NOT_READY": "This AI answer is not ready, or was already used.",
-    "AI_WRITTEN_NEEDED": "Confirm that you hold the customer's written permission."
+    "AI_WRITTEN_NEEDED": "Confirm that you hold the customer's written permission.",
+    "BACKUP_OFF": "Backups are not set up on this server yet.",
+    "BACKUP_NOT_FOUND": "This backup is no longer there. Newer ones may have replaced it."
   },
   "client": {
     "unknown": "Something went wrong. Please try again.",

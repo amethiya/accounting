@@ -1,129 +1,129 @@
 {
   "export": {
     "action": {
-      "open": "Export",
-      "download": "Download",
-      "downloading": "Building file…"
+      "open": "एक्सपोर्ट",
+      "download": "डाउनलोड करें",
+      "downloading": "फ़ाइल बन रही है…"
     },
     "dialog": {
-      "title_party": "Export party ledger",
-      "title_all": "Export all parties",
-      "description": "Exports assigned transactions only, with a totals row per party."
+      "title_party": "पार्टी लेजर एक्सपोर्ट करें",
+      "title_all": "सभी पार्टियाँ एक्सपोर्ट करें",
+      "description": "केवल पार्टी को दिए गए लेनदेन एक्सपोर्ट होते हैं, हर पार्टी के कुल की पंक्ति के साथ।"
     },
     "field": {
       "format": {
-        "label": "Format",
+        "label": "फ़ॉर्मेट",
         "option": {
           "xlsx": "Excel (.xlsx)",
           "csv": "CSV"
         }
       },
       "dateFrom": {
-        "label": "Date from"
+        "label": "इस तारीख से"
       },
       "dateTo": {
-        "label": "Date to"
+        "label": "इस तारीख तक"
       },
       "side": {
-        "label": "Side",
+        "label": "ओर",
         "option": {
-          "both": "Both"
+          "both": "दोनों"
         }
       },
       "bankAccount": {
-        "label": "Bank account",
+        "label": "बैंक खाता",
         "option": {
-          "all": "All bank accounts"
+          "all": "सभी बैंक खाते"
         },
-        "loadError": "Couldn't load your bank accounts. The export will include all of them."
+        "loadError": "आपके बैंक खाते लोड नहीं हो सके। एक्सपोर्ट में वे सभी शामिल होंगे।"
       }
     },
     "note": {
-      "linkedFilter_linked": "Only parties linked to Masters are exported, matching the current filter.",
-      "linkedFilter_unlinked": "Only parties not linked to Masters are exported, matching the current filter."
+      "linkedFilter_linked": "मौजूदा फ़िल्टर के अनुसार केवल मास्टर से जुड़ी पार्टियाँ एक्सपोर्ट होंगी।",
+      "linkedFilter_unlinked": "मौजूदा फ़िल्टर के अनुसार केवल वे पार्टियाँ एक्सपोर्ट होंगी जो मास्टर से नहीं जुड़ी हैं।"
     },
     "toast": {
-      "success": "Ledger exported"
+      "success": "लेजर एक्सपोर्ट हो गया"
     },
     "error": {
-      "generic": "Something went wrong while building the file. Please try again.",
-      "title": "Couldn't export"
+      "generic": "फ़ाइल बनाते समय कुछ गड़बड़ हो गई। कृपया फिर कोशिश करें।",
+      "title": "एक्सपोर्ट नहीं हो सका"
     }
   },
   "parties": {
     "linkedTo": {
-      "none": "Not linked",
-      "auto": "(auto)",
-      "ledger": "Ledger: {{name}}"
+      "none": "जुड़ी नहीं है",
+      "auto": "(अपने आप)",
+      "ledger": "लेजर: {{name}}"
     },
     "column": {
-      "name": "Name",
-      "unassigned": "Unassigned",
-      "assigned": "Assigned",
-      "linkedTo": "Linked to"
+      "name": "नाम",
+      "unassigned": "पार्टी नहीं दी गई",
+      "assigned": "पार्टी दी गई",
+      "linkedTo": "किससे जुड़ी है"
     },
     "mastersPicker": {
       "option": "{{name}} — {{type}}",
-      "option_exact": "{{name}} — {{type}} (exact match)",
-      "empty": "No Masters parties found",
-      "placeholder": "Search Masters parties…"
+      "option_exact": "{{name}} — {{type}} (पूरा मेल)",
+      "empty": "मास्टर में कोई पार्टी नहीं मिली",
+      "placeholder": "मास्टर की पार्टियाँ खोजें…"
     },
     "newMastersParty": {
-      "typeHint": "Purchase-side rows suggest a supplier, sales-side a customer. This doesn't change any row's side.",
-      "stateLabel": "State (place of supply) — check before saving",
-      "stateAria": "State (place of supply)"
+      "typeHint": "खरीद की ओर की पंक्तियाँ आपूर्तिकर्ता का, बिक्री की ओर की ग्राहक का संकेत देती हैं। इससे किसी पंक्ति की ओर नहीं बदलती।",
+      "stateLabel": "राज्य (आपूर्ति का स्थान), सहेजने से पहले जाँचें",
+      "stateAria": "राज्य (आपूर्ति का स्थान)"
     },
-    "what": "parties",
+    "what": "पार्टियाँ",
     "filter": {
       "search": {
-        "placeholder": "Search parties…",
-        "label": "Search parties"
+        "placeholder": "पार्टियाँ खोजें…",
+        "label": "पार्टियाँ खोजें"
       },
       "unassigned": {
-        "label": "Unassigned rows",
-        "any": "Any unassigned",
-        "some": "With unassigned rows"
+        "label": "बिना पार्टी वाली पंक्तियाँ",
+        "any": "बिना पार्टी वाली: कोई भी",
+        "some": "बिना पार्टी वाली पंक्तियों के साथ"
       },
       "assigned": {
-        "label": "Assigned rows",
-        "any": "Any assigned",
-        "some": "With assigned rows"
+        "label": "पार्टी वाली पंक्तियाँ",
+        "any": "पार्टी वाली: कोई भी",
+        "some": "पार्टी वाली पंक्तियों के साथ"
       },
       "linked": {
-        "label": "Masters link",
-        "any": "Linked or not",
-        "yes": "Linked to Masters",
-        "no": "Not linked"
+        "label": "मास्टर से जुड़ाव",
+        "any": "जुड़ी या बिना जुड़ी",
+        "yes": "मास्टर से जुड़ी",
+        "no": "जुड़ी नहीं है"
       }
     },
     "empty": {
-      "filtered": "No parties match these filters",
-      "none": "No parties yet — upload a statement and parties are detected automatically."
+      "filtered": "इन फ़िल्टर से कोई पार्टी मेल नहीं खाती",
+      "none": "अभी कोई पार्टी नहीं। स्टेटमेंट अपलोड करें, पार्टियाँ अपने आप पहचानी जाएँगी।"
     },
     "detail": {
       "sectionTitle": {
-        "purchase": "Purchase side (money out)",
-        "sales": "Sales side (money in)"
+        "purchase": "खरीद की ओर (पैसा गया)",
+        "sales": "बिक्री की ओर (पैसा आया)"
       },
-      "emptySide_purchase": "No purchase-side transactions",
-      "emptySide_sales": "No sales-side transactions",
-      "emptySideBody": "Rows you add against this party appear here.",
-      "back": "All parties",
-      "createdByStatement": "Created by statement",
-      "alsoSeenAs": "Also seen as: {{names}}",
-      "unassignedAlert_one": "{{n}} unassigned transaction looks like this party",
-      "unassignedAlert_other": "{{n}} unassigned transactions look like this party",
-      "review": "Review",
+      "emptySide_purchase": "खरीद की ओर कोई लेनदेन नहीं",
+      "emptySide_sales": "बिक्री की ओर कोई लेनदेन नहीं",
+      "emptySideBody": "इस पार्टी में जोड़ी गई पंक्तियाँ यहाँ दिखती हैं।",
+      "back": "सभी पार्टियाँ",
+      "createdByStatement": "स्टेटमेंट से बनी",
+      "alsoSeenAs": "इन नामों से भी दिखी: {{names}}",
+      "unassignedAlert_one": "बिना पार्टी वाला {{n}} लेनदेन इस पार्टी जैसा लगता है",
+      "unassignedAlert_other": "बिना पार्टी वाले {{n}} लेनदेन इस पार्टी जैसे लगते हैं",
+      "review": "समीक्षा",
       "merged": {
-        "title": "This party was merged into {{target}}",
-        "fallbackTarget": "another party",
-        "description": "{{name}} no longer has transactions of its own.",
-        "go": "Go to {{target}}",
-        "fallbackGo": "the merged party"
+        "title": "इस पार्टी को {{target}} में मिला दिया गया",
+        "fallbackTarget": "दूसरी पार्टी",
+        "description": "{{name}} के अब अपने कोई लेनदेन नहीं हैं।",
+        "go": "{{target}} पर जाएँ",
+        "fallbackGo": "मिलाई गई पार्टी"
       },
-      "notFound": "This party doesn't exist",
-      "backToParties": "Back to parties",
-      "what": "this party",
+      "notFound": "यह पार्टी मौजूद नहीं है",
+      "backToParties": "पार्टियों पर वापस जाएँ",
+      "what": "यह पार्टी",
       "stat": {
         "lines": "लेन-देन",
         "linesHint": "असाइन किए गए और असाइन करने बाकी",
@@ -135,55 +135,55 @@
       }
     },
     "link": {
-      "label": "Link to a Masters customer or supplier",
-      "action": "Link",
-      "toast": "Linked to {{name}}",
-      "fallbackName": "the Masters party",
-      "unlink": "Unlink",
-      "unlinkToast": "Unlinked from Masters"
+      "label": "मास्टर के ग्राहक या आपूर्तिकर्ता से जोड़ें",
+      "action": "जोड़ें",
+      "toast": "{{name}} से जोड़ दिया गया",
+      "fallbackName": "मास्टर की पार्टी",
+      "unlink": "लिंक हटाएँ",
+      "unlinkToast": "मास्टर से लिंक हटा दिया गया"
     },
     "addToMasters": {
-      "action": "Add to Masters",
-      "title": "Add {{name}} to Masters",
-      "description": "Creates a Masters party with this name, its type and state. Edit the rest in Masters.",
-      "toast": "{{name}} added to Masters as a {{type}}"
+      "action": "मास्टर में जोड़ें",
+      "title": "{{name}} को मास्टर में जोड़ें",
+      "description": "इस नाम, प्रकार और राज्य के साथ मास्टर में पार्टी बनाता है। बाकी जानकारी मास्टर में बदलें।",
+      "toast": "{{name}} मास्टर में {{type}} के रूप में जोड़ी गई"
     },
     "merge": {
-      "action": "Merge into…",
-      "title": "Merge {{name}} into another party",
-      "description": "Choose the party that should keep everything.",
-      "label": "Merge into",
-      "placeholder": "Search parties…",
-      "continue": "Continue",
-      "toast": "{{name}} merged into {{target}}",
-      "confirmTitle": "Merge {{name}} into {{target}}?",
-      "confirmBody": "All its transactions and name variants move to {{target}}. This can't be undone.",
-      "confirm": "Merge",
-      "fallbackTarget": "the target"
+      "action": "इसमें मिलाएँ…",
+      "title": "{{name}} को दूसरी पार्टी में मिलाएँ",
+      "description": "वह पार्टी चुनें जिसमें सब कुछ रहना चाहिए।",
+      "label": "इसमें मिलाएँ",
+      "placeholder": "पार्टियाँ खोजें…",
+      "continue": "आगे बढ़ें",
+      "toast": "{{name}} को {{target}} में मिला दिया गया",
+      "confirmTitle": "{{name}} को {{target}} में मिलाएँ?",
+      "confirmBody": "इसके सभी लेनदेन और नाम के रूप {{target}} में चले जाएँगे। इसे वापस नहीं किया जा सकता।",
+      "confirm": "मिलाएँ",
+      "fallbackTarget": "चुनी गई पार्टी"
     },
     "rename": {
-      "action": "Rename",
-      "label": "Party name",
-      "toast": "Renamed to {{name}}"
+      "action": "नाम बदलें",
+      "label": "पार्टी का नाम",
+      "toast": "नाम बदलकर {{name}} किया गया"
     },
     "combobox": {
-      "placeholder": "Search parties…",
-      "empty": "No parties found",
-      "create": "Create party \"{{name}}\"",
-      "unidentified": "Unidentified",
-      "unidentifiedCount": "Unidentified · {{n}} unassigned",
-      "partyCount": "{{name}} · {{n}} unassigned"
+      "placeholder": "पार्टियाँ खोजें…",
+      "empty": "कोई पार्टी नहीं मिली",
+      "create": "\"{{name}}\" पार्टी बनाएँ",
+      "unidentified": "अज्ञात",
+      "unidentifiedCount": "अज्ञात · {{n}} बिना पार्टी",
+      "partyCount": "{{name}} · {{n}} बिना पार्टी"
     },
     "settle": {
-      "label": "Settle to a ledger",
-      "hint": "For bank charges, cash and similar. Entries post against this ledger instead of a Masters party.",
-      "placeholder": "Choose a ledger",
-      "action": "Settle",
-      "toast": "Settled to {{name}}",
-      "remove": "Remove ledger",
-      "removeToast": "Ledger removed",
-      "badge": "Ledger: {{name}}",
-      "chooseFirst": "Choose a ledger first."
+      "label": "लेजर में निपटाएँ",
+      "hint": "बैंक शुल्क, नकद और ऐसी चीज़ों के लिए। एंट्री मास्टर की पार्टी की जगह इस लेजर में पोस्ट होती हैं।",
+      "placeholder": "लेजर चुनें",
+      "action": "निपटाएँ",
+      "toast": "{{name}} में निपटाई गई",
+      "remove": "लेजर हटाएँ",
+      "removeToast": "लेजर हटा दिया गया",
+      "badge": "लेजर: {{name}}",
+      "chooseFirst": "पहले लेजर चुनें।"
     },
     "resultCount_one": "{{n}} पार्टी",
     "resultCount_other": "{{n}} पार्टियाँ"
@@ -191,81 +191,81 @@
   "txns": {
     "table": {
       "column": {
-        "txnDate": "Date",
-        "narration": "Narration",
-        "detectedParty": "Party and side",
-        "debit": "Money out",
-        "credit": "Money in",
-        "balance": "Balance",
-        "assignedTo": "Assigned to",
+        "txnDate": "तारीख",
+        "narration": "विवरण",
+        "detectedParty": "पार्टी और ओर",
+        "debit": "पैसा गया",
+        "credit": "पैसा आया",
+        "balance": "शेष",
+        "assignedTo": "किसे दिया गया",
         "status": "स्थिति"
       }
     },
     "row": {
-      "unidentified": "Unidentified",
-      "notAssigned": "Not assigned",
-      "select": "Select transaction {{date}} {{amount}}"
+      "unidentified": "अज्ञात",
+      "notAssigned": "पार्टी नहीं दी गई",
+      "select": "लेनदेन {{date}} {{amount}} चुनें"
     },
     "side": {
-      "changed": "(changed)",
-      "label": "Side",
-      "hint": "Money out defaults to Purchase, money in to Sales."
+      "changed": "(बदला गया)",
+      "label": "ओर",
+      "hint": "गया पैसा अपने आप खरीद में, आया पैसा बिक्री में जाता है।"
     },
     "flags": {
-      "label": "Flags"
+      "label": "निशान"
     },
-    "what": "transactions",
+    "what": "लेनदेन",
     "tab": {
-      "label": "Show transactions",
-      "unassigned": "Unassigned",
-      "assigned": "Assigned",
-      "all": "All",
-      "hint": "These rows look identical to ones already imported. Clear the duplicate flag to assign."
+      "label": "लेनदेन दिखाएँ",
+      "unassigned": "पार्टी नहीं दी गई",
+      "assigned": "पार्टी दी गई",
+      "all": "सभी",
+      "hint": "ये पंक्तियाँ पहले से इम्पोर्ट की गई पंक्तियों जैसी ही हैं। पार्टी देने के लिए डुप्लीकेट का निशान हटाएँ।"
     },
     "filter": {
       "search": {
-        "placeholder": "Search narration, reference or party…",
-        "label": "Search transactions"
+        "placeholder": "विवरण, संदर्भ या पार्टी खोजें…",
+        "label": "लेनदेन खोजें"
       },
-      "any": "All",
+      "any": "सभी",
       "party": {
-        "label": "Detected party",
-        "placeholder": "Any party",
-        "loading": "Loading…",
+        "label": "पहचानी गई पार्टी",
+        "placeholder": "कोई भी पार्टी",
+        "loading": "लोड हो रहा है…",
         "none": "अज्ञात"
       },
       "direction": {
-        "label": "Direction",
-        "debit": "Money out (debit)",
-        "credit": "Money in (credit)"
+        "label": "दिशा",
+        "debit": "पैसा गया (डेबिट)",
+        "credit": "पैसा आया (क्रेडिट)"
       },
       "flags": {
-        "label": "Flags",
-        "duplicates": "Duplicates"
+        "label": "निशान",
+        "duplicates": "डुप्लीकेट"
       },
       "dates": "तारीख़ की अवधि",
       "dateFrom": {
-        "label": "Date from",
-        "invalid": "Start date is after the end date."
+        "label": "इस तारीख से",
+        "invalid": "शुरू की तारीख अंतिम तारीख के बाद की है।"
       },
       "dateTo": {
-        "label": "Date to",
-        "invalid": "End date is before the start date."
+        "label": "इस तारीख तक",
+        "invalid": "अंतिम तारीख शुरू की तारीख से पहले की है।"
       },
       "bankAccount": {
-        "label": "Bank account",
-        "all": "All bank accounts"
+        "label": "बैंक खाता",
+        "all": "सभी बैंक खाते"
       },
       "uploadChip": {
-        "label": "Upload: {{name}}",
-        "fallback": "this statement",
-        "remove": "Remove upload filter"
+        "label": "अपलोड: {{name}}",
+        "fallback": "यह स्टेटमेंट",
+        "remove": "अपलोड का फ़िल्टर हटाएँ"
       },
-      "open": "Filters",
-      "openWithCount": "Filters ({{n}})",
-      "title": "Filters",
-      "reset": "Reset",
-      "apply": "Apply",
+      "open": "फ़िल्टर",
+      "openWithCount": "फ़िल्टर ({{n}})",
+      "title": "फ़िल्टर",
+      "reset": "रीसेट करें",
+      "apply": "लागू करें",
       "chip": {
         "party": "पार्टी: {{name}}",
         "bankAccount": "बैंक खाता: {{name}}",
@@ -278,113 +278,113 @@
       }
     },
     "summary": {
-      "line_one": "<b>{{n}}</b> transaction · {{outLabel}} <b>{{debit}}</b> · {{inLabel}} <b>{{credit}}</b>",
-      "line_other": "<b>{{n}}</b> transactions · {{outLabel}} <b>{{debit}}</b> · {{inLabel}} <b>{{credit}}</b>",
-      "out": "Money out",
-      "in": "Money in"
+      "line_one": "<b>{{n}}</b> लेनदेन · {{outLabel}} <b>{{debit}}</b> · {{inLabel}} <b>{{credit}}</b>",
+      "line_other": "<b>{{n}}</b> लेनदेन · {{outLabel}} <b>{{debit}}</b> · {{inLabel}} <b>{{credit}}</b>",
+      "out": "पैसा गया",
+      "in": "पैसा आया"
     },
     "selection": {
-      "allMatching": "All {{total}} matching transactions are selected.",
-      "clearSelection": "Clear selection",
-      "pageSelected": "All {{n}} on this page are selected.",
-      "selectAllMatching": "Select all {{total}} matching transactions",
-      "selectAllPage": "Select all transactions on this page",
-      "bar": "<b>{{n}}</b> selected · {{out}} out · {{in}} in",
-      "clear": "Clear",
-      "overCap": "All {{n}} on this page are selected. {{total}} transactions match, which is more than the {{max}} that can be selected at once. Narrow the filter to select them all.",
+      "allMatching": "मेल खाने वाले सभी {{total}} लेनदेन चुने गए हैं।",
+      "clearSelection": "चयन हटाएँ",
+      "pageSelected": "इस पेज के सभी {{n}} चुने गए हैं।",
+      "selectAllMatching": "मेल खाने वाले सभी {{total}} लेनदेन चुनें",
+      "selectAllPage": "इस पेज के सभी लेनदेन चुनें",
+      "bar": "<b>{{n}}</b> चुने गए · {{out}} गया · {{in}} आया",
+      "clear": "साफ़ करें",
+      "overCap": "इस पेज के सभी {{n}} चुने गए हैं। {{total}} लेनदेन मेल खाते हैं, जो एक बार में चुने जा सकने वाले {{max}} से ज़्यादा हैं। सभी चुनने के लिए फ़िल्टर और सटीक करें।",
       "barLabel": "चयनित लेन-देन के लिए सामूहिक कार्रवाइयाँ"
     },
     "detail": {
-      "title": "Transaction",
-      "reference": "Ref {{reference}}",
-      "loadError": "Couldn't load this transaction",
-      "notFound": "This transaction no longer exists.",
+      "title": "लेनदेन",
+      "reference": "संदर्भ {{reference}}",
+      "loadError": "यह लेनदेन लोड नहीं हो सका",
+      "notFound": "यह लेनदेन अब मौजूद नहीं है।",
       "duplicate": {
-        "title": "Looks identical to a row from {{file}}",
-        "fallbackFile": "an earlier upload",
-        "body": "Duplicates can't be assigned. If this is a genuine separate transaction, clear the flag."
+        "title": "{{file}} की एक पंक्ति जैसा ही है",
+        "fallbackFile": "एक पुराना अपलोड",
+        "body": "डुप्लीकेट किसी पार्टी को नहीं दिए जा सकते। अगर यह सच में अलग लेनदेन है, तो निशान हटाएँ।"
       },
       "field": {
-        "date": "Date",
-        "channel": "Channel",
-        "debit": "Money out",
-        "credit": "Money in",
-        "runningBalance": "Running balance",
-        "confidence": "Confidence",
-        "detectedAs": "Detected as",
-        "detectedParty": "Detected party",
-        "bankAccount": "Bank account",
-        "page": "Page",
-        "upload": "Upload",
-        "assigned": "Assigned"
+        "date": "तारीख",
+        "channel": "माध्यम",
+        "debit": "पैसा गया",
+        "credit": "पैसा आया",
+        "runningBalance": "चालू शेष",
+        "confidence": "भरोसा",
+        "detectedAs": "क्या पहचाना गया",
+        "detectedParty": "पहचानी गई पार्टी",
+        "bankAccount": "बैंक खाता",
+        "page": "पेज",
+        "upload": "अपलोड",
+        "assigned": "पार्टी दी गई"
       },
-      "viewUpload": "View upload",
-      "assignedTo": "To <link>{{party}}</link>{{by}}{{on}}",
-      "assignedBy": " by {{name}}",
-      "assignedOn": " on {{date}}"
+      "viewUpload": "अपलोड देखें",
+      "assignedTo": "<link>{{party}}</link> को दिया गया{{by}}{{on}}",
+      "assignedBy": ", {{name}} ने दिया",
+      "assignedOn": ", {{date}} को"
     },
     "assign": {
-      "open": "Add against party",
-      "title_one": "Add {{n}} transaction against a party",
-      "title_other": "Add {{n}} transactions against a party",
-      "description": "The rows leave the unassigned list and show under the party. Each row keeps its purchase or sales side.",
+      "open": "पार्टी में जोड़ें",
+      "title_one": "{{n}} लेनदेन पार्टी में जोड़ें",
+      "title_other": "{{n}} लेनदेन पार्टी में जोड़ें",
+      "description": "पंक्तियाँ बिना पार्टी वाली सूची से हटकर पार्टी में दिखेंगी। हर पंक्ति की खरीद या बिक्री की ओर वही रहेगी।",
       "field": {
         "party": {
-          "label": "Party",
-          "placeholder": "Search or create a party…"
+          "label": "पार्टी",
+          "placeholder": "पार्टी खोजें या बनाएँ…"
         },
         "mastersParty": {
-          "label": "Masters party"
+          "label": "मास्टर की पार्टी"
         },
         "ledger": {
-          "label": "Ledger"
+          "label": "लेजर"
         }
       },
       "summary": {
-        "label": "Summary",
-        "row_one": "{{side}} · <b>{{n}}</b> row · {{amount}}",
-        "row_other": "{{side}} · <b>{{n}}</b> rows · {{amount}}"
+        "label": "सारांश",
+        "row_one": "{{side}} · <b>{{n}}</b> पंक्ति · {{amount}}",
+        "row_other": "{{side}} · <b>{{n}}</b> पंक्तियाँ · {{amount}}"
       },
       "masters": {
-        "heading": "Masters",
-        "linked": "Linked to {{type}} <b>{{name}}</b> in Masters",
+        "heading": "मास्टर",
+        "linked": "मास्टर में {{type}} <b>{{name}}</b> से जुड़ी है",
         "denied": {
-          "title": "This party isn't in Masters yet",
-          "description": "You need permission to view or add Masters parties to finish this. Ask an administrator."
+          "title": "यह पार्टी अभी मास्टर में नहीं है",
+          "description": "इसे पूरा करने के लिए मास्टर की पार्टियाँ देखने या जोड़ने की अनुमति चाहिए। एडमिन से कहें।"
         },
-        "intro": "This party isn't in Masters yet. Link it to an existing Masters party, or add it.",
-        "modeAria": "Masters party",
+        "intro": "यह पार्टी अभी मास्टर में नहीं है। इसे मास्टर की मौजूदा पार्टी से जोड़ें, या मास्टर में जोड़ें।",
+        "modeAria": "मास्टर की पार्टी",
         "link": {
-          "label": "Link to existing Masters party",
-          "exact": "Exact match: {{type}} {{name}}"
+          "label": "मास्टर की मौजूदा पार्टी से जोड़ें",
+          "exact": "पूरा मेल: {{type}} {{name}}"
         },
         "create": {
-          "label": "Add \"{{name}}\" to Masters",
-          "denied": "You need permission to add Masters parties — link an existing one instead"
+          "label": "\"{{name}}\" को मास्टर में जोड़ें",
+          "denied": "मास्टर में पार्टी जोड़ने के लिए अनुमति चाहिए। इसकी जगह मौजूदा पार्टी से जोड़ें"
         },
-        "exists": "{{name}} already exists in Masters — link to it instead",
-        "onlyBasics": "Only the name, type and state are set. Edit the rest in <link>Masters</link>.",
+        "exists": "{{name}} मास्टर में पहले से है। इसकी जगह उसी से जोड़ें",
+        "onlyBasics": "केवल नाम, प्रकार और राज्य भरे जाते हैं। बाकी जानकारी <link>मास्टर</link> में बदलें।",
         "ledger": {
-          "label": "Settle to a ledger",
-          "description": "Entries post against this ledger, for example Bank Charges or Cash."
+          "label": "लेजर में निपटाएँ",
+          "description": "एंट्री इस लेजर में पोस्ट होती हैं, जैसे बैंक शुल्क या नकद।"
         },
-        "settled": "Settled to ledger <b>{{name}}</b>"
+        "settled": "<b>{{name}}</b> लेजर में निपटाई गई"
       },
       "toast": {
-        "added_one": "{{n}} transaction added to {{name}}",
-        "added_other": "{{n}} transactions added to {{name}}",
-        "mastersAdded_customer": "{{name}} added to Masters as a customer",
-        "mastersAdded_supplier": "{{name}} added to Masters as a supplier",
-        "mastersAdded_both": "{{name}} added to Masters as a customer and supplier",
-        "view": "View party"
+        "added_one": "{{n}} लेनदेन {{name}} में जोड़ा गया",
+        "added_other": "{{n}} लेनदेन {{name}} में जोड़े गए",
+        "mastersAdded_customer": "{{name}} मास्टर में ग्राहक के रूप में जोड़ी गई",
+        "mastersAdded_supplier": "{{name}} मास्टर में आपूर्तिकर्ता के रूप में जोड़ी गई",
+        "mastersAdded_both": "{{name}} मास्टर में ग्राहक और आपूर्तिकर्ता के रूप में जोड़ी गई",
+        "view": "पार्टी देखें"
       },
       "error": {
-        "party": "Choose a party, or create one.",
-        "masters": "Choose how this party is linked to Masters.",
-        "link": "Choose the Masters party to link to.",
-        "stateCode": "Choose the state (place of supply).",
-        "offline": "Couldn't reach the server — your choices are still here.",
-        "ledger": "Choose a ledger.",
+        "party": "पार्टी चुनें, या नई बनाएँ।",
+        "masters": "चुनें कि यह पार्टी मास्टर से कैसे जुड़ेगी।",
+        "link": "जोड़ने के लिए मास्टर की पार्टी चुनें।",
+        "stateCode": "राज्य (आपूर्ति का स्थान) चुनें।",
+        "offline": "सर्वर तक नहीं पहुँच सके। आपकी चुनी हुई चीज़ें अब भी यहीं हैं।",
+        "ledger": "लेजर चुनें।",
         "words": "खोजने के लिए कम से कम 3 अक्षर या अंक लिखें।"
       },
       "remember": {
@@ -392,23 +392,23 @@
       }
     },
     "empty": {
-      "unassigned": "No unassigned transactions",
-      "noMatch": "No transactions match",
-      "body": "Upload a statement, or change the filters to see more.",
-      "goUploads": "Go to Uploads"
+      "unassigned": "बिना पार्टी वाला कोई लेनदेन नहीं",
+      "noMatch": "कोई लेनदेन मेल नहीं खाता",
+      "body": "स्टेटमेंट अपलोड करें, या और देखने के लिए फ़िल्टर बदलें।",
+      "goUploads": "अपलोड पर जाएँ"
     },
     "unassign": {
-      "action": "Remove from party",
-      "confirmTitle_one": "Move {{n}} transaction back to unassigned?",
-      "confirmTitle_other": "Move {{n}} transactions back to unassigned?",
-      "confirmBody": "They leave this party and show in the Unassigned list again. Their purchase or sales side is kept.",
-      "confirm": "Move back",
-      "toast_one": "{{n}} transaction moved back to unassigned",
-      "toast_other": "{{n}} transactions moved back to unassigned"
+      "action": "पार्टी से हटाएँ",
+      "confirmTitle_one": "{{n}} लेनदेन को वापस बिना पार्टी वाली सूची में भेजें?",
+      "confirmTitle_other": "{{n}} लेनदेन को वापस बिना पार्टी वाली सूची में भेजें?",
+      "confirmBody": "ये इस पार्टी से हटकर फिर बिना पार्टी वाली सूची में दिखेंगे। इनकी खरीद या बिक्री की ओर वही रहेगी।",
+      "confirm": "वापस भेजें",
+      "toast_one": "{{n}} लेनदेन वापस बिना पार्टी वाली सूची में भेजा गया",
+      "toast_other": "{{n}} लेनदेन वापस बिना पार्टी वाली सूची में भेजे गए"
     },
     "duplicate": {
-      "clear": "Not a duplicate",
-      "toast": "Duplicate flag cleared"
+      "clear": "डुप्लीकेट नहीं है",
+      "toast": "डुप्लीकेट का निशान हटा दिया गया"
     },
     "status": {
       "posted": "पोस्ट किया गया",
@@ -421,129 +421,129 @@
   "upload": {
     "list": {
       "column": {
-        "file": "File",
-        "bankAccount": "Bank account",
-        "period": "Period",
-        "rows": "Rows",
-        "status": "Status",
-        "uploaded": "Uploaded",
-        "settled": "Settled"
+        "file": "फ़ाइल",
+        "bankAccount": "बैंक खाता",
+        "period": "अवधि",
+        "rows": "पंक्तियाँ",
+        "status": "स्थिति",
+        "uploaded": "अपलोड का समय",
+        "settled": "निपटाए गए"
       },
       "filter": {
-        "bankAccount": "Bank account",
-        "allBankAccounts": "All bank accounts",
-        "status": "Status",
-        "allStatuses": "All statuses",
+        "bankAccount": "बैंक खाता",
+        "allBankAccounts": "सभी बैंक खाते",
+        "status": "स्थिति",
+        "allStatuses": "सभी स्थितियाँ",
         "bankAccountChip": "बैंक खाता"
       },
       "empty": {
-        "filtered": "No uploads match these filters",
-        "noneTitle": "No statements uploaded yet",
-        "noneBody": "Upload a bank statement and its transactions appear here for review."
+        "filtered": "इन फ़िल्टर से कोई अपलोड मेल नहीं खाता",
+        "noneTitle": "अभी कोई स्टेटमेंट अपलोड नहीं हुआ",
+        "noneBody": "बैंक स्टेटमेंट अपलोड करें, उसके लेनदेन समीक्षा के लिए यहाँ दिखेंगे।"
       },
       "resultCount_one": "{{n}} अपलोड",
       "resultCount_other": "{{n}} अपलोड"
     },
     "failure": {
-      "generic": "This statement could not be read.",
-      "PASSWORD_REQUIRED": "This PDF is password-protected. Enter its password to read it.",
-      "PASSWORD_INCORRECT": "That password didn't open the PDF. Check it and try again.",
-      "SCANNED_PDF_UNSUPPORTED": "This PDF looks like a scan, which can't be read yet. Upload a PDF downloaded from your bank, or an Excel or CSV statement.",
-      "NO_TRANSACTIONS_FOUND": "No transactions were found in this file.",
-      "UNREADABLE_FILE": "This file couldn't be read. It may be damaged.",
-      "INVALID_REQUEST": "The statement couldn't be processed. Please upload it again.",
-      "FILE_NOT_FOUND": "The uploaded file could not be found. Please upload it again.",
-      "UNSUPPORTED_FILE_TYPE": "This file type isn't supported. Upload a PDF, XLSX, XLS or CSV statement.",
-      "TOO_MANY_PAGES": "This PDF has too many pages to read. Split it and upload the parts.",
-      "SPREADSHEET_ENCRYPTED": "This spreadsheet is password-protected. Remove the protection and upload it again.",
-      "TOO_MANY_ROWS": "This file has too many rows to read. Split it by date range and upload the parts.",
-      "COLUMN_MAPPING_REQUIRED": "We couldn't tell which column is which. Map the columns to continue.",
-      "COLUMN_MAPPING_INVALID": "The chosen columns weren't found in the file. Check your column choices and try again.",
-      "COLUMN_MAPPING_CHANGED": "The columns remembered from last time do not fit this file. Choose the columns again.",
-      "CONTRACT_MISMATCH": "The statement reader returned something we couldn't use. Please try again.",
-      "PARSER_UNAVAILABLE": "The statement reader is unavailable right now. Please try again shortly.",
-      "INTERNAL": "Something went wrong while reading this statement. Please try again."
+      "generic": "यह स्टेटमेंट पढ़ा नहीं जा सका।",
+      "PASSWORD_REQUIRED": "यह PDF पासवर्ड से सुरक्षित है। इसे पढ़ने के लिए पासवर्ड दर्ज करें।",
+      "PASSWORD_INCORRECT": "उस पासवर्ड से PDF नहीं खुला। जाँचकर फिर कोशिश करें।",
+      "SCANNED_PDF_UNSUPPORTED": "यह PDF स्कैन जैसा लगता है, जिसे अभी पढ़ा नहीं जा सकता। अपने बैंक से डाउनलोड किया PDF, या Excel या CSV स्टेटमेंट अपलोड करें।",
+      "NO_TRANSACTIONS_FOUND": "इस फ़ाइल में कोई लेनदेन नहीं मिला।",
+      "UNREADABLE_FILE": "यह फ़ाइल पढ़ी नहीं जा सकी। शायद यह खराब है।",
+      "INVALID_REQUEST": "स्टेटमेंट प्रोसेस नहीं हो सका। कृपया इसे फिर अपलोड करें।",
+      "FILE_NOT_FOUND": "अपलोड की गई फ़ाइल नहीं मिली। कृपया इसे फिर अपलोड करें।",
+      "UNSUPPORTED_FILE_TYPE": "इस प्रकार की फ़ाइल नहीं चलती। PDF, XLSX, XLS या CSV स्टेटमेंट अपलोड करें।",
+      "TOO_MANY_PAGES": "इस PDF में पढ़ने के लिए बहुत ज़्यादा पेज हैं। इसे बाँटकर हिस्सों में अपलोड करें।",
+      "SPREADSHEET_ENCRYPTED": "यह स्प्रेडशीट पासवर्ड से सुरक्षित है। सुरक्षा हटाकर फिर अपलोड करें।",
+      "TOO_MANY_ROWS": "इस फ़ाइल में पढ़ने के लिए बहुत ज़्यादा पंक्तियाँ हैं। इसे तारीख के अनुसार बाँटकर हिस्सों में अपलोड करें।",
+      "COLUMN_MAPPING_REQUIRED": "हम पहचान नहीं सके कि कौन सा कॉलम क्या है। आगे बढ़ने के लिए कॉलम चुनें।",
+      "COLUMN_MAPPING_INVALID": "चुने गए कॉलम फ़ाइल में नहीं मिले। अपने चुने कॉलम जाँचकर फिर कोशिश करें।",
+      "COLUMN_MAPPING_CHANGED": "पिछली बार याद रखे गए कॉलम इस फ़ाइल से मेल नहीं खाते। कॉलम फिर चुनें।",
+      "CONTRACT_MISMATCH": "स्टेटमेंट पढ़ने की सेवा का जवाब हमारे काम का नहीं था। कृपया फिर कोशिश करें।",
+      "PARSER_UNAVAILABLE": "स्टेटमेंट पढ़ने की सेवा अभी उपलब्ध नहीं है। कृपया थोड़ी देर में फिर कोशिश करें।",
+      "INTERNAL": "यह स्टेटमेंट पढ़ते समय कुछ गड़बड़ हो गई। कृपया फिर कोशिश करें।"
     },
     "warning": {
-      "heading": "Warnings ({{count}})",
-      "parserHeading": "Notes from the statement reader",
-      "ACCOUNT_NUMBER_MISMATCH": "The account number in the file ends in {{detectedLast4}}, but the bank account you chose ends in {{accountLast4}}. Check you picked the right account.",
-      "REMEMBERED_MAPPING_IGNORED": "The columns remembered from last time didn't fit this file, so they weren't used.",
+      "heading": "चेतावनियाँ ({{count}})",
+      "parserHeading": "स्टेटमेंट पढ़ने वाली सेवा की टिप्पणियाँ",
+      "ACCOUNT_NUMBER_MISMATCH": "फ़ाइल की खाता संख्या {{detectedLast4}} पर खत्म होती है, पर आपका चुना बैंक खाता {{accountLast4}} पर खत्म होता है। जाँचें कि आपने सही खाता चुना है।",
+      "REMEMBERED_MAPPING_IGNORED": "पिछली बार याद रखे गए कॉलम इस फ़ाइल से मेल नहीं खाए, इसलिए उनका इस्तेमाल नहीं हुआ।",
       "READ_BY_AI": "यह स्कैन एआई ने पढ़ा है। इस्तेमाल करने से पहले पंक्तियों को काग़ज़ से मिला लें।"
     },
-    "what": "uploads",
+    "what": "अपलोड",
     "detail": {
-      "fallbackTitle": "Statement upload",
+      "fallbackTitle": "स्टेटमेंट अपलोड",
       "loadError": {
-        "title": "Couldn't load this upload",
-        "description": "Check your connection and try again."
+        "title": "यह अपलोड लोड नहीं हो सका",
+        "description": "अपना कनेक्शन जाँचें और फिर कोशिश करें।"
       },
-      "reading": "Reading your statement…",
-      "discarded": "This statement was discarded. Its transactions are no longer in review.",
-      "viewTransactions": "View transactions",
-      "notFound": "This upload no longer exists.",
+      "reading": "आपका स्टेटमेंट पढ़ा जा रहा है…",
+      "discarded": "यह स्टेटमेंट हटा दिया गया था। इसके लेनदेन अब समीक्षा में नहीं हैं।",
+      "viewTransactions": "लेनदेन देखें",
+      "notFound": "यह अपलोड अब मौजूद नहीं है।",
       "field": {
-        "period": "Period",
-        "rows": "Rows",
-        "pages": "Pages",
-        "bankDetected": "Bank detected",
-        "parser": "Read with",
-        "openingBalance": "Opening balance",
-        "closingBalance": "Closing balance",
-        "balanceCheck": "Balance check",
-        "lowConfidence": "Low-confidence rows",
-        "duplicates": "Duplicates at import"
+        "period": "अवधि",
+        "rows": "पंक्तियाँ",
+        "pages": "पेज",
+        "bankDetected": "पहचाना गया बैंक",
+        "parser": "किससे पढ़ा गया",
+        "openingBalance": "प्रारंभिक शेष",
+        "closingBalance": "अंतिम शेष",
+        "balanceCheck": "शेष की जाँच",
+        "lowConfidence": "कम भरोसेमंद पंक्तियाँ",
+        "duplicates": "इम्पोर्ट के समय डुप्लीकेट"
       },
-      "balanceMismatch_one": "{{n}} row doesn't reconcile with the running balance",
-      "balanceMismatch_other": "{{n}} rows don't reconcile with the running balance",
+      "balanceMismatch_one": "{{n}} पंक्ति चालू शेष से मेल नहीं खाती",
+      "balanceMismatch_other": "{{n}} पंक्तियाँ चालू शेष से मेल नहीं खातीं",
       "duplicates": {
-        "none": "None",
-        "some_one": "{{n}} row was already imported from an earlier upload",
-        "some_other": "{{n}} rows were already imported from an earlier upload"
+        "none": "कोई नहीं",
+        "some_one": "{{n}} पंक्ति पहले के अपलोड से इम्पोर्ट हो चुकी थी",
+        "some_other": "{{n}} पंक्तियाँ पहले के अपलोड से इम्पोर्ट हो चुकी थीं"
       }
     },
     "sheet": {
-      "title": "Upload statement",
-      "description": "Choose the bank account and the statement file to read.",
-      "submit": "Upload",
+      "title": "स्टेटमेंट अपलोड करें",
+      "description": "बैंक खाता और पढ़ने के लिए स्टेटमेंट फ़ाइल चुनें।",
+      "submit": "अपलोड करें",
       "field": {
         "bankAccount": {
-          "label": "Bank account",
-          "placeholder": "Choose a bank account…"
+          "label": "बैंक खाता",
+          "placeholder": "बैंक खाता चुनें…"
         },
         "file": {
-          "label": "Bank statement (PDF, Excel or CSV, up to {{maxMb}} MB)"
+          "label": "बैंक स्टेटमेंट (PDF, Excel या CSV, अधिकतम {{maxMb}} MB)"
         },
         "password": {
-          "label": "PDF password",
-          "hint": "Only if the PDF is password-protected. It is used once to read the file and is not saved."
+          "label": "PDF का पासवर्ड",
+          "hint": "केवल तब, जब PDF पासवर्ड से सुरक्षित हो। इसका इस्तेमाल फ़ाइल पढ़ने के लिए एक बार होता है और यह सहेजा नहीं जाता।"
         }
       },
-      "spreadsheetPassword": "Password-protected Excel files aren't supported — remove the password first.",
+      "spreadsheetPassword": "पासवर्ड वाली Excel फ़ाइलें नहीं चलतीं। पहले पासवर्ड हटाएँ।",
       "toast": {
-        "uploaded": "Statement uploaded — processing"
+        "uploaded": "स्टेटमेंट अपलोड हो गया, प्रोसेस हो रहा है"
       },
-      "bankAccountGone": "That bank account no longer exists.",
+      "bankAccountGone": "वह बैंक खाता अब मौजूद नहीं है।",
       "noAccounts": {
-        "title": "Add a bank account in Masters first",
-        "noAccess": "You don't have access to Masters, so ask someone who does to add the bank account this statement belongs to.",
-        "description": "A statement is uploaded against one of your bank accounts.",
-        "goTo": "Go to Bank Accounts"
+        "title": "पहले मास्टर में बैंक खाता जोड़ें",
+        "noAccess": "आपको मास्टर की पहुँच नहीं है, इसलिए जिसे पहुँच है उससे इस स्टेटमेंट का बैंक खाता जोड़ने को कहें।",
+        "description": "स्टेटमेंट आपके किसी बैंक खाते के लिए अपलोड होता है।",
+        "goTo": "बैंक खातों पर जाएँ"
       },
       "loadError": {
-        "title": "Couldn't load your bank accounts",
-        "description": "Close this panel and try again."
+        "title": "आपके बैंक खाते लोड नहीं हो सके",
+        "description": "यह पैनल बंद करके फिर कोशिश करें।"
       }
     },
     "retry": {
-      "passwordHint": "It is used once to read the file and is not saved.",
-      "toast": "Retrying — processing"
+      "passwordHint": "इसका इस्तेमाल फ़ाइल पढ़ने के लिए एक बार होता है और यह सहेजा नहीं जाता।",
+      "toast": "फिर कोशिश हो रही है, प्रोसेस हो रहा है"
     },
     "discard": {
-      "confirmTitle": "Discard this statement?",
-      "confirmBody_one": "Its {{n}} transaction will be removed from review. This can't be undone.",
-      "confirmBody_other": "Its {{n}} transactions will be removed from review. This can't be undone.",
-      "toast": "Statement discarded"
+      "confirmTitle": "यह स्टेटमेंट हटाएँ?",
+      "confirmBody_one": "इसका {{n}} लेनदेन समीक्षा से हट जाएगा। इसे वापस नहीं किया जा सकता।",
+      "confirmBody_other": "इसके {{n}} लेनदेन समीक्षा से हट जाएँगे। इसे वापस नहीं किया जा सकता।",
+      "toast": "स्टेटमेंट हटा दिया गया"
     },
     "dropzone": {
       "title": "स्टेटमेंट यहाँ खींचकर छोड़ें, या ब्राउज़ करने के लिए क्लिक करें",
@@ -569,202 +569,202 @@
   },
   "mapping": {
     "field": {
-      "date": "Date",
-      "narration": "Narration",
-      "reference": "Reference",
-      "debit": "Money out",
-      "credit": "Money in",
-      "amount": "Amount",
-      "drCr": "Dr/Cr",
-      "balance": "Balance"
+      "date": "तारीख",
+      "narration": "विवरण",
+      "reference": "संदर्भ",
+      "debit": "पैसा गया",
+      "credit": "पैसा आया",
+      "amount": "राशि",
+      "drCr": "डे/क्रे",
+      "balance": "शेष"
     },
     "error": {
-      "dateRequired": "Choose the Date column.",
-      "narrationRequired": "Choose the Narration column.",
-      "amountsRequired": "Choose the Money out column, the Money in column, or both.",
-      "amountRequired": "Choose the Amount column.",
-      "amountSignRequired": "Say whether negative amounts are money out or money in.",
-      "invalid": "Check the column choices.",
-      "serverInvalid": "This value is not correct."
+      "dateRequired": "तारीख का कॉलम चुनें।",
+      "narrationRequired": "विवरण का कॉलम चुनें।",
+      "amountsRequired": "पैसा गया का कॉलम, पैसा आया का कॉलम, या दोनों चुनें।",
+      "amountRequired": "राशि का कॉलम चुनें।",
+      "amountSignRequired": "बताएँ कि ऋणात्मक राशि गया पैसा है या आया पैसा।",
+      "invalid": "चुने गए कॉलम जाँचें।",
+      "serverInvalid": "यह मान सही नहीं है।"
     },
     "step": {
-      "description": "Tell us which column is which, and the statement will be read again.",
-      "noPermission": "Someone with upload permission needs to map this file's columns.",
-      "offline": "Couldn't reach the server — your choices are still here.",
-      "toast": "Columns saved. Reading the statement now.",
-      "sheet": "Sheet",
-      "sheetFallback": "Sheet 1",
-      "allSheets": "All sheets with these headers",
-      "headerRow": "Header row",
-      "row": "Row {{row}}",
-      "columns": "Columns",
-      "none": "— None —",
-      "choose": "Choose a column…",
-      "amounts": "Amounts",
-      "amountsAria": "How amounts are laid out",
-      "negativeAre": "Negative amounts are",
-      "dateFormat": "Date format",
-      "preview": "Preview",
-      "previewNote": "Raw text exactly as it appears in the file. It is read properly once you submit.",
-      "previewMismatch": "Sample rows come from the first header-row option and may not line up with this one.",
+      "description": "हमें बताएँ कि कौन सा कॉलम क्या है, फिर स्टेटमेंट दोबारा पढ़ा जाएगा।",
+      "noPermission": "इस फ़ाइल के कॉलम वही चुन सकता है जिसे अपलोड की अनुमति है।",
+      "offline": "सर्वर तक नहीं पहुँच सके। आपकी चुनी हुई चीज़ें अब भी यहीं हैं।",
+      "toast": "कॉलम सहेजे गए। स्टेटमेंट अब पढ़ा जा रहा है।",
+      "sheet": "शीट",
+      "sheetFallback": "शीट 1",
+      "allSheets": "इन हेडर वाली सभी शीट",
+      "headerRow": "हेडर की पंक्ति",
+      "row": "पंक्ति {{row}}",
+      "columns": "कॉलम",
+      "none": "— कोई नहीं —",
+      "choose": "कॉलम चुनें…",
+      "amounts": "राशियाँ",
+      "amountsAria": "राशियाँ कैसे लिखी हैं",
+      "negativeAre": "ऋणात्मक राशियाँ हैं",
+      "dateFormat": "तारीख का फ़ॉर्मेट",
+      "preview": "झलक",
+      "previewNote": "टेक्स्ट ठीक वैसा ही है जैसा फ़ाइल में है। जमा करने पर इसे ठीक से पढ़ा जाता है।",
+      "previewMismatch": "नमूने की पंक्तियाँ हेडर की पहली पंक्ति के विकल्प से ली गई हैं और शायद इससे मेल न खाएँ।",
       "remember": {
-        "label": "Remember for this bank account",
-        "hint": "Next time, statements from this account with the same columns are read automatically."
+        "label": "इस बैंक खाते के लिए याद रखें",
+        "hint": "अगली बार इस खाते के ऐसे ही कॉलम वाले स्टेटमेंट अपने आप पढ़े जाएँगे।"
       },
-      "submit": "Save columns and read",
+      "submit": "कॉलम सहेजें और पढ़ें",
       "amountStyle": {
-        "separate": "Separate Money out / Money in columns",
-        "single": "One amount column"
+        "separate": "पैसा गया / पैसा आया के अलग कॉलम",
+        "single": "राशि का एक कॉलम"
       },
       "amountSign": {
-        "negative_is_debit": "Money out",
-        "negative_is_credit": "Money in"
+        "negative_is_debit": "पैसा गया",
+        "negative_is_credit": "पैसा आया"
       },
       "dateOrder": {
-        "auto": "Auto",
+        "auto": "अपने आप",
         "DMY": "DD-MM-YYYY",
         "MDY": "MM-DD-YYYY",
         "YMD": "YYYY-MM-DD"
       }
     },
     "preview": {
-      "notUsed": "Not used",
-      "noSample": "No sample rows to show."
+      "notUsed": "इस्तेमाल नहीं",
+      "noSample": "दिखाने के लिए नमूने की कोई पंक्ति नहीं।"
     }
   },
   "nav": {
-    "title": "Bank statements",
-    "description": "Settle every bank transaction against its party.",
-    "upload": "Upload statement",
+    "title": "बैंक स्टेटमेंट",
+    "description": "बैंक का हर लेनदेन उसकी पार्टी में निपटाएँ।",
+    "upload": "स्टेटमेंट अपलोड करें",
     "tab": {
-      "transactions": "Transactions",
-      "parties": "Parties",
-      "uploads": "Uploads",
+      "transactions": "लेनदेन",
+      "parties": "पार्टियाँ",
+      "uploads": "अपलोड",
       "rules": "नियम"
     },
-    "progress": "<b>{{assigned}}</b> of <b>{{total}}</b> transactions settled · {{unassigned}} remaining · {{unidentified}} unidentified",
+    "progress": "<b>{{total}}</b> में से <b>{{assigned}}</b> लेनदेन निपटाए गए · {{unassigned}} बाकी · {{unidentified}} अज्ञात",
     "inFlight": {
-      "title_one": "{{n}} statement is processing…",
-      "title_other": "{{n}} statements are processing…",
-      "link": "View uploads"
+      "title_one": "{{n}} स्टेटमेंट प्रोसेस हो रहा है…",
+      "title_other": "{{n}} स्टेटमेंट प्रोसेस हो रहे हैं…",
+      "link": "अपलोड देखें"
     },
     "needsMapping": {
-      "title_one": "{{n}} statement needs you to choose its columns",
-      "title_other": "{{n}} statements need you to choose their columns",
-      "link": "Map the columns"
+      "title_one": "{{n}} स्टेटमेंट के कॉलम आपको चुनने हैं",
+      "title_other": "{{n}} स्टेटमेंट के कॉलम आपको चुनने हैं",
+      "link": "कॉलम चुनें"
     }
   },
   "posting": {
     "action": {
-      "post": "Post to books",
-      "unpost": "Unpost"
+      "post": "बही में पोस्ट करें",
+      "unpost": "अनपोस्ट करें"
     },
     "filter": {
-      "label": "Posting",
-      "unposted": "Unposted",
-      "posted": "Posted",
-      "all": "All"
+      "label": "पोस्टिंग",
+      "unposted": "पोस्ट नहीं हुए",
+      "posted": "पोस्ट किया गया",
+      "all": "सभी"
     },
     "chip": {
-      "posted": "Posted",
-      "open": "Open {{type}} voucher {{number}}"
+      "posted": "पोस्ट किया गया",
+      "open": "{{type}} वाउचर {{number}} खोलें"
     },
     "locked": {
-      "row": "This row is posted. Unpost it first to change it.",
-      "removeFromParty": "Posted rows can't be removed from the party. Unpost them first.",
-      "noPostedSelected": "Select posted rows to unpost."
+      "row": "यह पंक्ति पोस्ट है। बदलने के लिए पहले इसे अनपोस्ट करें।",
+      "removeFromParty": "पोस्ट की गई पंक्तियाँ पार्टी से नहीं हटाई जा सकतीं। पहले उन्हें अनपोस्ट करें।",
+      "noPostedSelected": "अनपोस्ट करने के लिए पोस्ट की गई पंक्तियाँ चुनें।"
     },
     "dialog": {
-      "title_one": "Post {{n}} transaction to the books",
-      "title_other": "Post {{n}} transactions to the books",
-      "description": "Review what will be created. Nothing is posted until you confirm.",
-      "loading": "Checking the selection…",
-      "previewFailed": "Couldn't check the selection.",
-      "retry": "Check again",
-      "refreshing": "Updating…",
-      "confirm_one": "Post {{n}} entry",
-      "confirm_other": "Post {{n}} entries",
-      "close": "Close"
+      "title_one": "{{n}} लेनदेन बही में पोस्ट करें",
+      "title_other": "{{n}} लेनदेन बही में पोस्ट करें",
+      "description": "देख लें कि क्या बनेगा। आपकी पुष्टि तक कुछ पोस्ट नहीं होता।",
+      "loading": "चयन जाँचा जा रहा है…",
+      "previewFailed": "चयन की जाँच नहीं हो सकी।",
+      "retry": "फिर जाँचें",
+      "refreshing": "अपडेट हो रहा है…",
+      "confirm_one": "{{n}} एंट्री पोस्ट करें",
+      "confirm_other": "{{n}} एंट्री पोस्ट करें",
+      "close": "बंद करें"
     },
     "preview": {
-      "heading": "What will be posted",
-      "payments_one": "{{n}} payment",
-      "payments_other": "{{n}} payments",
-      "receipts_one": "{{n}} receipt",
-      "receipts_other": "{{n}} receipts",
-      "contras_one": "{{n}} contra entry",
-      "contras_other": "{{n}} contra entries",
-      "moneyOut": "Money out (bank debits)",
-      "moneyIn": "Money in (bank credits)",
-      "dates": "Dates",
-      "dateRange": "{{from}} to {{to}}",
-      "numbering": "Each entry takes the next number in its own series (payment, receipt or contra), so the numbers do not run in one sequence.",
-      "nothing": "Nothing in this selection can be posted",
-      "nothingBody": "See the reasons below, fix what you can, and try again."
+      "heading": "क्या पोस्ट होगा",
+      "payments_one": "{{n}} भुगतान",
+      "payments_other": "{{n}} भुगतान",
+      "receipts_one": "{{n}} रसीद",
+      "receipts_other": "{{n}} रसीदें",
+      "contras_one": "{{n}} कॉन्ट्रा एंट्री",
+      "contras_other": "{{n}} कॉन्ट्रा एंट्री",
+      "moneyOut": "पैसा गया (बैंक डेबिट)",
+      "moneyIn": "पैसा आया (बैंक क्रेडिट)",
+      "dates": "तारीखें",
+      "dateRange": "{{from}} से {{to}}",
+      "numbering": "हर एंट्री अपनी सीरीज़ (भुगतान, रसीद या कॉन्ट्रा) का अगला नंबर लेती है, इसलिए नंबर एक ही क्रम में नहीं चलते।",
+      "nothing": "इस चयन में कुछ भी पोस्ट नहीं हो सकता",
+      "nothingBody": "नीचे कारण देखें, जो ठीक हो सके उसे ठीक करें, और फिर कोशिश करें।"
     },
     "flagged": {
-      "label_one": "Include {{n}} flagged row",
-      "label_other": "Include {{n}} flagged rows",
-      "hint": "Flagged rows have low confidence or a balance mismatch. Tick this only if you have checked them."
+      "label_one": "निशान वाली {{n}} पंक्ति शामिल करें",
+      "label_other": "निशान वाली {{n}} पंक्तियाँ शामिल करें",
+      "hint": "निशान वाली पंक्तियाँ कम भरोसेमंद हैं या उनका शेष मेल नहीं खाता। इसे तभी चुनें जब आपने उन्हें जाँच लिया हो।"
     },
     "skip": {
-      "heading_one": "{{n}} row will be skipped",
-      "heading_other": "{{n}} rows will be skipped",
+      "heading_one": "{{n}} पंक्ति छोड़ी जाएगी",
+      "heading_other": "{{n}} पंक्तियाँ छोड़ी जाएँगी",
       "count": "{{n}}",
       "explain": {
-        "already_posted": "These rows are already in the books.",
-        "duplicate": "Duplicate rows are never posted. Clear the flag if one is genuine.",
-        "unassigned": "Assign these rows to a party first.",
-        "party_unlinked": "Their party is not linked to a Masters party or a ledger yet.",
-        "ledger_inactive": "The ledger they would post to is inactive.",
-        "ledger_not_allowed": "The ledger the party settles to can't be used any more: it sits under a customer or supplier control account, or under Duties & Taxes. Settle the party to another ledger.",
-        "bank_ledger_missing": "The bank account has no ledger to post against.",
-        "same_ledger": "The party settles to the same ledger as the bank account, so the entry would post a ledger against itself.",
-        "before_books_start": "These rows are dated before the books start date.",
-        "period_locked": "These rows fall in a locked period.",
-        "flagged_excluded": "Flagged rows are left out unless you include them.",
-        "reconciled": "These rows already reconcile against an entry made in Banking, so posting them would book the same money twice."
+        "already_posted": "ये पंक्तियाँ पहले से बही में हैं।",
+        "duplicate": "डुप्लीकेट पंक्तियाँ कभी पोस्ट नहीं होतीं। अगर कोई पंक्ति सही है तो निशान हटाएँ।",
+        "unassigned": "पहले इन पंक्तियों को पार्टी दें।",
+        "party_unlinked": "इनकी पार्टी अभी मास्टर की किसी पार्टी या लेजर से नहीं जुड़ी है।",
+        "ledger_inactive": "जिस लेजर में ये पोस्ट होंगी वह निष्क्रिय है।",
+        "ledger_not_allowed": "पार्टी जिस लेजर में निपटती है उसका अब इस्तेमाल नहीं हो सकता: वह ग्राहक या आपूर्तिकर्ता के नियंत्रण खाते में है, या शुल्क और कर (Duties & Taxes) के अंतर्गत है। पार्टी को दूसरे लेजर में निपटाएँ।",
+        "bank_ledger_missing": "बैंक खाते का कोई लेजर नहीं है जिसमें पोस्ट हो सके।",
+        "same_ledger": "पार्टी उसी लेजर में निपटती है जो बैंक खाते का है, इसलिए एंट्री एक ही लेजर के दोनों ओर पोस्ट होगी।",
+        "before_books_start": "इन पंक्तियों की तारीख बही शुरू होने की तारीख से पहले की है।",
+        "period_locked": "ये पंक्तियाँ लॉक की गई अवधि में हैं।",
+        "flagged_excluded": "निशान वाली पंक्तियाँ तब तक छोड़ी जाती हैं जब तक आप उन्हें शामिल न करें।",
+        "reconciled": "इन पंक्तियों का मिलान बैंकिंग में बनी एंट्री से हो चुका है, इसलिए इन्हें पोस्ट करने पर वही पैसा दो बार दर्ज हो जाएगा।"
       },
       "fix": {
-        "duplicate": "Review duplicates",
-        "unassigned": "Assign them",
-        "party_unlinked": "Open parties",
-        "ledger_inactive": "Open ledgers",
-        "ledger_not_allowed": "Open parties",
-        "bank_ledger_missing": "Open bank accounts",
-        "before_books_start": "Open books settings",
-        "period_locked": "Open books settings"
+        "duplicate": "डुप्लीकेट देखें",
+        "unassigned": "इन्हें पार्टी दें",
+        "party_unlinked": "पार्टियाँ खोलें",
+        "ledger_inactive": "लेजर खोलें",
+        "ledger_not_allowed": "पार्टियाँ खोलें",
+        "bank_ledger_missing": "बैंक खाते खोलें",
+        "before_books_start": "बही की सेटिंग खोलें",
+        "period_locked": "बही की सेटिंग खोलें"
       }
     },
     "changed": {
-      "title": "The selection changed. Review the new totals.",
-      "confirmAgain": "Nothing was posted. The totals above are up to date; post again when they look right."
+      "title": "चयन बदल गया है। नए कुल देखें।",
+      "confirmAgain": "कुछ भी पोस्ट नहीं हुआ। ऊपर के कुल ताज़ा हैं; सही लगें तो फिर पोस्ट करें।"
     },
     "result": {
-      "title": "Posted to the books",
-      "payments_one": "{{n}} payment posted",
-      "payments_other": "{{n}} payments posted",
-      "receipts_one": "{{n}} receipt posted",
-      "receipts_other": "{{n}} receipts posted",
-      "contras_one": "{{n}} contra entry posted",
-      "contras_other": "{{n}} contra entries posted",
-      "numbers": "Each entry has its own voucher number. Open a row to see it.",
-      "skipped_one": "{{n}} row was skipped.",
-      "skipped_other": "{{n}} rows were skipped.",
-      "toast_one": "Posted {{n}} entry to the books",
-      "toast_other": "Posted {{n}} entries to the books"
+      "title": "बही में पोस्ट हो गया",
+      "payments_one": "{{n}} भुगतान पोस्ट हुआ",
+      "payments_other": "{{n}} भुगतान पोस्ट हुए",
+      "receipts_one": "{{n}} रसीद पोस्ट हुई",
+      "receipts_other": "{{n}} रसीदें पोस्ट हुईं",
+      "contras_one": "{{n}} कॉन्ट्रा एंट्री पोस्ट हुई",
+      "contras_other": "{{n}} कॉन्ट्रा एंट्री पोस्ट हुईं",
+      "numbers": "हर एंट्री का अपना वाउचर नंबर है। देखने के लिए पंक्ति खोलें।",
+      "skipped_one": "{{n}} पंक्ति छोड़ी गई।",
+      "skipped_other": "{{n}} पंक्तियाँ छोड़ी गईं।",
+      "toast_one": "{{n}} एंट्री बही में पोस्ट हुई",
+      "toast_other": "{{n}} एंट्री बही में पोस्ट हुईं"
     },
     "unpost": {
-      "title_one": "Unpost {{n}} transaction?",
-      "title_other": "Unpost {{n}} transactions?",
-      "body": "Their vouchers will be voided. A voided voucher keeps its number and stays in the books as voided. The rows can be posted again.",
-      "reason": "Reason",
-      "confirm": "Unpost",
-      "toast_one": "Unposted {{n}} transaction",
-      "toast_other": "Unposted {{n}} transactions"
+      "title_one": "{{n}} लेनदेन अनपोस्ट करें?",
+      "title_other": "{{n}} लेनदेन अनपोस्ट करें?",
+      "body": "इनके वाउचर निरस्त हो जाएँगे। निरस्त वाउचर का नंबर वही रहता है और वह बही में निरस्त के रूप में रहता है। पंक्तियाँ फिर पोस्ट की जा सकती हैं।",
+      "reason": "कारण",
+      "confirm": "अनपोस्ट करें",
+      "toast_one": "{{n}} लेनदेन अनपोस्ट हुआ",
+      "toast_other": "{{n}} लेनदेन अनपोस्ट हुए"
     },
     "detail": {
-      "voucher": "Posted as"
+      "voucher": "इस नंबर से पोस्ट हुआ"
     }
   },
   "rules": {

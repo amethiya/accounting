@@ -29,10 +29,10 @@ export const multicurrencyEntries: FeatureEntry[] = [
       synonyms: ['निर्यात इनवॉइस', 'डॉलर बिल', 'विदेशी ग्राहक'],
       guide: {
         steps: [
-          'Settings, Features में Foreign currency चालू करें।',
-          'ग्राहक या सप्लायर का राज्य Foreign Country चुनें।',
-          'Accounting में Foreign currency खोलें।',
-          'New invoice या New bill चुनकर दर और आइटम भरें।',
+          '“सेटिंग”, “सुविधाएँ” में “विदेशी मुद्रा” चालू करें।',
+          'ग्राहक या सप्लायर का राज्य “विदेश” चुनें।',
+          '“लेखा” में “विदेशी मुद्रा” खोलें।',
+          '“नया इनवॉइस” या “नया बिल” चुनकर दर और आइटम भरें।',
           'पैसा आने पर उसे खोलकर दर्ज करें।',
         ],
       },
@@ -63,9 +63,9 @@ export const multicurrencyEntries: FeatureEntry[] = [
       synonyms: ['विदेशी बकाया', 'विदेशी मुद्रा पुनर्मूल्यांकन'],
       guide: {
         steps: [
-          'Accounting में Foreign currency खोलें।',
-          'Unpaid today चुनकर तारीख लगाएँ।',
-          'अवधि के अंत में Write the value चुनें।',
+          '“लेखा” में “विदेशी मुद्रा” खोलें।',
+          '“आज बाकी” चुनकर तारीख लगाएँ।',
+          'अवधि के अंत में मूल्य दर्ज करने वाला बटन चुनें।',
         ],
       },
     },
@@ -95,8 +95,8 @@ export const multicurrencyEntries: FeatureEntry[] = [
       synonyms: ['विदेशी मुद्रा लाभ', 'विनिमय अंतर'],
       guide: {
         steps: [
-          'Accounting में Foreign currency खोलें।',
-          'Gains and losses चुनें।',
+          '“लेखा” में “विदेशी मुद्रा” खोलें।',
+          '“लाभ और हानि” चुनें।',
           'तारीखें चुनें।',
         ],
       },
@@ -127,8 +127,8 @@ export const multicurrencyEntries: FeatureEntry[] = [
       synonyms: ['शिपिंग बिल सूची', 'निर्यात रिफ़ंड'],
       guide: {
         steps: [
-          'Accounting में Foreign currency खोलें।',
-          'Export register चुनें।',
+          '“लेखा” में “विदेशी मुद्रा” खोलें।',
+          '“निर्यात रजिस्टर” चुनें।',
           'तारीखें चुनें। शिपिंग कागज़ जोड़ने के लिए इनवॉइस खोलें।',
         ],
       },
@@ -159,9 +159,9 @@ export const multicurrencyEntries: FeatureEntry[] = [
       synonyms: ['डॉलर की दर', 'एलयूटी नंबर'],
       guide: {
         steps: [
-          'Accounting में Foreign currency खोलें।',
-          'Rates and letters चुनें।',
-          'Add a rate या Add a letter चुनकर सहेजें।',
+          '“लेखा” में “विदेशी मुद्रा” खोलें।',
+          '“दरें और लेटर” चुनें।',
+          '“दर जोड़ें” या “लेटर जोड़ें” चुनकर सहेजें।',
         ],
       },
     },

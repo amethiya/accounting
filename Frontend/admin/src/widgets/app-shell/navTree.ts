@@ -1,11 +1,11 @@
 import {
-  BookUser, Building2, ChartNoAxesColumn, Handshake, HardDrive, Inbox, Landmark, LayoutDashboard, LifeBuoy, Palette, ScrollText, Server, Sparkles, UserSearch, Users, Wallet,
+  BookUser, Building2, ChartNoAxesColumn, DatabaseBackup, Handshake, HardDrive, Inbox, Landmark, LayoutDashboard, LifeBuoy, Palette, ScrollText, Server, Sparkles, UserSearch, Users, Wallet,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
 /** The admin nav as a tree of purpose-grouped sections (T-4005 D1). Items hold ids; labels come from the `shell` namespace. */
 export type NavSectionId = 'overview' | 'customers' | 'commercial' | 'brand' | 'platform';
-export type NavLeafId = 'overview' | 'firms' | 'businesses' | 'users' | 'usage' | 'plans' | 'partners' | 'websiteLeads' | 'branding' | 'platformUsers' | 'supportAccess' | 'audit' | 'dataRetention' | 'gstRules' | 'ai';
+export type NavLeafId = 'overview' | 'firms' | 'businesses' | 'users' | 'usage' | 'plans' | 'partners' | 'websiteLeads' | 'branding' | 'platformUsers' | 'supportAccess' | 'audit' | 'dataRetention' | 'backups' | 'gstRules' | 'ai';
 
 export interface NavLeaf {
   id: NavLeafId;
@@ -69,6 +69,7 @@ export const NAV_TREE: NavSection[] = [
       { id: 'supportAccess', path: '/support-access', icon: LifeBuoy, permission: 'tasks.view', platformOnly: true },
       { id: 'audit', path: '/audit', icon: ScrollText, permission: 'audit.view' },
       { id: 'dataRetention', path: '/data-retention', icon: HardDrive, permission: 'settings.view' },
+      { id: 'backups', path: '/backups', icon: DatabaseBackup, permission: 'settings.view', platformOnly: true },
       { id: 'gstRules', path: '/gst-rules', icon: Landmark, permission: 'settings.view' },
     ],
   },

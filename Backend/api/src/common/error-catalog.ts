@@ -1292,6 +1292,8 @@ export const ERROR_CATALOG = {
   MASTERS_LEDGER_SYSTEM_DEACTIVATE: { code: C.CONFLICT, status: 409, en: "This account is used by the app itself, so it can't be deactivated." },
   COMPANY_STATE_CHANGE_UNCONFIRMED: { code: C.CONFLICT, status: 409, en: "Bills are already posted with the current state. Confirm the change to go on." },
   AUTH_RESET_LINK_INVALID: { code: C.NOT_FOUND, status: 404, en: 'This link has expired or was already used. Ask for a new one.' },
+  BACKUP_OFF: { code: C.CONFLICT, status: 409, en: 'Backups are not set up on this server yet.' },
+  BACKUP_NOT_FOUND: { code: C.NOT_FOUND, status: 404, en: 'This backup is no longer there. Newer ones may have replaced it.' },
   AUTH_MFA_ALREADY_ENABLED: { code: C.CONFLICT, status: 409, en: 'Two-step sign-in is already on. Turn it off before setting it up again.' },
   PORTAL_UPLOAD_NOT_FOUND: { code: C.NOT_FOUND, status: 404, en: 'This paper was not found. It may have been removed.' },
   PORTAL_UPLOAD_MULTIPART_INVALID: { code: C.VALIDATION_FAILED, status: 400, en: 'Choose what you are sending and the month, then add 1 to 20 files.' },
@@ -1488,6 +1490,7 @@ export const ERROR_CATALOG = {
   ASSET_NOTHING_DUE: { code: C.CONFLICT, status: 409, en: "There is no depreciation to charge up to this date." },
   ASSET_FIGURES_LOCKED: { code: C.CONFLICT, status: 409, en: "Depreciation is already posted for this asset. Undo it before changing cost, dates or method." },
   ASSET_RUN_NOT_LATEST: { code: C.CONFLICT, status: 409, en: "Only the latest depreciation run can be undone, and not after one of its assets was disposed of." },
+  ASSET_DISPOSAL_IN_FUTURE: { code: C.VALIDATION_FAILED, status: 422, en: 'An asset cannot be sold or scrapped on a future date.' },
   ASSET_DISPOSAL_DATE_INVALID: { code: C.CONFLICT, status: 409, en: "The disposal date must be after {{after}}, the last day depreciation was charged." },
   // ------------------------------------------------- plans and billing (T-2201)
   PLAN_FEATURE_NOT_INCLUDED: { code: C.FORBIDDEN, status: 403, en: 'The plan does not include {{feature}}.' },

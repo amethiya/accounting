@@ -283,7 +283,10 @@ export async function enqueueBookImport(data: BookImportJobData, round: number):
 }
 
 /** T-2105: the nightly encrypted backup. Tried again twice, half an hour apart, then left for the next night. */
-export const backupQueue = new Queue(QUEUE_NAMES.backup, {
+export const BACKUP_SCHEDULER_ID = 'backup-nightly';
+/** `check` = the name of a backup to read back in full; without it the job makes a new backup. */
+export type BackupJobData = { byPerson?: boolean; check?: string };
+export const backupQueue = new Queue<BackupJobData>(QUEUE_NAMES.backup, {
   connection: redisConnection,
   defaultJobOptions: { attempts: 3, backoff: { type: 'fixed', delay: 30 * 60_000 }, removeOnComplete: true, removeOnFail: true },
 });

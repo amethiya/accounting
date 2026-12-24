@@ -4,8 +4,8 @@ import { i18n } from './instance.js';
 import { ApiError } from '../api/client.js';
 import type errorsEn from './locales/en/errors.json';
 
-/** The reasons this portal can receive: the request, internal, auth, session, tenancy, RBAC, GST (platform GST rules, T-1916), BRAND (T-2301), AUDIT (T-4701, used by T-4721), WEBSITE (T-5002) and PLAN / SUBSCRIPTION / BILLING / REFERRAL (T-2201), USERS and SUPPORT (M45, M46), and AI (M57) groups. */
-type PortalErrorReason = 'CLIENT_ROLE_ALWAYS_OFFERED' | Extract<ErrorReason, `${'AI' | 'REQUEST' | 'INTERNAL' | 'AUTH' | 'SESSION' | 'TENANCY' | 'RBAC' | 'GST' | 'BRAND' | 'AUDIT' | 'WEBSITE' | 'PLAN' | 'SUBSCRIPTION' | 'BILLING' | 'REFERRAL' | 'USERS' | 'SUPPORT'}_${string}`>;
+/** The reasons this portal can receive: the request, internal, auth, session, tenancy, RBAC, GST (platform GST rules, T-1916), BRAND (T-2301), AUDIT (T-4701, used by T-4721), WEBSITE (T-5002) and PLAN / SUBSCRIPTION / BILLING / REFERRAL (T-2201), USERS and SUPPORT (M45, M46), BACKUP (T-6001) and AI (M57) groups. */
+type PortalErrorReason = 'CLIENT_ROLE_ALWAYS_OFFERED' | Extract<ErrorReason, `${'AI' | 'REQUEST' | 'INTERNAL' | 'AUTH' | 'SESSION' | 'TENANCY' | 'RBAC' | 'GST' | 'BRAND' | 'AUDIT' | 'WEBSITE' | 'PLAN' | 'SUBSCRIPTION' | 'BILLING' | 'REFERRAL' | 'USERS' | 'SUPPORT' | 'BACKUP'}_${string}`>;
 
 /** `errors:reason.*` carries exactly one entry per portal reason. A missing entry, or one left
  * behind for a removed reason, fails typecheck. */

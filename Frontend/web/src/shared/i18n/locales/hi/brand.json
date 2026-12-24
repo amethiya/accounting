@@ -1,9 +1,9 @@
 {
-  "tagline": "Books, GST and bank statements in one place",
-  "loginHeadline": "Welcome back to {{productName}}",
-  "loginSubheadline": "Sign in to keep your books and compliance on track.",
-  "supportLine": "Need help? Ask your Business Owner or contact support.",
-  "footerText": "{{productName}} — all rights reserved",
+  "tagline": "बही-खाते, GST और बैंक स्टेटमेंट एक ही जगह",
+  "loginHeadline": "{{productName}} में फिर से स्वागत है",
+  "loginSubheadline": "अपने बही-खाते और अनुपालन सही रखने के लिए साइन इन करें।",
+  "supportLine": "मदद चाहिए? अपने बिज़नेस ओनर से पूछें या सहायता से संपर्क करें।",
+  "footerText": "{{productName}} — सर्वाधिकार सुरक्षित",
   "poweredBy": "{{platformName}} द्वारा संचालित",
   "needHelp": "सहायता चाहिए?"
 }

@@ -84,6 +84,9 @@ describe('fixed assets', () => {
     const bank = await c.ledgerId('Cash');
     const early = await c.post(`/fixed-assets/assets/${assetId}/dispose`, { date: '2026-03-31', saleAmount: '70000', proceedsLedgerId: bank, version: d.version });
     expect(early.body.error.reason).toBe('ASSET_DISPOSAL_DATE_INVALID');
+    const future = new Date(Date.now() + 2 * 86_400_000).toISOString().slice(0, 10);
+    const ahead = await c.post(`/fixed-assets/assets/${assetId}/dispose`, { date: future, saleAmount: '70000', proceedsLedgerId: bank, version: d.version });
+    expect(ahead.body.error.reason).toBe('ASSET_DISPOSAL_IN_FUTURE');
     d = await c.ok(c.post(`/fixed-assets/assets/${assetId}/dispose`, { date: '2026-06-30', saleAmount: '70000', proceedsLedgerId: bank, version: d.version }));
     // 91 more days: 95,000 x 91 / 1,826 = 4,734.39
     expect(d.accumulated).toBe('23723.98');

@@ -274,7 +274,8 @@
     "sign_off_approved": "Figures approved",
     "sign_off_changes_asked": "Customer asked for changes",
     "sign_off_cancelled": "Approval request cancelled",
-    "sign_off_outdated": "Approval no longer counts: the figures changed"
+    "sign_off_outdated": "Approval no longer counts: the figures changed",
+    "platform_backup_started": "Backup started"
   },
   "field": {
     "gstin": "GSTIN",

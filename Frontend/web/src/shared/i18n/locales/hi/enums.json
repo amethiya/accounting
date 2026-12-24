@@ -1,79 +1,79 @@
 {
   "partyType": {
-    "customer": "Customer",
-    "supplier": "Supplier",
-    "both": "Both"
+    "customer": "ग्राहक",
+    "supplier": "आपूर्तिकर्ता",
+    "both": "दोनों"
   },
   "ledgerNature": {
-    "asset": "Asset",
-    "liability": "Liability",
-    "income": "Income",
-    "expense": "Expense"
+    "asset": "संपत्ति",
+    "liability": "देनदारी",
+    "income": "आय",
+    "expense": "खर्च"
   },
   "drCr": {
-    "dr": "Debit",
-    "cr": "Credit"
+    "dr": "डेबिट",
+    "cr": "क्रेडिट"
   },
   "itemType": {
-    "goods": "Goods",
-    "service": "Service"
+    "goods": "माल",
+    "service": "सेवा"
   },
   "hsnKind": {
     "hsn": "HSN",
     "sac": "SAC"
   },
   "masterStatusValue": {
-    "active": "Active",
-    "inactive": "Inactive"
+    "active": "सक्रिय",
+    "inactive": "निष्क्रिय"
   },
   "indianState": {
-    "10": "Bihar",
-    "11": "Sikkim",
-    "12": "Arunachal Pradesh",
-    "13": "Nagaland",
-    "14": "Manipur",
-    "15": "Mizoram",
-    "16": "Tripura",
-    "17": "Meghalaya",
-    "18": "Assam",
-    "19": "West Bengal",
-    "20": "Jharkhand",
-    "21": "Odisha",
-    "22": "Chhattisgarh",
-    "23": "Madhya Pradesh",
-    "24": "Gujarat",
-    "26": "Dadra and Nagar Haveli and Daman and Diu",
-    "27": "Maharashtra",
-    "29": "Karnataka",
-    "30": "Goa",
-    "31": "Lakshadweep",
-    "32": "Kerala",
-    "33": "Tamil Nadu",
-    "34": "Puducherry",
-    "35": "Andaman and Nicobar Islands",
-    "36": "Telangana",
-    "37": "Andhra Pradesh",
-    "38": "Ladakh",
-    "01": "Jammu and Kashmir",
-    "02": "Himachal Pradesh",
-    "03": "Punjab",
-    "04": "Chandigarh",
-    "05": "Uttarakhand",
-    "06": "Haryana",
-    "07": "Delhi",
-    "08": "Rajasthan",
-    "09": "Uttar Pradesh",
-    "96": "Foreign Country",
-    "97": "Other Territory",
-    "99": "Centre Jurisdiction"
+    "10": "बिहार",
+    "11": "सिक्किम",
+    "12": "अरुणाचल प्रदेश",
+    "13": "नागालैंड",
+    "14": "मणिपुर",
+    "15": "मिज़ोरम",
+    "16": "त्रिपुरा",
+    "17": "मेघालय",
+    "18": "असम",
+    "19": "पश्चिम बंगाल",
+    "20": "झारखंड",
+    "21": "ओडिशा",
+    "22": "छत्तीसगढ़",
+    "23": "मध्य प्रदेश",
+    "24": "गुजरात",
+    "26": "दादरा और नगर हवेली और दमन और दीव",
+    "27": "महाराष्ट्र",
+    "29": "कर्नाटक",
+    "30": "गोवा",
+    "31": "लक्षद्वीप",
+    "32": "केरल",
+    "33": "तमिलनाडु",
+    "34": "पुडुचेरी",
+    "35": "अंडमान और निकोबार द्वीपसमूह",
+    "36": "तेलंगाना",
+    "37": "आंध्र प्रदेश",
+    "38": "लद्दाख",
+    "01": "जम्मू और कश्मीर",
+    "02": "हिमाचल प्रदेश",
+    "03": "पंजाब",
+    "04": "चंडीगढ़",
+    "05": "उत्तराखंड",
+    "06": "हरियाणा",
+    "07": "दिल्ली",
+    "08": "राजस्थान",
+    "09": "उत्तर प्रदेश",
+    "96": "विदेश",
+    "97": "अन्य क्षेत्र",
+    "99": "केंद्रीय अधिकार क्षेत्र"
   },
   "statementUploadStatus": {
-    "queued": "Queued",
-    "processing": "Processing",
-    "needs_mapping": "Choose columns",
-    "parsed": "Read",
-    "failed": "Failed",
-    "discarded": "Discarded"
+    "queued": "कतार में",
+    "processing": "प्रोसेस हो रहा है",
+    "needs_mapping": "कॉलम चुनें",
+    "parsed": "पढ़ लिया गया",
+    "failed": "विफल",
+    "discarded": "हटाया गया"
   },
   "statementChannel": {
     "upi": "UPI",
@@ -81,142 +81,142 @@
     "imps": "IMPS",
     "rtgs": "RTGS",
     "nach": "NACH",
-    "cheque": "Cheque",
-    "cash": "Cash",
-    "bank": "Bank",
-    "transfer": "Transfer",
-    "other": "Other"
+    "cheque": "चेक",
+    "cash": "नकद",
+    "bank": "बैंक",
+    "transfer": "ट्रांसफ़र",
+    "other": "अन्य"
   },
   "statementSide": {
-    "purchase": "Purchase",
-    "purchase_long": "Purchase side",
-    "sales": "Sales",
-    "sales_long": "Sales side"
+    "purchase": "खरीद",
+    "purchase_long": "खरीद की ओर",
+    "sales": "बिक्री",
+    "sales_long": "बिक्री की ओर"
   },
   "fileType": {
     "pdf": "PDF",
     "xlsx": "Excel",
     "xls": "Excel",
     "csv": "CSV",
-    "image": "Image"
+    "image": "इमेज"
   },
   "statementBalanceCheck": {
-    "ok": "Balances reconcile",
-    "mismatch": "Some rows don't reconcile with the running balance",
-    "unavailable": "No running balance to check"
+    "ok": "शेष का मिलान सही है",
+    "mismatch": "कुछ पंक्तियाँ चालू शेष से मेल नहीं खातीं",
+    "unavailable": "जाँचने के लिए चालू शेष नहीं है"
   },
   "statementMappingOrigin": {
-    "auto": "Detected automatically",
-    "remembered": "Remembered from the last upload",
-    "user": "Chosen by you"
+    "auto": "अपने आप पहचाना गया",
+    "remembered": "पिछले अपलोड से याद रखा गया",
+    "user": "आपने चुना"
   },
   "statementTxnFlag": {
-    "low_confidence": "Low confidence",
-    "balance_mismatch": "Balance mismatch",
-    "duplicate": "Duplicate"
+    "low_confidence": "कम भरोसेमंद",
+    "balance_mismatch": "शेष मेल नहीं खाता",
+    "duplicate": "डुप्लीकेट"
   },
   "voucherType": {
-    "journal": "Journal",
-    "payment": "Payment",
-    "receipt": "Receipt",
-    "contra": "Contra",
-    "sales": "Sales",
-    "purchase": "Purchase",
-    "debit_note": "Debit note",
-    "credit_note": "Credit note"
+    "journal": "जर्नल",
+    "payment": "भुगतान",
+    "receipt": "रसीद",
+    "contra": "कॉन्ट्रा",
+    "sales": "बिक्री",
+    "purchase": "खरीद",
+    "debit_note": "डेबिट नोट",
+    "credit_note": "क्रेडिट नोट"
   },
   "voucherStatus": {
-    "draft": "Draft",
-    "posted": "Posted",
-    "voided": "Voided",
-    "discarded": "Discarded"
+    "draft": "ड्राफ़्ट",
+    "posted": "पोस्ट किया गया",
+    "voided": "निरस्त",
+    "discarded": "हटाया गया"
   },
   "voucherEvent": {
-    "posted": "Posted",
-    "edited": "Edited",
-    "voided": "Voided",
-    "reversed": "Reversed"
+    "posted": "पोस्ट किया गया",
+    "edited": "बदला गया",
+    "voided": "निरस्त",
+    "reversed": "उलटा गया"
   },
   "statementPostSkipReason": {
-    "already_posted": "Already posted",
-    "duplicate": "Duplicate rows",
-    "unassigned": "Not assigned to a party",
-    "party_unlinked": "Party not linked",
-    "ledger_inactive": "Ledger is inactive",
-    "ledger_not_allowed": "Ledger can't be used",
-    "bank_ledger_missing": "Bank account has no ledger",
-    "same_ledger": "Same ledger on both sides",
-    "before_books_start": "Before the books start",
-    "period_locked": "In a locked period",
-    "flagged_excluded": "Flagged rows left out",
-    "reconciled": "Already reconciled in Banking"
+    "already_posted": "पहले से पोस्ट है",
+    "duplicate": "डुप्लीकेट पंक्तियाँ",
+    "unassigned": "किसी पार्टी को नहीं दी गई",
+    "party_unlinked": "पार्टी जुड़ी नहीं है",
+    "ledger_inactive": "लेजर निष्क्रिय है",
+    "ledger_not_allowed": "इस लेजर का इस्तेमाल नहीं हो सकता",
+    "bank_ledger_missing": "बैंक खाते का कोई लेजर नहीं है",
+    "same_ledger": "दोनों ओर एक ही लेजर",
+    "before_books_start": "बही शुरू होने से पहले",
+    "period_locked": "लॉक की गई अवधि में",
+    "flagged_excluded": "फ़्लैग वाली पंक्तियाँ छोड़ी गईं",
+    "reconciled": "बैंकिंग में पहले ही मिलान हो चुका है"
   },
   "statementPostChange": {
-    "count": "The number of entries that can post is different now.",
-    "totals": "The amounts are different now.",
-    "rows": "The count and amounts match, but the rows or the ledgers they post to changed. For example, a row was assigned to another party."
+    "count": "पोस्ट हो सकने वाली एंट्री की संख्या अब अलग है।",
+    "totals": "राशियाँ अब अलग हैं।",
+    "rows": "संख्या और राशियाँ वही हैं, पर पंक्तियाँ या उनके लेजर बदल गए हैं। जैसे, कोई पंक्ति दूसरी पार्टी को दे दी गई।"
   },
   "memberStatus": {
-    "active": "Active",
-    "deactivated": "Deactivated"
+    "active": "सक्रिय",
+    "deactivated": "निष्क्रिय किया गया"
   },
   "invitationStatus": {
-    "pending": "Pending",
-    "expired": "Expired",
-    "accepted": "Accepted",
-    "revoked": "Revoked"
+    "pending": "बाकी",
+    "expired": "समय सीमा खत्म",
+    "accepted": "स्वीकार किया गया",
+    "revoked": "वापस लिया गया"
   },
   "accountStatus": {
-    "invited": "Invited",
-    "active": "Active",
-    "suspended": "Suspended",
-    "disabled": "Disabled"
+    "invited": "आमंत्रित",
+    "active": "सक्रिय",
+    "suspended": "निलंबित",
+    "disabled": "बंद किया गया"
   },
   "companyEntityType": {
-    "proprietorship": "Proprietorship",
-    "partnership": "Partnership",
+    "proprietorship": "एकल स्वामित्व",
+    "partnership": "साझेदारी",
     "llp": "LLP",
-    "private_limited": "Private limited company",
-    "public_limited": "Public limited company"
+    "private_limited": "प्राइवेट लिमिटेड कंपनी",
+    "public_limited": "पब्लिक लिमिटेड कंपनी"
   },
   "currency": {
-    "INR": "Indian rupee (INR)"
+    "INR": "भारतीय रुपया (INR)"
   },
   "reviewPolicy": {
-    "auto": "Automatic",
-    "practice": "By our accountant",
-    "internal": "Internal approval",
-    "none": "Off"
+    "auto": "अपने आप",
+    "practice": "हमारे अकाउंटेंट द्वारा",
+    "internal": "आंतरिक मंज़ूरी",
+    "none": "बंद"
   },
   "reviewDocumentType": {
-    "manual_voucher": "Manual vouchers",
-    "statement_batch": "Statement posting",
-    "sales_invoice": "Sales invoices",
-    "credit_note": "Credit notes",
-    "quotation": "Quotations",
-    "sales_order": "Sales orders",
-    "delivery_challan": "Delivery challans",
-    "purchase_order": "Purchase orders",
-    "purchase_bill": "Purchase bills",
-    "debit_note": "Debit notes",
-    "expense": "Expenses",
-    "stock_transfer": "Stock transfers",
-    "stock_adjustment": "Stock adjustments",
-    "receipt": "Receipts",
-    "payment": "Payments",
-    "contra": "Contra entries",
+    "manual_voucher": "मैनुअल वाउचर",
+    "statement_batch": "स्टेटमेंट पोस्टिंग",
+    "sales_invoice": "बिक्री इनवॉइस",
+    "credit_note": "क्रेडिट नोट",
+    "quotation": "कोटेशन",
+    "sales_order": "बिक्री ऑर्डर",
+    "delivery_challan": "डिलीवरी चालान",
+    "purchase_order": "खरीद ऑर्डर",
+    "purchase_bill": "खरीद बिल",
+    "debit_note": "डेबिट नोट",
+    "expense": "खर्च",
+    "stock_transfer": "स्टॉक ट्रांसफ़र",
+    "stock_adjustment": "स्टॉक समायोजन",
+    "receipt": "रसीदें",
+    "payment": "भुगतान",
+    "contra": "कॉन्ट्रा एंट्री",
     "proforma_invoice": "प्रोफॉर्मा"
   },
   "companyFeature": {
-    "quotations": "Quotations",
-    "sales_orders": "Sales orders",
-    "delivery_challans": "Delivery challans",
-    "recurring_invoices": "Recurring invoices",
-    "purchase_orders": "Purchase orders",
+    "quotations": "कोटेशन",
+    "sales_orders": "बिक्री ऑर्डर",
+    "delivery_challans": "डिलीवरी चालान",
+    "recurring_invoices": "आवर्ती इनवॉइस",
+    "purchase_orders": "खरीद ऑर्डर",
     "recurring_expenses": "आवर्ती खर्च",
-    "inventory": "Inventory",
-    "multi_godown": "Multiple godowns",
-    "cost_centres": "Cost centres",
+    "inventory": "इन्वेंटरी",
+    "multi_godown": "एक से ज़्यादा गोदाम",
+    "cost_centres": "लागत केंद्र",
     "projects": "जॉब कॉस्टिंग (प्रोजेक्ट)",
     "fixed_assets": "स्थायी संपत्तियाँ",
     "loans": "लोन",
@@ -257,39 +257,39 @@
     "level_approved": "मंज़ूरी दी गई"
   },
   "stockMovementKind": {
-    "transfer_out": "Transfer out",
-    "transfer_in": "Transfer in",
-    "adjustment_in": "Adjustment in",
-    "adjustment_out": "Adjustment out",
-    "sale_out": "Sale",
-    "challan_out": "Delivery challan",
-    "sales_return_in": "Sales return",
-    "purchase_in": "Purchase receipt",
-    "purchase_return_out": "Purchase return",
+    "transfer_out": "ट्रांसफ़र बाहर",
+    "transfer_in": "ट्रांसफ़र अंदर",
+    "adjustment_in": "समायोजन से आया",
+    "adjustment_out": "समायोजन से गया",
+    "sale_out": "बिक्री",
+    "challan_out": "डिलीवरी चालान",
+    "sales_return_in": "बिक्री वापसी",
+    "purchase_in": "खरीद से आया",
+    "purchase_return_out": "खरीद वापसी",
     "production_out": "उत्पादन में लगा",
     "production_in": "उत्पादन से मिला"
   },
   "stockAdjustmentReason": {
-    "shortage": "Shortage",
-    "damage": "Damage",
-    "expiry": "Expiry",
-    "excess": "Excess",
-    "physical_count": "Physical count",
-    "other": "Other"
+    "shortage": "कमी",
+    "damage": "नुकसान",
+    "expiry": "समय सीमा समाप्त",
+    "excess": "अधिक मिला",
+    "physical_count": "भौतिक गिनती",
+    "other": "अन्य"
   },
   "valuationMethod": {
-    "weighted_average": "Weighted average",
-    "fifo": "First in, first out"
+    "weighted_average": "भारित औसत",
+    "fifo": "पहले आया, पहले गया (FIFO)"
   },
   "stockDirection": {
-    "in": "In",
-    "out": "Out"
+    "in": "अंदर",
+    "out": "बाहर"
   },
   "inventoryDocStatus": {
-    "draft": "Draft",
-    "posted": "Posted",
-    "voided": "Voided",
-    "discarded": "Discarded"
+    "draft": "ड्राफ़्ट",
+    "posted": "पोस्ट किया गया",
+    "voided": "निरस्त",
+    "discarded": "हटाया गया"
   },
   "recurringStatus": {
     "active": "सक्रिय",
