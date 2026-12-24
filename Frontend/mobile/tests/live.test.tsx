@@ -49,9 +49,6 @@ jest.mock('expo-file-system', () => ({
       this.name = this.uri.split('/').at(-1) ?? '';
     }
     create() {}
-    copy() {
-      return Promise.resolve();
-    }
     write(bytes: Uint8Array) {
       // Sharing.shareAsync below only gets the address, so check the file's contents here.
       if (this.uri.endsWith('.pdf') && Buffer.from(bytes).subarray(0, 5).toString() !== '%PDF-') throw new Error('not a PDF');

@@ -44,7 +44,7 @@ describe('a report row on a phone', () => {
 });
 
 describe('sending papers', () => {
-  const file = (name: string, size = 10) => ({ uri: `file:///${name}`, name, mimeType: '', size });
+  const file = (name: string, size = 10) => ({ uri: `file:///${name}`, name, size });
   it('refuses what the server would refuse', () => {
     expect(problemWith([])?.key).toBe('send.pickFiles');
     expect(problemWith([file('a.PDF'), file('b.jpg')])).toBeNull();

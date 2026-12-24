@@ -25,7 +25,6 @@ const asFiles = (photos: readonly ImagePicker.ImagePickerAsset[], already: numbe
   photos.map((p, i) => ({
     uri: p.uri,
     name: `Photo ${formatDate(toIsoDate(new Date()))} ${already + i + 1}.${p.mimeType === 'image/png' ? 'png' : 'jpg'}`,
-    mimeType: p.mimeType ?? 'image/jpeg',
     size: p.fileSize ?? sizeOf(p.uri),
   }));
 
@@ -78,7 +77,7 @@ export default function Send() {
         addPhotos(result.assets ?? []);
       } else {
         const result = await DocumentPicker.getDocumentAsync({ multiple: true, type: [...PORTAL_UPLOAD_TYPES.mimeTypes], copyToCacheDirectory: true });
-        const picked = (result.assets ?? []).map((a) => ({ uri: a.uri, name: a.name, mimeType: a.mimeType ?? '', size: a.size ?? sizeOf(a.uri) }));
+        const picked = (result.assets ?? []).map((a) => ({ uri: a.uri, name: a.name, size: a.size ?? sizeOf(a.uri) }));
         setFiles((now) => [...now, ...picked]);
       }
     } catch (error) {

@@ -93,7 +93,8 @@
     "customerReports": "किसी ग्राहक की रिपोर्ट",
     "scan": "खर्च का बिल स्कैन करें",
     "sendAgain_one": "{{count}} कागज़ फिर से भेजना है",
-    "sendAgain_other": "{{count}} कागज़ात फिर से भेजने हैं"
+    "sendAgain_other": "{{count}} कागज़ात फिर से भेजने हैं",
+    "sendTo": "अपने बिल और कागज़ात {{accountant}} को भेजें"
   },
   "approvals": {
     "waiting": "मेरे लिए बाकी",

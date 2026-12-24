@@ -70,8 +70,8 @@ function ForAccountant() {
       {again.data && again.data.total > 0 ? <Task text={t('home.sendAgain', { count: again.data.total })} action={t('home.openPapers')} to="/(tabs)/papers" /> : null}
       {month ? (
         <Task text={`${t('papers.missing')}: ${periodText(month.period, language)}`} chip={kinds.join(', ')} action={t('home.openPapers')} to="/(tabs)/papers" />
-      ) : maySend ? (
-        <Task text={months.data?.on ? t('papers.allIn') : t('papers.send')} action={t('papers.send')} to="/send" />
+      ) : months.data?.accountant ? (
+        <Task text={months.data.on ? t('papers.allIn') : t('home.sendTo', { accountant: months.data.accountant })} action={t('papers.send')} to="/send" />
       ) : null}
     </>
   );

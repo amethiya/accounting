@@ -93,7 +93,8 @@
     "customerReports": "Reports for a customer",
     "scan": "Scan a bill for an expense",
     "sendAgain_one": "{{count}} paper must be sent again",
-    "sendAgain_other": "{{count}} papers must be sent again"
+    "sendAgain_other": "{{count}} papers must be sent again",
+    "sendTo": "Send your bills and papers to {{accountant}}"
   },
   "approvals": {
     "waiting": "Waiting for me",

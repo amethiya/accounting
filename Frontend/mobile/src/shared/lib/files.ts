@@ -7,8 +7,8 @@ import { Platform } from 'react-native';
 const safeName = (name: string): string => name.replace(/[^\p{L}\p{N}._ -]+/gu, '-');
 
 /** Everything the app saves for a moment sits in one folder, so signing out can empty it. */
-function folder(...path: string[]): Directory {
-  const dir = new Directory(Paths.cache, 'bookserp', ...path);
+function folder(): Directory {
+  const dir = new Directory(Paths.cache, 'bookserp');
   dir.create({ intermediates: true, idempotent: true });
   return dir;
 }
@@ -56,7 +56,6 @@ export function photoBody(photo: ImagePickerAsset): FormData {
 export interface PickedFile {
   uri: string;
   name: string;
-  mimeType: string;
   size: number;
 }
 
@@ -65,16 +64,13 @@ export const sizeOf = (uri: string): number => new File(uri).size;
 
 /**
  * The server reads the fields first and then streams each file, so the order matters. Pickers rename files to a random
- * code, so each is copied under the name the person knows.
+ * code, so each part carries the name the person knows. The server looks at the contents to tell what a file is: the type
+ * is left open, because Android cannot name it for a file with a space in its name.
  */
-export async function papersBody(fields: Record<string, string>, files: readonly PickedFile[]): Promise<FormData> {
+export function papersBody(fields: Record<string, string>, files: readonly PickedFile[]): FormData {
   const body = new FormData();
   for (const [name, value] of Object.entries(fields)) body.append(name, value);
-  for (const [i, picked] of files.entries()) {
-    const named = new File(folder('send', String(i)), safeName(picked.name));
-    await new File(picked.uri).copy(named, { overwrite: true });
-    body.append('file', named as unknown as Blob);
-  }
+  for (const { uri, name } of files) body.append('file', { name, type: 'application/octet-stream', bytes: () => new File(uri).bytes() } as unknown as Blob);
   return body;
 }
 
