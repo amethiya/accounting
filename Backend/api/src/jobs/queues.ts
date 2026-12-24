@@ -34,6 +34,7 @@ export const QUEUE_NAMES = {
   billingRenewals: 'billing-renewals',
   whatsapp: 'whatsapp',
   partnerDomains: 'partner-domains',
+  ai: 'ai',
 } as const;
 
 /**
@@ -308,3 +309,15 @@ export const partnerDomainsQueue = new Queue(QUEUE_NAMES.partnerDomains, {
   connection: redisConnection,
   defaultJobOptions: { attempts: 1, removeOnComplete: true, removeOnFail: true },
 });
+
+/** M57: one question to the AI company. The id only: what is asked is read from the database when the job runs. */
+export interface AiJobData {
+  runId: string;
+}
+export const aiQueue = new Queue<AiJobData>(QUEUE_NAMES.ai, {
+  connection: redisConnection,
+  defaultJobOptions: { attempts: 3, backoff: { type: 'exponential', delay: 4000 }, removeOnComplete: true, removeOnFail: true },
+});
+export async function enqueueAi(runId: string): Promise<void> {
+  await aiQueue.add('ask', { runId }, { jobId: `ask-${runId}` });
+}

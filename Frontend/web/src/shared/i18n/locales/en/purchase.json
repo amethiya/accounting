@@ -149,7 +149,8 @@
       "descriptionOf": "Description, line {{n}}",
       "hsnOf": "HSN or SAC, line {{n}}",
       "godownOf": "Godown, line {{n}}",
-      "fromSource": "from {{number}}"
+      "fromSource": "from {{number}}",
+      "readAs": "On the bill: {{text}}"
     },
     "section": {
       "supplier": "Supplier and bill details",

@@ -17,6 +17,7 @@ import {
   creditNotePath,
   invoicePath,
   salesDocumentPath,
+  salesSuggestion,
   useInvoice,
 } from '../../entities/sales-document/index.js';
 import { CopyInvoiceAction } from '../../features/copy-sales-invoice/index.js';
@@ -53,6 +54,7 @@ import {
   StatusChip,
   toast,
 } from '../../shared/ui/index.js';
+import { useAiFill } from '../../widgets/ai-bill-fill/index.js';
 import { DocumentPaymentsPanel } from '../../widgets/document-payments-panel/index.js';
 import { RecordHistoryButton } from '../../widgets/record-history/index.js';
 import { ReviewActions } from '../../widgets/review-panel/index.js';
@@ -93,6 +95,7 @@ function NewInvoice() {
   const { t } = useSalesTranslation();
   const navigate = useNavigate();
   const done = useArrivalNavigate();
+  const fill = useAiFill('sale', salesSuggestion);
   return (
     <PageContainer>
       <Link to={INVOICES_PATH} className={`${BACK_CLASS} max-md:hidden`}>
@@ -100,7 +103,17 @@ function NewInvoice() {
         {t('sales:invoice.back')}
       </Link>
       <PageHeader title={t('sales:entry.title.new')} description={t('sales:entry.description.new')} />
-      <SalesDocumentEntry mode="create" onDone={done} onCancel={() => void navigate(INVOICES_PATH)} />
+      {fill.panel}
+      <SalesDocumentEntry
+        key={fill.key}
+        mode="create"
+        suggestion={fill.suggestion}
+        onDone={(...saved) => {
+          fill.accept();
+          done(...saved);
+        }}
+        onCancel={() => void navigate(INVOICES_PATH)}
+      />
     </PageContainer>
   );
 }

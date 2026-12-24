@@ -1,9 +1,12 @@
 import { PORTAL_NOTE_MAX } from '@books/shared';
-import type { PortalUploadKind } from '@books/shared';
+import type { PortalUploadKind, PortalUploadView } from '@books/shared';
 import { useMutation } from '@tanstack/react-query';
+import { useState } from 'react';
 
 import { PaperKindPicker } from './PaperKindPicker.js';
 import { PapersPicker } from './PapersPicker.js';
+import { MOST_PHOTOS_CHECKED, PhotoCheckDialog, isPhoto } from './PhotoCheckDialog.js';
+import { useAiStatus } from '../../entities/ai/index.js';
 import { recentPeriods, useInvalidatePapers, usePapersCompanyId, usualPeriod } from '../../entities/customer-paper/index.js';
 import { sendPapers } from '../../shared/api/customerPortal.js';
 import { useAppTranslation } from '../../shared/i18n/index.js';
@@ -32,6 +35,10 @@ export function SendPapersDialog({ open, onOpenChange, kind, period, accountant 
   const { t, i18n } = useAppTranslation('portal');
   const companyId = usePapersCompanyId();
   const invalidate = useInvalidatePapers();
+  const ai = useAiStatus();
+  const [toCheck, setToCheck] = useState<PortalUploadView[]>([]);
+  /** Sending the blurred ones again starts with the same kind and month. */
+  const [again, setAgain] = useState<{ kind: PortalUploadKind; period: string } | null>(null);
   const send = useMutation({
     mutationFn: ({ kind: chosen, period: month, note, files }: Values & { kind: PortalUploadKind }) =>
       sendPapers(companyId, { kind: chosen, period: month, ...(note.trim() ? { note: note.trim() } : {}) }, files),
@@ -43,18 +50,37 @@ export function SendPapersDialog({ open, onOpenChange, kind, period, accountant 
     if (sent.length > 0) toast({ tone: 'success', title: t('send.done', { count: sent.length }), ...(duplicates.length > 0 ? { description: t('send.duplicates', { count: duplicates.length }) } : {}) });
     else toast({ tone: 'info', title: t('send.allDuplicates') });
     void invalidate();
+    setAgain(null);
     onOpenChange(false);
+    if (ai.ready) setToCheck(sent.filter(isPhoto).slice(0, MOST_PHOTOS_CHECKED));
+  }
+
+  if (toCheck.length > 0) {
+    return (
+      <PhotoCheckDialog
+        photos={toCheck}
+        onClose={() => setToCheck([])}
+        onSendAgain={() => {
+          const [first] = toCheck;
+          if (first) setAgain({ kind: first.kind, period: first.period });
+          setToCheck([]);
+        }}
+      />
+    );
   }
 
   return (
     <FormDialog
       size="lg"
-      open={open}
-      onClose={() => onOpenChange(false)}
+      open={open || again !== null}
+      onClose={() => {
+        setAgain(null);
+        onOpenChange(false);
+      }}
       title={t('send.title')}
       description={accountant ? t('send.description', { accountant }) : t('send.descriptionNoFirm')}
       submitLabel={({ files }) => (files.length > 0 ? t('send.submit', { count: files.length }) : t('send.submitNone'))}
-      initialValues={{ kind: kind ?? '', period: period ?? usualPeriod(), files: [], note: '' } as Values}
+      initialValues={{ kind: again?.kind ?? kind ?? '', period: again?.period ?? period ?? usualPeriod(), files: [], note: '' } as Values}
       onSubmit={(_, { values }) => submit(values)}
       fields={[
         {

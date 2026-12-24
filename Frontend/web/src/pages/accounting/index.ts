@@ -1,5 +1,6 @@
 export * from './AccountingLayout.js';
 export * from './AccountingSettingsPage.js';
+export * from './BooksCheckPage.js';
 export * from './DayBookPage.js';
 export * from './LedgersPage.js';
 export * from './LedgerStatementPage.js';

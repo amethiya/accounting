@@ -136,7 +136,8 @@
         "proforma_invoice": "Proforma invoice lines"
       },
       "godownInheritDispatch": "Dispatch godown",
-      "fromSource": "from {{number}}"
+      "fromSource": "from {{number}}",
+      "readAs": "On the bill: {{text}}"
     },
     "validUntil": "Valid until",
     "dispatchGodown": "Dispatch godown",

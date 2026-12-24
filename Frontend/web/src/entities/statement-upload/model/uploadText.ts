@@ -28,6 +28,8 @@ export function warningText(t: StatementT, warning: StatementWarning): string | 
       });
     case 'REMEMBERED_MAPPING_IGNORED':
       return t('statement:upload.warning.REMEMBERED_MAPPING_IGNORED');
+    case 'READ_BY_AI':
+      return t('statement:upload.warning.READ_BY_AI');
     default:
       return null;
   }

@@ -2,6 +2,7 @@ import type { CompanyProfile } from '@books/shared';
 import { useQuery } from '@tanstack/react-query';
 
 import { EntityTypeLabel, useCompanyProfile } from '../../entities/company/index.js';
+import { AgreementCard } from '../../features/ask-ai/index.js';
 import { EditCompanyProfileForm } from '../../features/edit-company-profile/index.js';
 import { CompanyLogoControl } from '../../features/upload-company-logo/index.js';
 import { listFinancialYears } from '../../shared/api/accounting.js';
@@ -126,6 +127,7 @@ export function SettingsCompanyPage() {
           </SectionCard>
         )}
       </FadeIn>
+      <AgreementCard className="max-w-3xl" />
     </div>
   );
 }

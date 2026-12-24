@@ -1,5 +1,6 @@
 import 'i18next';
 
+import type ai from './locales/en/ai.json';
 import type accounting from './locales/en/accounting.json';
 import type audit from './locales/en/audit.json';
 import type auth from './locales/en/auth.json';
@@ -79,6 +80,7 @@ declare module 'i18next' {
       practice: typeof practice;
       clientOverview: typeof clientOverview;
       statement: typeof statement;
+      ai: typeof ai;
       accounting: typeof accounting;
       users: typeof users;
       company: typeof company;

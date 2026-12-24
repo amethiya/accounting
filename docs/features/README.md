@@ -119,6 +119,7 @@ Status re-verified against the code on 2026-10-22 (M14, M5, M6, M7 updated 2026-
 | M48 | [Custom roles and partner role policy](custom-roles/v2.md) | T3 | Built in the combined pull request, not merged | M0.2, M26 | — |
 | M49 | [Payment tracking — outstanding, ageing, reminders](payment-tracking/v2.md) | T1 | Done (E2E) | M5, M6, M8, M9 | — |
 | M50 | [Public product website](product-website/v1.md) | T1 | Built in the combined pull request, not merged | all product modules, M26 | — |
+| M57 | [AI help](ai-help/v1.md) | T3 | Built, not merged; waits for a key | M24, M26 | — |
 | X1 | [GST return filing with GSTN](excluded-gst-filing/v1.md) | — | Excluded | — | — |
 | X2 | [e-Invoice IRN generation and cancellation](excluded-einvoice-irn/v1.md) | — | Excluded | — | — |
 | X3 | [e-Way bill API generation](excluded-eway-bill-api/v1.md) | — | Excluded | — | — |

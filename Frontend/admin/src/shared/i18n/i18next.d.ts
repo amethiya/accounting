@@ -1,5 +1,6 @@
 import 'i18next';
 
+import type ai from './locales/en/ai.json';
 import type audit from './locales/en/audit.json';
 import type auth from './locales/en/auth.json';
 import type backups from './locales/en/backups.json';
@@ -45,6 +46,7 @@ declare module 'i18next' {
       gstRules: typeof gstRules;
       plans: typeof plans;
       referral: typeof referral;
+      ai: typeof ai;
       audit: typeof audit;
       auth: typeof auth;
       customers: typeof customers;

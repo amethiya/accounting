@@ -213,6 +213,13 @@
     "AUTH_PASSWORD_SAME": "Choose a password that is different from the one you use now.",
     "AUTH_RESET_LINK_INVALID": "This link has expired or was already used. Ask for a new one.",
     "AUTH_MFA_ALREADY_ENABLED": "Two-step sign-in is already on. Turn it off before setting it up again.",
+    "AI_OFF": "AI help is switched off.",
+    "AI_LIMIT_REACHED": "This month's limit for AI help is used up. It starts again next month.",
+    "AI_RUN_NOT_FOUND": "This AI answer was not found.",
+    "AI_KEY_NOT_READY": "Enter the key and try it first. AI can be switched on once a try has worked.",
+    "AI_NOT_AGREED": "This customer has not agreed to use AI yet. Turn it on in Company settings first.",
+    "AI_RUN_NOT_READY": "This AI answer is not ready, or was already used.",
+    "AI_WRITTEN_NEEDED": "Confirm that you hold the customer's written permission.",
     "BACKUP_OFF": "Backups are not set up on this server yet.",
     "BACKUP_NOT_FOUND": "This backup is no longer there. Newer ones may have replaced it."
   },

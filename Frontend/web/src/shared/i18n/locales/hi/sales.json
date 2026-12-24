@@ -136,7 +136,8 @@
         "proforma_invoice": "प्रोफॉर्मा की पंक्तियाँ"
       },
       "godownInheritDispatch": "भेजने का गोदाम",
-      "fromSource": "{{number}} से"
+      "fromSource": "{{number}} से",
+      "readAs": "बिल पर: {{text}}"
     },
     "validUntil": "इस तारीख़ तक मान्य",
     "dispatchGodown": "भेजने का गोदाम",

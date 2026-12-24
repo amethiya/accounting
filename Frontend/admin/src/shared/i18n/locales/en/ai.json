@@ -1,0 +1,167 @@
+{
+  "title": "AI help",
+  "description": "Choose the AI company, enter its key and set the limits. AI only suggests: a person always decides.",
+  "start": {
+    "title": "Start here",
+    "description": "Enter the key, try it, then switch AI on.",
+    "isOn": "AI is on",
+    "isOff": "AI is off",
+    "done": "done",
+    "toDo": "to do",
+    "company": "AI company: {{company}}",
+    "companyText": "Choose another one in the form below."
+  },
+  "key": {
+    "title": "Key",
+    "none": "Get a key from {{company}} and enter it here.",
+    "saved": "Saved. It ends in {{ending}}.",
+    "enter": "Enter key",
+    "replace": "Replace key",
+    "remove": "Remove",
+    "dialog": "Paste the key you got from {{company}}. It is stored locked and never shown again.",
+    "label": "Key",
+    "hint": "Do not send this key by chat or email.",
+    "wrong": "Paste the whole key, without spaces.",
+    "save": "Save key",
+    "done": "Key saved. Try it next.",
+    "removeTitle": "Remove the key?",
+    "removeText": "AI is switched off for everyone until a new key is entered.",
+    "removed": "Key removed. AI is off."
+  },
+  "test": {
+    "title": "Try it",
+    "none": "Sends a made-up question. No customer's data is used.",
+    "run": "Try it",
+    "lastOk": "It worked {{when}}.",
+    "lastFailed": "It did not work {{when}}.",
+    "works": "It works. You can switch AI on.",
+    "failed": "It did not work"
+  },
+  "switch": {
+    "title": "Switch AI on",
+    "isOn": "AI is on",
+    "first": "Possible once a try has worked.",
+    "ready": "Everything is ready.",
+    "onText": "It works for every customer who agreed and whose plan includes it.",
+    "turnOn": "Switch on",
+    "turnOff": "Switch off",
+    "onTitle": "Switch AI on?",
+    "onDescription": "Customers whose plan includes AI can use it. Each customer has to agree first. Their papers and figures are then sent to {{company}}, and this costs money up to your limit.",
+    "offTitle": "Switch AI off?",
+    "offDescription": "Every AI button stops working at once. Nothing already saved is changed.",
+    "nowOn": "AI is on.",
+    "nowOff": "AI is off."
+  },
+  "company": {
+    "title": "AI company",
+    "description": "You can change this at any time. Nothing else in the app changes.",
+    "label": "Which company?",
+    "address": "Address of its service",
+    "addressHint": "For example https://api.example.com/v1",
+    "addressWrong": "Enter an address that starts with https://",
+    "newKey": "Another company needs another key. The present key is removed when you save, and AI is off until you enter the new one.",
+    "priceWrong": "Enter a price such as 0.25.",
+    "save": "Save",
+    "saved": "Saved.",
+    "savedNewKey": "Saved. Now enter the new company's key."
+  },
+  "provider": {
+    "claude": {
+      "name": "Claude",
+      "text": "By Anthropic. Reads papers well."
+    },
+    "bedrock_in": {
+      "name": "Claude in India",
+      "text": "Claude on Amazon's servers in India, so data stays in the country. Needs an Amazon key."
+    },
+    "openai": {
+      "name": "ChatGPT",
+      "text": "By OpenAI."
+    },
+    "gemini": {
+      "name": "Gemini",
+      "text": "By Google. Its free key may use what you send to train AI: only for made-up bills."
+    },
+    "other": {
+      "name": "Another company",
+      "text": "Any company whose service works the ChatGPT way."
+    }
+  },
+  "limits": {
+    "title": "Spending limits",
+    "description": "AI stops for the rest of the month when a limit is reached. Costs are worked out from the prices below.",
+    "month": "Most to spend in a month",
+    "monthHint": "All customers together.",
+    "customer": "Most for one customer in a month",
+    "customerHint": "So that one customer cannot use up everything."
+  },
+  "models": {
+    "title": "Models and prices",
+    "description": "Filled in when you choose a company. Check the prices on the company's own page. They are in US dollars for a million tokens, which is about 750,000 words.",
+    "small": "Small model",
+    "smallHint": "For short, simple work.",
+    "reading": "Careful model",
+    "readingHint": "For reading papers and checking books.",
+    "priceIn": "Price in",
+    "priceOut": "Price out",
+    "nameWrong": "Enter the model's name without spaces.",
+    "dollar": "Rupees for one dollar",
+    "dollarHint": "To show the cost in rupees."
+  },
+  "usage": {
+    "title": "This month",
+    "description": "What AI was asked and what it cost. The AI company's own bill is the final one.",
+    "spent": "Spent",
+    "ofLimit": "Of {{limit}}",
+    "asked": "Asked",
+    "failedCount_one": "{{count}} got no answer",
+    "failedCount_other": "{{count}} got no answer",
+    "agreed": "Customers who agreed",
+    "agreedHint": "Only their data is used.",
+    "empty": "Nobody has asked AI this month",
+    "byFeature": "Cost of each kind of help",
+    "byCustomer": "Customers that cost most",
+    "feature": "Kind of help",
+    "customer": "Customer",
+    "failed": "No answer",
+    "accepted": "Used",
+    "cost": "Cost"
+  },
+  "feature": {
+    "bill_read": "Read a bill",
+    "statement_read": "Read a scanned statement",
+    "bank_lines": "Sort bank lines",
+    "books_check": "Check the books",
+    "client_question": "Ask about customers",
+    "reminder_text": "Write a reminder",
+    "photo_check": "Check a photo",
+    "business_note": "My business in simple words",
+    "sale_words": "Bill from words",
+    "improve_note": "What to improve next"
+  },
+  "improve": {
+    "title": "What to improve next",
+    "description": "AI reads the counts on this page and suggests what to work on. It never sees anyone's books.",
+    "ask": "Ask AI",
+    "again": "Ask again",
+    "waiting": "Thinking. This takes about half a minute.",
+    "from": "Written {{when}}, about {{days}} days."
+  },
+  "problem": {
+    "off": "AI is off.",
+    "not_agreed": "This customer has not agreed to use AI.",
+    "limit": "This month's limit is used up. Raise it below, or wait for next month.",
+    "company_limit": "This customer's limit for the month is used up.",
+    "key": "The AI company did not accept the key. Copy it again, or make a new one.",
+    "model": "The AI company does not know this model's name. Check the names under Models and prices.",
+    "credit": "The AI company says there is no money left on the account. Add some on its website.",
+    "busy": "The AI company is too busy just now. Try again in a minute.",
+    "unreachable": "The AI company could not be reached. Try again in a minute.",
+    "declined": "The AI company did not want to answer this.",
+    "unreadable": "The answer made no sense. Try again.",
+    "too_large": "This was too large for the AI company.",
+    "nothing": "There is not enough to say anything about yet.",
+    "gone": "What this was about is no longer there.",
+    "unexpected": "Something went wrong on our side. Try again."
+  }
+}

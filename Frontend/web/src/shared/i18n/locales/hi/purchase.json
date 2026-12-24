@@ -149,7 +149,8 @@
       "descriptionOf": "विवरण, पंक्ति {{n}}",
       "hsnOf": "एचएसएन या एसएसी, पंक्ति {{n}}",
       "godownOf": "गोदाम, पंक्ति {{n}}",
-      "fromSource": "{{number}} से"
+      "fromSource": "{{number}} से",
+      "readAs": "बिल पर: {{text}}"
     },
     "section": {
       "supplier": "आपूर्तिकर्ता और बिल का विवरण",

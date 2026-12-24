@@ -25,6 +25,7 @@ import { AppError } from '../../common/errors.js';
 import { STATEMENT_LOW_CONFIDENCE } from '../../config/constants.js';
 import { pool } from '../../db/client.js';
 import { ParserRejectedError, extractStatement } from '../../lib/parser-client.js';
+import { READ_BY_AI, readScannedStatement } from '../ai/ai.statement.js';
 import { recordOn } from '../audit/audit.service.js';
 import * as mastersService from '../masters/masters.service.js';
 import { countStatementPages } from '../subscriptions/subscriptions.entitlements.js';
@@ -188,7 +189,11 @@ export async function processUpload(job: Job<ParseStatementJobData>): Promise<vo
           rememberedMappingSkipped: true,
         };
       } else {
-        throw first;
+        // M57: a scan has no text to read. Where the customer agreed to AI, that reads it; otherwise the scan fails as before.
+        const scanned = first instanceof ParserRejectedError && first.code === 'SCANNED_PDF_UNSUPPORTED' && data.password === undefined;
+        const byAi = scanned ? await readScannedStatement(pool, { companyId: data.companyId, uploadId: data.uploadId, userId: data.uploadedBy, fileKey: data.fileKey }) : null;
+        if (!byAi) throw first;
+        extracted = byAi;
       }
     }
   } catch (error) {
@@ -472,6 +477,9 @@ async function ingest(
       params: { detectedLast4, accountLast4 },
       message: `The statement's account number ends in ${detectedLast4}, but the selected bank account ends in ${accountLast4}.`,
     });
+  }
+  if (meta.parserUsed === READ_BY_AI) {
+    warnings.push({ source: 'engine', code: 'READ_BY_AI', message: 'This scan was read by AI. Compare the lines with the paper before you use them.' });
   }
   if (claimed.rememberedIgnored) {
     warnings.push({

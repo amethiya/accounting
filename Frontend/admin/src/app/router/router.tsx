@@ -8,6 +8,7 @@ import { FeatureDirectoryPage } from '../../pages/feature-directory/index.js';
 import { NotFoundPage } from '../../pages/not-found/NotFoundPage.js';
 import { NewPartnerPage, PartnerDetailPage, PartnerListPage } from '../../pages/partners/index.js';
 import { BillingSettingsPage, BillsPage, CustomerDetailPage, CustomersPage, MyPlanPage, PlanEditorPage, PlanListPage, ReferPage } from '../../pages/plans/index.js';
+import { AiPage } from '../../pages/platform/AiPage.js';
 import { AuditLogPage } from '../../pages/platform/AuditLogPage.js';
 import { BackupsPage } from '../../pages/platform/BackupsPage.js';
 import { DataRetentionPage } from '../../pages/platform/DataRetentionPage.js';
@@ -60,6 +61,7 @@ const router = createBrowserRouter([
       { path: 'data-retention', element: <DataRetentionPage /> },
       { path: 'backups', element: <BackupsPage /> },
       { path: 'gst-rules', element: <GstRulesPage /> },
+      { path: 'ai', element: <AiPage /> },
       { path: 'audit', element: <AuditLogPage /> },
       { path: '*', element: <NotFoundPage /> },
     ],

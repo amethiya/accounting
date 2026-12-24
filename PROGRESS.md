@@ -56,6 +56,8 @@ Full history: `docs/progress-history.md` · Ticket-level events: `docs/build-log
 
 - Small supplier payments, tax notices and cash in the next 90 days: T-5701 to T-5703 built with tests (migrations 0110 to 0112), waiting for the pull request and a review. A chartered accountant should confirm the 45-day rule. As built: `docs/features/{small-suppliers,tax-notices,cash-plan}/v2.md`.
 
+- M57 AI help, T-5901: nine AI features on any AI company's key, chosen in the admin portal (migration 0120). Built with tests against a stand-in AI, waiting for the PO's key, a review and a browser check. As built: `docs/features/ai-help/v1.md`.
+
 ## Phase 2 (deferred by PO, 2026-10-29)
 - T-1915 web practice GST status board: built 2026-12-23 (`/practice/gst`), awaiting review. Other remaining GST extras stay in Phase 2.
 
