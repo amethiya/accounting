@@ -39,8 +39,9 @@ jobs:
 
   # The API tests sign in as the demo users, so they need a real database and Redis with the demo data.
   # Four parts run side by side, each with its own.
+  # Ubuntu 24.04 has PostgreSQL 16 tools, like our server. Newer tools cannot restore a backup into version 16.
   api-tests:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
       fail-fast: false
