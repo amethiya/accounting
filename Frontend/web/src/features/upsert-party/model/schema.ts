@@ -1,4 +1,4 @@
-import { VALIDATION_CODES, createPartyBody, gstinShape, updatePartyBody } from '@books/shared';
+import { VALIDATION_CODES, createPartyBody, gstinShape, partyDetailProblems, updatePartyBody } from '@books/shared';
 import type { CreatePartyBody, DrCr, PartyResponse, PartyType, UpdatePartyBody } from '@books/shared';
 import { z } from 'zod';
 
@@ -149,6 +149,14 @@ export function buildPartyFormSchema(mode: 'create' | 'edit') {
       if (!result.success) {
         for (const issue of result.error.issues) {
           ctx.addIssue({ code: z.ZodIssueCode.custom, message: zodIssueToken(issue), path: issue.path });
+        }
+      }
+
+      const wrong = new Set(result.success ? [] : result.error.issues.map((issue) => issue.path[0]));
+      if (!wrong.has('gstin') && !wrong.has('pan')) {
+        const pan = values.pan.trim().toUpperCase();
+        for (const problem of partyDetailProblems({ gstin: values.gstin.trim().toUpperCase(), pan, stateCode: values.stateCode, pincode: values.pincode.trim() })) {
+          ctx.addIssue({ code: z.ZodIssueCode.custom, message: problem.code, path: [problem.field] });
         }
       }
 

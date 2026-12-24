@@ -8,6 +8,7 @@ import type { BankingCounterpartyValue } from '../../../entities/banking-documen
 import { useCreateTdsHeld, useTdsHeldInvoices } from '../../../entities/tds/index.js';
 import { translateApiError, useTdsTranslation } from '../../../shared/i18n/index.js';
 import { formatDate, todayIso } from '../../../shared/lib/dates.js';
+import { newIdempotencyKey } from '../../../shared/lib/idempotency.js';
 import { compareMoney, formatMoney, isPositiveMoney } from '../../../shared/lib/money.js';
 import { Alert, Button, Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, FormField, Input, MoneyField, Select, toast } from '../../../shared/ui/index.js';
 
@@ -27,7 +28,7 @@ export function RecordHeldTaxDialog({ from, canPost, onClose }: RecordHeldTaxDia
   const navigate = useNavigate();
   const create = useCreateTdsHeld();
   // One reference per opened form: a double click or a retry after a lost reply never records the tax twice.
-  const clientRef = useRef(crypto.randomUUID());
+  const clientRef = useRef(newIdempotencyKey());
   const [party, setParty] = useState<BankingCounterpartyValue | null>(null);
   const [invoiceId, setInvoiceId] = useState(from?.invoiceId ?? '');
   const [heldOn, setHeldOn] = useState(todayIso());

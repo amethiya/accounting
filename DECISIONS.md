@@ -1784,3 +1784,11 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - Docker · Every front end shares its address with the API through the proxy — no cross-site calls, so in production CORS answers only our own portals.
 - Docker · The sign-in cookie is `Secure` only when WEB_APP_URL is https — a server without a domain yet could not keep anyone signed in.
 - Docker · `db:setup` makes a server usable without `db:seed` — the demo logins share a published password.
+- T-5701 · Ledgers, tax rates, HSN codes, bank accounts, cost centres and expense categories need `accounting.create` on top of the masters keys — the customer role holds the masters keys for people and items only.
+- T-5701 · GST rate at most 100 % and cess at most 500 % — input limits that stop typing mistakes, not tax rules.
+- T-5701 · A forgotten password is reset by an emailed link: 60 minutes, one use, five an hour, and the same answer for every email — nobody can find out who has an account.
+- T-5701 · A second party with the same GSTIN gets a warning, not a refusal — one business can be both customer and supplier.
+- T-5701 · Changing the company's state after bills are posted asks first — posted bills keep their tax split.
+- T-5701 · Cash from one person in a day at or above `CASH_RECEIPT_WARNING_AMOUNT` (default 200000) shows a reminder and never blocks — the limit is income-tax law, so it is a setting and the accountant decides.
+- T-5701 · A customer can be deactivated while money is owed — the debt stays in the books, and the question now says so.
+- T-5701 · Date fields show the day first in every browser; a browser that already does is left alone.

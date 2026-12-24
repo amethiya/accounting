@@ -1,4 +1,4 @@
-import type { CostCentreResponse, CreateCostCentreBody, ItemTracking, ListCostCentresQuery, Paginated, PartyType, UpdateCostCentreBody } from '@books/shared';
+import { partyDetailProblems, type CostCentreResponse, type CreateCostCentreBody, type ItemTracking, type ListCostCentresQuery, type Paginated, type PartyType, type UpdateCostCentreBody } from '@books/shared';
 import { Decimal } from 'decimal.js';
 import type { PoolClient } from 'pg';
 
@@ -505,6 +505,8 @@ export async function setLedgerStatus(client: PoolClient, companyId: string, id:
   if (!existing) throw new AppError('MASTERS_LEDGER_NOT_FOUND');
 
   if (status === 'inactive') {
+    // Cash, Sales, the GST ledgers and the like: the app itself posts to these.
+    if (existing.isSystem) throw new AppError('MASTERS_LEDGER_SYSTEM_DEACTIVATE');
     // Sequential — see the comment on the same pattern in `updateLedgerGroup`.
     const isPartyLedger = await ledgersRepo.isControlLedgerOf(client, companyId, id, 'parties', true);
     const isBankLedger = await ledgersRepo.isControlLedgerOf(client, companyId, id, 'bank_accounts', true);
@@ -537,6 +539,12 @@ function assertGstinMatchesState(gstin: string | null | undefined, stateCode: st
       fieldIssues: { gstin: [{ code: 'GSTIN_STATE_MISMATCH' }], stateCode: [{ code: 'GSTIN_STATE_MISMATCH' }] },
     });
   }
+}
+
+function assertPartyDetailsAgree(party: Parameters<typeof partyDetailProblems>[0]): void {
+  const problems = partyDetailProblems(party);
+  if (problems.length === 0) return;
+  throw new AppError('REQUEST_VALIDATION_FAILED', undefined, { fieldIssues: Object.fromEntries(problems.map((p) => [p.field, [{ code: p.code }]])) });
 }
 
 /**
@@ -611,6 +619,7 @@ export async function getParty(client: PoolClient, companyId: string, id: string
 
 export async function createParty(client: PoolClient, companyId: string, body: CreatePartyBody, actor: Actor): Promise<PartyResponse> {
   assertGstinMatchesState(body.gstin, body.stateCode);
+  assertPartyDetailsAgree(body);
 
   const group = await requireSystemGroup(client, companyId, controlGroupKeyForPartyType(body.partyType));
 
@@ -664,6 +673,13 @@ export async function updateParty(client: PoolClient, companyId: string, id: str
   const effectiveGstin = body.gstin !== undefined ? body.gstin : existing.gstin;
   const effectiveStateCode = body.stateCode !== undefined ? body.stateCode : existing.stateCode;
   assertGstinMatchesState(effectiveGstin, effectiveStateCode);
+  // Only when one of them changes, so an old party with a mistake in it can still be renamed.
+  if (body.gstin !== undefined || body.pan !== undefined) {
+    assertPartyDetailsAgree({ gstin: effectiveGstin, pan: body.pan !== undefined ? body.pan : existing.pan });
+  }
+  if (body.pincode !== undefined || body.stateCode !== undefined) {
+    assertPartyDetailsAgree({ stateCode: effectiveStateCode, pincode: body.pincode !== undefined ? body.pincode : existing.pincode });
+  }
 
   if (body.partyType !== undefined && body.partyType !== existing.partyType) {
     await runPartyChangeGuards({ client, companyId, actor }, { existing, partyType: body.partyType });

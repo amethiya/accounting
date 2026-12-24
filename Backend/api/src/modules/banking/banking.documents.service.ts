@@ -29,6 +29,7 @@ import { getSettlements, lockTargets, validateAllocations, type ResolvedAllocati
 import type { BankingCtx } from './banking.types.js';
 import { AUDIT_ACTIONS } from '../../common/audit-contract.js';
 import { AppError } from '../../common/errors.js';
+import { env } from '../../config/env.js';
 import * as accountingService from '../accounting/accounting.service.js';
 import { recordOn } from '../audit/audit.service.js';
 import * as mastersService from '../masters/masters.service.js';
@@ -470,6 +471,13 @@ export async function validateHeader(ctx: BankingCtx, h: repo.HeaderRow, mode: '
         (mode === 'post' ? blocking : warnings).push(issue);
       }
     }
+  }
+
+  // Income tax limits the cash one person may give in a day. A reminder only: the accountant decides.
+  if (docType === 'receipt' && h.instrument === 'cash') {
+    const others = h.partyId ? await repo.sumOtherCashReceipts(ctx.client, ctx.companyId, { partyId: h.partyId, date: h.date, excludeId: h.id }) : ZERO;
+    const inCash = new Decimal(h.amount).plus(others);
+    if (inCash.gte(env.CASH_RECEIPT_WARNING_AMOUNT)) warnings.push({ code: 'BANKING_CASH_RECEIPT_LARGE', params: { amount: inCash.toFixed(2) } });
   }
 
   // Advances and on-account amounts are flagged, never taxed here (Q-ACC-06 A, Q-BNK-04 B): they post, with a warning.

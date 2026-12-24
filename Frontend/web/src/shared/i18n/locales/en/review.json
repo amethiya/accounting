@@ -778,6 +778,7 @@
     "BANKING_ON_ACCOUNT": "{{amount}} is not allocated to any bill. It stays on account with this party.",
     "BANKING_ALLOCATION_EXCEEDS_BALANCE": "An allocation to {{targetNumber}} is more than the balance still open on it ({{balance}}).",
     "BANKING_ALLOCATION_PENDING_ELSEWHERE": "Another unposted receipt or payment already allocates {{amount}} to one of these documents.",
+    "BANKING_CASH_RECEIPT_LARGE": "{{amount}} received in cash from one person on one day. Check the income tax limit on cash.",
     "BANKING_CHEQUE_DUPLICATE": "A cheque with this number from this party is already recorded ({{number}}).",
     "BANKING_CHEQUE_NUMBER_USED": "Cheque number {{number}} is already used on this bank account."
   },
@@ -1010,6 +1011,7 @@
     "BANKING_ON_ACCOUNT": "Amount left on account",
     "BANKING_ALLOCATION_EXCEEDS_BALANCE": "Allocation is more than the open balance",
     "BANKING_ALLOCATION_PENDING_ELSEWHERE": "Already allocated on another unposted entry",
+    "BANKING_CASH_RECEIPT_LARGE": "Large cash receipt",
     "BANKING_CHEQUE_DUPLICATE": "Cheque already recorded",
     "BANKING_CHEQUE_NUMBER_USED": "Cheque number already used"
   },

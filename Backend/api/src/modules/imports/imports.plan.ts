@@ -4,6 +4,7 @@ import {
   ifscShape,
   PARTY_STATES,
   panShape,
+  partyDetailProblems,
   VOUCHER_MAX_LINES,
   VOUCHER_MIN_LINES,
   type BookImportAnalysis,
@@ -441,6 +442,8 @@ export function buildPlan(books: SourceBooks, mapping: BookImportMapping, ctx: P
       if (p.success) pan = p.data;
       else issues.push(issue('CONTACT_DROPPED', 'warning', { value: a.pan }));
     }
+    const pincode = a.pincode && partyDetailProblems({ stateCode, pincode: a.pincode }).length === 0 ? a.pincode : undefined;
+    if (a.pincode && !pincode) issues.push(issue('CONTACT_DROPPED', 'warning', { value: a.pincode }));
     const [line1, ...rest] = a.address;
     return {
       partyType,
@@ -452,7 +455,7 @@ export function buildPlan(books: SourceBooks, mapping: BookImportMapping, ctx: P
       ...(line1 ? { addressLine1: line1 } : {}),
       ...(rest.length > 0 ? { addressLine2: rest.join(', ') } : {}),
       ...(a.city ? { city: a.city } : {}),
-      ...(a.pincode ? { pincode: a.pincode } : {}),
+      ...(pincode ? { pincode } : {}),
       ...(a.creditDays !== null ? { creditDays: a.creditDays } : {}),
     };
   }

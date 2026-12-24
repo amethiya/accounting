@@ -2,6 +2,7 @@ import { z } from 'zod';
 
 import { masterBaseFields, masterListQuery, unsignedRateString } from './common.js';
 import { itemTracking } from '../inventory/tracking.js';
+import { VALIDATION_CODES } from '../validation-codes.js';
 
 export const itemType = z.enum(['goods', 'service']);
 export type ItemType = z.infer<typeof itemType>;
@@ -63,7 +64,11 @@ const unitField = z
   .trim()
   .min(1)
   .max(12)
+  .regex(/\p{L}/u, VALIDATION_CODES.UNIT_INVALID)
   .transform((value) => value.toUpperCase());
+
+/** An HSN code as the government lists them: 4, 6 or 8 digits. */
+const itemHsnCode = z.string().trim().min(1).regex(/^(\d{4}|\d{6}|\d{8})$/, VALIDATION_CODES.HSN_LENGTH_INVALID);
 
 export const createItemBody = z.object({
   name: z.string().trim().min(1),
@@ -71,7 +76,7 @@ export const createItemBody = z.object({
   itemType: itemType.default('goods'),
   unit: unitField,
   /** Required for `itemType = 'goods'`, rejected for `itemType = 'service'` — enforced in `masters.service.ts` (both directions, so create and update agree), since it depends on the sibling `itemType` field. */
-  hsnCode: z.string().trim().min(1).optional(),
+  hsnCode: itemHsnCode.optional(),
   taxRateId: z.string().uuid().optional(),
   saleRate: unsignedRateString.optional(),
   purchaseRate: unsignedRateString.optional(),
@@ -90,7 +95,7 @@ export const updateItemBody = z
     code: z.string().trim().min(1).nullable().optional(),
     itemType: itemType.optional(),
     unit: unitField.optional(),
-    hsnCode: z.string().trim().min(1).nullable().optional(),
+    hsnCode: itemHsnCode.nullable().optional(),
     taxRateId: z.string().uuid().nullable().optional(),
     saleRate: unsignedRateString.optional(),
     purchaseRate: unsignedRateString.optional(),

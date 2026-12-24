@@ -105,3 +105,8 @@ export async function me(signal?: AbortSignal): Promise<MeResult> {
   const raw = await apiFetch<unknown>('/auth/me', signal ? { signal } : {});
   return meResult.parse(raw);
 }
+
+/** `POST /api/v1/auth/change-password`: `204`, and every session of this person ends, this one too. */
+export async function changePassword(body: { currentPassword: string; newPassword: string }): Promise<void> {
+  await apiFetch<void>('/auth/change-password', { method: 'POST', body });
+}

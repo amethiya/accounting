@@ -7,6 +7,7 @@ import { useWriteOffSmallBalances } from '../../../entities/small-balance/index.
 import { usePermission } from '../../../shared/hooks/usePermission.js';
 import { translateApiError, useBankingTranslation } from '../../../shared/i18n/index.js';
 import { formatDate, todayIso } from '../../../shared/lib/dates.js';
+import { newIdempotencyKey } from '../../../shared/lib/idempotency.js';
 import { formatMoney, sumMoney } from '../../../shared/lib/money.js';
 import { Alert, Button, Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, FormField, Input, toast } from '../../../shared/ui/index.js';
 
@@ -25,7 +26,7 @@ export function ClearSmallBalancesDialog({ side, items, canPost, onClose, onDone
   const write = useWriteOffSmallBalances();
   const canPickLedger = usePermission('masters.view');
   // One reference per opened dialog: a double click or a retry after a lost reply never clears twice.
-  const clientRef = useRef(crypto.randomUUID());
+  const clientRef = useRef(newIdempotencyKey());
   const [date, setDate] = useState(todayIso());
   const [ledger, setLedger] = useState<LedgerOption | null>(null);
   const earliest = items.reduce((latest, i) => (i.date > latest ? i.date : latest), '');

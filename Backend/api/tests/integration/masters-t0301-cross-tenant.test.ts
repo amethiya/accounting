@@ -2,6 +2,7 @@ import type { FastifyInstance } from 'fastify';
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
+import { accountNumberFor } from './helpers/account-number.js';
 import { loadDemoIds, type DemoIds } from './helpers/t0209-fixtures.js';
 import { findMasterIdByExactName, loginAs } from './helpers/t0301-fixtures.js';
 import { readyTestApp } from './helpers/test-app.js';
@@ -189,7 +190,7 @@ const CASES: ResourceCase[] = [
     // local dev database; a fixed literal would 409 on the suite's second
     // run), so it's derived from the same run-unique TAG the row's name uses.
     idInCompany: (companyId, token) =>
-      createViaApi('bank-accounts', companyId, token, { name: `${TAG} Bank`, accountNumber: `ACCT-${TAG}`, ifsc: 'ABCD0123456' }),
+      createViaApi('bank-accounts', companyId, token, { name: `${TAG} Bank`, accountNumber: accountNumberFor(TAG), ifsc: 'ABCD0123456' }),
     // `search` matches against `name` (see masters.bank-accounts.repository.ts).
     listQuery: { status: 'all', search: TAG, sort: 'createdAt:desc' },
   },

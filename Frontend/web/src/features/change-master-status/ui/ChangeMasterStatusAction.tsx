@@ -70,7 +70,7 @@ export function ChangeMasterStatusAction<R extends MasterResource>({
           open={confirmOpen}
           onOpenChange={setConfirmOpen}
           title={t('masters:common.confirm.deactivate.title', { name: label })}
-          description={t('masters:common.confirm.deactivate.body')}
+          description={resource === 'parties' ? t('masters:common.confirm.deactivate.partyBody') : t('masters:common.confirm.deactivate.body')}
           confirmLabel={t('common:actions.deactivate')}
           tone="danger"
           onConfirm={() => run('inactive')}

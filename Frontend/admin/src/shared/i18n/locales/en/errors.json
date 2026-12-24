@@ -210,7 +210,9 @@
     "CLIENT_ROLE_ALWAYS_OFFERED": "The role \"{{role}}\" must stay available, because every company needs someone who manages its users.",
     "AUTH_PASSWORD_CHANGE_REQUIRED": "Choose your own password to sign in.",
     "AUTH_PASSWORD_EXPIRED": "This first password has expired. Ask the person who gave it to you for a new one.",
-    "AUTH_PASSWORD_SAME": "Choose a password that is different from the one you were given."
+    "AUTH_PASSWORD_SAME": "Choose a password that is different from the one you use now.",
+    "AUTH_RESET_LINK_INVALID": "This link has expired or was already used. Ask for a new one.",
+    "AUTH_MFA_ALREADY_ENABLED": "Two-step sign-in is already on. Turn it off before setting it up again."
   },
   "client": {
     "unknown": "Something went wrong. Please try again.",

@@ -95,7 +95,7 @@ function NewInvoice() {
   const done = useArrivalNavigate();
   return (
     <PageContainer>
-      <Link to={INVOICES_PATH} className={BACK_CLASS}>
+      <Link to={INVOICES_PATH} className={`${BACK_CLASS} max-md:hidden`}>
         <ArrowLeft aria-hidden="true" className="h-4 w-4" />
         {t('sales:invoice.back')}
       </Link>
@@ -178,7 +178,7 @@ function ViewInvoice({ id }: { id: string }) {
   return (
     <FadeIn>
     <PageContainer>
-      <Link to={INVOICES_PATH} state={{ changedId: arrival.changedId ?? id }} className={BACK_CLASS}>
+      <Link to={INVOICES_PATH} state={{ changedId: arrival.changedId ?? id }} className={`${BACK_CLASS} max-md:hidden`}>
         <ArrowLeft aria-hidden="true" className="h-4 w-4" />
         {t('sales:invoice.back')}
       </Link>

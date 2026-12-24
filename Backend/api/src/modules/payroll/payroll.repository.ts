@@ -239,3 +239,8 @@ export const report = (db: Db, q: PayrollReportQuery) =>
       WHERE s.company_id = $1 AND r.status = 'approved' AND r.month BETWEEN $2::date AND $3::date GROUP BY e.id, e.name, e.code ORDER BY e.name, e.id`,
     [db.companyId, `${q.from}-01`, `${q.to}-01`],
   );
+
+/** Whether another person who still works here has this PAN. */
+export async function panInUse(ctx: ModuleCtx, pan: string, exceptId: string | null): Promise<boolean> {
+  return (await one(ctx, `SELECT 1 FROM employees WHERE company_id = $1 AND pan = $2 AND left_on IS NULL AND id IS DISTINCT FROM $3 LIMIT 1`, [ctx.companyId, pan, exceptId])) !== null;
+}

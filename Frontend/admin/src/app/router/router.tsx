@@ -5,6 +5,7 @@ import { LoginPage } from '../../pages/auth/LoginPage.js';
 import { BrandEditorPage, BrandListPage, NewBrandPage } from '../../pages/branding/index.js';
 import { BusinessesPage, FirmPage, FirmsPage, UsagePage, UsersPage } from '../../pages/customers/index.js';
 import { FeatureDirectoryPage } from '../../pages/feature-directory/index.js';
+import { NotFoundPage } from '../../pages/not-found/NotFoundPage.js';
 import { NewPartnerPage, PartnerDetailPage, PartnerListPage } from '../../pages/partners/index.js';
 import { BillingSettingsPage, BillsPage, CustomerDetailPage, CustomersPage, MyPlanPage, PlanEditorPage, PlanListPage, ReferPage } from '../../pages/plans/index.js';
 import { AuditLogPage } from '../../pages/platform/AuditLogPage.js';
@@ -58,6 +59,7 @@ const router = createBrowserRouter([
       { path: 'data-retention', element: <DataRetentionPage /> },
       { path: 'gst-rules', element: <GstRulesPage /> },
       { path: 'audit', element: <AuditLogPage /> },
+      { path: '*', element: <NotFoundPage /> },
     ],
   },
 ]);

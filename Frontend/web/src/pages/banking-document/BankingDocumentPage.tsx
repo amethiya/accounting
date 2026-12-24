@@ -158,7 +158,7 @@ function NewDocument({ kind }: { kind: BankingKind }) {
   const returnPath = prefill ? returnPathOf(prefill.allocate) : null;
   return (
     <PageContainer>
-      <Link to={bankingListPath(kind)} className={BACK_CLASS}>
+      <Link to={bankingListPath(kind)} className={`${BACK_CLASS} max-md:hidden`}>
         <ArrowLeft aria-hidden="true" className="h-4 w-4" />
         {backLabel(t, kind)}
       </Link>
@@ -316,7 +316,7 @@ function ViewDocument({ kind, id }: { kind: BankingKind; id: string }) {
         <Link
           to={bankingListPath(kind)}
           state={{ changedId: arrival.changedId ?? id }}
-          className={BACK_CLASS}
+          className={`${BACK_CLASS} max-md:hidden`}
         >
           <ArrowLeft aria-hidden="true" className="h-4 w-4" />
           {backLabel(t, kind)}

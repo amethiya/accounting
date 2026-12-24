@@ -63,6 +63,7 @@ export function nextBackoff(previousMs: number | null): number {
 export function signOutReasonFor(reason: unknown): SignOutReason {
   if (reason === 'superseded') return 'signedOutElsewhere';
   if (reason === 'expired') return 'sessionExpired';
+  if (reason === 'password_change') return 'passwordChanged';
   return 'sessionEnded';
 }
 

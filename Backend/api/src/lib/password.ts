@@ -9,6 +9,14 @@ export async function hashPassword(password: string): Promise<string> {
   return argon2.hash(password, { type: argon2.argon2id });
 }
 
+const NOBODY = hashPassword('nobody has this password');
+
+/** Takes as long as checking a real password, and is always false: for an email that has no account. */
+export async function verifyAgainstNothing(password: string): Promise<false> {
+  await verifyPassword(await NOBODY, password);
+  return false;
+}
+
 /**
  * Never throws on a malformed/foreign hash (e.g. a user row with a null or
  * corrupted `password_hash`) — treats it as "does not match" instead, so a

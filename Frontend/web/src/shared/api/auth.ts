@@ -107,3 +107,18 @@ export async function me(signal?: AbortSignal): Promise<MeResult> {
   const raw = await apiFetch<unknown>('/auth/me', signal ? { signal } : {});
   return meResult.parse(raw);
 }
+
+/** `POST /api/v1/auth/change-password`: `204`, and every session of this person ends, this one too. */
+export async function changePassword(body: { currentPassword: string; newPassword: string }): Promise<void> {
+  await apiFetch<void>('/auth/change-password', { method: 'POST', body });
+}
+
+/** `POST /api/v1/auth/forgot-password`: `204` whether or not the email has an account. */
+export async function forgotPassword(email: string): Promise<void> {
+  await apiFetch<void>('/auth/forgot-password', { method: 'POST', body: { email } });
+}
+
+/** `POST /api/v1/auth/reset-password`: sets the password with the token of the emailed link, once. */
+export async function resetPassword(body: { token: string; newPassword: string }): Promise<void> {
+  await apiFetch<void>('/auth/reset-password', { method: 'POST', body });
+}

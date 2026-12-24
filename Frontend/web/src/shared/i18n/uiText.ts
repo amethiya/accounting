@@ -79,6 +79,7 @@ export function buildUiText(t: TFunction<'ui'>): UiText {
     calendar: {
       locale: t('calendar.locale'),
       open: t('calendar.open'),
+      dayFirst: t('calendar.dayFirst'),
       previousMonth: t('calendar.previousMonth'),
       nextMonth: t('calendar.nextMonth'),
       today: t('calendar.today'),
@@ -90,6 +91,7 @@ export function buildUiText(t: TFunction<'ui'>): UiText {
       since: ({ date }) => t('calendar.since', { date }),
       until: ({ date }) => t('calendar.until', { date }),
     },
+    formActions: { more: t('formActions.more'), fewer: t('formActions.fewer') },
     guide: { steps: t('guide.steps'), tips: t('guide.tips'), related: t('guide.related') },
     form: {
       save: t('form.save'),

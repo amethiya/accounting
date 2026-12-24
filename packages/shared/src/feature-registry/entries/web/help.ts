@@ -72,4 +72,40 @@ export const helpEntries: FeatureEntry[] = [
       },
     },
   }),
+  webEntry({
+    id: 'web.help.change_password',
+    kind: 'action',
+    category: 'help',
+    route: '/?change=password',
+    mode: 'any',
+    allOf: [],
+    en: {
+      title: 'Change password',
+      description: 'Set a new password for your own sign-in.',
+      synonyms: ['change password', 'new password', 'update password', 'reset my password', 'password settings', 'login password', 'security'],
+      guide: {
+        steps: [
+          'Open the menu with your name at the top right and choose Change password.',
+          'Type the password you use today.',
+          'Type the new password twice and press Change password.',
+          'Sign in again with the new password.',
+        ],
+        tips: ['Every phone and computer that was signed in is signed out.', 'If you forgot your password, use Forgot password on the sign-in page.'],
+      },
+    },
+    hi: {
+      title: 'अपना पासवर्ड बदलें',
+      description: 'अपने साइन-इन के लिए नया पासवर्ड रखें।',
+      synonyms: ['मेरा पासवर्ड', 'नया पासवर्ड', 'password badle', 'लॉगिन पासवर्ड', 'सुरक्षा'],
+      guide: {
+        steps: [
+          'ऊपर दाईं ओर अपने नाम वाला मेन्यू खोलें और पासवर्ड बदलें चुनें।',
+          'आज का पासवर्ड लिखें।',
+          'नया पासवर्ड दो बार लिखें और पासवर्ड बदलें दबाएँ।',
+          'नए पासवर्ड से फिर साइन इन करें।',
+        ],
+        tips: ['जो भी फोन या कंप्यूटर साइन इन था, वह साइन आउट हो जाएगा।', 'पासवर्ड भूल गए हों तो साइन-इन पेज पर पासवर्ड भूल गए चुनें।'],
+      },
+    },
+  }),
 ];

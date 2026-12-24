@@ -91,5 +91,10 @@
       "size": "The logo is larger than 1 MB. Choose a smaller file.",
       "upload": "The file couldn't be uploaded. Please try again."
     }
+  },
+  "stateChange": {
+    "title": "कंपनी का राज्य बदलें?",
+    "body": "आपके पोस्ट किए गए बिलों में GST पुराने राज्य के हिसाब से बँटा है। वे वैसे ही रहेंगे और नए बिल नए राज्य से बनेंगे। इसे तभी बदलें जब कारोबार दूसरी जगह गया हो या पुराना राज्य गलत था।",
+    "confirm": "राज्य बदलें"
   }
 }

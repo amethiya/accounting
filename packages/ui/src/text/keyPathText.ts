@@ -74,6 +74,7 @@ export const KEY_PATH_TEXT: UiText = {
   calendar: {
     locale: 'en',
     open: 'ui.calendar.open',
+    dayFirst: 'ui.calendar.dayFirst',
     previousMonth: 'ui.calendar.previousMonth',
     nextMonth: 'ui.calendar.nextMonth',
     today: 'ui.calendar.today',
@@ -85,6 +86,7 @@ export const KEY_PATH_TEXT: UiText = {
     pickStart: 'ui.calendar.pickStart',
     pickEnd: 'ui.calendar.pickEnd',
   },
+  formActions: { more: 'ui.formActions.more', fewer: 'ui.formActions.fewer' },
   guide: { steps: 'ui.guide.steps', tips: 'ui.guide.tips', related: 'ui.guide.related' },
   form: {
     save: 'ui.form.save',

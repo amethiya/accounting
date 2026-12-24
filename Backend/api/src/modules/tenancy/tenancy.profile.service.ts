@@ -131,6 +131,24 @@ function assertIdentifiersConsistent(body: UpdateCompanyProfileBody): void {
   }
 }
 
+/**
+ * Whether bills are already posted, for the state-change question below. Sales and purchase register themselves here,
+ * because tenancy calling them would be a cycle.
+ */
+export type PostedBillsCheck = (client: PoolClient, companyId: string) => Promise<boolean>;
+const postedBillsChecks: PostedBillsCheck[] = [];
+export function registerPostedBillsCheck(check: PostedBillsCheck): void {
+  if (!postedBillsChecks.includes(check)) postedBillsChecks.push(check);
+}
+
+/** The state decides between CGST + SGST and IGST. Posted bills keep the tax they were made with, so a change needs a yes. */
+async function assertStateChangeMeant(client: PoolClient, before: CompanyRow, body: UpdateCompanyProfileBody): Promise<void> {
+  if (body.confirmStateChange || before.stateCode === null || before.stateCode === body.stateCode) return;
+  for (const hasPostedBills of postedBillsChecks) {
+    if (await hasPostedBills(client, before.id)) throw new AppError('COMPANY_STATE_CHANGE_UNCONFIRMED');
+  }
+}
+
 /** `PUT /companies/:id/profile` — replaces the profile; optional fields left out are cleared. */
 export async function updateProfile(
   client: PoolClient,
@@ -142,6 +160,7 @@ export async function updateProfile(
   requireActiveCompany(tenancy, companyId);
   assertIdentifiersConsistent(body);
   const before = await loadCompany(client, companyId);
+  await assertStateChangeMeant(client, before, body);
 
   const after = await withCompanyDbErrors(() =>
     profileRepo.replaceProfile(client, companyId, {

@@ -1,6 +1,6 @@
 import { loginId, passwordPolicy } from '@books/shared';
 import { useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import type { Location } from 'react-router-dom';
 
 import { useMfaCodeField } from './useMfaCodeField.js';
@@ -25,6 +25,8 @@ const BLANK: LoginValues = { email: '', password: '', mfaCode: '', newPassword: 
 
 /** UI-demo only — no backend account exists yet behind these credentials. */
 const SAMPLE_CREDENTIALS: LoginValues = { ...BLANK, email: 'demo@booksERP.dev', password: 'Demo@1234' };
+
+const showSample = import.meta.env.DEV && import.meta.env.MODE !== 'production';
 
 /**
  * Single-call login (T-0204 / auth.schema.ts): `mfaCode` rides on the same
@@ -104,7 +106,7 @@ export function LoginForm() {
           autoComplete: 'new-password',
           autoFocus: true,
           show: () => choosing,
-          validation: { custom: (value) => (passwordPolicy.safeParse(value).success ? undefined : t('validation.newPasswordShort')) },
+          validation: { custom: (value) => (passwordPolicy.safeParse(value).success ? undefined : t('validation.newPasswordShort', { min: 10 })) },
         },
         {
           name: 'newPasswordAgain',
@@ -117,13 +119,13 @@ export function LoginForm() {
       ]}
       actions={({ busy, set }) => (
         <>
-          <a href="#forgot-password" className="-mt-2 self-end text-xs text-text-muted hover:text-primary hover:underline">
+          <Link to="/forgot-password" className="-mt-2 self-end text-xs text-text-muted hover:text-primary hover:underline">
             {t('fields.forgot')}
-          </a>
+          </Link>
           <Button type="submit" loading={busy}>
             {busy ? t('signIn.submitting') : choosing ? t('choose.submit') : needsMfaCode ? t('signIn.verify') : t('signIn.submit')}
           </Button>
-          {locked ? null : (
+          {!showSample || locked ? null : (
             <button
               type="button"
               className="text-center text-xs text-text-muted underline-offset-2 hover:text-primary hover:underline"

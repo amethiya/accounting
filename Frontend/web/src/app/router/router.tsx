@@ -11,6 +11,7 @@ import { AcceptInvitePage } from '../../pages/accept-invite/index.js';
 import { DashboardPage } from '../../pages/dashboard/DashboardPage.js';
 import { LoginPage } from '../../pages/login/LoginPage.js';
 import { NotFoundPage } from '../../pages/not-found/NotFoundPage.js';
+import { ForgotPasswordPage, ResetPasswordPage } from '../../pages/reset-password/index.js';
 import { APPROVAL_PERMISSIONS, AppShell, SUBMISSION_PERMISSIONS } from '../../widgets/app-shell/index.js';
 
 /**
@@ -425,6 +426,14 @@ const router = createBrowserRouter([
   {
     path: '/login',
     element: <LoginPage />,
+  },
+  {
+    path: '/forgot-password',
+    element: <ForgotPasswordPage />,
+  },
+  {
+    path: '/reset-password',
+    element: <ResetPasswordPage />,
   },
   {
     path: '/accept-invite',
@@ -908,7 +917,7 @@ const router = createBrowserRouter([
               { path: 'receivables', element: <ReceivablesPage /> },
               { path: 'payables', element: <PayablesPage /> },
               { path: 'due-dates', element: <DueDatesPage /> },
-              { path: 'follow-ups', element: <LeadFollowUpsPage /> },
+              { path: 'follow-ups', element: <FollowUpsPage /> },
             ],
           },
         ],
@@ -1320,7 +1329,7 @@ const router = createBrowserRouter([
           { path: 'board', element: <LeadBoardPage /> },
           { path: 'list', element: <LeadsPage /> },
           { path: 'list/:id', element: <LeadPage /> },
-          { path: 'follow-ups', element: <FollowUpsPage /> },
+          { path: 'follow-ups', element: <LeadFollowUpsPage /> },
           { path: 'report', element: <LeadReportPage /> },
           { path: 'stages', element: <LeadStagesPage /> },
         ],

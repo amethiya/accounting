@@ -168,5 +168,9 @@
       "twice": "The same batch is entered twice.",
       "tooMany": "This is more than the quantity on the line."
     }
+  },
+  "chooseCompany": {
+    "title": "Choose a company first",
+    "description": "You work with more than one company. Choose the one you want to open, then this page will show its figures."
   }
 }

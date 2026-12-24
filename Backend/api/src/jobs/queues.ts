@@ -95,8 +95,14 @@ export interface SalesShareMailJobData {
   message: MailJobMessage;
 }
 
+/** A forgotten password. Only the email as typed: the worker finds the account and makes the link, so no token waits here. */
+export interface PasswordResetMailJobData {
+  kind: 'password_reset';
+  email: string;
+}
+
 /** What the mail worker delivers (T-0703 D8; T-1712 adds the payment reminder, M23 the shared invoice, T-2601 alerts). */
-export type MailJobData = InvitationMailJobData | PaymentReminderMailJobData | SalesShareMailJobData | NotificationMailJobData;
+export type MailJobData = InvitationMailJobData | PaymentReminderMailJobData | SalesShareMailJobData | NotificationMailJobData | PasswordResetMailJobData;
 
 /**
  * BullMQ queue for outgoing mail (T-0703 D8). The payload carries the rendered

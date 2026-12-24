@@ -109,7 +109,8 @@ export function buildApp(): FastifyInstance {
 
   void app.register(errorHandlerPlugin);
   void app.register(securityPlugin);
-  void app.register(swaggerPlugin);
+  // The list of every address and field is for developers, not for a live server's visitors.
+  if (env.NODE_ENV !== 'production') void app.register(swaggerPlugin);
   void app.register(auditPlugin);
   void app.register(authPlugin);
   void app.register(tenancyPlugin);

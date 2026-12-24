@@ -78,7 +78,7 @@ function NewBill() {
   const done = useArrivalNavigate();
   return (
     <PageContainer>
-      <Link to={BILLS_PATH} className={BACK_CLASS}>
+      <Link to={BILLS_PATH} className={`${BACK_CLASS} max-md:hidden`}>
         <ArrowLeft aria-hidden="true" className="h-4 w-4" />
         {t('purchase:bill.back')}
       </Link>
@@ -168,7 +168,7 @@ function ViewBill({ id }: { id: string }) {
   return (
     <FadeIn>
     <PageContainer>
-      <Link to={BILLS_PATH} state={{ changedId: arrival.changedId ?? id }} className={BACK_CLASS}>
+      <Link to={BILLS_PATH} state={{ changedId: arrival.changedId ?? id }} className={`${BACK_CLASS} max-md:hidden`}>
         <ArrowLeft aria-hidden="true" className="h-4 w-4" />
         {t('purchase:bill.back')}
       </Link>

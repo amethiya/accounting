@@ -1,4 +1,5 @@
 import { costCentreResponse, createCostCentreBody, listCostCentresQuery, updateCostCentreBody } from '@books/shared';
+import type { FastifyRequest } from 'fastify';
 
 import { createBankAccountBody, bankAccountResponse, listBankAccountsQuery, updateBankAccountBody } from './masters.bank-accounts.schema.js';
 import { createExpenseCategoryBody, expenseCategoryResponse, listExpenseCategoriesQuery, updateExpenseCategoryBody } from './masters.expense-categories.schema.js';
@@ -11,6 +12,8 @@ import { createPartyBody, listPartiesQuery, partyResponse, updatePartyBody } fro
 import { registerMasterResource } from './masters.resource.js';
 import * as service from './masters.service.js';
 import { createTaxRateBody, listTaxRatesQuery, taxRateResponse, updateTaxRateBody } from './masters.tax-rates.schema.js';
+import { callerPermissions } from '../../common/caller-permissions.js';
+import { AppError } from '../../common/errors.js';
 import type { FastifyPluginAsyncZod } from '../../common/http.js';
 
 /**
@@ -34,6 +37,17 @@ const MASTERS_PERMISSIONS = {
   delete: 'masters.delete',
 } as const;
 
+/**
+ * How the books are set up (accounts, GST rates, bank accounts, HSN codes, cost centres, categories) belongs to whoever
+ * keeps the books. A business that only enters its own bills and customers for an accountant (`hasPortalLook`) holds the
+ * masters keys for customers, suppliers and items, so these also ask for `accounting.create`.
+ */
+const BOOKKEEPER_ONLY = {
+  async authorizeWrite(request: FastifyRequest): Promise<void> {
+    if (!(await callerPermissions(request)).has('accounting.create')) throw new AppError('RBAC_PERMISSION_MISSING', { permission: 'accounting.create' });
+  },
+};
+
 export const mastersRoutes: FastifyPluginAsyncZod = async (app) => {
   registerMasterResource(app, {
     path: 'ledger-groups',
@@ -42,6 +56,7 @@ export const mastersRoutes: FastifyPluginAsyncZod = async (app) => {
     createBodySchema: createLedgerGroupBody,
     updateBodySchema: updateLedgerGroupBody,
     permissions: MASTERS_PERMISSIONS,
+    fieldRules: BOOKKEEPER_ONLY,
     ops: {
       list: service.listLedgerGroups,
       get: service.getLedgerGroup,
@@ -58,6 +73,7 @@ export const mastersRoutes: FastifyPluginAsyncZod = async (app) => {
     createBodySchema: createLedgerBody,
     updateBodySchema: updateLedgerBody,
     permissions: MASTERS_PERMISSIONS,
+    fieldRules: BOOKKEEPER_ONLY,
     ops: {
       list: service.listLedgers,
       get: service.getLedger,
@@ -108,6 +124,7 @@ export const mastersRoutes: FastifyPluginAsyncZod = async (app) => {
     createBodySchema: createBankAccountBody,
     updateBodySchema: updateBankAccountBody,
     permissions: MASTERS_PERMISSIONS,
+    fieldRules: BOOKKEEPER_ONLY,
     ops: {
       list: service.listBankAccounts,
       get: service.getBankAccount,
@@ -124,6 +141,7 @@ export const mastersRoutes: FastifyPluginAsyncZod = async (app) => {
     createBodySchema: createTaxRateBody,
     updateBodySchema: updateTaxRateBody,
     permissions: MASTERS_PERMISSIONS,
+    fieldRules: BOOKKEEPER_ONLY,
     ops: {
       list: service.listTaxRates,
       get: service.getTaxRate,
@@ -140,6 +158,7 @@ export const mastersRoutes: FastifyPluginAsyncZod = async (app) => {
     createBodySchema: createHsnCodeBody,
     updateBodySchema: updateHsnCodeBody,
     permissions: MASTERS_PERMISSIONS,
+    fieldRules: BOOKKEEPER_ONLY,
     ops: {
       list: service.listHsnCodes,
       get: service.getHsnCode,
@@ -156,6 +175,7 @@ export const mastersRoutes: FastifyPluginAsyncZod = async (app) => {
     createBodySchema: createCostCentreBody,
     updateBodySchema: updateCostCentreBody,
     permissions: MASTERS_PERMISSIONS,
+    fieldRules: BOOKKEEPER_ONLY,
     ops: {
       list: service.listCostCentres,
       get: service.getCostCentre,
@@ -172,6 +192,7 @@ export const mastersRoutes: FastifyPluginAsyncZod = async (app) => {
     createBodySchema: createExpenseCategoryBody,
     updateBodySchema: updateExpenseCategoryBody,
     permissions: MASTERS_PERMISSIONS,
+    fieldRules: BOOKKEEPER_ONLY,
     ops: {
       list: service.listExpenseCategories,
       get: service.getExpenseCategory,

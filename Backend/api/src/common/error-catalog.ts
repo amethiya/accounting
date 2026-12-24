@@ -1288,7 +1288,11 @@ export const ERROR_CATALOG = {
   // ------------------------------------------------------------- customer portal
   AUTH_PASSWORD_CHANGE_REQUIRED: { code: C.FORBIDDEN, status: 403, en: 'Choose your own password to finish signing in.' },
   AUTH_PASSWORD_EXPIRED: { code: C.FORBIDDEN, status: 403, en: 'This starting password has run out. Ask your accountant for a new one.' },
-  AUTH_PASSWORD_SAME: { code: C.VALIDATION_FAILED, status: 422, en: 'Choose a password that is different from the one you were given.' },
+  AUTH_PASSWORD_SAME: { code: C.VALIDATION_FAILED, status: 422, en: 'Choose a password that is different from the one you use now.' },
+  MASTERS_LEDGER_SYSTEM_DEACTIVATE: { code: C.CONFLICT, status: 409, en: "This account is used by the app itself, so it can't be deactivated." },
+  COMPANY_STATE_CHANGE_UNCONFIRMED: { code: C.CONFLICT, status: 409, en: "Bills are already posted with the current state. Confirm the change to go on." },
+  AUTH_RESET_LINK_INVALID: { code: C.NOT_FOUND, status: 404, en: 'This link has expired or was already used. Ask for a new one.' },
+  AUTH_MFA_ALREADY_ENABLED: { code: C.CONFLICT, status: 409, en: 'Two-step sign-in is already on. Turn it off before setting it up again.' },
   PORTAL_UPLOAD_NOT_FOUND: { code: C.NOT_FOUND, status: 404, en: 'This paper was not found. It may have been removed.' },
   PORTAL_UPLOAD_MULTIPART_INVALID: { code: C.VALIDATION_FAILED, status: 400, en: 'Choose what you are sending and the month, then add 1 to 20 files.' },
   PORTAL_UPLOAD_TYPE_UNSUPPORTED: { code: C.VALIDATION_FAILED, status: 415, en: '{{fileName}} cannot be used. Send a PDF, a photo (JPG, PNG, WebP), Excel (XLSX, XLS) or CSV file.' },

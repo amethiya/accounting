@@ -54,7 +54,7 @@ function TableCard<T>({ row, selection, selectionLabel, onOpen, actions, classNa
   const at = (place: string) => cells.filter((cell) => cell.column.columnDef.meta?.mobile === place);
   const title = at('title')[0];
   const subtitle = at('subtitle')[0];
-  const details = at('detail');
+  const details = cells.filter((cell) => ['detail', 'wide'].includes(cell.column.columnDef.meta?.mobile ?? ''));
   const titleValue = title?.getValue();
   const selected = selection?.isSelected(row) ?? false;
   const open = onOpen ? () => onOpen(row.original) : undefined;
@@ -95,9 +95,9 @@ function TableCard<T>({ row, selection, selectionLabel, onOpen, actions, classNa
       {details.length ? (
         <dl className="grid grid-cols-2 gap-x-4 gap-y-1 border-t border-border pt-2 text-sm">
           {details.map((cell) => {
-            const kind = cell.column.columnDef.meta?.kind;
+            const { kind, mobile } = cell.column.columnDef.meta ?? {};
             return (
-              <div key={cell.id} className="flex flex-col">
+              <div key={cell.id} className={cn('flex min-w-0 flex-col', mobile === 'wide' && 'col-span-2')}>
                 <dt className="text-xs text-text-muted">{columnName(cell.column)}</dt>
                 <dd className={cn('text-text', (kind === 'money' || kind === 'number') && 'tabular-nums')}>{show(cell)}</dd>
               </div>

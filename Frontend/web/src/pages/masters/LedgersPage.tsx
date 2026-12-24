@@ -10,7 +10,7 @@ import { usePanelParam } from '../../shared/hooks/usePanelParam.js';
 import { useMastersTranslation } from '../../shared/i18n/index.js';
 import { withDefined } from '../../shared/lib/optional-props.js';
 import type { FilterField } from '../../shared/ui/index.js';
-import { MasterDetailPanel } from '../../widgets/master-detail-panel/index.js';
+import { BOOKKEEPER, MasterDetailPanel } from '../../widgets/master-detail-panel/index.js';
 import { MastersListView } from '../../widgets/masters-list/index.js';
 
 const SORT_KEYS = ['name', 'code', 'createdAt'] as const;
@@ -56,6 +56,7 @@ export function LedgersPage() {
   return (
     <>
       <MastersListView<LedgerRow>
+        createPermissions={BOOKKEEPER}
         tableId="masters.ledgers"
         columns={columns}
         rows={rows}
@@ -76,6 +77,8 @@ export function LedgersPage() {
         resource="ledgers"
         panel={panel}
         onClose={closePanel}
+        createPermissions={BOOKKEEPER}
+        editPermissions={BOOKKEEPER}
         titles={{
           view: t('masters:ledger.form.title'),
           create: t('masters:ledger.form.titleCreate'),

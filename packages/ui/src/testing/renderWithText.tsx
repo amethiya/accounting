@@ -60,6 +60,7 @@ export const ENGLISH_TEXT: UiText = {
   calendar: {
     locale: 'en-IN',
     open: 'Open calendar',
+    dayFirst: 'DD-MM-YYYY',
     previousMonth: 'Previous month',
     nextMonth: 'Next month',
     today: 'Today',
@@ -71,6 +72,7 @@ export const ENGLISH_TEXT: UiText = {
     pickStart: 'Pick the first day, then the last day.',
     pickEnd: 'Now pick the last day.',
   },
+  formActions: { more: 'More options', fewer: 'Fewer options' },
   guide: { steps: 'Steps', tips: 'Tips', related: 'Related features' },
   form: {
     save: 'Save',

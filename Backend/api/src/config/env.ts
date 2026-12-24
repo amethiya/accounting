@@ -12,6 +12,8 @@ const REPO_ROOT = resolve(import.meta.dirname, '../../../..');
 config({ path: resolve(REPO_ROOT, '.env') });
 config();
 
+const LIVE_SECRET_MIN = 32;
+
 /**
  * The complete set of environment variables the API needs (HANDOFF §11).
  * Anything not listed here should not be read from process.env elsewhere —
@@ -64,6 +66,8 @@ const envSchema = z.object({
   PG_BIN_PATH: z.string().min(1).optional(),
   /** T-2204: how customers pay the platform online. `mock` = a test page where no money moves; ignored in production. */
   PAYMENT_GATEWAY: z.enum(['none', 'mock']).default('none'),
+  /** Cash from one person in one day at or above this many rupees shows a reminder of the income-tax limit. It never blocks. */
+  CASH_RECEIPT_WARNING_AMOUNT: z.string().regex(/^\d+(\.\d{1,2})?$/).default('200000'),
   /** Signs payment notifications. Optional for `mock`, which otherwise makes its own secret at every start. */
   PAYMENT_WEBHOOK_SECRET: z.string().min(16).optional(),
   /** Bills by WhatsApp: the number customers write to, in digits with country code. The five below go together; without them WhatsApp is off. */
@@ -83,7 +87,14 @@ const envSchema = z.object({
 }).refine((e) => {
   const set = [e.WHATSAPP_NUMBER, e.WHATSAPP_PHONE_NUMBER_ID, e.WHATSAPP_ACCESS_TOKEN, e.WHATSAPP_APP_SECRET, e.WHATSAPP_VERIFY_TOKEN].filter((v) => v !== undefined).length;
   return set === 0 || set === 5;
-}, { path: ['WHATSAPP_NUMBER'], message: 'Set all five WHATSAPP_ values together, or none' }).refine((e) => (e.BACKUP_PATH === undefined) === (e.BACKUP_KEY === undefined), { path: ['BACKUP_KEY'], message: 'BACKUP_PATH and BACKUP_KEY must be set together' });
+}, { path: ['WHATSAPP_NUMBER'], message: 'Set all five WHATSAPP_ values together, or none' }).refine((e) => (e.BACKUP_PATH === undefined) === (e.BACKUP_KEY === undefined), { path: ['BACKUP_KEY'], message: 'BACKUP_PATH and BACKUP_KEY must be set together' }).superRefine((e, ctx) => {
+  // Anyone who knows these can sign in as anyone, and the sample values are public.
+  if (e.NODE_ENV !== 'production') return;
+  for (const key of ['JWT_SECRET', 'JWT_REFRESH_SECRET'] as const) {
+    if (e[key].length < LIVE_SECRET_MIN) ctx.addIssue({ code: z.ZodIssueCode.custom, path: [key], message: `must be at least ${LIVE_SECRET_MIN} random characters on a live server` });
+  }
+  if (e.JWT_SECRET === e.JWT_REFRESH_SECRET) ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['JWT_REFRESH_SECRET'], message: 'must differ from JWT_SECRET' });
+});
 
 export type Env = z.infer<typeof envSchema>;
 

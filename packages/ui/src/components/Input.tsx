@@ -1,10 +1,10 @@
 import { CalendarDays } from 'lucide-react';
-import { forwardRef, useRef, useState } from 'react';
+import { forwardRef, useLayoutEffect, useRef, useState } from 'react';
 import type { InputHTMLAttributes } from 'react';
 
 import { Calendar } from './Calendar.js';
 import { Popover, PopoverAnchor, PopoverContent, PopoverTrigger } from './Popover.js';
-import { todayIsoLocal } from '../lib/calendarDates.js';
+import { browserIsDayFirst, dayFirst, todayIsoLocal } from '../lib/calendarDates.js';
 import { cn } from '../lib/cn.js';
 import { useUiText } from '../text/useUiText.js';
 
@@ -29,11 +29,24 @@ Input.displayName = 'Input';
 /**
  * A date field: still a real `<input type="date">`, so typing, forms and `onChange` work as before, with the app's own
  * calendar in place of the browser's. A picked day is written to the input as if it had been typed.
+ *
+ * The browser draws the date in its own language's order, so 3 April shows as 04/03 on an American one. There the field
+ * shows its own day-first text over the browser's, and while someone types, the day-first date sits just under the field.
  */
 const DateInput = forwardRef<HTMLInputElement, InputProps>(({ className, ...props }, ref) => {
   const text = useUiText().calendar;
   const input = useRef<HTMLInputElement | null>(null);
   const [open, setOpen] = useState(false);
+  const [ownText] = useState(() => !browserIsDayFirst());
+  const [shown, setShown] = useState('');
+  const [typing, setTyping] = useState(false);
+
+  // After every render, because a form may set the value on the element itself. The same text twice does not render again.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useLayoutEffect(() => {
+    if (ownText) setShown(dayFirst(input.current?.value ?? ''));
+     
+  });
 
   function write(iso: string) {
     const el = input.current;
@@ -61,9 +74,35 @@ const DateInput = forwardRef<HTMLInputElement, InputProps>(({ className, ...prop
               else if (ref) ref.current = el;
             }}
             type="date"
-            className={cn(INPUT_CLASSES, 'h-full pr-9 text-[length:inherit] tabular-nums [&::-webkit-calendar-picker-indicator]:hidden')}
             {...props}
+            className={cn(INPUT_CLASSES, 'h-full pr-9 text-[length:inherit] tabular-nums [&::-webkit-calendar-picker-indicator]:hidden', ownText && !typing && 'text-transparent')}
+            onChange={(e) => {
+              props.onChange?.(e);
+              if (ownText) setShown(dayFirst(e.target.value));
+            }}
+            onFocus={(e) => {
+              setTyping(true);
+              props.onFocus?.(e);
+            }}
+            onBlur={(e) => {
+              setTyping(false);
+              props.onBlur?.(e);
+            }}
           />
+          {ownText && !typing ? (
+            <span
+              aria-hidden="true"
+              data-date-text
+              className={cn('pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 tabular-nums', shown ? 'text-text' : 'text-text-subtle', props.disabled && 'opacity-50')}
+            >
+              {shown || text.dayFirst}
+            </span>
+          ) : null}
+          {ownText && typing && shown ? (
+            <span aria-hidden="true" className="pointer-events-none absolute left-0 top-full z-20 mt-1 rounded-md border border-border bg-surface px-2 py-0.5 text-sm tabular-nums text-text shadow-card">
+              {shown}
+            </span>
+          ) : null}
           <PopoverTrigger
             type="button"
             disabled={props.disabled || props.readOnly}

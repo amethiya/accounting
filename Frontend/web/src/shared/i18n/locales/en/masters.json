@@ -49,7 +49,8 @@
     "confirm": {
       "deactivate": {
         "title": "Deactivate {{name}}?",
-        "body": "It will no longer appear in pickers for new entries. Existing vouchers, invoices and reports that use it stay unchanged. You can reactivate it at any time."
+        "body": "It will no longer appear in pickers for new entries. Existing vouchers, invoices and reports that use it stay unchanged. You can reactivate it at any time.",
+        "partyBody": "It will no longer appear in pickers for new entries. Any money still owed to or by them stays in your books and in Outstanding, so collect or pay it as usual. You can reactivate it at any time."
       }
     },
     "toast": {
@@ -226,6 +227,10 @@
         "label": "Credit limit (₹)",
         "hint": "Invoices above this outstanding show a warning; they are never blocked.",
         "none": "No limit"
+      },
+      "duplicateGstin": {
+        "title": "{{name}} already has this GSTIN",
+        "body": "Check that you are not adding the same party twice. You can still save if you need both."
       }
     },
     "action": {

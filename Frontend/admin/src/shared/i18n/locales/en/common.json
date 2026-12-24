@@ -12,5 +12,10 @@
   },
   "comingSoon": {
     "badge": "Coming soon"
+  },
+  "notFound": {
+    "title": "We could not find that page",
+    "body": "The address may be mistyped, or the page may have moved.",
+    "home": "Go to Home"
   }
 }

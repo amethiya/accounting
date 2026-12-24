@@ -46,7 +46,7 @@ export function TdsPartiesPage() {
           return (
             <Select
               aria-label={t('tds:parties.sectionFor', { party: party.partyName })}
-              className="w-full min-w-64"
+              className="w-full md:min-w-64"
               disabled={!canEdit || saving || !sections.data}
               value={party.sectionCode ?? NONE}
               onValueChange={(v) =>
@@ -62,7 +62,7 @@ export function TdsPartiesPage() {
             />
           );
         },
-        meta: { mobile: 'detail', label: t(`tds:parties.section.${kind}`) },
+        meta: { mobile: 'wide', label: t(`tds:parties.section.${kind}`) },
       },
       {
         id: 'total',

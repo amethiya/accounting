@@ -46,7 +46,7 @@ export function LedgerStatementPage() {
 
   return (
     <div className="flex flex-col gap-4">
-      <Link to="/accounting/ledgers" className={BACK_CLASS}>
+      <Link to="/accounting/ledgers" className={`${BACK_CLASS} max-md:hidden`}>
         <ArrowLeft aria-hidden="true" className="h-4 w-4" />
         {t('accounting:ledgerStatement.back')}
       </Link>

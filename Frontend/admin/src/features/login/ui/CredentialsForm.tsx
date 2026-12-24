@@ -13,6 +13,10 @@ interface Values {
 /** UI-demo only — no backend account exists yet behind these credentials. */
 const SAMPLE_CREDENTIALS: Values = { email: 'admin-demo@booksERP.dev', password: 'Demo@1234', mfaCode: '' };
 
+const showSample = import.meta.env.DEV && import.meta.env.MODE !== 'production';
+/** The page where a forgotten password is replaced is in the main app; an account is the same in both. */
+const FORGOT_URL = import.meta.env.VITE_WEB_APP_URL ? `${import.meta.env.VITE_WEB_APP_URL.replace(/\/+$/, '')}/forgot-password` : null;
+
 interface CredentialsFormProps {
   needsMfaCode: boolean;
   onSubmit: (values: LoginRequest) => void;
@@ -63,19 +67,23 @@ export function CredentialsForm({ needsMfaCode, onSubmit, isSubmitting, error }:
           label: t('fields.mfaLabel'),
           hint: t('fields.mfaHelp'),
           placeholder: '000000',
-          inputMode: 'numeric',
           autoComplete: 'one-time-code',
           autoFocus: true,
           show: () => needsMfaCode,
-          validation: { maxLength: 10 },
+          validation: { maxLength: 24 },
         },
       ]}
       actions={({ set }) => (
         <>
+          {FORGOT_URL ? (
+            <a href={FORGOT_URL} className="-mt-2 self-end text-xs text-text-muted hover:text-primary hover:underline">
+              {t('fields.forgot')}
+            </a>
+          ) : null}
           <Button type="submit" className="w-full" loading={isSubmitting}>
             {isSubmitting ? t('signIn.submitting') : needsMfaCode ? t('signIn.verify') : t('signIn.submit')}
           </Button>
-          {needsMfaCode ? null : (
+          {!showSample || needsMfaCode ? null : (
             <button
               type="button"
               className="text-center text-xs text-text-muted underline-offset-2 hover:text-primary hover:underline"

@@ -1,7 +1,8 @@
 import { z } from 'zod';
 
 import { drCr, masterBaseFields, masterListQuery, unsignedMoneyString } from './common.js';
-import { VALIDATION_CODES } from '../validation-codes.js';
+import { FOREIGN_STATE_CODE, GST_STATE_CODES } from './indian-states.js';
+import { VALIDATION_CODES, type ValidationCode } from '../validation-codes.js';
 
 export const partyType = z.enum(['customer', 'supplier', 'both']);
 export type PartyType = z.infer<typeof partyType>;
@@ -27,7 +28,40 @@ export const panShape = z
   .toUpperCase()
   .regex(/^[A-Z]{5}[0-9]{4}[A-Z]$/, VALIDATION_CODES.PAN_INVALID);
 
-export const stateCodeShape = z.string().trim().regex(/^\d{2}$/, VALIDATION_CODES.STATE_CODE_INVALID);
+export const stateCodeShape = z.string().trim().refine((code) => GST_STATE_CODES.has(code), VALIDATION_CODES.STATE_CODE_INVALID);
+
+export const pincodeShape = z.string().trim().regex(/^[1-9][0-9]{5}$/, VALIDATION_CODES.PINCODE_INVALID);
+export const phoneShape = z.string().trim().regex(/^\+?[0-9]{10,15}$/, VALIDATION_CODES.PHONE_INVALID);
+
+/** A party's name, address line and the like. */
+const partyText = z.string().trim().min(1).max(200);
+const partyEmail = z.string().trim().max(254).email();
+/** Kept the way it was typed: spaces, dashes and brackets are how people write a number. */
+const partyPhone = z
+  .string()
+  .trim()
+  .min(1)
+  .max(30)
+  .refine((v) => /^\+?\d{8,15}$/.test(v.replace(/[\s()-]/g, '')), VALIDATION_CODES.PHONE_INVALID);
+const creditDaysCount = z.number().int().min(0).max(999);
+
+/**
+ * What must agree between a party's own details: the PAN is inside the GSTIN (characters 3 to 12), and an address in
+ * India has an Indian PIN code. Format properties, not tax rules. The API and the form both ask this.
+ */
+export function partyDetailProblems(party: {
+  gstin?: string | null | undefined;
+  pan?: string | null | undefined;
+  stateCode?: string | undefined;
+  pincode?: string | null | undefined;
+}): Array<{ field: 'pan' | 'pincode'; code: ValidationCode }> {
+  const problems: Array<{ field: 'pan' | 'pincode'; code: ValidationCode }> = [];
+  if (party.gstin && party.pan && party.gstin.slice(2, 12) !== party.pan) problems.push({ field: 'pan', code: VALIDATION_CODES.GSTIN_PAN_MISMATCH });
+  if (party.pincode && party.stateCode !== FOREIGN_STATE_CODE && !pincodeShape.safeParse(party.pincode).success) {
+    problems.push({ field: 'pincode', code: VALIDATION_CODES.PINCODE_INVALID });
+  }
+  return problems;
+}
 
 export const partyResponse = z.object({
   ...masterBaseFields,
@@ -60,21 +94,21 @@ export type PartyResponse = z.infer<typeof partyResponse>;
  * insert, using `recordOn` for both audit rows (T-0301).
  */
 export const createPartyBody = z.object({
-  name: z.string().trim().min(1),
+  name: partyText,
   partyType,
-  legalName: z.string().trim().min(1).optional(),
+  legalName: partyText.optional(),
   gstin: gstinShape.optional(),
   pan: panShape.optional(),
   stateCode: stateCodeShape,
-  phone: z.string().trim().min(1).optional(),
-  email: z.string().trim().email().optional(),
-  addressLine1: z.string().trim().min(1).optional(),
-  addressLine2: z.string().trim().min(1).optional(),
-  city: z.string().trim().min(1).optional(),
-  pincode: z.string().trim().min(1).optional(),
+  phone: partyPhone.optional(),
+  email: partyEmail.optional(),
+  addressLine1: partyText.optional(),
+  addressLine2: partyText.optional(),
+  city: partyText.optional(),
+  pincode: z.string().trim().min(1).max(12).optional(),
   openingBalance: unsignedMoneyString.optional(),
   openingDrCr: drCr.optional(),
-  creditDays: z.number().int().min(0).optional(),
+  creditDays: creditDaysCount.optional(),
   creditLimit: unsignedMoneyString.nullable().optional(),
 });
 export type CreatePartyBody = z.infer<typeof createPartyBody>;
@@ -82,21 +116,21 @@ export type CreatePartyBody = z.infer<typeof createPartyBody>;
 /** `.strict()` so sending `status` (or any other unknown field) here is a real `400 VALIDATION_FAILED`, not a silent no-op. */
 export const updatePartyBody = z
   .object({
-    name: z.string().trim().min(1).optional(),
+    name: partyText.optional(),
     partyType: partyType.optional(),
-    legalName: z.string().trim().min(1).nullable().optional(),
+    legalName: partyText.nullable().optional(),
     gstin: gstinShape.nullable().optional(),
     pan: panShape.nullable().optional(),
     stateCode: stateCodeShape.optional(),
-    phone: z.string().trim().min(1).nullable().optional(),
-    email: z.string().trim().email().nullable().optional(),
-    addressLine1: z.string().trim().min(1).nullable().optional(),
-    addressLine2: z.string().trim().min(1).nullable().optional(),
-    city: z.string().trim().min(1).nullable().optional(),
-    pincode: z.string().trim().min(1).nullable().optional(),
+    phone: partyPhone.nullable().optional(),
+    email: partyEmail.nullable().optional(),
+    addressLine1: partyText.nullable().optional(),
+    addressLine2: partyText.nullable().optional(),
+    city: partyText.nullable().optional(),
+    pincode: z.string().trim().min(1).max(12).nullable().optional(),
     openingBalance: unsignedMoneyString.optional(),
     openingDrCr: drCr.optional(),
-    creditDays: z.number().int().min(0).nullable().optional(),
+    creditDays: creditDaysCount.nullable().optional(),
     creditLimit: unsignedMoneyString.nullable().optional(),
   })
   .strict();
