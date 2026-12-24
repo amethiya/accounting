@@ -124,7 +124,7 @@ Format: `- <ID> · <decision taken> — <reason>`. "(PO answered)" marks a PO an
 - Q-ROLE-04 · Document requests/voucher queries reuse `tasks.create`/`tasks.edit` — no new key.
 - Q-ROLE-05 · New module keys added to HANDOFF §5.2 one module at a time — keeps the vocabulary deliberate.
 - Q-ROLE-06 · `selfService: true` allowed only on `/me/*`, checked by the matrix suite — tight exception.
-- Q-ROLE-07 · One active session per user including mobile — HANDOFF rule; restrictive. Replaced by T-5901: one phone and one computer.
+- Q-ROLE-07 · One active session per user including mobile — HANDOFF rule; restrictive. Replaced by T-6101: one phone and one computer.
 - Q-ROLE-08 · Article/Intern "S" = submit for review only — conservative reading of the PRD.
 - Q-ROLE-09 · CA Staff "delete S" = void only their own unposted drafts — conservative reading of the PRD.
 - Q-ROLE-12 · No `partners`/`cafirms` keys yet; `company.*` with containment — works today.
@@ -1792,10 +1792,10 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-5701 · Cash from one person in a day at or above `CASH_RECEIPT_WARNING_AMOUNT` (default 200000) shows a reminder and never blocks — the limit is income-tax law, so it is a setting and the accountant decides.
 - T-5701 · A customer can be deactivated while money is owed — the debt stays in the books, and the question now says so.
 - T-5701 · Date fields show the day first in every browser; a browser that already does is left alone.
-- T-5901 · No options were saved on the "Mobile app plan" page, so its suggested ones are built (features 1, 2, 4 to 7, 10 to 12; 21A, 22A, 23A) — the PO said to start.
-- T-5901 · The phone app keeps its own copy of wording and brand — the PO wants app and website separate.
-- T-5902 · Phone messages go through Expo's push service and are off by default — one service for both kinds of phone, and it needs the company's own accounts.
-- T-5902 · The phone lock asks again after one minute away — long enough to take a photo.
-- T-5903 · Reports reach the phone as one table of text, at most 300 rows — no screen per report; the PDF has every row.
-- T-5903 · "Share PDF" on the phone uses the export address, not print — the customer role may export and may not print.
-- T-5904 · A task added on the phone is given to the person who adds it — giving work out stays on the website.
+- T-6101 · No options were saved on the "Mobile app plan" page, so its suggested ones are built (features 1, 2, 4 to 7, 10 to 12; 21A, 22A, 23A) — the PO said to start.
+- T-6101 · The phone app keeps its own copy of wording and brand — the PO wants app and website separate.
+- T-6102 · Phone messages go through Expo's push service and are off by default — one service for both kinds of phone, and it needs the company's own accounts.
+- T-6102 · The phone lock asks again after one minute away — long enough to take a photo.
+- T-6103 · Reports reach the phone as one table of text, at most 300 rows — no screen per report; the PDF has every row.
+- T-6103 · "Share PDF" on the phone uses the export address, not print — the customer role may export and may not print.
+- T-6104 · A task added on the phone is given to the person who adds it — giving work out stays on the website.

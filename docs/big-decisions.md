@@ -1148,7 +1148,7 @@ Small and medium decisions are in `DECISIONS.md`. Full option wording for each I
 - **Status:** `built-on-recommendation`
 - **Affects:** M18, M43.
 
-### 100. Q-ROLE-07 · How many places can one person be signed in?
+### 104. Q-ROLE-07 · How many places can one person be signed in?
 
 - A. One phone and one computer together **(recommended)**
 - B. Only one place at a time, as before

@@ -35,7 +35,7 @@ function sessionClient(request: FastifyRequest): SessionClient | null {
   return SESSION_CLIENTS.find((client) => client === value) ?? null;
 }
 
-/** One person can be signed in on one phone and one computer; a new sign-in replaces only its own kind (T-5901). */
+/** One person can be signed in on one phone and one computer; a new sign-in replaces only its own kind (T-6101). */
 export const sessionKind = (request: FastifyRequest): 'web' | 'phone' => (request.headers[SESSION_CLIENT_HEADER] === 'phone' ? 'phone' : 'web');
 
 export interface IssuedTokens {

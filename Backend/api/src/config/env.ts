@@ -81,7 +81,7 @@ const envSchema = z.object({
   /** Any long random text; typed once into Meta's webhook form so it knows this server is yours. */
   WHATSAPP_VERIFY_TOKEN: z.string().min(16).optional(),
   WHATSAPP_API_URL: z.string().url().default('https://graph.facebook.com/v25.0'),
-  /** T-5902: alerts on the phone app. `expo` hands them to Expo's push service, which passes them to Google and Apple. */
+  /** T-6102: alerts on the phone app. `expo` hands them to Expo's push service, which passes them to Google and Apple. */
   PUSH_SERVICE: z.enum(['none', 'expo']).default('none'),
   /** Only when "enhanced security for push" is switched on in the Expo account. */
   PUSH_ACCESS_TOKEN: z.string().min(1).or(z.literal('')).optional(),

@@ -30,7 +30,7 @@ export const notificationsRoutes: FastifyPluginAsyncZod = async (app) => {
     { config, schema: { tags, body: updateNotificationPreferencesBody, response: { 200: notificationPreferencesView } } },
     controller.updatePreferences,
   );
-  // T-5902: the phone this session is on.
+  // T-6102: the phone this session is on.
   app.put('/notifications/phone', { config, schema: { tags, body: phoneBody, response: { 204: z.void() } } }, controller.savePhone);
   app.delete('/notifications/phone', { config, schema: { tags, response: { 204: z.void() } } }, controller.removePhone);
   app.post('/notifications/read-all', { config, schema: { tags, response: { 204: z.void() } } }, controller.readAll);

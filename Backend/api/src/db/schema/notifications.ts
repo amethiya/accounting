@@ -44,7 +44,7 @@ export const notificationPreferences = pgTable(
   (t) => [primaryKey({ columns: [t.userId, t.topic] })],
 );
 
-/** T-5902: where a signed-in phone gets its alerts. `0130_phone_app.sql`. */
+/** T-6102: where a signed-in phone gets its alerts. `0130_phone_app.sql`. */
 export const phoneDevices = pgTable('phone_devices', {
   sessionId: uuid('session_id')
     .primaryKey()

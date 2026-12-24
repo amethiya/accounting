@@ -492,7 +492,7 @@ Open questions already in `docs/open-questions.md` are referenced by number (#nn
 
 **Q-ROLE-07 · One active session (#8, #9).**
 - [ ] A. Keep one session per user, including mobile
-- [x] B. Allow one web plus one mobile session **(built 2026-12-24, T-5901; big decision #100)**
+- [x] B. Allow one web plus one mobile session **(built 2026-12-24, T-6101; big decision #104)**
 
 *Blocks:* M37. *PO answer:*
 

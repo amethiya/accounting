@@ -1,4 +1,4 @@
-# T-5902 · Alerts on the phone, and a lock
+# T-6102 · Alerts on the phone, and a lock
 
 ## Decisions
 
@@ -12,4 +12,4 @@
 | 6 | An alert opens its own screen, switching company when needed; one without a screen says to use the website | nothing is a dead end |
 | 7 | The lock uses the phone's fingerprint, face or PIN, is off until turned on, and asks again after a minute away | taking a photo must not lock the app |
 
-Migration 0130 (`phone_devices`, `notifications.push_status`). Checks: `phone-app-t5901.test.ts`, mobile `lock.test.ts`, `screens.test.ts`. Not checked: a real message on a real phone, because there is no Expo project or Firebase file yet.
+Migration 0130 (`phone_devices`, `notifications.push_status`). Checks: `phone-app-t6101.test.ts`, mobile `lock.test.ts`, `screens.test.ts`. Not checked: a real message on a real phone, because there is no Expo project or Firebase file yet.

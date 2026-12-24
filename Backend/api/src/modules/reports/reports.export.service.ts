@@ -151,7 +151,7 @@ async function buildTable(
 }
 
 /**
- * T-5903: the same table as the PDF, worded in the reader's language, for a client that has no screen of its own for each
+ * T-6103: the same table as the PDF, worded in the reader's language, for a client that has no screen of its own for each
  * report (the phone app). A long report is cut after `REPORT_TABLE_ROWS` rows, but its grand total always comes along.
  */
 export async function viewReport(

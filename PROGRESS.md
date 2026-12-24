@@ -36,7 +36,7 @@ Full history: `docs/progress-history.md` · Ticket-level events: `docs/build-log
 - M16 Alerts and email copies, step 26 (T-2601): built, no reviewer verdict yet. Real email waits for a mail provider.
 - M17 file store, step 26: T-2601 built (Files page, migration 0051), in a PR to `develop`, not reviewed. Merge migrations in number order: the migrator skips one whose `when` is older than the newest applied.
 - M22 Scan-to-pay UPI code and M23 invoice sharing (T-2701, T-2702, migration 0050): built and live-checked against the API; branch ready for the combined pull request.
-- M37 Mobile app, `Frontend/mobile`: first release built 2026-12-24 (T-5201, T-5901 to T-5904, migration 0130): papers, final figures, reports, tasks, alerts, lock. Needs a reviewer pass, a check on a real phone, and Expo and Firebase accounts for messages on the phone.
+- M37 Mobile app, `Frontend/mobile`: first release built 2026-12-24 (T-5201, T-6101 to T-6104, migration 0130): papers, final figures, reports, tasks, alerts, lock. Needs a reviewer pass, a check on a real phone, and Expo and Firebase accounts for messages on the phone.
 - Bank rules (T-5501), tax customers held back (T-5502) and small balances cleared together (T-5503): built with tests on `claude/project-thread-o3l32y` (migrations 0088–0090). Not reviewed, not looked at in a browser.
 - M13 TDS and TCS: T-4901 and T-4902 built with tests on branch `claude/project-thread-xdm92d` (migration 0049). Waiting for the combined pull request and a review.
 - Nothing building. Architect tickets for step 20 (T-2001–T-2013, year-end + ITR) are written but uncommitted.

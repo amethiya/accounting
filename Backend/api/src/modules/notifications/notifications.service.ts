@@ -112,7 +112,7 @@ export async function updatePreferences(ctx: NotificationCtx, body: UpdateNotifi
 
 // ------------------------------------------------------------------- the phone this session is on
 
-/** T-5902: from now on this signed-in phone gets the person's alerts. It ends with the session. */
+/** T-6102: from now on this signed-in phone gets the person's alerts. It ends with the session. */
 export async function savePhone(ctx: NotificationCtx, body: PhoneBody): Promise<void> {
   await tenancyService.withTemporaryScope(ctx.client, ctx.userId, ctx.tenancy, { scopeType: 'platform', companyId: null, partnerId: null }, () =>
     repo.savePhone(ctx.client, ctx.userId, ctx.sessionId, body),
@@ -257,7 +257,7 @@ export async function markEmailFailed(pool: Pool, ids: string[]): Promise<void> 
 const PUSHES_AT_ONCE = 3;
 
 /**
- * T-5902: sends every alert still waiting for its phone copy. As with email, rows stay locked until they are handed over,
+ * T-6102: sends every alert still waiting for its phone copy. As with email, rows stay locked until they are handed over,
  * and access is checked again just before.
  */
 export async function deliverPushes(pool: Pool, send: (messages: PushMessage[]) => Promise<{ gone: string[] }>): Promise<void> {

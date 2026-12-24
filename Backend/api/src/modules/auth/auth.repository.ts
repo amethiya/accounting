@@ -272,7 +272,7 @@ export async function markSessionExpired(sessionId: string, userId: string): Pro
 export interface CreateSessionInput {
   userId: string;
   refreshTokenHash: string;
-  /** A sign-in ends only the older session of the same kind (T-5901). */
+  /** A sign-in ends only the older session of the same kind (T-6101). */
   client: 'web' | 'phone';
   deviceLabel: string | null;
   userAgent: string | null;

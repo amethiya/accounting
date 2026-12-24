@@ -1,4 +1,4 @@
--- 0130_phone_app (T-5901, T-5902): what the phone app needs from the database.
+-- 0130_phone_app (T-6101, T-6102): what the phone app needs from the database.
 --
 --   * user_sessions.client: a person can be signed in on one phone and one computer at the same time. A new sign-in ends
 --     only the older session of the same kind.

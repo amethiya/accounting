@@ -10,7 +10,7 @@ import type * as NotificationsService from '../../src/modules/notifications/noti
 import type { AlertDraft } from '../../src/modules/notifications/notifications.types.js';
 import type * as TenancyService from '../../src/modules/tenancy/tenancy.service.js';
 
-/** T-5901 to T-5903 against the real database: phone and computer together, alerts on the phone, a report as rows. */
+/** T-6101 to T-6103 against the real database: phone and computer together, alerts on the phone, a report as rows. */
 process.env['PUSH_SERVICE'] = 'expo';
 
 interface Session {

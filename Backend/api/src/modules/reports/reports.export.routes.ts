@@ -33,7 +33,7 @@ export const reportsExportRoutes: FastifyPluginAsyncZod = async (app) => {
     { config: { requiredPermission: 'inventory.print' }, preValidation, schema: { tags, params: reportKeyParams, body: reportPrintBody } },
     controller.makePrintHandler('stock'),
   );
-  // T-5903: the report as worded rows, for the phone app. POST because a report's parameters travel in the body, as above.
+  // T-6103: the report as worded rows, for the phone app. POST because a report's parameters travel in the body, as above.
   app.post(
     '/reports/:key/table',
     { config: { requiredPermission: 'reports.view' }, preValidation, schema: { tags, params: reportKeyParams, body: reportPrintBody, response: { 200: reportTableView } } },

@@ -102,7 +102,7 @@ export type ReportExportRequest = z.infer<typeof reportExportRequest>;
 export const reportPrintBody = z.object({ params: z.record(z.unknown()) });
 export type ReportPrintBody = z.infer<typeof reportPrintBody>;
 
-/** T-5903: the report table as text in the reader's language, for a client without a screen of its own per report. */
+/** T-6103: the report table as text in the reader's language, for a client without a screen of its own per report. */
 export const REPORT_TABLE_ROWS = 300;
 export const reportTableView = z.object({
   key: z.string(),
