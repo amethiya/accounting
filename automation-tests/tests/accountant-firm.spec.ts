@@ -59,7 +59,7 @@ test.describe('Accountant portal', () => {
     await openWindow(page, 'Send figures for approval');
     const ask = page.getByRole('dialog', { name: /^Send figures/ });
     await pick(ask, 'Customer', shop.name);
-    await ask.getByText('GSTR-1', { exact: true }).click();
+    await ask.getByRole('radio', { name: 'GSTR-1' }).check();
     await expect(ask.getByRole('radio', { name: 'GSTR-1' })).toBeChecked();
     await type(ask, 'Message', 'Please check the sales.');
     await type(ask, 'Answer by', dayFromToday(3));

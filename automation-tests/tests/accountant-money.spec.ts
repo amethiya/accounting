@@ -1,5 +1,5 @@
 import { dayFromToday, today, type TestCompany } from '../support/company.ts';
-import { addLine, confirm, fillIn, finish, main, openWindow, pick, press, row, saveAndPost, type } from '../support/screen.ts';
+import { addLine, fillIn, finish, main, openWindow, pick, press, row, saveAndPost, type } from '../support/screen.ts';
 import { expect, test, useCompany } from '../support/test.ts';
 
 /** Money that was once worked out or shown wrongly. Each test here failed before its fault was fixed. */
