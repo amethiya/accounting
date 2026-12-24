@@ -1015,6 +1015,53 @@ export const ADMIN_FEATURES: FeatureEntry[] = [
     },
   },
   {
+    id: 'admin.platform.ai',
+    portal: 'admin',
+    kind: 'screen',
+    category: 'platform',
+    status: 'available',
+    route: '/ai',
+    mode: 'any',
+    allOf: ['settings.view'],
+    related: ['admin.customers.usage'],
+    text: {
+      en: {
+        title: 'AI help',
+        description: 'Choose the AI company, enter its key, switch AI on or off, set spending limits and see the cost.',
+        synonyms: ['AI settings', 'AI key', 'API key', 'Claude', 'ChatGPT', 'OpenAI', 'Gemini', 'artificial intelligence', 'AI cost', 'AI limit', 'AI model', 'turn on AI', 'turn off AI'],
+        keywords: ['spending limit', 'model', 'provider', 'Bedrock', 'Anthropic'],
+        guide: {
+          steps: [
+            'Open AI help from the Platform section of the menu.',
+            'Choose the AI company, check the spending limits and press Save.',
+            'Get a key from that company, press Enter key and paste it.',
+            'Press Try it. A made-up question is sent.',
+            'When it worked, press Switch on.',
+            'Come back here to see what each kind of help cost this month.',
+          ],
+          tips: ['Another company needs another key, so changing the company switches AI off.', 'Each customer has to agree before their papers and figures are sent.', 'What to improve next is on the What people use page.'],
+        },
+      },
+      hi: {
+        title: 'एआई मदद',
+        description: 'एआई कंपनी चुनें, कुंजी डालें, एआई चालू या बंद करें, खर्च की सीमा रखें और खर्च देखें।',
+        synonyms: ['एआई सेटिंग', 'एआई कुंजी', 'AI key', 'API key', 'कृत्रिम बुद्धिमत्ता', 'एआई खर्च', 'Claude', 'ChatGPT', 'Gemini'],
+        keywords: ['खर्च की सीमा', 'मॉडल'],
+        guide: {
+          steps: [
+            'मेन्यू के प्लेटफ़ॉर्म भाग से एआई मदद खोलें।',
+            'एआई कंपनी चुनें, खर्च की सीमा देखें और सहेजें दबाएँ।',
+            'उस कंपनी से कुंजी लें, कुंजी डालें दबाएँ और चिपकाएँ।',
+            'आज़माएँ दबाएँ। एक बनावटी सवाल भेजा जाता है।',
+            'चल जाए तो चालू करें दबाएँ।',
+            'हर तरह की मदद का इस महीने का खर्च यहीं देखें।',
+          ],
+          tips: ['दूसरी कंपनी की कुंजी अलग होती है, इसलिए कंपनी बदलने पर एआई बंद हो जाता है।', 'कागज़ और आँकड़े भेजने से पहले हर ग्राहक को हाँ कहना होता है।'],
+        },
+      },
+    },
+  },
+  {
     id: 'admin.help.change_password',
     portal: 'admin',
     kind: 'action',
