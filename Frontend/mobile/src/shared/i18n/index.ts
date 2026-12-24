@@ -48,6 +48,7 @@ export function setProductName(name: string): void {
   i18n.emit('languageChanged', i18n.language);
 }
 
+export const currentLanguage = (): Language => (i18n.language === 'hi' ? 'hi' : 'en');
 export const setLanguage = (language: Language): Promise<unknown> => i18n.changeLanguage(language);
 
 export function useT(): { t: T; language: Language } {
@@ -66,6 +67,12 @@ export const enumText = (name: string, value: string): string => lookup(`enums:$
 
 /** A label key from a review snapshot: `review.sales_invoice.field.date`. */
 export const snapshotLabel = (labelKey: string): string => lookup(`review:${labelKey.replace(/^review\./, '')}`) ?? labelKey;
+
+/** The parts of final figures that the server names by key; groups and accounts of the books come with their own name. */
+export const signOffText = (part: 'subject' | 'section' | 'row' | 'status', key: string, params?: Params): string => lookup(`signOff:${part}.${key}`, params) ?? key;
+
+/** A key of the `notifications` terms. Alerts name what happened by kind, so the key is only known at run time. */
+export const alertText = (key: string, params?: Params): string | null => lookup(`notifications:${key}`, params);
 
 export const yesNo = (value: 'yes' | 'no'): string => lookup(`common:${value}`) ?? value;
 export const noGstText = (): string => lookup('expenses:review.gstRate.none') ?? '';

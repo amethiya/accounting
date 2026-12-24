@@ -2599,5 +2599,52 @@
       "bank_statement": "Bank statement"
     },
     "yearAccounts": "Accounts of the year {{period}}"
+  },
+  "signOff": {
+    "subject": {
+      "year_accounts": "Accounts of {{period}}",
+      "gstr1": "GSTR-1, {{period}}",
+      "gstr3b": "GSTR-3B, {{period}}"
+    },
+    "section": {
+      "income": "What you earned",
+      "costs": "What you spent",
+      "owns": "What the business owns",
+      "owes": "What the business owes, and your own money in it",
+      "taxOnSales": "Tax on sales",
+      "taxDue": "Tax due",
+      "credit": "Tax credit used",
+      "toPay": "Tax to pay in cash"
+    },
+    "row": {
+      "income": "Total income",
+      "costs": "Total expenses",
+      "profit": "Profit or loss for the year",
+      "owns": "Total of what the business owns",
+      "total": "Total",
+      "taxableSales": "Sales before tax",
+      "taxOnSales": "Tax on sales",
+      "taxDue": "Tax due",
+      "credit": "Tax credit used",
+      "toPay": "Tax to pay in cash",
+      "igst": "IGST",
+      "cgst": "CGST",
+      "sgst": "SGST",
+      "cess": "Cess",
+      "openingStock": "Opening stock",
+      "closingStock": "Closing stock",
+      "profitLossAccount": "Profit and loss account",
+      "profitLossPriorYears": "Profit of earlier years",
+      "profitLossCurrentPeriod": "Profit of this year",
+      "profitLossTransferred": "Moved to capital",
+      "openingDifference": "Difference in opening balances"
+    },
+    "status": {
+      "waiting": "Waiting for an answer",
+      "approved": "Approved",
+      "changes_asked": "Changes asked for",
+      "cancelled": "Taken back",
+      "outdated": "Figures changed"
+    }
   }
 }

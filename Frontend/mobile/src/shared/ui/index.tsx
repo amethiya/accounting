@@ -3,8 +3,9 @@ import { ActivityIndicator, KeyboardAvoidingView, Modal, Platform, Pressable, Re
 import type { PressableProps, StyleProp, TextInputProps, TextProps, TextStyle, ViewStyle } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { AlertIcon, BackIcon, ChevronIcon } from './icons';
+import { AlertIcon, BackIcon, CheckIcon, ChevronIcon } from './icons';
 import { errorText, useT } from '../i18n';
+import { useLock } from '../phone/lock';
 import { radius, space, TOUCH, useTheme } from '../theme';
 import type { Colors } from '../theme';
 
@@ -149,6 +150,46 @@ export function Segments<K extends string>({ options, value, onChange }: { optio
   );
 }
 
+/** Pick one of a few; wraps onto the next line instead of squeezing the words. */
+export function Choices<K extends string>({ label, options, value, onChange }: { label: string; options: readonly { key: K; label: string }[]; value: K | null; onChange: (key: K) => void }) {
+  const { colors } = useTheme();
+  return (
+    <View style={{ gap: space.sm }}>
+      <Txt as="small" style={{ fontWeight: '600' }}>{label}</Txt>
+      <View accessibilityRole="radiogroup" accessibilityLabel={label} style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.sm }}>
+        {options.map((o) => {
+          const on = o.key === value;
+          return (
+            <Pressable
+              key={o.key}
+              accessibilityRole="radio"
+              accessibilityLabel={o.label}
+              accessibilityState={{ checked: on }}
+              onPress={() => onChange(o.key)}
+              style={[styles.choice, { backgroundColor: on ? colors.primarySubtle : colors.surface, borderColor: on ? colors.primary : colors.borderStrong }]}
+            >
+              <Txt as="small" color={on ? 'primary' : 'text'} style={{ fontWeight: '600' }}>{o.label}</Txt>
+            </Pressable>
+          );
+        })}
+      </View>
+    </View>
+  );
+}
+
+/** A tick box with its sentence. */
+export function Tick({ label, checked, disabled = false, onChange }: { label: string; checked: boolean; disabled?: boolean; onChange: (checked: boolean) => void }) {
+  const { colors } = useTheme();
+  return (
+    <Pressable accessibilityRole="checkbox" accessibilityLabel={label} accessibilityState={{ checked, disabled }} disabled={disabled} onPress={() => onChange(!checked)} style={styles.tick}>
+      <View style={[styles.box, { borderColor: checked ? colors.primary : colors.borderStrong, backgroundColor: checked ? colors.primary : colors.surface }]}>
+        {checked ? <CheckIcon color={colors.primaryForeground} size={18} /> : null}
+      </View>
+      <Txt style={{ flex: 1 }}>{label}</Txt>
+    </Pressable>
+  );
+}
+
 /** A tappable list line: title and amount on top, a caption and status below. */
 export function ListRow({ title, amount, caption, chips, onPress }: { title: string; amount?: string; caption?: string; chips?: ReactNode; onPress?: () => void }) {
   const { colors } = useTheme();
@@ -204,6 +245,8 @@ export function Empty({ children }: { children: ReactNode }) {
 export interface ScreenProps {
   title: ReactNode;
   subtitle?: string;
+  /** A small button beside the title, such as the bell. */
+  action?: ReactNode;
   children: ReactNode;
   onBack?: () => void;
   onRefresh?: () => void;
@@ -214,7 +257,7 @@ export interface ScreenProps {
   inTabs?: boolean;
 }
 
-export function Screen({ title, subtitle, children, onBack, onRefresh, refreshing = false, footer, inTabs = false }: ScreenProps) {
+export function Screen({ title, subtitle, action, children, onBack, onRefresh, refreshing = false, footer, inTabs = false }: ScreenProps) {
   const { colors } = useTheme();
   const { t } = useT();
   const insets = useSafeAreaInsets();
@@ -232,6 +275,7 @@ export function Screen({ title, subtitle, children, onBack, onRefresh, refreshin
             {typeof title === 'string' ? <Txt as="title" numberOfLines={2}>{title}</Txt> : title}
             {subtitle ? <Txt as="small" color="textMuted" numberOfLines={1}>{subtitle}</Txt> : null}
           </View>
+          {action}
         </View>
         <ScrollView
           keyboardShouldPersistTaps="handled"
@@ -253,11 +297,13 @@ export function Sheet({ open, title, busy = false, onClose, children }: { open: 
   const { colors } = useTheme();
   const { t } = useT();
   const insets = useSafeAreaInsets();
+  // A panel floats above the lock screen, so it waits until the app is unlocked.
+  const locked = useLock((s) => s.locked);
   const close = () => {
     if (!busy) onClose();
   };
   return (
-    <Modal visible={open} transparent animationType="slide" onRequestClose={close}>
+    <Modal visible={open && !locked} transparent animationType="slide" onRequestClose={close}>
       <KeyboardAvoidingView style={{ flex: 1, justifyContent: 'flex-end' }} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
         <Pressable accessibilityLabel={t('actions.close')} onPress={close} style={[StyleSheet.absoluteFill, { backgroundColor: colors.overlay }]} />
         <View accessibilityViewIsModal style={[styles.sheet, { backgroundColor: colors.surfaceElevated, paddingBottom: space.lg + insets.bottom }]}>
@@ -280,6 +326,9 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', justifyContent: 'space-between', gap: space.md, paddingVertical: 3 },
   segments: { flexDirection: 'row', borderRadius: radius + 2, padding: 4 },
   segment: { flex: 1, minHeight: 44, justifyContent: 'center', borderRadius: radius, paddingHorizontal: space.sm },
+  choice: { minHeight: 44, justifyContent: 'center', borderWidth: 1, borderRadius: radius, paddingHorizontal: space.md },
+  tick: { flexDirection: 'row', alignItems: 'center', gap: space.md, minHeight: TOUCH },
+  box: { width: 26, height: 26, borderWidth: 2, borderRadius: 6, alignItems: 'center', justifyContent: 'center' },
   listRow: { flexDirection: 'row', alignItems: 'center' },
   centre: { alignItems: 'center', justifyContent: 'center', gap: space.lg, paddingVertical: 48, paddingHorizontal: space.lg },
   header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: space.lg, paddingTop: space.md, paddingBottom: space.sm },

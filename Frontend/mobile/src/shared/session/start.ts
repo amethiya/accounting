@@ -3,7 +3,7 @@ import { useSession } from './store';
 import { parseStoredSession } from './types';
 import type { Workspace } from './types';
 import { refreshTokens } from '../api/client';
-import { listCompanies, listScopes, openCompany } from '../api/endpoints';
+import { listCompanies, listScopes, logout, openCompany } from '../api/endpoints';
 import type { LoginResult } from '../api/endpoints';
 
 /** Resumes the saved session when the app opens, or after "Try again" on the offline screen. */
@@ -49,4 +49,10 @@ export async function enter(result: LoginResult): Promise<void> {
   if (useSession.getState().epoch !== epoch) return;
   if (workspace) await useSession.getState().setWorkspace(workspace);
   useSession.setState({ status: 'signedIn' });
+}
+
+/** Signs out here even when the server can't be reached: the saved session is wiped from the phone either way. */
+export async function signOut(): Promise<void> {
+  await logout().catch(() => undefined);
+  await useSession.getState().end(null);
 }

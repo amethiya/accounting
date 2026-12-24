@@ -2,6 +2,7 @@ import { ERROR_CODES, errorEnvelope } from '@books/shared';
 import { fetch } from 'expo/fetch';
 
 import { apiUrl } from '../config';
+import { currentLanguage } from '../i18n';
 import { useSession } from '../session/store';
 import type { SignOutReason, Workspace } from '../session/types';
 
@@ -19,7 +20,7 @@ export class ApiError extends Error {
 }
 
 export interface RequestOptions {
-  method?: 'GET' | 'POST' | 'PATCH';
+  method?: 'GET' | 'POST' | 'PUT' | 'DELETE';
   body?: object;
   /** Overrides the current workspace. `null` sends none (finding companies, signing in). */
   workspace?: Pick<Workspace, 'kind' | 'id'> | null;
@@ -33,7 +34,12 @@ interface Tokens {
 }
 
 export function buildHeaders(options: RequestOptions, accessToken: string | null, current: Workspace | null): Record<string, string> {
-  const headers: Record<string, string> = { Accept: options.accept === 'bytes' ? '*/*' : 'application/json' };
+  const headers: Record<string, string> = {
+    Accept: options.accept === 'bytes' ? '*/*' : 'application/json',
+    'Accept-Language': currentLanguage(),
+    // A sign-in here ends only an older phone session, never the one on the computer.
+    'X-Session-Client': 'phone',
+  };
   if (options.body && !(options.body instanceof FormData)) headers['Content-Type'] = 'application/json';
   if (accessToken) headers.Authorization = `Bearer ${accessToken}`;
   // Exactly one of the two, never both: the API refuses the pair.

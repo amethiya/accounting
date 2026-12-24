@@ -2599,5 +2599,52 @@
       "bank_statement": "बैंक स्टेटमेंट"
     },
     "yearAccounts": "साल {{period}} के खाते"
+  },
+  "signOff": {
+    "subject": {
+      "year_accounts": "{{period}} का हिसाब",
+      "gstr1": "GSTR-1, {{period}}",
+      "gstr3b": "GSTR-3B, {{period}}"
+    },
+    "section": {
+      "income": "आपकी कमाई",
+      "costs": "आपका खर्च",
+      "owns": "कारोबार के पास क्या है",
+      "owes": "कारोबार पर क्या देना है, और उसमें आपका अपना पैसा",
+      "taxOnSales": "बिक्री पर टैक्स",
+      "taxDue": "देय टैक्स",
+      "credit": "इस्तेमाल किया गया टैक्स क्रेडिट",
+      "toPay": "नकद में देय टैक्स"
+    },
+    "row": {
+      "income": "कुल आय",
+      "costs": "कुल खर्च",
+      "profit": "साल का लाभ या हानि",
+      "owns": "कारोबार की कुल संपत्ति",
+      "total": "कुल",
+      "taxableSales": "टैक्स से पहले की बिक्री",
+      "taxOnSales": "बिक्री पर टैक्स",
+      "taxDue": "देय टैक्स",
+      "credit": "इस्तेमाल किया गया टैक्स क्रेडिट",
+      "toPay": "नकद में देय टैक्स",
+      "igst": "IGST",
+      "cgst": "CGST",
+      "sgst": "SGST",
+      "cess": "सेस",
+      "openingStock": "शुरुआती स्टॉक",
+      "closingStock": "अंतिम स्टॉक",
+      "profitLossAccount": "लाभ-हानि खाता",
+      "profitLossPriorYears": "पिछले सालों का लाभ",
+      "profitLossCurrentPeriod": "इस साल का लाभ",
+      "profitLossTransferred": "पूँजी में ले जाया गया",
+      "openingDifference": "शुरुआती शेष में अंतर"
+    },
+    "status": {
+      "waiting": "जवाब का इंतज़ार",
+      "approved": "मंज़ूर",
+      "changes_asked": "बदलाव माँगा गया",
+      "cancelled": "वापस लिया गया",
+      "outdated": "आँकड़े बदल गए"
+    }
   }
 }
