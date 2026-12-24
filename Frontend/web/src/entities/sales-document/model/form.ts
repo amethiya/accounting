@@ -63,6 +63,8 @@ export interface SalesLineState {
   sourceLabel: string;
   /** Display only: the line number the server gave this line (0 for a new one), to match its warnings. */
   serverLineNo: number;
+  /** Display only: what the paper or sentence says for this line, when AI help filled it in (M57). */
+  readAs?: string | undefined;
 }
 
 let counter = 0;
@@ -124,7 +126,7 @@ export function linesFromDetail(doc: SalesDocumentDetail): SalesLineState[] {
 }
 
 /** A line the user has not started: no item and no quantity. Ignored on save, so the trailing empty row never blocks. */
-export const isBlankSalesLine = (l: SalesLineState): boolean => l.item === null && l.quantity.trim() === '' && l.rate.trim() === '';
+export const isBlankSalesLine = (l: SalesLineState): boolean => l.item === null && l.quantity.trim() === '' && l.rate.trim() === '' && !l.readAs;
 
 const DECIMAL_4 = /^\d{1,14}(\.\d{1,4})?$/;
 const HSN = /^\d{4,8}$/;

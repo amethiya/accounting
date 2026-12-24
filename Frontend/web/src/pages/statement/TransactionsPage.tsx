@@ -6,6 +6,7 @@ import { isTxnPosted, toApiFilter, useStatementSummary, useStatementTxns, useTxn
 import type { TxnAssignmentTab, TxnPostingTab } from '../../entities/statement-txn/index.js';
 import { AssignTxnsDialog } from '../../features/assign-statement-txns/index.js';
 import { PostStatementTxnsAction } from '../../features/post-statement-txns/index.js';
+import { SortBankLines } from '../../features/sort-bank-lines/index.js';
 import { UnpostStatementTxnsAction } from '../../features/unpost-statement-txns/index.js';
 import { usePanelParam } from '../../shared/hooks/usePanelParam.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
@@ -99,6 +100,13 @@ export function TransactionsPage() {
         onValueChange={(v) => url.setAssignment(v as TxnAssignmentTab)}
         className="self-start"
       />
+      {unassignedTab ? (
+        <Can permission="statement.edit">
+          <div className="empty:hidden">
+            <SortBankLines />
+          </div>
+        </Can>
+      ) : null}
       {!unassignedTab ? (
         <SegmentedControl
           aria-label={t('statement:posting.filter.label')}

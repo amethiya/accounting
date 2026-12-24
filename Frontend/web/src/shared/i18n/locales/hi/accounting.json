@@ -7,7 +7,8 @@
       "ledgers": "Ledgers",
       "trialBalance": "Trial balance",
       "yearEnd": "वर्ष समापन",
-      "settings": "Settings"
+      "settings": "Settings",
+      "booksCheck": "एआई से जाँचें"
     }
   },
   "voucher": {

@@ -17,6 +17,7 @@ import {
   billPath,
   debitNotePath,
   orderPath,
+  purchaseSuggestion,
   usePurchaseDocument,
 } from '../../entities/purchase-document/index.js';
 import { isReviewConflict, postedChangeBlocked, useFetchReviewStatus, useReviewStatus, useReviewerName } from '../../entities/review-item/index.js';
@@ -33,6 +34,7 @@ import { formatDate, formatDateTime } from '../../shared/lib/dates.js';
 import { formatMoney, formatPercent, formatQuantity, formatRate, isPositiveMoney, sumMoney } from '../../shared/lib/money.js';
 import { usePageCrumb } from '../../shared/lib/page-crumb.js';
 import { Alert, ApiErrorState, Button, Can, DescriptionList, FadeIn, LotList, MoreActions, PageContainer, PageHeader, PageSkeleton, SectionCard, StatusChip, toast } from '../../shared/ui/index.js';
+import { useAiFill } from '../../widgets/ai-bill-fill/index.js';
 import { DocumentPaymentsPanel } from '../../widgets/document-payments-panel/index.js';
 import { PurchaseAttachmentsPane } from '../../widgets/purchase-attachments/index.js';
 import { PurchaseDocumentEntry } from '../../widgets/purchase-document-entry/index.js';
@@ -76,6 +78,7 @@ function NewBill() {
   const { t } = usePurchaseTranslation();
   const navigate = useNavigate();
   const done = useArrivalNavigate();
+  const fill = useAiFill('purchase', purchaseSuggestion);
   return (
     <PageContainer>
       <Link to={BILLS_PATH} className={`${BACK_CLASS} max-md:hidden`}>
@@ -84,7 +87,17 @@ function NewBill() {
       </Link>
       <PageHeader title={t('purchase:entry.title.new')} description={t('purchase:entry.description.new')} />
       <p className="text-sm text-text-muted">{t('purchase:attachments.createHint')}</p>
-      <PurchaseDocumentEntry mode="create" onDone={done} onCancel={() => void navigate(BILLS_PATH)} />
+      {fill.panel}
+      <PurchaseDocumentEntry
+        key={fill.key}
+        mode="create"
+        suggestion={fill.suggestion}
+        onDone={(...saved) => {
+          fill.accept();
+          done(...saved);
+        }}
+        onCancel={() => void navigate(BILLS_PATH)}
+      />
     </PageContainer>
   );
 }

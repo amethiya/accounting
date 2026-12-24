@@ -7,7 +7,8 @@
       "ledgers": "Ledgers",
       "trialBalance": "Trial balance",
       "yearEnd": "Year end",
-      "settings": "Settings"
+      "settings": "Settings",
+      "booksCheck": "Check with AI"
     }
   },
   "voucher": {
