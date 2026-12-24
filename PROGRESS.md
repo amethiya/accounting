@@ -34,6 +34,7 @@ Full history: `docs/progress-history.md` · Ticket-level events: `docs/build-log
 - T-6001 Small gaps before launch: two-step sign-in screens, backups page in the admin portal, GST 40% (migration 0113), no asset sale with a future date, Hindi completed; built with tests 2026-12-24, awaiting review.
 - T-6301 Customer and admin portals tested end to end: 20 faults fixed and 58 browser tests written 2026-12-24 (no migration), awaiting review.
 - T-6401 Accountant portal tested end to end: 11 faults fixed and 28 browser tests written 2026-12-24 (no migration), awaiting review.
+- T-6402 A stock transfer or adjustment is saved once when the connection drops: built with tests 2026-12-24 (migration 0135), awaiting review.
 
 ## In progress
 - M16 Alerts and email copies, step 26 (T-2601): built, no reviewer verdict yet. Real email waits for a mail provider.

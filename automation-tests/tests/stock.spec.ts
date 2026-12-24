@@ -2,7 +2,7 @@ import { fillIn, finish, main, openWindow, pick, press, row, saveAndPost, type }
 import { expect, test, useCompany } from '../support/test.ts';
 
 test.describe('Stock and godowns', () => {
-  useCompany({ features: ['inventory', 'multi_godown'] }, async (c) => {
+  const company = useCompany({ features: ['inventory', 'multi_godown'] }, async (c) => {
     await c.item('Pen', { openingStock: '100', openingStockRate: '60', reorderLevel: '10' });
     await c.item('Chair', { openingStock: '3', openingStockRate: '900', reorderLevel: '10' });
   });
@@ -45,6 +45,32 @@ test.describe('Stock and godowns', () => {
     await page.goto('/inventory/reports/valuation');
     await expect(row(main(page), 'Chair')).toContainText('₹1,800.00');
   });
+
+  for (const [name, path] of [['transfer', 'transfers'], ['adjustment', 'adjustments']] as const) {
+    test(`the internet drops while saving a stock ${name}: saving again does not make a second one`, async ({ page }) => {
+      const count = async () => (await company.get(`/inventory/${path}?pageSize=200`)).data.length;
+      const before = await count();
+      await page.goto(`/inventory/${path}/new`);
+      if (path === 'transfers') await pick(main(page), 'To godown', 'Nashik Godown');
+      await pick(main(page), 'Item, line 1', 'Pen');
+      await type(main(page), 'Quantity, line 1', '2');
+      if (path === 'adjustments') await pick(main(page), 'Reason, line 1', 'Damage');
+      // The server gets it, but the answer never arrives.
+      let lost = false;
+      await page.route(`**/api/v1/inventory/${path}`, async (route) => {
+        if (route.request().method() !== 'POST' || lost) return route.fallback();
+        lost = true;
+        await route.fetch();
+        await route.abort('connectionreset');
+      });
+      await press(main(page), 'Save draft');
+      await expect.poll(() => lost).toBe(true);
+      await expect(main(page).getByRole('button', { name: 'Save draft' })).toBeEnabled();
+      await press(main(page), 'Save draft');
+      await expect(page).toHaveURL(new RegExp(`${path}/[0-9a-f-]{36}`));
+      expect(await count()).toBe(before + 1);
+    });
+  }
 
   test('stock cannot be moved to the same godown', async ({ page }) => {
     await page.goto('/inventory/transfers/new');

@@ -277,9 +277,9 @@ export async function getInventoryDoc<K extends InventoryDocKind>(kind: K, id: s
   return checked(detailSchema[kind], raw, `GET ${path}`) as DocDetail[K];
 }
 
-export async function createInventoryDoc<K extends InventoryDocKind>(kind: K, body: DocBody[K], post: boolean): Promise<InventoryDocWrite<K>> {
+export async function createInventoryDoc<K extends InventoryDocKind>(kind: K, body: DocBody[K], post: boolean, idempotencyKey?: string): Promise<InventoryDocWrite<K>> {
   const path = docPath(kind);
-  const raw = await apiFetch<unknown>(path, { method: 'POST', body: { ...body, post } });
+  const raw = await apiFetch<unknown>(path, { method: 'POST', body: { ...body, post }, ...(idempotencyKey ? { headers: { 'Idempotency-Key': idempotencyKey } } : {}) });
   return unwrap(kind, raw, `POST ${path}`);
 }
 

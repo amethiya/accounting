@@ -1,6 +1,8 @@
 import type { InventoryDocStatus, InventoryDocType, LotPickView, StockAdjustmentReason, StockDirection } from '@books/shared';
 import type { PoolClient } from 'pg';
 
+import type { IdempotencyInput } from '../../common/idempotency.js';
+
 /**
  * T-1204 data access for stock transfers and stock adjustments. Plain SQL through
  * the caller's client; every statement filters `company_id` explicitly on top of
@@ -213,15 +215,25 @@ export async function saveLineLots(client: PoolClient, companyId: string, type: 
 
 // ----------------------------------------------------------------- headers
 
+/** The document made earlier under this key. Locks the key first, so two requests at once cannot both miss it. */
+export async function findByIdempotencyKey(client: PoolClient, companyId: string, type: InventoryDocType, key: string): Promise<{ id: string; hash: string } | null> {
+  await client.query('SELECT pg_advisory_xact_lock(hashtext($1))', [`inventory-idem:${type}:${companyId}:${key}`]);
+  const { rows } = await client.query<{ id: string; hash: string }>(
+    `SELECT id, idempotency_hash AS hash FROM ${TABLES[type].header} WHERE company_id = $1 AND idempotency_key = $2`,
+    [companyId, key],
+  );
+  return rows[0] ?? null;
+}
+
 export async function insertTransferHeader(
   client: PoolClient,
   companyId: string,
-  h: { date: string; fromGodownId: string; toGodownId: string; narration: string | null; createdBy: string },
+  h: { date: string; fromGodownId: string; toGodownId: string; narration: string | null; createdBy: string; idempotency?: IdempotencyInput | undefined },
 ): Promise<string> {
   const { rows } = await client.query<{ id: string }>(
-    `INSERT INTO stock_transfers (company_id, date, from_godown_id, to_godown_id, narration, created_by)
-     VALUES ($1, $2, $3, $4, $5, $6) RETURNING id`,
-    [companyId, h.date, h.fromGodownId, h.toGodownId, h.narration, h.createdBy],
+    `INSERT INTO stock_transfers (company_id, date, from_godown_id, to_godown_id, narration, created_by, idempotency_key, idempotency_hash)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING id`,
+    [companyId, h.date, h.fromGodownId, h.toGodownId, h.narration, h.createdBy, h.idempotency?.key ?? null, h.idempotency?.hash ?? null],
   );
   return rows[0]!.id;
 }
@@ -229,11 +241,12 @@ export async function insertTransferHeader(
 export async function insertAdjustmentHeader(
   client: PoolClient,
   companyId: string,
-  h: { date: string; narration: string | null; createdBy: string },
+  h: { date: string; narration: string | null; createdBy: string; idempotency?: IdempotencyInput | undefined },
 ): Promise<string> {
   const { rows } = await client.query<{ id: string }>(
-    `INSERT INTO stock_adjustments (company_id, date, narration, created_by) VALUES ($1, $2, $3, $4) RETURNING id`,
-    [companyId, h.date, h.narration, h.createdBy],
+    `INSERT INTO stock_adjustments (company_id, date, narration, created_by, idempotency_key, idempotency_hash)
+     VALUES ($1, $2, $3, $4, $5, $6) RETURNING id`,
+    [companyId, h.date, h.narration, h.createdBy, h.idempotency?.key ?? null, h.idempotency?.hash ?? null],
   );
   return rows[0]!.id;
 }

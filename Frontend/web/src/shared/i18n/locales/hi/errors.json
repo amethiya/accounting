@@ -330,6 +330,7 @@
     "INVENTORY_SAME_GODOWN": "ट्रांसफ़र के लिए दो अलग गोदाम चाहिए।",
     "INVENTORY_DOCUMENT_NOT_FOUND": "स्टॉक दस्तावेज़ नहीं मिला।",
     "INVENTORY_DOCUMENT_STATE_INVALID": "स्टॉक दस्तावेज़ की मौजूदा स्थिति ({{status}}) में यह काम नहीं हो सकता।",
+    "INVENTORY_IDEMPOTENCY_MISMATCH": "यह अनुरोध कुंजी पहले ही अलग सामग्री के साथ इस्तेमाल हो चुकी है।",
     "INVENTORY_VERSION_CONFLICT": "आपके खोलने के बाद यह दस्तावेज़ बदल गया है। रीफ़्रेश करके फिर कोशिश करें।",
     "INVENTORY_METHOD_LOCKED": "इस वर्ष के लिए मूल्यांकन का तरीका अब नहीं बदला जा सकता।",
     "INVENTORY_LINE_DUPLICATE": "एक ही आइटम एक से ज़्यादा पंक्तियों में है।",

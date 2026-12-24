@@ -62,17 +62,18 @@ export async function startHarness(): Promise<Harness> {
     return (res.body as { accessToken: string }).accessToken;
   }
   const calls = (token: string, companyId: string | null, firmId: string | null = null) => {
-    const send = async (method: 'get' | 'post' | 'put' | 'patch' | 'delete', path: string, body?: object): Promise<Reply> => {
+    const send = async (method: 'get' | 'post' | 'put' | 'patch' | 'delete', path: string, body?: object, key: string = randomUUID()): Promise<Reply> => {
       const req = request(app.server)[method](`/api/v1${path}`).set('Authorization', `Bearer ${token}`);
       if (companyId) void req.set('X-Company-Id', companyId);
       if (firmId) void req.set('X-Scope', `ca_firm:${firmId}`);
-      if (method === 'post') void req.set('Idempotency-Key', randomUUID());
+      if (method === 'post') void req.set('Idempotency-Key', key);
       const res = await (method === 'get' || method === 'delete' ? req : req.send(body ?? {}));
       return { status: res.status, body: res.body };
     };
     return {
       get: (path: string) => send('get', path),
-      post: (path: string, body?: object) => send('post', path, body),
+      /** `key` sends the same request again under the same Idempotency-Key. */
+      post: (path: string, body?: object, key?: string) => send('post', path, body, key),
       put: (path: string, body: object) => send('put', path, body),
       patch: (path: string, body: object) => send('patch', path, body),
       del: (path: string) => send('delete', path),

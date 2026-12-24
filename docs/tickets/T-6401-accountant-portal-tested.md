@@ -19,5 +19,5 @@ The web app was used as an accountant, an accountant's staff and a client's boss
 ## Tests
 `accountant-real-life` (a normal working day), `accountant-money` (each wrong figure above, TCS, GSTR-2B), `accountant-shop-and-factory` and `accountant-firm`, with `support/firm.ts`: a firm of its own for each file. No migration.
 
-## Known and left as it is
-Stock transfers and adjustments have no repeat protection on the server, so the "internet drops" case can still double them.
+## Afterwards
+Stock transfers and adjustments could still be made twice after a lost connection. Fixed in T-6402.

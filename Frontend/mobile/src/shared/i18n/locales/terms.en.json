@@ -897,6 +897,7 @@
       "INVENTORY_SAME_GODOWN": "A transfer needs two different godowns.",
       "INVENTORY_DOCUMENT_NOT_FOUND": "Stock document not found.",
       "INVENTORY_DOCUMENT_STATE_INVALID": "This stock document is {{status}}, so this action is not possible.",
+      "INVENTORY_IDEMPOTENCY_MISMATCH": "This request key was already used with different content.",
       "INVENTORY_VERSION_CONFLICT": "This document changed since you opened it. Refresh and try again.",
       "INVENTORY_METHOD_LOCKED": "The valuation method for this year can no longer be changed.",
       "INVENTORY_LINE_DUPLICATE": "The same item appears on more than one line.",

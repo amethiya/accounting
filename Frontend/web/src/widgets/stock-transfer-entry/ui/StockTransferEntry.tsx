@@ -25,6 +25,7 @@ import type { InventoryDocWrite } from '../../../shared/api/inventory.js';
 import { usePermission } from '../../../shared/hooks/usePermission.js';
 import { translateApiError, useFieldErrorText, useInventoryTranslation } from '../../../shared/i18n/index.js';
 import { todayIso } from '../../../shared/lib/dates.js';
+import { attemptKeys } from '../../../shared/lib/idempotency.js';
 import { compareMoney } from '../../../shared/lib/money.js';
 import { withDefined } from '../../../shared/lib/optional-props.js';
 import { Alert, Button, FormActions, FormGrid, FormSection, Input, QuantityField, Select, SaveTip } from '../../../shared/ui/index.js';
@@ -83,6 +84,7 @@ function StockTransferEntryForm({ mode, role = 'author', companyId, doc, directA
   const [stale, setStale] = useState(false);
   const [busy, setBusy] = useState(false);
   const version = useRef(doc?.version ?? 0);
+  const [keys] = useState(attemptKeys);
   const focusAfter = useRef<{ row: number; col: string } | null>(null);
 
   const invalidate = useInvalidateInventoryDocs(companyId);
@@ -150,9 +152,10 @@ function StockTransferEntryForm({ mode, role = 'author', companyId, doc, directA
     try {
       const saved =
         mode === 'create' || !doc
-          ? await createInventoryDoc('transfer', built.body, false)
+          ? await createInventoryDoc('transfer', built.body, false, keys.keyFor(built.body))
           : await updateInventoryDoc('transfer', doc.id, built.body, version.current, companyId);
       version.current = saved.doc.version;
+      keys.saved();
       void invalidate();
       return saved;
     } catch (error) {

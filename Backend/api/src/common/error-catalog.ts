@@ -1074,6 +1074,7 @@ export const ERROR_CATALOG = {
   INVENTORY_SAME_GODOWN: { code: C.VALIDATION_FAILED, status: 422, en: 'A transfer needs two different godowns.' },
   INVENTORY_DOCUMENT_NOT_FOUND: { code: C.NOT_FOUND, status: 404, en: 'Stock document not found.' },
   INVENTORY_DOCUMENT_STATE_INVALID: { code: C.CONFLICT, status: 409, en: 'This stock document is {{status}}, so it cannot be {{action}}.' },
+  INVENTORY_IDEMPOTENCY_MISMATCH: { code: C.CONFLICT, status: 409, en: 'This idempotency key was already used with different content.' },
   INVENTORY_VERSION_CONFLICT: { code: C.CONFLICT, status: 409, en: 'This stock document changed since you opened it (now version {{current}}). Refresh and try again.' },
   INVENTORY_METHOD_LOCKED: { code: C.CONFLICT, status: 409, en: 'The valuation method for this year cannot be changed ({{reason}}).' },
   INVENTORY_LINE_DUPLICATE: { code: C.VALIDATION_FAILED, status: 422, en: 'The same item appears on more than one line.' },
