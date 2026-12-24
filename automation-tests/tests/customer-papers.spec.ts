@@ -95,8 +95,10 @@ test.describe('Customer portal: papers', () => {
     await row(main(page), 'mistake.pdf').getByRole('cell').nth(1).click();
     const viewer = page.getByRole('dialog').last();
     await expect(viewer).toContainText('mistake.pdf');
-    const file = await download(page, () => press(viewer, 'Download'));
-    expect(file.suggestedFilename()).toBe('mistake.pdf');
+    // A browser without a PDF reader also downloads the preview, under a name of its own. That one does not count.
+    const file = page.waitForEvent('download', (one) => one.suggestedFilename() === 'mistake.pdf');
+    await press(viewer, 'Download');
+    await file;
     await page.goto('/papers');
     await press(row(main(page), 'mistake.pdf'), /^More actions/);
     await page.getByRole('menuitem', { name: 'Remove' }).click();

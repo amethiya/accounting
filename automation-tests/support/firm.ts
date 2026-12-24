@@ -24,12 +24,13 @@ export class TestFirm {
     this.partnerId = partner.id;
     this.id = (await setup.must('POST', '/ca-firms', { name: this.name, partnerId: partner.id })).id;
     await this.join(ownerId, 'ca-owner', 'ca_firm', this.id);
+    // People no other test signs in as, so nobody loses a session or finds a company left by another test.
     const person = async (n: number) => {
       const email = `autotest-owner${n + worker}@example.com`;
       return { email, id: (await new Api(email).signIn()).user.id as string };
     };
-    this.staff = await person(5);
-    this.clientOwner = await person(9);
+    this.staff = await person(16);
+    this.clientOwner = await person(20);
     await this.join(this.staff.id, 'ca-staff', 'ca_firm', this.id);
   }
 

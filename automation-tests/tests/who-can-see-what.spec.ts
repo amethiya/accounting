@@ -3,7 +3,7 @@ import type { Page } from '@playwright/test';
 import { main } from '../support/screen.ts';
 import { Api } from '../support/api.ts';
 import { ADMIN_URL, PASSWORD } from '../support/settings.mjs';
-import { demoUser, expect, test, useCompany } from '../support/test.ts';
+import { demoUser, expect, openCompany, test, useCompany } from '../support/test.ts';
 
 /** A closed screen either says so or sends the person back to their own home screen. */
 async function expectClosed(page: Page, path: string): Promise<void> {
@@ -14,16 +14,22 @@ async function expectClosed(page: Page, path: string): Promise<void> {
 }
 
 // What each role must be able to open, and what must stay closed.
-const ROLES = [
+const ROLES: { role: string; opens: string[]; closed: string[]; client?: string }[] = [
   { role: 'accountant-manager', opens: ['/sales/invoices', '/accounting/vouchers', '/reports/profit-and-loss'], closed: ['/practice/clients'] },
   { role: 'auditor', opens: ['/reports/balance-sheet', '/accounting/day-book'], closed: ['/sales/invoices/new', '/banking/payments/new'] },
   { role: 'sales-user-2', opens: ['/sales/invoices'], closed: ['/purchase/bills', '/banking/payments', '/reports/profit-and-loss', '/gst'] },
-  { role: 'article-intern', opens: ['/sales/invoices'], closed: ['/settings/users'] },
-] as const;
+  { role: 'article-intern', opens: ['/sales/invoices'], closed: ['/settings/users'], client: 'Demo Company A' },
+];
 
-for (const { role, opens, closed } of ROLES) {
+for (const { role, opens, closed, client } of ROLES) {
   test.describe(`Role ${role}`, () => {
     test.use({ person: demoUser(role) });
+    test.beforeEach(async ({ page }) => {
+      if (!client) return;
+      // Somebody of an accounting firm starts in the firm, and opens a client's books first.
+      await page.goto('/');
+      await openCompany(page, client);
+    });
     test(`can open ${opens.join(', ')}`, async ({ page }) => {
       for (const path of opens) {
         await page.goto(path);

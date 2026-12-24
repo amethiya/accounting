@@ -171,7 +171,7 @@ async function freshDatabase() {
   // People who own the companies the tests make. They start with no company.
   await own.query(`
     INSERT INTO users (email, full_name, password_hash, status)
-    SELECT 'autotest-owner' || n || '@example.com', 'Asha Owner', u.password_hash, u.status FROM users u, generate_series(0, 15) n WHERE u.email ILIKE 'demo-super-admin@%'`);
+    SELECT 'autotest-owner' || n || '@example.com', 'Asha Owner', u.password_hash, u.status FROM users u, generate_series(0, 23) n WHERE u.email ILIKE 'demo-super-admin@%'`);
   // People for each worker of the phone tests, who also start with no company. The partner stays in every firm made there,
   // since a firm must keep one person who can manage it when the others leave.
   await own.query(`
