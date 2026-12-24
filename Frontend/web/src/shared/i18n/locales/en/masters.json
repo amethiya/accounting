@@ -349,7 +349,9 @@
         "hintGst": "Pick a GST unit (UQC) so the HSN summary is correct. For any other unit you can choose its GST unit later in GST settings."
       },
       "hsnCode": {
-        "label": "HSN code"
+        "label": "HSN code",
+        "sacLabel": "SAC code",
+        "sacHint": "Printed on GST invoices for this service. 4 or 6 digits, starting with 99."
       },
       "taxRateId": {
         "label": "GST rate",

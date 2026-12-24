@@ -33,3 +33,20 @@ describe('how an item is tracked', () => {
     await waitFor(() => expect(view.sent()[0]?.body).toEqual({ tracking: 'serial', tracksExpiry: true }));
   });
 });
+
+describe('the code of a service', () => {
+  it('is its SAC: asked under that name, refused when it is an HSN, and sent', async () => {
+    const view = await show(false);
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole('radio', { name: 'Service' }));
+    const sac = screen.getByRole('textbox', { name: /SAC code/ });
+    expect(sac).toHaveValue('');
+    await user.type(sac, '8517');
+    await user.click(screen.getByRole('button', { name: 'Save' }));
+    expect((await screen.findAllByText(/A service needs a SAC code/))[0]).toBeVisible();
+    await user.clear(sac);
+    await user.type(sac, '998311');
+    await user.click(screen.getByRole('button', { name: 'Save' }));
+    await waitFor(() => expect(view.sent()[0]?.body).toEqual({ itemType: 'service', hsnCode: '998311' }));
+  });
+});

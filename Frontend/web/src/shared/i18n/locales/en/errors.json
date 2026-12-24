@@ -159,7 +159,7 @@
     "MASTERS_PARTY_CONTROL_LEDGER_INACTIVE": "This party's ledger is inactive.",
     "MASTERS_PARTY_NO_CONTROL_LEDGER": "This party has no ledger, so its opening balance can't be changed.",
     "MASTERS_ITEM_HSN_REQUIRED": "An HSN code is required for goods.",
-    "MASTERS_ITEM_HSN_NOT_ALLOWED": "An HSN code can't be set on a service.",
+    "MASTERS_ITEM_HSN_NOT_ALLOWED": "A service needs a SAC code: 4 or 6 digits, starting with 99.",
     "MASTERS_ITEM_TAX_RATE_INACTIVE": "The selected tax rate is inactive.",
     "MASTERS_HSN_LENGTH_INVALID": "An HSN code must be 4, 6 or 8 digits.",
     "MASTERS_SAC_LENGTH_INVALID": "A SAC code must be exactly 6 digits.",

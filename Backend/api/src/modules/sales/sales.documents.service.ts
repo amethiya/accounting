@@ -193,7 +193,7 @@ export async function prepare(ctx: SalesCtx, spec: SalesTypeSpec, body: SalesBod
       taxRate: rate.rate,
       cessRate: rate.cessRate,
     });
-    return { l, lineNo, item, rate, hsnCode: item.itemType === 'service' && !l.hsnCode ? null : hsnCode, source };
+    return { l, lineNo, item, rate, hsnCode, source };
   });
 
   const computed = computeForSave(

@@ -226,7 +226,7 @@ export async function prepare(ctx: PurchaseCtx, spec: PurchaseTypeSpec, body: Pu
       itcEligibility,
       itemType: item.itemType,
     });
-    return { l, lineNo, item, rate, hsnCode: item.itemType === 'service' && !l.hsnCode ? null : hsnCode, source, reverseCharge, itcEligibility };
+    return { l, lineNo, item, rate, hsnCode, source, reverseCharge, itcEligibility };
   });
 
   const computed = computeForSave(

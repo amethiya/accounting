@@ -1,6 +1,7 @@
 import {
   BOOK_IMPORT_MAX_VOUCHERS,
   gstinShape,
+  isSacCode,
   ifscShape,
   PARTY_STATES,
   panShape,
@@ -263,7 +264,7 @@ export function buildPlan(books: SourceBooks, mapping: BookImportMapping, ctx: P
     const existing = appItems.get(lower(item.name));
     const isService = existing ? existing.isService : item.isService;
     const digits = item.hsn?.replace(/\D/g, '') ?? '';
-    const hsn = /^\d{4,8}$/.test(digits) && !isService ? digits : null;
+    const hsn = (isService ? isSacCode(digits) : /^\d{4,8}$/.test(digits)) ? digits : null;
     let taxRateId: string | null = null;
     if (!existing) {
       if (!isService && !hsn) issues.push(issue('ITEM_HSN_MISSING', 'warning'));

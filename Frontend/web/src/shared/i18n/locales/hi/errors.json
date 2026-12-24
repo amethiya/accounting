@@ -159,7 +159,7 @@
     "MASTERS_PARTY_CONTROL_LEDGER_INACTIVE": "इस पार्टी का लेजर निष्क्रिय है।",
     "MASTERS_PARTY_NO_CONTROL_LEDGER": "इस पार्टी का कोई लेजर नहीं है, इसलिए इसका प्रारंभिक शेष नहीं बदला जा सकता।",
     "MASTERS_ITEM_HSN_REQUIRED": "माल के लिए HSN कोड ज़रूरी है।",
-    "MASTERS_ITEM_HSN_NOT_ALLOWED": "सेवा पर HSN कोड नहीं लगाया जा सकता।",
+    "MASTERS_ITEM_HSN_NOT_ALLOWED": "सेवा के लिए SAC कोड डालें: 4 या 6 अंक, 99 से शुरू।",
     "MASTERS_ITEM_TAX_RATE_INACTIVE": "चुनी गई कर दर निष्क्रिय है।",
     "MASTERS_HSN_LENGTH_INVALID": "HSN कोड 4, 6 या 8 अंकों का होना चाहिए।",
     "MASTERS_SAC_LENGTH_INVALID": "SAC कोड ठीक 6 अंकों का होना चाहिए।",

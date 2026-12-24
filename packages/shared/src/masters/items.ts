@@ -70,12 +70,15 @@ const unitField = z
 /** An HSN code as the government lists them: 4, 6 or 8 digits. */
 const itemHsnCode = z.string().trim().min(1).regex(/^(\d{4}|\d{6}|\d{8})$/, VALIDATION_CODES.HSN_LENGTH_INVALID);
 
+/** A SAC, the code for services: 4 or 6 digits starting with 99. */
+export const isSacCode = (code: string): boolean => /^99(\d{2}|\d{4})$/.test(code);
+
 export const createItemBody = z.object({
   name: z.string().trim().min(1),
   code: z.string().trim().min(1).optional(),
   itemType: itemType.default('goods'),
   unit: unitField,
-  /** Required for `itemType = 'goods'`, rejected for `itemType = 'service'` — enforced in `masters.service.ts` (both directions, so create and update agree), since it depends on the sibling `itemType` field. */
+  /** Required for `itemType = 'goods'`, a SAC or nothing for `itemType = 'service'` — enforced in `masters.service.ts` (both directions, so create and update agree), since it depends on the sibling `itemType` field. */
   hsnCode: itemHsnCode.optional(),
   taxRateId: z.string().uuid().optional(),
   saleRate: unsignedRateString.optional(),

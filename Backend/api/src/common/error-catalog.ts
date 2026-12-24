@@ -451,7 +451,7 @@ export const ERROR_CATALOG = {
   MASTERS_ITEM_HSN_NOT_ALLOWED: {
     code: C.VALIDATION_FAILED,
     status: 400,
-    en: 'hsnCode is not accepted for a service item.',
+    en: 'A service item takes a SAC code (4 or 6 digits, starting with 99), not an HSN code.',
   },
   MASTERS_ITEM_TAX_RATE_INACTIVE: { code: C.CONFLICT, status: 409, en: "The item's tax rate is inactive." },
   MASTERS_HSN_LENGTH_INVALID: { code: C.VALIDATION_FAILED, status: 400, en: 'An HSN code must be 4, 6 or 8 digits.' },
