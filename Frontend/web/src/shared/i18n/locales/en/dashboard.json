@@ -1,0 +1,591 @@
+{
+  "title": "Home",
+  "greeting": {
+    "morning": "Good morning, {{name}}",
+    "afternoon": "Good afternoon, {{name}}",
+    "evening": "Good evening, {{name}}",
+    "fallback": "there"
+  },
+  "meta": {
+    "financialYear": "FY {{label}}"
+  },
+  "create": {
+    "button": "Create",
+    "label": "Create new",
+    "invoice": "New invoice",
+    "quotation": "New quotation",
+    "bill": "New bill",
+    "expense": "Record expense",
+    "receipt": "Receive payment",
+    "payment": "Make payment",
+    "contra": "New contra",
+    "voucher": "New voucher",
+    "statementUpload": "Upload bank statement",
+    "transfer": "New transfer"
+  },
+  "attention": {
+    "title": "Needs attention",
+    "description": "Things waiting for you right now.",
+    "approvals": {
+      "label": "Waiting for my approval",
+      "hint": "Documents submitted for you to approve"
+    },
+    "returned": {
+      "label": "Returned to me",
+      "hint": "Submissions sent back for changes"
+    },
+    "lowStock": {
+      "label": "Low stock items",
+      "hint": "At or below their reorder level"
+    },
+    "statementLines": {
+      "label": "Bank statement lines to review",
+      "hint": "Not yet assigned to a ledger or party"
+    },
+    "loadFailed": "{{label}} could not be loaded",
+    "retry": "Retry",
+    "allClear": "All clear",
+    "allClearHint": "Nothing needs action right now",
+    "overdueReceivables": {
+      "label": "Overdue receivables",
+      "hint_one": "{{count}} overdue invoice",
+      "hint_other": "{{count}} overdue invoices"
+    },
+    "overduePayables": {
+      "label": "Overdue payables",
+      "hint_one": "{{count}} overdue bill",
+      "hint_other": "{{count}} overdue bills"
+    },
+    "dueThisWeek": {
+      "label": "Due this week",
+      "receivable": "To receive {{amount}} ({{count}})",
+      "payable": "To pay {{amount}} ({{count}})"
+    },
+    "unreconciled": {
+      "label": "Unreconciled bank lines",
+      "hint_one": "Across {{count}} bank account",
+      "hint_other": "Across {{count}} bank accounts"
+    },
+    "alerts": {
+      "label": "Alerts"
+    }
+  },
+  "cash": {
+    "title": "Cash and bank",
+    "description": "Balances as at {{date}}",
+    "empty": "No cash or bank balances yet",
+    "listLabel": "Cash and bank ledgers",
+    "total": "Total",
+    "categoryLabel": "Ledger",
+    "chartLabel": "Cash and bank balances by ledger",
+    "series": "Balance",
+    "loadFailed": "Cash and bank balances could not be loaded",
+    "retry": "Retry",
+    "viewLedgers": "All ledgers"
+  },
+  "explore": {
+    "title": "Explore your books",
+    "description": "Every area of {{productName}} in one place. Pick one to get started.",
+    "open": "Open {{name}}"
+  },
+  "practice": {
+    "subtitle": "Your practice at a glance",
+    "clients": {
+      "label": "Clients",
+      "hint": "Companies you look after"
+    },
+    "review": {
+      "label": "Waiting for review",
+      "hint": "Documents your clients have submitted"
+    },
+    "noFirm": "Choose a firm from the switcher to see your practice.",
+    "sectionsTitle": "Practice",
+    "sectionsDescription": "Jump straight to the part of your practice you need.",
+    "dash": {
+      "tiles": {
+        "review": {
+          "label": "Waiting for review",
+          "hint": "Documents your clients have submitted",
+          "total": "{{amount}} submitted"
+        },
+        "overSla": {
+          "label": "Review overdue",
+          "hint": "Waiting longer than your firm's review time limit",
+          "slaHint": "Time limit: {{hours}} hours"
+        },
+        "requests": {
+          "label": "Open requests",
+          "hint": "Waiting on your practice"
+        }
+      },
+      "ageing": {
+        "title": "Review queue age",
+        "description": "How long documents have been waiting",
+        "chartLabel": "Documents waiting for review by age",
+        "categoryLabel": "Age",
+        "seriesLabel": "Documents",
+        "buckets": {
+          "lt24h": "Under 24 h",
+          "h24to72": "1-3 days",
+          "d3to7": "3-7 days",
+          "gt7d": "Over 7 days"
+        },
+        "overSla_one": "{{count}} document has waited longer than your firm's limit of {{hours}} hours",
+        "overSla_other": "{{count}} documents have waited longer than your firm's limit of {{hours}} hours",
+        "overSlaNone": "Nothing has waited longer than your firm's limit of {{hours}} hours",
+        "viewOverSla": "View overdue reviews",
+        "viewAll": "Open review queue",
+        "byType": "By document type",
+        "empty": "Nothing is waiting for review."
+      },
+      "health": {
+        "title": "Client health",
+        "description": "Who to call first, and why",
+        "attention": "Needs attention",
+        "watch": "Watch",
+        "ok": "On track",
+        "chipLabel": "{{label}} {{count}}",
+        "columns": {
+          "client": "Client",
+          "health": "Health",
+          "reasons": "Why",
+          "review": "Pending review",
+          "requests": "Open requests",
+          "activity": "Last activity"
+        },
+        "noReasons": "Nothing to flag",
+        "noActivity": "No activity yet",
+        "open": "Open books for {{name}}",
+        "opening": "Opening...",
+        "reason": {
+          "over_sla": "{{count}} overdue for review",
+          "overdue_requests_one": "{{count}} overdue request",
+          "overdue_requests_other": "{{count}} overdue requests",
+          "overdue_tasks_one": "{{count}} overdue task",
+          "overdue_tasks_other": "{{count}} overdue tasks",
+          "gst_overdue": "GST return overdue",
+          "gst_due_soon": "GST return due soon",
+          "pending_review": "{{count}} awaiting review",
+          "open_requests_one": "{{count}} open request",
+          "open_requests_other": "{{count}} open requests"
+        },
+        "viewAll": "View all clients",
+        "showing": "Showing {{shown}} of {{total}} clients",
+        "empty": "No clients yet",
+        "emptyHint": "Add your first client to see their health here.",
+        "add": "Add a client",
+        "switchFailed": "Could not open that client's books."
+      },
+      "loadFailed": "Could not load {{label}}.",
+      "retry": "Retry"
+    },
+    "gst": {
+      "label": "GST overdue",
+      "hint_one": "{{count}} client still to file for {{period}}",
+      "hint_other": "{{count}} clients still to file for {{period}}"
+    }
+  },
+  "noContext": {
+    "title": "Choose where to work",
+    "body": "Pick a company or practice from the switcher at the top to see your Home."
+  },
+  "client": {
+    "accountant": {
+      "title": "Your accountant",
+      "policyPractice": "Documents you submit go to {{firm}} for review before they reach your books.",
+      "policyOther": "Your accountant has access to your books.",
+      "viewRequests": "View requests",
+      "what": "your accountant"
+    },
+    "stats": {
+      "needsYou": {
+        "label": "Needs your action",
+        "hint": "Returned documents and requests waiting on you"
+      },
+      "withAccountant": {
+        "label": "With your accountant",
+        "hint": "Documents and questions waiting on {{firm}}"
+      },
+      "posted": {
+        "label": "Posted, last 30 days",
+        "hint": "Documents that reached your books"
+      },
+      "loadFailed": "{{label}} could not be loaded"
+    },
+    "needs": {
+      "title": "Needs your action",
+      "description": "What your accountant is waiting for, and why.",
+      "returnedAt": "Returned {{when}}",
+      "noNote": "Returned for changes, no note was added.",
+      "noteBy": "Note from {{actor}}",
+      "fix": "Fix and resubmit",
+      "reply": "Reply",
+      "overdue": "Overdue",
+      "due": "Due {{date}}",
+      "empty": {
+        "title": "You're all caught up",
+        "body": "Nothing is waiting on you."
+      },
+      "allSubmissions": "All submissions",
+      "allRequests": "All requests",
+      "listLabel": "Things that need your action",
+      "what": "what needs you"
+    },
+    "activity": {
+      "title": "Recent activity",
+      "description": "What your accountant did on your books in the last 30 days.",
+      "empty": "No recent activity",
+      "listLabel": "Recent activity",
+      "what": "recent activity",
+      "review": {
+        "returned": "{{actor}} returned {{target}}",
+        "approved": "{{actor}} approved {{target}}",
+        "reviewer_edited": "{{actor}} changed {{target}}",
+        "voided": "{{actor}} voided {{target}}"
+      },
+      "request": {
+        "raised": "{{actor}} raised {{target}}",
+        "message": "{{actor}} replied on {{target}}",
+        "resolved": "{{actor}} resolved {{target}}",
+        "cancelled": "{{actor}} cancelled {{target}}",
+        "reopened": "{{actor}} reopened {{target}}"
+      }
+    },
+    "access": {
+      "title": "Who has access",
+      "description": "Accountants who can see your books.",
+      "people_one": "{{count}} person with access",
+      "people_other": "{{count}} people with access",
+      "morePeople": "+{{count}} more",
+      "noPeople": "No people assigned yet",
+      "managing": "Managing firm",
+      "manage": "Manage access",
+      "empty": "No accountant has access to your books.",
+      "listLabel": "Firms with access to your books",
+      "what": "who has access"
+    },
+    "practiceCard": {
+      "label": "Open requests to this client",
+      "hint": "Waiting on the client"
+    },
+    "kpi": {
+      "title": "Your numbers",
+      "fyToDate": "Financial year to date"
+    }
+  },
+  "business": {
+    "title": "Business at a glance",
+    "description": "How the business is doing against the previous period.",
+    "loadFailed": "{{label}} could not be loaded",
+    "retry": "Retry",
+    "period": {
+      "label": "Period",
+      "options": {
+        "thisMonth": "This month",
+        "lastMonth": "Last month",
+        "thisQuarter": "This quarter",
+        "thisFy": "This FY",
+        "lastFy": "Last FY"
+      },
+      "range": "{{from}} to {{to}}"
+    },
+    "compare": {
+      "thisMonth": "vs last month",
+      "lastMonth": "vs the month before",
+      "thisQuarter": "vs last quarter",
+      "thisFy": "vs last year to date",
+      "lastFy": "vs the year before",
+      "unknown": "No earlier figure to compare"
+    },
+    "kpi": {
+      "sales": {
+        "label": "Sales",
+        "secondary": "Gross {{gross}} · Returns {{returns}}",
+        "empty": "No sales recorded in this period",
+        "create": "Create an invoice"
+      },
+      "purchases": {
+        "label": "Purchases",
+        "secondary": "Gross {{gross}} · Returns {{returns}}",
+        "empty": "No purchases recorded in this period"
+      },
+      "expenses": {
+        "label": "Expenses",
+        "secondary": "Previous period {{previous}}",
+        "empty": "No expenses recorded in this period"
+      },
+      "cashBank": {
+        "label": "Cash and bank",
+        "secondary": "Cash {{cash}} · Bank {{bank}}",
+        "empty": "No cash or bank balance yet"
+      },
+      "receivables": {
+        "label": "Receivables",
+        "secondary_one": "Overdue {{overdue}} · {{count}} party",
+        "secondary_other": "Overdue {{overdue}} · {{count}} parties",
+        "empty": "Nothing owed by customers"
+      },
+      "payables": {
+        "label": "Payables",
+        "secondary_one": "Overdue {{overdue}} · {{count}} party",
+        "secondary_other": "Overdue {{overdue}} · {{count}} parties",
+        "empty": "Nothing owed to suppliers"
+      }
+    },
+    "trend": {
+      "title": "Monthly trend",
+      "caption": "Invoiced value before GST; returns not deducted.",
+      "range": {
+        "six": "6 months",
+        "twelve": "12 months",
+        "label": "Months shown"
+      },
+      "series": {
+        "sales": "Sales",
+        "purchases": "Purchases",
+        "expenses": "Expenses"
+      },
+      "categoryLabel": "Month",
+      "chartLabel": "Monthly sales, purchases and expenses",
+      "openRegister": "Open {{name}} register",
+      "empty": "No trend to show yet"
+    },
+    "ageing": {
+      "title": "Outstanding by age",
+      "description": "Open balances as at {{date}}.",
+      "tabs": {
+        "label": "Show",
+        "receivables": "Receivables",
+        "payables": "Payables"
+      },
+      "buckets": {
+        "not_due": "Not due",
+        "d0_30": "0-30 days",
+        "d31_60": "31-60 days",
+        "d61_90": "61-90 days",
+        "d90_plus": "Over 90 days"
+      },
+      "share": "{{percent}}% of total",
+      "total_one": "Total outstanding {{amount}} · {{count}} party",
+      "total_other": "Total outstanding {{amount}} · {{count}} parties",
+      "open": "Open {{label}}",
+      "empty": "Nothing outstanding."
+    },
+    "top": {
+      "title": "Top performers",
+      "description": "Who and what drives the period.",
+      "tabs": {
+        "label": "Show",
+        "customers": "Customers",
+        "items": "Items",
+        "suppliers": "Suppliers"
+      },
+      "invoices_one": "{{count}} invoice",
+      "invoices_other": "{{count}} invoices",
+      "bills_one": "{{count}} bill",
+      "bills_other": "{{count}} bills",
+      "others": "Others",
+      "viewReport": "View {{name}} report",
+      "empty": {
+        "customers": "No sales to customers in this period.",
+        "items": "No items sold in this period.",
+        "suppliers": "No purchases from suppliers in this period."
+      }
+    },
+    "expenses": {
+      "title": "Expense analysis",
+      "description": "Where the money went in this period.",
+      "total": "Total",
+      "others": "Others",
+      "categoryLabel": "Category",
+      "valueLabel": "Amount",
+      "chartLabel": "Expenses by category",
+      "empty": "No expenses recorded in this period.",
+      "viewReport": "Open expense category report"
+    },
+    "gst": {
+      "title": "GST this return",
+      "description": "{{period}}. Working figures, not a filing.",
+      "open": "Open GSTR-3B working",
+      "output": "Output tax",
+      "itc": "Input tax credit",
+      "cashPayable": "Net payable in cash",
+      "due": "GSTR-3B due",
+      "overdue": "Overdue",
+      "status": {
+        "open": "Not started",
+        "prepared": "Prepared",
+        "filed": "Filed"
+      },
+      "gstr1": "GSTR-1",
+      "gstr3b": "GSTR-3B"
+    }
+  },
+  "charts": {
+    "salesVsLastYear": {
+      "title": "Sales against last year",
+      "hint": "Invoice value before GST for each month, beside the same month last year.",
+      "empty": "No invoices in this year or the last.",
+      "link": "Open sales register"
+    },
+    "profitByMonth": {
+      "title": "Income, costs and profit",
+      "hint": "What came in as income, what it cost, and what was left each month.",
+      "empty": "No income or costs in this year yet.",
+      "link": "Open profit and loss"
+    },
+    "moneyInOut": {
+      "title": "Money in and money out",
+      "hint": "Cash and bank over the last 12 months. Moving money between your own accounts is not counted.",
+      "empty": "No money received or paid in the last 12 months.",
+      "link": "Open cash flow"
+    },
+    "moneyDue": {
+      "title": "Money due in the next six weeks",
+      "hint": "Unpaid invoices and bills by the week they fall due. Each date is the first day of a week.",
+      "empty": "Nothing is due in the next six weeks.",
+      "link": "Open unpaid invoices"
+    },
+    "cashPlan": {
+      "title": "Money left over the next 90 days",
+      "hint": "The lowest cash and bank balance in each week, from what is already due.",
+      "empty": "Nothing in cash or bank, and nothing due in the next 90 days.",
+      "link": "Open cash plan"
+    },
+    "topCustomers": {
+      "title": "Top five customers",
+      "hint": "Who bought the most, GST included, beside what they bought in the period before.",
+      "empty": "No sales to customers in this period.",
+      "link": "Open customer summary"
+    },
+    "slowPayers": {
+      "title": "Customers who are late to pay",
+      "hint": "The five customers with the most money past its due date today.",
+      "empty": "No customer is late to pay.",
+      "link": "Open unpaid invoices"
+    },
+    "gstByMonth": {
+      "title": "GST charged and GST paid",
+      "hint": "GST on your invoices beside GST on your bills and expenses, over the last 12 months.",
+      "empty": "No GST in the last 12 months.",
+      "link": "Open GST"
+    },
+    "salesByState": {
+      "title": "Sales by state",
+      "hint": "Where your goods and services went, before GST.",
+      "empty": "No sales in this period.",
+      "link": "Open sales register"
+    },
+    "paymentModes": {
+      "title": "How customers pay you",
+      "hint": "Money received in this period by cash, UPI, bank and so on.",
+      "empty": "No money received from customers in this period.",
+      "link": "Open receipts"
+    },
+    "stockValue": {
+      "title": "Money tied up in stock",
+      "hint": "The items with the most money in them today.",
+      "empty": "No stock with a value today.",
+      "link": "Open stock valuation"
+    },
+    "returnsProgress": {
+      "title": "GST returns across your clients",
+      "hint": "How many clients are filed, prepared, not started or late for the return being filed now.",
+      "empty": "No client is registered for GST.",
+      "link": "Open GST status"
+    },
+    "workDue": {
+      "title": "Work due in the next six weeks",
+      "hint": "Open tasks by the week they fall due. Each date is the first day of a week.",
+      "empty": "No open tasks in the next six weeks.",
+      "link": "Open tasks"
+    },
+    "workByPerson": {
+      "title": "Open work by person",
+      "hint": "Who has how many open tasks, and how many of them are late.",
+      "empty": "No open tasks.",
+      "link": "Open tasks"
+    },
+    "documentsApproved": {
+      "title": "Documents approved each month",
+      "hint": "Client documents your firm approved in the last six months.",
+      "empty": "No documents approved in the last six months.",
+      "link": "Open review queue"
+    },
+    "busiestClients": {
+      "title": "Clients sending the most documents",
+      "hint": "The five clients who sent the most documents for review in the last 90 days.",
+      "empty": "No documents sent for review in the last 90 days.",
+      "link": "Open clients"
+    },
+    "axis": {
+      "month": "Month",
+      "week": "Week",
+      "name": "Name",
+      "code": "Kind"
+    },
+    "rows": {
+      "others": "Others",
+      "overdue": "Late",
+      "unassigned": "Not given to anyone",
+      "gstr1": "GSTR-1",
+      "gstr3b": "GSTR-3B"
+    },
+    "series": {
+      "thisYear": "This year",
+      "lastYear": "Last year",
+      "current": "This period",
+      "previous": "Period before",
+      "income": "Income",
+      "costs": "Costs",
+      "profit": "Profit",
+      "moneyIn": "Money in",
+      "moneyOut": "Money out",
+      "toReceive": "To receive",
+      "toPay": "To pay",
+      "overdue": "Past due date",
+      "charged": "Charged to customers",
+      "paid": "Paid to suppliers",
+      "sales": "Sales",
+      "received": "Received",
+      "value": "Stock value",
+      "filed": "Filed",
+      "prepared": "Prepared",
+      "notStarted": "Not started",
+      "late": "Late",
+      "tasks": "Open tasks",
+      "onTime": "On time",
+      "approved": "Approved",
+      "documents": "Documents",
+      "lowestBalance": "Lowest balance",
+      "limit": "Your limit"
+    },
+    "choose": {
+      "open": "Choose cards",
+      "title": "Choose your cards",
+      "description": "Tick the cards you want to see and move them into the order you like. Only you see this choice. A card with figures your role cannot see stays hidden.",
+      "ageingHint": "What customers owe you and what you owe, by how old it is.",
+      "gstHint": "Tax, credit and what is payable for the current return.",
+      "up": "Move {{name}} up",
+      "down": "Move {{name}} down",
+      "reset": "Back to standard",
+      "cancel": "Cancel",
+      "save": "Save",
+      "saved": "Your cards are saved"
+    }
+  },
+  "watch": {
+    "notices": {
+      "title": "Tax notices",
+      "hint": "Notices from the tax office that still need a reply.",
+      "empty": "No tax notice needs a reply.",
+      "link": "Open tax notices"
+    },
+    "smallSuppliers": {
+      "title": "Small supplier payments",
+      "hint": "Bills of micro and small suppliers, which the law wants paid within 15 to 45 days.",
+      "empty": "No small supplier is waiting for payment.",
+      "link": "Open small suppliers"
+    }
+  }
+}

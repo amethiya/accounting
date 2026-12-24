@@ -1,0 +1,84 @@
+{
+  "rows": [
+    {
+      "date": "2026-04-01",
+      "narration": "UPI/DR/451203998812/SHREE TRADERS/HDFC/paid for stock",
+      "reference": null,
+      "debit": "18500.00",
+      "credit": null,
+      "balance": "81500.00",
+      "confidence": 0.9,
+      "page": 1,
+      "channel": "upi",
+      "counterpartyName": "SHREE TRADERS",
+      "counterpartyVpa": null,
+      "sourceRow": 2
+    },
+    {
+      "date": "2026-04-03",
+      "narration": "NEFT CR-ICIC0000104-VIKRAM ENTERPRISE-INV 0042",
+      "reference": null,
+      "debit": null,
+      "credit": "42000.00",
+      "balance": "123500.00",
+      "confidence": 0.9,
+      "page": 1,
+      "channel": "neft",
+      "counterpartyName": "VIKRAM ENTERPRISE",
+      "counterpartyVpa": null,
+      "sourceRow": 3
+    },
+    {
+      "date": "2026-04-05",
+      "narration": "BANK CHARGES INCL GST",
+      "reference": null,
+      "debit": "23.60",
+      "credit": null,
+      "balance": "123476.40",
+      "confidence": 0.9,
+      "page": 1,
+      "channel": "bank",
+      "counterpartyName": null,
+      "counterpartyVpa": null,
+      "sourceRow": 4
+    },
+    {
+      "date": "2026-04-07",
+      "narration": "IMPS/P2A/412345678901/OLA CABS/HDFC/cab fare",
+      "reference": null,
+      "debit": "1250.00",
+      "credit": null,
+      "balance": "122226.40",
+      "confidence": 0.9,
+      "page": 1,
+      "channel": "imps",
+      "counterpartyName": "OLA CABS",
+      "counterpartyVpa": null,
+      "sourceRow": 5
+    }
+  ],
+  "meta": {
+    "bankDetected": null,
+    "pageCount": 1,
+    "parserUsed": "csv:generic",
+    "warnings": [
+      "Amount sign convention was not given; chosen from the balance column: negative amounts are debits."
+    ],
+    "openingBalance": null,
+    "closingBalance": null,
+    "periodFrom": null,
+    "periodTo": null,
+    "accountNumber": null,
+    "appliedMapping": {
+      "sheetName": null,
+      "headers": {
+        "date": "Date",
+        "narration": "Description",
+        "amount": "Amount",
+        "balance": "Balance"
+      },
+      "amountSign": "negative_is_debit",
+      "dateOrder": "auto"
+    }
+  }
+}

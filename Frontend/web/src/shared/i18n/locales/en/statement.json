@@ -1,0 +1,845 @@
+{
+  "export": {
+    "action": {
+      "open": "Export",
+      "download": "Download",
+      "downloading": "Building file…"
+    },
+    "dialog": {
+      "title_party": "Export party ledger",
+      "title_all": "Export all parties",
+      "description": "Exports assigned transactions only, with a totals row per party."
+    },
+    "field": {
+      "format": {
+        "label": "Format",
+        "option": {
+          "xlsx": "Excel (.xlsx)",
+          "csv": "CSV"
+        }
+      },
+      "dateFrom": {
+        "label": "Date from"
+      },
+      "dateTo": {
+        "label": "Date to"
+      },
+      "side": {
+        "label": "Side",
+        "option": {
+          "both": "Both"
+        }
+      },
+      "bankAccount": {
+        "label": "Bank account",
+        "option": {
+          "all": "All bank accounts"
+        },
+        "loadError": "Couldn't load your bank accounts. The export will include all of them."
+      }
+    },
+    "note": {
+      "linkedFilter_linked": "Only parties linked to Masters are exported, matching the current filter.",
+      "linkedFilter_unlinked": "Only parties not linked to Masters are exported, matching the current filter."
+    },
+    "toast": {
+      "success": "Ledger exported"
+    },
+    "error": {
+      "generic": "Something went wrong while building the file. Please try again.",
+      "title": "Couldn't export"
+    }
+  },
+  "parties": {
+    "linkedTo": {
+      "none": "Not linked",
+      "auto": "(auto)",
+      "ledger": "Ledger: {{name}}"
+    },
+    "column": {
+      "name": "Name",
+      "unassigned": "Unassigned",
+      "assigned": "Assigned",
+      "linkedTo": "Linked to"
+    },
+    "mastersPicker": {
+      "option": "{{name}} — {{type}}",
+      "option_exact": "{{name}} — {{type}} (exact match)",
+      "empty": "No Masters parties found",
+      "placeholder": "Search Masters parties…"
+    },
+    "newMastersParty": {
+      "typeHint": "Purchase-side rows suggest a supplier, sales-side a customer. This doesn't change any row's side.",
+      "stateLabel": "State (place of supply) — check before saving",
+      "stateAria": "State (place of supply)"
+    },
+    "what": "parties",
+    "filter": {
+      "search": {
+        "placeholder": "Search parties…",
+        "label": "Search parties"
+      },
+      "unassigned": {
+        "label": "Unassigned rows",
+        "any": "Any unassigned",
+        "some": "With unassigned rows"
+      },
+      "assigned": {
+        "label": "Assigned rows",
+        "any": "Any assigned",
+        "some": "With assigned rows"
+      },
+      "linked": {
+        "label": "Masters link",
+        "any": "Linked or not",
+        "yes": "Linked to Masters",
+        "no": "Not linked"
+      }
+    },
+    "empty": {
+      "filtered": "No parties match these filters",
+      "none": "No parties yet — upload a statement and parties are detected automatically."
+    },
+    "detail": {
+      "sectionTitle": {
+        "purchase": "Purchase side (money out)",
+        "sales": "Sales side (money in)"
+      },
+      "emptySide_purchase": "No purchase-side transactions",
+      "emptySide_sales": "No sales-side transactions",
+      "emptySideBody": "Rows you add against this party appear here.",
+      "back": "All parties",
+      "createdByStatement": "Created by statement",
+      "alsoSeenAs": "Also seen as: {{names}}",
+      "unassignedAlert_one": "{{n}} unassigned transaction looks like this party",
+      "unassignedAlert_other": "{{n}} unassigned transactions look like this party",
+      "review": "Review",
+      "merged": {
+        "title": "This party was merged into {{target}}",
+        "fallbackTarget": "another party",
+        "description": "{{name}} no longer has transactions of its own.",
+        "go": "Go to {{target}}",
+        "fallbackGo": "the merged party"
+      },
+      "notFound": "This party doesn't exist",
+      "backToParties": "Back to parties",
+      "what": "this party",
+      "stat": {
+        "lines": "Transactions",
+        "linesHint": "Assigned and still to assign",
+        "assigned": "Assigned",
+        "assignedHint": "{{n}} still to assign",
+        "purchase": "Purchase total",
+        "sales": "Sales total",
+        "totalHint": "Across assigned transactions"
+      }
+    },
+    "link": {
+      "label": "Link to a Masters customer or supplier",
+      "action": "Link",
+      "toast": "Linked to {{name}}",
+      "fallbackName": "the Masters party",
+      "unlink": "Unlink",
+      "unlinkToast": "Unlinked from Masters"
+    },
+    "addToMasters": {
+      "action": "Add to Masters",
+      "title": "Add {{name}} to Masters",
+      "description": "Creates a Masters party with this name, its type and state. Edit the rest in Masters.",
+      "toast": "{{name}} added to Masters as a {{type}}"
+    },
+    "merge": {
+      "action": "Merge into…",
+      "title": "Merge {{name}} into another party",
+      "description": "Choose the party that should keep everything.",
+      "label": "Merge into",
+      "placeholder": "Search parties…",
+      "continue": "Continue",
+      "toast": "{{name}} merged into {{target}}",
+      "confirmTitle": "Merge {{name}} into {{target}}?",
+      "confirmBody": "All its transactions and name variants move to {{target}}. This can't be undone.",
+      "confirm": "Merge",
+      "fallbackTarget": "the target"
+    },
+    "rename": {
+      "action": "Rename",
+      "label": "Party name",
+      "toast": "Renamed to {{name}}"
+    },
+    "combobox": {
+      "placeholder": "Search parties…",
+      "empty": "No parties found",
+      "create": "Create party \"{{name}}\"",
+      "unidentified": "Unidentified",
+      "unidentifiedCount": "Unidentified · {{n}} unassigned",
+      "partyCount": "{{name}} · {{n}} unassigned"
+    },
+    "settle": {
+      "label": "Settle to a ledger",
+      "hint": "For bank charges, cash and similar. Entries post against this ledger instead of a Masters party.",
+      "placeholder": "Choose a ledger",
+      "action": "Settle",
+      "toast": "Settled to {{name}}",
+      "remove": "Remove ledger",
+      "removeToast": "Ledger removed",
+      "badge": "Ledger: {{name}}",
+      "chooseFirst": "Choose a ledger first."
+    },
+    "resultCount_one": "{{n}} party",
+    "resultCount_other": "{{n}} parties"
+  },
+  "txns": {
+    "table": {
+      "column": {
+        "txnDate": "Date",
+        "narration": "Narration",
+        "detectedParty": "Party and side",
+        "debit": "Money out",
+        "credit": "Money in",
+        "balance": "Balance",
+        "assignedTo": "Assigned to",
+        "status": "Status"
+      }
+    },
+    "row": {
+      "unidentified": "Unidentified",
+      "notAssigned": "Not assigned",
+      "select": "Select transaction {{date}} {{amount}}"
+    },
+    "side": {
+      "changed": "(changed)",
+      "label": "Side",
+      "hint": "Money out defaults to Purchase, money in to Sales."
+    },
+    "flags": {
+      "label": "Flags"
+    },
+    "what": "transactions",
+    "tab": {
+      "label": "Show transactions",
+      "unassigned": "Unassigned",
+      "assigned": "Assigned",
+      "all": "All",
+      "hint": "These rows look identical to ones already imported. Clear the duplicate flag to assign."
+    },
+    "filter": {
+      "search": {
+        "placeholder": "Search narration, reference or party…",
+        "label": "Search transactions"
+      },
+      "any": "All",
+      "party": {
+        "label": "Detected party",
+        "placeholder": "Any party",
+        "loading": "Loading…",
+        "none": "Unidentified"
+      },
+      "direction": {
+        "label": "Direction",
+        "debit": "Money out (debit)",
+        "credit": "Money in (credit)"
+      },
+      "flags": {
+        "label": "Flags",
+        "duplicates": "Duplicates"
+      },
+      "dates": "Date range",
+      "dateFrom": {
+        "label": "Date from",
+        "invalid": "Start date is after the end date."
+      },
+      "dateTo": {
+        "label": "Date to",
+        "invalid": "End date is before the start date."
+      },
+      "bankAccount": {
+        "label": "Bank account",
+        "all": "All bank accounts"
+      },
+      "uploadChip": {
+        "label": "Upload: {{name}}",
+        "fallback": "this statement",
+        "remove": "Remove upload filter"
+      },
+      "open": "Filters",
+      "openWithCount": "Filters ({{n}})",
+      "title": "Filters",
+      "reset": "Reset",
+      "apply": "Apply",
+      "chip": {
+        "party": "Party: {{name}}",
+        "bankAccount": "Bank account: {{name}}",
+        "dates": "{{from}} to {{to}}"
+      },
+      "filledBy": {
+        "label": "Filled in by",
+        "rule": "A bank rule",
+        "chip": "Filled in by a rule"
+      }
+    },
+    "summary": {
+      "line_one": "<b>{{n}}</b> transaction · {{outLabel}} <b>{{debit}}</b> · {{inLabel}} <b>{{credit}}</b>",
+      "line_other": "<b>{{n}}</b> transactions · {{outLabel}} <b>{{debit}}</b> · {{inLabel}} <b>{{credit}}</b>",
+      "out": "Money out",
+      "in": "Money in"
+    },
+    "selection": {
+      "allMatching": "All {{total}} matching transactions are selected.",
+      "clearSelection": "Clear selection",
+      "pageSelected": "All {{n}} on this page are selected.",
+      "selectAllMatching": "Select all {{total}} matching transactions",
+      "selectAllPage": "Select all transactions on this page",
+      "bar": "<b>{{n}}</b> selected · {{out}} out · {{in}} in",
+      "clear": "Clear",
+      "overCap": "All {{n}} on this page are selected. {{total}} transactions match, which is more than the {{max}} that can be selected at once. Narrow the filter to select them all.",
+      "barLabel": "Bulk actions for selected transactions"
+    },
+    "detail": {
+      "title": "Transaction",
+      "reference": "Ref {{reference}}",
+      "loadError": "Couldn't load this transaction",
+      "notFound": "This transaction no longer exists.",
+      "duplicate": {
+        "title": "Looks identical to a row from {{file}}",
+        "fallbackFile": "an earlier upload",
+        "body": "Duplicates can't be assigned. If this is a genuine separate transaction, clear the flag."
+      },
+      "field": {
+        "date": "Date",
+        "channel": "Channel",
+        "debit": "Money out",
+        "credit": "Money in",
+        "runningBalance": "Running balance",
+        "confidence": "Confidence",
+        "detectedAs": "Detected as",
+        "detectedParty": "Detected party",
+        "bankAccount": "Bank account",
+        "page": "Page",
+        "upload": "Upload",
+        "assigned": "Assigned"
+      },
+      "viewUpload": "View upload",
+      "assignedTo": "To <link>{{party}}</link>{{by}}{{on}}",
+      "assignedBy": " by {{name}}",
+      "assignedOn": " on {{date}}"
+    },
+    "assign": {
+      "open": "Add against party",
+      "title_one": "Add {{n}} transaction against a party",
+      "title_other": "Add {{n}} transactions against a party",
+      "description": "The rows leave the unassigned list and show under the party. Each row keeps its purchase or sales side.",
+      "field": {
+        "party": {
+          "label": "Party",
+          "placeholder": "Search or create a party…"
+        },
+        "mastersParty": {
+          "label": "Masters party"
+        },
+        "ledger": {
+          "label": "Ledger"
+        }
+      },
+      "summary": {
+        "label": "Summary",
+        "row_one": "{{side}} · <b>{{n}}</b> row · {{amount}}",
+        "row_other": "{{side}} · <b>{{n}}</b> rows · {{amount}}"
+      },
+      "masters": {
+        "heading": "Masters",
+        "linked": "Linked to {{type}} <b>{{name}}</b> in Masters",
+        "denied": {
+          "title": "This party isn't in Masters yet",
+          "description": "You need permission to view or add Masters parties to finish this. Ask an administrator."
+        },
+        "intro": "This party isn't in Masters yet. Link it to an existing Masters party, or add it.",
+        "modeAria": "Masters party",
+        "link": {
+          "label": "Link to existing Masters party",
+          "exact": "Exact match: {{type}} {{name}}"
+        },
+        "create": {
+          "label": "Add \"{{name}}\" to Masters",
+          "denied": "You need permission to add Masters parties — link an existing one instead"
+        },
+        "exists": "{{name}} already exists in Masters — link to it instead",
+        "onlyBasics": "Only the name, type and state are set. Edit the rest in <link>Masters</link>.",
+        "ledger": {
+          "label": "Settle to a ledger",
+          "description": "Entries post against this ledger, for example Bank Charges or Cash."
+        },
+        "settled": "Settled to ledger <b>{{name}}</b>"
+      },
+      "toast": {
+        "added_one": "{{n}} transaction added to {{name}}",
+        "added_other": "{{n}} transactions added to {{name}}",
+        "mastersAdded_customer": "{{name}} added to Masters as a customer",
+        "mastersAdded_supplier": "{{name}} added to Masters as a supplier",
+        "mastersAdded_both": "{{name}} added to Masters as a customer and supplier",
+        "view": "View party"
+      },
+      "error": {
+        "party": "Choose a party, or create one.",
+        "masters": "Choose how this party is linked to Masters.",
+        "link": "Choose the Masters party to link to.",
+        "stateCode": "Choose the state (place of supply).",
+        "offline": "Couldn't reach the server — your choices are still here.",
+        "ledger": "Choose a ledger.",
+        "words": "Type at least 3 letters or numbers to look for."
+      },
+      "remember": {
+        "label": "Remember this for next time"
+      }
+    },
+    "empty": {
+      "unassigned": "No unassigned transactions",
+      "noMatch": "No transactions match",
+      "body": "Upload a statement, or change the filters to see more.",
+      "goUploads": "Go to Uploads"
+    },
+    "unassign": {
+      "action": "Remove from party",
+      "confirmTitle_one": "Move {{n}} transaction back to unassigned?",
+      "confirmTitle_other": "Move {{n}} transactions back to unassigned?",
+      "confirmBody": "They leave this party and show in the Unassigned list again. Their purchase or sales side is kept.",
+      "confirm": "Move back",
+      "toast_one": "{{n}} transaction moved back to unassigned",
+      "toast_other": "{{n}} transactions moved back to unassigned"
+    },
+    "duplicate": {
+      "clear": "Not a duplicate",
+      "toast": "Duplicate flag cleared"
+    },
+    "status": {
+      "posted": "Posted",
+      "assigned": "Assigned",
+      "unassigned": "To assign"
+    },
+    "resultCount_one": "{{n}} transaction",
+    "resultCount_other": "{{n}} transactions"
+  },
+  "upload": {
+    "list": {
+      "column": {
+        "file": "File",
+        "bankAccount": "Bank account",
+        "period": "Period",
+        "rows": "Rows",
+        "status": "Status",
+        "uploaded": "Uploaded",
+        "settled": "Settled"
+      },
+      "filter": {
+        "bankAccount": "Bank account",
+        "allBankAccounts": "All bank accounts",
+        "status": "Status",
+        "allStatuses": "All statuses",
+        "bankAccountChip": "Bank account"
+      },
+      "empty": {
+        "filtered": "No uploads match these filters",
+        "noneTitle": "No statements uploaded yet",
+        "noneBody": "Upload a bank statement and its transactions appear here for review."
+      },
+      "resultCount_one": "{{n}} upload",
+      "resultCount_other": "{{n}} uploads"
+    },
+    "failure": {
+      "generic": "This statement could not be read.",
+      "PASSWORD_REQUIRED": "This PDF is password-protected. Enter its password to read it.",
+      "PASSWORD_INCORRECT": "That password didn't open the PDF. Check it and try again.",
+      "SCANNED_PDF_UNSUPPORTED": "This PDF looks like a scan, which can't be read yet. Upload a PDF downloaded from your bank, or an Excel or CSV statement.",
+      "NO_TRANSACTIONS_FOUND": "No transactions were found in this file.",
+      "UNREADABLE_FILE": "This file couldn't be read. It may be damaged.",
+      "INVALID_REQUEST": "The statement couldn't be processed. Please upload it again.",
+      "FILE_NOT_FOUND": "The uploaded file could not be found. Please upload it again.",
+      "UNSUPPORTED_FILE_TYPE": "This file type isn't supported. Upload a PDF, XLSX, XLS or CSV statement.",
+      "TOO_MANY_PAGES": "This PDF has too many pages to read. Split it and upload the parts.",
+      "SPREADSHEET_ENCRYPTED": "This spreadsheet is password-protected. Remove the protection and upload it again.",
+      "TOO_MANY_ROWS": "This file has too many rows to read. Split it by date range and upload the parts.",
+      "COLUMN_MAPPING_REQUIRED": "We couldn't tell which column is which. Map the columns to continue.",
+      "COLUMN_MAPPING_INVALID": "The chosen columns weren't found in the file. Check your column choices and try again.",
+      "COLUMN_MAPPING_CHANGED": "The columns remembered from last time do not fit this file. Choose the columns again.",
+      "CONTRACT_MISMATCH": "The statement reader returned something we couldn't use. Please try again.",
+      "PARSER_UNAVAILABLE": "The statement reader is unavailable right now. Please try again shortly.",
+      "INTERNAL": "Something went wrong while reading this statement. Please try again."
+    },
+    "warning": {
+      "heading": "Warnings ({{count}})",
+      "parserHeading": "Notes from the statement reader",
+      "ACCOUNT_NUMBER_MISMATCH": "The account number in the file ends in {{detectedLast4}}, but the bank account you chose ends in {{accountLast4}}. Check you picked the right account.",
+      "REMEMBERED_MAPPING_IGNORED": "The columns remembered from last time didn't fit this file, so they weren't used."
+    },
+    "what": "uploads",
+    "detail": {
+      "fallbackTitle": "Statement upload",
+      "loadError": {
+        "title": "Couldn't load this upload",
+        "description": "Check your connection and try again."
+      },
+      "reading": "Reading your statement…",
+      "discarded": "This statement was discarded. Its transactions are no longer in review.",
+      "viewTransactions": "View transactions",
+      "notFound": "This upload no longer exists.",
+      "field": {
+        "period": "Period",
+        "rows": "Rows",
+        "pages": "Pages",
+        "bankDetected": "Bank detected",
+        "parser": "Read with",
+        "openingBalance": "Opening balance",
+        "closingBalance": "Closing balance",
+        "balanceCheck": "Balance check",
+        "lowConfidence": "Low-confidence rows",
+        "duplicates": "Duplicates at import"
+      },
+      "balanceMismatch_one": "{{n}} row doesn't reconcile with the running balance",
+      "balanceMismatch_other": "{{n}} rows don't reconcile with the running balance",
+      "duplicates": {
+        "none": "None",
+        "some_one": "{{n}} row was already imported from an earlier upload",
+        "some_other": "{{n}} rows were already imported from an earlier upload"
+      }
+    },
+    "sheet": {
+      "title": "Upload statement",
+      "description": "Choose the bank account and the statement file to read.",
+      "submit": "Upload",
+      "field": {
+        "bankAccount": {
+          "label": "Bank account",
+          "placeholder": "Choose a bank account…"
+        },
+        "file": {
+          "label": "Bank statement (PDF, Excel or CSV, up to {{maxMb}} MB)"
+        },
+        "password": {
+          "label": "PDF password",
+          "hint": "Only if the PDF is password-protected. It is used once to read the file and is not saved."
+        }
+      },
+      "spreadsheetPassword": "Password-protected Excel files aren't supported — remove the password first.",
+      "toast": {
+        "uploaded": "Statement uploaded — processing"
+      },
+      "bankAccountGone": "That bank account no longer exists.",
+      "noAccounts": {
+        "title": "Add a bank account in Masters first",
+        "noAccess": "You don't have access to Masters, so ask someone who does to add the bank account this statement belongs to.",
+        "description": "A statement is uploaded against one of your bank accounts.",
+        "goTo": "Go to Bank Accounts"
+      },
+      "loadError": {
+        "title": "Couldn't load your bank accounts",
+        "description": "Close this panel and try again."
+      }
+    },
+    "retry": {
+      "passwordHint": "It is used once to read the file and is not saved.",
+      "toast": "Retrying — processing"
+    },
+    "discard": {
+      "confirmTitle": "Discard this statement?",
+      "confirmBody_one": "Its {{n}} transaction will be removed from review. This can't be undone.",
+      "confirmBody_other": "Its {{n}} transactions will be removed from review. This can't be undone.",
+      "toast": "Statement discarded"
+    },
+    "dropzone": {
+      "title": "Drag a statement here, or click to browse",
+      "hint": "PDF, Excel or CSV, up to {{maxMb}} MB",
+      "aria": "Choose a statement file",
+      "remove": "Remove file",
+      "card": {
+        "title": "Upload a bank statement",
+        "hint": "PDF, Excel or CSV. We read it, you map the columns if needed, then review."
+      }
+    },
+    "stepper": {
+      "label": "Statement progress",
+      "step": {
+        "upload": "Upload",
+        "map": "Map columns",
+        "review": "Review"
+      }
+    }
+  },
+  "bankAccount": {
+    "option": "{{name}} – ••{{last4}}"
+  },
+  "mapping": {
+    "field": {
+      "date": "Date",
+      "narration": "Narration",
+      "reference": "Reference",
+      "debit": "Money out",
+      "credit": "Money in",
+      "amount": "Amount",
+      "drCr": "Dr/Cr",
+      "balance": "Balance"
+    },
+    "error": {
+      "dateRequired": "Choose the Date column.",
+      "narrationRequired": "Choose the Narration column.",
+      "amountsRequired": "Choose the Money out column, the Money in column, or both.",
+      "amountRequired": "Choose the Amount column.",
+      "amountSignRequired": "Say whether negative amounts are money out or money in.",
+      "invalid": "Check the column choices.",
+      "serverInvalid": "This value is not correct."
+    },
+    "step": {
+      "description": "Tell us which column is which, and the statement will be read again.",
+      "noPermission": "Someone with upload permission needs to map this file's columns.",
+      "offline": "Couldn't reach the server — your choices are still here.",
+      "toast": "Columns saved. Reading the statement now.",
+      "sheet": "Sheet",
+      "sheetFallback": "Sheet 1",
+      "allSheets": "All sheets with these headers",
+      "headerRow": "Header row",
+      "row": "Row {{row}}",
+      "columns": "Columns",
+      "none": "— None —",
+      "choose": "Choose a column…",
+      "amounts": "Amounts",
+      "amountsAria": "How amounts are laid out",
+      "negativeAre": "Negative amounts are",
+      "dateFormat": "Date format",
+      "preview": "Preview",
+      "previewNote": "Raw text exactly as it appears in the file. It is read properly once you submit.",
+      "previewMismatch": "Sample rows come from the first header-row option and may not line up with this one.",
+      "remember": {
+        "label": "Remember for this bank account",
+        "hint": "Next time, statements from this account with the same columns are read automatically."
+      },
+      "submit": "Save columns and read",
+      "amountStyle": {
+        "separate": "Separate Money out / Money in columns",
+        "single": "One amount column"
+      },
+      "amountSign": {
+        "negative_is_debit": "Money out",
+        "negative_is_credit": "Money in"
+      },
+      "dateOrder": {
+        "auto": "Auto",
+        "DMY": "DD-MM-YYYY",
+        "MDY": "MM-DD-YYYY",
+        "YMD": "YYYY-MM-DD"
+      }
+    },
+    "preview": {
+      "notUsed": "Not used",
+      "noSample": "No sample rows to show."
+    }
+  },
+  "nav": {
+    "title": "Bank statements",
+    "description": "Settle every bank transaction against its party.",
+    "upload": "Upload statement",
+    "tab": {
+      "transactions": "Transactions",
+      "parties": "Parties",
+      "uploads": "Uploads",
+      "rules": "Rules"
+    },
+    "progress": "<b>{{assigned}}</b> of <b>{{total}}</b> transactions settled · {{unassigned}} remaining · {{unidentified}} unidentified",
+    "inFlight": {
+      "title_one": "{{n}} statement is processing…",
+      "title_other": "{{n}} statements are processing…",
+      "link": "View uploads"
+    },
+    "needsMapping": {
+      "title_one": "{{n}} statement needs you to choose its columns",
+      "title_other": "{{n}} statements need you to choose their columns",
+      "link": "Map the columns"
+    }
+  },
+  "posting": {
+    "action": {
+      "post": "Post to books",
+      "unpost": "Unpost"
+    },
+    "filter": {
+      "label": "Posting",
+      "unposted": "Unposted",
+      "posted": "Posted",
+      "all": "All"
+    },
+    "chip": {
+      "posted": "Posted",
+      "open": "Open {{type}} voucher {{number}}"
+    },
+    "locked": {
+      "row": "This row is posted. Unpost it first to change it.",
+      "removeFromParty": "Posted rows can't be removed from the party. Unpost them first.",
+      "noPostedSelected": "Select posted rows to unpost."
+    },
+    "dialog": {
+      "title_one": "Post {{n}} transaction to the books",
+      "title_other": "Post {{n}} transactions to the books",
+      "description": "Review what will be created. Nothing is posted until you confirm.",
+      "loading": "Checking the selection…",
+      "previewFailed": "Couldn't check the selection.",
+      "retry": "Check again",
+      "refreshing": "Updating…",
+      "confirm_one": "Post {{n}} entry",
+      "confirm_other": "Post {{n}} entries",
+      "close": "Close"
+    },
+    "preview": {
+      "heading": "What will be posted",
+      "payments_one": "{{n}} payment",
+      "payments_other": "{{n}} payments",
+      "receipts_one": "{{n}} receipt",
+      "receipts_other": "{{n}} receipts",
+      "contras_one": "{{n}} contra entry",
+      "contras_other": "{{n}} contra entries",
+      "moneyOut": "Money out (bank debits)",
+      "moneyIn": "Money in (bank credits)",
+      "dates": "Dates",
+      "dateRange": "{{from}} to {{to}}",
+      "numbering": "Each entry takes the next number in its own series (payment, receipt or contra), so the numbers do not run in one sequence.",
+      "nothing": "Nothing in this selection can be posted",
+      "nothingBody": "See the reasons below, fix what you can, and try again."
+    },
+    "flagged": {
+      "label_one": "Include {{n}} flagged row",
+      "label_other": "Include {{n}} flagged rows",
+      "hint": "Flagged rows have low confidence or a balance mismatch. Tick this only if you have checked them."
+    },
+    "skip": {
+      "heading_one": "{{n}} row will be skipped",
+      "heading_other": "{{n}} rows will be skipped",
+      "count": "{{n}}",
+      "explain": {
+        "already_posted": "These rows are already in the books.",
+        "duplicate": "Duplicate rows are never posted. Clear the flag if one is genuine.",
+        "unassigned": "Assign these rows to a party first.",
+        "party_unlinked": "Their party is not linked to a Masters party or a ledger yet.",
+        "ledger_inactive": "The ledger they would post to is inactive.",
+        "ledger_not_allowed": "The ledger the party settles to can't be used any more: it sits under a customer or supplier control account, or under Duties & Taxes. Settle the party to another ledger.",
+        "bank_ledger_missing": "The bank account has no ledger to post against.",
+        "same_ledger": "The party settles to the same ledger as the bank account, so the entry would post a ledger against itself.",
+        "before_books_start": "These rows are dated before the books start date.",
+        "period_locked": "These rows fall in a locked period.",
+        "flagged_excluded": "Flagged rows are left out unless you include them.",
+        "reconciled": "These rows already reconcile against an entry made in Banking, so posting them would book the same money twice."
+      },
+      "fix": {
+        "duplicate": "Review duplicates",
+        "unassigned": "Assign them",
+        "party_unlinked": "Open parties",
+        "ledger_inactive": "Open ledgers",
+        "ledger_not_allowed": "Open parties",
+        "bank_ledger_missing": "Open bank accounts",
+        "before_books_start": "Open books settings",
+        "period_locked": "Open books settings"
+      }
+    },
+    "changed": {
+      "title": "The selection changed. Review the new totals.",
+      "confirmAgain": "Nothing was posted. The totals above are up to date; post again when they look right."
+    },
+    "result": {
+      "title": "Posted to the books",
+      "payments_one": "{{n}} payment posted",
+      "payments_other": "{{n}} payments posted",
+      "receipts_one": "{{n}} receipt posted",
+      "receipts_other": "{{n}} receipts posted",
+      "contras_one": "{{n}} contra entry posted",
+      "contras_other": "{{n}} contra entries posted",
+      "numbers": "Each entry has its own voucher number. Open a row to see it.",
+      "skipped_one": "{{n}} row was skipped.",
+      "skipped_other": "{{n}} rows were skipped.",
+      "toast_one": "Posted {{n}} entry to the books",
+      "toast_other": "Posted {{n}} entries to the books"
+    },
+    "unpost": {
+      "title_one": "Unpost {{n}} transaction?",
+      "title_other": "Unpost {{n}} transactions?",
+      "body": "Their vouchers will be voided. A voided voucher keeps its number and stays in the books as voided. The rows can be posted again.",
+      "reason": "Reason",
+      "confirm": "Unpost",
+      "toast_one": "Unposted {{n}} transaction",
+      "toast_other": "Unposted {{n}} transactions"
+    },
+    "detail": {
+      "voucher": "Posted as"
+    }
+  },
+  "rules": {
+    "what": "bank rules",
+    "intro": "Tell the app once where a bank line goes. The next statement fills those lines in for you. You still check them before they are posted.",
+    "seeFilled": "See lines filled in by rules",
+    "add": "Add rule",
+    "addTitle": "Add a bank rule",
+    "editTitle": "Change bank rule",
+    "dialogHint": "For example: lines with UPI RAMESH go to Rent.",
+    "words": {
+      "label": "Words on the bank line",
+      "hint": "Every word must be on the line, in any order.",
+      "placeholder": "UPI RAMESH"
+    },
+    "direction": {
+      "label": "Money in or out",
+      "any": "Money in or out",
+      "debit": "Money out",
+      "credit": "Money in"
+    },
+    "goesTo": "Goes to",
+    "kind": {
+      "ledger": "An account",
+      "party": "A customer or supplier"
+    },
+    "ledger": "Account",
+    "ledgerPlaceholder": "Search accounts, such as Rent",
+    "party": "Customer or supplier",
+    "more": "Only for some lines (bank account, amount)",
+    "amountMin": "Amount from",
+    "amountMax": "Amount up to",
+    "preview": {
+      "type": "Type the words to see which waiting lines match.",
+      "count_one": "{{count}} waiting line matches",
+      "count_other": "{{count}} waiting lines match"
+    },
+    "applyNow": "Also fill in the lines waiting now",
+    "save": "Save rule",
+    "saved": "Rule saved",
+    "filled_one": "{{count}} line filled in",
+    "filled_other": "{{count}} lines filled in",
+    "nothingToFill": "No waiting line matches a rule",
+    "fillNow": "Fill waiting lines now",
+    "filledBy": "Rule: {{words}}",
+    "filledTip": "A bank rule filled this line in. Check it before you post it.",
+    "col": {
+      "when": "Applies to",
+      "filled": "Filled in so far",
+      "status": "Status"
+    },
+    "filledOn_one": "{{count}} line, last on {{date}}",
+    "filledOn_other": "{{count}} lines, last on {{date}}",
+    "notYet": "None yet",
+    "noTarget": "No longer in use, change it",
+    "between": "{{min}} to {{max}}",
+    "from": "{{min}} or more",
+    "upTo": "up to {{max}}",
+    "status": {
+      "active": "On",
+      "paused": "Paused"
+    },
+    "edit": "Change",
+    "pause": "Pause",
+    "resume": "Turn on",
+    "remove": "Delete",
+    "removeTitle": "Delete the rule for {{words}}?",
+    "removeHint": "New lines will no longer be filled in by it. Lines it already filled in stay as they are.",
+    "removed": "Rule deleted",
+    "empty": "No bank rules yet",
+    "emptyHint": "Add one here, or tick “Remember this for next time” when you add a bank line against a party.",
+    "error": {
+      "words": "Type at least 3 letters or numbers to look for.",
+      "amount": "The second amount must not be smaller than the first.",
+      "ledger": "Choose an account.",
+      "party": "Choose a customer or supplier."
+    }
+  }
+}

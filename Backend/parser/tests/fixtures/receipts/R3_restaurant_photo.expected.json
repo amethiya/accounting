@@ -1,0 +1,26 @@
+{
+    "vendor": "Spice Garden Restaurant",
+    "date": "2026-05-21",
+    "total": "892.50",
+    "taxAmount": "42.50",
+    "taxRate": "5.00",
+    "invoiceNumber": "1187",
+    "confidence": 0.594,
+    "warnings": [],
+    "gstins": [],
+    "subtotal": "850.00",
+    "cgst": "21.25",
+    "sgst": "21.25",
+    "igst": null,
+    "cess": null,
+    "fieldConfidence": {
+        "vendor": 0.594,
+        "date": 0.95,
+        "total": 0.95,
+        "taxAmount": 0.94,
+        "invoiceNumber": 0.949,
+        "subtotal": 0.948
+    },
+    "pageCount": 1,
+    "ocrUsed": true
+}

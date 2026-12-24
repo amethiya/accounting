@@ -1,0 +1,25 @@
+{
+  "name": "vitta-automation-tests",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Automation tests that use the app in a real browser, like a person does. Start with README.md.",
+  "scripts": {
+    "setup": "npm install && playwright install chromium",
+    "check": "node support/check-computer.mjs",
+    "test": "playwright test",
+    "test:watch-it": "playwright test --headed --workers=1",
+    "test:ui": "playwright test --ui",
+    "test:quick": "playwright test --grep @quick",
+    "test:failed": "playwright test --last-failed",
+    "report": "playwright show-report",
+    "app": "node support/start-app.mjs",
+    "record": "playwright codegen http://localhost:5475",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.3"
+  }
+}

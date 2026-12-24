@@ -1,0 +1,167 @@
+{
+  "title": {
+    "taxInvoice": "Tax Invoice",
+    "creditNote": "Credit Note",
+    "quotation": "Quotation",
+    "salesOrder": "Sales Order",
+    "deliveryChallan": "Delivery Challan",
+    "purchaseOrder": "Purchase Order",
+    "debitNote": "Debit Note",
+    "proformaInvoice": "Proforma Invoice"
+  },
+  "copy": {
+    "original": "Original for Recipient",
+    "duplicate": "Duplicate for Transporter",
+    "triplicate": "Triplicate for Supplier"
+  },
+  "watermark": {
+    "draft": "Draft",
+    "pendingReview": "Pending review",
+    "cancelled": "Cancelled"
+  },
+  "label": {
+    "invoiceNumber": "Invoice No.",
+    "creditNoteNumber": "Credit Note No.",
+    "quotationNumber": "Quotation No.",
+    "salesOrderNumber": "Order No.",
+    "challanNumber": "Challan No.",
+    "date": "Date",
+    "dueDate": "Due date",
+    "validUntil": "Valid until",
+    "placeOfSupply": "Place of supply",
+    "customerReference": "Customer reference",
+    "customerReferenceDate": "Reference date",
+    "originalInvoice": "Original invoice",
+    "originalInvoiceDate": "Original invoice date",
+    "reason": "Reason",
+    "reverseCharge": "Reverse charge",
+    "no": "No",
+    "billTo": "Bill to",
+    "shipTo": "Ship to",
+    "supplier": "Supplier",
+    "gstin": "GSTIN",
+    "pan": "PAN",
+    "state": "State",
+    "phone": "Phone",
+    "email": "Email",
+    "unregistered": "Unregistered",
+    "currency": "Amounts in INR",
+    "purchaseOrderNumber": "PO No.",
+    "debitNoteNumber": "Debit Note No.",
+    "from": "From",
+    "to": "To",
+    "expectedDelivery": "Expected delivery",
+    "originalBill": "Original bill",
+    "supplierBillNumber": "Supplier bill no.",
+    "supplierBillDate": "Supplier bill date",
+    "supplierReference": "Supplier reference",
+    "yes": "Yes",
+    "proformaNumber": "Proforma No."
+  },
+  "table": {
+    "serial": "#",
+    "item": "Item and description",
+    "hsn": "HSN/SAC",
+    "quantity": "Qty",
+    "unit": "Unit",
+    "rate": "Rate",
+    "discount": "Discount",
+    "taxable": "Taxable value",
+    "gstRate": "GST %",
+    "cgst": "CGST",
+    "sgst": "SGST",
+    "utgst": "UTGST",
+    "igst": "IGST",
+    "cess": "Cess",
+    "total": "Total",
+    "reverseCharge": "Reverse charge"
+  },
+  "totals": {
+    "taxable": "Taxable value",
+    "discount": "Discount",
+    "cgst": "CGST",
+    "sgst": "SGST",
+    "utgst": "UTGST",
+    "igst": "IGST",
+    "cess": "Cess",
+    "roundOff": "Round off",
+    "grandTotal": "Grand total",
+    "rcmPayable": "Tax payable by recipient under reverse charge"
+  },
+  "breakup": {
+    "title": "Tax summary",
+    "rate": "GST %",
+    "taxable": "Taxable value",
+    "totalTax": "Total tax"
+  },
+  "amountInWords": "Amount in words",
+  "notes": "Notes",
+  "terms": "Terms and conditions",
+  "bank": {
+    "title": "Bank details",
+    "accountName": "Account name",
+    "bankName": "Bank",
+    "accountNumber": "Account number",
+    "ifsc": "IFSC",
+    "branch": "Branch"
+  },
+  "signature": {
+    "for": "For {{company}}",
+    "authorised": "Authorised signatory"
+  },
+  "page": {
+    "page": "Page",
+    "of": "of"
+  },
+  "scanToPay": {
+    "title": "Scan to pay",
+    "hint": "Scan with any UPI app",
+    "upiId": "UPI ID"
+  },
+  "proformaNote": "This is not a tax invoice. A tax invoice will follow when the goods or services are supplied.",
+  "packing": {
+    "title": "Packing List",
+    "number": "Packing list for",
+    "boxes": "Boxes",
+    "package": "Package",
+    "contents": "Contents",
+    "quantityPerBox": "Qty per box",
+    "totalQuantity": "Total qty",
+    "size": "Size (cm)",
+    "netWeight": "Net wt (kg)",
+    "grossWeight": "Gross wt (kg)",
+    "marks": "Marks",
+    "total": "Total",
+    "totalBoxes": "Total packages",
+    "totalNet": "Total net weight",
+    "totalGross": "Total gross weight",
+    "volume": "Total volume",
+    "kg": "kg",
+    "cbm": "m³",
+    "notPacked": "Not packed yet",
+    "type": {
+      "box": "Box",
+      "carton": "Carton",
+      "bag": "Bag",
+      "pallet": "Pallet",
+      "drum": "Drum",
+      "bundle": "Bundle"
+    }
+  },
+  "sample": {
+    "customer": "Sample Customer Pvt Ltd",
+    "address": "12, Market Road\nPune 411001",
+    "itemOne": "Cotton shirt",
+    "itemOneNote": "Full sleeves, size M",
+    "itemTwo": "Leather belt",
+    "itemThree": "Gift packing",
+    "notes": "Thank you for your business.",
+    "terms": "Payment within 30 days. Goods once sold are not taken back.",
+    "reference": "PO-2045"
+  },
+  "lots": {
+    "batches": "Batch {{list}}",
+    "serials": "Serial no. {{list}}",
+    "expiry": "exp {{month}}"
+  }
+}

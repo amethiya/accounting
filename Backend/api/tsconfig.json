@@ -1,0 +1,29 @@
+{
+  "extends": "@books/config/tsconfig",
+  "compilerOptions": {
+    // The backend stays on NodeNext (the base config's ESNext/Bundler pair is
+    // for the bundled frontends). NodeNext is what makes `tsc` verify that the
+    // `.js` specifiers throughout src/ actually resolve under a real Node ESM
+    // loader; Bundler resolution would accept specifiers that typecheck but
+    // fail to run.
+    //
+    // src/db/schema/*.ts is the one place that cannot use `.js` specifiers:
+    // drizzle-kit (0.30.6) transpiles the schema to CommonJS and loads it via
+    // Node's CJS `require`, which does not remap `.js` onto a `.ts` file, so
+    // `pnpm db:generate` dies with `Cannot find module './audit.js'`. Node's
+    // CJS resolver does load an exact `./enums.ts` path, so that directory
+    // imports with `.ts` extensions instead. The two flags below are what let
+    // that coexist with NodeNext: allowImportingTsExtensions permits the
+    // specifier, and rewriteRelativeImportExtensions (TS 5.7+) rewrites it to
+    // `./enums.js` on emit — so `dist/` is still valid Node ESM.
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "allowImportingTsExtensions": true,
+    "rewriteRelativeImportExtensions": true,
+    "types": ["node"],
+    "outDir": "dist",
+    "rootDir": "."
+  },
+  "include": ["src", "tests"],
+  "exclude": ["node_modules", "dist"]
+}

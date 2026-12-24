@@ -1,0 +1,176 @@
+{
+  "actions": {
+    "retry": "Retry",
+    "close": "Close",
+    "cancel": "Cancel",
+    "save": "Save",
+    "edit": "Edit",
+    "activate": "Activate",
+    "deactivate": "Deactivate",
+    "discard": "Discard",
+    "clearFilters": "Clear filters"
+  },
+  "state": {
+    "loading": "Loading…"
+  },
+  "language": {
+    "label": "Language"
+  },
+  "noAccess": {
+    "title": "You don't have access to this area",
+    "description": "Your account doesn't hold the permission this area requires. If you think that's wrong, ask your Business Owner or Accountant to check your role.",
+    "back": "Back to Dashboard"
+  },
+  "comingSoon": {
+    "title": "{{name}} is coming soon",
+    "description": "यह हिस्सा अभी उपलब्ध नहीं है। इसमें यह सब होगा।",
+    "planned": "आगामी संस्करण में आएगा",
+    "modules": {
+      "reports": {
+        "title": "रिपोर्ट",
+        "subtitle": "वित्तीय विवरण, रजिस्टर और एक्सपोर्ट",
+        "bullet1": "लाभ-हानि, बैलेंस शीट और कैश फ़्लो",
+        "bullet2": "बिक्री, खरीद और स्टॉक रजिस्टर",
+        "bullet3": "कोई भी रिपोर्ट एक्सपोर्ट और प्रिंट करें"
+      },
+      "gst": {
+        "title": "जीएसटी",
+        "subtitle": "जीएसटी सारांश और रिटर्न के लिए तैयार आँकड़े",
+        "bullet1": "दर के अनुसार वसूला और चुकाया गया कर",
+        "bullet2": "आपकी पोस्ट की गई प्रविष्टियों से रिटर्न-तैयार सारांश",
+        "bullet3": "फ़ाइल करने से पहले बेमेल की जाँच"
+      }
+    },
+    "explore": "अभी जो उपलब्ध है उसे देखें"
+  },
+  "chunkError": {
+    "title": "यह पेज लोड नहीं हो सका",
+    "body": "पेज की फ़ाइलें डाउनलोड नहीं हो सकीं। अपडेट के बाद या कनेक्शन टूटने पर ऐसा हो सकता है।",
+    "reload": "रीलोड करें"
+  },
+  "notFound": {
+    "title": "वह पेज नहीं मिला",
+    "body": "पता गलत टाइप हुआ हो सकता है, या पेज हट गया हो।",
+    "home": "होम पर जाएँ",
+    "hint": "किसी भी फ़ीचर को खोजने के लिए {{shortcut}} दबाएँ।"
+  },
+  "recurring": {
+    "draftsOnly": "बनाए गए दस्तावेज़ ड्राफ्ट होते हैं। वे अपने आप नंबर, भेजे या पोस्ट नहीं होते; हर एक को आप खुद जाँचकर पोस्ट करते हैं।",
+    "schedule": {
+      "title": "समय-सारणी",
+      "every": "हर",
+      "unit": "इकाई",
+      "dayOfMonth": "महीने का दिन",
+      "dayOfMonthPlaceholder": "शुरू की तारीख का दिन",
+      "dayOfMonthHint": "महीने के अंत से आगे का दिन उसके आखिरी दिन चलता है।",
+      "startDate": "शुरू की तारीख",
+      "endLabel": "समाप्ति",
+      "end": {
+        "never": "कभी नहीं",
+        "date": "एक तारीख पर",
+        "count": "कुछ बार चलने के बाद"
+      },
+      "endDate": "अंतिम तारीख",
+      "maxOccurrences": "चलने की संख्या",
+      "upcomingTitle": "अगली 6 तारीखें",
+      "upcomingNone": "अब कोई तारीख नहीं।",
+      "upcomingAfterSave": "सहेजने के बाद तारीखें दिखेंगी।"
+    },
+    "summary": {
+      "week_one": "हर हफ़्ते",
+      "week_other": "हर {{count}} हफ़्ते में",
+      "month_one": "हर महीने",
+      "month_other": "हर {{count}} महीने में",
+      "monthDay_one": "हर महीने की {{day}} तारीख को",
+      "monthDay_other": "हर {{count}} महीने में {{day}} तारीख को",
+      "year_one": "हर साल",
+      "year_other": "हर {{count}} साल में",
+      "yearDay_one": "हर साल {{day}} तारीख को",
+      "yearDay_other": "हर {{count}} साल में {{day}} तारीख को"
+    }
+  },
+  "yes": "हाँ",
+  "no": "नहीं",
+  "record": {
+    "versionConflict": "यह रिकॉर्ड किसी और ने बदला था। नई जानकारी अब लोड हो गई है।",
+    "reason": "कारण",
+    "saved": "सेव हो गया",
+    "none": "कोई नहीं",
+    "searchParty": "नाम से खोजें",
+    "noMatch": "कोई मेल नहीं मिला",
+    "addRow": "पंक्ति जोड़ें",
+    "removeRow": "पंक्ति हटाएँ",
+    "viewVoucher": "एंट्री देखें",
+    "actions": "कार्य",
+    "disabledTitle": "{{name}} बंद है",
+    "disabledBody": "इसे इस्तेमाल करने के लिए Settings में Features से चालू करें। बंद रहने पर भी कोई जानकारी मिटती नहीं।",
+    "openFeatures": "Features खोलें",
+    "item": "आइटम",
+    "searchItem": "आइटम खोजें",
+    "quantity": "मात्रा",
+    "rate": "दर",
+    "state": "राज्य",
+    "pickState": "राज्य चुनें",
+    "total": "कुल",
+    "print": "प्रिंट"
+  },
+  "saveTip": {
+    "draft": {
+      "title": "ड्राफ़्ट सहेजें",
+      "body": "आपका काम सुरक्षित रहता है। बही में कुछ नहीं बदलता और आप इसे बाद में पूरा कर सकते हैं।"
+    },
+    "submit": {
+      "title": "सहेजें और भेजें",
+      "body": "इसे जाँच के लिए भेजता है। मंज़ूरी मिलने पर यह बही में दर्ज होता है।"
+    },
+    "post": {
+      "title": "सहेजें और दर्ज करें",
+      "body": "इसे तुरंत बही में दर्ज करता है और नंबर देता है।"
+    }
+  },
+  "lots": {
+    "batches": "बैच",
+    "batchNumber": "बैच नंबर",
+    "expiryDate": "एक्सपायरी तारीख",
+    "serials": "सीरियल नंबर",
+    "serialsHint": "हर लाइन में एक। स्कैनर से भी भर सकते हैं।",
+    "scan": "सीरियल नंबर स्कैन करें या लिखें",
+    "notInStock": "यह सीरियल नंबर यहाँ स्टॉक में नहीं है।",
+    "nothingInStock": "यहाँ इस आइटम का कोई बैच या सीरियल नंबर स्टॉक में नहीं है।",
+    "typeToFind_one": "{{count}} और। खोजने के लिए नंबर का हिस्सा लिखें।",
+    "typeToFind_other": "{{count}} और। खोजने के लिए नंबर का हिस्सा लिखें।",
+    "more": "और {{count}}",
+    "expires": "एक्सपायरी {{date}}",
+    "expired": "{{date}} को एक्सपायर",
+    "left": "{{quantity}} बचा",
+    "quantityOf": "{{code}} से मात्रा",
+    "chosen": "{{total}} में से {{chosen}} चुने",
+    "fewer": "इस लाइन की मात्रा से कम।",
+    "done": "हो गया",
+    "outHint": "{{item}}। खाली छोड़ें तो पहले एक्सपायर होने वाला बैच लगेगा।",
+    "missing": "\"{{item}}\" की {{quantity}} मात्रा बिना बैच या सीरियल नंबर के आ रही है। इसे बाद में बैच पेज पर जोड़ सकते हैं।",
+    "choose": {
+      "batch": "बैच चुनें",
+      "serial": "सीरियल नंबर चुनें"
+    },
+    "add": {
+      "batch": "बैच जोड़ें",
+      "serial": "सीरियल नंबर जोड़ें"
+    },
+    "change": {
+      "batch": "बैच बदलें",
+      "serial": "सीरियल नंबर बदलें"
+    },
+    "problem": {
+      "code": "हर लाइन में बैच नंबर लिखें।",
+      "quantity": "हर लाइन में मात्रा लिखें।",
+      "expiry": "एक्सपायरी तारीख लिखें।",
+      "twice": "एक ही बैच दो बार लिखा है।",
+      "tooMany": "यह लाइन की मात्रा से ज़्यादा है।"
+    }
+  },
+  "chooseCompany": {
+    "title": "पहले कंपनी चुनें",
+    "description": "आप एक से ज़्यादा कंपनियों के साथ काम करते हैं। जिसे खोलना है उसे चुनें, फिर यह पेज उसके आँकड़े दिखाएगा।"
+  }
+}

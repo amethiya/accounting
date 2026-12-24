@@ -1,0 +1,451 @@
+{
+  "kind": {
+    "sales_bill": "Sales bills",
+    "purchase_bill": "Purchase bills",
+    "expense": "Expense receipts",
+    "bank_statement": "Bank statements",
+    "other": "Other papers"
+  },
+  "status": {
+    "customer": {
+      "new": "Sent",
+      "done": "Checked",
+      "resend": "Send again"
+    },
+    "accountant": {
+      "new": "New",
+      "done": "Done",
+      "resend": "Asked again"
+    }
+  },
+  "send": {
+    "open": "Send papers",
+    "openForCustomer": "Add papers",
+    "title": "Send papers",
+    "description": "{{accountant}} gets them straight away.",
+    "descriptionNoFirm": "They are kept with this company, by month.",
+    "kindLabel": "What are you sending?",
+    "kindMissing": "Choose what you are sending.",
+    "monthLabel": "For which month?",
+    "monthHint": "The month on the bill or statement.",
+    "drop": "Drop files here, or",
+    "choose": "Choose files",
+    "camera": "Take a photo",
+    "hint": "Photos, PDF, Excel, CSV, Word or ZIP. Up to {{max}} MB each, {{count}} at a time.",
+    "chosen": "Files to send",
+    "takeOut": "Take out {{name}}",
+    "noteLabel": "Note",
+    "noteHint": "Anything worth knowing about these papers.",
+    "submit_one": "Send {{count}} file",
+    "submit_other": "Send {{count}} files",
+    "submitNone": "Send",
+    "done_one": "{{count}} file sent",
+    "done_other": "{{count}} files sent",
+    "duplicates_one": "{{count}} file was already here, so it was left out.",
+    "duplicates_other": "{{count}} files were already here, so they were left out.",
+    "allDuplicates": "These files were sent before, so nothing was added.",
+    "fileType": "{{name}} is a type we can't take.",
+    "fileTooLarge": "{{name}} is larger than {{max}} MB.",
+    "fileEmpty": "{{name}} is empty.",
+    "fileCount": "Send at most {{max}} files at a time."
+  },
+  "again": {
+    "title": "Ask the customer to send again",
+    "description_one": "The customer sees the reason beside the paper.",
+    "description_other": "The customer sees the reason beside each of the {{count}} papers.",
+    "reason": {
+      "blurred": "The photo is not clear. Please send a clearer one.",
+      "pages": "Some pages are missing.",
+      "wrongMonth": "This is for a different month.",
+      "password": "The file needs a password. Please send it with the password or without the lock."
+    },
+    "common": "Common reasons",
+    "reasonLabel": "Reason",
+    "reasonMissing": "Write a short reason, so the customer knows what to fix.",
+    "submit": "Ask again",
+    "done_one": "Asked for {{count}} paper again",
+    "done_other": "Asked for {{count}} papers again"
+  },
+  "statement": {
+    "title": "Read this bank statement",
+    "description": "The entries of {{name}} are read for you to check. Nothing is added to the books until you confirm.",
+    "account": "Bank account",
+    "accountPlaceholder": "Choose the account",
+    "accountOption": "{{name}}, ending {{last4}}",
+    "password": "Password of the file",
+    "passwordHint": "Only if the bank locked it. It is not kept.",
+    "noAccount": "This customer has no bank account set up yet.",
+    "addAccount": "Add a bank account",
+    "submit": "Read the statement",
+    "done": "The statement is being read"
+  },
+  "viewer": {
+    "open": "Open",
+    "download": "Download",
+    "newTab": "Open in a new tab",
+    "previous": "Previous paper",
+    "next": "Next paper",
+    "reason": "Asked to send again: {{reason}}",
+    "note": "Note: {{note}}",
+    "noPreview": "This file can't be shown here",
+    "noPreviewHint": "Download it to open it on your computer."
+  },
+  "use": {
+    "statement": "Read the bank statement",
+    "expense_receipt": "Make an expense from it",
+    "enter": "Enter it beside the paper",
+    "receiptDone": "Added to the receipts inbox",
+    "openReceipt": "Open the receipt"
+  },
+  "used": {
+    "statement": "Read as a bank statement",
+    "expense_receipt": "Made into an expense receipt"
+  },
+  "mark": {
+    "asDone": "Mark as done",
+    "again": "Ask to send again",
+    "reopen": "Mark as new",
+    "done_one": "{{count}} paper updated",
+    "done_other": "{{count}} papers updated"
+  },
+  "remove": {
+    "open": "Remove",
+    "title": "Remove this paper?",
+    "description": "{{name}} is removed for both sides. This cannot be undone.",
+    "done": "Paper removed"
+  },
+  "select": {
+    "row": "Select {{name}}",
+    "count_one": "{{count}} paper selected",
+    "count_other": "{{count}} papers selected",
+    "clear": "Clear selection",
+    "download": "Download as one ZIP"
+  },
+  "rowMenu": "More actions for {{name}}",
+  "column": {
+    "paper": "Paper",
+    "customer": "Customer",
+    "kind": "Type",
+    "month": "Month",
+    "status": "Status",
+    "sent": "Sent on",
+    "sentBy": "Sent by",
+    "note": "Note",
+    "size": "Size",
+    "newPapers": "New papers",
+    "lastPaper": "Last paper",
+    "login": "Login"
+  },
+  "beside": {
+    "title": "Paper beside your entry",
+    "hint": "Type what you see here. When you have saved the entry, mark the paper as done.",
+    "close": "Close the paper"
+  },
+  "filter": {
+    "withCount": "{{label}} ({{count}})",
+    "status": "Status",
+    "all": "All",
+    "kind": "Type",
+    "allKinds": "All types",
+    "month": "Month",
+    "allMonths": "All months"
+  },
+  "byMonth": {
+    "title": "What is sent, month by month",
+    "description": "An empty box means nothing has been sent for that month.",
+    "sent_one": "{{kind}}, {{month}}: {{count}} file",
+    "sent_other": "{{kind}}, {{month}}: {{count}} files",
+    "send": "Send {{kind}} for {{month}}",
+    "none": "Nothing sent"
+  },
+  "papers": {
+    "title": "Papers",
+    "description": {
+      "customer": "Everything you sent to your accountant, and what they still need.",
+      "accountant": "Bills, statements and documents this customer sent you."
+    },
+    "search": "Search by file name or note",
+    "count_one": "{{count}} paper",
+    "count_other": "{{count}} papers",
+    "what": "the papers",
+    "emptyFiltered": "No papers match these filters",
+    "empty": "No papers yet",
+    "emptyHint": {
+      "customer": "Send your first bill or bank statement. A photo from your phone is enough.",
+      "accountant": "Papers this customer sends appear here. You can also add papers for them."
+    }
+  },
+  "inbox": {
+    "title": "Customer papers",
+    "description": "Everything your customers sent, in one place.",
+    "search": "Search by customer, file name or note",
+    "oneCustomer": "One customer only",
+    "empty": "No papers from your customers yet",
+    "emptyHint": "Give your customers a login. The bills and statements they send land here.",
+    "emptyAction": "Give customers a login",
+    "allDone": "Nothing new. You are up to date."
+  },
+  "tab": {
+    "papers": "Papers",
+    "customers": "Customers and logins",
+    "months": "Month by month"
+  },
+  "size": {
+    "all": "All sizes",
+    "unset": "Not set",
+    "small": "Small",
+    "medium": "Medium",
+    "large": "Large",
+    "set": "Set size",
+    "of": "Size of {{name}}",
+    "saved_one": "Size saved for {{count}} customer",
+    "saved_other": "Size saved for {{count}} customers"
+  },
+  "customers": {
+    "tile": {
+      "customers": "Customers",
+      "withNewPapers": "With new papers",
+      "nothingSent": "Nothing sent yet",
+      "noLogin": "Without a login"
+    },
+    "tileHint": {
+      "customers": "That you look after",
+      "withNewPapers": "Waiting for you",
+      "nothingSent": "For {{month}}",
+      "noLogin": "They can't send papers yet"
+    },
+    "search": "Search by customer name",
+    "count_one": "{{count}} customer",
+    "count_other": "{{count}} customers",
+    "showLabel": "Show",
+    "show": {
+      "all": "All customers",
+      "new_papers": "With new papers",
+      "nothing_sent": "Nothing sent for the month",
+      "no_login": "Without a login"
+    },
+    "orderLabel": "Order",
+    "order": {
+      "name": "Name",
+      "newest": "Latest paper first",
+      "most_new": "Most new papers first"
+    },
+    "what": "the customers",
+    "emptyFiltered": "No customers match these filters",
+    "empty": "No customers yet",
+    "emptyHint": "Add your customers first. Then you can give each one a login.",
+    "emptyAction": "Go to clients",
+    "selected_one": "{{count}} customer selected",
+    "selected_other": "{{count}} customers selected",
+    "openPapers_one": "Open {{count}} new paper of {{name}}",
+    "openPapers_other": "Open {{count}} new papers of {{name}}",
+    "sentFor": "Sent for {{month}}",
+    "kindCount": "{{kind}}: {{count}}",
+    "noLogin": "No login",
+    "signedIn": "Signed in {{date}}",
+    "notSignedIn": "Not signed in yet"
+  },
+  "logins": {
+    "open": "Logins",
+    "openFor": "Logins of {{name}}",
+    "title": "Logins of {{name}}",
+    "description": "People who can sign in for this customer. You give them a login name and a first password.",
+    "list": "Logins",
+    "none": "No login yet. Make the first one below.",
+    "new": "New login",
+    "fullName": "Name of the person",
+    "fullNameMissing": "Enter a name.",
+    "fullNameOf": "Name of the person at {{name}}",
+    "loginId": "Login",
+    "loginIdLabel": "Mobile number or email",
+    "loginIdHint": "They sign in with this.",
+    "loginIdWrong": "Enter a 10-digit mobile number or an email address.",
+    "loginIdOf": "Mobile number or email for {{name}}",
+    "accessLabel": "What they can do",
+    "access": {
+      "simple": {
+        "label": "Simple",
+        "hint": "Send papers, make bills, manage stock, see charts and reports."
+      },
+      "full": {
+        "label": "Full books",
+        "hint": "Everything in their own books, including accounting entries and settings."
+      }
+    },
+    "create": "Make login",
+    "ready": "Login for {{name}} is ready",
+    "password": "First password",
+    "samePassword": "This person already has an account and keeps their password.",
+    "shownOnce": "Share it now. The password is not shown again.",
+    "whatsapp": "Send on WhatsApp",
+    "whatsappTo": "Send the login to {{name}} on WhatsApp",
+    "copy": "Copy message",
+    "copied": "Copied",
+    "copyFailed": "Couldn't copy. Select the text and copy it yourself.",
+    "copyAll": "Copy all",
+    "reset": "New password",
+    "turnOn": "Turn on",
+    "turnOff": "Turn off",
+    "turned": {
+      "on": "Login of {{name}} is on",
+      "off": "Login of {{name}} is off"
+    },
+    "state": {
+      "active": "Active",
+      "waiting": "Not used yet",
+      "expired": "First password expired",
+      "off": "Off"
+    },
+    "lastSignIn": "Last sign-in {{when}}",
+    "neverSignedIn": "Never signed in",
+    "keepsPassword": "Keeps own password",
+    "message": "Hello {{fullName}},\nyou can now send me your bills and bank statements on {{productName}}.\n\nOpen: {{url}}\nLogin: {{loginId}}\nFirst password: {{password}}\n\nYou choose your own password when you sign in. The first password works for {{days}} days.",
+    "messageSamePassword": "Hello {{fullName}},\nyou can now send me your bills and bank statements on {{productName}}.\n\nOpen: {{url}}\nLogin: {{loginId}}\nUse the password you already have.",
+    "bulkOpen": "Make logins",
+    "bulkMax": "Choose up to {{max}} to make logins",
+    "bulkTitle": "Make logins for several customers",
+    "bulkDescription": "Fill in a name and a mobile number or email for each. Rows left empty are skipped.",
+    "bulkResult": "Share the passwords now. They are not shown again.",
+    "bulkCreate_one": "Make {{count}} login",
+    "bulkCreate_other": "Make {{count}} logins"
+  },
+  "home": {
+    "sendTo": "Send papers to {{accountant}}",
+    "sendHint": "Tap what you have. A photo from your phone is enough.",
+    "again_one": "{{count}} paper to send again",
+    "again_other": "{{count}} papers to send again",
+    "againHint": "Your accountant couldn't use these.",
+    "seeAll": "See all",
+    "sendAgain": "Send again",
+    "shortcuts": "Shortcuts",
+    "shortcut": {
+      "sale": "New sales bill",
+      "purchase": "New purchase bill",
+      "item": "Items",
+      "stock": "Stock",
+      "reports": "Reports"
+    },
+    "newPapers": "New papers from this customer",
+    "newPapersHint": "Bills, statements and documents to enter"
+  },
+  "months": {
+    "title": "Monthly papers",
+    "description": "What {{accountant}} needs every month, and what is still missing.",
+    "descriptionPlain": "What is needed every month, and what is still missing.",
+    "what": "the monthly list",
+    "due": "Due from you now",
+    "all": "See all months",
+    "more_one": "{{count}} more month waits",
+    "more_other": "{{count}} more months wait",
+    "allIn": "Everything for {{month}} is in. Nothing more to send.",
+    "complete": "Everything is in",
+    "wasDue": "Was due on {{date}}",
+    "dueOn": "Send by {{date}}",
+    "itemSent_one": "{{count}} sent",
+    "itemSent_other": "{{count}} sent",
+    "item": {
+      "missing": "Nothing yet",
+      "sent": "Sent",
+      "all": "All sent",
+      "none": "Nothing this month",
+      "again": "Something is missing"
+    },
+    "state": {
+      "open": "Not due yet",
+      "late": "Late",
+      "complete": "Complete",
+      "off": "Not asked"
+    },
+    "tile": {
+      "open": "Not due yet",
+      "late": "Late",
+      "complete": "Complete",
+      "off": "Not asked"
+    },
+    "action": {
+      "send": "Send",
+      "sendMore": "Send more",
+      "allSent": "That is all",
+      "allReceived": "I have everything",
+      "nothing": "Nothing this month",
+      "undo": "Change",
+      "missing": "Something is missing"
+    },
+    "actionFor": "{{action}}: {{kind}}, {{month}}",
+    "missing": {
+      "title": "What is missing? {{kind}}, {{month}}",
+      "description": "The customer sees this and gets an alert.",
+      "label": "What is missing",
+      "submit": "Ask the customer",
+      "done": "The customer is told"
+    },
+    "listIs": {
+      "firm": "This customer gets the same list as your other customers.",
+      "own": "This customer has a list of their own.",
+      "off": "Nothing is asked of this customer every month.",
+      "none": "Your firm has not turned on the monthly list yet."
+    },
+    "change": "Change",
+    "empty": "No monthly list yet",
+    "emptyHint": {
+      "customer": "Your accountant has not asked for papers every month. You can still send papers at any time.",
+      "accountant": "Turn on the monthly list for your firm, or give this customer a list of their own."
+    },
+    "column": {
+      "papers": "Papers",
+      "due": "Last date"
+    },
+    "openPapers": "See this customer's papers",
+    "notFound": "This customer was not found",
+    "start": {
+      "title": "Let the app ask your customers every month",
+      "description": "Choose which papers you need and by which day. Each customer sees what is missing, and gets reminders until everything is in."
+    },
+    "remind": {
+      "open": "Remind",
+      "one": "Remind {{name}}",
+      "many": "Remind the ones not complete",
+      "done_one": "Reminder sent to {{count}} customer",
+      "done_other": "Reminder sent to {{count}} customers",
+      "automatic": "Reminders go out by themselves: three days before the last date, on the day, and then every three days until everything is in."
+    }
+  },
+  "monthList": {
+    "open": "What we ask for",
+    "turnOn": "Set up the monthly list",
+    "title": "What we ask for every month",
+    "description": "This goes to all your customers. You can give one customer a different list from their own page.",
+    "enabled": "Ask customers for their papers every month",
+    "enabledHint": "They get reminders until everything is in.",
+    "kinds": "Which papers do you need?",
+    "kindsMissing": "Choose at least one.",
+    "dueDay": "By which day of the next month?",
+    "dueDayHint": "For example 5: papers of November are due on 5 December.",
+    "startMonth": "Starting with which month?",
+    "startMonthHint": "Earlier months are not asked for.",
+    "different_one": "{{count}} customer has a different list, which stays as it is.",
+    "different_other": "{{count}} customers have a different list, which stays as it is.",
+    "saved": "The monthly list is saved",
+    "savedOff": "The monthly list is off",
+    "oneTitle": "Monthly list of this customer",
+    "oneDescription": "Use the same list as everyone, or a different one for this customer.",
+    "mode": {
+      "firm": "Same as other customers",
+      "own": "A list of their own",
+      "off": "Ask for nothing"
+    },
+    "modeHint": {
+      "firm": "Follows the list of your firm.",
+      "own": "Choose the papers and the day for this customer.",
+      "off": "No list and no reminders."
+    }
+  },
+  "whatsapp": {
+    "customer": "You can also send photos by WhatsApp to {{number}}, from your number {{from}}.",
+    "noMobile": "Papers can also be sent by WhatsApp to {{number}}, by people who sign in with their mobile number.",
+    "firm": "Customers who sign in with a mobile number can also send photos by WhatsApp to {{number}}. They land here.",
+    "open": "Open WhatsApp",
+    "tag": "WhatsApp",
+    "tagHint": "This paper came by WhatsApp"
+  }
+}

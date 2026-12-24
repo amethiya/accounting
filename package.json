@@ -1,0 +1,37 @@
+{
+  "name": "bookserp",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.15.1",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "concurrently -n api,web,admin -c green,cyan,magenta \"pnpm --filter @books/backend dev\" \"pnpm --filter @books/frontend dev\" \"pnpm --filter @books/admin dev\"",
+    "dev:all": "concurrently -n api,web,admin,parser -c green,cyan,magenta,yellow \"pnpm --filter @books/backend dev\" \"pnpm --filter @books/frontend dev\" \"pnpm --filter @books/admin dev\" \"pnpm parser:dev\"",
+    "parser:dev": "cd Backend/parser && uv run --env-file ../../.env uvicorn app.main:app --reload --port 8100",
+    "build": "pnpm -r build",
+    "lint": "pnpm -r lint",
+    "format": "prettier --write .",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "db:generate": "pnpm --filter @books/backend db:generate",
+    "db:migrate": "pnpm --filter @books/backend db:migrate",
+    "db:seed": "pnpm --filter @books/backend db:seed",
+    "theme:color": "pnpm --filter @books/theme theme:color",
+    "i18n:check": "pnpm --filter @books/frontend --filter @books/admin --filter @books/site i18n:check"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "concurrently": "^9.1.2",
+    "eslint": "^9.28.0",
+    "prettier": "^3.5.3",
+    "typescript": "^5.8.3"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "msgpackr-extract"
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+import type { ReactNode } from 'react';
+
+import { NoAccess } from './NoAccess.js';
+import { useSessionStore } from '../../shared/model/session.store.js';
+
+export interface RequireAnyPermissionProps {
+  /** Holding any one of these opens the route. An empty list opens nothing (fail-closed). */
+  permissions: readonly string[];
+  children: ReactNode;
+}
+
+/**
+ * Route gate for a screen several permissions can open (T-1103: My submissions needs any
+ * `<module>.create`, Approvals any `<module>.approve`). Same no-access state as `RequirePermission`;
+ * UI convenience only, the server stays the authority (HANDOFF section 4.4).
+ */
+export function RequireAnyPermission({ permissions, children }: RequireAnyPermissionProps) {
+  const allowed = useSessionStore((state) => state.status === 'authenticated' && permissions.some((key) => state.permissions.includes(key)));
+  if (!allowed) return <NoAccess />;
+  return <>{children}</>;
+}

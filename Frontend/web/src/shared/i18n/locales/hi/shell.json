@@ -1,0 +1,289 @@
+{
+  "documentTitle": "{{productName}} — User Portal",
+  "nav": {
+    "primaryLabel": "Primary",
+    "mobileTitle": "Navigation",
+    "reviewWaiting": "समीक्षा के लिए {{count}} प्रतीक्षा में",
+    "approvalsWaiting": "आपके अनुमोदन के लिए {{count}} प्रतीक्षा में",
+    "inventoryLowStock": "{{count}} items low on stock",
+    "mobileDescription": "उत्पाद के हर हिस्से को देखें",
+    "closeNavigation": "नेविगेशन बंद करें",
+    "sections": {
+      "home": {
+        "label": "होम",
+        "description": "आपका डैशबोर्ड, अनुमोदन और सबमिशन"
+      },
+      "sales": {
+        "label": "बिक्री",
+        "description": "कोटेशन, इनवॉइस, क्रेडिट नोट और आपके ग्राहक"
+      },
+      "purchases": {
+        "label": "खरीद",
+        "description": "बिल, खरीद ऑर्डर, डेबिट नोट और आपके आपूर्तिकर्ता"
+      },
+      "expenses": {
+        "label": "खर्च",
+        "description": "रोज़मर्रा के खर्च, रसीदें और आवर्ती लागतें"
+      },
+      "banking": {
+        "label": "बैंकिंग",
+        "description": "प्राप्तियां, भुगतान, चेक, मिलान और बैंक खाते"
+      },
+      "inventory": {
+        "label": "इन्वेंटरी",
+        "description": "स्टॉक, ट्रांसफर, समायोजन और आपकी वस्तुएं"
+      },
+      "accounting": {
+        "label": "लेखा",
+        "description": "वाउचर, रोज़नामचा, खाता बही, ट्रायल बैलेंस और कर सेटअप"
+      },
+      "reports": {
+        "label": "रिपोर्ट",
+        "description": "वित्तीय विवरण, रजिस्टर और एक्सपोर्ट"
+      },
+      "gst": {
+        "label": "जीएसटी",
+        "description": "जीएसटी सारांश और रिटर्न के लिए तैयार आंकड़े"
+      },
+      "practice": {
+        "label": "प्रैक्टिस",
+        "description": "आपके क्लाइंट, समीक्षा कतार और टीम"
+      },
+      "settings": {
+        "label": "सेटिंग्स",
+        "description": "कंपनी प्रोफ़ाइल, उपयोगकर्ता, क्रमांकन और सुविधाएं"
+      },
+      "outstanding": {
+        "label": "बकाया",
+        "description": "प्राप्य, देय और जो देय होने वाला है"
+      },
+      "tds": {
+        "label": "TDS और TCS",
+        "description": "भुगतान पर काटा और बिक्री पर वसूला गया टैक्स"
+      },
+      "payroll": {
+        "label": "वेतन",
+        "description": "कर्मचारी और उनका वेतन"
+      }
+    },
+    "items": {
+      "dashboard": "डैशबोर्ड",
+      "approvals": "अनुमोदन",
+      "submissions": "मेरे सबमिशन",
+      "requests": "अनुरोध और प्रश्न",
+      "invoices": "इनवॉइस",
+      "quotations": "कोटेशन",
+      "salesOrders": "बिक्री ऑर्डर",
+      "challans": "डिलीवरी चालान",
+      "creditNotes": "क्रेडिट नोट",
+      "recurringInvoices": "आवर्ती इनवॉइस",
+      "customers": "ग्राहक",
+      "bills": "बिल",
+      "purchaseOrders": "खरीद ऑर्डर",
+      "debitNotes": "डेबिट नोट",
+      "suppliers": "आपूर्तिकर्ता",
+      "expenses": "खर्च",
+      "receiptsInbox": "रसीद इनबॉक्स",
+      "recurringExpenses": "आवर्ती खर्च",
+      "expenseCategories": "खर्च श्रेणियां",
+      "bankReceipts": "प्राप्तियां",
+      "bankPayments": "भुगतान",
+      "contras": "कॉन्ट्रा",
+      "cheques": "चेक",
+      "reconciliation": "मिलान",
+      "bankStatements": "बैंक स्टेटमेंट",
+      "bankAccounts": "बैंक खाते",
+      "stock": "स्टॉक",
+      "transfers": "ट्रांसफर",
+      "adjustments": "समायोजन",
+      "godowns": "गोदाम",
+      "items": "वस्तुएं",
+      "vouchers": "वाउचर",
+      "dayBook": "रोज़नामचा",
+      "ledgers": "खाता बही",
+      "trialBalance": "ट्रायल बैलेंस",
+      "chartOfAccounts": "खातों का चार्ट",
+      "ledgerMasters": "लेजर मास्टर",
+      "taxRates": "कर दरें",
+      "hsnCodes": "HSN/SAC कोड",
+      "accountingSettings": "लेखा सेटिंग्स",
+      "reports": "रिपोर्ट",
+      "gstOverview": "अवलोकन",
+      "gstGstr1": "GSTR-1",
+      "gstGstr3b": "GSTR-3B",
+      "gstHsnSummary": "HSN सारांश",
+      "gstGstr2b": "GSTR-2B मिलान",
+      "gstSettings": "GST सेटिंग्स",
+      "practiceOverview": "क्लाइंट ओवरव्यू",
+      "practiceClients": "क्लाइंट",
+      "practiceReview": "समीक्षा कतार",
+      "practiceRequests": "क्लाइंट अनुरोध",
+      "practiceTeam": "टीम",
+      "practiceActivity": "गतिविधि लॉग",
+      "settings": "सेटिंग्स",
+      "outstanding": "बकाया",
+      "fixedAssets": "स्थायी संपत्तियाँ",
+      "smallSuppliers": "छोटे सप्लायर",
+      "cashPlan": "अगले 90 दिन",
+      "notices": "टैक्स नोटिस",
+      "practiceNotices": "टैक्स नोटिस",
+      "loans": "लोन",
+      "leads": "सेल्स लीड",
+      "practiceGst": "GST स्थिति",
+      "practiceGstAnnual": "सालाना GST रिटर्न",
+      "files": "फ़ाइलें",
+      "yearEnd": "वर्ष समापन",
+      "itrPack": "ITR वर्किंग पेपर",
+      "practiceYearEnd": "वर्ष समापन की स्थिति",
+      "practiceFees": "मासिक फ़ीस",
+      "practiceTasks": "कार्य",
+      "tdsOverview": "यह तिमाही",
+      "tdsParties": "पार्टियाँ और प्रकार",
+      "tdsSettings": "TDS सेटिंग",
+      "costCentres": "लागत केंद्र",
+      "budgets": "बजट",
+      "importBooks": "पुराने बहीखाते लाएँ",
+      "exportBooks": "बहीखाते बाहर ले जाएँ",
+      "groupReports": "समूह रिपोर्ट",
+      "assistant": "मदद पूछें",
+      "payRuns": "वेतन रन",
+      "employees": "कर्मचारी",
+      "projects": "प्रोजेक्ट",
+      "practiceRoles": "भूमिकाएँ",
+      "procurement": "खरीद प्रबंधन",
+      "manufacturing": "उत्पादन",
+      "counter": "दुकान बिलिंग",
+      "foreignCurrency": "विदेशी मुद्रा",
+      "papers": "कागज़ात",
+      "practicePapers": "ग्राहकों के कागज़ात",
+      "proformas": "प्रोफॉर्मा",
+      "agents": "एजेंट",
+      "signOffs": "आँकड़ों की मंज़ूरी",
+      "practiceSignOffs": "आँकड़ों की मंज़ूरी",
+      "tdsHeldBack": "ग्राहकों का काटा टैक्स",
+      "batches": "बैच और सीरियल नंबर",
+      "jobWork": "जॉब वर्क",
+      "importDocuments": "Excel से बिक्री और खरीद",
+      "onlineSales": "ऑनलाइन दुकान की बिक्री"
+    },
+    "followUpsDue_one": "{{count}} फॉलो-अप देय",
+    "followUpsDue_other": "{{count}} फॉलो-अप देय",
+    "requestsWaiting_one": "{{count}} अनुरोध आपकी प्रतीक्षा में",
+    "requestsWaiting_other": "{{count}} अनुरोध आपकी प्रतीक्षा में",
+    "practiceRequestsAnswered_one": "{{count}} क्लाइंट अनुरोध का जवाब आया",
+    "practiceRequestsAnswered_other": "{{count}} क्लाइंट अनुरोधों के जवाब आए",
+    "papersNew_one": "{{count}} नया कागज़",
+    "papersNew_other": "{{count}} नए कागज़ात",
+    "papersResend_one": "{{count}} कागज़ फिर से भेजना है",
+    "papersResend_other": "{{count}} कागज़ात फिर से भेजने हैं",
+    "signOffsWaiting_one": "{{count}} आँकड़े मंज़ूरी के लिए",
+    "signOffsWaiting_other": "{{count}} आँकड़े मंज़ूरी के लिए"
+  },
+  "sidebar": {
+    "collapse": "Collapse",
+    "collapseLabel": "Collapse sidebar",
+    "expandLabel": "Expand sidebar",
+    "allFeatures": "सभी फीचर"
+  },
+  "topbar": {
+    "openNavigation": "Open navigation",
+    "logoAlt": "{{productName}} logo"
+  },
+  "companySwitcher": {
+    "trigger": "Switch company or practice",
+    "loading": "Loading…",
+    "select": "Select company…",
+    "searchPlaceholder": "Search companies…",
+    "searchLabel": "Search companies",
+    "companiesHeading": "Companies",
+    "none": "No companies yet",
+    "noResults": "No companies match “{{search}}”",
+    "loadError": "Couldn't load companies",
+    "loadMore": "Load more",
+    "loadingMore": "Loading…",
+    "switching": "Switching…",
+    "switchFailed": "Couldn't switch",
+    "retry": "Retry",
+    "modeCompany": "कंपनी",
+    "modePractice": "प्रैक्टिस",
+    "myCompaniesHeading": "मेरी कंपनियां",
+    "clientsHeading": "क्लाइंट",
+    "firmsHeading": "फर्म",
+    "recentHeading": "पिछली बार खोले",
+    "papersHeading": "नए कागज़ात",
+    "newPapers_one": "{{count}} नया",
+    "newPapers_other": "{{count}} नए"
+  },
+  "userMenu": {
+    "account": "Account",
+    "logOut": "Log out",
+    "language": "Language",
+    "appearance": "Appearance",
+    "theme": {
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
+    },
+    "myProfile": "My profile",
+    "openFor": "{{name}} का खाता मेनू",
+    "actingVia": "{{name}} के रूप में कार्यरत",
+    "allFeatures": "सभी फीचर",
+    "contactSupport": "सहायता से संपर्क करें",
+    "changePassword": "पासवर्ड बदलें"
+  },
+  "settings": {
+    "title": "Settings",
+    "nav": {
+      "label": "Settings sections",
+      "company": "Company profile",
+      "users": "Users",
+      "access": "Access",
+      "documents": "Documents and defaults",
+      "printing": "Printing",
+      "review": "Review",
+      "numbering": "Numbering",
+      "features": "Features",
+      "language": "Language",
+      "inventory": "Inventory",
+      "audit": "ऑडिट लॉग",
+      "approvals": "मंज़ूरी नियम",
+      "billing": "प्लान और बिलिंग",
+      "refer": "रेफ़र करें और कमाएँ",
+      "roles": "भूमिकाएँ"
+    },
+    "description": "आपकी कंपनी कैसे सेट अप है, यह सब यहाँ है।",
+    "desc": {
+      "company": "नाम, लोगो, जीएसटी और पता",
+      "users": "लोग, भूमिकाएँ और आमंत्रण",
+      "access": "कौन से अकाउंटेंट आपकी बही देख सकते हैं",
+      "documents": "कीमत, राउंड-ऑफ़ और भुगतान की शर्तें",
+      "printing": "कागज़, लोगो, शर्तें और हस्ताक्षर",
+      "review": "पोस्ट होने से पहले दस्तावेज़ कौन जाँचता है",
+      "numbering": "उपसर्ग और नंबर श्रृंखला",
+      "features": "वैकल्पिक सुविधाएँ चालू या बंद करें",
+      "inventory": "हर वर्ष की स्टॉक मूल्यांकन विधि",
+      "language": "दस्तावेज़ों और नए सदस्यों की भाषा",
+      "audit": "किसने क्या और कब बदला",
+      "approvals": "राशि के अनुसार किसकी मंज़ूरी चाहिए",
+      "billing": "आपका प्लान, इस्तेमाल और बिल",
+      "refer": "आपका कोड और बिल पर छूट",
+      "roles": "हर भूमिका से लोग क्या कर सकते हैं"
+    }
+  },
+  "crumb": {
+    "new": "नया"
+  },
+  "plan": {
+    "title": "यह आपके प्लान में नहीं है",
+    "body": "आपका डेटा सुरक्षित है। इस हिस्से को फिर इस्तेमाल करने के लिए प्लान बढ़ाएँ।",
+    "readOnly": "आप सब कुछ देख और एक्सपोर्ट कर सकते हैं, लेकिन प्लान का भुगतान होने तक कुछ बदल नहीं सकते।",
+    "notIncluded": "यह हिस्सा आपके प्लान में नहीं है। यहाँ जो है उसे आप देख और एक्सपोर्ट कर सकते हैं, लेकिन जोड़ या बदल नहीं सकते।",
+    "trialEnds": "आपका मुफ़्त ट्रायल {{date}} को खत्म होगा।",
+    "paymentLate": "आपके प्लान का एक बिल देर से है। भुगतान न होने पर {{date}} से बदलाव रुक जाएँगे।",
+    "nearLimit": "आप अपने प्लान की एक सीमा के करीब हैं।",
+    "atLimit": "आप अपने प्लान की एक सीमा तक पहुँच गए हैं।",
+    "open": "प्लान और बिलिंग देखें",
+    "askPartner": "यह प्लान आपके अकाउंटेंट संभालते हैं। बदलने के लिए उनसे कहें।",
+    "askOwner": "जो आपका प्लान संभालते हैं उनसे पूछें।"
+  }
+}

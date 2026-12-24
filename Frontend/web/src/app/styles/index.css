@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Every colour and font here comes from a CSS variable set by the active
+   brand at bootstrap (HANDOFF §7.2) — nothing in this file is a literal. */
+body {
+  @apply bg-surface-muted font-sans text-text antialiased;
+}
+
+/* A page with a print sheet (payslip, till receipt) prints that sheet alone, without the menu around it. */
+@media print {
+  body:has([data-print-sheet]) * {
+    visibility: hidden;
+  }
+  [data-print-sheet],
+  [data-print-sheet] * {
+    visibility: visible;
+  }
+  [data-print-sheet] {
+    position: absolute;
+    inset: 0 0 auto;
+  }
+}
+
+/* A table cell that names its row is as light or bold as its row; browsers make every `th` bold. */
+@layer base {
+  th {
+    font-weight: inherit;
+  }
+}
+
+/* Plain Inter by default (no stylistic sets). Money and number cells use `tabular-nums`
+   or this class so digit columns align (docs/design-system.md, section 3). */
+@layer utilities {
+  .num {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+}

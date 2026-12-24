@@ -1,0 +1,176 @@
+{
+  "actions": {
+    "retry": "Retry",
+    "close": "Close",
+    "cancel": "Cancel",
+    "save": "Save",
+    "edit": "Edit",
+    "activate": "Activate",
+    "deactivate": "Deactivate",
+    "discard": "Discard",
+    "clearFilters": "Clear filters"
+  },
+  "state": {
+    "loading": "Loading…"
+  },
+  "language": {
+    "label": "Language"
+  },
+  "noAccess": {
+    "title": "You don't have access to this area",
+    "description": "Your account doesn't hold the permission this area requires. If you think that's wrong, ask your Business Owner or Accountant to check your role.",
+    "back": "Back to Dashboard"
+  },
+  "comingSoon": {
+    "title": "{{name}} is coming soon",
+    "description": "This area is not available yet. Here is what it will cover.",
+    "planned": "Planned for a later release",
+    "modules": {
+      "reports": {
+        "title": "Reports",
+        "subtitle": "Financial statements, registers and exports",
+        "bullet1": "Profit and loss, balance sheet and cash flow",
+        "bullet2": "Sales, purchase and stock registers",
+        "bullet3": "Export and print any report"
+      },
+      "gst": {
+        "title": "GST",
+        "subtitle": "GST summaries and return-ready figures",
+        "bullet1": "Tax collected and paid, by rate",
+        "bullet2": "Return-ready summaries from your posted entries",
+        "bullet3": "Mismatch checks before you file"
+      }
+    },
+    "explore": "Explore what is available now"
+  },
+  "chunkError": {
+    "title": "We could not load this page",
+    "body": "The page files could not be downloaded. This can happen after an update or when the connection drops.",
+    "reload": "Reload"
+  },
+  "notFound": {
+    "title": "We could not find that page",
+    "body": "The address may be mistyped, or the page may have moved.",
+    "home": "Go to Home",
+    "hint": "Press {{shortcut}} to search for any feature."
+  },
+  "recurring": {
+    "draftsOnly": "Generated documents are drafts. They are never numbered, sent or posted automatically; you check and post each one yourself.",
+    "schedule": {
+      "title": "Schedule",
+      "every": "Repeat every",
+      "unit": "Unit",
+      "dayOfMonth": "Day of the month",
+      "dayOfMonthPlaceholder": "Start date's day",
+      "dayOfMonthHint": "A day past the month's end runs on its last day.",
+      "startDate": "Start date",
+      "endLabel": "Ends",
+      "end": {
+        "never": "Never",
+        "date": "On a date",
+        "count": "After a number of runs"
+      },
+      "endDate": "End date",
+      "maxOccurrences": "Number of runs",
+      "upcomingTitle": "Next 6 dates",
+      "upcomingNone": "No more dates.",
+      "upcomingAfterSave": "The dates appear after you save."
+    },
+    "summary": {
+      "week_one": "Every week",
+      "week_other": "Every {{count}} weeks",
+      "month_one": "Every month",
+      "month_other": "Every {{count}} months",
+      "monthDay_one": "Every month on day {{day}}",
+      "monthDay_other": "Every {{count}} months on day {{day}}",
+      "year_one": "Every year",
+      "year_other": "Every {{count}} years",
+      "yearDay_one": "Every year on day {{day}}",
+      "yearDay_other": "Every {{count}} years on day {{day}}"
+    }
+  },
+  "yes": "Yes",
+  "no": "No",
+  "record": {
+    "versionConflict": "Someone else changed this record. The latest version is loaded now.",
+    "reason": "Reason",
+    "saved": "Saved",
+    "none": "None",
+    "searchParty": "Search by name",
+    "noMatch": "No match found",
+    "addRow": "Add row",
+    "removeRow": "Remove row",
+    "viewVoucher": "View entry",
+    "actions": "Actions",
+    "disabledTitle": "{{name}} is switched off",
+    "disabledBody": "Turn it on under Settings, Features to start using it. Nothing is lost when it is off.",
+    "openFeatures": "Open Features",
+    "item": "Item",
+    "searchItem": "Search items",
+    "quantity": "Quantity",
+    "rate": "Rate",
+    "state": "State",
+    "pickState": "Choose a state",
+    "total": "Total",
+    "print": "Print"
+  },
+  "saveTip": {
+    "draft": {
+      "title": "Save draft",
+      "body": "Keeps your work. It does not change your books, and you can finish it later."
+    },
+    "submit": {
+      "title": "Save and submit",
+      "body": "Sends it for review. It reaches your books once it is approved."
+    },
+    "post": {
+      "title": "Save and post",
+      "body": "Records it in your books straight away and gives it a number."
+    }
+  },
+  "lots": {
+    "batches": "Batches",
+    "batchNumber": "Batch number",
+    "expiryDate": "Expiry date",
+    "serials": "Serial numbers",
+    "serialsHint": "One on each line. A scanner can type them in.",
+    "scan": "Scan or type a serial number",
+    "notInStock": "This serial number is not in stock here.",
+    "nothingInStock": "Nothing of this item is in stock with a batch or serial number here.",
+    "typeToFind_one": "{{count}} more. Type a part of the number to find it.",
+    "typeToFind_other": "{{count}} more. Type a part of the number to find them.",
+    "more": "and {{count}} more",
+    "expires": "expires {{date}}",
+    "expired": "Expired {{date}}",
+    "left": "{{quantity}} left",
+    "quantityOf": "Quantity from {{code}}",
+    "chosen": "{{chosen}} of {{total}} chosen",
+    "fewer": "Fewer than the quantity on this line.",
+    "done": "Done",
+    "outHint": "{{item}}. Leave these empty to use the batch that expires first.",
+    "missing": "{{quantity}} of \"{{item}}\" comes in without a batch or serial number. You can add it later on the Batches page.",
+    "choose": {
+      "batch": "Choose batches",
+      "serial": "Choose serial numbers"
+    },
+    "add": {
+      "batch": "Add batches",
+      "serial": "Add serial numbers"
+    },
+    "change": {
+      "batch": "Change batches",
+      "serial": "Change serial numbers"
+    },
+    "problem": {
+      "code": "Enter the batch number on every row.",
+      "quantity": "Enter a quantity on every row.",
+      "expiry": "Enter the expiry date.",
+      "twice": "The same batch is entered twice.",
+      "tooMany": "This is more than the quantity on the line."
+    }
+  },
+  "chooseCompany": {
+    "title": "Choose a company first",
+    "description": "You work with more than one company. Choose the one you want to open, then this page will show its figures."
+  }
+}

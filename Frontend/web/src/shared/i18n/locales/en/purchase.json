@@ -1,0 +1,693 @@
+{
+  "layout": {
+    "title": "Purchases",
+    "description": "Enter your suppliers' bills, claim input tax credit and send them to your accountant or post them.",
+    "tabs": {
+      "bills": "Bills",
+      "orders": "Orders",
+      "smallSuppliers": "Small suppliers",
+      "debitNotes": "Debit notes"
+    }
+  },
+  "supplier": {
+    "unregistered": "Unregistered"
+  },
+  "supplierPicker": {
+    "placeholder": "Search suppliers…",
+    "empty": "No suppliers found"
+  },
+  "itemPicker": {
+    "placeholder": "Search items…",
+    "empty": "No items found"
+  },
+  "rcm": {
+    "badge": "Reverse charge"
+  },
+  "list": {
+    "new": "New bill",
+    "searchPlaceholder": "Search bill number, supplier or supplier bill no.",
+    "what": "bills",
+    "draft": "Draft",
+    "numberedOnApproval": "Numbered on approval",
+    "overdue": "Overdue",
+    "attachmentCount_one": "{{count}} attachment",
+    "attachmentCount_other": "{{count}} attachments",
+    "col": {
+      "number": "Number",
+      "date": "Date",
+      "supplier": "Supplier",
+      "supplierBillNumber": "Supplier bill no.",
+      "supplierBillDate": "Supplier bill date",
+      "grandTotal": "Amount payable",
+      "dueDate": "Due date",
+      "attachments": "Files",
+      "status": "Status",
+      "createdBy": "Created by"
+    },
+    "filter": {
+      "status": "Status",
+      "allStatuses": "All statuses",
+      "review": "Review",
+      "allReview": "Any review status",
+      "supplier": "Supplier",
+      "supplierActive": "Selected supplier",
+      "from": "From date",
+      "to": "To date",
+      "overdue": "Overdue",
+      "dates": "Document date"
+    },
+    "empty": {
+      "title": "No bills yet",
+      "body": "Enter the first bill you received from a supplier.",
+      "noMatch": "No bills match",
+      "noMatchBody": "Try changing or clearing the filters."
+    },
+    "resultCount_one": "{{count}} result",
+    "resultCount_other": "{{count}} results",
+    "pageTotal": "Page total"
+  },
+  "entry": {
+    "title": {
+      "new": "New bill",
+      "edit": "Edit bill"
+    },
+    "description": {
+      "new": "Pick the supplier, type the supplier's bill number and the items. GST, credit and the amount payable update as you go.",
+      "edit": "Change the bill, then save it."
+    },
+    "fixErrors": "Fix the highlighted fields and try again.",
+    "reload": "Reload the bill",
+    "noCompanyState": "Your company's state is not set, so GST cannot be worked out. Set it in Settings, Company.",
+    "unregisteredSupplier": "Unregistered supplier — no GST is charged except on reverse-charge lines.",
+    "noCompanyGstin": "Your company has no GSTIN, so input tax credit and reverse charge are not available. Any GST goes into the cost.",
+    "supplier": "Supplier",
+    "newSupplier": "New supplier",
+    "newSupplierBody": "Add the supplier here and it is picked for this bill.",
+    "supplierBillNumber": "Supplier bill no.",
+    "supplierBillDate": "Supplier bill date",
+    "date": "Bill date (books)",
+    "dueDate": "Due date",
+    "placeOfSupply": "Place of supply",
+    "pickState": "Choose a state",
+    "interState": "Inter-state — IGST applies",
+    "intraState": "Same state — CGST and SGST apply",
+    "more": "More details",
+    "pricesIncludeTax": "Prices include tax",
+    "roundOff": "Round off the total",
+    "supplierBillTotal": "Total on supplier's bill",
+    "supplierBillTotalHint": "Optional. We warn if it differs from the total worked out here.",
+    "purchaseLedger": "Purchase ledger",
+    "purchaseLedgerDefault": "Company default",
+    "godown": "Godown",
+    "pickGodown": "Default godown",
+    "notes": "Notes",
+    "addLine": "Add line",
+    "rcmAll": "Reverse charge on all lines",
+    "rcmAllOff": "Remove reverse charge from all lines",
+    "shortcutsButton": "Keyboard shortcuts",
+    "shortcuts": "Enter moves along the line and adds a new one at the end. Ctrl or Cmd with Enter saves the draft. Alt with Backspace removes the line. Press ? for all keys.",
+    "saveCorrection": "Save correction",
+    "saveDraft": "Save draft",
+    "saveAndSubmit": "Save and submit",
+    "submitForReview": "Submit for review",
+    "saveAndPost": "Save and post",
+    "grid": {
+      "label": "Bill lines",
+      "number": "#",
+      "item": "Item",
+      "quantity": "Qty",
+      "rate": "Rate",
+      "discount": "Discount",
+      "gst": "GST",
+      "itc": "Credit (ITC)",
+      "rcm": "RCM",
+      "rcmShort": "Reverse charge",
+      "amount": "Amount",
+      "actions": "Actions",
+      "taxable": "Taxable",
+      "tax": "Tax",
+      "total": "Total",
+      "description": "Description",
+      "hsn": "HSN/SAC",
+      "godown": "Godown",
+      "godownInherit": "Bill godown",
+      "lineN": "Line {{n}}",
+      "removeLine": "Remove line {{n}}",
+      "itemOf": "Item, line {{n}}",
+      "quantityOf": "Quantity, line {{n}}",
+      "rateOf": "Rate, line {{n}}",
+      "discountOf": "Discount, line {{n}}",
+      "discountKindOf": "Discount type, line {{n}}",
+      "discountPercent": "%",
+      "discountAmount": "₹",
+      "gstOf": "GST rate, line {{n}}",
+      "pickRate": "Choose a GST rate",
+      "gstRequired": "Choose a GST rate",
+      "itcOf": "Input tax credit, line {{n}}",
+      "itcNoGstin": "Needs a company GSTIN",
+      "rcmOf": "Reverse charge, line {{n}}",
+      "descriptionOf": "Description, line {{n}}",
+      "hsnOf": "HSN or SAC, line {{n}}",
+      "godownOf": "Godown, line {{n}}",
+      "fromSource": "from {{number}}"
+    },
+    "section": {
+      "supplier": "Supplier and bill details",
+      "items": "Items",
+      "notes": "Notes"
+    }
+  },
+  "totals": {
+    "title": "Totals",
+    "live": "Updates as you type",
+    "empty": "Totals appear once a line has an item, a quantity, a rate and a GST rate, and a supplier is chosen.",
+    "taxable": "Taxable amount",
+    "discount": "Discount received",
+    "cgst": "CGST",
+    "sgst": "SGST",
+    "utgst": "UTGST",
+    "igst": "IGST",
+    "cess": "Cess",
+    "roundOff": "Round-off",
+    "grandTotal": "Amount payable to supplier",
+    "creditTitle": "Credit and cost",
+    "rcmTax": "Reverse-charge tax (payable by you)",
+    "itc": "Input tax credit",
+    "costTax": "Tax added to cost",
+    "mismatch": "The supplier's bill says {{expected}}, but the total here is {{computed}}.",
+    "breakup": "Tax breakup by rate",
+    "rate": "GST rate",
+    "rcmShort": "(RCM)"
+  },
+  "issues": {
+    "blocking_one": "This bill cannot be posted yet",
+    "blocking_other": "This bill cannot be posted yet",
+    "warnings_one": "Check this before you go on",
+    "warnings_other": "Check these before you go on",
+    "openOtherBill": "Open the other bill"
+  },
+  "warning": {
+    "unknown": "Please check this bill.",
+    "anItem": "an item",
+    "aGodown": "a godown",
+    "PURCHASE_SUPPLIER_BILL_DUPLICATE": "Supplier bill number {{supplierBillNumber}} is already on {{number}}. Check that it is not a repeat.",
+    "PURCHASE_TOTAL_MISMATCH": "The supplier's bill says {{expected}}, but the total here is {{computed}}. Check the lines.",
+    "PURCHASE_GSTIN_STATE_MISMATCH": "The supplier's GSTIN starts with state code {{gstinState}}, but their state is {{stateCode}}. Check the supplier.",
+    "PURCHASE_CONVERSION_EXCEEDS_REMAINING": "Line {{lineNo}} is more than the quantity remaining ({{remaining}}).",
+    "STOCK_GOES_NEGATIVE": "{{item}} in {{godown}} would be {{quantity}} on {{date}}. Stock below zero is allowed, but check the quantity.",
+    "DATE_IN_FUTURE": "The bill date {{date}} is in the future (today is {{today}})."
+  },
+  "actions": {
+    "edit": "Edit",
+    "post": "Post",
+    "discard": "Discard draft",
+    "cancelBill": "Cancel bill",
+    "more": "More"
+  },
+  "confirmPost": {
+    "title": "Post this bill?",
+    "warning": "This enters your books and brings stock in. A posted bill cannot be edited. Cancel it or raise a debit note instead.",
+    "reviewTitle": "This bill needs review first",
+    "reviewBody": "Review is switched on for bills, so it cannot be posted directly. Submit it for review instead.",
+    "supplier": "Supplier",
+    "supplierBill": "Supplier bill",
+    "placeOfSupply": "Place of supply",
+    "date": "Bill date",
+    "number": "Number",
+    "numberOnPosting": "Assigned on posting",
+    "voucher": "What will be posted",
+    "side": "Dr/Cr",
+    "ledger": "Ledger",
+    "amount": "Amount",
+    "submitInstead": "Submit for review",
+    "confirm": "Post bill"
+  },
+  "cancel": {
+    "title": "Cancel this bill?",
+    "body": "Bill {{number}} stays in your register as cancelled. Its entry in the books is reversed and the stock it brought in goes out again. This cannot be undone.",
+    "reason": "Reason for cancelling",
+    "confirm": "Cancel bill",
+    "consequences": {
+      "purchase_bill": "The bill is cancelled, its entry in the books is reversed and the stock it brought in goes out again.",
+      "purchase_order": "The order is cancelled and can no longer be billed.",
+      "debit_note": "The debit note is cancelled and its entry in the books is reversed.",
+      "register": "The number stays in your register as cancelled. This cannot be undone."
+    }
+  },
+  "discard": {
+    "title": "Discard this draft?",
+    "body": "The draft is removed and no number is used.",
+    "confirm": "Discard draft",
+    "consequences": {
+      "removed": "The draft and everything entered on it is removed.",
+      "number": "No document number is used."
+    }
+  },
+  "toast": {
+    "posted": "Bill {{number}} posted",
+    "cancelled": "Bill cancelled",
+    "discarded": "Draft discarded",
+    "saved": "Bill saved",
+    "submitted": "Submitted to {{reviewer}} — numbered on approval",
+    "submittedNumbered": "Submitted to {{reviewer}} as {{number}}",
+    "stale": "This bill was changed by someone else. It has been reloaded."
+  },
+  "bill": {
+    "type": "Bill",
+    "back": "Back to bills",
+    "backToDocument": "Back to the bill",
+    "what": "bill",
+    "postedAs": "Bill posted as {{number}}.",
+    "submittedAs": "Submitted to {{reviewer}} as {{number}}.",
+    "draftSaved": "Draft saved. Review it, then post or submit it.",
+    "edited": "Changes saved.",
+    "cancelled": {
+      "title": "This bill is cancelled",
+      "body": "Reason: {{reason}}. The number stays in your register."
+    },
+    "discarded": "This draft was discarded.",
+    "gstin": "GSTIN {{gstin}}",
+    "yes": "Yes",
+    "no": "No",
+    "regime": {
+      "intra": "Same state (CGST + SGST)",
+      "inter": "Inter-state (IGST)"
+    },
+    "field": {
+      "status": "Status",
+      "number": "Number",
+      "supplier": "Supplier",
+      "supplierBillNumber": "Supplier bill no.",
+      "supplierBillDate": "Supplier bill date",
+      "date": "Bill date (books)",
+      "dueDate": "Due date",
+      "placeOfSupply": "Place of supply",
+      "pricesIncludeTax": "Prices include tax",
+      "supplierBillTotal": "Total on supplier's bill",
+      "purchaseLedger": "Purchase ledger",
+      "godown": "Godown",
+      "createdBy": "Created by",
+      "issuedAt": "Submitted or posted at"
+    },
+    "lines": {
+      "caption": "Items on this bill"
+    },
+    "links": {
+      "voucher": "Voucher",
+      "source": {
+        "purchase_order": "From purchase order",
+        "purchase_bill": "From bill",
+        "debit_note": "From debit note"
+      },
+      "target": {
+        "purchase_order": "Purchase order",
+        "purchase_bill": "Bill",
+        "debit_note": "Debit note"
+      }
+    }
+  },
+  "shortcuts": {
+    "title": "Keyboard shortcuts",
+    "body": "Enter a bill without the mouse.",
+    "item": {
+      "moveCell": {
+        "keys": "Tab",
+        "label": "Move to the next field"
+      },
+      "enter": {
+        "keys": "Enter",
+        "label": "Move along the line"
+      },
+      "addLine": {
+        "keys": "Enter on the last field",
+        "label": "Add a new line"
+      },
+      "removeLine": {
+        "keys": "Alt + Backspace",
+        "label": "Remove the current line"
+      },
+      "saveDraft": {
+        "keys": "Ctrl/Cmd + Enter",
+        "label": "Save the draft"
+      },
+      "help": {
+        "keys": "?",
+        "label": "Show this list"
+      }
+    }
+  },
+  "attachments": {
+    "title": "Attachments",
+    "section": "Attachments ({{count}})",
+    "empty": "No files attached yet.",
+    "what": "attachments",
+    "list": "Attached files",
+    "uploadedBy": "{{name}}, {{date}}",
+    "size": {
+      "kb": "{{value}} KB",
+      "mb": "{{value}} MB",
+      "b": "{{value}} B"
+    },
+    "preview": {
+      "title": "Preview",
+      "of": "Preview of {{name}}",
+      "loading": "Loading preview…",
+      "failed": "The preview could not be loaded.",
+      "none": "Select a file to preview it.",
+      "open": "Preview {{name}}"
+    },
+    "download": "Download",
+    "downloadFailed": "The file could not be downloaded.",
+    "delete": {
+      "action": "Remove",
+      "aria": "Remove {{name}}",
+      "title": "Remove this file?",
+      "body": "{{name}} will be removed from this document. This can only be done while it is a draft.",
+      "confirm": "Remove file",
+      "done": "File removed."
+    },
+    "upload": {
+      "dropTitle": "Drop files or browse",
+      "dropHint": "PDF, JPEG, PNG or WebP, up to {{maxMb}} MB each, {{max}} files per document.",
+      "choose": "Choose files",
+      "takePhoto": "Take photo",
+      "uploading": "Uploading {{name}} ({{current}} of {{total}})",
+      "done_one": "{{count}} file attached.",
+      "done_other": "{{count}} files attached.",
+      "zone": "Attach files"
+    },
+    "error": {
+      "type": "{{name}}: only PDF, JPEG, PNG or WebP files can be attached.",
+      "tooLarge": "{{name}}: larger than {{maxMb}} MB.",
+      "limit": "{{name}}: a document can hold at most {{max}} files.",
+      "failed": "{{name}}: {{reason}}"
+    },
+    "createHint": "Save the draft to attach files."
+  },
+  "order": {
+    "type": "Purchase order",
+    "back": "Back to purchase orders",
+    "backToDocument": "Back to the order",
+    "what": "purchase order",
+    "list": {
+      "new": "New purchase order",
+      "searchPlaceholder": "Search order number or supplier",
+      "what": "purchase orders",
+      "col": {
+        "expectedDate": "Expected on",
+        "billing": "Billing"
+      },
+      "filter": {
+        "billing": "Billing",
+        "allBilling": "Any billing status"
+      },
+      "empty": {
+        "title": "No purchase orders yet",
+        "body": "Raise an order before you buy and see how much of it has been billed.",
+        "noMatch": "No purchase orders match",
+        "noMatchBody": "Try changing or clearing the filters."
+      }
+    },
+    "entry": {
+      "title": {
+        "new": "New purchase order",
+        "edit": "Edit purchase order"
+      },
+      "description": {
+        "new": "Pick the supplier, the items and the date you expect them. Issue the order to give it a number.",
+        "edit": "Change the order, then save it."
+      },
+      "date": "Order date",
+      "expectedDate": "Expected on",
+      "terms": "Terms",
+      "termsHint": "Delivery and payment terms shown to the supplier.",
+      "saveAndIssue": "Save and issue",
+      "grid": "Order lines",
+      "section": {
+        "supplier": "Supplier and order details"
+      }
+    },
+    "field": {
+      "date": "Order date",
+      "expectedDate": "Expected on",
+      "terms": "Terms",
+      "closedAt": "Closed on",
+      "closeReason": "Closing reason",
+      "issuedAt": "Issued or submitted at"
+    },
+    "grid": {
+      "billed": "Billed",
+      "remaining": "Remaining"
+    },
+    "actions": {
+      "issue": "Issue",
+      "close": "Close order",
+      "reopen": "Reopen",
+      "cancel": "Cancel order",
+      "createBill": "Create bill"
+    },
+    "createBillClosed": "A closed order cannot be billed. Reopen it first.",
+    "createBillFullyBilled": "This order is fully billed.",
+    "banner": {
+      "issued": "Purchase order {{number}} issued.",
+      "saved": "Draft saved. Review it, then issue or submit it.",
+      "edited": "Changes saved.",
+      "cancelled": {
+        "title": "This order is cancelled",
+        "body": "Reason: {{reason}}. The number stays in your register."
+      },
+      "closed": {
+        "title": "This order is closed",
+        "body": "No more bills can be made from it. Reopen it to bill the rest."
+      },
+      "closedReason": "Reason: {{reason}}"
+    },
+    "toast": {
+      "issued": "Purchase order {{number}} issued",
+      "closed": "Order closed",
+      "reopened": "Order reopened",
+      "cancelled": "Order cancelled",
+      "saved": "Order saved"
+    },
+    "issue": {
+      "title": "Issue this purchase order?",
+      "warning": "The order gets its number. Issued orders cannot be edited: cancel and re-issue instead.",
+      "reviewTitle": "This order needs review first",
+      "reviewBody": "Review is switched on for purchase orders, so it cannot be issued directly. Submit it for review instead.",
+      "supplier": "Supplier",
+      "date": "Order date",
+      "number": "Number",
+      "numberOnIssue": "Assigned on issue",
+      "confirm": "Issue order",
+      "submitInstead": "Submit for review"
+    },
+    "close": {
+      "title": "Close this order?",
+      "body": "Order {{number}} will not be billed any further. You can reopen it later.",
+      "reason": "Reason (optional)",
+      "confirm": "Close order"
+    },
+    "cancel": {
+      "title": "Cancel this order?",
+      "body": "Order {{number}} stays in your register as cancelled. This cannot be undone.",
+      "reason": "Reason for cancelling",
+      "confirm": "Cancel order"
+    },
+    "discard": {
+      "title": "Discard this draft?",
+      "body": "The draft is removed and no number is used.",
+      "confirm": "Discard draft"
+    },
+    "billedLine": "Billed {{billed}} of {{ordered}}",
+    "inDraft": "({{quantity}} in draft)"
+  },
+  "convert": {
+    "fromOrders": "Bill from orders",
+    "createBill": "Create bill",
+    "title": "Bill from purchase orders",
+    "description": "Pick a supplier, choose the orders the supplier's bill covers and confirm the quantities. A bill draft is created for you to finish.",
+    "supplier": "Supplier",
+    "pickSupplier": "Choose a supplier",
+    "loading": "Loading the supplier's open orders",
+    "none": "This supplier has no open purchase orders.",
+    "orders": "Open orders",
+    "orderRow": "{{number}} · {{date}}",
+    "remainingLines": "{{count}} lines with quantity left",
+    "placeOfSupply": "Place of supply {{state}}",
+    "mixedPos": "Orders with a different place of supply cannot be billed together.",
+    "next": "Next",
+    "back": "Back",
+    "linesTitle": "Quantities to bill",
+    "linesBody": "The remaining quantity is filled in. Change it to match the supplier's bill, or set 0 to leave a line out.",
+    "col": {
+      "order": "Order",
+      "line": "Line",
+      "item": "Item",
+      "ordered": "Ordered",
+      "remaining": "Remaining",
+      "quantity": "Bill now"
+    },
+    "quantityOf": "Quantity to bill, line {{n}} of {{order}}",
+    "selectOrder": "Select order {{number}}",
+    "nothingToBill": "Choose at least one line with a quantity above zero.",
+    "invalidQuantity": "Enter a quantity such as 6 or 2.5.",
+    "submit": "Create bill draft",
+    "created": "Bill draft created from the order",
+    "createdMany": "Bill draft created from {{count}} orders",
+    "createOne": "Bill the remaining quantity of order {{number}}, or choose how much below.",
+    "partialBody": "Choose how much of order {{number}} the supplier has billed. The rest stays open on the order.",
+    "feature": "Purchase orders are turned off for your company."
+  },
+  "debitNote": {
+    "type": "Debit note",
+    "what": "debit note",
+    "back": "Back to debit notes",
+    "backToDocument": "Back to the debit note",
+    "title": {
+      "edit": "Edit debit note"
+    },
+    "description": {
+      "return": "Goods going back to the supplier. Set the quantity returned for each line.",
+      "adjustment": "A value adjustment, such as a discount the supplier allowed. Pick bill lines and the taxable amount to debit."
+    },
+    "field": {
+      "bill": "Original bill",
+      "kind": "Kind",
+      "date": "Debit note date",
+      "reason": "Reason"
+    },
+    "reasonPlaceholder": "Why is this being debited?",
+    "reload": "Reload the debit note",
+    "loadingBill": "Loading the original bill",
+    "exceeds": "More than what is left on the bill ({{remaining}}).",
+    "atMost": "At most {{remaining}}",
+    "liveHint": "Figures update as you type. The saved figures are the ones that count.",
+    "grid": {
+      "returnLabel": "Items returned",
+      "adjustmentLabel": "Value adjustments",
+      "billed": "Billed",
+      "returned": "Already returned",
+      "debited": "Debited",
+      "remaining": "Remaining",
+      "returnQty": "Return qty",
+      "returnQtyOf": "Return quantity, line {{n}}",
+      "lineN": "Line {{n}}",
+      "godownDefault": "Bill godown",
+      "returnHint": "Leave a line empty or at 0 to keep it out of the return. You cannot return more than Remaining.",
+      "itcReversed": "Credit reversed",
+      "valueLine": "Value adjustment",
+      "billLine": "Bill line",
+      "leftToDebit": "Left to debit",
+      "adjustAmount": "Taxable amount",
+      "adjustAmountOf": "Taxable amount to debit, row {{n}}",
+      "billLineOf": "Bill line, row {{n}}",
+      "pickLine": "Choose a bill line",
+      "noLines": "No lines on the bill",
+      "leftHint": "{{amount}} left",
+      "addLine": "Add line",
+      "removeLine": "Remove row {{n}}"
+    },
+    "totals": {
+      "rcmTax": "Reverse-charge tax reversed",
+      "itc": "Input tax credit reversed",
+      "costTax": "Tax taken out of cost",
+      "grandTotal": "Recoverable from supplier",
+      "empty": "Totals appear once a line has a quantity or an amount."
+    },
+    "create": {
+      "button": "Create debit note",
+      "title": "Create a debit note",
+      "body": "A debit note takes back part of this bill, with the same tax, credit and reverse-charge treatment. Choose what it is for.",
+      "kindLabel": "Kind of debit note",
+      "return": "Goods return",
+      "returnHelp": "Goods go back to the supplier and leave your stock.",
+      "adjustment": "Value adjustment",
+      "adjustmentHelp": "The supplier allowed a discount or corrected a price. No stock moves.",
+      "confirm": "Create draft",
+      "nothingLeft": "Everything on this bill has already been returned."
+    },
+    "list": {
+      "searchPlaceholder": "Search debit note number or supplier",
+      "what": "debit notes",
+      "filter": {
+        "kind": "Kind",
+        "allKinds": "Any kind"
+      },
+      "empty": {
+        "title": "No debit notes yet",
+        "body": "Open a posted bill and choose Create debit note to return goods or record a supplier discount.",
+        "noMatch": "No debit notes match"
+      }
+    },
+    "actions": {
+      "cancel": "Cancel debit note"
+    },
+    "banner": {
+      "created": "Draft created. Set what is being debited, then post or submit it.",
+      "postedAs": "Debit note posted as {{number}}.",
+      "cancelled": {
+        "title": "This debit note is cancelled",
+        "body": "Reason: {{reason}}. The number stays in your register."
+      },
+      "zeroTotal": "This debit note can't be posted yet. Add an amount on at least one line."
+    },
+    "post": {
+      "title": "Post this debit note?",
+      "warning": "This reverses the purchase in your books, gives back the input tax credit and, for a return, takes the stock out. A posted debit note cannot be edited. Cancel it instead.",
+      "reviewTitle": "This debit note needs review first",
+      "reviewBody": "Review is switched on for debit notes, so it cannot be posted directly. Submit it for review instead.",
+      "stockOut": "Stock going out",
+      "confirm": "Post debit note"
+    },
+    "cancel": {
+      "title": "Cancel this debit note?",
+      "body": "Debit note {{number}} stays in your register as cancelled. Its entry in the books is reversed and any stock it took out comes back. This cannot be undone."
+    },
+    "toast": {
+      "saved": "Debit note saved",
+      "posted": "Debit note {{number}} posted",
+      "cancelled": "Debit note cancelled",
+      "stale": "This debit note was changed by someone else. It has been reloaded."
+    },
+    "lines": {
+      "caption": "Items on this debit note"
+    },
+    "section": {
+      "bill": "Supplier and bill details",
+      "items": "Items",
+      "notes": "Notes"
+    }
+  },
+  "print": {
+    "menu": "Print",
+    "menuLabel": "Print, preview or download",
+    "preview": "Preview",
+    "download": "Download",
+    "print": "Print",
+    "dialogTitle": "PDF preview · {{number}}",
+    "dialogDescription": "Preview of the document as it will print.",
+    "frameTitle": "PDF of {{number}}",
+    "loading": "Preparing the PDF…",
+    "unavailable": "The PDF could not be produced right now. Try again in a moment.",
+    "rowLabel": "Print options for {{number}}",
+    "toast": {
+      "downloaded": "PDF downloaded.",
+      "popupBlocked": "Your browser blocked the print tab. Allow pop-ups and try again."
+    }
+  },
+  "summary": {
+    "supplier": "Supplier",
+    "amount": "Amount payable",
+    "orderValue": "Order value",
+    "recoverable": "Recoverable from supplier",
+    "balanceDue": "Balance due",
+    "itc": "Input tax credit",
+    "itcReversed": "Credit reversed",
+    "details": "Details",
+    "items": "Items",
+    "notes": "Notes"
+  },
+  "dependents": {
+    "more": "and {{count}} more"
+  }
+}

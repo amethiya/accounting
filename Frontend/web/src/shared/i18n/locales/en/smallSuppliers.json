@@ -1,0 +1,88 @@
+{
+  "rule": {
+    "title": "Pay micro and small suppliers within 15 days, or by the day you agreed in writing, up to 45 days",
+    "body": "If you pay later, the bill reduces your income tax only in the year you pay it, not in the year you bought. Medium businesses and shops that buy and resell are outside this rule. Please check special cases with your chartered accountant."
+  },
+  "summary": {
+    "late": "Past the last day",
+    "soon": "Due in 7 days",
+    "yearEnd": "To pay before {{date}}",
+    "notAsked": "Suppliers not asked yet",
+    "bills_one": "{{count}} bill",
+    "bills_other": "{{count}} bills",
+    "notAskedHint": "with unpaid bills"
+  },
+  "view": {
+    "label": "What to show",
+    "bills": "Bills to pay",
+    "suppliers": "Suppliers"
+  },
+  "show": {
+    "label": "Show",
+    "all": "All bills",
+    "late": "Past the last day",
+    "soon": "Due in 7 days"
+  },
+  "suppliersShow": {
+    "all": "All suppliers",
+    "covered": "Must be paid in time",
+    "not_asked": "Not asked yet"
+  },
+  "size": {
+    "micro": "Micro business",
+    "small": "Small business",
+    "medium": "Medium business",
+    "none": "Not registered",
+    "unknown": "Not asked yet"
+  },
+  "field": {
+    "supplier": "Supplier",
+    "number": "Bill number",
+    "billDate": "Bill date",
+    "countedFrom": "Counted from",
+    "payBy": "Pay by",
+    "left": "Time left",
+    "balance": "Unpaid",
+    "size": "Registered as",
+    "udyamNumber": "Udyam registration number",
+    "isTrader": "Only buys and resells goods (a trader)",
+    "agreedDays": "Days to pay, agreed in writing",
+    "daysAllowed": "Days allowed",
+    "checkedOn": "Certificate checked on",
+    "acceptedOn": "Goods or services accepted on",
+    "action": "Action"
+  },
+  "left": {
+    "late_one": "{{count}} day late",
+    "late_other": "{{count}} days late",
+    "today": "Last day today",
+    "left_one": "{{count}} day left",
+    "left_other": "{{count}} days left"
+  },
+  "days_one": "{{count}} day",
+  "days_other": "{{count}} days",
+  "notCovered": "No limit",
+  "hint": {
+    "udyamNumber": "From the supplier's Udyam certificate, for example UDYAM-MH-18-0012345.",
+    "isTrader": "Traders are registered too, but this rule does not cover them.",
+    "agreedDays": "Leave blank if nothing is agreed in writing: 15 days then apply. More than 45 is counted as 45.",
+    "acceptedOn": "Leave blank to count from the bill date."
+  },
+  "bills": {
+    "what": "Bills of small suppliers",
+    "search": "Search by supplier or bill number",
+    "emptyTitle": "No bills to show",
+    "emptyBody": "Bills appear here once you record which suppliers are micro or small businesses.",
+    "emptyAction": "Record suppliers",
+    "change": "Change start day",
+    "changeTitle": "When were the goods or services accepted?",
+    "changeBody": "Bill {{number}} of {{supplier}}"
+  },
+  "suppliers": {
+    "what": "Suppliers",
+    "search": "Search by supplier or registration number",
+    "emptyTitle": "No suppliers to show",
+    "edit": "Record details",
+    "editTitle": "Is this supplier a small business?"
+  }
+}

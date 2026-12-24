@@ -1,0 +1,72 @@
+{
+  "rows": [
+    {
+      "date": "2026-04-01",
+      "narration": "UPI/DR/451203998812/SHREE TRADERS/HDFC/paid for stock",
+      "reference": "451203998812",
+      "debit": "18500.00",
+      "credit": null,
+      "balance": "81500.00",
+      "confidence": 1.0,
+      "page": 1,
+      "channel": "upi",
+      "counterpartyName": "SHREE TRADERS",
+      "counterpartyVpa": null,
+      "sourceRow": null
+    },
+    {
+      "date": "2026-04-03",
+      "narration": "NEFT CR-ICIC0000104-VIKRAM ENTERPRISE-INV 0042",
+      "reference": "ICICN52260403119",
+      "debit": null,
+      "credit": "42000.00",
+      "balance": "123500.00",
+      "confidence": 1.0,
+      "page": 1,
+      "channel": "neft",
+      "counterpartyName": "VIKRAM ENTERPRISE",
+      "counterpartyVpa": null,
+      "sourceRow": null
+    },
+    {
+      "date": "2026-04-10",
+      "narration": "RTGS CR-SBIN0000123- KRISHNA STEELS PVT LTD- SBINR520260403 12345",
+      "reference": "SBINR52026040312345",
+      "debit": null,
+      "credit": "250000.50",
+      "balance": "373500.50",
+      "confidence": 0.95,
+      "page": 1,
+      "channel": "rtgs",
+      "counterpartyName": "KRISHNA STEELS PVT LTD",
+      "counterpartyVpa": null,
+      "sourceRow": null
+    },
+    {
+      "date": "2026-04-13",
+      "narration": "UPI/CR/412398765432/9876543210@ybl/Payment",
+      "reference": "412398765432",
+      "debit": null,
+      "credit": "500.00",
+      "balance": "374000.50",
+      "confidence": 1.0,
+      "page": 1,
+      "channel": "upi",
+      "counterpartyName": null,
+      "counterpartyVpa": "9876543210@ybl",
+      "sourceRow": null
+    }
+  ],
+  "meta": {
+    "bankDetected": "SYNB",
+    "pageCount": 1,
+    "parserUsed": "digital_pdf:generic",
+    "warnings": [],
+    "openingBalance": null,
+    "closingBalance": null,
+    "periodFrom": "2026-04-01",
+    "periodTo": "2026-04-30",
+    "accountNumber": "XXXXXX1234",
+    "appliedMapping": null
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "title": "Roles",
+  "companyDescription": "What each role lets people do, and roles you make yourself.",
+  "firmDescription": "What each role lets your team do, and roles you make yourself.",
+  "what": "the roles",
+  "new": "New role",
+  "copy": "Copy",
+  "view": "See what it allows",
+  "notOffered": "Not offered any more",
+  "basedOn": "Copied from {{name}}",
+  "people_one": "{{count}} person has this role",
+  "people_other": "{{count}} people have this role",
+  "own": {
+    "title": "Your roles"
+  },
+  "builtIn": {
+    "title": "Ready-made roles",
+    "body": "These can't be changed. Copy one to make your own version."
+  },
+  "empty": {
+    "title": "No roles of your own yet",
+    "body": "Copy a ready-made role and take away or add what you need."
+  },
+  "locked": {
+    "title": "Your plan doesn't include making roles",
+    "body": "Roles you already made keep working, and you can delete them. To add or change roles, upgrade your plan."
+  },
+  "managedByClient": {
+    "title": "The company manages its own roles",
+    "body": "You work in these books through your firm. Only the company can change its roles."
+  },
+  "form": {
+    "create": "New role",
+    "edit": "Change role",
+    "startFrom": "Start from",
+    "startFromHint": "Its ticks are copied below. You can change them.",
+    "empty": "An empty role",
+    "copyName": "{{name}} (copy)",
+    "leftOut": "Some rights of this role are left out, because you don't have them yourself.",
+    "name": "Name",
+    "namePlaceholder": "For example, Shop cashier",
+    "nameRequired": "Give the role a name.",
+    "description": "Description",
+    "permissions": "What people with this role can do",
+    "permissionsHint": "You can only give rights that you have yourself.",
+    "permissionsRequired": "Tick at least one thing.",
+    "tickRow": "Tick all",
+    "clearRow": "Clear",
+    "firmWideHint": "Add here lets a person add client companies, and also see every client of the firm.",
+    "inUse_one": "{{count}} person has this role. Changes reach them as soon as you save.",
+    "inUse_other": "{{count}} people have this role. Changes reach them as soon as you save."
+  },
+  "delete": {
+    "action": "Delete",
+    "title": "Delete the role {{name}}?",
+    "body": "It goes for good. A role that someone has can't be deleted."
+  },
+  "toast": {
+    "created": "Role added",
+    "updated": "Role saved",
+    "deleted": "Role deleted"
+  },
+  "area": {
+    "trade": "Sales, purchases and stock",
+    "money": "Bank and loans",
+    "books": "Books and reports",
+    "tax": "Tax",
+    "work": "Work and staff",
+    "setup": "Company set-up"
+  },
+  "action": {
+    "view": "See",
+    "create": "Add",
+    "edit": "Change",
+    "delete": "Delete",
+    "approve": "Approve",
+    "export": "Download",
+    "print": "Print",
+    "share": "Share"
+  },
+  "module": {
+    "masters": "Customers, suppliers, items and ledgers",
+    "sales": "Sales",
+    "purchase": "Purchases",
+    "expenses": "Expenses",
+    "inventory": "Stock",
+    "crm": "Leads",
+    "procurement": "Purchase requests",
+    "pos": "Shop counter",
+    "banking": "Receipts, payments and bank",
+    "statement": "Bank statements",
+    "loans": "Loans",
+    "multicurrency": "Foreign currency",
+    "accounting": "Accounting entries",
+    "reports": "Financial reports",
+    "budgets": "Budgets",
+    "fixedassets": "Fixed assets",
+    "imports": "Bringing data in",
+    "exports": "Taking data out",
+    "gst": "GST",
+    "tds": "TDS and TCS",
+    "einvoice": "E-invoices",
+    "ewaybill": "E-way bills",
+    "tasks": "Tasks and requests",
+    "projects": "Projects",
+    "manufacturing": "Manufacturing",
+    "payroll": "Payroll",
+    "company": "Company profile",
+    "users": "Users",
+    "roles": "Roles",
+    "settings": "Settings",
+    "branding": "Branding",
+    "plans": "Plans and billing",
+    "audit": "Audit log",
+    "portal": "Customer papers"
+  }
+}

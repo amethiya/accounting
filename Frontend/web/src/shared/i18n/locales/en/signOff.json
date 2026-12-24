@@ -1,0 +1,151 @@
+{
+  "title": "Sign-off",
+  "what": "the sign-offs",
+  "back": "Back to sign-off",
+  "notFound": "This sign-off was not found",
+  "description": {
+    "accountant": "Send the final figures to your customer, and file only after they approve.",
+    "customer": "Read the final figures from your accountant and approve them before they are filed."
+  },
+  "subject": {
+    "year_accounts": "Accounts of {{period}}",
+    "gstr1": "GSTR-1, {{period}}",
+    "gstr3b": "GSTR-3B, {{period}}"
+  },
+  "kind": {
+    "year_accounts": "Accounts of a year",
+    "gstr1": "GSTR-1",
+    "gstr3b": "GSTR-3B"
+  },
+  "status": {
+    "waiting": "Waiting for an answer",
+    "approved": "Approved",
+    "changes_asked": "Changes asked for",
+    "cancelled": "Taken back",
+    "outdated": "Figures changed"
+  },
+  "tile": {
+    "waiting": "Not answered yet",
+    "approved": "Ready to file",
+    "changes_asked": "Something is wrong",
+    "outdated": "Send the new figures"
+  },
+  "column": {
+    "customer": "Customer",
+    "what": "Figures",
+    "status": "Status",
+    "sent": "Sent on",
+    "due": "Answer by",
+    "answer": "Answer",
+    "line": "Line",
+    "amount": "Amount"
+  },
+  "answered": "{{name}}, {{date}}",
+  "search": "Search by customer name",
+  "all": "All",
+  "count_one": "{{count}} sign-off",
+  "count_other": "{{count}} sign-offs",
+  "empty": "Nothing sent for approval yet",
+  "emptyFiltered": "Nothing matches these filters",
+  "emptyHint": {
+    "accountant": "When a year or a GST return is ready, send its figures to the customer. The app keeps who approved them and when.",
+    "customer": "When your accountant has the final figures ready, they appear here for you to approve."
+  },
+  "from": "From {{firm}}",
+  "sentBy": "Sent by {{name}} on {{when}}",
+  "covers": "Covers {{from}} to {{to}}",
+  "answerBy": "Please answer by {{date}}",
+  "section": {
+    "income": "What you earned",
+    "costs": "What you spent",
+    "owns": "What the business owns",
+    "owes": "What the business owes, and your own money in it",
+    "taxOnSales": "Tax on sales",
+    "taxDue": "Tax due",
+    "credit": "Tax credit used",
+    "toPay": "Tax to pay in cash"
+  },
+  "row": {
+    "income": "Total income",
+    "costs": "Total expenses",
+    "profit": "Profit or loss for the year",
+    "owns": "Total of what the business owns",
+    "total": "Total",
+    "taxableSales": "Sales before tax",
+    "taxOnSales": "Tax on sales",
+    "taxDue": "Tax due",
+    "credit": "Tax credit used",
+    "toPay": "Tax to pay in cash",
+    "igst": "IGST",
+    "cgst": "CGST",
+    "sgst": "SGST",
+    "cess": "Cess",
+    "openingStock": "Opening stock",
+    "closingStock": "Closing stock",
+    "profitLossAccount": "Profit and loss account",
+    "profitLossPriorYears": "Profit of earlier years",
+    "profitLossCurrentPeriod": "Profit of this year",
+    "profitLossTransferred": "Moved to capital",
+    "openingDifference": "Difference in opening balances"
+  },
+  "outcome": {
+    "approved": "Approved by {{name}} on {{when}}",
+    "approvedHint": "If any of these figures change, this approval no longer counts and new figures must be approved.",
+    "changes_asked": "{{name}} asked for changes on {{when}}",
+    "outdated": "The figures changed after these were sent, so they can no longer be approved",
+    "void": "Approved by {{name}} on {{when}}, but the figures changed afterwards, so this approval no longer counts",
+    "outdatedHint": "The accountant needs to send the new figures. The ones below are kept as they were.",
+    "cancelled": "The accountant took this back on {{ended}}"
+  },
+  "decide": {
+    "title": "Your answer",
+    "description": "Your name, the date and the time are kept with your approval.",
+    "checked": "I have read these figures and they are correct as far as I know.",
+    "approve": "Approve these figures",
+    "wrong": "Something is wrong",
+    "approved": "Approved. Your accountant is told."
+  },
+  "changes": {
+    "title": "What is wrong?",
+    "description": "{{firm}} sees this and sends you new figures.",
+    "label": "What should be changed",
+    "submit": "Send to the accountant",
+    "done": "Your accountant is told"
+  },
+  "cancel": {
+    "open": "Take back",
+    "title": "Take these figures back?",
+    "description": "The customer can no longer approve them. You can send figures again at any time.",
+    "keep": "Keep",
+    "done": "Taken back"
+  },
+  "ask": {
+    "open": "Send figures for approval",
+    "again": "Send the figures again",
+    "title": "Send figures for approval",
+    "titleFor": "Send figures to {{name}} for approval",
+    "description": "The customer reads them, and approves or says what is wrong.",
+    "customer": "Customer",
+    "customerPlaceholder": "Search by name",
+    "customerEmpty": "No customer found",
+    "what": "What should be approved?",
+    "year": "Year",
+    "period": "Period",
+    "noYear": "No year has ended yet.",
+    "noGst": "This customer has no GST number, so there is no return to approve.",
+    "preview": "The figures now",
+    "previewHint": "The customer also sees every line behind them. If the books change later, the approval no longer counts.",
+    "message": "Message",
+    "messageHint": "Anything the customer should know. You can leave this empty.",
+    "dueOn": "Answer by",
+    "dueOnHint": "The customer is reminded on this day.",
+    "submit": "Send",
+    "done": "Sent to {{name}}"
+  },
+  "home": {
+    "title_one": "Figures to approve",
+    "title_other": "{{count}} sets of figures to approve",
+    "description": "Your accountant needs your yes before filing.",
+    "open": "Read and approve"
+  }
+}

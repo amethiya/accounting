@@ -1,0 +1,154 @@
+{
+  "title": "Alerts",
+  "description": "What needs your attention, from every company you work in.",
+  "bell": {
+    "open": "Alerts",
+    "unread_one": "Alerts, {{count}} unread",
+    "unread_other": "Alerts, {{count}} unread",
+    "seeAll": "See all alerts"
+  },
+  "markAllRead": "Mark all as read",
+  "settings": "Choose alerts",
+  "unreadMark": "Unread",
+  "filter": {
+    "label": "Show",
+    "all": "All",
+    "unread": "Unread"
+  },
+  "empty": {
+    "title": "No alerts yet",
+    "description": "We will tell you here when something is due, needs your review or is sent back to you."
+  },
+  "emptyUnread": {
+    "title": "You are all caught up",
+    "description": "There are no unread alerts."
+  },
+  "loadMore": "Load more",
+  "openFailed": "This alert could not be opened",
+  "preferences": {
+    "title": "Choose alerts",
+    "description": "These choices are yours alone and apply to every company you work in.",
+    "topic": "Tell me when",
+    "inApp": "In the app",
+    "email": "By email",
+    "save": "Save",
+    "saved": "Your alert choices are saved",
+    "topics": {
+      "review_waiting": {
+        "label": "Something needs my review",
+        "hint": "A document is waiting for you to approve or send back."
+      },
+      "review_returned": {
+        "label": "My work is sent back",
+        "hint": "A reviewer returned your document for changes."
+      },
+      "review_approved": {
+        "label": "My work is approved or changed",
+        "hint": "A reviewer approved or edited your document."
+      },
+      "review_comment": {
+        "label": "Someone comments",
+        "hint": "There is a new comment on a document you are working on."
+      },
+      "request_new": {
+        "label": "A new request arrives",
+        "hint": "A question or a request for documents is waiting for your side."
+      },
+      "request_reply": {
+        "label": "A request moves on",
+        "hint": "Someone replied to, resolved or cancelled a request."
+      },
+      "due": {
+        "label": "Something is due",
+        "hint": "Monthly papers, requests, payment follow-ups, bills, unpaid invoices, GST returns, small suppliers' bills, tax notices and low cash. Checked every morning."
+      },
+      "papers_new": {
+        "label": "A customer sends papers",
+        "hint": "New bills, statements or documents are waiting in your papers inbox."
+      },
+      "papers_resend": {
+        "label": "A paper is needed again",
+        "hint": "Your accountant could not use a paper you sent."
+      },
+      "sign_off": {
+        "label": "Figures are sent for approval or answered",
+        "hint": "The final accounts or a GST return is waiting, was approved, or changed after it was approved."
+      }
+    }
+  },
+  "document": {
+    "manual_voucher": "Voucher",
+    "statement_batch": "Statement posting",
+    "sales_invoice": "Sales invoice",
+    "credit_note": "Credit note",
+    "quotation": "Quotation",
+    "sales_order": "Sales order",
+    "delivery_challan": "Delivery challan",
+    "purchase_order": "Purchase order",
+    "purchase_bill": "Purchase bill",
+    "debit_note": "Debit note",
+    "expense": "Expense",
+    "stock_transfer": "Stock transfer",
+    "stock_adjustment": "Stock adjustment",
+    "receipt": "Receipt",
+    "payment": "Payment",
+    "contra": "Contra entry",
+    "other": "Document",
+    "proforma_invoice": "Proforma invoice"
+  },
+  "text": {
+    "review_submitted": "{{document}} is waiting for your review",
+    "review_returned": "{{document}} was sent back to you for changes",
+    "review_approved": "{{document}} was approved",
+    "review_edited": "{{document}} was changed by the reviewer",
+    "review_commented": "New comment on {{document}}",
+    "request_raised": "New request {{ref}}: {{title}}",
+    "request_reopened": "Request {{ref}} was reopened: {{title}}",
+    "request_replied": "New reply on {{ref}}: {{title}}",
+    "request_resolved": "Request {{ref}} was resolved: {{title}}",
+    "request_cancelled": "Request {{ref}} was cancelled: {{title}}",
+    "request_due": "Request {{ref}} is due on {{dueOn}}: {{title}}",
+    "follow_up_due": "Payment follow-up with {{party}} is due on {{dueOn}}",
+    "bills_to_pay_one": "{{count}} bill is due for payment on {{dueOn}}",
+    "bills_to_pay_other": "{{count}} bills are due for payment on {{dueOn}}",
+    "payments_overdue_one": "{{count}} customer invoice was due on {{dueOn}} and is unpaid",
+    "payments_overdue_other": "{{count}} customer invoices were due on {{dueOn}} and are unpaid",
+    "gst_due": "{{returnType}} is due on {{dueOn}} and is not marked as filed",
+    "gst_overdue": "{{returnType}} was due on {{dueOn}} and is not marked as filed",
+    "practice_gst_due_one": "{{returnType}} is due on {{dueOn}}: {{count}} client is not marked as filed",
+    "practice_gst_due_other": "{{returnType}} is due on {{dueOn}}: {{count}} clients are not marked as filed",
+    "practice_gst_overdue_one": "{{returnType}} was due on {{dueOn}}: {{count}} client is not marked as filed",
+    "practice_gst_overdue_other": "{{returnType}} was due on {{dueOn}}: {{count}} clients are not marked as filed",
+    "papers_sent_one": "{{count}} new paper from your customer",
+    "papers_sent_other": "{{count}} new papers from your customer",
+    "papers_resend_one": "Your accountant asks you to send {{count}} paper again",
+    "papers_resend_other": "Your accountant asks you to send {{count}} papers again",
+    "small_supplier_due_one": "{{count}} bill of a small supplier must be paid by {{dueOn}}",
+    "small_supplier_due_other": "{{count}} bills of small suppliers must be paid by {{dueOn}}",
+    "small_supplier_late_one": "{{count}} bill of a small supplier had to be paid by {{dueOn}} and is unpaid",
+    "small_supplier_late_other": "{{count}} bills of small suppliers had to be paid by {{dueOn}} and are unpaid",
+    "notice_due": "Reply to tax notice {{ref}} by {{dueOn}}: {{title}}",
+    "notice_late": "The reply to tax notice {{ref}} was due on {{dueOn}}: {{title}}",
+    "cash_low": "Cash may go below your limit on {{dueOn}}",
+    "months_due_one": "Papers for {{period}}: {{count}} kind is still missing. Please send it by {{dueOn}}",
+    "months_due_other": "Papers for {{period}}: {{count}} kinds are still missing. Please send them by {{dueOn}}",
+    "months_late_one": "Papers for {{period}} are late: {{count}} kind is still missing. It was due on {{dueOn}}",
+    "months_late_other": "Papers for {{period}} are late: {{count}} kinds are still missing. They were due on {{dueOn}}",
+    "months_again": "Something is missing for {{period}}: {{paper}}. See what your accountant wrote",
+    "months_complete": "All papers for {{period}} are in",
+    "practice_months_late_one": "{{count}} customer is late with monthly papers",
+    "practice_months_late_other": "{{count}} customers are late with monthly papers",
+    "sign_off_asked": "Please check and approve: {{figures}}",
+    "sign_off_due": "Still waiting for your approval: {{figures}}",
+    "sign_off_approved": "Approved by your customer: {{figures}}",
+    "sign_off_changes": "Your customer asks for changes: {{figures}}",
+    "sign_off_outdated": "The figures changed, so the approval no longer counts: {{figures}}"
+  },
+  "paper": {
+    "sales_bill": "Sales bills",
+    "purchase_bill": "Purchase bills",
+    "expense": "Expense bills",
+    "bank_statement": "Bank statement"
+  },
+  "yearAccounts": "Accounts of the year {{period}}"
+}

@@ -1,0 +1,303 @@
+{
+  "what": "the settings",
+  "readOnly": "You can view these settings but not change them.",
+  "action": {
+    "save": "Save changes"
+  },
+  "toast": {
+    "saved": "Settings saved"
+  },
+  "conflict": {
+    "title": "Someone else changed these settings",
+    "description": "Reload to see the current values. Nothing you typed is saved until you save again.",
+    "reload": "Reload"
+  },
+  "documents": {
+    "title": "Documents and defaults",
+    "description": "How prices are entered and rounded on documents, and the default payment terms.",
+    "section": {
+      "pricing": "Pricing and rounding",
+      "terms": "Payment terms"
+    },
+    "taxInclusive": {
+      "label": "Prices are entered including tax",
+      "hint": "New documents treat item prices as tax-inclusive by default."
+    },
+    "roundOff": {
+      "label": "Round off totals to the nearest rupee",
+      "hint": "The difference posts to the round-off ledger below."
+    },
+    "roundOffLedger": {
+      "label": "Round-off ledger",
+      "hint": "Only active ledgers that are not party or tax ledgers can be used.",
+      "placeholder": "Search ledgers"
+    },
+    "paymentTerms": {
+      "label": "Default payment terms (days)",
+      "hint": "0 means due on the document date. A party's own credit days take precedence."
+    }
+  },
+  "print": {
+    "title": "प्रिंटिंग",
+    "description": "आपके दस्तावेज़ प्रिंट या PDF में कैसे दिखें।",
+    "counter": "{{used}} of {{max}} characters",
+    "section": {
+      "layout": "काग़ज़ और लोगो",
+      "payment": "भुगतान",
+      "text": "Terms and footer",
+      "review": "Review",
+      "design": "डिज़ाइन"
+    },
+    "paperSize": {
+      "label": "Paper size"
+    },
+    "showLogo": {
+      "label": "Show the company logo"
+    },
+    "showBankDetails": {
+      "label": "Show bank details"
+    },
+    "bankAccount": {
+      "label": "Bank account to show",
+      "first": "First active bank account"
+    },
+    "showSignature": {
+      "label": "Show a signature line"
+    },
+    "signatoryLabel": {
+      "label": "Signatory label",
+      "default": "Authorised signatory"
+    },
+    "terms": {
+      "label": "Terms and conditions"
+    },
+    "footer": {
+      "label": "Footer text"
+    },
+    "watermark": {
+      "label": "Mark documents pending review",
+      "hint": "A document submitted for review is legally issued once you hand it over, so this is off unless you want the mark."
+    },
+    "upiId": {
+      "placeholder": "yourshop@bank",
+      "label": "UPI ID",
+      "hint": "बिना भुगतान वाले इनवॉइस पर एक कोड छपेगा, जिसे स्कैन करके ग्राहक भुगतान कर सकते हैं। पैसा सीधे आपके बैंक खाते में जाता है। कोड न चाहिए तो खाली छोड़ें।",
+      "invalid": "yourshop@bank जैसी UPI ID लिखें।"
+    },
+    "design": {
+      "body": "चुनें कि इनवॉइस, कोटेशन, प्रोफॉर्मा और दूसरे बिक्री काग़ज़ कैसे दिखें। सहेजने से पहले झलक आपकी पसंद दिखाती है।",
+      "layout": "लेआउट",
+      "layouts": {
+        "classic": "क्लासिक",
+        "banner": "बैनर",
+        "boxed": "बॉक्स",
+        "minimal": "सादा"
+      },
+      "color": "रंग",
+      "appColor": "ऐप का रंग",
+      "ownColor": "अपना रंग",
+      "textSize": "अक्षरों का आकार",
+      "sizes": {
+        "small": "छोटा",
+        "normal": "सामान्य",
+        "large": "बड़ा"
+      },
+      "parts": "क्या छापें",
+      "partsHint": "GST कानून के लिए ज़रूरी जानकारी हमेशा छपती है, इसलिए वह यहाँ नहीं दिखती।",
+      "part": {
+        "companyContact": "आपका फ़ोन और ईमेल",
+        "companyPan": "आपका PAN",
+        "customerReference": "ग्राहक संदर्भ",
+        "itemDescription": "आइटम का विवरण",
+        "emptyDiscount": "छूट का कॉलम, छूट न होने पर भी",
+        "taxSummary": "कर सारांश तालिका",
+        "amountInWords": "रकम शब्दों में",
+        "notes": "टिप्पणियाँ",
+        "terms": "नियम और शर्तें"
+      },
+      "colors": {
+        "evergreen": "सदाबहार हरा",
+        "blue": "नीला",
+        "navy": "गहरा नीला",
+        "teal": "हरा-नीला",
+        "purple": "बैंगनी",
+        "plum": "जामुनी",
+        "brown": "भूरा",
+        "graphite": "स्लेटी"
+      }
+    },
+    "preview": {
+      "title": "झलक",
+      "body": "आपकी कंपनी की जानकारी के साथ नमूना इनवॉइस।",
+      "larger": "बड़ा देखें"
+    }
+  },
+  "review": {
+    "title": "Review",
+    "description": "Whether entries need review before they post, and by whom.",
+    "company": {
+      "heading": "Review policy for this company",
+      "label": "बहीखाते में जाने से पहले एंट्री कौन जाँचता है"
+    },
+    "option": {
+      "auto": {
+        "engaged": "Your accountant {{firm}} reviews entries.",
+        "selfManaged": "Off, no accountant engaged."
+      },
+      "practice": {
+        "firm": "Entries are reviewed by {{firm}} before they post.",
+        "noFirm": "Needs an engaged accountant."
+      },
+      "internal": "Someone else on your team approves each entry. Nobody approves their own entry.",
+      "none": "Approvers post directly. Other users still submit their entries."
+    },
+    "internalNote": "With internal approval, an entry needs a second person. Make sure at least two people can approve.",
+    "types": {
+      "heading": "Advanced: per document type",
+      "description": "Set a different policy for one kind of document. Inherit follows the company policy.",
+      "policyFor": "Policy for {{type}}",
+      "effective": "Currently applies",
+      "documentType": "Document type",
+      "policy": "Policy"
+    },
+    "inherit": "Inherit",
+    "effectiveValue": "{{policy}} ({{source}})",
+    "source": {
+      "override": "document type",
+      "company": "company",
+      "auto": "automatic"
+    },
+    "change": {
+      "company": "Company policy: {{from}} to {{to}}",
+      "type": "{{type}}: {{from}} to {{to}}"
+    },
+    "confirm": {
+      "title": "Change the review policy?",
+      "description": "This changes whether and by whom entries are reviewed before they post:",
+      "action": "Change policy"
+    }
+  },
+  "features": {
+    "title": "Features",
+    "description": "The optional features this company uses.",
+    "legend": "Optional features",
+    "defaultOn": "On by default",
+    "defaultOff": "Off by default"
+  },
+  "language": {
+    "title": "Language",
+    "description": "The language of this company's documents.",
+    "label": "Default language",
+    "hint": "Used for documents and for members who have not chosen their own language."
+  },
+  "numberSeries": {
+    "title": "Numbering",
+    "description": "How documents are numbered, with a preview of the next number.",
+    "what": "the number series",
+    "preview": "Next number",
+    "previewUnavailable": "Check the fields",
+    "tooLong": "Numbers could reach {{length}} characters. The limit is {{max}}.",
+    "gstHint": "GST documents are limited to {{max}} characters",
+    "fyPlaceholder": "YY-YY",
+    "templates": {
+      "heading": "Templates",
+      "description": "The prefix and padding used when a new financial year starts."
+    },
+    "years": {
+      "heading": "Financial year",
+      "description": "The prefix, padding and start number for one year.",
+      "pick": "Financial year",
+      "option": "FY {{label}}"
+    },
+    "closed": "This financial year is closed.",
+    "locked": "Numbers already issued this year: changes apply from next year via the template.",
+    "none": "None yet",
+    "field": {
+      "prefix": "Prefix",
+      "padWidth": "Digits",
+      "startValue": "Start number",
+      "next": "Next number",
+      "last": "Last number",
+      "issued": "Issued this year"
+    },
+    "series": {
+      "voucher_journal": "Journal voucher",
+      "voucher_payment": "Payment voucher",
+      "voucher_receipt": "Receipt voucher",
+      "voucher_contra": "Contra voucher",
+      "inventory_stock_transfer": "Stock transfer",
+      "inventory_stock_adjustment": "Stock adjustment",
+      "sales_invoice": "Sales invoice",
+      "sales_credit_note": "Credit note",
+      "sales_delivery_challan": "Delivery challan",
+      "sales_quotation": "Quotation",
+      "sales_sales_order": "Sales order",
+      "purchase_order": "Purchase order",
+      "purchase_bill": "Purchase bill",
+      "purchase_debit_note": "Debit note",
+      "expenses_expense": "Expense",
+      "sales_proforma_invoice": "प्रोफॉर्मा"
+    }
+  },
+  "unsaved": "बिना सहेजे बदलाव",
+  "approvals": {
+    "title": "मंज़ूरी नियम",
+    "description": "दस्तावेज़ पोस्ट होने से पहले क्रम से एक या अधिक मंज़ूरियाँ माँगें।",
+    "what": "मंज़ूरी नियम",
+    "intro": "हर नियम एक राशि सीमा पर लागू होता है। मेल खाते दस्तावेज़ तब तक रुकते हैं जब तक हर स्तर मंज़ूरी न दे, और हर स्तर पर अलग व्यक्ति चाहिए।",
+    "new": "नया नियम",
+    "empty": {
+      "title": "अभी कोई मंज़ूरी नियम नहीं",
+      "body": "नियम के बिना दस्तावेज़ समीक्षा नीति पर चलते हैं और अधिकतम एक मंज़ूरी चाहिए।"
+    },
+    "inactive": "बंद",
+    "level": "स्तर {{level}}",
+    "allTypes": "सभी दस्तावेज़",
+    "band": {
+      "range": "{{min}} से {{max}} से कम तक",
+      "from": "{{min}} और उससे अधिक",
+      "any": "कोई भी राशि"
+    },
+    "route": {
+      "company": "कंपनी के अंदर मंज़ूरी",
+      "practice": "अकाउंटिंग फ़र्म की मंज़ूरी"
+    },
+    "noFirm": "इस कंपनी को कोई अकाउंटिंग फ़र्म नहीं देखती, इसलिए अभी इस नियम का असर नहीं है।",
+    "form": {
+      "create": "नया मंज़ूरी नियम",
+      "edit": "मंज़ूरी नियम बदलें"
+    },
+    "field": {
+      "name": "नियम का नाम",
+      "namePlaceholder": "1 लाख से ऊपर के भुगतान",
+      "route": "कौन मंज़ूर करेगा",
+      "documentType": "दस्तावेज़ प्रकार",
+      "min": "इस राशि से",
+      "max": "इस राशि से कम",
+      "maxHint": "ऊपरी सीमा न हो तो खाली छोड़ें।",
+      "levels": "मंज़ूरी के स्तर",
+      "levelsHint": "स्तर 1 पहले मंज़ूर करता है। हर स्तर पर अलग व्यक्ति चाहिए।",
+      "role": "भूमिका चुनें",
+      "active": "नियम चालू है"
+    },
+    "addLevel": "स्तर जोड़ें",
+    "removeLevel": "स्तर {{level}} हटाएँ",
+    "inFlight": "पहले से प्रतीक्षा में दस्तावेज़ अपने जमा होते समय के स्तर रखते हैं।",
+    "error": {
+      "name": "नाम भरें।",
+      "amount": "राशि भरें।",
+      "band": "यह निचली राशि से अधिक होनी चाहिए।",
+      "levels": "हर स्तर के लिए भूमिका चुनें।"
+    },
+    "toast": {
+      "created": "नियम जोड़ा गया",
+      "updated": "नियम सहेजा गया",
+      "deleted": "नियम हटाया गया"
+    },
+    "delete": {
+      "action": "हटाएँ",
+      "title": "\"{{name}}\" हटाएँ?",
+      "body": "नए दस्तावेज़ों को ये मंज़ूरियाँ नहीं चाहिए होंगी। पहले से प्रतीक्षा में दस्तावेज़ नहीं बदलेंगे।"
+    }
+  }
+}

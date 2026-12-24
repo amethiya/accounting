@@ -1,0 +1,154 @@
+{
+  "title": "सूचनाएँ",
+  "description": "आप जिन कंपनियों में काम करते हैं, उन सभी में किस पर ध्यान देना है।",
+  "bell": {
+    "open": "सूचनाएँ",
+    "unread_one": "सूचनाएँ, {{count}} अपठित",
+    "unread_other": "सूचनाएँ, {{count}} अपठित",
+    "seeAll": "सभी सूचनाएँ देखें"
+  },
+  "markAllRead": "सभी को पढ़ा हुआ मानें",
+  "settings": "सूचनाएँ चुनें",
+  "unreadMark": "अपठित",
+  "filter": {
+    "label": "दिखाएँ",
+    "all": "सभी",
+    "unread": "अपठित"
+  },
+  "empty": {
+    "title": "अभी कोई सूचना नहीं",
+    "description": "जब कुछ देय हो, आपकी समीक्षा चाहिए हो या आपको वापस भेजा जाए, तो हम यहाँ बताएँगे।"
+  },
+  "emptyUnread": {
+    "title": "सब देख लिया",
+    "description": "कोई अपठित सूचना नहीं है।"
+  },
+  "loadMore": "और दिखाएँ",
+  "openFailed": "यह सूचना नहीं खुल सकी",
+  "preferences": {
+    "title": "सूचनाएँ चुनें",
+    "description": "ये विकल्प केवल आपके हैं और आपकी सभी कंपनियों पर लागू होते हैं।",
+    "topic": "मुझे बताएँ जब",
+    "inApp": "ऐप में",
+    "email": "ईमेल से",
+    "save": "सहेजें",
+    "saved": "आपके विकल्प सहेज लिए गए",
+    "topics": {
+      "review_waiting": {
+        "label": "मेरी समीक्षा चाहिए",
+        "hint": "कोई दस्तावेज़ आपकी स्वीकृति की प्रतीक्षा में है।"
+      },
+      "review_returned": {
+        "label": "मेरा काम वापस भेजा जाए",
+        "hint": "समीक्षक ने आपका दस्तावेज़ बदलाव के लिए लौटाया।"
+      },
+      "review_approved": {
+        "label": "मेरा काम स्वीकृत हो या बदला जाए",
+        "hint": "समीक्षक ने आपका दस्तावेज़ स्वीकृत किया या बदला।"
+      },
+      "review_comment": {
+        "label": "कोई टिप्पणी करे",
+        "hint": "आपके काम के दस्तावेज़ पर नई टिप्पणी है।"
+      },
+      "request_new": {
+        "label": "नया अनुरोध आए",
+        "hint": "कोई सवाल या दस्तावेज़ का अनुरोध आपके पक्ष की प्रतीक्षा में है।"
+      },
+      "request_reply": {
+        "label": "अनुरोध आगे बढ़े",
+        "hint": "किसी ने अनुरोध का जवाब दिया, उसे हल किया या रद्द किया।"
+      },
+      "due": {
+        "label": "कुछ देय हो",
+        "hint": "मासिक कागज़, अनुरोध, भुगतान फ़ॉलो-अप, बिल, बकाया इनवॉइस, GST रिटर्न, छोटे सप्लायरों के बिल, टैक्स नोटिस और पैसे की कमी। हर सुबह जाँच होती है।"
+      },
+      "papers_new": {
+        "label": "ग्राहक कागज़ भेजे",
+        "hint": "आपके इनबॉक्स में नए बिल, स्टेटमेंट या दस्तावेज़ आए हैं।"
+      },
+      "papers_resend": {
+        "label": "कोई कागज़ फिर से चाहिए",
+        "hint": "आपका भेजा कागज़ अकाउंटेंट के काम नहीं आ सका।"
+      },
+      "sign_off": {
+        "label": "आँकड़े मंज़ूरी के लिए आएँ या उनका जवाब मिले",
+        "hint": "अंतिम खाते या GST रिटर्न मंज़ूरी के इंतज़ार में हैं, मंज़ूर हुए, या मंज़ूरी के बाद बदल गए।"
+      }
+    }
+  },
+  "document": {
+    "manual_voucher": "वाउचर",
+    "statement_batch": "स्टेटमेंट पोस्टिंग",
+    "sales_invoice": "बिक्री इनवॉइस",
+    "credit_note": "क्रेडिट नोट",
+    "quotation": "कोटेशन",
+    "sales_order": "सेल्स ऑर्डर",
+    "delivery_challan": "डिलीवरी चालान",
+    "purchase_order": "परचेज़ ऑर्डर",
+    "purchase_bill": "खरीद बिल",
+    "debit_note": "डेबिट नोट",
+    "expense": "खर्च",
+    "stock_transfer": "स्टॉक ट्रांसफ़र",
+    "stock_adjustment": "स्टॉक समायोजन",
+    "receipt": "रसीद",
+    "payment": "भुगतान",
+    "contra": "कॉन्ट्रा एंट्री",
+    "other": "दस्तावेज़",
+    "proforma_invoice": "प्रोफॉर्मा"
+  },
+  "text": {
+    "review_submitted": "{{document}} आपकी समीक्षा की प्रतीक्षा में है",
+    "review_returned": "{{document}} बदलाव के लिए आपको वापस भेजा गया है",
+    "review_approved": "{{document}} स्वीकृत हो गया है",
+    "review_edited": "समीक्षक ने {{document}} में बदलाव किया है",
+    "review_commented": "{{document}} पर नई टिप्पणी",
+    "request_raised": "नया अनुरोध {{ref}}: {{title}}",
+    "request_reopened": "अनुरोध {{ref}} फिर से खोला गया: {{title}}",
+    "request_replied": "{{ref}} पर नया जवाब: {{title}}",
+    "request_resolved": "अनुरोध {{ref}} हल हो गया: {{title}}",
+    "request_cancelled": "अनुरोध {{ref}} रद्द हो गया: {{title}}",
+    "request_due": "अनुरोध {{ref}} की देय तिथि {{dueOn}} है: {{title}}",
+    "follow_up_due": "{{party}} से भुगतान फ़ॉलो-अप की तिथि {{dueOn}} है",
+    "bills_to_pay_one": "{{count}} बिल का भुगतान {{dueOn}} को देय है",
+    "bills_to_pay_other": "{{count}} बिलों का भुगतान {{dueOn}} को देय है",
+    "payments_overdue_one": "{{count}} ग्राहक इनवॉइस {{dueOn}} को देय था और बकाया है",
+    "payments_overdue_other": "{{count}} ग्राहक इनवॉइस {{dueOn}} को देय थे और बकाया हैं",
+    "gst_due": "{{returnType}} की देय तिथि {{dueOn}} है और यह दाखिल के रूप में दर्ज नहीं है",
+    "gst_overdue": "{{returnType}} की देय तिथि {{dueOn}} थी और यह दाखिल के रूप में दर्ज नहीं है",
+    "practice_gst_due_one": "{{returnType}} की देय तिथि {{dueOn}} है: {{count}} क्लाइंट का रिटर्न दाखिल के रूप में दर्ज नहीं है",
+    "practice_gst_due_other": "{{returnType}} की देय तिथि {{dueOn}} है: {{count}} क्लाइंट के रिटर्न दाखिल के रूप में दर्ज नहीं हैं",
+    "practice_gst_overdue_one": "{{returnType}} की देय तिथि {{dueOn}} थी: {{count}} क्लाइंट का रिटर्न दाखिल के रूप में दर्ज नहीं है",
+    "practice_gst_overdue_other": "{{returnType}} की देय तिथि {{dueOn}} थी: {{count}} क्लाइंट के रिटर्न दाखिल के रूप में दर्ज नहीं हैं",
+    "papers_sent_one": "आपके ग्राहक से {{count}} नया कागज़ आया है",
+    "papers_sent_other": "आपके ग्राहक से {{count}} नए कागज़ आए हैं",
+    "papers_resend_one": "आपके अकाउंटेंट ने {{count}} कागज़ फिर से भेजने को कहा है",
+    "papers_resend_other": "आपके अकाउंटेंट ने {{count}} कागज़ फिर से भेजने को कहा है",
+    "small_supplier_due_one": "छोटे सप्लायर के {{count}} बिल का भुगतान {{dueOn}} तक करना है",
+    "small_supplier_due_other": "छोटे सप्लायरों के {{count}} बिलों का भुगतान {{dueOn}} तक करना है",
+    "small_supplier_late_one": "छोटे सप्लायर के {{count}} बिल का भुगतान {{dueOn}} तक करना था और वह बाकी है",
+    "small_supplier_late_other": "छोटे सप्लायरों के {{count}} बिलों का भुगतान {{dueOn}} तक करना था और वे बाकी हैं",
+    "notice_due": "टैक्स नोटिस {{ref}} का जवाब {{dueOn}} तक दें: {{title}}",
+    "notice_late": "टैक्स नोटिस {{ref}} का जवाब {{dueOn}} तक देना था: {{title}}",
+    "cash_low": "{{dueOn}} को पैसा आपकी सीमा से नीचे जा सकता है",
+    "months_due_one": "{{period}} के कागज़: {{count}} तरह का कागज़ बाकी है। कृपया {{dueOn}} तक भेजें",
+    "months_due_other": "{{period}} के कागज़: {{count}} तरह के कागज़ बाकी हैं। कृपया {{dueOn}} तक भेजें",
+    "months_late_one": "{{period}} के कागज़ों में देरी है: {{count}} तरह का कागज़ बाकी है। तिथि {{dueOn}} थी",
+    "months_late_other": "{{period}} के कागज़ों में देरी है: {{count}} तरह के कागज़ बाकी हैं। तिथि {{dueOn}} थी",
+    "months_again": "{{period}} के लिए कुछ बाकी है: {{paper}}। देखें कि आपके अकाउंटेंट ने क्या लिखा है",
+    "months_complete": "{{period}} के सभी कागज़ आ गए हैं",
+    "practice_months_late_one": "{{count}} ग्राहक के मासिक कागज़ों में देरी है",
+    "practice_months_late_other": "{{count}} ग्राहकों के मासिक कागज़ों में देरी है",
+    "sign_off_asked": "कृपया जाँचें और मंज़ूर करें: {{figures}}",
+    "sign_off_due": "आपकी मंज़ूरी का इंतज़ार है: {{figures}}",
+    "sign_off_approved": "आपके ग्राहक ने मंज़ूर किया: {{figures}}",
+    "sign_off_changes": "आपके ग्राहक ने बदलाव माँगे हैं: {{figures}}",
+    "sign_off_outdated": "आँकड़े बदल गए हैं, इसलिए मंज़ूरी अब मान्य नहीं है: {{figures}}"
+  },
+  "paper": {
+    "sales_bill": "बिक्री के बिल",
+    "purchase_bill": "खरीद के बिल",
+    "expense": "खर्च के बिल",
+    "bank_statement": "बैंक स्टेटमेंट"
+  },
+  "yearAccounts": "साल {{period}} के खाते"
+}

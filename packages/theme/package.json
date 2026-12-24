@@ -1,0 +1,30 @@
+{
+  "name": "@books/theme",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./core": "./src/core.ts",
+    "./contrast": "./src/contrast.ts",
+    "./palette": "./src/palette.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "lint": "eslint .",
+    "theme:color": "tsx scripts/set-theme-color.ts"
+  },
+  "devDependencies": {
+    "@books/config": "workspace:*",
+    "tailwindcss": "^3.4.17",
+    "tsx": "^4.19.2",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.4"
+  },
+  "dependencies": {
+    "tailwindcss-animate": "1.0.7"
+  }
+}

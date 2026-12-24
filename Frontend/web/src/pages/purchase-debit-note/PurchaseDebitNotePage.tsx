@@ -1,0 +1,491 @@
+import type { PurchaseDocumentDetail, PurchaseIssue, ReviewStatusView } from '@books/shared';
+import { ArrowLeft, Pencil } from 'lucide-react';
+import { useState } from 'react';
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+
+import { PurchaseDebitNoteReviewPanel } from './PurchaseDebitNoteReviewPanel.js';
+import {
+  DEBIT_NOTES_PATH,
+  DocumentNumber,
+  ItcChip,
+  PurchaseIssuesBanner,
+  PurchaseStatusChip,
+  PurchaseSummaryCard,
+  PurchaseTotalsPanel,
+  RcmBadge,
+  billPath,
+  debitNotePath,
+  usePurchaseDocument,
+} from '../../entities/purchase-document/index.js';
+import { isReviewConflict, postedChangeBlocked, useFetchReviewStatus, useReviewStatus, useReviewerName } from '../../entities/review-item/index.js';
+import { DiscardPurchaseDocumentAction } from '../../features/discard-purchase-document/index.js';
+import { PostPurchaseDocumentAction } from '../../features/post-purchase-document/index.js';
+import { PrintPurchaseDocument } from '../../features/print-purchase-document/index.js';
+import { SettlePrefillBanner } from '../../features/settle-balance/index.js';
+import type { SettleArrival } from '../../features/settle-balance/index.js';
+import { useSubmitForReview } from '../../features/submit-for-review/index.js';
+import { VoidPurchaseDocumentAction } from '../../features/void-purchase-document/index.js';
+import { ApiError } from '../../shared/api/client.js';
+import { usePermission } from '../../shared/hooks/usePermission.js';
+import { enumLabel, stateName, translateApiError, usePurchaseTranslation } from '../../shared/i18n/index.js';
+import { formatDate, formatDateTime } from '../../shared/lib/dates.js';
+import { formatMoney, formatPercent, formatQuantity, formatRate, sumMoney } from '../../shared/lib/money.js';
+import { usePageCrumb } from '../../shared/lib/page-crumb.js';
+import { Alert, ApiErrorState, Button, Can, DescriptionList, FadeIn, LotList, MoreActions, PageContainer, PageHeader, PageSkeleton, SectionCard, StatusChip, toast } from '../../shared/ui/index.js';
+import { DebitNoteEntry } from '../../widgets/debit-note-entry/index.js';
+import type { DebitNoteEntryOutcome } from '../../widgets/debit-note-entry/index.js';
+import { PurchaseAttachmentsPane } from '../../widgets/purchase-attachments/index.js';
+import { RecordHistoryButton } from '../../widgets/record-history/index.js';
+import { ReviewActions } from '../../widgets/review-panel/index.js';
+
+const LINK_CLASS = 'font-medium text-primary underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
+const BACK_CLASS =
+  'inline-flex items-center gap-1 text-sm font-medium text-primary underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
+const DOCUMENT_TYPE = 'debit_note';
+const TABLE = 'w-full border-collapse text-sm';
+
+interface ArrivalState {
+  warnings?: PurchaseIssue[] | undefined;
+  outcome?: DebitNoteEntryOutcome | 'created' | 'posted' | undefined;
+  changedId?: string | undefined;
+  reviewer?: string | undefined;
+  number?: string | null | undefined;
+  submitError?: string | undefined;
+  /** Opened by Settle balance (T-4214): how closely the pre-filled note met the amount. */
+  settle?: SettleArrival | undefined;
+}
+
+/**
+ * `/purchase/debit-notes/:id` (T-1414 D1, D3): the debit note with its actions per permission and review state. A draft
+ * or returned note is edited in place with the debit note form; a posted one is read-only and can be cancelled. There is
+ * no `/new`: creation starts from a posted bill.
+ */
+export function PurchaseDebitNotePage() {
+  const { id } = useParams();
+  const { t } = usePurchaseTranslation();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const [search, setSearch] = useSearchParams();
+  const arrival = (location.state as ArrivalState | null) ?? {};
+  const [submittedTo, setSubmittedTo] = useState<string | null>(null);
+  const query = usePurchaseDocument(DOCUMENT_TYPE, id ?? null);
+  const doc = query.data;
+  usePageCrumb(doc?.number);
+
+  const statusQuery = useReviewStatus(DOCUMENT_TYPE, id ?? '', doc !== undefined);
+  // A 404 means the document is not reviewable after all: fall back to the plain actions.
+  const notReviewable = statusQuery.error instanceof ApiError && statusQuery.error.status === 404;
+  const status = statusQuery.data;
+  const reviewItem = status?.item ? (status as ReviewStatusView & { item: NonNullable<ReviewStatusView['item']> }) : null;
+  const editing = search.get('edit') === '1';
+  const setEditing = (on: boolean) => setSearch(on ? { edit: '1' } : {}, { replace: true });
+
+  if (query.error) return <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('purchase:debitNote.what')} />;
+  if (!doc || !id) {
+    return (
+      <PageContainer>
+        <PageSkeleton variant="detail" />
+      </PageContainer>
+    );
+  }
+
+  const reload = () => {
+    void query.refetch();
+    void statusQuery.refetch();
+  };
+  const statusReady = notReviewable || status !== undefined;
+  // Read-only for the author while the note is with the reviewer (`editMode` null); the server enforces it too.
+  const editAllowed = doc.status === 'draft' && statusReady && (status === undefined || status.capabilities.editMode !== null);
+  const directActionsAllowed = status === undefined || (!status.item && status.capabilities.directPostAllowed);
+
+  if (editing && editAllowed) {
+    const stopEditing = () => setEditing(false);
+    return (
+      <PageContainer>
+        <button type="button" onClick={stopEditing} className={BACK_CLASS}>
+          <ArrowLeft aria-hidden="true" className="h-4 w-4" />
+          {t('purchase:debitNote.backToDocument')}
+        </button>
+        <PageHeader title={t('purchase:debitNote.title.edit')} description={t(`purchase:debitNote.description.${doc.kind ?? 'return'}`)} />
+        <SettlePrefillBanner settle={arrival.settle} />
+        <DebitNoteEntry
+          key={`${doc.id}-${doc.version}`}
+          mode="edit"
+          doc={doc}
+          directActionsAllowed={directActionsAllowed}
+          onDone={(_saved, outcome, extra) => {
+            stopEditing();
+            reload();
+            toast({ tone: 'success', title: t('purchase:debitNote.toast.saved') });
+            void navigate(debitNotePath(id), { replace: true, state: { outcome, changedId: id, ...extra } satisfies ArrivalState });
+          }}
+          onCancel={stopEditing}
+          onReload={reload}
+        />
+      </PageContainer>
+    );
+  }
+
+  const names = {
+    item: (itemId: string) => doc.lines.find((l) => l.item.id === itemId)?.item.name,
+    godown: (godownId: string) => doc.lines.find((l) => l.godown?.id === godownId)?.godown?.name,
+  };
+  const shownNumber = arrival.number ?? doc.number;
+
+  return (
+    <FadeIn>
+    <PageContainer>
+      <Link to={DEBIT_NOTES_PATH} state={{ changedId: arrival.changedId ?? id }} className={`${BACK_CLASS} max-md:hidden`}>
+        <ArrowLeft aria-hidden="true" className="h-4 w-4" />
+        {t('purchase:debitNote.back')}
+      </Link>
+
+      <PageHeader
+        title={`${t('purchase:debitNote.type')} · ${doc.number ?? t('purchase:list.draft')}`}
+        description={`${doc.supplier.name} · ${formatDate(doc.date)}`}
+        meta={<PurchaseStatusChip status={doc.status} review={doc.review} size="md" />}
+        actions={
+          <div className="flex flex-wrap items-center gap-2">
+            <RecordHistoryButton entityType="purchase_document" entityId={doc.id} hasReviewPanel={Boolean(reviewItem)} />
+            <PrintPurchaseDocument type="debit_note" doc={doc} />
+            <Actions
+              doc={doc}
+              status={status ?? null}
+              statusReady={statusReady}
+              editAllowed={editAllowed}
+              onEdit={() => setEditing(true)}
+              onChanged={reload}
+              onSubmitted={(reviewer) => setSubmittedTo(reviewer)}
+              onNavigate={(to, state) => void navigate(to, state ? { state } : undefined)}
+            />
+          </div>
+        }
+      />
+
+      <DebitNoteSummary doc={doc} />
+
+      {arrival.outcome === 'created' && arrival.settle ? <SettlePrefillBanner settle={arrival.settle} /> : null}
+      {arrival.outcome === 'created' && !arrival.settle && doc.status === 'draft' ? <Alert tone="success" title={t('purchase:debitNote.banner.created')} /> : null}
+      {arrival.outcome === 'posted' && doc.status === 'posted' && doc.number ? <Alert tone="success" title={t('purchase:debitNote.banner.postedAs', { number: doc.number })} /> : null}
+      {arrival.outcome === 'edited' && doc.status === 'draft' && reviewItem?.item.state !== 'submitted' ? <Alert tone="success" title={t('purchase:bill.edited')} /> : null}
+      <Notices
+        submittedTo={reviewItem?.item.state === 'submitted' ? (submittedTo ?? (arrival.outcome === 'submitted' ? (arrival.reviewer ?? '') : null)) : null}
+        number={shownNumber}
+        submitError={arrival.submitError}
+        statusFailed={Boolean(statusQuery.error) && !notReviewable}
+        onRetry={() => void statusQuery.refetch()}
+        needsReview={doc.status === 'draft' && Boolean(status) && !status?.item && Boolean(status?.capabilities.canSubmit) && !status?.capabilities.directPostAllowed}
+        withReviewer={Boolean(reviewItem) && reviewItem?.item.state === 'submitted' && !status?.capabilities.canWithdraw}
+      />
+      {arrival.outcome === 'posted' && doc.status === 'posted' && arrival.warnings && arrival.warnings.length > 0 ? <PurchaseIssuesBanner warnings={arrival.warnings} names={names} /> : null}
+      {doc.status === 'draft' ? <PurchaseIssuesBanner blocking={doc.issues.blocking} warnings={doc.issues.warnings} names={names} context="debit_note" /> : null}
+      {doc.status === 'voided' ? (
+        <Alert tone="warning" title={t('purchase:debitNote.banner.cancelled.title')} description={t('purchase:debitNote.banner.cancelled.body', { reason: doc.voidReason ?? '' })} />
+      ) : null}
+      {doc.status === 'discarded' ? <Alert tone="info" title={t('purchase:bill.discarded')} /> : null}
+
+      <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_24rem] xl:items-start">
+        <div className="min-w-0">
+          <Details doc={doc} />
+        </div>
+        <Can permission="purchase.view">
+          <div className="flex min-w-0 flex-col gap-4">
+            <PurchaseAttachmentsPane documentId={doc.id} documentStatus={doc.status} collapsible />
+            {reviewItem ? <PurchaseDebitNoteReviewPanel status={reviewItem} /> : null}
+          </div>
+        </Can>
+      </div>
+    </PageContainer>
+    </FadeIn>
+  );
+}
+
+/** The header card: supplier and GSTIN, the debit note and original bill facts, ITC reversed and the amount recoverable. */
+function DebitNoteSummary({ doc }: { doc: PurchaseDocumentDetail }) {
+  const { t } = usePurchaseTranslation();
+  const snap = doc.supplierSnapshot;
+  const hasRcm = doc.lines.some((l) => l.reverseCharge);
+  return (
+    <PurchaseSummaryCard
+      party={{ name: snap.name, gstin: snap.gstin }}
+      facts={[
+        { label: t('purchase:bill.field.number'), value: <DocumentNumber number={doc.number} underReview={doc.review?.state === 'submitted' || doc.review?.state === 'returned'} /> },
+        { label: t('purchase:debitNote.field.date'), value: <span className="tabular-nums">{formatDate(doc.date)}</span> },
+        { label: t('purchase:debitNote.field.kind'), value: doc.kind ? enumLabel(t, 'debitNoteKind', doc.kind) : '—' },
+        {
+          label: t('purchase:debitNote.field.bill'),
+          value: doc.originalBill ? (
+            <Link to={billPath(doc.originalBill.id)} className={LINK_CLASS}>
+              {doc.originalBill.number ?? t('purchase:list.draft')}
+            </Link>
+          ) : (
+            '—'
+          ),
+        },
+      ]}
+      amount={formatMoney(doc.totals.grandTotal)}
+      amountLabel={t('purchase:summary.recoverable')}
+      meta={
+        <>
+          <StatusChip tone="info">
+            {t('purchase:summary.itcReversed')} {formatMoney(doc.totals.itcTotal)}
+          </StatusChip>
+          {hasRcm ? <RcmBadge /> : null}
+        </>
+      }
+    />
+  );
+}
+
+interface NoticesProps {
+  submittedTo: string | null;
+  number: string | null;
+  submitError: string | undefined;
+  statusFailed: boolean;
+  onRetry: () => void;
+  needsReview: boolean;
+  withReviewer: boolean;
+}
+
+function Notices({ submittedTo, number, submitError, statusFailed, onRetry, needsReview, withReviewer }: NoticesProps) {
+  const { t } = usePurchaseTranslation();
+  return (
+    <>
+      {submittedTo !== null ? (
+        <Alert tone="success" title={number ? t('purchase:bill.submittedAs', { number, reviewer: submittedTo }) : t('review:page.submitted', { reviewer: submittedTo })} />
+      ) : null}
+      {submitError ? <Alert tone="warning" title={t('review:page.draftNotSubmitted', { reason: submitError })} /> : null}
+      {statusFailed ? (
+        <Alert
+          tone="warning"
+          title={t('review:page.statusError')}
+          description={
+            <button type="button" onClick={onRetry} className={LINK_CLASS}>
+              {t('common:actions.retry')}
+            </button>
+          }
+        />
+      ) : null}
+      {needsReview ? <Alert tone="info" title={t('review:page.needsReview')} /> : null}
+      {withReviewer ? <Alert tone="info" title={t('review:page.withReviewer')} /> : null}
+    </>
+  );
+}
+
+interface ActionsProps {
+  doc: PurchaseDocumentDetail;
+  status: ReviewStatusView | null;
+  statusReady: boolean;
+  editAllowed: boolean;
+  onEdit: () => void;
+  onChanged: () => void;
+  onSubmitted: (reviewer: string) => void;
+  onNavigate: (to: string, state?: ArrivalState) => void;
+}
+
+function Actions({ doc, status, statusReady, editAllowed, onEdit, onChanged, onSubmitted, onNavigate }: ActionsProps) {
+  const { t } = usePurchaseTranslation();
+  const submitMutation = useSubmitForReview();
+  const fetchStatus = useFetchReviewStatus();
+  const reviewerName = useReviewerName();
+  const draft = doc.status === 'draft';
+  const posted = doc.status === 'posted';
+  const legacy = status === null;
+  // Under practice review the accounting firm controls a posted document: cancel is not offered (Q-REV-19 A).
+  const practiceControlled = status !== null && postedChangeBlocked(status);
+
+  /** Review turned out to be on: submit this draft instead of posting it. */
+  async function submitInstead() {
+    const current = await fetchStatus(DOCUMENT_TYPE, doc.id);
+    try {
+      const response = await submitMutation.mutateAsync({ documentType: DOCUMENT_TYPE, documentId: doc.id, documentVersion: doc.version });
+      const who = reviewerName.ofStatus(current);
+      const number = response.item.documentNumber;
+      toast({ tone: 'success', title: number ? t('purchase:toast.submittedNumbered', { number, reviewer: who }) : t('purchase:toast.submitted', { reviewer: who }) });
+      onSubmitted(who);
+      onChanged();
+    } catch (error) {
+      toast({ tone: 'danger', title: isReviewConflict(error) ? t('purchase:debitNote.toast.stale') : translateApiError(error) });
+      onChanged();
+      throw error;
+    }
+  }
+
+  if (!statusReady) return null;
+  const discardable = draft && doc.number === null && (legacy || !status.item);
+  return (
+    <>
+      {draft && editAllowed ? (
+        <Can permission="purchase.edit">
+          <Button type="button" variant="outline" onClick={onEdit}>
+            <Pencil aria-hidden="true" className="h-4 w-4" />
+            {t('purchase:actions.edit')}
+          </Button>
+        </Can>
+      ) : null}
+      {/* Secondary and destructive actions live behind "More"; the page's one next action stays visible, last. */}
+      <MoreActions label={t('purchase:actions.more')}>
+        {/* Only an unnumbered draft with no review item can be discarded here; a numbered one is abandoned through review. */}
+        {discardable ? (
+          <div className="contents" data-tone="danger">
+            <DiscardPurchaseDocumentAction doc={doc} type="debit_note" onDiscarded={() => onNavigate(`${DEBIT_NOTES_PATH}?status=draft`)} onStale={onChanged} />
+          </div>
+        ) : null}
+        {posted && !practiceControlled ? (
+          <div className="contents" data-tone="danger">
+            <VoidPurchaseDocumentAction doc={doc} type="debit_note" onVoided={onChanged} onStale={onChanged} />
+          </div>
+        ) : null}
+      </MoreActions>
+      {draft && !legacy ? (
+        <ReviewActions
+          status={status}
+          documentType={DOCUMENT_TYPE}
+          documentId={doc.id}
+          documentVersion={doc.version}
+          onChanged={onChanged}
+          onSubmitted={onSubmitted}
+          onDiscarded={() => onNavigate(`${DEBIT_NOTES_PATH}?status=draft`)}
+        />
+      ) : null}
+      {draft && (legacy || (!status.item && status.capabilities.directPostAllowed)) && doc.lines.length > 0 ? (
+        <PostPurchaseDocumentAction
+          doc={doc}
+          type="debit_note"
+          onPosted={() => {
+            onChanged();
+            onNavigate(debitNotePath(doc.id), { outcome: 'posted', changedId: doc.id });
+          }}
+          onStale={onChanged}
+          onSubmitInstead={legacy ? undefined : submitInstead}
+        />
+      ) : null}
+    </>
+  );
+}
+
+function Details({ doc }: { doc: PurchaseDocumentDetail }) {
+  const { t } = usePurchaseTranslation();
+  const dash = '—';
+  const half = doc.stateHalfLabel === 'UTGST' ? t('purchase:totals.utgst') : t('purchase:totals.sgst');
+  const inter = doc.taxRegime === 'inter';
+  // The ledger's name is accounting detail: shown to holders of `accounting.view` only (as the bill page does).
+  const canSeeLedger = usePermission('accounting.view');
+  return (
+    <div className="flex flex-col gap-6">
+      <SectionCard title={t('purchase:summary.details')}>
+        <DescriptionList
+          items={[
+            { label: t('purchase:debitNote.field.reason'), value: doc.reason ?? dash },
+            ...(doc.originalBill?.supplierBillNumber
+              ? [{ label: t('purchase:bill.field.supplierBillNumber'), value: <span className="tabular-nums">{doc.originalBill.supplierBillNumber}</span> }]
+              : []),
+            {
+              label: t('purchase:bill.field.placeOfSupply'),
+              value: (
+                <span>
+                  {stateName(t, doc.placeOfSupply)} ({doc.placeOfSupply})
+                  <span className="ml-2 text-xs text-text-muted">{inter ? t('purchase:bill.regime.inter') : t('purchase:bill.regime.intra')}</span>
+                </span>
+              ),
+            },
+            ...(doc.purchaseLedger && canSeeLedger ? [{ label: t('purchase:bill.field.purchaseLedger'), value: doc.purchaseLedger.name }] : []),
+            { label: t('purchase:bill.field.createdBy'), value: doc.createdBy.name },
+            { label: t('purchase:bill.field.issuedAt'), value: doc.issuedAt ? <span className="tabular-nums">{formatDateTime(doc.issuedAt)}</span> : dash },
+          ]}
+        />
+        {doc.voucher ? (
+          <Can permission="accounting.view">
+            <div className="mt-3 border-t border-border pt-3 text-sm text-text-muted">
+              {t('purchase:bill.links.voucher')}{' '}
+              <Link to={`/accounting/vouchers/${doc.voucher.id}`} className={LINK_CLASS}>
+                {doc.voucher.number}
+              </Link>
+            </div>
+          </Can>
+        ) : null}
+      </SectionCard>
+
+      <SectionCard title={t('purchase:summary.items')} className="overflow-hidden" bodyClassName="p-0">
+        <div className="overflow-x-auto">
+        <table className={`${TABLE} min-w-[56rem]`}>
+          <caption className="sr-only">{t('purchase:debitNote.lines.caption')}</caption>
+          <thead className="bg-header text-xs font-semibold text-header-foreground">
+            <tr>
+              <th scope="col" className="w-10 px-3 py-2 text-center font-medium">
+                {t('purchase:entry.grid.number')}
+              </th>
+              <th scope="col" className="px-3 py-2 text-left font-medium">
+                {t('purchase:entry.grid.item')}
+              </th>
+              <th scope="col" className="px-3 py-2 text-right font-medium">
+                {t('purchase:entry.grid.quantity')}
+              </th>
+              <th scope="col" className="px-3 py-2 text-right font-medium">
+                {t('purchase:entry.grid.rate')}
+              </th>
+              <th scope="col" className="px-3 py-2 text-right font-medium">
+                {t('purchase:entry.grid.taxable')}
+              </th>
+              <th scope="col" className="px-3 py-2 text-right font-medium">
+                {t('purchase:entry.grid.gst')}
+              </th>
+              <th scope="col" className="px-3 py-2 text-right font-medium">
+                {inter ? t('purchase:totals.igst') : `${t('purchase:totals.cgst')} + ${half}`}
+              </th>
+              <th scope="col" className="px-3 py-2 text-left font-medium">
+                {t('purchase:debitNote.grid.itcReversed')}
+              </th>
+              <th scope="col" className="px-3 py-2 text-left font-medium">
+                {t('purchase:entry.grid.rcm')}
+              </th>
+              <th scope="col" className="px-3 py-2 text-right font-medium">
+                {t('purchase:entry.grid.total')}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {doc.lines.map((line) => {
+              const tax = sumMoney([line.cgstAmount, line.sgstAmount, line.igstAmount, line.cessAmount]);
+              return (
+                <tr key={line.id} className="border-t border-border align-top">
+                  <td className="px-3 py-2 text-center text-xs tabular-nums text-text-subtle">{line.lineNo}</td>
+                  <td className="px-3 py-2">
+                    {line.item.name}
+                    {line.lineKind === 'value' ? <span className="block text-xs text-text-muted">{t('purchase:debitNote.grid.valueLine')}</span> : null}
+                    {line.description ? <span className="block text-xs text-text-muted">{line.description}</span> : null}
+                    {line.godown ? <span className="block text-xs text-text-subtle">{line.godown.name}</span> : null}
+                    <LotList lots={line.lots} />
+                  </td>
+                  <td className="px-3 py-2 text-right tabular-nums">{line.quantity ? `${formatQuantity(line.quantity)} ${line.item.unit}` : dash}</td>
+                  <td className="px-3 py-2 text-right tabular-nums">{line.rate ? formatRate(line.rate) : dash}</td>
+                  <td className="px-3 py-2 text-right tabular-nums">{formatMoney(line.taxableAmount)}</td>
+                  <td className="px-3 py-2 text-right tabular-nums">{formatPercent(line.taxRate.appliedRate)}</td>
+                  <td className="px-3 py-2 text-right tabular-nums">{formatMoney(tax)}</td>
+                  <td className="px-3 py-2">
+                    <ItcChip value={line.itcEligibility} />
+                    <span className="mt-0.5 block text-xs tabular-nums text-text-muted">{formatMoney(line.itcAmount)}</span>
+                  </td>
+                  <td className="px-3 py-2">{line.reverseCharge ? <RcmBadge /> : dash}</td>
+                  <td className="px-3 py-2 text-right font-medium tabular-nums">{formatMoney(line.lineTotal)}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+        </div>
+      </SectionCard>
+
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
+        {doc.notes ? (
+          <SectionCard title={t('purchase:summary.notes')}>
+            <p className="whitespace-pre-line text-sm text-text-muted">{doc.notes}</p>
+          </SectionCard>
+        ) : (
+          <div aria-hidden="true" className="hidden lg:block" />
+        )}
+        <PurchaseTotalsPanel totals={doc.totals} regime={doc.taxRegime} stateHalfLabel={doc.stateHalfLabel} breakup={doc.breakup} wording="debit" />
+      </div>
+    </div>
+  );
+}

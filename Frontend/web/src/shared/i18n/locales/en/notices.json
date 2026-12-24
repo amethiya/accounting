@@ -1,0 +1,129 @@
+{
+  "page": {
+    "title": "Tax notices",
+    "description": "Every notice from the tax office, the last day to reply, who handles it, and its papers.",
+    "practiceTitle": "Tax notices of all clients",
+    "practiceDescription": "Which clients have a notice waiting, and by when it must be answered."
+  },
+  "what": "Tax notices",
+  "tax": {
+    "all": "All taxes",
+    "income_tax": "Income tax",
+    "gst": "GST",
+    "tds": "TDS",
+    "other": "Other"
+  },
+  "status": {
+    "open": "To reply",
+    "replied": "Replied",
+    "closed": "Closed"
+  },
+  "show": {
+    "label": "Show",
+    "open": "To reply",
+    "late": "Reply is late",
+    "soon": "Reply in 7 days",
+    "replied": "Replied, waiting",
+    "closed": "Closed",
+    "all": "All notices"
+  },
+  "outcome": {
+    "no_demand": "Settled, nothing to pay",
+    "paid": "Tax paid",
+    "appeal": "Appeal filed",
+    "mistake": "Notice was a mistake"
+  },
+  "summary": {
+    "open": "To reply",
+    "late": "Reply is late",
+    "soon": "Reply in 7 days",
+    "demand": "Amount asked for"
+  },
+  "field": {
+    "subject": "What it is about",
+    "tax": "Tax",
+    "reference": "Notice number",
+    "section": "Section",
+    "period": "Year or month it is about",
+    "receivedOn": "Received on",
+    "replyBy": "Reply by",
+    "left": "Time left",
+    "demand": "Amount asked for",
+    "handler": "Handled by",
+    "notes": "Notes",
+    "status": "Status",
+    "files": "Papers",
+    "company": "Client",
+    "code": "Our number",
+    "repliedOn": "Replied on",
+    "reply": "What was replied",
+    "replyReference": "Receipt number of the reply",
+    "closedOn": "Closed on",
+    "outcome": "How it ended",
+    "outcomeNote": "Note"
+  },
+  "hint": {
+    "section": "As printed on the notice, for example 143(1).",
+    "period": "For example 2025-26.",
+    "replyReference": "The number the government site gives after you reply.",
+    "replyBy": "Printed on the notice. We remind the person 7 days and 2 days before."
+  },
+  "left": {
+    "late_one": "{{count}} day late",
+    "late_other": "{{count}} days late",
+    "today": "Reply today",
+    "left_one": "{{count}} day left",
+    "left_other": "{{count}} days left"
+  },
+  "list": {
+    "new": "Add notice",
+    "mine": "Handled by me",
+    "search": "Search by subject, number or person",
+    "emptyTitle": "No notices here",
+    "emptyBody": "When a notice arrives, add it here so its reply date is never missed.",
+    "practiceSearch": "Search by client, subject or person"
+  },
+  "nobody": "Nobody yet",
+  "detail": {
+    "back": "All notices",
+    "edit": "Edit",
+    "about": "About the notice",
+    "manual": "Send the reply on the government site yourself. This page only keeps the record."
+  },
+  "reply": {
+    "title": "Reply",
+    "add": "Record reply",
+    "edit": "Correct the reply",
+    "none": "No reply recorded yet."
+  },
+  "close": {
+    "action": "Close notice",
+    "title": "How did it end?"
+  },
+  "reopen": {
+    "action": "Open again",
+    "title": "Open this notice again?",
+    "body": "Do this when the tax office writes again. The recorded reply is kept. Set a new reply date after it."
+  },
+  "files": {
+    "title": "Papers",
+    "add": "Add papers",
+    "none": "No papers yet. Add the notice itself first.",
+    "kind": "Kind of paper",
+    "kinds": {
+      "notice": "The notice",
+      "reply": "Our reply",
+      "support": "Supporting paper"
+    },
+    "name": "File",
+    "by": "Added by",
+    "on": "Added on",
+    "remove": "Remove",
+    "removeTitle": "Remove this paper?",
+    "removeBody": "{{name}} will no longer be shown on this notice.",
+    "open": "Open {{name}}"
+  },
+  "practice": {
+    "noFirm": "Open your firm to see its clients' notices."
+  }
+}

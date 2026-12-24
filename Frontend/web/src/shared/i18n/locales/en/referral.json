@@ -1,0 +1,59 @@
+{
+  "title": "Refer and earn",
+  "description": "Share your code with another business. You both get money off your bills.",
+  "load": "refer and earn",
+  "closed": {
+    "title": "Refer and earn is not open to you right now",
+    "hint": "It is for customers who pay us directly, while the offer is running."
+  },
+  "paused": "The offer is not running now. The money off you already have stays, and is used on your next bills.",
+  "steps": {
+    "title": "How it works",
+    "share": "Share your code",
+    "shareHint": "With a business or an accounting firm that is not yet a customer.",
+    "friend": "They get {{amount}} off",
+    "friendHint": "From their first bill.",
+    "friendNone": "They choose a plan",
+    "friendNoneHint": "They give us your code.",
+    "you": "You get {{amount}} off",
+    "youHint": "When they pay their first bill."
+  },
+  "code": {
+    "title": "Your code",
+    "copy": "Copy code",
+    "copyLink": "Copy link",
+    "whatsapp": "Share on WhatsApp",
+    "copied": "Copied",
+    "copyByHand": "Select the text and copy it by hand",
+    "link": "Your link",
+    "message": "I use {{productName}} for my accounts. Use my code {{code}} when you join and get {{amount}} off your bills.",
+    "messagePlain": "I use {{productName}} for my accounts. Use my code {{code}} when you join."
+  },
+  "money": {
+    "balance": "Ready to use",
+    "balanceHint": "Comes off your next bill by itself",
+    "earned": "Received in all",
+    "used": "Used on bills"
+  },
+  "friends": {
+    "title": "Businesses you brought in",
+    "empty": "Nobody yet",
+    "emptyHint": "Share your code. They appear here when they join.",
+    "joined": "Joined on {{date}}",
+    "status": {
+      "joined": "Waiting for first payment",
+      "earned": "You got {{amount}}",
+      "declined": "Not counted"
+    }
+  },
+  "use": {
+    "title": "Did someone recommend us?",
+    "hint": "Enter their code before your first payment.",
+    "hintAmount": "Enter their code before your first payment and get {{amount}} off your bills.",
+    "label": "Referral code",
+    "submit": "Use code",
+    "error": "A code has 8 letters and numbers.",
+    "done": "Code accepted"
+  },
+  "note": "It is money off your bills only. It is never paid out as cash."
+}

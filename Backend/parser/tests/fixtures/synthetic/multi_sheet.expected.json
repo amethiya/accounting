@@ -1,0 +1,84 @@
+{
+  "rows": [
+    {
+      "date": "2026-04-01",
+      "narration": "UPI/DR/451203998812/SHREE TRADERS/HDFC/paid for stock",
+      "reference": null,
+      "debit": "18500.00",
+      "credit": null,
+      "balance": "81500.00",
+      "confidence": 1.0,
+      "page": 1,
+      "channel": "upi",
+      "counterpartyName": "SHREE TRADERS",
+      "counterpartyVpa": null,
+      "sourceRow": 2
+    },
+    {
+      "date": "2026-04-03",
+      "narration": "NEFT CR-ICIC0000104-VIKRAM ENTERPRISE-INV 0042",
+      "reference": null,
+      "debit": null,
+      "credit": "42000.00",
+      "balance": "123500.00",
+      "confidence": 1.0,
+      "page": 1,
+      "channel": "neft",
+      "counterpartyName": "VIKRAM ENTERPRISE",
+      "counterpartyVpa": null,
+      "sourceRow": 3
+    },
+    {
+      "date": "2026-05-02",
+      "narration": "IMPS/P2A/412345678901/OLA CABS/HDFC/cab fare",
+      "reference": null,
+      "debit": "1250.00",
+      "credit": null,
+      "balance": "122250.00",
+      "confidence": 1.0,
+      "page": 2,
+      "channel": "imps",
+      "counterpartyName": "OLA CABS",
+      "counterpartyVpa": null,
+      "sourceRow": 2
+    },
+    {
+      "date": "2026-05-09",
+      "narration": "CHQ DEP/000123/SHARMA & SONS",
+      "reference": null,
+      "debit": null,
+      "credit": "15000.00",
+      "balance": "137250.00",
+      "confidence": 1.0,
+      "page": 2,
+      "channel": "cheque",
+      "counterpartyName": "SHARMA & SONS",
+      "counterpartyVpa": null,
+      "sourceRow": 3
+    }
+  ],
+  "meta": {
+    "bankDetected": null,
+    "pageCount": 2,
+    "parserUsed": "spreadsheet:generic",
+    "warnings": [
+      "Sheet 'Calc' skipped — it is hidden."
+    ],
+    "openingBalance": null,
+    "closingBalance": null,
+    "periodFrom": null,
+    "periodTo": null,
+    "accountNumber": null,
+    "appliedMapping": {
+      "sheetName": null,
+      "headers": {
+        "date": "Date",
+        "narration": "Description",
+        "debit": "Debit",
+        "credit": "Credit",
+        "balance": "Balance"
+      },
+      "dateOrder": "auto"
+    }
+  }
+}

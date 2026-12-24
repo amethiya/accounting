@@ -1,0 +1,173 @@
+# Everything Vitta needs, in containers. For day-to-day coding use docker-compose.yml (database and Redis only).
+# How to use it: docs/docker.md
+#
+#   on your computer:  docker compose -f docker-compose.prod.yml up -d --build
+#   on the server:     docker compose -f docker-compose.prod.yml pull
+#                      docker compose -f docker-compose.prod.yml up -d --no-build
+name: vitta
+
+x-service: &service
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options: { max-size: 10m, max-file: '5' }
+
+x-frontend-build: &frontend-build
+  context: .
+  dockerfile: Frontend/Dockerfile
+
+x-frontend-args: &frontend-args
+  VITE_API_URL: /api/v1
+  VITE_WEB_APP_URL: ${WEB_APP_URL:?Run deploy/make-env.sh first}
+  VITE_ADMIN_URL: ${ADMIN_URL:?Run deploy/make-env.sh first}
+  VITE_SITE_URL: ${SITE_URL:?Run deploy/make-env.sh first}
+
+x-api: &api
+  image: ${IMAGE_PREFIX:-ghcr.io/amethiya/accounting}-api:${IMAGE_TAG:-latest}
+  build:
+    context: .
+    dockerfile: Backend/api/Dockerfile
+
+x-api-env: &api-env
+  # The API uses the limited role, so the database itself keeps companies apart; migrations use the owner.
+  DATABASE_URL: postgresql://books_app:${APP_DB_PASSWORD:?Run deploy/make-env.sh first}@postgres:5432/${POSTGRES_DB:-vitta}
+  DATABASE_MIGRATION_URL: postgresql://${POSTGRES_USER:-books}:${POSTGRES_PASSWORD:?Run deploy/make-env.sh first}@postgres:5432/${POSTGRES_DB:-vitta}
+  REDIS_URL: redis://redis:6379
+  PARSER_SERVICE_URL: http://parser:8100
+  JWT_SECRET: ${JWT_SECRET:?Run deploy/make-env.sh first}
+  JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:?Run deploy/make-env.sh first}
+  FILE_STORAGE_PATH: /data/files
+  BACKUP_PATH: /data/backups
+  BACKUP_KEY: ${BACKUP_KEY:?Run deploy/make-env.sh first}
+  DEFAULT_BRAND: default
+  MAIL_FROM: ${MAIL_FROM:?Set MAIL_FROM in .env}
+  WEB_APP_URL: ${WEB_APP_URL:?Run deploy/make-env.sh first}
+  API_PUBLIC_URL: ${WEB_APP_URL}
+  PLATFORM_BASE_DOMAIN: ${PLATFORM_BASE_DOMAIN:-localhost}
+  # Only the proxy can reach the API, over Docker's private network.
+  TRUST_PROXY: uniquelocal
+  RATE_LIMIT_MAX: ${RATE_LIMIT_MAX:-300}
+  # Referral links open the website's contact page.
+  WEBSITE_URL: ${SITE_URL}
+  # Bills by WhatsApp: off until all five are set in .env.
+  WHATSAPP_NUMBER:
+  WHATSAPP_PHONE_NUMBER_ID:
+  WHATSAPP_ACCESS_TOKEN:
+  WHATSAPP_APP_SECRET:
+  WHATSAPP_VERIFY_TOKEN:
+
+services:
+  proxy:
+    <<: *service
+    image: caddy:2-alpine
+    ports:
+      - '80:80'
+      - '443:443'
+      - '443:443/udp'
+      - '8080:8080'
+      - '8081:8081'
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-:80}
+      WEB_ADDRESS: ${WEB_ADDRESS:-:8080}
+      ADMIN_ADDRESS: ${ADMIN_ADDRESS:-:8081}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    depends_on: [web, admin, site, api]
+
+  web:
+    <<: *service
+    image: ${IMAGE_PREFIX:-ghcr.io/amethiya/accounting}-web:${IMAGE_TAG:-latest}
+    build:
+      <<: *frontend-build
+      args: { <<: *frontend-args, APP: web }
+
+  admin:
+    <<: *service
+    image: ${IMAGE_PREFIX:-ghcr.io/amethiya/accounting}-admin:${IMAGE_TAG:-latest}
+    build:
+      <<: *frontend-build
+      args: { <<: *frontend-args, APP: admin }
+
+  site:
+    <<: *service
+    image: ${IMAGE_PREFIX:-ghcr.io/amethiya/accounting}-site:${IMAGE_TAG:-latest}
+    build:
+      <<: *frontend-build
+      args: { <<: *frontend-args, APP: site }
+
+  api:
+    <<: [*service, *api]
+    init: true
+    stop_grace_period: 30s
+    environment:
+      <<: *api-env
+    volumes:
+      - files:/data/files
+      - backups:/data/backups
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      parser: { condition: service_healthy }
+
+  # Runs once at every start: updates the database, then makes sure roles, brand and the first admin exist.
+  migrate:
+    <<: *api
+    restart: 'no'
+    command: ['sh', '-c', 'node --import tsx src/db/migrate.ts && node --import tsx src/scripts/setup.ts']
+    healthcheck: { disable: true }
+    environment:
+      <<: *api-env
+      FIRST_ADMIN_EMAIL:
+      FIRST_ADMIN_PASSWORD:
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  parser:
+    <<: *service
+    image: ${IMAGE_PREFIX:-ghcr.io/amethiya/accounting}-parser:${IMAGE_TAG:-latest}
+    build:
+      context: .
+      dockerfile: Backend/parser/Dockerfile
+    environment:
+      FILE_STORAGE_PATH: /data/files
+      OCR_ENGINE: paddle
+      LOG_LEVEL: info
+    volumes:
+      - files:/data/files:ro
+
+  postgres:
+    <<: *service
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-books}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-vitta}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -h 127.0.0.1 -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    <<: *service
+    image: redis:7-alpine
+    # Waiting jobs live here, so write them to disk.
+    command: ['redis-server', '--appendonly', 'yes']
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  postgres-data:
+  redis-data:
+  files:
+  backups:
+  caddy-data:

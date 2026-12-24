@@ -1,0 +1,6 @@
+packages:
+  - 'Backend/api'
+  - 'Frontend/web'
+  - 'Frontend/admin'
+  - 'Frontend/site'
+  - 'packages/*'

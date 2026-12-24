@@ -1,0 +1,10 @@
+{
+  "sheetName": null,
+  "headers": {
+    "date": "When",
+    "narration": "What",
+    "debit": "Out",
+    "credit": "In"
+  },
+  "dateOrder": "auto"
+}

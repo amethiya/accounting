@@ -1,0 +1,78 @@
+{
+  "documentTitle": "{{productName}} — एडमिन",
+  "nav": {
+    "primaryLabel": "मुख्य",
+    "mobileTitle": "नेविगेशन",
+    "mobileDescription": "एडमिन पोर्टल के सभी हिस्से देखें",
+    "closeNavigation": "नेविगेशन बंद करें",
+    "sections": {
+      "overview": {
+        "label": "अवलोकन",
+        "description": "प्लेटफ़ॉर्म की स्थिति एक नज़र में"
+      },
+      "customers": {
+        "label": "ग्राहक",
+        "description": "अकाउंटिंग फर्म, बिज़नेस, उनके लोग और वे क्या इस्तेमाल करते हैं"
+      },
+      "commercial": {
+        "label": "वाणिज्यिक",
+        "description": "सब्सक्रिप्शन प्लान और उत्पाद बेचने वाले पार्टनर"
+      },
+      "brand": {
+        "label": "ब्रांड",
+        "description": "हर पार्टनर के लिए लोगो, रंग और व्हाइट-लेबल रूप"
+      },
+      "platform": {
+        "label": "प्लेटफ़ॉर्म",
+        "description": "प्लेटफ़ॉर्म टीम की पहुँच और प्लेटफ़ॉर्म-व्यापी ऑडिट ट्रेल"
+      }
+    },
+    "items": {
+      "overview": "प्लेटफ़ॉर्म अवलोकन",
+      "plans": "प्लान",
+      "partners": "पार्टनर",
+      "websiteLeads": "वेबसाइट अनुरोध",
+      "branding": "ब्रांडिंग",
+      "platformUsers": "प्लेटफ़ॉर्म यूज़र",
+      "supportAccess": "सहायता पहुँच",
+      "audit": "ऑडिट लॉग",
+      "dataRetention": "डेटा रिटेंशन",
+      "gstRules": "GST नियम",
+      "firms": "अकाउंटिंग फर्म",
+      "businesses": "बिज़नेस",
+      "users": "सभी यूज़र",
+      "usage": "लोग क्या इस्तेमाल करते हैं"
+    }
+  },
+  "sidebar": {
+    "collapse": "छोटा करें",
+    "collapseLabel": "साइडबार छोटा करें",
+    "expandLabel": "साइडबार बड़ा करें",
+    "allFeatures": "सभी फीचर"
+  },
+  "topbar": {
+    "openNavigation": "नेविगेशन खोलें",
+    "logoAlt": "{{productName}} लोगो",
+    "adminChip": "एडमिन"
+  },
+  "userMenu": {
+    "account": "खाता",
+    "openFor": "{{name}} का खाता मेनू",
+    "logOut": "लॉग आउट",
+    "language": "भाषा",
+    "appearance": "दिखावट",
+    "theme": {
+      "light": "लाइट",
+      "dark": "डार्क",
+      "system": "सिस्टम"
+    },
+    "roles": {
+      "platform": "प्लेटफ़ॉर्म एडमिनिस्ट्रेटर",
+      "partner": "पार्टनर एडमिनिस्ट्रेटर",
+      "ca_firm": "प्रैक्टिस एडमिनिस्ट्रेटर",
+      "company": "कंपनी यूज़र"
+    },
+    "allFeatures": "सभी फीचर",
+    "changePassword": "पासवर्ड बदलें"
+  }
+}

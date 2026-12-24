@@ -1,0 +1,253 @@
+{
+  "via": {
+    "company": "Direct",
+    "ca_firm": "via {{name}}",
+    "partner": "Partner",
+    "platform": "Platform"
+  },
+  "scopeType": {
+    "ca_firm": "CA firm",
+    "partner": "Partner",
+    "platform": "Platform"
+  },
+  "engagementStatus": {
+    "active": "Active",
+    "ended": "Ended",
+    "revoked": "Revoked"
+  },
+  "clients": {
+    "title": "Clients",
+    "description": "The companies {{firm}} keeps books for.",
+    "descriptionNoFirm": "The companies your practice keeps books for.",
+    "assignedNote": "Showing the clients assigned to you.",
+    "search": "Search clients by name or GSTIN…",
+    "statusLabel": "Client status",
+    "filter": {
+      "all": "All",
+      "active": "Active",
+      "ended": "Ended",
+      "revoked": "Revoked"
+    },
+    "column": {
+      "client": "Client",
+      "status": "Status",
+      "staff": "Staff",
+      "managing": "Managing firm",
+      "since": "Since",
+      "waiting": "प्रतीक्षा में"
+    },
+    "noGstin": "No GSTIN",
+    "managing": "Managing",
+    "staffNone": "Not assigned",
+    "staffMore": "+{{count}} more",
+    "revokedHint": "Ended by the client. Only the client can restore access.",
+    "action": {
+      "add": "Add client",
+      "open": "Open books",
+      "assign": "Assign staff",
+      "end": "Stop working with client",
+      "menu": "Actions for {{name}}"
+    },
+    "empty": {
+      "title": "No clients yet",
+      "body": "Add your first client to start keeping their books.",
+      "assignedTitle": "No clients assigned to you yet",
+      "assignedBody": "Ask an administrator of your firm to assign you to a client.",
+      "noResultsTitle": "No clients match “{{search}}”",
+      "noFilterResultsTitle": "No clients match these filters",
+      "noResultsBody": "Try a different name or GSTIN, or clear the filters."
+    },
+    "noFirm": {
+      "title": "Choose a CA firm",
+      "body": "Switch to one of your CA firms in the company switcher to see its clients."
+    },
+    "loadError": "clients"
+  },
+  "addClient": {
+    "title": "Add a client",
+    "description": "Creates the company with its starter ledgers and masters, and adds it to your firm's clients.",
+    "section": {
+      "basic": "Client",
+      "tax": "Tax details"
+    },
+    "field": {
+      "name": "Client name",
+      "legalName": "Legal name",
+      "gstin": "GSTIN",
+      "gstinHint": "The state is filled in from the GSTIN.",
+      "pan": "PAN",
+      "stateCode": "State",
+      "statePlaceholder": "Select a state",
+      "stateOption": "{{code}} · {{name}}",
+      "fyStartMonth": "Financial year starts in"
+    },
+    "submit": "Add client",
+    "discard": {
+      "title": "Discard this client?",
+      "body": "What you entered won't be saved."
+    },
+    "toast": {
+      "added": "{{name}} added",
+      "open": "Open books"
+    }
+  },
+  "assignStaff": {
+    "title": "Assign staff",
+    "description": "Choose who at {{firm}} works on {{company}}.",
+    "search": "Search people…",
+    "searchLabel": "Search people in the firm",
+    "firmWide": "Sees all clients",
+    "empty": "No one else has joined this firm yet.",
+    "noResults": "No one matches “{{search}}”.",
+    "selected_one": "{{count}} person selected",
+    "selected_other": "{{count}} people selected",
+    "loadMore": "Load more",
+    "loading": "Loading people…",
+    "loadError": "Couldn't load the people in this firm.",
+    "save": "Save",
+    "toast": "Staff updated for {{company}}"
+  },
+  "endEngagement": {
+    "title": "Stop working with {{company}}?",
+    "body": "{{firm}} and its staff lose access to these books immediately.",
+    "confirm": "Stop working with client",
+    "toast": "You no longer work with {{company}}",
+    "consequence": {
+      "access": "{{firm}} और उसके कर्मचारियों की इस कंपनी की बही तक पहुँच तुरंत समाप्त हो जाती है।",
+      "queue": "इस कंपनी के दस्तावेज़ समीक्षा कतार से हट जाते हैं।",
+      "records": "पहले से पोस्ट किया गया कुछ भी हटाया नहीं जाता; बही कंपनी के पास रहती है।"
+    }
+  },
+  "access": {
+    "title": "Who has access to your books",
+    "description": "The CA firms and staff who can open this company. Revoking access takes effect immediately.",
+    "loadError": "who has access",
+    "managing": "Managing firm",
+    "since": "Since {{date}}",
+    "staffHeading": "Staff",
+    "noStaff": "No individual staff are assigned. Administrators of {{firm}} can still open your books.",
+    "revoke": "Revoke access",
+    "restore": "Restore access",
+    "revokedNote": "Access was revoked on {{date}}.",
+    "endedNote": "{{firm}} ended this engagement on {{date}}.",
+    "empty": {
+      "title": "No CA firm has access",
+      "body": "Only people in your own company can open these books."
+    },
+    "denied": {
+      "title": "You can't see who has access here"
+    },
+    "revokeDialog": {
+      "title": "Revoke access for {{firm}}?",
+      "body_one": "{{firm}} and its {{count}} staff member will lose access to your books immediately. You can restore access later.",
+      "body_other": "{{firm}} and its {{count}} staff members will lose access to your books immediately. You can restore access later.",
+      "bodyNone": "{{firm}} will lose access to your books immediately. You can restore access later.",
+      "confirm": "Revoke access",
+      "toast": "{{firm}} no longer has access"
+    },
+    "restoreDialog": {
+      "title": "Restore access for {{firm}}?",
+      "body": "{{firm}} and its assigned staff will be able to open your books again.",
+      "confirm": "Restore access",
+      "toast": "Access restored for {{firm}}"
+    }
+  },
+  "support": {
+    "title": "सहायता पहुँच",
+    "description": "हमारी सहायता टीम आपके बही-खाते केवल आपकी हाँ के बाद देख सकती है। वे 24 घंटे तक पढ़ सकते हैं, कुछ बदल नहीं सकते।",
+    "waiting": "सहायता टीम से {{name}} आपके बही-खाते देखना चाहते हैं",
+    "reason": "उनका कारण",
+    "approve": "24 घंटे के लिए अनुमति दें",
+    "decline": "नहीं",
+    "open": "सहायता टीम से {{name}} {{time}} तक आपके बही-खाते पढ़ सकते हैं",
+    "end": "पहुँच अभी समाप्त करें",
+    "cannotDecide": "इस कंपनी में उपयोगकर्ता संभालने वाला कोई व्यक्ति जवाब दे सकता है।",
+    "approveTitle": "{{name}} को अपने बही-खाते पढ़ने दें?",
+    "approveBody": "वे 24 घंटे तक इस कंपनी का सब कुछ पढ़ सकते हैं, पर बदल नहीं सकते। आप इसे कभी भी समाप्त कर सकते हैं, और वे जो भी खोलते हैं वह आपके ऑडिट लॉग में दिखता है।",
+    "approved": "{{name}} अब आपके बही-खाते पढ़ सकते हैं",
+    "declined": "आपने {{name}} को मना किया",
+    "ended": "सहायता पहुँच समाप्त हुई",
+    "none": "सहायता टीम से किसी ने नहीं पूछा है।",
+    "history": "पिछले अनुरोध",
+    "loadError": "सहायता पहुँच लोड नहीं हुई।",
+    "audit": "सहायता टीम ने क्या खोला, देखें",
+    "state": {
+      "requested": "इंतज़ार में",
+      "active": "खुली",
+      "declined": "आपने मना किया",
+      "withdrawn": "वापस लिया",
+      "ended": "समाप्त",
+      "expired": "समय पूरा हुआ",
+      "unanswered": "जवाब नहीं दिया"
+    },
+    "banner": {
+      "asked": "सहायता टीम आपके बही-खाते देखना चाहती है",
+      "askedBody": "आपकी हाँ के बिना कुछ भी साझा नहीं होता।",
+      "review": "जवाब दें",
+      "reading": "आप इस कंपनी की अनुमति से उसके बही-खाते पढ़ रहे हैं",
+      "readingBody": "केवल पढ़ने के लिए, {{time}} तक। आप जो भी खोलते हैं, वह दर्ज होता है।"
+    }
+  },
+  "yearEnd": {
+    "title": "वर्ष समापन की स्थिति",
+    "description": "देखें किन क्लाइंट की बही बंद है और किनके ITR वर्किंग पेपर तैयार हैं।",
+    "year": "वित्त वर्ष",
+    "yearOption": "FY {{label}}",
+    "search": "नाम या PAN से क्लाइंट खोजें…",
+    "filterLabel": "दिखाएँ",
+    "loadError": "वर्ष समापन की स्थिति",
+    "summary": "सारांश, फ़िल्टर भी",
+    "filter": {
+      "all": "सभी क्लाइंट",
+      "closed": "बही बंद",
+      "open": "बही खुली",
+      "no_books": "बही नहीं",
+      "not_exported": "ITR पेपर एक्सपोर्ट नहीं हुए",
+      "exported": "अंतिम पेपर एक्सपोर्ट हुए",
+      "provisional_only": "सिर्फ़ अनंतिम पेपर"
+    },
+    "tile": {
+      "clients": "क्लाइंट",
+      "closed": "बंद",
+      "open": "खुला",
+      "exported": "अंतिम पेपर",
+      "provisional_only": "सिर्फ़ अनंतिम",
+      "no_books": "बही नहीं"
+    },
+    "col": {
+      "client": "क्लाइंट",
+      "year": "वर्ष",
+      "books": "बही",
+      "papers": "ITR पेपर",
+      "activity": "आखिरी गतिविधि"
+    },
+    "noPan": "PAN नहीं",
+    "books": {
+      "closed": "बंद",
+      "ended": "खुला, वर्ष पूरा",
+      "inProgress": "चल रहा है",
+      "none": "बही नहीं"
+    },
+    "papers": {
+      "final": "अंतिम",
+      "provisional": "अनंतिम",
+      "none": "एक्सपोर्ट नहीं हुआ"
+    },
+    "by": "{{date}}, {{name}} द्वारा",
+    "open": "खोलें",
+    "empty": {
+      "title": "अभी कोई क्लाइंट नहीं",
+      "body": "शुरू करने के लिए क्लाइंट जोड़ें।",
+      "action": "क्लाइंट पर जाएँ",
+      "filtered": "कोई क्लाइंट नहीं मिला",
+      "filteredBody": "दूसरी खोज करें या फ़िल्टर हटाएँ।"
+    },
+    "entity": {
+      "proprietorship": "एकल स्वामित्व",
+      "partnership": "पार्टनरशिप फ़र्म",
+      "llp": "LLP",
+      "private_limited": "प्राइवेट लिमिटेड कंपनी",
+      "public_limited": "पब्लिक लिमिटेड कंपनी"
+    }
+  }
+}

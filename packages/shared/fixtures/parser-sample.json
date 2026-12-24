@@ -1,0 +1,178 @@
+{
+  "statementResponse": {
+    "rows": [
+      {
+        "date": "2026-04-01",
+        "narration": "UPI/DR/451203998812/SHREE TRADERS/HDFC/paid for stock",
+        "reference": "451203998812",
+        "debit": "18500.00",
+        "credit": null,
+        "balance": "236410.55",
+        "confidence": 0.98,
+        "page": 1,
+        "channel": "upi",
+        "counterpartyName": "SHREE TRADERS",
+        "counterpartyVpa": null,
+        "sourceRow": null
+      },
+      {
+        "date": "2026-04-03",
+        "narration": "NEFT CR-ICIC0000104-VIKRAM ENTERPRISE-INV 0042",
+        "reference": "ICICN52260403119",
+        "debit": null,
+        "credit": "42000.00",
+        "balance": "278410.55",
+        "confidence": 0.95,
+        "page": 1,
+        "channel": "neft",
+        "counterpartyName": "VIKRAM ENTERPRISE",
+        "counterpartyVpa": null,
+        "sourceRow": null
+      },
+      {
+        "date": "2026-04-05",
+        "narration": "BANK CHARGES INCL GST",
+        "reference": null,
+        "debit": "23.60",
+        "credit": null,
+        "balance": "278386.95",
+        "confidence": 0.71,
+        "page": 2,
+        "channel": "bank",
+        "counterpartyName": null,
+        "counterpartyVpa": null,
+        "sourceRow": null
+      }
+    ],
+    "meta": {
+      "bankDetected": "HDFC",
+      "pageCount": 2,
+      "parserUsed": "digital_pdf:generic",
+      "warnings": [
+        "row 3 amount read at low confidence"
+      ],
+      "openingBalance": "254910.55",
+      "closingBalance": "278386.95",
+      "periodFrom": "2026-04-01",
+      "periodTo": "2026-04-30",
+      "accountNumber": "XXXXXX1234",
+      "appliedMapping": null
+    }
+  },
+  "spreadsheetStatementResponse": {
+    "rows": [
+      {
+        "date": "2026-04-01",
+        "narration": "NEFT/N123456789012/RAM ENTP/SPARES",
+        "reference": "N123456789012",
+        "debit": null,
+        "credit": "12500.00",
+        "balance": "267410.55",
+        "confidence": 0.95,
+        "page": 1,
+        "channel": "neft",
+        "counterpartyName": "RAM ENTP",
+        "counterpartyVpa": null,
+        "sourceRow": 8
+      }
+    ],
+    "meta": {
+      "bankDetected": "ICIC",
+      "pageCount": 1,
+      "parserUsed": "spreadsheet:generic",
+      "warnings": [],
+      "openingBalance": "254910.55",
+      "closingBalance": null,
+      "periodFrom": "2026-04-01",
+      "periodTo": "2026-04-30",
+      "accountNumber": "XXXXXX1234",
+      "appliedMapping": {
+        "sheetName": null,
+        "headers": {
+          "date": "Txn Date",
+          "narration": "Narration",
+          "reference": "Chq/Ref No",
+          "debit": "Withdrawal",
+          "credit": "Deposit",
+          "balance": "Balance"
+        },
+        "dateOrder": "auto"
+      }
+    }
+  },
+  "errorResponse": {
+    "error": {
+      "code": "PASSWORD_REQUIRED",
+      "message": "This PDF is password-protected. Provide the password and upload again."
+    }
+  },
+  "mappingErrorResponse": {
+    "error": {
+      "code": "COLUMN_MAPPING_REQUIRED",
+      "message": "Could not identify the date, narration and amount columns. Map them once and upload again.",
+      "details": {
+        "sheets": [
+          {
+            "name": null,
+            "candidates": [
+              {
+                "headerRow": 1,
+                "headers": [
+                  "When",
+                  "What",
+                  "Out",
+                  "In"
+                ]
+              }
+            ],
+            "sampleRows": [
+              [
+                "01/04/2026",
+                "UPI/DR/451203998812/SHREE TRADERS/HDFC/paid for stock",
+                "18500.00",
+                ""
+              ],
+              [
+                "03/04/2026",
+                "NEFT CR-ICIC0000104-VIKRAM ENTERPRISE-INV 0042",
+                "",
+                "42000.00"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "receiptResponse": {
+    "vendor": "Shree Traders",
+    "date": "2026-04-01",
+    "total": "18500.00",
+    "taxAmount": "2822.03",
+    "taxRate": "18.00",
+    "invoiceNumber": "ST/26-27/0114",
+    "confidence": 0.89,
+    "warnings": [],
+    "gstins": [
+      {
+        "value": "27AABCS1234F1ZR",
+        "checksumValid": true
+      }
+    ],
+    "subtotal": "15677.97",
+    "cgst": "1411.02",
+    "sgst": "1411.01",
+    "igst": null,
+    "cess": null,
+    "fieldConfidence": {
+      "vendor": 0.9,
+      "date": 0.95,
+      "total": 0.95,
+      "taxAmount": 0.95,
+      "invoiceNumber": 0.95,
+      "subtotal": 0.95
+    },
+    "pageCount": 1,
+    "ocrUsed": false
+  }
+}

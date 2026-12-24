@@ -1,0 +1,303 @@
+{
+  "what": "the settings",
+  "readOnly": "You can view these settings but not change them.",
+  "action": {
+    "save": "Save changes"
+  },
+  "toast": {
+    "saved": "Settings saved"
+  },
+  "conflict": {
+    "title": "Someone else changed these settings",
+    "description": "Reload to see the current values. Nothing you typed is saved until you save again.",
+    "reload": "Reload"
+  },
+  "documents": {
+    "title": "Documents and defaults",
+    "description": "How prices are entered and rounded on documents, and the default payment terms.",
+    "section": {
+      "pricing": "Pricing and rounding",
+      "terms": "Payment terms"
+    },
+    "taxInclusive": {
+      "label": "Prices are entered including tax",
+      "hint": "New documents treat item prices as tax-inclusive by default."
+    },
+    "roundOff": {
+      "label": "Round off totals to the nearest rupee",
+      "hint": "The difference posts to the round-off ledger below."
+    },
+    "roundOffLedger": {
+      "label": "Round-off ledger",
+      "hint": "Only active ledgers that are not party or tax ledgers can be used.",
+      "placeholder": "Search ledgers"
+    },
+    "paymentTerms": {
+      "label": "Default payment terms (days)",
+      "hint": "0 means due on the document date. A party's own credit days take precedence."
+    }
+  },
+  "print": {
+    "title": "Printing",
+    "description": "How your documents look when printed or sent as PDF.",
+    "counter": "{{used}} of {{max}} characters",
+    "section": {
+      "layout": "Paper and logo",
+      "payment": "Payment",
+      "text": "Terms and footer",
+      "review": "Review",
+      "design": "Design"
+    },
+    "paperSize": {
+      "label": "Paper size"
+    },
+    "showLogo": {
+      "label": "Show the company logo"
+    },
+    "showBankDetails": {
+      "label": "Show bank details"
+    },
+    "bankAccount": {
+      "label": "Bank account to show",
+      "first": "First active bank account"
+    },
+    "showSignature": {
+      "label": "Show a signature line"
+    },
+    "signatoryLabel": {
+      "label": "Signatory label",
+      "default": "Authorised signatory"
+    },
+    "terms": {
+      "label": "Terms and conditions"
+    },
+    "footer": {
+      "label": "Footer text"
+    },
+    "watermark": {
+      "label": "Mark documents pending review",
+      "hint": "A document submitted for review is legally issued once you hand it over, so this is off unless you want the mark."
+    },
+    "upiId": {
+      "placeholder": "yourshop@bank",
+      "label": "UPI ID",
+      "hint": "Unpaid invoices then print a code your customers scan to pay you. The money goes straight to your bank account. Leave empty for no code.",
+      "invalid": "Enter a UPI ID like yourshop@bank."
+    },
+    "design": {
+      "body": "Choose how invoices, quotations, proforma invoices and other sales papers look. The preview shows your choices before you save.",
+      "layout": "Layout",
+      "layouts": {
+        "classic": "Classic",
+        "banner": "Banner",
+        "boxed": "Boxed",
+        "minimal": "Minimal"
+      },
+      "color": "Colour",
+      "appColor": "App colour",
+      "ownColor": "Your own colour",
+      "textSize": "Text size",
+      "sizes": {
+        "small": "Small",
+        "normal": "Normal",
+        "large": "Large"
+      },
+      "parts": "What to print",
+      "partsHint": "What GST law needs on an invoice is always printed, so it is not listed here.",
+      "part": {
+        "companyContact": "Your phone and email",
+        "companyPan": "Your PAN",
+        "customerReference": "Customer reference",
+        "itemDescription": "Item descriptions",
+        "emptyDiscount": "Discount column, even when no discount is given",
+        "taxSummary": "Tax summary table",
+        "amountInWords": "Amount in words",
+        "notes": "Notes",
+        "terms": "Terms and conditions"
+      },
+      "colors": {
+        "evergreen": "Evergreen",
+        "blue": "Blue",
+        "navy": "Navy",
+        "teal": "Teal",
+        "purple": "Purple",
+        "plum": "Plum",
+        "brown": "Brown",
+        "graphite": "Graphite"
+      }
+    },
+    "preview": {
+      "title": "Preview",
+      "body": "A sample invoice with your company details.",
+      "larger": "Open larger"
+    }
+  },
+  "review": {
+    "title": "Review",
+    "description": "Whether entries need review before they post, and by whom.",
+    "company": {
+      "heading": "Review policy for this company",
+      "label": "Who checks entries before they reach the books"
+    },
+    "option": {
+      "auto": {
+        "engaged": "Your accountant {{firm}} reviews entries.",
+        "selfManaged": "Off, no accountant engaged."
+      },
+      "practice": {
+        "firm": "Entries are reviewed by {{firm}} before they post.",
+        "noFirm": "Needs an engaged accountant."
+      },
+      "internal": "Someone else on your team approves each entry. Nobody approves their own entry.",
+      "none": "Approvers post directly. Other users still submit their entries."
+    },
+    "internalNote": "With internal approval, an entry needs a second person. Make sure at least two people can approve.",
+    "types": {
+      "heading": "Advanced: per document type",
+      "description": "Set a different policy for one kind of document. Inherit follows the company policy.",
+      "policyFor": "Policy for {{type}}",
+      "effective": "Currently applies",
+      "documentType": "Document type",
+      "policy": "Policy"
+    },
+    "inherit": "Inherit",
+    "effectiveValue": "{{policy}} ({{source}})",
+    "source": {
+      "override": "document type",
+      "company": "company",
+      "auto": "automatic"
+    },
+    "change": {
+      "company": "Company policy: {{from}} to {{to}}",
+      "type": "{{type}}: {{from}} to {{to}}"
+    },
+    "confirm": {
+      "title": "Change the review policy?",
+      "description": "This changes whether and by whom entries are reviewed before they post:",
+      "action": "Change policy"
+    }
+  },
+  "features": {
+    "title": "Features",
+    "description": "The optional features this company uses.",
+    "legend": "Optional features",
+    "defaultOn": "On by default",
+    "defaultOff": "Off by default"
+  },
+  "language": {
+    "title": "Language",
+    "description": "The language of this company's documents.",
+    "label": "Default language",
+    "hint": "Used for documents and for members who have not chosen their own language."
+  },
+  "numberSeries": {
+    "title": "Numbering",
+    "description": "How documents are numbered, with a preview of the next number.",
+    "what": "the number series",
+    "preview": "Next number",
+    "previewUnavailable": "Check the fields",
+    "tooLong": "Numbers could reach {{length}} characters. The limit is {{max}}.",
+    "gstHint": "GST documents are limited to {{max}} characters",
+    "fyPlaceholder": "YY-YY",
+    "templates": {
+      "heading": "Templates",
+      "description": "The prefix and padding used when a new financial year starts."
+    },
+    "years": {
+      "heading": "Financial year",
+      "description": "The prefix, padding and start number for one year.",
+      "pick": "Financial year",
+      "option": "FY {{label}}"
+    },
+    "closed": "This financial year is closed.",
+    "locked": "Numbers already issued this year: changes apply from next year via the template.",
+    "none": "None yet",
+    "field": {
+      "prefix": "Prefix",
+      "padWidth": "Digits",
+      "startValue": "Start number",
+      "next": "Next number",
+      "last": "Last number",
+      "issued": "Issued this year"
+    },
+    "series": {
+      "voucher_journal": "Journal voucher",
+      "voucher_payment": "Payment voucher",
+      "voucher_receipt": "Receipt voucher",
+      "voucher_contra": "Contra voucher",
+      "inventory_stock_transfer": "Stock transfer",
+      "inventory_stock_adjustment": "Stock adjustment",
+      "sales_invoice": "Sales invoice",
+      "sales_credit_note": "Credit note",
+      "sales_delivery_challan": "Delivery challan",
+      "sales_quotation": "Quotation",
+      "sales_sales_order": "Sales order",
+      "purchase_order": "Purchase order",
+      "purchase_bill": "Purchase bill",
+      "purchase_debit_note": "Debit note",
+      "expenses_expense": "Expense",
+      "sales_proforma_invoice": "Proforma invoice"
+    }
+  },
+  "unsaved": "Unsaved changes",
+  "approvals": {
+    "title": "Approval rules",
+    "description": "Ask for one or more approvals, in order, before a document posts.",
+    "what": "the approval rules",
+    "intro": "A rule covers an amount range. Matching documents are held until every level has approved, and each level needs a different person.",
+    "new": "New rule",
+    "empty": {
+      "title": "No approval rules yet",
+      "body": "Without a rule, documents follow the review policy and need at most one approval."
+    },
+    "inactive": "Off",
+    "level": "Level {{level}}",
+    "allTypes": "All documents",
+    "band": {
+      "range": "{{min}} up to, but not including, {{max}}",
+      "from": "{{min}} and above",
+      "any": "Any amount"
+    },
+    "route": {
+      "company": "Approved inside the company",
+      "practice": "Approved by the accounting firm"
+    },
+    "noFirm": "No accounting firm looks after this company, so this rule has no effect now.",
+    "form": {
+      "create": "New approval rule",
+      "edit": "Edit approval rule"
+    },
+    "field": {
+      "name": "Rule name",
+      "namePlaceholder": "Payments above 1 lakh",
+      "route": "Who approves",
+      "documentType": "Document type",
+      "min": "From amount",
+      "max": "Below amount",
+      "maxHint": "Leave empty for no upper limit.",
+      "levels": "Approval levels",
+      "levelsHint": "Level 1 approves first. Each level needs a different person.",
+      "role": "Choose a role",
+      "active": "Rule is on"
+    },
+    "addLevel": "Add level",
+    "removeLevel": "Remove level {{level}}",
+    "inFlight": "Documents already waiting keep the levels they were submitted with.",
+    "error": {
+      "name": "Enter a name.",
+      "amount": "Enter an amount.",
+      "band": "This must be greater than the lower amount.",
+      "levels": "Choose a role for every level."
+    },
+    "toast": {
+      "created": "Rule added",
+      "updated": "Rule saved",
+      "deleted": "Rule deleted"
+    },
+    "delete": {
+      "action": "Delete",
+      "title": "Delete \"{{name}}\"?",
+      "body": "New documents will no longer need these approvals. Documents already waiting are not changed."
+    }
+  }
+}

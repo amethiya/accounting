@@ -1,0 +1,59 @@
+# T-1611: Web: the Banking section with receipts and payments (lists, keyboard entry form with bill-wise allocation, advance flag, cheque details, post, submit, void, reallocate, reviewer editor)
+
+**Module:** M8 Banking · **Build step:** 16 · **Portal:** `Frontend/web` only
+**Depends on:** T-1603 and T-1605 endpoints live (T-1601 shared contracts and `@books/shared/banking` compute; T-1602 open items); T-1005 (`features/submit-for-review`, `features/withdraw-submission`, `entities/review-item`, `widgets/review-panel`), T-1102/T-1103 (`widgets/review-document` and `editors.ts`). T-1511 is the pattern reference; no expenses file is used or edited.
+**Owner:** `frontend-dev`. Tests go to `test-engineer` (**deferred**). Gate: `reviewer`. No backend or shared change; a contract gap goes back to `architect`.
+**Followed by:** T-1612 → T-1613 → T-1614 (a chain: all extend `shared/api/banking.ts`, the `banking` namespace and the layout created here).
+**PO defaults this ticket builds on:** Q-ACC-06 A, Q-REV-05 A, Q-REV-13 A, Q-REV-22 A, Q-REV-23 A, Q-UI-02 A, Q-UI-06 A (keyboard-first), HANDOFF §9.4, §5.3, §7.3; M8: **Q-BNK-02, 04, 05, 08, 09, 11, 12, 14 (all A)**.
+
+> **Tests are paused.** Verification is lint, typecheck, build, `pnpm i18n:check`, and a live Playwright pass.
+
+## Goal
+
+An accountant records a customer's payment in seconds: date, bank, customer, amount, mode and reference; the customer's open invoices appear, oldest first, and one key spreads the amount across them. Whatever is left shows as "On account", and for a customer it is flagged as an advance recorded without GST. A payment to a supplier works the same way against bills and payable expenses, and rent or bank charges are paid to a ledger without allocations. Approvers post after a confirmation that shows exactly what hits the books; everyone else submits for review.
+
+## Decisions (architect)
+
+| # | Decision | Why |
+|---|---|---|
+| D1 | **Navigation and routes.** Replace the `ComingSoonPage` at `/banking` with `BankingLayout` (tabs: Receipts, Payments now; Contra, Cheques and Reconciliation added by T-1613/T-1614). The existing nav item `nav.banking` (`banking.view`) stays. Routes: `/banking` → redirect `/banking/receipts`; `/banking/receipts`, `/banking/receipts/new`, `/banking/receipts/:id`; the same under `/banking/payments`. `router.tsx` and `navItems.ts` are shared files: additive edits only, re-read first. | Matches the other sections. |
+| D2 | **API and entities.** `shared/api/banking.ts` typed from `@books/shared/banking`: T-1603 #1–#9 and T-1602 #1 (open items). `entities/banking-document/`: query keys `['banking', companyId, …]`, `BankingStatusChip` (status + review state: Draft · Pending review · Returned · Posted · Bounced · Cancelled · Discarded; `enums:bankingDocStatus.*` + `ReviewStateChip`), `BankingNumber` (number, or muted "Draft"; under review "Numbered on approval"), `InstrumentChip` (`enums:bankingInstrument.*`), `AdvanceBadge` ("Advance — no GST", `warning` token, tooltip "Recorded without GST on advances; your accountant will review it"), `SettlementStatusChip` (`enums:settlementStatus.*`). URL codec for filters. Money via `shared/lib/money.ts`. | FSD (HANDOFF §4). |
+| D3 | **List widget** `widgets/banking-document-list/` (receipts and payments, by prop): Number, Date, Party/ledger, Mode (chip + reference or cheque no.), Bank, Amount (right-aligned), Allocated, On account (with `AdvanceBadge` on receipts), Status, Created by. Filters: status, review state, party (combobox), bank (`Select` from defaults), mode, "on account only", date range, search; URL state; server pagination and sort. Empty state with "New receipt" / "New payment" (gated by `banking.create`). | Familiar list. |
+| D4 | **Entry widget** `widgets/banking-document-entry/` (modes `create \| edit \| reviewer`; type `receipt \| payment`). **Header:** Date; **Received into / Paid from** `Select` (`cashBankLedgers`, cash and banks grouped; default per D8 of T-1603); **From / To**: a combobox offering parties (`/masters/parties?status=active`, showing type, GSTIN or "Unregistered") and, in a second group, `counterpartyLedgers` ("Pay to a ledger: Rent, Bank Charges…"); **Amount**; **Mode** segmented control (Cash · Cheque · Bank transfer · UPI · Card · Other; Cash only when the ledger is cash, and cash ledgers allow Cash only); Cheque → cheque no., cheque date (default the document date), bank (received only); other modes → reference (UTR / UPI ref). "More": reference, narration. **Allocation grid** (party only): rows from open items (T-1602 #1 with `excludeDocumentId` when editing): document number, date, due date with overdue days, original amount, balance, pending elsewhere (muted), **Allocate** amount input, effect chip when `refund`. Buttons **Allocate oldest first** (`allocateOldestFirst` from `@books/shared`) and **Clear**. Footer: Amount, Allocated, **On account** (receipt from a party → `AdvanceBadge`; payment → "On account" hint). An allocation above a row's balance is a field error before saving. Keyboard: Ctrl/Cmd+Enter saves, `A` in the grid runs allocate-oldest-first, Enter moves down the Allocate column, `?` opens the help sheet. | PRD §4.5, §4.10 ("part payments and advances"); Q-UI-06 A. |
+| D5 | **Post-dated cheques.** When the cheque date is after the document date, a muted note says "Post-dated cheque — it can be posted on or after <date>"; Post is disabled with that tooltip; Save and Submit stay enabled (Q-BNK-05 A). | No surprise 409. |
+| D6 | **Actions** (with `Can` and the review head): **Save draft**; **Save & submit** / **Submit** (toast "Submitted for review — numbered on approval"); **Save & post** / **Post** (`banking.approve`), confirm dialog listing date, party or ledger, bank, mode and reference, amount, each allocation (document, amount, balance after), on account (with the advance note), number "assigned on posting", the `voucherPreview` lines (type Receipt or Payment), and every server warning (`BANKING_ADVANCE_NO_GST`, `BANKING_ON_ACCOUNT`, `BANKING_ALLOCATION_EXCEEDS_BALANCE`, `BANKING_ALLOCATION_PENDING_ELSEWHERE`, `BANKING_CHEQUE_DUPLICATE`, `BANKING_CHEQUE_NUMBER_USED`, `DATE_IN_FUTURE`) and "Posted entries cannot be edited — void and re-enter; allocations can be changed later"; `REVIEW_SUBMISSION_REQUIRED` → the dialog explains review is on and offers Submit. **Discard** (draft, confirm). **Change allocation** (posted, party, `banking.edit`): opens the grid alone, saves through `PUT …/allocations`, confirm lists before/after. **Void** (posted, `banking.delete`, `ReasonDialog`, explains the number stays and the invoices reopen; a `BANKING_RECON_ALREADY_MATCHED` error says "Reconciled with the bank statement — undo the match in Reconciliation first" with a link once T-1614 exists, plain text until then). **Withdraw** while review has not started. Author read-only while submitted, with the `review-panel`. | §9.4; T-1603/T-1605. |
+| D7 | **Document view** (read mode): header facts, allocation table (document links: `sales.view` → `/sales/invoices/:id`, `purchase.view` → `/purchase/bills/:id`, `expenses.view` → `/expenses/:id`, else plain text) with current balance and status chip, released allocations (collapsed "History"), cheque block (number, date, bank, register status), bounce block when bounced (T-1606 data; read-only here), voucher link (`accounting.view`), issues banner (blocking `danger`, warnings `warning` tokens), void reason, review panel. | |
+| D8 | **Reviewer editor:** register `receipt` and `payment` in `widgets/review-document/editors.ts` (entry widget in `reviewer` mode, Save only, per-request `companyId`); "Will post" renders `voucherPreview`. The allocation grid is the reviewer's main edit. `editors.ts` is shared: additive entries only, re-read before writing. | Q-REV-05 A. |
+| D9 | **Invalidation and feedback** as T-1511 D9: after actions invalidate `['banking', companyId, …]`, open items, and the sales/purchase/expense detail queries and accounting book queries by prefix; translated toasts; `errors:<CODE>` with params; field errors on their allocation rows (`lineNo`). | |
+| D10 | **i18n and theme:** namespace `banking` (`banking:layout.*`, `list.*`, `entry.*`, `allocation.*`, `view.*`, `confirmPost.*`, `actions.*`), `enums:bankingDocStatus.*`, `enums:bankingInstrument.*`, `enums:settlementStatus.*`, `enums:allocationEffect.*`, en and hi; no literal strings; tokens only (HANDOFF §7.3); 360 px usable (allocation rows stack into cards, totals below). | |
+
+## Scope: in
+
+`pages/banking-receipts`, `pages/banking-payments`, `pages/banking-document`, `widgets/banking-layout`, `widgets/banking-document-list`, `widgets/banking-document-entry`, `entities/banking-document`, `features/post-banking-document`, `features/void-banking-document`, `features/discard-banking-document`, `features/reallocate-banking-document`, router entries, editors registration, translations.
+
+## Scope: out
+
+Record-payment buttons and payment panels on invoices, bills and expenses, and the Sales User receipt dialog (T-1612). Contra and cheque register, presenting and bouncing (T-1613). Reconciliation (T-1614). Quick-add party: `masters.create` holders get a "New party" link opening the existing party form in a dialog; nobody else (Q-SAL-20 A precedent). Mobile app (M37). Reports (M9, M49).
+
+## Data changes / Endpoints
+
+None (consumes T-1602, T-1603, T-1605 and M40 endpoints).
+
+## Permission keys (UI gating only)
+
+`banking.view` (nav, lists, view), `banking.create` (new, submit), `banking.edit` (edit, discard, change allocation), `banking.approve` (post), `banking.delete` (void), `accounting.view` (voucher link), `sales.view` / `purchase.view` / `expenses.view` (document links), `masters.create` (new-party link). Review actions as T-1005/T-1102 gate them.
+
+## Acceptance criteria
+
+1. As the owner of a self-managed company: Banking opens on Receipts; New receipt for Sharma Traders lists INV-A and INV-B oldest first; typing 12,000.00 and pressing **Allocate oldest first** fills 10,000.00 and 2,000.00; Save & post shows the B1 voucher (Receipt, Dr HDFC Current / Cr Sharma Traders 12,000.00) and after confirming the receipt shows `RV/<fy>/…`; the list shows it Posted.
+2. B2 by cheque 123456 with 3,900.00 allocated: the footer shows On account 1,100.00 with the advance badge; the confirm dialog shows `BANKING_ADVANCE_NO_GST`; posted; the list's "on account only" filter shows it.
+3. A cheque dated ten days ahead: the post-dated note shows and Post is disabled; Save works.
+4. After a credit note makes INV-A −1,000.00, a New payment to Sharma Traders shows INV-A with a "Refund" chip; allocating 1,000.00 posts a Payment voucher (B3).
+5. Change allocation on B2 moves the 1,100.00 onto another invoice: before/after shown, the advance badge disappears, the voucher link is unchanged. Void B1 with a reason → Cancelled, number kept, INV-A and INV-B show open again in a new receipt.
+6. A payment to the ledger "Rent" has no allocation grid and posts Dr Rent / Cr bank.
+7. As `demo-data-entry-operator` (Company A, practice): no Post button; Save & submit toasts "numbered on approval"; read-only with the review panel; Withdraw works before the firm opens it. In the practice review screen `demo-ca-manager` opens it, edits the allocation in the reviewer editor, sees it in the diff, and approves; it gets its number.
+8. Every new string translated (en and hi), lint, typecheck, build and `i18n:check` pass, no raw colours, 360 px usable without horizontal scroll.
+
+## Verification (tests paused)
+
+lint, typecheck, build, `i18n:check`; a live Playwright pass on a scratch stack (own Postgres, Redis, API and Vite ports, never the reserved ones) as the self-managed owner, `demo-data-entry-operator` and `demo-ca-manager` for AC 1–8, screenshots attached to the review; close the browser and stop your scratch processes by PID when done.

@@ -1,0 +1,33 @@
+{
+    "vendor": "Northgate Hardware Co",
+    "date": "2026-06-09",
+    "total": "9440.00",
+    "taxAmount": "1440.00",
+    "taxRate": "18.00",
+    "invoiceNumber": "NH/0911",
+    "confidence": 0.892,
+    "warnings": [
+        "RECEIPT_DATE_AMBIGUOUS"
+    ],
+    "gstins": [
+        {
+            "value": "07AABCN9876Q1ZF",
+            "checksumValid": true
+        }
+    ],
+    "subtotal": "8000.00",
+    "cgst": "720.00",
+    "sgst": "720.00",
+    "igst": null,
+    "cess": null,
+    "fieldConfidence": {
+        "vendor": 0.892,
+        "date": 0.943,
+        "total": 0.945,
+        "taxAmount": 0.936,
+        "invoiceNumber": 0.931,
+        "subtotal": 0.949
+    },
+    "pageCount": 1,
+    "ocrUsed": true
+}

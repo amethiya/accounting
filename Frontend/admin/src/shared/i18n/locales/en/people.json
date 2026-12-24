@@ -1,0 +1,54 @@
+{
+  "empty": "No one has joined yet.",
+  "you": "You",
+  "noAccess": "No access",
+  "waiting": "Invited",
+  "expired": "Invitation expired",
+  "sent": "Sent {{date}} · {{roles}}",
+  "invite": "Invite",
+  "inviteTitle": "Invite someone",
+  "inviteDescription": "They get an email with a link to join.",
+  "inviteSend": "Send invitation",
+  "invited": "Invitation sent to {{email}}",
+  "roles": "What they can do",
+  "rolesRequired": "Choose at least one role.",
+  "roleTooStrong": "You can't give this role, because it allows more than you can do.",
+  "changeRoles": "Change roles",
+  "rolesTitle": "Roles for {{name}}",
+  "rolesDescription": "The roles you tick replace the current ones.",
+  "rolesSave": "Save roles",
+  "rolesSaved": "Roles saved",
+  "deactivate": "Remove access",
+  "deactivateTitle": "Remove access for {{name}}?",
+  "deactivated": "{{name}} no longer has access",
+  "reactivate": "Give access back",
+  "reactivated": "{{name}} has access again",
+  "resend": "Send again",
+  "resent": "A new invitation is on its way. The old link no longer works.",
+  "revoke": "Cancel invitation",
+  "revokeTitle": "Cancel the invitation to {{email}}?",
+  "revokeBody": "The link in the email stops working. You can invite them again later.",
+  "revoked": "Invitation cancelled",
+  "person": {
+    "fullName": "Full name",
+    "email": "Email",
+    "phone": "Mobile number",
+    "phoneHint": "10 to 15 digits, with or without a leading +.",
+    "invalid": {
+      "fullName": "Enter at most 120 characters.",
+      "email": "Enter a valid email address.",
+      "phone": "Enter 10 to 15 digits, with no spaces."
+    }
+  },
+  "platform": {
+    "title": "Platform users",
+    "description": "The people who run the platform, and what each of them may do.",
+    "listTitle": "Everyone on the team",
+    "listDescription": "Remove access when someone leaves. You can give it back later.",
+    "removeBody": "They can no longer sign in to run the platform. You can give access back later.",
+    "noAccess": {
+      "title": "You don't have access to staff accounts",
+      "description": "Ask a platform administrator for access."
+    }
+  }
+}

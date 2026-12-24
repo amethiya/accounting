@@ -1,0 +1,98 @@
+{
+  "title": "Files",
+  "description": "Every paper of this business in one place. Folders for bills, receipts and bank statements fill themselves.",
+  "what": "files",
+  "searchPlaceholder": "Search by name, note, supplier or bill number",
+  "clear": "Clear search",
+  "cancel": "Cancel",
+  "cannotOpen": "Your role can see this file in the list but cannot download it.",
+  "count_one": "{{count}} file",
+  "count_other": "{{count}} files",
+  "group": {
+    "yours": "Papers you keep here",
+    "auto": "Added from the rest of the app"
+  },
+  "folder": {
+    "registration": "Registration and licences",
+    "tax_returns": "Tax returns",
+    "financials": "Financial statements",
+    "agreements": "Agreements",
+    "loans": "Loans and bank papers",
+    "insurance": "Insurance",
+    "other": "Other",
+    "purchase_papers": "Purchase bills",
+    "expense_receipts": "Expense receipts",
+    "bank_statements": "Bank statements",
+    "gst_2b": "GSTR-2B downloads",
+    "request_files": "Requests and replies",
+    "customer_uploads": "Papers sent by the customer"
+  },
+  "size": {
+    "b": "{{value}} B",
+    "kb": "{{value}} KB",
+    "mb": "{{value}} MB"
+  },
+  "table": {
+    "name": "File",
+    "folder": "Folder",
+    "belongsTo": "Belongs to",
+    "openParent": "Open",
+    "added": "Added",
+    "addedBy": "Added by",
+    "size": "Size",
+    "internal": "Internal, hidden from the client"
+  },
+  "field": {
+    "folder": "Folder",
+    "folderPlaceholder": "Choose a folder",
+    "folderMissing": "Choose a folder.",
+    "note": "Note",
+    "noteHint": "Helps you find it later, such as \"Shop lease, ends March 2028\".",
+    "name": "File name",
+    "nameMissing": "Enter a file name."
+  },
+  "add": {
+    "open": "Add files",
+    "title": "Add files",
+    "description": "Keep a paper with the business. Your accountant can see it too.",
+    "drop": "Drop files here, or",
+    "choose": "Choose files",
+    "hint": "PDF, image, Excel or CSV. Up to {{count}} files, {{max}} MB each.",
+    "chosen": "Files to add",
+    "takeOut": "Take out {{name}}",
+    "fileType": "{{name}} cannot be added. Use a PDF, image, Excel or CSV file.",
+    "fileTooLarge": "{{name}} is larger than {{max}} MB.",
+    "fileEmpty": "{{name}} is empty.",
+    "fileCount": "Add at most {{max}} files at a time.",
+    "save_one": "Save {{count}} file",
+    "save_other": "Save {{count}} files",
+    "done_one": "{{count}} file added",
+    "done_other": "{{count}} files added"
+  },
+  "edit": {
+    "title": "Edit file details",
+    "description": "Rename the file, move it to another folder or change its note.",
+    "save": "Save changes",
+    "done": "File details saved"
+  },
+  "remove": {
+    "title": "Remove this file?",
+    "description": "{{name}} will disappear from Files for everyone, including your accountant.",
+    "confirm": "Remove file",
+    "done": "File removed"
+  },
+  "actions": {
+    "menu": "Actions for {{name}}",
+    "view": "View",
+    "download": "Download",
+    "edit": "Edit details",
+    "remove": "Remove"
+  },
+  "empty": {
+    "filtered": "No files match your search.",
+    "folder": "This folder is empty.",
+    "auto": "Files appear here by themselves when they are added elsewhere in the app.",
+    "all": "No files yet.",
+    "allHint": "Keep your GST certificate, agreements, tax returns and other papers here, so nobody has to ask for them twice."
+  }
+}

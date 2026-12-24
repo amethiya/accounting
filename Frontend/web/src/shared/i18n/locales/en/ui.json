@@ -1,0 +1,137 @@
+{
+  "dialog": {
+    "close": "Close"
+  },
+  "toast": {
+    "dismiss": "Dismiss",
+    "region": "Notifications ({{hotkey}})"
+  },
+  "spinner": {
+    "loading": "Loading"
+  },
+  "select": {
+    "placeholder": "Choose an option"
+  },
+  "combobox": {
+    "placeholder": "Search…",
+    "loading": "Loading…",
+    "clearSelection": "Clear selection",
+    "noResults": "No results"
+  },
+  "search": {
+    "placeholder": "Search…",
+    "clear": "Clear search"
+  },
+  "pagination": {
+    "label": "Pagination",
+    "previous": "Previous page",
+    "next": "Next page",
+    "previousShort": "Previous",
+    "nextShort": "Next",
+    "rowsPerPage": "Rows per page",
+    "summary": "Showing {{from}}–{{to}} of {{total}} records",
+    "pageOf": "Page {{page}} of {{totalPages}}",
+    "first": "First page",
+    "last": "Last page",
+    "firstShort": "First",
+    "lastShort": "Last"
+  },
+  "dataTable": {
+    "selectPage": "Select all rows on this page",
+    "actions": "Actions",
+    "moreActions": "More actions",
+    "moreActionsFor": "More actions for {{title}}",
+    "empty": "No results",
+    "columns": "Columns",
+    "columnsReset": "Reset columns",
+    "totals": "Total"
+  },
+  "confirmDialog": {
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "typeToConfirm": "Type \"{{text}}\" to confirm",
+    "working": "Working"
+  },
+  "statusBadge": {
+    "active": "Active",
+    "inactive": "Inactive"
+  },
+  "filterBar": {
+    "filters": "Filters",
+    "clearAll": "Clear all",
+    "activeFilters": "Filters, {{count}} active",
+    "apply": "Apply filters",
+    "removeFilter": "Remove this filter",
+    "clearTags": "Clear filters",
+    "removeNamed": "Remove filter {{label}}",
+    "any": "Any",
+    "choose": "Choose"
+  },
+  "emptyState": {
+    "clearFilters": "Clear filters"
+  },
+  "skeleton": {
+    "loading": "Loading"
+  },
+  "statCard": {
+    "open": "Open {{label}}"
+  },
+  "chart": {
+    "noData": "No data to show",
+    "dataTable": "Chart data"
+  },
+  "breadcrumbs": {
+    "label": "Breadcrumb",
+    "back": "{{label}}"
+  },
+  "drawer": {
+    "close": "Close panel"
+  },
+  "commandPalette": {
+    "navigate": "Navigate",
+    "select": "Open",
+    "secondary": "How to use",
+    "close": "Close"
+  },
+  "guide": {
+    "steps": "Steps",
+    "tips": "Tips",
+    "related": "Related features"
+  },
+  "calendar": {
+    "locale": "en-IN",
+    "open": "Open calendar",
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month",
+    "today": "Today",
+    "clear": "Clear dates",
+    "anyDate": "Any date",
+    "range": "{{from}} to {{to}}",
+    "since": "From {{date}}",
+    "until": "Up to {{date}}",
+    "pickStart": "Pick the first day, then the last day.",
+    "pickEnd": "Now pick the last day.",
+    "dayFirst": "DD-MM-YYYY"
+  },
+  "multiSelect": {
+    "remove": "Remove {{label}}"
+  },
+  "form": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "discard": "Discard",
+    "discardTitle": "Discard changes?",
+    "discardBody": "You have unsaved changes. Closing now will lose them.",
+    "checkFields": "Please check these fields",
+    "optionsFailed": "The list could not be loaded.",
+    "tryAgain": "Try again",
+    "showPassword": "Show what you typed",
+    "hidePassword": "Hide what you typed",
+    "chooseFile": "Choose file",
+    "chooseFiles": "Choose files"
+  },
+  "formActions": {
+    "more": "More options",
+    "fewer": "Fewer options"
+  }
+}

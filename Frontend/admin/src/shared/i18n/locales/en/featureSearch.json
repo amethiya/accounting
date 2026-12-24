@@ -1,0 +1,174 @@
+{
+  "trigger": {
+    "placeholder": "Find anything or jump to a page",
+    "label": "Find anything"
+  },
+  "palette": {
+    "ariaLabel": "Find anything",
+    "placeholder": "Type a page or an action, e.g. “add a client”",
+    "description": "Type to find a page or action, then press Enter to open it."
+  },
+  "groups": {
+    "bestMatch": "Best match",
+    "recent": "Recent",
+    "suggested": "Suggested"
+  },
+  "showAll": "Show all {{count}} results",
+  "alsoCalled": "Also called: {{text}}",
+  "chip": {
+    "comingSoon": "Coming soon",
+    "action": "Action"
+  },
+  "empty": {
+    "title": "Nothing matches “{{query}}”",
+    "tips": "Check the spelling, or try a different word (for example “pricing” instead of “plans”).",
+    "start": "Type a page or what you want to do."
+  },
+  "error": {
+    "unavailable": "Search is unavailable. Reload the page."
+  },
+  "loading": "Loading search",
+  "howToUse": "How to use",
+  "guide": {
+    "howToUse": "How to use",
+    "howToUseThisPage": "How to use this page",
+    "howToUseTitle": "How to use {{title}}",
+    "openFeature": "Open {{title}}",
+    "searchAll": "Search all features",
+    "thisPage": "This page",
+    "drawerDescription": "Purpose, steps and tips for this feature.",
+    "openPlaceholder": "Open {{title}} page"
+  },
+  "detail": {
+    "plannedFallback": "This is not available yet. It is planned for a later release."
+  },
+  "directory": {
+    "title": "All features",
+    "description": "Every admin screen, the user-portal guides for support, and how complete the feature registry is.",
+    "searchButton": "Search",
+    "browseAll": "Browse all features",
+    "tabsLabel": "Feature views",
+    "tabs": {
+      "admin": "Admin portal",
+      "user": "User portal guides",
+      "coverage": "Coverage"
+    },
+    "filterPlaceholder": "Filter features, e.g. “pricing”",
+    "status": {
+      "label": "Show",
+      "all": "All",
+      "available": "Available",
+      "comingSoon": "Coming soon"
+    },
+    "categoriesLabel": "Areas",
+    "categoriesNav": "Jump to an area",
+    "count_one": "{{count}} feature",
+    "count_other": "{{count}} features",
+    "resultCount_one": "{{count}} feature shown",
+    "resultCount_other": "{{count}} features shown",
+    "open": "Open",
+    "howToUse": "How to use",
+    "openAria": "Open {{title}}",
+    "howToUseAria": "How to use {{title}}",
+    "showAll": "Show all {{count}} results",
+    "bestMatch": "Best match for “{{query}}”",
+    "clearFilters": "Clear filters",
+    "noneInStatus": "Nothing to show for this filter.",
+    "emptyAll": "No features are registered for this view yet.",
+    "noMatch": "No feature matches “{{query}}”",
+    "noMatchHint": "Try a different word, for example “stock listing” instead of “products”.",
+    "loading": "Loading features",
+    "loadError": "Could not load the feature list",
+    "loadErrorHint": "Reload the page and try again.",
+    "retry": "Try again",
+    "useForNow": "Use {{title}} for now"
+  },
+  "userGuides": {
+    "languageLabel": "Guide language",
+    "languageEn": "English",
+    "languageHi": "हिन्दी",
+    "readOnlyNote": "Read-only reference. This shows what a business user sees. Nothing here opens the user portal.",
+    "whoCanOpen": "Who can open it",
+    "requiresAll": "Needs all of",
+    "requiresAny": "Needs any of",
+    "noPermission": "No permission needed",
+    "mode": {
+      "label": "Works in",
+      "company": "Company books",
+      "practice": "Practice (accountant)",
+      "any": "Any workspace"
+    },
+    "kind": {
+      "screen": "Screen",
+      "action": "Action",
+      "report": "Report"
+    },
+    "featureGate": "Feature setting",
+    "route": "Route",
+    "noRoute": "No page (opens in place)",
+    "routeNote": "Shown as text. This page lives in the user portal.",
+    "synonyms": "Also called",
+    "synonymsEn": "English",
+    "synonymsHi": "Hindi",
+    "interim": "For now use",
+    "reportKey": "Report key",
+    "plannedNoteFallback": "Planned for a later release.",
+    "drawerDescription": "The guide a business user sees for this feature.",
+    "rowAria": "Open the guide for {{title}}",
+    "listLabel": "User portal features"
+  },
+  "coverage": {
+    "statsLabel": "Registry totals",
+    "entries": {
+      "label": "Entries",
+      "description": "{{web}} user portal, {{admin}} admin portal"
+    },
+    "available": {
+      "label": "Available",
+      "description": "Screens and actions that work today"
+    },
+    "planned": {
+      "label": "Coming soon",
+      "description": "Entries that open a placeholder"
+    },
+    "phrases": {
+      "label": "Synonym phrases",
+      "description": "English and Hindi, across all entries"
+    },
+    "average": {
+      "label": "Average per entry",
+      "description": "Synonym phrases in both languages"
+    },
+    "byCategory": "By area",
+    "categoryTable": {
+      "web": "User portal areas",
+      "admin": "Admin portal areas"
+    },
+    "col": {
+      "area": "Area",
+      "entries": "Entries",
+      "planned": "Coming soon",
+      "average": "Avg synonyms",
+      "feature": "Feature",
+      "portal": "Portal",
+      "phrases": "Phrases",
+      "reportKey": "Report key",
+      "interim": "Use for now",
+      "none": "None"
+    },
+    "portal": {
+      "web": "User",
+      "admin": "Admin"
+    },
+    "fewest": {
+      "title": "Fewest synonyms",
+      "description": "The 10 entries with the fewest English and Hindi phrases. Good candidates for better copy."
+    },
+    "comingSoon": {
+      "title": "Coming soon",
+      "description": "Features that show a \"coming soon\" page until they are ready.",
+      "empty": "Nothing is marked as coming soon."
+    },
+    "emptyTable": "No data."
+  }
+}

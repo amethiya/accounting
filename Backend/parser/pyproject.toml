@@ -1,0 +1,79 @@
+[project]
+name = "parser"
+version = "0.1.0"
+description = "BooksERP document-extraction service. File in, JSON rows out — no database, no business logic (see ../../HANDOFF.md §2.1, §6.4)."
+readme = "README.md"
+requires-python = "==3.12.*"
+dependencies = [
+    "fastapi>=0.115.0,<0.116.0",
+    "uvicorn[standard]>=0.32.0,<0.33.0",
+    "pydantic>=2.9.0,<3.0.0",
+    "python-multipart>=0.0.12,<0.0.13",
+    "pdfplumber>=0.11,<0.12",
+    "pymupdf>=1.24,<1.25",
+    "openpyxl>=3.1,<3.2",
+    "xlrd>=2.0,<2.1",
+    "defusedxml>=0.7,<0.8",
+    "pillow>=10.4,<12",
+    "opencv-python-headless>=4.10,<5",
+    "numpy>=1.26,<3",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0,<9.0.0",
+    "httpx>=0.27.0,<0.28.0",
+    "mypy>=1.13.0,<2.0.0",
+    "ruff>=0.7.0,<0.8.0",
+]
+
+# OCR engines (T-1502, D3). `rapidocr-onnxruntime` is the `paddle` adapter: the PaddleOCR
+# detection and recognition models on ONNX Runtime, models shipped in the wheel (no download
+# while serving). pdfplumber, pymupdf, openpyxl, xlrd and defusedxml are real dependencies
+# (T-0401). pandas is deliberately NOT used: it coerces money columns to float64.
+[project.optional-dependencies]
+ocr = [
+    "rapidocr-onnxruntime>=1.3,<2",
+    "pytesseract>=0.3.10,<0.4",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "N"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
+
+# These libraries ship no type information (pdfplumber, pymupdf) or their stubs are not on the
+# approved package list (openpyxl, xlrd).
+[[tool.mypy.overrides]]
+module = ["pdfplumber", "pdfplumber.*", "pymupdf", "openpyxl", "openpyxl.*", "xlrd", "xlrd.*",
+    "cv2", "cv2.*", "rapidocr_onnxruntime", "rapidocr_onnxruntime.*", "pytesseract", "pytesseract.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = [
+    "error",
+    # FastAPI re-wraps a request-body model when it builds the OpenAPI schema,
+    # and Pydantic 2.11 warns that the alias metadata was attached in a context
+    # where it "has no effect". The aliases DO take effect: tests/test_contract.py
+    # and tests/test_extract_stubs.py both post camelCase JSON over HTTP and pass.
+    # Filtered so a real warning is not lost in the noise; re-check on upgrade.
+    "ignore::pydantic.warnings.UnsupportedFieldAttributeWarning",
+    # PyMuPDF 1.24's SWIG bindings emit these DeprecationWarnings while importing. Under
+    # "error" they abort the import and segfault the interpreter, so they must be ignored.
+    "ignore:builtin type (SwigPyPacked|SwigPyObject|swigvarlink) has no __module__ attribute:DeprecationWarning",
+]

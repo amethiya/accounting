@@ -1,0 +1,156 @@
+{
+  "page": {
+    "title": "Foreign currency",
+    "description": "Bill customers abroad, pay suppliers abroad, and see what the exchange rate gained or cost you."
+  },
+  "tab": {
+    "documents": "Invoices and bills",
+    "outstanding": "Unpaid today",
+    "gains": "Gains and losses",
+    "exports": "Export register",
+    "rates": "Rates and letters"
+  },
+  "kind": {
+    "all": "All",
+    "invoice": "Invoices",
+    "bill": "Bills"
+  },
+  "state": {
+    "open": "Unpaid",
+    "part": "Part paid",
+    "paid": "Paid",
+    "undone": "Undone"
+  },
+  "treatment": {
+    "lut": "No GST, under a letter of undertaking",
+    "igst": "With IGST, claimed back later",
+    "reverse_charge": "A service: we pay the GST ourselves",
+    "none": "Goods: GST is paid at customs"
+  },
+  "field": {
+    "number": "Number",
+    "date": "Date",
+    "dueDate": "Due date",
+    "customer": "Customer abroad",
+    "supplier": "Supplier abroad",
+    "party": "Customer or supplier",
+    "currency": "Currency",
+    "rate": "Rupees for one unit",
+    "bookedRate": "Rate booked",
+    "dayRate": "Rate that day",
+    "treatment": "GST",
+    "supplierBill": "Supplier’s bill number",
+    "country": "Country",
+    "port": "Port code",
+    "shippingBill": "Shipping bill number",
+    "shippingDate": "Shipping bill date",
+    "price": "Price",
+    "discount": "Discount (%)",
+    "amount": "Amount",
+    "total": "Total",
+    "inRupees": "In rupees",
+    "open": "Still unpaid",
+    "openRupees": "In the books",
+    "now": "Worth now",
+    "gain": "Gain or loss",
+    "status": "Status",
+    "account": "Bank account",
+    "charges": "Bank charges in rupees",
+    "reference": "Reference",
+    "lut": "Letter of undertaking"
+  },
+  "list": {
+    "search": "Search by number or name",
+    "emptyTitle": "Nothing in foreign currency yet",
+    "emptyBody": "Make an invoice for a customer abroad, or enter a bill from a supplier abroad.",
+    "newInvoice": "New invoice",
+    "newBill": "New bill"
+  },
+  "form": {
+    "partyHint": "Their state must be Foreign Country.",
+    "saved": "Use the saved rate {{rate}} of {{date}}",
+    "noRate": "No rate is saved for this currency yet.",
+    "items": "Items",
+    "before": "Before GST",
+    "save": "Save and post",
+    "posts": "It is posted to the books at once, in rupees at this rate."
+  },
+  "doc": {
+    "back": "All invoices and bills",
+    "pay": "Record money received",
+    "payOut": "Record money paid",
+    "payHint": "Up to {{open}}",
+    "payments": "Payments",
+    "noPayments": "No money recorded yet",
+    "undo": "Undo",
+    "undoBody": "Cancels the invoice or bill and its entry in the books.",
+    "undoPayment": "Undo payment",
+    "shipping": "Shipping papers",
+    "original": "Open the full document",
+    "exportInvoice": "Export invoice",
+    "billedTo": "Billed to",
+    "gstin": "GSTIN {{gstin}}",
+    "igst": "IGST",
+    "hsn": "HSN/SAC {{code}}",
+    "worth": "Worth {{inr}} at {{rate}}",
+    "lutNote": "Supply meant for export under letter of undertaking {{number}} without payment of integrated tax.",
+    "igstNote": "Supply meant for export on payment of integrated tax."
+  },
+  "rates": {
+    "title": "Exchange rates",
+    "body": "Type the rate your bank or the RBI gives for a day. Invoices and period-end values use the latest one saved.",
+    "add": "Add a rate",
+    "empty": "No rates yet",
+    "remove": "Remove",
+    "removeBody": "Only a rate that is not in use can be removed.",
+    "allCurrencies": "All currencies"
+  },
+  "lut": {
+    "title": "Letters of undertaking",
+    "body": "With one of these you can export without charging GST. The government gives it for one financial year.",
+    "add": "Add a letter",
+    "empty": "No letters yet",
+    "number": "Reference number (ARN)",
+    "from": "Valid from",
+    "to": "Valid until"
+  },
+  "outstanding": {
+    "asOf": "As on",
+    "receive": "To receive in {{currency}}",
+    "pay": "To pay in {{currency}}",
+    "missing": "No rate is saved for {{currencies}}. Add one to see today’s value.",
+    "empty": "Nothing is unpaid",
+    "emptyBody": "Foreign invoices and bills that are not paid yet show here."
+  },
+  "value": {
+    "title": "Period-end value",
+    "body": "At a month or year end, write what the unpaid amounts are really worth. The entry turns itself round the next day.",
+    "write": "Write the value on {{date}}",
+    "confirm": "This writes two entries: one on this date and its reverse on the next day.",
+    "empty": "No values written yet",
+    "documents": "Invoices and bills",
+    "by": "By",
+    "entry": "Entry",
+    "reversal": "Reverse entry",
+    "undoBody": "Cancels both entries."
+  },
+  "gains": {
+    "from": "From",
+    "to": "To",
+    "net": "Net gain or loss",
+    "byCurrency": "By currency",
+    "received": "Received",
+    "paid": "Paid",
+    "gain": "Gain",
+    "loss": "Loss",
+    "netShort": "Net",
+    "each": "Each payment",
+    "empty": "No foreign payments in these dates"
+  },
+  "exports": {
+    "taxable": "Exported in rupees",
+    "igst": "IGST to claim back",
+    "missing": "Without a shipping bill number",
+    "empty": "No exports in these dates"
+  }
+}

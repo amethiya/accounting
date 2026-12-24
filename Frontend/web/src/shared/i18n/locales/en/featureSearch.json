@@ -1,0 +1,96 @@
+{
+  "trigger": {
+    "placeholder": "Find anything or jump to a page",
+    "label": "Find anything"
+  },
+  "palette": {
+    "ariaLabel": "Find anything",
+    "placeholder": "Type a customer, an invoice number, a page or an action",
+    "description": "Type to find a customer, supplier, item, invoice, bill, page or action, then press Enter to open it."
+  },
+  "groups": {
+    "bestMatch": "Best match",
+    "recent": "Recent",
+    "suggested": "Suggested"
+  },
+  "showAll": "Show all {{count}} results",
+  "alsoCalled": "Also called: {{text}}",
+  "chip": {
+    "comingSoon": "Coming soon",
+    "turnedOff": "Turned off",
+    "locked": "Not in your plan",
+    "action": "Action"
+  },
+  "detail": {
+    "back": "Back to results",
+    "plannedFallback": "This feature is not available yet. It is planned for a later release.",
+    "lockedNote": "This feature is not in your current plan. Ask your administrator.",
+    "useForNow": "Use {{title}} for now"
+  },
+  "empty": {
+    "title": "Nothing matches “{{query}}”",
+    "tips": "Check the spelling, or try a different word (for example “bill” instead of “invoice”).",
+    "practiceTip": "Many features appear only inside a client's books. Switch to a client from the top bar.",
+    "start": "Type a name, a number, a page or what you want to do."
+  },
+  "error": {
+    "unavailable": "Search is unavailable. Reload the page."
+  },
+  "loading": "Loading search",
+  "howToUse": "How to use",
+  "guide": {
+    "howToUse": "How to use",
+    "howToUseThisPage": "How to use this page",
+    "howToUseTitle": "How to use {{title}}",
+    "openFeature": "Open {{title}}",
+    "searchAll": "Search all features",
+    "turnedOff": "This feature is turned off for this company.",
+    "openFeatureSettings": "Open feature settings",
+    "useInterim": "Use {{title}} for now",
+    "thisPage": "This page",
+    "drawerDescription": "Purpose, steps and tips for this feature."
+  },
+  "directory": {
+    "title": "All features",
+    "description": "Everything you can do here, grouped by area. Search in your own words.",
+    "searchButton": "Search",
+    "filterPlaceholder": "Filter features, e.g. “stock listing”",
+    "status": {
+      "label": "Show",
+      "all": "All",
+      "available": "Available",
+      "comingSoon": "Coming soon"
+    },
+    "categoriesLabel": "Areas",
+    "categoriesNav": "Jump to an area",
+    "count_one": "{{count}} feature",
+    "count_other": "{{count}} features",
+    "resultCount_one": "{{count}} feature shown",
+    "resultCount_other": "{{count}} features shown",
+    "quickActions": "Quick actions",
+    "open": "Open",
+    "howToUse": "How to use",
+    "openSettings": "Open feature settings",
+    "useForNow": "Use {{title}} for now",
+    "openAria": "Open {{title}}",
+    "howToUseAria": "How to use {{title}}",
+    "showAll": "Show all {{count}} results",
+    "bestMatch": "Best match for “{{query}}”",
+    "clearFilters": "Clear filters",
+    "noneInStatus": "Nothing to show for this filter.",
+    "loading": "Loading features",
+    "loadError": "Could not load the feature list",
+    "loadErrorHint": "Check your connection and try again.",
+    "retry": "Try again",
+    "browseAll": "Browse all features",
+    "emptyAll": "No features are available for this view yet."
+  },
+  "records": {
+    "customers": "Customers",
+    "suppliers": "Suppliers",
+    "items": "Items",
+    "invoices": "Sales invoices",
+    "bills": "Purchase bills",
+    "draft": "Draft"
+  }
+}

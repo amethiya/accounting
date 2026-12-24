@@ -1,0 +1,181 @@
+{
+  "what": "the people list",
+  "page": {
+    "title": "Users",
+    "description": "People who can sign in to this company, and what they can do."
+  },
+  "team": {
+    "title": "Team",
+    "description": "Your firm's staff, and which of them see every client."
+  },
+  "managedByClient": {
+    "title": "Users are managed by the company",
+    "body": "You are working here through your firm. The company's own users are managed by the company. Your firm's staff are under Practice, Team."
+  },
+  "tabs": {
+    "label": "Show",
+    "members": "Members",
+    "invitations": "Invitations"
+  },
+  "search": {
+    "label": "Search people",
+    "placeholder": "Search name or email…"
+  },
+  "filter": {
+    "status": "Status"
+  },
+  "roles": {
+    "none": "No roles",
+    "more": "+{{n}}",
+    "loadError": "Couldn't load the roles.",
+    "exceeds": "You can't give this role, because it grants more than you hold.",
+    "notOffered": "यह भूमिका अब आपकी कंपनी में उपलब्ध नहीं है।",
+    "label": "भूमिकाएँ",
+    "add": "भूमिका जोड़ें"
+  },
+  "members": {
+    "you": "You",
+    "firmWide": "Sees all clients",
+    "column": {
+      "name": "Name",
+      "email": "Email",
+      "phone": "Mobile",
+      "roles": "Roles",
+      "status": "Status",
+      "joined": "Joined",
+      "actions": "Actions"
+    },
+    "status": {
+      "active": "Active",
+      "deactivated": "Deactivated",
+      "all": "All"
+    },
+    "action": {
+      "roles": "Change roles",
+      "deactivate": "Deactivate",
+      "reactivate": "Reactivate"
+    },
+    "empty": {
+      "title": "No one here yet",
+      "body": "Invite the first person to get started.",
+      "noMatch": "No one matches",
+      "noMatchBody": "Try a different search or status."
+    },
+    "count_one": "{{count}} व्यक्ति",
+    "count_other": "{{count}} लोग"
+  },
+  "invitations": {
+    "column": {
+      "email": "Email",
+      "name": "Name",
+      "roles": "Roles",
+      "status": "Status",
+      "sent": "Sent",
+      "expires": "Expires",
+      "actions": "Actions"
+    },
+    "status": {
+      "pending": "Pending",
+      "accepted": "Accepted",
+      "revoked": "Revoked",
+      "all": "All"
+    },
+    "sent_one": "Sent once, {{date}}",
+    "sent_other": "Sent {{count}} times, last {{date}}",
+    "resend": "Resend",
+    "resendToast": "A new invitation is on its way. The old link no longer works.",
+    "revoke": "Revoke",
+    "revokeTitle": "Revoke the invitation to {{email}}?",
+    "revokeBody": "The link in the email stops working. You can invite them again later.",
+    "revokeToast": "Invitation revoked",
+    "empty": {
+      "title": "No invitations",
+      "body": "Invitations you send appear here until they are accepted.",
+      "noMatch": "No invitations match",
+      "noMatchBody": "Try a different search or status."
+    },
+    "cardDescription": "प्रतीक्षा में, समाप्त या जवाब मिल चुके आमंत्रण।"
+  },
+  "invite": {
+    "open": "Invite",
+    "title": "Invite someone",
+    "description": "They get an email with a link to set a password and join. The link works for 7 days.",
+    "field": {
+      "email": "Email",
+      "fullName": "Full name",
+      "phone": "Mobile number",
+      "phoneHint": "10 to 15 digits, with or without a leading +.",
+      "roles": "Roles",
+      "rolesRequired": "Choose at least one role.",
+      "locale": "Language of the email"
+    },
+    "locale": {
+      "en": "English",
+      "hi": "Hindi"
+    },
+    "also": {
+      "legend": "Also invite to",
+      "hint": "Each company gets its own invitation with the same roles."
+    },
+    "submit": "Send invitation",
+    "toast": "Invitation sent to {{email}}",
+    "perCompany": {
+      "first": "Invitation sent.",
+      "sent": "Also invited to {{name}}.",
+      "failed": "Couldn't invite to {{name}}."
+    }
+  },
+  "changeRoles": {
+    "title": "Roles for {{name}}",
+    "description": "The roles you tick replace the current ones.",
+    "save": "Save roles",
+    "toast": "Roles updated for {{name}}"
+  },
+  "deactivate": {
+    "title": "Deactivate {{name}}?",
+    "body": "{{name}} loses access to {{scope}} immediately. Their roles are kept so you can reactivate them.",
+    "roles": "Roles kept: {{roles}}.",
+    "confirm": "Deactivate",
+    "toast": "{{name}} was deactivated"
+  },
+  "reactivate": {
+    "title": "Reactivate {{name}}",
+    "description": "The roles they held before are ticked. Change them if you want.",
+    "confirm": "Reactivate",
+    "toast": "{{name}} was reactivated",
+    "skipped": {
+      "title_one": "{{count}} role could not be restored",
+      "title_other": "{{count}} roles could not be restored",
+      "body": "Not restored: {{roles}}. It may have been removed, or you may not be allowed to give it."
+    }
+  },
+  "profile": {
+    "title": "My profile",
+    "save": "Save",
+    "toast": "Profile saved",
+    "field": {
+      "email": "Email",
+      "emailHint": "Your email is your sign-in and can't be changed here.",
+      "fullName": "Full name",
+      "phone": "Mobile number",
+      "locale": "Language",
+      "localeHint": "Saved to your account, so it follows you to every device."
+    },
+    "locale": {
+      "none": "Use this browser's setting"
+    }
+  },
+  "shortcuts": {
+    "open": "Keyboard shortcuts",
+    "title": "Keyboard shortcuts",
+    "description": "Work the list without the mouse.",
+    "search": "Focus the search box",
+    "invite": "Invite someone",
+    "help": "Show this list",
+    "key": {
+      "search": "/",
+      "invite": "i",
+      "help": "?"
+    }
+  }
+}
