@@ -32,10 +32,13 @@ export async function openCompany(page: Page, name: string): Promise<void> {
   const picker = page.getByRole('banner').getByRole('button', { name: 'Switch company or practice' });
   await expect(picker).toBeEnabled();
   if (((await picker.textContent()) ?? '').includes(name)) return;
-  await picker.click();
   const search = page.getByRole('dialog').getByRole('combobox');
   const row = page.getByRole('option').filter({ hasText: name }).first();
-  await expect(page.getByRole('option').first()).toBeVisible();
+  // Right after signing in the app opens the last company by itself, which closes the list again.
+  await expect(async () => {
+    if (!(await page.getByRole('option').first().isVisible())) await picker.click();
+    await expect(page.getByRole('option').first()).toBeVisible({ timeout: 3_000 });
+  }).toPass({ timeout: 15_000 });
   if (await search.isVisible()) await search.fill(name);
   await row.click();
   await expect(picker).toContainText(name);

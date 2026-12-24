@@ -1792,3 +1792,5 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-5701 · Cash from one person in a day at or above `CASH_RECEIPT_WARNING_AMOUNT` (default 200000) shows a reminder and never blocks — the limit is income-tax law, so it is a setting and the accountant decides.
 - T-5701 · A customer can be deactivated while money is owed — the debt stays in the books, and the question now says so.
 - T-5701 · Date fields show the day first in every browser; a browser that already does is left alone.
+- Launch checks · Docker allows 3000 requests a minute from one address, and 300 sign-ins — signing in takes about 40 requests and an office shares one address, so 300 blocked nine people starting together. An account still locks after 5 wrong passwords.
+- Launch checks · An Excel purchase row under reverse charge with no tax takes the item's own GST rate, or is refused when there is none — the supplier charges no tax, so an empty tax says nothing about the rate.

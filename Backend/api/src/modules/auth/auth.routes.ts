@@ -22,7 +22,8 @@ import {
 } from './auth.schema.js';
 import type { FastifyPluginAsyncZod } from '../../common/http.js';
 
-/** Tries from one address. */
+/** Tries from one address. Sign-in is guarded apart from the general limit, so that one can be generous. */
+const LOGIN_LIMIT = { max: 300, timeWindow: '1 minute' };
 const RESET_LIMIT = { max: 10, timeWindow: '1 minute' };
 
 /**
@@ -36,7 +37,7 @@ export const authRoutes: FastifyPluginAsyncZod = async (app) => {
   app.post(
     '/auth/login',
     {
-      config: { public: true },
+      config: { public: true, rateLimit: LOGIN_LIMIT },
       schema: { tags: ['auth'], body: loginBody, response: { 200: loginResponse } },
     },
     controller.login,
