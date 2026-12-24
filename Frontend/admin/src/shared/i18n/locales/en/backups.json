@@ -1,0 +1,72 @@
+{
+  "title": "Backups",
+  "description": "Encrypted copies of the whole database and every uploaded file, made each night.",
+  "refresh": "Refresh",
+  "now": "Back up now",
+  "nowConfirm": "Make a backup now?",
+  "nowBody": "It runs in the background and nobody has to stop working. When it is done, the oldest backup goes if there are more than {{keep}}.",
+  "started": "The backup has started",
+  "off": {
+    "title": "Backups are off",
+    "body": "This server keeps no backups yet. Whoever runs the server turns them on in its settings file, because the secret key must never be stored in the app.",
+    "step1": "Choose a folder on another disk, or one that is copied off this server, and set it as BACKUP_PATH.",
+    "step2": "Make a secret key with the command openssl rand -base64 48 and set it as BACKUP_KEY.",
+    "step3": "Keep a copy of the key somewhere else. Without it no backup can be opened, by anyone.",
+    "step4": "Restart the server. A backup then runs every night at 1:30 am.",
+    "stepsTitle": "How to turn them on"
+  },
+  "status": {
+    "title": "Last backup",
+    "none": "No backup has run yet.",
+    "running": "Running now",
+    "ok": "Done",
+    "failed": "Failed",
+    "by_schedule": "Nightly",
+    "by_person": "Started by hand",
+    "result": "Result",
+    "finished": "Finished",
+    "startedBy": "How it started",
+    "next": "Next backup",
+    "notScheduled": "Not scheduled",
+    "keep": "The newest {{keep}} are kept."
+  },
+  "stale": {
+    "title": "No good backup in the last two days",
+    "body": "Make one now. If it fails, the reason is shown here."
+  },
+  "folderProblem": {
+    "title": "The backup folder cannot be read",
+    "body": "Ask whoever runs the server to check that the folder exists and that the app may read it."
+  },
+  "problem": {
+    "tools_missing": "The database backup tools on the server are missing or older than the database.",
+    "no_right": "The database user for backups does not have the right to read everything.",
+    "no_space": "The backup disk is full.",
+    "folder": "The backup folder cannot be used.",
+    "unreadable": "The file is damaged, or the secret key has changed since it was made.",
+    "other": "The server's log has the reason."
+  },
+  "list": {
+    "title": "Backups on the server",
+    "description": "Checking reads a backup back in full, to prove it can be opened.",
+    "empty": "No backups yet.",
+    "madeAt": "Made",
+    "size": "Size",
+    "check": "Check",
+    "checking": "Checking",
+    "checkState": "Last check",
+    "never": "Not checked again since it was made",
+    "good": "Good",
+    "bad": "Cannot be opened"
+  },
+  "restore": {
+    "title": "Getting data back",
+    "body": "A restore always goes into a new, empty database, never over live books, so it is done on the server and not from this page. The steps are in docs/backups.md. Try one every few months."
+  },
+  "error": {
+    "title": "Could not load the backups",
+    "retry": "Try again",
+    "noAccessTitle": "No access",
+    "noAccess": "You don't have access to platform settings."
+  }
+}

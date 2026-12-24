@@ -98,7 +98,7 @@ test.describe('Accounting firm', () => {
     await page.goto('/practice/requests');
     await press(main(page), 'Request documents');
     await page.getByRole('option', { name: /Demo Company A/ }).click();
-    const form = page.getByRole('dialog');
+    const form = page.getByRole('dialog', { name: 'Ask the client' });
     await type(form, 'Title', `Bank statement ${now}`);
     await type(form, 'Message', 'Please send the December statement.');
     await press(form, /^(Send|Ask)/);

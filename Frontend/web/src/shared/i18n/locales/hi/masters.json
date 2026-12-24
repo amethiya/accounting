@@ -1,65 +1,65 @@
 {
   "common": {
     "page": {
-      "title": "Masters",
-      "description": "Reference data used across billing, purchases and books"
+      "title": "मास्टर",
+      "description": "बिलिंग, खरीद और बही-खातों में काम आने वाला मूल डेटा"
     },
     "nav": {
-      "customers": "Customers",
-      "suppliers": "Suppliers",
-      "ledgerGroups": "Ledger Groups",
-      "ledgers": "Ledgers",
-      "items": "Items",
-      "bankAccounts": "Bank Accounts",
-      "taxRates": "Tax Rates",
+      "customers": "ग्राहक",
+      "suppliers": "आपूर्तिकर्ता",
+      "ledgerGroups": "लेजर समूह",
+      "ledgers": "लेजर",
+      "items": "आइटम",
+      "bankAccounts": "बैंक खाते",
+      "taxRates": "कर दरें",
       "hsnCodes": "HSN / SAC",
-      "expenseCategories": "Expense Categories",
+      "expenseCategories": "खर्च श्रेणियाँ",
       "costCentres": "लागत केंद्र"
     },
     "filter": {
-      "all": "All",
+      "all": "सभी",
       "status": {
-        "label": "Status"
+        "label": "स्थिति"
       }
     },
     "field": {
       "status": {
-        "label": "Status"
+        "label": "स्थिति"
       }
     },
     "badge": {
-      "system": "System"
+      "system": "सिस्टम"
     },
     "list": {
       "noResults": {
-        "title": "No results for \"{{search}}\"",
-        "body": "Try a different search, or clear your filters."
+        "title": "\"{{search}}\" के लिए कोई नतीजा नहीं",
+        "body": "कोई और खोज आज़माएँ, या फ़िल्टर साफ़ करें।"
       },
       "resultCount": "{{count}} {{what}}"
     },
     "detail": {
-      "recordGone": "This record no longer exists.",
+      "recordGone": "यह रिकॉर्ड अब मौजूद नहीं है।",
       "ledgerStatement": "लेजर विवरण",
       "partyStatement": "स्टेटमेंट"
     },
     "discard": {
-      "title": "Discard changes?",
-      "body": "You have unsaved changes. Closing now will lose them."
+      "title": "बदलाव छोड़ दें?",
+      "body": "आपके बदलाव सहेजे नहीं गए हैं। अभी बंद करने पर वे मिट जाएँगे।"
     },
     "confirm": {
       "deactivate": {
-        "title": "Deactivate {{name}}?",
+        "title": "{{name}} को निष्क्रिय करें?",
         "body": "यह नई प्रविष्टियों के चयन में नहीं दिखेगा। इसका उपयोग करने वाले मौजूदा वाउचर, चालान और रिपोर्ट जस के तस रहेंगे। आप इसे कभी भी फिर से सक्रिय कर सकते हैं।",
         "partyBody": "यह नई प्रविष्टियों के चयन में नहीं दिखेगा। इनसे लेने या इन्हें देने की बाकी रकम आपके खातों और बकाया में बनी रहेगी। आप इसे कभी भी फिर से सक्रिय कर सकते हैं।"
       }
     },
     "toast": {
-      "created": "{{name}} created",
-      "updated": "{{name}} updated",
-      "activated": "{{name}} activated",
-      "deactivated": "{{name}} deactivated",
-      "activateFailed": "Couldn't activate {{name}}",
-      "deactivateFailed": "Couldn't deactivate {{name}}"
+      "created": "{{name}} बन गया",
+      "updated": "{{name}} अपडेट हो गया",
+      "activated": "{{name}} सक्रिय किया गया",
+      "deactivated": "{{name}} निष्क्रिय किया गया",
+      "activateFailed": "{{name}} को सक्रिय नहीं किया जा सका",
+      "deactivateFailed": "{{name}} को निष्क्रिय नहीं किया जा सका"
     },
     "pages": {
       "customers": {
@@ -106,99 +106,99 @@
   },
   "ledgerGroup": {
     "form": {
-      "title": "Ledger group",
-      "titleCreate": "New ledger group",
-      "titleEdit": "Edit ledger group",
+      "title": "लेजर समूह",
+      "titleCreate": "नया लेजर समूह",
+      "titleEdit": "लेजर समूह बदलें",
       "section": {
-        "main": "Ledger group"
+        "main": "लेजर समूह"
       }
     },
     "action": {
-      "new": "New ledger group"
+      "new": "नया लेजर समूह"
     },
     "list": {
-      "searchPlaceholder": "Search ledger groups…",
-      "resourcePlural": "ledger groups",
+      "searchPlaceholder": "लेजर समूह खोजें…",
+      "resourcePlural": "लेजर समूह",
       "filter": {
-        "allNatures": "All natures"
+        "allNatures": "सभी प्रकृतियाँ"
       },
       "truncated": {
-        "title": "Showing the first 2,000 ledger groups",
-        "body": "Narrow your search to find a group outside this range."
+        "title": "पहले 2,000 लेजर समूह दिख रहे हैं",
+        "body": "इस सीमा के बाहर का समूह ढूँढने के लिए खोज को और सटीक करें।"
       }
     },
     "tree": {
-      "label": "Ledger groups",
-      "expand": "Expand {{name}}",
-      "collapse": "Collapse {{name}}",
+      "label": "लेजर समूह",
+      "expand": "{{name}} खोलें",
+      "collapse": "{{name}} समेटें",
       "empty": {
-        "title": "No ledger groups match",
-        "body": "Try a different search or filter."
+        "title": "कोई लेजर समूह मेल नहीं खाता",
+        "body": "कोई और खोज या फ़िल्टर आज़माएँ।"
       },
       "systemTooltip": "सिस्टम समूह: लॉक है, केवल नाम बदला जा सकता है"
     },
     "systemNotice": {
-      "title": "System group",
-      "body": "Only the name can be changed on a system group."
+      "title": "सिस्टम समूह",
+      "body": "सिस्टम समूह का केवल नाम बदला जा सकता है।"
     },
     "field": {
       "name": {
-        "label": "Name"
+        "label": "नाम"
       },
       "nature": {
-        "label": "Nature",
-        "hintLocked": "Locked on a system group."
+        "label": "प्रकृति",
+        "hintLocked": "सिस्टम समूह पर लॉक है।"
       },
       "parentId": {
-        "label": "Parent group",
-        "hint": "Choosing a parent sets this group’s nature to match it.",
-        "hintLocked": "Locked on a system group."
+        "label": "मूल समूह",
+        "hint": "मूल समूह चुनने पर इस समूह की प्रकृति भी वही हो जाती है।",
+        "hintLocked": "सिस्टम समूह पर लॉक है।"
       }
     }
   },
   "ledger": {
     "form": {
-      "title": "Ledger",
-      "titleCreate": "New ledger",
-      "titleEdit": "Edit ledger",
+      "title": "लेजर",
+      "titleCreate": "नया लेजर",
+      "titleEdit": "लेजर बदलें",
       "section": {
-        "main": "Ledger",
-        "accounting": "Accounting"
+        "main": "लेजर",
+        "accounting": "लेखा"
       }
     },
     "action": {
-      "new": "New ledger"
+      "new": "नया लेजर"
     },
     "list": {
-      "searchPlaceholder": "Search ledgers…",
-      "resourcePlural": "ledgers",
-      "viewStatement": "View statement",
-      "viewStatementFor": "View statement of {{name}}",
+      "searchPlaceholder": "लेजर खोजें…",
+      "resourcePlural": "लेजर",
+      "viewStatement": "स्टेटमेंट देखें",
+      "viewStatementFor": "{{name}} का स्टेटमेंट देखें",
       "empty": {
-        "title": "No ledgers yet"
+        "title": "अभी कोई लेजर नहीं"
       },
       "filter": {
-        "group": "Filter by group",
-        "allGroups": "All groups"
+        "group": "समूह के अनुसार फ़िल्टर करें",
+        "allGroups": "सभी समूह"
       }
     },
     "field": {
       "name": {
-        "label": "Name"
+        "label": "नाम"
       },
       "code": {
-        "label": "Code"
+        "label": "कोड"
       },
       "groupId": {
-        "label": "Group",
-        "hint": "Restricted to groups of the same nature."
+        "label": "समूह",
+        "hint": "केवल इसी प्रकृति के समूह चुने जा सकते हैं।"
       },
       "openingBalance": {
-        "label": "Opening balance"
+        "label": "प्रारंभिक शेष"
       },
       "openingDrCr": {
-        "label": "Balance side",
-        "ariaLabel": "Opening balance side"
+        "label": "शेष की ओर",
+        "ariaLabel": "प्रारंभिक शेष की ओर"
       },
       "isNonCashExpense": {
         "label": "गैर-नकद व्यय (जैसे मूल्यह्रास)",
@@ -210,17 +210,17 @@
   },
   "party": {
     "form": {
-      "title_customer": "Customer",
-      "title_supplier": "Supplier",
-      "titleCreate_customer": "New customer",
-      "titleCreate_supplier": "New supplier",
-      "titleEdit_customer": "Edit customer",
-      "titleEdit_supplier": "Edit supplier",
+      "title_customer": "ग्राहक",
+      "title_supplier": "आपूर्तिकर्ता",
+      "titleCreate_customer": "नया ग्राहक",
+      "titleCreate_supplier": "नया आपूर्तिकर्ता",
+      "titleEdit_customer": "ग्राहक बदलें",
+      "titleEdit_supplier": "आपूर्तिकर्ता बदलें",
       "section": {
         "basic": "बुनियादी विवरण",
         "tax": "GST और कर",
-        "contact": "Contact",
-        "address": "Address",
+        "contact": "संपर्क",
+        "address": "पता",
         "accounting": "ओपनिंग बैलेंस और क्रेडिट"
       },
       "creditLimit": {
@@ -234,29 +234,29 @@
       }
     },
     "action": {
-      "new_customer": "New customer",
-      "new_supplier": "New supplier"
+      "new_customer": "नया ग्राहक",
+      "new_supplier": "नया आपूर्तिकर्ता"
     },
     "list": {
-      "searchPlaceholder_customer": "Search customers…",
-      "searchPlaceholder_supplier": "Search suppliers…",
-      "resourcePlural_customer": "customers",
-      "resourcePlural_supplier": "suppliers",
+      "searchPlaceholder_customer": "ग्राहक खोजें…",
+      "searchPlaceholder_supplier": "आपूर्तिकर्ता खोजें…",
+      "resourcePlural_customer": "ग्राहक",
+      "resourcePlural_supplier": "आपूर्तिकर्ता",
       "empty": {
-        "title_customer": "No customers yet",
-        "title_supplier": "No suppliers yet"
+        "title_customer": "अभी कोई ग्राहक नहीं",
+        "title_supplier": "अभी कोई आपूर्तिकर्ता नहीं"
       }
     },
     "field": {
       "name": {
-        "label": "Name"
+        "label": "नाम"
       },
       "partyType": {
-        "label": "Type",
-        "ariaLabel": "Party type"
+        "label": "प्रकार",
+        "ariaLabel": "पार्टी का प्रकार"
       },
       "legalName": {
-        "label": "Legal name"
+        "label": "कानूनी नाम"
       },
       "gstin": {
         "label": "GSTIN"
@@ -265,68 +265,68 @@
         "label": "PAN"
       },
       "stateCode": {
-        "label": "State",
-        "placeholder": "Select a state…",
+        "label": "राज्य",
+        "placeholder": "राज्य चुनें…",
         "option": "{{code}} — {{name}}"
       },
       "phone": {
-        "label": "Phone"
+        "label": "फ़ोन"
       },
       "email": {
-        "label": "Email"
+        "label": "ईमेल"
       },
       "addressLine1": {
-        "label": "Address line 1"
+        "label": "पता पंक्ति 1"
       },
       "addressLine2": {
-        "label": "Address line 2"
+        "label": "पता पंक्ति 2"
       },
       "city": {
-        "label": "City"
+        "label": "शहर"
       },
       "pincode": {
-        "label": "Pincode"
+        "label": "पिनकोड"
       },
       "address": {
-        "label": "Address"
+        "label": "पता"
       },
       "openingBalance": {
-        "label": "Opening balance"
+        "label": "प्रारंभिक शेष"
       },
       "openingDrCr": {
-        "label": "Balance side",
-        "ariaLabel": "Opening balance side"
+        "label": "शेष की ओर",
+        "ariaLabel": "प्रारंभिक शेष की ओर"
       },
       "creditDays": {
-        "label": "Credit days"
+        "label": "उधार के दिन"
       }
     }
   },
   "item": {
     "form": {
-      "title": "Item",
-      "titleCreate": "New item",
-      "titleEdit": "Edit item",
+      "title": "आइटम",
+      "titleCreate": "नया आइटम",
+      "titleEdit": "आइटम बदलें",
       "section": {
-        "basic": "Basic",
-        "tax": "Tax",
-        "pricing": "Pricing",
-        "stock": "Stock"
+        "basic": "मूल जानकारी",
+        "tax": "कर",
+        "pricing": "कीमत",
+        "stock": "स्टॉक"
       }
     },
     "action": {
-      "new": "New item"
+      "new": "नया आइटम"
     },
     "list": {
-      "searchPlaceholder": "Search items…",
-      "resourcePlural": "items",
+      "searchPlaceholder": "आइटम खोजें…",
+      "resourcePlural": "आइटम",
       "empty": {
-        "title": "No items yet"
+        "title": "अभी कोई आइटम नहीं"
       },
       "filter": {
-        "type": "Filter by type",
-        "taxRate": "Filter by GST rate",
-        "allTaxRates": "All GST rates"
+        "type": "प्रकार के अनुसार फ़िल्टर करें",
+        "taxRate": "GST दर के अनुसार फ़िल्टर करें",
+        "allTaxRates": "सभी GST दरें"
       },
       "column": {
         "hsnCode": "HSN"
@@ -334,41 +334,41 @@
     },
     "field": {
       "name": {
-        "label": "Name"
+        "label": "नाम"
       },
       "code": {
-        "label": "Code"
+        "label": "कोड"
       },
       "itemType": {
-        "label": "Type",
-        "ariaLabel": "Item type"
+        "label": "प्रकार",
+        "ariaLabel": "आइटम का प्रकार"
       },
       "unit": {
-        "label": "Unit",
-        "hint": "Up to 12 characters",
-        "hintGst": "HSN सारांश सही रखने के लिए GST यूनिट (UQC) चुनें; कोई और यूनिट बाद में GST सेटिंग्स में जोड़ी जा सकती है।"
+        "label": "इकाई",
+        "hint": "अधिकतम 12 अक्षर",
+        "hintGst": "HSN सारांश सही रखने के लिए GST यूनिट (UQC) चुनें; कोई और यूनिट बाद में GST सेटिंग में जोड़ी जा सकती है।"
       },
       "hsnCode": {
-        "label": "HSN code"
+        "label": "HSN कोड"
       },
       "taxRateId": {
-        "label": "GST rate",
-        "none": "No GST rate"
+        "label": "GST दर",
+        "none": "कोई GST दर नहीं"
       },
       "saleRate": {
-        "label": "Sale rate"
+        "label": "बिक्री दर"
       },
       "purchaseRate": {
-        "label": "Purchase rate"
+        "label": "खरीद दर"
       },
       "openingStock": {
-        "label": "Opening stock"
+        "label": "प्रारंभिक स्टॉक"
       },
       "openingStockRate": {
-        "label": "Opening stock rate"
+        "label": "प्रारंभिक स्टॉक की दर"
       },
       "reorderLevel": {
-        "label": "Reorder level"
+        "label": "दोबारा ऑर्डर का स्तर"
       },
       "tracking": {
         "label": "हिसाब कैसे रखें",
@@ -385,161 +385,161 @@
   },
   "hsnCode": {
     "form": {
-      "title": "HSN/SAC code",
-      "titleCreate": "New HSN/SAC code",
-      "titleEdit": "Edit HSN/SAC code",
+      "title": "HSN/SAC कोड",
+      "titleCreate": "नया HSN/SAC कोड",
+      "titleEdit": "HSN/SAC कोड बदलें",
       "section": {
         "main": "HSN / SAC"
       }
     },
     "action": {
-      "new": "New HSN/SAC code"
+      "new": "नया HSN/SAC कोड"
     },
     "list": {
-      "searchPlaceholder": "Search HSN/SAC codes…",
-      "resourcePlural": "HSN/SAC codes",
+      "searchPlaceholder": "HSN/SAC कोड खोजें…",
+      "resourcePlural": "HSN/SAC कोड",
       "empty": {
-        "title": "No HSN/SAC codes yet"
+        "title": "अभी कोई HSN/SAC कोड नहीं"
       },
       "filter": {
-        "kind": "Filter by kind"
+        "kind": "प्रकार के अनुसार फ़िल्टर करें"
       }
     },
     "field": {
       "kind": {
-        "label": "Kind"
+        "label": "प्रकार"
       },
       "code": {
-        "label": "Code",
-        "hintHsn": "4, 6 or 8 digits",
-        "hintSac": "Exactly 6 digits"
+        "label": "कोड",
+        "hintHsn": "4, 6 या 8 अंक",
+        "hintSac": "ठीक 6 अंक"
       },
       "description": {
-        "label": "Description"
+        "label": "विवरण"
       },
       "defaultTaxRateId": {
-        "label": "Default GST rate",
-        "none": "No default GST rate"
+        "label": "डिफ़ॉल्ट GST दर",
+        "none": "कोई डिफ़ॉल्ट GST दर नहीं"
       }
     }
   },
   "taxRate": {
     "form": {
-      "title": "Tax rate",
-      "titleCreate": "New tax rate",
-      "titleEdit": "Edit tax rate",
+      "title": "कर दर",
+      "titleCreate": "नई कर दर",
+      "titleEdit": "कर दर बदलें",
       "section": {
-        "main": "Tax rate"
+        "main": "कर दर"
       }
     },
     "action": {
-      "new": "New tax rate"
+      "new": "नई कर दर"
     },
     "list": {
-      "searchPlaceholder": "Search tax rates…",
-      "resourcePlural": "tax rates",
+      "searchPlaceholder": "कर दरें खोजें…",
+      "resourcePlural": "कर दरें",
       "empty": {
-        "title": "No tax rates yet"
+        "title": "अभी कोई कर दर नहीं"
       },
       "column": {
-        "cessRate": "Cess"
+        "cessRate": "उपकर"
       },
       "truncated": {
-        "title": "Showing the first 2,000 tax rates",
-        "body": "Narrow your search to find a GST rate outside this range."
+        "title": "पहली 2,000 कर दरें दिख रही हैं",
+        "body": "इस सीमा के बाहर की GST दर ढूँढने के लिए खोज को और सटीक करें।"
       }
     },
     "option": {
-      "inactive": "{{name}} (inactive)"
+      "inactive": "{{name}} (निष्क्रिय)"
     },
     "field": {
       "name": {
-        "label": "Name"
+        "label": "नाम"
       },
       "rate": {
-        "label": "Rate"
+        "label": "दर"
       },
       "cessRate": {
-        "label": "Cess rate"
+        "label": "उपकर दर"
       }
     }
   },
   "bankAccount": {
     "form": {
-      "title": "Bank account",
-      "titleCreate": "New bank account",
-      "titleEdit": "Edit bank account",
+      "title": "बैंक खाता",
+      "titleCreate": "नया बैंक खाता",
+      "titleEdit": "बैंक खाता बदलें",
       "section": {
-        "main": "Bank account"
+        "main": "बैंक खाता"
       }
     },
     "action": {
-      "new": "New bank account"
+      "new": "नया बैंक खाता"
     },
     "list": {
-      "searchPlaceholder": "Search bank accounts…",
-      "resourcePlural": "bank accounts",
+      "searchPlaceholder": "बैंक खाते खोजें…",
+      "resourcePlural": "बैंक खाते",
       "empty": {
-        "title": "No bank accounts yet"
+        "title": "अभी कोई बैंक खाता नहीं"
       },
       "column": {
-        "bankName": "Bank"
+        "bankName": "बैंक"
       }
     },
-    "autoLedgerNotice": "A ledger will be created automatically under Bank Accounts.",
+    "autoLedgerNotice": "बैंक खातों के अंतर्गत एक लेजर अपने आप बन जाएगा।",
     "field": {
       "name": {
-        "label": "Name"
+        "label": "नाम"
       },
       "bankName": {
-        "label": "Bank name"
+        "label": "बैंक का नाम"
       },
       "accountNumber": {
-        "label": "Account number"
+        "label": "खाता संख्या"
       },
       "ifsc": {
         "label": "IFSC",
-        "hint": "4 letters, a zero, 6 alphanumerics"
+        "hint": "4 अक्षर, एक शून्य, फिर 6 अक्षर या अंक"
       },
       "branch": {
-        "label": "Branch"
+        "label": "शाखा"
       }
     }
   },
   "expenseCategory": {
     "form": {
-      "title": "Expense category",
-      "titleCreate": "New expense category",
-      "titleEdit": "Edit expense category",
+      "title": "खर्च श्रेणी",
+      "titleCreate": "नई खर्च श्रेणी",
+      "titleEdit": "खर्च श्रेणी बदलें",
       "section": {
-        "main": "Expense category"
+        "main": "खर्च श्रेणी"
       }
     },
     "action": {
-      "new": "New expense category"
+      "new": "नई खर्च श्रेणी"
     },
     "list": {
-      "searchPlaceholder": "Search expense categories…",
-      "resourcePlural": "expense categories",
+      "searchPlaceholder": "खर्च श्रेणियाँ खोजें…",
+      "resourcePlural": "खर्च श्रेणियाँ",
       "empty": {
-        "title": "No expense categories yet"
+        "title": "अभी कोई खर्च श्रेणी नहीं"
       }
     },
     "field": {
       "name": {
-        "label": "Name"
+        "label": "नाम"
       },
       "ledgerId": {
-        "label": "Linked ledger",
-        "hintCreate": "Leave empty to create a ledger with the same name under Indirect Expenses",
-        "hintEdit": "Clear to unlink the ledger.",
-        "placeholder": "Search ledgers…",
-        "empty": "No ledgers found"
+        "label": "जुड़ा हुआ लेजर",
+        "hintCreate": "खाली छोड़ने पर अप्रत्यक्ष खर्च के अंतर्गत इसी नाम का लेजर बनेगा",
+        "hintEdit": "लेजर का लिंक हटाने के लिए इसे खाली करें।",
+        "placeholder": "लेजर खोजें…",
+        "empty": "कोई लेजर नहीं मिला"
       }
     }
   },
   "hub": {
-    "title": "मास्टर्स",
+    "title": "मास्टर",
     "description": "सभी मास्टर रिकॉर्ड एक जगह, उनके काम के अनुसार समूहित।",
     "count": "{{count}} सक्रिय",
     "sections": {

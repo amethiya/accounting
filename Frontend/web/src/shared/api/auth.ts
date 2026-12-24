@@ -122,3 +122,23 @@ export async function forgotPassword(email: string): Promise<void> {
 export async function resetPassword(body: { token: string; newPassword: string }): Promise<void> {
   await apiFetch<void>('/auth/reset-password', { method: 'POST', body });
 }
+
+/** What an authenticator app needs: the QR image (`data:` URI), and the same key to type in by hand. */
+export const mfaSetup = z.object({ otpauthUrl: z.string(), qr: z.string(), secret: z.string() });
+export type MfaSetup = z.infer<typeof mfaSetup>;
+
+/** `POST /api/v1/auth/mfa/enroll`: starts two-step sign-in. It is not on until `verifyMfa` proves that the app works. */
+export async function enrollMfa(password: string): Promise<MfaSetup> {
+  return mfaSetup.parse(await apiFetch<unknown>('/auth/mfa/enroll', { method: 'POST', body: { password } }));
+}
+
+/** `POST /api/v1/auth/mfa/verify`: turns it on and answers the recovery codes, which are shown this once. */
+export async function verifyMfa(code: string): Promise<string[]> {
+  const raw = await apiFetch<unknown>('/auth/mfa/verify', { method: 'POST', body: { code } });
+  return z.object({ recoveryCodes: z.array(z.string()) }).parse(raw).recoveryCodes;
+}
+
+/** `POST /api/v1/auth/mfa/disable`: `204`, and every session of this person ends, this one too. */
+export async function disableMfa(password: string): Promise<void> {
+  await apiFetch<void>('/auth/mfa/disable', { method: 'POST', body: { password } });
+}

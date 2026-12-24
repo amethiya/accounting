@@ -91,7 +91,7 @@ export interface TaxRateSeed {
   rate: string;
 }
 
-/** 10 notified GST slabs, stored as editable data (HANDOFF §9.5 — never hard-coded). */
+/** The GST rates in use, old and new (40% since 22 September 2025), stored as editable data (HANDOFF §9.5 — never hard-coded). */
 export const TAX_RATE_DEFAULTS: TaxRateSeed[] = [
   { name: 'GST 0%', rate: '0' },
   { name: 'GST 0.1%', rate: '0.1' },
@@ -103,6 +103,7 @@ export const TAX_RATE_DEFAULTS: TaxRateSeed[] = [
   { name: 'GST 12%', rate: '12' },
   { name: 'GST 18%', rate: '18' },
   { name: 'GST 28%', rate: '28' },
+  { name: 'GST 40%', rate: '40' },
 ];
 
 /**

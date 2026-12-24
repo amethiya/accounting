@@ -1,26 +1,26 @@
 {
   "dialog": {
-    "close": "Close"
+    "close": "बंद करें"
   },
   "toast": {
-    "dismiss": "Dismiss",
-    "region": "Notifications ({{hotkey}})"
+    "dismiss": "हटाएँ",
+    "region": "सूचनाएँ ({{hotkey}})"
   },
   "spinner": {
-    "loading": "Loading"
+    "loading": "लोड हो रहा है"
   },
   "select": {
-    "placeholder": "Select…"
+    "placeholder": "चुनें…"
   },
   "combobox": {
-    "placeholder": "Search…",
-    "loading": "Loading…",
-    "clearSelection": "Clear selection",
-    "noResults": "No results"
+    "placeholder": "खोजें…",
+    "loading": "लोड हो रहा है…",
+    "clearSelection": "चयन हटाएँ",
+    "noResults": "कोई नतीजा नहीं"
   },
   "search": {
-    "placeholder": "Search…",
-    "clear": "Clear search"
+    "placeholder": "खोजें…",
+    "clear": "खोज साफ़ करें"
   },
   "pagination": {
     "label": "पेज बदलें",
@@ -47,14 +47,14 @@
     "totals": "कुल"
   },
   "confirmDialog": {
-    "confirm": "Confirm",
-    "cancel": "Cancel",
+    "confirm": "पुष्टि करें",
+    "cancel": "रद्द करें",
     "typeToConfirm": "पुष्टि करने के लिए \"{{text}}\" टाइप करें",
     "working": "काम हो रहा है"
   },
   "statusBadge": {
-    "active": "Active",
-    "inactive": "Inactive"
+    "active": "सक्रिय",
+    "inactive": "निष्क्रिय"
   },
   "filterBar": {
     "filters": "फ़िल्टर",

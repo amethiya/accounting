@@ -1,177 +1,177 @@
 {
-  "what": "the people list",
+  "what": "लोगों की सूची",
   "page": {
-    "title": "Users",
-    "description": "People who can sign in to this company, and what they can do."
+    "title": "यूज़र",
+    "description": "इस कंपनी में साइन इन कर सकने वाले लोग, और वे क्या कर सकते हैं।"
   },
   "team": {
-    "title": "Team",
-    "description": "Your firm's staff, and which of them see every client."
+    "title": "टीम",
+    "description": "आपकी फ़र्म का स्टाफ़, और उनमें से कौन हर क्लाइंट देख सकता है।"
   },
   "managedByClient": {
-    "title": "Users are managed by the company",
-    "body": "You are working here through your firm. The company's own users are managed by the company. Your firm's staff are under Practice, Team."
+    "title": "यूज़र कंपनी खुद संभालती है",
+    "body": "आप यहाँ अपनी फ़र्म की ओर से काम कर रहे हैं। कंपनी के अपने यूज़र कंपनी संभालती है। आपकी फ़र्म का स्टाफ़ फ़र्म के मेन्यू में टीम के अंदर है।"
   },
   "tabs": {
-    "label": "Show",
-    "members": "Members",
-    "invitations": "Invitations"
+    "label": "दिखाएँ",
+    "members": "सदस्य",
+    "invitations": "आमंत्रण"
   },
   "search": {
-    "label": "Search people",
-    "placeholder": "Search name or email…"
+    "label": "लोगों को खोजें",
+    "placeholder": "नाम या ईमेल खोजें…"
   },
   "filter": {
-    "status": "Status"
+    "status": "स्थिति"
   },
   "roles": {
-    "none": "No roles",
+    "none": "कोई भूमिका नहीं",
     "more": "+{{n}}",
-    "loadError": "Couldn't load the roles.",
-    "exceeds": "You can't give this role, because it grants more than you hold.",
+    "loadError": "भूमिकाएँ लोड नहीं हो सकीं।",
+    "exceeds": "आप यह भूमिका नहीं दे सकते, क्योंकि इसमें आपसे ज़्यादा अधिकार हैं।",
     "notOffered": "यह भूमिका अब आपकी कंपनी में उपलब्ध नहीं है।",
     "label": "भूमिकाएँ",
     "add": "भूमिका जोड़ें"
   },
   "members": {
-    "you": "You",
-    "firmWide": "Sees all clients",
+    "you": "आप",
+    "firmWide": "सभी क्लाइंट देख सकते हैं",
     "column": {
-      "name": "Name",
-      "email": "Email",
-      "phone": "Mobile",
-      "roles": "Roles",
-      "status": "Status",
-      "joined": "Joined",
-      "actions": "Actions"
+      "name": "नाम",
+      "email": "ईमेल",
+      "phone": "मोबाइल",
+      "roles": "भूमिकाएँ",
+      "status": "स्थिति",
+      "joined": "कब जुड़े",
+      "actions": "कार्रवाई"
     },
     "status": {
-      "active": "Active",
-      "deactivated": "Deactivated",
-      "all": "All"
+      "active": "सक्रिय",
+      "deactivated": "निष्क्रिय किया गया",
+      "all": "सभी"
     },
     "action": {
-      "roles": "Change roles",
-      "deactivate": "Deactivate",
-      "reactivate": "Reactivate"
+      "roles": "भूमिकाएँ बदलें",
+      "deactivate": "निष्क्रिय करें",
+      "reactivate": "फिर सक्रिय करें"
     },
     "empty": {
-      "title": "No one here yet",
-      "body": "Invite the first person to get started.",
-      "noMatch": "No one matches",
-      "noMatchBody": "Try a different search or status."
+      "title": "अभी यहाँ कोई नहीं है",
+      "body": "शुरू करने के लिए पहले व्यक्ति को आमंत्रित करें।",
+      "noMatch": "कोई मेल नहीं खाता",
+      "noMatchBody": "कोई और खोज या स्थिति आज़माएँ।"
     },
     "count_one": "{{count}} व्यक्ति",
     "count_other": "{{count}} लोग"
   },
   "invitations": {
     "column": {
-      "email": "Email",
-      "name": "Name",
-      "roles": "Roles",
-      "status": "Status",
-      "sent": "Sent",
-      "expires": "Expires",
-      "actions": "Actions"
+      "email": "ईमेल",
+      "name": "नाम",
+      "roles": "भूमिकाएँ",
+      "status": "स्थिति",
+      "sent": "भेजा गया",
+      "expires": "समय सीमा",
+      "actions": "कार्रवाई"
     },
     "status": {
-      "pending": "Pending",
-      "accepted": "Accepted",
-      "revoked": "Revoked",
-      "all": "All"
+      "pending": "बाकी",
+      "accepted": "स्वीकार किया गया",
+      "revoked": "वापस लिया गया",
+      "all": "सभी"
     },
-    "sent_one": "Sent once, {{date}}",
-    "sent_other": "Sent {{count}} times, last {{date}}",
-    "resend": "Resend",
-    "resendToast": "A new invitation is on its way. The old link no longer works.",
-    "revoke": "Revoke",
-    "revokeTitle": "Revoke the invitation to {{email}}?",
-    "revokeBody": "The link in the email stops working. You can invite them again later.",
-    "revokeToast": "Invitation revoked",
+    "sent_one": "एक बार भेजा गया, {{date}}",
+    "sent_other": "{{count}} बार भेजा गया, आखिरी बार {{date}}",
+    "resend": "फिर भेजें",
+    "resendToast": "नया आमंत्रण भेज दिया गया है। पुराना लिंक अब काम नहीं करेगा।",
+    "revoke": "वापस लें",
+    "revokeTitle": "{{email}} को भेजा गया आमंत्रण वापस लें?",
+    "revokeBody": "ईमेल का लिंक काम करना बंद कर देगा। आप बाद में फिर आमंत्रित कर सकते हैं।",
+    "revokeToast": "आमंत्रण वापस लिया गया",
     "empty": {
-      "title": "No invitations",
-      "body": "Invitations you send appear here until they are accepted.",
-      "noMatch": "No invitations match",
-      "noMatchBody": "Try a different search or status."
+      "title": "कोई आमंत्रण नहीं",
+      "body": "आपके भेजे आमंत्रण स्वीकार होने तक यहाँ दिखते हैं।",
+      "noMatch": "कोई आमंत्रण मेल नहीं खाता",
+      "noMatchBody": "कोई और खोज या स्थिति आज़माएँ।"
     },
     "cardDescription": "प्रतीक्षा में, समाप्त या जवाब मिल चुके आमंत्रण।"
   },
   "invite": {
-    "open": "Invite",
-    "title": "Invite someone",
-    "description": "They get an email with a link to set a password and join. The link works for 7 days.",
+    "open": "आमंत्रित करें",
+    "title": "किसी को आमंत्रित करें",
+    "description": "उन्हें पासवर्ड रखने और जुड़ने के लिंक वाला ईमेल मिलेगा। लिंक 7 दिन तक काम करता है।",
     "field": {
-      "email": "Email",
-      "fullName": "Full name",
-      "phone": "Mobile number",
-      "phoneHint": "10 to 15 digits, with or without a leading +.",
-      "roles": "Roles",
-      "rolesRequired": "Choose at least one role.",
-      "locale": "Language of the email"
+      "email": "ईमेल",
+      "fullName": "पूरा नाम",
+      "phone": "मोबाइल नंबर",
+      "phoneHint": "10 से 15 अंक, शुरू में + के साथ या बिना।",
+      "roles": "भूमिकाएँ",
+      "rolesRequired": "कम से कम एक भूमिका चुनें।",
+      "locale": "ईमेल की भाषा"
     },
     "locale": {
       "en": "English",
-      "hi": "Hindi"
+      "hi": "हिंदी"
     },
     "also": {
-      "legend": "Also invite to",
-      "hint": "Each company gets its own invitation with the same roles."
+      "legend": "इनमें भी आमंत्रित करें",
+      "hint": "हर कंपनी को इन्हीं भूमिकाओं के साथ अपना अलग आमंत्रण मिलता है।"
     },
-    "submit": "Send invitation",
-    "toast": "Invitation sent to {{email}}",
+    "submit": "आमंत्रण भेजें",
+    "toast": "{{email}} को आमंत्रण भेजा गया",
     "perCompany": {
-      "first": "Invitation sent.",
-      "sent": "Also invited to {{name}}.",
-      "failed": "Couldn't invite to {{name}}."
+      "first": "आमंत्रण भेजा गया।",
+      "sent": "{{name}} में भी आमंत्रित किया गया।",
+      "failed": "{{name}} में आमंत्रित नहीं किया जा सका।"
     }
   },
   "changeRoles": {
-    "title": "Roles for {{name}}",
-    "description": "The roles you tick replace the current ones.",
-    "save": "Save roles",
-    "toast": "Roles updated for {{name}}"
+    "title": "{{name}} की भूमिकाएँ",
+    "description": "आपकी चुनी भूमिकाएँ मौजूदा भूमिकाओं की जगह लेंगी।",
+    "save": "भूमिकाएँ सहेजें",
+    "toast": "{{name}} की भूमिकाएँ अपडेट हो गईं"
   },
   "deactivate": {
-    "title": "Deactivate {{name}}?",
-    "body": "{{name}} loses access to {{scope}} immediately. Their roles are kept so you can reactivate them.",
-    "roles": "Roles kept: {{roles}}.",
-    "confirm": "Deactivate",
-    "toast": "{{name}} was deactivated"
+    "title": "{{name}} को निष्क्रिय करें?",
+    "body": "{{name}} की {{scope}} तक पहुँच तुरंत खत्म हो जाएगी। भूमिकाएँ रखी रहेंगी ताकि आप उन्हें फिर सक्रिय कर सकें।",
+    "roles": "रखी गई भूमिकाएँ: {{roles}}।",
+    "confirm": "निष्क्रिय करें",
+    "toast": "{{name}} को निष्क्रिय किया गया"
   },
   "reactivate": {
-    "title": "Reactivate {{name}}",
-    "description": "The roles they held before are ticked. Change them if you want.",
-    "confirm": "Reactivate",
-    "toast": "{{name}} was reactivated",
+    "title": "{{name}} को फिर सक्रिय करें",
+    "description": "पहले वाली भूमिकाएँ चुनी हुई हैं। चाहें तो बदल दें।",
+    "confirm": "फिर सक्रिय करें",
+    "toast": "{{name}} को फिर सक्रिय किया गया",
     "skipped": {
-      "title_one": "{{count}} role could not be restored",
-      "title_other": "{{count}} roles could not be restored",
-      "body": "Not restored: {{roles}}. It may have been removed, or you may not be allowed to give it."
+      "title_one": "{{count}} भूमिका वापस नहीं दी जा सकी",
+      "title_other": "{{count}} भूमिकाएँ वापस नहीं दी जा सकीं",
+      "body": "वापस नहीं दी गई: {{roles}}। शायद इसे हटा दिया गया है, या आपको इसे देने की अनुमति नहीं है।"
     }
   },
   "profile": {
-    "title": "My profile",
-    "save": "Save",
-    "toast": "Profile saved",
+    "title": "मेरी प्रोफ़ाइल",
+    "save": "सहेजें",
+    "toast": "प्रोफ़ाइल सहेजी गई",
     "field": {
-      "email": "Email",
-      "emailHint": "Your email is your sign-in and can't be changed here.",
-      "fullName": "Full name",
-      "phone": "Mobile number",
-      "locale": "Language",
-      "localeHint": "Saved to your account, so it follows you to every device."
+      "email": "ईमेल",
+      "emailHint": "आप अपने ईमेल से साइन इन करते हैं, इसलिए इसे यहाँ नहीं बदला जा सकता।",
+      "fullName": "पूरा नाम",
+      "phone": "मोबाइल नंबर",
+      "locale": "भाषा",
+      "localeHint": "आपके खाते में सहेजा जाता है, इसलिए हर डिवाइस पर यही रहता है।"
     },
     "locale": {
-      "none": "Use this browser's setting"
+      "none": "इस ब्राउज़र की सेटिंग इस्तेमाल करें"
     }
   },
   "shortcuts": {
-    "open": "Keyboard shortcuts",
-    "title": "Keyboard shortcuts",
-    "description": "Work the list without the mouse.",
-    "search": "Focus the search box",
-    "invite": "Invite someone",
-    "help": "Show this list",
+    "open": "कीबोर्ड शॉर्टकट",
+    "title": "कीबोर्ड शॉर्टकट",
+    "description": "सूची पर बिना माउस के काम करें।",
+    "search": "खोज के खाने पर जाएँ",
+    "invite": "किसी को आमंत्रित करें",
+    "help": "यह सूची दिखाएँ",
     "key": {
       "search": "/",
       "invite": "i",

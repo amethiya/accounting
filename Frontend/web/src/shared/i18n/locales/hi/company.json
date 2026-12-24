@@ -1,34 +1,34 @@
 {
-  "what": "the company profile",
-  "notSet": "Not set",
+  "what": "कंपनी प्रोफ़ाइल",
+  "notSet": "सेट नहीं है",
   "page": {
-    "title": "Company profile",
-    "description": "How your company appears on documents and in the app."
+    "title": "कंपनी प्रोफ़ाइल",
+    "description": "दस्तावेज़ों और ऐप में आपकी कंपनी कैसी दिखती है।"
   },
   "banner": {
-    "title_one": "{{count}} required detail is still missing",
-    "title_other": "{{count}} required details are still missing"
+    "title_one": "{{count}} ज़रूरी जानकारी अभी बाकी है",
+    "title_other": "{{count}} ज़रूरी जानकारियाँ अभी बाकी हैं"
   },
   "section": {
     "identity": "व्यवसाय विवरण",
     "tax": "जीएसटी और कर",
-    "address": "Address",
-    "contact": "Contact"
+    "address": "पता",
+    "contact": "संपर्क"
   },
   "field": {
     "name": {
-      "label": "Company name"
+      "label": "कंपनी का नाम"
     },
     "legalName": {
-      "label": "Legal name"
+      "label": "कानूनी नाम"
     },
     "entityType": {
-      "label": "Type of business",
-      "none": "Not set"
+      "label": "व्यवसाय का प्रकार",
+      "none": "सेट नहीं है"
     },
     "financialYearStartMonth": {
-      "label": "Financial year starts in",
-      "locked": "Locked: this company already has a financial year."
+      "label": "वित्त वर्ष शुरू होने का महीना",
+      "locked": "लॉक है: इस कंपनी का वित्त वर्ष पहले से बन चुका है।"
     },
     "gstin": {
       "label": "GSTIN"
@@ -37,59 +37,59 @@
       "label": "PAN"
     },
     "addressLine1": {
-      "label": "Address line 1"
+      "label": "पता पंक्ति 1"
     },
     "addressLine2": {
-      "label": "Address line 2"
+      "label": "पता पंक्ति 2"
     },
     "city": {
-      "label": "City"
+      "label": "शहर"
     },
     "stateCode": {
-      "label": "State",
-      "placeholder": "Select a state",
+      "label": "राज्य",
+      "placeholder": "राज्य चुनें",
       "option": "{{code}} {{name}}"
     },
     "pincode": {
-      "label": "Pincode"
+      "label": "पिनकोड"
     },
     "phone": {
-      "label": "Phone"
+      "label": "फ़ोन"
     },
     "email": {
-      "label": "Email"
+      "label": "ईमेल"
     },
     "currency": {
-      "label": "Currency"
+      "label": "मुद्रा"
     }
   },
   "action": {
-    "save": "Save changes"
+    "save": "बदलाव सहेजें"
   },
   "toast": {
-    "saved": "Company profile saved"
+    "saved": "कंपनी प्रोफ़ाइल सहेजी गई"
   },
   "error": {
-    "gstinPanMismatch": "The PAN inside the GSTIN does not match the PAN."
+    "gstinPanMismatch": "GSTIN के अंदर का PAN, भरे गए PAN से मेल नहीं खाता।"
   },
   "logo": {
-    "heading": "Logo",
-    "alt": "Logo of {{name}}",
-    "none": "No logo yet.",
-    "hint": "PNG, JPEG or WebP, up to 1 MB. Drop a file here or choose one.",
-    "choose": "Choose a logo",
-    "replace": "Replace logo",
-    "remove": "Remove logo",
-    "removeTitle": "Remove the logo?",
-    "removeBody": "Documents will go without a logo until you upload another.",
+    "heading": "लोगो",
+    "alt": "{{name}} का लोगो",
+    "none": "अभी कोई लोगो नहीं।",
+    "hint": "PNG, JPEG या WebP, अधिकतम 1 MB। फ़ाइल यहाँ छोड़ें या चुनें।",
+    "choose": "लोगो चुनें",
+    "replace": "लोगो बदलें",
+    "remove": "लोगो हटाएँ",
+    "removeTitle": "लोगो हटाएँ?",
+    "removeBody": "जब तक आप दूसरा लोगो अपलोड नहीं करते, दस्तावेज़ बिना लोगो के जाएँगे।",
     "toast": {
-      "uploaded": "Logo uploaded",
-      "removed": "Logo removed"
+      "uploaded": "लोगो अपलोड हो गया",
+      "removed": "लोगो हटा दिया गया"
     },
     "error": {
-      "type": "The logo must be a PNG, JPEG or WebP image.",
-      "size": "The logo is larger than 1 MB. Choose a smaller file.",
-      "upload": "The file couldn't be uploaded. Please try again."
+      "type": "लोगो PNG, JPEG या WebP इमेज होना चाहिए।",
+      "size": "लोगो 1 MB से बड़ा है। छोटी फ़ाइल चुनें।",
+      "upload": "फ़ाइल अपलोड नहीं हो सकी। कृपया फिर कोशिश करें।"
     }
   },
   "stateChange": {

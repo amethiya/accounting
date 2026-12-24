@@ -2,6 +2,7 @@ import 'i18next';
 
 import type audit from './locales/en/audit.json';
 import type auth from './locales/en/auth.json';
+import type backups from './locales/en/backups.json';
 import type brand from './locales/en/brand.json';
 import type branding from './locales/en/branding.json';
 import type common from './locales/en/common.json';
@@ -40,6 +41,7 @@ declare module 'i18next' {
       people: typeof people;
       support: typeof support;
       retention: typeof retention;
+      backups: typeof backups;
       gstRules: typeof gstRules;
       plans: typeof plans;
       referral: typeof referral;

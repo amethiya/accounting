@@ -37,6 +37,7 @@
       "supportAccess": "सहायता पहुँच",
       "audit": "ऑडिट लॉग",
       "dataRetention": "डेटा रिटेंशन",
+      "backups": "बैकअप",
       "gstRules": "GST नियम",
       "firms": "अकाउंटिंग फर्म",
       "businesses": "बिज़नेस",
@@ -73,6 +74,7 @@
       "company": "कंपनी यूज़र"
     },
     "allFeatures": "सभी फीचर",
-    "changePassword": "पासवर्ड बदलें"
+    "changePassword": "पासवर्ड बदलें",
+    "twoStep": "दो-चरणीय साइन इन"
   }
 }

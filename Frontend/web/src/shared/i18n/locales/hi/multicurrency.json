@@ -93,8 +93,8 @@
     "igst": "IGST",
     "hsn": "HSN/SAC {{code}}",
     "worth": "{{rate}} की दर पर {{inr}}",
-    "lutNote": "Supply meant for export under letter of undertaking {{number}} without payment of integrated tax.",
-    "igstNote": "Supply meant for export on payment of integrated tax."
+    "lutNote": "लेटर ऑफ़ अंडरटेकिंग {{number}} के अंतर्गत, एकीकृत कर के भुगतान के बिना निर्यात के लिए आपूर्ति।",
+    "igstNote": "एकीकृत कर के भुगतान पर निर्यात के लिए आपूर्ति।"
   },
   "rates": {
     "title": "विनिमय दरें",

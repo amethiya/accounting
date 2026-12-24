@@ -1,57 +1,57 @@
 {
   "page": {
-    "title": "Inventory",
-    "description": "Stock on hand, item movements and godowns."
+    "title": "इन्वेंटरी",
+    "description": "मौजूद स्टॉक, आइटम की आवाजाही और गोदाम।"
   },
   "nav": {
-    "stock": "Stock",
-    "items": "Items",
-    "godowns": "Godowns",
-    "transfers": "Transfers",
-    "adjustments": "Adjustments",
+    "stock": "स्टॉक",
+    "items": "आइटम",
+    "godowns": "गोदाम",
+    "transfers": "ट्रांसफ़र",
+    "adjustments": "समायोजन",
     "reports": "रिपोर्ट",
     "batches": "बैच"
   },
   "disabled": {
-    "title": "Inventory is turned off",
-    "body": "This company is not tracking stock. Turn Inventory on in Settings to use this section.",
-    "openSettings": "Open settings"
+    "title": "इन्वेंटरी बंद है",
+    "body": "यह कंपनी स्टॉक नहीं रख रही है। इस हिस्से के लिए सेटिंग में इन्वेंटरी चालू करें।",
+    "openSettings": "सेटिंग खोलें"
   },
   "stock": {
-    "what": "stock",
-    "asOf": "As of",
-    "asOfLine": "Stock as of {{date}}",
-    "searchPlaceholder": "Search items",
-    "lowOnly": "Low stock only",
+    "what": "स्टॉक",
+    "asOf": "इस तारीख तक",
+    "asOfLine": "{{date}} तक का स्टॉक",
+    "searchPlaceholder": "आइटम खोजें",
+    "lowOnly": "केवल कम स्टॉक",
     "lowChip": "कम",
-    "costMissing": "No cost recorded yet, so this value is incomplete.",
+    "costMissing": "अभी लागत दर्ज नहीं है, इसलिए यह मूल्य अधूरा है।",
     "col": {
-      "item": "Item",
-      "unit": "Unit",
-      "quantity": "Quantity",
-      "reorderLevel": "Reorder level",
-      "unitCost": "Unit cost",
-      "value": "Value",
-      "godown": "Godown"
+      "item": "आइटम",
+      "unit": "इकाई",
+      "quantity": "मात्रा",
+      "reorderLevel": "दोबारा ऑर्डर का स्तर",
+      "unitCost": "इकाई लागत",
+      "value": "मूल्य",
+      "godown": "गोदाम"
     },
     "header": {
-      "items": "Items",
-      "lowStock": "Low stock",
-      "totalValue": "Total value",
-      "method": "Valuation method"
+      "items": "आइटम",
+      "lowStock": "कम स्टॉक",
+      "totalValue": "कुल मूल्य",
+      "method": "मूल्यांकन का तरीका"
     },
     "view": {
-      "label": "Stock view",
-      "items": "By item",
-      "godown": "By godown"
+      "label": "स्टॉक का दृश्य",
+      "items": "आइटम के अनुसार",
+      "godown": "गोदाम के अनुसार"
     },
     "empty": {
-      "title": "No stock yet",
-      "body": "Items that hold stock appear here once they have a quantity."
+      "title": "अभी कोई स्टॉक नहीं",
+      "body": "जिन आइटम का स्टॉक रखा जाता है, वे मात्रा आने पर यहाँ दिखते हैं।"
     },
     "noResults": {
-      "title": "No items match",
-      "body": "Try a different search, date or godown."
+      "title": "कोई आइटम मेल नहीं खाता",
+      "body": "कोई और खोज, तारीख या गोदाम आज़माएँ।"
     },
     "pageTotal": "पृष्ठ कुल",
     "chip": {
@@ -60,223 +60,223 @@
     }
   },
   "ledger": {
-    "title": "Item ledger",
-    "description": "Every stock movement of this item, with a running balance.",
-    "what": "the item ledger",
-    "back": "Back to stock",
-    "item": "Item",
-    "opening": "Opening",
-    "closing": "Closing",
-    "openingRow": "Opening balance",
-    "openingForPage": "Opening for this page",
-    "closingRow": "Closing balance",
-    "caption": "Stock movements of {{name}}",
-    "rangeSummary": "{{from}} to {{to}}",
-    "rangeHint": "A ledger covers one financial year at a time. Choose dates inside the same year.",
+    "title": "आइटम लेजर",
+    "description": "इस आइटम के स्टॉक की हर आवाजाही, चालू शेष के साथ।",
+    "what": "आइटम लेजर",
+    "back": "स्टॉक पर वापस जाएँ",
+    "item": "आइटम",
+    "opening": "प्रारंभिक",
+    "closing": "अंतिम",
+    "openingRow": "प्रारंभिक शेष",
+    "openingForPage": "इस पेज का प्रारंभिक शेष",
+    "closingRow": "अंतिम शेष",
+    "caption": "{{name}} के स्टॉक की आवाजाही",
+    "rangeSummary": "{{from}} से {{to}}",
+    "rangeHint": "लेजर एक बार में एक वित्त वर्ष दिखाता है। एक ही वर्ष की तारीखें चुनें।",
     "col": {
-      "date": "Date",
-      "document": "Document",
-      "kind": "Kind",
-      "godown": "Godown",
-      "in": "In",
-      "out": "Out",
-      "balance": "Balance",
-      "unitCost": "Unit cost",
-      "inValue": "In value",
-      "outValue": "Out value",
-      "balanceValue": "Balance value"
+      "date": "तारीख",
+      "document": "दस्तावेज़",
+      "kind": "प्रकार",
+      "godown": "गोदाम",
+      "in": "अंदर",
+      "out": "बाहर",
+      "balance": "शेष",
+      "unitCost": "इकाई लागत",
+      "inValue": "अंदर का मूल्य",
+      "outValue": "बाहर का मूल्य",
+      "balanceValue": "शेष का मूल्य"
     },
     "kind": {
-      "opening": "Opening stock"
+      "opening": "प्रारंभिक स्टॉक"
     },
     "empty": {
-      "title": "No movements",
-      "body": "This item has no stock movements in this period."
+      "title": "कोई आवाजाही नहीं",
+      "body": "इस अवधि में इस आइटम के स्टॉक की कोई आवाजाही नहीं है।"
     }
   },
   "godown": {
-    "what": "godowns",
-    "select": "Godown",
-    "all": "All godowns",
-    "unknown": "Inactive godown",
-    "new": "New godown",
-    "defaultBadge": "Default",
-    "makeDefault": "Make default",
-    "searchPlaceholder": "Search godowns",
-    "statusFilter": "Godown status",
-    "gone": "This godown no longer exists.",
+    "what": "गोदाम",
+    "select": "गोदाम",
+    "all": "सभी गोदाम",
+    "unknown": "निष्क्रिय गोदाम",
+    "new": "नया गोदाम",
+    "defaultBadge": "डिफ़ॉल्ट",
+    "makeDefault": "डिफ़ॉल्ट बनाएँ",
+    "searchPlaceholder": "गोदाम खोजें",
+    "statusFilter": "गोदाम की स्थिति",
+    "gone": "यह गोदाम अब मौजूद नहीं है।",
     "field": {
-      "name": "Name",
-      "code": "Code",
-      "address": "Address"
+      "name": "नाम",
+      "code": "कोड",
+      "address": "पता"
     },
     "col": {
-      "status": "Status",
-      "actions": "Actions"
+      "status": "स्थिति",
+      "actions": "कार्रवाई"
     },
     "form": {
-      "titleCreate": "New godown",
-      "titleEdit": "Edit godown"
+      "titleCreate": "नया गोदाम",
+      "titleEdit": "गोदाम बदलें"
     },
     "empty": {
-      "title": "No godowns",
-      "body": "Add a godown to keep stock in more than one place."
+      "title": "कोई गोदाम नहीं",
+      "body": "एक से ज़्यादा जगह स्टॉक रखने के लिए गोदाम जोड़ें।"
     },
     "noResults": {
-      "title": "No godowns match"
+      "title": "कोई गोदाम मेल नहीं खाता"
     },
     "confirm": {
       "deactivate": {
-        "title": "Deactivate {{name}}?",
-        "body": "Stock can no longer be moved into an inactive godown."
+        "title": "{{name}} को निष्क्रिय करें?",
+        "body": "निष्क्रिय गोदाम में अब स्टॉक नहीं भेजा जा सकेगा।"
       }
     },
     "toast": {
-      "created": "Godown {{name}} created",
-      "updated": "Godown {{name}} updated",
-      "activated": "{{name}} activated",
-      "deactivated": "{{name}} deactivated",
-      "madeDefault": "{{name}} is now the default godown",
-      "statusFailed": "Could not change {{name}}",
-      "defaultFailed": "Could not make {{name}} the default"
+      "created": "गोदाम {{name}} बन गया",
+      "updated": "गोदाम {{name}} अपडेट हो गया",
+      "activated": "{{name}} सक्रिय किया गया",
+      "deactivated": "{{name}} निष्क्रिय किया गया",
+      "madeDefault": "{{name}} अब डिफ़ॉल्ट गोदाम है",
+      "statusFailed": "{{name}} को बदला नहीं जा सका",
+      "defaultFailed": "{{name}} को डिफ़ॉल्ट नहीं बनाया जा सका"
     },
     "resultCount": "कुल {{count}}"
   },
   "valuation": {
-    "what": "valuation methods",
-    "title": "Inventory",
-    "description": "How stock is valued in each financial year.",
-    "caption": "Valuation method by financial year",
-    "readOnly": "You can view these settings but not change them.",
-    "selectLabel": "Valuation method for {{fy}}",
+    "what": "मूल्यांकन के तरीके",
+    "title": "इन्वेंटरी",
+    "description": "हर वित्त वर्ष में स्टॉक का मूल्य कैसे निकाला जाता है।",
+    "caption": "वित्त वर्ष के अनुसार मूल्यांकन का तरीका",
+    "readOnly": "आप ये सेटिंग देख सकते हैं, पर बदल नहीं सकते।",
+    "selectLabel": "{{fy}} के लिए मूल्यांकन का तरीका",
     "col": {
-      "year": "Financial year",
-      "method": "Method",
-      "source": "Source",
-      "change": "Change"
+      "year": "वित्त वर्ष",
+      "method": "तरीका",
+      "source": "स्रोत",
+      "change": "बदलाव"
     },
     "source": {
-      "set": "Set",
-      "inherited": "Inherited",
-      "default": "Default"
+      "set": "तय किया गया",
+      "inherited": "पिछले से लिया गया",
+      "default": "डिफ़ॉल्ट"
     },
     "locked": {
-      "has_movements": "Locked: this year already has stock movements.",
-      "period_locked": "Locked: this year's period is closed."
+      "has_movements": "लॉक है: इस वर्ष में स्टॉक की आवाजाही हो चुकी है।",
+      "period_locked": "लॉक है: इस वर्ष की अवधि बंद है।"
     },
     "confirm": {
-      "title": "Change the method for {{fy}}?",
-      "body": "Applies to every stock value in {{fy}}.",
-      "action": "Change method"
+      "title": "{{fy}} का तरीका बदलें?",
+      "body": "{{fy}} के हर स्टॉक मूल्य पर लागू होगा।",
+      "action": "तरीका बदलें"
     },
     "toast": {
-      "saved": "Valuation method for {{fy}} saved",
-      "failed": "Could not change the method"
+      "saved": "{{fy}} के लिए मूल्यांकन का तरीका सहेजा गया",
+      "failed": "तरीका बदला नहीं जा सका"
     }
   },
   "item": {
-    "viewStock": "View stock"
+    "viewStock": "स्टॉक देखें"
   },
   "warning": {
-    "title_one": "Check this before you go on",
-    "title_other": "Check these before you go on",
-    "unknown": "Please check this document.",
-    "anItem": "An item",
-    "aGodown": "a godown",
-    "STOCK_GOES_NEGATIVE": "{{item}} in {{godown}} would be {{quantity}} on {{date}}. Stock below zero is allowed, but check the quantity.",
-    "DATE_IN_FUTURE": "The date is in the future."
+    "title_one": "आगे बढ़ने से पहले इसे जाँचें",
+    "title_other": "आगे बढ़ने से पहले इन्हें जाँचें",
+    "unknown": "कृपया यह दस्तावेज़ जाँचें।",
+    "anItem": "एक आइटम",
+    "aGodown": "एक गोदाम",
+    "STOCK_GOES_NEGATIVE": "{{date}} को {{godown}} में {{item}} की मात्रा {{quantity}} हो जाएगी। स्टॉक शून्य से नीचे जा सकता है, पर मात्रा जाँच लें।",
+    "DATE_IN_FUTURE": "यह तारीख आगे की है।"
   },
   "docs": {
     "itemPicker": {
-      "placeholder": "Search items…",
-      "empty": "No stock item found"
+      "placeholder": "आइटम खोजें…",
+      "empty": "स्टॉक वाला कोई आइटम नहीं मिला"
     },
     "direction": {
-      "in": "In",
-      "out": "Out"
+      "in": "अंदर",
+      "out": "बाहर"
     },
     "back": {
-      "transfer": "Back to transfers",
-      "adjustment": "Back to adjustments"
+      "transfer": "ट्रांसफ़र पर वापस जाएँ",
+      "adjustment": "समायोजन पर वापस जाएँ"
     },
     "action": {
-      "post": "Post",
-      "void": "Void",
-      "discard": "Discard draft",
-      "edit": "Edit"
+      "post": "पोस्ट करें",
+      "void": "निरस्त करें",
+      "discard": "ड्राफ़्ट हटाएँ",
+      "edit": "बदलें"
     },
     "post": {
-      "title": "Post this document?",
-      "warning": "Posting moves stock now. A posted document cannot be edited, only voided.",
-      "reviewTitle": "This document needs review first",
-      "reviewBody": "Review is switched on for this kind of document, so it cannot be posted directly. Submit it for review instead.",
-      "date": "Date",
-      "godowns_one": "Godown",
-      "godowns_other": "Godowns",
-      "lines": "Lines",
-      "quantity": "Total quantity",
-      "confirm": "Post",
-      "submitInstead": "Submit for review"
+      "title": "यह दस्तावेज़ पोस्ट करें?",
+      "warning": "पोस्ट करते ही स्टॉक बदल जाता है। पोस्ट किया गया दस्तावेज़ बदला नहीं जा सकता, केवल निरस्त किया जा सकता है।",
+      "reviewTitle": "पहले इस दस्तावेज़ की समीक्षा ज़रूरी है",
+      "reviewBody": "इस प्रकार के दस्तावेज़ की समीक्षा चालू है, इसलिए इसे सीधे पोस्ट नहीं किया जा सकता। इसकी जगह इसे समीक्षा के लिए जमा करें।",
+      "date": "तारीख",
+      "godowns_one": "गोदाम",
+      "godowns_other": "गोदाम",
+      "lines": "पंक्तियाँ",
+      "quantity": "कुल मात्रा",
+      "confirm": "पोस्ट करें",
+      "submitInstead": "समीक्षा के लिए जमा करें"
     },
     "void": {
-      "title": "Void this document?",
-      "body": "The document stays on record as voided and its stock movements are reversed. This cannot be undone.",
-      "reason": "Reason",
-      "confirm": "Void"
+      "title": "यह दस्तावेज़ निरस्त करें?",
+      "body": "दस्तावेज़ निरस्त के रूप में रिकॉर्ड में रहेगा और इसकी स्टॉक आवाजाही उलट दी जाएगी। इसे वापस नहीं किया जा सकता।",
+      "reason": "कारण",
+      "confirm": "निरस्त करें"
     },
     "discard": {
-      "title": "Discard this draft?",
-      "body": "The draft is dropped and never posted.",
-      "confirm": "Discard"
+      "title": "यह ड्राफ़्ट हटाएँ?",
+      "body": "ड्राफ़्ट हटा दिया जाएगा और कभी पोस्ट नहीं होगा।",
+      "confirm": "हटाएँ"
     },
     "toast": {
-      "posted": "Posted as {{number}}",
-      "voided": "Document voided",
-      "discarded": "Draft discarded",
-      "saved": "Saved",
-      "stale": "This document changed since you opened it. It has been reloaded."
+      "posted": "{{number}} के रूप में पोस्ट किया गया",
+      "voided": "दस्तावेज़ निरस्त हो गया",
+      "discarded": "ड्राफ़्ट हटा दिया गया",
+      "saved": "सहेजा गया",
+      "stale": "आपके खोलने के बाद यह दस्तावेज़ बदल गया था। इसे फिर लोड कर दिया गया है।"
     },
     "list": {
-      "draft": "Draft",
-      "what": "the list",
-      "searchPlaceholder": "Search number or narration",
+      "draft": "ड्राफ़्ट",
+      "what": "सूची",
+      "searchPlaceholder": "नंबर या विवरण खोजें",
       "description": {
-        "transfer": "Stock moved between godowns.",
-        "adjustment": "Shortages, damage and stock found in excess."
+        "transfer": "गोदामों के बीच भेजा गया स्टॉक।",
+        "adjustment": "कमी, नुकसान और ज़्यादा मिला स्टॉक।"
       },
       "new": {
-        "transfer": "New transfer",
-        "adjustment": "New adjustment"
+        "transfer": "नया ट्रांसफ़र",
+        "adjustment": "नया समायोजन"
       },
       "col": {
-        "number": "Number",
-        "date": "Date",
-        "route": "From → To",
-        "lines": "Lines",
-        "status": "Status",
-        "review": "Review",
-        "createdBy": "Created by"
+        "number": "नंबर",
+        "date": "तारीख",
+        "route": "कहाँ से → कहाँ",
+        "lines": "पंक्तियाँ",
+        "status": "स्थिति",
+        "review": "समीक्षा",
+        "createdBy": "बनाने वाला"
       },
       "filter": {
-        "status": "Status",
-        "allStatuses": "All statuses",
-        "from": "From date",
-        "to": "To date",
-        "item": "Filter by item",
-        "itemActive": "Selected item",
-        "clearItem": "Clear item",
+        "status": "स्थिति",
+        "allStatuses": "सभी स्थितियाँ",
+        "from": "इस तारीख से",
+        "to": "इस तारीख तक",
+        "item": "आइटम के अनुसार फ़िल्टर करें",
+        "itemActive": "चुना गया आइटम",
+        "clearItem": "आइटम हटाएँ",
         "dates": "दस्तावेज़ की तारीख"
       },
       "empty": {
-        "noMatch": "No documents match",
-        "noMatchBody": "Try different filters.",
+        "noMatch": "कोई दस्तावेज़ मेल नहीं खाता",
+        "noMatchBody": "दूसरे फ़िल्टर आज़माएँ।",
         "transfer": {
-          "title": "No transfers yet",
-          "body": "Move stock between godowns and it is recorded here."
+          "title": "अभी कोई ट्रांसफ़र नहीं",
+          "body": "गोदामों के बीच स्टॉक भेजें, वह यहाँ दर्ज होगा।"
         },
         "adjustment": {
-          "title": "No adjustments yet",
-          "body": "Record shortages, damage or stock found in excess and it is recorded here."
+          "title": "अभी कोई समायोजन नहीं",
+          "body": "कमी, नुकसान या ज़्यादा मिला स्टॉक दर्ज करें, वह यहाँ दिखेगा।"
         }
       },
       "chip": {
@@ -290,57 +290,57 @@
     "entry": {
       "title": {
         "new": {
-          "transfer": "New stock transfer",
-          "adjustment": "New stock adjustment"
+          "transfer": "नया स्टॉक ट्रांसफ़र",
+          "adjustment": "नया स्टॉक समायोजन"
         },
         "edit": {
-          "transfer": "Edit stock transfer",
-          "adjustment": "Edit stock adjustment"
+          "transfer": "स्टॉक ट्रांसफ़र बदलें",
+          "adjustment": "स्टॉक समायोजन बदलें"
         }
       },
       "description": {
-        "transfer": "Move stock from one godown to another. Nothing moves until the document is posted.",
-        "adjustment": "Record a shortage, damage or stock found in excess. Nothing changes until the document is posted.",
-        "edit": "Saving replaces the lines of this draft."
+        "transfer": "एक गोदाम से दूसरे में स्टॉक भेजें। दस्तावेज़ पोस्ट होने तक स्टॉक नहीं हिलता।",
+        "adjustment": "कमी, नुकसान या ज़्यादा मिला स्टॉक दर्ज करें। दस्तावेज़ पोस्ट होने तक कुछ नहीं बदलता।",
+        "edit": "सहेजने पर इस ड्राफ़्ट की पंक्तियाँ बदल जाएँगी।"
       },
-      "date": "Date",
-      "fromGodown": "From godown",
-      "toGodown": "To godown",
-      "pickGodown": "Choose a godown",
-      "narration": "Narration",
-      "sameGodown": "Choose two different godowns.",
-      "fixErrors": "Some information is missing or not valid. Check the highlighted fields.",
-      "reload": "Reload this document",
-      "available": "Available:",
-      "moreThanAvailable": "More than is available. Stock would go below zero.",
-      "addLine": "Add line",
-      "total": "Total",
-      "currentCost": "Current cost",
-      "shortcuts": "Enter adds a line. Ctrl or Cmd with Enter saves the draft.",
-      "saveDraft": "Save draft",
-      "saveCorrection": "Save correction",
-      "saveAndPost": "Save and post",
-      "saveAndSubmit": "Save and submit for review",
+      "date": "तारीख",
+      "fromGodown": "इस गोदाम से",
+      "toGodown": "इस गोदाम में",
+      "pickGodown": "गोदाम चुनें",
+      "narration": "विवरण",
+      "sameGodown": "दो अलग गोदाम चुनें।",
+      "fixErrors": "कुछ जानकारी नहीं भरी है या सही नहीं है। चिह्नित खाने जाँचें।",
+      "reload": "यह दस्तावेज़ फिर लोड करें",
+      "available": "उपलब्ध:",
+      "moreThanAvailable": "उपलब्ध मात्रा से ज़्यादा है। स्टॉक शून्य से नीचे चला जाएगा।",
+      "addLine": "पंक्ति जोड़ें",
+      "total": "कुल",
+      "currentCost": "मौजूदा लागत",
+      "shortcuts": "Enter से पंक्ति जुड़ती है। Ctrl या Cmd के साथ Enter से ड्राफ़्ट सहेजा जाता है।",
+      "saveDraft": "ड्राफ़्ट सहेजें",
+      "saveCorrection": "सुधार सहेजें",
+      "saveAndPost": "सहेजें और पोस्ट करें",
+      "saveAndSubmit": "सहेजें और समीक्षा के लिए जमा करें",
       "grid": {
-        "label": "Lines",
+        "label": "पंक्तियाँ",
         "number": "#",
-        "item": "Item",
-        "godown": "Godown",
-        "direction": "Direction",
-        "quantity": "Quantity",
-        "unitCost": "Unit cost",
-        "reason": "Reason",
-        "narration": "Narration",
-        "actions": "Actions",
-        "lineN": "Line {{n}}",
-        "removeLine": "Remove line {{n}}",
-        "itemOf": "Item, line {{n}}",
-        "godownOf": "Godown, line {{n}}",
-        "directionOf": "Direction, line {{n}}",
-        "quantityOf": "Quantity, line {{n}}",
-        "unitCostOf": "Unit cost, line {{n}}",
-        "reasonOf": "Reason, line {{n}}",
-        "narrationOf": "Narration, line {{n}}"
+        "item": "आइटम",
+        "godown": "गोदाम",
+        "direction": "दिशा",
+        "quantity": "मात्रा",
+        "unitCost": "इकाई लागत",
+        "reason": "कारण",
+        "narration": "विवरण",
+        "actions": "कार्रवाई",
+        "lineN": "पंक्ति {{n}}",
+        "removeLine": "पंक्ति {{n}} हटाएँ",
+        "itemOf": "आइटम, पंक्ति {{n}}",
+        "godownOf": "गोदाम, पंक्ति {{n}}",
+        "directionOf": "दिशा, पंक्ति {{n}}",
+        "quantityOf": "मात्रा, पंक्ति {{n}}",
+        "unitCostOf": "इकाई लागत, पंक्ति {{n}}",
+        "reasonOf": "कारण, पंक्ति {{n}}",
+        "narrationOf": "विवरण, पंक्ति {{n}}"
       },
       "section": {
         "details": {
@@ -363,33 +363,33 @@
     },
     "view": {
       "what": {
-        "transfer": "this transfer",
-        "adjustment": "this adjustment"
+        "transfer": "यह ट्रांसफ़र",
+        "adjustment": "यह समायोजन"
       },
       "type": {
-        "transfer": "Stock transfer",
-        "adjustment": "Stock adjustment"
+        "transfer": "स्टॉक ट्रांसफ़र",
+        "adjustment": "स्टॉक समायोजन"
       },
-      "backToDocument": "Back to the document",
-      "postedAs": "Posted as {{number}}.",
-      "draftSaved": "Draft saved. Nothing has moved yet.",
-      "edited": "Changes saved.",
-      "discarded": "This draft was discarded.",
+      "backToDocument": "दस्तावेज़ पर वापस जाएँ",
+      "postedAs": "{{number}} के रूप में पोस्ट किया गया।",
+      "draftSaved": "ड्राफ़्ट सहेजा गया। अभी कोई स्टॉक नहीं हिला है।",
+      "edited": "बदलाव सहेजे गए।",
+      "discarded": "यह ड्राफ़्ट हटा दिया गया था।",
       "voided": {
-        "title": "This document was voided",
-        "body": "Its stock movements were reversed. Reason: {{reason}}"
+        "title": "यह दस्तावेज़ निरस्त किया गया था",
+        "body": "इसकी स्टॉक आवाजाही उलट दी गई। कारण: {{reason}}"
       },
       "field": {
-        "status": "Status",
-        "number": "Number",
-        "date": "Date",
-        "route": "From → To",
-        "narration": "Narration",
-        "createdBy": "Created by",
-        "postedAt": "Posted at"
+        "status": "स्थिति",
+        "number": "नंबर",
+        "date": "तारीख",
+        "route": "कहाँ से → कहाँ",
+        "narration": "विवरण",
+        "createdBy": "बनाने वाला",
+        "postedAt": "पोस्ट करने का समय"
       },
       "lines": {
-        "caption": "Lines of this document"
+        "caption": "इस दस्तावेज़ की पंक्तियाँ"
       },
       "items": {
         "title": "आइटम"
