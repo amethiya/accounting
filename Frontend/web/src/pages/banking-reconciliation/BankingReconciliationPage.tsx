@@ -22,7 +22,7 @@ import {
 
 /**
  * `/banking/reconciliation` (T-1614 D1): one card per bank account with its bank name, last four digits, latest statement date, last
- * cleared date and unreconciled counts. An account with no ledger cannot be reconciled: its card says so and links `masters.edit`
+ * cleared date and unreconciled counts. An account with no ledger cannot be reconciled: its card says so and links `accounting.create`
  * holders to Masters.
  */
 export function BankingReconciliationPage() {
@@ -64,7 +64,7 @@ export function BankingReconciliationPage() {
         title={t("banking:reconciliation.accounts.emptyTitle")}
         description={t("banking:reconciliation.accounts.emptyBody")}
         action={
-          <Can permission="masters.create">
+          <Can permission="accounting.create">
             <Button asChild>
               <Link to="/masters">
                 {t("banking:reconciliation.accounts.addAccount")}
@@ -176,7 +176,7 @@ export function BankingReconciliationPage() {
                       <p className="text-sm text-warning">
                         {t("banking:reconciliation.accounts.noLedger")}
                       </p>
-                      <Can permission="masters.edit">
+                      <Can permission="accounting.create">
                         <Button asChild variant="outline" size="sm">
                           <Link to="/masters">
                             {t("banking:reconciliation.accounts.linkLedger")}

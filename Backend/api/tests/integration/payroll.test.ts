@@ -8,7 +8,9 @@ let cash: string;
 let asha: { id: string; version: number; [k: string]: unknown };
 let run: { id: string; version: number; slips: { id: string; version: number; employee: { id: string } }[]; [k: string]: unknown };
 
-const person = (over: object = {}) => ({ name: 'Asha', joinedOn: '2025-04-01', pfOn: true, professionalTax: '200', pan: 'abcde1234f', ...over });
+let people = 1233;
+/** Everyone gets a PAN of their own: abcde1234f, abcde1235f and so on. */
+const person = (over: object = {}) => ({ name: 'Asha', joinedOn: '2025-04-01', pfOn: true, professionalTax: '200', pan: `abcde${(people += 1)}f`, ...over });
 const pay = (over: object = {}) => ({ effectiveFrom: '2025-04-01', basic: '20000', hra: '8000', conveyance: '2000', special: '0', ...over });
 const slip = (over: object = {}) => ({ unpaidDays: '0', extraPay: '0', professionalTax: '200', incomeTax: '1000', otherDeduction: '500', deductionNote: 'Advance', ...over });
 
@@ -31,6 +33,7 @@ describe('payroll', () => {
     const wrong = await c.post('/payroll/employees', person({ pan: 'X', uan: '12', ifsc: 'bad', leftOn: '2024-01-01' }));
     expect(Object.keys(wrong.body.error.fieldIssues).sort()).toEqual(['ifsc', 'leftOn', 'pan', 'uan']);
     expect((await c.post('/payroll/employees', person({ code: 'emp-00001' }))).body.error.reason).toBe('MODULE_NAME_TAKEN');
+    expect((await c.post('/payroll/employees', person({ pan: 'ABCDE1234F' }))).body.error.fieldIssues).toEqual({ pan: [{ code: 'ALREADY_EXISTS' }] });
   });
 
   it('refuses a run with nobody to pay or a month to come', async () => {

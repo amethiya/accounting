@@ -49,3 +49,8 @@ The PRD itself flags these as current-as-of-mid-2026 and subject to change by no
 **Status:** Done (E2E), reviewer PASS 2026-10-29 (T-1901–T-1909, T-1911–T-1914, T-1916); T-1915 built 2026-12-23, awaiting review. Feature story: `docs/features/gst-working-data/v2.md`.
 
 **Portal:** User Portal (company and practice) + Admin Portal
+
+## Added 2026-12-23 (T-5702, T-5703)
+
+- Bills in GSTR-2B that are not in the books become drafts in [[Purchase]] (`POST /gst/itc-match/draft-bills`).
+- Online shop sales from [[Integrations]] are an extra outward source and fill Table 14 by shop GSTIN.

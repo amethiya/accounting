@@ -19,13 +19,15 @@ import {
   toast,
 } from '../../../shared/ui/index.js';
 
-/** Cards that existed before the charts keep their own title and description. */
+/** Cards that are not one of the dashboard charts have their own title and description. */
 const OTHER_CARDS = {
   trend: { title: 'business.trend.title', hint: 'business.trend.caption' },
   ageing: { title: 'business.ageing.title', hint: 'charts.choose.ageingHint' },
   topLists: { title: 'business.top.title', hint: 'business.top.description' },
   expenses: { title: 'business.expenses.title', hint: 'business.expenses.description' },
   gstReturn: { title: 'business.gst.title', hint: 'charts.choose.gstHint' },
+  notices: { title: 'watch.notices.title', hint: 'watch.notices.hint' },
+  smallSuppliers: { title: 'watch.smallSuppliers.title', hint: 'watch.smallSuppliers.hint' },
   reviewAge: { title: 'practice.dash.ageing.title', hint: 'practice.dash.ageing.description' },
   clientHealth: { title: 'practice.dash.health.title', hint: 'practice.dash.health.description' },
 } as const;

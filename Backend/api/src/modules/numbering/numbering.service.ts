@@ -64,6 +64,29 @@ export async function allocate(client: PoolClient, input: AllocateInput): Promis
   };
 }
 
+/**
+ * K3: a number that was issued before it reached the app (an invoice brought in from Excel). When it is written the way
+ * this series writes its own, the series takes it and moves its counter past it, so the app never gives the same number
+ * out again. Null = not this series' format.
+ */
+export async function claim(client: PoolClient, input: AllocateInput & { number: string }): Promise<AllocatedNumber | null> {
+  const defaults = input.defaults ?? DEFAULT_SERIES[input.seriesKey];
+  if (!defaults) throw new Error(`numbering.claim: no default series for "${input.seriesKey}".`);
+  const digits = /\/(\d{1,15})$/.exec(input.number)?.[1];
+  if (!digits) return null;
+  try {
+    await repo.insertSeriesIfAbsent(client, input.companyId, input.financialYearId, input.seriesKey, defaults);
+  } catch (err) {
+    if (isPrefixViolation(err)) throw new AppError('NUMBERING_PREFIX_TAKEN', { seriesKey: input.seriesKey }, { cause: err });
+    throw err;
+  }
+  const series = await repo.lockSeries(client, input.companyId, input.financialYearId, input.seriesKey);
+  const seq = Number(digits);
+  if (seq < 1 || formatNumber(series.prefix, input.fyToken, String(seq), series.padWidth) !== input.number) return null;
+  await repo.advanceSeriesPast(client, series.id, seq);
+  return { number: input.number, seriesKey: input.seriesKey, seq };
+}
+
 // ------------------------------------------------------------- settings (T-0902)
 
 export interface NumberingCtx {

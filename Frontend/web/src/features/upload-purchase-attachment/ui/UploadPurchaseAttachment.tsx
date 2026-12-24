@@ -126,8 +126,8 @@ export function UploadPurchaseAttachment({ documentId, companyId, existingCount,
               </Button>
             ) : null}
           </div>
-          <input ref={fileInput} type="file" multiple accept={ATTACHMENT_ACCEPT} onChange={onPick} className="sr-only" tabIndex={-1} aria-hidden="true" data-testid="purchase-attachment-input" />
-          <input ref={cameraInput} type="file" accept="image/*" capture="environment" onChange={onPick} className="sr-only" tabIndex={-1} aria-hidden="true" data-testid="purchase-attachment-camera" />
+          <input ref={fileInput} type="file" multiple accept={ATTACHMENT_ACCEPT} onChange={onPick} className="sr-only" tabIndex={-1} aria-label={t('purchase:attachments.upload.choose')} data-testid="purchase-attachment-input" />
+          <input ref={cameraInput} type="file" accept="image/*" capture="environment" onChange={onPick} className="sr-only" tabIndex={-1} aria-label={t('purchase:attachments.upload.takePhoto')} data-testid="purchase-attachment-camera" />
         </div>
         {progress ? (
           <div className="flex flex-col gap-1" role="status">

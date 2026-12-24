@@ -71,6 +71,7 @@ export async function listOutwardHeaders(client: PoolClient, companyId: string, 
       WHERE d.company_id = $1
         AND d.doc_type IN ('sales_invoice', 'credit_note')
         AND d.status IN ('posted', 'voided')
+        AND NOT d.withdrawn
         AND d.date BETWEEN $2::date AND $3::date
       ORDER BY d.date, d.series_key, d.series_seq, d.number, d.id`,
     [companyId, from, to],

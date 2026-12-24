@@ -32,7 +32,7 @@ import { stateName, translateApiError, usePurchaseTranslation } from '../../shar
 import { formatDate, formatDateTime } from '../../shared/lib/dates.js';
 import { formatMoney, formatPercent, formatQuantity, formatRate, isPositiveMoney, sumMoney } from '../../shared/lib/money.js';
 import { usePageCrumb } from '../../shared/lib/page-crumb.js';
-import { Alert, ApiErrorState, Button, Can, DescriptionList, FadeIn, MoreActions, PageContainer, PageHeader, PageSkeleton, SectionCard, StatusChip, toast } from '../../shared/ui/index.js';
+import { Alert, ApiErrorState, Button, Can, DescriptionList, FadeIn, LotList, MoreActions, PageContainer, PageHeader, PageSkeleton, SectionCard, StatusChip, toast } from '../../shared/ui/index.js';
 import { DocumentPaymentsPanel } from '../../widgets/document-payments-panel/index.js';
 import { PurchaseAttachmentsPane } from '../../widgets/purchase-attachments/index.js';
 import { PurchaseDocumentEntry } from '../../widgets/purchase-document-entry/index.js';
@@ -78,7 +78,7 @@ function NewBill() {
   const done = useArrivalNavigate();
   return (
     <PageContainer>
-      <Link to={BILLS_PATH} className={BACK_CLASS}>
+      <Link to={BILLS_PATH} className={`${BACK_CLASS} max-md:hidden`}>
         <ArrowLeft aria-hidden="true" className="h-4 w-4" />
         {t('purchase:bill.back')}
       </Link>
@@ -168,7 +168,7 @@ function ViewBill({ id }: { id: string }) {
   return (
     <FadeIn>
     <PageContainer>
-      <Link to={BILLS_PATH} state={{ changedId: arrival.changedId ?? id }} className={BACK_CLASS}>
+      <Link to={BILLS_PATH} state={{ changedId: arrival.changedId ?? id }} className={`${BACK_CLASS} max-md:hidden`}>
         <ArrowLeft aria-hidden="true" className="h-4 w-4" />
         {t('purchase:bill.back')}
       </Link>
@@ -541,6 +541,7 @@ function Details({ doc }: { doc: PurchaseDocumentDetail }) {
                       </span>
                     ) : null}
                     {line.godown ? <span className="block text-xs text-text-subtle">{line.godown.name}</span> : null}
+                    <LotList lots={line.lots} />
                   </td>
                   <td className="px-3 py-2 tabular-nums">{line.hsnCode ?? dash}</td>
                   <td className="px-3 py-2 text-right tabular-nums">{line.quantity ? `${formatQuantity(line.quantity)} ${line.item.unit}` : dash}</td>

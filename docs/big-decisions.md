@@ -503,6 +503,7 @@ Small and medium decisions are in `DECISIONS.md`. Full option wording for each I
 - **Recommendation:** A. Works locally now; custom domains need certificates and DNS the infra phase brings.
 - **Why it is big:** Public branding and domain.
 - **Status:** `built-on-recommendation` (was blocked; unblocked 2026-10-24 evening)
+- **Update 2026-12-23 (T-5601):** custom domains are built beside the sub-domain. They need hosting (`docs/white-label-hosting.md`).
 - **Affects:** M27 host-to-brand resolution, M44 domain step; built by T-2302
 
 ## White-label (M27)
@@ -818,6 +819,7 @@ Small and medium decisions are in `DECISIONS.md`. Full option wording for each I
 - **Recommendation:** A. Matches Q-WL-01 A and avoids a surprise re-skin; partners' clients use the partner sub-domain.
 - **Why it is big:** Public branding and what customers see.
 - **Status:** `built-on-recommendation`
+- **Update 2026-12-23 (T-5601):** changed to B on the platform's own address, because the PO asked for white labelling to be finished and a firm's people saw the platform's brand there. A firm's own address still always shows that firm. To go back, change `pickUiBrand` in both portals.
 - **Affects:** T-2302 D4 (public brand by host only), T-2311, T-2312 (`pickUiBrand` helper).
 
 ### 69. Q-WL-10 · What carries the partner brand in emails and documents?
@@ -1096,3 +1098,52 @@ Small and medium decisions are in `DECISIONS.md`. Full option wording for each I
 - **Why it is big:** an owner can change who has access to the books, the firm included.
 - **Status:** `built-on-recommendation`
 - **Affects:** M4, M39.
+
+### 95. Q-SAL-AGT-01 · Is agent commission worked out before or after GST, and does it go into the books?
+
+- A. Before GST, less returns, shown in reports only **(recommended)**
+- B. After GST
+- C. Posted to the books as an expense and an amount owed to the agent
+
+- **Recommendation:** A. GST is not the company's income, and commission is often settled by hand. Tax may need to be deducted when commission is paid, so posting should come with that.
+- **Why it is big:** it decides what agents are told they are owed.
+- **Status:** `built-on-recommendation`
+- **Affects:** M5, M9.
+### 96. Q-SGN-01 · May a GST return be marked as filed without the customer's approval?
+
+- A. Yes; the Sign-off page shows how the approval stands, and the accountant decides **(recommended)**
+- B. No; it is blocked until the customer approves
+
+- **Recommendation:** A. A customer who does not answer must not make the return late.
+- **Why it is big:** it decides how much weight the approval carries.
+- **Status:** `built-on-recommendation`
+- **Affects:** M42, M12.
+
+### 97. Q-WAP-01 · Whose WhatsApp number do customers write to?
+
+- A. One number for the whole app **(recommended)**
+- B. One number for each accounting firm
+
+- **Recommendation:** A, as the PO described it. B needs every firm to verify its own business with Meta.
+- **Why it is big:** the number is given to every customer and is hard to change later.
+- **Status:** `built-on-recommendation`
+- **Affects:** M42, M27.
+### 98. Q-CAF-01 · Which layout does the CA format balance sheet follow?
+
+- A. ICAI's guidance note for non-corporate entities (August 2023), for proprietors and partnerships; companies and LLPs see a warning **(recommended)**
+- B. Separate layouts for companies (Schedule III) and LLPs as well
+
+- **Recommendation:** A, as the PO asked. B is a second and third layout on the same figures.
+- **Why it is big:** the statement goes to banks and tax offices. A CA must check it.
+- **Status:** `built-on-recommendation`
+- **Affects:** M9, M11, M47.
+
+### 99. Q-FEE-01 · Who in an accounting firm sees what clients pay?
+
+- A. Only the firm's owner **(recommended)**
+- B. Managers too
+
+- **Recommendation:** A.
+- **Why it is big:** fees are the firm's private business.
+- **Status:** `built-on-recommendation`
+- **Affects:** M18, M43.

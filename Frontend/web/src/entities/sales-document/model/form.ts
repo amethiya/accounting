@@ -1,5 +1,6 @@
-import { PLACE_OF_SUPPLY_CODES, computeSalesTax } from '@books/shared';
+import { PLACE_OF_SUPPLY_CODES, agentCommissionPercent, computeSalesTax } from '@books/shared';
 import type {
+  LotPick,
   SalesDiscountKind,
   SalesInvoiceTemplate,
   SalesDocumentDetail,
@@ -12,6 +13,7 @@ import type {
 import type { SalesDocumentWriteBody } from '../../../shared/api/sales.js';
 import { encodeFieldIssue } from '../../../shared/i18n/index.js';
 import { todayIso } from '../../../shared/lib/dates.js';
+import { lotsBody, lotsFromView } from '../../../shared/lib/lots.js';
 import { completeTypedAmount, normalizeDecimalInput } from '../../../shared/lib/money.js';
 
 /** What a picked item carries into a line: unit, kind, HSN/SAC, GST rate and the sale rate (null when the caller may not see rates). */
@@ -34,6 +36,13 @@ export interface SalesCustomerOption {
   creditDays: number | null;
 }
 
+/** The agent who brought the sale and the commission agreed for it, as typed. */
+export interface SalesAgentOption {
+  id: string;
+  name: string;
+  commissionPercent: string;
+}
+
 export interface SalesLineState {
   key: string;
   item: SalesItemOption | null;
@@ -46,6 +55,8 @@ export interface SalesLineState {
   taxRateId: string;
   /** Empty = inherit the header godown (multi-godown only). */
   godownId: string;
+  /** The batches or serial numbers chosen for this line. */
+  lots: LotPick[];
   /** Kept through an edit so a converted line stays linked (T-1312 sets it). */
   sourceLineId: string;
   /** Display only: the source document's number ("from QT/.../00003"), set on a converted line. */
@@ -68,6 +79,7 @@ export const newSalesLine = (): SalesLineState => ({
   discountValue: '',
   taxRateId: '',
   godownId: '',
+  lots: [],
   sourceLineId: '',
   sourceLabel: '',
   serverLineNo: 0,
@@ -104,6 +116,7 @@ export function linesFromDetail(doc: SalesDocumentDetail): SalesLineState[] {
     discountValue: l.discount ? trimDecimal(l.discount.value) : '',
     taxRateId: l.taxRate.id,
     godownId: l.godown?.id ?? '',
+    lots: lotsFromView(l.lots),
     sourceLineId: l.source?.lineId ?? '',
     sourceLabel: l.source?.number ?? '',
     serverLineNo: l.lineNo,
@@ -131,8 +144,8 @@ function rateProblem(value: string): string | null {
 }
 
 export interface InvoiceDraft {
-  /** Which document the form builds; invoices carry a due date and sales ledger, a quotation carries `validUntil`. Defaults to an invoice. */
-  type?: 'sales_invoice' | 'quotation' | 'sales_order' | 'delivery_challan' | undefined;
+  /** Which document the form builds; invoices carry a due date and sales ledger, a quotation and a proforma carry `validUntil`. Defaults to an invoice. */
+  type?: 'sales_invoice' | 'quotation' | 'proforma_invoice' | 'sales_order' | 'delivery_challan' | undefined;
   validUntil?: string | undefined;
   customerId: string | null;
   date: string;
@@ -151,6 +164,8 @@ export interface InvoiceDraft {
   /** Header godown; empty = the default godown. */
   godownId: string;
   multiGodown: boolean;
+  /** Left out when the company does not use agents. */
+  agent?: SalesAgentOption | null | undefined;
   lines: SalesLineState[];
 }
 
@@ -164,6 +179,9 @@ export function validateInvoice(draft: InvoiceDraft): { body: SalesDocumentWrite
   const invoice = (draft.type ?? 'sales_invoice') === 'sales_invoice';
   if (draft.validUntil && draft.date && draft.validUntil < draft.date) errors['validUntil'] = encodeFieldIssue({ code: 'DATE_RANGE_INVALID' });
   if (invoice && draft.dueDate && draft.date && draft.dueDate < draft.date) errors['dueDate'] = encodeFieldIssue({ code: 'DATE_RANGE_INVALID' });
+  if (draft.agent && !agentCommissionPercent.safeParse(draft.agent.commissionPercent.trim() || '0').success) {
+    errors['agentCommissionPercent'] = encodeFieldIssue({ code: 'RATE_FORMAT_INVALID' });
+  }
   const lines = draft.lines.filter((l) => !isBlankSalesLine(l));
   lines.forEach((l, i) => {
     if (!l.item) errors[`lines.${i}.itemId`] = encodeFieldIssue({ code: 'REQUIRED' });
@@ -194,7 +212,8 @@ export function validateInvoice(draft: InvoiceDraft): { body: SalesDocumentWrite
     ...(shipTo.name || shipTo.address || shipTo.stateCode ? { shipTo } : { shipTo: null }),
     ...(invoice && draft.dueDate ? { dueDate: draft.dueDate } : {}),
     ...(invoice && draft.salesLedgerId ? { salesLedgerId: draft.salesLedgerId } : {}),
-    ...(draft.type === 'quotation' ? { validUntil: draft.validUntil || null } : {}),
+    ...(draft.type === 'quotation' || draft.type === 'proforma_invoice' ? { validUntil: draft.validUntil || null } : {}),
+    ...(draft.agent === undefined ? {} : { agentId: draft.agent?.id ?? null, agentCommissionPercent: draft.agent ? draft.agent.commissionPercent.trim() || '0' : null }),
     ...(draft.multiGodown && draft.godownId ? { godownId: draft.godownId } : {}),
     lines: lines.map((l): SalesLineInput => {
       const discount = l.discountValue.trim() === '' ? null : { kind: l.discountKind, value: l.discountValue.trim() };
@@ -207,6 +226,7 @@ export function validateInvoice(draft: InvoiceDraft): { body: SalesDocumentWrite
         discount,
         ...(l.taxRateId ? { taxRateId: l.taxRateId } : {}),
         ...(draft.multiGodown && l.godownId ? { godownId: l.godownId } : {}),
+        ...lotsBody(l.lots),
         ...(l.sourceLineId ? { sourceLineId: l.sourceLineId } : {}),
       };
     }),

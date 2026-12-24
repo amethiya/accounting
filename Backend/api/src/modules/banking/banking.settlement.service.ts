@@ -9,6 +9,7 @@ import {
   type OpenItem,
   type OpenItemsQuery,
   type OpenItemsResponse,
+  SETTLEMENT_BASE_LIMIT,
   type SettlementBase,
   type SettlementBaseFilter,
   type SettlementStatus,
@@ -96,6 +97,21 @@ async function loadTargets(
       status: settlementStatusOf(input),
     };
   });
+}
+
+/** T-5502, T-5503: posted documents that are partly paid, up to `upTo` still unpaid. Ones with money waiting on a draft are left out. */
+export async function listPartlyPaid(ctx: BankingCtx, targetType: AllocationTargetType, upTo?: string): Promise<TargetState[]> {
+  const out: TargetState[] = [];
+  for (let offset = 0; ; offset += SETTLEMENT_BASE_LIMIT) {
+    const page = await loadTargets(ctx, targetType, { status: 'posted', offset }, null);
+    out.push(
+      ...page.filter((t) => {
+        const balance = new Decimal(t.balance);
+        return balance.gt(0) && balance.lt(t.partyAmount) && (upTo === undefined || balance.lte(upTo)) && new Decimal(t.pendingAllocated).isZero();
+      }),
+    );
+    if (page.length < SETTLEMENT_BASE_LIMIT) return out;
+  }
 }
 
 // ------------------------------------------------------------ direction rules (D3)

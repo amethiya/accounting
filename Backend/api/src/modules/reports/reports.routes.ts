@@ -19,6 +19,10 @@ import {
   expenseRegisterResponse,
   expenseCategorySummaryQuery,
   expenseCategorySummaryResponse,
+  agentSalesQuery,
+  agentSalesResponse,
+  agentSummaryQuery,
+  agentSummaryResponse,
   customerSummaryQuery,
   customerSummaryResponse,
   itemWiseSalesQuery,
@@ -44,6 +48,7 @@ import {
   voucherRegisterResponse,
 } from '@books/shared';
 
+import { reportsCaFormatRoutes } from './reports.ca-format.routes.js';
 import * as controller from './reports.controller.js';
 import { reportsFollowUpsRoutes } from './reports.followups.routes.js';
 import { reportsItrPackRoutes } from './reports.itr-pack.routes.js';
@@ -142,6 +147,16 @@ export const reportsRoutes: FastifyPluginAsyncZod = async (app) => {
     { config: { requiredPermission: 'reports.view' }, preValidation, schema: { tags, querystring: quotationRegisterQuery, response: { 200: quotationRegisterResponse } } },
     controller.makeRunHandler('quotation_register'),
   );
+  app.get(
+    '/reports/agent-summary',
+    { config: { requiredPermission: 'reports.view' }, preValidation, schema: { tags, querystring: agentSummaryQuery, response: { 200: agentSummaryResponse } } },
+    controller.makeRunHandler('agent_summary'),
+  );
+  app.get(
+    '/reports/agent-sales',
+    { config: { requiredPermission: 'reports.view' }, preValidation, schema: { tags, querystring: agentSalesQuery, response: { 200: agentSalesResponse } } },
+    controller.makeRunHandler('agent_sales'),
+  );
 
   // T-1707: purchase registers. Declared key is the first view key; `reports.access.ts` adds `purchase.view`.
   app.get(
@@ -209,4 +224,5 @@ export const reportsRoutes: FastifyPluginAsyncZod = async (app) => {
   // T-1712: payment reminders and follow-ups (their own files; each route declares its keys literally).
   await app.register(reportsRemindersRoutes);
   await app.register(reportsFollowUpsRoutes);
+  await app.register(reportsCaFormatRoutes);
 };

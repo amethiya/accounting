@@ -87,6 +87,7 @@ export function LedgersPage() {
               value={searchInput}
               onChange={setSearchInput}
               placeholder={t('accounting:ledgers.searchPlaceholder')}
+              aria-label={t('accounting:ledgers.searchPlaceholder')}
               className="w-full sm:w-56"
             />
             <label className="flex items-center gap-2 text-sm">

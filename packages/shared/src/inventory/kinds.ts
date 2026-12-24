@@ -61,9 +61,13 @@ export const unitCostString = z.string().regex(/^\d{1,14}(\.\d{1,4})?$/, VALIDAT
 
 export const isoDateString = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, VALIDATION_CODES.DATE_INVALID);
 
-/** Warning codes returned by the stock write path and document validation. */
+/**
+ * Warning codes returned by the stock write path and document validation. Batches and serial numbers add two:
+ * STOCK_LOT_MISSING { itemId, item, quantity }: goods come in without a batch;
+ * STOCK_LOT_PROBLEM { reason, item, lot, ... }: the document cannot be posted until this is put right (`reason` is an error reason).
+ */
 export const stockWarning = z.object({
-  code: z.enum(['STOCK_GOES_NEGATIVE', 'DATE_IN_FUTURE']),
+  code: z.enum(['STOCK_GOES_NEGATIVE', 'DATE_IN_FUTURE', 'STOCK_LOT_MISSING', 'STOCK_LOT_PROBLEM']),
   params: z.record(z.union([z.string(), z.number()])),
 });
 export type StockWarning = z.infer<typeof stockWarning>;

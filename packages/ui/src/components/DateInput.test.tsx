@@ -24,6 +24,23 @@ function Field({ onValue, ...rest }: { onValue: (v: string) => void; min?: strin
 }
 
 describe('Input type="date"', () => {
+  it('shows the day first in a browser that writes the month first', async () => {
+    vi.spyOn(navigator, 'language', 'get').mockReturnValue('en-US');
+    renderWithText(<Field onValue={vi.fn()} />);
+    expect(screen.getByText('10-12-2026')).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Open calendar' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Clear dates' }));
+    expect(screen.getByText('DD-MM-YYYY')).toBeInTheDocument();
+    vi.restoreAllMocks();
+  });
+
+  it('leaves the field alone in a browser that already writes the day first', () => {
+    vi.spyOn(navigator, 'language', 'get').mockReturnValue('en-IN');
+    renderWithText(<Field onValue={vi.fn()} />);
+    expect(screen.queryByText('10-12-2026')).not.toBeInTheDocument();
+    vi.restoreAllMocks();
+  });
+
   it('writes the day picked in the calendar through onChange', async () => {
     const onValue = vi.fn();
     renderWithText(<Field onValue={onValue} />);

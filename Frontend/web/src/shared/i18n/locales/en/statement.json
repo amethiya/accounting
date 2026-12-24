@@ -270,6 +270,11 @@
         "party": "Party: {{name}}",
         "bankAccount": "Bank account: {{name}}",
         "dates": "{{from}} to {{to}}"
+      },
+      "filledBy": {
+        "label": "Filled in by",
+        "rule": "A bank rule",
+        "chip": "Filled in by a rule"
       }
     },
     "summary": {
@@ -379,7 +384,11 @@
         "link": "Choose the Masters party to link to.",
         "stateCode": "Choose the state (place of supply).",
         "offline": "Couldn't reach the server — your choices are still here.",
-        "ledger": "Choose a ledger."
+        "ledger": "Choose a ledger.",
+        "words": "Type at least 3 letters or numbers to look for."
+      },
+      "remember": {
+        "label": "Remember this for next time"
       }
     },
     "empty": {
@@ -629,7 +638,8 @@
     "tab": {
       "transactions": "Transactions",
       "parties": "Parties",
-      "uploads": "Uploads"
+      "uploads": "Uploads",
+      "rules": "Rules"
     },
     "progress": "<b>{{assigned}}</b> of <b>{{total}}</b> transactions settled · {{unassigned}} remaining · {{unidentified}} unidentified",
     "inFlight": {
@@ -754,6 +764,82 @@
     },
     "detail": {
       "voucher": "Posted as"
+    }
+  },
+  "rules": {
+    "what": "bank rules",
+    "intro": "Tell the app once where a bank line goes. The next statement fills those lines in for you. You still check them before they are posted.",
+    "seeFilled": "See lines filled in by rules",
+    "add": "Add rule",
+    "addTitle": "Add a bank rule",
+    "editTitle": "Change bank rule",
+    "dialogHint": "For example: lines with UPI RAMESH go to Rent.",
+    "words": {
+      "label": "Words on the bank line",
+      "hint": "Every word must be on the line, in any order.",
+      "placeholder": "UPI RAMESH"
+    },
+    "direction": {
+      "label": "Money in or out",
+      "any": "Money in or out",
+      "debit": "Money out",
+      "credit": "Money in"
+    },
+    "goesTo": "Goes to",
+    "kind": {
+      "ledger": "An account",
+      "party": "A customer or supplier"
+    },
+    "ledger": "Account",
+    "ledgerPlaceholder": "Search accounts, such as Rent",
+    "party": "Customer or supplier",
+    "more": "Only for some lines (bank account, amount)",
+    "amountMin": "Amount from",
+    "amountMax": "Amount up to",
+    "preview": {
+      "type": "Type the words to see which waiting lines match.",
+      "count_one": "{{count}} waiting line matches",
+      "count_other": "{{count}} waiting lines match"
+    },
+    "applyNow": "Also fill in the lines waiting now",
+    "save": "Save rule",
+    "saved": "Rule saved",
+    "filled_one": "{{count}} line filled in",
+    "filled_other": "{{count}} lines filled in",
+    "nothingToFill": "No waiting line matches a rule",
+    "fillNow": "Fill waiting lines now",
+    "filledBy": "Rule: {{words}}",
+    "filledTip": "A bank rule filled this line in. Check it before you post it.",
+    "col": {
+      "when": "Applies to",
+      "filled": "Filled in so far",
+      "status": "Status"
+    },
+    "filledOn_one": "{{count}} line, last on {{date}}",
+    "filledOn_other": "{{count}} lines, last on {{date}}",
+    "notYet": "None yet",
+    "noTarget": "No longer in use, change it",
+    "between": "{{min}} to {{max}}",
+    "from": "{{min}} or more",
+    "upTo": "up to {{max}}",
+    "status": {
+      "active": "On",
+      "paused": "Paused"
+    },
+    "edit": "Change",
+    "pause": "Pause",
+    "resume": "Turn on",
+    "remove": "Delete",
+    "removeTitle": "Delete the rule for {{words}}?",
+    "removeHint": "New lines will no longer be filled in by it. Lines it already filled in stay as they are.",
+    "removed": "Rule deleted",
+    "empty": "No bank rules yet",
+    "emptyHint": "Add one here, or tick “Remember this for next time” when you add a bank line against a party.",
+    "error": {
+      "words": "Type at least 3 letters or numbers to look for.",
+      "amount": "The second amount must not be smaller than the first.",
+      "ledger": "Choose an account.",
+      "party": "Choose a customer or supplier."
     }
   }
 }

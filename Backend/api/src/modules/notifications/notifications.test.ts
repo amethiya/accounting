@@ -2,7 +2,7 @@ import { NOTIFICATION_KINDS } from '@books/shared';
 import { describe, expect, it } from 'vitest';
 
 import { addDays, hourIst, todayIst } from './notifications.dates.js';
-import { FirmGstTally } from './notifications.due.js';
+import { FirmTally } from './notifications.due.js';
 import { alertSentence } from './notifications.mail.js';
 import { requestAudience, reviewersOf } from './notifications.recipients.js';
 import type { CompanyPerson } from '../tenancy/tenancy.service.js';
@@ -55,11 +55,11 @@ describe('dates in India', () => {
 
 describe('a firm with many unfiled clients', () => {
   it('gets one alert per return and due date, with the count', () => {
-    const tally = new FirmGstTally();
+    const tally = new FirmTally();
     tally.add('u1', 'f1', 'gstr1', '2026-12-11', true);
     tally.add('u1', 'f1', 'gstr1', '2026-12-11', true);
     tally.add('u1', 'f1', 'gstr3b', '2026-12-20', false);
-    expect(tally.drafts().map((d) => [d.kind, d.params.count])).toEqual([
+    expect(tally.drafts('2026-12-23').map((d) => [d.kind, d.params.count])).toEqual([
       ['practice_gst_overdue', 2],
       ['practice_gst_due', 1],
     ]);

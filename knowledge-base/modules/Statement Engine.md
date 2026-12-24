@@ -106,3 +106,5 @@ Note the last three rows: "Ola" and "Staff salary" resolve as detected counterpa
 **Portal:** User Portal
 
 **Build sequence:** Module 2 (moved up from Phase 4 by the product owner, 2026-09-29). Originally Phase 4 — the hero-feature phase (HANDOFF §8 / roadmap §4.1); gates Loan & EMI Tracker's 4.5 slot.
+
+**Bank rules (T-5501):** `/statement/rules` remembers where a bank line goes and fills new lines in; a person still posts them. Built, not merged. Ticket: `docs/tickets/T-5501-bank-rules.md`.

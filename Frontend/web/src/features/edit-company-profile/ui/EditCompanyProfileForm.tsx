@@ -1,13 +1,14 @@
 import { COMPANY_STATES, companyEntityType, updateCompanyProfileBody } from '@books/shared';
 import type { CompanyProfile, UpdateCompanyProfileBody } from '@books/shared';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 
 import { useInvalidateCompany } from '../../../entities/company/index.js';
 import { SettingsForm } from '../../../entities/company-settings/index.js';
+import { ApiError } from '../../../shared/api/client.js';
 import { putCompanyProfile } from '../../../shared/api/companyProfile.js';
-import { enumLabel, htmlLang, stateName, translateFieldIssue, useCompanyTranslation } from '../../../shared/i18n/index.js';
+import { enumLabel, htmlLang, stateName, translateApiError, translateFieldIssue, useCompanyTranslation } from '../../../shared/i18n/index.js';
 import { monthOptions } from '../../../shared/lib/monthOptions.js';
-import { toast } from '../../../shared/ui/index.js';
+import { ConfirmDialog, toast } from '../../../shared/ui/index.js';
 import { fillFromGstin, gstinMatchesPan, gstinMatchesState, toFormValues, toPutBody } from '../model/profileForm.js';
 import type { ProfileFormValues } from '../model/profileForm.js';
 
@@ -21,6 +22,8 @@ export interface EditCompanyProfileFormProps {
 export function EditCompanyProfileForm({ profile, fyStartLocked }: EditCompanyProfileFormProps) {
   const { t, i18n } = useCompanyTranslation();
   const invalidate = useInvalidateCompany();
+  /** The change waiting for a yes: bills are already posted under the old state. */
+  const [stateChange, setStateChange] = useState<UpdateCompanyProfileBody | null>(null);
   const months = useMemo(() => monthOptions(htmlLang(i18n.language)), [i18n.language]);
   const stateOptions = useMemo(
     () => COMPANY_STATES.map((s) => ({ value: s.code, label: t('company:field.stateCode.option', { code: s.code, name: stateName(t, s.code) }) })),
@@ -32,12 +35,29 @@ export function EditCompanyProfileForm({ profile, fyStartLocked }: EditCompanyPr
   const panRule = (_: unknown, values: ProfileFormValues) => (gstinMatchesPan(values) ? undefined : t('company:error.gstinPanMismatch'));
 
   async function save(body: UpdateCompanyProfileBody) {
-    await putCompanyProfile(profile.id, body);
+    try {
+      await putCompanyProfile(profile.id, body);
+    } catch (error) {
+      if (!(error instanceof ApiError && error.reason === 'COMPANY_STATE_CHANGE_UNCONFIRMED')) throw error;
+      setStateChange(body);
+      return;
+    }
     toast({ tone: 'success', title: t('company:toast.saved') });
     await invalidate();
   }
 
+  async function confirmStateChange() {
+    if (!stateChange) return;
+    try {
+      await save({ ...stateChange, confirmStateChange: true });
+    } catch (error) {
+      toast({ tone: 'danger', title: translateApiError(error) });
+    }
+    setStateChange(null);
+  }
+
   return (
+    <>
     <SettingsForm
       key={profile.updatedAt}
       id="company"
@@ -105,5 +125,14 @@ export function EditCompanyProfileForm({ profile, fyStartLocked }: EditCompanyPr
         },
       ]}
     />
+      <ConfirmDialog
+        open={stateChange !== null}
+        onOpenChange={(open) => !open && setStateChange(null)}
+        title={t('company:stateChange.title')}
+        description={t('company:stateChange.body')}
+        confirmLabel={t('company:stateChange.confirm')}
+        onConfirm={confirmStateChange}
+      />
+    </>
   );
 }

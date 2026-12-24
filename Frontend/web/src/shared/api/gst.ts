@@ -1,6 +1,8 @@
 import {
+  gstAnnualReturnView,
   GSTR1_PAGE_SIZE_MAX,
   gstDriftView,
+  practiceGstAnnualResponse,
   practiceGstStatusResponse,
   gstRateClassificationsResponse,
   gstReturnListResponse,
@@ -19,9 +21,14 @@ import {
   itcCandidatesResponse,
   itcMatchListResponse,
   itcMatchRow,
+  makeDraftBillsResponse,
   itcMatchSummaryView,
 } from '@books/shared';
 import type {
+  GstAnnualReturnView,
+  PracticeGstAnnualQuery,
+  PracticeGstAnnualResponse,
+  SaveGstAnnualReturnBody,
   PracticeGstStatusFilter,
   PracticeGstStatusResponse,
   CreateGstVoucherBody,
@@ -37,6 +44,8 @@ import type {
   ItcMatchRow,
   ItcMatchStatus,
   ItcMatchSummaryView,
+  MakeDraftBillsBody,
+  MakeDraftBillsResponse,
   SetItcDecisionBody,
   GstReadinessView,
   GstRulesAsOfResponse,
@@ -241,6 +250,11 @@ export async function putItcDecision(rowKey: string, body: SetItcDecisionBody): 
   return checked(itcMatchRow, await apiFetch<unknown>(`/gst/itc-match/decisions/${encodeURIComponent(rowKey)}`, { method: 'PUT', body }), 'PUT decision');
 }
 
+/** `gst.edit` and `purchase.create`: bills only the supplier reported become drafts. */
+export async function makeDraftBills(body: MakeDraftBillsBody): Promise<MakeDraftBillsResponse> {
+  return checked(makeDraftBillsResponse, await apiFetch<unknown>('/gst/itc-match/draft-bills', { method: 'POST', body }), 'POST /gst/itc-match/draft-bills');
+}
+
 export async function deleteItcDecision(rowKey: string): Promise<ItcMatchRow> {
   return checked(itcMatchRow, await apiFetch<unknown>(`/gst/itc-match/decisions/${encodeURIComponent(rowKey)}`, { method: 'DELETE' }), 'DELETE decision');
 }
@@ -316,7 +330,22 @@ export async function getPracticeGstStatus(firmId: string, params: PracticeGstSt
   return checked(practiceGstStatusResponse, await apiFetch<unknown>(`/practice/gst/status?${qs.toString()}`, { acting, signal }), 'GET /practice/gst/status');
 }
 
+export type PracticeGstAnnualParams = Partial<PracticeGstAnnualQuery> & { fy: number };
+
+/** `GET /practice/gst/annual`: the yearly return of every reachable client (T-5803). */
+export async function getPracticeGstAnnual(firmId: string, params: PracticeGstAnnualParams, signal?: AbortSignal): Promise<PracticeGstAnnualResponse> {
+  const acting: ActingContext = { kind: 'scope', scopeType: 'ca_firm', scopeId: firmId };
+  const qs = new URLSearchParams(Object.entries(params).flatMap(([key, value]) => (value === undefined || value === '' ? [] : [[key, String(value)]])));
+  return checked(practiceGstAnnualResponse, await apiFetch<unknown>(`/practice/gst/annual?${qs.toString()}`, { acting, signal }), 'GET /practice/gst/annual');
+}
+
+/** Written at the client's own address, with that client named, so its rights and its audit log apply. */
+export async function saveGstAnnualReturn(companyId: string, fy: number, body: SaveGstAnnualReturnBody): Promise<GstAnnualReturnView> {
+  return checked(gstAnnualReturnView, await apiFetch<unknown>(`/gst/annual-returns/${fy}`, { method: 'PUT', body, acting: { kind: 'company', companyId } }), 'PUT /gst/annual-returns/:fy');
+}
+
 export const gstKeys = {
+  practiceAnnual: (firmId: string, params: PracticeGstAnnualParams) => ['gst', 'practice-annual', firmId, params.fy, params] as const,
   practiceStatus: (firmId: string, params: PracticeGstStatusParams) =>
     ['gst', 'practice', firmId, params.period, params.status ?? '', params.search ?? '', params.page ?? 1, params.pageSize ?? 50] as const,
   gstr3b: (companyKey: string, period: string) => ['gst', companyKey, 'gstr3b', period] as const,

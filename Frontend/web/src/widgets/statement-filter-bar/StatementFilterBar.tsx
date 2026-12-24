@@ -81,6 +81,12 @@ export function StatementFilterBar({ fields, onApply, searchInput, onSearchChang
         { value: 'duplicate', label: t('statement:txns.filter.flags.duplicates') },
       ],
     },
+    {
+      type: 'select',
+      name: 'filledBy',
+      label: t('statement:txns.filter.filledBy.label'),
+      options: [{ value: 'rule', label: t('statement:txns.filter.filledBy.rule') }],
+    },
     { type: 'daterange', label: t('statement:txns.filter.dates'), from: 'dateFrom', to: 'dateTo' },
     {
       type: 'select',

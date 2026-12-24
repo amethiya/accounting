@@ -35,7 +35,10 @@
     "balance_confirmation": "शेष राशि की पुष्टि",
     "cash_flow": "नकद प्रवाह विवरण",
     "statement_category_summary": "समूह के अनुसार बैंक स्टेटमेंट सारांश",
-    "interest_charges_summary": "ब्याज और शुल्क सारांश"
+    "interest_charges_summary": "ब्याज और शुल्क सारांश",
+    "agent_summary": "एजेंट-वार बिक्री",
+    "agent_sales": "एजेंट की बिक्री, बिल-वार",
+    "balance_sheet_ca": "तुलन पत्र (CA प्रारूप)"
   },
   "col": {
     "date": "Date",
@@ -174,7 +177,13 @@
     "linkedTo": "किससे जुड़ा",
     "transactions": "लेन-देन",
     "posted": "पोस्ट किए गए",
-    "net": "शुद्ध"
+    "net": "शुद्ध",
+    "agent": "एजेंट",
+    "commission": "कमीशन",
+    "commissionPercent": "कमीशन %",
+    "noteNumber": "टिप्पणी",
+    "thisYear": "इस वर्ष",
+    "previousYear": "पिछले वर्ष"
   },
   "row": {
     "opening": "Opening balance",
@@ -270,7 +279,8 @@
     "overdueOnly": "केवल अतिदेय",
     "bucket": "आयु श्रेणी",
     "minAmount": "न्यूनतम राशि",
-    "ledgersIncluded": "शामिल खाते"
+    "ledgersIncluded": "शामिल खाते",
+    "previousYear": "पिछला वर्ष, दिनांक"
   },
   "value": {
     "yes": "Included",
@@ -293,7 +303,8 @@
       "monthly": "मासिक"
     },
     "dueDate": "देय तिथि",
-    "docDate": "दस्तावेज़ की तिथि"
+    "docDate": "दस्तावेज़ की तिथि",
+    "noAgent": "कोई एजेंट नहीं"
   },
   "voucherType": {
     "journal": "Journal",
@@ -322,7 +333,10 @@
     "roundOffExcluded": "कुछ खर्चों में राउंड-ऑफ है। श्रेणी कुल पंक्ति कुल हैं और राउंड-ऑफ शामिल नहीं करते।",
     "onAccountNote": "खाते में राशि पार्टी के लेजर शेष में से खुले दस्तावेज़ घटाकर बनती है: बिल से न मिलाई गई अग्रिम, प्राप्तियाँ और भुगतान तथा प्रारंभिक शेष। इसकी आयु नहीं गिनी जाती।",
     "asOfReallocated": "जो निपटान दूसरे दस्तावेज़ पर ले जाए गए हैं, वे अपने वर्तमान दस्तावेज़ के सामने दिखते हैं, इस तिथि की स्थिति में नहीं।",
-    "cashFlowUnclassified": "कुछ खाते आपके अपने खाता समूहों में हैं और उन्हें संचालन गतिविधियों में गिना गया है।"
+    "cashFlowUnclassified": "कुछ खाते आपके अपने खाता समूहों में हैं और उन्हें संचालन गतिविधियों में गिना गया है।",
+    "agentCommission": "रकम GST से पहले की है। कमीशन हर बिल के साथ रखी दर से निकलता है; वापसी पर उस इनवॉइस का कमीशन घट जाता है।",
+    "caFormatNotes": "टिप्पणियाँ इस बैलेंस शीट का भाग हैं। किसी मद के दूसरी ओर का शेष, जैसे ग्राहक से मिला अग्रिम, अपने सही मद में दिखाया गया है, इसलिए कुल राशि सामान्य बैलेंस शीट से अधिक हो सकती है।",
+    "caFormatReview": "बहीखातों से तैयार। उपयोग से पहले चार्टर्ड अकाउंटेंट से जाँच कराएँ।"
   },
   "header": {
     "gstin": "GSTIN",
@@ -545,6 +559,92 @@
       "notFiled": "आपके कर सलाहकार के उपयोग के लिए बहियों से तैयार। यह रिटर्न नहीं है और दाखिल नहीं किया गया है।",
       "shareNotTransferred": "वर्ष बंद नहीं हुआ है, इसलिए वर्ष का लाभ या हानि अभी इन खातों में नहीं है।",
       "tooManyEntries": "एक शीट के लिए प्रविष्टियाँ बहुत अधिक हैं, इसलिए केवल कुल दिखाए गए हैं। हर खाते को रिपोर्ट, खाता विवरण से निर्यात करें।"
+    }
+  },
+  "agentBill": {
+    "sales_invoice": "इनवॉइस",
+    "credit_note": "वापसी"
+  },
+  "caFormat": {
+    "side": {
+      "liability": "I. मालिकों की निधि और देनदारियाँ",
+      "asset": "II. परिसंपत्तियाँ"
+    },
+    "section": {
+      "owners_funds": "1. मालिकों की निधि",
+      "non_current_liabilities": "2. दीर्घकालिक देनदारियाँ",
+      "current_liabilities": "3. चालू देनदारियाँ",
+      "non_current_assets": "1. दीर्घकालिक परिसंपत्तियाँ",
+      "current_assets": "2. चालू परिसंपत्तियाँ"
+    },
+    "sectionTotal": {
+      "owners_funds": "कुल मालिकों की निधि",
+      "non_current_liabilities": "कुल दीर्घकालिक देनदारियाँ",
+      "current_liabilities": "कुल चालू देनदारियाँ",
+      "non_current_assets": "कुल दीर्घकालिक परिसंपत्तियाँ",
+      "current_assets": "कुल चालू परिसंपत्तियाँ"
+    },
+    "head": {
+      "owners_capital": "मालिकों का पूँजी खाता",
+      "owners_current": "मालिकों का चालू खाता",
+      "reserves_surplus": "संचय और अधिशेष",
+      "long_term_borrowings": "दीर्घकालिक उधार",
+      "deferred_tax_liability": "आस्थगित कर देनदारियाँ (शुद्ध)",
+      "other_long_term_liabilities": "अन्य दीर्घकालिक देनदारियाँ",
+      "long_term_provisions": "दीर्घकालिक प्रावधान",
+      "short_term_borrowings": "अल्पकालिक उधार",
+      "trade_payables": "व्यापारिक देय",
+      "other_current_liabilities": "अन्य चालू देनदारियाँ",
+      "short_term_provisions": "अल्पकालिक प्रावधान",
+      "property_plant_equipment": "संपत्ति, संयंत्र और उपकरण",
+      "intangible_assets": "अमूर्त परिसंपत्तियाँ",
+      "capital_work_in_progress": "पूँजीगत कार्य प्रगति पर",
+      "intangibles_under_development": "विकासाधीन अमूर्त परिसंपत्तियाँ",
+      "non_current_investments": "दीर्घकालिक निवेश",
+      "deferred_tax_asset": "आस्थगित कर परिसंपत्तियाँ (शुद्ध)",
+      "long_term_loans_advances": "दीर्घकालिक ऋण और अग्रिम",
+      "other_non_current_assets": "अन्य दीर्घकालिक परिसंपत्तियाँ",
+      "current_investments": "चालू निवेश",
+      "inventories": "माल का भंडार",
+      "trade_receivables": "व्यापारिक प्राप्य",
+      "cash_bank": "नकद और बैंक शेष",
+      "short_term_loans_advances": "अल्पकालिक ऋण और अग्रिम",
+      "other_current_assets": "अन्य चालू परिसंपत्तियाँ"
+    },
+    "text": {
+      "policies": "लेखांकन नीतियाँ",
+      "borrowings": "उधार की शर्तें",
+      "msme": "सूक्ष्म और लघु उद्यमों (MSME) का बकाया",
+      "contingent": "आकस्मिक देनदारियाँ और प्रतिबद्धताएँ",
+      "other": "अन्य जानकारी"
+    },
+    "row": {
+      "total": "कुल",
+      "notes": "बैलेंस शीट की टिप्पणियाँ",
+      "opening": "प्रारंभिक शेष",
+      "closing": "अंतिम शेष",
+      "introduced": "लगाई गई पूँजी",
+      "interest": "पूँजी पर ब्याज",
+      "remuneration": "पारिश्रमिक",
+      "withdrawals": "निकासी",
+      "share": "लाभ या हानि का हिस्सा",
+      "additions": "वृद्धि",
+      "deductions": "बिक्री और अन्य कटौती",
+      "depreciation": "मूल्यह्रास",
+      "closing_stock": "अंतिम स्टॉक",
+      "profit_previous": "लाभ-हानि, पिछले वर्ष",
+      "profit_current": "वर्ष का लाभ या हानि",
+      "profit_transferred": "मालिकों या संचय को अंतरित",
+      "opening_difference": "प्रारंभिक शेष में अंतर",
+      "cash_in_hand": "हाथ में नकद",
+      "banks": "बैंकों में शेष",
+      "secured": "सुरक्षित",
+      "unsecured": "असुरक्षित",
+      "others": "अन्य",
+      "payables": "आपूर्तिकर्ताओं का बकाया",
+      "receivables": "ग्राहकों से बकाया",
+      "receivables_over_six_months": "छह महीने से अधिक समय से देय",
+      "receivables_other": "अन्य"
     }
   }
 }

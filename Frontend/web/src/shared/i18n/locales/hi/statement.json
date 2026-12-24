@@ -270,6 +270,11 @@
         "party": "पार्टी: {{name}}",
         "bankAccount": "बैंक खाता: {{name}}",
         "dates": "{{from}} से {{to}}"
+      },
+      "filledBy": {
+        "label": "किसने भरा",
+        "rule": "बैंक नियम",
+        "chip": "नियम से भरी"
       }
     },
     "summary": {
@@ -379,7 +384,11 @@
         "link": "Choose the Masters party to link to.",
         "stateCode": "Choose the state (place of supply).",
         "offline": "Couldn't reach the server — your choices are still here.",
-        "ledger": "Choose a ledger."
+        "ledger": "Choose a ledger.",
+        "words": "खोजने के लिए कम से कम 3 अक्षर या अंक लिखें।"
+      },
+      "remember": {
+        "label": "अगली बार के लिए याद रखें"
       }
     },
     "empty": {
@@ -629,7 +638,8 @@
     "tab": {
       "transactions": "Transactions",
       "parties": "Parties",
-      "uploads": "Uploads"
+      "uploads": "Uploads",
+      "rules": "नियम"
     },
     "progress": "<b>{{assigned}}</b> of <b>{{total}}</b> transactions settled · {{unassigned}} remaining · {{unidentified}} unidentified",
     "inFlight": {
@@ -754,6 +764,82 @@
     },
     "detail": {
       "voucher": "Posted as"
+    }
+  },
+  "rules": {
+    "what": "बैंक नियम",
+    "intro": "एक बार बताएँ कि बैंक की लाइन कहाँ जाती है। अगला स्टेटमेंट वे लाइनें अपने आप भर देगा। पोस्ट करने से पहले आप उन्हें जाँचते हैं।",
+    "seeFilled": "नियम से भरी लाइनें देखें",
+    "add": "नियम जोड़ें",
+    "addTitle": "बैंक नियम जोड़ें",
+    "editTitle": "बैंक नियम बदलें",
+    "dialogHint": "जैसे: UPI RAMESH वाली लाइनें किराया खाते में जाती हैं।",
+    "words": {
+      "label": "बैंक लाइन के शब्द",
+      "hint": "लाइन में हर शब्द होना चाहिए, क्रम कोई भी हो।",
+      "placeholder": "UPI RAMESH"
+    },
+    "direction": {
+      "label": "पैसा आया या गया",
+      "any": "पैसा आया या गया",
+      "debit": "पैसा गया",
+      "credit": "पैसा आया"
+    },
+    "goesTo": "कहाँ जाएगा",
+    "kind": {
+      "ledger": "एक खाता",
+      "party": "ग्राहक या सप्लायर"
+    },
+    "ledger": "खाता",
+    "ledgerPlaceholder": "खाता खोजें, जैसे किराया",
+    "party": "ग्राहक या सप्लायर",
+    "more": "केवल कुछ लाइनों के लिए (बैंक खाता, राशि)",
+    "amountMin": "राशि से",
+    "amountMax": "राशि तक",
+    "preview": {
+      "type": "शब्द लिखें, फिर दिखेगा कि कौन सी बाकी लाइनें मिलती हैं।",
+      "count_one": "{{count}} बाकी लाइन मिलती है",
+      "count_other": "{{count}} बाकी लाइनें मिलती हैं"
+    },
+    "applyNow": "अभी बाकी लाइनें भी भरें",
+    "save": "नियम सहेजें",
+    "saved": "नियम सहेजा गया",
+    "filled_one": "{{count}} लाइन भरी गई",
+    "filled_other": "{{count}} लाइनें भरी गईं",
+    "nothingToFill": "कोई बाकी लाइन नियम से नहीं मिलती",
+    "fillNow": "बाकी लाइनें अभी भरें",
+    "filledBy": "नियम: {{words}}",
+    "filledTip": "यह लाइन बैंक नियम से भरी गई है। पोस्ट करने से पहले जाँच लें।",
+    "col": {
+      "when": "किन पर लागू",
+      "filled": "अब तक भरी",
+      "status": "स्थिति"
+    },
+    "filledOn_one": "{{count}} लाइन, आख़िरी {{date}} को",
+    "filledOn_other": "{{count}} लाइनें, आख़िरी {{date}} को",
+    "notYet": "अभी कोई नहीं",
+    "noTarget": "अब उपयोग में नहीं, इसे बदलें",
+    "between": "{{min}} से {{max}}",
+    "from": "{{min}} या ज़्यादा",
+    "upTo": "{{max}} तक",
+    "status": {
+      "active": "चालू",
+      "paused": "रुका हुआ"
+    },
+    "edit": "बदलें",
+    "pause": "रोकें",
+    "resume": "चालू करें",
+    "remove": "हटाएँ",
+    "removeTitle": "{{words}} वाला नियम हटाएँ?",
+    "removeHint": "नई लाइनें इससे नहीं भरेंगी। जो लाइनें भर चुकी हैं वे वैसी ही रहेंगी।",
+    "removed": "नियम हटाया गया",
+    "empty": "अभी कोई बैंक नियम नहीं",
+    "emptyHint": "यहाँ जोड़ें, या बैंक लाइन को पार्टी में डालते समय “अगली बार के लिए याद रखें” चुनें।",
+    "error": {
+      "words": "खोजने के लिए कम से कम 3 अक्षर या अंक लिखें।",
+      "amount": "दूसरी राशि पहली से कम नहीं हो सकती।",
+      "ledger": "खाता चुनें।",
+      "party": "ग्राहक या सप्लायर चुनें।"
     }
   }
 }

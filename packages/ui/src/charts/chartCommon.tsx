@@ -49,29 +49,32 @@ export function ChartDataTable({
   ariaLabel,
 }: Pick<ChartBaseProps, 'data' | 'categoryKey' | 'series' | 'valueFormatter' | 'categoryFormatter' | 'categoryLabel' | 'ariaLabel'>) {
   return (
-    <table className="sr-only">
-      <caption>{ariaLabel}</caption>
-      <thead>
-        <tr>
-          <th scope="col">{categoryLabel ?? categoryKey}</th>
-          {series.map((s) => (
-            <th key={s.key} scope="col">
-              {s.label}
-            </th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {data.map((row, i) => (
-          <tr key={i}>
-            <th scope="row">{categoryFormatter ? categoryFormatter(String(row[categoryKey])) : String(row[categoryKey])}</th>
+    // A hidden table keeps its full width and would make a phone page scroll sideways, so the box around it is hidden.
+    <div className="sr-only">
+      <table>
+        <caption>{ariaLabel}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{categoryLabel ?? categoryKey}</th>
             {series.map((s) => (
-              <td key={s.key}>{row[s.key] === undefined ? NO_FIGURE : valueFormatter(toNumber(row[s.key]))}</td>
+              <th key={s.key} scope="col">
+                {s.label}
+              </th>
             ))}
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {data.map((row, i) => (
+            <tr key={i}>
+              <th scope="row">{categoryFormatter ? categoryFormatter(String(row[categoryKey])) : String(row[categoryKey])}</th>
+              {series.map((s) => (
+                <td key={s.key}>{row[s.key] === undefined ? NO_FIGURE : valueFormatter(toNumber(row[s.key]))}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 

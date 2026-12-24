@@ -1,0 +1,110 @@
+{
+  "title": "Refer and earn",
+  "description": "Share your code with another business. You both get money off your bills.",
+  "load": "refer and earn",
+  "closed": {
+    "title": "Refer and earn is not open to you right now",
+    "hint": "It is for customers who pay us directly, while the offer is running."
+  },
+  "paused": "The offer is not running now. The money off you already have stays, and is used on your next bills.",
+  "steps": {
+    "title": "How it works",
+    "share": "Share your code",
+    "shareHint": "With a business or an accounting firm that is not yet a customer.",
+    "friend": "They get {{amount}} off",
+    "friendHint": "From their first bill.",
+    "friendNone": "They choose a plan",
+    "friendNoneHint": "They give us your code.",
+    "you": "You get {{amount}} off",
+    "youHint": "When they pay their first bill."
+  },
+  "code": {
+    "title": "Your code",
+    "copy": "Copy code",
+    "copyLink": "Copy link",
+    "whatsapp": "Share on WhatsApp",
+    "copied": "Copied",
+    "copyByHand": "Select the text and copy it by hand",
+    "link": "Your link",
+    "message": "I use {{productName}} for my accounts. Use my code {{code}} when you join and get {{amount}} off your bills.",
+    "messagePlain": "I use {{productName}} for my accounts. Use my code {{code}} when you join."
+  },
+  "money": {
+    "balance": "Ready to use",
+    "balanceHint": "Comes off your next bill by itself",
+    "earned": "Received in all",
+    "used": "Used on bills"
+  },
+  "friends": {
+    "title": "Businesses you brought in",
+    "empty": "Nobody yet",
+    "emptyHint": "Share your code. They appear here when they join.",
+    "joined": "Joined on {{date}}",
+    "status": {
+      "joined": "Waiting for first payment",
+      "earned": "You got {{amount}}",
+      "declined": "Not counted"
+    }
+  },
+  "use": {
+    "title": "Did someone recommend us?",
+    "hint": "Enter their code before your first payment.",
+    "hintAmount": "Enter their code before your first payment and get {{amount}} off your bills.",
+    "label": "Referral code",
+    "submit": "Use code",
+    "error": "A code has 8 letters and numbers.",
+    "done": "Code accepted"
+  },
+  "note": "It is money off your bills only. It is never paid out as cash.",
+  "staff": {
+    "on": "The offer is running",
+    "off": "The offer is off. Nobody sees it and no code works.",
+    "rules": {
+      "title": "Rules",
+      "description": "New amounts apply to people who join from now on. Earlier promises are kept.",
+      "enabled": "Run the offer",
+      "enabledHint": "Customers who pay us directly see the page and can share a code.",
+      "referrer": "The one who shares gets (₹)",
+      "referrerHint": "Off their bills, once the new customer has paid a bill.",
+      "friend": "The new customer gets (₹)",
+      "friendHint": "Off their first bills. 0 means nothing.",
+      "amountError": "Enter an amount from 0 to 1,00,000, such as 500.",
+      "referrerError": "Enter an amount above 0.",
+      "save": "Save rules",
+      "saved": "Rules saved"
+    },
+    "totals": {
+      "joined": "Waiting for first payment",
+      "earned": "Rewards earned",
+      "given": "Money off given",
+      "used": "Used on bills"
+    },
+    "list": {
+      "title": "Referrals",
+      "search": "Search a customer or code",
+      "friend": "New customer",
+      "referrer": "Shared by",
+      "code": "Code",
+      "joined": "Joined",
+      "reward": "Reward",
+      "status": "Status",
+      "anyStatus": "Any status",
+      "empty": "No referrals yet",
+      "emptyHint": "They appear here when a new customer uses a code.",
+      "noMatch": "No referral matches"
+    },
+    "status": {
+      "joined": "Waiting for payment",
+      "earned": "Earned",
+      "declined": "Declined"
+    },
+    "decline": {
+      "action": "Decline",
+      "title": "Decline this referral?",
+      "text": "{{referrer}} gets nothing for bringing in {{friend}}. The new customer keeps their money off. This cannot be undone.",
+      "reason": "Reason",
+      "reasonError": "Enter a reason of at least 3 letters.",
+      "done": "Referral declined"
+    }
+  }
+}

@@ -132,7 +132,8 @@
     "reports": "रिपोर्ट",
     "plans": "प्लान और बिलिंग",
     "tds": "TDS और TCS",
-    "portal": "ग्राहक के कागज़ात"
+    "portal": "ग्राहक के कागज़ात",
+    "sign_off": "मंज़ूरियाँ"
   },
   "entity": {
     "company": "कंपनी",
@@ -141,6 +142,7 @@
     "ca_firm": "CA फ़र्म",
     "ca_firm_client": "CA फ़र्म क्लाइंट",
     "brand": "ब्रांड",
+    "partner_domain": "अपना वेब पता",
     "user": "यूज़र",
     "user_invitation": "आमंत्रण",
     "user_role_assignment": "भूमिका असाइनमेंट",
@@ -165,10 +167,15 @@
     "plan": "प्लान",
     "subscription": "सब्सक्रिप्शन",
     "billing_invoice": "प्लान का बिल",
+    "referral": "रेफ़रल",
+    "referral_settings": "रेफ़र करें और कमाएँ के नियम",
     "billing_settings": "बिलिंग सेटिंग्स",
     "website_lead": "वेबसाइट अनुरोध",
     "customer_upload": "ग्राहक का कागज़",
-    "portal_login": "ग्राहक का लॉगिन"
+    "portal_login": "ग्राहक का लॉगिन",
+    "paper_list": "कागज़ों की मासिक सूची",
+    "paper_month": "एक महीने के कागज़",
+    "sign_off": "मंज़ूरी"
   },
   "action": {
     "auth_login": "साइन इन किया",
@@ -192,6 +199,9 @@
     "branding_brand_assigned": "ब्रांड असाइन किया",
     "branding_brand_asset_uploaded": "ब्रांड फ़ाइल अपलोड की",
     "branding_brand_asset_removed": "ब्रांड फ़ाइल हटाई",
+    "branding_domain_set": "अपना वेब पता सहेजा गया",
+    "branding_domain_connected": "अपना वेब पता जुड़ा",
+    "branding_domain_removed": "अपना वेब पता हटाया गया",
     "rbac_role_assigned": "भूमिका दी गई",
     "rbac_role_revoked": "भूमिका हटाई गई",
     "rbac_role_permissions_changed": "भूमिका की अनुमतियाँ बदलीं",
@@ -236,6 +246,10 @@
     "plans_bill_paid": "प्लान के बिल का भुगतान हुआ",
     "plans_bill_voided": "प्लान का बिल रद्द हुआ",
     "plans_bill_payment_unapplied": "भुगतान मिला पर किसी बिल से मेल नहीं खाया",
+    "plans_referral_joined": "ग्राहक रेफ़रल कोड से जुड़ा",
+    "plans_referral_earned": "रेफ़रल का इनाम मिला",
+    "plans_referral_declined": "रेफ़रल अस्वीकार हुआ",
+    "plans_referral_settings_updated": "रेफ़र करें और कमाएँ के नियम बदले",
     "plans_settings_updated": "बिलिंग सेटिंग्स बदलीं",
     "plans_bill_fee_invoiced": "क्लाइंट के बिल का GST इनवॉइस ड्राफ़्ट बना",
     "website_lead_status_changed": "वेबसाइट अनुरोध की स्थिति बदली",
@@ -251,7 +265,16 @@
     "portal_login_created": "ग्राहक का लॉगिन बनाया गया",
     "portal_login_reset": "ग्राहक का पासवर्ड बदला गया",
     "portal_login_turned_off": "ग्राहक का लॉगिन बंद किया गया",
-    "portal_login_turned_on": "ग्राहक का लॉगिन चालू किया गया"
+    "portal_login_turned_on": "ग्राहक का लॉगिन चालू किया गया",
+    "portal_papers_moved": "कागज़ दूसरे महीने या प्रकार में डाले गए",
+    "portal_list_changed": "कागज़ों की मासिक सूची बदली गई",
+    "portal_month_marked": "महीने की स्थिति दर्ज की गई",
+    "portal_month_reminded": "याद दिलाया गया",
+    "sign_off_asked": "आँकड़े मंज़ूरी के लिए भेजे गए",
+    "sign_off_approved": "आँकड़े मंज़ूर किए गए",
+    "sign_off_changes_asked": "ग्राहक ने बदलाव माँगे",
+    "sign_off_cancelled": "मंज़ूरी का अनुरोध रद्द किया गया",
+    "sign_off_outdated": "मंज़ूरी अब मान्य नहीं: आँकड़े बदल गए"
   },
   "field": {
     "gstin": "GSTIN",

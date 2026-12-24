@@ -1,3 +1,4 @@
+import { passwordPolicy } from '@books/shared';
 import { config } from 'dotenv';
 import { isAbsolute, resolve } from 'node:path';
 import { z } from 'zod';
@@ -10,6 +11,8 @@ import { z } from 'zod';
 const REPO_ROOT = resolve(import.meta.dirname, '../../../..');
 config({ path: resolve(REPO_ROOT, '.env') });
 config();
+
+const LIVE_SECRET_MIN = 32;
 
 /**
  * The complete set of environment variables the API needs (HANDOFF §11).
@@ -33,6 +36,8 @@ const envSchema = z.object({
   DEFAULT_BRAND: z.string().min(1, 'DEFAULT_BRAND is required'),
   /** Global per-IP request limit per minute (@fastify/rate-limit). */
   RATE_LIMIT_MAX: z.coerce.number().int().min(1).default(100),
+  /** The addresses of the reverse proxy in front of the API (IP, CIDR, or `uniquelocal` for a private network). With it the rate limit and the audit log see the visitor's address, not the proxy's. Unset when browsers call the API directly: they could then make up their own address. */
+  TRUST_PROXY: z.string().trim().min(1).optional(),
   /** T-0703: how long an invitation link stays valid. 168 hours = 7 days (Q-USR-01 A). */
   INVITE_TTL_HOURS: z.coerce.number().int().min(1).max(24 * 90).default(168),
   /** T-0703 D7: `file` is the only transport (HANDOFF §0, §9.11): .eml files under FILE_STORAGE_PATH/mail-outbox. */
@@ -41,8 +46,12 @@ const envSchema = z.object({
   MAIL_FROM: z.string().min(1, 'MAIL_FROM is required').email('MAIL_FROM must be an email address'),
   /** The web app's public origin: the base of the link in an invitation email (D5). */
   WEB_APP_URL: z.string().url('WEB_APP_URL must be a valid URL'),
+  /** The public website's address. Referral links open its contact page; without it customers share only their code. */
+  WEBSITE_URL: z.string().url('WEBSITE_URL must be a valid URL').optional(),
   /** T-2302 D1: the platform's base domain. `<partner-slug>.<this>` selects that partner's brand (Q-WL-01 A). `*.localhost` resolves to 127.0.0.1 in Chrome and Firefox. */
   PLATFORM_BASE_DOMAIN: z.string().trim().min(1).default('localhost'),
+  /** T-5601: the host name a partner's own domain points to (CNAME). Defaults to PLATFORM_BASE_DOMAIN. */
+  PARTNER_DOMAIN_TARGET: z.string().trim().min(1).optional(),
   /** T-2302 D1: the API's public origin; T-2303 uses it for absolute image URLs in email. */
   API_PUBLIC_URL: z.string().url().optional(),
   /** T-2105: the folder nightly encrypted backups go to, best on another disk. Backups are off until this and BACKUP_KEY are set. */
@@ -57,9 +66,35 @@ const envSchema = z.object({
   PG_BIN_PATH: z.string().min(1).optional(),
   /** T-2204: how customers pay the platform online. `mock` = a test page where no money moves; ignored in production. */
   PAYMENT_GATEWAY: z.enum(['none', 'mock']).default('none'),
+  /** Cash from one person in one day at or above this many rupees shows a reminder of the income-tax limit. It never blocks. */
+  CASH_RECEIPT_WARNING_AMOUNT: z.string().regex(/^\d+(\.\d{1,2})?$/).default('200000'),
   /** Signs payment notifications. Optional for `mock`, which otherwise makes its own secret at every start. */
   PAYMENT_WEBHOOK_SECRET: z.string().min(16).optional(),
-}).refine((e) => (e.BACKUP_PATH === undefined) === (e.BACKUP_KEY === undefined), { path: ['BACKUP_KEY'], message: 'BACKUP_PATH and BACKUP_KEY must be set together' });
+  /** Bills by WhatsApp: the number customers write to, in digits with country code. The five below go together; without them WhatsApp is off. */
+  WHATSAPP_NUMBER: z.string().regex(/^[1-9][0-9]{7,14}$/, 'WHATSAPP_NUMBER must be digits with country code, such as 919876543210').optional(),
+  /** Meta's own id of that number (WhatsApp > API setup). */
+  WHATSAPP_PHONE_NUMBER_ID: z.string().min(1).optional(),
+  /** A permanent system user token with the whatsapp_business_messaging permission. */
+  WHATSAPP_ACCESS_TOKEN: z.string().min(1).optional(),
+  /** The Meta app's secret: it proves that a message really came from WhatsApp. */
+  WHATSAPP_APP_SECRET: z.string().min(1).optional(),
+  /** Any long random text; typed once into Meta's webhook form so it knows this server is yours. */
+  WHATSAPP_VERIFY_TOKEN: z.string().min(16).optional(),
+  WHATSAPP_API_URL: z.string().url().default('https://graph.facebook.com/v25.0'),
+  /** Read only by src/scripts/setup.ts: the first Super Admin of a new server, created only while there is none. */
+  FIRST_ADMIN_EMAIL: z.string().trim().email().or(z.literal('')).optional(),
+  FIRST_ADMIN_PASSWORD: passwordPolicy.or(z.literal('')).optional(),
+}).refine((e) => {
+  const set = [e.WHATSAPP_NUMBER, e.WHATSAPP_PHONE_NUMBER_ID, e.WHATSAPP_ACCESS_TOKEN, e.WHATSAPP_APP_SECRET, e.WHATSAPP_VERIFY_TOKEN].filter((v) => v !== undefined).length;
+  return set === 0 || set === 5;
+}, { path: ['WHATSAPP_NUMBER'], message: 'Set all five WHATSAPP_ values together, or none' }).refine((e) => (e.BACKUP_PATH === undefined) === (e.BACKUP_KEY === undefined), { path: ['BACKUP_KEY'], message: 'BACKUP_PATH and BACKUP_KEY must be set together' }).superRefine((e, ctx) => {
+  // Anyone who knows these can sign in as anyone, and the sample values are public.
+  if (e.NODE_ENV !== 'production') return;
+  for (const key of ['JWT_SECRET', 'JWT_REFRESH_SECRET'] as const) {
+    if (e[key].length < LIVE_SECRET_MIN) ctx.addIssue({ code: z.ZodIssueCode.custom, path: [key], message: `must be at least ${LIVE_SECRET_MIN} random characters on a live server` });
+  }
+  if (e.JWT_SECRET === e.JWT_REFRESH_SECRET) ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['JWT_REFRESH_SECRET'], message: 'must differ from JWT_SECRET' });
+});
 
 export type Env = z.infer<typeof envSchema>;
 
@@ -101,5 +136,7 @@ export const FILE_STORAGE_ROOT = isAbsolute(env.FILE_STORAGE_PATH)
   ? resolve(env.FILE_STORAGE_PATH)
   : resolve(REPO_ROOT, env.FILE_STORAGE_PATH);
 
+/** The website's address without a trailing slash, or null when it is not set. */
+export const WEBSITE_URL = env.WEBSITE_URL?.replace(/\/+$/, '') ?? null;
 /** T-2302 D1: the API's public origin (no trailing slash). */
 export const API_PUBLIC_URL = (env.API_PUBLIC_URL ?? `http://localhost:${env.PORT}`).replace(/\/+$/, '');

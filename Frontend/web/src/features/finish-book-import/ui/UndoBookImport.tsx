@@ -22,7 +22,7 @@ export function UndoBookImport({ view }: { view: BookImportView }) {
         open={open}
         onOpenChange={setOpen}
         title={t('bookImport:undo.title')}
-        description={t('bookImport:undo.body')}
+        description={t(`bookImport:purpose.${view.purpose}.undoBody`)}
         reasonLabel={t('bookImport:undo.reason')}
         confirmLabel={t('bookImport:undo.action')}
         cancelLabel={t('bookImport:undo.keep')}

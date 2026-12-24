@@ -59,16 +59,21 @@ interface TaskDbRow {
   creator_name: string;
   created_at: Date;
   completed_at: Date | null;
+  steps: number;
+  steps_done: number;
+  comments: number;
   version: number;
 }
 
 const COLUMNS = `t.id, t.seq, t.company_id, c.name AS company_name, t.title, t.notes, t.status, t.priority, t.due_on::text AS due_on,
   ${OVERDUE} AS overdue, ${DUE_SOON} AS due_soon, t.assignee_id, a.full_name AS assignee_name, t.period_frequency,
-  t.period_start::text AS period_start, t.created_by, m.full_name AS creator_name, t.created_at, t.completed_at, t.version`;
+  t.period_start::text AS period_start, t.created_by, m.full_name AS creator_name, t.created_at, t.completed_at, t.version,
+  s.total AS steps, s.done AS steps_done, (SELECT count(*)::int FROM firm_task_comments k WHERE k.task_id = t.id AND k.deleted_at IS NULL) AS comments`;
 const FROM = `FROM firm_tasks t
   LEFT JOIN companies c ON c.id = t.company_id
   LEFT JOIN users a ON a.id = t.assignee_id
-  JOIN users m ON m.id = t.created_by`;
+  JOIN users m ON m.id = t.created_by
+  CROSS JOIN LATERAL (SELECT count(*)::int AS total, count(k.done_at)::int AS done FROM firm_task_steps k WHERE k.task_id = t.id AND k.deleted_at IS NULL) s`;
 
 const toTask = (r: TaskDbRow): TaskRow => ({
   id: r.id,
@@ -86,6 +91,8 @@ const toTask = (r: TaskDbRow): TaskRow => ({
   createdBy: { id: r.created_by, name: r.creator_name },
   createdAt: r.created_at.toISOString(),
   completedAt: r.completed_at?.toISOString() ?? null,
+  steps: { total: r.steps, done: r.steps_done },
+  comments: r.comments,
   version: r.version,
 });
 

@@ -1,3 +1,4 @@
+import { normalizeReferralCode, REFERRAL_CODE_PATTERN } from '@books/shared';
 import type { PlanAudience, SubscriptionState, SubscriptionSummary } from '@books/shared';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Plus, SearchX, Users } from 'lucide-react';
@@ -121,11 +122,12 @@ export function GivePlanDialog({ onClose }: { onClose: () => void }) {
       description={t('customers.giveHint')}
       submitLabel={t('customers.give')}
       notice={plans.isSuccess && sellable.length === 0 ? <Alert tone="warning" title={t('customers.noPlans')} /> : null}
-      initialValues={{ kind: 'partner' as PlanAudience, subjectId: '', planId: '', start: 'trial' as 'trial' | 'bill_now' }}
+      initialValues={{ kind: 'partner' as PlanAudience, subjectId: '', planId: '', start: 'trial' as 'trial' | 'bill_now', codeText: '' }}
       // A plan with no trial can only be billed at once.
       derive={(patch) => (patch.planId && !hasTrial(patch.planId) ? { ...patch, start: 'bill_now' as const } : patch)}
-      onSubmit={async (_, { values: { kind, ...rest } }) => {
-        const subscription = await createSubscription({ subjectType: kind, ...rest });
+      onSubmit={async (_, { values: { kind, codeText, ...rest } }) => {
+        const code = normalizeReferralCode(codeText);
+        const subscription = await createSubscription({ subjectType: kind, ...rest, ...(code === '' ? {} : { referralCode: code }) });
         void queryClient.invalidateQueries({ queryKey: BILLING_KEY });
         toast({ tone: 'success', title: t('customers.given') });
         navigate(`/plans/customers/${subscription.id}`);
@@ -157,6 +159,20 @@ export function GivePlanDialog({ onClose }: { onClose: () => void }) {
             { value: 'trial', label: t('customers.startTrial'), description: t('customers.startTrialHint'), disabled: !hasTrial(planId) },
             { value: 'bill_now', label: t('customers.startBill'), description: t('customers.startBillHint') },
           ],
+        },
+        {
+          name: 'codeText',
+          type: 'text',
+          label: t('customers.code'),
+          hint: t('customers.codeHint'),
+          autoComplete: 'off',
+          validation: {
+            maxLength: 20,
+            custom: (value) => {
+              const code = normalizeReferralCode(String(value));
+              return code === '' || REFERRAL_CODE_PATTERN.test(code) ? undefined : t('customers.codeError');
+            },
+          },
         },
       ]}
     />

@@ -71,7 +71,7 @@ function NewOrder() {
   const off = defaults.data?.features.purchaseOrders === false;
   return (
     <PageContainer>
-      <Link to={ORDERS_PATH} className={BACK_CLASS}>
+      <Link to={ORDERS_PATH} className={`${BACK_CLASS} max-md:hidden`}>
         <ArrowLeft aria-hidden="true" className="h-4 w-4" />
         {t('purchase:order.back')}
       </Link>
@@ -173,7 +173,7 @@ function ViewOrder({ id }: { id: string }) {
   return (
     <FadeIn>
     <PageContainer>
-      <Link to={ORDERS_PATH} state={{ changedId: arrival.changedId ?? id }} className={BACK_CLASS}>
+      <Link to={ORDERS_PATH} state={{ changedId: arrival.changedId ?? id }} className={`${BACK_CLASS} max-md:hidden`}>
         <ArrowLeft aria-hidden="true" className="h-4 w-4" />
         {t('purchase:order.back')}
       </Link>

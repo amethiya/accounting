@@ -1,10 +1,11 @@
 import { computeCreditLine, summarizePurchaseLines } from '@books/shared';
-import type { DebitNoteKind, PurchaseDocumentDetail, PurchaseDocumentLineView, PurchaseLineSummaryInput, PurchaseTaxLineResult, PurchaseTaxTotals } from '@books/shared';
+import type { DebitNoteKind, LotPick, PurchaseDocumentDetail, PurchaseDocumentLineView, PurchaseLineSummaryInput, PurchaseTaxLineResult, PurchaseTaxTotals } from '@books/shared';
 
 import type { FormErrors } from './form.js';
 import { trimDecimal } from './form.js';
 import type { DebitNoteWriteBody } from '../../../shared/api/purchase.js';
 import { encodeFieldIssue } from '../../../shared/i18n/index.js';
+import { lotsBody, lotsFromView } from '../../../shared/lib/lots.js';
 import { compareMoney, completeTypedAmount, isPositiveMoney, normalizeDecimalInput, subMoney, sumMoney } from '../../../shared/lib/money.js';
 
 /**
@@ -61,6 +62,7 @@ export function debitRemainingOf(line: PurchaseDocumentLineView, own: DebitOwnTa
 export interface DebitReturnRow {
   qty: string;
   godownId: string;
+  lots: LotPick[];
 }
 
 export interface DebitAdjustmentRow {
@@ -77,7 +79,7 @@ export function debitReturnRowsFrom(doc: PurchaseDocumentDetail): Record<string,
   for (const l of doc.lines) {
     const id = l.source?.lineId;
     if (!id || l.lineKind !== 'quantity' || rows[id]) continue;
-    rows[id] = { qty: l.quantity ? trimDecimal(l.quantity) : '', godownId: l.godown?.id ?? '' };
+    rows[id] = { qty: l.quantity ? trimDecimal(l.quantity) : '', godownId: l.godown?.id ?? '', lots: lotsFromView(l.lots) };
   }
   return rows;
 }
@@ -135,7 +137,7 @@ export function validateDebitNote(draft: DebitDraft, forSubmit: boolean): { body
       }
       const remaining = debitRemainingOf(line, draft.own.get(line.id)).quantity ?? '0';
       if (compareMoney(qty, remaining) === 1) errors[`return.${line.id}`] = 'EXCEEDS';
-      lines.push({ sourceLineId: line.id, quantity: qty, ...(draft.multiGodown && row.godownId ? { godownId: row.godownId } : {}) });
+      lines.push({ sourceLineId: line.id, quantity: qty, ...(draft.multiGodown && row.godownId ? { godownId: row.godownId } : {}), ...lotsBody(row.lots) });
       sent.push({ kind: 'return', lineId: line.id });
     }
   } else {

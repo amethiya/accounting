@@ -1,11 +1,12 @@
 import { periodRange, type GstRuleKey, type GstSettingsView, type GstSupplyCategory } from '@books/shared';
 
-import type { Gstr1Input } from './gst.gstr1.compute.js';
+import type { Gstr1Input, OutwardDocument } from './gst.gstr1.compute.js';
 import * as rulesRepo from './gst.rules.repository.js';
 import * as settingsRepo from './gst.settings.repository.js';
 import * as settingsService from './gst.settings.service.js';
 import type { GstCtx, RuleRow } from './gst.types.js';
 import * as mastersService from '../masters/masters.service.js';
+import * as shopGst from '../online-sales/online-sales.gst.service.js';
 import * as salesGst from '../sales/sales.gst.service.js';
 
 /**
@@ -38,6 +39,13 @@ async function hsnDescriptions(ctx: GstCtx): Promise<Map<string, string>> {
   return out;
 }
 
+/** What was sold in a period: the app's own invoices and credit notes, and those online shops issued for the company. */
+export async function listOutward(ctx: Pick<GstCtx, 'client' | 'companyId'>, range: { from: string; to: string }): Promise<OutwardDocument[]> {
+  const db = { client: ctx.client, companyId: ctx.companyId };
+  const [own, shops] = await Promise.all([salesGst.listOutwardDocuments(db, range), shopGst.listOutwardDocuments(db, range)]);
+  return [...own, ...shops];
+}
+
 export interface GstSource {
   input: Gstr1Input;
   settings: GstSettingsView;
@@ -50,7 +58,7 @@ export async function loadGstSource(ctx: GstCtx, period: string): Promise<GstSou
   const range = periodRange(period);
   const salesCtx = { client: ctx.client, companyId: ctx.companyId };
   const [documents, unposted, allRules, stored, mappings, uqc, descriptions, settings, zeroRates] = await Promise.all([
-    salesGst.listOutwardDocuments(salesCtx, range),
+    listOutward(ctx, range),
     salesGst.countUnposted(salesCtx, range),
     rulesRepo.listAllRules(ctx.client),
     settingsRepo.listClassifications(ctx.client, ctx.companyId),

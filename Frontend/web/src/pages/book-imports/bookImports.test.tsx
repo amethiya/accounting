@@ -55,8 +55,8 @@ function open(path: string, permissions: string[] = ALL) {
       <TestProviders>
         <MemoryRouter initialEntries={[path]}>
           <Routes>
-            <Route path="/import-books" element={<BookImportsPage />} />
-            <Route path="/import-books/:id" element={<BookImportPage />} />
+            <Route path="/import-books" element={<BookImportsPage purpose="books" />} />
+            <Route path="/import-books/:id" element={<BookImportPage purpose="books" />} />
             <Route path="/export-books" element={<BooksExportPage />} />
           </Routes>
         </MemoryRouter>
@@ -132,7 +132,7 @@ describe('checking and confirming', () => {
 
     await user.click(screen.getByRole('button', { name: 'Bring in my books' }));
     expect(await screen.findByText('10 of 40')).toBeInTheDocument();
-    expect(calls.find((c) => c.method === 'POST')!.body).toEqual({ expectedVersion: 3, leaveOutProblems: false });
+    expect(calls.find((c) => c.method === 'POST')!.body).toEqual({ expectedVersion: 3, leaveOutProblems: false, asDrafts: false });
   });
 
   it('holds the last step until the person agrees to leave out rows with problems', async () => {
@@ -154,6 +154,7 @@ describe('checking and confirming', () => {
           issues: [{ code: 'ENTRY_UNBALANCED', severity: 'error', params: { difference: '10.00' } }],
           targetId: null,
           lines: [],
+          items: [],
         },
       ]),
       [`POST ${ONE}/confirm`]: jsonResponse(202, testImport({ status: 'import_queued', version: 4 })),
@@ -168,7 +169,7 @@ describe('checking and confirming', () => {
     await user.click(screen.getByRole('checkbox', { name: /Leave out 2 rows/ }));
     expect(go).toBeEnabled();
     await user.click(go);
-    await waitFor(() => expect(calls.find((c) => c.method === 'POST')?.body).toEqual({ expectedVersion: 3, leaveOutProblems: true }));
+    await waitFor(() => expect(calls.find((c) => c.method === 'POST')?.body).toEqual({ expectedVersion: 3, leaveOutProblems: true, asDrafts: false }));
   });
 
   it('leaves the last step to someone who can approve entries', async () => {

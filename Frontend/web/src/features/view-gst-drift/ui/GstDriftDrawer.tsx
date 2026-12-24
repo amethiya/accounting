@@ -35,9 +35,13 @@ function DocLine({ doc, children }: { doc: GstDriftDoc; children?: React.ReactNo
     <li className="flex flex-col gap-1 px-3 py-2 text-sm">
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
         <span className="flex flex-wrap items-center gap-2">
-          <Link to={docPath(doc)} className={LINK}>
-            {doc.number ?? t('gst:drift.noNumber')}
-          </Link>
+          {doc.viaShop ? (
+            <span className="font-medium text-text">{doc.number ?? t('gst:drift.noNumber')}</span>
+          ) : (
+            <Link to={docPath(doc)} className={LINK}>
+              {doc.number ?? t('gst:drift.noNumber')}
+            </Link>
+          )}
           <span className="text-text-muted">{t(`gst:drift.docType.${doc.type}`)}</span>
         </span>
         <span className="text-text-muted">{formatDate(doc.date)}</span>

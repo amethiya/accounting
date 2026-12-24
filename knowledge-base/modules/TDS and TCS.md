@@ -18,3 +18,4 @@ updated: 2026-12-23
 
 **Feature record:** `docs/features/tds-tcs/v2.md`. Plan: `docs/product-plan.md`. Roadmap: [[Module Roadmap]].
 
+**Tax customers held back (T-5502):** `/tds/held-back` records tax a customer deducted before paying, takes it off the [[Sales]] invoice through [[Banking]] settlements, and keeps the proof. Built, not merged. Ticket: `docs/tickets/T-5502-customer-held-back-tax.md`.

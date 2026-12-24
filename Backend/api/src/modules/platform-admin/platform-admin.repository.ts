@@ -247,9 +247,9 @@ export async function revenueByPlan(client: PoolClient): Promise<{ plan_id: stri
 export async function moneyTotals(client: PoolClient): Promise<{ trials: number; overdue_amount: string; overdue_bills: number; collected: string }> {
   const { rows } = await client.query<{ trials: number; overdue_amount: string; overdue_bills: number; collected: string }>(
     `SELECT (SELECT count(*)::int FROM subscriptions WHERE issuer_type = 'platform' AND ended_at IS NULL AND status = 'trialing' AND trial_ends_at > now()) AS trials,
-            COALESCE(sum(total) FILTER (WHERE status = 'open' AND due_on < ${TODAY}), 0)::numeric(18,2)::text AS overdue_amount,
+            COALESCE(sum(total - credit_applied) FILTER (WHERE status = 'open' AND due_on < ${TODAY}), 0)::numeric(18,2)::text AS overdue_amount,
             (count(*) FILTER (WHERE status = 'open' AND due_on < ${TODAY}))::int AS overdue_bills,
-            COALESCE(sum(total) FILTER (WHERE status = 'paid' AND paid_on >= date_trunc('month', ${TODAY})), 0)::numeric(18,2)::text AS collected
+            COALESCE(sum(total - credit_applied) FILTER (WHERE status = 'paid' AND paid_on >= date_trunc('month', ${TODAY})), 0)::numeric(18,2)::text AS collected
        FROM billing_invoices WHERE issuer_type = 'platform'`,
   );
   return rows[0]!;
@@ -258,7 +258,7 @@ export async function moneyTotals(client: PoolClient): Promise<{ trials: number;
 /** One row per month, empty ones included; the last is this month. */
 export async function receivedByMonth(client: PoolClient, months: number): Promise<{ month: string; amount: string }[]> {
   const { rows } = await client.query<{ month: string; amount: string }>(
-    `SELECT to_char(m.start, 'YYYY-MM') AS month, COALESCE(sum(i.total), 0)::numeric(18,2)::text AS amount
+    `SELECT to_char(m.start, 'YYYY-MM') AS month, COALESCE(sum(i.total - i.credit_applied), 0)::numeric(18,2)::text AS amount
        FROM generate_series(date_trunc('month', ${TODAY}::timestamp) - make_interval(months => $1::int - 1), date_trunc('month', ${TODAY}::timestamp), interval '1 month') AS m(start)
        LEFT JOIN billing_invoices i ON i.issuer_type = 'platform' AND i.status = 'paid' AND i.paid_on >= m.start::date AND i.paid_on < (m.start + interval '1 month')::date
       GROUP BY m.start ORDER BY m.start`,

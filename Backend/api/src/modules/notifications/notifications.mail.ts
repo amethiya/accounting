@@ -1,12 +1,11 @@
-import type { NotificationParams } from '@books/shared';
+import { gstPeriod, periodLabel, type NotificationParams } from '@books/shared';
 
 import type { AlertRow } from './notifications.types.js';
-import { env } from '../../config/env.js';
 import { translatorFor } from '../../i18n/index.js';
 import { escapeHtml } from '../../lib/html.js';
 import type { MailMessage } from '../../lib/mailer.js';
-import { brandedAppUrl } from '../branding/branding.app-url.js';
-import { wrapEmail } from '../branding/branding.email-layout.js';
+import { appUrlOf } from '../branding/branding.app-url.js';
+import { replyToOf, wrapEmail } from '../branding/branding.email-layout.js';
 import type { DocumentBrand } from '../branding/branding.service.js';
 
 /**
@@ -23,6 +22,10 @@ export interface AlertMailInput {
 
 type T = ReturnType<typeof translatorFor>['t'];
 
+const RETURN_NAME = { gstr1: 'GSTR-1', gstr3b: 'GSTR-3B' } as const;
+/** "Nov 2026", "Jul-Sep 2026", or a financial year as it is. */
+const periodText = (period: string | undefined, locale: string): string => (period && gstPeriod.safeParse(period).success ? periodLabel(period, locale) : (period ?? ''));
+
 function valuesOf(t: T, locale: string, p: NotificationParams): Record<string, string | number> {
   const document = p.documentType ? t(`notification.document.${p.documentType}` as never, { defaultValue: t('notification.document.other' as never) }) : '';
   const [y, m, d] = (p.dueOn ?? '').split('-').map(Number);
@@ -32,7 +35,10 @@ function valuesOf(t: T, locale: string, p: NotificationParams): Record<string, s
     ref: p.ref ?? '',
     title: p.title ?? '',
     count: p.count ?? 0,
-    returnType: p.returnType === 'gstr1' ? 'GSTR-1' : 'GSTR-3B',
+    period: periodText(p.period, locale),
+    figures: p.returnType ? `${RETURN_NAME[p.returnType]}, ${periodText(p.period, locale)}` : t('notification.yearAccounts' as never, { period: p.period ?? '' }),
+    paper: p.paperKind ? t(`notification.paper.${p.paperKind}` as never) : '',
+    returnType: RETURN_NAME[p.returnType ?? 'gstr3b'],
     dueOn: p.dueOn ? new Intl.DateTimeFormat(locale === 'hi' ? 'hi-IN' : 'en-GB', { dateStyle: 'medium', timeZone: 'UTC' }).format(Date.UTC(y!, m! - 1, d!)) : '',
   };
 }
@@ -44,7 +50,7 @@ export function alertSentence(row: Pick<AlertRow, 'kind' | 'params'>, locale: st
 
 export function renderAlertMail(input: AlertMailInput): MailMessage {
   const { t, locale } = translatorFor(input.locale);
-  const base = `${brandedAppUrl(env.WEB_APP_URL.replace(/\/+$/, ''), input.brand.partnerSlug)}/notifications`;
+  const base = `${appUrlOf(input.brand)}/notifications`;
   const lines = input.alerts.map((a) => ({
     text: a.companyName ? `${a.companyName}: ${alertSentence(a.row, locale)}` : alertSentence(a.row, locale),
     url: `${base}?open=${a.row.id}`,
@@ -70,5 +76,6 @@ export function renderAlertMail(input: AlertMailInput): MailMessage {
     text: wrapped.text,
     html: wrapped.html,
     fromName: input.brand.emailSenderName ?? input.brand.name,
+    ...replyToOf(input.brand),
   };
 }

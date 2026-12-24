@@ -1,3 +1,4 @@
+import type { PrintDesign } from '@books/shared';
 import type { PoolClient } from 'pg';
 
 import type { OverrideRow, SettingsRow, ToggleRow } from './settings.types.js';
@@ -27,6 +28,7 @@ interface SettingsDbRow {
   print_footer: string | null;
   print_watermark_pending_review: boolean;
   upi_id: string | null;
+  print_design: unknown;
   updated_at: Date;
   updated_by: string | null;
   updated_by_name: string | null;
@@ -52,6 +54,7 @@ function toSettings(r: SettingsDbRow): SettingsRow {
     printFooter: r.print_footer,
     printWatermarkPendingReview: r.print_watermark_pending_review,
     upiId: r.upi_id,
+    printDesign: r.print_design,
     updatedAt: r.updated_at,
     updatedBy: r.updated_by,
     updatedByName: r.updated_by_name,
@@ -61,7 +64,7 @@ function toSettings(r: SettingsDbRow): SettingsRow {
 const SELECT_SETTINGS = `SELECT s.company_id, s.version, s.default_locale, s.tax_inclusive_pricing, s.round_off_enabled,
        s.round_off_ledger_id, s.default_payment_terms_days, s.review_policy, s.print_paper_size, s.print_show_logo,
        s.print_show_bank_details, s.print_bank_account_id, s.print_show_signature, s.print_signatory_label,
-       s.print_terms, s.print_footer, s.print_watermark_pending_review, s.upi_id, s.updated_at, s.updated_by,
+       s.print_terms, s.print_footer, s.print_watermark_pending_review, s.upi_id, s.print_design, s.updated_at, s.updated_by,
        u.full_name AS updated_by_name
   FROM company_settings s
   LEFT JOIN users u ON u.id = s.updated_by
@@ -122,15 +125,16 @@ export async function updatePrint(
     footer: string | null;
     watermarkPendingReview: boolean;
     upiId: string | null;
+    design: PrintDesign;
   },
 ): Promise<void> {
   await client.query(
     `UPDATE company_settings
         SET print_paper_size = $3, print_show_logo = $4, print_show_bank_details = $5, print_bank_account_id = $6,
             print_show_signature = $7, print_signatory_label = $8, print_terms = $9, print_footer = $10,
-            print_watermark_pending_review = $11, upi_id = $12, version = version + 1, updated_at = now(), updated_by = $2
+            print_watermark_pending_review = $11, upi_id = $12, print_design = $13::jsonb, version = version + 1, updated_at = now(), updated_by = $2
       WHERE company_id = $1`,
-    [companyId, userId, v.paperSize, v.showLogo, v.showBankDetails, v.bankAccountId, v.showSignature, v.signatoryLabel, v.terms, v.footer, v.watermarkPendingReview, v.upiId],
+    [companyId, userId, v.paperSize, v.showLogo, v.showBankDetails, v.bankAccountId, v.showSignature, v.signatoryLabel, v.terms, v.footer, v.watermarkPendingReview, v.upiId, JSON.stringify(v.design)],
   );
 }
 

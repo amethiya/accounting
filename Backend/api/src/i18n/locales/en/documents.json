@@ -6,7 +6,8 @@
     "salesOrder": "Sales Order",
     "deliveryChallan": "Delivery Challan",
     "purchaseOrder": "Purchase Order",
-    "debitNote": "Debit Note"
+    "debitNote": "Debit Note",
+    "proformaInvoice": "Proforma Invoice"
   },
   "copy": {
     "original": "Original for Recipient",
@@ -54,7 +55,8 @@
     "supplierBillNumber": "Supplier bill no.",
     "supplierBillDate": "Supplier bill date",
     "supplierReference": "Supplier reference",
-    "yes": "Yes"
+    "yes": "Yes",
+    "proformaNumber": "Proforma No."
   },
   "table": {
     "serial": "#",
@@ -115,5 +117,51 @@
     "title": "Scan to pay",
     "hint": "Scan with any UPI app",
     "upiId": "UPI ID"
+  },
+  "proformaNote": "This is not a tax invoice. A tax invoice will follow when the goods or services are supplied.",
+  "packing": {
+    "title": "Packing List",
+    "number": "Packing list for",
+    "boxes": "Boxes",
+    "package": "Package",
+    "contents": "Contents",
+    "quantityPerBox": "Qty per box",
+    "totalQuantity": "Total qty",
+    "size": "Size (cm)",
+    "netWeight": "Net wt (kg)",
+    "grossWeight": "Gross wt (kg)",
+    "marks": "Marks",
+    "total": "Total",
+    "totalBoxes": "Total packages",
+    "totalNet": "Total net weight",
+    "totalGross": "Total gross weight",
+    "volume": "Total volume",
+    "kg": "kg",
+    "cbm": "m³",
+    "notPacked": "Not packed yet",
+    "type": {
+      "box": "Box",
+      "carton": "Carton",
+      "bag": "Bag",
+      "pallet": "Pallet",
+      "drum": "Drum",
+      "bundle": "Bundle"
+    }
+  },
+  "sample": {
+    "customer": "Sample Customer Pvt Ltd",
+    "address": "12, Market Road\nPune 411001",
+    "itemOne": "Cotton shirt",
+    "itemOneNote": "Full sleeves, size M",
+    "itemTwo": "Leather belt",
+    "itemThree": "Gift packing",
+    "notes": "Thank you for your business.",
+    "terms": "Payment within 30 days. Goods once sold are not taken back.",
+    "reference": "PO-2045"
+  },
+  "lots": {
+    "batches": "Batch {{list}}",
+    "serials": "Serial no. {{list}}",
+    "expiry": "exp {{month}}"
   }
 }

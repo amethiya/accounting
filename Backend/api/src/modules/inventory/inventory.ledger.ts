@@ -2,6 +2,8 @@ import { KIND_META, type StockWarning } from '@books/shared';
 import { Decimal } from 'decimal.js';
 
 import { mapInventoryDbError } from './inventory.errors.js';
+import type { LotLine, LotResult } from './inventory.lots.rules.js';
+import { planLots, saveLots } from './inventory.lots.service.js';
 import * as repo from './inventory.repository.js';
 import { getStockSource } from './inventory.sources.js';
 import type {
@@ -34,7 +36,7 @@ import * as settingsService from '../settings/settings.service.js';
 const FEATURE_KEY = 'inventory';
 const QTY_SCALE = 4;
 
-type PreparedLine = MovementLineInput & { quantityDec: Decimal; unitCostDec: Decimal | null };
+type PreparedLine = MovementLineInput & { quantityDec: Decimal; unitCostDec: Decimal | null; itemName: string };
 
 async function assertInventoryEnabled(ctx: InventoryCtx): Promise<void> {
   if (!(await settingsService.isFeatureEnabled(ctx.client, ctx.companyId, FEATURE_KEY))) {
@@ -68,7 +70,7 @@ function prepareLines(lines: MovementLineInput[]): PreparedLine[] {
       if (!unitCostDec.isFinite() || unitCostDec.isNegative()) throw new Error('recordMovements: unitCost must be a non-negative decimal.');
       if (l.direction !== 'in' || !meta.valued) throw new Error(`recordMovements: a "${l.kind}" movement carries no unit cost.`);
     }
-    return { ...l, quantityDec, unitCostDec };
+    return { ...l, quantityDec, unitCostDec, itemName: '' };
   });
 }
 
@@ -83,6 +85,7 @@ async function assertStockable(ctx: InventoryCtx, lines: PreparedLine[]): Promis
       throw new AppError('INVENTORY_ITEM_NOT_STOCKABLE', { item: item.name });
     }
   }
+  for (const l of lines) l.itemName = items.get(l.itemId)!.name;
   const godownIds = [...new Set(lines.map((l) => l.godownId))];
   const godowns = new Map((await repo.findGodownsByIds(ctx.client, ctx.companyId, godownIds)).map((g) => [g.id, g]));
   for (const id of godownIds) {
@@ -91,6 +94,21 @@ async function assertStockable(ctx: InventoryCtx, lines: PreparedLine[]): Promis
     if (godown.status !== 'active') throw new AppError('INVENTORY_GODOWN_INACTIVE', { godown: godown.name });
   }
 }
+
+const toLotLines = (lines: PreparedLine[]): LotLine[] =>
+  lines.map((l) => ({
+    itemId: l.itemId,
+    itemName: l.itemName,
+    godownId: l.godownId,
+    direction: l.direction,
+    kind: l.kind,
+    quantity: l.quantityDec,
+    lots: l.lots,
+    sameLotsAsPrevious: l.sameLotsAsPrevious,
+  }));
+
+const lotWarnings = (plan: LotResult | null): StockWarning[] =>
+  (plan?.missing ?? []).map((m) => ({ code: 'STOCK_LOT_MISSING' as const, params: { itemId: m.itemId, item: m.item, quantity: m.quantity } }));
 
 function toWarnings(runs: repo.NegativeRun[]): StockWarning[] {
   return runs.map((r) => ({
@@ -134,7 +152,12 @@ export async function previewMovements(
     quantity: l.quantityDec.toFixed(QTY_SCALE),
   }));
   const runs = await repo.findNegativeRuns(ctx.client, ctx.companyId, outPairs(lines), input.date, hypothetical);
-  return { warnings: toWarnings(runs) };
+  try {
+    return { warnings: [...lotWarnings(await planLots(ctx, input.date, toLotLines(lines), true)), ...toWarnings(runs)], lotError: null };
+  } catch (error) {
+    if (!(error instanceof AppError)) throw error;
+    return { warnings: [{ code: 'STOCK_LOT_PROBLEM', params: { reason: error.reason, ...error.params } }, ...toWarnings(runs)], lotError: error };
+  }
 }
 
 /** The one writer of the stock ledger. Returns the new movement ids and any negative-stock warnings. */
@@ -144,6 +167,8 @@ export async function recordMovements(
   input: RecordMovementsInput,
 ): Promise<RecordMovementsResult> {
   const lines = await validate(ctx, source, input, false);
+  const lotLines = toLotLines(lines);
+  const plan = await planLots(ctx, input.date, lotLines, false);
   let movementIds: string[];
   try {
     movementIds = await repo.insertStockMovements(
@@ -167,8 +192,10 @@ export async function recordMovements(
   } catch (err) {
     throw mapInventoryDbError(err) ?? err;
   }
+  if (plan) await saveLots(ctx, plan, lotLines, movementIds);
+  const lots = new Map((plan?.perLine ?? []).flatMap((picks, i) => (lines[i]!.sourceLineId && picks.length > 0 ? [[lines[i]!.sourceLineId, picks] as const] : [])));
   const runs = await repo.findNegativeRuns(ctx.client, ctx.companyId, outPairs(lines), input.date, []);
-  return { movementIds, warnings: toWarnings(runs) };
+  return { movementIds, warnings: [...lotWarnings(plan), ...toWarnings(runs)], lots };
 }
 
 /**

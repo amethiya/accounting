@@ -2,6 +2,7 @@ import { PARTY_STATES, gstinShape } from '@books/shared';
 import type { PartyResponse, PartyType } from '@books/shared';
 import { useMemo } from 'react';
 
+import { DuplicateGstinNotice } from './DuplicateGstinNotice.js';
 import { useCreateMaster, useUpdateMaster } from '../../../entities/master/index.js';
 import { partyTypeOptions } from '../../../entities/party/index.js';
 import { useSaveRecord } from '../../../shared/hooks/useSaveRecord.js';
@@ -70,6 +71,7 @@ export function PartyForm({ mode, party, defaultPartyType, onSaved, onCancel }: 
             { name: 'pan', type: 'text', label: t('masters:party.field.pan.label'), uppercase: true },
             { name: 'stateCode', type: 'combobox', label: t('masters:party.field.stateCode.label'), required: true, options: stateOptions, placeholder: t('masters:party.field.stateCode.placeholder') },
           ],
+          content: ({ values }) => <DuplicateGstinNotice gstin={values.gstin} partyId={party?.id} />,
         },
         {
           title: t('masters:party.form.section.address'),

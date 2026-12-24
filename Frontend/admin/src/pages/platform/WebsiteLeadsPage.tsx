@@ -192,6 +192,7 @@ export function WebsiteLeadsPage() {
                 },
                 { label: t('websiteLeads:field.phone'), value: selected.phone ?? t('websiteLeads:notGiven') },
                 { label: t('websiteLeads:field.language'), value: selected.locale === 'hi' ? t('websiteLeads:language.hi') : t('websiteLeads:language.en') },
+                ...(selected.referralCode ? [{ label: t('websiteLeads:field.referralCode'), value: <span className="font-mono">{selected.referralCode}</span> }] : []),
                 { label: t('websiteLeads:field.received'), value: formatDateTimeIst(selected.createdAt, lang) },
                 { label: t('websiteLeads:field.deleteAfter'), value: formatDate(selected.deleteAfter) },
                 {

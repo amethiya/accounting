@@ -29,6 +29,7 @@ export const CHART_LOOKS: Record<DashboardChartKey, ChartLook> = {
   profitByMonth: { form: 'line', link: { to: '/reports/profit-and-loss', needs: PROFIT } },
   moneyInOut: { form: 'columns', colors: { moneyIn: 'success', moneyOut: 'danger' }, link: { to: '/reports/cash-flow', needs: PROFIT } },
   moneyDue: { form: 'columns', colors: { toReceive: 'success', toPay: 'danger' }, link: { to: '/outstanding/receivables', needs: ['reports.view', 'sales.view'] } },
+  cashPlan: { form: 'line', colors: { lowestBalance: 'chart1', limit: 'danger' }, link: { to: '/banking/cash-plan', needs: ['banking.view'] } },
   topCustomers: { form: 'bars', link: { to: '/reports/customer-summary', needs: REPORTS, withDates: true } },
   slowPayers: { form: 'bars', colors: { overdue: 'danger' }, link: { to: '/outstanding/receivables', needs: ['reports.view', 'sales.view'] } },
   gstByMonth: { form: 'columns', link: { to: '/gst', needs: ['gst.view'] } },

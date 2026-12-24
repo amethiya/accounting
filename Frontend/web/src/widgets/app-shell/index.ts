@@ -1,4 +1,5 @@
 export * from './AppShell.js';
+export { CrumbLink } from './CrumbLink.js';
 export { AppBreadcrumbs } from './AppBreadcrumbs.js';
 export { useBreadcrumbItems } from './useBreadcrumbItems.js';
 export { APPROVAL_PERMISSIONS, SUBMISSION_PERMISSIONS } from './navTree.js';

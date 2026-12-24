@@ -17,6 +17,7 @@ import {
   useItcMatch,
   useItcMatchSummary,
 } from '../../entities/gst/index.js';
+import { MakeDraftBills } from '../../features/make-draft-bills/index.js';
 import { UploadGstr2bDialog, UploadGstr2bPanel } from '../../features/upload-gstr2b/index.js';
 import { useDebouncedValue } from '../../shared/hooks/useDebouncedValue.js';
 import { htmlLang, useGstTranslation } from '../../shared/i18n/index.js';
@@ -203,6 +204,8 @@ export function Gstr2bPage() {
             )}
 
             {summary.isError ? <ApiErrorState error={summary.error} onRetry={() => void summary.refetch()} what={t('gst:itc.what')} /> : null}
+
+            {hasActive ? <MakeDraftBills key={period} period={period} periodLabel={periodLabel} waiting={summary.data?.counts.portal_only ?? 0} /> : null}
 
             {hasActive ? (
             <section className="flex flex-col gap-3" aria-labelledby="gstr2b-table">

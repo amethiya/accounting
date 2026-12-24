@@ -98,7 +98,18 @@ export async function getEmployee(ctx: ModuleCtx, id: string): Promise<EmployeeD
   const e = found(await repo.findEmployee(ctx, id, await today(ctx)));
   return { ...e, pay: (await repo.listPay(ctx, id)).map(({ employeeId: _e, ...p }) => p), slips: await repo.employeeSlips(ctx, id) };
 }
+/** Catches a mistyped year, and the same person added twice. Someone who left may be added again when they come back. */
+async function checkEmployee(ctx: ModuleCtx, body: EmployeeBody, id: string | null): Promise<void> {
+  const now = await today(ctx);
+  const latest = `${Number(now.slice(0, 4)) + 1}${now.slice(4)}`;
+  if (body.joinedOn < EARLIEST_JOINING || body.joinedOn > latest) throw fieldError('joinedOn', 'DATE_OUT_OF_RANGE');
+  if (body.leftOn && body.leftOn > latest) throw fieldError('leftOn', 'DATE_OUT_OF_RANGE');
+  if (body.pan && !body.leftOn && (await repo.panInUse(ctx, body.pan, id))) throw fieldError('pan', 'ALREADY_EXISTS');
+}
+const EARLIEST_JOINING = '1950-01-01';
+
 export async function createEmployee(ctx: ModuleCtx, body: EmployeeBody): Promise<EmployeeDetail> {
+  await checkEmployee(ctx, body, null);
   const code = body.code ?? (await nextCode(ctx, 'EMP'));
   const id = await uniqueName(code, () => insertRow(ctx, 'employees', { code, ...employeeColumns(body), created_by: ctx.actor.userId, ...changedBy(ctx) }));
   await auditModule(ctx, AUDIT_ACTIONS.EMPLOYEE_SAVED, 'employee', id, { code, name: body.name });
@@ -107,6 +118,7 @@ export async function createEmployee(ctx: ModuleCtx, body: EmployeeBody): Promis
 export async function updateEmployee(ctx: ModuleCtx, id: string, body: EmployeeUpdateBody): Promise<EmployeeDetail> {
   const current = found(await repo.findEmployee(ctx, id, await today(ctx)));
   assertRecordVersion(current.version, body.version);
+  await checkEmployee(ctx, body, id);
   const code = body.code ?? current.code;
   await uniqueName(code, () => updateRow(ctx, 'employees', id, { code, ...employeeColumns(body), ...changedBy(ctx) }));
   await auditModule(ctx, AUDIT_ACTIONS.EMPLOYEE_SAVED, 'employee', id, { code, name: body.name });

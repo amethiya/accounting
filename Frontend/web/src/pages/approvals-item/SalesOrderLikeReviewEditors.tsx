@@ -40,5 +40,6 @@ function SalesOrderLikeReviewEditor({ type, item, companyId, onSaved, onCancel }
 }
 
 export const QuotationReviewEditor = (props: ApprovalEditorProps) => <SalesOrderLikeReviewEditor type="quotation" {...props} />;
+export const ProformaReviewEditor = (props: ApprovalEditorProps) => <SalesOrderLikeReviewEditor type="proforma_invoice" {...props} />;
 export const SalesOrderReviewEditor = (props: ApprovalEditorProps) => <SalesOrderLikeReviewEditor type="sales_order" {...props} />;
 export const ChallanReviewEditor = (props: ApprovalEditorProps) => <SalesOrderLikeReviewEditor type="delivery_challan" {...props} />;

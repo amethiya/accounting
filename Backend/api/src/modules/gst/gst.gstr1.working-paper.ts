@@ -25,6 +25,7 @@ const SECTION_TITLE: Record<Gstr1Section, string> = {
   nil: 'Nil, exempt and non-GST (8)',
   hsn: 'HSN summary (12)',
   docs: 'Documents issued (13)',
+  eco: 'Sales through online shops (14)',
 };
 
 export const CHECK_TITLE: Record<ReadinessCode, string> = {
@@ -38,6 +39,8 @@ export const CHECK_TITLE: Record<ReadinessCode, string> = {
   late_credit_note: 'Credit note past the deadline (left out)',
   pending_documents: 'Documents still unposted in this period',
   pos_other_territory: 'Place of supply is Other Territory',
+  shop_gstin_missing: 'Online shop without its GSTIN (left out of Table 14)',
+  shop_number_missing: 'Online shop sale without an invoice number (not in Table 13)',
   advances_not_reported: 'Advances received (Table 11) are not reported',
 };
 
@@ -171,6 +174,15 @@ export function buildWorkingPaperSheets(input: WorkingPaperInput): TemplateSheet
       preamble: [...heading.slice(0, 2), SECTION_TITLE.docs],
       columns: [text('Nature of document', 28), text('Series', 20), text('From'), text('To'), { header: 'Total', kind: 'count' }, { header: 'Cancelled', kind: 'count' }, { header: 'Net issued', kind: 'count' }],
       rows: rows.docs.map((r) => ({ cells: [r.docType === 'invoice' ? 'Invoices for outward supply' : 'Credit Note', r.seriesKey, r.from, r.to, String(r.total), String(r.cancelled), String(r.netIssued)] })),
+    });
+  }
+
+  if (rows.eco.length > 0) {
+    sheets.push({
+      name: 'Online shops',
+      preamble: [...heading.slice(0, 2), SECTION_TITLE.eco, 'These sales are also in the tables above; they are not added again.'],
+      columns: [text('Shop', 28), text('GSTIN', 20), money('Net taxable value'), money('IGST'), money('CGST'), money('SGST / UTGST'), money('Cess')],
+      rows: rows.eco.map((r) => ({ cells: [r.shopName, r.shopGstin, r.taxable, r.igst, r.cgst, r.sgst, r.cess] })),
     });
   }
 

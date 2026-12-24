@@ -123,13 +123,19 @@
       "settings": "सेटिंग्स",
       "outstanding": "बकाया",
       "fixedAssets": "स्थायी संपत्तियाँ",
+      "smallSuppliers": "छोटे सप्लायर",
+      "cashPlan": "अगले 90 दिन",
+      "notices": "टैक्स नोटिस",
+      "practiceNotices": "टैक्स नोटिस",
       "loans": "लोन",
       "leads": "सेल्स लीड",
       "practiceGst": "GST स्थिति",
+      "practiceGstAnnual": "सालाना GST रिटर्न",
       "files": "फ़ाइलें",
       "yearEnd": "वर्ष समापन",
       "itrPack": "ITR वर्किंग पेपर",
       "practiceYearEnd": "वर्ष समापन की स्थिति",
+      "practiceFees": "मासिक फ़ीस",
       "practiceTasks": "कार्य",
       "tdsOverview": "यह तिमाही",
       "tdsParties": "पार्टियाँ और प्रकार",
@@ -149,7 +155,16 @@
       "counter": "दुकान बिलिंग",
       "foreignCurrency": "विदेशी मुद्रा",
       "papers": "कागज़ात",
-      "practicePapers": "ग्राहकों के कागज़ात"
+      "practicePapers": "ग्राहकों के कागज़ात",
+      "proformas": "प्रोफॉर्मा",
+      "agents": "एजेंट",
+      "signOffs": "आँकड़ों की मंज़ूरी",
+      "practiceSignOffs": "आँकड़ों की मंज़ूरी",
+      "tdsHeldBack": "ग्राहकों का काटा टैक्स",
+      "batches": "बैच और सीरियल नंबर",
+      "jobWork": "जॉब वर्क",
+      "importDocuments": "Excel से बिक्री और खरीद",
+      "onlineSales": "ऑनलाइन दुकान की बिक्री"
     },
     "followUpsDue_one": "{{count}} फॉलो-अप देय",
     "followUpsDue_other": "{{count}} फॉलो-अप देय",
@@ -160,7 +175,9 @@
     "papersNew_one": "{{count}} नया कागज़",
     "papersNew_other": "{{count}} नए कागज़ात",
     "papersResend_one": "{{count}} कागज़ फिर से भेजना है",
-    "papersResend_other": "{{count}} कागज़ात फिर से भेजने हैं"
+    "papersResend_other": "{{count}} कागज़ात फिर से भेजने हैं",
+    "signOffsWaiting_one": "{{count}} आँकड़े मंज़ूरी के लिए",
+    "signOffsWaiting_other": "{{count}} आँकड़े मंज़ूरी के लिए"
   },
   "sidebar": {
     "collapse": "Collapse",
@@ -211,7 +228,8 @@
     "openFor": "{{name}} का खाता मेनू",
     "actingVia": "{{name}} के रूप में कार्यरत",
     "allFeatures": "सभी फीचर",
-    "contactSupport": "सहायता से संपर्क करें"
+    "contactSupport": "सहायता से संपर्क करें",
+    "changePassword": "पासवर्ड बदलें"
   },
   "settings": {
     "title": "Settings",
@@ -230,6 +248,7 @@
       "audit": "ऑडिट लॉग",
       "approvals": "मंज़ूरी नियम",
       "billing": "प्लान और बिलिंग",
+      "refer": "रेफ़र करें और कमाएँ",
       "roles": "भूमिकाएँ"
     },
     "description": "आपकी कंपनी कैसे सेट अप है, यह सब यहाँ है।",
@@ -247,6 +266,7 @@
       "audit": "किसने क्या और कब बदला",
       "approvals": "राशि के अनुसार किसकी मंज़ूरी चाहिए",
       "billing": "आपका प्लान, इस्तेमाल और बिल",
+      "refer": "आपका कोड और बिल पर छूट",
       "roles": "हर भूमिका से लोग क्या कर सकते हैं"
     }
   },

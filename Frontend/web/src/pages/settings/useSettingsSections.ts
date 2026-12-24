@@ -1,8 +1,9 @@
 import { useCompanySettings } from '../../entities/company-settings/index.js';
+import { useReferral } from '../../entities/referral/index.js';
 import { useActingContext } from '../../shared/hooks/useActingContext.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 
-export type SettingsSectionKey = 'company' | 'users' | 'roles' | 'access' | 'documents' | 'printing' | 'review' | 'approvals' | 'numbering' | 'features' | 'inventory' | 'language' | 'billing' | 'audit';
+export type SettingsSectionKey = 'company' | 'users' | 'roles' | 'access' | 'documents' | 'printing' | 'review' | 'approvals' | 'numbering' | 'features' | 'inventory' | 'language' | 'billing' | 'refer' | 'audit';
 
 export interface SettingsSection {
   path: string;
@@ -25,6 +26,9 @@ export function useSettingsSections(): readonly SettingsSection[] {
   const hasFeatures = (settings.data?.features.length ?? 0) > 0;
   // T-1207 D6: the valuation section needs the inventory feature on (when the settings are readable, else the server decides).
   const inventoryOn = settings.data ? settings.data.features.some((f) => f.key === 'inventory' && f.enabled) : true;
+  // Only while the offer is open to this customer, or it still has something from it.
+  const referral = useReferral().query.data;
+  const hasReferral = referral !== undefined && (referral.available || referral.friends.length > 0 || Number(referral.earnedTotal) > 0);
   return [
     { path: '/settings/company', key: 'company', show: canCompany },
     { path: '/settings/users', key: 'users', show: canUsers && clientSide },
@@ -40,6 +44,7 @@ export function useSettingsSections(): readonly SettingsSection[] {
     { path: '/settings/language', key: 'language', show: canSettings },
     // A firm working in the client's books neither sees nor picks what the client pays for.
     { path: '/settings/billing', key: 'billing', show: canSettings && clientSide },
+    { path: '/settings/refer', key: 'refer', show: canSettings && clientSide && hasReferral },
     { path: '/settings/audit', key: 'audit', show: canAudit },
   ];
 }

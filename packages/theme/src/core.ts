@@ -5,4 +5,5 @@
  */
 export * from './brand.js';
 export * from './generateCssVars.js';
+export * from './palette.js';
 export * from './tokens/semantic.js';

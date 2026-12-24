@@ -9,7 +9,8 @@
     "godowns": "Godowns",
     "transfers": "Transfers",
     "adjustments": "Adjustments",
-    "reports": "Reports"
+    "reports": "Reports",
+    "batches": "Batches"
   },
   "disabled": {
     "title": "Inventory is turned off",
@@ -419,6 +420,62 @@
     "lowEmpty": {
       "title": "Nothing to reorder",
       "body": "No item is at or below its reorder level."
+    }
+  },
+  "batches": {
+    "back": "All batches",
+    "edit": "Correct details",
+    "editBody": "This corrects what was typed. The quantity changes only through bills and stock entries.",
+    "search": "Search by batch, serial number or item",
+    "emptyTitle": "Nothing here yet",
+    "emptyBody": "Set an item to keep track by batch or serial number. Its batches then come in with your purchases.",
+    "serialNumber": "Serial number",
+    "madeOn": "Made on",
+    "note": "Note",
+    "noneLeft": "None left in stock",
+    "history": "Where it came from and went",
+    "historyBody": "Useful when a batch has to be called back: every supplier and customer is listed.",
+    "historyEmpty": "No movement yet",
+    "assigned": "Given to stock already held",
+    "undone": "Undone",
+    "withoutBody": "Stock of items kept by batch or serial number that has none yet, for example what you held before turning this on.",
+    "withoutEmpty": "All stock has its batch or serial number",
+    "heldWithout": "In stock without one",
+    "soldWithout": "Went out without one",
+    "assign": {
+      "in": "{{quantity}} in {{store}} has no batch or serial number yet. Nothing moves in or out of stock.",
+      "out": "{{quantity}} left {{store}} without naming a batch or serial number. Choose which ones went."
+    },
+    "daysLeft_one": "{{count}} day left",
+    "daysLeft_other": "{{count}} days left",
+    "status": {
+      "ok": "Good",
+      "expiring": "Expiring soon",
+      "expired": "Expired"
+    },
+    "show": {
+      "in_stock": "In stock",
+      "expiring": "Expiring soon",
+      "expired": "Expired",
+      "all": "All",
+      "without": "Without a batch"
+    },
+    "card": {
+      "in_stock": "Batches in stock",
+      "expiring": "Expiring in {{days}} days",
+      "expired": "Expired, still in stock",
+      "without": "Items without a batch"
+    },
+    "col": {
+      "code": "Batch or serial number",
+      "left": "Left",
+      "status": "Status",
+      "store": "Godown",
+      "what": "What happened",
+      "date": "Date",
+      "document": "Document",
+      "in": "In",
+      "out": "Out"
     }
   }
 }

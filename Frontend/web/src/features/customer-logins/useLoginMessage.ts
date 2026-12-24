@@ -1,7 +1,7 @@
 import { PORTAL_PASSWORD_DAYS, mobileOf, whatsappUrl } from '@books/shared';
 import { useCallback } from 'react';
 
-import { useTheme } from '../../shared/hooks/useTheme.js';
+import { useBrandMeta, useTheme } from '../../shared/hooks/useTheme.js';
 import { useAppTranslation } from '../../shared/i18n/index.js';
 
 export interface SharedLogin {
@@ -15,12 +15,13 @@ export interface SharedLogin {
 export function useLoginMessage() {
   const { t } = useAppTranslation('portal');
   const productName = useTheme().name;
+  const { appUrl } = useBrandMeta();
   const messageOf = useCallback(
     ({ fullName, loginId, password }: SharedLogin) => {
-      const common = { fullName, loginId, productName, url: `${window.location.origin}/login` };
+      const common = { fullName, loginId, productName, url: `${appUrl ?? window.location.origin}/login` };
       return password === null ? t('logins.messageSamePassword', common) : t('logins.message', { ...common, password, days: PORTAL_PASSWORD_DAYS });
     },
-    [t, productName],
+    [t, productName, appUrl],
   );
   const whatsappOf = useCallback(
     (login: SharedLogin) => {

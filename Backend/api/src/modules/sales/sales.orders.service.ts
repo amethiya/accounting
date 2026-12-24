@@ -12,9 +12,9 @@ import * as reviewService from '../review/review.service.js';
 import * as settingsService from '../settings/settings.service.js';
 
 /**
- * T-1304: the edges for quotations, sales orders and delivery challans on top of the generic core:
+ * T-1304: the edges for quotations, proforma invoices, sales orders and delivery challans on top of the generic core:
  * issue (D2), challan stock (D4), quotation outcome (D6), close and reopen (D7) and void. These
- * three types post nothing to the books (no voucher is ever written here); only a challan writes
+ * types post nothing to the books (no voucher is ever written here); only a challan writes
  * stock, through `inventoryService.recordMovements`, the one writer of the stock ledger.
  */
 
@@ -29,6 +29,15 @@ export const QUOTATION_SPEC: SalesTypeSpec = {
   stock: null,
   creditLimit: false,
   reviewType: 'quotation',
+};
+
+/** A bill sent before the sale: numbered and issued like a quotation, never posted, and no stock leaves. */
+export const PROFORMA_SPEC: SalesTypeSpec = {
+  ...QUOTATION_SPEC,
+  docType: 'proforma_invoice',
+  seriesKey: SALES_SERIES_KEY.proforma_invoice,
+  feature: 'proforma_invoices',
+  reviewType: 'proforma_invoice',
 };
 
 export const SALES_ORDER_SPEC: SalesTypeSpec = {
@@ -58,14 +67,15 @@ export const CHALLAN_SPEC: SalesTypeSpec = {
   reviewType: 'delivery_challan',
 };
 
-export const ORDER_SPECS: Readonly<Record<'quotation' | 'sales_order' | 'delivery_challan', SalesTypeSpec>> = {
+export const ORDER_SPECS: Readonly<Record<'quotation' | 'proforma_invoice' | 'sales_order' | 'delivery_challan', SalesTypeSpec>> = {
   quotation: QUOTATION_SPEC,
+  proforma_invoice: PROFORMA_SPEC,
   sales_order: SALES_ORDER_SPEC,
   delivery_challan: CHALLAN_SPEC,
 };
 
 export function specOf(type: SalesDocType): SalesTypeSpec {
-  if (type === 'quotation' || type === 'sales_order' || type === 'delivery_challan') return ORDER_SPECS[type];
+  if (type in ORDER_SPECS) return ORDER_SPECS[type as keyof typeof ORDER_SPECS];
   throw new Error(`sales.orders: no order-like spec for "${type}".`);
 }
 
@@ -73,6 +83,7 @@ export function specOf(type: SalesDocType): SalesTypeSpec {
 inventoryService.registerStockSource('delivery_challan', {
   ownerModule: 'sales',
   documentNumbers: (client, companyId, ids) => repo.documentNumbers(client, companyId, 'delivery_challan', ids),
+  partyNames: repo.partyNames,
 });
 
 const SOURCE = (id: string) => ({ module: 'sales', type: 'delivery_challan', id });
@@ -115,11 +126,12 @@ export async function issue(ctx: SalesCtx, spec: SalesTypeSpec, id: string, body
   const assigned = await core.allocateNumber(ctx, spec, header, financialYear);
 
   // The stock warning comes from the movement itself below, so the preview's copy is dropped.
-  const warnings: SalesIssue[] = issues.warnings.filter((w) => w.code !== 'STOCK_GOES_NEGATIVE');
+  const warnings: SalesIssue[] = issues.warnings.filter((w) => !w.code.startsWith('STOCK_'));
   if (spec.stock && env.inventoryEnabled) {
     const movement = await core.stockLinesOf(ctx, spec, header, lines);
     if (movement.length > 0) {
       const recorded = await inventoryService.recordMovements(ctx, SOURCE(id), { date: header.date, lines: movement });
+      await repo.saveLineLots(ctx.client, ctx.companyId, recorded.lots);
       for (const w of recorded.warnings) warnings.push({ code: w.code, params: w.params });
     }
   }

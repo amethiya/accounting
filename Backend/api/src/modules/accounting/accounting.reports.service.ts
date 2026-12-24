@@ -67,7 +67,7 @@ export function toBalance(signed: Decimal): BalanceView {
   return { amount: signed.abs().toFixed(2), side: signed.isNegative() ? 'cr' : 'dr' };
 }
 
-function signedOpening(amount: string, drCr: 'dr' | 'cr'): Decimal {
+export function signedOpening(amount: string, drCr: 'dr' | 'cr'): Decimal {
   const value = new Decimal(amount);
   return drCr === 'dr' ? value : value.negated();
 }
@@ -887,7 +887,7 @@ export function groupInSubtree(groups: mastersService.ReportGroup[], groupId: st
 }
 
 /** T-2002 D6: the ledger the year-end close moves profit through; null until the first close. */
-async function appropriationLedgerId(ctx: AccountingCtx): Promise<string | null> {
+export async function appropriationLedgerId(ctx: AccountingCtx): Promise<string | null> {
   return (await peekLedgerDefaults(ctx, ['pnl_appropriation'])).pnl_appropriation?.id ?? null;
 }
 
@@ -1499,6 +1499,13 @@ export async function balanceSheet(ctx: AccountingCtx, query: BalanceSheetQuery)
     stock: { closing: fmtCols(closingCols), costMissingCount },
     balanced,
   };
+}
+
+/** Everything in the cash and bank ledgers (an overdraft counts against it) at the end of `asOf`. */
+export async function moneyBalanceAsOf(ctx: AccountingCtx, asOf: string): Promise<string> {
+  const ids = (await Promise.all([moneyLedgers(ctx, 'cash'), moneyLedgers(ctx, 'bank')])).flat().map((l) => l.id);
+  const balances = await ledgerBalancesAsOf(ctx, [...new Set(ids)], asOf);
+  return [...balances.values()].reduce((sum, v) => sum.plus(v), ZERO).toFixed(2);
 }
 
 /**

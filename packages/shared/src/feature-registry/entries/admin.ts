@@ -361,6 +361,46 @@ export const ADMIN_FEATURES: FeatureEntry[] = [
     },
   },
   {
+    id: 'admin.commercial.referrals',
+    portal: 'admin',
+    kind: 'screen',
+    category: 'commercial',
+    status: 'available',
+    route: '/plans/refer',
+    mode: 'any',
+    allOf: ['plans.view'],
+    text: {
+      en: {
+        title: 'Refer and earn',
+        description: 'Customers who bring in new customers get money off their bills.',
+        synonyms: ['referral', 'referral code', 'referral reward', 'refer a friend', 'invite customers', 'discount for referral', 'money off bills', 'promo code', 'decline referral'],
+        guide: {
+          steps: [
+            'Open Plans, then Refer and earn.',
+            'Tick Run the offer, enter what each side gets, and save.',
+            'See below who joined with whose code, and what the offer has cost.',
+            'Choose Decline if a referral is not genuine.',
+          ],
+          tips: ['New amounts apply only to people who join from now on.', 'An accounting firm sees its own code here instead of the rules.'],
+        },
+      },
+      hi: {
+        title: 'रेफ़र करें और कमाएँ',
+        description: 'नए ग्राहक लाने वाले ग्राहकों को बिल पर छूट मिलती है।',
+        synonyms: ['रेफ़रल', 'रेफ़रल कोड', 'रेफ़रल इनाम', 'ग्राहक बुलाएँ', 'बिल पर छूट', 'referral', 'refer a friend', 'promo code'],
+        guide: {
+          steps: [
+            'प्लान खोलें, फिर रेफ़र करें और कमाएँ।',
+            'ऑफ़र चालू करें पर निशान लगाएँ, दोनों की रकम डालें और सहेजें।',
+            'नीचे देखें कि कौन किसके कोड से जुड़ा और ऑफ़र पर कितना खर्च हुआ।',
+            'रेफ़रल सही न लगे तो अस्वीकार करें चुनें।',
+          ],
+          tips: ['नई रकम सिर्फ़ अब से जुड़ने वालों पर लागू होती है।', 'अकाउंटिंग फर्म को यहाँ नियमों की जगह अपना कोड दिखता है।'],
+        },
+      },
+    },
+  },
+  {
     id: 'admin.commercial.billing_settings',
     portal: 'admin',
     kind: 'screen',
@@ -440,6 +480,49 @@ export const ADMIN_FEATURES: FeatureEntry[] = [
             'ज़रूरत हो तो ऊपर नाम बदलें या निलंबित करें चुनें।',
           ],
           tips: ['पार्टनर के अपने लोग केवल अपनी फर्म देखते हैं।', 'निलंबित करने से कुछ भी मिटता नहीं है।'],
+        },
+      },
+    },
+  },
+  {
+    id: 'admin.brand.own_address',
+    portal: 'admin',
+    kind: 'action',
+    category: 'brand',
+    status: 'available',
+    route: '/partners?own-address=1',
+    mode: 'any',
+    allOf: ['company.view', 'branding.view'],
+    related: ['admin.commercial.partners', 'admin.brand.branding'],
+    text: {
+      en: {
+        title: 'Own web address',
+        description: "Let a firm's people and clients open the app at the firm's own address, such as books.sharma.in.",
+        synonyms: ['own domain', 'custom domain', 'own web address', 'firm website address', 'connect domain', 'DNS records', 'CNAME', 'white label domain', 'use my own domain'],
+        keywords: ['domain', 'url', 'TXT record', 'hosting'],
+        guide: {
+          steps: [
+            'Open Partners and click the firm.',
+            'Under Own web address, type the address and click Save address.',
+            'Copy the two records shown and add them where the domain was bought.',
+            'Come back later and click Check now. The address works once both records are found.',
+          ],
+          tips: ['New records can take a few hours to be visible.', 'The address the firm already has keeps working too.'],
+        },
+      },
+      hi: {
+        title: 'अपना वेब पता',
+        description: 'फर्म के लोग और क्लाइंट ऐप को फर्म के अपने पते पर खोल सकें, जैसे books.sharma.in।',
+        synonyms: ['अपना डोमेन', 'कस्टम डोमेन', 'अपना वेब पता', 'डोमेन जोड़ें', 'DNS रिकॉर्ड', 'own domain', 'custom domain'],
+        keywords: ['डोमेन', 'यूआरएल'],
+        guide: {
+          steps: [
+            'पार्टनर खोलें और फर्म पर क्लिक करें।',
+            'अपना वेब पता में पता लिखें और पता सहेजें पर क्लिक करें।',
+            'दिखाए गए दो रिकॉर्ड कॉपी करें और वहाँ जोड़ें जहाँ से डोमेन खरीदा था।',
+            'बाद में लौटकर अभी जाँचें पर क्लिक करें। दोनों रिकॉर्ड मिलते ही पता चलने लगता है।',
+          ],
+          tips: ['नए रिकॉर्ड दिखने में कुछ घंटे लग सकते हैं।', 'फर्म का पहले वाला पता भी चलता रहता है।'],
         },
       },
     },
@@ -927,6 +1010,46 @@ export const ADMIN_FEATURES: FeatureEntry[] = [
             'कवरेज टैब में देखें कि कितने फीचर हैं, कौन-से जल्द आ रहे हैं और किनके समानार्थी शब्द सबसे कम हैं।',
           ],
           tips: ['यूज़र-पोर्टल के रूट केवल टेक्स्ट में दिखते हैं; वे दूसरे पोर्टल के हैं।'],
+        },
+      },
+    },
+  },
+  {
+    id: 'admin.help.change_password',
+    portal: 'admin',
+    kind: 'action',
+    category: 'help',
+    status: 'available',
+    route: '/?change=password',
+    mode: 'any',
+    allOf: [],
+    text: {
+      en: {
+        title: 'Change password',
+        description: 'Set a new password for your own sign-in.',
+        synonyms: ['change password', 'new password', 'update password', 'reset my password', 'password settings', 'login password', 'security'],
+        guide: {
+          steps: [
+            'Open the menu with your name at the top right and choose Change password.',
+            'Type the password you use today.',
+            'Type the new password twice and press Change password.',
+            'Sign in again with the new password.',
+          ],
+          tips: ['Every phone and computer that was signed in is signed out.', 'If you forgot your password, use Forgot password on the sign-in page.'],
+        },
+      },
+      hi: {
+        title: 'अपना पासवर्ड बदलें',
+        description: 'अपने साइन-इन के लिए नया पासवर्ड रखें।',
+        synonyms: ['मेरा पासवर्ड', 'नया पासवर्ड', 'password badle', 'लॉगिन पासवर्ड', 'सुरक्षा'],
+        guide: {
+          steps: [
+            'ऊपर दाईं ओर अपने नाम वाला मेन्यू खोलें और पासवर्ड बदलें चुनें।',
+            'आज का पासवर्ड लिखें।',
+            'नया पासवर्ड दो बार लिखें और पासवर्ड बदलें दबाएँ।',
+            'नए पासवर्ड से फिर साइन इन करें।',
+          ],
+          tips: ['जो भी फोन या कंप्यूटर साइन इन था, वह साइन आउट हो जाएगा।', 'पासवर्ड भूल गए हों तो साइन-इन पेज पर पासवर्ड भूल गए चुनें।'],
         },
       },
     },

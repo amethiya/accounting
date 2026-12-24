@@ -122,13 +122,14 @@ export async function copyInvoice(id: string): Promise<SalesDocumentDetail> {
 
 // ------------------------------------------------------------------ quotations, orders, challans (T-1304 #1-#11)
 
-/** The three document types T-1312 adds to the invoice; they share one set of calls (T-1304 D1). */
-export type SalesOrderLikeType = 'quotation' | 'sales_order' | 'delivery_challan';
+/** The document types that are issued, not posted; they share one set of calls (T-1304 D1). */
+export type SalesOrderLikeType = 'quotation' | 'proforma_invoice' | 'sales_order' | 'delivery_challan';
 
 /** The URL segment of each sales document type: `/api/v1/sales/<segment>` and `/sales/<segment>` in the app. */
 export const SALES_SEGMENT = {
   sales_invoice: 'invoices',
   quotation: 'quotations',
+  proforma_invoice: 'proformas',
   sales_order: 'orders',
   delivery_challan: 'challans',
 } as const satisfies Partial<Record<SalesDocType, string>>;
@@ -139,7 +140,7 @@ const docPath = (type: SalesSegmentType, id?: string, action?: string): string =
 
 export type SalesDocumentListParams = SalesInvoiceListParams & { derivedStatus?: string | undefined };
 
-/** The body the entry form builds for any type: the invoice body, plus `validUntil` for a quotation. */
+/** The body the entry form builds for any type: the invoice body, plus `validUntil` for a quotation or a proforma. */
 export type SalesDocumentWriteBody = InvoiceWriteBody & { validUntil?: string | null };
 
 export async function listSalesDocuments(type: SalesSegmentType, params: SalesDocumentListParams, signal?: AbortSignal): Promise<Paginated<SalesDocumentSummary>> {

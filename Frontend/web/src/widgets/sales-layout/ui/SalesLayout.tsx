@@ -2,7 +2,7 @@ import { Plus, Receipt } from 'lucide-react';
 import { Link, Navigate, Outlet, useLocation } from 'react-router-dom';
 
 import { useIsHouseCompany } from '../../../entities/billing/index.js';
-import { CLIENT_FEES_PATH, CREDIT_NOTES_PATH, INVOICES_PATH, NEW_INVOICE_PATH, NEW_RECURRING_PATH, RECURRING_PATH, salesListPath, salesNewPath, useSalesDefaults } from '../../../entities/sales-document/index.js';
+import { AGENTS_PATH, CLIENT_FEES_PATH, CREDIT_NOTES_PATH, INVOICES_PATH, NEW_INVOICE_PATH, NEW_RECURRING_PATH, RECURRING_PATH, salesListPath, salesNewPath, useSalesDefaults } from '../../../entities/sales-document/index.js';
 import { useAppTranslation } from '../../../shared/i18n/index.js';
 import { usePageCopy } from '../../../shared/lib/page-copy.js';
 import { Button, Can, PageHeader, TabNav, TabNavItem } from '../../../shared/ui/index.js';
@@ -28,11 +28,13 @@ export function SalesLayout() {
     [
       { path: INVOICES_PATH, key: 'invoices', show: true, newPath: NEW_INVOICE_PATH, newKey: 'sales:list.new' },
       { path: salesListPath('quotation'), key: 'quotations', show: features?.quotations === true, newPath: salesNewPath('quotation'), newKey: 'sales:quotation.list.new' },
+      { path: salesListPath('proforma_invoice'), key: 'proformas', show: features?.proformaInvoices === true, newPath: salesNewPath('proforma_invoice'), newKey: 'sales:proforma.list.new' },
       { path: salesListPath('sales_order'), key: 'orders', show: features?.salesOrders === true, newPath: salesNewPath('sales_order'), newKey: 'sales:order.list.new' },
       { path: salesListPath('delivery_challan'), key: 'challans', show: features?.deliveryChallans === true, newPath: salesNewPath('delivery_challan'), newKey: 'sales:challan.list.new' },
       // A credit note starts from a posted invoice, so its tab offers "New invoice".
       { path: CREDIT_NOTES_PATH, key: 'creditNotes', show: true, newPath: NEW_INVOICE_PATH, newKey: 'sales:list.new' },
       { path: RECURRING_PATH, key: 'recurring', show: features?.recurringInvoices === true, newPath: NEW_RECURRING_PATH, newKey: 'sales:recurring.list.new' },
+      { path: AGENTS_PATH, key: 'agents', show: features?.salesAgents === true, newPath: `${AGENTS_PATH}?new=1`, newKey: 'sales:agents.add' },
       // Only a partner's own company bills its clients' plan fees (M43).
       { path: CLIENT_FEES_PATH, key: 'clientFees', show: isHouseCompany, newPath: NEW_INVOICE_PATH, newKey: 'sales:list.new' },
     ] as const

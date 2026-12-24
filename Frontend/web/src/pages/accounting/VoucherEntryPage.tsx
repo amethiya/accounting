@@ -47,7 +47,7 @@ export function VoucherEntryPage() {
     const type = isManualType(requested) ? requested : 'journal';
     return (
       <div className="flex flex-col gap-4">
-        <Link to="/accounting/vouchers" className={BACK_CLASS}>
+        <Link to="/accounting/vouchers" className={`${BACK_CLASS} max-md:hidden`}>
           <ArrowLeft aria-hidden="true" className="h-4 w-4" />
           {t('accounting:viewer.back')}
         </Link>
@@ -109,7 +109,7 @@ export function VoucherEntryPage() {
 
   return (
     <div className="flex flex-col gap-4">
-      <Link to={back} className={BACK_CLASS}>
+      <Link to={back} className={`${BACK_CLASS} max-md:hidden`}>
         <ArrowLeft aria-hidden="true" className="h-4 w-4" />
         {t('accounting:viewer.backToVoucher')}
       </Link>

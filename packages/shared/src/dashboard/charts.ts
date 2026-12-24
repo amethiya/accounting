@@ -13,6 +13,7 @@ export const BUSINESS_CHART_KEYS = [
   'profitByMonth',
   'moneyInOut',
   'moneyDue',
+  'cashPlan',
   'topCustomers',
   'slowPayers',
   'gstByMonth',

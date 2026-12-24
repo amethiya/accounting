@@ -27,6 +27,8 @@ export interface SettingsRow {
   printFooter: string | null;
   printWatermarkPendingReview: boolean;
   upiId: string | null;
+  /** The stored jsonb; `designOf` in the service reads it. */
+  printDesign: unknown;
   updatedAt: Date;
   updatedBy: string | null;
   updatedByName: string | null;

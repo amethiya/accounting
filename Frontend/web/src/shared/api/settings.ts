@@ -2,6 +2,7 @@ import {
   approvalRulesResponse,
   documentDefaultsResponse,
   numberSeriesSettingsView,
+  printPreviewResponse,
   settingsView,
 } from '@books/shared';
 import type {
@@ -9,6 +10,8 @@ import type {
   ApprovalRulesResponse,
   DocumentDefaultsResponse,
   NumberSeriesSettingsView,
+  PrintPreviewBody,
+  PrintPreviewResponse,
   PutDocumentDefaultsBody,
   PutFeaturesBody,
   PutGeneralBody,
@@ -87,6 +90,12 @@ export async function putYearSeries(
   return checked(numberSeriesSettingsView, raw, 'PUT number-series year');
 }
 
+/** A made-up invoice drawn with print choices that are not saved yet. */
+export async function previewPrint(body: PrintPreviewBody, signal?: AbortSignal): Promise<PrintPreviewResponse> {
+  const raw = await apiFetch<unknown>('/sales/print-preview', { method: 'POST', body, signal });
+  return checked(printPreviewResponse, raw, 'POST /sales/print-preview');
+}
+
 /** M20 approval rules. Every write answers with the whole list. */
 export async function getApprovalRules(signal?: AbortSignal): Promise<ApprovalRulesResponse> {
   const raw = await apiFetch<unknown>('/settings/approval-rules', { signal });
@@ -116,6 +125,7 @@ export const settingsKeys = {
   all: ['settings'] as const,
   company: (companyKey: string) => ['settings', companyKey] as const,
   main: (companyKey: string) => ['settings', companyKey, 'main'] as const,
+  printPreview: (companyKey: string, body: object) => ['settings', companyKey, 'print-preview', body] as const,
   documentDefaults: (companyKey: string) => ['settings', companyKey, 'document-defaults'] as const,
   approvalRules: (companyKey: string) => ['settings', companyKey, 'approval-rules'] as const,
   numberSeries: (companyKey: string) => ['settings', companyKey, 'number-series'] as const,

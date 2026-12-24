@@ -1,0 +1,21 @@
+# What never goes into an image: secrets, uploads, anything installed or built on the host.
+.git
+.github
+.claude
+**/.env
+**/.env.*
+**/node_modules
+**/dist
+**/dist-ssr
+**/*.tsbuildinfo
+**/__pycache__
+**/.venv
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+storage
+docs
+knowledge-base
+Backend/api/tests
+Backend/parser/tests
+Frontend/mobile

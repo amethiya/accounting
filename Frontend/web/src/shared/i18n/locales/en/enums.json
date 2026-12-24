@@ -204,7 +204,8 @@
     "stock_adjustment": "Stock adjustments",
     "receipt": "Receipts",
     "payment": "Payments",
-    "contra": "Contra entries"
+    "contra": "Contra entries",
+    "proforma_invoice": "Proforma invoices"
   },
   "companyFeature": {
     "quotations": "Quotations",
@@ -224,7 +225,11 @@
     "procurement": "Procurement",
     "manufacturing": "Manufacturing",
     "pos": "Shop billing (POS)",
-    "multi_currency": "Foreign currency"
+    "multi_currency": "Foreign currency",
+    "proforma_invoices": "Proforma invoices",
+    "sales_agents": "Agents and brokers",
+    "stock_batches": "Batches, expiry dates and serial numbers",
+    "job_work": "Job work"
   },
   "paperSize": {
     "a4": "A4",
@@ -332,6 +337,12 @@
       "pending": "Not invoiced",
       "partial": "Partly invoiced",
       "invoiced": "Invoiced"
+    },
+    "proforma_invoice": {
+      "open": "Open",
+      "partial": "Partly invoiced",
+      "invoiced": "Invoiced",
+      "expired": "Expired"
     }
   },
   "salesDocStatus": {
@@ -486,7 +497,9 @@
     "late_credit_note": "Late credit note",
     "pending_documents": "Documents not yet posted",
     "pos_other_territory": "Supply to other territory",
-    "advances_not_reported": "Advances not reported"
+    "advances_not_reported": "Advances not reported",
+    "shop_gstin_missing": "Online shop has no GSTIN",
+    "shop_number_missing": "Shop sales without an invoice number"
   },
   "gstReadinessSeverity": {
     "error": "Errors",
@@ -502,7 +515,8 @@
     "exp": "Exports",
     "nil": "Nil, exempt, non-GST",
     "hsn": "HSN summary",
-    "docs": "Documents issued"
+    "docs": "Documents issued",
+    "eco": "Online shops"
   },
   "gstUqcSource": {
     "mapping": "Mapped",

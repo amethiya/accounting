@@ -664,7 +664,8 @@
         "body": {
           "quotation": "Approving issues the quotation and gives it its number. Nothing is posted to the books and no stock moves.",
           "sales_order": "Approving issues the order and gives it its number. Nothing is posted to the books and no stock moves.",
-          "purchase_order": "Approving issues the purchase order and gives it its number. Nothing is posted to the books and no stock moves."
+          "purchase_order": "Approving issues the purchase order and gives it its number. Nothing is posted to the books and no stock moves.",
+          "proforma_invoice": "Approving issues the proforma invoice and gives it its number. Nothing is posted to the books and no stock moves."
         }
       }
     },
@@ -777,6 +778,7 @@
     "BANKING_ON_ACCOUNT": "{{amount}} is not allocated to any bill. It stays on account with this party.",
     "BANKING_ALLOCATION_EXCEEDS_BALANCE": "An allocation to {{targetNumber}} is more than the balance still open on it ({{balance}}).",
     "BANKING_ALLOCATION_PENDING_ELSEWHERE": "Another unposted receipt or payment already allocates {{amount}} to one of these documents.",
+    "BANKING_CASH_RECEIPT_LARGE": "{{amount}} received in cash from one person on one day. Check the income tax limit on cash.",
     "BANKING_CHEQUE_DUPLICATE": "A cheque with this number from this party is already recorded ({{number}}).",
     "BANKING_CHEQUE_NUMBER_USED": "Cheque number {{number}} is already used on this bank account."
   },
@@ -1009,6 +1011,7 @@
     "BANKING_ON_ACCOUNT": "Amount left on account",
     "BANKING_ALLOCATION_EXCEEDS_BALANCE": "Allocation is more than the open balance",
     "BANKING_ALLOCATION_PENDING_ELSEWHERE": "Already allocated on another unposted entry",
+    "BANKING_CASH_RECEIPT_LARGE": "Large cash receipt",
     "BANKING_CHEQUE_DUPLICATE": "Cheque already recorded",
     "BANKING_CHEQUE_NUMBER_USED": "Cheque number already used"
   },
@@ -1023,5 +1026,48 @@
     "openDocument": "Open document",
     "what": "this submission",
     "close": "Close"
+  },
+  "proforma_invoice": {
+    "field": {
+      "number": "Proforma invoice number",
+      "date": "Proforma invoice date",
+      "customer": "Customer",
+      "placeOfSupply": "Place of supply",
+      "pricesIncludeTax": "Prices include tax",
+      "customerReference": "Customer reference",
+      "notes": "Notes",
+      "validUntil": "Valid until"
+    },
+    "table": {
+      "lines": "Items"
+    },
+    "column": {
+      "item": "Item",
+      "hsn": "HSN/SAC",
+      "quantity": "Quantity",
+      "unit": "Unit",
+      "rate": "Rate",
+      "discount": "Discount",
+      "taxable": "Taxable value",
+      "gstRate": "GST rate (%)",
+      "tax": "GST",
+      "cess": "Cess",
+      "total": "Line total"
+    },
+    "total": {
+      "taxable": "Taxable value",
+      "cgst": "CGST",
+      "sgst": "SGST",
+      "utgst": "UTGST",
+      "igst": "IGST",
+      "cess": "Cess",
+      "roundOff": "Round off",
+      "grandTotal": "Total"
+    }
+  },
+  "common": {
+    "column": {
+      "lots": "Batches or serial numbers"
+    }
   }
 }

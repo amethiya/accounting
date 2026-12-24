@@ -1,4 +1,6 @@
-import type { ImportGroupKey, ImportVoucherType, LedgerNature } from '@books/shared';
+import type { CreateItemBody, CreatePartyBody, ImportGroupKey, ImportVoucherType, LedgerNature, UpdatePartyBody } from '@books/shared';
+
+import type { NewShopDocument } from '../online-sales/online-sales.service.js';
 
 /**
  * M15: what every reader (Tally XML, spreadsheet) turns a file into. Names are kept as written (trimmed); amounts are
@@ -138,4 +140,59 @@ export interface EntryPayload {
   lines: Array<{ account: string; debit: string; credit: string }>;
   stock: Array<{ item: string; direction: 'in' | 'out'; quantity: string; value: string }>;
 }
-export type RowPayload = GroupPayload | AccountPayload | ItemPayload | EntryPayload;
+
+// ------------------------------------------------- sales and purchases (K3)
+
+/** A customer or supplier the invoices and bills need: made, or changed so it can be used. Found again by `key`. */
+export interface PartyPayload {
+  kind: 'party';
+  key: string;
+  create: CreatePartyBody | null;
+  update: UpdatePartyBody | null;
+}
+export interface NewItemPayload {
+  kind: 'new_item';
+  key: string;
+  create: CreateItemBody;
+}
+export interface DocumentLinePayload {
+  /** The app's item, or the key of one this import makes. */
+  itemId: string | null;
+  itemKey: string;
+  itemName: string;
+  description: string | null;
+  hsn: string | null;
+  quantity: string;
+  rate: string;
+  discount: { kind: 'percent' | 'amount'; value: string } | null;
+  taxRateId: string;
+  gstRate: string;
+  taxable: string;
+  tax: string;
+  reverseCharge: boolean;
+}
+export interface DocumentPayload {
+  kind: 'document';
+  side: 'sales' | 'purchases';
+  /** The app's party, or the key of one this import makes. */
+  partyId: string | null;
+  partyKey: string;
+  date: string;
+  number: string | null;
+  /** Sales with a number of their own: the series it belongs to and its place there. */
+  series: { key: string; seq: number } | null;
+  placeOfSupply: string;
+  dueDate: string | null;
+  reference: string | null;
+  notes: string | null;
+  /** Null = as the company's settings say. */
+  roundOff: boolean | null;
+  /** The total printed in the sheet. */
+  sheetTotal: string | null;
+  lines: DocumentLinePayload[];
+}
+/** One invoice, return or cancelled number of an online shop (K15), as the shop issued it. */
+export interface ShopDocumentPayload extends NewShopDocument {
+  kind: 'shop_document';
+}
+export type RowPayload = GroupPayload | AccountPayload | ItemPayload | EntryPayload | PartyPayload | NewItemPayload | DocumentPayload | ShopDocumentPayload;

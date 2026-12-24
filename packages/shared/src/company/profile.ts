@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { gstinShape, panShape, stateCodeShape } from '../masters/parties.js';
+import { gstinShape, panShape, phoneShape, pincodeShape, stateCodeShape } from '../masters/parties.js';
 import { VALIDATION_CODES } from '../validation-codes.js';
 
 /**
@@ -14,8 +14,6 @@ import { VALIDATION_CODES } from '../validation-codes.js';
 export const companyEntityType = z.enum(['proprietorship', 'partnership', 'llp', 'private_limited', 'public_limited']);
 export type CompanyEntityType = z.infer<typeof companyEntityType>;
 
-export const pincodeShape = z.string().trim().regex(/^[1-9][0-9]{5}$/, VALIDATION_CODES.PINCODE_INVALID);
-export const phoneShape = z.string().trim().regex(/^\+?[0-9]{10,15}$/, VALIDATION_CODES.PHONE_INVALID);
 const emailShape = z.string().trim().max(254).email(VALIDATION_CODES.EMAIL_INVALID);
 const textShape = z.string().trim().min(1).max(200);
 
@@ -92,6 +90,8 @@ export const updateCompanyProfileBody = z
     financialYearStartMonth: z.number().int().min(1).max(12),
     currency: z.literal('INR').optional(),
     entityType: companyEntityType.nullable().optional(),
+    /** The person said yes to changing the state although bills are posted (`COMPANY_STATE_CHANGE_UNCONFIRMED`). */
+    confirmStateChange: z.boolean().optional(),
   })
   .strict();
 export type UpdateCompanyProfileBody = z.infer<typeof updateCompanyProfileBody>;

@@ -27,7 +27,7 @@ const TONES = {
     discarded: 'neutral',
     voided: 'danger',
   },
-  // Outcome / fulfilment word of a quotation, order or challan (T-1312 derived status).
+  // Outcome / fulfilment word of a quotation, proforma, order or challan (T-1312 derived status).
   salesDerived: {
     open: 'info',
     accepted: 'success',

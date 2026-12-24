@@ -32,7 +32,7 @@ export const findPartyNamed = (db: Db, name: string) =>
 export const listItems = (db: Db, search: string | undefined) =>
   many<PosItem & { exact: boolean }>(
     db,
-    `SELECT i.id, i.name, i.code, i.unit, trim_scale(i.sale_rate)::text AS rate, trim_scale(r.rate)::text AS "taxRate", COALESCE(lower(i.code) = lower($3), false) AS exact
+    `SELECT i.id, i.name, i.code, i.unit, trim_scale(i.sale_rate)::text AS rate, trim_scale(r.rate)::text AS "taxRate", i.tracking, COALESCE(lower(i.code) = lower($3), false) AS exact
        FROM items i LEFT JOIN tax_rates r ON r.company_id = i.company_id AND r.id = i.tax_rate_id
       WHERE i.company_id = $1 AND i.status = 'active' AND ($2::text IS NULL OR i.name ILIKE $2 OR i.code ILIKE $2)
       ORDER BY exact DESC, i.name LIMIT 24`,

@@ -1,15 +1,19 @@
-import type { CreateTdsDepositBody, CreateTdsEntryBody, SetTdsChallanBody, SetTdsPartySectionBody } from '@books/shared';
+import type { CreateTdsDepositBody, CreateTdsEntryBody, CreateTdsHeldBody, SetTdsChallanBody, SetTdsHeldProofBody, SetTdsPartySectionBody } from '@books/shared';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 import {
   cancelTdsDeposit,
   cancelTdsEntry,
+  cancelTdsHeld,
   createTdsDeposit,
   createTdsEntry,
+  createTdsHeld,
   excludeTdsDocument,
   includeTdsDocument,
   matchTdsEntry,
+  matchTdsHeld,
   putTdsChallan,
+  putTdsHeldProof,
   putTdsPartySection,
   putTdsSettings,
 } from '../../../shared/api/tds.js';
@@ -30,3 +34,7 @@ export const useCancelTdsEntry = () => useTdsMutation((v: { id: string; reason: 
 export const useCreateTdsDeposit = () => useTdsMutation((body: CreateTdsDepositBody) => createTdsDeposit(body));
 export const useSetTdsChallan = () => useTdsMutation((v: { id: string; body: SetTdsChallanBody }) => putTdsChallan(v.id, v.body));
 export const useCancelTdsDeposit = () => useTdsMutation((v: { id: string; reason: string }) => cancelTdsDeposit(v.id, v.reason));
+export const useCreateTdsHeld = () => useTdsMutation((body: CreateTdsHeldBody) => createTdsHeld(body));
+export const useSetTdsHeldProof = () => useTdsMutation((v: { id: string; body: SetTdsHeldProofBody }) => putTdsHeldProof(v.id, v.body));
+export const useMatchTdsHeld = () => useTdsMutation((id: string) => matchTdsHeld(id));
+export const useCancelTdsHeld = () => useTdsMutation((v: { id: string; reason: string }) => cancelTdsHeld(v.id, v.reason));

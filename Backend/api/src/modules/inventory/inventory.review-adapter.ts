@@ -2,6 +2,7 @@ import type { InventoryDocType, ReviewSnapshot } from '@books/shared';
 
 import * as docRepo from './inventory.documents.repository.js';
 import { discardDocument, loadDoc, postDocument, validateDocument, type AdjustmentDoc, type StockDoc, type TransferDoc } from './inventory.documents.service.js';
+import { lotsLabel } from './inventory.lots.rules.js';
 import * as repo from './inventory.repository.js';
 import type { InventoryCtx } from './inventory.types.js';
 import { AppError } from '../../common/errors.js';
@@ -40,6 +41,9 @@ async function itemLabels(ctx: ReviewCtx, ids: string[]): Promise<Map<string, st
   return new Map(rows.map((i) => [i.id, i.unit ? `${i.name} (${i.unit})` : i.name]));
 }
 
+/** Only when used, so a company without batches never sees an empty column. */
+const lotsColumn = (lines: StockDoc['lines']) => (lines.some((l) => l.lots.length > 0) ? [{ key: 'lots', labelKey: 'review.common.column.lots', kind: 'text' as const }] : []);
+
 const ref = (n: Named | null) => ({ value: n?.id ?? null, display: n?.name ?? null });
 
 function transferSnapshot(header: docRepo.HeaderRow, doc: TransferDoc, godowns: Map<string, string>, items: Map<string, string>): ReviewSnapshot {
@@ -61,6 +65,7 @@ function transferSnapshot(header: docRepo.HeaderRow, doc: TransferDoc, godowns: 
         columns: [
           { key: 'item', labelKey: `${L}.column.item`, kind: 'ref' },
           { key: 'quantity', labelKey: `${L}.column.quantity`, kind: 'number' },
+          ...lotsColumn(doc.lines),
           { key: 'narration', labelKey: `${L}.column.narration`, kind: 'text' },
         ],
         rows: doc.lines.map((l, i) => ({
@@ -68,6 +73,7 @@ function transferSnapshot(header: docRepo.HeaderRow, doc: TransferDoc, godowns: 
           cells: {
             item: { value: l.itemId, display: items.get(l.itemId) ?? null },
             quantity: { value: l.quantity, display: null },
+            ...(l.lots.length > 0 ? { lots: { value: lotsLabel(l.lots), display: null } } : {}),
             narration: { value: l.narration, display: null },
           },
         })),
@@ -96,6 +102,7 @@ function adjustmentSnapshot(header: docRepo.HeaderRow, doc: AdjustmentDoc, godow
           { key: 'direction', labelKey: `${L}.column.direction`, kind: 'enum' },
           { key: 'quantity', labelKey: `${L}.column.quantity`, kind: 'number' },
           { key: 'reason', labelKey: `${L}.column.reason`, kind: 'enum' },
+          ...lotsColumn(doc.lines),
           { key: 'narration', labelKey: `${L}.column.narration`, kind: 'text' },
         ],
         // No unit cost here (D2): the same snapshot reaches every viewer.
@@ -107,6 +114,7 @@ function adjustmentSnapshot(header: docRepo.HeaderRow, doc: AdjustmentDoc, godow
             direction: { value: l.direction, display: null },
             quantity: { value: l.quantity, display: null },
             reason: { value: l.reason, display: null },
+            ...(l.lots.length > 0 ? { lots: { value: lotsLabel(l.lots), display: null } } : {}),
             narration: { value: l.narration, display: null },
           },
         })),
@@ -158,7 +166,8 @@ function makeAdapter(type: InventoryDocType): ReviewAdapter {
     async validate(ctx, documentId) {
       const { doc } = await loadDocFor(ctx, documentId, false);
       try {
-        const { warnings } = await validateDocument(inventoryCtx(ctx), doc, documentId);
+        const { warnings, lotError } = await validateDocument(inventoryCtx(ctx), doc, documentId);
+        if (lotError) throw lotError;
         return { blocking: [], warnings: warnings.map((w) => ({ code: w.code, params: w.params })) };
       } catch (err) {
         if (!(err instanceof AppError)) throw err;

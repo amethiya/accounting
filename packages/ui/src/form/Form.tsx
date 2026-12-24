@@ -70,6 +70,9 @@ export interface FormProps<V extends object, B> {
   /** Fills in other values when one changes: gets the change, answers the change to make. */
   derive?: ((patch: Partial<V>, values: V) => Partial<V>) | undefined;
 
+  /** Told the values when the form opens and after every change, for something drawn beside the form, such as a preview. */
+  onValuesChange?: ((values: V) => void) | undefined;
+
   columns?: 1 | 2 | 3 | undefined;
   submitLabel?: Dynamic<string, V> | undefined;
   /** 'danger' turns the save button red, for something that cannot be taken back. */
@@ -103,6 +106,7 @@ export function Form<V extends object, B = RequestBody>({
   onSubmit,
   onCancel,
   derive,
+  onValuesChange,
   columns = 2,
   submitLabel,
   submitVariant = 'primary',
@@ -211,6 +215,12 @@ export function Form<V extends object, B = RequestBody>({
     // Only a refused submit moves the cursor; typing must not.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [refusals]);
+
+  useEffect(() => {
+    onValuesChange?.(values);
+    // Only new values count, not a new function from the parent.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [values]);
 
   const tools: FormTools<V> = { values, set, errorOf, cancel: requestCancel, busy, dirty: changed.length > 0 };
 

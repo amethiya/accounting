@@ -1,6 +1,7 @@
-import type { AdjustmentBody, AdjustmentDetail, StockAdjustmentReason, StockDirection, TransferBody, TransferDetail } from '@books/shared';
+import type { AdjustmentBody, AdjustmentDetail, LotPick, StockAdjustmentReason, StockDirection, TransferBody, TransferDetail } from '@books/shared';
 
 import { encodeFieldIssue } from '../../../shared/i18n/index.js';
+import { lotsBody, lotsFromView } from '../../../shared/lib/lots.js';
 import { sumMoney } from '../../../shared/lib/money.js';
 import { formatQuantity } from '../../../shared/lib/quantity.js';
 
@@ -16,6 +17,7 @@ export interface TransferLineState {
   key: string;
   item: StockItemRef | null;
   quantity: string;
+  lots: LotPick[];
   narration: string;
 }
 
@@ -26,6 +28,7 @@ export interface AdjustmentLineState {
   godownId: string;
   direction: StockDirection;
   quantity: string;
+  lots: LotPick[];
   /** `in` lines only, and only where values are visible. Empty = "current cost". */
   unitCost: string;
   reason: StockAdjustmentReason;
@@ -35,7 +38,7 @@ export interface AdjustmentLineState {
 let counter = 0;
 const nextKey = (): string => `l${Date.now().toString(36)}${(counter += 1)}`;
 
-export const newTransferLine = (): TransferLineState => ({ key: nextKey(), item: null, quantity: '', narration: '' });
+export const newTransferLine = (): TransferLineState => ({ key: nextKey(), item: null, quantity: '', lots: [], narration: '' });
 
 export const newAdjustmentLine = (godownId = '', direction: StockDirection = 'out', reason: StockAdjustmentReason = 'shortage'): AdjustmentLineState => ({
   key: nextKey(),
@@ -43,13 +46,14 @@ export const newAdjustmentLine = (godownId = '', direction: StockDirection = 'ou
   godownId,
   direction,
   quantity: '',
+  lots: [],
   unitCost: '',
   reason,
   narration: '',
 });
 
 export function transferLinesFromDetail(doc: TransferDetail): TransferLineState[] {
-  return doc.lines.map((l) => ({ key: nextKey(), item: l.item, quantity: l.quantity, narration: l.narration ?? '' }));
+  return doc.lines.map((l) => ({ key: nextKey(), item: l.item, quantity: l.quantity, lots: lotsFromView(l.lots), narration: l.narration ?? '' }));
 }
 
 export function adjustmentLinesFromDetail(doc: AdjustmentDetail): AdjustmentLineState[] {
@@ -59,6 +63,7 @@ export function adjustmentLinesFromDetail(doc: AdjustmentDetail): AdjustmentLine
     godownId: l.godown.id,
     direction: l.direction,
     quantity: l.quantity,
+    lots: lotsFromView(l.lots),
     unitCost: l.unitCost ?? '',
     reason: l.reason,
     narration: l.narration ?? '',
@@ -121,7 +126,7 @@ export function validateTransfer(draft: TransferDraft): { body: TransferBody | n
       fromGodownId: draft.fromGodownId,
       toGodownId: draft.toGodownId,
       narration: draft.narration.trim() || null,
-      lines: lines.map((l) => ({ itemId: (l.item as StockItemRef).id, quantity: l.quantity.trim(), narration: l.narration.trim() || null })),
+      lines: lines.map((l) => ({ itemId: (l.item as StockItemRef).id, quantity: l.quantity.trim(), ...lotsBody(l.lots), narration: l.narration.trim() || null })),
     },
   };
 }
@@ -152,6 +157,7 @@ export function validateAdjustment(draft: AdjustmentDraft): { body: AdjustmentBo
         ...(draft.multiGodown && l.godownId ? { godownId: l.godownId } : {}),
         direction: l.direction,
         quantity: l.quantity.trim(),
+        ...lotsBody(l.lots),
         // A cost travels only from a caller who can see values, only on `in` lines, and only when typed (blank = current cost).
         ...(draft.withCost && l.direction === 'in' && l.unitCost.trim() !== '' ? { unitCost: l.unitCost.trim() } : {}),
         reason: l.reason,

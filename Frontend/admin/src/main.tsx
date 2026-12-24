@@ -4,6 +4,7 @@ import { createRoot } from 'react-dom/client';
 
 import { I18nFailure } from './app/I18nFailure.js';
 import { AuthProvider } from './app/providers/AuthProvider.js';
+import { ContextBrandSync } from './app/providers/ContextBrandSync.js';
 import { I18nProvider } from './app/providers/I18nProvider.js';
 import { QueryProvider } from './app/providers/QueryProvider.js';
 import { ThemeProvider } from './app/providers/ThemeProvider.js';
@@ -62,6 +63,7 @@ initI18n({ brand: installed.brand })
           <I18nProvider>
             <QueryProvider>
               <AuthProvider>
+                <ContextBrandSync />
                 {/* A namespace not preloaded (auth, dashboard) suspends here on first use. */}
                 <Suspense fallback={null}>
                   <AppRouter />

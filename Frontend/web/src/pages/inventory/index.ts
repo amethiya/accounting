@@ -1,5 +1,7 @@
 export * from './AdjustmentPage.js';
 export * from './AdjustmentsPage.js';
+export * from './BatchPage.js';
+export * from './BatchesPage.js';
 export * from './GodownsPage.js';
 export * from './InventoryLayout.js';
 export * from './ItemLedgerPage.js';

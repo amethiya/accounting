@@ -4,6 +4,7 @@ import type { Client } from 'pg';
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
+import { accountNumberFor } from './helpers/account-number.js';
 import { loadDemoIds, type DemoIds } from './helpers/t0209-fixtures.js';
 import { loginAs } from './helpers/t0301-fixtures.js';
 // See helpers/live-env.ts's doc comment.
@@ -234,7 +235,7 @@ describe('T-0301 AC 7 — one audit row per mutation, correct action/entityType/
     // accountNumber derived from TAG — bank_accounts is unique on
     // (company_id, account_number, ifsc); a fixed literal would 409 on this
     // real, never-truncated local dev database's second run of this suite.
-    const res = await post('/api/v1/masters/bank-accounts', { name: `${TAG} Audit Bank`, accountNumber: `ACCT-${TAG}`, ifsc: 'ABCD0123456' });
+    const res = await post('/api/v1/masters/bank-accounts', { name: `${TAG} Audit Bank`, accountNumber: accountNumberFor(TAG), ifsc: 'ABCD0123456' });
     expect(res.status).toBe(201);
 
     const bankRows = await auditRowsFor('bank_account', res.body.id, AUDIT_ACTIONS.MASTER_CREATED);
@@ -389,7 +390,7 @@ describe('T-0301 AC 7 — update and status-change audit coverage, remaining sev
   it('PATCH /masters/bank-accounts/:id writes MASTER_UPDATED', async () => {
     const created = await post('/api/v1/masters/bank-accounts', {
       name: `${TAG} AC7 Bank Update`,
-      accountNumber: `ACCT-U-${TAG}`,
+      accountNumber: accountNumberFor(`U-${TAG}`),
       ifsc: 'ABCD0123456',
     });
     expect(created.status).toBe(201);
@@ -406,7 +407,7 @@ describe('T-0301 AC 7 — update and status-change audit coverage, remaining sev
   it('PATCH /masters/bank-accounts/:id/status writes MASTER_STATUS_CHANGED', async () => {
     const created = await post('/api/v1/masters/bank-accounts', {
       name: `${TAG} AC7 Bank Status`,
-      accountNumber: `ACCT-S-${TAG}`,
+      accountNumber: accountNumberFor(`S-${TAG}`),
       ifsc: 'ABCD0123456',
     });
     expect(created.status).toBe(201);

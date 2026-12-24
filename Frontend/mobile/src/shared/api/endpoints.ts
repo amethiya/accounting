@@ -2,6 +2,7 @@ import type {
   BusinessAlertsView,
   BusinessSummaryView,
   CompanyWithVia,
+  CurrentBrand,
   DiscoveredCompany,
   ExpenseReceiptListResponse,
   ExpenseReceiptResponse,
@@ -48,6 +49,9 @@ export const listCompanies = (search: string, page: number, signal?: AbortSignal
 export const openCompany = (id: string) => api<CompanyWithVia>(`/companies/${id}/switch`, { method: 'POST', workspace: null });
 export const getCompany = (id: string, signal?: AbortSignal) => api<CompanyWithVia>(`/companies/${id}`, { workspace: { kind: 'company', id }, ...(signal ? { signal } : {}) });
 export const myPermissions = (signal?: AbortSignal) => api<MyPermissionsResponse>('/me/permissions', signal ? { signal } : {});
+
+/** The brand of the open firm or company: the firm's own, or the platform's. */
+export const getCurrentBrand = () => api<CurrentBrand>('/branding/current');
 
 // --------------------------------------------------------------------- home
 

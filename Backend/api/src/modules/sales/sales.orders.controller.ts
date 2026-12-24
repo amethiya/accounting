@@ -25,6 +25,7 @@ interface IdParams {
 /** D2: who may issue directly. Quotations and orders need `sales.create` (Q-SAL-14 A); a challan moves stock, so `sales.approve` (Q-SAL-13 A). */
 const ISSUE_KEY: Readonly<Record<string, PermissionKey>> = {
   quotation: 'sales.create',
+  proforma_invoice: 'sales.create',
   sales_order: 'sales.create',
   delivery_challan: 'sales.approve',
 };
@@ -79,6 +80,7 @@ export function makeOrdersController(spec: SalesTypeSpec) {
 }
 
 export const quotationController = makeOrdersController(orders.QUOTATION_SPEC);
+export const proformaController = makeOrdersController(orders.PROFORMA_SPEC);
 export const orderController = makeOrdersController(orders.SALES_ORDER_SPEC);
 export const challanController = makeOrdersController(orders.CHALLAN_SPEC);
 
@@ -109,7 +111,7 @@ export async function reopenOrder(request: FastifyRequest, reply: FastifyReply):
 export async function convert(request: FastifyRequest, reply: FastifyReply): Promise<void> {
   const ctx = await salesCtxOf(request);
   const result = await conversions.convert(ctx, request.body as ConversionBody);
-  const spec = result.targetType === 'sales_order' ? orders.SALES_ORDER_SPEC : result.targetType === 'delivery_challan' ? orders.CHALLAN_SPEC : INVOICE_SPEC;
+  const spec = result.targetType === 'sales_invoice' ? INVOICE_SPEC : orders.specOf(result.targetType);
   const document = await core.getDetail(ctx, spec, result.id);
   await reply.status(HTTP_STATUS.CREATED).send({ document, warnings: [...result.warnings, ...document.issues.warnings] });
 }

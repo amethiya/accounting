@@ -23,7 +23,7 @@ const offer: PlanOffer = {
 const bill: BillingInvoiceView = {
   id: id(30), number: 'SUB-000007', subscriptionId: id(3), subject: { type: 'company', id: COMPANY, name: 'Acme' }, planName: 'Solo', billingCycle: 'month', kind: 'period', status: 'open',
   issuedOn: '2026-12-01', dueOn: '2999-12-08', periodStart: '2026-12-01', periodEnd: '2026-12-31', basePrice: '500.00', pricePerClient: '0.00', clientCount: 0, subtotal: '500.00',
-  taxLabel: null, taxRate: null, taxAmount: '0.00', total: '500.00', currency: 'INR', paidOn: null, paidVia: null, paymentReference: null, voidReason: null, seller: { name: null, address: null, taxId: null },
+  taxLabel: null, taxRate: null, taxAmount: '0.00', total: '500.00', creditApplied: '0.00', payable: '500.00', currency: 'INR', paidOn: null, paidVia: null, paymentReference: null, voidReason: null, seller: { name: null, address: null, taxId: null },
 };
 const subscription: SubscriptionDetail = {
   id: id(3), subject: bill.subject, plan: { id: id(10), name: 'Solo', billingCycle: 'month' }, nextPlan: null, state: 'active', cancelled: false, readOnly: false, trialEndsAt: null,
@@ -113,6 +113,12 @@ describe('SettingsBillingPage', () => {
     show({ ...overview, subscription: { ...subscription, state: 'suspended', cancelled: true, readOnly: true } });
     expect(await screen.findByText('SUB-000007')).toBeInTheDocument();
     for (const name of ['Choose this plan', 'Cancel plan']) expect(screen.queryByRole('button', { name })).not.toBeInTheDocument();
+  });
+
+  it('asks only for what is left after referral money off', async () => {
+    show({ ...overview, subscription: { ...subscription, invoices: [{ ...bill, creditApplied: '200.00', payable: '300.00' }] } });
+    expect(await screen.findByText(/300\.00/)).toBeInTheDocument();
+    expect(screen.getByText(/500\.00 less .*200\.00 for referrals/)).toBeInTheDocument();
   });
 
   it('says plainly when there is no plan at all', async () => {

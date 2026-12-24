@@ -1,19 +1,26 @@
 import { goodsReceiptBody } from '@books/shared';
-import type { ReceivableOrder } from '@books/shared';
+import type { LotPick, ReceivableOrder } from '@books/shared';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 
 import { useGodownOptions } from '../../entities/godown/index.js';
+import { LotPicker } from '../../features/pick-lots/index.js';
 import { billReceivedGoods, getReceivableOrder, receiveGoods } from '../../shared/api/procurement.js';
 import { useModuleMutation, useModuleQuery } from '../../shared/hooks/useModuleData.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { useProcurementTranslation } from '../../shared/i18n/index.js';
 import { blankToNull } from '../../shared/lib/blank-to-null.js';
 import { formatDate, todayIso } from '../../shared/lib/dates.js';
-import { formatQuantity } from '../../shared/lib/money.js';
+import { lotsBody } from '../../shared/lib/lots.js';
+import { formatQuantity, normalizeDecimalInput, subMoney } from '../../shared/lib/money.js';
 import { ApiErrorState, BackLink, Can, ConfirmAction, DescriptionList, Input, PlainTable, QuantityField, Form, SectionCard, Skeleton, StatusChip, col, toast } from '../../shared/ui/index.js';
 
 const NONE = 'order';
 const LINES = 'lines';
+/** What is kept of a delivery line: only that needs a batch. */
+const accepted = (row: { received: string; rejected: string }): string => {
+  const received = normalizeDecimalInput(row.received, 4);
+  return received ? subMoney(received, normalizeDecimalInput(row.rejected, 4) ?? '0') : '';
+};
 
 /** What came, line by line. Lines already complete are left out; a line that did not come is set to nothing. */
 function ReceiveForm({ order }: { order: ReceivableOrder }) {
@@ -27,8 +34,8 @@ function ReceiveForm({ order }: { order: ReceivableOrder }) {
     <Form
       columns={3}
       schema={goodsReceiptBody}
-      initialValues={{ date: todayIso(), deliveryNote: '', godownId: NONE as string, notes: '', lines: open.map((l) => ({ orderLineId: l.id, received: l.remaining, rejected: '', reason: '' })) }}
-      toBody={({ lines, godownId, ...v }) => ({ ...blankToNull(v), orderId: order.id, godownId: godownId === NONE ? null : godownId, lines: lines.map((l) => blankToNull(l)) })}
+      initialValues={{ date: todayIso(), deliveryNote: '', godownId: NONE as string, notes: '', lines: open.map((l) => ({ orderLineId: l.id, received: l.remaining, rejected: '', reason: '', lots: [] as LotPick[] })) }}
+      toBody={({ lines, godownId, ...v }) => ({ ...blankToNull(v), orderId: order.id, godownId: godownId === NONE ? null : godownId, lines: lines.map(({ lots, ...l }) => ({ ...blankToNull(l), ...lotsBody(lots) })) })}
       submitLabel={t('procurement:receive.save')}
       onSubmit={async (body) => {
         const made = await receive.mutateAsync(body);
@@ -74,6 +81,9 @@ function ReceiveForm({ order }: { order: ReceivableOrder }) {
                     {t('procurement:field.reason')}
                     <Input aria-label={name(t('procurement:field.reason'))} maxLength={200} value={row.reason} disabled={!Number(row.rejected)} onChange={(e) => change({ reason: e.target.value })} />
                   </label>
+                  <div className="md:col-span-full">
+                    <LotPicker item={line.item} quantity={accepted(row)} direction="in" value={row.lots} onChange={(lots) => change({ lots })} />
+                  </div>
                   {error ? <p className="text-xs text-danger md:col-span-full">{error}</p> : null}
                 </div>
               );

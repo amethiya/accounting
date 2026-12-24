@@ -844,6 +844,16 @@ export async function getImportState(ctx: AccountingCtx, prefix: string): Promis
   return repo.findImportState(ctx.client, ctx.companyId, prefix);
 }
 
+/**
+ * K3: the first free voucher number for a document that came in with a number of its own. Voucher numbers are unique over
+ * all years, voided vouchers included, while a document number brought in from elsewhere may repeat.
+ */
+export async function freeVoucherNumber(ctx: AccountingCtx, stem: string): Promise<string> {
+  let number = stem;
+  for (let n = 2; await repo.isNumberUsed(ctx.client, ctx.companyId, number); n += 1) number = `${stem}~${n}`;
+  return number;
+}
+
 /** M15: each ledger's posted movement (debit less credit) before `date`, optionally only from `since` on. Read-only. */
 export async function getLedgerNetsBefore(ctx: AccountingCtx, date: string, since: string | null = null): Promise<Map<string, string>> {
   return repo.sumLedgersBefore(ctx.client, ctx.companyId, date, since);
@@ -956,6 +966,11 @@ export async function listSettleableVouchers(
 /** Called by tenancy right after Masters provisioning, in the same widened session. */
 export const provisionCompanyDefaults = provisionDefaults;
 export { peekLedgerDefaults, resolveLedgerDefaults, type LedgerDefaultRef } from './accounting.ledger-defaults.js';
+
+/** T-5803: net sales of several companies for a range. The caller has already checked that the user may reach each of them. */
+export async function salesByCompany(client: AccountingCtx['client'], companyIds: string[], from: string, to: string): Promise<Map<string, string>> {
+  return reportsRepo.salesByCompany(client, companyIds, from, to);
+}
 
 /**
  * T-1907: Σ debit and Σ credit of posted vouchers dated in [from, to] on the given ledgers, in one grouped query.

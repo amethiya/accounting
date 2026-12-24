@@ -28,11 +28,14 @@ export const REPORT_REGISTRY: Partial<Record<ReportKey, ReportRegistryEntry>> = 
   entry('journal_register', '/reports/journal-register'),
   entry('profit_and_loss', '/reports/profit-and-loss'),
   entry('balance_sheet', '/reports/balance-sheet'),
+  entry('balance_sheet_ca', '/reports/balance-sheet-ca'),
   entry('cash_flow', '/reports/cash-flow'),
   entry('sales_register', '/reports/sales-register'),
   entry('sales_returns_register', '/reports/sales-returns'),
   entry('item_wise_sales', '/reports/item-wise-sales'),
   entry('customer_summary', '/reports/customer-summary'),
+  entry('agent_summary', '/reports/agent-summary'),
+  entry('agent_sales', '/reports/agent-sales'),
   entry('quotation_register', '/reports/quotation-register'),
   entry('purchase_register', '/reports/purchase-register'),
   entry('purchase_returns_register', '/reports/purchase-returns'),
@@ -43,6 +46,8 @@ export const REPORT_REGISTRY: Partial<Record<ReportKey, ReportRegistryEntry>> = 
   // T-2012 D1: tax-filing support.
   entry('statement_category_summary', '/reports/statement-category-summary'),
   entry('interest_charges_summary', '/reports/interest-charges-summary'),
+  entry('party_statement', '/reports/party-statement'),
+  entry('balance_confirmation', '/reports/party-statement'),
   // T-1725 D1: payment tracking has its own section (Outstanding), one tab per report.
   entry('receivables', '/outstanding/receivables'),
   entry('payables', '/outstanding/payables'),

@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 import { listQuery } from '../pagination.js';
+import { importShopMapping, shopImportSummary } from './shops.js';
 import { VALIDATION_CODES } from '../validation-codes.js';
 
 /**
@@ -12,6 +13,17 @@ export const BOOK_IMPORT_XML_MAX_BYTES = 200 * 1024 * 1024;
 export const BOOK_IMPORT_SHEET_MAX_BYTES = 10 * 1024 * 1024;
 /** One import posts in a single transaction, so its size is capped. Import year by year beyond this. */
 export const BOOK_IMPORT_MAX_VOUCHERS = 50_000;
+/** Invoices and bills in one import: each is made in full, so they are capped lower than plain entries. */
+export const BOOK_IMPORT_MAX_DOCUMENTS = 5_000;
+
+/**
+ * What an import brings in. `books`: old books, as plain entries. `documents`: sales and purchases from a sheet, as real
+ * invoices and bills. `shops`: the monthly sales files of online shops. All three share the same steps and tables.
+ */
+export const IMPORT_PURPOSES = ['books', 'documents', 'shops'] as const;
+export const importPurpose = z.enum(IMPORT_PURPOSES);
+export type ImportPurpose = z.infer<typeof importPurpose>;
+export const importPurposeQuery = z.object({ purpose: importPurpose.default('books') });
 
 export const bookImportSource = z.enum(['tally_xml', 'spreadsheet']);
 export type BookImportSource = z.infer<typeof bookImportSource>;
@@ -41,14 +53,28 @@ export type ImportVoucherType = z.infer<typeof importVoucherType>;
 
 // ---------------------------------------------------------------- spreadsheet columns
 
-export const IMPORT_SHEET_KINDS = ['accounts', 'items', 'entries', 'skip'] as const;
+export const IMPORT_SHEET_KINDS = ['accounts', 'items', 'entries', 'sales', 'purchases', 'shop_sales', 'skip'] as const;
 export const importSheetKind = z.enum(IMPORT_SHEET_KINDS);
 export type ImportSheetKind = z.infer<typeof importSheetKind>;
+/** What a sheet can hold in each kind of import. */
+export const IMPORT_SHEET_KINDS_OF: Record<ImportPurpose, readonly ImportSheetKind[]> = {
+  books: ['accounts', 'items', 'entries', 'skip'],
+  documents: ['sales', 'purchases', 'skip'],
+  shops: ['shop_sales', 'skip'],
+};
+
+const DOCUMENT_FIELDS = [
+  'date', 'number', 'party', 'gstin', 'state', 'item', 'description', 'hsn', 'quantity', 'unit', 'rate', 'discountPercent', 'discount',
+  'taxable', 'gstRate', 'igst', 'cgst', 'sgst', 'cess', 'lineTotal', 'documentTotal', 'dueDate', 'reference', 'notes', 'phone', 'email', 'address', 'city', 'pincode',
+] as const;
 
 export const IMPORT_SHEET_FIELDS = {
   accounts: ['name', 'group', 'mainGroup', 'opening', 'openingSide', 'openingDebit', 'openingCredit', 'gstin', 'state', 'pan', 'phone', 'email', 'address', 'city', 'pincode', 'creditDays', 'accountNumber', 'ifsc'],
   items: ['name', 'unit', 'hsn', 'gstRate', 'openingQty', 'openingRate', 'openingValue', 'saleRate', 'purchaseRate'],
   entries: ['date', 'type', 'number', 'account', 'debit', 'credit', 'amount', 'side', 'narration', 'reference'],
+  sales: DOCUMENT_FIELDS,
+  purchases: [...DOCUMENT_FIELDS, 'reverseCharge'],
+  shop_sales: ['kind', 'date', 'number', 'noteDate', 'noteNumber', 'orderId', 'party', 'gstin', 'state', 'item', 'hsn', 'quantity', 'taxable', 'gstRate', 'igst', 'cgst', 'sgst', 'cess', 'lineTotal'],
   skip: [],
 } as const satisfies Record<ImportSheetKind, readonly string[]>;
 export type ImportSheetField = (typeof IMPORT_SHEET_FIELDS)[ImportSheetKind][number];
@@ -58,6 +84,9 @@ export const IMPORT_REQUIRED_FIELDS: Record<ImportSheetKind, readonly string[]> 
   accounts: ['name', 'group'],
   items: ['name'],
   entries: ['date', 'account'],
+  sales: ['date', 'party'],
+  purchases: ['date', 'number', 'party'],
+  shop_sales: ['date', 'state', 'taxable'],
   skip: [],
 };
 
@@ -87,6 +116,10 @@ export const bookImportMapping = z.object({
   /** Unknown voucher type (lower case) -> type. */
   voucherTypes: z.record(z.string().max(300), importVoucherType),
   sheets: z.array(importSheetMapping).max(50),
+  /** `documents`: bring the invoices and bills in as drafts, to be checked one by one. */
+  asDrafts: z.boolean().default(false),
+  /** `shops`: which shop the files are from. */
+  shop: importShopMapping.nullable().default(null),
 });
 export type BookImportMapping = z.infer<typeof bookImportMapping>;
 
@@ -99,6 +132,8 @@ export const DEFAULT_BOOK_IMPORT_MAPPING: BookImportMapping = {
   accounts: {},
   voucherTypes: {},
   sheets: [],
+  asDrafts: false,
+  shop: null,
 };
 
 export const updateBookImportMappingBody = z.object({ mapping: bookImportMapping, expectedVersion: z.number().int().min(1) });
@@ -108,6 +143,8 @@ export const confirmBookImportBody = z.object({
   expectedVersion: z.number().int().min(1),
   /** The person saw the rows with problems and chose to leave them out. */
   leaveOutProblems: z.boolean().default(false),
+  /** `documents` only: keep them as drafts. */
+  asDrafts: z.boolean().default(false),
 });
 export type ConfirmBookImportBody = z.infer<typeof confirmBookImportBody>;
 
@@ -122,9 +159,15 @@ export const IMPORT_ISSUE_CODES = [
   'GROUP_UNKNOWN', 'ACCOUNT_DUPLICATE', 'ACCOUNT_INACTIVE', 'AMOUNT_INVALID', 'DATE_INVALID', 'ENTRY_UNBALANCED', 'ENTRY_TOO_FEW_LINES',
   'ENTRY_TOO_MANY_LINES', 'ENTRY_TYPE_UNKNOWN', 'ENTRY_BEFORE_BOOKS_START', 'ENTRY_TOO_FAR_AHEAD', 'ENTRY_PERIOD_LOCKED', 'ENTRY_YEAR_CLOSED',
   'ENTRY_ACCOUNT_PROBLEM',
+  // errors on an invoice, a bill or an online shop document
+  'PARTY_MISSING', 'PARTY_INACTIVE', 'PARTY_GSTIN_INVALID', 'STATE_UNKNOWN', 'STATE_GSTIN_DIFFER', 'SUPPLIER_GSTIN_NEEDED', 'ITEM_HSN_NEEDED', 'ITEM_INACTIVE',
+  'TAX_RATE_UNKNOWN', 'TAX_RATE_MISSING', 'TAX_KIND_DIFFERS', 'AMOUNT_MISSING', 'AMOUNT_NEGATIVE', 'QUANTITY_INVALID', 'NUMBER_MISSING', 'NUMBER_TOO_LONG',
+  'NUMBER_USED', 'BILL_ENTERED', 'DOCUMENT_ROWS_DIFFER', 'DOCUMENT_TOO_MANY_LINES',
   // warnings
   'ACCOUNT_IN_OTHER_GROUP', 'OPENING_REPLACED', 'GSTIN_DROPPED', 'STATE_ASSUMED', 'CONTACT_DROPPED', 'BANK_DETAILS_MISSING', 'ITEM_HSN_MISSING',
   'ITEM_TAX_RATE_UNKNOWN', 'ITEM_OPENING_NEGATIVE', 'STOCK_NOT_READ', 'ENTRY_POSTED_AS_JOURNAL', 'ENTRY_NUMBER_REPEATED',
+  'TOTAL_DIFFERS', 'NUMBER_OVER_GST_LIMIT', 'HSN_DROPPED', 'ITEM_NOT_NAMED', 'QUANTITY_ASSUMED', 'PARTY_NOT_NAMED', 'PARTY_BECOMES_BOTH', 'PARTY_GSTIN_ADDED',
+  'PARTY_NAME_SHARED', 'SHOP_TAX_KIND_ODD', 'SHOP_RETURN_TAKEN_BACK',
 ] as const;
 export const importIssueCode = z.enum(IMPORT_ISSUE_CODES);
 export type ImportIssueCode = z.infer<typeof importIssueCode>;
@@ -132,18 +175,20 @@ export const importIssue = z.object({ code: importIssueCode, severity: z.enum(['
 export type ImportIssue = z.infer<typeof importIssue>;
 
 /** Something about the whole import that stops the confirm step. */
-export const importBlocker = z.enum(['NOTHING_TO_IMPORT', 'SHEETS_NEED_MATCHING', 'GROUPS_NEED_MATCHING', 'ACCOUNTS_NEED_MATCHING', 'VOUCHER_TYPES_NEED_MATCHING', 'TOO_MANY_ENTRIES', 'OPENINGS_LOCKED', 'OPENING_DATE_INVALID']);
+export const importBlocker = z.enum(['NOTHING_TO_IMPORT', 'SHEETS_NEED_MATCHING', 'GROUPS_NEED_MATCHING', 'ACCOUNTS_NEED_MATCHING', 'VOUCHER_TYPES_NEED_MATCHING', 'TOO_MANY_ENTRIES', 'OPENINGS_LOCKED', 'OPENING_DATE_INVALID',
+  'COMPANY_GST_MISSING', 'SHOP_NOT_CHOSEN', 'SHOPS_MIXED', 'SHOP_FILE_INCOMPLETE']);
 export type ImportBlocker = z.infer<typeof importBlocker>;
 
 export const importNotice = z.object({
-  code: z.enum(['OPENINGS_DIFFER', 'BOOKS_START_FIXED', 'BOOKS_START_WILL_CHANGE', 'SKIPPED_CANCELLED', 'SKIPPED_NOT_ACCOUNTING', 'ALREADY_IMPORTED', 'STOCK_SWITCHED_OFF', 'STOCK_LEDGER_OPENING', 'BOOKS_HAVE_ENTRIES', 'NO_ACCOUNTS_IN_FILE', 'NO_ENTRIES_IN_FILE', 'COMPANY_NAME_DIFFERS', 'STOCK_COUNT_NOT_READ']),
+  code: z.enum(['OPENINGS_DIFFER', 'BOOKS_START_FIXED', 'BOOKS_START_WILL_CHANGE', 'SKIPPED_CANCELLED', 'SKIPPED_NOT_ACCOUNTING', 'ALREADY_IMPORTED', 'STOCK_SWITCHED_OFF', 'STOCK_LEDGER_OPENING', 'BOOKS_HAVE_ENTRIES', 'NO_ACCOUNTS_IN_FILE', 'NO_ENTRIES_IN_FILE', 'COMPANY_NAME_DIFFERS', 'STOCK_COUNT_NOT_READ',
+    'APP_GIVES_NUMBERS', 'SHOP_OTHER_GSTIN', 'SHOP_NUMBERS_MISSING', 'SHOP_GSTIN_MISSING', 'SHOP_CASHBACK_NOT_READ', 'SHOP_ROWS_NOT_SALES', 'SHOP_FORMAT_FROM_GUIDE']),
   params: z.record(z.string()).optional(),
 });
 export type ImportNotice = z.infer<typeof importNotice>;
 
 // ---------------------------------------------------------------- views
 
-export const IMPORT_ROW_KINDS = ['group', 'account', 'item', 'entry'] as const;
+export const IMPORT_ROW_KINDS = ['group', 'account', 'item', 'entry', 'invoice', 'bill', 'shop'] as const;
 export const importRowKind = z.enum(IMPORT_ROW_KINDS);
 export type ImportRowKind = z.infer<typeof importRowKind>;
 
@@ -166,9 +211,12 @@ export const bookImportSheetView = z.object({
 });
 export type BookImportSheetView = z.infer<typeof bookImportSheetView>;
 
+const documentTotals = z.object({ count: z.number().int(), taxable: z.string(), tax: z.string(), total: z.string() });
+export type ImportDocumentTotals = z.infer<typeof documentTotals>;
+
 export const bookImportAnalysis = z.object({
   companyName: z.string().nullable(),
-  counts: z.object({ group: kindCounts, account: kindCounts, item: kindCounts, entry: kindCounts }),
+  counts: z.object({ group: kindCounts, account: kindCounts, item: kindCounts, entry: kindCounts, invoice: kindCounts.optional(), bill: kindCounts.optional(), shop: kindCounts.optional() }),
   entriesByType: z.array(z.object({ type: importVoucherType, count: z.number().int(), total: z.string() })),
   firstDate: z.string().nullable(),
   lastDate: z.string().nullable(),
@@ -183,11 +231,16 @@ export const bookImportAnalysis = z.object({
   sheets: z.array(bookImportSheetView),
   blockers: z.array(importBlocker),
   notices: z.array(importNotice),
+  /** `documents`: what would be posted, by kind. */
+  documents: z.object({ sales: documentTotals, purchases: documentTotals }).optional(),
+  /** `shops`: the months and totals in the files. */
+  shop: shopImportSummary.optional(),
 });
 export type BookImportAnalysis = z.infer<typeof bookImportAnalysis>;
 
 export const bookImportView = z.object({
   id: z.string().uuid(),
+  purpose: importPurpose,
   source: bookImportSource,
   status: bookImportStatus,
   version: z.number().int(),
@@ -199,7 +252,7 @@ export const bookImportView = z.object({
   errorParams: z.record(z.string()).nullable(),
   progressDone: z.number().int(),
   progressTotal: z.number().int(),
-  result: z.object({ groups: z.number().int(), accounts: z.number().int(), items: z.number().int(), entries: z.number().int(), leftOut: z.number().int() }).nullable(),
+  result: z.object({ groups: z.number().int(), accounts: z.number().int(), items: z.number().int(), entries: z.number().int(), leftOut: z.number().int(), invoices: z.number().int().optional(), bills: z.number().int().optional(), drafts: z.number().int().optional(), shopDocuments: z.number().int().optional() }).nullable(),
   createdBy: z.object({ id: z.string().uuid(), name: z.string() }),
   createdAt: z.string(),
   completedAt: z.string().nullable(),
@@ -207,7 +260,7 @@ export const bookImportView = z.object({
 });
 export type BookImportView = z.infer<typeof bookImportView>;
 
-export const bookImportListQuery = listQuery.pick({ page: true, pageSize: true });
+export const bookImportListQuery = listQuery.pick({ page: true, pageSize: true }).extend({ purpose: importPurpose.default('books') });
 export type BookImportListQuery = z.infer<typeof bookImportListQuery>;
 const paged = { page: z.number().int(), pageSize: z.number().int(), total: z.number().int(), totalPages: z.number().int() };
 export const bookImportListResponse = z.object({ data: z.array(bookImportView), ...paged });
@@ -232,6 +285,8 @@ export const bookImportRowView = z.object({
   /** The created or matched record, once imported. */
   targetId: z.string().uuid().nullable(),
   lines: z.array(z.object({ account: z.string(), debit: z.string(), credit: z.string() })),
+  /** The lines of an invoice, a bill or a shop document. */
+  items: z.array(z.object({ item: z.string(), hsn: z.string().nullable(), quantity: z.string(), gstRate: z.string(), taxable: z.string(), tax: z.string() })).default([]),
 });
 export type BookImportRowView = z.infer<typeof bookImportRowView>;
 export const bookImportRowsResponse = z.object({ data: z.array(bookImportRowView), ...paged });

@@ -17,7 +17,7 @@ import { downloadPapers, fetchPaper, putPaperToUse, removePaper } from '../../sh
 import { translateApiError, useAppTranslation } from '../../shared/i18n/index.js';
 import { formatDate, formatDateTime, formatMonth } from '../../shared/lib/dates.js';
 import { saveBlob } from '../../shared/lib/download.js';
-import { Button, ConfirmDialog, DataTable, toast } from '../../shared/ui/index.js';
+import { Badge, Button, ConfirmDialog, DataTable, toast } from '../../shared/ui/index.js';
 import type { PaperListSettings } from '../paper-list/index.js';
 
 export interface PaperTableProps {
@@ -162,6 +162,11 @@ export function PaperTable({ papers, loading, side, showCustomer, canMark, downl
                 <div className="truncate text-xs text-text-muted" title={p.note}>
                   {p.note}
                 </div>
+              ) : null}
+              {p.source === 'whatsapp' ? (
+                <Badge variant="neutral" className="mt-1" title={t('portal:whatsapp.tagHint')}>
+                  {t('portal:whatsapp.tag')}
+                </Badge>
               ) : null}
             </div>
           </div>

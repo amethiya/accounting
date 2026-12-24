@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { logout } from '../../shared/api/endpoints';
 import { LANGUAGES, setLanguage, useT } from '../../shared/i18n';
 import { useSession } from '../../shared/session/store';
-import { Button, Card, Screen, Segments, Sheet, Txt } from '../../shared/ui';
+import { BrandMark, Button, Card, Screen, Segments, Sheet, Txt } from '../../shared/ui';
 
 /** Signs out here even when the server can't be reached: the saved session is wiped from the phone either way. */
 async function signOut(): Promise<void> {
@@ -22,6 +22,7 @@ export default function Account() {
   const [busy, setBusy] = useState(false);
   return (
     <Screen inTabs title={t('tabs.account')}>
+      <BrandMark small />
       <Card>
         <Txt as="heading">{user?.fullName ?? ''}</Txt>
         <Txt as="small" color="textMuted">{user?.email ?? ''}</Txt>

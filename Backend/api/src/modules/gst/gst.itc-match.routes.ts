@@ -7,6 +7,8 @@ import {
   itcMatchSummaryQuery,
   itcMatchSummaryView,
   itcRowKeyParams,
+  makeDraftBillsBody,
+  makeDraftBillsResponse,
   setItcDecisionBody,
 } from '@books/shared';
 
@@ -36,6 +38,12 @@ export const gstItcMatchRoutes: FastifyPluginAsyncZod = async (app) => {
     '/gst/itc-match/candidates',
     { config: { requiredPermission: 'gst.view' }, preValidation, schema: { tags, querystring: itcCandidateQuery, response: { 200: itcCandidatesResponse } } },
     controller.listCandidates,
+  );
+  // The service also asks for `purchase.create`: it makes bills.
+  app.post(
+    '/gst/itc-match/draft-bills',
+    { config: { requiredPermission: 'gst.edit' }, preValidation, schema: { tags, body: makeDraftBillsBody, response: { 200: makeDraftBillsResponse } } },
+    controller.makeDraftBills,
   );
   app.put(
     '/gst/itc-match/decisions/:rowKey',

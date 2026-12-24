@@ -5,6 +5,7 @@ import type {
   BookImportRowsResponse,
   BookImportView,
   ConfirmBookImportBody,
+  ImportPurpose,
   ImportRowKind,
   UndoBookImportBody,
 } from '@books/shared';
@@ -28,14 +29,14 @@ function checked<S extends z.ZodTypeAny>(schema: S, raw: unknown, what: string):
 const one = (id: string): string => `/imports/books/${encodeURIComponent(id)}`;
 
 /** `imports.create`: 202 with the import `queued`. All files of one import go together. */
-export async function uploadBookImport(files: readonly File[]): Promise<BookImportView> {
+export async function uploadBookImport({ files, purpose }: { files: readonly File[]; purpose: ImportPurpose }): Promise<BookImportView> {
   const form = new FormData();
   for (const file of files) form.append('file', file);
-  return checked(bookImportView, await apiFetch<unknown>('/imports/books', { method: 'POST', body: form }), 'POST /imports/books');
+  return checked(bookImportView, await apiFetch<unknown>(`/imports/books?purpose=${purpose}`, { method: 'POST', body: form }), 'POST /imports/books');
 }
 
-export async function listBookImports(params: { page: number; pageSize: number }, signal?: AbortSignal): Promise<BookImportListResponse> {
-  return checked(bookImportListResponse, await apiFetch<unknown>(`/imports/books?page=${params.page}&pageSize=${params.pageSize}`, { signal }), 'GET /imports/books');
+export async function listBookImports(params: { purpose: ImportPurpose; page: number; pageSize: number }, signal?: AbortSignal): Promise<BookImportListResponse> {
+  return checked(bookImportListResponse, await apiFetch<unknown>(`/imports/books?purpose=${params.purpose}&page=${params.page}&pageSize=${params.pageSize}`, { signal }), 'GET /imports/books');
 }
 
 export async function getBookImport(id: string, signal?: AbortSignal): Promise<BookImportView> {
@@ -90,7 +91,7 @@ export function downloadBooks(params: BooksExportParams, companyId?: string): Pr
 
 export const bookImportKeys = {
   company: (companyKey: string) => ['bookImports', companyKey] as const,
-  list: (companyKey: string, page: number, pageSize: number) => ['bookImports', companyKey, 'list', page, pageSize] as const,
+  list: (companyKey: string, purpose: ImportPurpose, page: number, pageSize: number) => ['bookImports', companyKey, 'list', purpose, page, pageSize] as const,
   one: (companyKey: string, id: string) => ['bookImports', companyKey, 'one', id] as const,
   rows: (companyKey: string, id: string, version: number, params: BookImportRowsParams) =>
     ['bookImports', companyKey, 'rows', id, version, params.kind, params.show, params.search ?? '', params.page, params.pageSize] as const,

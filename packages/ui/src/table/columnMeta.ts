@@ -10,8 +10,8 @@ declare module '@tanstack/react-table' {
   // Merging needs the same type-parameter names as upstream (TS2428); `__unusedTypeParams` references both.
   interface ColumnMeta<TData extends RowData, TValue> {
     align?: ColumnAlign;
-    /** Where this column's value appears on the phone card. */
-    mobile?: 'title' | 'subtitle' | 'detail' | 'hidden';
+    /** Where this column's value appears on the phone card. `wide` is a detail on a line of its own, for a drop-down or long text. */
+    mobile?: 'title' | 'subtitle' | 'detail' | 'wide' | 'hidden';
     /** The key sent to `onSortChange`. Omit it and the column cannot be sorted. */
     sortKey?: string;
     /** What the column holds. `money` and `number` go to the right with even digits; those, `date` and `status` never wrap. */

@@ -1,6 +1,9 @@
 import { UPI_ID_MAX, UPI_ID_PATTERN, paperSize } from '@books/shared';
 import type { SettingsView } from '@books/shared';
+import { useState } from 'react';
 
+import { InvoiceDesigner } from './InvoiceDesigner.js';
+import { PrintPreview } from './PrintPreview.js';
 import { SettingsForm, useSectionSave } from '../../../entities/company-settings/index.js';
 import { listMasters } from '../../../shared/api/masters.js';
 import { putPrint } from '../../../shared/api/settings.js';
@@ -23,20 +26,36 @@ function toValues({ print: p }: SettingsView) {
     footer: p.footer ?? '',
     upiId: p.upiId ?? '',
     watermarkPendingReview: p.watermarkPendingReview,
+    design: p.design,
   };
 }
+type Values = ReturnType<typeof toValues>;
 
 const orNull = (text: string) => (text.trim() === '' ? null : text);
+
+const toBody = (values: Values) => ({
+  ...values,
+  bankAccountId: orNull(values.bankAccountId),
+  signatoryLabel: orNull(values.signatoryLabel),
+  terms: orNull(values.terms),
+  footer: orNull(values.footer),
+  upiId: orNull(values.upiId.trim()),
+});
+
+/** The server draws only what it would also save. */
+const canPreview = ({ terms, footer, signatoryLabel, upiId }: Values) =>
+  terms.length <= TERMS_MAX && footer.length <= FOOTER_MAX && signatoryLabel.length <= LABEL_MAX && (upiId.trim() === '' || UPI_ID_PATTERN.test(upiId.trim()));
 
 export interface EditPrintSettingsFormProps {
   settings: SettingsView;
   canEdit: boolean;
 }
 
-/** T-0903 D6: how documents print. No preview (M5 renders documents). */
+/** T-0903 D6: how documents print, designed beside a live preview of an invoice. */
 export function EditPrintSettingsForm({ settings, canEdit }: EditPrintSettingsFormProps) {
   const { t } = useSettingsTranslation();
   const section = useSectionSave(putPrint);
+  const [shown, setShown] = useState(() => toValues(settings));
 
   async function loadBankAccounts() {
     const active = (await listMasters('bank-accounts', { status: 'active', pageSize: 100 })).data.map((a) => ({ value: a.id, label: a.name }));
@@ -50,22 +69,22 @@ export function EditPrintSettingsForm({ settings, canEdit }: EditPrintSettingsFo
   }
 
   return (
+    <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(20rem,25rem)] xl:items-start">
     <SettingsForm
       key={settings.version}
       canEdit={canEdit}
       initialValues={toValues(settings)}
-      toBody={(values) => ({
-        ...values,
-        expectedVersion: settings.version,
-        bankAccountId: orNull(values.bankAccountId),
-        signatoryLabel: orNull(values.signatoryLabel),
-        terms: orNull(values.terms),
-        footer: orNull(values.footer),
-        upiId: orNull(values.upiId.trim()),
-      })}
+      toBody={(values) => ({ ...toBody(values), expectedVersion: settings.version })}
+      onValuesChange={setShown}
       onSubmit={section.save}
       notice={section.notice}
       sections={[
+        {
+          title: t('settings:print.section.design'),
+          description: t('settings:print.design.body'),
+          fields: [],
+          content: ({ values, set }) => <InvoiceDesigner value={values.design} onChange={(design) => set({ design })} disabled={!canEdit} />,
+        },
         {
           title: t('settings:print.section.layout'),
           fields: [
@@ -137,5 +156,7 @@ export function EditPrintSettingsForm({ settings, canEdit }: EditPrintSettingsFo
         },
       ]}
     />
+    <PrintPreview body={canPreview(shown) ? toBody(shown) : null} />
+    </div>
   );
 }

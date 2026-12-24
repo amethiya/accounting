@@ -47,6 +47,7 @@ registerVoucherSource('credit_note', { ownerModule: 'sales' });
 registerStockSource('credit_note', {
   ownerModule: 'sales',
   documentNumbers: (client, companyId, ids) => repo.documentNumbers(client, companyId, 'credit_note', ids),
+  partyNames: repo.partyNames,
 });
 
 // ------------------------------------------------------------------ validation
@@ -154,6 +155,11 @@ async function prepare(
   const godowns = new Map((await inventoryService.getGodownsByIds(ctx, wanted)).map((g) => [g.id, g]));
   const defaultGodown = env.inventoryEnabled ? await inventoryService.getDefaultGodown(ctx) : null;
 
+  const lots =
+    body.kind === 'return'
+      ? await inventoryService.cleanLots(ctx, body.lines.map((l) => ({ itemId: byId.get(l.sourceLineId)?.itemId ?? '', quantity: l.quantity ?? null, lots: l.lots })))
+      : [];
+
   const taxCtx = { supplierStateCode: invoice.supplierStateCode, placeOfSupply: invoice.placeOfSupply, pricesIncludeTax: invoice.pricesIncludeTax };
   const running = new Map<string, ReturnType<typeof creditRepo.creditedOf>>();
   const computed: ReturnType<typeof computeCreditLine>[] = [];
@@ -228,6 +234,7 @@ async function prepare(
       lineTotal: result.lineTotal,
       sourceDocumentId: invoice.id,
       sourceLineId: source.id,
+      lots: lots[i] ?? [],
     };
   });
 
@@ -347,7 +354,8 @@ export async function createFromInvoice(ctx: SalesCtx, invoiceId: string, body: 
       const g = godownId ? godowns.get(godownId) : undefined;
       // A godown that is no longer usable falls back to the default one at posting, so the click never fails on it.
       const usable = env.inventoryEnabled && line.itemType === 'goods' && g && g.status === 'active' && (env.multiGodown || g.isDefault);
-      lines.push({ sourceLineId: line.id, quantity: left.toFixed(4), ...(usable ? { godownId } : {}) });
+      const lots = inventoryService.carryLots(line.lots, left);
+      lines.push({ sourceLineId: line.id, quantity: left.toFixed(4), ...(usable ? { godownId } : {}), ...(lots.length > 0 ? { lots } : {}) });
     }
     if (lines.length === 0) throw new AppError('SALES_CREDIT_NOTE_EXCEEDS_INVOICE', { lineNo: 0, remaining: '0' });
   }
@@ -424,12 +432,14 @@ export async function post(ctx: SalesCtx, id: string, body: Pick<SalesPostBody, 
     { makerUserId: header.createdBy, approvedBy: ctx.actor.userId },
   );
 
-  const warnings: SalesIssue[] = [...issues.warnings];
+  // The movement gives its own stock warnings below.
+  const warnings: SalesIssue[] = issues.warnings.filter((w) => !w.code.startsWith('STOCK_'));
   if (env.inventoryEnabled && header.creditNoteKind === 'return') {
     const movement = await core.stockLinesOf(ctx, CREDIT_NOTE_SPEC, header, lines);
     if (movement.length > 0) {
       // unit_cost stays NULL: valued at the current unit cost on that date (Q-SAL-12 A).
       const recorded = await inventoryService.recordMovements(ctx, SOURCE(id), { date: header.date, lines: movement });
+      await repo.saveLineLots(ctx.client, ctx.companyId, recorded.lots);
       for (const w of recorded.warnings) warnings.push({ code: w.code, params: w.params });
     }
   }

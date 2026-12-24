@@ -1,9 +1,9 @@
 import type { RuntimeBrand } from './runtimeBrand.js';
 
 /**
- * Which brand the UI shows. Q-WL-08 A: the host's brand, always. This is the single place a future
- * "switch to my partner's brand after login" (Q-WL-08 B) would plug in. It never calls an authenticated endpoint.
+ * Which brand the UI shows (Q-WL-08, extended by T-5601). A partner's own address always shows that partner. On the
+ * platform's address, someone signed in to a partner's firm or client sees that partner's brand.
  */
-export function pickUiBrand(hostBrand: RuntimeBrand): RuntimeBrand {
-  return hostBrand;
+export function pickUiBrand(hostBrand: RuntimeBrand, contextBrand: RuntimeBrand | null): RuntimeBrand {
+  return !hostBrand.isPartner && contextBrand?.isPartner ? contextBrand : hostBrand;
 }

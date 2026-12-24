@@ -1,6 +1,12 @@
 import {
   createTaskBody,
   createTaskRuleBody,
+  createTaskStepBody,
+  taskCommentBody,
+  taskCommentParams,
+  taskDiscussionView,
+  taskStepParams,
+  updateTaskStepBody,
   taskClientsQuery,
   taskClientsResponse,
   taskIdParams,
@@ -49,4 +55,13 @@ export const tasksRoutes: FastifyPluginAsyncZod = async (app) => {
   app.get('/practice/tasks/:id', { config: view, preValidation, schema: { tags, params, response: { 200: taskView } } }, c.get);
   app.put('/practice/tasks/:id', { config: edit, preValidation, schema: { tags, params, body: updateTaskBody, response: { 200: taskView } } }, c.update);
   app.delete('/practice/tasks/:id', { config: del, preValidation, schema: { tags, params, response: noContent } }, c.remove);
+  // Steps and comments (T-5804): every one answers with the whole list again.
+  const discussion = { 200: taskDiscussionView };
+  app.get('/practice/tasks/:id/discussion', { config: view, preValidation, schema: { tags, summary: 'Steps and comments of one task', params, response: discussion } }, c.discussion);
+  app.post('/practice/tasks/:id/steps', { config: edit, preValidation, schema: { tags, params, body: createTaskStepBody, response: discussion } }, c.addStep);
+  app.put('/practice/tasks/:id/steps/:stepId', { config: edit, preValidation, schema: { tags, params: taskStepParams, body: updateTaskStepBody, response: discussion } }, c.updateStep);
+  app.delete('/practice/tasks/:id/steps/:stepId', { config: edit, preValidation, schema: { tags, params: taskStepParams, response: discussion } }, c.removeStep);
+  app.post('/practice/tasks/:id/comments', { config: edit, preValidation, schema: { tags, params, body: taskCommentBody, response: discussion } }, c.addComment);
+  app.put('/practice/tasks/:id/comments/:commentId', { config: edit, preValidation, schema: { tags, params: taskCommentParams, body: taskCommentBody, response: discussion } }, c.updateComment);
+  app.delete('/practice/tasks/:id/comments/:commentId', { config: edit, preValidation, schema: { tags, params: taskCommentParams, response: discussion } }, c.removeComment);
 };

@@ -2,6 +2,7 @@ import type {
   Gstr1B2csRow,
   Gstr1DocRow,
   Gstr1DocsRow,
+  Gstr1EcoRow,
   Gstr1HsnRow,
   Gstr1NilRow,
   Gstr1SectionTotals,
@@ -45,7 +46,8 @@ export function docColumns(t: GstT, opts: { creditNote: boolean; showGstin: bool
     {
       id: 'number',
       header: t('gst:gstr1.col.number'),
-      cell: ({ row }) => (
+      // A sale of an online shop came in with its file and has no page of its own.
+      cell: ({ row }) => row.original.viaShop ? <span className="font-medium text-text">{row.original.number}</span> : (
         <Link
           to={row.original.documentType === 'credit_note' ? `/sales/credit-notes/${row.original.documentId}` : `/sales/invoices/${row.original.documentId}`}
           className={LINK}
@@ -162,6 +164,26 @@ export function docsColumns(t: GstT): ColumnDef<Gstr1DocsRow, unknown>[] {
     num('total', t('gst:gstr1.col.total'), (r) => r.total),
     num('cancelled', t('gst:gstr1.col.cancelled'), (r) => r.cancelled),
     num('netIssued', t('gst:gstr1.col.netIssued'), (r) => r.netIssued),
+  ];
+}
+
+export function ecoColumns(t: GstT): ColumnDef<Gstr1EcoRow, unknown>[] {
+  return [
+    { id: 'shop', header: t('gst:gstr1.col.shop'), cell: ({ row }) => <span className="font-medium text-text">{row.original.shopName}</span>, meta: { mobile: 'title' } },
+    {
+      id: 'gstin',
+      header: t('gst:gstr1.col.shopGstin'),
+      cell: ({ row }) =>
+        row.original.shopGstin ? (
+          <span className="tabular-nums">{row.original.shopGstin}</span>
+        ) : (
+          <Link to="/online-sales" className={LINK}>
+            {t('gst:gstr1.addShopGstin')}
+          </Link>
+        ),
+      meta: { mobile: 'subtitle' },
+    },
+    ...taxCols<Gstr1EcoRow>(t),
   ];
 }
 

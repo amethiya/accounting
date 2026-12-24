@@ -1,4 +1,6 @@
 import {
+  agentSalesResponse,
+  agentSummaryResponse,
   customerSummaryResponse,
   expenseCategorySummaryResponse,
   expenseRegisterResponse,
@@ -17,6 +19,10 @@ import type {
   InterestChargesSummaryResponse,
   StatementCategorySummaryQuery,
   StatementCategorySummaryResponse,
+  AgentSalesQuery,
+  AgentSalesResponse,
+  AgentSummaryQuery,
+  AgentSummaryResponse,
   CustomerSummaryQuery,
   CustomerSummaryResponse,
   ExpenseCategorySummaryQuery,
@@ -68,6 +74,8 @@ async function get<T>(path: string, schema: z.ZodTypeAny, params: object): Promi
 export type SalesRegisterParams = Lean<SalesRegisterQuery>;
 export type SalesReturnsRegisterParams = Lean<SalesReturnsRegisterQuery>;
 export type ItemWiseSalesParams = Lean<ItemWiseSalesQuery>;
+export type AgentSummaryParams = Lean<AgentSummaryQuery>;
+export type AgentSalesParams = Lean<AgentSalesQuery>;
 export type CustomerSummaryParams = Lean<CustomerSummaryQuery>;
 export type QuotationRegisterParams = Lean<QuotationRegisterQuery>;
 export type PurchaseRegisterParams = Lean<PurchaseRegisterQuery>;
@@ -81,6 +89,8 @@ export const getSalesRegister = (p: SalesRegisterParams) => get<SalesRegisterRes
 export const getSalesReturnsRegister = (p: SalesReturnsRegisterParams) =>
   get<SalesReturnsRegisterResponse>('/reports/sales-returns-register', salesReturnsRegisterResponse, p);
 export const getItemWiseSales = (p: ItemWiseSalesParams) => get<ItemWiseSalesResponse>('/reports/item-wise-sales', itemWiseSalesResponse, p);
+export const getAgentSummary = (p: AgentSummaryParams) => get<AgentSummaryResponse>('/reports/agent-summary', agentSummaryResponse, p);
+export const getAgentSales = (p: AgentSalesParams) => get<AgentSalesResponse>('/reports/agent-sales', agentSalesResponse, p);
 export const getCustomerSummary = (p: CustomerSummaryParams) => get<CustomerSummaryResponse>('/reports/customer-summary', customerSummaryResponse, p);
 export const getQuotationRegister = (p: QuotationRegisterParams) =>
   get<QuotationRegisterResponse>('/reports/quotation-register', quotationRegisterResponse, p);

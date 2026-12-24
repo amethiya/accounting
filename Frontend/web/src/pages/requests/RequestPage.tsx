@@ -12,7 +12,7 @@ const BACK_CLASS =
 function BackLink() {
   const { t } = useRequestsTranslation();
   return (
-    <Link to="/requests" className={BACK_CLASS}>
+    <Link to="/requests" className={`${BACK_CLASS} max-md:hidden`}>
       <ArrowLeft aria-hidden="true" className="h-4 w-4" />
       {t('requests:page.back')}
     </Link>

@@ -123,13 +123,19 @@
       "settings": "Settings",
       "outstanding": "Outstanding",
       "fixedAssets": "Fixed assets",
+      "smallSuppliers": "Small suppliers",
+      "cashPlan": "Next 90 days",
+      "notices": "Tax notices",
+      "practiceNotices": "Tax notices",
       "loans": "Loans",
       "leads": "Sales leads",
       "practiceGst": "GST status",
+      "practiceGstAnnual": "Yearly GST return",
       "files": "Files",
       "yearEnd": "Year-end closing",
       "itrPack": "ITR working papers",
       "practiceYearEnd": "Year-end status",
+      "practiceFees": "Monthly fees",
       "practiceTasks": "Tasks",
       "tdsOverview": "This quarter",
       "tdsParties": "Parties and types",
@@ -149,7 +155,16 @@
       "counter": "Shop billing",
       "foreignCurrency": "Foreign currency",
       "papers": "Papers",
-      "practicePapers": "Customer papers"
+      "practicePapers": "Customer papers",
+      "proformas": "Proforma invoices",
+      "agents": "Agents",
+      "signOffs": "Sign-off",
+      "practiceSignOffs": "Sign-off",
+      "tdsHeldBack": "Tax customers held back",
+      "batches": "Batches and serial numbers",
+      "jobWork": "Job work",
+      "importDocuments": "Sales and purchases from Excel",
+      "onlineSales": "Online shop sales"
     },
     "followUpsDue_one": "{{count}} follow-up due",
     "followUpsDue_other": "{{count}} follow-ups due",
@@ -160,7 +175,9 @@
     "papersNew_one": "{{count}} new paper",
     "papersNew_other": "{{count}} new papers",
     "papersResend_one": "{{count}} paper to send again",
-    "papersResend_other": "{{count}} papers to send again"
+    "papersResend_other": "{{count}} papers to send again",
+    "signOffsWaiting_one": "{{count}} set of figures to approve",
+    "signOffsWaiting_other": "{{count}} sets of figures to approve"
   },
   "sidebar": {
     "collapse": "Collapse",
@@ -211,7 +228,8 @@
     "openFor": "Account menu for {{name}}",
     "actingVia": "Acting as {{name}}",
     "allFeatures": "All features",
-    "contactSupport": "Contact support"
+    "contactSupport": "Contact support",
+    "changePassword": "Change password"
   },
   "settings": {
     "title": "Settings",
@@ -230,6 +248,7 @@
       "audit": "Audit log",
       "approvals": "Approval rules",
       "billing": "Plan and billing",
+      "refer": "Refer and earn",
       "roles": "Roles"
     },
     "description": "Everything about how your company is set up.",
@@ -247,6 +266,7 @@
       "audit": "Who changed what, and when",
       "approvals": "Who must approve, by amount",
       "billing": "Your plan, what you use and your bills",
+      "refer": "Your code, and money off your bills",
       "roles": "What each role lets people do"
     }
   },

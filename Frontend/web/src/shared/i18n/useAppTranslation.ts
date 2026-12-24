@@ -170,6 +170,13 @@ export function useTasksTranslation() {
   return useTranslation(TASKS_NAMESPACES);
 }
 
+/** Namespaces the Client fees screen reads (T-5802): its own strings, generic actions, field-error codes and error reasons. */
+export const FIRM_FEES_NAMESPACES = ['firmFees', 'common', 'validation', 'errors'] as const;
+
+export function useFirmFeesTranslation() {
+  return useTranslation(FIRM_FEES_NAMESPACES);
+}
+
 /** Namespaces the GST screens read (T-1911): their own strings, enum labels, generic actions, field-error codes and error reasons. */
 export const GST_NAMESPACES = ['gst', 'enums', 'common', 'validation', 'errors'] as const;
 
@@ -208,6 +215,36 @@ export type AssetsT = TFunction<typeof ASSETS_NAMESPACES>;
 
 export function useAssetsTranslation() {
   return useTranslation(ASSETS_NAMESPACES);
+}
+
+/** Namespaces the Small suppliers screens read: their own strings, enum labels, generic actions, field-error codes and error reasons. */
+export const SMALL_SUPPLIERS_NAMESPACES = ['smallSuppliers', 'enums', 'common', 'validation', 'errors'] as const;
+
+/** `t` as the Small suppliers screens receive it. Keys are written with the namespace prefix. */
+export type SmallSuppliersT = TFunction<typeof SMALL_SUPPLIERS_NAMESPACES>;
+
+export function useSmallSuppliersTranslation() {
+  return useTranslation(SMALL_SUPPLIERS_NAMESPACES);
+}
+
+/** Namespaces the Tax notices screens read: their own strings, enum labels, generic actions, field-error codes and error reasons. */
+export const NOTICES_NAMESPACES = ['notices', 'files', 'enums', 'common', 'validation', 'errors'] as const;
+
+/** `t` as the Tax notices screens receive it. Keys are written with the namespace prefix. */
+export type NoticesT = TFunction<typeof NOTICES_NAMESPACES>;
+
+export function useNoticesTranslation() {
+  return useTranslation(NOTICES_NAMESPACES);
+}
+
+/** Namespaces the Cash plan screens read: their own strings, enum labels, generic actions, field-error codes and error reasons. */
+export const CASH_PLAN_NAMESPACES = ['cashPlan', 'enums', 'common', 'validation', 'errors'] as const;
+
+/** `t` as the Cash plan screens receive it. Keys are written with the namespace prefix. */
+export type CashPlanT = TFunction<typeof CASH_PLAN_NAMESPACES>;
+
+export function useCashPlanTranslation() {
+  return useTranslation(CASH_PLAN_NAMESPACES);
 }
 
 /** Namespaces the Loans screens read: their own strings, enum labels, generic actions, field-error codes and error reasons. */
@@ -285,6 +322,16 @@ export type ManufacturingT = TFunction<typeof MANUFACTURING_NAMESPACES>;
 
 export function useManufacturingTranslation() {
   return useTranslation(MANUFACTURING_NAMESPACES);
+}
+
+/** Namespaces the Job work screens read: their own strings, enum labels, generic actions, field-error codes and error reasons. */
+export const JOB_WORK_NAMESPACES = ['jobWork', 'enums', 'common', 'validation', 'errors'] as const;
+
+/** `t` as the Job work screens receive it. Keys are written with the namespace prefix. */
+export type JobWorkT = TFunction<typeof JOB_WORK_NAMESPACES>;
+
+export function useJobWorkTranslation() {
+  return useTranslation(JOB_WORK_NAMESPACES);
 }
 
 /** Namespaces the Pos screens read: their own strings, enum labels, generic actions, field-error codes and error reasons. */

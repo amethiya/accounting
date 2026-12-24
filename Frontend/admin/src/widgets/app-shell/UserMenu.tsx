@@ -1,6 +1,7 @@
-import { ChevronDown, LayoutGrid, LogOut } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { ChevronDown, KeyRound, LayoutGrid, LogOut } from 'lucide-react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 
+import { ChangePasswordDialog } from '../../features/change-password/index.js';
 import { LanguageMenuItems } from '../../features/switch-language/index.js';
 import { ThemeModeMenuItems } from '../../features/switch-theme-mode/index.js';
 import { logout } from '../../shared/api/index.js';
@@ -36,6 +37,20 @@ export function UserMenu() {
   const { t } = useAppTranslation('shell');
   const role = defaultScope ? t(`userMenu.roles.${defaultScope.scopeType}`) : null;
 
+  // The feature search opens this with `?change=password`.
+  const [params, setParams] = useSearchParams();
+  const passwordOpen = params.get('change') === 'password';
+  const setPasswordOpen = (open: boolean) =>
+    setParams(
+      (now) => {
+        const next = new URLSearchParams(now);
+        if (open) next.set('change', 'password');
+        else next.delete('change');
+        return next;
+      },
+      { replace: true },
+    );
+
   async function handleLogout() {
     try {
       await logout();
@@ -48,6 +63,7 @@ export function UserMenu() {
   }
 
   return (
+    <>
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <button
@@ -76,6 +92,11 @@ export function UserMenu() {
           {role ? <p className="truncate text-xs text-text-subtle">{role}</p> : null}
         </div>
         <DropdownMenuSeparator />
+        <DropdownMenuItem onSelect={() => setPasswordOpen(true)}>
+          <KeyRound className="h-4 w-4" aria-hidden="true" />
+          {t('userMenu.changePassword')}
+        </DropdownMenuItem>
+        <DropdownMenuSeparator />
         <LanguageMenuItems />
         <DropdownMenuSeparator />
         <ThemeModeMenuItems />
@@ -91,5 +112,7 @@ export function UserMenu() {
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
+    {passwordOpen ? <ChangePasswordDialog open onOpenChange={setPasswordOpen} /> : null}
+    </>
   );
 }

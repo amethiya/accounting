@@ -19,6 +19,9 @@ import {
   voucherSettlementDetail,
   salesReceiptDefaultsView,
   settlementsResponse,
+  smallBalanceResult,
+  smallBalancesResponse,
+  writeOffSmallBalancesResult,
 } from "@books/shared";
 import type {
   AutoMatchBody,
@@ -53,6 +56,11 @@ import type {
   SalesOpenInvoicesResponse,
   SalesReceiptDefaultsView,
   SettlementView,
+  SmallBalanceSide,
+  SmallBalanceWriteOff,
+  SmallBalancesResponse,
+  WriteOffSmallBalancesBody,
+  WriteOffSmallBalancesResult,
 } from "@books/shared";
 import type { z } from "zod";
 
@@ -141,6 +149,8 @@ export const bankingKeys = {
     ["banking", companyKey, "on-account", "list", params] as const,
   onAccountVoucher: (companyKey: string, voucherId: string) =>
     ["banking", companyKey, "on-account", "voucher", voucherId] as const,
+  smallBalances: (companyKey: string, side: SmallBalanceSide, upTo: string) =>
+    ["banking", companyKey, "small-balances", side, upTo] as const,
   settlements: (
     companyKey: string,
     targetType: SettlementTargetType,
@@ -646,4 +656,22 @@ export async function putVoucherSettlements(
   const url = `${voucherPath(voucherId)}/settlements`;
   const raw = await apiFetch<unknown>(url, { method: "PUT", body });
   return checked(voucherSettlementDetail, raw, `PUT ${url}`);
+}
+
+// Small balances cleared together (T-5503).
+
+export async function getSmallBalances(side: SmallBalanceSide, upTo: string, signal?: AbortSignal): Promise<SmallBalancesResponse> {
+  return checked(smallBalancesResponse, await apiFetch<unknown>(`/banking/small-balances${buildAccountingQuery({ side, upTo })}`, { signal }), "GET /banking/small-balances");
+}
+
+export async function writeOffSmallBalances(body: WriteOffSmallBalancesBody): Promise<WriteOffSmallBalancesResult> {
+  return checked(writeOffSmallBalancesResult, await apiFetch<unknown>("/banking/small-balances", { method: "POST", body }), "POST /banking/small-balances");
+}
+
+export async function matchSmallBalance(id: string): Promise<SmallBalanceWriteOff> {
+  return checked(smallBalanceResult, await apiFetch<unknown>(`/banking/small-balances/${id}/match`, { method: "POST" }), "POST /banking/small-balances/:id/match").writeOff;
+}
+
+export async function cancelSmallBalance(id: string, reason: string): Promise<SmallBalanceWriteOff> {
+  return checked(smallBalanceResult, await apiFetch<unknown>(`/banking/small-balances/${id}/cancel`, { method: "POST", body: { reason } }), "POST /banking/small-balances/:id/cancel").writeOff;
 }

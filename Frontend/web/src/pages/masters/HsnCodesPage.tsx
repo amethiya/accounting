@@ -12,7 +12,7 @@ import { useMastersTranslation } from '../../shared/i18n/index.js';
 import { withDefined } from '../../shared/lib/optional-props.js';
 import { Alert } from '../../shared/ui/index.js';
 import type { FilterField } from '../../shared/ui/index.js';
-import { MasterDetailPanel } from '../../widgets/master-detail-panel/index.js';
+import { BOOKKEEPER, MasterDetailPanel } from '../../widgets/master-detail-panel/index.js';
 import { MastersListView } from '../../widgets/masters-list/index.js';
 
 const SORT_KEYS = ['code', 'createdAt'] as const;
@@ -64,6 +64,7 @@ export function HsnCodesPage() {
         />
       ) : null}
       <MastersListView<HsnCodeRow>
+        createPermissions={BOOKKEEPER}
         tableId="masters.hsnCodes"
         columns={columns}
         rows={rows}
@@ -84,6 +85,8 @@ export function HsnCodesPage() {
         resource="hsn-codes"
         panel={panel}
         onClose={closePanel}
+        createPermissions={BOOKKEEPER}
+        editPermissions={BOOKKEEPER}
         titles={{
           view: t('masters:hsnCode.form.title'),
           create: t('masters:hsnCode.form.titleCreate'),

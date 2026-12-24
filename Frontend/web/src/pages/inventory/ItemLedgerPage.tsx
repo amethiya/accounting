@@ -52,7 +52,7 @@ export function ItemLedgerPage() {
 
   return (
     <div className="flex flex-col gap-4">
-      <Link to="/inventory/stock" className={BACK_CLASS}>
+      <Link to="/inventory/stock" className={`${BACK_CLASS} max-md:hidden`}>
         <ArrowLeft aria-hidden="true" className="h-4 w-4" />
         {t('inventory:ledger.back')}
       </Link>

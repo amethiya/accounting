@@ -110,7 +110,8 @@
     "since": "{{date}} से",
     "until": "{{date}} तक",
     "pickStart": "पहला दिन चुनें, फिर आखिरी दिन।",
-    "pickEnd": "अब आखिरी दिन चुनें।"
+    "pickEnd": "अब आखिरी दिन चुनें।",
+    "dayFirst": "दिन-माह-वर्ष"
   },
   "multiSelect": {
     "remove": "{{label}} हटाएँ"
@@ -128,5 +129,9 @@
     "hidePassword": "लिखा हुआ छिपाएँ",
     "chooseFile": "फ़ाइल चुनें",
     "chooseFiles": "फ़ाइलें चुनें"
+  },
+  "formActions": {
+    "more": "और विकल्प",
+    "fewer": "कम विकल्प"
   }
 }

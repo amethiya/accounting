@@ -3,6 +3,7 @@ import {
   onboardPartnerResult,
   partnerClientRoles,
   partnerDetail,
+  partnerDomainView,
   partnerSlugCheck,
   partnerSummaryList,
 } from '@books/shared';
@@ -13,6 +14,7 @@ import type {
   OnboardPartnerResult,
   PartnerClientRoles,
   PartnerDetail,
+  PartnerDomainView,
   PartnerSlugCheck,
   PartnerStatus,
   PartnerSummaryList,
@@ -52,6 +54,26 @@ export async function getPartnerClientRoles(partnerId: string, signal?: AbortSig
 
 export async function setPartnerClientRoles(partnerId: string, blockedRoleIds: string[]): Promise<PartnerClientRoles> {
   return partnerClientRoles.parse(await apiFetch<unknown>(`/partners/${partnerId}/client-roles`, { method: 'PUT', body: { blockedRoleIds } }));
+}
+
+// --------------------------------------------------------------- own web address (T-5601)
+
+const domainPath = (partnerId: string) => `/branding/partners/${partnerId}/domain`;
+
+export async function getPartnerDomain(partnerId: string, signal?: AbortSignal): Promise<PartnerDomainView> {
+  return partnerDomainView.parse(await apiFetch<unknown>(domainPath(partnerId), withSignal(signal)));
+}
+
+export async function setPartnerDomain(partnerId: string, hostname: string): Promise<PartnerDomainView> {
+  return partnerDomainView.parse(await apiFetch<unknown>(domainPath(partnerId), { method: 'PUT', body: { hostname } }));
+}
+
+export async function checkPartnerDomain(partnerId: string): Promise<PartnerDomainView> {
+  return partnerDomainView.parse(await apiFetch<unknown>(`${domainPath(partnerId)}/check`, { method: 'POST' }));
+}
+
+export async function removePartnerDomain(partnerId: string): Promise<PartnerDomainView> {
+  return partnerDomainView.parse(await apiFetch<unknown>(domainPath(partnerId), { method: 'DELETE' }));
 }
 
 // --------------------------------------------------------------- clients

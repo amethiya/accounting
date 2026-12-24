@@ -10,6 +10,7 @@ export interface LeadRow {
   organisation: string | null;
   audience: WebsiteLeadAudience;
   message: string | null;
+  referralCode: string | null;
   locale: string;
   status: WebsiteLeadStatus;
   createdAt: Date;
@@ -17,15 +18,15 @@ export interface LeadRow {
   deleteAfter: Date;
 }
 
-const columns = (monthsParam: string) => `id, name, email, phone, organisation, audience, message, locale, status,
+const columns = (monthsParam: string) => `id, name, email, phone, organisation, audience, message, locale, status, referral_code AS "referralCode",
   created_at AS "createdAt", updated_at AS "updatedAt", created_at + make_interval(months => ${monthsParam}) AS "deleteAfter"`;
 
 /** No RETURNING: the public session may insert a row but never read one. */
 export async function insert(client: PoolClient, id: string, lead: WebsiteLeadCreate): Promise<void> {
   await client.query(
-    `INSERT INTO website_leads (id, name, email, phone, organisation, audience, message, locale, consent_version)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
-    [id, lead.name, lead.email, lead.phone ?? null, lead.organisation ?? null, lead.audience, lead.message ?? null, lead.locale, lead.consentVersion],
+    `INSERT INTO website_leads (id, name, email, phone, organisation, audience, message, locale, consent_version, referral_code)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`,
+    [id, lead.name, lead.email, lead.phone ?? null, lead.organisation ?? null, lead.audience, lead.message ?? null, lead.locale, lead.consentVersion, lead.referralCode ?? null],
   );
 }
 

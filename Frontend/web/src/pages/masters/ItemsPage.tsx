@@ -1,6 +1,6 @@
 import { itemType as itemTypeEnum } from '@books/shared';
 import { useMemo } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 
 import { itemDescriptionItems, itemTypeOptions, useItemColumns } from '../../entities/item/index.js';
 import type { ItemRow } from '../../entities/item/index.js';
@@ -26,6 +26,7 @@ const EDIT_PERMISSIONS = ['masters.edit', 'inventory.edit'] as const;
 export function ItemsPage() {
   const { t } = useMastersTranslation();
   const { t: tInventory } = useAppTranslation('inventory');
+  const inInventory = useLocation().pathname.startsWith('/inventory/');
   const listParams = useListQueryParams({ allowedSortKeys: SORT_KEYS, filterKeys: FILTER_KEYS });
   const { panel, openCreate, openEdit, closePanel } = usePanelParam();
   const { taxRates, truncated } = useAllTaxRates();
@@ -100,6 +101,7 @@ export function ItemsPage() {
         onRowClick={(row) => openEdit(row.id)}
         title={t('masters:common.pages.items.title')}
         description={t('masters:common.pages.items.description')}
+        framed={inInventory}
         newLabel={t('masters:item.action.new')}
         onNew={openCreate}
         createPermissions={CREATE_PERMISSIONS}

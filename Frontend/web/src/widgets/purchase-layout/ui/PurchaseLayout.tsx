@@ -29,6 +29,7 @@ export function PurchaseLayout() {
       { path: BILLS_PATH, key: 'bills', show: true, newPath: purchaseNewPath('purchase_bill'), newKey: 'purchase:list.new' },
       { path: ORDERS_PATH, key: 'orders', show: ordersOn, newPath: purchaseNewPath('purchase_order'), newKey: 'purchase:order.list.new' },
       { path: DEBIT_NOTES_PATH, key: 'debitNotes', show: true, newPath: purchaseNewPath('purchase_bill'), newKey: 'purchase:list.new' },
+      { path: '/purchase/small-suppliers', key: 'smallSuppliers', show: true, newPath: purchaseNewPath('purchase_bill'), newKey: 'purchase:list.new' },
     ] as const
   ).filter((tab) => tab.show);
 

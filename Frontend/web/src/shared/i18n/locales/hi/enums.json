@@ -204,7 +204,8 @@
     "stock_adjustment": "Stock adjustments",
     "receipt": "Receipts",
     "payment": "Payments",
-    "contra": "Contra entries"
+    "contra": "Contra entries",
+    "proforma_invoice": "प्रोफॉर्मा"
   },
   "companyFeature": {
     "quotations": "Quotations",
@@ -224,7 +225,11 @@
     "procurement": "खरीद प्रक्रिया",
     "manufacturing": "उत्पादन",
     "pos": "दुकान बिलिंग (POS)",
-    "multi_currency": "विदेशी मुद्रा"
+    "multi_currency": "विदेशी मुद्रा",
+    "proforma_invoices": "प्रोफॉर्मा",
+    "sales_agents": "एजेंट और दलाल",
+    "stock_batches": "बैच, एक्सपायरी तारीख और सीरियल नंबर",
+    "job_work": "जॉब वर्क"
   },
   "paperSize": {
     "a4": "A4",
@@ -332,6 +337,12 @@
       "pending": "इनवॉइस नहीं बना",
       "partial": "आंशिक इनवॉइस",
       "invoiced": "इनवॉइस बन गया"
+    },
+    "proforma_invoice": {
+      "open": "खुला",
+      "partial": "आंशिक इनवॉइस",
+      "invoiced": "इनवॉइस हुआ",
+      "expired": "समय सीमा समाप्त"
     }
   },
   "salesDocStatus": {
@@ -486,7 +497,9 @@
     "late_credit_note": "देर से बना क्रेडिट नोट",
     "pending_documents": "दस्तावेज़ अभी पोस्ट नहीं हुए",
     "pos_other_territory": "अन्य क्षेत्र को आपूर्ति",
-    "advances_not_reported": "अग्रिम रिपोर्ट नहीं हुए"
+    "advances_not_reported": "अग्रिम रिपोर्ट नहीं हुए",
+    "shop_gstin_missing": "ऑनलाइन दुकान का GSTIN नहीं है",
+    "shop_number_missing": "बिना इनवॉइस नंबर की दुकान बिक्री"
   },
   "gstReadinessSeverity": {
     "error": "त्रुटियाँ",
@@ -502,7 +515,8 @@
     "exp": "निर्यात",
     "nil": "Nil, छूट, गैर-GST",
     "hsn": "HSN सारांश",
-    "docs": "जारी दस्तावेज़"
+    "docs": "जारी दस्तावेज़",
+    "eco": "ऑनलाइन दुकानें"
   },
   "gstUqcSource": {
     "mapping": "तय किया गया",

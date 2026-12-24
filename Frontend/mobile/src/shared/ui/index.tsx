@@ -9,6 +9,7 @@ import { radius, space, TOUCH, useTheme } from '../theme';
 import type { Colors } from '../theme';
 
 export * from './icons';
+export { BrandMark } from './BrandMark';
 
 const TEXT: Record<string, TextStyle> = {
   title: { fontSize: 24, lineHeight: 32, fontWeight: '700' },
@@ -201,7 +202,7 @@ export function Empty({ children }: { children: ReactNode }) {
 }
 
 export interface ScreenProps {
-  title: string;
+  title: ReactNode;
   subtitle?: string;
   children: ReactNode;
   onBack?: () => void;
@@ -228,7 +229,7 @@ export function Screen({ title, subtitle, children, onBack, onRefresh, refreshin
             </Pressable>
           ) : null}
           <View style={{ flex: 1 }}>
-            <Txt as="title" numberOfLines={2}>{title}</Txt>
+            {typeof title === 'string' ? <Txt as="title" numberOfLines={2}>{title}</Txt> : title}
             {subtitle ? <Txt as="small" color="textMuted" numberOfLines={1}>{subtitle}</Txt> : null}
           </View>
         </View>

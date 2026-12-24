@@ -26,12 +26,18 @@ Full history: `docs/progress-history.md` · Ticket-level events: `docs/build-log
 - M50 Public website (`Frontend/site`), demo-request API and admin page: T-5001 to T-5003, built with tests 2026-12-23, awaiting review in the combined pull request. Pending: what each plan includes, final name, legal check, hosting.
 - M50 Public website (`Frontend/site`), demo-request API and admin page: T-5001 to T-5003, built with tests 2026-12-23, awaiting review in the combined pull request. Pending: final name, legal check, hosting.
 - M42 Customer portal, T-5501: customer logins, papers inbox, simple customer home; built with tests 2026-12-23 (migration 0077), tried in a browser, awaiting review.
+- M5 Sales, T-1321 to T-1323: proforma invoices, packing lists, invoice designer, agents and agent reports; built with tests 2026-12-23 (migrations 0095 to 0097), tried in a browser, awaiting review.
+- M42 Monthly paper list, sign-off and papers by WhatsApp, T-5502 to T-5504: built with tests 2026-12-23 (migrations 0107 to 0109), tried in a browser, awaiting review. WhatsApp waits for a verified number (`docs/whatsapp-setup.md`).
+- M14 Batches, expiry dates and serial numbers, T-5801, and M36 Job work, T-5802: built with tests 2026-12-23 (migrations 0098, 0099), not looked at in a browser, awaiting review.
+- M15 and M12, T-5701 to T-5703: sales and purchases from Excel, online shop sales, draft bills from GSTR-2B; built with tests 2026-12-23 (migrations 0086, 0087), tried in a browser, awaiting review. Waiting for real files from the shops.
+- M9, M12, M18, M19 Tools for accounting firms, T-5801 to T-5804: balance sheet in ICAI's layout, monthly fees with one-press billing, yearly GST return tracker, steps and comments on tasks; built with tests 2026-12-23 (migrations 0091 to 0094), awaiting review. Pending: a CA's check of the balance sheet and of the GSTR-9 limits.
 
 ## In progress
 - M16 Alerts and email copies, step 26 (T-2601): built, no reviewer verdict yet. Real email waits for a mail provider.
 - M17 file store, step 26: T-2601 built (Files page, migration 0051), in a PR to `develop`, not reviewed. Merge migrations in number order: the migrator skips one whose `when` is older than the newest applied.
 - M22 Scan-to-pay UPI code and M23 invoice sharing (T-2701, T-2702, migration 0050): built and live-checked against the API; branch ready for the combined pull request.
 - M37 Mobile app, `Frontend/mobile`: T-5201 built (bills, approvals, bill by photo). Needs a reviewer pass and a check on a real phone.
+- Bank rules (T-5501), tax customers held back (T-5502) and small balances cleared together (T-5503): built with tests on `claude/project-thread-o3l32y` (migrations 0088–0090). Not reviewed, not looked at in a browser.
 - M13 TDS and TCS: T-4901 and T-4902 built with tests on branch `claude/project-thread-xdm92d` (migration 0049). Waiting for the combined pull request and a review.
 - Nothing building. Architect tickets for step 20 (T-2001–T-2013, year-end + ITR) are written but uncommitted.
 - M11 Year-end closing + M47 ITR working papers, step 20: T-2001–T-2006 and T-2011–T-2013 built 2026-12-23, awaiting review in pull request #1. Built on Q-YE-01..04 and Q-ITR-01 A (#74–78); Q-ACC-07 is built on A, not the recommended B (see #19). Screens not yet tried in a browser.
@@ -39,12 +45,15 @@ Full history: `docs/progress-history.md` · Ticket-level events: `docs/build-log
 
 - M18 Client overview, step 26: built on a feature branch, no reviewer verdict, not looked at in a browser (T-2621 to T-2623; migration 0070). As built: `docs/features/ca-workspace/v2.md`.
 - M19 Tasks and due dates, step 26: built on a feature branch, not yet reviewed or looked at in a browser (T-2601 to T-2613; migration 0047). As built: `docs/features/tasks/v2.md`.
-- M44 White-label partner onboarding: onboarding, partner admin pages, partner people and bulk client add are built with tests (`docs/features/partner-onboarding/v2.md`). The plan step is built too. Left: custom domains.
+- M44 White-label partner onboarding: onboarding, partner admin pages, partner people and bulk client add are built with tests (`docs/features/partner-onboarding/v2.md`). The plan step is built too.
+- M27/M44 White labelling, T-5601: own web address, firm's look after sign-in in both portals and the phone app; built with tests 2026-12-23 (migration 0104), tried in a browser, awaiting review. Real addresses wait for hosting (`docs/white-label-hosting.md`).
 - M43 Partner to client billing, step 24: partners sell plans to clients, bill them, and draft GST invoices in their own company (`docs/features/partner-client-billing/v2.md`, migration 0069). Built with tests, not reviewed, no browser check.
 - M45/M46 Platform staff page and support access with the company's consent are built with tests (`docs/features/admin-portal-core/v2.md`). Left in M46: tax library and provider settings.
 - Nothing else building. Architect tickets for step 20 (T-2001–T-2013, year-end + ITR) are written but uncommitted.
 - Step 22 (M26 plans, trials, limits, bills, test payments; T-2201–T-2204) is built with tests on `claude/project-thread-e88n3i`, waiting for the combined pull request. Reviewed once: five findings, all fixed with tests; no second review round. Q-PLAN-12/13/14 are pending sync to the PO artifact.
 - M28–M36 specialist features (fixed assets, sales leads, loans, payroll, foreign currency, projects, procurement, shop billing, manufacturing): built with API, permission and screen tests on `claude/project-thread-aq1fq9`, migrations 0058–0066, for the combined pull request. Each is off until turned on under Settings, Features. No reviewer verdict, no browser check. As built and limits: `v2.md` in each folder under `docs/features/`. An accountant should check the PF and ESI rates and the export entries in GSTR-1.
+
+- Small supplier payments, tax notices and cash in the next 90 days: T-5701 to T-5703 built with tests (migrations 0110 to 0112), waiting for the pull request and a review. A chartered accountant should confirm the 45-day rule. As built: `docs/features/{small-suppliers,tax-notices,cash-plan}/v2.md`.
 
 ## Phase 2 (deferred by PO, 2026-10-29)
 - T-1915 web practice GST status board: built 2026-12-23 (`/practice/gst`), awaiting review. Other remaining GST extras stay in Phase 2.

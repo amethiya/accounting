@@ -77,6 +77,7 @@ Errors the server sends for an input appear under that input. To put one there y
 - `columns`: 1, 2 or 3. `wide: true` gives one input the whole row.
 - `toBody` decides what is checked and sent. Without it, blanks become `null`.
 - `actions`: `'inline'`, `'bar'` (always in view), `false`, or your own buttons.
+- `onValuesChange` tells the page what is typed so far, for a preview beside the form.
 - `children` draws anything else under the inputs, such as a total.
 - To show another record in the same place, give the form a new `key`.
 - Inside a `Dialog`, `Drawer` or `Sheet`, the X and Escape ask first when something was typed. This needs only `onCancel`.

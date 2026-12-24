@@ -31,6 +31,9 @@ export interface BrandRow {
   updatedAt: Date;
   partnerName: string | null;
   partnerSlug: string | null;
+  partnerActive: boolean;
+  /** T-5601: the partner's own web address, once connected. */
+  customHost: string | null;
   updatedByName: string | null;
 }
 
@@ -60,6 +63,8 @@ interface BrandDbRow {
   updated_at: Date;
   partner_name: string | null;
   partner_slug: string | null;
+  partner_active: boolean | null;
+  custom_host: string | null;
   updated_by_name: string | null;
 }
 
@@ -67,9 +72,10 @@ const SELECT = `SELECT b.id, b.partner_id, b.is_platform_default, b.name, b.bran
   b.support_email, b.support_phone, b.support_url, b.email_sender_name, b.email_footer, b.pdf_footer, b.show_powered_by,
   b.logo_source_path, b.logo_file_key, b.logo_content_type, b.logo_sha256,
   b.favicon_file_key, b.favicon_content_type, b.favicon_sha256, b.created_at, b.updated_at,
-  p.name AS partner_name, p.slug AS partner_slug, u.full_name AS updated_by_name
+  p.name AS partner_name, p.slug AS partner_slug, p.status = 'active' AS partner_active, d.hostname AS custom_host, u.full_name AS updated_by_name
   FROM brands b
   LEFT JOIN partners p ON p.id = b.partner_id
+  LEFT JOIN partner_domains d ON d.partner_id = b.partner_id AND d.connected_at IS NOT NULL
   LEFT JOIN users u ON u.id = b.updated_by`;
 
 const map = (r: BrandDbRow): BrandRow => ({
@@ -98,6 +104,8 @@ const map = (r: BrandDbRow): BrandRow => ({
   updatedAt: r.updated_at,
   partnerName: r.partner_name,
   partnerSlug: r.partner_slug,
+  partnerActive: r.partner_active ?? false,
+  customHost: r.custom_host,
   updatedByName: r.updated_by_name,
 });
 

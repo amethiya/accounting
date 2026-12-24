@@ -1,5 +1,5 @@
-import { VALIDATION_CODES, createItemBody, updateItemBody } from '@books/shared';
-import type { CreateItemBody, ItemResponse, ItemType, UpdateItemBody } from '@books/shared';
+import { VALIDATION_CODES, createItemBody, itemTracking, updateItemBody } from '@books/shared';
+import type { CreateItemBody, ItemResponse, ItemTracking, ItemType, UpdateItemBody } from '@books/shared';
 import { z } from 'zod';
 
 import { zodIssueToken } from '../../../shared/i18n/index.js';
@@ -16,6 +16,8 @@ export interface ItemFormValues {
   openingStock: string;
   openingStockRate: string;
   reorderLevel: string;
+  tracking: ItemTracking;
+  tracksExpiry: boolean;
 }
 
 export function blankItemFormValues(): ItemFormValues {
@@ -31,6 +33,8 @@ export function blankItemFormValues(): ItemFormValues {
     openingStock: '0.0000',
     openingStockRate: '0.0000',
     reorderLevel: '0.0000',
+    tracking: 'none',
+    tracksExpiry: false,
   };
 }
 
@@ -47,6 +51,8 @@ export function itemToFormValues(item: ItemResponse): ItemFormValues {
     openingStock: item.openingStock,
     openingStockRate: item.openingStockRate ?? '0.0000', // null = hidden from this caller (T-1209); T-1207 must not send it back
     reorderLevel: item.reorderLevel,
+    tracking: item.tracking,
+    tracksExpiry: item.tracksExpiry,
   };
 }
 
@@ -78,6 +84,9 @@ function toPayload(values: ItemFormValues, mode: 'create' | 'edit'): Record<stri
     openingStock: values.openingStock,
     openingStockRate: values.openingStockRate,
     reorderLevel: values.reorderLevel,
+    // A service holds no stock, so it has no batches either.
+    tracking: values.itemType === 'goods' ? values.tracking : 'none',
+    tracksExpiry: values.itemType === 'goods' && values.tracking !== 'none' && values.tracksExpiry,
   };
 }
 
@@ -126,6 +135,8 @@ export function buildItemFormSchema(mode: 'create' | 'edit') {
       openingStock: z.string(),
       openingStockRate: z.string(),
       reorderLevel: z.string(),
+      tracking: itemTracking,
+      tracksExpiry: z.boolean(),
     })
     .superRefine((values, ctx) => {
       const payload = toPayload(values, mode);

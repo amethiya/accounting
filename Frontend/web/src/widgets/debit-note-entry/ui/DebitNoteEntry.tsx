@@ -23,6 +23,7 @@ import {
 } from '../../../entities/purchase-document/index.js';
 import type { DebitAdjustmentRow, DebitReturnRow, DebitSentLine, FormErrors } from '../../../entities/purchase-document/index.js';
 import { useFetchReviewStatus, useReviewerName } from '../../../entities/review-item/index.js';
+import { LotPicker } from '../../../features/pick-lots/index.js';
 import { SubmitForReviewDialog, useSubmissionRequired, useSubmitForReview } from '../../../features/submit-for-review/index.js';
 import { ApiError } from '../../../shared/api/client.js';
 import { updateDebitNote } from '../../../shared/api/purchase.js';
@@ -122,7 +123,7 @@ export function DebitNoteEntry({ doc, mode, companyId, directActionsAllowed = tr
   );
 
   const setReturn = (lineId: string, patch: Partial<DebitReturnRow>) =>
-    setReturns((prev) => ({ ...prev, [lineId]: { qty: prev[lineId]?.qty ?? '', godownId: prev[lineId]?.godownId ?? '', ...patch } }));
+    setReturns((prev) => ({ ...prev, [lineId]: { qty: prev[lineId]?.qty ?? '', godownId: prev[lineId]?.godownId ?? '', lots: prev[lineId]?.lots ?? [], ...patch } }));
   const setAdjustment = (key: string, patch: Partial<DebitAdjustmentRow>) => setAdjustments((prev) => prev.map((r) => (r.key === key ? { ...r, ...patch } : r)));
 
   function showServerError(error: unknown) {
@@ -295,7 +296,7 @@ export function DebitNoteEntry({ doc, mode, companyId, directActionsAllowed = tr
               </div>
               {returnLines.map((line) => {
                 const rem = debitRemainingOf(line, own.get(line.id));
-                const row = returns[line.id] ?? { qty: '', godownId: '' };
+                const row = returns[line.id] ?? { qty: '', godownId: '', lots: [] };
                 const result = live?.lines.get(line.id);
                 const err = rowError(`return.${line.id}`, rem.quantity ?? '0', false);
                 return (
@@ -347,6 +348,9 @@ export function DebitNoteEntry({ doc, mode, companyId, directActionsAllowed = tr
                           {err}
                         </span>
                       ) : null}
+                      {line.item.itemType === 'goods' ? (
+                        <LotPicker item={line.item} quantity={row.qty} godownId={row.godownId || line.godown?.id} direction="out" value={row.lots} onChange={(lots) => setReturn(line.id, { lots })} disabled={disabled} companyId={companyId} />
+                      ) : null}
                     </div>
                     <div role="cell" className="flex flex-col gap-0.5">
                       {multiGodown && line.item.itemType === 'goods' ? (
@@ -356,7 +360,7 @@ export function DebitNoteEntry({ doc, mode, companyId, directActionsAllowed = tr
                             options={[{ value: inherit, label: t('purchase:debitNote.grid.godownDefault') }, ...godownOptions]}
                             value={row.godownId || inherit}
                             disabled={disabled}
-                            onValueChange={(g) => setReturn(line.id, { godownId: g === inherit ? '' : g })}
+                            onValueChange={(g) => setReturn(line.id, { godownId: g === inherit ? '' : g, lots: [] })}
                             aria-label={t('purchase:entry.grid.godownOf', { n: line.lineNo })}
                             className={CELL}
                           />

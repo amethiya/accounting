@@ -34,3 +34,9 @@ Sales from Excel or from GSTR-1; purchases from GSTR-2A/2B, IMS, or Excel; maste
 **Portal:** Both *(judgment call)* — the import/export UI (smart imports, Tally/BUSY/Miracle exports, Tally migration) is user-portal work; provider credentials (GSP, WhatsApp, SMTP) are platform global settings belonging in admin. This split is exactly what open question #19 flags as having no owning module today; `architect` must resolve it before the Integrations tickets are written.
 
 **Build sequence:** Phase 6 (HANDOFF §8 / roadmap §4.1).
+
+## Built 2026-12-23 (T-5701, T-5702)
+
+- A sheet of sales and purchases becomes invoices in [[Sales]] and bills in [[Purchase]].
+- Online shop files (Amazon, Flipkart, Meesho, others) are kept order by order in `modules/online-sales` for [[GST]], with one sales and one returns entry a month in [[Accounting]].
+- Record: `docs/features/imports-exports/v3.md`.

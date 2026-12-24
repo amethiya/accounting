@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 
 import { BrandMetaContext, ThemeContext } from '../../shared/hooks/useTheme.js';
 import type { BrandMeta } from '../../shared/hooks/useTheme.js';
-import { startBrandRefresh, subscribeBrand } from '../theme/loadRuntimeBrand.js';
+import { getInstalledBrand, startBrandRefresh, subscribeBrand } from '../theme/loadRuntimeBrand.js';
 
 interface ThemeProviderProps {
   brand: Brand;
@@ -21,6 +21,9 @@ export function ThemeProvider({ brand: initialBrand, meta: initialMeta, host, ch
 
   useEffect(() => {
     const unsubscribe = subscribeBrand((next) => setState({ brand: next.brand, meta: next.meta }));
+    // A brand change may have landed after render but before this subscription (lost notification).
+    const current = getInstalledBrand();
+    if (current && current.brand !== initialBrand) setState({ brand: current.brand, meta: current.meta });
     const stop = startBrandRefresh(host);
     return () => {
       unsubscribe();

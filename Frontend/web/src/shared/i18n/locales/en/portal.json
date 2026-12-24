@@ -187,7 +187,8 @@
   },
   "tab": {
     "papers": "Papers",
-    "customers": "Customers and logins"
+    "customers": "Customers and logins",
+    "months": "Month by month"
   },
   "size": {
     "all": "All sizes",
@@ -326,5 +327,125 @@
     },
     "newPapers": "New papers from this customer",
     "newPapersHint": "Bills, statements and documents to enter"
+  },
+  "months": {
+    "title": "Monthly papers",
+    "description": "What {{accountant}} needs every month, and what is still missing.",
+    "descriptionPlain": "What is needed every month, and what is still missing.",
+    "what": "the monthly list",
+    "due": "Due from you now",
+    "all": "See all months",
+    "more_one": "{{count}} more month waits",
+    "more_other": "{{count}} more months wait",
+    "allIn": "Everything for {{month}} is in. Nothing more to send.",
+    "complete": "Everything is in",
+    "wasDue": "Was due on {{date}}",
+    "dueOn": "Send by {{date}}",
+    "itemSent_one": "{{count}} sent",
+    "itemSent_other": "{{count}} sent",
+    "item": {
+      "missing": "Nothing yet",
+      "sent": "Sent",
+      "all": "All sent",
+      "none": "Nothing this month",
+      "again": "Something is missing"
+    },
+    "state": {
+      "open": "Not due yet",
+      "late": "Late",
+      "complete": "Complete",
+      "off": "Not asked"
+    },
+    "tile": {
+      "open": "Not due yet",
+      "late": "Late",
+      "complete": "Complete",
+      "off": "Not asked"
+    },
+    "action": {
+      "send": "Send",
+      "sendMore": "Send more",
+      "allSent": "That is all",
+      "allReceived": "I have everything",
+      "nothing": "Nothing this month",
+      "undo": "Change",
+      "missing": "Something is missing"
+    },
+    "actionFor": "{{action}}: {{kind}}, {{month}}",
+    "missing": {
+      "title": "What is missing? {{kind}}, {{month}}",
+      "description": "The customer sees this and gets an alert.",
+      "label": "What is missing",
+      "submit": "Ask the customer",
+      "done": "The customer is told"
+    },
+    "listIs": {
+      "firm": "This customer gets the same list as your other customers.",
+      "own": "This customer has a list of their own.",
+      "off": "Nothing is asked of this customer every month.",
+      "none": "Your firm has not turned on the monthly list yet."
+    },
+    "change": "Change",
+    "empty": "No monthly list yet",
+    "emptyHint": {
+      "customer": "Your accountant has not asked for papers every month. You can still send papers at any time.",
+      "accountant": "Turn on the monthly list for your firm, or give this customer a list of their own."
+    },
+    "column": {
+      "papers": "Papers",
+      "due": "Last date"
+    },
+    "openPapers": "See this customer's papers",
+    "notFound": "This customer was not found",
+    "start": {
+      "title": "Let the app ask your customers every month",
+      "description": "Choose which papers you need and by which day. Each customer sees what is missing, and gets reminders until everything is in."
+    },
+    "remind": {
+      "open": "Remind",
+      "one": "Remind {{name}}",
+      "many": "Remind the ones not complete",
+      "done_one": "Reminder sent to {{count}} customer",
+      "done_other": "Reminder sent to {{count}} customers",
+      "automatic": "Reminders go out by themselves: three days before the last date, on the day, and then every three days until everything is in."
+    }
+  },
+  "monthList": {
+    "open": "What we ask for",
+    "turnOn": "Set up the monthly list",
+    "title": "What we ask for every month",
+    "description": "This goes to all your customers. You can give one customer a different list from their own page.",
+    "enabled": "Ask customers for their papers every month",
+    "enabledHint": "They get reminders until everything is in.",
+    "kinds": "Which papers do you need?",
+    "kindsMissing": "Choose at least one.",
+    "dueDay": "By which day of the next month?",
+    "dueDayHint": "For example 5: papers of November are due on 5 December.",
+    "startMonth": "Starting with which month?",
+    "startMonthHint": "Earlier months are not asked for.",
+    "different_one": "{{count}} customer has a different list, which stays as it is.",
+    "different_other": "{{count}} customers have a different list, which stays as it is.",
+    "saved": "The monthly list is saved",
+    "savedOff": "The monthly list is off",
+    "oneTitle": "Monthly list of this customer",
+    "oneDescription": "Use the same list as everyone, or a different one for this customer.",
+    "mode": {
+      "firm": "Same as other customers",
+      "own": "A list of their own",
+      "off": "Ask for nothing"
+    },
+    "modeHint": {
+      "firm": "Follows the list of your firm.",
+      "own": "Choose the papers and the day for this customer.",
+      "off": "No list and no reminders."
+    }
+  },
+  "whatsapp": {
+    "customer": "You can also send photos by WhatsApp to {{number}}, from your number {{from}}.",
+    "noMobile": "Papers can also be sent by WhatsApp to {{number}}, by people who sign in with their mobile number.",
+    "firm": "Customers who sign in with a mobile number can also send photos by WhatsApp to {{number}}. They land here.",
+    "open": "Open WhatsApp",
+    "tag": "WhatsApp",
+    "tagHint": "This paper came by WhatsApp"
   }
 }

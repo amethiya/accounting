@@ -6,7 +6,8 @@
     "customers": "Customers",
     "bills": "Bills",
     "settings": "Billing settings",
-    "mine": "What we pay"
+    "mine": "What we pay",
+    "refer": "Refer and earn"
   },
   "noAccess": {
     "title": "You can't open plans and billing",
@@ -181,6 +182,9 @@
     "startTrialHint": "The first bill comes when the customer chooses to pay.",
     "startBill": "Paid from today",
     "startBillHint": "The first bill is made now.",
+    "code": "Referral code",
+    "codeHint": "Only if another customer recommended us. It works before the first payment.",
+    "codeError": "A code has 8 letters and numbers.",
     "given": "Plan given",
     "required": "Choose one."
   },
@@ -254,6 +258,9 @@
     "reference": "Payment reference",
     "voidReason": "Why cancelled",
     "seller": "Sold by",
+    "credit": "Referral money off",
+    "payable": "Total after money off",
+    "afterCredit": "{{total}} less {{credit}} for referrals",
     "markPaid": "Mark as paid",
     "markPaidTitle": "Mark {{number}} as paid",
     "markPaidHint": "Use this for a bank transfer, UPI, cheque or cash you have received.",
@@ -335,6 +342,10 @@
     "given_other": "{{count}} clients got the plan"
   },
   "page": {
+    "refer": {
+      "title": "Refer and earn",
+      "description": "Customers who bring in new customers get money off their bills."
+    },
     "plans": {
       "title": "Plans",
       "description": "What you sell: price, trial and what each plan includes."

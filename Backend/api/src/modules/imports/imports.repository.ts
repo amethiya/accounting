@@ -1,4 +1,4 @@
-import type { BookImportAnalysis, BookImportListQuery, BookImportMapping, BookImportRowsQuery, BookImportSource, BookImportStatus, ImportIssue, ImportRowKind } from '@books/shared';
+import type { BookImportAnalysis, BookImportListQuery, BookImportMapping, BookImportRowsQuery, BookImportSource, BookImportStatus, ImportIssue, ImportPurpose, ImportRowKind } from '@books/shared';
 import type { PoolClient } from 'pg';
 
 import type { RowPayload } from './imports.books.types.js';
@@ -19,10 +19,15 @@ export interface ImportResult {
   items: number;
   entries: number;
   leftOut: number;
+  invoices?: number;
+  bills?: number;
+  drafts?: number;
+  shopDocuments?: number;
 }
 export interface ImportRecord {
   id: string;
   companyId: string;
+  purpose: ImportPurpose;
   source: BookImportSource;
   status: BookImportStatus;
   version: number;
@@ -70,7 +75,7 @@ export interface RowRecord {
 }
 
 const TS = (c: string, a: string): string => `to_char(${c} AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"') AS "${a}"`;
-const COLS = `i.id, i.company_id AS "companyId", i.source, i.status, i.version, i.round, i.files, i.mapping, i.analysis,
+const COLS = `i.id, i.company_id AS "companyId", i.purpose, i.source, i.status, i.version, i.round, i.files, i.mapping, i.analysis,
   i.leave_out_problems AS "leaveOutProblems", i.error_code AS "errorCode", i.error_params AS "errorParams",
   i.progress_done AS "progressDone", i.progress_total AS "progressTotal", i.result, i.created_by AS "createdBy",
   COALESCE(u.full_name, '') AS "createdByName", i.confirmed_by AS "confirmedBy", i.undone_by AS "undoneBy", i.undo_reason AS "undoReason",
@@ -87,10 +92,10 @@ export async function lockCompanyImports(client: PoolClient, companyId: string):
 export async function insertImport(
   client: PoolClient,
   companyId: string,
-  v: { id: string; source: BookImportSource; files: ImportFile[]; mapping: BookImportMapping; createdBy: string },
+  v: { id: string; purpose: ImportPurpose; source: BookImportSource; files: ImportFile[]; mapping: BookImportMapping; createdBy: string },
 ): Promise<void> {
-  await client.query(`INSERT INTO book_imports (id, company_id, source, files, mapping, created_by) VALUES ($1, $2, $3, $4::jsonb, $5::jsonb, $6)`, [
-    v.id, companyId, v.source, JSON.stringify(v.files), JSON.stringify(v.mapping), v.createdBy,
+  await client.query(`INSERT INTO book_imports (id, company_id, purpose, source, files, mapping, created_by) VALUES ($1, $2, $3, $4, $5::jsonb, $6::jsonb, $7)`, [
+    v.id, companyId, v.purpose, v.source, JSON.stringify(v.files), JSON.stringify(v.mapping), v.createdBy,
   ]);
 }
 
@@ -100,10 +105,10 @@ export async function findImport(client: PoolClient, companyId: string, id: stri
 }
 
 export async function listImports(client: PoolClient, companyId: string, q: BookImportListQuery): Promise<{ rows: ImportRecord[]; total: number }> {
-  const where = `i.company_id = $1 AND i.status <> 'discarded'`;
-  const total = await client.query<{ n: number }>(`SELECT count(*)::int AS n FROM book_imports i WHERE ${where}`, [companyId]);
-  const { rows } = await client.query<ImportRecord>(`SELECT ${COLS} FROM ${FROM} WHERE ${where} ORDER BY i.created_at DESC, i.id LIMIT $2 OFFSET $3`, [
-    companyId, q.pageSize, (q.page - 1) * q.pageSize,
+  const where = `i.company_id = $1 AND i.purpose = $2 AND i.status <> 'discarded'`;
+  const total = await client.query<{ n: number }>(`SELECT count(*)::int AS n FROM book_imports i WHERE ${where}`, [companyId, q.purpose]);
+  const { rows } = await client.query<ImportRecord>(`SELECT ${COLS} FROM ${FROM} WHERE ${where} ORDER BY i.created_at DESC, i.id LIMIT $3 OFFSET $4`, [
+    companyId, q.purpose, q.pageSize, (q.page - 1) * q.pageSize,
   ]);
   return { rows, total: total.rows[0]?.n ?? 0 };
 }
@@ -237,6 +242,18 @@ export async function listImportedEntries(client: PoolClient, companyId: string)
     `SELECT r.id AS "rowId", r.source_key AS "sourceKey", r.target_id AS "targetId"
        FROM book_import_rows r JOIN book_imports i ON i.company_id = r.company_id AND i.id = r.import_id
       WHERE r.company_id = $1 AND r.kind = 'entry' AND r.target_id IS NOT NULL AND r.source_key IS NOT NULL
+        AND i.status IN ('completed','undo_queued','undoing')`,
+    [companyId],
+  );
+  return rows;
+}
+
+/** K3: the invoices and bills earlier imports made and nobody has undone. */
+export async function listImportedDocuments(client: PoolClient, companyId: string): Promise<Array<{ sourceKey: string; targetId: string }>> {
+  const { rows } = await client.query<{ sourceKey: string; targetId: string }>(
+    `SELECT r.source_key AS "sourceKey", r.target_id AS "targetId"
+       FROM book_import_rows r JOIN book_imports i ON i.company_id = r.company_id AND i.id = r.import_id
+      WHERE r.company_id = $1 AND r.kind = 'invoice' AND r.target_id IS NOT NULL AND r.source_key IS NOT NULL
         AND i.status IN ('completed','undo_queued','undoing')`,
     [companyId],
   );

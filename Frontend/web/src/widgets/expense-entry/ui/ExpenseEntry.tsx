@@ -149,7 +149,7 @@ export function ExpenseEntry({
   const canEdit = usePermission('expenses.edit');
   const canApprove = usePermission('expenses.approve');
   const canAddSupplier = usePermission('masters.create');
-  const canFixCategories = usePermission('masters.edit');
+  const canFixCategories = usePermission('accounting.create');
   const editing = mode === 'edit' || reviewer;
   const draftAllowed = template ? false : reviewer ? true : mode === 'create' ? canCreate : canEdit;
   const postAllowed = !reviewer && draftAllowed && directActionsAllowed && canApprove;

@@ -23,6 +23,7 @@ import {
   validateCreditNote,
 } from '../../../entities/sales-document/index.js';
 import type { AdjustmentRow, FormErrors, ReturnRow, SentLine } from '../../../entities/sales-document/index.js';
+import { LotPicker } from '../../../features/pick-lots/index.js';
 import { SubmitForReviewDialog, useSubmitForReview } from '../../../features/submit-for-review/index.js';
 import { ApiError } from '../../../shared/api/client.js';
 import { updateCreditNote } from '../../../shared/api/sales.js';
@@ -128,7 +129,7 @@ export function CreditNoteEntry({ doc, mode, companyId, directActionsAllowed = t
   );
 
   const setReturn = (lineId: string, patch: Partial<ReturnRow>) =>
-    setReturns((prev) => ({ ...prev, [lineId]: { qty: prev[lineId]?.qty ?? '', godownId: prev[lineId]?.godownId ?? '', ...patch } }));
+    setReturns((prev) => ({ ...prev, [lineId]: { qty: prev[lineId]?.qty ?? '', godownId: prev[lineId]?.godownId ?? '', lots: prev[lineId]?.lots ?? [], ...patch } }));
   const setAdjustment = (key: string, patch: Partial<AdjustmentRow>) => setAdjustments((prev) => prev.map((r) => (r.key === key ? { ...r, ...patch } : r)));
 
   function showServerError(error: unknown) {
@@ -308,7 +309,7 @@ export function CreditNoteEntry({ doc, mode, companyId, directActionsAllowed = t
               </div>
               {returnLines.map((line) => {
                 const rem = remainingOf(line, own.get(line.id));
-                const row = returns[line.id] ?? { qty: '', godownId: '' };
+                const row = returns[line.id] ?? { qty: '', godownId: '', lots: [] };
                 const result = live?.lines.get(line.id);
                 const err = rowError(`return.${line.id}`, rem.quantity ?? '0', false);
                 const unit = line.item.unit;
@@ -357,6 +358,9 @@ export function CreditNoteEntry({ doc, mode, companyId, directActionsAllowed = t
                         </span>
                       ) : null}
                       {err ? <span className="text-xs text-danger">{err}</span> : null}
+                      {line.item.itemType === 'goods' ? (
+                        <LotPicker item={line.item} quantity={row.qty} godownId={row.godownId || line.godown?.id} direction="in" value={row.lots} onChange={(lots) => setReturn(line.id, { lots })} disabled={disabled} companyId={companyId} />
+                      ) : null}
                     </div>
                     <div role="cell" className="flex flex-col gap-0.5">
                       {multiGodown && line.item.itemType === 'goods' ? (
@@ -366,7 +370,7 @@ export function CreditNoteEntry({ doc, mode, companyId, directActionsAllowed = t
                             options={[{ value: inherit, label: t('sales:creditNote.grid.godownDefault') }, ...godownOptions]}
                             value={row.godownId || inherit}
                             disabled={disabled}
-                            onValueChange={(g) => setReturn(line.id, { godownId: g === inherit ? '' : g })}
+                            onValueChange={(g) => setReturn(line.id, { godownId: g === inherit ? '' : g, lots: [] })}
                             aria-label={t('sales:entry.grid.godownOf', { n: line.lineNo })}
                             className={CELL}
                           />

@@ -37,6 +37,8 @@ Stock summary · Stock movement (item ledger) · Stock valuation · Low-stock li
 
 **Status:** Done (core, reviewer PASS, uncommitted in the working tree) — PRD M5 / Phase 7. T-1206 (stock value in the books) is not built; Q-INV-07 is decided as periodic.
 
+**Batches, expiry dates and serial numbers** (T-5801, built, not merged): an item can be kept by batch or serial number; every document that moves stock can name them. See `docs/features/stock-batches/v2.md`.
+
 **Portal:** User Portal
 
 **Build sequence:** Phase 7 (HANDOFF §8 / roadmap §4.1); gates Procurement & Vendor Management's 7.5 slot (GRN needs stock) and Manufacturing's Phase 9 slot.

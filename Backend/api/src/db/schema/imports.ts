@@ -12,6 +12,7 @@ export const bookImports = pgTable('book_imports', {
   companyId: uuid('company_id')
     .notNull()
     .references(() => companies.id, { onDelete: 'restrict' }),
+  purpose: text('purpose').notNull().default('books'),
   source: text('source').notNull(),
   status: text('status').notNull().default('queued'),
   version: integer('version').notNull().default(1),

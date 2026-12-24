@@ -1670,6 +1670,13 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-5402 · The palette is worked out in the browser and saved as full values, so the server, emails and PDFs need no change.
 - T-5402 · Status colours do not follow the theme colour — paid must look paid and overdue must look overdue in every theme.
 - T-5402 · Plain words instead of software words on screens (review time limit for SLA, choose columns for column mapping, stop working with client for end engagement) — accountants should not need to learn the product's own terms.
+- T-5501 · A bank rule fills lines in and never posts them — HANDOFF section 9: nothing reaches the books without a person confirming.
+- T-5501 · Two equally exact rules that disagree fill nothing — money must not go to a guess.
+- T-5501 · "Remember this for next time" starts unticked — a rule changes future lines, so it is a choice.
+- T-5502 · Tax a customer held back is a journal to a new TDS Receivable account, made when first needed — companies without it see nothing new.
+- T-5502 · Certificate and tax statement are ticked by hand — reading them from the government needs outside access (phase 2).
+- T-5503 · Only partly paid documents count as small balances, and one journal per party — matches how the existing one-by-one write-off is matched.
+- T-5502 · Recording tax and tax payments now respects approval limits by amount, as other vouchers do; it saves a draft when a limit applies — it used to post past the limit.
 - T-5601 · The API tells a browser portal from other clients by the `X-Session-Client` header, and only a portal gets the cookie — the phone app keeps working unchanged.
 - T-5601 · Everyone signed in to a portal before this change signs in once more; the old stored token is not carried over — simpler, and it leaves browser storage at once.
 - T-5601 · The HSN summary reads the API's pages until it has every row, instead of raising the page limit for all lists.
@@ -1687,6 +1694,19 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - M46 · A firm is "quiet" after 14 days without use — long enough to skip a holiday week.
 - M46 · The home page's area cards show only to people who see no numbers — they repeat the menu.
 
+## T-5601 (refer and earn)
+- T-5601 · ₹500 for each side, chosen by the PO; staff can change it in the admin portal.
+- T-5601 · Credit comes off after tax, so tax stays on the full price — no tax rule is invented; an accountant should confirm.
+- T-5601 · The one who shared earns after the first payment in money, not at sign-up — made-up customers earn nothing.
+- T-5601 · A partner's clients do not take part — the platform sends them no bill to take money off.
+- T-5601 · The customer page is one component, copied in both portals like the bill cards — the portals share no app code.
+
+
+## T-5601 (white labelling)
+- T-5601 · One app for every firm, brand chosen by address or by the firm being worked in — a copy per firm would have to be updated one by one.
+- T-5601 · Two DNS records, one for ownership and one for the route — a firm can't claim a domain it does not own.
+- T-5601 · Three failed daily checks before an address is dropped — a short DNS fault must not break links.
+- T-5601 · The phone keeps the firm's look after sign-out, the web does not — a phone belongs to one person, a computer is often shared.
 ## Dashboard charts (T-2731 to T-2733)
 - T-2731 · One answer shape and one component for every chart — a new chart is a loader and a line, not a new screen.
 - T-2731 · Six company charts are on at first and four are off (GST by month, sales by state, ways to pay, stock) — a first look stays readable; the rest are one tick away.
@@ -1695,6 +1715,64 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-2731 · The client home shows the business charts too, without the second row of tiles — before, an owner whose accountant keeps the books saw no charts.
 - T-2732 · The choice of cards belongs to the person and is the same for every company — an accountant with many clients sets it once.
 - T-2733 · Admin income by month is money received (bills paid), and busy firms are ranked by what they saved in 30 days, never by person.
+- T-2731 · The cash plan chart shows the lowest balance in each week, not the balance at its end — a dip in the middle of a week is what the owner must see.
+
+## Small suppliers, tax notices and cash plan (T-5701 to T-5703)
+- T-5701..T-5703 · The three features reuse the purchase, GST and banking permissions and are always on — no new roles to set up and nothing to switch on.
+- T-5701 · Supplier alerts go 3 days before the last day and once when late — early enough to pay, not a daily nag.
+- T-5702 · Notice alerts go to the person handling it, else to everyone who can edit GST there — a notice with no owner must still reach someone.
+- T-5703 · Late customer invoices are shown but not counted — nobody knows when they will be paid, and a plan that is too hopeful is worse than none.
+- T-5703 · Overdue bills count today; personal loans are left out — the bill can be asked for any day, and personal loans are not the company's money.
+- T-5703 · The low cash alert is off until turned on, and comes at most once a week.
+
+## Proforma, packing list, invoice designer, agents (T-1321 to T-1323)
+- T-1321 · A proforma is one more kind of sales document, not a flag on a quotation — numbers, review, printing and conversion work unchanged.
+- T-1321 · A proforma comes from a quotation or is new, and becomes only an invoice — a longer chain adds choices nobody asked for.
+- T-1321 · The packing list belongs to a document that has its number, has no switch of its own, and covers goods lines only — before that the quantities can still change.
+- T-1321 · A packing list never shows prices — it travels with the goods.
+- T-1322 · Parts GST law asks for are not on the list of parts to leave out — nobody can print an invoice that is not valid by mistake.
+- T-1322 · The preview is drawn by the same code as the PDF and shown in a frame that runs no scripts — what is seen is what prints.
+- T-1323 · The agent is not printed, and commission is never posted — it is the company's own matter; the reports show it.
+- T-1323 · Commission is on the amount before GST, worked out per document — GST is not income.
+- T-1323 · The agent of a posted invoice can be changed — it touches no amount.
+- T-1323 · Links in the register reports now work for everyone who may open the target — they showed as plain text because an empty extra list was read as "not allowed".
+- M42 · A month of papers is complete when somebody says so, not when a file arrives — one bill does not mean all bills.
+- M42 · An approval is tied to a fingerprint of the figures and checked again when read — no change to the books can slip past it.
+- M42 · WhatsApp papers are taken only from the mobile number of a customer login — a stranger's photo never enters anyone's books.
+- M42 · One WhatsApp answer for a run of photos, sent a few seconds after the last — ten photos should not bring ten messages.
+
+## Batches and job work (T-5801, T-5802)
+- T-5801 · With no batch picked, the batch that expires first is used; expired stock is skipped — the usual shop rule, and the user can still pick another.
+- T-5801 · Expired goods cannot be sold, sent or used, but can be returned or written off — selling them is an offence for medicine and food.
+- T-5801 · A missing batch is a warning, not an error — a bill must never wait for a batch number; the goods stay listed under Without a batch.
+- T-5801 · Batches do not change the value of stock — the valuation method stays the company's one choice (Q-INV-07).
+- T-5801 · Goods made here take the job or work order number as their batch when no expiry date is kept — one less thing to type.
+- T-5802 · Material at a workshop stays in stock, in a hidden store "With job workers" — it is still owned by the company and belongs in its stock value.
+- T-5802 · Job work posts no journal; bills and invoices are entered as usual — the same choice as manufacturing (Q-MFG-01).
+- T-5802 · Job work uses the manufacturing permissions — the same people do both, and no role has to be set up again.
+- T-5802 · Return-by date is one year for goods; tools and moulds (three years) are left out — few small businesses send them, and they need their own record.
+
+## T-5701 to T-5703
+- T-5701 · In a reviewed company, "post at once" still brings papers in as drafts and says so — the review is never stepped around, and the work is not lost.
+- T-5701 · Tax is worked out by the shared engine and compared with the sheet — an imported invoice behaves like a typed one.
+- T-5702 · Tax of shop sales is taken from the shop's file — the shop issued the invoice, so its figure is the reported one.
+- T-5702 · The books get one sales entry and one returns entry per shop and month — thousands of small orders would bury the ledgers; each order is still kept for GST.
+- T-5702 · Shop sales have no draft stage and are refused in a reviewed company, except to the reviewing firm — a month of orders cannot be checked one by one.
+- T-5702 · Tax collected by the shop is shown, not posted — whether it is credited is only known from the GST portal.
+- T-5703 · A draft from GSTR-2B has one line named by its rate — the file has no items.
+
+## Tools for accounting firms (T-5801 to T-5804)
+- T-5801 · The CA format places the ordinary balance sheet's own figures, it does not compute any — the two reports can never disagree.
+- T-5801 · Last year's column is the opening balances in the first year of the books — they are last year's closing figures.
+- T-5801 · A customer advance or an overdrawn bank moves to the other side instead of showing as negative — ICAI's layout has no negative assets; the total may be higher than in the ordinary report.
+- T-5801 · Interest and remuneration of owners are recognised by the name of the expense ledger; unclear entries are named, not guessed.
+- T-5801 · Accounting policies and other written notes start empty — we do not invent wording for an accountant.
+- T-5802 · Only the firm's owner sees fees, and the firm's log carries no amounts.
+- T-5802 · Fee invoices are drafts unless "Finish them now" is chosen; nothing is sent to clients.
+- T-5802 · One client that cannot be billed is skipped and named; the others go through.
+- T-5803 · GSTR-9 need comes from sales by PAN against the year's limits in `gst_rules`; the board shows over or under, not the figure.
+- T-5803 · Marking a yearly return as filed needs `gst.approve`, like the monthly ones.
+- T-5804 · A step is a name and a tick; no alert on comments; repeating work does not carry steps.
 
 ## One reusable form (T-5404)
 - T-5404 · One `Form` in `packages/ui`, driven by a list of inputs, for both portals — a new input is one line, and every form checks and saves the same way.
@@ -1702,3 +1780,15 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-5404 · Save is never greyed out for missing values; pressing it shows what is missing — a grey button does not say why.
 - T-5404 · Closing any window with the X, Escape or a click outside asks first when something was typed — typed work was lost before.
 - T-5404 · Entries with lines, grids, chat boxes and the branding editor keep their own code — they are not lists of inputs, and a form that tried to cover them would be hard to follow.
+- Docker · The person asked for containers on EC2 (2026-12-23), which replaces "local only, no infrastructure" in HANDOFF §0 — `docker-compose.yml` stays the coding setup; `docker-compose.prod.yml` runs everything.
+- Docker · Every front end shares its address with the API through the proxy — no cross-site calls, so in production CORS answers only our own portals.
+- Docker · The sign-in cookie is `Secure` only when WEB_APP_URL is https — a server without a domain yet could not keep anyone signed in.
+- Docker · `db:setup` makes a server usable without `db:seed` — the demo logins share a published password.
+- T-5701 · Ledgers, tax rates, HSN codes, bank accounts, cost centres and expense categories need `accounting.create` on top of the masters keys — the customer role holds the masters keys for people and items only.
+- T-5701 · GST rate at most 100 % and cess at most 500 % — input limits that stop typing mistakes, not tax rules.
+- T-5701 · A forgotten password is reset by an emailed link: 60 minutes, one use, five an hour, and the same answer for every email — nobody can find out who has an account.
+- T-5701 · A second party with the same GSTIN gets a warning, not a refusal — one business can be both customer and supplier.
+- T-5701 · Changing the company's state after bills are posted asks first — posted bills keep their tax split.
+- T-5701 · Cash from one person in a day at or above `CASH_RECEIPT_WARNING_AMOUNT` (default 200000) shows a reminder and never blocks — the limit is income-tax law, so it is a setting and the accountant decides.
+- T-5701 · A customer can be deactivated while money is owed — the debt stays in the books, and the question now says so.
+- T-5701 · Date fields show the day first in every browser; a browser that already does is left alone.

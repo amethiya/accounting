@@ -34,6 +34,8 @@ export interface NewTxn {
   side: 'purchase' | 'sales';
   duplicateOfTxnId: string | null;
   fingerprint: string | null;
+  /** T-5501: the bank rule that fills this line in, on behalf of whoever uploaded the statement. */
+  filledBy: { ruleId: string; statementPartyId: string; userId: string } | null;
 }
 
 const INSERT_CHUNK = 500;
@@ -61,6 +63,10 @@ const COLUMNS = [
   'side',
   'duplicate_of_txn_id',
   'fingerprint',
+  'assigned_party_id',
+  'assigned_rule_id',
+  'assigned_by',
+  'assigned_at',
 ] as const;
 
 /** Bulk insert in chunks of 500 rows (T-0402 step 3). `side_source` takes its default, `auto`. */
@@ -92,6 +98,10 @@ export async function insertTxns(client: PoolClient, companyId: string, txns: Ne
         txn.side,
         txn.duplicateOfTxnId,
         txn.fingerprint,
+        txn.filledBy?.statementPartyId ?? null,
+        txn.filledBy?.ruleId ?? null,
+        txn.filledBy?.userId ?? null,
+        txn.filledBy ? new Date() : null,
       ];
       const placeholders = values.map((value) => {
         params.push(value);
@@ -130,13 +140,22 @@ export async function findDuplicateCandidates(
   return found;
 }
 
-/** How many of an upload's txns a user has assigned to a party (blocks discard). */
+/** How many of an upload's txns a person has assigned to a party (blocks discard). Lines a bank rule filled in are nobody's work yet. */
 export async function countAssignedForUpload(client: PoolClient, companyId: string, uploadId: string): Promise<number> {
   const { rows } = await client.query<{ count: number }>(
-    `SELECT COUNT(*)::int AS count FROM statement_txns WHERE company_id = $1 AND upload_id = $2 AND assigned_party_id IS NOT NULL`,
+    `SELECT COUNT(*)::int AS count FROM statement_txns WHERE company_id = $1 AND upload_id = $2 AND assigned_party_id IS NOT NULL AND assigned_rule_id IS NULL`,
     [companyId, uploadId],
   );
   return rows[0]?.count ?? 0;
+}
+
+/** Discard: takes back what bank rules filled in (T-5501). */
+export async function clearRuleFillsForUpload(client: PoolClient, companyId: string, uploadId: string): Promise<void> {
+  await client.query(
+    `UPDATE statement_txns SET assigned_party_id = NULL, assigned_rule_id = NULL, assigned_by = NULL, assigned_at = NULL, updated_at = now()
+      WHERE company_id = $1 AND upload_id = $2 AND assigned_rule_id IS NOT NULL AND voucher_id IS NULL`,
+    [companyId, uploadId],
+  );
 }
 
 /**
@@ -197,6 +216,7 @@ export function buildTxnWhere(companyId: string, filter: StatementTxnFilter): Wh
   if (filter.dateTo) add('t.txn_date <= ?::date', filter.dateTo);
   if (filter.flags === 'low_confidence') add('t.confidence < ?::numeric', STATEMENT_LOW_CONFIDENCE);
   if (filter.flags === 'balance_mismatch') conditions.push('t.balance_mismatch');
+  if (filter.filledBy === 'rule') conditions.push('t.assigned_rule_id IS NOT NULL');
   if (filter.posting === 'posted') conditions.push('t.voucher_id IS NOT NULL');
   else if (filter.posting === 'unposted') conditions.push('t.voucher_id IS NULL');
   if (filter.flags === 'duplicate') conditions.push('t.duplicate_of_txn_id IS NOT NULL');
@@ -233,6 +253,8 @@ export interface TxnRow {
   assignedById: string | null;
   assignedByName: string | null;
   assignedAt: string | null;
+  assignedRuleId: string | null;
+  assignedRuleText: string | null;
   side: 'purchase' | 'sales';
   sideSource: 'auto' | 'user';
   duplicateOfTxnId: string | null;
@@ -266,6 +288,8 @@ interface TxnDbRow {
   assigned_by: string | null;
   assigned_by_name: string | null;
   assigned_at: Date | null;
+  assigned_rule_id: string | null;
+  assigned_rule_text: string | null;
   side: 'purchase' | 'sales';
   side_source: 'auto' | 'user';
   duplicate_of_txn_id: string | null;
@@ -300,6 +324,8 @@ function mapTxn(row: TxnDbRow): TxnRow {
     assignedById: row.assigned_by,
     assignedByName: row.assigned_by_name,
     assignedAt: row.assigned_at ? new Date(row.assigned_at).toISOString() : null,
+    assignedRuleId: row.assigned_rule_id,
+    assignedRuleText: row.assigned_rule_text,
     side: row.side,
     sideSource: row.side_source,
     duplicateOfTxnId: row.duplicate_of_txn_id,
@@ -315,13 +341,14 @@ const TXN_SELECT = `SELECT t.id, t.upload_id, t.bank_account_id, ba.name AS bank
   to_char(t.txn_date, 'YYYY-MM-DD') AS txn_date, t.narration, t.reference, t.debit, t.credit, t.running_balance,
   t.confidence::text AS confidence, t.balance_mismatch, t.channel, t.detected_party_raw,
   t.detected_party_id, dp.name AS detected_party_name, t.assigned_party_id, ap.name AS assigned_party_name,
-  t.assigned_by, ab.full_name AS assigned_by_name, t.assigned_at, t.side, t.side_source,
+  t.assigned_by, ab.full_name AS assigned_by_name, t.assigned_at, t.assigned_rule_id, br.match_text AS assigned_rule_text, t.side, t.side_source,
   t.duplicate_of_txn_id, dt.upload_id AS duplicate_of_upload_id, t.voucher_id, t.posted_at, t.created_at
   FROM ${VISIBLE_TXNS}
   JOIN bank_accounts ba ON ba.id = t.bank_account_id
   LEFT JOIN statement_parties dp ON dp.id = t.detected_party_id
   LEFT JOIN statement_parties ap ON ap.id = t.assigned_party_id
   LEFT JOIN users ab ON ab.id = t.assigned_by
+  LEFT JOIN statement_bank_rules br ON br.id = t.assigned_rule_id
   LEFT JOIN statement_txns dt ON dt.id = t.duplicate_of_txn_id`;
 
 export async function findVisibleTxn(client: PoolClient, companyId: string, id: string): Promise<TxnRow | null> {
@@ -442,7 +469,7 @@ export async function assignTxns(client: PoolClient, companyId: string, ids: str
 export async function unassignTxns(client: PoolClient, companyId: string, ids: string[], fromPartyId: string): Promise<MovedTxn[]> {
   const { rows } = await client.query<{ id: string; debit: string | null; credit: string | null }>(
     `UPDATE statement_txns
-        SET assigned_party_id = NULL, assigned_by = NULL, assigned_at = NULL, updated_at = now()
+        SET assigned_party_id = NULL, assigned_rule_id = NULL, assigned_by = NULL, assigned_at = NULL, updated_at = now()
       WHERE company_id = $1 AND id = ANY($2::uuid[]) AND assigned_party_id = $3 AND voucher_id IS NULL
       RETURNING id, debit, credit`,
     [companyId, ids, fromPartyId],

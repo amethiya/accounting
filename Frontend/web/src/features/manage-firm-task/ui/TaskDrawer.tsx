@@ -3,6 +3,7 @@ import type { TaskView } from '@books/shared';
 import { useState } from 'react';
 
 import { AssigneePicker } from './AssigneePicker.js';
+import { TaskDiscussion } from './TaskDiscussion.js';
 import { ClientPicker } from '../../../entities/engagement/index.js';
 import type { PickedClient } from '../../../entities/engagement/index.js';
 import { taskPeriodLabel, useTask, useTaskFirmId } from '../../../entities/firm-task/index.js';
@@ -207,7 +208,7 @@ function TaskForm({ task, initialClient, canAssign, onClose }: TaskFormProps) {
           const canSave = canEdit || canChangeAssignee || canChangeStatus(values);
           return (
             <FormActions
-              className="-mx-4 -mb-4 sm:-mx-6"
+              className={task ? '-mx-4 sm:-mx-6' : '-mx-4 -mb-4 sm:-mx-6'}
               start={
                 task?.can.delete ? (
                   <Button type="button" variant="ghost" className="text-danger" disabled={busy} onClick={() => setConfirming(true)}>
@@ -240,6 +241,12 @@ function TaskForm({ task, initialClient, canAssign, onClose }: TaskFormProps) {
           ) : null
         }
       </Form>
+      {/* Outside the form: steps and comments save by themselves and have forms of their own. */}
+      {task ? (
+        <div className="mt-6">
+          <TaskDiscussion taskId={task.id} />
+        </div>
+      ) : null}
 
       <ConfirmDialog
         open={confirming}

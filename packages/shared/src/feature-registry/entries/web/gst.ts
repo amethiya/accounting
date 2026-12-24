@@ -277,6 +277,8 @@ export const gstEntries: FeatureEntry[] = [
         'upload 2B',
         'GSTR-2B JSON',
         'missing supplier invoices',
+        'draft bills from GSTR-2B',
+        'bills not entered',
       ],
       guide: {
         steps: [
@@ -284,7 +286,7 @@ export const gstEntries: FeatureEntry[] = [
           'Open GST, then GSTR-2B match, pick the month and drop the file.',
           'Read the summary tiles: matched, needs review, missing in 2B and not in books.',
           'Open Needs review and Accept a difference you agree with, or link the 2B entry to another bill.',
-          'For an entry with no bill, link it to a bill, record the bill, or ignore it with a reason.',
+          'For bills you never entered, choose Make draft bills. Check each draft and post it. You can also link an entry to a bill or ignore it with a reason.',
           'Check Claimable ITC: it flows into GSTR-3B.',
         ],
         tips: ['Suppliers may file late, so download and upload the 2B again later; your decisions are kept.', 'Bills missing in 2B put credit at risk: ask the supplier to file GSTR-1.'],
@@ -293,14 +295,14 @@ export const gstEntries: FeatureEntry[] = [
     hi: {
       title: 'GSTR-2B मिलान',
       description: 'GST पोर्टल से डाउनलोड किए GSTR-2B की तुलना अपने खरीद बिल और खर्चों से करें और हर अंतर सुलझाएँ।',
-      synonyms: ['GSTR-2B', '2B मिलान', 'आईटीसी मिलान', 'इनपुट क्रेडिट मिलान', '2b milan', 'supplier bill matching'],
+      synonyms: ['GSTR-2B', '2B मिलान', 'ड्राफ़्ट बिल', 'आईटीसी मिलान', 'इनपुट क्रेडिट मिलान', '2b milan', 'supplier bill matching'],
       guide: {
         steps: [
           'GST पोर्टल पर Returns, फिर GSTR-2B खोलकर JSON या Excel फ़ाइल डाउनलोड करें।',
           'GST, फिर GSTR-2B मिलान खोलें, महीना चुनें और फ़ाइल डालें।',
           'सारांश टाइल देखें: मिलान हुआ, जाँच चाहिए, 2B में नहीं और बही में नहीं।',
           'जाँच चाहिए खोलें; जिस अंतर से सहमत हैं उसे स्वीकार करें, या 2B प्रविष्टि को दूसरे बिल से जोड़ें।',
-          'जिस प्रविष्टि का बिल नहीं है उसे बिल से जोड़ें, बिल दर्ज करें, या कारण देकर अनदेखा करें।',
+          'जो बिल दर्ज नहीं हुए, उनके लिए ड्राफ़्ट बिल बनाएँ चुनें। हर ड्राफ़्ट जाँचकर पोस्ट करें। प्रविष्टि को बिल से जोड़ भी सकते हैं या कारण देकर अनदेखा कर सकते हैं।',
           'क्लेम योग्य ITC देखें: यह GSTR-3B में जाता है।',
         ],
         tips: ['सप्लायर देर से रिटर्न भर सकते हैं, इसलिए 2B बाद में फिर डाउनलोड करके अपलोड करें; आपके निर्णय बने रहेंगे।', '2B में न दिखे बिल पर क्रेडिट जोखिम में है: सप्लायर से GSTR-1 भरने को कहें।'],

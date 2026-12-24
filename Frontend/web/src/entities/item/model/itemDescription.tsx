@@ -21,5 +21,11 @@ export function itemDescriptionItems(
     { label: t('masters:item.field.openingStock.label'), value: formatQuantity(item.openingStock) },
     { label: t('masters:item.field.openingStockRate.label'), value: item.openingStockRate === null ? '—' : formatRate(item.openingStockRate) },
     { label: t('masters:item.field.reorderLevel.label'), value: formatQuantity(item.reorderLevel) },
+    ...(item.tracking === 'none'
+      ? []
+      : [
+          { label: t('masters:item.field.tracking.label'), value: t(`masters:item.field.tracking.${item.tracking}`) },
+          { label: t('masters:item.field.tracksExpiry.label'), value: t(item.tracksExpiry ? 'common:yes' : 'common:no') },
+        ]),
   ];
 }

@@ -14,6 +14,7 @@
     "email": "Email",
     "phone": "Phone",
     "language": "Language",
+    "referralCode": "Referral code",
     "received": "Received",
     "status": "Status",
     "message": "Message",

@@ -8,7 +8,7 @@ import { ManualVoucherEditor } from './ManualVoucherEditor.js';
 import type { ReviewEditorProps } from './ManualVoucherEditor.js';
 import { PurchaseBillAside, PurchaseBillReviewEditor, PurchaseOrderReviewEditor } from './PurchaseBillReviewEditor.js';
 import { SalesInvoiceReviewEditor } from './SalesInvoiceReviewEditor.js';
-import { ChallanReviewEditor, QuotationReviewEditor, SalesOrderReviewEditor } from './SalesOrderLikeReviewEditors.js';
+import { ChallanReviewEditor, ProformaReviewEditor, QuotationReviewEditor, SalesOrderReviewEditor } from './SalesOrderLikeReviewEditors.js';
 import { StockAdjustmentReviewEditor, StockTransferReviewEditor } from './StockReviewEditors.js';
 import { MANUAL_VOUCHER_DOCUMENT } from '../../entities/review-item/index.js';
 
@@ -25,6 +25,7 @@ export const REVIEW_EDITORS: Readonly<Record<string, ComponentType<ReviewEditorP
   stock_adjustment: StockAdjustmentReviewEditor,
   sales_invoice: SalesInvoiceReviewEditor,
   quotation: QuotationReviewEditor,
+  proforma_invoice: ProformaReviewEditor,
   sales_order: SalesOrderReviewEditor,
   delivery_challan: ChallanReviewEditor,
   credit_note: CreditNoteReviewEditor,

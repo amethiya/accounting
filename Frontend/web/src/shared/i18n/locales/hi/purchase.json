@@ -5,6 +5,7 @@
     "tabs": {
       "bills": "बिल",
       "orders": "ऑर्डर",
+      "smallSuppliers": "छोटे सप्लायर",
       "debitNotes": "डेबिट नोट"
     }
   },

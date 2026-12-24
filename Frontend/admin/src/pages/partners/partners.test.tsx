@@ -46,7 +46,8 @@ function serve(handler: Handler) {
     vi.fn((url: string, init: RequestInit) => {
       const call = { method: init.method ?? 'GET', path: String(url).replace(/^.*\/api\/v1/, ''), body: typeof init.body === 'string' ? (JSON.parse(init.body) as unknown) : undefined };
       calls.push(call);
-      return Promise.resolve(handler(call) ?? jsonResponse(200, page([])));
+      const answer = handler(call) ?? (call.path.endsWith('/domain') ? jsonResponse(200, { defaultUrl: summary.portalUrl, hostingReady: true, domain: null }) : jsonResponse(200, page([])));
+      return Promise.resolve(answer);
     }),
   );
 }
@@ -254,6 +255,87 @@ describe('one partner', () => {
     expect(screen.queryByText('People')).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Add clients' })).not.toBeInTheDocument();
     expect(calls.map((call) => call.path)).toEqual([`/admin/partners/${ID}`]);
+  });
+});
+
+describe("the firm's own web address", () => {
+  const EMPTY = { defaultUrl: 'https://sharma.example.test', hostingReady: true, domain: null };
+  const withDomain = (found: boolean) => ({
+    ...EMPTY,
+    domain: {
+      hostname: 'books.sharma.in',
+      url: 'https://books.sharma.in',
+      status: found ? 'connected' : 'waiting',
+      records: [
+        { purpose: 'route', type: 'CNAME', name: 'books.sharma.in', value: 'example.test', found },
+        { purpose: 'owner', type: 'TXT', name: '_app-verify.books.sharma.in', value: 'verify-abc', found },
+      ],
+      lastCheckedAt: null,
+      connectedAt: null,
+    },
+  });
+  /** Keeps the address the way the server would: saved, then found at the first check. */
+  const serveDomain = (start: unknown) => {
+    let view = start;
+    serve(({ method, path }) => {
+      if (path.startsWith(`/branding/partners/${ID}/domain`)) {
+        if (method === 'PUT') view = withDomain(false);
+        if (method === 'POST') view = withDomain(true);
+        if (method === 'DELETE') view = EMPTY;
+        return jsonResponse(200, view);
+      }
+      return path === `/admin/partners/${ID}` ? jsonResponse(200, detail) : undefined;
+    });
+  };
+  const EDIT = [...ALL_KEYS, 'branding.edit'];
+
+  it('saves a pasted address, shows the two records and connects once they are found', async () => {
+    actAs('partner', EDIT);
+    serveDomain(EMPTY);
+    const user = open(`/partners/${ID}`);
+    const field = await screen.findByLabelText('Web address');
+    await user.type(field, 'not an address');
+    await user.click(screen.getByRole('button', { name: 'Save address' }));
+    expect(screen.getByText('Enter an address such as books.sharma.in.')).toBeInTheDocument();
+    expect(calls.some((call) => call.method === 'PUT')).toBe(false);
+
+    await user.clear(field);
+    await user.type(field, 'https://Books.Sharma.in/');
+    await user.click(screen.getByRole('button', { name: 'Save address' }));
+    expect(await screen.findByText('_app-verify.books.sharma.in')).toBeInTheDocument();
+    expect(calls).toContainEqual({ method: 'PUT', path: `/branding/partners/${ID}/domain`, body: { hostname: 'books.sharma.in' } });
+    expect(screen.getAllByText('Not found yet')).toHaveLength(2);
+
+    await user.click(screen.getByRole('button', { name: 'Check now' }));
+    expect(await screen.findByRole('link', { name: 'books.sharma.in' })).toHaveAttribute('href', 'https://books.sharma.in');
+    expect(screen.getAllByText('Found')).toHaveLength(2);
+  });
+
+  it('asks before removing the address', async () => {
+    actAs('platform', EDIT);
+    serveDomain(withDomain(true));
+    const user = open(`/partners/${ID}`);
+    await user.click(await screen.findByRole('button', { name: 'Remove address' }));
+    expect(calls.some((call) => call.method === 'DELETE')).toBe(false);
+    const dialog = await screen.findByRole('alertdialog').catch(() => screen.getByRole('dialog'));
+    await user.click(within(dialog).getByRole('button', { name: 'Remove address' }));
+    expect(await screen.findByLabelText('Web address')).toBeInTheDocument();
+  });
+
+  it('waits until the app itself is online', async () => {
+    actAs('platform', EDIT);
+    serveDomain({ ...EMPTY, hostingReady: false });
+    open(`/partners/${ID}`);
+    expect(await screen.findByText('The app is not online yet')).toBeInTheDocument();
+    expect(screen.getByLabelText('Web address')).toBeDisabled();
+  });
+
+  it('only shows it to someone who may look but not change', async () => {
+    actAs('partner');
+    serveDomain(withDomain(true));
+    open(`/partners/${ID}`);
+    expect(await screen.findByText('Connected')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Check now' })).not.toBeInTheDocument();
   });
 });
 

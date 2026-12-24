@@ -1,4 +1,4 @@
-import type { CostCentreResponse, CreateCostCentreBody, ListCostCentresQuery, Paginated, PartyType, UpdateCostCentreBody } from '@books/shared';
+import { partyDetailProblems, type CostCentreResponse, type CreateCostCentreBody, type ItemTracking, type ListCostCentresQuery, type Paginated, type PartyType, type UpdateCostCentreBody } from '@books/shared';
 import { Decimal } from 'decimal.js';
 import type { PoolClient } from 'pg';
 
@@ -505,6 +505,8 @@ export async function setLedgerStatus(client: PoolClient, companyId: string, id:
   if (!existing) throw new AppError('MASTERS_LEDGER_NOT_FOUND');
 
   if (status === 'inactive') {
+    // Cash, Sales, the GST ledgers and the like: the app itself posts to these.
+    if (existing.isSystem) throw new AppError('MASTERS_LEDGER_SYSTEM_DEACTIVATE');
     // Sequential — see the comment on the same pattern in `updateLedgerGroup`.
     const isPartyLedger = await ledgersRepo.isControlLedgerOf(client, companyId, id, 'parties', true);
     const isBankLedger = await ledgersRepo.isControlLedgerOf(client, companyId, id, 'bank_accounts', true);
@@ -537,6 +539,12 @@ function assertGstinMatchesState(gstin: string | null | undefined, stateCode: st
       fieldIssues: { gstin: [{ code: 'GSTIN_STATE_MISMATCH' }], stateCode: [{ code: 'GSTIN_STATE_MISMATCH' }] },
     });
   }
+}
+
+function assertPartyDetailsAgree(party: Parameters<typeof partyDetailProblems>[0]): void {
+  const problems = partyDetailProblems(party);
+  if (problems.length === 0) return;
+  throw new AppError('REQUEST_VALIDATION_FAILED', undefined, { fieldIssues: Object.fromEntries(problems.map((p) => [p.field, [{ code: p.code }]])) });
 }
 
 /**
@@ -611,6 +619,7 @@ export async function getParty(client: PoolClient, companyId: string, id: string
 
 export async function createParty(client: PoolClient, companyId: string, body: CreatePartyBody, actor: Actor): Promise<PartyResponse> {
   assertGstinMatchesState(body.gstin, body.stateCode);
+  assertPartyDetailsAgree(body);
 
   const group = await requireSystemGroup(client, companyId, controlGroupKeyForPartyType(body.partyType));
 
@@ -664,6 +673,13 @@ export async function updateParty(client: PoolClient, companyId: string, id: str
   const effectiveGstin = body.gstin !== undefined ? body.gstin : existing.gstin;
   const effectiveStateCode = body.stateCode !== undefined ? body.stateCode : existing.stateCode;
   assertGstinMatchesState(effectiveGstin, effectiveStateCode);
+  // Only when one of them changes, so an old party with a mistake in it can still be renamed.
+  if (body.gstin !== undefined || body.pan !== undefined) {
+    assertPartyDetailsAgree({ gstin: effectiveGstin, pan: body.pan !== undefined ? body.pan : existing.pan });
+  }
+  if (body.pincode !== undefined || body.stateCode !== undefined) {
+    assertPartyDetailsAgree({ stateCode: effectiveStateCode, pincode: body.pincode !== undefined ? body.pincode : existing.pincode });
+  }
 
   if (body.partyType !== undefined && body.partyType !== existing.partyType) {
     await runPartyChangeGuards({ client, companyId, actor }, { existing, partyType: body.partyType });
@@ -746,6 +762,13 @@ const ITEM_UNIQUE_FIELDS: Record<string, string[]> = {
   items_company_code_key: ['code'],
 };
 
+/** Only goods come in batches or with serial numbers. */
+function assertItemTracking(itemType: string, tracking: ItemTracking | undefined): void {
+  if (itemType !== 'goods' && tracking && tracking !== 'none') {
+    throw new AppError('REQUEST_VALIDATION_FAILED', undefined, { fieldIssues: { tracking: [{ code: 'NOT_ALLOWED' }] } });
+  }
+}
+
 /** `hsnCode` required for `itemType = 'goods'`, rejected for `itemType = 'service'` (T-0301) — checked against the EFFECTIVE type/code so create and update agree. */
 function assertItemHsnRule(itemType: string, hsnCode: string | null | undefined): void {
   if (itemType === 'goods' && !hsnCode) {
@@ -792,6 +815,7 @@ export async function createItem(
   opts: { allowMissingHsn?: boolean } = {},
 ): Promise<ItemRecord> {
   if (body.hsnCode || !opts.allowMissingHsn) assertItemHsnRule(body.itemType, body.hsnCode);
+  assertItemTracking(body.itemType, body.tracking);
   if (body.taxRateId) {
     const rate = await taxRatesRepo.findTaxRateById(client, companyId, body.taxRateId);
     if (!rate) throw new AppError('MASTERS_TAX_RATE_NOT_FOUND');
@@ -811,6 +835,8 @@ export async function createItem(
         openingStock: body.openingStock ?? '0',
         openingStockRate: body.openingStockRate ?? '0',
         reorderLevel: body.reorderLevel ?? '0',
+        tracking: body.tracking ?? 'none',
+        tracksExpiry: body.tracksExpiry ?? false,
       }),
     'MASTERS_ITEM_NAME_OR_CODE_TAKEN',
     ITEM_UNIQUE_FIELDS,
@@ -841,6 +867,7 @@ export interface ItemChange {
   status?: MasterStatusValue;
   openingStock?: string;
   openingStockRate?: string;
+  tracking?: ItemTracking;
 }
 export type ItemChangeGuard = (ctx: ItemChangeContext, change: ItemChange) => Promise<void>;
 
@@ -865,6 +892,8 @@ export interface StockItem {
   openingStock: string;
   openingStockRate: string;
   reorderLevel: string;
+  tracking: ItemTracking;
+  tracksExpiry: boolean;
 }
 
 /** T-1203: the whole goods catalogue for stock reports (name order); `search` matches name or code. */
@@ -889,6 +918,8 @@ function toStockItem(r: itemsRepo.ItemRow): StockItem {
     openingStock: r.openingStock,
     openingStockRate: r.openingStockRate,
     reorderLevel: r.reorderLevel,
+    tracking: r.tracking,
+    tracksExpiry: r.tracksExpiry,
   };
 }
 
@@ -906,6 +937,7 @@ export async function updateItem(
   const effectiveItemType = body.itemType ?? existing.itemType;
   const effectiveHsnCode = body.hsnCode !== undefined ? body.hsnCode : existing.hsnCode;
   if (effectiveHsnCode || !opts.allowMissingHsn) assertItemHsnRule(effectiveItemType, effectiveHsnCode);
+  assertItemTracking(effectiveItemType, body.tracking ?? existing.tracking);
 
   if (body.taxRateId) {
     const rate = await taxRatesRepo.findTaxRateById(client, companyId, body.taxRateId);
@@ -921,6 +953,7 @@ export async function updateItem(
       ...(body.openingStockRate !== undefined && !sameDecimal(body.openingStockRate, existing.openingStockRate)
         ? { openingStockRate: body.openingStockRate }
         : {}),
+      ...(body.tracking !== undefined && body.tracking !== existing.tracking ? { tracking: body.tracking } : {}),
     },
   );
 
@@ -938,6 +971,8 @@ export async function updateItem(
         ...(body.openingStock !== undefined ? { openingStock: body.openingStock } : {}),
         ...(body.openingStockRate !== undefined ? { openingStockRate: body.openingStockRate } : {}),
         ...(body.reorderLevel !== undefined ? { reorderLevel: body.reorderLevel } : {}),
+        ...(body.tracking !== undefined ? { tracking: body.tracking } : {}),
+        ...(body.tracksExpiry !== undefined ? { tracksExpiry: body.tracksExpiry } : {}),
       }),
     'MASTERS_ITEM_NAME_OR_CODE_TAKEN',
     ITEM_UNIQUE_FIELDS,
@@ -1571,7 +1606,7 @@ export async function listAllItems(client: PoolClient, companyId: string): Promi
 }
 
 /** M15: every active tax rate. Read-only. */
-export async function listActiveTaxRates(client: PoolClient, companyId: string): Promise<Array<{ id: string; rate: string }>> {
+export async function listActiveTaxRates(client: PoolClient, companyId: string): Promise<Array<{ id: string; rate: string; cessRate: string }>> {
   return taxRatesRepo.listActiveRates(client, companyId);
 }
 

@@ -2,6 +2,7 @@ import { Worker, type Job } from 'bullmq';
 
 import { pool } from '../../db/client.js';
 import { getMailer } from '../../lib/mailer.js';
+import { sendPasswordReset } from '../../modules/auth/auth.password-reset.js';
 import { deliverEmail, markEmailFailed } from '../../modules/notifications/notifications.service.js';
 import { markReminderFailed, markReminderSent, shouldDeliverReminder } from '../../modules/reports/reports.reminders.public.js';
 import { shouldDeliverShare } from '../../modules/sales/share/sales.share.public.js';
@@ -37,6 +38,10 @@ async function processMailJob(job: Job<MailJobData>): Promise<void> {
     // M23: nothing goes out for a link that was switched off (or never committed).
     if (!(await shouldDeliverShare(data.companyId, data.shareId))) return;
     await getMailer().send(data.message);
+    return;
+  }
+  if (data.kind === 'password_reset') {
+    await sendPasswordReset(data.email, (message) => getMailer().send(message));
     return;
   }
   if (!(await shouldDeliverInvitation(data.invitationId, data.tokenHash))) return;

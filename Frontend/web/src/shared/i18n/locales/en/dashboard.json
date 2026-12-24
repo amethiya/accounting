@@ -446,6 +446,12 @@
       "empty": "Nothing is due in the next six weeks.",
       "link": "Open unpaid invoices"
     },
+    "cashPlan": {
+      "title": "Money left over the next 90 days",
+      "hint": "The lowest cash and bank balance in each week, from what is already due.",
+      "empty": "Nothing in cash or bank, and nothing due in the next 90 days.",
+      "link": "Open cash plan"
+    },
     "topCustomers": {
       "title": "Top five customers",
       "hint": "Who bought the most, GST included, beside what they bought in the period before.",
@@ -550,7 +556,9 @@
       "tasks": "Open tasks",
       "onTime": "On time",
       "approved": "Approved",
-      "documents": "Documents"
+      "documents": "Documents",
+      "lowestBalance": "Lowest balance",
+      "limit": "Your limit"
     },
     "choose": {
       "open": "Choose cards",
@@ -564,6 +572,20 @@
       "cancel": "Cancel",
       "save": "Save",
       "saved": "Your cards are saved"
+    }
+  },
+  "watch": {
+    "notices": {
+      "title": "Tax notices",
+      "hint": "Notices from the tax office that still need a reply.",
+      "empty": "No tax notice needs a reply.",
+      "link": "Open tax notices"
+    },
+    "smallSuppliers": {
+      "title": "Small supplier payments",
+      "hint": "Bills of micro and small suppliers, which the law wants paid within 15 to 45 days.",
+      "empty": "No small supplier is waiting for payment.",
+      "link": "Open small suppliers"
     }
   }
 }

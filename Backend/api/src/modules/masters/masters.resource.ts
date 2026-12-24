@@ -102,7 +102,7 @@ export interface MasterResourceConfig<
    * Both are given the request, so they can resolve the caller's permissions.
    */
   fieldRules?: {
-    present(request: FastifyRequest, row: TRow): Promise<z.infer<TResponse>>;
+    present?(request: FastifyRequest, row: TRow): Promise<z.infer<TResponse>>;
     authorizeWrite?(request: FastifyRequest, body: unknown): Promise<void>;
   };
 }
@@ -131,7 +131,7 @@ export function registerMasterResource<
 >(app: FastifyInstance, config: MasterResourceConfig<TResponse, TListQuery, TCreateBody, TUpdateBody, TRow>): void {
   const base = `/masters/${config.path}`;
   const { responseSchema, listQuerySchema, createBodySchema, updateBodySchema, permissions, ops, fieldRules } = config;
-  const present = async (request: FastifyRequest, row: TRow): Promise<unknown> => (fieldRules ? fieldRules.present(request, row) : row);
+  const present = async (request: FastifyRequest, row: TRow): Promise<unknown> => (fieldRules?.present ? fieldRules.present(request, row) : row);
   const listResponseSchema = paginated(responseSchema);
 
   /**

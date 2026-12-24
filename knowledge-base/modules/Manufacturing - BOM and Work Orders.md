@@ -29,6 +29,8 @@ status: proposed
 
 **Status:** Proposed — not yet sequenced into a build phase; awaiting an architect ticket to formalize scope and phase placement.
 
+**Job work** (T-5802, built, not merged): material sent to a workshop, or a customer's material worked on here, with a count of what is still out. Uses [[Inventory]] for the stock. See `docs/features/job-work/v2.md`.
+
 **Portal:** User Portal
 
 **Build sequence:** Phase 9 (proposed slot) — see docs/feature-roadmap.md §4.2 for the dependency reasoning; recommendation pending product-owner confirmation, not a decision. Also blocked on open question #4 (FIFO vs weighted average, and per-company configurability).

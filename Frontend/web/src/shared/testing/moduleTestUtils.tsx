@@ -76,7 +76,7 @@ export async function renderModulePage(
       <MemoryRouter initialEntries={[path]}>
         <Routes>
           <Route path={route} element={element} />
-          <Route path="*" element={<div data-testid="elsewhere" />} />
+          <Route path="*" element={<div data-testid="elsewhere">elsewhere</div>} />
         </Routes>
       </MemoryRouter>
     </TranslatedTestProviders>,
@@ -102,6 +102,8 @@ export const testItem = (id: string, name: string, over: Partial<ItemResponse> =
   openingStock: '0',
   openingStockRate: null,
   reorderLevel: '0',
+  tracking: 'none',
+  tracksExpiry: false,
   ratesVisible: { cost: true, sale: true },
   status: 'active',
   isSystem: false,

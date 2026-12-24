@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 import { listQuery, paginated } from '../pagination.js';
+import { normalizeReferralCode, REFERRAL_CODE_PATTERN } from '../subscriptions/referrals.js';
 import { VALIDATION_CODES as V } from '../validation-codes.js';
 
 /**
@@ -42,6 +43,12 @@ export const websiteLeadCreate = z
     audience: websiteLeadAudience,
     message: optionalText(2000),
     locale: z.enum(['en', 'hi']).default('en'),
+    /** From the link a customer shared. A code that is not one is dropped: it must never stop somebody asking for a demo. */
+    referralCode: z
+      .string()
+      .max(200)
+      .transform((s) => (REFERRAL_CODE_PATTERN.test(normalizeReferralCode(s)) ? normalizeReferralCode(s) : undefined))
+      .optional(),
     consent: z.literal(true, { errorMap: () => ({ message: V.REQUIRED }) }),
     consentVersion: z.string().trim().min(1).max(20),
     /** A field people never see. A script that fills every field fills this one too, and the request is dropped. */
@@ -63,6 +70,7 @@ export const websiteLead = z.object({
   organisation: z.string().nullable(),
   audience: websiteLeadAudience,
   message: z.string().nullable(),
+  referralCode: z.string().nullable(),
   locale: z.string(),
   status: websiteLeadStatus,
   createdAt: z.string(),

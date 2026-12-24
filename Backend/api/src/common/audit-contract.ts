@@ -137,6 +137,21 @@ export const AUDIT_ACTIONS = {
   // T-0803 — posting. TXNS_POSTED: entity statement_post_batch. TXNS_UNPOSTED: entity statement_txn (the first row; the summary lists them).
   STATEMENT_TXNS_POSTED: 'statement.txns_posted',
   STATEMENT_TXNS_UNPOSTED: 'statement.txns_unposted',
+  // T-5501 - bank rules. Entity `statement_rule`.
+  STATEMENT_RULE_CREATED: 'statement.rule_created',
+  STATEMENT_RULE_UPDATED: 'statement.rule_updated',
+  STATEMENT_RULE_PAUSED: 'statement.rule_paused',
+  STATEMENT_RULE_RESUMED: 'statement.rule_resumed',
+  STATEMENT_RULE_REMOVED: 'statement.rule_removed',
+  STATEMENT_RULE_APPLIED: 'statement.rule_applied',
+  // T-5502 - tax customers held back. Entity `tds_held_back`.
+  TDS_HELD_RECORDED: 'tds.held.recorded',
+  TDS_HELD_PROOF_SET: 'tds.held.proof_set',
+  TDS_HELD_CANCELLED: 'tds.held.cancelled',
+  TDS_HELD_EXPORTED: 'tds.held.exported',
+  // T-5503 - small balances cleared together. Entity `small_balance_write_off`.
+  SMALL_BALANCES_WRITTEN_OFF: 'banking.small_balance.written_off',
+  SMALL_BALANCE_CANCELLED: 'banking.small_balance.cancelled',
   // T-1202 — inventory valuation. Entity `financial_year`.
   INVENTORY_VALUATION_METHOD_SET: 'inventory.valuation_method.set',
   // T-1203 - godowns. Entity `godown`. Summary: name, code, previous/new status; never the address.
@@ -168,6 +183,9 @@ export const AUDIT_ACTIONS = {
   INVENTORY_STOCK_ADJUSTMENT_POSTED: 'inventory.stock_adjustment.posted',
   INVENTORY_STOCK_ADJUSTMENT_DISCARDED: 'inventory.stock_adjustment.discarded',
   INVENTORY_STOCK_ADJUSTMENT_VOIDED: 'inventory.stock_adjustment.voided',
+  // Batches and serial numbers. Entity `stock_lot`, or `item` when existing stock is given its batches.
+  INVENTORY_LOT_UPDATED: 'inventory.lot.updated',
+  INVENTORY_LOTS_ASSIGNED: 'inventory.lots.assigned',
   // T-0901 — company settings. Entity `company_settings`, id = company id. No free text (terms, footer) in summaries.
   SETTINGS_GENERAL_CHANGED: 'settings.general_changed',
   SETTINGS_DOCUMENT_DEFAULTS_CHANGED: 'settings.document_defaults_changed',
@@ -211,6 +229,11 @@ export const AUDIT_ACTIONS = {
   SALES_DOCUMENT_CLOSED: 'sales.document.closed',
   SALES_DOCUMENT_REOPENED: 'sales.document.reopened',
   SALES_DOCUMENT_OUTCOME_SET: 'sales.document.outcome_set',
+  SALES_DOCUMENT_AGENT_SET: 'sales.document.agent_set',
+  SALES_PACKING_LIST_SAVED: 'sales.packing_list.saved',
+  // Entity `sales_agent`. Summary: name, commission percent, status; never the phone or email.
+  SALES_AGENT_CREATED: 'sales.agent.created',
+  SALES_AGENT_UPDATED: 'sales.agent.updated',
   // M23 — summaries hold the channel and counts only, never a link, a recipient or the message.
   SALES_DOCUMENT_SHARED: 'sales.document.shared',
   SALES_DOCUMENT_SHARE_REVOKED: 'sales.document.share_revoked',
@@ -299,10 +322,21 @@ export const AUDIT_ACTIONS = {
   PORTAL_PAPER_REMOVED: 'portal.paper_removed',
   PORTAL_PAPERS_MARKED: 'portal.papers_marked',
   PORTAL_PAPER_USED: 'portal.paper_used',
+  PORTAL_PAPERS_MOVED: 'portal.papers_moved',
+  // Entity `paper_list` (id = the firm or the company) and `paper_month`; the summary has the kinds, the due day, the month and what was said.
+  PORTAL_LIST_CHANGED: 'portal.list_changed',
+  PORTAL_MONTH_MARKED: 'portal.month_marked',
+  PORTAL_MONTH_REMINDED: 'portal.month_reminded',
   PORTAL_LOGIN_CREATED: 'portal.login_created',
   PORTAL_LOGIN_RESET: 'portal.login_reset',
   PORTAL_LOGIN_TURNED_OFF: 'portal.login_turned_off',
   PORTAL_LOGIN_TURNED_ON: 'portal.login_turned_on',
+  // Entity `sign_off`; the summary has what it is about and the hash of the figures, never the figures.
+  SIGN_OFF_ASKED: 'sign_off.asked',
+  SIGN_OFF_APPROVED: 'sign_off.approved',
+  SIGN_OFF_CHANGES_ASKED: 'sign_off.changes_asked',
+  SIGN_OFF_CANCELLED: 'sign_off.cancelled',
+  SIGN_OFF_OUTDATED: 'sign_off.outdated',
 
   DOCUMENT_FILE_ADDED: 'documents.file_added',
   DOCUMENT_FILE_UPDATED: 'documents.file_updated',
@@ -311,9 +345,25 @@ export const AUDIT_ACTIONS = {
   FIRM_TASK_CREATED: 'firm_task.created',
   FIRM_TASK_UPDATED: 'firm_task.updated',
   FIRM_TASK_DELETED: 'firm_task.deleted',
+  // T-5804 - steps and comments. Entity `firm_task`; the summary carries the step's words, never a comment's.
+  FIRM_TASK_STEP_ADDED: 'firm_task.step_added',
+  FIRM_TASK_STEP_UPDATED: 'firm_task.step_updated',
+  FIRM_TASK_STEP_DELETED: 'firm_task.step_deleted',
+  FIRM_TASK_COMMENT_ADDED: 'firm_task.comment_added',
+  FIRM_TASK_COMMENT_UPDATED: 'firm_task.comment_updated',
+  FIRM_TASK_COMMENT_DELETED: 'firm_task.comment_deleted',
   FIRM_TASK_RULE_CREATED: 'firm_task.rule_created',
   FIRM_TASK_RULE_UPDATED: 'firm_task.rule_updated',
   FIRM_TASK_RULE_DELETED: 'firm_task.rule_deleted',
+  // T-5802 - an accounting firm's fees. Entity `firm_client_fee`, id = client company (settings: the firm). The first three are in
+  // the firm's log and never carry an amount; BILLED is in the log of the company that made the invoice.
+  FIRM_FEE_SET: 'firm_fee.set',
+  FIRM_FEE_REMOVED: 'firm_fee.removed',
+  FIRM_FEE_SETTINGS_SAVED: 'firm_fee.settings_saved',
+  FIRM_FEE_BILLED: 'firm_fee.billed',
+  // T-5801 - balance sheet in the CA format. Entities `ledger` and `ca_format_note`; the text itself is not in the log.
+  CA_FORMAT_LEDGER_MOVED: 'ca_format.ledger_moved',
+  CA_FORMAT_NOTE_SAVED: 'ca_format.note_saved',
   // T-1901 - GST foundation. GST_SETTINGS_UPDATED: entity `gst_settings`, id = company id, summary carries the changed fields and new version. GST_RATE_CLASSIFICATION_SET: entity `gst_rate_classification`, id = tax rate id, summary carries rate name and category (null = removed). GST_UNIT_MAPPING_SET: entity `gst_unit_mapping`, id = company id, summary carries unit and UQC (null = removed). GST_RULE_ADDED: scope platform, entity `gst_rule`, summary carries key, effective_from and value.
   GST_SETTINGS_UPDATED: 'gst.settings.updated',
   GST_RATE_CLASSIFICATION_SET: 'gst.rate_classification.set',
@@ -331,11 +381,15 @@ export const AUDIT_ACTIONS = {
   BOOK_IMPORT_DISCARDED: 'imports.books.discarded',
   BOOK_IMPORT_UNDONE: 'imports.books.undone',
   BOOKS_EXPORTED: 'exports.books.exported',
+  // K15 - entity `online_shop`; summaries carry the shop's name and its GSTIN, never buyers or amounts.
+  ONLINE_SHOP_CREATED: 'online_sales.shop_created',
+  ONLINE_SHOP_UPDATED: 'online_sales.shop_updated',
   // T-1903 - entity `gst_return`, id = company id; summary carries return type, period, format, document count and error check count, never row contents.
   GST_RETURN_EXPORTED: 'gst_return.exported',
   // T-1907 - same entity and summary shape as the export (returnType, period, format), written when the PDF print is produced.
   GST_RETURN_PRINTED: 'gst_return.printed',
   // T-1906 - entity `gst_itc_decision`, id = company id; summary carries the 2B row key, action, document id and type, reason. Never amounts of other tenants; never row contents.
+  GST_DRAFT_BILLS_MADE: 'gst.draft_bills.made',
   GST_ITC_DECISION_SET: 'gst.itc_decision.set',
   GST_ITC_DECISION_CLEARED: 'gst.itc_decision.cleared',
   // T-1908 - entity `gst_return_period`, id = period row id; summary carries returnType and period; FILED adds filedOn and arn, REOPENED adds reason. Never snapshot contents.
@@ -344,6 +398,8 @@ export const AUDIT_ACTIONS = {
   GST_RETURN_FILED: 'gst_return.filed',
   GST_RETURN_REOPENED: 'gst_return.reopened',
   // T-1909 - entity `gst_return_period`, id = period row id; summary carries period, kind (setoff or payment), voucherId and cashTotal. Never ledger balances.
+  /** T-5803 - summary carries the year and the changed values. */
+  GST_ANNUAL_RETURN_SAVED: 'gst_return.annual_saved',
   GST_SETOFF_DRAFTED: 'gst.setoff_drafted',
   // T-4901 (M13) - entity `tds_entry` / `tds_deposit` / `tds_party` / `tds_document` / `tds_settings`. Summary carries kind, section code, amounts and voucher id; never a PAN.
   TDS_SETTINGS_UPDATED: 'tds.settings.updated',
@@ -364,6 +420,10 @@ export const AUDIT_ACTIONS = {
   BRAND_RESTORED: 'branding.brand.restored',
   BRAND_ASSET_UPLOADED: 'branding.brand.asset_uploaded',
   BRAND_ASSET_REMOVED: 'branding.brand.asset_removed',
+  // T-5601 - a partner's own web address. Entity `partner_domain`, id = the partner.
+  BRAND_DOMAIN_SET: 'branding.domain.set',
+  BRAND_DOMAIN_CONNECTED: 'branding.domain.connected',
+  BRAND_DOMAIN_REMOVED: 'branding.domain.removed',
   // T-5002 — website demo requests. Entity type `website_lead`. Summaries never hold the visitor's details.
   WEBSITE_LEAD_STATUS_CHANGED: 'website.lead.status_changed',
   WEBSITE_LEAD_DELETED: 'website.lead.deleted',
@@ -388,6 +448,11 @@ export const AUDIT_ACTIONS = {
   BILLING_INVOICE_VOIDED: 'plans.bill.voided',
   BILLING_PAYMENT_UNAPPLIED: 'plans.bill.payment_unapplied',
   BILLING_SETTINGS_UPDATED: 'plans.settings.updated',
+  // Refer and earn - entities `referral` (id = referral id) and `referral_settings`. Summaries carry the code and amounts, never the other customer's name.
+  REFERRAL_JOINED: 'plans.referral.joined',
+  REFERRAL_EARNED: 'plans.referral.earned',
+  REFERRAL_DECLINED: 'plans.referral.declined',
+  REFERRAL_SETTINGS_UPDATED: 'plans.referral.settings_updated',
   // M43 - scope company (the partner's own company), entity `billing_invoice`, id = bill id; summary carries bill number, client, sales invoice id and amount before tax.
   BILLING_FEE_INVOICED: 'plans.bill.fee_invoiced',
   // Loans - entity `loan`; summaries carry code, name, date and amounts.
@@ -395,6 +460,20 @@ export const AUDIT_ACTIONS = {
   LOAN_REPAID: 'loans.repaid',
   LOAN_REPAYMENT_UNDONE: 'loans.repayment_undone',
   LOAN_RATE_CHANGED: 'loans.rate_changed',
+  // Small suppliers - entity `party` or the bill; summaries carry the size, days and dates.
+  SMALL_SUPPLIER_SAVED: 'small_suppliers.supplier_saved',
+  SMALL_SUPPLIER_BILL_DATE_SAVED: 'small_suppliers.bill_date_saved',
+  // Tax notices - entity `tax_notice`; summaries carry code, subject and dates, never the reply or file content.
+  NOTICE_SAVED: 'notices.saved',
+  NOTICE_REPLIED: 'notices.replied',
+  NOTICE_CLOSED: 'notices.closed',
+  NOTICE_REOPENED: 'notices.reopened',
+  NOTICE_FILE_ADDED: 'notices.file_added',
+  NOTICE_FILE_REMOVED: 'notices.file_removed',
+  // Cash plan - entities `cash_plan_item`, `cash_plan_settings`.
+  CASH_PLAN_ITEM_SAVED: 'cash_plan.item_saved',
+  CASH_PLAN_ITEM_REMOVED: 'cash_plan.item_removed',
+  CASH_PLAN_SETTINGS_SAVED: 'cash_plan.settings_saved',
   // Sales leads - entities `lead`, `lead_stage`; summaries carry code, name and stage names, never phone or email.
   LEAD_SAVED: 'crm.lead_saved',
   LEAD_STAGE_CHANGED: 'crm.stage_changed',
@@ -433,6 +512,12 @@ export const AUDIT_ACTIONS = {
   WORK_ORDER_CANCELLED: 'manufacturing.work_order_cancelled',
   PRODUCTION_MOVED: 'manufacturing.production_moved',
   PRODUCTION_UNDONE: 'manufacturing.production_undone',
+  // Job work - entity `job_order`; summaries carry quantities, never costs.
+  JOB_ORDER_SAVED: 'job_work.order_saved',
+  JOB_ORDER_CANCELLED: 'job_work.order_cancelled',
+  JOB_ORDER_CLOSED: 'job_work.order_closed',
+  JOB_GOODS_MOVED: 'job_work.goods_moved',
+  JOB_STEP_UNDONE: 'job_work.step_undone',
   // Shop billing - entities `pos_shift`, `pos_sale`, `pos_settings`; summaries carry totals and ways of paying, never references.
   POS_SETTINGS_SAVED: 'pos.settings_saved',
   POS_SHIFT_OPENED: 'pos.shift_opened',

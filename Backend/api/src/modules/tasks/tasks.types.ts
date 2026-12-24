@@ -43,6 +43,8 @@ export interface TaskRow {
   createdBy: Person;
   createdAt: string;
   completedAt: string | null;
+  steps: { total: number; done: number };
+  comments: number;
   version: number;
 }
 

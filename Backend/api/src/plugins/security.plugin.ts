@@ -28,10 +28,12 @@ export const securityPlugin: FastifyPluginAsync = fp(async (app) => {
 
   await app.register(cors, {
     delegator: (request, callback) => {
+      const ours = isPortalOrigin(request.headers.origin, request.hostname);
       callback(null, {
-        origin: true,
+        // Open while developing. In production no other website has a reason to read the API.
+        origin: env.NODE_ENV !== 'production' || ours,
         // Only our own portals may send and receive the sign-in cookie.
-        credentials: isPortalOrigin(request.headers.origin, request.hostname),
+        credentials: ours,
         // File downloads (T-0404 export) name the file here; the browser hides
         // non-safelisted headers from cross-origin JS unless they are exposed.
         exposedHeaders: ['Content-Disposition', 'Retry-After'],

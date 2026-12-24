@@ -68,6 +68,11 @@ export async function advanceSeries(client: PoolClient, id: string): Promise<voi
   await client.query(`UPDATE number_series SET next_value = next_value + 1, updated_at = now() WHERE id = $1`, [id]);
 }
 
+/** Moves the counter past a number that was issued outside the app. Only called on a row the caller holds `FOR UPDATE`. */
+export async function advanceSeriesPast(client: PoolClient, id: string, seq: number): Promise<void> {
+  await client.query(`UPDATE number_series SET next_value = $2::bigint + 1, updated_at = now() WHERE id = $1 AND next_value <= $2::bigint`, [id, seq]);
+}
+
 /** The edit: only called on a row the caller holds `FOR UPDATE` with nothing issued. `next_value` follows `start_value`. */
 export async function updateUnissuedSeries(
   client: PoolClient,

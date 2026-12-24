@@ -45,4 +45,6 @@ export interface SalesExtraHeader {
   dueDate?: string | null | undefined;
   salesLedgerId?: string | null | undefined;
   validUntil?: string | null | undefined;
+  /** Set by an import, whose total is already printed on the invoice; else the company's own setting. */
+  roundOffEnabled?: boolean | undefined;
 }

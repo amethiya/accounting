@@ -1,9 +1,7 @@
 import type { ReactNode } from 'react';
-import { Link } from 'react-router-dom';
 
-import { useAppTranslation } from '../../shared/i18n/index.js';
+import { NoAccess } from './NoAccess.js';
 import { useSessionStore } from '../../shared/model/session.store.js';
-import { Button, EmptyState } from '../../shared/ui/index.js';
 
 export interface RequireAnyPermissionProps {
   /** Holding any one of these opens the route. An empty list opens nothing (fail-closed). */
@@ -18,21 +16,6 @@ export interface RequireAnyPermissionProps {
  */
 export function RequireAnyPermission({ permissions, children }: RequireAnyPermissionProps) {
   const allowed = useSessionStore((state) => state.status === 'authenticated' && permissions.some((key) => state.permissions.includes(key)));
-  const { t } = useAppTranslation('common');
-  if (!allowed) {
-    return (
-      <div className="flex min-h-[60vh] items-center justify-center">
-        <EmptyState
-          title={t('noAccess.title')}
-          description={t('noAccess.description')}
-          action={
-            <Button asChild>
-              <Link to="/">{t('noAccess.back')}</Link>
-            </Button>
-          }
-        />
-      </div>
-    );
-  }
+  if (!allowed) return <NoAccess />;
   return <>{children}</>;
 }

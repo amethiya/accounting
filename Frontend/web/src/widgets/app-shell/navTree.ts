@@ -5,8 +5,10 @@ import {
   BarChart3,
   BookOpen,
   CalendarCheck,
+  CalendarClock,
   FileCheck2,
   FolderOpen,
+  HandCoins,
   FileSpreadsheet,
   Home,
   Hourglass,
@@ -16,6 +18,7 @@ import {
   Landmark,
   LayoutList,
   ListTodo,
+  MailWarning,
   MessagesSquare,
   Package,
   Scissors,
@@ -24,6 +27,7 @@ import {
   Settings2,
   ShoppingBag,
   ShoppingCart,
+  Signature,
   Users,
   Wallet,
 } from 'lucide-react';
@@ -56,14 +60,18 @@ export type NavLeafId =
   | 'files'
   | 'papers'
   | 'practicePapers'
+  | 'signOffs'
+  | 'practiceSignOffs'
   | 'practiceRequests'
   | 'practiceActivity'
   | 'invoices'
   | 'quotations'
+  | 'proformas'
   | 'salesOrders'
   | 'challans'
   | 'creditNotes'
   | 'recurringInvoices'
+  | 'agents'
   | 'customers'
   | 'bills'
   | 'purchaseOrders'
@@ -98,6 +106,8 @@ export type NavLeafId =
   | 'costCentres'
   | 'budgets'
   | 'importBooks'
+  | 'importDocuments'
+  | 'onlineSales'
   | 'exportBooks'
   | 'accountingSettings'
   | 'reports'
@@ -110,24 +120,33 @@ export type NavLeafId =
   | 'gstGstr2b'
   | 'gstSettings'
   | 'tdsOverview'
+  | 'tdsHeldBack'
   | 'tdsParties'
   | 'tdsSettings'
   | 'practiceOverview'
   | 'practiceClients'
   | 'practiceReview'
   | 'practiceGst'
+  | 'practiceGstAnnual'
   | 'practiceYearEnd'
+  | 'practiceFees'
   | 'practiceTasks'
   | 'practiceTeam'
   | 'practiceRoles'
   | 'fixedAssets'
   | 'loans'
+  | 'smallSuppliers'
+  | 'cashPlan'
+  | 'notices'
+  | 'practiceNotices'
   | 'leads'
   | 'payRuns'
   | 'employees'
   | 'projects'
   | 'procurement'
   | 'manufacturing'
+  | 'batches'
+  | 'jobWork'
   | 'counter'
   | 'foreignCurrency'
   | 'settings';
@@ -141,9 +160,11 @@ export type SpecialistGate = `module.${CompanyFeatureKey}`;
  */
 export type NavFeatureGate =
   | 'sales.quotations'
+  | 'sales.proformaInvoices'
   | 'sales.salesOrders'
   | 'sales.deliveryChallans'
   | 'sales.recurringInvoices'
+  | 'sales.salesAgents'
   | 'purchase.purchaseOrders'
   | 'expenses.recurringExpenses'
   | 'inventory.enabled'
@@ -167,7 +188,7 @@ export interface NavLeaf {
   /** Only when the server would admit the caller as the client itself. Convenience only; the API answers 403. */
   clientSideOnly?: boolean;
   /** A live count beside the label. */
-  badge?: 'reviewCount' | 'approvalCount' | 'lowStockCount' | 'followUpCount' | 'requestCount' | 'practiceRequestCount' | 'papersCount' | 'newPapersCount';
+  badge?: 'reviewCount' | 'approvalCount' | 'lowStockCount' | 'followUpCount' | 'requestCount' | 'practiceRequestCount' | 'papersCount' | 'newPapersCount' | 'signOffCount';
   feature?: NavFeatureGate;
   /** Extra path prefixes that belong to this leaf (detail pages whose URL is not under `path`). Longest match wins. */
   matchPrefixes?: string[];
@@ -232,6 +253,7 @@ export const NAV_SECTIONS: NavSection[] = [
       },
       { id: 'requests', path: '/requests', icon: MessagesSquare, permission: 'tasks.view', mode: 'company', badge: 'requestCount' },
       { id: 'papers', path: '/papers', icon: Inbox, permission: 'portal.view', mode: 'company', badge: 'papersCount' },
+      { id: 'signOffs', path: '/sign-offs', icon: Signature, permission: 'portal.edit', mode: 'company', badge: 'signOffCount' },
       { id: 'files', path: '/files', icon: FolderOpen, permission: 'accounting.view', mode: 'company' },
     ],
   },
@@ -242,10 +264,13 @@ export const NAV_SECTIONS: NavSection[] = [
     items: [
       { id: 'invoices', path: '/sales/invoices', permission: 'sales.view' },
       { id: 'quotations', path: '/sales/quotations', permission: 'sales.view', feature: 'sales.quotations' },
+      { id: 'proformas', path: '/sales/proformas', permission: 'sales.view', feature: 'sales.proformaInvoices' },
       { id: 'salesOrders', path: '/sales/orders', permission: 'sales.view', feature: 'sales.salesOrders' },
       { id: 'challans', path: '/sales/challans', permission: 'sales.view', feature: 'sales.deliveryChallans' },
       { id: 'creditNotes', path: '/sales/credit-notes', permission: 'sales.view' },
       { id: 'recurringInvoices', path: '/sales/recurring', permission: 'sales.view', feature: 'sales.recurringInvoices' },
+      { id: 'agents', path: '/sales/agents', permission: 'sales.view', feature: 'sales.salesAgents' },
+      { id: 'onlineSales', path: '/online-sales', permission: 'imports.view' },
       { id: 'counter', path: '/pos/counter', permission: 'pos.view', feature: 'module.pos', matchPrefixes: ['/pos'] },
       { id: 'leads', path: '/leads/board', permission: 'crm.view', feature: 'module.crm', matchPrefixes: ['/leads'] },
       { id: 'projects', path: '/projects/list', permission: 'projects.view', feature: 'module.projects', matchPrefixes: ['/projects'] },
@@ -261,6 +286,7 @@ export const NAV_SECTIONS: NavSection[] = [
       { id: 'purchaseOrders', path: '/purchase/orders', permission: 'purchase.view', feature: 'purchase.purchaseOrders' },
       { id: 'procurement', path: '/procurement/requests', permission: 'procurement.view', feature: 'module.procurement', matchPrefixes: ['/procurement'] },
       { id: 'debitNotes', path: '/purchase/debit-notes', permission: 'purchase.view' },
+      { id: 'smallSuppliers', path: '/purchase/small-suppliers', permission: 'purchase.view' },
       { id: 'suppliers', path: '/masters/suppliers', permission: 'masters.view' },
     ],
   },
@@ -285,6 +311,7 @@ export const NAV_SECTIONS: NavSection[] = [
       { id: 'contras', path: '/banking/contras', permission: 'banking.view' },
       { id: 'cheques', path: '/banking/cheques', permission: 'banking.view' },
       { id: 'reconciliation', path: '/banking/reconciliation', permission: 'banking.view' },
+      { id: 'cashPlan', path: '/banking/cash-plan', permission: 'banking.view' },
       { id: 'bankStatements', path: '/statement', permission: 'statement.view' },
       { id: 'bankAccounts', path: '/masters/bank-accounts', permission: 'masters.view' },
       { id: 'loans', path: '/loans/list', permission: 'loans.view', feature: 'module.loans', matchPrefixes: ['/loans'] },
@@ -304,7 +331,9 @@ export const NAV_SECTIONS: NavSection[] = [
       { id: 'stock', path: '/inventory/stock', permission: 'inventory.view', badge: 'lowStockCount', feature: 'inventory.enabled' },
       { id: 'transfers', path: '/inventory/transfers', permission: 'inventory.view', feature: 'inventory.multiGodown' },
       { id: 'adjustments', path: '/inventory/adjustments', permission: 'inventory.view', feature: 'inventory.enabled' },
+      { id: 'batches', path: '/inventory/batches', permission: 'inventory.view', feature: 'module.stock_batches' },
       { id: 'manufacturing', path: '/manufacturing/orders', permission: 'manufacturing.view', feature: 'module.manufacturing', matchPrefixes: ['/manufacturing'] },
+      { id: 'jobWork', path: '/job-work/orders', permission: 'manufacturing.view', feature: 'module.job_work', matchPrefixes: ['/job-work'] },
       { id: 'godowns', path: '/inventory/godowns', permission: 'inventory.view', feature: 'inventory.multiGodown' },
       { id: 'items', path: '/masters/items', permission: 'masters.view', matchPrefixes: ['/inventory/items'] },
     ],
@@ -335,6 +364,7 @@ export const NAV_SECTIONS: NavSection[] = [
       { id: 'hsnCodes', path: '/masters/hsn-codes', permission: 'masters.view' },
       { id: 'yearEnd', path: '/accounting/year-end', icon: CalendarCheck, permission: 'accounting.view' },
       { id: 'costCentres', path: '/masters/cost-centres', permission: 'masters.view' },
+      { id: 'importDocuments', path: '/import-documents', permission: 'imports.view' },
       { id: 'importBooks', path: '/import-books', permission: 'imports.view' },
       { id: 'exportBooks', path: '/export-books', permission: 'exports.export' },
       { id: 'accountingSettings', path: '/accounting/settings', permission: 'accounting.view' },
@@ -361,6 +391,7 @@ export const NAV_SECTIONS: NavSection[] = [
       { id: 'gstGstr3b', path: '/gst/gstr3b', permission: 'gst.view' },
       { id: 'gstHsnSummary', path: '/gst/hsn-summary', permission: 'gst.view' },
       { id: 'gstGstr2b', path: '/gst/gstr2b', permission: 'gst.view' },
+      { id: 'notices', path: '/notices', icon: MailWarning, permission: 'gst.view' },
       { id: 'gstSettings', path: '/gst/settings', icon: Settings2, permission: 'gst.view' },
     ],
   },
@@ -370,6 +401,7 @@ export const NAV_SECTIONS: NavSection[] = [
     mode: 'company',
     items: [
       { id: 'tdsOverview', path: '/tds', permission: 'tds.view' },
+      { id: 'tdsHeldBack', path: '/tds/held-back', permission: 'tds.view' },
       { id: 'tdsParties', path: '/tds/parties', permission: 'tds.view' },
       { id: 'tdsSettings', path: '/tds/settings', icon: Settings2, permission: 'tds.view' },
     ],
@@ -382,11 +414,15 @@ export const NAV_SECTIONS: NavSection[] = [
       { id: 'practiceOverview', path: '/practice/overview', icon: LayoutList, permission: 'company.view', matchPrefixes: ['/practice/statements'] },
       { id: 'practiceClients', path: '/practice/clients', permission: 'company.view' },
       { id: 'practicePapers', path: '/practice/papers', icon: Inbox, permission: 'portal.view', badge: 'newPapersCount' },
+      { id: 'practiceSignOffs', path: '/practice/sign-offs', icon: Signature, permission: 'portal.edit' },
       { id: 'practiceReview', path: '/practice/review', permission: 'company.view', badge: 'reviewCount' },
       { id: 'practiceGst', path: '/practice/gst', icon: BadgeIndianRupee, permission: 'company.view' },
+      { id: 'practiceNotices', path: '/practice/notices', icon: MailWarning, permission: 'gst.view' },
+      { id: 'practiceGstAnnual', path: '/practice/gst-annual', icon: CalendarClock, permission: 'company.view' },
       { id: 'practiceRequests', path: '/practice/requests', icon: MessagesSquare, permission: 'tasks.view', badge: 'practiceRequestCount' },
       { id: 'practiceYearEnd', path: '/practice/year-end', icon: CalendarCheck, permission: 'company.view' },
       { id: 'practiceTasks', path: '/practice/tasks', icon: ListTodo, permission: 'tasks.view' },
+      { id: 'practiceFees', path: '/practice/fees', icon: HandCoins, permission: 'settings.view' },
       { id: 'practiceTeam', path: '/practice/team', permission: 'users.view' },
       { id: 'practiceRoles', path: '/practice/roles', permission: 'roles.view' },
       { id: 'practiceActivity', path: '/practice/activity', permission: 'audit.view' },
@@ -414,6 +450,7 @@ export const NAV_SECTIONS: NavSection[] = [
 export const PORTAL_LEAVES: ReadonlySet<NavLeafId> = new Set<NavLeafId>([
   'dashboard',
   'papers',
+  'signOffs',
   'submissions',
   'requests',
   'invoices',

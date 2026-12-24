@@ -1,0 +1,73 @@
+# Test plan
+
+This page says what the automation tests cover, how they are built and what still has to be checked by hand. How to run them is in [README.md](README.md).
+
+## The goal
+
+After every change, answer one question: **does everything that worked before still work?**
+
+## How we test
+
+The tests use the app through a browser, like a person. They work in four layers:
+
+1. **Does every screen open?** One test for each screen in the app, the accounting firm side and the admin portal, about 200 in all. The list comes from the app itself, so new screens are included automatically.
+2. **Does each feature do its job?** For each feature, the main thing people do with it from start to end. For example: make a quotation, issue it, turn it into an invoice, post it.
+3. **Are the numbers right?** The tests use easy amounts whose result can be worked out by hand. For example, 10 pens at 100 with 18 % GST must give 90 CGST, 90 SGST and a total of 1,180. The same sale must then be right in stock, in what the customer owes, in GST and in the reports.
+4. **Is it refused when it should be?** Missing fields, a wrong GSTIN, entries in a closed year, people without permission, and one company looking at another.
+
+While any test runs, it also fails if a screen crashes or the server gives an error, even if the test wasn't looking for that.
+
+## Which tests cover which feature
+
+| Feature | Test file |
+| --- | --- |
+| Every screen opens | `every-app-screen`, `every-firm-screen`, `every-admin-screen` |
+| Sign in, sign out, one sign-in at a time, light and dark, Hindi and English, my profile | `sign-in` |
+| Who can open what, and one company never sees another | `who-can-see-what` |
+| Customers, suppliers, items, ledgers, bank accounts, tax rates, HSN codes, cost centres, godowns | `masters` |
+| Invoices, quotations, orders, challans, credit notes, repeating invoices, PDF, sharing by link | `sales` |
+| Bills, purchase orders, debit notes | `purchases` |
+| Expenses and repeating expenses | `expenses` |
+| Receipts, payments, cheques, cash to bank, matching with the bank | `banking` |
+| Journals, day book, ledgers, trial balance, locking a period | `accounting` |
+| Closing the year | `year-end` |
+| Stock, godowns, transfers, adjustments, low stock | `stock` |
+| Reports, downloads as Excel and PDF, home screen, income-tax papers | `reports` |
+| GSTR-1, GSTR-3B, HSN summary, return status, TDS | `gst-and-tds` |
+| Reading a bank statement and putting it in the books | `bank-statement` |
+| Books from Tally, books for other software, reading receipts, late payments | `old-books-and-receipts` |
+| Budgets, group reports, files, search, guides, asking for help | `planning-and-files` |
+| Company details, features, numbering, own roles, approval rules, history, alerts, plan | `settings` |
+| Joining by invitation, support asking to see the books | `people-and-help` |
+| Fixed assets | `fixed-assets` |
+| Loans | `loans` |
+| Sales leads | `leads` |
+| Payroll | `payroll` |
+| Projects | `projects` |
+| Buying approvals | `procurement` |
+| Manufacturing | `manufacturing` |
+| Shop billing | `shop-billing` |
+| Foreign currency | `foreign-currency` |
+| Accounting firm: clients, review, tasks, requests, customer papers and logins, team | `accounting-firm` |
+| Admin portal: firms, businesses, users, plans, partners, brands, staff, support, GST rules, history | `admin-portal` |
+| Public website and demo requests | `website` |
+
+All files are in `tests/` and end with `.spec.ts`.
+
+## What these tests don't cover
+
+Check these by hand, or with their own tests:
+
+- **The phone app.** It has its own tests in `Frontend/mobile`.
+- **Things outside the app:** real e-mail delivery, real online payment, WhatsApp, the GST portal and opening our file inside Tally. The tests check what the app makes, up to the point where it leaves the app.
+- **Only opened, not used from start to end:** GSTR-2B matching, TCS, changing the look of a brand, partner bills, cash moved to the bank from shop billing, stock wasted in manufacturing and period-end values in foreign currency.
+- **Looks.** The tests notice a missing button, not an ugly one.
+- **Speed with many users, and security attacks.**
+
+The code also has its own smaller tests next to it. Those check single calculations and rules. These tests check that everything works together.
+
+## Keeping it useful
+
+- When a feature is added, add one test for its main use and one for something it must refuse.
+- When someone finds a bug, first write a test that fails because of it. Then fix the bug. It can't come back unnoticed.
+- When a test fails now and then without a reason, fix or remove it. People stop trusting a list that is often red.

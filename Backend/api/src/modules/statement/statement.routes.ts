@@ -2,7 +2,10 @@ import { paginated } from '@books/shared';
 
 import * as controller from './statement.controller.js';
 import {
+  applyBankRulesResult,
   assignTxnsBody,
+  bankRuleResponse,
+  bankRulesResponse,
   bulkTxnResult,
   createMastersPartyBody,
   createStatementPartyBody,
@@ -14,6 +17,11 @@ import {
   listStatementUploadsQuery,
   mergeStatementPartyBody,
   settleLedgerBody,
+  previewBankRuleBody,
+  previewBankRuleResult,
+  saveBankRuleBody,
+  saveBankRuleResult,
+  setBankRuleStatusBody,
   postPreview,
   postPreviewBody,
   postResult,
@@ -305,5 +313,77 @@ export const statementRoutes: FastifyPluginAsyncZod = async (app) => {
       schema: { tags: ['statement'], body: unpostTxnsBody, response: { 200: unpostResult } },
     },
     controller.unpostTxns,
+  );
+
+  // ---------------------------------------------------------------- T-5501 bank rules
+
+  app.get(
+    '/statement/rules',
+    {
+      config: { requiredPermission: 'statement.view' },
+      preValidation: controller.companyGuard,
+      schema: { tags: ['statement'], response: { 200: bankRulesResponse } },
+    },
+    controller.listRules,
+  );
+
+  app.post(
+    '/statement/rules',
+    {
+      config: { requiredPermission: 'statement.edit' },
+      preValidation: controller.companyGuard,
+      schema: { tags: ['statement'], body: saveBankRuleBody, response: { 201: saveBankRuleResult } },
+    },
+    controller.createRule,
+  );
+
+  app.post(
+    '/statement/rules/preview',
+    {
+      config: { requiredPermission: 'statement.edit' },
+      preValidation: controller.companyGuard,
+      schema: { tags: ['statement'], body: previewBankRuleBody, response: { 200: previewBankRuleResult } },
+    },
+    controller.previewRule,
+  );
+
+  app.post(
+    '/statement/rules/apply',
+    {
+      config: { requiredPermission: 'statement.edit' },
+      preValidation: controller.companyGuard,
+      schema: { tags: ['statement'], response: { 200: applyBankRulesResult } },
+    },
+    controller.applyRules,
+  );
+
+  app.put(
+    '/statement/rules/:id',
+    {
+      config: { requiredPermission: 'statement.edit' },
+      preValidation: controller.companyGuard,
+      schema: { tags: ['statement'], params: idParams, body: saveBankRuleBody, response: { 200: saveBankRuleResult } },
+    },
+    controller.updateRule,
+  );
+
+  app.patch(
+    '/statement/rules/:id',
+    {
+      config: { requiredPermission: 'statement.edit' },
+      preValidation: controller.companyGuard,
+      schema: { tags: ['statement'], params: idParams, body: setBankRuleStatusBody, response: { 200: bankRuleResponse } },
+    },
+    controller.setRuleStatus,
+  );
+
+  app.delete(
+    '/statement/rules/:id',
+    {
+      config: { requiredPermission: 'statement.edit' },
+      preValidation: controller.companyGuard,
+      schema: { tags: ['statement'], params: idParams, response: { 200: bankRuleResponse } },
+    },
+    controller.removeRule,
   );
 };

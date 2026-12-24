@@ -13,7 +13,7 @@ import { ExpenseReviewEditor } from './ExpenseReviewEditor.js';
 import { ManualVoucherEditor } from './ManualVoucherEditor.js';
 import { PurchaseBillReviewEditor, PurchaseOrderReviewEditor } from './PurchaseBillReviewEditor.js';
 import { SalesInvoiceReviewEditor } from './SalesInvoiceReviewEditor.js';
-import { ChallanReviewEditor, QuotationReviewEditor, SalesOrderReviewEditor } from './SalesOrderLikeReviewEditors.js';
+import { ChallanReviewEditor, ProformaReviewEditor, QuotationReviewEditor, SalesOrderReviewEditor } from './SalesOrderLikeReviewEditors.js';
 import { StockAdjustmentReviewEditor, StockTransferReviewEditor } from './StockReviewEditors.js';
 import { useCompanyProfile } from '../../entities/company/index.js';
 import {
@@ -60,7 +60,7 @@ export function ApprovalsItemPage() {
 function BackLink({ search = '' }: { search?: string }) {
   const { t } = useReviewTranslation();
   return (
-    <Link to={`/approvals${search}`} className={BACK_CLASS}>
+    <Link to={`/approvals${search}`} className={`${BACK_CLASS} max-md:hidden`}>
       <ArrowLeft aria-hidden="true" className="h-4 w-4" />
       {t('review:approvals.screen.back')}
     </Link>
@@ -194,6 +194,8 @@ function ApprovalScreen({ companyId, itemId }: { companyId: string; itemId: stri
             ? SalesInvoiceReviewEditor
             : item?.documentType === 'quotation'
               ? QuotationReviewEditor
+              : item?.documentType === 'proforma_invoice'
+                ? ProformaReviewEditor
               : item?.documentType === 'sales_order'
                 ? SalesOrderReviewEditor
                 : item?.documentType === 'delivery_challan'

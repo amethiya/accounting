@@ -1,3 +1,4 @@
+import * as held from './tds.held.service.js';
 import * as read from './tds.read.service.js';
 import * as repo from './tds.repository.js';
 import type { TdsCtx } from './tds.types.js';
@@ -14,7 +15,8 @@ import { registerVoucherChangeGuard, registerVoucherVoidGuard } from '../account
 for (const sourceType of ['purchase_bill', 'expense', 'sales_invoice']) {
   registerVoucherVoidGuard(sourceType, async (ctx, sourceId) => {
     await repo.lockCompany(ctx.client, ctx.companyId);
-    if (await write.hasLiveEntry(ctx as unknown as TdsCtx, sourceId)) throw new AppError('TDS_SOURCE_HAS_ENTRY');
+    const tdsCtx = ctx as unknown as TdsCtx;
+    if ((await write.hasLiveEntry(tdsCtx, sourceId)) || (await held.hasLiveHeld(tdsCtx, sourceId))) throw new AppError('TDS_SOURCE_HAS_ENTRY');
   });
 }
 
@@ -31,5 +33,6 @@ registerVoucherChangeGuard(async (ctx, voucherId, action) => {
     if (entry?.view.depositId) throw new AppError('TDS_ENTRY_IN_DEPOSIT');
     return;
   }
+  if (action !== 'void' && (await held.isHeldVoucher(ctx, voucherId))) throw new AppError('TDS_VOUCHER_LINKED');
   if (action !== 'void' && (await repo.listDeposits(ctx.client, ctx.companyId, { voucherId })).length > 0) throw new AppError('TDS_VOUCHER_LINKED');
 });

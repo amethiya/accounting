@@ -78,6 +78,7 @@ export function MasterDetailPanel<R extends MasterResource>({
   renderForm,
 }: MasterDetailPanelProps<R>) {
   const { t } = useMastersTranslation();
+  const mayEdit = useAnyPermission(editPermissions);
   const canCreate = useAnyPermission(createPermissions);
   const [editing, setEditing] = useState(false);
 
@@ -114,13 +115,15 @@ export function MasterDetailPanel<R extends MasterResource>({
       <Button type="button" variant="secondary" onClick={onClose}>
         {t('common:actions.close')}
       </Button>
-      <ChangeMasterStatusAction
-        resource={resource}
-        id={record.id}
-        status={record.status}
-        isSystem={record.isSystem}
-        label={getDisplayLabel(record)}
-      />
+      {mayEdit ? (
+        <ChangeMasterStatusAction
+          resource={resource}
+          id={record.id}
+          status={record.status}
+          isSystem={record.isSystem}
+          label={getDisplayLabel(record)}
+        />
+      ) : null}
       {extraActions ? extraActions(record) : null}
       {resource === 'parties' ? (
         <CanAll permissions={PROFIT_VIEW_KEYS}>

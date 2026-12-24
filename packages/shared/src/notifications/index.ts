@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { monthPaperKind } from '../customer-portal/months.js';
 import { paginated } from '../pagination.js';
 
 /**
@@ -17,6 +18,7 @@ export const NOTIFICATION_TOPICS = [
   'request_reply',
   'papers_new',
   'papers_resend',
+  'sign_off',
   'due',
 ] as const;
 export const notificationTopic = z.enum(NOTIFICATION_TOPICS);
@@ -36,6 +38,13 @@ export const NOTIFICATION_KIND_TOPIC = {
   request_cancelled: 'request_reply',
   papers_sent: 'papers_new',
   papers_resend: 'papers_resend',
+  months_complete: 'papers_new',
+  months_again: 'papers_resend',
+  sign_off_asked: 'sign_off',
+  sign_off_due: 'sign_off',
+  sign_off_approved: 'sign_off',
+  sign_off_changes: 'sign_off',
+  sign_off_outdated: 'sign_off',
   request_due: 'due',
   follow_up_due: 'due',
   bills_to_pay: 'due',
@@ -44,6 +53,14 @@ export const NOTIFICATION_KIND_TOPIC = {
   gst_overdue: 'due',
   practice_gst_due: 'due',
   practice_gst_overdue: 'due',
+  small_supplier_due: 'due',
+  small_supplier_late: 'due',
+  notice_due: 'due',
+  notice_late: 'due',
+  cash_low: 'due',
+  months_due: 'due',
+  months_late: 'due',
+  practice_months_late: 'due',
 } as const satisfies Record<string, NotificationTopic>;
 export type NotificationKind = keyof typeof NOTIFICATION_KIND_TOPIC;
 export const NOTIFICATION_KINDS = Object.keys(NOTIFICATION_KIND_TOPIC) as [NotificationKind, ...NotificationKind[]];
@@ -64,6 +81,7 @@ export const NOTIFICATION_DEFAULTS: Record<NotificationTopic, NotificationChanne
   request_reply: { inApp: true, email: false },
   papers_new: { inApp: true, email: false },
   papers_resend: { inApp: true, email: true },
+  sign_off: { inApp: true, email: true },
   due: { inApp: true, email: true },
 };
 
@@ -82,6 +100,13 @@ export const notificationLink = z.discriminatedUnion('to', [
   z.object({ to: z.literal('practiceClients'), firmId: id }),
   z.object({ to: z.literal('papers'), companyId: id }),
   z.object({ to: z.literal('practicePapers'), firmId: id, companyId: id }),
+  z.object({ to: z.literal('smallSuppliers'), companyId: id }),
+  z.object({ to: z.literal('notice'), companyId: id, noticeId: id }),
+  z.object({ to: z.literal('cashPlan'), companyId: id }),
+  z.object({ to: z.literal('months'), companyId: id }),
+  z.object({ to: z.literal('practiceMonths'), firmId: id, companyId: id.optional() }),
+  z.object({ to: z.literal('signOff'), companyId: id, signOffId: id }),
+  z.object({ to: z.literal('practiceSignOff'), firmId: id, companyId: id, signOffId: id }),
 ]);
 export type NotificationLink = z.infer<typeof notificationLink>;
 
@@ -96,6 +121,9 @@ export const notificationParams = z.object({
   /** YYYY-MM-DD */
   dueOn: z.string().optional(),
   returnType: z.enum(['gstr1', 'gstr3b']).optional(),
+  /** A month (YYYY-MM), a GST quarter (YYYY-Qn), or a financial year (2026-27). */
+  period: z.string().optional(),
+  paperKind: monthPaperKind.optional(),
 });
 export type NotificationParams = z.infer<typeof notificationParams>;
 

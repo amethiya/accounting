@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { lotPicks, lotPickView } from '../inventory/lots.js';
 import { isoDay, optionalDay, optionalId, optionalText, percentString, positiveMoney, positiveQuantity, quantityOrZero, recordIdParams, recordListQuery, recordName, recordVersion, refView } from '../module-common/index.js';
 import { VALIDATION_CODES } from '../validation-codes.js';
 
@@ -102,7 +103,7 @@ export const goodsReceiptBody = z
     godownId: optionalId,
     notes: optionalText(1000),
     lines: z
-      .array(z.object({ orderLineId: requiredId, received: quantityOrZero, rejected: quantityOrZero, reason: optionalText(200) }).strict())
+      .array(z.object({ orderLineId: requiredId, received: quantityOrZero, rejected: quantityOrZero, reason: optionalText(200), lots: lotPicks.optional() }).strict())
       .min(1, VALIDATION_CODES.TOO_FEW)
       .max(500, VALIDATION_CODES.TOO_MANY),
   })
@@ -131,7 +132,7 @@ export const goodsReceiptDetail = goodsReceiptView.extend({
   godown: refView.nullable(),
   notes: z.string().nullable(),
   voidReason: z.string().nullable(),
-  lines: z.array(z.object({ id: z.string().uuid(), item: refView, unit: z.string(), received: z.string(), rejected: z.string(), reason: z.string().nullable() })),
+  lines: z.array(z.object({ id: z.string().uuid(), item: refView, unit: z.string(), received: z.string(), rejected: z.string(), reason: z.string().nullable(), lots: z.array(lotPickView).optional() })),
 });
 export type GoodsReceiptDetail = z.infer<typeof goodsReceiptDetail>;
 export const goodsReceiptListQuery = recordListQuery;

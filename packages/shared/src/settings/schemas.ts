@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { printDesign } from './print-design.js';
 import { effectiveReviewPolicy, reviewPolicy } from './registry.js';
 import { UPI_ID_PATTERN } from '../sales/upi.js';
 import { localeCode } from '../users/index.js';
@@ -50,9 +51,17 @@ export const putPrintBody = z
     watermarkPendingReview: z.boolean(),
     /** M22: the UPI ID printed as a payment code on invoices; null prints none. Optional so an older client leaves it as it is. */
     upiId: z.string().trim().regex(UPI_ID_PATTERN, VALIDATION_CODES.FORMAT_INVALID).nullable().optional(),
+    /** The invoice designer's choices. Optional so an older client leaves them as they are. */
+    design: printDesign.optional(),
   })
   .strict();
 export type PutPrintBody = z.infer<typeof putPrintBody>;
+
+/** Draws a made-up invoice with these choices, before they are saved. */
+export const printPreviewBody = putPrintBody.omit({ expectedVersion: true });
+export type PrintPreviewBody = z.infer<typeof printPreviewBody>;
+export const printPreviewResponse = z.object({ html: z.string(), paperSize });
+export type PrintPreviewResponse = z.infer<typeof printPreviewResponse>;
 
 export const putReviewPolicyBody = z
   .object({
@@ -102,6 +111,7 @@ export const printView = z.object({
   footer: z.string().nullable(),
   watermarkPendingReview: z.boolean(),
   upiId: z.string().nullable(),
+  design: printDesign,
 });
 export type PrintView = z.infer<typeof printView>;
 

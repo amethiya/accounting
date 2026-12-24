@@ -30,6 +30,7 @@ export const REVIEW_DOCUMENT_TYPES = [
   { key: 'sales_invoice', module: 'sales', posts: true, reviewable: true, available: true },
   { key: 'credit_note', module: 'sales', posts: true, reviewable: true, available: true },
   { key: 'quotation', module: 'sales', posts: false, reviewable: true, available: true },
+  { key: 'proforma_invoice', module: 'sales', posts: false, reviewable: true, available: true },
   { key: 'sales_order', module: 'sales', posts: false, reviewable: true, available: true },
   { key: 'delivery_challan', module: 'sales', posts: false, reviewable: true, available: true },
   { key: 'purchase_order', module: 'purchase', posts: false, reviewable: true, available: true },
@@ -59,13 +60,16 @@ export interface CompanyFeatureDef {
 /** Q-SET-03 A defaults. All `available: false` until their module ships. */
 export const COMPANY_FEATURES = [
   { key: 'quotations', module: 'sales', default: true, available: true },
+  { key: 'proforma_invoices', module: 'sales', default: false, available: true },
   { key: 'sales_orders', module: 'sales', default: false, available: true },
   { key: 'delivery_challans', module: 'sales', default: false, available: true },
   { key: 'recurring_invoices', module: 'sales', default: false, available: true },
+  { key: 'sales_agents', module: 'sales', default: false, available: true },
   { key: 'purchase_orders', module: 'purchase', default: false, available: true },
   { key: 'recurring_expenses', module: 'expenses', default: false, available: true },
   { key: 'inventory', module: 'inventory', default: true, available: true },
   { key: 'multi_godown', module: 'inventory', default: false, available: true },
+  { key: 'stock_batches', module: 'inventory', default: false, available: true },
   { key: 'cost_centres', module: 'masters', default: false, available: false },
   // Specialist features: off until the company switches them on; the menu shows them only then.
   { key: 'fixed_assets', module: 'fixedassets', default: false, available: true },
@@ -75,6 +79,7 @@ export const COMPANY_FEATURES = [
   { key: 'projects', module: 'projects', default: false, available: true },
   { key: 'procurement', module: 'procurement', default: false, available: true },
   { key: 'manufacturing', module: 'manufacturing', default: false, available: true },
+  { key: 'job_work', module: 'manufacturing', default: false, available: true },
   { key: 'pos', module: 'pos', default: false, available: true },
   { key: 'multi_currency', module: 'multicurrency', default: false, available: true },
 ] as const satisfies readonly CompanyFeatureDef[];

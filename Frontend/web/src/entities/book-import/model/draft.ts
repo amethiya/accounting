@@ -1,5 +1,5 @@
-import { IMPORT_REQUIRED_FIELDS, IMPORT_SHEET_FIELDS } from '@books/shared';
-import type { BookImportSheetView, BookImportView, BookImportMapping, ImportGroupKey, ImportSheetKind, ImportSheetMapping, ImportVoucherType } from '@books/shared';
+import { IMPORT_REQUIRED_FIELDS, IMPORT_SHEET_FIELDS, SHOP_GSTIN_RE } from '@books/shared';
+import type { BookImportSheetView, BookImportView, BookImportMapping, ImportGroupKey, ImportShopMapping, ImportSheetKind, ImportSheetMapping, ImportVoucherType } from '@books/shared';
 
 /** The answers as the person edits them. Everything already chosen is filled in, so saving never loses an earlier answer. */
 export function draftFrom(view: BookImportView): BookImportMapping {
@@ -12,6 +12,7 @@ export function draftFrom(view: BookImportView): BookImportMapping {
     groups: { ...mapping.groups, ...chosen<ImportGroupKey>(analysis.groupsToMatch) },
     accounts: { ...mapping.accounts, ...chosen<ImportGroupKey>(analysis.accountsToMatch) },
     voucherTypes: { ...mapping.voucherTypes, ...chosen<ImportVoucherType>(analysis.voucherTypesToMatch) },
+    shop: mapping.shop ?? analysis.shop?.shop ?? null,
     sheets: analysis.sheets.map(({ sheet, kind, headerRow, columns }) => ({ sheet, kind, headerRow, columns })),
   };
 }
@@ -51,6 +52,9 @@ export function answersLeft(view: BookImportView, draft: BookImportMapping): num
   const { analysis } = view;
   if (!analysis) return 0;
   const open = (rows: Array<{ key: string }>, answers: Record<string, string>): number => rows.filter((r) => !answers[r.key]).length;
+  // A shop file the app knows needs no column answers; which shop it is may still be open.
+  const shop = view.purpose === 'shops' && !draft.shop?.name.trim() ? 1 : 0;
+  if (analysis.shop?.recognised) return shop;
   const sheets = draft.sheets.filter((s) => {
     const saved = analysis.sheets.find((v) => v.sheet === s.sheet);
     return s.kind !== 'skip' && saved !== undefined && !sheetNeedsReread(s, saved) && missingSheetFields(s).length > 0;
@@ -61,6 +65,12 @@ export function answersLeft(view: BookImportView, draft: BookImportMapping): num
     open(analysis.accountsToMatch, draft.accounts) +
     open(analysis.voucherTypesToMatch, draft.voucherTypes) +
     sheets +
-    nothingChosen
+    nothingChosen +
+    shop
   );
+}
+
+/** Named, and its GSTIN either left for later or right. */
+export function shopIsReady(shop: ImportShopMapping | null): boolean {
+  return shop === null || (shop.name.trim() !== '' && (shop.gstin === null || SHOP_GSTIN_RE.test(shop.gstin)));
 }

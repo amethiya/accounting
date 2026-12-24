@@ -10,6 +10,7 @@ import {
   DocumentNumber,
   DocumentSummaryCard,
   INVOICES_PATH,
+  PackingListLink,
   SalesIssuesBanner,
   SALES_SEGMENT_TYPES,
   SalesStatusChip,
@@ -25,6 +26,7 @@ import { PostSalesDocumentAction } from '../../features/post-sales-document/inde
 import { PrintSalesDocument } from '../../features/print-sales-document/index.js';
 import { RecordDocumentPaymentAction } from '../../features/record-document-payment/index.js';
 import { RecordInvoiceReceiptAction } from '../../features/record-invoice-receipt/index.js';
+import { SetInvoiceAgentAction } from '../../features/set-invoice-agent/index.js';
 import { ShareSalesDocument } from '../../features/share-sales-document/index.js';
 import { useSubmitForReview } from '../../features/submit-for-review/index.js';
 import { VoidSalesDocumentAction } from '../../features/void-sales-document/index.js';
@@ -42,6 +44,7 @@ import {
   Can,
   DescriptionList,
   FadeIn,
+  LotList,
   MoreActions,
   PageContainer,
   PageHeader,
@@ -92,7 +95,7 @@ function NewInvoice() {
   const done = useArrivalNavigate();
   return (
     <PageContainer>
-      <Link to={INVOICES_PATH} className={BACK_CLASS}>
+      <Link to={INVOICES_PATH} className={`${BACK_CLASS} max-md:hidden`}>
         <ArrowLeft aria-hidden="true" className="h-4 w-4" />
         {t('sales:invoice.back')}
       </Link>
@@ -175,7 +178,7 @@ function ViewInvoice({ id }: { id: string }) {
   return (
     <FadeIn>
     <PageContainer>
-      <Link to={INVOICES_PATH} state={{ changedId: arrival.changedId ?? id }} className={BACK_CLASS}>
+      <Link to={INVOICES_PATH} state={{ changedId: arrival.changedId ?? id }} className={`${BACK_CLASS} max-md:hidden`}>
         <ArrowLeft aria-hidden="true" className="h-4 w-4" />
         {t('sales:invoice.back')}
       </Link>
@@ -187,6 +190,7 @@ function ViewInvoice({ id }: { id: string }) {
         actions={
           <div className="flex flex-wrap items-center gap-2">
             <RecordHistoryButton entityType="sales_document" entityId={doc.id} hasReviewPanel={Boolean(reviewItem)} />
+            <PackingListLink doc={doc} />
             <PrintSalesDocument type="sales_invoice" doc={doc} />
             <ShareSalesDocument doc={doc} />
             <Actions
@@ -361,6 +365,7 @@ function Actions({ doc, status, statusReady, editAllowed, onEdit, onChanged, onS
       {/* Secondary and destructive actions live behind "More"; the page's one next action stays visible, last. */}
       <MoreActions label={t('sales:actions.more')}>
         {doc.status !== 'discarded' ? <CopyInvoiceAction id={doc.id} onCopied={(copy) => onNavigate(invoicePath(copy.id), { outcome: 'draft', changedId: copy.id })} /> : null}
+        <SetInvoiceAgentAction doc={doc} onChanged={onChanged} />
         {posted ? <CreateCreditNoteAction invoice={doc} onCreated={(result) => onNavigate(`${creditNotePath(result.document.id)}?edit=1`)} /> : null}
         {/* Only an unnumbered draft with no review item can be discarded here; a numbered one is abandoned through review. */}
         {discardable ? (
@@ -441,6 +446,7 @@ function Details({ doc }: { doc: SalesDocumentDetail }) {
               : []),
             ...(doc.salesLedger && canSeeLedger ? [{ label: t('sales:invoice.field.salesLedger'), value: doc.salesLedger.name }] : []),
             ...(doc.godown ? [{ label: t('sales:invoice.field.godown'), value: doc.godown.name }] : []),
+            ...(doc.agent ? [{ label: t('sales:agent.field'), value: t('sales:agent.withRate', { name: doc.agent.name, percent: doc.agent.commissionPercent }) }] : []),
             { label: t('sales:invoice.field.createdBy'), value: doc.createdBy.name },
             { label: t('sales:invoice.field.issuedAt'), value: doc.issuedAt ? <span className="tabular-nums">{formatDateTime(doc.issuedAt)}</span> : dash },
           ]}
@@ -514,6 +520,7 @@ function Details({ doc }: { doc: SalesDocumentDetail }) {
                         )}
                       </span>
                     ) : null}
+                    <LotList lots={line.lots} />
                   </td>
                   <td className="px-3 py-2 tabular-nums">{line.hsnCode ?? dash}</td>
                   <td className="px-3 py-2 text-right tabular-nums">{line.quantity ? `${formatQuantity(line.quantity)} ${line.item.unit}` : dash}</td>

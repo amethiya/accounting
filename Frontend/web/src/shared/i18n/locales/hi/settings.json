@@ -38,14 +38,15 @@
     }
   },
   "print": {
-    "title": "Printing",
-    "description": "How your documents look when printed or sent as PDF.",
+    "title": "प्रिंटिंग",
+    "description": "आपके दस्तावेज़ प्रिंट या PDF में कैसे दिखें।",
     "counter": "{{used}} of {{max}} characters",
     "section": {
-      "layout": "Layout",
+      "layout": "काग़ज़ और लोगो",
       "payment": "भुगतान",
       "text": "Terms and footer",
-      "review": "Review"
+      "review": "Review",
+      "design": "डिज़ाइन"
     },
     "paperSize": {
       "label": "Paper size"
@@ -82,6 +83,53 @@
       "label": "UPI ID",
       "hint": "बिना भुगतान वाले इनवॉइस पर एक कोड छपेगा, जिसे स्कैन करके ग्राहक भुगतान कर सकते हैं। पैसा सीधे आपके बैंक खाते में जाता है। कोड न चाहिए तो खाली छोड़ें।",
       "invalid": "yourshop@bank जैसी UPI ID लिखें।"
+    },
+    "design": {
+      "body": "चुनें कि इनवॉइस, कोटेशन, प्रोफॉर्मा और दूसरे बिक्री काग़ज़ कैसे दिखें। सहेजने से पहले झलक आपकी पसंद दिखाती है।",
+      "layout": "लेआउट",
+      "layouts": {
+        "classic": "क्लासिक",
+        "banner": "बैनर",
+        "boxed": "बॉक्स",
+        "minimal": "सादा"
+      },
+      "color": "रंग",
+      "appColor": "ऐप का रंग",
+      "ownColor": "अपना रंग",
+      "textSize": "अक्षरों का आकार",
+      "sizes": {
+        "small": "छोटा",
+        "normal": "सामान्य",
+        "large": "बड़ा"
+      },
+      "parts": "क्या छापें",
+      "partsHint": "GST कानून के लिए ज़रूरी जानकारी हमेशा छपती है, इसलिए वह यहाँ नहीं दिखती।",
+      "part": {
+        "companyContact": "आपका फ़ोन और ईमेल",
+        "companyPan": "आपका PAN",
+        "customerReference": "ग्राहक संदर्भ",
+        "itemDescription": "आइटम का विवरण",
+        "emptyDiscount": "छूट का कॉलम, छूट न होने पर भी",
+        "taxSummary": "कर सारांश तालिका",
+        "amountInWords": "रकम शब्दों में",
+        "notes": "टिप्पणियाँ",
+        "terms": "नियम और शर्तें"
+      },
+      "colors": {
+        "evergreen": "सदाबहार हरा",
+        "blue": "नीला",
+        "navy": "गहरा नीला",
+        "teal": "हरा-नीला",
+        "purple": "बैंगनी",
+        "plum": "जामुनी",
+        "brown": "भूरा",
+        "graphite": "स्लेटी"
+      }
+    },
+    "preview": {
+      "title": "झलक",
+      "body": "आपकी कंपनी की जानकारी के साथ नमूना इनवॉइस।",
+      "larger": "बड़ा देखें"
     }
   },
   "review": {
@@ -187,7 +235,8 @@
       "purchase_order": "Purchase order",
       "purchase_bill": "Purchase bill",
       "purchase_debit_note": "Debit note",
-      "expenses_expense": "Expense"
+      "expenses_expense": "Expense",
+      "sales_proforma_invoice": "प्रोफॉर्मा"
     }
   },
   "unsaved": "बिना सहेजे बदलाव",

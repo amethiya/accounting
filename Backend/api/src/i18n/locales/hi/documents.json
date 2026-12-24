@@ -6,7 +6,8 @@
     "salesOrder": "Sales Order",
     "deliveryChallan": "Delivery Challan",
     "purchaseOrder": "Purchase Order",
-    "debitNote": "Debit Note"
+    "debitNote": "Debit Note",
+    "proformaInvoice": "प्रोफ़ॉर्मा इनवॉइस"
   },
   "copy": {
     "original": "Original for Recipient",
@@ -54,7 +55,8 @@
     "supplierBillNumber": "Supplier bill no.",
     "supplierBillDate": "Supplier bill date",
     "supplierReference": "Supplier reference",
-    "yes": "Yes"
+    "yes": "Yes",
+    "proformaNumber": "प्रोफ़ॉर्मा नं."
   },
   "table": {
     "serial": "#",
@@ -115,5 +117,51 @@
     "title": "स्कैन करके भुगतान करें",
     "hint": "किसी भी UPI ऐप से स्कैन करें",
     "upiId": "UPI ID"
+  },
+  "proformaNote": "यह टैक्स इनवॉइस नहीं है। माल या सेवा देने पर टैक्स इनवॉइस मिलेगा।",
+  "packing": {
+    "title": "पैकिंग सूची",
+    "number": "पैकिंग सूची",
+    "boxes": "डिब्बे",
+    "package": "पैकेज",
+    "contents": "सामान",
+    "quantityPerBox": "प्रति डिब्बा मात्रा",
+    "totalQuantity": "कुल मात्रा",
+    "size": "आकार (सेमी)",
+    "netWeight": "शुद्ध वज़न (किग्रा)",
+    "grossWeight": "कुल वज़न (किग्रा)",
+    "marks": "निशान",
+    "total": "कुल",
+    "totalBoxes": "कुल पैकेज",
+    "totalNet": "कुल शुद्ध वज़न",
+    "totalGross": "कुल सकल वज़न",
+    "volume": "कुल आयतन",
+    "kg": "किग्रा",
+    "cbm": "घन मी",
+    "notPacked": "अभी पैक नहीं",
+    "type": {
+      "box": "डिब्बा",
+      "carton": "कार्टन",
+      "bag": "बोरी",
+      "pallet": "पैलेट",
+      "drum": "ड्रम",
+      "bundle": "बंडल"
+    }
+  },
+  "sample": {
+    "customer": "नमूना ग्राहक प्रा. लि.",
+    "address": "12, मार्केट रोड\nपुणे 411001",
+    "itemOne": "सूती कमीज़",
+    "itemOneNote": "पूरी बाँह, साइज़ M",
+    "itemTwo": "चमड़े की बेल्ट",
+    "itemThree": "गिफ़्ट पैकिंग",
+    "notes": "आपके व्यापार के लिए धन्यवाद।",
+    "terms": "30 दिन में भुगतान। बिका हुआ माल वापस नहीं होगा।",
+    "reference": "PO-2045"
+  },
+  "lots": {
+    "batches": "बैच {{list}}",
+    "serials": "सीरियल नं. {{list}}",
+    "expiry": "एक्सपायरी {{month}}"
   }
 }

@@ -14,6 +14,20 @@ export interface TdsPeriodBarProps {
   yearOnly?: boolean;
 }
 
+/** The tax year, for the pages that work on a whole year. */
+export function TdsYearSelect({ taxYear, onChange }: { taxYear: number; onChange: (taxYear: number) => void }) {
+  const { t } = useTdsTranslation();
+  return (
+    <Select
+      aria-label={t('tds:period.year')}
+      className="w-40"
+      options={tdsYearOptions(todayIso()).map((y) => ({ value: String(y), label: t('tds:period.yearOption', { year: tdsTaxYearLabel(y) }) }))}
+      value={String(taxYear)}
+      onValueChange={(v) => onChange(Number(v))}
+    />
+  );
+}
+
 /** Which tax (deducted or collected), which tax year, which quarter. */
 export function TdsPeriodBar({ period, onChange, yearOnly = false }: TdsPeriodBarProps) {
   const { t } = useTdsTranslation();
@@ -28,13 +42,7 @@ export function TdsPeriodBar({ period, onChange, yearOnly = false }: TdsPeriodBa
         value={period.kind}
         onValueChange={(v) => onChange({ kind: v as TdsKind })}
       />
-      <Select
-        aria-label={t('tds:period.year')}
-        className="w-40"
-        options={tdsYearOptions(todayIso()).map((y) => ({ value: String(y), label: t('tds:period.yearOption', { year: tdsTaxYearLabel(y) }) }))}
-        value={String(period.taxYear)}
-        onValueChange={(v) => onChange({ taxYear: Number(v) })}
-      />
+      <TdsYearSelect taxYear={period.taxYear} onChange={(taxYear) => onChange({ taxYear })} />
       {yearOnly ? null : (
         <SegmentedControl
           aria-label={t('tds:period.quarter')}

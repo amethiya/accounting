@@ -93,6 +93,12 @@ const specialistPrefix = (prefix: string) => (r: EnumeratedRoute): boolean => r.
 export const isFixedAssetsRoute = specialistPrefix('fixed-assets');
 /** `rbac-matrix-loans.test.ts` — loans. */
 export const isLoansRoute = specialistPrefix('loans');
+/** `rbac-matrix-small-suppliers.test.ts` — paying small suppliers in time. */
+export const isSmallSuppliersRoute = specialistPrefix('small-suppliers');
+/** `rbac-matrix-notices.test.ts` — tax notices, and the firm's list of them. */
+export const isNoticesRoute = (r: EnumeratedRoute): boolean => specialistPrefix('notices')(r) || specialistPrefix('practice/notices')(r);
+/** `rbac-matrix-cash-plan.test.ts` — cash in the next 90 days. */
+export const isCashPlanRoute = specialistPrefix('cash-plan');
 /** `rbac-matrix-crm.test.ts` — sales leads. */
 export const isCrmRoute = specialistPrefix('crm');
 /** `rbac-matrix-notifications.test.ts` — the signed-in user's own alerts and choices (T-2601). */
@@ -120,8 +126,8 @@ export const isWebsiteLeadsRoute = (r: EnumeratedRoute): boolean => r.url.includ
 export const isTdsReadRoute = (r: EnumeratedRoute): boolean => r.url.startsWith('/api/v1/tds/') && r.method === 'GET';
 export const isTdsWriteRoute = (r: EnumeratedRoute): boolean => r.url.startsWith('/api/v1/tds/') && r.method !== 'GET';
 
-/** `rbac-matrix-books-transfer.test.ts` — T-2101..T-2104: whole books in and out. */
-export const isBooksTransferRoute = (r: EnumeratedRoute): boolean => r.url.startsWith('/api/v1/imports/books') || r.url === '/api/v1/exports/books';
+/** `rbac-matrix-books-transfer.test.ts` — T-2101..T-2104: whole books in and out; K15: online shops. */
+export const isBooksTransferRoute = (r: EnumeratedRoute): boolean => r.url.startsWith('/api/v1/imports/books') || r.url === '/api/v1/exports/books' || r.url.startsWith('/api/v1/online-sales/');
 
 /** `rbac-matrix-sales-share.test.ts` — T-2702: sharing an invoice, and the customer's public side of it. */
 export const isSalesShareRoute = (r: EnumeratedRoute): boolean =>
@@ -142,8 +148,8 @@ export const isPayrollRoute = specialistPrefix('payroll');
 export const isProjectsRoute = specialistPrefix('projects');
 /** `rbac-matrix-procurement.test.ts` — procurement. */
 export const isProcurementRoute = specialistPrefix('procurement');
-/** `rbac-matrix-manufacturing.test.ts` — manufacturing. */
-export const isManufacturingRoute = specialistPrefix('manufacturing');
+/** `rbac-matrix-manufacturing.test.ts` — manufacturing, and job work, which shares its permissions. */
+export const isManufacturingRoute = (r: EnumeratedRoute): boolean => specialistPrefix('manufacturing')(r) || specialistPrefix('job-work')(r);
 /** `rbac-matrix-pos.test.ts` — shop billing. */
 export const isPosRoute = specialistPrefix('pos');
 
@@ -153,7 +159,7 @@ export const isPlansAndSubscriptionsRoute = (r: EnumeratedRoute): boolean =>
 
 /** `rbac-matrix-billing-b.test.ts` (T-2201..T-2204): bills, billing settings, and the customer's own billing pages. */
 export const isBillingRoute = (r: EnumeratedRoute): boolean =>
-  r.url === '/api/v1/me/entitlements' || ['/api/v1/admin/billing', '/api/v1/billing', '/api/v1/partner/billing'].some((prefix) => r.url.startsWith(prefix));
+  r.url === '/api/v1/me/entitlements' || ['/api/v1/admin/billing', '/api/v1/admin/referrals', '/api/v1/billing', '/api/v1/partner/billing'].some((prefix) => r.url.startsWith(prefix));
 
 /** `rbac-matrix-planning.test.ts` — M20 approval rules, M21 budgets and cost centres. `rbac-matrix-company-groups.test.ts` — M25 group reports. */
 export const isPlanningRoute = (r: EnumeratedRoute): boolean =>
@@ -191,9 +197,12 @@ export const isSettingsRoute = (r: EnumeratedRoute): boolean => !isPlanningRoute
 export const isReviewRoute = (r: EnumeratedRoute): boolean => under(r, '/review', '/practice/review-queue', '/practice/review-settings');
 /** `rbac-matrix-client-work.test.ts`: a firm's dashboard, client overview and requests, and the client's side of them. */
 export const isClientWorkRoute = (r: EnumeratedRoute): boolean =>
-  under(r, '/practice/dashboard', '/practice/client-requests', '/practice/clients', '/practice/gst', '/client-requests', '/client-portal');
+  under(r, '/practice/dashboard', '/practice/client-requests', '/practice/clients', '/practice/gst', '/practice/fees', '/firm-fees', '/client-requests', '/client-portal');
 /** `rbac-matrix-customer-portal.test.ts`: a customer's papers and the accountant's inbox, sizes and logins. */
 export const isCustomerPortalRoute = (r: EnumeratedRoute): boolean => under(r, '/portal', '/practice/portal');
+/** `rbac-matrix-sign-offs.test.ts`: figures a customer approves, and the address WhatsApp calls. */
+export const isSignOffsRoute = (r: EnumeratedRoute): boolean => under(r, '/sign-offs', '/practice/sign-offs');
+export const isWhatsAppRoute = (r: EnumeratedRoute): boolean => under(r, '/whatsapp');
 /** `rbac-matrix-inventory.test.ts`: godowns, stock, transfers and adjustments. */
 export const isInventoryRoute = (r: EnumeratedRoute): boolean => under(r, '/inventory');
 /** `rbac-matrix-sales.test.ts`: invoices, quotations, orders, challans, credit notes and recurring invoices. */
@@ -242,6 +251,9 @@ export const ALL_ROUTE_PARTITIONS: RoutePartition[] = [
   { name: 'billing-b (bills/settings/own billing)', predicate: isBillingRoute },
   { name: 'fixed-assets', predicate: isFixedAssetsRoute },
   { name: 'loans', predicate: isLoansRoute },
+  { name: 'small-suppliers', predicate: isSmallSuppliersRoute },
+  { name: 'notices', predicate: isNoticesRoute },
+  { name: 'cash-plan', predicate: isCashPlanRoute },
   { name: 'crm', predicate: isCrmRoute },
   { name: 'files (company file store)', predicate: isFilesRoute },
   { name: 'firm-tasks (practice/tasks)', predicate: isFirmTasksRoute },
@@ -266,6 +278,8 @@ export const ALL_ROUTE_PARTITIONS: RoutePartition[] = [
   { name: 'review', predicate: isReviewRoute },
   { name: 'client-work', predicate: isClientWorkRoute },
   { name: 'customer-portal', predicate: isCustomerPortalRoute },
+  { name: 'sign-offs', predicate: isSignOffsRoute },
+  { name: 'whatsapp', predicate: isWhatsAppRoute },
   { name: 'inventory', predicate: isInventoryRoute },
   { name: 'sales', predicate: isSalesRoute },
   { name: 'purchase', predicate: isPurchaseRoute },

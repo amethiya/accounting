@@ -91,5 +91,10 @@
       "size": "The logo is larger than 1 MB. Choose a smaller file.",
       "upload": "The file couldn't be uploaded. Please try again."
     }
+  },
+  "stateChange": {
+    "title": "Change the company's state?",
+    "body": "Your posted bills used the old state to split GST. They stay as they are, and new bills will use the new state. Change it only if the business has moved or the old state was wrong.",
+    "confirm": "Change state"
   }
 }

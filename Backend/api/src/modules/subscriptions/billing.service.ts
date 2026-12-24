@@ -12,6 +12,7 @@ import * as repo from './billing.repository.js';
 import type { BillRow, SubscriptionRow } from './billing.repository.js';
 import type { BillingCtx, Issuer, Subject } from './billing.types.js';
 import * as plansRepo from './plans.repository.js';
+import * as referrals from './referrals.service.js';
 import { addDays, isReadOnlyState, readOnlyFrom, usageMeters } from './subscriptions.entitlements.js';
 import { AUDIT_ACTIONS } from '../../common/audit-contract.js';
 import { AppError } from '../../common/errors.js';
@@ -76,6 +77,8 @@ export function toBillView(row: BillRow): BillingInvoiceView {
     taxRate: row.tax_rate,
     taxAmount: row.tax_amount,
     total: row.total,
+    creditApplied: row.credit_applied,
+    payable: row.payable,
     currency: row.currency,
     paidOn: row.paid_on,
     paidVia: row.paid_via,
@@ -140,7 +143,7 @@ export async function isFreePlan(ctx: BillingCtx, planId: string): Promise<boole
   return new Decimal(plan.base_price).isZero() && new Decimal(plan.price_per_client).isZero();
 }
 
-/** Null when there is nothing to pay. The client companies are counted now; ones added later are on the next bill. */
+/** Null when the plan costs nothing. Comes back paid when referral credit covers all of it. The client companies are counted now; ones added later are on the next bill. */
 export async function issueBill(ctx: BillingCtx, sub: SubscriptionRow, planId: string, kind: 'activation' | 'period', period: { start: string; end: string } | null): Promise<BillRow | null> {
   const plan = await mustFindPlan(ctx, planId);
   const perClient = !new Decimal(plan.price_per_client).isZero();
@@ -169,8 +172,12 @@ export async function issueBill(ctx: BillingCtx, sub: SubscriptionRow, planId: s
     ...amounts,
   });
   await repo.takeNumber(ctx.client, settings.id);
+  // The settings row is locked, so two bills cannot spend the same credit.
+  const credit = await referrals.takeCredit(ctx, subjectOf(sub), id, amounts.total);
   const bill = (await repo.findBill(ctx.client, id))!;
-  await audit(ctx, AUDIT_ACTIONS.BILLING_INVOICE_ISSUED, 'billing_invoice', id, { number: bill.number, total: bill.total, plan: plan.name, customer: sub.subject_name, clientCount }, companyOf(sub));
+  await audit(ctx, AUDIT_ACTIONS.BILLING_INVOICE_ISSUED, 'billing_invoice', id, { number: bill.number, total: bill.total, credit, plan: plan.name, customer: sub.subject_name, clientCount }, companyOf(sub));
+  // Nothing is left to pay, so nobody has to press anything for the plan to start or go on.
+  if (new Decimal(bill.payable).isZero()) return settleBill(ctx, id, { paidOn: issuedOn, via: 'credit', reference: bill.number });
   return bill;
 }
 
@@ -178,6 +185,7 @@ export async function voidOpenActivation(ctx: BillingCtx, subscriptionId: string
   const open = await repo.findOpenActivation(ctx.client, subscriptionId);
   if (!open) return;
   await repo.voidBill(ctx.client, open.id, reason, ctx.actor.userId);
+  await referrals.returnCredit(ctx, subjectOf(open), open.id, open.credit_applied);
   await audit(ctx, AUDIT_ACTIONS.BILLING_INVOICE_VOIDED, 'billing_invoice', open.id, { number: open.number, reason }, companyOf(open));
 }
 
@@ -246,6 +254,8 @@ export async function createSubscription(ctx: BillingCtx, body: SubscriptionCrea
   if (!id) throw new AppError('SUBSCRIPTION_EXISTS');
   const row = (await repo.findSubscription(ctx.client, id))!;
   await audit(ctx, AUDIT_ACTIONS.SUBSCRIPTION_CREATED, 'subscription', id, { customer: row.subject_name, plan: plan.name, start: trialDays === null ? 'bill_now' : 'trial', trialDays }, companyOf(row));
+  // Before the bill, so the new customer's money off is already on it.
+  if (body.referralCode) await referrals.join(ctx, subject, body.referralCode);
   if (period) await issueBill(ctx, row, plan.id, 'period', period);
   return getSubscription(ctx, id);
 }
@@ -356,12 +366,13 @@ async function lockBill(ctx: BillingCtx, id: string): Promise<{ bill: BillRow; s
  * Money arrived for a bill: a person entered it, or the payment service confirmed it. Null when the bill is no longer
  * open, which the caller has to handle (refuse, or park the payment for finance).
  */
-export async function settleBill(ctx: BillingCtx, id: string, p: { paidOn: string; via: 'gateway' | 'manual'; reference: string }): Promise<BillRow | null> {
+export async function settleBill(ctx: BillingCtx, id: string, p: { paidOn: string; via: 'gateway' | 'manual' | 'credit'; reference: string }): Promise<BillRow | null> {
   const { bill, sub } = await lockBill(ctx, id);
   if (bill.status !== 'open') return null;
   const started = bill.kind === 'activation' && sub.ended_at === null ? await startPaidTime(ctx, sub, bill.plan_id) : null;
   await repo.markBillPaid(ctx.client, id, { ...p, period: started }, ctx.actor.userId);
-  await audit(ctx, AUDIT_ACTIONS.BILLING_INVOICE_PAID, 'billing_invoice', id, { number: bill.number, total: bill.total, customer: bill.subject_name, via: p.via, paidOn: p.paidOn }, companyOf(bill));
+  await audit(ctx, AUDIT_ACTIONS.BILLING_INVOICE_PAID, 'billing_invoice', id, { number: bill.number, total: bill.total, paid: bill.payable, customer: bill.subject_name, via: p.via, paidOn: p.paidOn }, companyOf(bill));
+  if (p.via !== 'credit') await referrals.rewardReferrer(ctx, subjectOf(bill), id);
   if (!started) await restartIfDue(ctx, sub);
   return repo.findBill(ctx.client, id);
 }
@@ -394,6 +405,7 @@ export async function voidBill(ctx: BillingCtx, id: string, reason: string): Pro
   const { bill, sub } = await lockBill(ctx, id);
   if (bill.status !== 'open') throw new AppError('BILLING_INVOICE_STATE_INVALID', { status: bill.status });
   await repo.voidBill(ctx.client, id, reason, ctx.actor.userId);
+  await referrals.returnCredit(ctx, subjectOf(bill), id, bill.credit_applied);
   await audit(ctx, AUDIT_ACTIONS.BILLING_INVOICE_VOIDED, 'billing_invoice', id, { number: bill.number, total: bill.total, customer: bill.subject_name, reason }, companyOf(bill));
   await restartIfDue(ctx, sub);
   return toBillView((await repo.findBill(ctx.client, id))!);

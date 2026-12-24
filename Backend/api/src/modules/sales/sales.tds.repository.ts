@@ -23,3 +23,12 @@ export async function listTdsDocuments(client: PoolClient, companyId: string, fi
   );
   return rows;
 }
+
+/** T-5502: the value before GST of posted invoices, to work out what tax a customer may have held back. */
+export async function listTaxableTotals(client: PoolClient, companyId: string, ids: string[]): Promise<Array<{ id: string; taxable: string }>> {
+  const { rows } = await client.query<{ id: string; taxable: string }>(
+    `SELECT id, taxable_total::text AS taxable FROM sales_documents WHERE company_id = $1 AND id = ANY($2::uuid[]) AND doc_type = 'sales_invoice' AND status = 'posted'`,
+    [companyId, ids],
+  );
+  return rows;
+}

@@ -12,11 +12,11 @@ import { createHash } from 'node:crypto';
 import { getSummary as getGstr1Summary } from './gst.gstr1.service.js';
 import { buildGstr3bWorking } from './gst.gstr3b.service.js';
 import { claimedRowKeys } from './gst.itc-match.service.js';
+import { listOutward } from './gst.source.js';
 import type { GstCtx } from './gst.types.js';
 import { AppError } from '../../common/errors.js';
 import * as expensesGst from '../expenses/expenses.gst.service.js';
 import * as purchaseGst from '../purchase/purchase.gst.service.js';
-import * as salesGst from '../sales/sales.gst.service.js';
 
 /**
  * T-1908 D2/D5 (Q-GST-17 A) - what a prepared or filed return contained, and the comparison with the books today.
@@ -34,6 +34,8 @@ export interface SnapshotDoc {
   /** SHA-256 of the date, counterparty GSTIN, place of supply and per-head totals (not the id). */
   fingerprint: string;
   facts: GstDriftFacts;
+  /** Issued by an online shop: it has no page of its own. */
+  viaShop?: boolean;
 }
 
 export interface Totals {
@@ -76,12 +78,13 @@ function toDoc(type: SnapshotDoc['type'], id: string, number: string | null, fac
 }
 
 async function outwardDocs(ctx: GstCtx, range: { from: string; to: string }): Promise<SnapshotDoc[]> {
-  const docs = await salesGst.listOutwardDocuments({ client: ctx.client, companyId: ctx.companyId }, range);
+  const docs = await listOutward(ctx, range);
   return docs
     .filter((d) => d.status === 'posted')
     .map((d) => {
       const t = sum(d.lines.map((l) => ({ taxable: l.taxableAmount, igst: l.igst, cgst: l.cgst, sgst: l.sgst, cess: l.cess })));
-      return toDoc(d.docType, d.id, d.number, { date: d.date, gstin: d.customerGstin, placeOfSupply: d.placeOfSupply, ...t });
+      const doc = toDoc(d.docType, d.id, d.number, { date: d.date, gstin: d.customerGstin, placeOfSupply: d.placeOfSupply, ...t });
+      return d.shop ? { ...doc, viaShop: true } : doc;
     });
 }
 
@@ -142,6 +145,7 @@ const driftDoc = (d: SnapshotDoc): GstDriftDoc => ({
   cgst: d.facts.cgst,
   sgst: d.facts.sgst,
   cess: d.facts.cess,
+  ...(d.viaShop ? { viaShop: true } : {}),
 });
 
 /** D5: the documents and totals that differ between what was stored and what the books say now. */

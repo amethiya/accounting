@@ -73,6 +73,7 @@ export function plainView(r: repo.UploadRow): Omit<PortalUploadView, 'uploadedBy
     status: r.status,
     statusReason: r.statusReason,
     statusAt: r.statusAt,
+    source: r.source,
     used: r.usedAs && r.usedId ? { as: r.usedAs, id: r.usedId } : null,
     createdAt: r.createdAt,
   };
@@ -133,9 +134,16 @@ export interface StoredUpload {
   sha256: string;
 }
 
+const OLDEST_PAPER_YEARS = 10;
+
 export function parseFields(raw: Record<string, string>): PortalUploadFields {
   const parsed = portalUploadFields.safeParse(raw);
-  if (parsed.success) return parsed.data;
+  if (parsed.success) {
+    // A paper is for a month that has begun, and not from before the books anyone still keeps.
+    const [newest] = lastMonths(1);
+    if (newest && parsed.data.period <= newest && Number(parsed.data.period.slice(0, 4)) >= Number(newest.slice(0, 4)) - OLDEST_PAPER_YEARS) return parsed.data;
+    throw new AppError('REQUEST_VALIDATION_FAILED', undefined, { fieldIssues: { period: [{ code: 'DATE_OUT_OF_RANGE' }] } });
+  }
   const fieldIssues: Record<string, FieldIssue[]> = {};
   for (const issue of parsed.error.issues) (fieldIssues[String(issue.path[0] ?? 'kind')] ??= []).push(toFieldIssue(issue));
   throw new AppError('REQUEST_VALIDATION_FAILED', undefined, { fieldIssues });
@@ -170,13 +178,13 @@ export async function removeStored(keys: string[], log?: (message: string) => vo
  * Keeps the files. One the company already sent is left out and named in the answer, so sending the same photos twice
  * never fails the rest. `drop` lists stored bytes nobody points at.
  */
-export async function commitUpload(ctx: PortalCtx, fields: PortalUploadFields, uploads: StoredUpload[]): Promise<{ response: PortalUploadResponse; drop: string[] }> {
+export async function commitUpload(ctx: PortalCtx, fields: PortalUploadFields, uploads: StoredUpload[], source: 'app' | 'whatsapp' = 'app'): Promise<{ response: PortalUploadResponse; drop: string[] }> {
   if (uploads.length < 1 || uploads.length > PORTAL_FILES_PER_UPLOAD) throw new AppError('PORTAL_UPLOAD_MULTIPART_INVALID');
   const kept: string[] = [];
   const duplicates: string[] = [];
   const drop: string[] = [];
   for (const u of uploads) {
-    const added = await repo.insert(ctx.client, { ...u, fields, companyId: ctx.companyId, uploadedBy: ctx.actor.userId, viaType: ctx.via.scopeType, viaId: ctx.via.scopeId });
+    const added = await repo.insert(ctx.client, { ...u, fields, companyId: ctx.companyId, uploadedBy: ctx.actor.userId, viaType: ctx.via.scopeType, viaId: ctx.via.scopeId, source });
     if (added) kept.push(u.id);
     else {
       duplicates.push(u.fileName);
@@ -184,7 +192,7 @@ export async function commitUpload(ctx: PortalCtx, fields: PortalUploadFields, u
     }
   }
   if (kept.length > 0) {
-    await audit(ctx, AUDIT_ACTIONS.PORTAL_PAPERS_SENT, kept[0]!, { kind: fields.kind, period: fields.period, count: kept.length });
+    await audit(ctx, AUDIT_ACTIONS.PORTAL_PAPERS_SENT, kept[0]!, { kind: fields.kind, period: fields.period, count: kept.length, source });
     if (ctx.via.scopeType === 'company') emitPortalEvent(ctx.client, { kind: 'papers_sent', companyId: ctx.companyId, actorId: ctx.actor.userId, count: kept.length, period: fields.period });
   }
   const rows = await repo.findMany(ctx.client, { companyId: ctx.companyId }, kept);
@@ -193,6 +201,17 @@ export async function commitUpload(ctx: PortalCtx, fields: PortalUploadFields, u
 }
 
 // ------------------------------------------------------------------- changes
+
+/** The sender says what their own new papers are, or for which month. Used by WhatsApp, where a photo comes without either. */
+export async function relabel(ctx: PortalCtx, ids: string[], next: { kind: PortalUploadKind | null; period: string | null }): Promise<repo.UploadRow[]> {
+  const moved = await repo.relabel(ctx.client, ctx.companyId, ids, next);
+  if (moved.length === 0) return [];
+  await audit(ctx, AUDIT_ACTIONS.PORTAL_PAPERS_MOVED, moved[0]!, { kind: next.kind, period: next.period, count: moved.length });
+  const rows = await repo.findMany(ctx.client, { companyId: ctx.companyId }, moved);
+  // A bank statement can complete a month once it is known to be one.
+  if (ctx.via.scopeType === 'company') emitPortalEvent(ctx.client, { kind: 'month_marked', companyId: ctx.companyId, actorId: ctx.actor.userId, count: moved.length, period: rows[0]!.period });
+  return rows;
+}
 
 export async function remove(ctx: PortalCtx, id: string): Promise<void> {
   const row = await repo.lockOne(ctx.client, ctx.companyId, id);

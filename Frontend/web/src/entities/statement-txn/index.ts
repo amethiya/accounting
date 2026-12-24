@@ -5,5 +5,6 @@ export * from './model/txnFlags.js';
 export * from './model/txnPosting.js';
 export * from './ui/SideBadge.js';
 export * from './ui/TxnFlags.js';
+export * from './ui/TxnRuleChip.js';
 export * from './ui/TxnVoucherChip.js';
 export * from './ui/TxnStatusChip.js';

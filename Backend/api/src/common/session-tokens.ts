@@ -23,7 +23,8 @@ const SESSION_CLIENT_HEADER = 'x-session-client';
 const COOKIE_OPTIONS: CookieSerializeOptions = {
   httpOnly: true,
   sameSite: 'strict',
-  secure: env.NODE_ENV === 'production',
+  // A browser drops a Secure cookie on plain HTTP, so a server that has no domain name yet could not keep anyone signed in.
+  secure: env.NODE_ENV === 'production' && new URL(env.WEB_APP_URL).protocol === 'https:',
   path: `${API_PREFIX}/auth`,
 };
 
