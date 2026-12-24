@@ -1,6 +1,7 @@
 import type { Page } from '@playwright/test';
 
 import { ADMIN_FEATURES, WEB_FEATURES } from '../../packages/shared/src/feature-registry/index.ts';
+import { COMPANY_FEATURES } from '../../packages/shared/src/settings/registry.ts';
 import { main } from './screen.ts';
 import { expect } from './test.ts';
 
@@ -22,6 +23,9 @@ export async function opens(page: Page, path: string): Promise<void> {
   await expect(main(page)).not.toContainText(PROBLEMS);
   expect(new URL(page.url()).pathname.startsWith(path) || path === '/', `${path} sent the person to ${page.url()}`).toBe(true);
 }
+
+/** Everything Settings > Features can turn on: a screen of a feature that is off sends the person elsewhere. */
+export const ALL_COMPANY_FEATURES = COMPANY_FEATURES.filter((f) => f.available).map((f) => f.key);
 
 export const APP_SCREENS = screens(company);
 export const FIRM_SCREENS = screens(practice);

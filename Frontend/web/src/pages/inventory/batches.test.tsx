@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { BatchesPage } from './BatchesPage.js';
 import { BatchPage } from './BatchPage.js';
+import { InventoryLayout } from './InventoryLayout.js';
 import { featuresOn } from '../../shared/testing/featureSwitches.js';
 import { onePage, refusal, renderModulePage } from '../../shared/testing/moduleTestUtils.js';
 
@@ -52,6 +53,25 @@ describe('the Batches page', () => {
     await user.click(box.getByRole('button', { name: 'Done' }));
     await waitFor(() => expect(view.sent()[0]).toMatchObject({ path: '/inventory/lots/assign', body: { itemId: item.id, godownId: id(5), direction: 'in', lots: [{ code: 'OLD-1', quantity: '8' }] } }));
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+  });
+});
+
+describe('a link to Batches while batches are switched off', () => {
+  it('leads to the stock list instead of an error', async () => {
+    await renderModulePage(<InventoryLayout />, {
+      permissions: all, path: '/inventory/batches',
+      api: { 'GET /settings/document-defaults': featuresOn('inventory'), 'GET /inventory/summary': { inventoryEnabled: true, multiGodown: false } },
+    });
+    expect(await screen.findByTestId('elsewhere')).toBeInTheDocument();
+  });
+
+  it('stays open while they are on', async () => {
+    await renderModulePage(<InventoryLayout />, {
+      permissions: all, path: '/inventory/batches',
+      api: { 'GET /settings/document-defaults': featuresOn('inventory', 'stock_batches'), 'GET /inventory/summary': { inventoryEnabled: true, multiGodown: false } },
+    });
+    expect(await screen.findByRole('link', { name: 'Batches' })).toBeInTheDocument();
+    expect(screen.queryByTestId('elsewhere')).not.toBeInTheDocument();
   });
 });
 
