@@ -27,19 +27,24 @@ export function AddTask({ open, onClose, onAdded }: { open: boolean; onClose: ()
       await queryClient.invalidateQueries({ queryKey: [...key, 'tasks'] });
     },
   });
+  const close = () => {
+    add.reset();
+    setTitleError(null);
+    onClose();
+  };
   const submit = () => {
     if (title.trim().length < TASK_TITLE_MIN) return setTitleError(t('tasks.tooShort', { min: TASK_TITLE_MIN }));
     setTitleError(null);
     add.mutate();
   };
   return (
-    <Sheet open={open} title={t('tasks.add')} busy={add.isPending} onClose={onClose}>
+    <Sheet open={open} title={t('tasks.add')} busy={add.isPending} onClose={close}>
       {add.error ? <Notice tone="danger">{errorText(add.error)}</Notice> : null}
       <Field label={t('tasks.what')} hint={t('tasks.whatHint')} value={title} onChangeText={setTitle} error={titleError} maxLength={TASK_TITLE_MAX} />
       <Choices label={t('tasks.when')} value={due} onChange={setDue} options={DUE.map((d) => ({ key: d, label: t(`tasks.due.${d}`) }))} />
       <Txt as="small" color="textMuted">{t('tasks.forMe')}</Txt>
       <Button label={t('tasks.add')} busy={add.isPending} onPress={submit} />
-      <Button kind="plain" label={t('actions.cancel')} disabled={add.isPending} onPress={onClose} />
+      <Button kind="plain" label={t('actions.cancel')} disabled={add.isPending} onPress={close} />
     </Sheet>
   );
 }

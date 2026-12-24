@@ -3,7 +3,7 @@ import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Switch, View } from 'react-native';
 
-import { listDocuments, partyOf, shownStatus, statusEnum, statusTone } from '../../features/documents/kinds';
+import { listDocuments, partyOf, settlementTone, shownStatus, statusEnum, statusTone } from '../../features/documents/kinds';
 import type { DocumentKind } from '../../features/documents/kinds';
 import { enumText, useT } from '../../shared/i18n';
 import { formatDate } from '../../shared/lib/dates';
@@ -11,6 +11,7 @@ import { formatMoney } from '../../shared/lib/money';
 import { useDebounced } from '../../shared/lib/useDebounced';
 import { useSession } from '../../shared/session/store';
 import { useAccess, useWorkspaceKey } from '../../shared/session/useAccess';
+import { useReload } from '../../shared/session/useReload';
 import { useTheme } from '../../shared/theme';
 import { Button, Chip, Empty, Failed, Field, ListRow, Loading, Screen, Segments, Txt } from '../../shared/ui';
 
@@ -46,13 +47,23 @@ function DocumentList({ kind }: { kind: DocumentKind }) {
       ) : (
         rows.map((d) => {
           const status = shownStatus(d);
+          const paid = d.settlement;
           return (
             <ListRow
               key={d.id}
               title={partyOf(d)}
               amount={formatMoney(d.grandTotal)}
               caption={[d.number ?? t('bills.draft'), d.dueDate ? t('bills.due', { date: formatDate(d.dueDate) }) : t('bills.noDue')].join(' · ')}
-              chips={<Chip label={enumText(statusEnum(kind), status)} tone={statusTone(status)} />}
+              chips={
+                paid ? (
+                  <>
+                    <Chip label={enumText('settlementStatus', paid.status)} tone={settlementTone[paid.status]} />
+                    {paid.status === 'partly_paid' ? <Chip label={t('bills.left', { amount: formatMoney(paid.balance) })} /> : null}
+                  </>
+                ) : (
+                  <Chip label={enumText(statusEnum(kind), status)} tone={statusTone(status)} />
+                )
+              }
               onPress={() => router.push({ pathname: '/document/[kind]/[id]', params: { kind, id: d.id } })}
             />
           );
@@ -65,6 +76,7 @@ function DocumentList({ kind }: { kind: DocumentKind }) {
 
 export default function Bills() {
   const { t } = useT();
+  const reload = useReload('documents');
   const router = useRouter();
   const firm = useSession((s) => s.workspace?.kind === 'firm');
   const { can, isPending } = useAccess();
@@ -72,7 +84,7 @@ export default function Bills() {
   const allowed: DocumentKind[] = [...(can('purchase.view') ? (['bill'] as const) : []), ...(can('sales.view') ? (['invoice'] as const) : [])];
   const kind = allowed.includes(picked) ? picked : allowed[0];
   return (
-    <Screen inTabs title={t('tabs.bills')}>
+    <Screen inTabs title={t('tabs.bills')} {...reload}>
       {firm ? (
         <>
           <Empty>{t('workspace.pickCompany')}</Empty>

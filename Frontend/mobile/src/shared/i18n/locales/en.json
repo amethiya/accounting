@@ -146,6 +146,9 @@
     "tax": "Tax",
     "discount": "Discount",
     "roundOff": "Round-off",
+    "stillToPay": "Still to pay",
+    "stillToCollect": "Still to collect",
+    "left": "{{amount}} left",
     "total": "Total",
     "files": "Attached files",
     "submit": "Send for approval",
@@ -330,6 +333,7 @@
     "pick": "Choose a customer",
     "none": "Your role has no reports.",
     "empty": "Nothing to show for these dates.",
+    "emptyNow": "Nothing to show.",
     "cut": "Only the first rows are shown. The PDF has all of them.",
     "range": {
       "thisMonth": "This month",

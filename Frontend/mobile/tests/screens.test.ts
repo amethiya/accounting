@@ -5,8 +5,10 @@ import { screenOf } from '../src/features/alerts/openAlert';
 import { alertSentence } from '../src/features/alerts/sentence';
 import { lastMonths, problemWith } from '../src/features/papers/papers';
 import { dayOf, lineOf, rangeDates } from '../src/features/reports/reports';
+import { signOffTitle } from '../src/features/signOffs/text';
 import { dueDate } from '../src/features/tasks/due';
 import { initI18n } from '../src/shared/i18n';
+import { cellText } from '../src/shared/lib/snapshot';
 import { shownTabs } from '../src/shared/session/tabs';
 
 describe('report dates', () => {
@@ -40,6 +42,35 @@ describe('a report row on a phone', () => {
   it('uses the last number when nothing is money', () => {
     const line = lineOf([{ key: 'item', label: 'Item', kind: 'text' }, { key: 'qty', label: 'Qty', kind: 'quantity' }], { kind: 'data', depth: 0, cells: { item: 'Bolt', qty: '4' } });
     expect(line).toEqual({ title: 'Bolt', amount: '4', rest: [] });
+  });
+});
+
+describe('a trial balance row', () => {
+  const columns = [
+    { key: 'ledger', label: 'Ledger', kind: 'text' },
+    { key: 'closingDr', label: 'Closing Dr', kind: 'money' },
+    { key: 'closingCr', label: 'Closing Cr', kind: 'money' },
+  ] as const;
+  it('shows the side that has a figure', () => {
+    expect(lineOf(columns, { kind: 'data', depth: 0, cells: { ledger: 'Cash', closingDr: '500.00', closingCr: '' } }).amount).toBe('500.00 Dr');
+    expect(lineOf(columns, { kind: 'data', depth: 0, cells: { ledger: 'Loan', closingDr: '', closingCr: '900.00' } }).amount).toBe('900.00 Cr');
+  });
+});
+
+describe('figures to approve', () => {
+  beforeAll(() => initI18n('en'));
+  it('names a year as people do, and a GST month by its name', () => {
+    expect(signOffTitle({ kind: 'year_accounts', period: '2025-04-01', dateFrom: '2025-04-01', dateTo: '2026-03-31' }, 'en')).toBe('Accounts of 2025-26');
+    expect(signOffTitle({ kind: 'year_accounts', period: '2025-01-01', dateFrom: '2025-01-01', dateTo: '2025-12-31' }, 'en')).toBe('Accounts of 2025');
+    expect(signOffTitle({ kind: 'gstr1', period: '2026-11', dateFrom: '2026-11-01', dateTo: '2026-11-30' }, 'en')).toContain('Nov 2026');
+  });
+});
+
+describe('a value of a document under review', () => {
+  it('drops the zeros a rate comes with, and leaves words alone', () => {
+    expect(cellText('number', 'gstRate', { value: '18.0000' }, 'sales_invoice')).toBe('18');
+    expect(cellText('number', 'quantity', { value: '2.5000' }, 'sales_invoice')).toBe('2.5');
+    expect(cellText('number', 'quantity', { value: '10 to 12' }, 'sales_invoice')).toBe('10 to 12');
   });
 });
 

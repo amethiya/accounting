@@ -1,8 +1,8 @@
 import { focusManager, QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { getLocales } from 'expo-localization';
-import { Stack } from 'expo-router';
+import { Stack, usePathname } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { AppState, Platform, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -71,6 +71,21 @@ function BrandSync() {
   useEffect(() => {
     if (signedIn) void refreshBrand();
   }, [signedIn, workspaceId, epoch]);
+  return null;
+}
+
+/**
+ * Tabs and the screens under this one stay as they were, so coming back to them would show old lists. Moving to another
+ * screen loads again what is older than a few seconds.
+ */
+function FreshOnMove() {
+  const path = usePathname();
+  const before = useRef(path);
+  useEffect(() => {
+    if (before.current === path) return;
+    before.current = path;
+    void queryClient.refetchQueries({ type: 'active', stale: true });
+  }, [path]);
   return null;
 }
 
@@ -144,6 +159,7 @@ export default function RootLayout() {
       <SafeAreaProvider>
         <StatusBar style="auto" />
         <BrandSync />
+        <FreshOnMove />
         {pushIsPossible ? <PushTaps /> : null}
         <LockGate>
           <Navigator />
