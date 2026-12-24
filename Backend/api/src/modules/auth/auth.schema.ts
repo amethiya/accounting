@@ -51,7 +51,7 @@ export const loginResponse = z.object({
 });
 export type LoginResponse = z.infer<typeof loginResponse>;
 
-/** MFA was required and the caller must resubmit with `mfaCode` — no tokens are issued yet. */
+/** The password was right and the caller must resubmit with `mfaCode` — no tokens are issued yet. */
 export const mfaRequiredResponse = z.object({
   mfaRequired: z.literal(true),
 });
@@ -88,8 +88,10 @@ export const mfaEnrollBody = z.object({ password: z.string().min(1) });
 export type MfaEnrollBody = z.infer<typeof mfaEnrollBody>;
 
 export const mfaEnrollResponse = z.object({
-  /** otpauth:// URI — the frontend renders this as a QR code. Never logged (HANDOFF security bar). */
+  /** otpauth:// URI, for an authenticator app on the same device. Never logged (HANDOFF security bar). */
   otpauthUrl: z.string(),
+  /** The same as a QR image (`data:` URI). */
+  qr: z.string(),
   /** Shown once, alongside the QR code, for manual entry. */
   secret: z.string(),
 });

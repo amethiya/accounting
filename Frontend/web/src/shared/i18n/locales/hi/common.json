@@ -1,28 +1,28 @@
 {
   "actions": {
-    "retry": "Retry",
-    "close": "Close",
-    "cancel": "Cancel",
-    "save": "Save",
-    "edit": "Edit",
-    "activate": "Activate",
-    "deactivate": "Deactivate",
-    "discard": "Discard",
-    "clearFilters": "Clear filters"
+    "retry": "फिर कोशिश करें",
+    "close": "बंद करें",
+    "cancel": "रद्द करें",
+    "save": "सहेजें",
+    "edit": "बदलें",
+    "activate": "सक्रिय करें",
+    "deactivate": "निष्क्रिय करें",
+    "discard": "हटाएँ",
+    "clearFilters": "फ़िल्टर साफ़ करें"
   },
   "state": {
-    "loading": "Loading…"
+    "loading": "लोड हो रहा है…"
   },
   "language": {
-    "label": "Language"
+    "label": "भाषा"
   },
   "noAccess": {
-    "title": "You don't have access to this area",
-    "description": "Your account doesn't hold the permission this area requires. If you think that's wrong, ask your Business Owner or Accountant to check your role.",
-    "back": "Back to Dashboard"
+    "title": "आपको इस हिस्से की पहुँच नहीं है",
+    "description": "आपके खाते में इस हिस्से के लिए ज़रूरी अनुमति नहीं है। अगर यह गलत लगता है, तो अपने बिज़नेस ओनर या अकाउंटेंट से अपनी भूमिका जाँचने को कहें।",
+    "back": "डैशबोर्ड पर वापस जाएँ"
   },
   "comingSoon": {
-    "title": "{{name}} is coming soon",
+    "title": "{{name}} जल्द आ रहा है",
     "description": "यह हिस्सा अभी उपलब्ध नहीं है। इसमें यह सब होगा।",
     "planned": "आगामी संस्करण में आएगा",
     "modules": {
@@ -103,7 +103,7 @@
     "viewVoucher": "एंट्री देखें",
     "actions": "कार्य",
     "disabledTitle": "{{name}} बंद है",
-    "disabledBody": "इसे इस्तेमाल करने के लिए Settings में Features से चालू करें। बंद रहने पर भी कोई जानकारी मिटती नहीं।",
+    "disabledBody": "इसे इस्तेमाल करने के लिए “सेटिंग” में “सुविधाएँ” से चालू करें। बंद रहने पर भी कोई जानकारी मिटती नहीं।",
     "openFeatures": "Features खोलें",
     "item": "आइटम",
     "searchItem": "आइटम खोजें",

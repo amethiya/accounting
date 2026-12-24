@@ -215,6 +215,7 @@ export async function dispose(ctx: ModuleCtx, id: string, body: AssetDisposeBody
   const asset = found(await repo.findAsset(ctx, id));
   assertRecordVersion(asset.version, body.version);
   assertState(asset.status === 'active');
+  if (body.date > (await accounting.resolveReadDate(ctx, undefined)).today) throw new AppError('ASSET_DISPOSAL_IN_FUTURE');
   if (asset.depreciatedUpTo && body.date <= asset.depreciatedUpTo) throw new AppError('ASSET_DISPOSAL_DATE_INVALID', { after: asset.depreciatedUpTo });
   if (body.date < asset.purchaseDate) throw new AppError('REQUEST_VALIDATION_FAILED', undefined, { fieldIssues: { date: [{ code: 'DATE_RANGE_INVALID' }] } });
   const [due] = await dueFor(ctx, [asset], body.date);

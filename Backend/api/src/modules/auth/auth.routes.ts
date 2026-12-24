@@ -11,6 +11,7 @@ import {
   mfaDisableBody,
   mfaEnrollBody,
   mfaEnrollResponse,
+  mfaRequiredResponse,
   mfaVerifyBody,
   mfaVerifyResponse,
   refreshBody,
@@ -37,7 +38,7 @@ export const authRoutes: FastifyPluginAsyncZod = async (app) => {
     '/auth/login',
     {
       config: { public: true },
-      schema: { tags: ['auth'], body: loginBody, response: { 200: loginResponse } },
+      schema: { tags: ['auth'], body: loginBody, response: { 200: z.union([loginResponse, mfaRequiredResponse]) } },
     },
     controller.login,
   );

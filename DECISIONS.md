@@ -1792,3 +1792,7 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-5701 · Cash from one person in a day at or above `CASH_RECEIPT_WARNING_AMOUNT` (default 200000) shows a reminder and never blocks — the limit is income-tax law, so it is a setting and the accountant decides.
 - T-5701 · A customer can be deactivated while money is owed — the debt stays in the books, and the question now says so.
 - T-5701 · Date fields show the day first in every browser; a browser that already does is left alone.
+- T-6001 · Backups can be made and checked from the admin portal, but not turned on or restored there — the key must not live in the app, and a restore needs an empty database.
+- T-6001 · 12% and 28% stay in the default GST rates next to the new 40% — older bills and notes still use them.
+- T-6001 · Turning two-step sign-in off signs out every device — the same as after a password change.
+- T-6001 · Hindi guides put screen names in “…” exactly as the Hindi screen shows them.

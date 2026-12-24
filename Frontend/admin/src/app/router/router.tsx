@@ -9,6 +9,7 @@ import { NotFoundPage } from '../../pages/not-found/NotFoundPage.js';
 import { NewPartnerPage, PartnerDetailPage, PartnerListPage } from '../../pages/partners/index.js';
 import { BillingSettingsPage, BillsPage, CustomerDetailPage, CustomersPage, MyPlanPage, PlanEditorPage, PlanListPage, ReferPage } from '../../pages/plans/index.js';
 import { AuditLogPage } from '../../pages/platform/AuditLogPage.js';
+import { BackupsPage } from '../../pages/platform/BackupsPage.js';
 import { DataRetentionPage } from '../../pages/platform/DataRetentionPage.js';
 import { GstRulesPage } from '../../pages/platform/GstRulesPage.js';
 import { PlatformOverviewPage } from '../../pages/platform/PlatformOverviewPage.js';
@@ -57,6 +58,7 @@ const router = createBrowserRouter([
       { path: 'platform-users', element: <PlatformStaffPage /> },
       { path: 'support-access', element: <SupportAccessPage /> },
       { path: 'data-retention', element: <DataRetentionPage /> },
+      { path: 'backups', element: <BackupsPage /> },
       { path: 'gst-rules', element: <GstRulesPage /> },
       { path: 'audit', element: <AuditLogPage /> },
       { path: '*', element: <NotFoundPage /> },

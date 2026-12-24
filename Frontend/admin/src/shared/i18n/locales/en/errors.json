@@ -212,7 +212,9 @@
     "AUTH_PASSWORD_EXPIRED": "This first password has expired. Ask the person who gave it to you for a new one.",
     "AUTH_PASSWORD_SAME": "Choose a password that is different from the one you use now.",
     "AUTH_RESET_LINK_INVALID": "This link has expired or was already used. Ask for a new one.",
-    "AUTH_MFA_ALREADY_ENABLED": "Two-step sign-in is already on. Turn it off before setting it up again."
+    "AUTH_MFA_ALREADY_ENABLED": "Two-step sign-in is already on. Turn it off before setting it up again.",
+    "BACKUP_OFF": "Backups are not set up on this server yet.",
+    "BACKUP_NOT_FOUND": "This backup is no longer there. Newer ones may have replaced it."
   },
   "client": {
     "unknown": "Something went wrong. Please try again.",

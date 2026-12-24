@@ -134,7 +134,7 @@ export function AssetPage() {
             setOpen(null);
           }}
           fields={[
-            { name: 'date', label: t('assets:dispose.date'), type: 'date', required: true },
+            { name: 'date', label: t('assets:dispose.date'), type: 'date', required: true, validation: { max: todayIso(), message: t('assets:dispose.dateFuture') } },
             { name: 'saleAmount', label: t('assets:dispose.saleAmount'), type: 'money', hint: t('assets:dispose.saleHint') },
             {
               name: 'proceedsLedgerId',

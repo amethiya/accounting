@@ -292,6 +292,8 @@ export const AUDIT_ACTIONS = {
   BANKING_VOUCHER_SETTLEMENTS_CHANGED: 'banking.voucher.settlements_changed',
   // T-4205 - uploaded-file retention. Entity `file_retention`, scope company: summary carries counts per kind and up to 100 ids, never file names or content.
   FILE_RETENTION_PURGED: 'file_retention.purged',
+  // T-6001 — someone asked for a backup in the admin portal.
+  BACKUP_STARTED: 'platform.backup_started',
   // T-1301 - ledger defaults. Entity `accounting_ledger_default`, id = ledger id. Summary: key, ledger name, adopted or created.
   ACCOUNTING_LEDGER_DEFAULT_PROVISIONED: 'accounting.ledger_default.provisioned',
   // T-1701 - reports. Entity `report`, id = report key: summary carries format, row count and filter summary, never row content. The payment actions are used from T-1712 (entity `payment_reminder` / `payment_follow_up`).

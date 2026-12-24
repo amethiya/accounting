@@ -1,117 +1,117 @@
 {
   "via": {
-    "company": "Direct",
-    "ca_firm": "via {{name}}",
-    "partner": "Partner",
-    "platform": "Platform"
+    "company": "सीधे",
+    "ca_firm": "{{name}} के ज़रिए",
+    "partner": "पार्टनर",
+    "platform": "प्लेटफ़ॉर्म"
   },
   "scopeType": {
-    "ca_firm": "CA firm",
-    "partner": "Partner",
-    "platform": "Platform"
+    "ca_firm": "CA फ़र्म",
+    "partner": "पार्टनर",
+    "platform": "प्लेटफ़ॉर्म"
   },
   "engagementStatus": {
-    "active": "Active",
-    "ended": "Ended",
-    "revoked": "Revoked"
+    "active": "सक्रिय",
+    "ended": "समाप्त",
+    "revoked": "वापस लिया गया"
   },
   "clients": {
-    "title": "Clients",
-    "description": "The companies {{firm}} keeps books for.",
-    "descriptionNoFirm": "The companies your practice keeps books for.",
-    "assignedNote": "Showing the clients assigned to you.",
-    "search": "Search clients by name or GSTIN…",
-    "statusLabel": "Client status",
+    "title": "क्लाइंट",
+    "description": "वे कंपनियाँ जिनके बही-खाते {{firm}} रखती है।",
+    "descriptionNoFirm": "वे कंपनियाँ जिनके बही-खाते आपकी फ़र्म रखती है।",
+    "assignedNote": "आपको सौंपे गए क्लाइंट दिख रहे हैं।",
+    "search": "नाम या GSTIN से क्लाइंट खोजें…",
+    "statusLabel": "क्लाइंट की स्थिति",
     "filter": {
-      "all": "All",
-      "active": "Active",
-      "ended": "Ended",
-      "revoked": "Revoked"
+      "all": "सभी",
+      "active": "सक्रिय",
+      "ended": "समाप्त",
+      "revoked": "वापस लिया गया"
     },
     "column": {
-      "client": "Client",
-      "status": "Status",
-      "staff": "Staff",
-      "managing": "Managing firm",
-      "since": "Since",
+      "client": "क्लाइंट",
+      "status": "स्थिति",
+      "staff": "स्टाफ़",
+      "managing": "प्रबंधन करने वाली फ़र्म",
+      "since": "कब से",
       "waiting": "प्रतीक्षा में"
     },
-    "noGstin": "No GSTIN",
-    "managing": "Managing",
-    "staffNone": "Not assigned",
-    "staffMore": "+{{count}} more",
-    "revokedHint": "Ended by the client. Only the client can restore access.",
+    "noGstin": "GSTIN नहीं है",
+    "managing": "प्रबंधन करती है",
+    "staffNone": "किसी को नहीं सौंपा गया",
+    "staffMore": "+{{count}} और",
+    "revokedHint": "क्लाइंट ने समाप्त किया। पहुँच केवल क्लाइंट ही वापस दे सकता है।",
     "action": {
-      "add": "Add client",
-      "open": "Open books",
-      "assign": "Assign staff",
-      "end": "Stop working with client",
-      "menu": "Actions for {{name}}"
+      "add": "क्लाइंट जोड़ें",
+      "open": "बही-खाते खोलें",
+      "assign": "स्टाफ़ सौंपें",
+      "end": "क्लाइंट के साथ काम बंद करें",
+      "menu": "{{name}} के लिए कार्रवाई"
     },
     "empty": {
-      "title": "No clients yet",
-      "body": "Add your first client to start keeping their books.",
-      "assignedTitle": "No clients assigned to you yet",
-      "assignedBody": "Ask an administrator of your firm to assign you to a client.",
-      "noResultsTitle": "No clients match “{{search}}”",
-      "noFilterResultsTitle": "No clients match these filters",
-      "noResultsBody": "Try a different name or GSTIN, or clear the filters."
+      "title": "अभी कोई क्लाइंट नहीं",
+      "body": "बही-खाते रखना शुरू करने के लिए अपना पहला क्लाइंट जोड़ें।",
+      "assignedTitle": "अभी आपको कोई क्लाइंट नहीं सौंपा गया है",
+      "assignedBody": "अपनी फ़र्म के एडमिन से कहें कि आपको कोई क्लाइंट सौंपे।",
+      "noResultsTitle": "“{{search}}” से कोई क्लाइंट मेल नहीं खाता",
+      "noFilterResultsTitle": "इन फ़िल्टर से कोई क्लाइंट मेल नहीं खाता",
+      "noResultsBody": "कोई और नाम या GSTIN आज़माएँ, या फ़िल्टर साफ़ करें।"
     },
     "noFirm": {
-      "title": "Choose a CA firm",
-      "body": "Switch to one of your CA firms in the company switcher to see its clients."
+      "title": "CA फ़र्म चुनें",
+      "body": "क्लाइंट देखने के लिए कंपनी चुनने वाले मेन्यू से अपनी कोई CA फ़र्म चुनें।"
     },
-    "loadError": "clients"
+    "loadError": "क्लाइंट"
   },
   "addClient": {
-    "title": "Add a client",
-    "description": "Creates the company with its starter ledgers and masters, and adds it to your firm's clients.",
+    "title": "क्लाइंट जोड़ें",
+    "description": "शुरुआती लेजर और मास्टर के साथ कंपनी बनाता है और उसे आपकी फ़र्म के क्लाइंट में जोड़ता है।",
     "section": {
-      "basic": "Client",
-      "tax": "Tax details"
+      "basic": "क्लाइंट",
+      "tax": "कर की जानकारी"
     },
     "field": {
-      "name": "Client name",
-      "legalName": "Legal name",
+      "name": "क्लाइंट का नाम",
+      "legalName": "कानूनी नाम",
       "gstin": "GSTIN",
-      "gstinHint": "The state is filled in from the GSTIN.",
+      "gstinHint": "राज्य GSTIN से अपने आप भर जाता है।",
       "pan": "PAN",
-      "stateCode": "State",
-      "statePlaceholder": "Select a state",
+      "stateCode": "राज्य",
+      "statePlaceholder": "राज्य चुनें",
       "stateOption": "{{code}} · {{name}}",
-      "fyStartMonth": "Financial year starts in"
+      "fyStartMonth": "वित्त वर्ष शुरू होने का महीना"
     },
-    "submit": "Add client",
+    "submit": "क्लाइंट जोड़ें",
     "discard": {
-      "title": "Discard this client?",
-      "body": "What you entered won't be saved."
+      "title": "यह क्लाइंट छोड़ दें?",
+      "body": "आपने जो भरा है वह सहेजा नहीं जाएगा।"
     },
     "toast": {
-      "added": "{{name}} added",
-      "open": "Open books"
+      "added": "{{name}} जोड़ा गया",
+      "open": "बही-खाते खोलें"
     }
   },
   "assignStaff": {
-    "title": "Assign staff",
-    "description": "Choose who at {{firm}} works on {{company}}.",
-    "search": "Search people…",
-    "searchLabel": "Search people in the firm",
-    "firmWide": "Sees all clients",
-    "empty": "No one else has joined this firm yet.",
-    "noResults": "No one matches “{{search}}”.",
-    "selected_one": "{{count}} person selected",
-    "selected_other": "{{count}} people selected",
-    "loadMore": "Load more",
-    "loading": "Loading people…",
-    "loadError": "Couldn't load the people in this firm.",
-    "save": "Save",
-    "toast": "Staff updated for {{company}}"
+    "title": "स्टाफ़ सौंपें",
+    "description": "चुनें कि {{firm}} में {{company}} पर कौन काम करता है।",
+    "search": "लोगों को खोजें…",
+    "searchLabel": "फ़र्म के लोगों को खोजें",
+    "firmWide": "सभी क्लाइंट देख सकते हैं",
+    "empty": "अभी कोई और इस फ़र्म से नहीं जुड़ा है।",
+    "noResults": "“{{search}}” से कोई मेल नहीं खाता।",
+    "selected_one": "{{count}} व्यक्ति चुना गया",
+    "selected_other": "{{count}} लोग चुने गए",
+    "loadMore": "और लोड करें",
+    "loading": "लोग लोड हो रहे हैं…",
+    "loadError": "इस फ़र्म के लोग लोड नहीं हो सके।",
+    "save": "सहेजें",
+    "toast": "{{company}} का स्टाफ़ अपडेट हो गया"
   },
   "endEngagement": {
-    "title": "Stop working with {{company}}?",
-    "body": "{{firm}} and its staff lose access to these books immediately.",
-    "confirm": "Stop working with client",
-    "toast": "You no longer work with {{company}}",
+    "title": "{{company}} के साथ काम बंद करें?",
+    "body": "{{firm}} और उसके स्टाफ़ की इन बही-खातों तक पहुँच तुरंत खत्म हो जाएगी।",
+    "confirm": "क्लाइंट के साथ काम बंद करें",
+    "toast": "अब आप {{company}} के साथ काम नहीं करते",
     "consequence": {
       "access": "{{firm}} और उसके कर्मचारियों की इस कंपनी की बही तक पहुँच तुरंत समाप्त हो जाती है।",
       "queue": "इस कंपनी के दस्तावेज़ समीक्षा कतार से हट जाते हैं।",
@@ -119,37 +119,37 @@
     }
   },
   "access": {
-    "title": "Who has access to your books",
-    "description": "The CA firms and staff who can open this company. Revoking access takes effect immediately.",
-    "loadError": "who has access",
-    "managing": "Managing firm",
-    "since": "Since {{date}}",
-    "staffHeading": "Staff",
-    "noStaff": "No individual staff are assigned. Administrators of {{firm}} can still open your books.",
-    "revoke": "Revoke access",
-    "restore": "Restore access",
-    "revokedNote": "Access was revoked on {{date}}.",
-    "endedNote": "{{firm}} ended this engagement on {{date}}.",
+    "title": "आपके बही-खातों तक किसकी पहुँच है",
+    "description": "वे CA फ़र्म और स्टाफ़ जो यह कंपनी खोल सकते हैं। पहुँच वापस लेने का असर तुरंत होता है।",
+    "loadError": "किसकी पहुँच है",
+    "managing": "प्रबंधन करने वाली फ़र्म",
+    "since": "{{date}} से",
+    "staffHeading": "स्टाफ़",
+    "noStaff": "किसी एक स्टाफ़ को नहीं सौंपा गया है। {{firm}} के एडमिन फिर भी आपके बही-खाते खोल सकते हैं।",
+    "revoke": "पहुँच वापस लें",
+    "restore": "पहुँच फिर दें",
+    "revokedNote": "{{date}} को पहुँच वापस ली गई।",
+    "endedNote": "{{firm}} ने {{date}} को यह काम समाप्त किया।",
     "empty": {
-      "title": "No CA firm has access",
-      "body": "Only people in your own company can open these books."
+      "title": "किसी CA फ़र्म की पहुँच नहीं है",
+      "body": "ये बही-खाते केवल आपकी अपनी कंपनी के लोग खोल सकते हैं।"
     },
     "denied": {
-      "title": "You can't see who has access here"
+      "title": "आप यहाँ नहीं देख सकते कि किसकी पहुँच है"
     },
     "revokeDialog": {
-      "title": "Revoke access for {{firm}}?",
-      "body_one": "{{firm}} and its {{count}} staff member will lose access to your books immediately. You can restore access later.",
-      "body_other": "{{firm}} and its {{count}} staff members will lose access to your books immediately. You can restore access later.",
-      "bodyNone": "{{firm}} will lose access to your books immediately. You can restore access later.",
-      "confirm": "Revoke access",
-      "toast": "{{firm}} no longer has access"
+      "title": "{{firm}} की पहुँच वापस लें?",
+      "body_one": "{{firm}} और उसके {{count}} स्टाफ़ सदस्य की आपके बही-खातों तक पहुँच तुरंत खत्म हो जाएगी। आप बाद में पहुँच फिर दे सकते हैं।",
+      "body_other": "{{firm}} और उसके {{count}} स्टाफ़ सदस्यों की आपके बही-खातों तक पहुँच तुरंत खत्म हो जाएगी। आप बाद में पहुँच फिर दे सकते हैं।",
+      "bodyNone": "{{firm}} की आपके बही-खातों तक पहुँच तुरंत खत्म हो जाएगी। आप बाद में पहुँच फिर दे सकते हैं।",
+      "confirm": "पहुँच वापस लें",
+      "toast": "{{firm}} की पहुँच अब नहीं है"
     },
     "restoreDialog": {
-      "title": "Restore access for {{firm}}?",
-      "body": "{{firm}} and its assigned staff will be able to open your books again.",
-      "confirm": "Restore access",
-      "toast": "Access restored for {{firm}}"
+      "title": "{{firm}} को पहुँच फिर दें?",
+      "body": "{{firm}} और उसका सौंपा गया स्टाफ़ आपके बही-खाते फिर खोल सकेगा।",
+      "confirm": "पहुँच फिर दें",
+      "toast": "{{firm}} को पहुँच फिर मिल गई"
     }
   },
   "support": {
@@ -192,7 +192,7 @@
     "title": "वर्ष समापन की स्थिति",
     "description": "देखें किन क्लाइंट की बही बंद है और किनके ITR वर्किंग पेपर तैयार हैं।",
     "year": "वित्त वर्ष",
-    "yearOption": "FY {{label}}",
+    "yearOption": "वित्त वर्ष {{label}}",
     "search": "नाम या PAN से क्लाइंट खोजें…",
     "filterLabel": "दिखाएँ",
     "loadError": "वर्ष समापन की स्थिति",
