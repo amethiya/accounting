@@ -2,7 +2,7 @@ import { create } from 'zustand';
 
 import type { AuthSuccess, RefreshResult } from '../api/auth.js';
 import type { SignOutReason } from '../api/session-refresh.js';
-import { SESSION_STORAGE_KEY, clearStoredSession, readStoredSession, writeStoredSession } from '../api/tokens.js';
+import { SESSION_STORAGE_KEY, clearStoredSession, readStoredSession, writeStoredSession, writeTabContext } from '../api/tokens.js';
 import type { StoredSession } from '../api/tokens.js';
 
 /**
@@ -93,8 +93,8 @@ interface SessionState {
    */
   sessionEpoch: number;
 
-  /** Populates the store from a successful `/auth/login` (or an equivalent bootstrap re-derivation — see AuthProvider.tsx) and persists the snapshot. Also bumps `sessionEpoch` (see below) so a refresh left in flight from a previous session can never land on top of this new one. */
-  signIn: (result: AuthSuccess) => void;
+  /** Populates the store from a successful `/auth/login` (or an equivalent bootstrap re-derivation — see AuthProvider.tsx) and persists the snapshot. `actingContext` is the company to reopen after a page load; it is stored in the same write, because another tab that starts at that moment reads it. Also bumps `sessionEpoch` (see below) so a refresh left in flight from a previous session can never land on top of this new one. */
+  signIn: (result: AuthSuccess, actingContext?: ActingContext | null) => void;
   /**
    * Clears session state and storage. `SESSION_REVOKED` and a failed refresh
    * both call this with no prior refresh attempt (T-0208 decision #3).
@@ -167,15 +167,15 @@ export const useSessionStore = create<SessionState>((set, get) => ({
   signOutReason: null,
   sessionEpoch: 0,
 
-  signIn: (result) => {
+  signIn: (result, actingContext = null) => {
     set((state) => ({
       status: 'authenticated',
       accessToken: result.accessToken,
       user: result.user,
       defaultScope: result.defaultScope,
       permissions: result.permissions,
-      actingContext: null,
-      activeCompanyId: null,
+      actingContext,
+      activeCompanyId: companyIdOf(actingContext),
       resolvedContext: null,
       via: null,
       contextStatus: 'syncing',
@@ -188,6 +188,7 @@ export const useSessionStore = create<SessionState>((set, get) => ({
       sessionEpoch: state.sessionEpoch + 1,
     }));
     persistCurrentSnapshot(get());
+    writeTabContext(result.user.id, actingContext);
   },
 
   signOut: (reason) => {
@@ -221,8 +222,8 @@ export const useSessionStore = create<SessionState>((set, get) => ({
     }
     set({ status: 'authenticated', accessToken: tokens.accessToken });
     const stored = readStoredSession();
-    if (stored && stored.user.id !== state.user.id) {
-      // Another tab's different user owns storage now; never overwrite it.
+    if (stored) {
+      // Another tab's different user, or this user with another company open in another tab: never overwrite it.
       return;
     }
     persistCurrentSnapshot(get());
@@ -245,6 +246,8 @@ export const useSessionStore = create<SessionState>((set, get) => ({
   },
 
   setActingContext: (context) => {
+    const user = get().user;
+    if (user) writeTabContext(user.id, context);
     set({ actingContext: context, activeCompanyId: companyIdOf(context) });
     const stored = readStoredSession();
     if (stored) {
@@ -312,6 +315,15 @@ function handleStorageEvent(event: StorageEvent): void {
   }));
 }
 
+/** A link opened in a new tab starts with the company of the tab the person was looking at. */
+function rememberAsLastUsed(): void {
+  const { status, user, actingContext, activeCompanyId, contextStatus } = useSessionStore.getState();
+  if (status !== 'authenticated' || contextStatus !== 'ready') return;
+  const stored = readStoredSession();
+  if (stored && stored.user.id === user?.id) writeStoredSession({ ...stored, actingContext, activeCompanyId });
+}
+
 if (typeof window !== 'undefined') {
   window.addEventListener('storage', handleStorageEvent);
+  window.addEventListener('focus', rememberAsLastUsed);
 }

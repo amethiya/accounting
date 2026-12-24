@@ -51,16 +51,18 @@ export function AuthProvider({ children }: AuthProviderProps) {
         setUnreachable(false);
         // `/auth/refresh` returns tokens only (T-0208 decision #2); the rest of the session
         // comes back from the stored snapshot, shaped like a fresh login's response.
-        session.signIn({
-          accessToken: outcome.tokens.accessToken,
-          accessTokenExpiresInSeconds: outcome.tokens.accessTokenExpiresInSeconds,
-          user: outcome.snapshot.user,
-          defaultScope: outcome.snapshot.defaultScope,
-          permissions: outcome.snapshot.permissions,
-        });
-        // The stored context (migrating an old `activeCompanyId`-only snapshot). The effect
+        // The stored context goes in the same step (migrating an old `activeCompanyId`-only snapshot). The effect
         // below then replaces the advisory permissions with the server's answer for it.
-        session.setActingContext(storedActingContext(outcome.snapshot));
+        session.signIn(
+          {
+            accessToken: outcome.tokens.accessToken,
+            accessTokenExpiresInSeconds: outcome.tokens.accessTokenExpiresInSeconds,
+            user: outcome.snapshot.user,
+            defaultScope: outcome.snapshot.defaultScope,
+            permissions: outcome.snapshot.permissions,
+          },
+          storedActingContext(outcome.snapshot),
+        );
         return;
       case 'ended':
         setUnreachable(false);
