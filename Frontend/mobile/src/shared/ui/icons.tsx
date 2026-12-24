@@ -23,3 +23,10 @@ export const ChevronIcon = (p: IconProps) => <Icon {...p}><Path d="M9 5l7 7-7 7"
 export const ShareIcon = (p: IconProps) => <Icon {...p}><Path d="M12 15V3M8 7l4-4 4 4M5 12v8h14v-8" /></Icon>;
 export const ImageIcon = (p: IconProps) => <Icon {...p}><Rect x={3} y={4} width={18} height={16} rx={2} /><Circle cx={8.5} cy={9.5} r={1.5} /><Path d="m4 18 5-5 4 4 3-3 4 4" /></Icon>;
 export const AlertIcon = (p: IconProps) => <Icon {...p}><Path d="M12 3 2 20h20zM12 10v4M12 17.5v.01" /></Icon>;
+export const PapersIcon = (p: IconProps) => <Icon {...p}><Path d="M6 3h8l5 5v13H6zM14 3v5h5M9 13h7M9 17h5" /></Icon>;
+export const ReportsIcon = (p: IconProps) => <Icon {...p}><Path d="M4 20h16M7 16v-5M12 16V6M17 16v-8" /></Icon>;
+export const TasksIcon = (p: IconProps) => <Icon {...p}><Path d="m4 6 1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17M12 6.5h8M12 12.5h8M12 18.5h8" /></Icon>;
+export const BellIcon = (p: IconProps) => <Icon {...p}><Path d="M6 10a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20.5a2.2 2.2 0 0 0 4 0" /></Icon>;
+export const FileIcon = (p: IconProps) => <Icon {...p}><Path d="M12 16V5M8 9l4-4 4 4M5 15v5h14v-5" /></Icon>;
+export const LockIcon = (p: IconProps) => <Icon {...p}><Rect x={5} y={11} width={14} height={10} rx={2} /><Path d="M8 11V7.5a4 4 0 0 1 8 0V11" /></Icon>;
+export const CheckIcon = (p: IconProps) => <Icon {...p}><Path d="m5 12.5 4.5 4.5L19 7.5" /></Icon>;

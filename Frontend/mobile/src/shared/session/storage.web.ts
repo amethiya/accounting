@@ -13,3 +13,8 @@ export const serverStorage = {
   read: (): string | null => window.localStorage.getItem(SERVER_KEY),
   write: (value: string): void => window.localStorage.setItem(SERVER_KEY, value),
 };
+
+export const preferences = {
+  read: (key: string): string | null => window.localStorage.getItem(`bookserp.mobile.${key}`),
+  write: (key: string, value: string): void => window.localStorage.setItem(`bookserp.mobile.${key}`, value),
+};

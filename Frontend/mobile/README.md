@@ -1,6 +1,6 @@
 # BooksERP phone app
 
-Android and iPhone app (Expo, React Native) for bills and approvals away from a desk. It uses the same API, permissions and sign-in as the web portal. What it does and leaves out: `docs/features/mobile-app/v1.md`.
+Android and iPhone app (Expo, React Native) for customers, accountants and businesses away from a desk. It uses the same API, permissions and logins as the web portal, and shares no code with it. What it does and leaves out: `docs/features/mobile-app/v3.md`.
 
 ## Install
 
@@ -23,7 +23,7 @@ In development the app talks to port 3200 on the computer it was started from. F
 
 ### Test build (no hosted server yet)
 
-`EXPO_PUBLIC_TEST_BUILD=1` makes a separate app, "BooksERP Test", that asks for the server address on the sign-in screen and may use plain http on Android. Never give it to customers. With the Android SDK and `ANDROID_HOME` set:
+`EXPO_PUBLIC_TEST_BUILD=1` makes a separate app, "Vitta - Finance Test", that asks for the server address on the sign-in screen and may use plain http on Android. Never give it to customers. With the Android SDK and `ANDROID_HOME` set:
 
 ```sh
 export EXPO_PUBLIC_TEST_BUILD=1
@@ -33,7 +33,15 @@ cd android && ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a,arm
 
 The file is `android/app/build/outputs/apk/release/app-release.apk`, signed with the public debug key. The phone and the computer running the API must be on the same Wi-Fi, and the computer's firewall must let port 3200 through.
 
-One person has one session at a time, so signing in on the phone signs the web portal out (`docs/open-questions.md` #8).
+One person can be signed in on one phone and one computer at the same time; a second phone signs the first one out.
+
+### Messages on the phone
+
+Without these the app works fully and keeps its alerts behind the bell.
+
+1. Create an Expo project in the company's account and build with its id in `EXPO_PUBLIC_EAS_PROJECT_ID`.
+2. For Android, create a Firebase project, put the path of its `google-services.json` in `GOOGLE_SERVICES_FILE` when building, and give Expo the Firebase service key. For iPhone, give Expo an Apple push key.
+3. On the server set `PUSH_SERVICE=expo` and, if the Expo project asks for one, `PUSH_ACCESS_TOKEN`.
 
 ## Checks
 
@@ -41,7 +49,7 @@ One person has one session at a time, so signing in on the phone signs the web p
 pnpm typecheck
 pnpm lint
 pnpm i18n:check                    # English and Hindi have the same keys
-pnpm test                          # session and wording tests; no server needed
+pnpm test                          # session, wording, lock and screen-logic tests; no server needed
 EXPO_PUBLIC_API_URL=https://example.invalid/api/v1 pnpm bundle:check   # Android and iOS bundles
 ```
 
@@ -55,6 +63,7 @@ The phone's camera, share sheet, secure storage and file system are stand-ins in
 
 ## Good to know
 
-- `src/shared/webShared.ts` is the only file that reads from `Frontend/web`: wording, money and date formats, and brand defaults. If one of those files moves, fix it there.
+- The app's own wording is in `src/shared/i18n/locales/en.json` and `hi.json`. `terms.*.json` holds words for things the server names (errors, alerts, statuses); a test fails when the server gains an error without words here.
+- `src/shared/session/tabs.ts` decides who gets which tabs.
 - Tokens are kept in the phone's secure storage only.
 - A request that lost its signal is never sent again by itself, so an approval cannot be posted twice.

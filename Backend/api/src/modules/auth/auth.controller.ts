@@ -17,7 +17,7 @@ import type {
 import * as authService from './auth.service.js';
 import { AppError } from '../../common/errors.js';
 import { HTTP_STATUS } from '../../common/http.js';
-import { clearRefreshCookie, issueTokens, presentedRefreshToken } from '../../common/session-tokens.js';
+import { clearRefreshCookie, issueTokens, presentedRefreshToken, sessionKind } from '../../common/session-tokens.js';
 import type { SessionEvent } from '../../lib/session-events.js';
 import { subscribeSessionEvents, unsubscribeSessionEvents } from '../../lib/session-events.js';
 import { finalizeRequestTransaction } from '../../plugins/tenancy.plugin.js';
@@ -28,11 +28,12 @@ import * as brandingService from '../branding/branding.service.js';
  * refresh token are HTTP concerns too: `common/session-tokens.ts`.
  */
 
-function requestMeta(request: FastifyRequest): { userAgent: string | null; ipAddress: string | null; requestId: string } {
+function requestMeta(request: FastifyRequest): { userAgent: string | null; ipAddress: string | null; requestId: string; client: 'web' | 'phone' } {
   return {
     userAgent: request.headers['user-agent'] ?? null,
     ipAddress: request.ip,
     requestId: request.id,
+    client: sessionKind(request),
   };
 }
 

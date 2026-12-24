@@ -272,6 +272,8 @@ export async function markSessionExpired(sessionId: string, userId: string): Pro
 export interface CreateSessionInput {
   userId: string;
   refreshTokenHash: string;
+  /** A sign-in ends only the older session of the same kind (T-6101). */
+  client: 'web' | 'phone';
   deviceLabel: string | null;
   userAgent: string | null;
   ipAddress: string | null;
@@ -280,7 +282,7 @@ export interface CreateSessionInput {
 
 /**
  * The login supersede transaction (design doc §3.3, steps 1-4): revoke every
- * other live session for the user, then insert the new one, all inside one
+ * other live session of the same kind (web or phone) for the user, then insert the new one, all inside one
  * database transaction. The Redis cleanup and pub/sub publish that follow
  * happen AFTER this commits — that ordering is the caller's job
  * (auth.service.ts), not this repository's.
@@ -307,7 +309,7 @@ async function createSessionIn(
   const superseded = await tx
     .update(userSessions)
     .set({ revokedAt: new Date(), revokedReason: 'superseded' })
-    .where(and(eq(userSessions.userId, input.userId), isNull(userSessions.revokedAt)))
+    .where(and(eq(userSessions.userId, input.userId), eq(userSessions.client, input.client), isNull(userSessions.revokedAt)))
     .returning({ id: userSessions.id });
 
   const [inserted] = await tx
@@ -315,6 +317,7 @@ async function createSessionIn(
     .values({
       userId: input.userId,
       refreshTokenHash: input.refreshTokenHash,
+      client: input.client,
       deviceLabel: input.deviceLabel,
       userAgent: input.userAgent,
       ipAddress: input.ipAddress,

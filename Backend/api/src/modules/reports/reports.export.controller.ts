@@ -51,3 +51,16 @@ export function makePrintHandler(family: ExportFamily) {
     await send(reply, file);
   };
 }
+
+export function makeTableHandler(family: ExportFamily) {
+  return async function handler(request: FastifyRequest, reply: FastifyReply): Promise<void> {
+    const { auth, tenancy, ctx } = scoped(request);
+    const view = await exportService.viewReport(ctx, await callerOf(auth, tenancy), {
+      family,
+      key: (request.params as ReportKeyParams).key,
+      params: (request.body as ReportPrintBody).params,
+      acceptLanguage: request.headers['accept-language'],
+    });
+    await reply.status(HTTP_STATUS.OK).header('Cache-Control', 'no-store').send(view);
+  };
+}

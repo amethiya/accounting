@@ -7,11 +7,12 @@ import { getDocument, isBill, isDocumentKind, partyOf, shownStatus, statusEnum, 
 import type { Detail } from '../../../features/documents/kinds';
 import { billAttachment, invoicePdf, reviewStatus, submitForReview } from '../../../shared/api/endpoints';
 import { blockingText, enumText, errorText, useT, warningText } from '../../../shared/i18n';
+import { formatDate } from '../../../shared/lib/dates';
 import { shareFile } from '../../../shared/lib/files';
+import { compareMoney, formatMoney, formatQuantity } from '../../../shared/lib/money';
 import { useAccess, useWorkspaceKey } from '../../../shared/session/useAccess';
 import { useTheme } from '../../../shared/theme';
 import { Button, Card, Chip, Empty, Failed, ListRow, Loading, Notice, Row, Screen, ShareIcon, Sheet, Txt } from '../../../shared/ui';
-import { compareMoney, formatDate, formatMoney, formatQuantity } from '../../../shared/webShared';
 
 const nonZero = (amount: string) => compareMoney(amount, '0') !== 0;
 

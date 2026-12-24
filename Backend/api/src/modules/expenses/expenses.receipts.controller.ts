@@ -8,6 +8,7 @@ import { expensesCtxOf } from './expenses.documents.controller.js';
 import * as service from './expenses.receipts.service.js';
 import { AppError } from '../../common/errors.js';
 import { HTTP_STATUS } from '../../common/http.js';
+import { uploadName } from '../../common/upload-name.js';
 import { EXPENSE_RECEIPT_MAX_BYTES } from '../../config/constants.js';
 import { resolveStorageKey } from '../../lib/file-storage.js';
 import * as reviewService from '../review/review.service.js';
@@ -48,7 +49,7 @@ export async function upload(request: FastifyRequest, reply: FastifyReply): Prom
       }
       const stream = part.file;
       try {
-        outcome = await service.upload(ctx, { filename: part.filename, stream, isTruncated: () => (stream as typeof stream & { truncated?: boolean }).truncated === true }, expenseId);
+        outcome = await service.upload(ctx, { filename: uploadName(request, part.filename), stream, isTruncated: () => (stream as typeof stream & { truncated?: boolean }).truncated === true }, expenseId);
       } finally {
         stream.resume();
       }

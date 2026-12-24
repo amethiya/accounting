@@ -17,15 +17,17 @@
     "plugins": [
       "expo-router",
       "expo-localization",
-      ["expo-secure-store", { "configureAndroidBackup": true, "faceIDPermission": false }],
+      ["expo-secure-store", { "configureAndroidBackup": true, "faceIDPermission": "Use Face ID to unlock the app." }],
       [
         "expo-image-picker",
         {
-          "cameraPermission": "Take a photo of a bill to add it to your books.",
-          "photosPermission": "Choose a photo of a bill to add it to your books.",
+          "cameraPermission": "Take a photo of a bill or paper to add it to your books or send it to your accountant.",
+          "photosPermission": "Choose a photo of a bill or paper to add it to your books or send it to your accountant.",
           "microphonePermission": false
         }
-      ]
+      ],
+      ["expo-local-authentication", { "faceIDPermission": "Use Face ID to unlock the app." }],
+      "expo-notifications"
     ]
   }
 }

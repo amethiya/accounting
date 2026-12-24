@@ -10,6 +10,11 @@ export function useWorkspaceKey(): readonly [string, string] {
   return [userId ?? '-', workspace ? `${workspace.kind}:${workspace.id}` : '-'];
 }
 
+/** Alerts belong to the person, whichever books are open. */
+export function useAlertsKey(): readonly [string, 'myAlerts'] {
+  return [useSession((s) => s.user?.id) ?? '-', 'myAlerts'];
+}
+
 /** What this person may do in the open workspace. It only hides buttons: the server checks every request itself. */
 export function useAccess() {
   const key = useWorkspaceKey();

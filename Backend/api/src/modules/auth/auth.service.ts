@@ -48,6 +48,8 @@ interface RequestMeta {
   userAgent: string | null;
   ipAddress: string | null;
   requestId?: string | undefined;
+  /** `phone` for the phone app; everything else is `web`. */
+  client?: 'web' | 'phone';
 }
 
 /** Maps this module's RequestMeta (userAgent/ipAddress/requestId) onto audit.ts's ActorContext (ip/requestId) shape. */
@@ -224,11 +226,13 @@ export async function startSession(
   client?: PoolClient,
 ): Promise<StartedSession> {
   const refreshToken = generateRefreshToken();
-  const deviceLabel = deriveDeviceLabel(meta.userAgent);
+  const sessionKind = meta.client ?? 'web';
+  const deviceLabel = sessionKind === 'phone' ? 'Phone app' : deriveDeviceLabel(meta.userAgent);
   const { newSessionId, supersededIds } = await repo.createSessionSuperseding(
     {
       userId: user.id,
       refreshTokenHash: hashToken(refreshToken),
+      client: sessionKind,
       deviceLabel,
       userAgent: meta.userAgent,
       ipAddress: meta.ipAddress,

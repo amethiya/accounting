@@ -1,4 +1,4 @@
-import { REPORT_GROUP_OF, toFieldIssue, type FieldIssue, type ReportKey, type ReportTable } from '@books/shared';
+import { REPORT_GROUP_OF, REPORT_TABLE_ROWS, toFieldIssue, type FieldIssue, type ReportKey, type ReportTable, type ReportTableView } from '@books/shared';
 import type { TFunction } from 'i18next';
 
 import { missingKey } from './reports.access.js';
@@ -6,7 +6,7 @@ import { ensureDefinitionsLoaded } from './reports.definitions.js';
 import { assertKnownKey, notAvailable } from './reports.errors.js';
 import { getReport } from './reports.registry.js';
 import { assertExportSize, cellText, dataRowCount, fileBaseName, istStamp, preambleText, subtitleLines } from './reports.table.js';
-import type { ReportCaller, ReportCtx } from './reports.types.js';
+import type { ReportAction, ReportCaller, ReportCtx } from './reports.types.js';
 import { reportPdfFooter, reportPdfHtml, type ReportPdfModel } from './templates/report-pdf.js';
 import { AUDIT_ACTIONS } from '../../common/audit-contract.js';
 import type { TenancyContext } from '../../common/context.js';
@@ -114,10 +114,12 @@ function pdfModel(
   };
 }
 
-export async function exportReport(ctx: ReportCtx, caller: ReportCaller, req: ExportRequest): Promise<ExportFile> {
-  // D2 / HANDOFF 9.4: no data is read before the user's explicit confirmation.
-  if (req.action === 'export' && req.confirmed !== true) throw new AppError('REPORTS_EXPORT_NOT_CONFIRMED');
-
+/** Checks the key, the caller's access and the parameters, then runs the report into its neutral table. Every row is in it. */
+async function buildTable(
+  ctx: ReportCtx,
+  caller: ReportCaller,
+  req: { family: ExportFamily; action: ReportAction; key: string; params: Record<string, unknown> },
+): Promise<{ key: ReportKey; table: ReportTable; params: unknown }> {
   assertKnownKey(req.key);
   const key: ReportKey = req.key;
   // D9: two route families because route keys are literal; each accepts only its own keys.
@@ -145,7 +147,40 @@ export async function exportReport(ctx: ReportCtx, caller: ReportCaller, req: Ex
   const data = await def.run(ctx, params, caller, { export: true });
   const table = await def.toTable(ctx, data, params);
   assertExportSize(dataRowCount(table));
+  return { key, table, params };
+}
 
+/**
+ * T-6103: the same table as the PDF, worded in the reader's language, for a client that has no screen of its own for each
+ * report (the phone app). A long report is cut after `REPORT_TABLE_ROWS` rows, but its grand total always comes along.
+ */
+export async function viewReport(
+  ctx: ReportCtx,
+  caller: ReportCaller,
+  req: { family: ExportFamily; key: string; params: Record<string, unknown>; acceptLanguage: string | undefined },
+): Promise<ReportTableView> {
+  const { key, table } = await buildTable(ctx, caller, { ...req, action: 'view' });
+  const { t } = translatorFor(await localeOf(ctx, req.acceptLanguage), 'reports');
+  const { period, filters } = subtitleLines(table, t);
+  const cut = table.rows.length > REPORT_TABLE_ROWS;
+  const shown = cut ? [...table.rows.slice(0, REPORT_TABLE_ROWS), ...table.rows.slice(REPORT_TABLE_ROWS).filter((r) => r.kind === 'total')] : table.rows;
+  return {
+    key,
+    title: t(table.titleKey),
+    period,
+    filters,
+    columns: table.columns.map((c) => ({ key: c.key, label: t(c.labelKey), kind: c.kind })),
+    rows: shown.map((r) => ({ kind: r.kind, depth: r.depth, cells: Object.fromEntries(table.columns.map((c) => [c.key, cellText(c.kind, r.cells[c.key] ?? null, t)])) })),
+    footnotes: (table.footnoteKeys ?? []).map((k) => t(k)),
+    cut,
+  };
+}
+
+export async function exportReport(ctx: ReportCtx, caller: ReportCaller, req: ExportRequest): Promise<ExportFile> {
+  // D2 / HANDOFF 9.4: no data is read before the user's explicit confirmation.
+  if (req.action === 'export' && req.confirmed !== true) throw new AppError('REPORTS_EXPORT_NOT_CONFIRMED');
+
+  const { key, table, params } = await buildTable(ctx, caller, req);
   const locale = await localeOf(ctx, req.acceptLanguage);
   const { t, locale: chosen } = translatorFor(locale, 'reports');
   const profile = await profileService.getProfile(ctx.client, req.tenancy, ctx.companyId);

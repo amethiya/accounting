@@ -1,6 +1,7 @@
 import { Worker } from 'bullmq';
 
 import { pool } from '../../db/client.js';
+import { sendPushes } from '../../lib/phone-push.js';
 import { onClientRequestEvent } from '../../modules/client-requests/client-requests.events.js';
 import { onPortalEvent } from '../../modules/customer-portal/customer-portal.events.js';
 import { hourIst } from '../../modules/notifications/notifications.dates.js';
@@ -37,6 +38,8 @@ async function process(data: AlertJobData): Promise<void> {
   const { stored, failed } = await notifications.runJob(pool, data);
   // Also picks up anything left behind by an earlier crash: only rows still waiting are ever sent.
   for (const ids of await notifications.pendingEmails(pool)) await mailQueue.add('notification', { kind: 'notification', notificationIds: ids });
+  // Last, so a push service that is down never holds back an email. What was not sent goes out with the retry or the next job.
+  await notifications.deliverPushes(pool, sendPushes);
   if (data.kind === 'due_scan') console.warn(`notifications due check: ${JSON.stringify({ stored, failed })}`);
 }
 

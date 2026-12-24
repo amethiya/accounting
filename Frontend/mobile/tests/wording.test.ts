@@ -1,13 +1,20 @@
-import { SNAPSHOT_ENUMS_BY_DOCUMENT } from '../../web/src/entities/review-item/model/snapshotEnums';
+import { ERROR_REASONS } from '@books/shared';
+
 import { shownStatus } from '../src/features/documents/kinds';
 import { ApiError } from '../src/shared/api/client';
 import { blockingText, enumText, errorText, initI18n, setLanguage, snapshotLabel, warningText } from '../src/shared/i18n';
+import termsEn from '../src/shared/i18n/locales/terms.en.json';
 import { cellText, SNAPSHOT_ENUMS } from '../src/shared/lib/snapshot';
 
 beforeAll(() => initI18n('en'));
 
-it('names the same fields as the web', () => {
-  expect(SNAPSHOT_ENUMS).toEqual(SNAPSHOT_ENUMS_BY_DOCUMENT);
+it('has a name for every list a document under review uses', () => {
+  const lists = new Set(Object.values(SNAPSHOT_ENUMS).flatMap((fields) => Object.values(fields)));
+  expect([...lists].filter((name) => !(name in termsEn.enums))).toEqual([]);
+});
+
+it('has words for every reason the server can give', () => {
+  expect(ERROR_REASONS.filter((r) => !(r in termsEn.errors.reason) && !(`${r}_other` in termsEn.errors.reason))).toEqual([]);
 });
 
 it('formats money as text, exactly, in Indian groups', () => {

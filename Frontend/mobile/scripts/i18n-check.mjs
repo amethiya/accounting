@@ -7,8 +7,10 @@ const flat = (tree, prefix = '', out = {}) => {
   return out;
 };
 const slots = (text) => (text.match(/\{\{\w+\}\}/g) ?? []).sort().join();
-const en = flat(load('en'));
-const hi = flat(load('hi'));
+// The app's own text, and `terms`: names and messages for what the server sends (errors, document types, alerts).
+const all = (lng) => ({ ...flat(load(lng)), ...flat(load(`terms.${lng}`), 'terms:') });
+const en = all('en');
+const hi = all('hi');
 const problems = [...new Set([...Object.keys(en), ...Object.keys(hi)])].filter((k) => !(k in en) || !(k in hi) || slots(en[k]) !== slots(hi[k]));
 if (problems.length) {
   console.error(`Locale mismatch: ${problems.join(', ')}`);
