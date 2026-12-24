@@ -8,11 +8,12 @@ import { StateChip } from '../../features/approvals/ApprovalRow';
 import { ApiError } from '../../shared/api/client';
 import { approveItem, getCompany, getReviewItem, listComments, returnItem, startReview } from '../../shared/api/endpoints';
 import { blockingText, enumText, errorText, snapshotLabel, useT, warningText } from '../../shared/i18n';
+import { formatDate } from '../../shared/lib/dates';
+import { formatMoney } from '../../shared/lib/money';
 import { cellText } from '../../shared/lib/snapshot';
 import { useSession } from '../../shared/session/store';
 import { useWorkspaceKey } from '../../shared/session/useAccess';
 import { Button, Card, Failed, Field, Loading, Notice, Row, Screen, Sheet, Txt } from '../../shared/ui';
-import { formatDate, formatMoney } from '../../shared/webShared';
 
 /** The document as it was sent for approval. Each table row becomes a small card, since a phone has no room for columns. */
 function Snapshot({ snapshot, documentType }: { snapshot: ReviewSnapshot; documentType: string }) {

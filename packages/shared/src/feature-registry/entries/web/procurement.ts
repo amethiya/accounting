@@ -29,11 +29,11 @@ export const procurementEntries: FeatureEntry[] = [
       synonyms: ['इंडेंट', 'सामान की मांग'],
       guide: {
         steps: [
-          'Settings, Features में Procurement चालू करें।',
-          'Purchases में Procurement खोलें।',
-          'Ask for items चुनकर ज़रूरत लिखें।',
-          'Send for approval चुनें।',
-          'मंज़ूरी के बाद Make a purchase order चुनें।',
+          '“सेटिंग”, “सुविधाएँ” में “खरीद प्रबंधन” चालू करें।',
+          '“खरीद” में “खरीद प्रबंधन” खोलें।',
+          '“आइटम माँगें” चुनकर ज़रूरत लिखें।',
+          '“मंज़ूरी के लिए भेजें” चुनें।',
+          'मंज़ूरी के बाद “खरीद ऑर्डर बनाएँ” चुनें।',
         ],
       },
     },
@@ -65,11 +65,11 @@ export const procurementEntries: FeatureEntry[] = [
       synonyms: ['माल आवक', 'बाकी खरीद ऑर्डर'],
       guide: {
         steps: [
-          'Purchases में Procurement खोलें।',
-          'To receive चुनकर ऑर्डर खोलें।',
+          '“खरीद” में “खरीद प्रबंधन” खोलें।',
+          '“आने वाला माल” चुनकर ऑर्डर खोलें।',
           'क्या आया और क्या वापस भेजा, लिखें।',
-          'Receive चुनें।',
-          'बिल आने पर Make the bill चुनें।',
+          '“माल लें” चुनें।',
+          'बिल आने पर “बिल बनाएँ” चुनें।',
         ],
       },
     },
@@ -99,8 +99,8 @@ export const procurementEntries: FeatureEntry[] = [
       synonyms: ['जीआरएन', 'आवक रजिस्टर'],
       guide: {
         steps: [
-          'Purchases में Procurement खोलें।',
-          'Goods received चुनें।',
+          '“खरीद” में “खरीद प्रबंधन” खोलें।',
+          '“मिला माल” चुनें।',
           'आइटम देखने या वापस लेने के लिए डिलीवरी खोलें।',
         ],
       },
@@ -131,9 +131,9 @@ export const procurementEntries: FeatureEntry[] = [
       synonyms: ['बिल मिलान', 'कीमत का अंतर'],
       guide: {
         steps: [
-          'Purchases में Procurement खोलें।',
-          'Bill check चुनकर अलग बिल देखें।',
-          'बिल ठीक करें या Accept the difference चुनें।',
+          '“खरीद” में “खरीद प्रबंधन” खोलें।',
+          '“बिल जाँच” चुनकर अलग बिल देखें।',
+          'बिल ठीक करें या “अंतर स्वीकार करें” चुनें।',
         ],
       },
     },
@@ -163,8 +163,8 @@ export const procurementEntries: FeatureEntry[] = [
       synonyms: ['वेंडर रेटिंग', 'समय पर डिलीवरी'],
       guide: {
         steps: [
-          'Purchases में Procurement खोलें।',
-          'Suppliers चुनें।',
+          '“खरीद” में “खरीद प्रबंधन” खोलें।',
+          '“सप्लायर” चुनें।',
           'तारीखें चुनें।',
         ],
       },
@@ -195,9 +195,9 @@ export const procurementEntries: FeatureEntry[] = [
       synonyms: ['मंज़ूरी की सीमा', 'खरीद सेटिंग'],
       guide: {
         steps: [
-          'Purchases में Procurement खोलें।',
-          'Rules चुनें।',
-          'सीमा तय करके Save चुनें।',
+          '“खरीद” में “खरीद प्रबंधन” खोलें।',
+          '“नियम” चुनें।',
+          'सीमा तय करके “सहेजें” चुनें।',
         ],
       },
     },

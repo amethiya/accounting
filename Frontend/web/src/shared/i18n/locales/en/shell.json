@@ -229,7 +229,8 @@
     "actingVia": "Acting as {{name}}",
     "allFeatures": "All features",
     "contactSupport": "Contact support",
-    "changePassword": "Change password"
+    "changePassword": "Change password",
+    "twoStep": "Two-step sign-in"
   },
   "settings": {
     "title": "Settings",

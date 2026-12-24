@@ -1,82 +1,82 @@
 {
-  "what": "the settings",
-  "readOnly": "You can view these settings but not change them.",
+  "what": "सेटिंग",
+  "readOnly": "आप ये सेटिंग देख सकते हैं, पर बदल नहीं सकते।",
   "action": {
-    "save": "Save changes"
+    "save": "बदलाव सहेजें"
   },
   "toast": {
-    "saved": "Settings saved"
+    "saved": "सेटिंग सहेजी गई"
   },
   "conflict": {
-    "title": "Someone else changed these settings",
-    "description": "Reload to see the current values. Nothing you typed is saved until you save again.",
-    "reload": "Reload"
+    "title": "ये सेटिंग किसी और ने बदल दी हैं",
+    "description": "मौजूदा मान देखने के लिए फिर लोड करें। जब तक आप फिर नहीं सहेजते, आपका लिखा कुछ भी सहेजा नहीं जाएगा।",
+    "reload": "फिर लोड करें"
   },
   "documents": {
-    "title": "Documents and defaults",
-    "description": "How prices are entered and rounded on documents, and the default payment terms.",
+    "title": "दस्तावेज़ और डिफ़ॉल्ट",
+    "description": "दस्तावेज़ों में कीमतें कैसे भरी और राउंड ऑफ की जाएँ, और भुगतान की डिफ़ॉल्ट शर्तें।",
     "section": {
-      "pricing": "Pricing and rounding",
-      "terms": "Payment terms"
+      "pricing": "कीमत और राउंड ऑफ",
+      "terms": "भुगतान की शर्तें"
     },
     "taxInclusive": {
-      "label": "Prices are entered including tax",
-      "hint": "New documents treat item prices as tax-inclusive by default."
+      "label": "कीमतें कर सहित भरी जाती हैं",
+      "hint": "नए दस्तावेज़ों में आइटम की कीमत अपने आप कर सहित मानी जाती है।"
     },
     "roundOff": {
-      "label": "Round off totals to the nearest rupee",
-      "hint": "The difference posts to the round-off ledger below."
+      "label": "कुल को नज़दीकी रुपये तक राउंड ऑफ करें",
+      "hint": "अंतर नीचे दिए राउंड ऑफ लेजर में पोस्ट होता है।"
     },
     "roundOffLedger": {
-      "label": "Round-off ledger",
-      "hint": "Only active ledgers that are not party or tax ledgers can be used.",
-      "placeholder": "Search ledgers"
+      "label": "राउंड ऑफ लेजर",
+      "hint": "केवल वही सक्रिय लेजर चुने जा सकते हैं जो पार्टी या कर के लेजर न हों।",
+      "placeholder": "लेजर खोजें"
     },
     "paymentTerms": {
-      "label": "Default payment terms (days)",
-      "hint": "0 means due on the document date. A party's own credit days take precedence."
+      "label": "भुगतान की डिफ़ॉल्ट अवधि (दिन)",
+      "hint": "0 का मतलब है दस्तावेज़ की तारीख को ही देय। पार्टी के अपने उधार के दिन पहले माने जाते हैं।"
     }
   },
   "print": {
     "title": "प्रिंटिंग",
     "description": "आपके दस्तावेज़ प्रिंट या PDF में कैसे दिखें।",
-    "counter": "{{used}} of {{max}} characters",
+    "counter": "{{max}} में से {{used}} अक्षर",
     "section": {
       "layout": "काग़ज़ और लोगो",
       "payment": "भुगतान",
-      "text": "Terms and footer",
-      "review": "Review",
+      "text": "शर्तें और फ़ुटर",
+      "review": "समीक्षा",
       "design": "डिज़ाइन"
     },
     "paperSize": {
-      "label": "Paper size"
+      "label": "कागज़ का आकार"
     },
     "showLogo": {
-      "label": "Show the company logo"
+      "label": "कंपनी का लोगो दिखाएँ"
     },
     "showBankDetails": {
-      "label": "Show bank details"
+      "label": "बैंक विवरण दिखाएँ"
     },
     "bankAccount": {
-      "label": "Bank account to show",
-      "first": "First active bank account"
+      "label": "दिखाने के लिए बैंक खाता",
+      "first": "पहला सक्रिय बैंक खाता"
     },
     "showSignature": {
-      "label": "Show a signature line"
+      "label": "हस्ताक्षर की पंक्ति दिखाएँ"
     },
     "signatoryLabel": {
-      "label": "Signatory label",
-      "default": "Authorised signatory"
+      "label": "हस्ताक्षरकर्ता का लेबल",
+      "default": "अधिकृत हस्ताक्षरकर्ता"
     },
     "terms": {
-      "label": "Terms and conditions"
+      "label": "नियम और शर्तें"
     },
     "footer": {
-      "label": "Footer text"
+      "label": "फ़ुटर का टेक्स्ट"
     },
     "watermark": {
-      "label": "Mark documents pending review",
-      "hint": "A document submitted for review is legally issued once you hand it over, so this is off unless you want the mark."
+      "label": "दस्तावेज़ों पर समीक्षा बाकी का निशान लगाएँ",
+      "hint": "समीक्षा के लिए जमा किया गया दस्तावेज़ ग्राहक को देते ही कानूनी रूप से जारी माना जाता है, इसलिए यह तब तक बंद रहता है जब तक आप निशान न चाहें।"
     },
     "upiId": {
       "placeholder": "yourshop@bank",
@@ -133,109 +133,109 @@
     }
   },
   "review": {
-    "title": "Review",
-    "description": "Whether entries need review before they post, and by whom.",
+    "title": "समीक्षा",
+    "description": "पोस्ट होने से पहले एंट्री की समीक्षा ज़रूरी है या नहीं, और कौन करेगा।",
     "company": {
-      "heading": "Review policy for this company",
+      "heading": "इस कंपनी की समीक्षा नीति",
       "label": "बहीखाते में जाने से पहले एंट्री कौन जाँचता है"
     },
     "option": {
       "auto": {
-        "engaged": "Your accountant {{firm}} reviews entries.",
-        "selfManaged": "Off, no accountant engaged."
+        "engaged": "आपका अकाउंटेंट {{firm}} एंट्री की समीक्षा करता है।",
+        "selfManaged": "बंद, कोई अकाउंटेंट नहीं जुड़ा है।"
       },
       "practice": {
-        "firm": "Entries are reviewed by {{firm}} before they post.",
-        "noFirm": "Needs an engaged accountant."
+        "firm": "पोस्ट होने से पहले {{firm}} एंट्री की समीक्षा करती है।",
+        "noFirm": "इसके लिए अकाउंटेंट जुड़ा होना चाहिए।"
       },
-      "internal": "Someone else on your team approves each entry. Nobody approves their own entry.",
-      "none": "Approvers post directly. Other users still submit their entries."
+      "internal": "आपकी टीम का कोई दूसरा व्यक्ति हर एंट्री मंज़ूर करता है। कोई अपनी एंट्री खुद मंज़ूर नहीं करता।",
+      "none": "मंज़ूरी देने वाले सीधे पोस्ट करते हैं। बाकी यूज़र अपनी एंट्री जमा करते हैं।"
     },
-    "internalNote": "With internal approval, an entry needs a second person. Make sure at least two people can approve.",
+    "internalNote": "आंतरिक मंज़ूरी में हर एंट्री के लिए दूसरा व्यक्ति चाहिए। पक्का करें कि कम से कम दो लोग मंज़ूरी दे सकते हैं।",
     "types": {
-      "heading": "Advanced: per document type",
-      "description": "Set a different policy for one kind of document. Inherit follows the company policy.",
-      "policyFor": "Policy for {{type}}",
-      "effective": "Currently applies",
-      "documentType": "Document type",
-      "policy": "Policy"
+      "heading": "उन्नत: दस्तावेज़ के प्रकार के अनुसार",
+      "description": "किसी एक प्रकार के दस्तावेज़ के लिए अलग नीति चुनें। \"कंपनी जैसी\" चुनने पर कंपनी की नीति लागू होती है।",
+      "policyFor": "{{type}} के लिए नीति",
+      "effective": "अभी लागू",
+      "documentType": "दस्तावेज़ का प्रकार",
+      "policy": "नीति"
     },
-    "inherit": "Inherit",
+    "inherit": "कंपनी जैसी",
     "effectiveValue": "{{policy}} ({{source}})",
     "source": {
-      "override": "document type",
-      "company": "company",
-      "auto": "automatic"
+      "override": "दस्तावेज़ का प्रकार",
+      "company": "कंपनी",
+      "auto": "अपने आप"
     },
     "change": {
-      "company": "Company policy: {{from}} to {{to}}",
-      "type": "{{type}}: {{from}} to {{to}}"
+      "company": "कंपनी की नीति: {{from}} से {{to}}",
+      "type": "{{type}}: {{from}} से {{to}}"
     },
     "confirm": {
-      "title": "Change the review policy?",
-      "description": "This changes whether and by whom entries are reviewed before they post:",
-      "action": "Change policy"
+      "title": "समीक्षा नीति बदलें?",
+      "description": "इससे यह बदलता है कि पोस्ट होने से पहले एंट्री की समीक्षा होगी या नहीं और कौन करेगा:",
+      "action": "नीति बदलें"
     }
   },
   "features": {
-    "title": "Features",
-    "description": "The optional features this company uses.",
-    "legend": "Optional features",
-    "defaultOn": "On by default",
-    "defaultOff": "Off by default"
+    "title": "सुविधाएँ",
+    "description": "इस कंपनी में इस्तेमाल होने वाली वैकल्पिक सुविधाएँ।",
+    "legend": "वैकल्पिक सुविधाएँ",
+    "defaultOn": "पहले से चालू",
+    "defaultOff": "पहले से बंद"
   },
   "language": {
-    "title": "Language",
-    "description": "The language of this company's documents.",
-    "label": "Default language",
-    "hint": "Used for documents and for members who have not chosen their own language."
+    "title": "भाषा",
+    "description": "इस कंपनी के दस्तावेज़ों की भाषा।",
+    "label": "डिफ़ॉल्ट भाषा",
+    "hint": "दस्तावेज़ों के लिए और उन सदस्यों के लिए जिन्होंने अपनी भाषा नहीं चुनी है।"
   },
   "numberSeries": {
-    "title": "Numbering",
-    "description": "How documents are numbered, with a preview of the next number.",
-    "what": "the number series",
-    "preview": "Next number",
-    "previewUnavailable": "Check the fields",
-    "tooLong": "Numbers could reach {{length}} characters. The limit is {{max}}.",
-    "gstHint": "GST documents are limited to {{max}} characters",
+    "title": "नंबरिंग",
+    "description": "दस्तावेज़ों को नंबर कैसे मिलते हैं, अगले नंबर की झलक के साथ।",
+    "what": "नंबर सीरीज़",
+    "preview": "अगला नंबर",
+    "previewUnavailable": "खाने जाँचें",
+    "tooLong": "नंबर {{length}} अक्षर तक पहुँच सकते हैं। सीमा {{max}} है।",
+    "gstHint": "GST दस्तावेज़ के नंबर में अधिकतम {{max}} अक्षर हो सकते हैं",
     "fyPlaceholder": "YY-YY",
     "templates": {
-      "heading": "Templates",
-      "description": "The prefix and padding used when a new financial year starts."
+      "heading": "टेम्पलेट",
+      "description": "नया वित्त वर्ष शुरू होने पर लगने वाला प्रीफ़िक्स और अंकों की संख्या।"
     },
     "years": {
-      "heading": "Financial year",
-      "description": "The prefix, padding and start number for one year.",
-      "pick": "Financial year",
-      "option": "FY {{label}}"
+      "heading": "वित्त वर्ष",
+      "description": "एक वर्ष के लिए प्रीफ़िक्स, अंकों की संख्या और शुरू का नंबर।",
+      "pick": "वित्त वर्ष",
+      "option": "वित्त वर्ष {{label}}"
     },
-    "closed": "This financial year is closed.",
-    "locked": "Numbers already issued this year: changes apply from next year via the template.",
-    "none": "None yet",
+    "closed": "यह वित्त वर्ष बंद है।",
+    "locked": "इस वर्ष नंबर जारी हो चुके हैं: बदलाव टेम्पलेट से अगले वर्ष से लागू होंगे।",
+    "none": "अभी कोई नहीं",
     "field": {
-      "prefix": "Prefix",
-      "padWidth": "Digits",
-      "startValue": "Start number",
-      "next": "Next number",
-      "last": "Last number",
-      "issued": "Issued this year"
+      "prefix": "प्रीफ़िक्स",
+      "padWidth": "अंक",
+      "startValue": "शुरू का नंबर",
+      "next": "अगला नंबर",
+      "last": "आखिरी नंबर",
+      "issued": "इस वर्ष जारी"
     },
     "series": {
-      "voucher_journal": "Journal voucher",
-      "voucher_payment": "Payment voucher",
-      "voucher_receipt": "Receipt voucher",
-      "voucher_contra": "Contra voucher",
-      "inventory_stock_transfer": "Stock transfer",
-      "inventory_stock_adjustment": "Stock adjustment",
-      "sales_invoice": "Sales invoice",
-      "sales_credit_note": "Credit note",
-      "sales_delivery_challan": "Delivery challan",
-      "sales_quotation": "Quotation",
-      "sales_sales_order": "Sales order",
-      "purchase_order": "Purchase order",
-      "purchase_bill": "Purchase bill",
-      "purchase_debit_note": "Debit note",
-      "expenses_expense": "Expense",
+      "voucher_journal": "जर्नल वाउचर",
+      "voucher_payment": "भुगतान वाउचर",
+      "voucher_receipt": "रसीद वाउचर",
+      "voucher_contra": "कॉन्ट्रा वाउचर",
+      "inventory_stock_transfer": "स्टॉक ट्रांसफ़र",
+      "inventory_stock_adjustment": "स्टॉक समायोजन",
+      "sales_invoice": "बिक्री इनवॉइस",
+      "sales_credit_note": "क्रेडिट नोट",
+      "sales_delivery_challan": "डिलीवरी चालान",
+      "sales_quotation": "कोटेशन",
+      "sales_sales_order": "बिक्री ऑर्डर",
+      "purchase_order": "खरीद ऑर्डर",
+      "purchase_bill": "खरीद बिल",
+      "purchase_debit_note": "डेबिट नोट",
+      "expenses_expense": "खर्च",
       "sales_proforma_invoice": "प्रोफॉर्मा"
     }
   },

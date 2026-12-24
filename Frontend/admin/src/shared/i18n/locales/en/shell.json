@@ -37,11 +37,13 @@
       "supportAccess": "Support access",
       "audit": "Audit log",
       "dataRetention": "Data retention",
+      "backups": "Backups",
       "gstRules": "GST rules",
       "firms": "Accounting firms",
       "businesses": "Businesses",
       "users": "All users",
-      "usage": "What people use"
+      "usage": "What people use",
+      "ai": "AI help"
     }
   },
   "sidebar": {
@@ -73,6 +75,7 @@
       "company": "Company user"
     },
     "allFeatures": "All features",
-    "changePassword": "Change password"
+    "changePassword": "Change password",
+    "twoStep": "Two-step sign-in"
   }
 }

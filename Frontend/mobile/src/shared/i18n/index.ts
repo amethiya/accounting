@@ -1,9 +1,12 @@
 import i18next from 'i18next';
 import { initReactI18next, useTranslation } from 'react-i18next';
 
-import { brandFile, formatIssueParams, webWording } from '../webShared';
 import en from './locales/en.json';
 import hi from './locales/hi.json';
+import termsEn from './locales/terms.en.json';
+import termsHi from './locales/terms.hi.json';
+import brandFile from '../brand/default.json';
+import { formatIssueParams } from '../lib/issueParams';
 
 export const LANGUAGES = [
   { code: 'en', name: 'English' },
@@ -27,9 +30,9 @@ export function initI18n(language: string | null | undefined): void {
   void i18n.use(initReactI18next).init({
     lng: language === 'hi' ? 'hi' : 'en',
     fallbackLng: 'en',
-    ns: ['app', ...Object.keys(webWording.en)],
+    ns: ['app', ...Object.keys(termsEn)],
     defaultNS: 'app',
-    resources: { en: { app: en, ...webWording.en }, hi: { app: hi, ...webWording.hi } },
+    resources: { en: { app: en, ...termsEn }, hi: { app: hi, ...termsHi } },
     initAsync: false,
     interpolation: { escapeValue: false, defaultVariables: { productName } },
     react: { useSuspense: false },
@@ -45,6 +48,7 @@ export function setProductName(name: string): void {
   i18n.emit('languageChanged', i18n.language);
 }
 
+export const currentLanguage = (): Language => (i18n.language === 'hi' ? 'hi' : 'en');
 export const setLanguage = (language: Language): Promise<unknown> => i18n.changeLanguage(language);
 
 export function useT(): { t: T; language: Language } {
@@ -63,6 +67,12 @@ export const enumText = (name: string, value: string): string => lookup(`enums:$
 
 /** A label key from a review snapshot: `review.sales_invoice.field.date`. */
 export const snapshotLabel = (labelKey: string): string => lookup(`review:${labelKey.replace(/^review\./, '')}`) ?? labelKey;
+
+/** The parts of final figures that the server names by key; groups and accounts of the books come with their own name. */
+export const signOffText = (part: 'subject' | 'section' | 'row' | 'status', key: string, params?: Params): string => lookup(`signOff:${part}.${key}`, params) ?? key;
+
+/** A key of the `notifications` terms. Alerts name what happened by kind, so the key is only known at run time. */
+export const alertText = (key: string, params?: Params): string | null => lookup(`notifications:${key}`, params);
 
 export const yesNo = (value: 'yes' | 'no'): string => lookup(`common:${value}`) ?? value;
 export const noGstText = (): string => lookup('expenses:review.gstRate.none') ?? '';

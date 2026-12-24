@@ -1,13 +1,18 @@
+import { hasPortalLook, isMonthItemDone } from '@books/shared';
 import { useQuery } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
+import type { Href } from 'expo-router';
 import { View } from 'react-native';
 
-import { businessAlerts, businessSummary, firmQueueSummary, listWaitingForMe } from '../../shared/api/endpoints';
+import { Bell } from '../../features/alerts/Bell';
+import { PhoneAlerts } from '../../features/alerts/PhoneAlerts';
+import { periodText } from '../../features/alerts/sentence';
+import { businessAlerts, businessSummary, firmQueueSummary, listCustomerPapers, listPapers, listSignOffs, listWaitingForMe, paperMonths, taskSummary } from '../../shared/api/endpoints';
 import { useT } from '../../shared/i18n';
+import { compareMoney, formatMoney, formatMoneyCompact } from '../../shared/lib/money';
 import { useSession } from '../../shared/session/store';
 import { useAccess, useWorkspaceKey } from '../../shared/session/useAccess';
-import { Button, Card, Chip, Failed, Loading, Notice, Screen, Txt } from '../../shared/ui';
-import { compareMoney, formatMoney, formatMoneyCompact } from '../../shared/webShared';
+import { Button, Card, Chip, Failed, Loading, Screen, Txt } from '../../shared/ui';
 
 function Waiting({ count, late }: { count: number; late: number }) {
   const { t } = useT();
@@ -34,25 +39,69 @@ function Figure({ label, amount, note, noteTone }: { label: string; amount: stri
   );
 }
 
+/** One thing to know, and where to act on it. */
+function Task({ text, chip, action, to }: { text: string; chip?: string | null; action: string; to: Href | null }) {
+  const router = useRouter();
+  return (
+    <Card>
+      <Txt as="heading">{text}</Txt>
+      {chip ? <Chip tone="warning" label={chip} /> : null}
+      {to ? <Button label={action} onPress={() => router.navigate(to)} /> : null}
+    </Card>
+  );
+}
+
+/** What the accountant is waiting for from this business: figures to approve, and papers. */
+function ForAccountant() {
+  const { t, language } = useT();
+  const key = useWorkspaceKey();
+  const { can } = useAccess();
+  const mayAnswer = can('portal.edit');
+  const maySend = can('portal.create');
+  const signOffs = useQuery({ queryKey: [...key, 'signOffs', 'waiting'], queryFn: ({ signal }) => listSignOffs('waiting', signal), enabled: mayAnswer });
+  const months = useQuery({ queryKey: [...key, 'paperMonths'], queryFn: ({ signal }) => paperMonths(signal), enabled: maySend });
+  const again = useQuery({ queryKey: [...key, 'papers', 'againCount'], queryFn: ({ signal }) => listPapers({ status: 'resend', page: 1 }, signal), enabled: maySend });
+  const waiting = signOffs.data?.total ?? 0;
+  const month = months.data?.on ? months.data.months.filter((m) => m.state !== 'complete').at(-1) : undefined;
+  const kinds = month?.items.filter((i) => !isMonthItemDone(i)).map((i) => t(`papers.kind.${i.kind}`)) ?? [];
+  return (
+    <>
+      {waiting > 0 ? <Task text={t('signOffs.waiting', { count: waiting })} action={t('signOffs.open')} to="/sign-offs" /> : null}
+      {again.data && again.data.total > 0 ? <Task text={t('home.sendAgain', { count: again.data.total })} action={t('home.openPapers')} to="/(tabs)/papers" /> : null}
+      {month ? (
+        <Task text={`${t('papers.missing')}: ${periodText(month.period, language)}`} chip={kinds.join(', ')} action={t('home.openPapers')} to="/(tabs)/papers" />
+      ) : months.data?.accountant ? (
+        <Task text={months.data.on ? t('papers.allIn') : t('home.sendTo', { accountant: months.data.accountant })} action={t('papers.send')} to="/send" />
+      ) : null}
+    </>
+  );
+}
+
 const isOver = (amount: string) => compareMoney(amount, '0') > 0;
 
 function CompanyHome() {
   const { t, language } = useT();
   const key = useWorkspaceKey();
   const access = useAccess();
+  const router = useRouter();
+  const simple = hasPortalLook(access.can);
+  const mayScan = !simple && access.can('expenses.create') && access.can('expenses.view');
+  const mayRead = !simple && access.can('reports.view');
   const summary = useQuery({ queryKey: [...key, 'summary'], queryFn: ({ signal }) => businessSummary(signal) });
   const alerts = useQuery({ queryKey: [...key, 'alerts'], queryFn: ({ signal }) => businessAlerts(signal) });
-  const waiting = useQuery({ queryKey: [...key, 'review', 'waiting-count'], queryFn: ({ signal }) => listWaitingForMe(1, signal), enabled: access.canApprove });
+  const waiting = useQuery({ queryKey: [...key, 'review', 'waiting-count'], queryFn: ({ signal }) => listWaitingForMe(1, signal), enabled: access.canApprove && !simple });
   const overdue = (amount: string) => (isOver(amount) ? t('home.overdue', { amount: formatMoneyCompact(amount, language) }) : t('home.noOverdue'));
 
-  const refresh = () => void Promise.all([summary.refetch(), alerts.refetch(), ...(access.canApprove ? [waiting.refetch()] : [])]);
+  const refresh = () => void Promise.all([summary.refetch(), alerts.refetch(), ...(access.canApprove && !simple ? [waiting.refetch()] : [])]);
   const name = useSession((s) => s.user?.fullName ?? '');
   const workspace = useSession((s) => s.workspace?.name ?? '');
   const d = summary.data;
   const overdrawn = d?.cashBank && d.cashBank.total.side === 'cr' && isOver(d.cashBank.total.amount) ? ({ note: t('home.overdrawn'), noteTone: 'danger' } as const) : {};
   const due = alerts.data?.dueThisWeek?.payable;
   return (
-    <Screen inTabs title={t('home.hello', { name })} subtitle={workspace} onRefresh={refresh} refreshing={summary.isRefetching}>
+    <Screen inTabs title={t('home.hello', { name })} subtitle={workspace} action={<Bell />} onRefresh={refresh} refreshing={summary.isRefetching}>
+      <PhoneAlerts onlyOffer />
+      <ForAccountant />
       {waiting.data ? <Waiting count={waiting.data.total} late={0} /> : null}
       {summary.isPending ? (
         <Loading />
@@ -67,6 +116,8 @@ function CompanyHome() {
           {due && due.count > 0 ? <Figure label={t('home.dueThisWeek')} amount={due.amount} note={t('home.billCount', { count: due.count })} /> : null}
         </View>
       ) : null}
+      {mayRead ? <Button kind="secondary" label={t('reports.title')} onPress={() => router.navigate('/(tabs)/reports')} /> : null}
+      {mayScan ? <Button kind="secondary" label={t('home.scan')} onPress={() => router.push('/capture')} /> : null}
     </Screen>
   );
 }
@@ -77,9 +128,17 @@ function FirmHome() {
   const key = useWorkspaceKey();
   const name = useSession((s) => s.user?.fullName ?? '');
   const workspace = useSession((s) => s.workspace?.name ?? '');
+  const { can } = useAccess();
+  const seesPapers = can('portal.view');
+  const seesTasks = can('tasks.view');
+  const papers = useQuery({ queryKey: [...key, 'papers', 'newCount'], queryFn: ({ signal }) => listCustomerPapers({ status: 'new', search: '', page: 1 }, signal), enabled: seesPapers });
+  const tasks = useQuery({ queryKey: [...key, 'tasks', 'summary'], queryFn: ({ signal }) => taskSummary(signal), enabled: seesTasks });
   const queue = useQuery({ queryKey: [...key, 'review', 'summary'], queryFn: ({ signal }) => firmQueueSummary(signal) });
+  const refresh = () => void Promise.all([queue.refetch(), ...(seesPapers ? [papers.refetch()] : []), ...(seesTasks ? [tasks.refetch()] : [])]);
+  const newPapers = papers.data?.counts.new ?? 0;
   return (
-    <Screen inTabs title={t('home.hello', { name })} subtitle={workspace} onRefresh={() => void queue.refetch()} refreshing={queue.isRefetching}>
+    <Screen inTabs title={t('home.hello', { name })} subtitle={workspace} action={<Bell />} onRefresh={refresh} refreshing={queue.isRefetching}>
+      <PhoneAlerts onlyOffer />
       {queue.isPending ? (
         <Loading />
       ) : queue.isError ? (
@@ -87,7 +146,16 @@ function FirmHome() {
       ) : (
         <Waiting count={queue.data.submitted.count} late={queue.data.submitted.overSla} />
       )}
-      <Notice tone="info">{t('workspace.pickCompany')}</Notice>
+      {papers.data ? <Task text={newPapers > 0 ? t('home.newPapers', { count: newPapers }) : t('home.noPapers')} action={t('home.openPapers')} to={newPapers > 0 ? '/(tabs)/papers' : null} /> : null}
+      {tasks.data ? (
+        <Task
+          text={tasks.data.mine > 0 ? t('home.tasksMine', { count: tasks.data.mine }) : t('home.tasksNone')}
+          chip={tasks.data.overdue > 0 ? t('home.tasksLate', { count: tasks.data.overdue }) : null}
+          action={t('home.openTasks')}
+          to="/(tabs)/tasks"
+        />
+      ) : null}
+      <Button kind="secondary" label={t('home.customerReports')} onPress={() => router.push('/customers')} />
       <Button kind="secondary" label={t('workspace.choose')} onPress={() => router.push('/workspace')} />
     </Screen>
   );

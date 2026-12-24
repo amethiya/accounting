@@ -9,7 +9,7 @@ interface Lang {
 }
 
 const EXPORT_EN = 'Use Export for Excel or PDF after you confirm, or Print.';
-const EXPORT_HI = 'पुष्टि के बाद Excel या PDF के लिए Export, या Print दबाएँ।';
+const EXPORT_HI = 'पुष्टि के बाद Excel या PDF के लिए “एक्सपोर्ट”, या “प्रिंट” दबाएँ।';
 
 const en: Record<'stock_valuation' | 'low_stock', Lang> = {
   stock_valuation: {
@@ -52,11 +52,11 @@ const hi: Record<'stock_valuation' | 'low_stock', Lang> = {
     synonyms: ['स्टॉक मूल्यांकन', 'stock ki value', 'closing stock value', 'माल की कीमत'],
     guide: {
       steps: [
-        'Inventory खोलें, फिर Reports, फिर Valuation।',
-        'As of तारीख चुनें। चालू विधि (जैसे भारित औसत) ऊपर दिखती है।',
+        '“इन्वेंटरी” खोलें, फिर “रिपोर्ट”, फिर “मूल्यांकन”।',
+        '“इस तारीख तक” तारीख चुनें। चालू विधि (जैसे भारित औसत) ऊपर दिखती है।',
         'एक से ज़्यादा गोदाम हों तो गोदाम चुनें, या आइटम खोजें।',
         'कुल की पंक्ति देखें। यह उसी तारीख की बैलेंस शीट के क्लोज़िंग स्टॉक के बराबर है।',
-        'Cost missing का निशान बताता है कि लागत ज्ञात नहीं, इसलिए आखिरी लागत या शून्य लगी है।',
+        '“लागत नहीं” का निशान बताता है कि लागत ज्ञात नहीं, इसलिए आखिरी लागत या शून्य लगी है।',
         EXPORT_HI,
       ],
       tips: ['कीमतें सिर्फ़ खाते देख सकने वाले लोग देखते हैं।', 'बैलेंस शीट की क्लोज़िंग स्टॉक लाइन तारीख के साथ यहाँ खुलती है।'],
@@ -68,9 +68,9 @@ const hi: Record<'stock_valuation' | 'low_stock', Lang> = {
     synonyms: ['कम स्टॉक', 'stock khatam', 'low stock', 'reorder list'],
     guide: {
       steps: [
-        'Inventory खोलें, फिर Reports, फिर Low stock।',
+        '“इन्वेंटरी” खोलें, फिर “रिपोर्ट”, फिर “कम स्टॉक”।',
         'एक से ज़्यादा गोदाम हों तो गोदाम चुनें।',
-        'On hand, Reorder level और Shortfall पढ़ें। सबसे बड़ी कमी सबसे ऊपर है।',
+        '“हाथ में”, “दोबारा ऑर्डर का स्तर” और “कमी” पढ़ें। सबसे बड़ी कमी सबसे ऊपर है।',
         'किसी आइटम की हलचल देखने के लिए उसे दबाएँ।',
         EXPORT_HI,
       ],

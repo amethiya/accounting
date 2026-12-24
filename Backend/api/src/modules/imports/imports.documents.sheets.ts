@@ -51,6 +51,11 @@ const text = (s: string): string | null => (s === '' || s === '-' || /^(n\.?a\.?
 const cell = (raw: string, parse: (s: string) => Decimal | null): Cell => (raw === '' || raw === '-' ? null : (parse(raw) ?? 'unreadable'));
 /** The number in `18%`, `GST 18%` or `IGST @ 18`. */
 const percentCell = (raw: string): Cell => cell(raw, (s) => (/^(exempt|exempted|nil|nil rated|non gst|non-gst|zero)\b/i.test(s) ? parseAmount('0') : parseQuantity(/\d+(?:\.\d+)?/.exec(s)?.[0] ?? 'x')));
+/** A discount. Excel keeps 10% as 0.1; a `0.5%` that says so itself is half a percent. */
+const discountCell = (raw: string): Cell => {
+  const value = percentCell(raw);
+  return value !== null && value !== 'unreadable' && value.lt(1) && !raw.includes('%') ? value.times(100) : value;
+};
 
 function readRow(sheet: MappedSheet, row: string[], side: DocumentRow['side']): DocumentRow | null {
   const at = (field: string): string => sheet.at(row, field);
@@ -69,7 +74,7 @@ function readRow(sheet: MappedSheet, row: string[], side: DocumentRow['side']): 
     unit: text(at('unit')),
     quantity: cell(at('quantity'), parseQuantity),
     rate: cell(at('rate'), (s) => parseRate(s.replace(/₹|\brs\b\.?/gi, ''))),
-    discountPercent: percentCell(at('discountPercent')),
+    discountPercent: discountCell(at('discountPercent')),
     discount: money('discount'),
     taxable: money('taxable'),
     gstRate: percentCell(at('gstRate')),

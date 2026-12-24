@@ -30,7 +30,7 @@ export type StatementMappingSourceKind = z.infer<typeof statementMappingSourceKi
  * translates `statement:upload.warning.<CODE>`. Parser warnings stay free
  * text from Python and carry no code.
  */
-export const STATEMENT_WARNING_CODES = ['ACCOUNT_NUMBER_MISMATCH', 'REMEMBERED_MAPPING_IGNORED'] as const;
+export const STATEMENT_WARNING_CODES = ['ACCOUNT_NUMBER_MISMATCH', 'REMEMBERED_MAPPING_IGNORED', 'READ_BY_AI'] as const;
 export type StatementWarningCode = (typeof STATEMENT_WARNING_CODES)[number];
 
 /** Params per engine warning code. Last four digits only, never a full account number. */

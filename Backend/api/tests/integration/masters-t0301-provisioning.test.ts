@@ -91,7 +91,7 @@ describe('T-0301 AC 6 — POST /companies provisions defaults in the same transa
 
     const taxRates = await headers('/api/v1/masters/tax-rates');
     expect(taxRates.status).toBe(200);
-    expect(taxRates.body.total).toBe(10);
+    expect(taxRates.body.total).toBe(11);
 
     const expenseCategories = await headers('/api/v1/masters/expense-categories');
     expect(expenseCategories.status).toBe(200);
@@ -115,7 +115,7 @@ describe('T-0301 AC 6 — POST /companies provisions defaults in the same transa
       await client.query('BEGIN');
       await setSessionVars(client, { userId: partnerAdminUserId, scopeType: 'platform', companyId, partnerId: null, caFirmId: null });
       const counts = await mastersService.provisionCompanyDefaults(client, companyId, { userId: partnerAdminUserId });
-      expect(counts).toEqual({ ledgerGroups: 26, ledgers: PROVISIONED_LEDGERS, taxRates: 10, expenseCategories: 25 });
+      expect(counts).toEqual({ ledgerGroups: 26, ledgers: PROVISIONED_LEDGERS, taxRates: 11, expenseCategories: 25 });
       await client.query('COMMIT');
     } finally {
       client.release();
@@ -182,7 +182,7 @@ describe('T-0301 — FK-ordering regression (T-0210 shape): provisioning outside
       await client.query('BEGIN');
       await setSessionVars(client, { userId: partnerAdminUserId, scopeType: 'partner', companyId, partnerId, caFirmId: null });
       const counts = await mastersService.provisionCompanyDefaults(client, companyId, { userId: partnerAdminUserId });
-      expect(counts).toEqual({ ledgerGroups: 26, ledgers: PROVISIONED_LEDGERS, taxRates: 10, expenseCategories: 25 });
+      expect(counts).toEqual({ ledgerGroups: 26, ledgers: PROVISIONED_LEDGERS, taxRates: 11, expenseCategories: 25 });
       await client.query('COMMIT');
     } finally {
       client.release();
@@ -296,7 +296,7 @@ describe('T-0301 reviewer finding 6 — a case-only rename of a system row survi
       await client.query('BEGIN');
       await setSessionVars(client, { userId: partnerAdminUserId, scopeType: 'platform', companyId, partnerId: null, caFirmId: null });
       const counts = await mastersService.provisionCompanyDefaults(client, companyId, { userId: partnerAdminUserId });
-      expect(counts).toEqual({ ledgerGroups: 26, ledgers: PROVISIONED_LEDGERS, taxRates: 10, expenseCategories: 25 });
+      expect(counts).toEqual({ ledgerGroups: 26, ledgers: PROVISIONED_LEDGERS, taxRates: 11, expenseCategories: 25 });
       await client.query('COMMIT');
     } finally {
       client.release();

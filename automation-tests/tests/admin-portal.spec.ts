@@ -127,9 +127,16 @@ test.describe('Admin portal', () => {
     await expect(main(page)).toContainText('8 years');
   });
 
-  test('what people use', async ({ page }) => {
-    await page.goto('/usage');
-    // On a new copy of the app there may be nothing to count yet.
-    await expect(main(page).getByRole('region', { name: 'At a glance' }).or(main(page).getByText('Counting has only just started'))).toBeVisible();
+  test('what people use', async ({ page, setup, owner }) => {
+    test.setTimeout(120_000);
+    const company = new TestCompany();
+    await company.create(setup, owner.id, {});
+    await company.customer('Counted Customer');
+    // The server saves its counts every 30 seconds.
+    await expect(async () => {
+      await page.goto('/usage');
+      await main(page).getByRole('radio', { name: 'Everyone' }).click();
+      await expect(main(page).getByRole('region', { name: 'At a glance' })).toBeVisible({ timeout: 3_000 });
+    }).toPass({ timeout: 90_000 });
   });
 });

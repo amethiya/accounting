@@ -169,3 +169,9 @@ export const updateNotificationPreferencesBody = z
   })
   .strict();
 export type UpdateNotificationPreferencesBody = z.infer<typeof updateNotificationPreferencesBody>;
+
+/** T-6102: the phone app gives its push address after sign-in. It belongs to that session and ends with it. */
+export const phoneBody = z
+  .object({ token: z.string().regex(/^ExponentPushToken\[[^\]\s]{1,180}\]$/), platform: z.enum(['android', 'ios']), locale: z.enum(['en', 'hi']) })
+  .strict();
+export type PhoneBody = z.infer<typeof phoneBody>;

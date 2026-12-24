@@ -1,12 +1,13 @@
 import type { ReviewFieldKind } from '@books/shared';
 
 import { enumText, noGstText, yesNo } from '../i18n';
-import { formatDate, formatMoney, formatQuantity } from '../webShared';
+import { formatDate } from './dates';
+import { formatMoney, formatQuantity } from './money';
 
 const BANKING = { docType: 'bankingDocType', instrument: 'bankingInstrument', effect: 'bankingAllocationEffect' };
 const STOCK = { reason: 'stockAdjustmentReason', direction: 'stockDirection' };
 
-/** Which `enums` list names a field's value, per document type. A test keeps this equal to the web's `snapshotEnums.ts`. */
+/** Which `enums` list names a field's value, per document type. */
 export const SNAPSHOT_ENUMS: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   manual_voucher: { type: 'voucherType' },
   stock_transfer: STOCK,

@@ -6,12 +6,13 @@ import { Switch, View } from 'react-native';
 import { listDocuments, partyOf, shownStatus, statusEnum, statusTone } from '../../features/documents/kinds';
 import type { DocumentKind } from '../../features/documents/kinds';
 import { enumText, useT } from '../../shared/i18n';
+import { formatDate } from '../../shared/lib/dates';
+import { formatMoney } from '../../shared/lib/money';
 import { useDebounced } from '../../shared/lib/useDebounced';
 import { useSession } from '../../shared/session/store';
 import { useAccess, useWorkspaceKey } from '../../shared/session/useAccess';
 import { useTheme } from '../../shared/theme';
 import { Button, Chip, Empty, Failed, Field, ListRow, Loading, Screen, Segments, Txt } from '../../shared/ui';
-import { formatDate, formatMoney } from '../../shared/webShared';
 
 function DocumentList({ kind }: { kind: DocumentKind }) {
   const { t } = useT();

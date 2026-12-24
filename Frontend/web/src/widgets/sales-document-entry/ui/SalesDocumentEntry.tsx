@@ -27,7 +27,7 @@ import {
   validateInvoice,
   validateTemplate,
 } from '../../../entities/sales-document/index.js';
-import type { FormErrors, SalesAgentOption, SalesCustomerOption, SalesItemOption, SalesLineState, SalesTemplateHandle, SalesTemplateSeed } from '../../../entities/sales-document/index.js';
+import type { FormErrors, SalesAgentOption, SalesCustomerOption, SalesItemOption, SalesLineState, SalesSuggestion, SalesTemplateHandle, SalesTemplateSeed } from '../../../entities/sales-document/index.js';
 import { QuantityCell, useAvailability } from '../../../entities/stock/index.js';
 import { IssueSalesDocumentDialog } from '../../../features/issue-sales-document/index.js';
 import { LotPicker } from '../../../features/pick-lots/index.js';
@@ -83,6 +83,8 @@ export interface SalesDocumentEntryProps {
   /** False when the document already has a review item or direct posting is not allowed: Save draft only. Defaults to true. */
   directActionsAllowed?: boolean | undefined;
   doc?: SalesDocumentDetail | undefined;
+  /** `create`: values to start from, such as what AI help understood from a sentence. The person checks and saves them. */
+  suggestion?: SalesSuggestion | undefined;
   /** `template` mode: the saved template's values to start from (a recurring profile being edited). */
   templateSeed?: SalesTemplateSeed | undefined;
   /** `template` mode: filled with the functions the host calls to read the template and show server problems. */
@@ -118,6 +120,7 @@ export function SalesDocumentEntry({
   mode,
   companyId,
   doc,
+  suggestion,
   templateSeed,
   templateHandle,
   templateReadOnly = false,
@@ -166,16 +169,16 @@ export function SalesDocumentEntry({
 
   // ------------------------------------------------------------------ form state
   const [customer, setCustomer] = useState<SalesCustomerOption | null>(
-    doc ? { id: doc.customer.id, name: doc.customer.name, gstin: doc.customerSnapshot.gstin, stateCode: doc.customerSnapshot.stateCode, creditDays: null } : (templateSeed?.customer ?? null),
+    doc ? { id: doc.customer.id, name: doc.customer.name, gstin: doc.customerSnapshot.gstin, stateCode: doc.customerSnapshot.stateCode, creditDays: null } : (templateSeed?.customer ?? suggestion?.customer ?? null),
   );
-  const [date, setDate] = useState(doc?.date ?? todayIso());
+  const [date, setDate] = useState(doc?.date ?? (suggestion?.date || todayIso()));
   const [dueDate, setDueDate] = useState(doc?.dueDate ?? '');
   const [validUntil, setValidUntil] = useState(doc?.validUntil ?? '');
   const [dueTouched, setDueTouched] = useState(Boolean(doc?.dueDate));
-  const [placeOfSupply, setPlaceOfSupply] = useState(doc?.placeOfSupply ?? templateSeed?.placeOfSupply ?? '');
+  const [placeOfSupply, setPlaceOfSupply] = useState(doc?.placeOfSupply ?? templateSeed?.placeOfSupply ?? suggestion?.customer?.stateCode ?? '');
   const [posTouched, setPosTouched] = useState(Boolean(doc ?? templateSeed));
-  const [pricesIncludeTax, setPricesIncludeTax] = useState(doc?.pricesIncludeTax ?? templateSeed?.pricesIncludeTax ?? false);
-  const [includeTouched, setIncludeTouched] = useState(Boolean(doc ?? templateSeed));
+  const [pricesIncludeTax, setPricesIncludeTax] = useState(doc?.pricesIncludeTax ?? templateSeed?.pricesIncludeTax ?? suggestion?.pricesIncludeTax ?? false);
+  const [includeTouched, setIncludeTouched] = useState(Boolean(doc ?? templateSeed ?? suggestion));
   const [shipName, setShipName] = useState(doc?.shipTo?.name ?? templateSeed?.shipName ?? '');
   const [shipAddress, setShipAddress] = useState(doc?.shipTo?.address ?? templateSeed?.shipAddress ?? '');
   const [shipState, setShipState] = useState(doc?.shipTo?.stateCode ?? templateSeed?.shipState ?? '');
@@ -190,7 +193,7 @@ export function SalesDocumentEntry({
   const [agent, setAgent] = useState<SalesAgentOption | null>(doc?.agent ?? null);
   const [dueDays, setDueDays] = useState(templateSeed?.dueDays ?? '');
   const [moreOpen, setMoreOpen] = useState(false);
-  const [lines, setLines] = useState<SalesLineState[]>(() => (doc ? linesFromDetail(doc) : templateSeed && templateSeed.lines.length > 0 ? templateSeed.lines : [newSalesLine()]));
+  const [lines, setLines] = useState<SalesLineState[]>(() => (doc ? linesFromDetail(doc) : templateSeed && templateSeed.lines.length > 0 ? templateSeed.lines : suggestion && suggestion.lines.length > 0 ? suggestion.lines : [newSalesLine()]));
   const [errors, setErrors] = useState<FormErrors>({});
   const [banner, setBanner] = useState<string | null>(null);
   const [stale, setStale] = useState(false);
@@ -263,13 +266,15 @@ export function SalesDocumentEntry({
       return;
     }
     // The item fills what it knows: HSN/SAC, GST rate and (where the caller may see rates) the sale rate.
+    // On a line that AI help read from a paper, the paper's rate and GST stay.
+    const read = lines[row]?.readAs ? lines[row] : undefined;
     setLine(row, {
       item,
       lots: [],
       hsnCode: item.hsnCode ?? '',
-      taxRateId: item.taxRateId ?? '',
+      taxRateId: read?.taxRateId || (item.taxRateId ?? ''),
       // A zero sale rate means none was set on the item, so the rate stays blank for the user to type.
-      ...(item.saleRate && /[1-9]/.test(item.saleRate) ? { rate: trimDecimal(item.saleRate, 2) } : {}),
+      ...(!read?.rate && item.saleRate && /[1-9]/.test(item.saleRate) ? { rate: trimDecimal(item.saleRate, 2) } : {}),
     });
     focusCell(row, 'quantity');
   };
@@ -805,6 +810,7 @@ export function SalesDocumentEntry({
                       aria-invalid={Boolean(itemError)}
                     />
                     {itemError ? <span className="text-xs text-danger">{itemError}</span> : null}
+                    {line.readAs ? <span className="break-words text-xs text-text-muted">{t('sales:entry.grid.readAs', { text: line.readAs })}</span> : null}
                     {showAvailable && line.item ? (
                       <span className="text-xs text-text-muted" data-testid={`available-${row}`}>
                         {t('sales:entry.available')} {available !== undefined ? <QuantityCell value={available} unit={line.item.unit} /> : '…'}

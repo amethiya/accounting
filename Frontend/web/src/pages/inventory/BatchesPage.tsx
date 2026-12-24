@@ -13,6 +13,7 @@ import { formatDate } from '../../shared/lib/dates.js';
 import { absMoney, formatQuantity } from '../../shared/lib/money.js';
 import {
   Alert,
+  ApiErrorState,
   Button,
   Can,
   Dialog,
@@ -109,15 +110,22 @@ function WithoutBatch({ toolbarStart }: { toolbarStart: ReactNode }) {
   return (
     <div className="flex flex-col gap-4">
       <p className="text-sm text-text-muted">{t('inventory:batches.withoutBody')}</p>
-      <PlainTable<WithoutLotRow>
-        tableId="inventory.batches.without"
-        toolbarStart={toolbarStart}
-        rows={query.data?.rows ?? []}
-        loading={query.isLoading}
-        getRowId={(r) => `${r.item.id}${r.godown.id}`}
-        emptyTitle={t('inventory:batches.withoutEmpty')}
-        columns={columns}
-      />
+      {query.isError ? (
+        <>
+          {toolbarStart}
+          <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('inventory:nav.batches')} />
+        </>
+      ) : (
+        <PlainTable<WithoutLotRow>
+          tableId="inventory.batches.without"
+          toolbarStart={toolbarStart}
+          rows={query.data?.rows ?? []}
+          loading={query.isLoading}
+          getRowId={(r) => `${r.item.id}${r.godown.id}`}
+          emptyTitle={t('inventory:batches.withoutEmpty')}
+          columns={columns}
+        />
+      )}
       {picked ? <AssignDialog row={picked} onClose={() => setPicked(null)} /> : null}
     </div>
   );

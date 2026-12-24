@@ -1,4 +1,5 @@
 import { accountingEntries } from './accounting.js';
+import { aiEntries } from './ai.js';
 import { bankingEntries } from './banking.js';
 import { booksTransferEntries } from './books-transfer.js';
 import { expensesEntries } from './expenses.js';
@@ -54,6 +55,7 @@ export const WEB_FEATURES: FeatureEntry[] = [
   ...manufacturingEntries,
   ...posEntries,
   ...multicurrencyEntries,
+  ...aiEntries,
   ...helpEntries,
 ];
 

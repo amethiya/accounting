@@ -3,19 +3,26 @@ import { getLocales } from 'expo-localization';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
+import type { ReactNode } from 'react';
 import { AppState, Platform, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { PushTaps } from '../features/alerts/PushTaps';
 import { ApiError } from '../shared/api/client';
 import { refreshBrand } from '../shared/brand/store';
 import { isTestBuild, savedServer, saveServer } from '../shared/config';
 import { initI18n, useT } from '../shared/i18n';
+import { clearFiles } from '../shared/lib/files';
+import { startLock, useLock } from '../shared/phone/lock';
+import { clearShownAlerts, pushIsPossible } from '../shared/phone/push';
 import { resumeSession } from '../shared/session/start';
+import { preferences } from '../shared/session/storage';
 import { useSession } from '../shared/session/store';
 import { useTheme } from '../shared/theme';
 import { Button, Empty, Field, Loading, Screen } from '../shared/ui';
+import { LockScreen } from '../shared/ui/LockScreen';
 
-initI18n(getLocales()[0]?.languageCode);
+initI18n(preferences.read('language') ?? getLocales()[0]?.languageCode);
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -30,6 +37,10 @@ const queryClient = new QueryClient({
 // Nothing one person loaded may be left for the next one on the same phone.
 useSession.subscribe((state, before) => {
   if (state.epoch !== before.epoch) queryClient.clear();
+  if (before.user && !state.user) {
+    clearFiles();
+    clearShownAlerts();
+  }
 });
 
 function Offline() {
@@ -82,6 +93,16 @@ function Navigator() {
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="approval/[id]" />
         <Stack.Screen name="document/[kind]/[id]" />
+        <Stack.Screen name="alerts" />
+        <Stack.Screen name="capture" />
+        <Stack.Screen name="send" />
+        <Stack.Screen name="paper/[id]" />
+        <Stack.Screen name="sign-offs" />
+        <Stack.Screen name="sign-off/[id]" />
+        <Stack.Screen name="report/[key]" />
+        <Stack.Screen name="customers" />
+        <Stack.Screen name="customer/[id]" />
+        <Stack.Screen name="task/[id]" />
       </Stack.Protected>
       <Stack.Protected guard={signedIn}>
         <Stack.Screen name="workspace" />
@@ -92,6 +113,23 @@ function Navigator() {
     </Stack>
   );
 }
+
+/** The lock lies over the screens, so a half-typed note is still there after unlocking. */
+function LockGate({ children }: { children: ReactNode }) {
+  const hasSession = useSession((s) => s.user !== null);
+  const isLocked = useLock((s) => s.locked);
+  const locked = isLocked && hasSession;
+  return (
+    <>
+      <View style={{ flex: 1 }} accessibilityElementsHidden={locked} importantForAccessibility={locked ? 'no-hide-descendants' : 'auto'}>
+        {children}
+      </View>
+      {locked ? <LockScreen /> : null}
+    </>
+  );
+}
+
+startLock();
 
 export default function RootLayout() {
   useEffect(() => {
@@ -106,7 +144,10 @@ export default function RootLayout() {
       <SafeAreaProvider>
         <StatusBar style="auto" />
         <BrandSync />
-        <Navigator />
+        {pushIsPossible ? <PushTaps /> : null}
+        <LockGate>
+          <Navigator />
+        </LockGate>
       </SafeAreaProvider>
     </QueryClientProvider>
   );

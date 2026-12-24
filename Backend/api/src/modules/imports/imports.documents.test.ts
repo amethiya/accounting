@@ -188,6 +188,29 @@ B6,01/07/2025,,,Sheet,7208,1,100,100,9,9,118,`, {
     expect(codes(p, 4)).toContain('BILL_ENTERED');
     expect(codes(p, 5)).toContain('PARTY_MISSING');
   });
+
+  it('does not read an empty tax under reverse charge as 0%: it takes the rate of the item, or asks', async () => {
+    const items: DocumentContext['items'] = [{ id: 'i1', name: 'Legal fees', code: null, hsn: '998211', isService: true, taxRateId: 'r18', active: true }];
+    const p = await plan(`
+Supplier Invoice No,Date,Supplier Name,Supplier GSTIN,Item,HSN,Taxable Value,CGST,SGST,IGST,Total,Reverse Charge
+L1,01/07/2025,Law House,27AAACR5055K1ZO,Legal fees,998211,1000,,,,1000,Y
+L2,01/07/2025,Law House,27AAACR5055K1ZO,Legal fees,998211,1000,0,0,0,1000,Y
+L3,01/07/2025,Law House,27AAACR5055K1ZO,Guard,998525,1000,,,,1000,Y`, { items }, 'purchases.csv');
+    for (const i of [0, 1]) {
+      expect(doc(p, i).lines[0]).toMatchObject({ taxRateId: 'r18', gstRate: '18.0000', reverseCharge: true });
+      expect(docs(p)[i]!.amount).toBe('1000.00');
+    }
+    expect(codes(p, 2)).toContain('TAX_RATE_MISSING');
+  });
+
+  it('reads a discount as it is written: 0.1 is 10%, 0.5% is half a percent', async () => {
+    const p = await plan(`
+Date,Bill No,Customer,Item,HSN,Qty,Rate,Discount %,GST Rate
+01/07/2025,1,A,Pen,9608,1,1000,0.1,18
+01/07/2025,2,A,Pen,9608,1,1000,0.5%,18
+01/07/2025,3,A,Pen,9608,1,1000,10%,18`);
+    expect(docs(p).map((_, i) => doc(p, i).lines[0]!.taxable)).toEqual(['900.00', '995.00', '900.00']);
+  });
 });
 
 describe('the figures behind a line', () => {

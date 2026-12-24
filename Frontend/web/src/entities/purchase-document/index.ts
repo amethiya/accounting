@@ -5,6 +5,7 @@ export * from './model/form.js';
 export * from './model/issueText.js';
 export * from './model/paths.js';
 export * from './model/queries.js';
+export * from './model/suggestion.js';
 export * from './ui/DocumentNumber.js';
 export * from './ui/ItcChip.js';
 export * from './ui/PurchaseIssuesBanner.js';

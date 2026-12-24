@@ -86,6 +86,8 @@ export const userSessions = pgTable(
      */
     previousRefreshTokenHash: text('previous_refresh_token_hash'),
     refreshRotatedAt: timestamp('refresh_rotated_at', { withTimezone: true }),
+    /** `web` or `phone`: one live session of each. */
+    client: text('client').notNull().default('web').$type<'web' | 'phone'>(),
     deviceLabel: text('device_label'),
     userAgent: text('user_agent'),
     ipAddress: inet('ip_address'),

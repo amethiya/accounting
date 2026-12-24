@@ -231,6 +231,7 @@ const CaBalanceSheetPage = page(loadReports, 'CaBalanceSheetPage');
 const CashFlowPage = page(loadReports, 'CashFlowPage');
 const AccountingLayout = page(loadAccounting, 'AccountingLayout');
 const AccountingSettingsPage = page(loadAccounting, 'AccountingSettingsPage');
+const BooksCheckPage = page(loadAccounting, 'BooksCheckPage');
 const DayBookPage = page(loadAccounting, 'DayBookPage');
 const AccountingLedgersPage = page(loadAccounting, 'LedgersPage');
 const LedgerStatementPage = page(loadAccounting, 'LedgerStatementPage');
@@ -724,6 +725,14 @@ const router = createBrowserRouter([
                 element: (
                   <RequirePermission permission="reports.view" allOf={PROFIT_FIGURE_KEYS}>
                     <TrialBalancePage />
+                  </RequirePermission>
+                ),
+              },
+              {
+                path: 'books-check',
+                element: (
+                  <RequirePermission permission="reports.view">
+                    <BooksCheckPage />
                   </RequirePermission>
                 ),
               },

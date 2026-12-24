@@ -6,6 +6,7 @@ export * from './model/issueText.js';
 export * from './model/paths.js';
 export * from './model/queries.js';
 export * from './model/recurring.js';
+export * from './model/suggestion.js';
 export * from './ui/DocumentNumber.js';
 export * from './ui/DocumentSummaryCard.js';
 export * from './ui/SalesCustomerCombobox.js';

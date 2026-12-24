@@ -1,6 +1,7 @@
 import { Boxes, Plus } from 'lucide-react';
 import { Link, Navigate, Outlet, useLocation, useSearchParams } from 'react-router-dom';
 
+import { useDocumentDefaults } from '../../entities/company-settings/index.js';
 import { useInventorySummary } from '../../entities/stock/index.js';
 import { useBatchesOn } from '../../features/pick-lots/index.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
@@ -31,6 +32,7 @@ export function InventoryLayout() {
   const [params] = useSearchParams();
   const summary = useInventorySummary();
   const batchesOn = useBatchesOn();
+  const switchesKnown = useDocumentDefaults().data !== undefined;
   const canEditSettings = usePermission('settings.edit');
   const canSeeValues = usePermission('accounting.view');
 
@@ -77,6 +79,9 @@ export function InventoryLayout() {
   if ((pathname.startsWith('/inventory/godowns') || pathname.startsWith('/inventory/transfers')) && summary.data && !multiGodown) {
     return <Navigate to="/inventory/stock" replace />;
   }
+
+  // The same for Batches, which the server refuses while batches are off.
+  if (pathname.startsWith('/inventory/batches') && switchesKnown && !batchesOn) return <Navigate to="/inventory/stock" replace />;
 
   // A document's own page draws its own title band.
   if (/^\/inventory\/(adjustments|transfers)\/./.test(pathname)) return <Outlet />;

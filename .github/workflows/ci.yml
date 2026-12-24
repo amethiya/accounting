@@ -1,0 +1,97 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [develop]
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  code:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm i18n:check
+
+  front-end-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm -r --filter '!@books/backend' test
+
+  # The API tests sign in as the demo users, so they need a real database and Redis with the demo data.
+  # Four parts run side by side, each with its own.
+  # Ubuntu 24.04 has PostgreSQL 16 tools, like our server. Newer tools cannot restore a backup into version 16.
+  api-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4]
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: books
+          POSTGRES_PASSWORD: books
+          POSTGRES_DB: bookserp
+        ports: ['5433:5432']
+        options: --health-cmd "pg_isready -U books -d bookserp" --health-interval 5s --health-timeout 5s --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports: ['6380:6379']
+        options: --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - name: Fill the test database
+        run: pnpm db:migrate && pnpm db:seed
+        # Throwaway values for this run only; they open nothing.
+        env:
+          DATABASE_URL: postgresql://books_app:books_app@localhost:5433/bookserp
+          DATABASE_MIGRATION_URL: postgresql://books:books@localhost:5433/bookserp
+          REDIS_URL: redis://localhost:6380
+          JWT_SECRET: ci-only
+          JWT_REFRESH_SECRET: ci-only-too
+          FILE_STORAGE_PATH: ./storage-test
+          PARSER_SERVICE_URL: http://127.0.0.1:1
+          DEFAULT_BRAND: default
+          MAIL_FROM: no-reply@books.test
+          WEB_APP_URL: http://localhost:5173
+      # GitHub's machines are slower than a laptop, so a test gets 20 seconds instead of 5.
+      - run: pnpm --filter @books/backend exec vitest run --shard=${{ matrix.part }}/4 --testTimeout=20000
+
+  # One name to require in the branch rules.
+  checks:
+    if: always()
+    needs: [code, front-end-tests, api-tests]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Everything above passed
+        run: test "$RESULTS" = "success success success"
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}

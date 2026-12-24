@@ -25,12 +25,25 @@ jest.mock('expo-image-picker', () => ({
   getPendingResultAsync: () => Promise.resolve(null),
   launchImageLibraryAsync: () => Promise.resolve({ canceled: false, assets: [{ uri: 'file:///bill-photo.jpg', width: 1, height: 1 }] }),
 }));
+jest.mock('expo-intent-launcher', () => ({ startActivityAsync: () => Promise.resolve({}) }));
 jest.mock('expo-file-system', () => ({
   Paths: { cache: 'file:///cache' },
+  Directory: class {
+    exists = false;
+    uri: string;
+    constructor(...parts: string[]) {
+      this.uri = parts.join('/');
+    }
+    create() {}
+    toString() {
+      return this.uri;
+    }
+  },
   File: class {
     uri: string;
     name: string;
     type = 'image/jpeg';
+    size = 700;
     constructor(...parts: string[]) {
       this.uri = parts.join('/');
       this.name = this.uri.split('/').at(-1) ?? '';
@@ -38,7 +51,7 @@ jest.mock('expo-file-system', () => ({
     create() {}
     write(bytes: Uint8Array) {
       // Sharing.shareAsync below only gets the address, so check the file's contents here.
-      if (Buffer.from(bytes).subarray(0, 5).toString() !== '%PDF-') throw new Error('not a PDF');
+      if (this.uri.endsWith('.pdf') && Buffer.from(bytes).subarray(0, 5).toString() !== '%PDF-') throw new Error('not a PDF');
       return Promise.resolve();
     }
     bytes() {
@@ -90,11 +103,15 @@ async function open() {
   jest.useRealTimers();
 }
 
-async function signIn(slug: string, pick?: string) {
+async function typeLogin(login: string, password: string) {
   await open();
-  await fireEvent.changeText(await screen.findByLabelText('Email', {}, WAIT), `demo-${slug}@demo.booksERP.test`);
-  await fireEvent.changeText(screen.getByLabelText('Password'), 'Demo@12345');
+  await fireEvent.changeText(await screen.findByLabelText('Email or mobile number', {}, WAIT), login);
+  await fireEvent.changeText(screen.getByLabelText('Password'), password);
   await fireEvent.press(screen.getByRole('button', { name: 'Sign in' }));
+}
+const demoEmail = (slug: string) => `demo-${slug}@demo.booksERP.test`;
+async function signIn(slug: string, pick?: string) {
+  await typeLogin(demoEmail(slug), 'Demo@12345');
   if (pick) await fireEvent.press(await screen.findByRole('button', { name: new RegExp(pick) }, WAIT));
   await screen.findByText(/^Hello, /, {}, WAIT);
 }
@@ -112,7 +129,7 @@ live('phone app', () => {
 
   it('refuses a wrong password in plain words', async () => {
     await open();
-    await fireEvent.changeText(await screen.findByLabelText('Email', {}, WAIT), 'demo-business-owner@demo.booksERP.test');
+    await fireEvent.changeText(await screen.findByLabelText('Email or mobile number', {}, WAIT), 'demo-business-owner@demo.booksERP.test');
     await fireEvent.changeText(screen.getByLabelText('Password'), 'nope-nope-nope');
     await fireEvent.press(screen.getByRole('button', { name: 'Sign in' }));
     expect(await screen.findByText('Incorrect email or password.', {}, WAIT)).toBeTruthy();
@@ -156,7 +173,7 @@ live('phone app', () => {
 
   it('uploads a photo of a bill', async () => {
     await signIn('business-owner');
-    await openTab('Add bill');
+    await fireEvent.press(await screen.findByRole('button', { name: 'Scan a bill for an expense' }, WAIT));
     await fireEvent.press(await screen.findByRole('button', { name: 'Choose a photo' }, WAIT));
     expect(await screen.findByText("Bill added. We're reading it now.", {}, WAIT)).toBeTruthy();
     expect((await screen.findAllByText(/bill-photo\.jpg/, {}, WAIT)).length).toBeGreaterThan(0);
@@ -192,10 +209,108 @@ live('phone app', () => {
     await fireEvent.press(await screen.findByRole('button', { name: /Demo Company B/ }, WAIT));
     expect(await screen.findByText('Demo Company B', {}, WAIT)).toBeTruthy();
     // An auditor there: they may look, but not add bills.
-    await waitFor(() => expect(screen.queryAllByText('Add bill')).toHaveLength(0), WAIT);
+    await waitFor(() => expect(screen.queryAllByText('Scan a bill for an expense')).toHaveLength(0), WAIT);
     await openTab('Account');
     await fireEvent.press(await screen.findByRole('button', { name: 'Sign out' }));
     await fireEvent.press((await screen.findAllByRole('button', { name: 'Sign out' }))[1]!);
     expect(await screen.findByLabelText('Password', {}, WAIT)).toBeTruthy();
+  });
+
+  describe('an accountant and a customer', () => {
+    const mobile = '9876501234';
+    const password = 'my-own-password-1';
+    let starting = '';
+
+    /** On the website: the accountant gives the customer a login and sends the year's figures. */
+    beforeAll(async () => {
+      const call = async <T,>(path: string, headers: Record<string, string>, body?: object): Promise<T> => {
+        const reply = await fetch(`${API}${path}`, { method: body ? 'POST' : 'GET', headers: { 'Content-Type': 'application/json', ...headers }, ...(body ? { body: JSON.stringify(body) } : {}) });
+        if (!reply.ok) throw new Error(`${path}: ${await reply.text()}`);
+        return JSON.parse(await reply.text()) as T;
+      };
+      const { accessToken } = await call<{ accessToken: string }>('/auth/login', {}, { email: demoEmail('ca-owner'), password: 'Demo@12345' });
+      const auth = { Authorization: `Bearer ${accessToken}` };
+      const scopes = await call<{ data: { scopeType: string; scopeId: string }[] }>('/me/scopes', auth);
+      const firm = { ...auth, 'X-Scope': `ca_firm:${scopes.data.find((s) => s.scopeType === 'ca_firm')?.scopeId}` };
+      const companies = await call<{ data: { id: string; name: string }[] }>('/companies', auth);
+      const company = companies.data.find((c) => c.name === 'Demo Company A')!;
+      starting = (await call<{ password: string }>(`/practice/portal/customers/${company.id}/logins`, firm, { fullName: 'Asha Patel', loginId: mobile })).password;
+      const books = { ...auth, 'X-Company-Id': company.id };
+      const { years } = await call<{ years: { period: string }[] }>('/sign-offs/choices', books);
+      await call('/sign-offs', books, { kind: 'year_accounts', period: years[0]!.period });
+    });
+
+    it('lets a new customer choose a password and approve the figures', async () => {
+      await typeLogin(mobile, starting);
+      await fireEvent.changeText(await screen.findByLabelText('Choose your own password', {}, WAIT), password);
+      await fireEvent.changeText(screen.getByLabelText('Type the new password again'), password);
+      await fireEvent.press(screen.getByRole('button', { name: 'Sign in' }));
+      await screen.findByText(/^Hello, Asha/, {}, WAIT);
+      await fireEvent.press(await screen.findByRole('button', { name: 'Read and approve' }, WAIT));
+      await fireEvent.press(await screen.findByRole('button', { name: /^Accounts of/ }, WAIT));
+      expect(await screen.findByText('What you earned', {}, WAIT)).toBeTruthy();
+      const approve = screen.getByRole('button', { name: 'Approve these figures' });
+      expect(approve).toBeDisabled();
+      await fireEvent.press(screen.getByRole('checkbox'));
+      await fireEvent.press(approve);
+      expect(await screen.findByText('Approved. Your accountant is told.', {}, WAIT)).toBeTruthy();
+    });
+
+    it('lets a customer send a paper and read a report', async () => {
+      await typeLogin(mobile, password);
+      await openTab('Papers');
+      await fireEvent.press(await screen.findByRole('button', { name: 'Send papers' }, WAIT));
+      await fireEvent.press(await screen.findByRole('radio', { name: 'Purchase bills' }, WAIT));
+      await fireEvent.press(screen.getByRole('button', { name: 'Choose photos' }));
+      await fireEvent.press(await screen.findByRole('button', { name: 'Send 1 file' }, WAIT));
+      expect(await screen.findByText('1 file sent', {}, WAIT)).toBeTruthy();
+      await fireEvent.press(screen.getAllByRole('button', { name: 'Back' }).at(-1)!);
+      expect(await screen.findByRole('button', { name: /^Purchase bills, .*Photo .* 1\.jpg/s }, WAIT)).toBeTruthy();
+      await openTab('Reports');
+      await fireEvent.press(await screen.findByRole('button', { name: /^Profit and loss/ }, WAIT));
+      expect(await screen.findByRole('button', { name: 'Share PDF' }, WAIT)).toBeTruthy();
+      expect(await screen.findByText('Gross profit b/f', {}, WAIT)).toBeTruthy();
+    });
+
+    it('lets the accountant work through the papers', async () => {
+      await signIn('ca-owner');
+      await fireEvent.press(await screen.findByRole('button', { name: 'Open papers' }, WAIT));
+      await fireEvent.press((await screen.findAllByRole('button', { name: /^Demo Company A, Purchase bills/ }, WAIT))[0]!);
+      await fireEvent.press(await screen.findByRole('button', { name: 'Ask to send again' }, WAIT));
+      await fireEvent.press(await screen.findByRole('radio', { name: /not clear/ }));
+      await fireEvent.press(screen.getByRole('button', { name: 'Ask again' }));
+      expect(await screen.findByText('Your customer is asked to send it again', {}, WAIT)).toBeTruthy();
+    });
+
+    it("reads a customer's report and shares it", async () => {
+      mockShare.mockClear();
+      await signIn('ca-owner');
+      await fireEvent.press(await screen.findByRole('button', { name: 'Reports for a customer' }, WAIT));
+      await fireEvent.press((await screen.findAllByRole('button', { name: /^Demo Company A/ }, WAIT)).at(-1)!);
+      await fireEvent.press(await screen.findByRole('button', { name: /^Receivables/ }, WAIT));
+      await fireEvent.press(await screen.findByRole('button', { name: /^Sharma Traders/ }, WAIT));
+      expect(screen.getAllByText('GSTIN').length).toBeGreaterThan(0);
+      await fireEvent.press(screen.getByRole('button', { name: 'Share PDF' }));
+      await waitFor(() => expect(mockShare).toHaveBeenCalledTimes(1), { timeout: 30_000 });
+    });
+
+    it('adds a task and finishes it', async () => {
+      await signIn('ca-owner');
+      await openTab('Tasks');
+      await fireEvent.press(await screen.findByRole('button', { name: 'Add a task' }, WAIT));
+      await fireEvent.changeText(await screen.findByLabelText('What has to be done'), 'Call Asha about the bank');
+      await fireEvent.press(screen.getAllByRole('button', { name: 'Add a task' }).at(-1)!);
+      expect(await screen.findByText('Task added', {}, WAIT)).toBeTruthy();
+      await fireEvent.press(await screen.findByRole('button', { name: /^Call Asha about the bank/ }, WAIT));
+      await fireEvent.press(await screen.findByRole('button', { name: 'Mark done' }, WAIT));
+      expect(await screen.findByRole('button', { name: 'Reopen' }, WAIT)).toBeTruthy();
+    });
+
+    it('opens what an alert is about', async () => {
+      await signIn('ca-manager');
+      await fireEvent.press(await screen.findByRole('button', { name: /^Alerts, \d+ new/ }, WAIT));
+      await fireEvent.press((await screen.findAllByRole('button', { name: /^Approved by your customer: Accounts of the year/ }, WAIT))[0]!);
+      expect(await screen.findByText(/^Approved by Asha Patel on/, {}, WAIT)).toBeTruthy();
+    });
   });
 });

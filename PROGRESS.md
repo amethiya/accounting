@@ -31,12 +31,13 @@ Full history: `docs/progress-history.md` · Ticket-level events: `docs/build-log
 - M14 Batches, expiry dates and serial numbers, T-5801, and M36 Job work, T-5802: built with tests 2026-12-23 (migrations 0098, 0099), not looked at in a browser, awaiting review.
 - M15 and M12, T-5701 to T-5703: sales and purchases from Excel, online shop sales, draft bills from GSTR-2B; built with tests 2026-12-23 (migrations 0086, 0087), tried in a browser, awaiting review. Waiting for real files from the shops.
 - M9, M12, M18, M19 Tools for accounting firms, T-5801 to T-5804: balance sheet in ICAI's layout, monthly fees with one-press billing, yearly GST return tracker, steps and comments on tasks; built with tests 2026-12-23 (migrations 0091 to 0094), awaiting review. Pending: a CA's check of the balance sheet and of the GSTR-9 limits.
+- T-6001 Small gaps before launch: two-step sign-in screens, backups page in the admin portal, GST 40% (migration 0113), no asset sale with a future date, Hindi completed; built with tests 2026-12-24, awaiting review.
 
 ## In progress
 - M16 Alerts and email copies, step 26 (T-2601): built, no reviewer verdict yet. Real email waits for a mail provider.
 - M17 file store, step 26: T-2601 built (Files page, migration 0051), in a PR to `develop`, not reviewed. Merge migrations in number order: the migrator skips one whose `when` is older than the newest applied.
 - M22 Scan-to-pay UPI code and M23 invoice sharing (T-2701, T-2702, migration 0050): built and live-checked against the API; branch ready for the combined pull request.
-- M37 Mobile app, `Frontend/mobile`: T-5201 built (bills, approvals, bill by photo). Needs a reviewer pass and a check on a real phone.
+- M37 Mobile app, `Frontend/mobile`: first release built 2026-12-24 (T-5201, T-6101 to T-6104, migration 0130): papers, final figures, reports, tasks, alerts, lock. Needs a reviewer pass, a check on a real phone, and Expo and Firebase accounts for messages on the phone.
 - Bank rules (T-5501), tax customers held back (T-5502) and small balances cleared together (T-5503): built with tests on `claude/project-thread-o3l32y` (migrations 0088–0090). Not reviewed, not looked at in a browser.
 - M13 TDS and TCS: T-4901 and T-4902 built with tests on branch `claude/project-thread-xdm92d` (migration 0049). Waiting for the combined pull request and a review.
 - Nothing building. Architect tickets for step 20 (T-2001–T-2013, year-end + ITR) are written but uncommitted.
@@ -54,6 +55,8 @@ Full history: `docs/progress-history.md` · Ticket-level events: `docs/build-log
 - M28–M36 specialist features (fixed assets, sales leads, loans, payroll, foreign currency, projects, procurement, shop billing, manufacturing): built with API, permission and screen tests on `claude/project-thread-aq1fq9`, migrations 0058–0066, for the combined pull request. Each is off until turned on under Settings, Features. No reviewer verdict, no browser check. As built and limits: `v2.md` in each folder under `docs/features/`. An accountant should check the PF and ESI rates and the export entries in GSTR-1.
 
 - Small supplier payments, tax notices and cash in the next 90 days: T-5701 to T-5703 built with tests (migrations 0110 to 0112), waiting for the pull request and a review. A chartered accountant should confirm the 45-day rule. As built: `docs/features/{small-suppliers,tax-notices,cash-plan}/v2.md`.
+
+- M57 AI help, T-5901: nine AI features on any AI company's key, chosen in the admin portal (migration 0120). Built with tests against a stand-in AI, waiting for the PO's key, a review and a browser check. As built: `docs/features/ai-help/v1.md`.
 
 ## Phase 2 (deferred by PO, 2026-10-29)
 - T-1915 web practice GST status board: built 2026-12-23 (`/practice/gst`), awaiting review. Other remaining GST extras stay in Phase 2.

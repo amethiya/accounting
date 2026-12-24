@@ -1,6 +1,7 @@
 import { canReceiveEmail, localeCode, type LocaleCode, type UpdateProfileBody } from '@books/shared';
 import { authenticator } from 'otplib';
 import type { PoolClient } from 'pg';
+import QRCode from 'qrcode';
 
 import { authAuditEvent, buildActor, recordAudit } from './audit.js';
 import * as repo from './auth.repository.js';
@@ -47,6 +48,8 @@ interface RequestMeta {
   userAgent: string | null;
   ipAddress: string | null;
   requestId?: string | undefined;
+  /** `phone` for the phone app; everything else is `web`. */
+  client?: 'web' | 'phone';
 }
 
 /** Maps this module's RequestMeta (userAgent/ipAddress/requestId) onto audit.ts's ActorContext (ip/requestId) shape. */
@@ -145,7 +148,8 @@ async function verifyCredentials(user: repo.UserRow, password: string, mfaCode: 
         authAuditEvent(AUDIT_ACTIONS.LOGIN_FAILED, { entityType: 'user', entityId: user.id, summary: { reason: 'bad_mfa' } }),
         buildActor(actorContext(meta), user.id),
       );
-      throw invalidCredentials();
+      // The password was right, so say which of the two is wrong.
+      throw new AppError('AUTH_MFA_CODE_INVALID');
     }
   }
 
@@ -222,11 +226,13 @@ export async function startSession(
   client?: PoolClient,
 ): Promise<StartedSession> {
   const refreshToken = generateRefreshToken();
-  const deviceLabel = deriveDeviceLabel(meta.userAgent);
+  const sessionKind = meta.client ?? 'web';
+  const deviceLabel = sessionKind === 'phone' ? 'Phone app' : deriveDeviceLabel(meta.userAgent);
   const { newSessionId, supersededIds } = await repo.createSessionSuperseding(
     {
       userId: user.id,
       refreshTokenHash: hashToken(refreshToken),
+      client: sessionKind,
       deviceLabel,
       userAgent: meta.userAgent,
       ipAddress: meta.ipAddress,
@@ -522,6 +528,8 @@ export async function completePasswordReset(userId: string, newPassword: string,
 
 export interface MfaEnrollResult {
   otpauthUrl: string;
+  /** The same address as a QR image, a `data:` URI (SVG). */
+  qr: string;
   secret: string;
 }
 
@@ -536,7 +544,8 @@ export async function enrollMfa(userId: string, password: string, appName: strin
   const secret = authenticator.generateSecret();
   await repo.setMfaSecret(userId, encryptMfaSecret(secret));
   const otpauthUrl = authenticator.keyuri(email, appName, secret);
-  return { otpauthUrl, secret };
+  const svg = await QRCode.toString(otpauthUrl, { type: 'svg', errorCorrectionLevel: 'M', margin: 4 });
+  return { otpauthUrl, qr: `data:image/svg+xml;base64,${Buffer.from(svg, 'utf8').toString('base64')}`, secret };
 }
 
 export async function verifyMfaEnrollment(userId: string, code: string, meta: RequestMeta): Promise<string[]> {

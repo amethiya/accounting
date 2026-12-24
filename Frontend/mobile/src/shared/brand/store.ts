@@ -2,12 +2,12 @@ import { assertBrand } from '@books/theme/core';
 import type { Brand } from '@books/theme/core';
 import { create } from 'zustand';
 
+import brandFile from './default.json';
 import { brandStorage } from './storage';
 import { getCurrentBrand } from '../api/endpoints';
 import { apiUrl } from '../config';
 import { setProductName } from '../i18n';
 import { useSession } from '../session/store';
-import { brandFile } from '../webShared';
 
 const file: unknown = brandFile;
 assertBrand(file, 'default.json');

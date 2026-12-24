@@ -64,6 +64,7 @@ export function signOutReasonFor(reason: unknown): SignOutReason {
   if (reason === 'superseded') return 'signedOutElsewhere';
   if (reason === 'expired') return 'sessionExpired';
   if (reason === 'password_change') return 'passwordChanged';
+  if (reason === 'mfa_reset') return 'twoStepOff';
   return 'sessionEnded';
 }
 

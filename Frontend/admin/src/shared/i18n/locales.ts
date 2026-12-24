@@ -8,10 +8,9 @@ export interface SupportedLocale {
 }
 
 /**
- * Locales this portal can show. `hi` is a scaffold (a copy of `en`) until the PO
- * supplies real copy (Q-LANG-03), so it stays hidden unless `VITE_ENABLE_LOCALE_HI`
- * is set. `pseudo` exists only in dev, behind `VITE_I18N_PSEUDO`, to make
- * untranslated strings visible.
+ * Locales this portal can show. `hi` is fully translated (T-6001) but stays hidden until the
+ * PO has had it read (Q-LANG-03): set `VITE_ENABLE_LOCALE_HI=true` and rebuild to show it.
+ * `pseudo` exists only in dev, behind `VITE_I18N_PSEUDO`, to make untranslated strings visible.
  */
 export const SUPPORTED_LOCALES: readonly SupportedLocale[] = [
   { code: 'en', nativeName: 'English', enabled: true },

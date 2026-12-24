@@ -46,7 +46,8 @@ x-api-env: &api-env
   PLATFORM_BASE_DOMAIN: ${PLATFORM_BASE_DOMAIN:-localhost}
   # Only the proxy can reach the API, over Docker's private network.
   TRUST_PROXY: uniquelocal
-  RATE_LIMIT_MAX: ${RATE_LIMIT_MAX:-300}
+  # Requests a minute from one address. Signing in takes about 40, and a whole office shares one address.
+  RATE_LIMIT_MAX: ${RATE_LIMIT_MAX:-3000}
   # Referral links open the website's contact page.
   WEBSITE_URL: ${SITE_URL}
   # Bills by WhatsApp: off until all five are set in .env.
@@ -55,6 +56,9 @@ x-api-env: &api-env
   WHATSAPP_ACCESS_TOKEN:
   WHATSAPP_APP_SECRET:
   WHATSAPP_VERIFY_TOKEN:
+  # Alerts on the phone app: off until PUSH_SERVICE=expo is set in .env.
+  PUSH_SERVICE: ${PUSH_SERVICE:-none}
+  PUSH_ACCESS_TOKEN: ${PUSH_ACCESS_TOKEN:-}
 
 services:
   proxy:

@@ -24,8 +24,9 @@ export async function opens(page: Page, path: string): Promise<void> {
   expect(new URL(page.url()).pathname.startsWith(path) || path === '/', `${path} sent the person to ${page.url()}`).toBe(true);
 }
 
+/** Everything Settings > Features can turn on: a screen of a feature that is off sends the person elsewhere. */
+export const ALL_COMPANY_FEATURES = COMPANY_FEATURES.filter((f) => f.available).map((f) => f.key);
+
 export const APP_SCREENS = screens(company);
 export const FIRM_SCREENS = screens(practice);
 export const ADMIN_SCREENS = screens(admin);
-/** Every switch in Settings > Features, also read from the app itself. */
-export const APP_SWITCHES = COMPANY_FEATURES.filter((f) => f.available).map((f) => f.key);

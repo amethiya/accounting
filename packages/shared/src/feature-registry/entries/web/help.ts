@@ -64,9 +64,9 @@ export const helpEntries: FeatureEntry[] = [
       synonyms: ['प्रश्न पूछें', 'madad chahiye', 'sawal pucho', 'ai sahayak'],
       guide: {
         steps: [
-          'Ask for help खोलें।',
+          '“मदद पूछें” खोलें।',
           'अपना प्रश्न लिखें, जैसे क्रेडिट नोट कैसे बनाएँ।',
-          'चरण पढ़ें और स्क्रीन पर जाने के लिए Open चुनें।',
+          'चरण पढ़ें और स्क्रीन पर जाने के लिए “खोलें” चुनें।',
         ],
         tips: ['यह केवल वही बताता है जिसकी आपकी भूमिका को अनुमति है।', 'आपके प्रश्न सहेजे नहीं जाते।'],
       },
@@ -105,6 +105,42 @@ export const helpEntries: FeatureEntry[] = [
           'नए पासवर्ड से फिर साइन इन करें।',
         ],
         tips: ['जो भी फोन या कंप्यूटर साइन इन था, वह साइन आउट हो जाएगा।', 'पासवर्ड भूल गए हों तो साइन-इन पेज पर पासवर्ड भूल गए चुनें।'],
+      },
+    },
+  }),
+  webEntry({
+    id: 'web.help.two_step',
+    kind: 'action',
+    category: 'help',
+    route: '/?change=two-step',
+    mode: 'any',
+    allOf: [],
+    en: {
+      title: 'Two-step sign-in',
+      description: 'Ask for a code from your phone as well as your password when you sign in.',
+      synonyms: ['two-step sign-in', 'two factor', '2fa', 'mfa', 'authenticator app', 'otp login', 'recovery codes'],
+      guide: {
+        steps: [
+          'Open the menu with your name at the top right and choose Two-step sign-in.',
+          'Type your password and press Continue.',
+          'Scan the QR code with an authenticator app on your phone and type the 6 digits it shows.',
+          'Save the recovery codes somewhere safe. They are shown only once.',
+        ],
+        tips: ['A recovery code signs you in if you lose your phone. Each works once.', 'To change phones, turn it off and on again.'],
+      },
+    },
+    hi: {
+      title: 'दो-चरणीय साइन इन',
+      description: 'साइन इन करते समय पासवर्ड के साथ फ़ोन का कोड भी माँगें।',
+      synonyms: ['दो-चरणीय साइन इन', 'दो चरण लॉगिन', '2fa', 'otp login', 'ऑथेंटिकेटर ऐप', 'रिकवरी कोड'],
+      guide: {
+        steps: [
+          'ऊपर दाईं ओर अपने नाम वाला मेन्यू खोलें और दो-चरणीय साइन इन चुनें।',
+          'अपना पासवर्ड लिखें और आगे बढ़ें दबाएँ।',
+          'फ़ोन के ऑथेंटिकेटर ऐप से QR कोड स्कैन करें और ऐप में दिख रहे 6 अंक लिखें।',
+          'रिकवरी कोड सुरक्षित जगह सहेजें। ये केवल एक बार दिखते हैं।',
+        ],
+        tips: ['फ़ोन खो जाए तो रिकवरी कोड से साइन इन करें। हर कोड एक बार चलता है।', 'फ़ोन बदलना हो तो इसे बंद करके फिर चालू करें।'],
       },
     },
   }),

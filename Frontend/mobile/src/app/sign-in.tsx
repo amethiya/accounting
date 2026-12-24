@@ -1,5 +1,7 @@
+import { passwordPolicy } from '@books/shared';
 import { useState } from 'react';
 
+import { ApiError } from '../shared/api/client';
 import { login } from '../shared/api/endpoints';
 import { isTestBuild, savedServer, saveServer } from '../shared/config';
 import { errorText, useT } from '../shared/i18n';
@@ -15,6 +17,10 @@ export default function SignIn() {
   const [password, setPassword] = useState('');
   const [code, setCode] = useState('');
   const [needsCode, setNeedsCode] = useState(false);
+  /** An accountant gave this customer a starting password; nothing opens until they choose their own. */
+  const [needsNew, setNeedsNew] = useState(false);
+  const [newPassword, setNewPassword] = useState('');
+  const [repeated, setRepeated] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -23,14 +29,18 @@ export default function SignIn() {
     if (isTestBuild && !saveServer(server)) return setError(t('testBuild.serverRequired'));
     if (!email.trim() || !password) return setError(t('signIn.required'));
     if (needsCode && !code.trim()) return setError(t('signIn.codeRequired'));
+    if (needsNew && !passwordPolicy.safeParse(newPassword).success) return setError(t('signIn.newPasswordHelp'));
+    if (needsNew && newPassword !== repeated) return setError(t('signIn.different'));
     setBusy(true);
     setError(null);
     try {
-      const result = await login({ email: email.trim(), password, ...(needsCode ? { mfaCode: code.trim() } : {}) });
+      const result = await login({ email: email.trim(), password, ...(needsCode ? { mfaCode: code.trim() } : {}), ...(needsNew ? { newPassword } : {}) });
       if ('mfaRequired' in result) setNeedsCode(true);
       else await enter(result);
     } catch (e) {
-      setError(errorText(e));
+      if (e instanceof ApiError && e.reason === 'AUTH_PASSWORD_CHANGE_REQUIRED') setNeedsNew(true);
+      else if (e instanceof ApiError && e.reason === 'AUTH_MFA_REQUIRED') setNeedsCode(true);
+      else setError(errorText(e));
     } finally {
       setBusy(false);
     }
@@ -49,10 +59,17 @@ export default function SignIn() {
         {needsCode ? (
           <Field label={t('signIn.code')} hint={t('signIn.codeHelp')} value={code} onChangeText={setCode} autoFocus autoCapitalize="none" autoComplete="one-time-code" textContentType="oneTimeCode" maxLength={20} onSubmitEditing={() => void submit()} />
         ) : null}
+        {needsNew ? (
+          <>
+            <Notice tone="info">{t('signIn.newPasswordHelp')}</Notice>
+            <Field label={t('signIn.newPassword')} value={newPassword} onChangeText={setNewPassword} secureTextEntry autoCapitalize="none" autoComplete="new-password" textContentType="newPassword" />
+            <Field label={t('signIn.repeat')} value={repeated} onChangeText={setRepeated} secureTextEntry autoCapitalize="none" autoComplete="new-password" textContentType="newPassword" onSubmitEditing={() => void submit()} />
+          </>
+        ) : null}
         {error ? <Notice tone="danger">{error}</Notice> : null}
         <Button label={t('actions.signIn')} busy={busy} onPress={() => void submit()} />
       </Card>
-      <Txt as="small" color="textMuted">{t('signIn.oneDevice')}</Txt>
+      <Txt as="small" color="textMuted">{t('signIn.twoDevices')}</Txt>
     </Screen>
   );
 }

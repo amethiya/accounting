@@ -10,6 +10,14 @@ export const sessionStorage = {
   clear: (): Promise<void> => SecureStore.deleteItemAsync(KEY),
 };
 
+/** Small choices of this phone. Read at once when the app opens, so the lock is up before anything shows. */
+export type Preference = 'lock' | 'alerts' | 'language' | 'camera';
+
+export const preferences = {
+  read: (key: Preference): string | null => SecureStore.getItem(`bookserp.${key}`),
+  write: (key: Preference, value: string): void => SecureStore.setItem(`bookserp.${key}`, value, { keychainAccessible: SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY }),
+};
+
 /** The server address typed into a test build. Not a secret; kept here so the app needs no second store. */
 const SERVER_KEY = 'bookserp.server';
 

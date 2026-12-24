@@ -1,7 +1,13 @@
+import { createRequire } from 'node:module';
+import { join } from 'node:path';
+
 import { linkInMailTo } from '../support/mail.ts';
 import { finish, main, press, type } from '../support/screen.ts';
-import { PASSWORD, WEB_URL } from '../support/settings.mjs';
+import { PASSWORD, REPO_DIR, WEB_URL } from '../support/settings.mjs';
 import { demoUser, expect, signIn, test } from '../support/test.ts';
+
+/** Does what the authenticator app on a phone does: turns the key into the 6 digits of this moment. */
+const codeNow = (key: string): string => createRequire(join(REPO_DIR, 'Backend/api/package.json'))('otplib').authenticator.generate(key);
 
 test.describe('Signing in', () => {
   test('the right e-mail and password open the app @quick', async ({ browser }) => {
@@ -68,6 +74,52 @@ test.describe('Signing in', () => {
     await press(main(page), 'Save new password');
     await expect(main(page)).toContainText('Your password is changed');
     await signIn(page, email, password);
+    await page.close();
+  });
+
+  test('two-step sign-in asks for a code from the phone, until it is turned off', async ({ browser }) => {
+    const email = demoUser('store-user');
+    const page = await browser.newPage();
+    const menu = async () => {
+      await page.getByRole('button', { name: /^Account menu/ }).click();
+      await page.getByText('Two-step sign-in').click();
+    };
+    await signIn(page, email);
+    await menu();
+    const window = page.getByRole('dialog');
+    await window.getByLabel('Current password', { exact: true }).fill(PASSWORD);
+    await press(window, 'Continue');
+    await expect(window.getByRole('img', { name: /QR code/ })).toBeVisible();
+    const key = (await window.getByText(/^[A-Z2-7]{16,}$/).innerText()).trim();
+    await type(window, '6-digit code from the app', codeNow(key));
+    await press(window, 'Turn on');
+    await expect(window.getByRole('listitem')).toHaveCount(10);
+    const recovery = await window.getByRole('listitem').first().innerText();
+    await press(window, 'I have saved them');
+
+    // Another computer: the password alone is not enough. A recovery code works in place of the phone.
+    const second = await browser.newPage();
+    await second.goto(`${WEB_URL}/login`);
+    await second.getByLabel(/^Email/).fill(email);
+    await second.getByLabel('Password', { exact: true }).fill(PASSWORD);
+    await press(second, 'Sign in');
+    await second.getByLabel('Authentication code').fill(recovery);
+    await press(second, 'Verify and sign in');
+    await expect(second).not.toHaveURL(/login/);
+    await second.close();
+
+    await page.goto(`${WEB_URL}/login`);
+    await page.getByLabel(/^Email/).fill(email);
+    await page.getByLabel('Password', { exact: true }).fill(PASSWORD);
+    await press(page, 'Sign in');
+    await page.getByLabel('Authentication code').fill(codeNow(key));
+    await press(page, 'Verify and sign in');
+    await expect(page).not.toHaveURL(/login/);
+    await menu();
+    await window.getByLabel('Current password', { exact: true }).fill(PASSWORD);
+    await press(window, 'Turn off');
+    await expect(page).toHaveURL(/login/);
+    await signIn(page, email);
     await page.close();
   });
 });

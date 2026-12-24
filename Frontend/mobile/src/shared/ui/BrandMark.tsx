@@ -14,7 +14,7 @@ export function BrandMark({ small = false }: { small?: boolean }) {
       {logoUrl && logoUrl !== broken ? (
         <Image source={{ uri: logoUrl }} style={{ width: size, height: size }} resizeMode="contain" accessible={false} onError={() => setBroken(logoUrl)} />
       ) : null}
-      <View style={{ flex: 1 }}>
+      <View style={{ flexShrink: 1 }}>
         <Txt as={small ? 'heading' : 'title'}>{brand.name}</Txt>
       </View>
     </View>

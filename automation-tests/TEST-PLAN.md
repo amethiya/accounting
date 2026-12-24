@@ -22,7 +22,7 @@ While any test runs, it also fails if a screen crashes or the server gives an er
 | Feature | Test file |
 | --- | --- |
 | Every screen opens | `every-app-screen`, `every-firm-screen`, `every-admin-screen` |
-| Sign in, sign out, forgot password, one sign-in at a time, light and dark, Hindi and English, my profile | `sign-in` |
+| Sign in, sign out, forgot password, one sign-in at a time, two-step sign-in, light and dark, Hindi and English, my profile | `sign-in` |
 | Who can open what, and one company never sees another | `who-can-see-what` |
 | Customers, suppliers, items, ledgers, bank accounts, tax rates, HSN codes, cost centres, godowns | `masters` |
 | Invoices, quotations, orders, challans, credit notes, repeating invoices, PDF, sharing by link | `sales` |

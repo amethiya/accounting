@@ -343,9 +343,7 @@ export function buildDocumentPlan(source: DocumentRow[], mapping: BookImportMapp
     const quantity = num(row.quantity);
     const price = num(row.rate);
     const gross = quantity?.gt(0) && price ? round2(quantity.times(price)) : null;
-    const percentOff = num(row.discountPercent);
-    // Excel keeps 10% as 0.1.
-    const off = percentOff && percentOff.lt(1) ? percentOff.times(HUNDRED) : percentOff;
+    const off = num(row.discountPercent);
     const discount = num(row.discount) ?? (gross && off ? round2(gross.times(off).div(HUNDRED)) : ZERO);
     const base = gross ? gross.minus(discount) : null;
 
@@ -355,7 +353,9 @@ export function buildDocumentPlan(source: DocumentRow[], mapping: BookImportMapp
     // The rate: as written, else from the tax charged, else the item's own.
     const written = num(row.gstRate);
     let percent: Decimal | null = written ? writtenRate(written) : null;
-    if (percent === null && (hasTax || row.hasTaxColumns)) {
+    // Under reverse charge an empty tax only says the supplier did not charge it, not that there is none to pay.
+    const taxSaysNothing = doc.side === 'purchases' && row.reverseCharge && tax.isZero();
+    if (percent === null && (hasTax || row.hasTaxColumns) && !taxSaysNothing) {
       const on = taxable ?? base;
       percent = tax.isZero() ? ZERO : on ? rateFromTax(on, tax) : null;
       if (percent === null) {

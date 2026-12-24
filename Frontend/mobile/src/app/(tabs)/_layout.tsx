@@ -1,16 +1,30 @@
 import { Tabs } from 'expo-router';
 
 import { useT } from '../../shared/i18n';
+import type { AppKey } from '../../shared/i18n';
+import { useSession } from '../../shared/session/store';
+import { shownTabs } from '../../shared/session/tabs';
+import type { Tab } from '../../shared/session/tabs';
 import { useAccess } from '../../shared/session/useAccess';
 import { useTheme } from '../../shared/theme';
-import { AccountIcon, ApprovalsIcon, BillsIcon, CameraIcon, HomeIcon } from '../../shared/ui';
+import { AccountIcon, ApprovalsIcon, BillsIcon, HomeIcon, PapersIcon, ReportsIcon, TasksIcon } from '../../shared/ui';
+import type { IconProps } from '../../shared/ui';
 
-const hidden = { href: null } as const;
+const TABS: readonly { name: Tab; title: AppKey; icon: (p: IconProps) => React.JSX.Element }[] = [
+  { name: 'index', title: 'tabs.home', icon: HomeIcon },
+  { name: 'papers', title: 'tabs.papers', icon: PapersIcon },
+  { name: 'approvals', title: 'tabs.approvals', icon: ApprovalsIcon },
+  { name: 'bills', title: 'tabs.bills', icon: BillsIcon },
+  { name: 'reports', title: 'tabs.reports', icon: ReportsIcon },
+  { name: 'tasks', title: 'tabs.tasks', icon: TasksIcon },
+  { name: 'account', title: 'tabs.account', icon: AccountIcon },
+];
 
 export default function TabsLayout() {
   const { t } = useT();
   const { colors } = useTheme();
   const { can } = useAccess();
+  const shown = shownTabs(useSession((s) => s.workspace?.kind), can);
   return (
     <Tabs
       screenOptions={{
@@ -21,11 +35,9 @@ export default function TabsLayout() {
         tabBarLabelStyle: { fontSize: 12, fontWeight: '600' },
       }}
     >
-      <Tabs.Screen name="index" options={{ title: t('tabs.home'), tabBarIcon: ({ color }) => <HomeIcon color={String(color)} /> }} />
-      <Tabs.Screen name="approvals" options={{ title: t('tabs.approvals'), tabBarIcon: ({ color }) => <ApprovalsIcon color={String(color)} /> }} />
-      <Tabs.Screen name="bills" options={{ title: t('tabs.bills'), tabBarIcon: ({ color }) => <BillsIcon color={String(color)} />, ...(can('purchase.view') || can('sales.view') ? {} : hidden) }} />
-      <Tabs.Screen name="capture" options={{ title: t('tabs.capture'), tabBarIcon: ({ color }) => <CameraIcon color={String(color)} />, ...(can('expenses.create') && can('expenses.view') ? {} : hidden) }} />
-      <Tabs.Screen name="account" options={{ title: t('tabs.account'), tabBarIcon: ({ color }) => <AccountIcon color={String(color)} /> }} />
+      {TABS.map(({ name, title, icon: Icon }) => (
+        <Tabs.Screen key={name} name={name} options={{ title: t(title), tabBarIcon: ({ color }) => <Icon color={String(color)} />, ...(shown.has(name) ? {} : { href: null }) }} />
+      ))}
     </Tabs>
   );
 }
