@@ -27,6 +27,7 @@ import { enumLabel, i18n, translateApiError, useFieldErrorText, useReviewTransla
 import { todayIso } from '../../../shared/lib/dates.js';
 import { isPositiveMoney } from '../../../shared/lib/money.js';
 import { Alert, Button, ConfirmDialog, FormField, FormGrid, Input, Kbd, SegmentedControl, SaveTip } from '../../../shared/ui/index.js';
+import { withLeaveGuard } from '../../../shared/ui/leaveGuard.js';
 import {
   MAX_ENTRY_LINES,
   balancingAmount,
@@ -109,7 +110,7 @@ function ruleText(rule: string): string | null {
  * save a draft; only `accounting.approve` holders see "Save and post" (behind a confirmation).
  * Editing a posted voucher asks for a reason. Server problems land on the grid cell they name.
  */
-export function VoucherEntry({ mode, type, onTypeChange, voucher, onDone, onCancel, onReload, role = 'author', companyId, prefill }: VoucherEntryProps) {
+function VoucherEntryForm({ mode, type, onTypeChange, voucher, onDone, onCancel, onReload, role = 'author', companyId, prefill }: VoucherEntryProps) {
   const reviewer = role === 'reviewer';
   const { t } = useReviewTranslation();
   const fieldError = useFieldErrorText();
@@ -674,3 +675,5 @@ export function VoucherEntry({ mode, type, onTypeChange, voucher, onDone, onCanc
     </div>
   );
 }
+
+export const VoucherEntry = withLeaveGuard(VoucherEntryForm, { asksOnCancel: true });

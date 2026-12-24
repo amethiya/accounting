@@ -49,7 +49,7 @@ import {
   useFieldErrorText,
 } from "../../../shared/i18n/index.js";
 import { todayIso } from "../../../shared/lib/dates.js";
-import { newIdempotencyKey } from "../../../shared/lib/idempotency.js";
+import { attemptKeys } from "../../../shared/lib/idempotency.js";
 import { formatMoney } from "../../../shared/lib/money.js";
 import {
   Alert,
@@ -129,6 +129,7 @@ export function ContraEntry({
   const [stale, setStale] = useState(false);
   const [busy, setBusy] = useState(false);
   const version = useRef(doc?.version ?? 0);
+  const [keys] = useState(attemptKeys);
   const clearError = (...keys: string[]) =>
     setErrors((prev) =>
       Object.fromEntries(
@@ -207,7 +208,7 @@ export function ContraEntry({
           ? await createBankingDocument(
               "contras",
               built.body,
-              newIdempotencyKey(),
+              keys.keyFor(built.body),
             )
           : await updateBankingDocument(
               "contras",
@@ -217,6 +218,7 @@ export function ContraEntry({
               companyId,
             );
       version.current = saved.document.version;
+      keys.saved();
       void invalidate();
       return saved;
     } catch (error) {

@@ -11,3 +11,21 @@ export function newIdempotencyKey(): string {
   const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
   return [hex.slice(0, 8), hex.slice(8, 12), hex.slice(12, 16), hex.slice(16, 20), hex.slice(20)].join('-');
 }
+
+/**
+ * Keys for saving a new document. The same content keeps its key until it is saved, so pressing Save again after the
+ * internet dropped gives back the document the server already made instead of a second one. Changed content gets a new key.
+ */
+export function attemptKeys(): { keyFor: (body: unknown) => string; saved: () => void } {
+  let last: { body: string; key: string } | null = null;
+  return {
+    keyFor(body) {
+      const serialised = JSON.stringify(body);
+      if (last?.body !== serialised) last = { body: serialised, key: newIdempotencyKey() };
+      return last.key;
+    },
+    saved() {
+      last = null;
+    },
+  };
+}

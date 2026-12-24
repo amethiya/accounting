@@ -1,5 +1,6 @@
 import type { LoanInterestReport, LoanKind, LoanListQuery, LoanStatus, Paginated, RepaymentKind } from '@books/shared';
 
+import type { EarlierTerms } from './loans.compute.js';
 import { likeTerm, many, one, pageQuery, type ModuleCtx } from '../../common/module-kit.js';
 
 /** Loan data access. Every query filters `company_id`. Ledger and party names are read for display only. */
@@ -26,11 +27,14 @@ export interface LoanRecord {
   notes: string | null;
   outstanding: string;
   paidCount: number;
+  changes: EarlierTerms[];
   version: number;
 }
 const COLUMNS = `l.id, l.code, l.name, l.kind, l.status, l.lender_id AS "lenderId", p.name AS "lenderName", l.account_number AS "accountNumber", l.principal::text AS principal,
   trim_scale(l.annual_rate)::text AS "annualRate", l.months, l.emi::text AS emi, l.start_date::text AS "startDate", l.first_due_date::text AS "firstDueDate", l.ledger_id AS "ledgerId",
-  g.name AS "ledgerName", l.receipt_voucher_id AS "receiptVoucherId", l.notes, (l.principal - r.paid)::text AS outstanding, r.emis AS "paidCount", l.version`;
+  g.name AS "ledgerName", l.receipt_voucher_id AS "receiptVoucherId", l.notes, (l.principal - r.paid)::text AS outstanding, r.emis AS "paidCount", l.version,
+  (SELECT COALESCE(json_agg(json_build_object('effectiveOn', c.effective_on::text, 'rate', c.old_rate::text, 'emi', c.old_emi::text) ORDER BY c.created_at, c.id), '[]')
+     FROM loan_rate_changes c WHERE c.company_id = l.company_id AND c.loan_id = l.id) AS changes`;
 const FROM = `FROM loans l LEFT JOIN parties p ON p.company_id = l.company_id AND p.id = l.lender_id LEFT JOIN ledgers g ON g.company_id = l.company_id AND g.id = l.ledger_id,
   LATERAL (SELECT COALESCE(sum(x.principal), 0)::numeric(18,2) AS paid, count(*) FILTER (WHERE x.kind = 'emi')::int AS emis
              FROM loan_repayments x WHERE x.company_id = l.company_id AND x.loan_id = l.id AND x.voided_at IS NULL) r`;

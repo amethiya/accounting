@@ -65,7 +65,7 @@ import {
   useFieldErrorText,
 } from "../../../shared/i18n/index.js";
 import { formatDate, todayIso } from "../../../shared/lib/dates.js";
-import { newIdempotencyKey } from "../../../shared/lib/idempotency.js";
+import { attemptKeys } from "../../../shared/lib/idempotency.js";
 import {
   absMoney,
   formatMoney,
@@ -89,6 +89,7 @@ import {
   Skeleton,
   Textarea,
   toast, SaveTip } from "../../../shared/ui/index.js";
+import { withLeaveGuard } from "../../../shared/ui/leaveGuard.js";
 
 export type BankingEntryOutcome = "draft" | "edited" | "posted" | "submitted";
 
@@ -144,7 +145,7 @@ const LINK_CLASS =
  * party carries the advance badge: recorded without GST). A post-dated cheque disables Post, never Save. Actions follow the
  * permissions and the review state. Ctrl/Cmd+Enter saves the draft; `?` opens the key list.
  */
-export function BankingDocumentEntry(props: BankingDocumentEntryProps) {
+function BankingDocumentEntryForm(props: BankingDocumentEntryProps) {
   // A contra has its own short form (T-1613 D2); receipts and payments keep the allocation form below.
   return props.kind === "contras" ? (
     <ContraEntry {...props} />
@@ -227,6 +228,7 @@ function ReceiptPaymentEntry({
   const [helpOpen, setHelpOpen] = useState(false);
   const [newPartyOpen, setNewPartyOpen] = useState(false);
   const version = useRef(doc?.version ?? 0);
+  const [keys] = useState(attemptKeys);
   const clearError = (...keys: string[]) =>
     setErrors((prev) =>
       Object.fromEntries(
@@ -411,7 +413,7 @@ function ReceiptPaymentEntry({
     try {
       const saved =
         !editing || !doc
-          ? await createBankingDocument(kind, built.body, newIdempotencyKey())
+          ? await createBankingDocument(kind, built.body, keys.keyFor(built.body))
           : await updateBankingDocument(
               kind,
               doc.id,
@@ -420,6 +422,7 @@ function ReceiptPaymentEntry({
               companyId,
             );
       version.current = saved.document.version;
+      keys.saved();
       void invalidate();
       return saved;
     } catch (error) {
@@ -1064,7 +1067,7 @@ function ReceiptPaymentEntry({
       <BankingEntryShortcutSheet open={helpOpen} onOpenChange={setHelpOpen} />
 
       <Dialog open={newPartyOpen} onOpenChange={setNewPartyOpen}>
-        <DialogContent className="max-h-[90vh] overflow-y-auto">
+        <DialogContent className="max-h-[90vh] overflow-y-auto pb-0">
           <DialogHeader>
             <DialogTitle>{t("banking:entry.newParty")}</DialogTitle>
             <DialogDescription>
@@ -1151,3 +1154,5 @@ function Field({
     </div>
   );
 }
+
+export const BankingDocumentEntry = withLeaveGuard(BankingDocumentEntryForm);

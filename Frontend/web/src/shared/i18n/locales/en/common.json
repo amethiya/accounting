@@ -13,6 +13,12 @@
   "state": {
     "loading": "Loading…"
   },
+  "leave": {
+    "title": "Leave without saving?",
+    "body": "What you entered here will be lost.",
+    "confirm": "Leave",
+    "stay": "Keep editing"
+  },
   "language": {
     "label": "Language"
   },

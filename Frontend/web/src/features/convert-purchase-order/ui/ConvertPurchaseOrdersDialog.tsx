@@ -8,7 +8,7 @@ import { createPurchaseConversion, getConversionCandidates, purchaseKeys } from 
 import { useCompanyKey } from '../../../shared/hooks/useCompanyKey.js';
 import { stateName, translateApiError, usePurchaseTranslation } from '../../../shared/i18n/index.js';
 import { formatDate } from '../../../shared/lib/dates.js';
-import { newIdempotencyKey } from '../../../shared/lib/idempotency.js';
+import { attemptKeys } from '../../../shared/lib/idempotency.js';
 import { formatQuantity } from '../../../shared/lib/money.js';
 import {
   Alert,
@@ -127,8 +127,10 @@ export function ConvertPurchaseOrdersDialog({ open, onOpenChange, supplier: fixe
     .filter((s) => s.lines.length > 0);
   const canSubmit = sources.length > 0 && quantityErrors.size === 0;
 
+  const [keys] = useState(attemptKeys);
   const mutation = useMutation({
-    mutationFn: () => createPurchaseConversion({ sources } satisfies PurchaseConversionBody, newIdempotencyKey()),
+    mutationFn: () => createPurchaseConversion({ sources } satisfies PurchaseConversionBody, keys.keyFor(sources)),
+    onSuccess: () => keys.saved(),
   });
   async function submit() {
     setError(null);

@@ -41,7 +41,7 @@ import { useKeyboardShortcuts } from '../../../shared/hooks/useKeyboardShortcuts
 import { usePermission } from '../../../shared/hooks/usePermission.js';
 import { stateName, translateApiError, useFieldErrorText, useSalesTranslation } from '../../../shared/i18n/index.js';
 import { addDaysIso, todayIso } from '../../../shared/lib/dates.js';
-import { newIdempotencyKey } from '../../../shared/lib/idempotency.js';
+import { attemptKeys } from '../../../shared/lib/idempotency.js';
 import { compareMoney, formatMoney, formatQuantity, sumMoney } from '../../../shared/lib/money.js';
 import { withDefined } from '../../../shared/lib/optional-props.js';
 import {
@@ -59,6 +59,7 @@ import {
   Select,
   Textarea,
   toast, SaveTip } from '../../../shared/ui/index.js';
+import { withLeaveGuard } from '../../../shared/ui/leaveGuard.js';
 
 export type SalesEntryOutcome = 'draft' | 'edited' | 'posted' | 'issued' | 'submitted';
 
@@ -115,7 +116,7 @@ const CELL = 'h-8 py-1 text-sm';
  * confirmation that lists what will hit the books). Enter moves along the row and adds a line at the end, Ctrl/Cmd+Enter
  * saves the draft, Alt+Backspace removes the line, `?` opens the key list.
  */
-export function SalesDocumentEntry({
+function SalesDocumentEntryForm({
   type = 'sales_invoice',
   mode,
   companyId,
@@ -201,6 +202,7 @@ export function SalesDocumentEntry({
   const [helpOpen, setHelpOpen] = useState(false);
   const [newCustomerOpen, setNewCustomerOpen] = useState(false);
   const version = useRef(doc?.version ?? 0);
+  const [keys] = useState(attemptKeys);
   const focusAfter = useRef<{ row: number; col: string } | null>(null);
 
   // The company's defaults arrive after first render: fill what the user has not decided yet.
@@ -378,9 +380,10 @@ export function SalesDocumentEntry({
     try {
       const saved =
         !editing || !doc
-          ? await createSalesDocument(type, built.body, newIdempotencyKey())
+          ? await createSalesDocument(type, built.body, keys.keyFor(built.body))
           : await updateSalesDocument(type, doc.id, built.body, version.current, companyId);
       version.current = saved.document.version;
+      keys.saved();
       void invalidate();
       return saved;
     } catch (error) {
@@ -1067,7 +1070,7 @@ export function SalesDocumentEntry({
       <SalesEntryShortcutSheet open={helpOpen} onOpenChange={setHelpOpen} />
 
       <Dialog open={newCustomerOpen} onOpenChange={setNewCustomerOpen}>
-        <DialogContent className="max-h-[90vh] overflow-y-auto">
+        <DialogContent className="max-h-[90vh] overflow-y-auto pb-0">
           <DialogHeader>
             <DialogTitle>{t('sales:entry.newCustomer')}</DialogTitle>
             <DialogDescription>{t('sales:entry.newCustomerBody')}</DialogDescription>
@@ -1163,3 +1166,5 @@ function RemoveButton({ onClick, label, disabled }: { onClick: () => void; label
     </Button>
   );
 }
+
+export const SalesDocumentEntry = withLeaveGuard(SalesDocumentEntryForm);

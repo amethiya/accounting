@@ -180,7 +180,7 @@ function SeriesRow({ seriesKey, labelKey, initial, token, maxLength, withStart, 
               />
             </FormField>
           ) : null}
-          {lockedNote === undefined ? <SeriesPreview value={check.preview} className="self-end pb-2" /> : null}
+          {lockedNote === undefined ? <SeriesPreview value={check.preview} example={!withStart} className="self-end pb-2" /> : null}
         </div>
         {facts && facts.length > 0 ? (
           <dl className="grid grid-cols-1 gap-x-6 gap-y-1 text-sm sm:grid-cols-3">

@@ -33,6 +33,7 @@ import { enumLabel, stateName, translateApiError, useFieldErrorText, useSalesTra
 import { formatDate } from '../../../shared/lib/dates.js';
 import { formatMoney, formatQuantity, sumMoney } from '../../../shared/lib/money.js';
 import { Alert, Button, Combobox, DecimalField, FormActions, Input, SectionCard, Select, Textarea, toast, SaveTip } from '../../../shared/ui/index.js';
+import { withLeaveGuard } from '../../../shared/ui/leaveGuard.js';
 
 export type CreditNoteEntryOutcome = 'edited' | 'submitted' | 'draft';
 
@@ -69,7 +70,7 @@ const CELL = 'h-8 py-1 text-sm';
  * adjustment picks invoice lines and a taxable amount no larger than what is left to credit. Live figures come from the
  * shared `computeCreditLine` and are display only: after a save the server's figures replace them.
  */
-export function CreditNoteEntry({ doc, mode, companyId, directActionsAllowed = true, onDone, onCancel, onReload }: CreditNoteEntryProps) {
+function CreditNoteEntryForm({ doc, mode, companyId, directActionsAllowed = true, onDone, onCancel, onReload }: CreditNoteEntryProps) {
   const reviewer = mode === 'reviewer';
   const { t } = useSalesTranslation();
   const fieldError = useFieldErrorText();
@@ -616,3 +617,5 @@ function AmountCell({
     </div>
   );
 }
+
+export const CreditNoteEntry = withLeaveGuard(CreditNoteEntryForm);
