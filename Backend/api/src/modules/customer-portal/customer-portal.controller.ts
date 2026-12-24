@@ -20,6 +20,7 @@ import * as practice from './customer-portal.practice.service.js';
 import * as uploads from './customer-portal.uploads.service.js';
 import { AppError } from '../../common/errors.js';
 import { HTTP_STATUS } from '../../common/http.js';
+import { uploadName } from '../../common/upload-name.js';
 import { resolveStorageKey } from '../../lib/file-storage.js';
 import { buildCtx } from '../client-requests/client-requests.service.js';
 import { expensesCtxOf } from '../expenses/expenses.documents.controller.js';
@@ -83,7 +84,7 @@ export async function upload(request: FastifyRequest, reply: FastifyReply): Prom
         fields ??= uploads.parseFields(raw);
         stored.push(
           await uploads.storeFile(ctx, {
-            filename: part.filename,
+            filename: uploadName(request, part.filename),
             mimetype: part.mimetype,
             stream,
             isTruncated: () => (stream as typeof stream & { truncated?: boolean }).truncated === true,

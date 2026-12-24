@@ -1147,3 +1147,13 @@ Small and medium decisions are in `DECISIONS.md`. Full option wording for each I
 - **Why it is big:** fees are the firm's private business.
 - **Status:** `built-on-recommendation`
 - **Affects:** M18, M43.
+
+### 100. Q-ROLE-07 · How many places can one person be signed in?
+
+- A. One phone and one computer together **(recommended)**
+- B. Only one place at a time, as before
+
+- **Recommendation:** A. With B, opening the phone app signs the person out on the computer.
+- **Why it is big:** it replaces the PO's earlier rule of one session per person. Two phones, or two computers, still cannot be signed in together.
+- **Status:** `built-on-recommendation`
+- **Affects:** M0.1, M37.
