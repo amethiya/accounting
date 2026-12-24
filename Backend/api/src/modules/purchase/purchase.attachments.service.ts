@@ -7,6 +7,7 @@ import * as docRepo from './purchase.documents.repository.js';
 import type { PurchaseCtx } from './purchase.types.js';
 import { AUDIT_ACTIONS } from '../../common/audit-contract.js';
 import { AppError } from '../../common/errors.js';
+import { cleanFileName } from '../../lib/file-name.js';
 import { sniffPdfOrImage } from '../../lib/file-signature.js';
 import { FileTooLargeError, removeStorageKey, writeStreamToStorage } from '../../lib/file-storage.js';
 import { recordOn } from '../audit/audit.service.js';
@@ -30,13 +31,7 @@ export interface UploadOutcome {
   storageKey: string;
 }
 
-/** The client's name without path segments or control characters, at most 200 characters; falls back to `bill.<ext>`. */
-export function safeFileName(raw: string, extension: string): string {
-  // eslint-disable-next-line no-control-regex
-  const base = (raw.split(/[\\/]/).pop() ?? '').replace(/[\u0000-\u001f\u007f]/g, '').trim();
-  const name = base === '' || base === '.' || base === '..' ? `bill.${extension}` : base;
-  return name.length > 200 ? name.slice(0, 200) : name;
-}
+export const safeFileName = (raw: string, extension: string): string => cleanFileName(raw, `bill.${extension}`);
 
 const tooLarge = () => new AppError('PURCHASE_ATTACHMENT_TOO_LARGE', { maxBytes: PURCHASE_ATTACHMENT_MAX_BYTES });
 

@@ -224,7 +224,7 @@ function PlanForm({ plan, onSaved }: { plan: PlanView | null; onSaved: (saved: P
                 options: PLAN_FEATURES.map((f) => ({
                   value: f.key,
                   label: text.feature(f.key),
-                  description: !f.built ? t('plans:editor.comingSoon') : notOwned(f.key) ? t('plans:editor.notOwned') : undefined,
+                  description: 'everyPlan' in f ? t('plans:editor.everyPlan') : !f.built ? t('plans:editor.comingSoon') : notOwned(f.key) ? t('plans:editor.notOwned') : undefined,
                   disabled: notOwned(f.key),
                 })),
               },

@@ -35,7 +35,8 @@
         "title": "No results for \"{{search}}\"",
         "body": "Try a different search, or clear your filters."
       },
-      "resultCount": "{{count}} {{what}}"
+      "resultCount_one": "{{count}} result",
+      "resultCount_other": "{{count}} results"
     },
     "detail": {
       "recordGone": "This record no longer exists.",

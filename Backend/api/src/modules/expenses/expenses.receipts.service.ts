@@ -20,6 +20,7 @@ import { AUDIT_ACTIONS } from '../../common/audit-contract.js';
 import { AppError } from '../../common/errors.js';
 import { EXPENSE_RECEIPT_MAX_BYTES } from '../../config/constants.js';
 import { enqueueExtractReceipt } from '../../jobs/queues.js';
+import { cleanFileName } from '../../lib/file-name.js';
 import { sniffPdfOrImage } from '../../lib/file-signature.js';
 import { FileTooLargeError, removeStorageKey, writeStreamToStorage } from '../../lib/file-storage.js';
 import { recordOn } from '../audit/audit.service.js';
@@ -59,13 +60,7 @@ async function auditReceipt(ctx: ExpensesCtx, action: string, r: { id: string },
   );
 }
 
-/** The client's name without path segments or control characters, at most 200 characters; falls back to `receipt.<ext>`. */
-export function safeFileName(raw: string, extension: string): string {
-  // eslint-disable-next-line no-control-regex
-  const base = (raw.split(/[\\/]/).pop() ?? '').replace(/[\u0000-\u001f\u007f]/g, '').trim();
-  const name = base === '' || base === '.' || base === '..' ? `receipt.${extension}` : base;
-  return name.length > 200 ? name.slice(0, 200) : name;
-}
+export const safeFileName = (raw: string, extension: string): string => cleanFileName(raw, `receipt.${extension}`);
 
 const tooLarge = () => new AppError('EXPENSE_RECEIPT_TOO_LARGE', { maxBytes: EXPENSE_RECEIPT_MAX_BYTES });
 

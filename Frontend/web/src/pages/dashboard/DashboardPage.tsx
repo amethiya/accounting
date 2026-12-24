@@ -1,5 +1,5 @@
 import { hasPortalLook } from '@books/shared';
-import { Compass, Inbox, MessagesSquare } from 'lucide-react';
+import { Inbox, MessagesSquare } from 'lucide-react';
 import { lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 
@@ -13,11 +13,12 @@ import { NeedsAttention } from './NeedsAttention.js';
 import { PortalHome } from './portal/PortalHome.js';
 import { useClientHomeQuery } from '../../entities/client-request/index.js';
 import { PAPERS_PATH, usePapersSummary } from '../../entities/customer-paper/index.js';
+import { NothingOpen } from '../../features/switch-acting-context/index.js';
 import { useActingContext } from '../../shared/hooks/useActingContext.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { useAppTranslation } from '../../shared/i18n/index.js';
 import { useSessionStore } from '../../shared/model/session.store.js';
-import { EmptyState, PageHeader, PageSkeleton, StatCard } from '../../shared/ui/index.js';
+import { PageHeader, PageSkeleton, StatCard } from '../../shared/ui/index.js';
 import { useVisibleNav } from '../../widgets/app-shell/index.js';
 
 /**
@@ -103,7 +104,7 @@ export function DashboardPage() {
   return (
     <>
       <PageHeader title={t('title')} />
-      <EmptyState icon={Compass} title={t('noContext.title')} description={t('noContext.body')} />
+      <NothingOpen title={t('noContext.title')} description={t('noContext.body')} />
     </>
   );
 }

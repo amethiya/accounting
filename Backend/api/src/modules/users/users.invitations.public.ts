@@ -188,6 +188,7 @@ export async function acceptInvitation(body: AcceptInvitationBody, meta: PublicM
     const actor = { userId: row.invitedBy, ip: meta.ipAddress ?? '', requestId: meta.requestId };
 
     if (isNewAccount) {
+      authService.refuseOwnLogin(body.password, row.email);
       const done = await authService.setInitialPassword(client, row.invitedUserId, body.password, body.fullName ?? null);
       if (!done) throw invalid();
     }

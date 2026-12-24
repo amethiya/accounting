@@ -1811,3 +1811,6 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-6103 · Reports reach the phone as one table of text, at most 300 rows — no screen per report; the PDF has every row.
 - T-6103 · "Share PDF" on the phone uses the export address, not print — the customer role may export and may not print.
 - T-6104 · A task added on the phone is given to the person who adds it — giving work out stays on the website.
+- T-6301 · Nobody can use their own mobile number or email as password — it is the first thing somebody else would try.
+- T-6301 · "That is all" ends by itself when every paper it was said about is gone — otherwise the month looks complete and is empty.
+- T-6301 · Stopping a partner leaves its firms working, as the partner page already says; only stopping the firm closes its desk.

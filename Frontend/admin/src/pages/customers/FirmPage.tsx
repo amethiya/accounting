@@ -1,3 +1,4 @@
+import { emailToLoginId } from '@books/shared';
 import type { AdminFirmDetail } from '@books/shared';
 import { BookUser, Building2, CalendarCheck, Users, Wallet } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
@@ -28,7 +29,7 @@ function FirmView({ firm }: { firm: AdminFirmDetail }) {
       <PageHeader
         icon={BookUser}
         title={firm.name}
-        description={firm.owner ? t('customers:firm.runBy', { name: firm.owner.fullName, email: firm.owner.email }) : t('customers:firm.subtitle')}
+        description={firm.owner ? t('customers:firm.runBy', { name: firm.owner.fullName, email: emailToLoginId(firm.owner.email) }) : t('customers:firm.subtitle')}
         {...(firm.health ? { meta: <HealthChip health={firm.health} /> } : {})}
         secondaryActions={
           <>

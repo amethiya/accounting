@@ -9,6 +9,7 @@ import { buildCtx } from './client-requests.service.js';
 import type { ClientRequestCtx } from './client-requests.types.js';
 import { AppError } from '../../common/errors.js';
 import { HTTP_STATUS } from '../../common/http.js';
+import { uploadName } from '../../common/upload-name.js';
 import { resolveStorageKey } from '../../lib/file-storage.js';
 
 /** HTTP translation for the file endpoints (T-1802). Rules live in the service; the company comes from the session. */
@@ -55,7 +56,7 @@ export async function upload(request: FastifyRequest, reply: FastifyReply): Prom
       try {
         stored.push(
           await service.storeFile(ctx, id, {
-            filename: part.filename,
+            filename: uploadName(request, part.filename),
             mimetype: part.mimetype,
             stream,
             isTruncated: () => (stream as typeof stream & { truncated?: boolean }).truncated === true,

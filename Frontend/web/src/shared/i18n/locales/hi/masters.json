@@ -35,7 +35,8 @@
         "title": "\"{{search}}\" के लिए कोई नतीजा नहीं",
         "body": "कोई और खोज आज़माएँ, या फ़िल्टर साफ़ करें।"
       },
-      "resultCount": "{{count}} {{what}}"
+      "resultCount_one": "{{count}} परिणाम",
+      "resultCount_other": "{{count}} परिणाम"
     },
     "detail": {
       "recordGone": "यह रिकॉर्ड अब मौजूद नहीं है।",

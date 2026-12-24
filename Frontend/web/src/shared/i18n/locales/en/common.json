@@ -169,6 +169,10 @@
       "tooMany": "This is more than the quantity on the line."
     }
   },
+  "firmStopped": {
+    "title": "{{firm}} is stopped",
+    "description": "This firm cannot be opened right now. Nothing is deleted. Contact our support team to open it again."
+  },
   "chooseCompany": {
     "title": "Choose a company first",
     "description": "You work with more than one company. Choose the one you want to open, then this page will show its figures."

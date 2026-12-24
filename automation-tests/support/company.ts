@@ -3,6 +3,8 @@ import type { Answer, Api, Json } from './api.ts';
 export interface CompanyOptions {
   /** Switches from Settings > Features to turn on, such as 'loans' or 'payroll'. */
   features?: string[];
+  /** The partner it belongs to. An accounting firm can only look after companies of its own partner. */
+  partnerId?: string;
 }
 
 export interface Named {
@@ -29,7 +31,7 @@ export class TestCompany {
   async create(api: Api, ownerId: string, options: CompanyOptions): Promise<void> {
     this.api = api;
     this.name = `Test Traders ${Date.now().toString(36)}${Math.floor(Math.random() * 1e6).toString(36)}`;
-    this.id = (await api.must('POST', '/companies', { name: this.name, stateCode: '27' })).id;
+    this.id = (await api.must('POST', '/companies', { name: this.name, stateCode: '27', ...(options.partnerId ? { partnerId: options.partnerId } : {}) })).id;
     await this.put(`/companies/${this.id}/profile`, {
       name: this.name,
       legalName: `${this.name} Private Limited`,

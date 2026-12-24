@@ -31,11 +31,12 @@ const LISTS = `SELECT c.id AS company_id, c.name, c.ca_firm_id, f0.name AS firm_
 
 /**
  * One row per company, month and kind that is asked for. A bank statement completes its kind by arriving; the other kinds
- * need someone to say "that is all". A paper that must be sent again does not count. `periods` names the parameter with the months.
+ * need someone to say "that is all". A paper that must be sent again does not count. "That is all" ends when every paper it
+ * was said about was taken back or must be sent again. `periods` names the parameter with the months.
  */
 const itemsOf = (periods: string): string => `SELECT l.company_id, p.period, k.kind, k.n AS sort, coalesce(s.papers, 0) AS papers, m.note, m.marked_at, m.marked_by,
     CASE WHEN m.state = 'none' AND s.papers > 0 THEN 'all'
-         WHEN m.state IN ('all', 'none') THEN m.state
+         WHEN m.state = 'none' OR (m.state = 'all' AND NOT s.lapsed) THEN m.state
          WHEN k.kind = 'bank_statement' AND s.fresh > 0 THEN 'all'
          WHEN m.state = 'again' THEN 'again'
          WHEN s.papers > 0 THEN 'sent'
@@ -45,9 +46,11 @@ const itemsOf = (periods: string): string => `SELECT l.company_id, p.period, k.k
   CROSS JOIN LATERAL unnest(l.kinds) WITH ORDINALITY AS k(kind, n)
   LEFT JOIN paper_months m ON m.company_id = l.company_id AND m.period = p.period AND m.kind = k.kind
   LEFT JOIN LATERAL (
-    SELECT count(*)::int AS papers,
-           count(*) FILTER (WHERE m.state IS NULL OR m.state NOT IN ('again', 'open') OR x.created_at > m.marked_at)::int AS fresh
-      FROM customer_uploads x WHERE x.company_id = l.company_id AND x.period = p.period AND x.kind = k.kind AND x.deleted_at IS NULL AND x.status <> 'resend'
+    SELECT count(*) FILTER (WHERE x.counts)::int AS papers,
+           count(*) FILTER (WHERE x.counts AND (m.state IS NULL OR m.state NOT IN ('again', 'open') OR x.created_at > m.marked_at))::int AS fresh,
+           coalesce(bool_or(NOT x.counts AND x.created_at <= m.marked_at) AND NOT bool_or(x.counts AND x.created_at <= m.marked_at), false) AS lapsed
+      FROM (SELECT u.created_at, u.deleted_at IS NULL AND u.status <> 'resend' AS counts
+              FROM customer_uploads u WHERE u.company_id = l.company_id AND u.period = p.period AND u.kind = k.kind) x
   ) s ON true
   WHERE p.period >= l.start_month`;
 

@@ -38,6 +38,7 @@ import type { Actor } from './statement.types.js';
 import { type AuthContext, type TenancyContext } from '../../common/context.js';
 import { AppError } from '../../common/errors.js';
 import { HTTP_STATUS } from '../../common/http.js';
+import { uploadName } from '../../common/upload-name.js';
 import type { PermissionKey } from '../../db/seeds/permission-matrix.js';
 import * as rbacService from '../rbac/rbac.service.js';
 
@@ -117,7 +118,7 @@ export async function uploadStatement(request: FastifyRequest, reply: FastifyRep
       const stream = part.file;
       try {
         outcome = await service.uploadStatement(ctx.pg, ctx.companyId, actorFrom(request), fields, {
-          filename: part.filename,
+          filename: uploadName(request, part.filename),
           stream,
           isTruncated: () => (stream as typeof stream & { truncated?: boolean }).truncated === true,
         });

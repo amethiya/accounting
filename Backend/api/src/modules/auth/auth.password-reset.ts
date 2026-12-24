@@ -46,7 +46,13 @@ export async function sendPasswordReset(email: string, send: (message: MailJobMe
 export async function resetPassword(token: string, newPassword: string, meta: ResetMeta): Promise<void> {
   const userId = await takePasswordReset(token);
   if (!userId) throw new AppError('AUTH_RESET_LINK_INVALID');
-  await completePasswordReset(userId, newPassword, meta);
+  try {
+    await completePasswordReset(userId, newPassword, meta);
+  } catch (error) {
+    // Only the new password was wrong: the link must still work for the next try.
+    if (error instanceof AppError && error.reason === 'AUTH_PASSWORD_IS_LOGIN') await savePasswordReset(userId, token, RESET_LINK_MINUTES * 60);
+    throw error;
+  }
 }
 
 /** The brand of the one place this person works in; the platform's when they work in several. */

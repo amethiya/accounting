@@ -25,6 +25,7 @@ import { afterCommit } from '../../common/after-commit.js';
 import { AUDIT_ACTIONS } from '../../common/audit-contract.js';
 import type { AdmissionVia, TenancyContext } from '../../common/context.js';
 import { enqueueBookImport, type BookImportJobData } from '../../jobs/queues.js';
+import { cleanFileName } from '../../lib/file-name.js';
 import { sniffSpreadsheetOrCsv } from '../../lib/file-signature.js';
 import { FileTooLargeError, removeStorageKey, writeStreamToStorage } from '../../lib/file-storage.js';
 import { recordOn } from '../audit/audit.service.js';
@@ -101,11 +102,7 @@ function looksLikeXml(head: Buffer): boolean {
   return /^\uFEFF?\s*</.test(text);
 }
 
-function safeFileName(raw: string, extension: string): string {
-  // eslint-disable-next-line no-control-regex
-  const base = (raw.split(/[\\/]/).pop() ?? '').replace(/[\u0000-\u001f\u007f]/g, '').trim();
-  return (base === '' || base === '.' || base === '..' ? `books.${extension}` : base).slice(0, 255);
-}
+const safeFileName = (raw: string, extension: string): string => cleanFileName(raw, `books.${extension}`, 255);
 
 /** Stores one uploaded file. The caller removes what was stored if the request then fails. */
 export async function storeFile(ctx: ImportsCtx, importId: string, part: UploadPart, stored: repo.ImportFile[]): Promise<void> {

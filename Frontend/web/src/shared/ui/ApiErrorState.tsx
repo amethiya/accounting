@@ -20,7 +20,10 @@ export function ApiErrorState({ error, onRetry, what }: ApiErrorStateProps) {
   let title = t('errors:load.title', { what });
   let retry = true;
   if (error instanceof ApiError) {
-    if (error.code === 'COMPANY_REQUIRED') {
+    if (error.reason === 'TENANCY_FIRM_STOPPED') {
+      title = t('errors:reason.TENANCY_FIRM_STOPPED');
+      retry = false;
+    } else if (error.code === 'COMPANY_REQUIRED') {
       title = t('errors:load.companyRequired');
       retry = false;
     } else if (error.code === 'COMPANY_FORBIDDEN') {

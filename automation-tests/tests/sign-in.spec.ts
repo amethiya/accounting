@@ -22,7 +22,7 @@ test.describe('Signing in', () => {
     await page.getByLabel(/^Email/).fill(demoUser('store-user'));
     await page.getByLabel('Password', { exact: true }).fill('not-the-password');
     await press(page, 'Sign in');
-    await expect(main(page)).toContainText('Incorrect email or password.');
+    await expect(main(page)).toContainText('Incorrect email, mobile number or password.');
     await expect(page).toHaveURL(/login/);
     await page.close();
   });

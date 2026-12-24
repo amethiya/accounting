@@ -5,6 +5,7 @@ import * as service from './gst.gstr2b.uploads.service.js';
 import { gstCtx } from './gst.settings.controller.js';
 import { AppError } from '../../common/errors.js';
 import { HTTP_STATUS } from '../../common/http.js';
+import { uploadName } from '../../common/upload-name.js';
 
 /** T-1905: HTTP translation for the GSTR-2B upload endpoints. Rules live in the service; no business logic here. */
 interface IdParams {
@@ -28,7 +29,7 @@ export async function upload(request: FastifyRequest, reply: FastifyReply): Prom
       }
       const stream = part.file;
       try {
-        outcome = await service.upload(ctx, { filename: part.filename, stream, isTruncated: () => (stream as typeof stream & { truncated?: boolean }).truncated === true });
+        outcome = await service.upload(ctx, { filename: uploadName(request, part.filename), stream, isTruncated: () => (stream as typeof stream & { truncated?: boolean }).truncated === true });
       } finally {
         stream.resume();
       }

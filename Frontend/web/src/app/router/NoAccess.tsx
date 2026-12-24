@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 
-import { ActingContextSwitcher } from '../../features/switch-acting-context/index.js';
+import { ActingContextSwitcher, NothingOpen } from '../../features/switch-acting-context/index.js';
 import { modeOf } from '../../shared/hooks/useActingContext.js';
 import { useAppTranslation } from '../../shared/i18n/index.js';
 import { useSessionStore } from '../../shared/model/session.store.js';
@@ -13,7 +13,7 @@ export function NoAccess() {
   return (
     <div className="flex min-h-[60vh] items-center justify-center">
       {noCompanyYet ? (
-        <EmptyState title={t('chooseCompany.title')} description={t('chooseCompany.description')} action={<ActingContextSwitcher />} />
+        <NothingOpen title={t('chooseCompany.title')} description={t('chooseCompany.description')} action={<ActingContextSwitcher />} />
       ) : (
         <EmptyState
           title={t('noAccess.title')}

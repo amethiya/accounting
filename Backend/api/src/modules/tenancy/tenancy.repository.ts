@@ -546,6 +546,7 @@ export interface MyScopeRow {
   scopeId: string | null;
   name: string;
   roles: { slug: string; name: string }[];
+  stopped: boolean;
 }
 
 /**
@@ -559,6 +560,7 @@ export async function listMyScopeRows(client: PoolClient, userId: string): Promi
     scope_type: ScopeType;
     scope_id: string | null;
     name: string | null;
+    stopped: boolean;
     roles: { slug: string; name: string }[];
   }>(
     `SELECT a.scope_type, a.scope_id,
@@ -568,6 +570,7 @@ export async function listMyScopeRows(client: PoolClient, userId: string): Promi
               WHEN 'ca_firm' THEN (SELECT name FROM ca_firms WHERE id = a.scope_id)
               WHEN 'company' THEN (SELECT name FROM companies WHERE id = a.scope_id)
             END AS name,
+            (a.scope_type = 'ca_firm' AND EXISTS (SELECT 1 FROM ca_firms WHERE id = a.scope_id AND status <> 'active')) AS stopped,
             jsonb_agg(DISTINCT jsonb_build_object('slug', r.slug, 'name', r.name)) AS roles
        FROM user_role_assignments a
        JOIN roles r ON r.id = a.role_id
@@ -581,6 +584,7 @@ export async function listMyScopeRows(client: PoolClient, userId: string): Promi
     scopeId: row.scope_id,
     name: row.name ?? '',
     roles: row.roles,
+    stopped: row.stopped,
   }));
 }
 

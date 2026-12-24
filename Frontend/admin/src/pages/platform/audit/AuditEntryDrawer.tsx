@@ -1,3 +1,4 @@
+import { emailToLoginId } from '@books/shared';
 import { useQuery } from '@tanstack/react-query';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
@@ -41,7 +42,7 @@ export function AuditEntryDrawer({ entryId, platform, onClose, onPrevious, onNex
   const items = entry
     ? [
         { label: t('meta.user'), value: entry.actor ? (entry.actor.name ?? entry.actor.email ?? t('system')) : t('system') },
-        ...(entry.actor?.email ? [{ label: t('meta.email'), value: entry.actor.email }] : []),
+        ...(entry.actor?.email ? [{ label: t('meta.email'), value: emailToLoginId(entry.actor.email) }] : []),
         ...(entry.actorIp ? [{ label: t('meta.ip'), value: mono(entry.actorIp) }] : []),
         { label: t('meta.scope'), value: labels.scope(entry.scopeType) },
         ...(platform && entry.companyId

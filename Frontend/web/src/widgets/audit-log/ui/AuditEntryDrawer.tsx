@@ -1,3 +1,4 @@
+import { emailToLoginId } from '@books/shared';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
@@ -31,7 +32,7 @@ export function AuditEntryDrawer({ entryId, onClose, onPrevious, onNext, onShowS
   const items = entry
     ? [
         { label: t('meta.user'), value: entry.actor ? (entry.actor.name ?? entry.actor.email ?? t('system')) : t('system') },
-        ...(entry.actor?.email ? [{ label: t('meta.email'), value: entry.actor.email }] : []),
+        ...(entry.actor?.email ? [{ label: t('meta.email'), value: emailToLoginId(entry.actor.email) }] : []),
         ...(entry.actorIp ? [{ label: t('meta.ip'), value: mono(entry.actorIp) }] : []),
         { label: t('meta.recordType'), value: labels.entityType(entry.entityType) },
         ...(entry.entityId ? [{ label: t('meta.recordId'), value: mono(entry.entityId) }] : []),

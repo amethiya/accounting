@@ -1,4 +1,4 @@
-import { canReceiveEmail, localeCode, type LocaleCode, type UpdateProfileBody } from '@books/shared';
+import { canReceiveEmail, isOwnLoginAsPassword, localeCode, type LocaleCode, type UpdateProfileBody } from '@books/shared';
 import { authenticator } from 'otplib';
 import type { PoolClient } from 'pg';
 import QRCode from 'qrcode';
@@ -162,7 +162,9 @@ async function verifyCredentials(user: repo.UserRow, password: string, mfaCode: 
           ? 'AUTH_PASSWORD_CHANGE_REQUIRED'
           : newPassword === password
             ? 'AUTH_PASSWORD_SAME'
-            : null;
+            : isOwnLoginAsPassword(newPassword, user.email)
+              ? 'AUTH_PASSWORD_IS_LOGIN'
+              : null;
     if (refusal || newPassword === undefined) {
       await repo.releasePasswordAttempt(user.id);
       throw new AppError(refusal ?? 'AUTH_PASSWORD_CHANGE_REQUIRED');
@@ -300,6 +302,11 @@ export async function ensureInvitedUser(
   input: { email: string; fullName: string; phone: string; locale: string | null },
 ): Promise<{ id: string; created: boolean }> {
   return repo.ensureInvitedUser(client, input);
+}
+
+/** A password that is only the person's own email or mobile number is as good as none. */
+export function refuseOwnLogin(password: string, email: string): void {
+  if (isOwnLoginAsPassword(password, email)) throw new AppError('AUTH_PASSWORD_IS_LOGIN');
 }
 
 /** T-0703: sets the first password of an invited account and activates it, on the caller's transaction. False when the account already has one. */
@@ -493,8 +500,9 @@ export async function changePassword(
   newPassword: string,
   meta: RequestMeta,
 ): Promise<void> {
-  await proveCurrentPassword(userId, currentPassword);
+  const user = await proveCurrentPassword(userId, currentPassword);
   if (newPassword === currentPassword) throw new AppError('AUTH_PASSWORD_SAME');
+  refuseOwnLogin(newPassword, user.email);
   const newHash = await hashPassword(newPassword);
   await repo.setPasswordHash(userId, newHash);
   await dropPasswordReset(userId);
@@ -516,6 +524,7 @@ export async function findUserForReset(email: string): Promise<{ id: string; ema
 export async function completePasswordReset(userId: string, newPassword: string, meta: RequestMeta): Promise<void> {
   const user = await repo.findUserById(userId);
   if (user?.status !== 'active') throw new AppError('AUTH_RESET_LINK_INVALID');
+  refuseOwnLogin(newPassword, user.email);
   await repo.setPasswordHash(userId, await hashPassword(newPassword));
   await repo.clearFailedAttempts(userId, false);
   await dropPasswordReset(userId);

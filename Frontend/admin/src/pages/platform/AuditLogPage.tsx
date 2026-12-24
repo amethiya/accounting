@@ -1,3 +1,4 @@
+import { emailToLoginId } from '@books/shared';
 import { useQuery } from '@tanstack/react-query';
 import { ScrollText } from 'lucide-react';
 import { useCallback, useMemo, useState } from 'react';
@@ -76,7 +77,7 @@ export function AuditLogPage() {
     ];
     if (state.user) {
       const actor = facets.data?.actors.find((a) => a.id === state.user);
-      lines.push({ label: t('filter.user'), value: actor?.name ?? actor?.email ?? state.user });
+      lines.push({ label: t('filter.user'), value: actor?.name ?? (actor?.email ? emailToLoginId(actor.email) : state.user) });
     }
     if (platform && state.scopeType) lines.push({ label: t('filter.scope'), value: labels.scope(state.scopeType) });
     if (platform && state.companyId) lines.push({ label: t('filter.company'), value: state.companyId });

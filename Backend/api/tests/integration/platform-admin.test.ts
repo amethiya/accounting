@@ -123,8 +123,17 @@ describe('accounting firms', () => {
     expect((await firm(support)).health).toBe('suspended');
     expect((await open(owner)).status).toBe(403);
     expect((await open(boss)).status).toBe(200);
+    // The firm's own desk is closed too, with the reason. The person can still read who they are and why nothing opens.
+    const desk = () => request(app.server).get('/api/v1/practice/portal/month-list').set('Authorization', `Bearer ${owner.token}`).set('X-Scope', `ca_firm:${fx.foreignCaFirmId}`);
+    const refused = await desk();
+    expect([refused.status, refused.body.error.reason]).toEqual([403, 'TENANCY_FIRM_STOPPED']);
+    const mine = await call('get', '/me/scopes', owner);
+    expect(mine.status).toBe(200);
+    expect((mine.body as { data: { scopeId: string; stopped?: boolean }[] }).data.find((s) => s.scopeId === fx.foreignCaFirmId)).toMatchObject({ stopped: true });
     await call('patch', `/ca-firms/${fx.foreignCaFirmId}`, admin, { body: { status: 'active' } });
     expect((await open(owner)).status).toBe(200);
+    const opened = await desk();
+    expect(opened.status, JSON.stringify(opened.body)).toBe(200);
   });
 });
 

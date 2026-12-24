@@ -156,6 +156,8 @@
     "field": {
       "email": "Email",
       "emailHint": "Your email is your sign-in and can't be changed here.",
+      "signIn": "You sign in with",
+      "signInHint": "Ask your accountant to change it.",
       "fullName": "Full name",
       "phone": "Mobile number",
       "locale": "Language",

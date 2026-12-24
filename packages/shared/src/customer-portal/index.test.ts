@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { canReceiveEmail, emailToLoginId, hasPortalLook, loginId, loginIdToEmail, mobileOf } from './index.js';
+import { canReceiveEmail, emailToLoginId, hasPortalLook, isOwnLoginAsPassword, loginId, loginIdToEmail, mobileOf } from './index.js';
 
 describe('login IDs', () => {
   it.each(['9876543210', '+91 98765 43210', '098765-43210', '919876543210'])('reads %s as the same mobile number', (typed) => {
@@ -26,6 +26,17 @@ describe('login IDs', () => {
   it('never mails an account that signs in with a mobile number', () => {
     expect(canReceiveEmail('9876543210@mobile.invalid')).toBe(false);
     expect(canReceiveEmail('ravi@shop.in')).toBe(true);
+  });
+});
+
+describe('isOwnLoginAsPassword', () => {
+  it('knows the own mobile number and email, however they are written', () => {
+    for (const typed of ['9876543210', '+91 98765 43210', ' 09876543210 ']) expect(isOwnLoginAsPassword(typed, '9876543210@mobile.invalid'), typed).toBe(true);
+    expect(isOwnLoginAsPassword('Ravi@Shop.in', 'ravi@shop.in')).toBe(true);
+  });
+  it('leaves every other password alone', () => {
+    expect(isOwnLoginAsPassword('9876543211', '9876543210@mobile.invalid')).toBe(false);
+    expect(isOwnLoginAsPassword('9876543210', 'ravi@shop.in')).toBe(false);
   });
 });
 

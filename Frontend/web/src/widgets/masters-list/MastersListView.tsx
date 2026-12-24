@@ -122,7 +122,7 @@ export function MastersListView<T>({
             onValueChange={(v) => params.setStatus(v as MasterStatusFilter)}
           />
         }
-        resultCount={list.data && t('masters:common.list.resultCount', { count: list.data.total, what: resourceLabelPlural })}
+        resultCount={list.data && t('masters:common.list.resultCount', { count: list.data.total })}
         sort={params.sort}
         onSortChange={params.setSort}
         pagination={tablePages(list.data, params)}
