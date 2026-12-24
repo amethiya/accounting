@@ -1,0 +1,68 @@
+# Releasing Vitta to the server
+
+Every merge into `develop` releases the app: `.github/workflows/deploy.yml` builds five Docker images, stores them in your AWS account, then runs `deploy/deploy.sh` on the EC2 server. How the containers fit together is in `docs/docker.md`.
+
+No tests run on the way, so run them on your computer before you merge. The `CI` workflow still exists but starts only by hand.
+
+Changes to documents, browser tests and the phone app alone do not start a release. Nothing is released until the `AWS_REGION` variable exists in GitHub.
+
+## Set it up once
+
+### 1. Make everything in AWS
+
+1. Sign in to AWS and pick your region at the top right, for example **Asia Pacific (Mumbai)**.
+2. Open **CloudFormation > Create stack > With new resources**, choose **Upload a template file** and upload `deploy/aws.yml`.
+3. Stack name: `vitta`. Fill in your email and leave the rest.
+4. On the last page tick **I acknowledge that AWS CloudFormation might create IAM resources**, then **Submit**.
+5. Wait for `CREATE_COMPLETE`, then open the **Outputs** tab.
+
+This makes the server with a fixed address, its firewall, storage for the images, and a role that lets GitHub deploy.
+
+### 2. Copy the six Outputs into GitHub
+
+In the repository: **Settings > Secrets and variables > Actions**. Each line in Outputs says which name it belongs to.
+
+| Tab | Names |
+|---|---|
+| Secrets | `AWS_ROLE_ARN`, `EC2_INSTANCE_ID` |
+| Variables | `VITE_SITE_URL`, `VITE_WEB_APP_URL`, `VITE_ADMIN_URL`, and last `AWS_REGION`, which switches releases on |
+
+There is no AWS key to add. GitHub signs in with a pass that expires within the hour, and AWS accepts it only from this repository's `develop` branch.
+
+### 3. Release and sign in
+
+Merge a pull request into `develop` and watch **Actions > Deploy**. The three addresses are the same ones you copied from Outputs.
+
+For the first admin password: **EC2 > Instances > vitta > Connect > Session Manager > Connect**, then
+
+```bash
+sudo grep -E 'FIRST_ADMIN|BACKUP_KEY' /opt/accounting/.env
+```
+
+Keep `BACKUP_KEY` somewhere safe outside AWS: without it no backup can be opened.
+
+## Before real customers use it
+
+Without a domain name the app runs on plain HTTP, so passwords travel unprotected. Point three names at the server's address, set them in `/opt/accounting/.env` as shown in `docs/docker.md`, change the three `VITE_` variables in GitHub to match, and release again.
+
+Backups sit on the same disk as the data. Copy them somewhere else.
+
+## Do not update or delete the stack
+
+The database lives on the server's disk. The template refuses to delete the server, but an update can start a second, empty one. To change the server's size, stop it in EC2, use **Actions > Instance settings > Change instance type**, and start it again.
+
+## Go back to an older release
+
+In **Actions > Deploy > Run workflow**, choose the `develop` branch and enter the full commit id of one of the last 10 releases. This brings back the code, not the database. Leave the box empty to build and release the latest code.
+
+GitHub shows the **Run workflow** button only after these workflow files have also reached `main`.
+
+Each release first saves the database to `/opt/backups/before-<commit>.dump`; the newest 10 are kept.
+
+## When a release fails
+
+GitHub's logs are public, so they show only the final state. Read the server's output in AWS, under **Systems Manager > Run Command > Command history**. If a brand-new server failed, its own setup log is `/var/log/cloud-init-output.log`.
+
+## If the repository becomes private
+
+The server downloads the code without signing in, so it would need a read-only deploy key first.
