@@ -1,3 +1,4 @@
+import { linkInMailTo } from '../support/mail.ts';
 import { finish, main, press, type } from '../support/screen.ts';
 import { PASSWORD, WEB_URL } from '../support/settings.mjs';
 import { demoUser, expect, signIn, test } from '../support/test.ts';
@@ -49,6 +50,25 @@ test.describe('Signing in', () => {
     await expect(a).toHaveURL(/login/);
     await first.close();
     await second.close();
+  });
+
+  test('forgot password: the e-mailed link sets a new one', async ({ browser }) => {
+    const email = 'autotest-owner14@example.com'; // Nobody else in the tests uses this person.
+    const password = `New-start-${Date.now()}`;
+    const page = await browser.newPage();
+    await page.goto(`${WEB_URL}/login`);
+    await main(page).getByRole('link', { name: 'Forgot password?' }).click();
+    await main(page).getByRole('textbox').fill(email);
+    await press(main(page), 'Send the link');
+    await expect(main(page)).toContainText('Check your email');
+
+    await page.goto(await linkInMailTo(email, /http\S+reset-password\S+/));
+    await expect(main(page)).toContainText('Choose a new password');
+    for (const box of await main(page).locator('input[type=password]').all()) await box.fill(password);
+    await press(main(page), 'Save new password');
+    await expect(main(page)).toContainText('Your password is changed');
+    await signIn(page, email, password);
+    await page.close();
   });
 });
 

@@ -129,6 +129,7 @@ test.describe('Admin portal', () => {
 
   test('what people use', async ({ page }) => {
     await page.goto('/usage');
-    await expect(main(page).getByRole('region', { name: 'At a glance' })).toBeVisible();
+    // On a new copy of the app there may be nothing to count yet.
+    await expect(main(page).getByRole('region', { name: 'At a glance' }).or(main(page).getByText('Counting has only just started'))).toBeVisible();
   });
 });

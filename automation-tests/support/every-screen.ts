@@ -1,6 +1,7 @@
 import type { Page } from '@playwright/test';
 
 import { ADMIN_FEATURES, WEB_FEATURES } from '../../packages/shared/src/feature-registry/index.ts';
+import { COMPANY_FEATURES } from '../../packages/shared/src/settings/registry.ts';
 import { main } from './screen.ts';
 import { expect } from './test.ts';
 
@@ -26,3 +27,5 @@ export async function opens(page: Page, path: string): Promise<void> {
 export const APP_SCREENS = screens(company);
 export const FIRM_SCREENS = screens(practice);
 export const ADMIN_SCREENS = screens(admin);
+/** Every switch in Settings > Features, also read from the app itself. */
+export const APP_SWITCHES = COMPANY_FEATURES.filter((f) => f.available).map((f) => f.key);

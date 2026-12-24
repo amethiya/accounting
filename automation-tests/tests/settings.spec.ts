@@ -63,7 +63,7 @@ test.describe('Settings', () => {
     const form = await openWindow(page, 'Invite');
     const email = `new-person-${Date.now()}@example.com`;
     await fillIn(form, { Email: email, 'Full name': 'New Person', 'Mobile number': '9820044444' });
-    await press(form, 'Add role');
+    await form.getByText('Add role', { exact: true }).click();
     await page.getByRole('option', { name: /^Sales User/ }).click();
     await page.keyboard.press('Escape');
     await press(form, 'Send invitation');

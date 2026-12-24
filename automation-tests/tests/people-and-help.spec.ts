@@ -10,7 +10,7 @@ test.describe('New people and helpers', () => {
     await page.goto('/settings/users');
     const form = await openWindow(page, 'Invite');
     await fillIn(form, { Email: email, 'Full name': 'New Seller', 'Mobile number': '9820044444' });
-    await press(form, 'Add role');
+    await form.getByText('Add role', { exact: true }).click();
     await page.getByRole('option', { name: /^Sales User/ }).click();
     await page.keyboard.press('Escape');
     await press(form, 'Send invitation');
