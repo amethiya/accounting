@@ -22,7 +22,7 @@ While any test runs, it also fails if a screen crashes or the server gives an er
 | Feature | Test file |
 | --- | --- |
 | Every screen opens | `every-app-screen`, `every-firm-screen`, `every-admin-screen` |
-| Sign in, sign out, one sign-in at a time, two-step sign-in, light and dark, Hindi and English, my profile | `sign-in` |
+| Sign in, sign out, forgot password, one sign-in at a time, two-step sign-in, light and dark, Hindi and English, my profile | `sign-in` |
 | Who can open what, and one company never sees another | `who-can-see-what` |
 | Customers, suppliers, items, ledgers, bank accounts, tax rates, HSN codes, cost centres, godowns | `masters` |
 | Invoices, quotations, orders, challans, credit notes, repeating invoices, PDF, sharing by link | `sales` |
@@ -60,7 +60,7 @@ Check these by hand, or with their own tests:
 
 - **The phone app.** It has its own tests in `Frontend/mobile`.
 - **Things outside the app:** real e-mail delivery, real online payment, WhatsApp, the GST portal and opening our file inside Tally. The tests check what the app makes, up to the point where it leaves the app.
-- **Only opened, not used from start to end:** GSTR-2B matching, TCS, changing the look of a brand, partner bills, cash moved to the bank from shop billing, stock wasted in manufacturing and period-end values in foreign currency.
+- **Only opened, not used from start to end:** proforma invoices, agents and brokers, batches and serial numbers, job work, rules for bank statement lines, sign-off, tax customers held back, GSTR-2B matching, TCS, changing the look of a brand, partner bills, cash moved to the bank from shop billing, stock wasted in manufacturing and period-end values in foreign currency.
 - **Looks.** The tests notice a missing button, not an ugly one.
 - **Speed with many users, and security attacks.**
 
