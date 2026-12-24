@@ -7,6 +7,7 @@ import { Link } from 'react-router-dom';
 
 import { PRACTICE_STATEMENTS_PATH, usePracticeClientSummary } from '../../entities/practice-client/index.js';
 import { useFirmId } from '../../entities/review-queue/index.js';
+import { AskAboutClients } from '../../features/ask-about-clients/index.js';
 import { useActingContext } from '../../shared/hooks/useActingContext.js';
 import { useListQueryParams } from '../../shared/hooks/useListQueryParams.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
@@ -62,12 +63,12 @@ function Overview({ firmId }: { firmId: string }) {
   const [openingId, setOpeningId] = useState<string | null>(null);
   const [exporting, setExporting] = useState<PracticeClientSummaryRow | null>(null);
 
-  const open = useCallback(
-    async (row: PracticeClientSummaryRow, landing?: string) => {
+  const openCompany = useCallback(
+    async (companyId: string, landing?: string) => {
       if (openingId !== null) return;
-      setOpeningId(row.company.id);
+      setOpeningId(companyId);
       try {
-        await switchToCompany(row.company.id, landing);
+        await switchToCompany(companyId, landing);
       } catch (error) {
         toast({ tone: 'danger', title: translateApiError(error) });
       } finally {
@@ -76,7 +77,7 @@ function Overview({ firmId }: { firmId: string }) {
     },
     [openingId, switchToCompany],
   );
-  const onOpen = useCallback((row: PracticeClientSummaryRow, landing?: string) => void open(row, landing), [open]);
+  const onOpen = useCallback((row: PracticeClientSummaryRow, landing?: string) => void openCompany(row.company.id, landing), [openCompany]);
 
   /** A part the caller may not see has no figure, so it gets no tile and no filter either. */
   const visible = (filter: PracticeClientFilter) =>
@@ -169,6 +170,8 @@ function Overview({ firmId }: { firmId: string }) {
               );
             })}
           </div>
+
+          <AskAboutClients onOpen={(companyId) => void openCompany(companyId)} />
 
           <PracticeClientTable
             rows={rows}

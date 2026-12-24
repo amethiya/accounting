@@ -51,6 +51,8 @@ const RULES: readonly (readonly [string, UsageArea, 'saves only'?])[] = [
   ['budgets', 'budgets'],
   ['company-groups', 'group_reports'],
   ['assistant', 'assistant'],
+  // Asking for an answer that is not ready yet repeats every few seconds, so reading is not use.
+  ['ai', 'assistant', 'saves only'],
   ['fixed-assets', 'fixed_assets'],
   ['loans', 'loans'],
   ['crm', 'leads'],

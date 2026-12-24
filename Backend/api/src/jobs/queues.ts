@@ -34,6 +34,7 @@ export const QUEUE_NAMES = {
   billingRenewals: 'billing-renewals',
   whatsapp: 'whatsapp',
   partnerDomains: 'partner-domains',
+  ai: 'ai',
 } as const;
 
 /**
@@ -282,7 +283,10 @@ export async function enqueueBookImport(data: BookImportJobData, round: number):
 }
 
 /** T-2105: the nightly encrypted backup. Tried again twice, half an hour apart, then left for the next night. */
-export const backupQueue = new Queue(QUEUE_NAMES.backup, {
+export const BACKUP_SCHEDULER_ID = 'backup-nightly';
+/** `check` = the name of a backup to read back in full; without it the job makes a new backup. */
+export type BackupJobData = { byPerson?: boolean; check?: string };
+export const backupQueue = new Queue<BackupJobData>(QUEUE_NAMES.backup, {
   connection: redisConnection,
   defaultJobOptions: { attempts: 3, backoff: { type: 'fixed', delay: 30 * 60_000 }, removeOnComplete: true, removeOnFail: true },
 });
@@ -305,3 +309,15 @@ export const partnerDomainsQueue = new Queue(QUEUE_NAMES.partnerDomains, {
   connection: redisConnection,
   defaultJobOptions: { attempts: 1, removeOnComplete: true, removeOnFail: true },
 });
+
+/** M57: one question to the AI company. The id only: what is asked is read from the database when the job runs. */
+export interface AiJobData {
+  runId: string;
+}
+export const aiQueue = new Queue<AiJobData>(QUEUE_NAMES.ai, {
+  connection: redisConnection,
+  defaultJobOptions: { attempts: 3, backoff: { type: 'exponential', delay: 4000 }, removeOnComplete: true, removeOnFail: true },
+});
+export async function enqueueAi(runId: string): Promise<void> {
+  await aiQueue.add('ask', { runId }, { jobId: `ask-${runId}` });
+}

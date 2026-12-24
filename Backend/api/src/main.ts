@@ -2,6 +2,7 @@ import { buildApp } from './app.js';
 import { env } from './config/env.js';
 import { pool, sidePool } from './db/client.js';
 import { redisConnection } from './jobs/queues.js';
+import { startAiWorker } from './jobs/workers/ai.worker.js';
 import { startBackupWorker } from './jobs/workers/backup.worker.js';
 import { startBillingRenewalsWorker } from './jobs/workers/billing-renewals.worker.js';
 import { startBookImportWorker } from './jobs/workers/book-import.worker.js';
@@ -33,6 +34,7 @@ async function main(): Promise<void> {
   const billingRenewalsWorker = startBillingRenewalsWorker();
   const whatsappWorker = startWhatsAppWorker();
   const partnerDomainsWorker = startPartnerDomainsWorker();
+  const aiWorker = startAiWorker();
 
   try {
     await app.listen({ port: env.PORT, host: '0.0.0.0' });
@@ -61,6 +63,7 @@ async function main(): Promise<void> {
     await billingRenewalsWorker.close();
     await whatsappWorker?.close();
     await partnerDomainsWorker.close();
+    await aiWorker.close();
     await redisConnection.quit().catch(() => redisConnection.disconnect());
     await pool.end();
     await sidePool.end();

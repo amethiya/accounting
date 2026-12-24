@@ -66,7 +66,7 @@
   "journal": {
     "title": "समापन जर्नल",
     "description": "ऐप इसे {{date}} को पोस्ट करेगा।",
-    "appropriation": "Profit & Loss Appropriation A/c"
+    "appropriation": "लाभ-हानि विनियोग खाता"
   },
   "close": {
     "title": "{{label}} बंद करें",

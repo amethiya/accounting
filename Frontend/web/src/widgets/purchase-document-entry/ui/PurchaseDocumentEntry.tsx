@@ -28,7 +28,7 @@ import {
   usePurchaseTaxRates,
   validateBill,
 } from '../../../entities/purchase-document/index.js';
-import type { FormErrors, PurchaseItemOption, PurchaseLineState, PurchaseSupplierOption } from '../../../entities/purchase-document/index.js';
+import type { FormErrors, PurchaseItemOption, PurchaseLineState, PurchaseSuggestion, PurchaseSupplierOption } from '../../../entities/purchase-document/index.js';
 import { useFetchReviewStatus, useReviewerName } from '../../../entities/review-item/index.js';
 import { IssuePurchaseOrderDialog, useIssuePurchaseOrder } from '../../../features/issue-purchase-order/index.js';
 import { LotPicker } from '../../../features/pick-lots/index.js';
@@ -71,6 +71,8 @@ export interface PurchaseDocumentEntryProps {
   /** False when the document already has a review item or direct posting is not allowed: Save draft only. Defaults to true. */
   directActionsAllowed?: boolean | undefined;
   doc?: PurchaseDocumentDetail | undefined;
+  /** `create`: values to start from, such as what AI help read from a paper. The person checks and saves them. */
+  suggestion?: PurchaseSuggestion | undefined;
   /** Extra header fields for a document type (T-1413, T-1414): rendered in the header grid. */
   headerExtra?: ReactNode;
   onDone: (doc: PurchaseDocumentDetail, outcome: PurchaseEntryOutcome, extra?: PurchaseEntryExtra) => void;
@@ -103,6 +105,7 @@ export function PurchaseDocumentEntry({
   documentType = 'purchase_bill',
   companyId,
   doc,
+  suggestion,
   directActionsAllowed = true,
   headerExtra,
   onDone,
@@ -147,21 +150,21 @@ export function PurchaseDocumentEntry({
           stateCode: doc.supplierSnapshot.stateCode,
           creditDays: null,
         }
-      : null,
+      : (suggestion?.supplier ?? null),
   );
   const [date, setDate] = useState(doc?.date ?? todayIso());
-  const [supplierBillNumber, setSupplierBillNumber] = useState(doc?.supplierBillNumber ?? '');
-  const [supplierBillDate, setSupplierBillDate] = useState(doc?.supplierBillDate ?? doc?.date ?? todayIso());
-  const [billDateTouched, setBillDateTouched] = useState(Boolean(doc?.supplierBillDate));
+  const [supplierBillNumber, setSupplierBillNumber] = useState(doc?.supplierBillNumber ?? suggestion?.supplierBillNumber ?? '');
+  const [supplierBillDate, setSupplierBillDate] = useState(doc?.supplierBillDate ?? doc?.date ?? (suggestion?.supplierBillDate || todayIso()));
+  const [billDateTouched, setBillDateTouched] = useState(Boolean(doc?.supplierBillDate ?? suggestion?.supplierBillDate));
   const [dueDate, setDueDate] = useState(doc?.dueDate ?? '');
   const [dueTouched, setDueTouched] = useState(Boolean(doc?.dueDate));
   const [placeOfSupply, setPlaceOfSupply] = useState(doc?.placeOfSupply ?? '');
   const [posTouched, setPosTouched] = useState(Boolean(doc));
-  const [pricesIncludeTax, setPricesIncludeTax] = useState(doc?.pricesIncludeTax ?? false);
-  const [includeTouched, setIncludeTouched] = useState(Boolean(doc));
+  const [pricesIncludeTax, setPricesIncludeTax] = useState(doc?.pricesIncludeTax ?? suggestion?.pricesIncludeTax ?? false);
+  const [includeTouched, setIncludeTouched] = useState(Boolean(doc ?? suggestion));
   const [roundOffEnabled, setRoundOffEnabled] = useState(doc?.roundOffEnabled ?? true);
   const [roundTouched, setRoundTouched] = useState(Boolean(doc));
-  const [supplierBillTotal, setSupplierBillTotal] = useState(doc?.supplierBillTotal ? trimDecimal(doc.supplierBillTotal, 2) : '');
+  const [supplierBillTotal, setSupplierBillTotal] = useState(doc?.supplierBillTotal ? trimDecimal(doc.supplierBillTotal, 2) : (suggestion?.supplierBillTotal ?? ''));
   const [notes, setNotes] = useState(doc?.notes ?? '');
   const [expectedDate, setExpectedDate] = useState(doc?.expectedDate ?? '');
   const [terms, setTerms] = useState(doc?.terms ?? '');
@@ -170,7 +173,7 @@ export function PurchaseDocumentEntry({
   );
   const [godownId, setGodownId] = useState(doc?.godown?.id ?? '');
   const [moreOpen, setMoreOpen] = useState(false);
-  const [lines, setLines] = useState<PurchaseLineState[]>(() => (doc ? purchaseLinesFromDetail(doc) : [newPurchaseLine()]));
+  const [lines, setLines] = useState<PurchaseLineState[]>(() => (doc ? purchaseLinesFromDetail(doc) : suggestion && suggestion.lines.length > 0 ? suggestion.lines : [newPurchaseLine()]));
   const [errors, setErrors] = useState<FormErrors>({});
   const [banner, setBanner] = useState<string | null>(null);
   /** The bill already holding this supplier bill number, when the server refused a duplicate (T-4216 D7). */
@@ -256,13 +259,15 @@ export function PurchaseDocumentEntry({
       return;
     }
     // The item fills what it knows: HSN/SAC, GST rate and (where the caller may see cost rates) the purchase rate.
+    // On a line that AI help read from a paper, the paper's rate and GST stay.
+    const read = lines[row]?.readAs ? lines[row] : undefined;
     setLine(row, {
       item,
       lots: [],
       hsnCode: item.hsnCode ?? '',
-      taxRateId: item.taxRateId ?? '',
+      taxRateId: read?.taxRateId || (item.taxRateId ?? ''),
       // A zero purchase rate means none was set on the item, so the rate stays blank for the user to type.
-      ...(item.purchaseRate && /[1-9]/.test(item.purchaseRate) ? { rate: trimDecimal(item.purchaseRate, 2) } : {}),
+      ...(!read?.rate && item.purchaseRate && /[1-9]/.test(item.purchaseRate) ? { rate: trimDecimal(item.purchaseRate, 2) } : {}),
     });
     focusCell(row, 'quantity');
   };
@@ -846,6 +851,7 @@ export function PurchaseDocumentEntry({
                       aria-invalid={Boolean(itemError)}
                     />
                     {itemError ? <span className="text-xs text-danger">{itemError}</span> : null}
+                    {line.readAs ? <span className="break-words text-xs text-text-muted">{t('purchase:entry.grid.readAs', { text: line.readAs })}</span> : null}
                   </div>
                   <div role="cell" className="flex flex-col gap-0.5">
                     <span className="text-xs text-text-muted xl:sr-only">{t('purchase:entry.grid.quantity')}</span>

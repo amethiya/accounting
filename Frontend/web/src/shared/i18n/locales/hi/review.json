@@ -274,44 +274,44 @@
   },
   "credit_note": {
     "field": {
-      "number": "Credit note number",
-      "date": "Credit note date",
-      "customer": "Customer",
-      "placeOfSupply": "Place of supply",
-      "pricesIncludeTax": "Prices include tax",
-      "salesLedger": "Sales ledger",
-      "customerReference": "Customer reference",
-      "notes": "Notes",
-      "originalInvoice": "Original invoice",
-      "kind": "Kind",
-      "reason": "Reason"
+      "number": "क्रेडिट नोट नंबर",
+      "date": "क्रेडिट नोट की तारीख",
+      "customer": "ग्राहक",
+      "placeOfSupply": "आपूर्ति का स्थान",
+      "pricesIncludeTax": "कीमतों में कर शामिल है",
+      "salesLedger": "बिक्री लेजर",
+      "customerReference": "ग्राहक संदर्भ",
+      "notes": "टिप्पणियाँ",
+      "originalInvoice": "मूल इनवॉइस",
+      "kind": "प्रकार",
+      "reason": "कारण"
     },
     "table": {
-      "lines": "Items"
+      "lines": "आइटम"
     },
     "column": {
-      "item": "Item",
+      "item": "आइटम",
       "hsn": "HSN/SAC",
-      "quantity": "Quantity",
-      "unit": "Unit",
-      "rate": "Rate",
-      "discount": "Discount",
-      "taxable": "Taxable value",
-      "gstRate": "GST rate (%)",
+      "quantity": "मात्रा",
+      "unit": "इकाई",
+      "rate": "दर",
+      "discount": "छूट",
+      "taxable": "करयोग्य मूल्य",
+      "gstRate": "GST दर (%)",
       "tax": "GST",
-      "cess": "Cess",
-      "total": "Line total",
-      "invoiceLine": "Invoice line"
+      "cess": "उपकर",
+      "total": "पंक्ति का कुल",
+      "invoiceLine": "इनवॉइस की पंक्ति"
     },
     "total": {
-      "taxable": "Taxable value",
+      "taxable": "करयोग्य मूल्य",
       "cgst": "CGST",
       "sgst": "SGST",
       "utgst": "UTGST",
       "igst": "IGST",
-      "cess": "Cess",
-      "roundOff": "Round off",
-      "grandTotal": "Credit note total"
+      "cess": "उपकर",
+      "roundOff": "राउंड ऑफ",
+      "grandTotal": "क्रेडिट नोट का कुल"
     }
   },
   "changes": {
@@ -656,8 +656,8 @@
       "unbalanced": "असंतुलित",
       "none": "इस दस्तावेज़ के लिए दर्ज करने को कुछ नहीं है।",
       "stock": {
-        "title": "No accounting entry — stock movement only",
-        "body": "Approving moves stock as listed below. Nothing is posted to the books."
+        "title": "कोई लेखा एंट्री नहीं, केवल स्टॉक की आवाजाही",
+        "body": "मंज़ूर करने पर नीचे दी गई सूची के अनुसार स्टॉक हिलेगा। बही में कुछ पोस्ट नहीं होगा।"
       },
       "noEntry": {
         "title": "कोई लेखा प्रविष्टि नहीं",
@@ -751,7 +751,7 @@
       "practiceHint": "{{firm}} आपके दस्तावेज़ों की समीक्षा करता है। अनुमोदन यहाँ केवल आंतरिक समीक्षा में दिखते हैं।",
       "practiceHintNoName": "आपका एकाउंटेंट आपके दस्तावेज़ों की समीक्षा करता है। अनुमोदन यहाँ केवल आंतरिक समीक्षा में दिखते हैं।",
       "filtered": "इस खोज से कोई अनुमोदन नहीं मिला",
-      "settings": "समीक्षा सेटिंग्स"
+      "settings": "समीक्षा सेटिंग"
     },
     "screen": {
       "back": "अनुमोदन पर वापस जाएँ",
@@ -764,7 +764,7 @@
     "EXPENSE_BILL_NUMBER_MISSING": "जीएसटी इनपुट क्रेडिट लिया गया है, पर विक्रेता का बिल नंबर नहीं है। टैक्स इनवॉइस से नंबर जोड़ें।",
     "EXPENSE_RECEIPT_MISSING": "इस खर्च के साथ कोई रसीद संलग्न नहीं है।",
     "EXPENSE_GSTIN_STATE_MISMATCH": "विक्रेता का जीएसटीआईएन राज्य कोड {{gstinState}} से शुरू होता है, पर उनका राज्य {{stateCode}} है। विक्रेता की जाँच करें।",
-    "STOCK_GOES_NEGATIVE": "Stock would go below zero for an item in this document.",
+    "STOCK_GOES_NEGATIVE": "इस दस्तावेज़ के एक आइटम का स्टॉक शून्य से नीचे चला जाएगा।",
     "SALES_CREDIT_LIMIT_EXCEEDED": "यह ग्राहक अपनी क्रेडिट सीमा से ऊपर चला जाएगा (सीमा {{limit}}, बकाया {{outstanding}}, यह इनवॉइस {{total}})।",
     "SALES_GSTIN_STATE_MISMATCH": "ग्राहक के जीएसटीआईएन का राज्य कोड ({{gstinState}}) उनके राज्य ({{stateCode}}) से अलग है।",
     "SALES_QUOTATION_EXPIRED": "कोटेशन {{validUntil}} तक मान्य था।",

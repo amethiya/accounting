@@ -4,9 +4,11 @@ import { serializerCompiler, validatorCompiler, type ZodTypeProvider } from 'fas
 import { API_PREFIX } from './config/constants.js';
 import { env } from './config/env.js';
 import { accountingRoutes } from './modules/accounting/accounting.routes.js';
+import { aiAdminRoutes, aiRoutes } from './modules/ai/ai.routes.js';
 import { assistantRoutes } from './modules/assistant/assistant.routes.js';
 import { auditRoutes } from './modules/audit/audit.routes.js';
 import { authRoutes } from './modules/auth/auth.routes.js';
+import { backupRoutes } from './modules/backups/backups.routes.js';
 import { bankingRoutes } from './modules/banking/banking.routes.js';
 import { brandingPublicRoutes } from './modules/branding/branding.public.routes.js';
 import { brandingRoutes } from './modules/branding/branding.routes.js';
@@ -133,6 +135,8 @@ export function buildApp(): FastifyInstance {
   void app.register(reviewRoutes, { prefix: API_PREFIX });
   void app.register(approvalRulesRoutes, { prefix: API_PREFIX });
   void app.register(assistantRoutes, { prefix: API_PREFIX });
+  void app.register(aiRoutes, { prefix: API_PREFIX });
+  void app.register(aiAdminRoutes, { prefix: API_PREFIX });
   void app.register(budgetsRoutes, { prefix: API_PREFIX });
   void app.register(consolidationRoutes, { prefix: API_PREFIX });
   void app.register(customRolesRoutes, { prefix: API_PREFIX });
@@ -146,6 +150,7 @@ export function buildApp(): FastifyInstance {
   void app.register(reportsExportRoutes, { prefix: API_PREFIX });
   void app.register(dashboardRoutes, { prefix: API_PREFIX });
   void app.register(retentionRoutes, { prefix: API_PREFIX });
+  void app.register(backupRoutes, { prefix: API_PREFIX });
   void app.register(clientRequestsRoutes, { prefix: API_PREFIX });
   void app.register(notificationsRoutes, { prefix: API_PREFIX });
   void app.register(caWorkspaceRoutes, { prefix: API_PREFIX });

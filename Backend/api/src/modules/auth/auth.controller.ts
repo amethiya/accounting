@@ -15,6 +15,7 @@ import type {
   UserIdParams,
 } from './auth.schema.js';
 import * as authService from './auth.service.js';
+import { AppError } from '../../common/errors.js';
 import { HTTP_STATUS } from '../../common/http.js';
 import { clearRefreshCookie, issueTokens, presentedRefreshToken, sessionKind } from '../../common/session-tokens.js';
 import type { SessionEvent } from '../../lib/session-events.js';
@@ -38,7 +39,12 @@ function requestMeta(request: FastifyRequest): { userAgent: string | null; ipAdd
 
 export async function login(request: FastifyRequest<{ Body: LoginBody }>, reply: FastifyReply) {
   const { email, password, mfaCode, newPassword } = request.body;
-  const result = await authService.login(email, password, mfaCode, requestMeta(request), newPassword);
+  const result = await authService.login(email, password, mfaCode, requestMeta(request), newPassword).catch((error: unknown) => {
+    if (error instanceof AppError && error.reason === 'AUTH_MFA_REQUIRED') return null;
+    throw error;
+  });
+  // Being asked for the code is the next step of signing in, not a failure: every client reads it from a 200.
+  if (!result) return reply.status(HTTP_STATUS.OK).send({ mfaRequired: true });
 
   return reply.status(HTTP_STATUS.OK).send({
     ...(await issueTokens(request, reply, result)),

@@ -43,6 +43,8 @@ export interface Harness {
   as(role: string): Promise<Pick<TestCompany, 'get' | 'post' | 'put' | 'patch' | 'del' | 'upload'>>;
   /** The same calls inside the accounting firm of one role. */
   asFirm(role: string): Promise<Pick<TestCompany, 'get' | 'post' | 'put' | 'patch' | 'del' | 'upload'>>;
+  /** The platform's own people, outside every company. */
+  platform: Pick<TestCompany, 'get' | 'post' | 'put' | 'patch' | 'del' | 'upload'>;
   close(): Promise<void>;
 }
 
@@ -94,6 +96,7 @@ export async function startHarness(): Promise<Harness> {
   const token = await login('super-admin');
   return {
     app,
+    platform: calls(token, null),
     async company(features, stateCode = '27') {
       const created = await ok(calls(token, null).post('/companies', { name: `Specialist ${Date.now()}-${Math.floor(Math.random() * 1e6)}`, stateCode }));
       const id = created.id as string;

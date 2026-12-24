@@ -113,6 +113,10 @@ describe('two-step sign-in', () => {
     const { secret } = (await post('/mfa/enroll', { password: FIXTURE_PASSWORD }, token)).body as { secret: string };
     const { recoveryCodes } = (await post('/mfa/verify', { code: authenticator.generate(secret) }, token)).body as { recoveryCodes: string[] };
     expect(reasonOf(await post('/mfa/enroll', { password: FIXTURE_PASSWORD }, token))).toBe('AUTH_MFA_ALREADY_ENABLED');
+    // The next step, not a failure: a client that gets an error here cannot show the field for the code.
+    const asked = await login(email, FIXTURE_PASSWORD);
+    expect([asked.status, asked.body]).toEqual([200, { mfaRequired: true }]);
+    expect(reasonOf(await login(email, FIXTURE_PASSWORD, '000000'))).toBe('AUTH_MFA_CODE_INVALID');
     expect((await login(email, FIXTURE_PASSWORD, recoveryCodes[0])).status).toBe(200);
     expect((await login(email, FIXTURE_PASSWORD, recoveryCodes[0])).status).toBe(401);
   });

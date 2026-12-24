@@ -9,10 +9,12 @@ import { SendAgainCard } from './SendAgainCard.js';
 import { SendPapersCard } from './SendPapersCard.js';
 import { SignOffWaitingCard } from './SignOffWaitingCard.js';
 import { WhatsAppNote, usePapersCompanyId, usePapersSummary } from '../../../entities/customer-paper/index.js';
+import { AgreementCard } from '../../../features/ask-ai/index.js';
 import { SendPapersDialog } from '../../../features/send-papers/index.js';
 import { useAppTranslation } from '../../../shared/i18n/index.js';
 import { useSessionStore } from '../../../shared/model/session.store.js';
 import { Button, PageHeader, Skeleton } from '../../../shared/ui/index.js';
+import { BusinessNoteCard } from '../../../widgets/ai-business-note/index.js';
 import { useVisibleNav } from '../../../widgets/app-shell/index.js';
 import { DashboardChart } from '../../../widgets/dashboard-charts/index.js';
 import { PapersByMonth } from '../../../widgets/papers-by-month/index.js';
@@ -87,6 +89,7 @@ export function PortalHome({ home }: { home: ClientHomeView }) {
         </nav>
       ) : null}
       <ClientKpiStrip />
+      <BusinessNoteCard />
       {summary.isPending ? <Skeleton className="h-64 w-full" /> : summary.data ? <PapersByMonth months={summary.data.months} onSend={send} /> : null}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <Suspense fallback={<Skeleton className="h-80 w-full lg:col-span-2" />}>
@@ -100,6 +103,7 @@ export function PortalHome({ home }: { home: ClientHomeView }) {
           <DashboardChart key={key} chart={key} period="thisFy" />
         ))}
       </div>
+      <AgreementCard />
       <SendPapersDialog open={sending !== null} onOpenChange={(open) => !open && setSending(null)} kind={sending?.kind} period={sending?.period} accountant={accountant} />
     </>
   );

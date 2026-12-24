@@ -1400,7 +1400,17 @@
       "SMALL_BALANCE_LEDGER_INVALID": "Choose an active income or expense account.",
       "SMALL_BALANCE_NOT_FOUND": "This cleared balance was not found.",
       "SMALL_BALANCE_STATE_INVALID": "This has already been undone or is not in the books yet.",
-      "SMALL_BALANCE_VOUCHER_LINKED": "This voucher cleared small balances. Undo it from Small balances instead."
+      "SMALL_BALANCE_VOUCHER_LINKED": "This voucher cleared small balances. Undo it from Small balances instead.",
+      "AI_OFF": "AI help is switched off.",
+      "AI_NOT_AGREED": "This customer has not agreed to use AI yet. Turn it on in Company settings first.",
+      "AI_LIMIT_REACHED": "This month's limit for AI help is used up. It starts again next month.",
+      "AI_RUN_NOT_FOUND": "This AI answer was not found.",
+      "AI_RUN_NOT_READY": "This AI answer is not ready, or was already used.",
+      "AI_KEY_NOT_READY": "Enter the key and try it first. AI can be switched on once a try has worked.",
+      "AI_WRITTEN_NEEDED": "Confirm that you hold the customer's written permission.",
+      "BACKUP_OFF": "Backups are not set up on this server yet.",
+      "BACKUP_NOT_FOUND": "This backup is no longer there. Newer ones may have replaced it.",
+      "ASSET_DISPOSAL_IN_FUTURE": "An asset cannot be sold or scrapped on a future date."
     },
     "param": {
       "linkedKind": {

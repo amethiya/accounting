@@ -14,6 +14,7 @@ import { ChooseCardsButton } from '../../../features/choose-dashboard-cards/inde
 import { useAppTranslation } from '../../../shared/i18n/index.js';
 import { formatDate } from '../../../shared/lib/dates.js';
 import { Skeleton } from '../../../shared/ui/index.js';
+import { BusinessNoteCard } from '../../../widgets/ai-business-note/index.js';
 import { DashboardCards } from '../../../widgets/dashboard-charts/index.js';
 import { NoticesCard, SmallSuppliersCard } from '../WatchCards.js';
 
@@ -103,6 +104,7 @@ export function BusinessDashboard({ showTiles = true }: { showTiles?: boolean })
           locale={locale}
         />
       ) : null}
+      <BusinessNoteCard />
       <DashboardCards
         dashboard="business"
         period={period}

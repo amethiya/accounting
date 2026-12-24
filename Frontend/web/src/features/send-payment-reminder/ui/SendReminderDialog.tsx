@@ -4,6 +4,7 @@ import { X } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 
+import { AiReminderWriter } from './AiReminderWriter.js';
 import { useInvalidatePaymentTracking } from '../../../entities/payment-tracking/index.js';
 import { ApiError } from '../../../shared/api/client.js';
 import { paymentTrackingKeys, previewReminder, sendReminder } from '../../../shared/api/paymentTracking.js';
@@ -222,6 +223,15 @@ export function SendReminderDialog({ party, open, onOpenChange }: SendReminderDi
                 {toError ?? t('reminders.send.to.hint', { max: REMINDER_MAX_RECIPIENTS })}
               </p>
             </div>
+
+            <AiReminderWriter
+              customer={party.name}
+              amount={preview.data.totalDue}
+              onWritten={(next) => {
+                setSubject(next.subject);
+                setMessage(next.body);
+              }}
+            />
 
             <FormField
               label={t('reminders.send.subject.label')}

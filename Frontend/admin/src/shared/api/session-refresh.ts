@@ -14,7 +14,7 @@ import type { StoredSession } from './tokens.js';
  */
 
 /** Why a session ended, as the key under `auth:signOutReason.*`. */
-export type SignOutReason = 'signedOutElsewhere' | 'sessionExpired' | 'sessionEnded' | 'passwordChanged';
+export type SignOutReason = 'signedOutElsewhere' | 'sessionExpired' | 'sessionEnded' | 'passwordChanged' | 'twoStepOff';
 
 export type RefreshOutcome =
   /** A new token pair. `snapshot` is the stored session the refresh ran against (user, scope, permissions). */

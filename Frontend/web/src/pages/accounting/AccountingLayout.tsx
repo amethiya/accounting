@@ -2,6 +2,7 @@ import { PROFIT_FIGURE_KEYS } from '@books/shared';
 import { BookOpen, ChevronDown, Plus } from 'lucide-react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 
+import { useAiStatus } from '../../entities/ai/index.js';
 import { MANUAL_TYPES } from '../../entities/voucher/index.js';
 import { useAllPermissions } from '../../shared/hooks/useAllPermissions.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
@@ -31,6 +32,7 @@ export function AccountingLayout() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const canReports = usePermission('reports.view');
+  const ai = useAiStatus();
   const canProfitFigures = useAllPermissions(PROFIT_FIGURE_KEYS);
 
   const tabs = [
@@ -38,6 +40,7 @@ export function AccountingLayout() {
     { path: '/accounting/day-book', key: 'dayBook', show: canReports },
     { path: '/accounting/ledgers', key: 'ledgers', show: canReports && canProfitFigures },
     { path: '/accounting/trial-balance', key: 'trialBalance', show: canReports && canProfitFigures },
+    { path: '/accounting/books-check', key: 'booksCheck', show: canReports && ai.shown },
     { path: '/accounting/year-end', key: 'yearEnd', show: true },
     { path: '/accounting/settings', key: 'settings', show: true },
   ] as const;

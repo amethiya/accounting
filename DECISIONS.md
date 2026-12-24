@@ -1792,6 +1792,18 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-5701 · Cash from one person in a day at or above `CASH_RECEIPT_WARNING_AMOUNT` (default 200000) shows a reminder and never blocks — the limit is income-tax law, so it is a setting and the accountant decides.
 - T-5701 · A customer can be deactivated while money is owed — the debt stays in the books, and the question now says so.
 - T-5701 · Date fields show the day first in every browser; a browser that already does is left alone.
+- T-5901 · AI companies are called with plain HTTP from one file, not with each company's own library — the PO picks the company later, and changing it must not need new code.
+- T-5901 · Speaking a bill uses the phone keyboard's microphone — the browser's speech recognition would send the sound to a third company.
+- T-5901 · An AI answer is a row a worker fills in, and only the person who asked can see it — a slow AI company never holds a page.
+- T-5901 · The same paper or photo is not sent to the AI twice within 30 days — nobody pays twice for one answer.
+- T-5901 · Photos of papers are checked up to 10 at a time — one tap never costs a lot.
+- T-5901 · The key is encrypted with the server's secret and shown only by its last characters — changing that secret means typing the key again.
+- T-6001 · Backups can be made and checked from the admin portal, but not turned on or restored there — the key must not live in the app, and a restore needs an empty database.
+- T-6001 · 12% and 28% stay in the default GST rates next to the new 40% — older bills and notes still use them.
+- T-6001 · Turning two-step sign-in off signs out every device — the same as after a password change.
+- T-6001 · Hindi guides put screen names in “…” exactly as the Hindi screen shows them.
+- Launch checks · Docker allows 3000 requests a minute from one address, and 300 sign-ins — signing in takes about 40 requests and an office shares one address, so 300 blocked nine people starting together. An account still locks after 5 wrong passwords.
+- Launch checks · An Excel purchase row under reverse charge with no tax takes the item's own GST rate, or is refused when there is none — the supplier charges no tax, so an empty tax says nothing about the rate.
 - T-6101 · No options were saved on the "Mobile app plan" page, so its suggested ones are built (features 1, 2, 4 to 7, 10 to 12; 21A, 22A, 23A) — the PO said to start.
 - T-6101 · The phone app keeps its own copy of wording and brand — the PO wants app and website separate.
 - T-6102 · Phone messages go through Expo's push service and are off by default — one service for both kinds of phone, and it needs the company's own accounts.

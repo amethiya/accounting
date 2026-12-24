@@ -1,5 +1,14 @@
+import type { Locator, Page } from '@playwright/test';
+
 import { fillIn, finish, main, openWindow, pick, press, row, type } from '../support/screen.ts';
 import { expect, test, useCompany } from '../support/test.ts';
+
+/** Saves a section and waits for the app's answer. Leaving the screen earlier would stop the saving half-way. */
+async function save(page: Page, area: Locator = main(page)): Promise<void> {
+  const answer = page.waitForResponse((r) => r.url().includes('/api/v1/') && r.request().method() !== 'GET');
+  await press(area, 'Save changes');
+  expect((await answer).ok()).toBe(true);
+}
 
 test.describe('Settings', () => {
   const company = useCompany();
@@ -7,7 +16,7 @@ test.describe('Settings', () => {
   test('a changed company address is kept @quick', async ({ page }) => {
     await page.goto('/settings/company');
     await type(main(page), 'City', 'Nashik');
-    await press(main(page), /^Save/);
+    await save(page);
     await page.reload();
     await expect(main(page).getByRole('textbox', { name: 'City' })).toHaveValue('Nashik');
   });
@@ -17,7 +26,7 @@ test.describe('Settings', () => {
     await expect(main(page).getByRole('button', { name: 'Add loan' })).toHaveCount(0);
     await page.goto('/settings/features');
     await main(page).getByRole('checkbox', { name: 'Loans' }).click();
-    await press(main(page), /^Save/);
+    await save(page);
     await page.goto('/loans/list');
     await expect(main(page).getByRole('button', { name: 'Add loan' }).first()).toBeVisible();
   });
@@ -26,8 +35,7 @@ test.describe('Settings', () => {
     await page.goto('/settings/numbering');
     const invoice = main(page).getByRole('form', { name: 'Sales invoice', exact: true });
     await type(invoice, 'Prefix', 'KB');
-    await press(invoice, 'Save changes');
-    await expect(invoice.getByRole('button', { name: 'Save changes' })).toBeDisabled();
+    await save(page, invoice);
     const customer = await company.customer('Numbering Customer');
     const pen = await company.item('Numbering Pen');
     expect((await company.invoice(customer.id, pen.id, '1', '100')).number).toMatch(/^KB\/.*00001$/);
@@ -63,7 +71,7 @@ test.describe('Settings', () => {
     const form = await openWindow(page, 'Invite');
     const email = `new-person-${Date.now()}@example.com`;
     await fillIn(form, { Email: email, 'Full name': 'New Person', 'Mobile number': '9820044444' });
-    await press(form, 'Add role');
+    await press(form, /^Roles/);
     await page.getByRole('option', { name: /^Sales User/ }).click();
     await page.keyboard.press('Escape');
     await press(form, 'Send invitation');

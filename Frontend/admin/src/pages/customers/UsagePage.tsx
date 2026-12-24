@@ -3,6 +3,7 @@ import type { AdminUsageHintKind, AdminUsageQuery, AdminUsageView } from '@books
 import { BookUser, ChartNoAxesColumn, CircleAlert, Clock, Lightbulb, Lock, PencilLine, TrendingDown, Users } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
+import { ImproveNote } from './ImproveNote.js';
 import { PlatformOnly } from './PlatformOnly.js';
 import { UseBars } from './UseBars.js';
 import { useAreaName, useUsage } from '../../entities/customer/index.js';
@@ -75,6 +76,7 @@ function Report({ data }: { data: AdminUsageView }) {
         <StatCard tone="success" icon={PencilLine} label={t('usage.savesLabel')} value={n(data.changes)} {...(saves ? { trend: saves } : {})} />
       </section>
       <Hints hints={data.hints} />
+      <ImproveNote />
       <ChartCard title={t('usage.trend')} description={t(data.trend.length < data.days ? 'usage.trendWeekly' : 'usage.trendDaily')} height={240}>
         <AreaChart
           data={data.trend.map((point) => ({ label: formatDate(point.from).slice(0, 5), people: point.people }))}

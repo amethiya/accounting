@@ -1,5 +1,5 @@
 import { emailToLoginId } from '@books/shared';
-import { ChevronDown, KeyRound, LayoutGrid, LifeBuoy, LogOut, UserCog } from 'lucide-react';
+import { ChevronDown, KeyRound, LayoutGrid, LifeBuoy, LogOut, ShieldCheck, UserCog } from 'lucide-react';
 import { lazy, Suspense, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 
@@ -22,6 +22,7 @@ import {
 const ChangePasswordDialog = lazy(() =>
   import('../../features/change-password/ui/ChangePasswordDialog.js').then((m) => ({ default: m.ChangePasswordDialog })),
 );
+const TwoStepDialog = lazy(() => import('../../features/two-step-sign-in/ui/TwoStepDialog.js').then((m) => ({ default: m.TwoStepDialog })));
 const EditMyProfileSheet = lazy(() =>
   import('../../features/edit-my-profile/ui/EditMyProfileSheet.js').then((m) => ({ default: m.EditMyProfileSheet })),
 );
@@ -49,14 +50,14 @@ export function UserMenu() {
   const { support } = useBrandMeta();
   const contact = supportLinks(support)[0];
   const [profileOpen, setProfileOpen] = useState(false);
-  // The feature search opens this with `?change=password`.
+  // The feature search opens these with `?change=password` and `?change=two-step`.
   const [params, setParams] = useSearchParams();
-  const passwordOpen = params.get('change') === 'password';
-  const setPasswordOpen = (open: boolean) =>
+  const change = params.get('change');
+  const setChange = (what: 'password' | 'two-step' | null) =>
     setParams(
       (now) => {
         const next = new URLSearchParams(now);
-        if (open) next.set('change', 'password');
+        if (what) next.set('change', what);
         else next.delete('change');
         return next;
       },
@@ -109,9 +110,13 @@ export function UserMenu() {
             <UserCog className="h-4 w-4" aria-hidden="true" />
             {t('userMenu.myProfile')}
           </DropdownMenuItem>
-          <DropdownMenuItem onSelect={() => setPasswordOpen(true)}>
+          <DropdownMenuItem onSelect={() => setChange('password')}>
             <KeyRound className="h-4 w-4" aria-hidden="true" />
             {t('userMenu.changePassword')}
+          </DropdownMenuItem>
+          <DropdownMenuItem onSelect={() => setChange('two-step')}>
+            <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+            {t('userMenu.twoStep')}
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <LanguageMenuItems />
@@ -142,9 +147,14 @@ export function UserMenu() {
           <EditMyProfileSheet open={profileOpen} onOpenChange={setProfileOpen} />
         </Suspense>
       ) : null}
-      {passwordOpen ? (
+      {change === 'password' ? (
         <Suspense fallback={null}>
-          <ChangePasswordDialog open onOpenChange={setPasswordOpen} />
+          <ChangePasswordDialog open onOpenChange={() => setChange(null)} />
+        </Suspense>
+      ) : null}
+      {change === 'two-step' ? (
+        <Suspense fallback={null}>
+          <TwoStepDialog onClose={() => setChange(null)} />
         </Suspense>
       ) : null}
     </>
