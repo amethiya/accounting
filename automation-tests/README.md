@@ -25,7 +25,9 @@ npm run check
 
 `npm run check` tells you what is missing, if anything.
 
-**Optional:** three tests upload a bank statement or a receipt. They need the part of the app that reads documents. If it isn't installed, those three are skipped and the rest still run. To add it, install `uv` from https://docs.astral.sh/uv and run `uv sync --extra ocr` inside `Backend/parser`.
+**The phone app:** its tests run with the others, in a browser window the size of a small phone. The phone app has its own packages, so install them once: run `pnpm install` inside `Frontend/mobile`. Without them, the phone tests are skipped.
+
+**Optional:** four tests upload a bank statement or a receipt. They need the part of the app that reads documents. If it isn't installed, those four are skipped and the rest still run. To add it, install `uv` from https://docs.astral.sh/uv and run `uv sync --extra ocr` inside `Backend/parser`.
 
 ## Run the tests
 
@@ -39,6 +41,7 @@ Always run these inside the `automation-tests` folder.
 | Watch the browser do the work | `npm run test:watch-it` |
 | Pick tests from a list and see each step | `npm run test:ui` |
 | Test one feature, for example sales | `npm test -- tests/sales.spec.ts` |
+| Test the phone app | `npm test -- phone` |
 | Open the report of the last run | `npm run report` |
 
 The first run takes several minutes longer, because it builds the app first. Later runs start faster.
@@ -55,7 +58,7 @@ npm run app
 
 Leave it running, and run the tests in the first terminal. Press `Ctrl + C` to stop it. If you change the app's code, stop it and start it again, because it shows the version from when it started.
 
-You can also look around in it yourself. Open http://localhost:5475 for the app or http://localhost:5474 for the admin portal, and sign in with `demo-business-owner@demo.booksERP.test` and the password `Demo@12345`.
+You can also look around in it yourself. Open http://localhost:5475 for the app or http://localhost:5474 for the admin portal or http://localhost:5478 for the phone app, and sign in with `demo-business-owner@demo.booksERP.test` and the password `Demo@12345`.
 
 ## Read the result
 

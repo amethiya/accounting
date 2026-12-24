@@ -27,7 +27,7 @@ initI18n(preferences.read('language') ?? getLocales()[0]?.languageCode);
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
-      staleTime: 15_000,
+      staleTime: 3_000,
       // A lost signal or a server hiccup is worth one more try; a clear "no" is not.
       retry: (count, error) => count < 1 && (!(error instanceof ApiError) || error.status === 0 || error.status >= 500),
     },
