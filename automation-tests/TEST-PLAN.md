@@ -60,6 +60,17 @@ While any test runs, it also fails if a screen crashes or the server gives an er
 
 All files are in `tests/` and end with `.spec.ts`.
 
+## Accountant portal
+
+These use an accounting firm made for each file (`support/firm.ts`): its owner, one member of staff, and clients with their own boss.
+
+| What is tested | Test file |
+| --- | --- |
+| A normal day: two clients in two tabs, the internet drops while saving, a button pressed twice, two people on one draft, a half-filled form | `accountant-real-life` |
+| The firm's own work: fees for all clients at once, sign-off, bank statements of several clients, tax notices, yearly GST return, tasks, staff who see only their clients, ending work for a client | `accountant-firm` |
+| Figures that were once wrong: SAC codes, a new loan rate, the GST check, and also TCS and matching GSTR-2B | `accountant-money` |
+| Shop cash to the bank, units spoiled in the factory, dollars valued at the period end | `accountant-shop-and-factory` |
+
 ## Customer portal and admin portal
 
 These two have test files of their own, with a helper each: `support/customer.ts` makes an accounting firm with a customer who signs in with a mobile number, and `support/admin.ts` gives every browser its own platform admin.
@@ -81,7 +92,7 @@ Check these by hand, or with their own tests:
 
 - **What only a real phone has:** the camera, fingerprint lock, share sheet and messages. The phone tests use the app in a browser window the size of a phone.
 - **Things outside the app:** real e-mail delivery, real online payment, WhatsApp, the GST portal and opening our file inside Tally. The tests check what the app makes, up to the point where it leaves the app.
-- **Only opened, not used from start to end:** proforma invoices, agents and brokers, batches and serial numbers, job work, rules for bank statement lines, tax customers held back, GSTR-2B matching, TCS, partner bills, cash moved to the bank from shop billing, stock wasted in manufacturing and period-end values in foreign currency.
+- **Only opened, not used from start to end:** proforma invoices, agents and brokers, batches and serial numbers, job work, rules for bank statement lines, tax customers held back and partner bills.
 - **Looks.** The tests notice a missing button, not an ugly one.
 - **Speed with many users, and security attacks.**
 

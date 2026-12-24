@@ -1817,3 +1817,6 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-6301 · Nobody can use their own mobile number or email as password — it is the first thing somebody else would try.
 - T-6301 · "That is all" ends by itself when every paper it was said about is gone — otherwise the month looks complete and is empty.
 - T-6301 · Stopping a partner leaves its firms working, as the partner page already says; only stopping the firm closes its desk.
+- T-6401 · Leaving a half-filled document asks first, but signing out or changing the company does not — what was typed belongs to the company it was typed in.
+- T-6401 · An item of type service takes a SAC code of 4 or 6 digits starting with 99 in its HSN field — no new column, and old items keep working.
+- T-6401 · A new loan rate works out the instalment on what will be owed on its start date — the instalments before it stay as agreed.
