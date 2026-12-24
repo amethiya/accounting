@@ -62,6 +62,7 @@ describe('two-step sign-in', () => {
     await user.type(code, '123 456{Enter}');
 
     expect(await screen.findByText(CODES[0]!)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Close' })).toBeNull();
     await user.keyboard('{Escape}');
     expect(onClose).not.toHaveBeenCalled();
     await user.click(screen.getByRole('button', { name: 'I have saved them' }));

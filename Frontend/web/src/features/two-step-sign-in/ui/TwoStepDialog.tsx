@@ -24,7 +24,7 @@ export function TwoStepDialog({ onClose }: { onClose: () => void }) {
   return (
     // The recovery codes are never shown again, so only the button that says they are saved closes that step.
     <Dialog open onOpenChange={(open) => (open || codes ? undefined : onClose())}>
-      <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto">
+      <DialogContent hideClose={codes !== null} className="max-h-[calc(100dvh-2rem)] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>{t(`twoStep.${step}.title`)}</DialogTitle>
           <DialogDescription>{t(`twoStep.${step}.body`)}</DialogDescription>

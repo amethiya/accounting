@@ -23,5 +23,7 @@ In the default tax rates for new companies. Migration 0113 adds it to existing c
 ## 5. Hindi
 About 2,500 strings in both portals, on PDFs and in reports still showed English. All are translated. The Hindi guides now name buttons and pages as they appear on the Hindi screens. What stays in Latin letters: brand names, file types, keyboard keys and tax codes such as GSTIN and HSN.
 
+Hindi is still **hidden** in the language menu (Q-LANG-03). To show it, set `VITE_ENABLE_LOCALE_HI=true` and rebuild both portals. A Hindi reader should go through it first.
+
 ## Checks
 See `docs/build-log.md`.
