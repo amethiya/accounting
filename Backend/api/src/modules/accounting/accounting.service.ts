@@ -981,6 +981,7 @@ export async function getLedgerMovements(
   ledgerIds: readonly string[],
   from: string,
   to: string,
-): Promise<{ ledgerId: string; debit: string; credit: string }[]> {
-  return reportsRepo.movementForLedgers(ctx.client, ctx.companyId, ledgerIds, { from, to });
+  withoutVoucherIds: readonly string[] = [],
+): Promise<reportsRepo.LedgerMovement[]> {
+  return reportsRepo.movementForLedgers(ctx.client, ctx.companyId, ledgerIds, { from, to }, withoutVoucherIds);
 }

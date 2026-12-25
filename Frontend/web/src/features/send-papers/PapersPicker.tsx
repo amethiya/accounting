@@ -18,30 +18,30 @@ interface PapersPickerProps {
   id?: string;
 }
 
-/** Pick, drop or photograph papers. A file of the wrong type or size is left out, and the reason is shown. */
+/** Pick, drop or photograph papers. A file of the wrong type or size is left out, and the reason for each is shown. */
 export function PapersPicker({ value: files, onChange, ...wiring }: PapersPickerProps) {
   const { t } = useAppTranslation(['portal', 'files']);
   const pickRef = useRef<HTMLInputElement>(null);
   const cameraRef = useRef<HTMLInputElement>(null);
-  const [problem, setProblem] = useState<string | null>(null);
+  const [problems, setProblems] = useState<string[]>([]);
   const [dragging, setDragging] = useState(false);
 
   function add(picked: File[]) {
-    let trouble: string | null = null;
+    const trouble: string[] = [];
     const next = [...files];
     for (const file of picked) {
       const dot = file.name.lastIndexOf('.');
       const ext = dot < 0 ? '' : file.name.slice(dot).toLowerCase();
-      if (!(PORTAL_UPLOAD_TYPES.extensions as readonly string[]).includes(ext)) trouble = t('portal:send.fileType', { name: file.name });
-      else if (file.size > PORTAL_UPLOAD_MAX_BYTES) trouble = t('portal:send.fileTooLarge', { name: file.name, max: MAX_MB });
-      else if (file.size === 0) trouble = t('portal:send.fileEmpty', { name: file.name });
+      if (!(PORTAL_UPLOAD_TYPES.extensions as readonly string[]).includes(ext)) trouble.push(t('portal:send.fileType', { name: file.name }));
+      else if (file.size > PORTAL_UPLOAD_MAX_BYTES) trouble.push(t('portal:send.fileTooLarge', { name: file.name, max: MAX_MB }));
+      else if (file.size === 0) trouble.push(t('portal:send.fileEmpty', { name: file.name }));
       else if (next.some((f) => same(f, file))) continue;
       else if (next.length >= PORTAL_FILES_PER_UPLOAD) {
-        trouble = t('portal:send.fileCount', { max: PORTAL_FILES_PER_UPLOAD });
+        trouble.push(t('portal:send.fileCount', { max: PORTAL_FILES_PER_UPLOAD }));
         break;
       } else next.push(file);
     }
-    setProblem(trouble);
+    setProblems(trouble);
     onChange(next);
   }
 
@@ -106,10 +106,14 @@ export function PapersPicker({ value: files, onChange, ...wiring }: PapersPicker
           })}
         </ul>
       ) : null}
-      {problem ? (
-        <p role="alert" className="text-sm text-danger">
-          {problem}
-        </p>
+      {problems.length > 0 ? (
+        <ul role="alert" className="flex flex-col gap-1 text-sm text-danger">
+          {problems.map((problem) => (
+            <li key={problem} className="break-words">
+              {problem}
+            </li>
+          ))}
+        </ul>
       ) : null}
     </div>
   );

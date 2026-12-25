@@ -43,6 +43,13 @@ describe('schedule', () => {
       [5, '2025-09-01', '414.10'],
     ]);
   });
+  it('keeps the old rate for an instalment due before the new one starts', () => {
+    const changes = [{ effectiveOn: '2025-06-15', rate: '12', emi: '600' }];
+    expect(schedule({ outstanding: '10000', annualRate: '24', emi: '900', firstDueDate: '2025-05-15', paid: 0, changes }).slice(0, 2).map((r) => [r.dueDate, r.interest, r.amount])).toEqual([
+      ['2025-05-15', '100.00', '600.00'],
+      ['2025-06-15', '190.00', '900.00'],
+    ]);
+  });
   it('is empty for a finished loan and stops when nothing would be repaid', () => {
     expect(schedule({ outstanding: '0', annualRate: '12', emi: '600', firstDueDate: '2025-05-01', paid: 3 })).toEqual([]);
     expect(schedule({ outstanding: '100000', annualRate: '12', emi: '1000', firstDueDate: '2025-05-01', paid: 0 })).toEqual([]);

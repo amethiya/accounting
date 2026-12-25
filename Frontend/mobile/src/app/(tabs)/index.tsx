@@ -12,6 +12,7 @@ import { useT } from '../../shared/i18n';
 import { compareMoney, formatMoney, formatMoneyCompact } from '../../shared/lib/money';
 import { useSession } from '../../shared/session/store';
 import { useAccess, useWorkspaceKey } from '../../shared/session/useAccess';
+import { useReload } from '../../shared/session/useReload';
 import { Button, Card, Chip, Failed, Loading, Screen, Txt } from '../../shared/ui';
 
 function Waiting({ count, late }: { count: number; late: number }) {
@@ -84,7 +85,10 @@ function CompanyHome() {
   const key = useWorkspaceKey();
   const access = useAccess();
   const router = useRouter();
+  const reload = useReload();
   const simple = hasPortalLook(access.can);
+  // The accountant looking into these books is the one who receives the papers.
+  const isAccountant = access.can('portal.approve');
   const mayScan = !simple && access.can('expenses.create') && access.can('expenses.view');
   const mayRead = !simple && access.can('reports.view');
   const summary = useQuery({ queryKey: [...key, 'summary'], queryFn: ({ signal }) => businessSummary(signal) });
@@ -92,21 +96,20 @@ function CompanyHome() {
   const waiting = useQuery({ queryKey: [...key, 'review', 'waiting-count'], queryFn: ({ signal }) => listWaitingForMe(1, signal), enabled: access.canApprove && !simple });
   const overdue = (amount: string) => (isOver(amount) ? t('home.overdue', { amount: formatMoneyCompact(amount, language) }) : t('home.noOverdue'));
 
-  const refresh = () => void Promise.all([summary.refetch(), alerts.refetch(), ...(access.canApprove && !simple ? [waiting.refetch()] : [])]);
   const name = useSession((s) => s.user?.fullName ?? '');
   const workspace = useSession((s) => s.workspace?.name ?? '');
   const d = summary.data;
   const overdrawn = d?.cashBank && d.cashBank.total.side === 'cr' && isOver(d.cashBank.total.amount) ? ({ note: t('home.overdrawn'), noteTone: 'danger' } as const) : {};
   const due = alerts.data?.dueThisWeek?.payable;
   return (
-    <Screen inTabs title={t('home.hello', { name })} subtitle={workspace} action={<Bell />} onRefresh={refresh} refreshing={summary.isRefetching}>
+    <Screen inTabs title={t('home.hello', { name })} subtitle={workspace} action={<Bell />} {...reload}>
       <PhoneAlerts onlyOffer />
-      <ForAccountant />
+      {isAccountant ? null : <ForAccountant />}
       {waiting.data ? <Waiting count={waiting.data.total} late={0} /> : null}
       {summary.isPending ? (
         <Loading />
       ) : summary.isError ? (
-        <Failed error={summary.error} onRetry={refresh} />
+        <Failed error={summary.error} onRetry={reload.onRefresh} />
       ) : d ? (
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
           {d.receivables ? <Figure label={t('home.toCollect')} amount={d.receivables.openTotal} note={overdue(d.receivables.overdue)} noteTone={isOver(d.receivables.overdue) ? 'warning' : 'neutral'} /> : null}
@@ -124,6 +127,7 @@ function CompanyHome() {
 
 function FirmHome() {
   const { t } = useT();
+  const reload = useReload();
   const router = useRouter();
   const key = useWorkspaceKey();
   const name = useSession((s) => s.user?.fullName ?? '');
@@ -134,10 +138,9 @@ function FirmHome() {
   const papers = useQuery({ queryKey: [...key, 'papers', 'newCount'], queryFn: ({ signal }) => listCustomerPapers({ status: 'new', search: '', page: 1 }, signal), enabled: seesPapers });
   const tasks = useQuery({ queryKey: [...key, 'tasks', 'summary'], queryFn: ({ signal }) => taskSummary(signal), enabled: seesTasks });
   const queue = useQuery({ queryKey: [...key, 'review', 'summary'], queryFn: ({ signal }) => firmQueueSummary(signal) });
-  const refresh = () => void Promise.all([queue.refetch(), ...(seesPapers ? [papers.refetch()] : []), ...(seesTasks ? [tasks.refetch()] : [])]);
   const newPapers = papers.data?.counts.new ?? 0;
   return (
-    <Screen inTabs title={t('home.hello', { name })} subtitle={workspace} action={<Bell />} onRefresh={refresh} refreshing={queue.isRefetching}>
+    <Screen inTabs title={t('home.hello', { name })} subtitle={workspace} action={<Bell />} {...reload}>
       <PhoneAlerts onlyOffer />
       {queue.isPending ? (
         <Loading />

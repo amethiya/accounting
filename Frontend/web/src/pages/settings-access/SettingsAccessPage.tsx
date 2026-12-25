@@ -1,3 +1,4 @@
+import { emailToLoginId } from '@books/shared';
 import type { AccessEntry } from '@books/shared';
 import { ShieldCheck } from 'lucide-react';
 import { useState } from 'react';
@@ -153,7 +154,7 @@ function AccessCard({ entry, canEdit, onRevoke, onRestore }: AccessCardProps) {
                 <MemberAvatar name={member.fullName} />
                 <span className="flex min-w-0 flex-col">
                   <span className="truncate font-medium text-text">{member.fullName}</span>
-                  <span className="truncate text-text-muted">{member.email}</span>
+                  <span className="truncate text-text-muted">{emailToLoginId(member.email)}</span>
                 </span>
               </li>
             ))}

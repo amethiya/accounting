@@ -32,9 +32,15 @@ export default function Tasks() {
   const rows = list.data?.pages.flatMap((p) => p.data) ?? [];
   return (
     <Screen inTabs title={t('tasks.title')} onRefresh={() => void list.refetch()} refreshing={list.isRefetching && !list.isFetchingNextPage}>
-      <Segments value={view} onChange={setView} options={(Object.keys(VIEWS) as View[]).map((v) => ({ key: v, label: t(`tasks.${v}`) }))} />
+      <Segments value={view} onChange={(v) => {
+          setView(v);
+          setAdded(false);
+        }} options={(Object.keys(VIEWS) as View[]).map((v) => ({ key: v, label: t(`tasks.${v}`) }))} />
       {added ? <Notice tone="success">{t('tasks.added')}</Notice> : null}
-      {summary.data?.can.create ? <Button kind="secondary" label={t('tasks.add')} onPress={() => setAdding(true)} /> : null}
+      {summary.data?.can.create ? <Button kind="secondary" label={t('tasks.add')} onPress={() => {
+            setAdded(false);
+            setAdding(true);
+          }} /> : null}
       {list.isPending ? (
         <Loading />
       ) : list.isError ? (

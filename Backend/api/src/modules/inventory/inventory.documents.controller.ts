@@ -19,6 +19,7 @@ import type { InventoryCtx } from './inventory.types.js';
 import { type AuthContext, type TenancyContext } from '../../common/context.js';
 import { AppError } from '../../common/errors.js';
 import { HTTP_STATUS } from '../../common/http.js';
+import { idempotencyOf } from '../../common/idempotency.js';
 import { canSeeCost } from '../../common/value-visibility.js';
 import type { PermissionKey } from '../../db/seeds/permission-matrix.js';
 import * as rbacService from '../rbac/rbac.service.js';
@@ -115,7 +116,11 @@ export async function createTransfer(request: FastifyRequest, reply: FastifyRepl
     await requireKey(rc, 'inventory.approve');
     await reviewService.assertDirectPostAllowed(policyCtxOf(rc), TRANSFER);
   }
-  const result = await transfers.createTransfer(ctx, body, { valuesVisible: await valuesVisibleTo(rc) });
+  const { replayed, ...result } = await transfers.createTransfer(ctx, body, { valuesVisible: await valuesVisibleTo(rc), idempotency: idempotencyOf(request) });
+  if (replayed) {
+    await reply.status(HTTP_STATUS.OK).send(result);
+    return;
+  }
   if (body.post) await reviewService.assertNoApprovalRule(policyCtxOf(rc), TRANSFER, result.transfer.id);
   await reply.status(HTTP_STATUS.CREATED).send(result);
 }
@@ -179,7 +184,11 @@ export async function createAdjustment(request: FastifyRequest, reply: FastifyRe
     await requireKey(rc, 'inventory.approve');
     await reviewService.assertDirectPostAllowed(policyCtxOf(rc), ADJUSTMENT);
   }
-  const result = await adjustments.createAdjustment(ctx, body, { valuesVisible: await valuesVisibleTo(rc) });
+  const { replayed, ...result } = await adjustments.createAdjustment(ctx, body, { valuesVisible: await valuesVisibleTo(rc), idempotency: idempotencyOf(request) });
+  if (replayed) {
+    await reply.status(HTTP_STATUS.OK).send(result);
+    return;
+  }
   if (body.post) await reviewService.assertNoApprovalRule(policyCtxOf(rc), ADJUSTMENT, result.adjustment.id);
   await reply.status(HTTP_STATUS.CREATED).send(result);
 }

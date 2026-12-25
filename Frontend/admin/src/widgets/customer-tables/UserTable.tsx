@@ -1,3 +1,4 @@
+import { emailToLoginId } from '@books/shared';
 import type { AdminUser } from '@books/shared';
 import { SearchX, Users } from 'lucide-react';
 import { useMemo, useState } from 'react';
@@ -27,7 +28,7 @@ export function UserTable({ list, filters = {}, onFirmPage = false, toolbar }: {
         cell: ({ row }) => (
           <span className="flex min-w-0 flex-col">
             <span className="font-medium text-text">{row.original.fullName}</span>
-            <span className="break-all text-xs text-text-muted">{row.original.email}</span>
+            <span className="break-all text-xs text-text-muted">{emailToLoginId(row.original.email)}</span>
           </span>
         ),
       },

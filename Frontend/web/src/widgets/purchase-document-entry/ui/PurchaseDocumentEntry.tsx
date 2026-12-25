@@ -42,9 +42,10 @@ import { useKeyboardShortcuts } from '../../../shared/hooks/useKeyboardShortcuts
 import { usePermission } from '../../../shared/hooks/usePermission.js';
 import { encodeFieldIssue, enumLabel, stateName, translateApiError, useFieldErrorText, usePurchaseTranslation } from '../../../shared/i18n/index.js';
 import { addDaysIso, todayIso } from '../../../shared/lib/dates.js';
-import { newIdempotencyKey } from '../../../shared/lib/idempotency.js';
+import { attemptKeys } from '../../../shared/lib/idempotency.js';
 import { compareMoney, formatMoney } from '../../../shared/lib/money.js';
 import { Alert, Button, DecimalField, Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, FormActions, Input, SectionCard, Select, Textarea, toast, SaveTip } from '../../../shared/ui/index.js';
+import { withLeaveGuard } from '../../../shared/ui/leaveGuard.js';
 
 export type PurchaseEntryOutcome = 'draft' | 'edited' | 'posted' | 'issued' | 'submitted';
 
@@ -100,7 +101,7 @@ const DECIMAL = /^\d+(\.\d{1,4})?$/;
  * Enter moves along the row and adds a line at the end, Ctrl/Cmd+Enter saves the draft, Alt+Backspace removes the
  * line, `?` opens the key list.
  */
-export function PurchaseDocumentEntry({
+function PurchaseDocumentEntryForm({
   mode,
   documentType = 'purchase_bill',
   companyId,
@@ -183,6 +184,7 @@ export function PurchaseDocumentEntry({
   const [helpOpen, setHelpOpen] = useState(false);
   const [newSupplierOpen, setNewSupplierOpen] = useState(false);
   const version = useRef(doc?.version ?? 0);
+  const [keys] = useState(attemptKeys);
   const focusAfter = useRef<{ row: number; col: string } | null>(null);
 
   // The company's defaults arrive after first render: fill what the user has not decided yet.
@@ -359,12 +361,13 @@ export function PurchaseDocumentEntry({
       const body = built.body;
       const saved = order
         ? !editing || !doc
-          ? await createPurchaseOrder(orderBody(), newIdempotencyKey())
+          ? await createPurchaseOrder(orderBody(), keys.keyFor(orderBody()))
           : await updatePurchaseOrder(doc.id, orderBody(), version.current, companyId)
         : !editing || !doc
-          ? await createBill(body, newIdempotencyKey())
+          ? await createBill(body, keys.keyFor(body))
           : await updateBill(doc.id, body, version.current, companyId);
       version.current = saved.document.version;
+      keys.saved();
       void invalidate();
       return saved;
     } catch (error) {
@@ -1148,7 +1151,7 @@ export function PurchaseDocumentEntry({
       <PurchaseEntryShortcutSheet open={helpOpen} onOpenChange={setHelpOpen} />
 
       <Dialog open={newSupplierOpen} onOpenChange={setNewSupplierOpen}>
-        <DialogContent className="max-h-[90vh] overflow-y-auto">
+        <DialogContent className="max-h-[90vh] overflow-y-auto pb-0">
           <DialogHeader>
             <DialogTitle>{t('purchase:entry.newSupplier')}</DialogTitle>
             <DialogDescription>{t('purchase:entry.newSupplierBody')}</DialogDescription>
@@ -1249,3 +1252,5 @@ function RemoveButton({ onClick, label, disabled }: { onClick: () => void; label
     </Button>
   );
 }
+
+export const PurchaseDocumentEntry = withLeaveGuard(PurchaseDocumentEntryForm);

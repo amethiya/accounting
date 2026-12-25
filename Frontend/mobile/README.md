@@ -59,6 +59,8 @@ EXPO_PUBLIC_API_URL=https://example.invalid/api/v1 pnpm bundle:check   # Android
 BOOKS_API_URL=http://localhost:3200/api/v1 pnpm test live
 ```
 
+The app is also used from start to end, in a phone-sized browser window, by `automation-tests/tests/phone-*.spec.ts` (`npm test -- phone` in `automation-tests`).
+
 The phone's camera, share sheet, secure storage and file system are stand-ins in tests, so check those on a real phone.
 
 ## Good to know

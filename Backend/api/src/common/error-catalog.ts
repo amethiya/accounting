@@ -142,6 +142,7 @@ export const ERROR_CATALOG = {
     en: 'X-Scope must be "platform", "partner:<id>" or "ca_firm:<id>".',
   },
   TENANCY_SCOPE_FORBIDDEN: { code: C.FORBIDDEN, status: 403, en: 'You do not hold a role in the requested scope.' },
+  TENANCY_FIRM_STOPPED: { code: C.FORBIDDEN, status: 403, en: "This accounting firm's access is stopped. Contact support to open it again." },
   TENANCY_PATH_SCOPE_MISMATCH: {
     code: C.FORBIDDEN,
     status: 403,
@@ -451,7 +452,7 @@ export const ERROR_CATALOG = {
   MASTERS_ITEM_HSN_NOT_ALLOWED: {
     code: C.VALIDATION_FAILED,
     status: 400,
-    en: 'hsnCode is not accepted for a service item.',
+    en: 'A service item takes a SAC code (4 or 6 digits, starting with 99), not an HSN code.',
   },
   MASTERS_ITEM_TAX_RATE_INACTIVE: { code: C.CONFLICT, status: 409, en: "The item's tax rate is inactive." },
   MASTERS_HSN_LENGTH_INVALID: { code: C.VALIDATION_FAILED, status: 400, en: 'An HSN code must be 4, 6 or 8 digits.' },
@@ -1073,6 +1074,7 @@ export const ERROR_CATALOG = {
   INVENTORY_SAME_GODOWN: { code: C.VALIDATION_FAILED, status: 422, en: 'A transfer needs two different godowns.' },
   INVENTORY_DOCUMENT_NOT_FOUND: { code: C.NOT_FOUND, status: 404, en: 'Stock document not found.' },
   INVENTORY_DOCUMENT_STATE_INVALID: { code: C.CONFLICT, status: 409, en: 'This stock document is {{status}}, so it cannot be {{action}}.' },
+  INVENTORY_IDEMPOTENCY_MISMATCH: { code: C.CONFLICT, status: 409, en: 'This idempotency key was already used with different content.' },
   INVENTORY_VERSION_CONFLICT: { code: C.CONFLICT, status: 409, en: 'This stock document changed since you opened it (now version {{current}}). Refresh and try again.' },
   INVENTORY_METHOD_LOCKED: { code: C.CONFLICT, status: 409, en: 'The valuation method for this year cannot be changed ({{reason}}).' },
   INVENTORY_LINE_DUPLICATE: { code: C.VALIDATION_FAILED, status: 422, en: 'The same item appears on more than one line.' },
@@ -1288,6 +1290,7 @@ export const ERROR_CATALOG = {
   // ------------------------------------------------------------- customer portal
   AUTH_PASSWORD_CHANGE_REQUIRED: { code: C.FORBIDDEN, status: 403, en: 'Choose your own password to finish signing in.' },
   AUTH_PASSWORD_EXPIRED: { code: C.FORBIDDEN, status: 403, en: 'This starting password has run out. Ask your accountant for a new one.' },
+  AUTH_PASSWORD_IS_LOGIN: { code: C.VALIDATION_FAILED, status: 422, en: "Your password can't be your email or mobile number. Choose something only you know." },
   AUTH_PASSWORD_SAME: { code: C.VALIDATION_FAILED, status: 422, en: 'Choose a password that is different from the one you use now.' },
   MASTERS_LEDGER_SYSTEM_DEACTIVATE: { code: C.CONFLICT, status: 409, en: "This account is used by the app itself, so it can't be deactivated." },
   COMPANY_STATE_CHANGE_UNCONFIRMED: { code: C.CONFLICT, status: 409, en: "Bills are already posted with the current state. Confirm the change to go on." },
@@ -1318,6 +1321,7 @@ export const ERROR_CATALOG = {
   SIGN_OFF_ALREADY_ASKED: { code: C.CONFLICT, status: 409, en: 'These figures were already sent for approval.' },
   SIGN_OFF_STATE_INVALID: { code: C.CONFLICT, status: 409, en: 'This was already answered or cancelled. Open it again to see how it stands.' },
   SIGN_OFF_FIGURES_CHANGED: { code: C.CONFLICT, status: 409, en: 'The figures changed after they were sent, so they cannot be approved. Your accountant will send the new ones.' },
+  SIGN_OFF_DUE_DATE_PAST: { code: C.VALIDATION_FAILED, status: 422, en: "The answer-by date can't be in the past." },
   SIGN_OFF_PERIOD_INVALID: { code: C.VALIDATION_FAILED, status: 422, en: 'Choose a year or month that has ended.' },
   WHATSAPP_SIGNATURE_INVALID: { code: C.VALIDATION_FAILED, status: 400, en: 'This message did not come from WhatsApp.' },
   AI_OFF: { code: C.CONFLICT, status: 409, en: 'AI help is switched off.' },

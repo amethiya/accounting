@@ -111,7 +111,9 @@ function scanRouter(file: string): RouterScan {
       const perms = [...parentPerms, ...permissionsIn(elementExpr)];
       const isNavigate = elementExpr ? jsxTagName(unwrap(elementExpr)) === 'Navigate' : false;
       if (isStatic(full)) scan.allPaths.add(full);
-      const childrenExpr = prop(el, 'children');
+      const childrenProp = prop(el, 'children');
+      // The list may be handed to a function first: `children: companyPages([...])`.
+      const childrenExpr = childrenProp && ts.isCallExpression(childrenProp) ? childrenProp.arguments[0] : childrenProp;
       const children = childrenExpr && ts.isArrayLiteralExpression(childrenExpr) ? childrenExpr : undefined;
       if (children) {
         walk(children, full, perms);

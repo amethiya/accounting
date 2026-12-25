@@ -37,7 +37,7 @@ const toView = (l: repo.LoanRecord): LoanView => ({
   nextDueDate: l.status === 'active' ? (upcoming(l)[0]?.dueDate ?? null) : null,
   version: l.version,
 });
-const upcoming = (l: repo.LoanRecord) => schedule({ outstanding: l.outstanding, annualRate: l.annualRate, emi: l.emi, firstDueDate: l.firstDueDate, paid: l.paidCount });
+const upcoming = (l: repo.LoanRecord) => schedule({ outstanding: l.outstanding, annualRate: l.annualRate, emi: l.emi, firstDueDate: l.firstDueDate, paid: l.paidCount, changes: l.changes });
 const sum = (values: Decimal.Value[]): string => money(values.reduce<Decimal>((s, v) => s.plus(v), new Decimal(0)));
 
 export async function list(ctx: ModuleCtx, query: LoanListQuery) {
@@ -219,8 +219,11 @@ export async function undoRepayment(ctx: ModuleCtx, id: string, repaymentId: str
 
 export async function changeRate(ctx: ModuleCtx, id: string, body: LoanRateBody): Promise<LoanDetail> {
   const loan = await openLoan(ctx, id, body.version);
-  const emi = body.emi ?? money(emiFor(loan.outstanding, body.annualRate, Math.max(1, loan.months - loan.paidCount)));
-  if (!emiCoversInterest(emi, loan.outstanding, body.annualRate)) throw fieldError('emi', 'TOO_SMALL');
+  // The new instalment is worked out on what will still be owed when the new rate starts.
+  const before = upcoming(loan).filter((r) => r.dueDate < body.effectiveOn);
+  const owed = before.at(-1)?.closing ?? loan.outstanding;
+  const emi = body.emi ?? money(emiFor(owed, body.annualRate, Math.max(1, loan.months - loan.paidCount - before.length)));
+  if (!emiCoversInterest(emi, owed, body.annualRate)) throw fieldError('emi', 'TOO_SMALL');
   await insertRow(ctx, 'loan_rate_changes', { loan_id: id, effective_on: body.effectiveOn, old_rate: loan.annualRate, new_rate: body.annualRate, old_emi: loan.emi, new_emi: emi, created_by: ctx.actor.userId });
   await updateRow(ctx, 'loans', id, { annual_rate: body.annualRate, emi, updated_by: ctx.actor.userId });
   await auditModule(ctx, AUDIT_ACTIONS.LOAN_RATE_CHANGED, 'loan', id, { code: loan.code, from: loan.annualRate, to: body.annualRate });

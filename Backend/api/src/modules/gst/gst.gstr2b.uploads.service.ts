@@ -18,6 +18,7 @@ import type { GstCtx } from './gst.types.js';
 import { afterCommit } from '../../common/after-commit.js';
 import { AUDIT_ACTIONS } from '../../common/audit-contract.js';
 import { enqueueGst2bImport } from '../../jobs/queues.js';
+import { cleanFileName } from '../../lib/file-name.js';
 import { looksLikeJson, sniffSpreadsheetOrCsv } from '../../lib/file-signature.js';
 import { FileTooLargeError, removeStorageKey, writeStreamToStorage } from '../../lib/file-storage.js';
 import { recordOn } from '../audit/audit.service.js';
@@ -38,13 +39,7 @@ async function audit(ctx: GstCtx, action: string, uploadId: string, summary: Rec
   );
 }
 
-/** The client's name without path segments or control characters, at most 255 characters. */
-export function safeFileName(raw: string, extension: string): string {
-  // eslint-disable-next-line no-control-regex
-  const base = (raw.split(/[\\/]/).pop() ?? '').replace(/[\u0000-\u001f\u007f]/g, '').trim();
-  const name = base === '' || base === '.' || base === '..' ? `gstr2b.${extension}` : base;
-  return name.length > 255 ? name.slice(0, 255) : name;
-}
+export const safeFileName = (raw: string, extension: string): string => cleanFileName(raw, `gstr2b.${extension}`, 255);
 
 export function toView(r: repo.UploadRow): Gst2bUploadView {
   const summary = gst2bSummary.safeParse(r.summary);

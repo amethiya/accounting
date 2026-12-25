@@ -25,9 +25,11 @@ import type { InventoryDocWrite } from '../../../shared/api/inventory.js';
 import { usePermission } from '../../../shared/hooks/usePermission.js';
 import { translateApiError, useFieldErrorText, useInventoryTranslation } from '../../../shared/i18n/index.js';
 import { todayIso } from '../../../shared/lib/dates.js';
+import { attemptKeys } from '../../../shared/lib/idempotency.js';
 import { compareMoney } from '../../../shared/lib/money.js';
 import { withDefined } from '../../../shared/lib/optional-props.js';
 import { Alert, Button, FormActions, FormGrid, FormSection, Input, QuantityField, Select, SaveTip } from '../../../shared/ui/index.js';
+import { withLeaveGuard } from '../../../shared/ui/leaveGuard.js';
 
 const DOCUMENT_TYPE = 'stock_transfer';
 const COLUMNS = 'lg:grid-cols-[2rem_minmax(12rem,2.4fr)_9rem_minmax(8rem,1.6fr)_2rem]';
@@ -56,7 +58,7 @@ const cellId = (baseId: string, row: number, col: string): string => `${baseId}-
  * confirmation), Save and submit for review (otherwise). Enter adds a line, Ctrl/Cmd+Enter saves the draft. The server's
  * `STOCK_GOES_NEGATIVE` stays authoritative.
  */
-export function StockTransferEntry({ mode, role = 'author', companyId, doc, directActionsAllowed = true, onDone, onCancel, onReload }: StockTransferEntryProps) {
+function StockTransferEntryForm({ mode, role = 'author', companyId, doc, directActionsAllowed = true, onDone, onCancel, onReload }: StockTransferEntryProps) {
   const reviewer = role === 'reviewer';
   const { t } = useInventoryTranslation();
   const fieldError = useFieldErrorText();
@@ -82,6 +84,7 @@ export function StockTransferEntry({ mode, role = 'author', companyId, doc, dire
   const [stale, setStale] = useState(false);
   const [busy, setBusy] = useState(false);
   const version = useRef(doc?.version ?? 0);
+  const [keys] = useState(attemptKeys);
   const focusAfter = useRef<{ row: number; col: string } | null>(null);
 
   const invalidate = useInvalidateInventoryDocs(companyId);
@@ -149,9 +152,10 @@ export function StockTransferEntry({ mode, role = 'author', companyId, doc, dire
     try {
       const saved =
         mode === 'create' || !doc
-          ? await createInventoryDoc('transfer', built.body, false)
+          ? await createInventoryDoc('transfer', built.body, false, keys.keyFor(built.body))
           : await updateInventoryDoc('transfer', doc.id, built.body, version.current, companyId);
       version.current = saved.doc.version;
+      keys.saved();
       void invalidate();
       return saved;
     } catch (error) {
@@ -500,3 +504,5 @@ function RemoveButton({ onClick, label, disabled }: { onClick: () => void; label
     </Button>
   );
 }
+
+export const StockTransferEntry = withLeaveGuard(StockTransferEntryForm);

@@ -10,7 +10,7 @@ import { errorResponse, jsonResponse, resetSessionForTest, testAuthSuccess } fro
 import { TranslatedTestProviders } from '../../shared/testing/TranslatedTestProviders.js';
 
 const LOCKED = 'This account is temporarily locked after too many failed attempts. Try again later.';
-const WRONG_PASSWORD = 'Incorrect email or password.';
+const WRONG_PASSWORD = 'Incorrect email, mobile number or password.';
 
 /**
  * T-0208 ticket test list — "Login flow, real contract": a first response of

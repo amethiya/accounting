@@ -1811,4 +1811,12 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-6103 · Reports reach the phone as one table of text, at most 300 rows — no screen per report; the PDF has every row.
 - T-6103 · "Share PDF" on the phone uses the export address, not print — the customer role may export and may not print.
 - T-6104 · A task added on the phone is given to the person who adds it — giving work out stays on the website.
+- T-6201 · A document due today is "not due" in the ageing report too, changing T-1710 D3 — lists, counts and amounts now agree, and nobody is late on the due day itself.
+- T-6201 · The phone tests drive the browser version of the app — same screens and requests, and they run with the other automation tests; camera, fingerprint and share sheet stay manual.
 - Deploy · Merging into `develop` releases to one EC2 server, without tests on GitHub (PO asked for both, 2026-12-24); images are kept in AWS, not on GitHub, and the settings are repository-wide — so a collaborator can set it up without the repository owner.
+- T-6301 · Nobody can use their own mobile number or email as password — it is the first thing somebody else would try.
+- T-6301 · "That is all" ends by itself when every paper it was said about is gone — otherwise the month looks complete and is empty.
+- T-6301 · Stopping a partner leaves its firms working, as the partner page already says; only stopping the firm closes its desk.
+- T-6401 · Leaving a half-filled document asks first, but signing out or changing the company does not — what was typed belongs to the company it was typed in.
+- T-6401 · An item of type service takes a SAC code of 4 or 6 digits starting with 99 in its HSN field — no new column, and old items keep working.
+- T-6401 · A new loan rate works out the instalment on what will be owed on its start date — the instalments before it stay as agreed.

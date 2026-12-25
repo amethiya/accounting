@@ -59,7 +59,7 @@ function MarkPaidDialog({ bill, onClose }: SettleDialogProps) {
         settled('bills.paid');
       }}
       fields={[
-        { name: 'paidOn', type: 'date', label: t('bills.paidOnLabel'), required: t('bills.dateError'), validation: { min: bill.issuedOn, max: todayIso(), message: t('bills.dateError') } },
+        { name: 'paidOn', type: 'date', label: t('bills.paidOnLabel'), required: t('bills.dateError'), validation: { min: bill.issuedOn, max: todayIso(), message: t('bills.dateRange') } },
         { name: 'reference', type: 'text', label: t('bills.referenceLabel'), hint: t('bills.referenceHint'), required: t('bills.referenceError'), validation: { maxLength: 200 } },
       ]}
     />

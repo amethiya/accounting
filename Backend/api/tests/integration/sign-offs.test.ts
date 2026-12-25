@@ -64,6 +64,9 @@ afterAll(async () => {
   await api.close();
 });
 
+/** A day the customer can still answer by, whenever the tests run. */
+const ANSWER_BY = new Date(Date.now() + 12 * 86_400_000).toISOString().slice(0, 10);
+
 describe('sending figures for approval', () => {
   it('offers only years and GST periods that have ended, and shows the figures before sending', async () => {
     const { body } = await company('ca-manager', 'get', '/sign-offs/choices');
@@ -90,9 +93,10 @@ describe('sending figures for approval', () => {
 
   it('lets only the accounting firm ask and only the customer answer', async () => {
     expect((await ask({}, 'business-owner')).reason).toBe('SIGN_OFF_PRACTICE_ONLY');
-    const one = await asked({ message: 'Please check the year.', dueOn: '2027-01-05' });
-    expect(one).toMatchObject({ status: 'waiting', kind: 'year_accounts', message: 'Please check the year.', dueOn: '2027-01-05', can: { decide: false, cancel: true } });
+    const one = await asked({ message: 'Please check the year.', dueOn: ANSWER_BY });
+    expect(one).toMatchObject({ status: 'waiting', kind: 'year_accounts', message: 'Please check the year.', dueOn: ANSWER_BY, can: { decide: false, cancel: true } });
     expect((await ask()).reason).toBe('SIGN_OFF_ALREADY_ASKED');
+    expect((await ask({ dueOn: '2026-04-01' })).reason).toBe('SIGN_OFF_DUE_DATE_PAST');
     expect((await approve(one.id, 'ca-owner')).reason).toBe('SIGN_OFF_CLIENT_ONLY');
     expect((await company('business-owner', 'post', `/sign-offs/${one.id}/cancel`)).reason).toBe('SIGN_OFF_PRACTICE_ONLY');
     // People who only enter data, or only look, never see the profit this way.
@@ -222,7 +226,7 @@ describe('the firm and the alerts', () => {
   it('tells the customer when asked, the accountant when answered, and both when an approval lapses', async () => {
     const { pool } = await import('../../src/db/client.js');
     const { runJob } = await import('../../src/modules/notifications/notifications.service.js');
-    const one = await asked({ dueOn: '2027-01-05' });
+    const one = await asked({ dueOn: ANSWER_BY });
     const event = (kind: 'asked' | 'approved') => runJob(pool, { kind: 'sign_off', event: { kind, companyId: A, signOffId: one.id } });
     await event('asked');
     await event('asked');

@@ -2,6 +2,7 @@ import { GSTR3B_HEADS, type Gstr3bBooksCheckRow } from '@books/shared';
 import { Decimal } from 'decimal.js';
 
 import type { Gstr3bCore, Heads } from './gst.gstr3b.compute.js';
+import { listVoucherIds } from './gst.periods.repository.js';
 import type { GstCtx } from './gst.types.js';
 import * as accountingService from '../accounting/accounting.service.js';
 
@@ -13,7 +14,10 @@ import * as accountingService from '../accounting/accounting.service.js';
  *   output : Output {head} ledgers, credit minus debit          vs  3.1(a) + 3.1(b) tax
  *   input  : Input {head} ledgers, debit minus credit           vs  eligible credit of the period's documents (books view,
  *                                                                   net of debit notes) plus the reverse-charge credit
- *   rcm    : RCM {head} payable ledgers, credit only            vs  3.1(d) tax (payments out of the ledger are T-1909)
+ *   rcm    : RCM {head} payable ledgers, credit minus returns   vs  3.1(d) tax (payments out of the ledger are T-1909)
+ *
+ * The set-off and payment entries made from GSTR-3B itself (T-1909) are left out: they settle the tax, so counting them
+ * would show the whole month as a difference as soon as the person has done the set-off.
  *
  * `difference` is working minus ledgers, so a journal that debits Output CGST by 100 shows 100.00.
  */
@@ -34,7 +38,7 @@ export async function buildBooksCheck(
   const allKeys = [...Object.values(KEYS.output), ...Object.values(KEYS.input), ...Object.values(KEYS.rcm)];
   const refs = await accountingService.peekLedgerDefaults(ctx, allKeys);
   const ids = Object.values(refs).flatMap((r) => (r ? [r.id] : []));
-  const movements = new Map((await accountingService.getLedgerMovements(ctx, ids, range.from, range.to)).map((m) => [m.ledgerId, m]));
+  const movements = new Map((await accountingService.getLedgerMovements(ctx, ids, range.from, range.to, await listVoucherIds(ctx.client, ctx.companyId))).map((m) => [m.ledgerId, m]));
 
   const ledgerAmount = (line: Line, head: (typeof GSTR3B_HEADS)[number]): Decimal => {
     const ref = refs[KEYS[line][head]];
@@ -42,7 +46,7 @@ export async function buildBooksCheck(
     if (!m) return new Decimal(0);
     const debit = new Decimal(m.debit);
     const credit = new Decimal(m.credit);
-    return line === 'output' ? credit.minus(debit) : line === 'input' ? debit.minus(credit) : credit;
+    return line === 'output' ? credit.minus(debit) : line === 'input' ? debit.minus(credit) : credit.minus(m.debitNotes);
   };
 
   const headsOf = (h: { igst: string; cgst: string; sgst: string; cess: string }): Heads => ({

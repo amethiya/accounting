@@ -1,4 +1,4 @@
-import { VALIDATION_CODES, createItemBody, itemTracking, updateItemBody } from '@books/shared';
+import { VALIDATION_CODES, createItemBody, isSacCode, itemTracking, updateItemBody } from '@books/shared';
 import type { CreateItemBody, ItemResponse, ItemTracking, ItemType, UpdateItemBody } from '@books/shared';
 import { z } from 'zod';
 
@@ -68,10 +68,10 @@ function emptyToAbsent<M extends 'create' | 'edit'>(
   return (mode === 'create' ? undefined : null) as never;
 }
 
-/** Builds the exact payload shape `createItemBody`/`updateItemBody` validate. Switching to Service clears `hsnCode` (the service rejects it for a non-goods item) — mirrored here regardless of what's still sitting in the hidden field. */
+/** Builds the exact payload shape `createItemBody`/`updateItemBody` validate. For a service, `hsnCode` holds its SAC. */
 function toPayload(values: ItemFormValues, mode: 'create' | 'edit'): Record<string, unknown> {
   const code = values.code.trim();
-  const hsnCode = values.itemType === 'goods' ? values.hsnCode.trim() : '';
+  const hsnCode = values.hsnCode.trim();
   return {
     name: values.name.trim(),
     code: emptyToAbsent(mode, code),
@@ -149,6 +149,9 @@ export function buildItemFormSchema(mode: 'create' | 'edit') {
       }
       if (values.itemType === 'goods' && values.hsnCode.trim() === '') {
         ctx.addIssue({ code: z.ZodIssueCode.custom, message: VALIDATION_CODES.HSN_REQUIRED_FOR_GOODS, path: ['hsnCode'] });
+      }
+      if (values.itemType === 'service' && values.hsnCode.trim() !== '' && !isSacCode(values.hsnCode.trim())) {
+        ctx.addIssue({ code: z.ZodIssueCode.custom, message: VALIDATION_CODES.HSN_NOT_ALLOWED_FOR_SERVICE, path: ['hsnCode'] });
       }
     });
 }

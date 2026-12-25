@@ -7,6 +7,7 @@ import { registerStockSource } from './inventory.sources.js';
 import type { InventoryCtx, MovementLineInput } from './inventory.types.js';
 import { AUDIT_ACTIONS } from '../../common/audit-contract.js';
 import { AppError } from '../../common/errors.js';
+import type { IdempotencyInput } from '../../common/idempotency.js';
 import * as accountingService from '../accounting/accounting.service.js';
 import { recordOn } from '../audit/audit.service.js';
 import * as numberingService from '../numbering/numbering.service.js';
@@ -87,6 +88,14 @@ export async function audit(
     { action: AUDIT_BY_TYPE[type][step], scopeType: 'company', scopeId: ctx.companyId, companyId: ctx.companyId, entityType: type, entityId: id, summary },
     { userId: ctx.actor.userId, ip: ctx.actor.ip, requestId: ctx.actor.requestId },
   );
+}
+
+/** The id of the document this key already made, or null for a new one. The same key with other content is refused. */
+export async function replayOf(ctx: InventoryCtx, type: InventoryDocType, idempotency: IdempotencyInput | undefined): Promise<string | null> {
+  if (!idempotency) return null;
+  const earlier = await docRepo.findByIdempotencyKey(ctx.client, ctx.companyId, type, idempotency.key);
+  if (earlier && earlier.hash !== idempotency.hash) throw new AppError('INVENTORY_IDEMPOTENCY_MISMATCH');
+  return earlier?.id ?? null;
 }
 
 // ------------------------------------------------------------ source lookup

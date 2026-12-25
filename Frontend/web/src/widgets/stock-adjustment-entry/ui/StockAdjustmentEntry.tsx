@@ -25,9 +25,11 @@ import type { InventoryDocWrite } from '../../../shared/api/inventory.js';
 import { usePermission } from '../../../shared/hooks/usePermission.js';
 import { enumLabel, translateApiError, useFieldErrorText, useInventoryTranslation } from '../../../shared/i18n/index.js';
 import { todayIso } from '../../../shared/lib/dates.js';
+import { attemptKeys } from '../../../shared/lib/idempotency.js';
 import { compareMoney } from '../../../shared/lib/money.js';
 import { withDefined } from '../../../shared/lib/optional-props.js';
 import { Alert, Button, FormActions, FormGrid, FormSection, Input, QuantityField, RateField, Select, SaveTip } from '../../../shared/ui/index.js';
+import { withLeaveGuard } from '../../../shared/ui/leaveGuard.js';
 
 const DOCUMENT_TYPE = 'stock_adjustment';
 const REASONS: readonly StockAdjustmentReason[] = ['shortage', 'damage', 'expiry', 'excess', 'physical_count', 'other'];
@@ -64,7 +66,7 @@ const cellId = (baseId: string, row: number, col: string): string => `${baseId}-
  * the quantity is more than that; the server's `STOCK_GOES_NEGATIVE` stays authoritative. Save actions follow the
  * permissions exactly as the transfer entry's do. Enter adds a line, Ctrl/Cmd+Enter saves the draft.
  */
-export function StockAdjustmentEntry({ mode, role = 'author', companyId, doc, directActionsAllowed = true, onDone, onCancel, onReload }: StockAdjustmentEntryProps) {
+function StockAdjustmentEntryForm({ mode, role = 'author', companyId, doc, directActionsAllowed = true, onDone, onCancel, onReload }: StockAdjustmentEntryProps) {
   const reviewer = role === 'reviewer';
   const { t } = useInventoryTranslation();
   const fieldError = useFieldErrorText();
@@ -93,6 +95,7 @@ export function StockAdjustmentEntry({ mode, role = 'author', companyId, doc, di
   const [stale, setStale] = useState(false);
   const [busy, setBusy] = useState(false);
   const version = useRef(doc?.version ?? 0);
+  const [keys] = useState(attemptKeys);
   const focusAfter = useRef<{ row: number; col: string } | null>(null);
 
   const invalidate = useInvalidateInventoryDocs(companyId);
@@ -161,9 +164,10 @@ export function StockAdjustmentEntry({ mode, role = 'author', companyId, doc, di
     try {
       const saved =
         mode === 'create' || !doc
-          ? await createInventoryDoc('adjustment', built.body, false)
+          ? await createInventoryDoc('adjustment', built.body, false, keys.keyFor(built.body))
           : await updateInventoryDoc('adjustment', doc.id, built.body, version.current, companyId);
       version.current = saved.doc.version;
+      keys.saved();
       void invalidate();
       return saved;
     } catch (error) {
@@ -578,3 +582,5 @@ function RemoveButton({ onClick, label, disabled }: { onClick: () => void; label
     </Button>
   );
 }
+
+export const StockAdjustmentEntry = withLeaveGuard(StockAdjustmentEntryForm);

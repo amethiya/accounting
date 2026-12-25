@@ -180,8 +180,16 @@ type NavSectionIcon = VisibleNavSection['icon'];
 /** One 36px row. The active row carries `sidebarActive`, `aria-current="page"` and a 2px `primary` indicator on the left. */
 function LeafLink({ leaf, label, active, iconFallback, nested = false, tabbable = true, onNavigate }: LeafLinkProps) {
   const Icon = leaf.icon ?? iconFallback;
+  const link = useRef<HTMLAnchorElement>(null);
+  // The menu is longer than the screen: bring the current page's entry into view, once its group has finished opening.
+  useEffect(() => {
+    if (!active) return;
+    const timer = window.setTimeout(() => link.current?.scrollIntoView?.({ block: 'nearest' }), 300);
+    return () => window.clearTimeout(timer);
+  }, [active]);
   return (
     <Link
+      ref={link}
       to={leaf.path}
       aria-current={active ? 'page' : undefined}
       tabIndex={tabbable ? undefined : -1}

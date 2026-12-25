@@ -23,7 +23,7 @@
   },
   "detailsHidden": {
     "short": "Details hidden (customer data)",
-    "long": "Changes inside a customer company are not shown to platform staff. Support access with the customer's consent comes later."
+    "long": "Changes inside a customer company are not shown to platform staff. To see them, ask the company under Support access."
   },
   "scope": {
     "platform": "Platform",

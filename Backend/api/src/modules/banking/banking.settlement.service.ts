@@ -114,6 +114,17 @@ export async function listPartlyPaid(ctx: BankingCtx, targetType: AllocationTarg
   }
 }
 
+/** T-6201: posted documents past their due date with money still to pay. One that is paid, or has a credit, is not overdue. */
+export async function listOverdueIds(ctx: BankingCtx, targetType: AllocationTargetType): Promise<string[]> {
+  const today = await repo.today(ctx.client);
+  const out: string[] = [];
+  for (let offset = 0; ; offset += SETTLEMENT_BASE_LIMIT) {
+    const page = await loadTargets(ctx, targetType, { status: 'posted', offset }, null);
+    out.push(...page.filter((t) => t.dueDate !== null && t.dueDate < today && new Decimal(t.balance).gt(0)).map((t) => t.id));
+    if (page.length < SETTLEMENT_BASE_LIMIT) return out;
+  }
+}
+
 // ------------------------------------------------------------ direction rules (D3)
 
 /**

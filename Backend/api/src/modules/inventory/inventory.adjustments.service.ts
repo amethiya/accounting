@@ -17,6 +17,7 @@ import {
   loadDoc,
   lockHeader,
   postDocument,
+  replayOf,
   validateDocument,
   type AdjustmentDoc,
 } from './inventory.documents.service.js';
@@ -25,6 +26,7 @@ import { cleanLots } from './inventory.lots.service.js';
 import * as repo from './inventory.repository.js';
 import type { InventoryCtx } from './inventory.types.js';
 import { AppError } from '../../common/errors.js';
+import type { IdempotencyInput } from '../../common/idempotency.js';
 import * as mastersService from '../masters/masters.service.js';
 import * as reviewService from '../review/review.service.js';
 import * as settingsService from '../settings/settings.service.js';
@@ -168,12 +170,14 @@ async function insertLines(ctx: InventoryCtx, id: string, doc: AdjustmentDoc): P
 export async function createAdjustment(
   ctx: InventoryCtx,
   body: AdjustmentBody & { post?: boolean },
-  opts: { valuesVisible: boolean },
-): Promise<{ adjustment: AdjustmentDetail; warnings: StockWarning[] }> {
+  opts: { valuesVisible: boolean; idempotency?: IdempotencyInput | undefined },
+): Promise<{ adjustment: AdjustmentDetail; warnings: StockWarning[]; replayed?: boolean }> {
+  const earlier = await replayOf(ctx, TYPE, opts.idempotency);
+  if (earlier) return { ...(await viewAdjustment(ctx, earlier, opts.valuesVisible)), replayed: true };
   const doc = await docOf(ctx, body, opts);
   await validateDocument(ctx, doc);
   const id = await withInventoryErrors(async () => {
-    const newId = await docRepo.insertAdjustmentHeader(ctx.client, ctx.companyId, { date: doc.date, narration: doc.narration, createdBy: ctx.actor.userId });
+    const newId = await docRepo.insertAdjustmentHeader(ctx.client, ctx.companyId, { date: doc.date, narration: doc.narration, createdBy: ctx.actor.userId, idempotency: opts.idempotency });
     await insertLines(ctx, newId, doc);
     return newId;
   });

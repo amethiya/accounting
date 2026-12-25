@@ -207,6 +207,7 @@ export async function preview(ctx: SignOffCtx, body: { kind: SignOffKind; period
 
 export async function ask(ctx: SignOffCtx, body: AskSignOffBody): Promise<SignOffDetailView> {
   assertPractice(ctx, body.kind);
+  if (body.dueOn !== undefined && body.dueOn < todayIst()) throw new AppError('SIGN_OFF_DUE_DATE_PAST');
   await refresh(ctx);
   const current = await currentFigures(readerOf(ctx.client, ctx.companyId, ctx.actor), body.kind, body.period);
   const id = await repo.insert(ctx.client, {

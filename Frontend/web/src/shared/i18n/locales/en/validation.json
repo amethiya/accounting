@@ -35,7 +35,7 @@
     "UNIT_INVALID": "A unit needs at least one letter, such as PCS or KG.",
     "DATE_OUT_OF_RANGE": "Check this date. It is too far in the past or the future.",
     "HSN_REQUIRED_FOR_GOODS": "An HSN code is required for goods.",
-    "HSN_NOT_ALLOWED_FOR_SERVICE": "An HSN code can't be set on a service.",
+    "HSN_NOT_ALLOWED_FOR_SERVICE": "A service needs a SAC code: 4 or 6 digits, starting with 99.",
     "NATURE_MUST_MATCH_PARENT": "The nature must match the parent group's nature ({{parentNature}}).",
     "SELF_REFERENCE": "This can't refer to itself.",
     "CYCLE": "That choice would make the groups loop back on themselves.",

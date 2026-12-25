@@ -41,7 +41,7 @@ import { useKeyboardShortcuts } from '../../../shared/hooks/useKeyboardShortcuts
 import { usePermission } from '../../../shared/hooks/usePermission.js';
 import { enumLabel, stateName, translateApiError, useExpensesTranslation, useFieldErrorText } from '../../../shared/i18n/index.js';
 import { addDaysIso, todayIso } from '../../../shared/lib/dates.js';
-import { newIdempotencyKey } from '../../../shared/lib/idempotency.js';
+import { attemptKeys } from '../../../shared/lib/idempotency.js';
 import { formatMoney } from '../../../shared/lib/money.js';
 import {
   Alert,
@@ -60,6 +60,7 @@ import {
   Select,
   Textarea,
   toast, SaveTip } from '../../../shared/ui/index.js';
+import { withLeaveGuard } from '../../../shared/ui/leaveGuard.js';
 
 export type ExpenseEntryOutcome = 'draft' | 'edited' | 'posted' | 'submitted';
 
@@ -124,7 +125,7 @@ const LINK_CLASS = 'rounded-sm text-xs font-medium text-primary underline underl
  * moves along the line and adds a line at the end, Ctrl/Cmd+Enter saves the draft, Alt+Backspace removes the line, `?` opens
  * the key list.
  */
-export function ExpenseEntry({
+function ExpenseEntryForm({
   mode,
   companyId,
   doc,
@@ -213,6 +214,7 @@ export function ExpenseEntry({
   const [helpOpen, setHelpOpen] = useState(false);
   const [newSupplierOpen, setNewSupplierOpen] = useState(false);
   const version = useRef(doc?.version ?? 0);
+  const [keys] = useState(attemptKeys);
   const focusAfter = useRef<{ row: number; col: string } | null>(null);
 
   // The company's defaults arrive after first render: fill what the user has not decided yet.
@@ -527,8 +529,9 @@ export function ExpenseEntry({
     setBusy(true);
     try {
       const body = !editing && receiptIds && receiptIds.length > 0 ? { ...built.body, receiptIds: [...receiptIds] } : built.body;
-      const saved = !editing || !doc ? await createExpense(body, newIdempotencyKey()) : await updateExpense(doc.id, built.body, version.current, companyId);
+      const saved = !editing || !doc ? await createExpense(body, keys.keyFor(body)) : await updateExpense(doc.id, built.body, version.current, companyId);
       version.current = saved.expense.version;
+      keys.saved();
       void invalidate();
       return saved;
     } catch (error) {
@@ -1334,7 +1337,7 @@ export function ExpenseEntry({
       <ExpenseEntryShortcutSheet open={helpOpen} onOpenChange={setHelpOpen} />
 
       <Dialog open={newSupplierOpen} onOpenChange={setNewSupplierOpen}>
-        <DialogContent className="max-h-[90vh] overflow-y-auto">
+        <DialogContent className="max-h-[90vh] overflow-y-auto pb-0">
           <DialogHeader>
             <DialogTitle>{t('expenses:entry.newSupplier')}</DialogTitle>
             <DialogDescription>{t('expenses:entry.newSupplierBody')}</DialogDescription>
@@ -1427,3 +1430,5 @@ function RemoveButton({ onClick, label, disabled }: { onClick: () => void; label
     </Button>
   );
 }
+
+export const ExpenseEntry = withLeaveGuard(ExpenseEntryForm);

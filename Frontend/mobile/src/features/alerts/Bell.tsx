@@ -1,5 +1,6 @@
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
+import { useEffect, useRef } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { unreadAlerts } from '../../shared/api/endpoints';
@@ -15,6 +16,13 @@ export function Bell() {
   const key = useAlertsKey();
   const { data } = useQuery({ queryKey: [...key, 'count'], queryFn: ({ signal }) => unreadAlerts(signal), refetchInterval: 60_000 });
   const unread = data?.unread ?? 0;
+  const queryClient = useQueryClient();
+  const known = useRef<number | undefined>(undefined);
+  useEffect(() => {
+    // Something happened: a paper came in, a document was approved. What is on screen is older than that.
+    if (data && known.current !== undefined && data.unread > known.current) void queryClient.invalidateQueries({ predicate: (q) => !q.queryKey.includes('count') });
+    known.current = data?.unread;
+  }, [data, queryClient]);
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={unread > 0 ? t('home.alertsNew', { count: unread }) : t('home.alerts')} onPress={() => router.push('/alerts')} style={{ width: TOUCH, height: TOUCH, alignItems: 'center', justifyContent: 'center' }}>
       <BellIcon color={colors.text} />

@@ -89,6 +89,7 @@ export function CustomerDetailPage() {
         title={simple ? t(`detail.${simple}Title`) : ''}
         description={simple ? t(`detail.${simple}Text`) : ''}
         {...(simple ? { confirmLabel: t(`detail.${simple}`) } : {})}
+        cancelLabel={t('detail.back')}
         pending={run.isPending}
         onConfirm={() => (simple ? run.mutate(simple) : undefined)}
       />

@@ -23,7 +23,7 @@ test.describe('Signing in', () => {
     await page.getByLabel(/^Email/).fill(demoUser('store-user'));
     await page.getByLabel('Password', { exact: true }).fill('not-the-password');
     await press(page, 'Sign in');
-    await expect(main(page)).toContainText('Incorrect email or password.');
+    await expect(main(page)).toContainText('Incorrect email, mobile number or password.');
     await expect(page).toHaveURL(/login/);
     await page.close();
   });
@@ -64,6 +64,7 @@ test.describe('Signing in', () => {
     const page = await browser.newPage();
     await page.goto(`${WEB_URL}/login`);
     await main(page).getByRole('link', { name: 'Forgot password?' }).click();
+    await expect(main(page)).toContainText('Forgot your password?');
     await main(page).getByRole('textbox').fill(email);
     await press(main(page), 'Send the link');
     await expect(main(page)).toContainText('Check your email');

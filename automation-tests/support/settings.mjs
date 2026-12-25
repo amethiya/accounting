@@ -7,11 +7,13 @@ export const TESTS_DIR = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const REPO_DIR = resolve(TESTS_DIR, '..');
 export const WORK_DIR = resolve(TESTS_DIR, '.app');
 
-export const PORTS = { api: 3400, admin: 5474, web: 5475, site: 5477, parser: 8400, postgres: 5543, redis: 6480 };
+export const PORTS = { api: 3400, admin: 5474, web: 5475, site: 5477, phone: 5478, parser: 8400, postgres: 5543, redis: 6480 };
 
 export const WEB_URL = `http://localhost:${PORTS.web}`;
 export const ADMIN_URL = `http://localhost:${PORTS.admin}`;
 export const SITE_URL = `http://localhost:${PORTS.site}`;
+/** The phone app, opened in a browser at the size of a phone. */
+export const PHONE_URL = `http://localhost:${PORTS.phone}`;
 export const API_URL = `http://localhost:${PORTS.api}/api/v1`;
 export const READY_URL = `http://localhost:${PORTS.api + 1}`;
 

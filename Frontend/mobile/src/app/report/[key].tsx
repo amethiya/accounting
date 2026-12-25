@@ -23,7 +23,7 @@ function Line({ columns, row }: { columns: ReportTableView['columns']; row: Repo
   const { title, amount, rest } = lineOf(columns, row);
   const strong = row.kind !== 'data' && row.kind !== 'note';
   const canOpen = rest.length > 0;
-  const press: PressableProps = canOpen ? { accessibilityRole: 'button', accessibilityState: { expanded: open }, onPress: () => setOpen(!open) } : {};
+  const press: PressableProps = canOpen ? { accessibilityRole: 'button', 'aria-expanded': open, onPress: () => setOpen(!open) } : {};
   return (
     <View style={{ borderTopWidth: row.kind === 'total' ? 1 : 0, borderTopColor: colors.borderStrong, paddingLeft: row.depth * 10 }}>
       <Pressable
@@ -45,9 +45,10 @@ function Line({ columns, row }: { columns: ReportTableView['columns']; row: Repo
   );
 }
 
-function Table({ table }: { table: ReportTableView }) {
+function Table({ table, dated }: { table: ReportTableView; dated: boolean }) {
   const { t } = useT();
-  if (table.rows.length === 0) return <Empty>{t('reports.empty')}</Empty>;
+  // A total of nothing is still nothing.
+  if (table.rows.every((row) => row.kind === 'total')) return <Empty>{t(dated ? 'reports.empty' : 'reports.emptyNow')}</Empty>;
   return (
     <>
       <Card style={{ gap: 0 }}>
@@ -95,7 +96,7 @@ function Report({ report, companyId, name }: { report: PhoneReport; companyId: s
       ) : (
         <>
           {table.data.period ? <Txt as="small" color="textMuted">{table.data.period}</Txt> : null}
-          <Table table={table.data} />
+          <Table table={table.data} dated={report.period !== 'now'} />
         </>
       )}
     </Screen>

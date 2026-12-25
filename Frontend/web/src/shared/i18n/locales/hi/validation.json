@@ -35,7 +35,7 @@
     "UNIT_INVALID": "इकाई में कम से कम एक अक्षर होना चाहिए, जैसे PCS या KG।",
     "DATE_OUT_OF_RANGE": "यह तारीख जाँचें। यह बहुत पुरानी या बहुत आगे की है।",
     "HSN_REQUIRED_FOR_GOODS": "माल के लिए HSN कोड ज़रूरी है।",
-    "HSN_NOT_ALLOWED_FOR_SERVICE": "सेवा पर HSN कोड नहीं लगाया जा सकता।",
+    "HSN_NOT_ALLOWED_FOR_SERVICE": "सेवा के लिए SAC कोड डालें: 4 या 6 अंक, 99 से शुरू।",
     "NATURE_MUST_MATCH_PARENT": "प्रकृति मूल समूह की प्रकृति ({{parentNature}}) से मेल खानी चाहिए।",
     "SELF_REFERENCE": "यह खुद को ही नहीं चुन सकता।",
     "CYCLE": "यह चुनने पर समूह घूमकर अपने ही अंदर आ जाएँगे।",

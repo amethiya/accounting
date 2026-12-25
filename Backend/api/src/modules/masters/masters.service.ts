@@ -1,4 +1,4 @@
-import { partyDetailProblems, type CostCentreResponse, type CreateCostCentreBody, type ItemTracking, type ListCostCentresQuery, type Paginated, type PartyType, type UpdateCostCentreBody } from '@books/shared';
+import { isSacCode, partyDetailProblems, type CostCentreResponse, type CreateCostCentreBody, type ItemTracking, type ListCostCentresQuery, type Paginated, type PartyType, type UpdateCostCentreBody } from '@books/shared';
 import { Decimal } from 'decimal.js';
 import type { PoolClient } from 'pg';
 
@@ -769,12 +769,12 @@ function assertItemTracking(itemType: string, tracking: ItemTracking | undefined
   }
 }
 
-/** `hsnCode` required for `itemType = 'goods'`, rejected for `itemType = 'service'` (T-0301) — checked against the EFFECTIVE type/code so create and update agree. */
+/** `hsnCode` is required for goods. A service may keep its SAC there (it starts with 99), never an HSN — checked against the EFFECTIVE type/code so create and update agree. */
 function assertItemHsnRule(itemType: string, hsnCode: string | null | undefined): void {
   if (itemType === 'goods' && !hsnCode) {
     throw new AppError('MASTERS_ITEM_HSN_REQUIRED', undefined, { fieldIssues: { hsnCode: [{ code: 'HSN_REQUIRED_FOR_GOODS' }] } });
   }
-  if (itemType === 'service' && hsnCode) {
+  if (itemType === 'service' && hsnCode && !isSacCode(hsnCode)) {
     throw new AppError('MASTERS_ITEM_HSN_NOT_ALLOWED', undefined, { fieldIssues: { hsnCode: [{ code: 'HSN_NOT_ALLOWED_FOR_SERVICE' }] } });
   }
 }

@@ -69,23 +69,36 @@ export function toApiError(status: number, raw: string): ApiError {
   return new ApiError(status, code, reason, params);
 }
 
+const ANSWER_MS = 30_000;
+/** Files, and PDFs the server still has to draw. */
+const SLOW_MS = 180_000;
+
 async function send<T>(path: string, options: RequestOptions): Promise<T> {
   const { accessToken, workspace } = useSession.getState();
-  let response: Awaited<ReturnType<typeof fetch>>;
+  // A phone that changes from Wi-Fi to mobile data can leave a request hanging for good, with a spinner that never ends.
+  const stop = new AbortController();
+  const cancel = () => stop.abort();
+  const timer = setTimeout(cancel, options.accept === 'bytes' || options.body instanceof FormData ? SLOW_MS : ANSWER_MS);
+  if (options.signal?.aborted) cancel();
+  options.signal?.addEventListener('abort', cancel);
   try {
-    response = await fetch(`${apiUrl()}${path}`, {
+    const response = await fetch(`${apiUrl()}${path}`, {
       method: options.method ?? 'GET',
       headers: buildHeaders(options, accessToken, workspace),
       ...(options.body ? { body: options.body instanceof FormData ? options.body : JSON.stringify(options.body) } : {}),
-      ...(options.signal ? { signal: options.signal } : {}),
+      signal: stop.signal,
     });
-  } catch {
-    throw new ApiError(0, ERROR_CODES.INTERNAL);
+    if (!response.ok) throw toApiError(response.status, await response.text());
+    if (options.accept === 'bytes') return new Uint8Array(await response.arrayBuffer()) as T;
+    const text = await response.text();
+    return (text ? JSON.parse(text) : undefined) as T;
+  } catch (error) {
+    // No answer, or the signal went away in the middle of one.
+    throw error instanceof ApiError ? error : new ApiError(0, ERROR_CODES.INTERNAL);
+  } finally {
+    clearTimeout(timer);
+    options.signal?.removeEventListener('abort', cancel);
   }
-  if (!response.ok) throw toApiError(response.status, await response.text());
-  if (options.accept === 'bytes') return new Uint8Array(await response.arrayBuffer()) as T;
-  const text = await response.text();
-  return (text ? JSON.parse(text) : undefined) as T;
 }
 
 export type RefreshOutcome = 'ok' | 'ended' | 'unreachable';

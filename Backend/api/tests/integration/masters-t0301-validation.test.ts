@@ -177,7 +177,7 @@ describe('T-0301 AC 13 — HSN 4/6/8-digit, SAC 6-digit rules (hsn-codes library
   });
 });
 
-describe('T-0301 — items.hsnCode required for itemType=goods, rejected for itemType=service', () => {
+describe('T-0301 — items.hsnCode required for itemType=goods, a SAC or nothing for itemType=service', () => {
   it('goods item with NO hsnCode is 400 VALIDATION_FAILED', async () => {
     const res = await post('/api/v1/masters/items', { name: `${TAG} Goods No HSN`, unit: 'PCS', itemType: 'goods' });
     expect(res.status).toBe(400);
@@ -190,11 +190,17 @@ describe('T-0301 — items.hsnCode required for itemType=goods, rejected for ite
     expect(res.status, JSON.stringify(res.body)).toBe(201);
   });
 
-  it('service item WITH hsnCode is 400 VALIDATION_FAILED (services carry no HSN)', async () => {
+  it('service item WITH hsnCode is 400 VALIDATION_FAILED (a service carries a SAC, not an HSN)', async () => {
     const res = await post('/api/v1/masters/items', { name: `${TAG} Service With HSN`, unit: 'PCS', itemType: 'service', hsnCode: '1234' });
     expect(res.status).toBe(400);
     expect(res.body.error.code).toBe('VALIDATION_FAILED');
     expect(Object.keys(res.body.error.fields ?? {})).toContain('hsnCode');
+  });
+
+  it('service item keeps its SAC code', async () => {
+    const res = await post('/api/v1/masters/items', { name: `${TAG} Service With SAC`, unit: 'OTH', itemType: 'service', hsnCode: '998311' });
+    expect(res.status, JSON.stringify(res.body)).toBe(201);
+    expect(res.body.hsnCode).toBe('998311');
   });
 
   it('service item with NO hsnCode succeeds (positive control)', async () => {

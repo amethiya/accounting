@@ -13,6 +13,12 @@
   "state": {
     "loading": "Loading…"
   },
+  "leave": {
+    "title": "Leave without saving?",
+    "body": "What you entered here will be lost.",
+    "confirm": "Leave",
+    "stay": "Keep editing"
+  },
   "language": {
     "label": "Language"
   },
@@ -168,6 +174,10 @@
       "twice": "The same batch is entered twice.",
       "tooMany": "This is more than the quantity on the line."
     }
+  },
+  "firmStopped": {
+    "title": "{{firm}} is stopped",
+    "description": "This firm cannot be opened right now. Nothing is deleted. Contact our support team to open it again."
   },
   "chooseCompany": {
     "title": "Choose a company first",

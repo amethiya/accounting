@@ -195,13 +195,14 @@
     "description": "How documents are numbered, with a preview of the next number.",
     "what": "the number series",
     "preview": "Next number",
+    "example": "Example",
     "previewUnavailable": "Check the fields",
     "tooLong": "Numbers could reach {{length}} characters. The limit is {{max}}.",
     "gstHint": "GST documents are limited to {{max}} characters",
     "fyPlaceholder": "YY-YY",
     "templates": {
       "heading": "Templates",
-      "description": "The prefix and padding used when a new financial year starts."
+      "description": "The prefix and digits for each new financial year, and for a document you have not used yet this year."
     },
     "years": {
       "heading": "Financial year",

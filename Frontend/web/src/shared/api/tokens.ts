@@ -46,8 +46,10 @@ export type StoredSession = z.infer<typeof storedSessionSchema>;
 
 export type StoredActingContext = NonNullable<StoredSession['actingContext']>;
 
-/** The acting context of a stored snapshot, migrating an old snapshot that only had `activeCompanyId`. */
+/** What this tab had open before a reload; in a new tab, what was used last. Migrates an old snapshot that only had `activeCompanyId`. */
 export function storedActingContext(stored: StoredSession): StoredActingContext | null {
+  const ownTab = readTabContext(stored.user.id);
+  if (ownTab) return ownTab;
   if (stored.actingContext !== undefined) return stored.actingContext;
   return stored.activeCompanyId ? { kind: 'company', companyId: stored.activeCompanyId } : null;
 }
@@ -87,8 +89,33 @@ export function writeStoredSession(session: StoredSession): void {
 /** Remove the persisted session entirely (sign-out, failed refresh). */
 export function clearStoredSession(): void {
   try {
+    window.sessionStorage.removeItem(TAB_CONTEXT_KEY);
     window.localStorage.removeItem(STORAGE_KEY);
   } catch {
     // Intentionally swallowed — see doc comment above.
+  }
+}
+
+/**
+ * The company or firm open in THIS tab. An accountant keeps two clients open side by side, and `localStorage` is shared
+ * by every tab: without this, reloading the first tab would open the second tab's client.
+ */
+const TAB_CONTEXT_KEY = 'booksERP.web.tab-context';
+const tabContextSchema = z.object({ userId: z.string(), actingContext: storedSessionSchema.shape.actingContext });
+
+export function readTabContext(userId: string): StoredActingContext | null {
+  try {
+    const parsed = tabContextSchema.safeParse(JSON.parse(window.sessionStorage.getItem(TAB_CONTEXT_KEY) ?? 'null'));
+    return parsed.success && parsed.data.userId === userId ? (parsed.data.actingContext ?? null) : null;
+  } catch {
+    return null;
+  }
+}
+
+export function writeTabContext(userId: string, actingContext: StoredActingContext | null): void {
+  try {
+    window.sessionStorage.setItem(TAB_CONTEXT_KEY, JSON.stringify({ userId, actingContext }));
+  } catch {
+    // The tab only forgets its company on a reload.
   }
 }

@@ -248,21 +248,30 @@ export async function movementByLedger(
 }
 
 /** T-1907: Σ debit and Σ credit per ledger over [from, to] inclusive, for the given ledgers only (one grouped query). */
+export interface LedgerMovement {
+  ledgerId: string;
+  debit: string;
+  credit: string;
+  /** The part of `debit` that comes from purchase returns. */
+  debitNotes: string;
+}
+
 export async function movementForLedgers(
   client: PoolClient,
   companyId: string,
   ledgerIds: readonly string[],
   range: { from: string; to: string },
-): Promise<{ ledgerId: string; debit: string; credit: string }[]> {
+  withoutVoucherIds: readonly string[] = [],
+): Promise<LedgerMovement[]> {
   if (ledgerIds.length === 0) return [];
-  const { rows } = await client.query<{ ledger_id: string; d: string; c: string }>(
-    `SELECT ledger_id, sum(debit)::text AS d, sum(credit)::text AS c
+  const { rows } = await client.query<{ ledger_id: string; d: string; c: string; n: string }>(
+    `SELECT ledger_id, sum(debit)::text AS d, sum(credit)::text AS c, COALESCE(sum(debit) FILTER (WHERE voucher_type = 'debit_note'), 0)::text AS n
        FROM posted_voucher_lines
-      WHERE company_id = $1 AND voucher_date >= $2::date AND voucher_date <= $3::date AND ledger_id = ANY($4::uuid[])
+      WHERE company_id = $1 AND voucher_date >= $2::date AND voucher_date <= $3::date AND ledger_id = ANY($4::uuid[]) AND voucher_id <> ALL($5::uuid[])
       GROUP BY ledger_id`,
-    [companyId, range.from, range.to, ledgerIds],
+    [companyId, range.from, range.to, ledgerIds, withoutVoucherIds],
   );
-  return rows.map((r) => ({ ledgerId: r.ledger_id, debit: r.d, credit: r.c }));
+  return rows.map((r) => ({ ledgerId: r.ledger_id, debit: r.d, credit: r.c, debitNotes: r.n }));
 }
 
 /** M21: Σ debit and Σ credit per ledger and month over [from, to], for one cost centre or (null) every line. */

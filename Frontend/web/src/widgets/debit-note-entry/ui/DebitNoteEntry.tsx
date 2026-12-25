@@ -33,6 +33,7 @@ import { enumLabel, stateName, translateApiError, useFieldErrorText, usePurchase
 import { formatDate } from '../../../shared/lib/dates.js';
 import { formatMoney, formatQuantity } from '../../../shared/lib/money.js';
 import { Alert, Button, Combobox, DecimalField, FormActions, Input, SectionCard, Select, Textarea, toast, SaveTip } from '../../../shared/ui/index.js';
+import { withLeaveGuard } from '../../../shared/ui/leaveGuard.js';
 
 export type DebitNoteEntryOutcome = 'edited' | 'submitted' | 'draft';
 
@@ -69,7 +70,7 @@ const CELL = 'h-8 py-1 text-sm';
  * amount no larger than what is left to debit. Live figures come from the shared `computeCreditLine` and
  * `summarizePurchaseLines` and are display only: after a save the server's figures replace them.
  */
-export function DebitNoteEntry({ doc, mode, companyId, directActionsAllowed = true, onDone, onCancel, onReload }: DebitNoteEntryProps) {
+function DebitNoteEntryForm({ doc, mode, companyId, directActionsAllowed = true, onDone, onCancel, onReload }: DebitNoteEntryProps) {
   const reviewer = mode === 'reviewer';
   const { t } = usePurchaseTranslation();
   const fieldError = useFieldErrorText();
@@ -603,3 +604,5 @@ function AmountCell({ result, testId }: { result: PurchaseTaxLineResult | undefi
     </div>
   );
 }
+
+export const DebitNoteEntry = withLeaveGuard(DebitNoteEntryForm);

@@ -9,6 +9,7 @@ import {
   loadDoc,
   lockHeader,
   postDocument,
+  replayOf,
   validateDocument,
   type TransferDoc,
 } from './inventory.documents.service.js';
@@ -17,6 +18,7 @@ import { cleanLots } from './inventory.lots.service.js';
 import * as repo from './inventory.repository.js';
 import type { InventoryCtx } from './inventory.types.js';
 import { AppError } from '../../common/errors.js';
+import type { IdempotencyInput } from '../../common/idempotency.js';
 import * as mastersService from '../masters/masters.service.js';
 import * as reviewService from '../review/review.service.js';
 
@@ -122,8 +124,10 @@ async function insertLines(ctx: InventoryCtx, id: string, doc: TransferDoc): Pro
 export async function createTransfer(
   ctx: InventoryCtx,
   body: TransferBody & { post?: boolean },
-  opts: { valuesVisible: boolean },
-): Promise<{ transfer: TransferDetail; warnings: StockWarning[] }> {
+  opts: { valuesVisible: boolean; idempotency?: IdempotencyInput | undefined },
+): Promise<{ transfer: TransferDetail; warnings: StockWarning[]; replayed?: boolean }> {
+  const earlier = await replayOf(ctx, TYPE, opts.idempotency);
+  if (earlier) return { ...(await viewOf(ctx, earlier, opts.valuesVisible)), replayed: true };
   const doc = await docOf(ctx, body);
   await validateDocument(ctx, doc);
   const id = await withInventoryErrors(async () => {
@@ -133,6 +137,7 @@ export async function createTransfer(
       toGodownId: doc.toGodownId,
       narration: doc.narration,
       createdBy: ctx.actor.userId,
+      idempotency: opts.idempotency,
     });
     await insertLines(ctx, newId, doc);
     return newId;

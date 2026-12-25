@@ -141,7 +141,7 @@
       "discountPercent": "%",
       "discountAmount": "₹",
       "gstOf": "GST rate, line {{n}}",
-      "pickRate": "Choose a GST rate",
+      "pickRate": "Choose",
       "gstRequired": "Choose a GST rate",
       "itcOf": "Input tax credit, line {{n}}",
       "itcNoGstin": "Needs a company GSTIN",

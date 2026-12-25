@@ -7,6 +7,7 @@ import { stat } from 'node:fs/promises';
 import * as service from './documents.service.js';
 import { AppError } from '../../common/errors.js';
 import { HTTP_STATUS } from '../../common/http.js';
+import { uploadName } from '../../common/upload-name.js';
 import { resolveStorageKey } from '../../lib/file-storage.js';
 import { buildCtx } from '../client-requests/client-requests.service.js';
 
@@ -62,7 +63,7 @@ export async function receiveFiles<F, R>(
         fields ??= { value: begin(raw) };
         stored.push(
           await service.storeFile({ companyId }, {
-            filename: part.filename,
+            filename: uploadName(request, part.filename),
             mimetype: part.mimetype,
             stream,
             isTruncated: () => (stream as typeof stream & { truncated?: boolean }).truncated === true,

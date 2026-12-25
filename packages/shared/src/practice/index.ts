@@ -90,6 +90,8 @@ export const myScopeEntry = z.object({
   scopeId: z.string().uuid().nullable(),
   name: z.string(),
   roles: z.array(z.object({ slug: z.string(), name: z.string() })),
+  /** An accounting firm the platform has stopped: it stays in the list so the app can say why nothing opens. */
+  stopped: z.boolean().optional(),
 });
 export type MyScopeEntry = z.infer<typeof myScopeEntry>;
 export const myScopeList = paginated(myScopeEntry);

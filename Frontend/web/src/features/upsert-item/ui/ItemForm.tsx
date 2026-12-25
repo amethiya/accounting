@@ -51,7 +51,7 @@ export function ItemForm({ mode, item, onSaved, onCancel }: ItemFormProps) {
       toBody={asTyped}
       onSubmit={save}
       onCancel={onCancel}
-      derive={(patch) => (patch.itemType === 'service' ? { ...patch, hsnCode: '' } : patch)}
+      derive={(patch, values) => (patch.itemType && patch.itemType !== values.itemType ? { ...patch, hsnCode: '' } : patch)}
       sections={[
         {
           title: t('masters:item.form.section.basic'),
@@ -74,6 +74,7 @@ export function ItemForm({ mode, item, onSaved, onCancel }: ItemFormProps) {
           title: t('masters:item.form.section.tax'),
           fields: [
             { name: 'hsnCode', type: 'text', label: t('masters:item.field.hsnCode.label'), required: true, inputMode: 'numeric', show: (v) => viaInventory || v.itemType === 'goods' },
+            { name: 'hsnCode', type: 'text', label: t('masters:item.field.hsnCode.sacLabel'), hint: t('masters:item.field.hsnCode.sacHint'), inputMode: 'numeric', show: (v) => !viaInventory && v.itemType === 'service' },
             {
               name: 'taxRateId',
               type: 'select',

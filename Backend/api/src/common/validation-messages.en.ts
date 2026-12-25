@@ -47,7 +47,7 @@ export const VALIDATION_MESSAGES_EN = {
   UNIT_INVALID: 'A unit needs at least one letter, such as PCS or KG.',
   DATE_OUT_OF_RANGE: 'Check this date. It is too far in the past or the future.',
   HSN_REQUIRED_FOR_GOODS: 'Required when itemType is "goods".',
-  HSN_NOT_ALLOWED_FOR_SERVICE: 'Not accepted when itemType is "service".',
+  HSN_NOT_ALLOWED_FOR_SERVICE: 'Must be a SAC code (4 or 6 digits, starting with 99) when itemType is "service".',
   NATURE_MUST_MATCH_PARENT: "Must equal the parent group's nature (\"{{parentNature}}\").",
   SELF_REFERENCE: 'Cannot reference itself.',
   CYCLE: 'Would create a cycle back to this group.',

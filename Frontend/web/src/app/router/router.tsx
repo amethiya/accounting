@@ -3,6 +3,7 @@ import { lazy, Suspense } from 'react';
 import type { ComponentType, LazyExoticComponent } from 'react';
 import { createBrowserRouter, Navigate, Outlet, RouterProvider } from 'react-router-dom';
 
+import { companyPages } from './companyPages.js';
 import { RequireAnyPermission } from './RequireAnyPermission.js';
 import { RequireAuth } from './RequireAuth.js';
 import { RequireMode } from './RequireMode.js';
@@ -455,7 +456,7 @@ const router = createBrowserRouter([
         <AppShell />
       </RequireAuth>
     ),
-    children: [
+    children: companyPages([
       { index: true, element: <DashboardPage /> },
       ...(DesignShowcasePage ? [{ path: '__design', element: <DesignShowcasePage /> }] : []),
       {
@@ -1883,7 +1884,7 @@ const router = createBrowserRouter([
       { path: 'ask', element: <AssistantPage /> },
       // Any other address: "not found" inside the shell (T-4006 D6). A signed-out visitor is sent to sign in first.
       { path: '*', element: <NotFoundPage /> },
-    ],
+    ]),
   },
 ]);
 

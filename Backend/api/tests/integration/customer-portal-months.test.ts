@@ -161,6 +161,21 @@ describe('sending and marking', () => {
     expect(log.rows[0]!.n).toBeGreaterThanOrEqual(6);
   });
 
+  it('ends "that is all" when the only paper is asked for again, until a new one is marked', async () => {
+    const line = async () => month(await view(), THIS).items.find((i) => i.kind === 'purchase_bill')!;
+    const paper = await send('purchase_bill', THIS);
+    await mark('customer', { state: 'all', period: THIS, kind: 'purchase_bill' });
+    expect((await line()).state).toBe('all');
+    await inCompany('staff', 'post', '/uploads/status').send({ ids: [paper], status: 'resend', reason: 'Too dark to read' });
+    expect(await line()).toMatchObject({ state: 'missing', papers: 0 });
+    // The new paper is there, but nobody has said again that it is the last one.
+    await send('purchase_bill', THIS);
+    expect(await line()).toMatchObject({ state: 'sent', papers: 1 });
+    await mark('customer', { state: 'all', period: THIS, kind: 'purchase_bill' });
+    expect((await line()).state).toBe('all');
+    await mark('customer', { state: 'open', period: THIS, kind: 'purchase_bill' });
+  });
+
   it('keeps other companies and other firms out', async () => {
     expect((await inCompany('customer', 'get', '/months', 'beta')).status).toBe(403);
     expect((await inCompany('staff', 'get', '/months', 'beta')).status).toBe(403);

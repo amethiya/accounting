@@ -24,6 +24,16 @@ export default function SignIn() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  /** The code and the new password were asked of the person typed before. */
+  function changeEmail(next: string) {
+    setEmail(next);
+    setNeedsCode(false);
+    setCode('');
+    setNeedsNew(false);
+    setNewPassword('');
+    setRepeated('');
+  }
+
   async function submit() {
     if (busy) return;
     if (isTestBuild && !saveServer(server)) return setError(t('testBuild.serverRequired'));
@@ -54,7 +64,7 @@ export default function SignIn() {
         {isTestBuild ? (
           <Field label={t('testBuild.server')} hint={t('testBuild.serverHelp')} value={server} onChangeText={setServer} autoCapitalize="none" autoCorrect={false} keyboardType="url" />
         ) : null}
-        <Field label={t('signIn.email')} value={email} onChangeText={setEmail} autoCapitalize="none" autoCorrect={false} autoComplete="email" keyboardType="email-address" textContentType="username" />
+        <Field label={t('signIn.email')} value={email} onChangeText={changeEmail} autoCapitalize="none" autoCorrect={false} autoComplete="email" keyboardType="email-address" textContentType="username" />
         <Field label={t('signIn.password')} value={password} onChangeText={setPassword} secureTextEntry autoCapitalize="none" autoComplete="current-password" textContentType="password" onSubmitEditing={() => void submit()} />
         {needsCode ? (
           <Field label={t('signIn.code')} hint={t('signIn.codeHelp')} value={code} onChangeText={setCode} autoFocus autoCapitalize="none" autoComplete="one-time-code" textContentType="oneTimeCode" maxLength={20} onSubmitEditing={() => void submit()} />
