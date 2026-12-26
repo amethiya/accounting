@@ -59,6 +59,7 @@
     "proformaNumber": "Proforma No."
   },
   "table": {
+    "free": "+ {{quantity}} free",
     "serial": "#",
     "item": "Item and description",
     "hsn": "HSN/SAC",

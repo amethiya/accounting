@@ -82,7 +82,13 @@ export interface LineRow {
   hsnCode: string | null;
   unit: string;
   godownId: string | null;
+  /** How many of the item's own unit one `unit` holds. */
+  unitFactor: string;
   quantity: string | null;
+  /** Given without charge, in `unit`. */
+  freeQuantity: string;
+  /** (quantity + free) in the item's own unit: what moves in stock. The database works it out. */
+  stockQuantity: string | null;
   rate: string | null;
   discountKind: 'percent' | 'amount' | null;
   discountValue: string | null;
@@ -209,6 +215,9 @@ const LINE_COLS = [
   'unit',
   'godown_id',
   'quantity',
+  'unit_factor',
+  'free_quantity',
+  'stock_quantity',
   'rate',
   'discount_kind',
   'discount_value',
@@ -237,6 +246,9 @@ const LINE_COLS = [
 ] as const;
 const LINE_NUMERIC = new Set([
   'quantity',
+  'unit_factor',
+  'free_quantity',
+  'stock_quantity',
   'rate',
   'discount_value',
   'gross_amount',
@@ -387,7 +399,11 @@ export interface LineWrite {
   hsnCode: string | null;
   unit: string;
   godownId: string | null;
+  /** How many of the item's own unit one `unit` holds. */
+  unitFactor: string;
   quantity: string | null;
+  /** Given without charge, in `unit`. */
+  freeQuantity: string;
   rate: string | null;
   discountKind: 'percent' | 'amount' | null;
   discountValue: string | null;
@@ -440,7 +456,9 @@ const WRITE_LINE_KEYS = [
   'hsnCode',
   'unit',
   'godownId',
+  'unitFactor',
   'quantity',
+  'freeQuantity',
   'rate',
   'discountKind',
   'discountValue',

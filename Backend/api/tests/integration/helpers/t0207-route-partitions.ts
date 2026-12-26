@@ -163,7 +163,7 @@ export const isBillingRoute = (r: EnumeratedRoute): boolean =>
 
 /** `rbac-matrix-planning.test.ts` — M20 approval rules, M21 budgets and cost centres. `rbac-matrix-company-groups.test.ts` — M25 group reports. */
 export const isPlanningRoute = (r: EnumeratedRoute): boolean =>
-  ['/api/v1/settings/approval-rules', '/api/v1/budgets', '/api/v1/masters/cost-centres'].some((base) => r.url === base || r.url.startsWith(`${base}/`));
+  ['/api/v1/settings/approval-rules', '/api/v1/budgets', '/api/v1/masters/cost-centres', '/api/v1/masters/item-groups'].some((base) => r.url === base || r.url.startsWith(`${base}/`));
 export const isCompanyGroupsRoute = (r: EnumeratedRoute): boolean => r.url === '/api/v1/company-groups' || r.url.startsWith('/api/v1/company-groups/');
 
 /** `rbac-matrix-custom-roles.test.ts` — M48: a company's and a firm's own roles. The partner's list is in the partners partition. */

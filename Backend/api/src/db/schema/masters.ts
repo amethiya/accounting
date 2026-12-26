@@ -204,6 +204,18 @@ export const items = pgTable(
     /** `none`, `batch` or `serial`: how the units of this item are told apart in stock. */
     tracking: text('tracking').notNull().default('none'),
     tracksExpiry: boolean('tracks_expiry').notNull().default(false),
+    // T-6601 to T-6604; `0160_item_details.sql` is the source of truth, checks and the unique barcode indexes included.
+    alias: text('alias'),
+    barcode: text('barcode'),
+    description: text('description'),
+    groupId: uuid('group_id'),
+    categoryId: uuid('category_id'),
+    maxStock: numeric('max_stock', { precision: 18, scale: 4 }).notNull().default('0'),
+    altUnit: text('alt_unit'),
+    altUnitFactor: numeric('alt_unit_factor', { precision: 18, scale: 6 }),
+    altBarcode: text('alt_barcode'),
+    schemeBuyQuantity: numeric('scheme_buy_quantity', { precision: 18, scale: 4 }),
+    schemeFreeQuantity: numeric('scheme_free_quantity', { precision: 18, scale: 4 }),
   },
   (table) => [
     uniqueIndex('items_company_name_key').on(table.companyId, sql`lower(${table.name})`),

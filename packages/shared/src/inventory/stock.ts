@@ -21,6 +21,13 @@ export const stockSummaryQuery = z.object({
     .enum(['true', 'false'])
     .optional()
     .transform((v) => v === 'true'),
+  /** Items holding more than their maximum. */
+  overOnly: z
+    .enum(['true', 'false'])
+    .optional()
+    .transform((v) => v === 'true'),
+  groupId: z.string().uuid().optional(),
+  categoryId: z.string().uuid().optional(),
   page: z.coerce.number().int().min(1).default(1),
   pageSize: z.coerce.number().int().min(1).max(200).default(50),
   sort: z.enum(['name', 'code', 'quantity', 'value']).default('name'),
@@ -36,6 +43,8 @@ export const stockRow = z.object({
   quantity: z.string(),
   reorderLevel: z.string(),
   belowReorder: z.boolean(),
+  maxStock: z.string().nullable().optional(),
+  aboveMaximum: z.boolean().optional(),
   unitCost: nullableMoney,
   value: nullableMoney,
   costMissing: z.boolean().nullable(),
@@ -47,7 +56,7 @@ export const stockSummaryResponse = z.object({
   page: z.number().int(),
   pageSize: z.number().int(),
   total: z.number().int(),
-  totals: z.object({ itemCount: z.number().int(), lowStockCount: z.number().int(), totalValue: nullableMoney }),
+  totals: z.object({ itemCount: z.number().int(), lowStockCount: z.number().int(), overStockCount: z.number().int().optional(), totalValue: nullableMoney }),
   asOf: isoDateString,
   valuesVisible: z.boolean(),
   method: valuationMethod,
@@ -157,6 +166,28 @@ export const setValuationMethodBody = z.object({ method: valuationMethod }).stri
 export type SetValuationMethodBody = z.infer<typeof setValuationMethodBody>;
 export const valuationMethodParams = z.object({ financialYearId: z.string().uuid() });
 
+// T-6606: a value method for one item. Without one the item follows the company.
+export const itemValuationMethods = z.object({
+  item: z.object({ id: z.string().uuid(), name: z.string() }),
+  years: z.array(
+    z.object({
+      financialYearId: z.string().uuid(),
+      label: z.string(),
+      /** The one in force for the item. */
+      method: valuationMethod,
+      /** The item's own, or null while it follows the company. */
+      own: valuationMethod.nullable(),
+      companyMethod: valuationMethod,
+      changeable: z.boolean(),
+      lockedReason: z.enum(['has_movements', 'period_locked']).nullable(),
+    }),
+  ),
+});
+export type ItemValuationMethods = z.infer<typeof itemValuationMethods>;
+export const setItemValuationMethodBody = z.object({ method: valuationMethod.nullable() }).strict();
+export type SetItemValuationMethodBody = z.infer<typeof setItemValuationMethodBody>;
+export const itemValuationMethodParams = itemLedgerParams.extend({ financialYearId: z.string().uuid() });
+
 
 // ----------------------------------------------------------------- T-1708 report reads
 
@@ -178,6 +209,8 @@ export const stockValuationRow = z.object({
   unitCost: z.string(),
   value: z.string(),
   costMissing: z.boolean(),
+  /** Set when the item has a value method of its own. */
+  ownMethod: valuationMethod.optional(),
 });
 export type StockValuationRow = z.infer<typeof stockValuationRow>;
 

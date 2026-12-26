@@ -31,6 +31,7 @@ export { previewMovements, quantityOnHand, recordMovements, voidMovements } from
 // Batches and serial numbers: `cleanLots` is what a document runs on the picks typed on its lines.
 export { carryLots, lotsLabel } from './inventory.lots.rules.js';
 export { cleanLots, lotsEnabled, lotsOfMade } from './inventory.lots.service.js';
+export { packingLinesFor } from './inventory.packing.service.js';
 export { DEFAULT_GODOWN_NAME, provisionCompanyDefaults } from './inventory.provisioning.js';
 export { registerStockSource } from './inventory.sources.js';
 export type {

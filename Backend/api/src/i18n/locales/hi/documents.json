@@ -59,6 +59,7 @@
     "proformaNumber": "प्रोफ़ॉर्मा नं."
   },
   "table": {
+    "free": "+ {{quantity}} मुफ़्त",
     "serial": "#",
     "item": "आइटम और विवरण",
     "hsn": "HSN/SAC",

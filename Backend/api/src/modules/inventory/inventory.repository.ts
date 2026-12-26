@@ -421,13 +421,52 @@ export async function existsLiveMovementInRange(
   kinds: string[],
   from: string,
   before: string | null,
+  itemId: string | null = null,
 ): Promise<boolean> {
   const { rows } = await client.query(
     `SELECT 1 FROM stock_movements
       WHERE company_id = $1 AND voided_at IS NULL AND kind::text = ANY($2::text[])
         AND movement_date >= $3::date AND ($4::date IS NULL OR movement_date < $4::date)
+        AND ($5::uuid IS NULL OR item_id = $5::uuid)
       LIMIT 1`,
-    [companyId, kinds, from, before],
+    [companyId, kinds, from, before, itemId],
   );
   return rows.length > 0;
+}
+
+// ===================================================================== T-6606
+
+export interface ItemValuationMethodRow {
+  itemId: string;
+  financialYearId: string;
+  startDate: string;
+  /** Null = from this year on the item follows the company again. */
+  method: 'weighted_average' | 'fifo' | null;
+}
+
+/** The items' own value methods, oldest financial year first. */
+export async function listItemValuationMethodRows(client: PoolClient, companyId: string, itemId: string | null): Promise<ItemValuationMethodRow[]> {
+  const { rows } = await client.query<ItemValuationMethodRow>(
+    `SELECT m.item_id AS "itemId", m.financial_year_id AS "financialYearId", fy.start_date::text AS "startDate", m.method::text AS method
+       FROM item_valuation_methods m
+       JOIN financial_years fy ON fy.company_id = m.company_id AND fy.id = m.financial_year_id
+      WHERE m.company_id = $1 AND ($2::uuid IS NULL OR m.item_id = $2::uuid)
+      ORDER BY fy.start_date`,
+    [companyId, itemId],
+  );
+  return rows;
+}
+
+export async function upsertItemValuationMethod(
+  client: PoolClient,
+  companyId: string,
+  v: { itemId: string; financialYearId: string; method: 'weighted_average' | 'fifo' | null; userId: string },
+): Promise<void> {
+  await client.query(
+    `INSERT INTO item_valuation_methods (company_id, item_id, financial_year_id, method, set_by)
+     VALUES ($1, $2, $3, $4::valuation_method, $5)
+     ON CONFLICT (company_id, item_id, financial_year_id)
+     DO UPDATE SET method = EXCLUDED.method, set_by = EXCLUDED.set_by, set_at = now()`,
+    [companyId, v.itemId, v.financialYearId, v.method, v.userId],
+  );
 }

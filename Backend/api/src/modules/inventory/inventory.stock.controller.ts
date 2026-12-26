@@ -1,4 +1,4 @@
-import type { ItemLedgerQuery, LowStockQuery, SetValuationMethodBody, StockByGodownQuery, StockSummaryQuery, StockValuationQuery } from '@books/shared';
+import type { ItemLedgerQuery, LowStockQuery, SetItemValuationMethodBody, SetValuationMethodBody, StockByGodownQuery, StockSummaryQuery, StockValuationQuery } from '@books/shared';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 
 import { inventoryCtx } from './inventory.godowns.controller.js';
@@ -38,6 +38,17 @@ export async function inventorySummary(request: FastifyRequest, reply: FastifyRe
 
 export async function valuationMethods(request: FastifyRequest, reply: FastifyReply) {
   return reply.status(HTTP_STATUS.OK).send(await stock.valuationMethodsView(inventoryCtx(request)));
+}
+
+export async function itemValuationMethods(request: FastifyRequest, reply: FastifyReply) {
+  const { itemId } = request.params as { itemId: string };
+  return reply.status(HTTP_STATUS.OK).send(await stock.itemValuationMethodsView(inventoryCtx(request), itemId));
+}
+
+export async function setItemValuationMethod(request: FastifyRequest, reply: FastifyReply) {
+  if (!(await callerPermissions(request)).has('inventory.view')) throw new AppError('RBAC_PERMISSION_MISSING', { permission: 'inventory.view' });
+  const { itemId, financialYearId } = request.params as { itemId: string; financialYearId: string };
+  return reply.status(HTTP_STATUS.OK).send(await stock.setItemValuationMethodView(inventoryCtx(request), itemId, financialYearId, request.body as SetItemValuationMethodBody));
 }
 
 /** The route's key is `settings.edit` (Q-INV-13 A); the module key `inventory.view` is the second one, fail-closed. */

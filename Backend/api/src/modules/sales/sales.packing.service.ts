@@ -14,6 +14,9 @@ import { recordOn } from '../audit/audit.service.js';
  */
 const PACKABLE = ['issued', 'posted'];
 
+/** Free goods go into the boxes too. */
+const toPack = (l: documents.LineRow): Decimal => new Decimal(l.quantity!).plus(l.freeQuantity);
+
 async function load(ctx: SalesCtx, documentId: string, lock: boolean) {
   const header = await documents.findHeader(ctx.client, ctx.companyId, documentId, lock);
   if (!header || !hasPackingList(header.docType)) throw new AppError('SALES_DOCUMENT_NOT_FOUND');
@@ -31,7 +34,7 @@ export async function get(ctx: SalesCtx, documentId: string): Promise<PackingLis
     version: list?.version ?? 0,
     notes: list?.notes ?? null,
     lines: goods.map((l) => {
-      const quantity = new Decimal(l.quantity!);
+      const quantity = toPack(l);
       const done = packed.get(l.id) ?? new Decimal(0);
       return { lineId: l.id, lineNo: l.lineNo, itemName: l.itemName, description: l.description, unit: l.unit, quantity: quantity.toString(), packed: done.toString(), remaining: quantity.minus(done).toString() };
     }),
@@ -55,7 +58,7 @@ export async function save(ctx: SalesCtx, documentId: string, body: PutPackingLi
   const packed = packedByLine(body.boxes);
   for (const l of goods) {
     const done = packed.get(l.id);
-    if (done?.gt(l.quantity!)) throw new AppError('SALES_PACKING_EXCEEDS_QUANTITY', { lineNo: l.lineNo, quantity: new Decimal(l.quantity!).toString(), packed: done.toString() });
+    if (done?.gt(toPack(l))) throw new AppError('SALES_PACKING_EXCEEDS_QUANTITY', { lineNo: l.lineNo, quantity: toPack(l).toString(), packed: done.toString() });
   }
 
   const listId = await repo.saveList(ctx.client, ctx.companyId, documentId, body.notes || null, ctx.actor.userId);

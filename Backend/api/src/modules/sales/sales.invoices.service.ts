@@ -159,6 +159,8 @@ export async function copyInvoice(ctx: SalesCtx, id: string): Promise<{ id: stri
         itemId: l.itemId,
         description: l.description,
         quantity: l.quantity ?? '0',
+        unit: l.unit,
+        freeQuantity: l.freeQuantity,
         rate: l.rate ?? '0',
         discount: l.discountKind && l.discountValue !== null ? { kind: l.discountKind, value: l.discountValue } : null,
         taxRateId: l.taxRateId,

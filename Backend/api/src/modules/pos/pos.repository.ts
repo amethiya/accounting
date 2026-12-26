@@ -191,7 +191,7 @@ export async function report(db: Db, from: string, to: string): Promise<PosRepor
   );
   const items = await many<{ id: string; name: string; unit: string; quantity: string; total: string }>(
     db,
-    `SELECT l.item_id AS id, max(l.item_name) AS name, max(l.unit) AS unit, trim_scale(sum(l.quantity * x.sign))::text AS quantity, sum(l.line_total * x.sign)::numeric(18,2)::text AS total
+    `SELECT l.item_id AS id, max(l.item_name) AS name, max(l.unit) AS unit, trim_scale(sum(l.stock_quantity * x.sign))::text AS quantity, sum(l.line_total * x.sign)::numeric(18,2)::text AS total
        FROM (SELECT s.document_id, ${SIGN} AS sign ${LIVE}) x JOIN sales_document_lines l ON l.company_id = $1 AND l.document_id = x.document_id
       GROUP BY l.item_id ORDER BY sum(l.line_total * x.sign) DESC LIMIT 20`,
     p,

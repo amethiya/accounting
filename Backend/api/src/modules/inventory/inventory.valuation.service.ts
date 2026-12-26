@@ -1,4 +1,4 @@
-import { KIND_META, type StockDirection, type StockMovementKind, type ValuationMethod } from '@books/shared';
+import { KIND_META, type ItemValuationMethods, type StockDirection, type StockMovementKind, type ValuationMethod } from '@books/shared';
 import { Decimal } from 'decimal.js';
 
 import * as repo from './inventory.repository.js';
@@ -63,9 +63,88 @@ async function loadMethodResolver(ctx: InventoryCtx): Promise<MethodResolver> {
   return { startMonth, methodAt, nextExplicitStart };
 }
 
-/** T-1203: the valuation method in force on `date` (explicit year row, else inherited, else weighted average). */
-export async function methodInForce(ctx: InventoryCtx, date: string): Promise<ValuationMethod> {
-  return (await loadMethodResolver(ctx)).methodAt(date);
+/** T-1203: the valuation method in force on `date` (explicit year row, else inherited, else weighted average), of one item when given. */
+export async function methodInForce(ctx: InventoryCtx, date: string, itemId?: string): Promise<ValuationMethod> {
+  const resolver = await loadMethodResolver(ctx);
+  if (!itemId) return resolver.methodAt(date);
+  return (await loadItemMethods(ctx, resolver, itemId)).methodAt(itemId, date);
+}
+
+// ------------------------------------------------------------------ T-6606: a method for one item
+
+interface ItemMethods {
+  /** The item's own method on a date, or null while it follows the company. */
+  ownAt: (itemId: string, date: string) => ValuationMethod | null;
+  methodAt: (itemId: string, date: string) => ValuationMethod;
+  rows: Map<string, repo.ItemValuationMethodRow[]>;
+}
+
+async function loadItemMethods(ctx: InventoryCtx, company: MethodResolver, itemId: string | null): Promise<ItemMethods> {
+  const rows = new Map<string, repo.ItemValuationMethodRow[]>();
+  for (const r of await repo.listItemValuationMethodRows(ctx.client, ctx.companyId, itemId)) rows.set(r.itemId, [...(rows.get(r.itemId) ?? []), r]);
+  const ownAt = (id: string, date: string): ValuationMethod | null => {
+    const own = rows.get(id);
+    if (!own) return null;
+    const fyStart = financialYearOf(date, company.startMonth).startDate;
+    return own.filter((r) => r.startDate <= fyStart).at(-1)?.method ?? null;
+  };
+  return { ownAt, methodAt: (id, date) => ownAt(id, date) ?? company.methodAt(date), rows };
+}
+
+/** Items valued by a method of their own on `date`. */
+export async function ownMethodsAt(ctx: InventoryCtx, date: string): Promise<Map<string, ValuationMethod>> {
+  const items = await loadItemMethods(ctx, await loadMethodResolver(ctx), null);
+  return new Map([...items.rows.keys()].flatMap((id) => (items.ownAt(id, date) ? [[id, items.ownAt(id, date)!] as const] : [])));
+}
+
+export type ItemMethodYear = ItemValuationMethods['years'][number];
+
+export async function itemValuationMethods(ctx: InventoryCtx, itemId: string): Promise<ItemMethodYear[]> {
+  const company = await loadMethodResolver(ctx);
+  const items = await loadItemMethods(ctx, company, itemId);
+  const settings = await accountingService.getSettings(ctx);
+  const years: ItemMethodYear[] = [];
+  for (const fy of await accountingService.listFinancialYears(ctx)) {
+    // A choice lasts until the item's next one, so the goods moved in any of those years count.
+    const until = items.rows.get(itemId)?.find((r) => r.startDate > fy.startDate)?.startDate ?? null;
+    const lockedReason = (await repo.existsLiveMovementInRange(ctx.client, ctx.companyId, VALUED_KINDS, fy.startDate, until, itemId))
+      ? ('has_movements' as const)
+      : settings.lockedThrough !== null && settings.lockedThrough >= fy.startDate
+        ? ('period_locked' as const)
+        : null;
+    years.push({
+      financialYearId: fy.id,
+      label: fy.label,
+      method: items.methodAt(itemId, fy.startDate),
+      own: items.ownAt(itemId, fy.startDate),
+      companyMethod: company.methodAt(fy.startDate),
+      changeable: lockedReason === null,
+      lockedReason,
+    });
+  }
+  return years;
+}
+
+/** Same lock as the company's method. `null` = follow the company from this year on. */
+export async function setItemValuationMethod(ctx: InventoryCtx, item: { id: string; name: string }, financialYearId: string, method: ValuationMethod | null): Promise<void> {
+  const year = (await itemValuationMethods(ctx, item.id)).find((y) => y.financialYearId === financialYearId);
+  if (!year) throw new AppError('NUMBERING_FY_NOT_FOUND');
+  if (year.own === method) return;
+  if (year.lockedReason) throw new AppError('INVENTORY_METHOD_LOCKED', { reason: year.lockedReason });
+  await repo.upsertItemValuationMethod(ctx.client, ctx.companyId, { itemId: item.id, financialYearId, method, userId: ctx.actor.userId });
+  await recordOn(
+    ctx.client,
+    {
+      action: AUDIT_ACTIONS.INVENTORY_ITEM_VALUATION_METHOD_SET,
+      scopeType: 'company',
+      scopeId: ctx.companyId,
+      companyId: ctx.companyId,
+      entityType: 'item',
+      entityId: item.id,
+      summary: { name: item.name, label: year.label, from: year.own ?? 'company', to: method ?? 'company' },
+    },
+    { userId: ctx.actor.userId, ip: ctx.actor.ip, requestId: ctx.actor.requestId },
+  );
 }
 
 export async function listValuationMethods(ctx: InventoryCtx): Promise<ValuationMethodEntry[]> {
@@ -147,7 +226,7 @@ interface DriverStreamRow extends StreamRow {
 }
 
 interface Driver {
-  methodAt: (date: string) => ValuationMethod;
+  methodAt: (itemId: string, date: string) => ValuationMethod;
   booksStartDate: string;
   defaultGodownId: string | null;
 }
@@ -156,7 +235,8 @@ async function makeDriver(ctx: InventoryCtx): Promise<Driver> {
   const resolver = await loadMethodResolver(ctx);
   const settings = await accountingService.getSettings(ctx);
   const defaultGodown = await repo.findDefaultGodown(ctx.client, ctx.companyId);
-  return { methodAt: resolver.methodAt, booksStartDate: settings.booksStartDate, defaultGodownId: defaultGodown?.id ?? null };
+  const items = await loadItemMethods(ctx, resolver, null);
+  return { methodAt: items.methodAt, booksStartDate: settings.booksStartDate, defaultGodownId: defaultGodown?.id ?? null };
 }
 
 function openingRow(driver: Driver, o: repo.GoodsItemOpening): DriverStreamRow | null {
@@ -204,7 +284,7 @@ async function replayItems(
     let h = handles.get(itemId);
     if (!h) {
       if (!openings.has(itemId)) return null; // a movement of a non-goods item cannot exist; ignore defensively
-      const replay = new ValuationReplay({ methodAt: driver.methodAt });
+      const replay = new ValuationReplay({ methodAt: (date) => driver.methodAt(itemId, date) });
       h = { itemId, replay };
       handles.set(itemId, h);
       replays.set(itemId, replay);

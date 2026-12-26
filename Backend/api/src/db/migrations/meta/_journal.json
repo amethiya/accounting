@@ -687,6 +687,48 @@
       "when": 1787483700135,
       "tag": "0135_stock_document_idempotency",
       "breakpoints": true
+    },
+    {
+      "idx": 160,
+      "version": "7",
+      "when": 1787483700160,
+      "tag": "0160_item_details",
+      "breakpoints": true
+    },
+    {
+      "idx": 161,
+      "version": "7",
+      "when": 1787483700161,
+      "tag": "0161_line_units_and_free_quantity",
+      "breakpoints": true
+    },
+    {
+      "idx": 162,
+      "version": "7",
+      "when": 1787483700162,
+      "tag": "0162_item_valuation_methods",
+      "breakpoints": true
+    },
+    {
+      "idx": 163,
+      "version": "7",
+      "when": 1787483700163,
+      "tag": "0163_barcode_settings",
+      "breakpoints": true
+    },
+    {
+      "idx": 164,
+      "version": "7",
+      "when": 1787483700164,
+      "tag": "0164_packing_material",
+      "breakpoints": true
+    },
+    {
+      "idx": 165,
+      "version": "7",
+      "when": 1787483700165,
+      "tag": "0165_stock_counts",
+      "breakpoints": true
     }
   ]
 }

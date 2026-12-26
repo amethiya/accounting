@@ -38,7 +38,9 @@ export interface PdfLine {
   description: string | null;
   hsn: string;
   quantity: string;
+  free: string | null;
   unit: string;
+  holds: string | null;
   rate: string;
   discount: string;
   taxable: string;
@@ -147,7 +149,10 @@ export function buildPurchasePdfModel(input: PurchasePdfModelInput): PurchasePdf
       description: l.description,
       hsn: l.hsnCode ?? '',
       quantity: isQuantity && l.quantity !== null ? formatQuantity(l.quantity) : '',
+      free: isZero(l.freeQuantity ?? '0') ? null : t('table.free', { quantity: formatQuantity(l.freeQuantity ?? '0') }),
       unit: isQuantity ? l.item.unit : '',
+      // What one of a second unit holds, so the reader can count the pieces.
+      holds: isQuantity && l.stockUnit && l.stockUnit !== l.item.unit ? `${formatQuantity(l.unitFactor ?? '1')} ${l.stockUnit}` : null,
       rate: isQuantity && l.rate !== null ? formatRate(l.rate) : '',
       discount: isZero(l.discountAmount) ? '' : formatAmount(l.discountAmount),
       taxable: formatAmount(l.taxableAmount),

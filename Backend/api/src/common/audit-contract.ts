@@ -186,6 +186,13 @@ export const AUDIT_ACTIONS = {
   // Batches and serial numbers. Entity `stock_lot`, or `item` when existing stock is given its batches.
   INVENTORY_LOT_UPDATED: 'inventory.lot.updated',
   INVENTORY_LOTS_ASSIGNED: 'inventory.lots.assigned',
+  // T-6604 to T-6607. Entities `item`, `barcode_settings` (id = company id) and `stock_count`.
+  INVENTORY_ITEM_VALUATION_METHOD_SET: 'inventory.item_valuation_method.set',
+  INVENTORY_BARCODE_SETTINGS_CHANGED: 'inventory.barcode_settings.changed',
+  INVENTORY_PACKING_SETUP_CHANGED: 'inventory.packing_setup.changed',
+  INVENTORY_STOCK_COUNT_CREATED: 'inventory.stock_count.created',
+  INVENTORY_STOCK_COUNT_FINISHED: 'inventory.stock_count.finished',
+  INVENTORY_STOCK_COUNT_DISCARDED: 'inventory.stock_count.discarded',
   // T-0901 — company settings. Entity `company_settings`, id = company id. No free text (terms, footer) in summaries.
   SETTINGS_GENERAL_CHANGED: 'settings.general_changed',
   SETTINGS_DOCUMENT_DEFAULTS_CHANGED: 'settings.document_defaults_changed',
