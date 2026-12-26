@@ -1,6 +1,6 @@
 import type { MemoBody, MemoDetail } from '@books/shared';
 import { ArrowLeft } from 'lucide-react';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 
 import { isManualType } from '../../entities/voucher/index.js';
@@ -38,6 +38,7 @@ function MemoForm({ memo }: { memo?: MemoDetail | undefined }) {
   const type = isManualType(requested) ? requested : 'journal';
   const [remindOn, setRemindOn] = useState(memo?.remindOn ?? '');
   const save = useModuleMutation((body: MemoBody) => (memo ? updateMemo(memo.id, { ...body, version: memo.version }) : createMemo(body)));
+  const savedId = useRef('');
   const back = memo ? `/accounting/memos/${memo.id}` : '/accounting/memos';
 
   return (
@@ -62,8 +63,9 @@ function MemoForm({ memo }: { memo?: MemoDetail | undefined }) {
         onSaveMemo={async (body) => {
           const saved = await save.mutateAsync({ ...body, type, remindOn: remindOn || null });
           toast({ tone: 'success', title: t('accounting:memo.saved', { code: saved.code }) });
-          void navigate(`/accounting/memos/${saved.id}`);
+          savedId.current = saved.id;
         }}
+        onSaved={() => void navigate(`/accounting/memos/${savedId.current}`)}
       />
     </div>
   );

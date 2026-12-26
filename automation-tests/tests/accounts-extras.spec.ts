@@ -13,15 +13,18 @@ test.describe('Entry rules, memo entries, auditor\'s lock and printing', () => {
   test('a rule stops an invoice without a narration, and the last price is shown on the next one', async ({ page }) => {
     await page.goto('/settings/entry-rules');
     await main(page).getByRole('checkbox', { name: /A narration is needed/ }).check();
-    await press(main(page), 'Save');
+    await press(main(page), /^Save changes/);
     await expect(page.getByText(/saved/i).first()).toBeVisible();
 
     await page.goto('/sales/invoices/new');
     await pick(main(page), 'Customer', 'Asha Stores');
     await addLine(page, 1, 'Chair', '2', '1450');
     await press(main(page), /post/i);
-    await expect(page.getByRole('dialog')).toContainText('Write a narration first');
+    await page.getByRole('dialog').getByRole('button', { name: 'Post invoice', exact: true }).click();
+    await expect(page.getByText(/Write a narration first/).first()).toBeVisible();
     await page.keyboard.press('Escape');
+    await expect(main(page)).toContainText('This invoice cannot be posted yet');
+    await press(main(page), 'Edit');
     await main(page).getByRole('textbox', { name: /^Notes/ }).fill('Two chairs');
     await saveAndPost(page);
 
@@ -55,7 +58,7 @@ test.describe('Entry rules, memo entries, auditor\'s lock and printing', () => {
     await type(main(page), /cheque (no|number)/i, '000123');
     await saveAndPost(page);
     await page.goto('/banking/payments');
-    await row(main(page), 'Bharat Supply').getByRole('link').first().click();
+    await row(main(page), 'Bharat Supply').getByText('PV/').click();
     await press(main(page), 'Print, preview or download');
     const slip = await download(page, () => page.getByRole('menuitem', { name: 'Download' }).click());
     expect(slip.suggestedFilename()).toMatch(/\.pdf$/);

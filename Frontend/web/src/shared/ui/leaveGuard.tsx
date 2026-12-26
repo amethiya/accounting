@@ -9,6 +9,8 @@ import { useSessionStore } from '../model/session.store.js';
 interface EntryProps {
   onDone: (...args: never[]) => void;
   onCancel: () => void;
+  /** Saved without a document to hand over, such as a memo. */
+  onSaved?: (() => void) | undefined;
   mode?: string;
 }
 
@@ -62,9 +64,13 @@ export function withLeaveGuard<P extends EntryProps>(Entry: ComponentType<P>, { 
       typed.current = false;
       props.onDone(...args);
     };
+    const onSaved = () => {
+      typed.current = false;
+      props.onSaved?.();
+    };
     return (
       <div className="contents" onInput={() => (typed.current = props.mode !== 'template')}>
-        <Entry {...props} onDone={onDone} onCancel={() => (typed.current && !asksOnCancel ? setCancelling(true) : leave())} />
+        <Entry {...props} onDone={onDone} onSaved={onSaved} onCancel={() => (typed.current && !asksOnCancel ? setCancelling(true) : leave())} />
         <AskToLeave open={cancelling} onStay={() => setCancelling(false)} onLeave={leave} />
         {canHold ? <HoldNavigation typed={typed} /> : null}
       </div>

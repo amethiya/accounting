@@ -84,6 +84,8 @@ export interface VoucherEntryProps {
   prefill?: JournalPrefill | undefined;
   /** Create mode only: the entry is a memo (T-6504). It is handed to the page and never becomes a voucher here. */
   onSaveMemo?: ((body: BuiltEntry['body']) => Promise<void>) | undefined;
+  /** After `onSaveMemo`: the page leaves the form. */
+  onSaved?: (() => void) | undefined;
 }
 
 const COLUMN_BY_SUFFIX: CellColumn[] = ['ledger', 'debit', 'credit', 'narration'];
@@ -114,7 +116,7 @@ function ruleText(rule: string): string | null {
  * save a draft; only `accounting.approve` holders see "Save and post" (behind a confirmation).
  * Editing a posted voucher asks for a reason. Server problems land on the grid cell they name.
  */
-function VoucherEntryForm({ mode, type, onTypeChange, voucher, onDone, onCancel, onReload, role = 'author', companyId, prefill, onSaveMemo }: VoucherEntryProps) {
+function VoucherEntryForm({ mode, type, onTypeChange, voucher, onDone, onCancel, onReload, role = 'author', companyId, prefill, onSaveMemo, onSaved }: VoucherEntryProps) {
   const reviewer = role === 'reviewer';
   const rules = useEntryRules('manual_voucher', !reviewer);
   const printAfterSave = usePrintAfterSave('manual_voucher', 'accounting.print', !reviewer);
@@ -330,6 +332,7 @@ function VoucherEntryForm({ mode, type, onTypeChange, voucher, onDone, onCancel,
     try {
       if (onSaveMemo) {
         await onSaveMemo(built.body);
+        onSaved?.();
       } else if (mode === 'create') {
         const result = await create.mutateAsync({ ...built.body, type: type as 'journal', post: false });
         onDone(result, 'draft');
