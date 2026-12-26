@@ -1,4 +1,4 @@
-import { screen, waitFor, within } from '@testing-library/react';
+import { act, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -15,11 +15,13 @@ const items = [
   { key: 'tdsDue', amount: '2360.00', count: null, date: '2027-01-07', state: 'plain' },
   { key: 'lowStock', amount: null, count: 3, date: null, state: 'soon' },
 ];
-const open = (features = featuresOn('ticker')) =>
-  renderModulePage(<><p>Page</p><Ticker /></>, { permissions: ['company.view'], api: { 'GET /settings/document-defaults': features, 'GET /dashboard/ticker': { enabled: true, items } } });
+const open = async (features = featuresOn('ticker')) => {
+  const page = await renderModulePage(<><p>Page</p><Ticker /></>, { permissions: ['company.view'], api: { 'GET /settings/document-defaults': features, 'GET /dashboard/ticker': { enabled: true, items } } });
+  act(() => useSessionStore.setState({ actingContext: { kind: 'company', companyId: '00000000-0000-4000-8000-000000000001' } }));
+  return page;
+};
 beforeEach(() => {
   window.localStorage.clear();
-  useSessionStore.setState({ actingContext: { kind: 'company', companyId: '00000000-0000-4000-8000-000000000001' } });
 });
 afterEach(() => vi.unstubAllGlobals());
 
