@@ -503,7 +503,8 @@
       "sales": "Sales before GST",
       "commission": "Commission",
       "commissionPercent": "Rate",
-      "documentNo": "Document no."
+      "documentNo": "Document no.",
+      "tcs": "TCS"
     },
     "filter": {
       "customer": "Customer",

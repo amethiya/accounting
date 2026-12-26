@@ -168,6 +168,8 @@ export interface InvoiceDraft {
   multiGodown: boolean;
   /** Left out when the company does not use agents. */
   agent?: SalesAgentOption | null | undefined;
+  /** T-6707: the kind of sale TCS is charged for; empty = none. Invoices only. */
+  tcsSectionCode?: string | undefined;
   lines: SalesLineState[];
 }
 
@@ -213,6 +215,7 @@ export function validateInvoice(draft: InvoiceDraft): { body: SalesDocumentWrite
     terms: draft.terms.trim() || null,
     ...(shipTo.name || shipTo.address || shipTo.stateCode ? { shipTo } : { shipTo: null }),
     ...(invoice && draft.dueDate ? { dueDate: draft.dueDate } : {}),
+    ...(invoice && draft.tcsSectionCode ? { tcsSectionCode: draft.tcsSectionCode } : {}),
     ...(invoice && draft.salesLedgerId ? { salesLedgerId: draft.salesLedgerId } : {}),
     ...(draft.type === 'quotation' || draft.type === 'proforma_invoice' ? { validUntil: draft.validUntil || null } : {}),
     ...(draft.agent === undefined ? {} : { agentId: draft.agent?.id ?? null, agentCommissionPercent: draft.agent ? draft.agent.commissionPercent.trim() || '0' : null }),

@@ -86,6 +86,7 @@ export async function salesRegister(ctx: SalesReportCtx, q: SalesRegisterQuery):
     igst: amount(r.igst),
     cess: amount(r.cess),
     roundOff: amount(r.round_off),
+    tcs: amount(r.tcs),
     total: amount(r.total),
   });
   return {
@@ -104,6 +105,7 @@ export async function salesRegister(ctx: SalesReportCtx, q: SalesRegisterQuery):
       igst: amount(r.igst),
       cess: amount(r.cess),
       roundOff: amount(r.round_off),
+    tcs: amount(r.tcs),
       total: amount(r.total),
       status: r.status,
       voucherId: r.voucher_id,

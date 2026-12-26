@@ -87,6 +87,7 @@ function SalesRegisterBody() {
       { key: 'customerGstin', header: t('registers.col.gstin'), optional: true },
       ...gstSplitColumns<SalesRegisterRow>(taxLabels),
       { key: 'roundOff', header: t('registers.col.roundOff'), kind: 'money', optional: true },
+      { key: 'tcs', header: t('registers.col.tcs'), kind: 'money', optional: true },
       { key: 'total', header: t('registers.col.total'), kind: 'money' },
       { key: 'dueDate', header: t('registers.col.dueDate'), kind: 'date', optional: true },
     ],

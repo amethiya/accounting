@@ -171,7 +171,8 @@
     "roundOff": "Round-off",
     "grandTotal": "Grand total",
     "breakup": "Tax breakup by rate",
-    "rate": "GST rate"
+    "rate": "GST rate",
+    "tcs": "TCS at {{rate}}"
   },
   "confirmPost": {
     "title": "Post this invoice?",
@@ -1128,5 +1129,13 @@
     "marks": "Marks on the box",
     "marksHint": "For example the buyer's name and port.",
     "sizeOf": "Size and weight of one box"
+  },
+  "tcs": {
+    "field": "Tax collected at source (TCS)",
+    "none": "No TCS on this sale",
+    "option": "{{name}} ({{rate}})",
+    "optionUsual": "{{name}} ({{rate}}), usual for this customer",
+    "hint": "Needed only for some goods, such as scrap. It is added on top of the bill, after GST.",
+    "noPan": "This customer has no PAN, so the higher rate applies. Add the PAN to the customer to use the normal rate."
   }
 }

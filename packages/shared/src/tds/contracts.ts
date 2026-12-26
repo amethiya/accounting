@@ -177,6 +177,8 @@ export const tdsEntryView = z.object({
   depositId: uuid.nullable(),
   /** In the books but not yet set against its bill, so the bill still shows the full amount as unpaid. */
   unmatched: z.boolean(),
+  /** T-6707: TCS charged on the invoice itself; it goes only with the invoice. */
+  onInvoice: z.boolean().optional(),
 });
 export type TdsEntryView = z.infer<typeof tdsEntryView>;
 export const tdsEntriesResponse = z.object({ items: z.array(tdsEntryView) });

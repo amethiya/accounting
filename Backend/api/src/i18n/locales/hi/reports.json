@@ -209,7 +209,8 @@
     "creditUsed": "क्रेडिट से चुकाया",
     "taxDue": "नकद देय टैक्स",
     "taxPaid": "चुकाया",
-    "stillToPay": "अभी देय"
+    "stillToPay": "अभी देय",
+    "tcs": "TCS"
   },
   "row": {
     "opening": "प्रारंभिक शेष",

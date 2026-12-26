@@ -8,6 +8,7 @@ import {
   salesDefaultsView,
   salesDocumentDetail,
   salesInvoiceListResponse,
+  salesTcsOptions,
   salesWriteResponse,
 } from '@books/shared';
 import type {
@@ -72,6 +73,12 @@ const path = (id?: string, action?: string): string => `${BASE}${id ? `/${encode
 export async function getSalesDefaults(signal?: AbortSignal, companyId?: string): Promise<SalesDefaultsView> {
   const raw = await apiFetch<unknown>('/sales/defaults', { signal, ...forCompany(companyId) });
   return checked(salesDefaultsView, raw, 'GET /sales/defaults');
+}
+
+/** T-6707: the kinds of sale that carry TCS, with this customer's rate on this date. */
+export async function getSalesTcsOptions(customerId: string, date: string, signal?: AbortSignal, companyId?: string) {
+  const url = `/sales/tcs-options${buildAccountingQuery({ customerId, date })}`;
+  return checked(salesTcsOptions, await apiFetch<unknown>(url, { signal, ...forCompany(companyId) }), `GET ${url}`);
 }
 
 export async function listInvoices(params: SalesInvoiceListParams, signal?: AbortSignal): Promise<Paginated<SalesDocumentSummary>> {

@@ -209,7 +209,8 @@
     "creditUsed": "Paid with credit",
     "taxDue": "Tax to pay in cash",
     "taxPaid": "Paid",
-    "stillToPay": "Still to pay"
+    "stillToPay": "Still to pay",
+    "tcs": "TCS"
   },
   "row": {
     "opening": "Opening balance",

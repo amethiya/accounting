@@ -582,7 +582,7 @@ function Details({ doc }: { doc: SalesDocumentDetail }) {
         ) : (
           <div aria-hidden="true" className="hidden lg:block" />
         )}
-        <SalesTotalsPanel totals={doc.totals} regime={doc.taxRegime} stateHalfLabel={doc.stateHalfLabel} breakup={doc.breakup} />
+        <SalesTotalsPanel totals={doc.totals} regime={doc.taxRegime} stateHalfLabel={doc.stateHalfLabel} breakup={doc.breakup} tcs={doc.tcs} />
       </div>
     </div>
   );

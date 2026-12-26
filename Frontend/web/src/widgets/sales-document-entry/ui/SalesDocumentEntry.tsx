@@ -1,4 +1,4 @@
-import { PLACE_OF_SUPPLY_CODES } from '@books/shared';
+import { PLACE_OF_SUPPLY_CODES, tdsTaxOn } from '@books/shared';
 import type { SalesDiscountKind, SalesDocumentDetail, SalesIssue } from '@books/shared';
 import { Keyboard, Plus, Trash2, TriangleAlert } from 'lucide-react';
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
@@ -24,6 +24,7 @@ import {
   useInvalidateSales,
   useSalesDefaults,
   useSalesTaxRates,
+  useSalesTcsOptions,
   validateInvoice,
   validateTemplate,
 } from '../../../entities/sales-document/index.js';
@@ -42,7 +43,7 @@ import { usePermission } from '../../../shared/hooks/usePermission.js';
 import { stateName, translateApiError, useFieldErrorText, useSalesTranslation } from '../../../shared/i18n/index.js';
 import { addDaysIso, todayIso } from '../../../shared/lib/dates.js';
 import { attemptKeys } from '../../../shared/lib/idempotency.js';
-import { compareMoney, formatMoney, formatQuantity, sumMoney } from '../../../shared/lib/money.js';
+import { compareMoney, formatMoney, formatPercent, formatQuantity, sumMoney } from '../../../shared/lib/money.js';
 import { withDefined } from '../../../shared/lib/optional-props.js';
 import {
   Alert,
@@ -192,6 +193,7 @@ function SalesDocumentEntryForm({
   );
   const [godownId, setGodownId] = useState(doc?.godown?.id ?? templateSeed?.godownId ?? '');
   const [agent, setAgent] = useState<SalesAgentOption | null>(doc?.agent ?? null);
+  const [tcsSectionCode, setTcsSectionCode] = useState(doc?.tcs?.sectionCode ?? '');
   const [dueDays, setDueDays] = useState(templateSeed?.dueDays ?? '');
   const [moreOpen, setMoreOpen] = useState(false);
   const [lines, setLines] = useState<SalesLineState[]>(() => (doc ? linesFromDetail(doc) : templateSeed && templateSeed.lines.length > 0 ? templateSeed.lines : suggestion && suggestion.lines.length > 0 ? suggestion.lines : [newSalesLine()]));
@@ -295,6 +297,15 @@ function SalesDocumentEntryForm({
       }),
     [lines, taxRates, supplierState, placeOfSupply, pricesIncludeTax, defaults?.roundOff.enabled],
   );
+  // T-6707: TCS goes on top of the bill with its GST. The server works it out again when the invoice is saved.
+  const tcsOptions = useSalesTcsOptions(invoice && !template ? customer?.id : undefined, date, companyId).data?.items ?? [];
+  const usualTcs = tcsOptions.some((o) => o.usual);
+  // A customer who usually pays TCS: open the section, so the choice is not missed.
+  useEffect(() => {
+    if (usualTcs) setMoreOpen(true);
+  }, [usualTcs]);
+  const tcsOption = tcsOptions.find((o) => o.code === tcsSectionCode);
+  const liveTcs = live && tcsOption ? { rate: tcsOption.rate, amount: tdsTaxOn(live.result.totals.grandTotal, tcsOption.rate) } : null;
   const regime = live?.result.regime ?? (placeOfSupply && supplierState && placeOfSupply === supplierState ? 'intra' : 'inter');
   const interState = Boolean(placeOfSupply && supplierState && regime === 'inter');
 
@@ -327,6 +338,7 @@ function SalesDocumentEntryForm({
     godownId,
     multiGodown,
     ...(showAgent ? { agent } : {}),
+    tcsSectionCode: customer ? tcsSectionCode : '',
     lines,
   });
 
@@ -710,6 +722,21 @@ function SalesDocumentEntryForm({
                 />
               </Field>
             ) : null}
+            {tcsOptions.length > 0 ? (
+              <Field label={t('sales:tcs.field')} error={fieldError(errors['tcsSectionCode'])} id={`${baseId}-tcs`}>
+                <Select
+                  id={`${baseId}-tcs`}
+                  options={[
+                    { value: '', label: t('sales:tcs.none') },
+                    ...tcsOptions.map((o) => ({ value: o.code, label: t(o.usual ? 'sales:tcs.optionUsual' : 'sales:tcs.option', { name: o.name, rate: formatPercent(o.rate) }) })),
+                  ]}
+                  value={tcsSectionCode}
+                  disabled={disabled}
+                  onValueChange={setTcsSectionCode}
+                />
+                <span className="text-xs text-text-muted">{t(tcsOption?.noPan ? 'sales:tcs.noPan' : 'sales:tcs.hint')}</span>
+              </Field>
+            ) : null}
             {showAgent ? (
               <div className="grid grid-cols-[minmax(0,1fr)_8rem] gap-3">
                 <Field label={t('sales:agent.field')} error={fieldError(errors['agentId'])} id={`${baseId}-agent`}>
@@ -1019,9 +1046,16 @@ function SalesDocumentEntryForm({
 
         <aside aria-label={t('sales:totals.title')} className="xl:sticky xl:top-20">
           {live ? (
-            <SalesTotalsPanel totals={live.result.totals} regime={live.result.regime} stateHalfLabel={live.result.stateHalfLabel} breakup={live.result.breakup} live />
+            <SalesTotalsPanel
+              totals={liveTcs ? { ...live.result.totals, grandTotal: sumMoney([live.result.totals.grandTotal, liveTcs.amount]) } : live.result.totals}
+              regime={live.result.regime}
+              stateHalfLabel={live.result.stateHalfLabel}
+              breakup={live.result.breakup}
+              tcs={liveTcs}
+              live
+            />
           ) : serverTotals && doc ? (
-            <SalesTotalsPanel totals={serverTotals} regime={doc.taxRegime} stateHalfLabel={doc.stateHalfLabel} breakup={doc.breakup} />
+            <SalesTotalsPanel totals={serverTotals} regime={doc.taxRegime} stateHalfLabel={doc.stateHalfLabel} breakup={doc.breakup} tcs={doc.tcs} />
           ) : (
             <div className="rounded-lg border border-border bg-surface p-5 text-sm text-text-muted shadow-card" data-testid="sales-totals-empty">
               {t('sales:totals.empty')}

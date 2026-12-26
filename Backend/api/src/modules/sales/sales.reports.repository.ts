@@ -37,6 +37,7 @@ export interface RegisterRowRecord {
   igst: string;
   cess: string;
   round_off: string;
+  tcs: string;
   total: string;
   status: 'posted' | 'voided';
   voucher_id: string | null;
@@ -61,7 +62,7 @@ export async function listSalesRegister(client: PoolClient, f: SalesRegisterFilt
     `SELECT d.id, d.number, d.date::text AS date, d.due_date::text AS due_date, d.customer_id, d.customer_name,
             d.customer_gstin, d.tax_regime::text AS tax_regime, d.taxable_total::text AS taxable,
             d.cgst_total::text AS cgst, d.sgst_total::text AS sgst, d.igst_total::text AS igst,
-            d.cess_total::text AS cess, d.round_off::text AS round_off, d.grand_total::text AS total,
+            d.cess_total::text AS cess, d.round_off::text AS round_off, d.tcs_amount::text AS tcs, d.grand_total::text AS total,
             d.status::text AS status, d.voucher_id
        FROM sales_documents d
       WHERE d.company_id = $1 AND d.doc_type = 'sales_invoice' AND d.status::text = ANY($2::text[])
@@ -82,6 +83,7 @@ export interface RegisterTotalsRecord {
   igst: string;
   cess: string;
   round_off: string;
+  tcs: string;
   total: string;
 }
 
@@ -95,6 +97,7 @@ export async function salesRegisterTotals(client: PoolClient, f: SalesRegisterFi
             COALESCE(SUM(d.igst_total) FILTER (WHERE d.status = 'posted'), 0)::text AS igst,
             COALESCE(SUM(d.cess_total) FILTER (WHERE d.status = 'posted'), 0)::text AS cess,
             COALESCE(SUM(d.round_off) FILTER (WHERE d.status = 'posted'), 0)::text AS round_off,
+            COALESCE(SUM(d.tcs_amount) FILTER (WHERE d.status = 'posted'), 0)::text AS tcs,
             COALESCE(SUM(d.grand_total) FILTER (WHERE d.status = 'posted'), 0)::text AS total
        FROM sales_documents d
       WHERE d.company_id = $1 AND d.doc_type = 'sales_invoice' AND d.status::text = ANY($2::text[])
@@ -102,7 +105,7 @@ export async function salesRegisterTotals(client: PoolClient, f: SalesRegisterFi
         AND ($5::uuid IS NULL OR d.customer_id = $5::uuid)`,
     [f.companyId, statuses(f.includeVoided), f.dateFrom, f.dateTo, f.customerId ?? null],
   );
-  return rows[0] ?? { count: ZERO, taxable: ZERO, cgst: ZERO, sgst: ZERO, igst: ZERO, cess: ZERO, round_off: ZERO, total: ZERO };
+  return rows[0] ?? { count: ZERO, taxable: ZERO, cgst: ZERO, sgst: ZERO, igst: ZERO, cess: ZERO, round_off: ZERO, tcs: ZERO, total: ZERO };
 }
 
 export interface GroupRecord extends Omit<RegisterTotalsRecord, 'count'> {
@@ -124,6 +127,7 @@ export async function salesRegisterGroups(client: PoolClient, f: SalesRegisterFi
             COALESCE(SUM(d.igst_total) FILTER (WHERE d.status = 'posted'), 0)::text AS igst,
             COALESCE(SUM(d.cess_total) FILTER (WHERE d.status = 'posted'), 0)::text AS cess,
             COALESCE(SUM(d.round_off) FILTER (WHERE d.status = 'posted'), 0)::text AS round_off,
+            COALESCE(SUM(d.tcs_amount) FILTER (WHERE d.status = 'posted'), 0)::text AS tcs,
             COALESCE(SUM(d.grand_total) FILTER (WHERE d.status = 'posted'), 0)::text AS total
        FROM sales_documents d
       WHERE d.company_id = $1 AND d.doc_type = 'sales_invoice' AND d.status::text = ANY($2::text[])
@@ -187,8 +191,8 @@ export async function listReturns(client: PoolClient, f: ReturnsFilter, paging: 
   return rows;
 }
 
-export async function returnsTotals(client: PoolClient, f: ReturnsFilter): Promise<Omit<RegisterTotalsRecord, 'round_off'>> {
-  const { rows } = await client.query<Omit<RegisterTotalsRecord, 'round_off'>>(
+export async function returnsTotals(client: PoolClient, f: ReturnsFilter): Promise<Omit<RegisterTotalsRecord, 'round_off' | 'tcs'>> {
+  const { rows } = await client.query<Omit<RegisterTotalsRecord, 'round_off' | 'tcs'>>(
     `SELECT COUNT(*)::text AS count,
             COALESCE(SUM(d.taxable_total) FILTER (WHERE d.status = 'posted'), 0)::text AS taxable,
             COALESCE(SUM(d.cgst_total) FILTER (WHERE d.status = 'posted'), 0)::text AS cgst,

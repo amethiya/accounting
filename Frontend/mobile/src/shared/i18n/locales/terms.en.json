@@ -1421,7 +1421,8 @@
       "GST_ADVANCE_INVOICE_LINKED": "An advance is used on this invoice. Undo that under GST, Advances first.",
       "EWAY_BILL_LIVE": "This invoice has e-way bill {{number}}. Cancel the e-way bill first.",
       "EWAY_BILL_NUMBER_USED": "E-way bill {{number}} is already saved on another invoice.",
-      "EWAY_BILL_NOT_READY": "Not ready for the file: {{count}}. Fill in their details or fix what is missing."
+      "EWAY_BILL_NOT_READY": "Not ready for the file: {{count}}. Fill in their details or fix what is missing.",
+      "TDS_ENTRY_ON_INVOICE": "This TCS is part of invoice {{number}}. Cancel the invoice to undo it."
     },
     "param": {
       "linkedKind": {

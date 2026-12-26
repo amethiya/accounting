@@ -1546,6 +1546,8 @@ export const ERROR_CATALOG = {
   EWAY_BILL_LIVE: { code: C.CONFLICT, status: 409, en: "This invoice has e-way bill {{number}}. Cancel the e-way bill first." },
   EWAY_BILL_NUMBER_USED: { code: C.CONFLICT, status: 409, en: "E-way bill {{number}} is already saved on another invoice." },
   EWAY_BILL_NOT_READY: { code: C.CONFLICT, status: 409, en: "Not ready for the file: {{count}}. Fill in their details or fix what is missing." },
+  // TCS on the invoice
+  TDS_ENTRY_ON_INVOICE: { code: C.CONFLICT, status: 409, en: "This TCS is part of invoice {{number}}. Cancel the invoice to undo it." },
   // Tax notices
   NOTICE_FILES_FULL: { code: C.CONFLICT, status: 409, en: "A notice can hold up to {{max}} papers. Remove one first." },
   // Sales leads

@@ -503,7 +503,8 @@
       "sales": "GST से पहले बिक्री",
       "commission": "कमीशन",
       "commissionPercent": "दर",
-      "documentNo": "दस्तावेज़ नं."
+      "documentNo": "दस्तावेज़ नं.",
+      "tcs": "TCS"
     },
     "filter": {
       "customer": "ग्राहक",

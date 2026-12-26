@@ -709,6 +709,7 @@ export const ERROR_REASONS = [
   'TDS_BANK_LEDGER_INVALID',
   'TDS_VOUCHER_LINKED',
   'TDS_ENTRY_IN_DEPOSIT',
+  'TDS_ENTRY_ON_INVOICE',
   'TDS_SOURCE_HAS_ENTRY',
   'TDS_SETTINGS_VERSION_CONFLICT',
   'TDS_EXPORT_CONFIRM_REQUIRED',
@@ -1133,6 +1134,7 @@ export interface ReasonsWithParams {
   TDS_BASE_EXCEEDS_DOCUMENT: { remaining: string };
   TDS_CERTIFICATE_RATE_INVALID: { rate: string };
   TDS_ENTRY_STATE_INVALID: { state: string };
+  TDS_ENTRY_ON_INVOICE: { number: string };
   TDS_DEPOSIT_ENTRIES_INVALID: { count: number };
   TDS_DEPOSIT_DATE_INVALID: { from: string };
   TDS_HELD_EXCEEDS_INVOICE: { unpaid: string };

@@ -3,6 +3,7 @@ import { SALES_SERIES_KEY, type SettlementBase, type SettlementBaseFilter, type 
 import * as repo from './sales.documents.repository.js';
 import * as core from './sales.documents.service.js';
 import { lockSourceDocuments } from './sales.links.js';
+import { invoiceTcs } from './sales.tcs.js';
 import type { SalesCtx, SalesTypeSpec } from './sales.types.js';
 import { AppError } from '../../common/errors.js';
 import * as accountingService from '../accounting/accounting.service.js';
@@ -87,6 +88,12 @@ export async function post(ctx: SalesCtx, id: string, body: Pick<SalesPostBody, 
     approvedBy: ctx.actor.userId,
     updatedBy: ctx.actor.userId,
   });
+  if (header.tcsSectionCode) {
+    await invoiceTcs().record(ctx, {
+      id, number: assigned.number, date: header.date, customerId: header.customerId, voucherId: voucher.id,
+      sectionCode: header.tcsSectionCode, rate: header.tcsRate!, base: header.tcsBase!, amount: header.tcsAmount,
+    });
+  }
   await countPostedInvoice(ctx.client, ctx.companyId);
   await core.audit(ctx, 'posted', { ...header, number: assigned.number }, lines.length, { voucherNumber: voucher.number });
   return { warnings };
@@ -155,6 +162,7 @@ export async function copyInvoice(ctx: SalesCtx, id: string): Promise<{ id: stri
       agentCommissionPercent: source.agentCommissionPercent,
       godownId: source.godownId,
       salesLedgerId: source.salesLedgerId,
+      tcsSectionCode: source.tcsSectionCode,
       lines: lines.map((l) => ({
         itemId: l.itemId,
         description: l.description,
