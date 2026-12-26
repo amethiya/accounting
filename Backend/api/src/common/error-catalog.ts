@@ -1600,6 +1600,17 @@ export const ERROR_CATALOG = {
   // Loans
   LOAN_PAYMENT_TOO_LARGE: { code: C.CONFLICT, status: 409, en: "Only {{outstanding}} is left to pay on this loan." },
   LOAN_REPAYMENT_NOT_LATEST: { code: C.CONFLICT, status: 409, en: "Only the latest repayment can be undone, and not after the interest rate was changed." },
+  // GST on advances
+  GST_ADVANCE_TOO_LARGE: { code: C.CONFLICT, status: 409, en: "You can use up to {{max}} here." },
+  GST_ADVANCE_IN_USE: { code: C.CONFLICT, status: 409, en: "This advance is already used on an invoice. Undo that first." },
+  GST_ADVANCE_RECEIPT_LINKED: { code: C.CONFLICT, status: 409, en: "GST on this advance is recorded. Cancel it under GST, Advances first." },
+  GST_ADVANCE_INVOICE_LINKED: { code: C.CONFLICT, status: 409, en: "An advance is used on this invoice. Undo that under GST, Advances first." },
+  // E-way bills
+  EWAY_BILL_LIVE: { code: C.CONFLICT, status: 409, en: "This invoice has e-way bill {{number}}. Cancel the e-way bill first." },
+  EWAY_BILL_NUMBER_USED: { code: C.CONFLICT, status: 409, en: "E-way bill {{number}} is already saved on another invoice." },
+  EWAY_BILL_NOT_READY: { code: C.CONFLICT, status: 409, en: "Not ready for the file: {{count}}. Fill in their details or fix what is missing." },
+  // TCS on the invoice
+  TDS_ENTRY_ON_INVOICE: { code: C.CONFLICT, status: 409, en: "This TCS is part of invoice {{number}}. Cancel the invoice to undo it." },
   // Tax notices
   NOTICE_FILES_FULL: { code: C.CONFLICT, status: 409, en: "A notice can hold up to {{max}} papers. Remove one first." },
   // Sales leads

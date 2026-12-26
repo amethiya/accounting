@@ -156,7 +156,8 @@
     "submitBody": "{{number}} will go to your reviewer. You can't edit it while they check it.",
     "thisDocument": "This document",
     "submitted": "Sent for approval",
-    "shareUnavailable": "This phone can't share files."
+    "shareUnavailable": "This phone can't share files.",
+    "tcs": "TCS"
   },
   "capture": {
     "title": "Add a bill",

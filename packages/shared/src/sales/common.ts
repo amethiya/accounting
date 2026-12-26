@@ -286,6 +286,10 @@ export const salesTotalsView = z.object({
 });
 export type SalesTotalsView = z.infer<typeof salesTotalsView>;
 
+/** T-6707: TCS on the invoice, already inside `grandTotal`. */
+export const salesTcsView = z.object({ sectionCode: z.string(), rate: z.string(), base: amount, amount });
+export type SalesTcsView = z.infer<typeof salesTcsView>;
+
 export const salesBreakupRow = z.object({
   taxRate: z.string(),
   cessRate: z.string(),
@@ -316,6 +320,7 @@ export const salesDocumentDetail = salesDocumentSummary.extend({
   validUntil: z.string().nullable(),
   lines: z.array(salesDocumentLineView),
   totals: salesTotalsView,
+  tcs: salesTcsView.nullish(),
   breakup: z.array(salesBreakupRow),
   issues: salesIssues,
   links: z.object({

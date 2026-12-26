@@ -89,6 +89,7 @@ export const COMPANY_FEATURES = [
   { key: 'share_accounts', module: 'accounting', default: false, available: true },
   { key: 'market_yard', module: 'sales', default: false, available: true },
   { key: 'trading_accounts', module: 'accounting', default: false, available: true },
+  { key: 'ticker', module: 'dashboard', default: false, available: true },
 ] as const satisfies readonly CompanyFeatureDef[];
 
 export type CompanyFeatureKey = (typeof COMPANY_FEATURES)[number]['key'];

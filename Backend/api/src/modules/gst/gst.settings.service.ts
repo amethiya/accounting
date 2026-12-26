@@ -141,6 +141,14 @@ async function knownCodes(ctx: GstCtx): Promise<Set<string>> {
   return new Set((await rulesRepo.listUqcCodes(ctx.client)).map((c) => c.code));
 }
 
+/** T-6706: how any unit is written for the government, by the company's own mappings first. */
+export async function uqcReader(ctx: Pick<GstCtx, 'client' | 'companyId'>): Promise<(unit: string) => string> {
+  const [stored, codes] = await Promise.all([repo.listUnitMappings(ctx.client, ctx.companyId), rulesRepo.listUqcCodes(ctx.client)]);
+  const mappings = new Map(stored.map((m) => [m.unit, m.uqc]));
+  const known = new Set(codes.map((c) => c.code));
+  return (unit) => resolveUqc(unit, mappings, known).uqc;
+}
+
 export async function listUnitMappings(ctx: GstCtx): Promise<{ items: GstUnitMappingRow[] }> {
   const [goods, stored, codes] = await Promise.all([
     mastersService.listGoodsForStock(ctx.client, ctx.companyId),

@@ -101,7 +101,7 @@ async function groupBalance(ctx: DashboardCtx, groupId: string | undefined, asOf
   return { sum, count };
 }
 
-async function cashBankFigure(ctx: DashboardCtx, asOf: string) {
+export async function cashBankFigure(ctx: DashboardCtx, asOf: string) {
   const ids = await mastersService.listSystemGroupIds(ctx.client, ctx.companyId);
   const [cash, bank] = await Promise.all([groupBalance(ctx, ids['cash_in_hand'], asOf), groupBalance(ctx, ids['bank_accounts'], asOf)]);
   return { cash: signed(cash.sum), bank: signed(bank.sum), total: signed(cash.sum.plus(bank.sum)), ledgerCount: cash.count + bank.count };

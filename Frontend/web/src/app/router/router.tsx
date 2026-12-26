@@ -91,6 +91,8 @@ const loadGst = () => import('../../pages/gst/index.js');
 const loadGstGstr1 = () => import('../../pages/gst-gstr1/index.js');
 const loadGstGstr3b = () => import('../../pages/gst-gstr3b/index.js');
 const loadGstGstr2b = () => import('../../pages/gst-gstr2b/index.js');
+const loadEwayBills = () => import('../../pages/eway-bills/index.js');
+const loadGstAdvances = () => import('../../pages/gst-advances/index.js');
 const loadGstHsnSummary = () => import('../../pages/gst-hsn-summary/index.js');
 const loadSettingsBilling = () => import('../../pages/settings-billing/index.js');
 const loadSettingsRefer = () => import('../../pages/settings-refer/index.js');
@@ -252,6 +254,11 @@ const ItrPackPage = page(loadReports, 'ItrPackPage');
 const ProfitAndLossPage = page(loadReports, 'ProfitAndLossPage');
 const BalanceSheetPage = page(loadReports, 'BalanceSheetPage');
 const CaBalanceSheetPage = page(loadReports, 'CaBalanceSheetPage');
+const FundFlowPage = page(loadReports, 'FundFlowPage');
+const LateInterestPage = page(loadReports, 'LateInterestPage');
+const RcmRegisterPage = page(loadReports, 'RcmRegisterPage');
+const ItcRegisterPage = page(loadReports, 'ItcRegisterPage');
+const GstPaymentRegisterPage = page(loadReports, 'GstPaymentRegisterPage');
 const CashFlowPage = page(loadReports, 'CashFlowPage');
 const AccountingLayout = page(loadAccounting, 'AccountingLayout');
 const AccountingSettingsPage = page(loadAccounting, 'AccountingSettingsPage');
@@ -304,6 +311,7 @@ const BatchesPage = page(loadInventory, 'BatchesPage');
 const GodownsPage = page(loadInventory, 'GodownsPage');
 const InventoryLayout = page(loadInventory, 'InventoryLayout');
 const ItemLedgerPage = page(loadInventory, 'ItemLedgerPage');
+const StockSpeedPage = page(loadInventory, 'StockSpeedPage');
 const LowStockPage = page(loadInventory, 'LowStockPage');
 const PackingPage = page(loadInventory, 'PackingPage');
 const StockCountPage = page(loadInventory, 'StockCountPage');
@@ -392,6 +400,8 @@ const GstSettingsPage = page(loadGst, 'GstSettingsPage');
 const Gstr1Page = page(loadGstGstr1, 'Gstr1Page');
 const Gstr2bPage = page(loadGstGstr2b, 'Gstr2bPage');
 const Gstr3bPage = page(loadGstGstr3b, 'Gstr3bPage');
+const EwayBillsPage = page(loadEwayBills, 'EwayBillsPage');
+const GstAdvancesPage = page(loadGstAdvances, 'GstAdvancesPage');
 const HsnSummaryPage = page(loadGstHsnSummary, 'HsnSummaryPage');
 const SettingsCompanyPage = page(loadSettingsCompany, 'SettingsCompanyPage');
 const SettingsRolesPage = page(loadSettingsRoles, 'SettingsRolesPage');
@@ -1050,6 +1060,46 @@ const router = createBrowserRouter([
         ),
       },
       {
+        path: 'reports/fund-flow',
+        element: (
+          <RequirePermission permission="reports.view" allOf={PROFIT_FIGURE_KEYS}>
+            <FundFlowPage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'reports/late-payment-interest',
+        element: (
+          <RequirePermission permission="reports.view">
+            <LateInterestPage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'reports/rcm-register',
+        element: (
+          <RequirePermission permission="reports.view" allOf={['purchase.view']}>
+            <RcmRegisterPage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'reports/itc-register',
+        element: (
+          <RequirePermission permission="reports.view" allOf={['purchase.view']}>
+            <ItcRegisterPage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'reports/gst-payment-register',
+        element: (
+          <RequirePermission permission="reports.view" allOf={['accounting.view']}>
+            <GstPaymentRegisterPage />
+          </RequirePermission>
+        ),
+      },
+      {
         path: 'reports/party-statement',
         element: (
           <RequirePermission permission="reports.view" allOf={PROFIT_FIGURE_KEYS}>
@@ -1314,6 +1364,22 @@ const router = createBrowserRouter([
         element: (
           <RequirePermission permission="gst.view">
             <Gstr2bPage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'gst/eway-bills',
+        element: (
+          <RequirePermission permission="ewaybill.view">
+            <EwayBillsPage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'gst/advances',
+        element: (
+          <RequirePermission permission="gst.view">
+            <GstAdvancesPage />
           </RequirePermission>
         ),
       },
@@ -1660,6 +1726,7 @@ const router = createBrowserRouter([
           { path: 'reports', element: <Navigate to="/inventory/reports/low-stock" replace /> },
           { path: 'reports/valuation', element: <StockValuationPage /> },
           { path: 'reports/low-stock', element: <LowStockPage /> },
+          { path: 'reports/speed', element: <StockSpeedPage /> },
           { path: 'transfers', element: <TransfersPage /> },
           {
             path: 'transfers/new',

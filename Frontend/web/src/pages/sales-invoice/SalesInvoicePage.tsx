@@ -10,6 +10,7 @@ import {
   DocumentNumber,
   DocumentSummaryCard,
   INVOICES_PATH,
+  EwayBillLink,
   PackingListLink,
   SalesIssuesBanner,
   SALES_SEGMENT_TYPES,
@@ -204,6 +205,7 @@ function ViewInvoice({ id }: { id: string }) {
         actions={
           <div className="flex flex-wrap items-center gap-2">
             <RecordHistoryButton entityType="sales_document" entityId={doc.id} hasReviewPanel={Boolean(reviewItem)} />
+            <EwayBillLink doc={doc} />
             <PackingListLink doc={doc} />
             <PrintSalesDocument type="sales_invoice" doc={doc} />
             <ShareSalesDocument doc={doc} />
@@ -581,7 +583,7 @@ function Details({ doc }: { doc: SalesDocumentDetail }) {
         ) : (
           <div aria-hidden="true" className="hidden lg:block" />
         )}
-        <SalesTotalsPanel totals={doc.totals} regime={doc.taxRegime} stateHalfLabel={doc.stateHalfLabel} breakup={doc.breakup} />
+        <SalesTotalsPanel totals={doc.totals} regime={doc.taxRegime} stateHalfLabel={doc.stateHalfLabel} breakup={doc.breakup} tcs={doc.tcs} />
       </div>
     </div>
   );

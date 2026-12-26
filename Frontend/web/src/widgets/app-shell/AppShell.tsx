@@ -21,6 +21,7 @@ import { PageCopyContext } from '../../shared/lib/page-copy.js';
 import { PageCrumbProvider } from '../../shared/lib/PageCrumbProvider.js';
 import { useSessionStore } from '../../shared/model/session.store.js';
 import { DensityProvider, PageContainer, PageHeaderDefaultsContext, PageHeaderHelpContext, PageSkeleton, Skeleton } from '../../shared/ui/index.js';
+import { Ticker } from '../ticker/index.js';
 
 /**
  * Layout for every authenticated route (HANDOFF §4.3 `widgets/`, T-4004). `lg` and above: the ink
@@ -111,6 +112,12 @@ export function AppShell() {
           <MobileNavSheet open={mobileNavOpen} onOpenChange={setMobileNavOpen} />
           <div className="flex min-w-0 flex-1 flex-col">
             <Topbar onOpenNav={() => setMobileNavOpen(true)} help={topbarHelp} currentFeature={currentFeature} />
+            {syncing ? null : (
+              // Its texts load on their own: the page never waits for them.
+              <Suspense fallback={null}>
+                <Ticker />
+              </Suspense>
+            )}
             <main className="flex-1 overflow-y-auto bg-background px-4 pt-6 md:px-6">
               {/* Route content cross-fades (opacity only, no transform). Keyed by pathname so a
                   navigation replays it; the sidebar and topbar sit outside and never re-animate. */}

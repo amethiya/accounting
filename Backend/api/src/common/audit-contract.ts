@@ -494,6 +494,22 @@ export const AUDIT_ACTIONS = {
   NOTICE_REOPENED: 'notices.reopened',
   NOTICE_FILE_ADDED: 'notices.file_added',
   NOTICE_FILE_REMOVED: 'notices.file_removed',
+  // Interest on late payments - entity `late_interest_term`.
+  LATE_INTEREST_TERM_SAVED: 'late_interest.term_saved',
+  LATE_INTEREST_TERM_REMOVED: 'late_interest.term_removed',
+  // GST on advances - entity `gst_advance`.
+  GST_ADVANCE_RECORDED: 'gst.advance_recorded',
+  GST_ADVANCE_ADJUSTED: 'gst.advance_adjusted',
+  GST_ADVANCE_ADJUSTMENT_UNDONE: 'gst.advance_adjustment_undone',
+  GST_ADVANCE_CANCELLED: 'gst.advance_cancelled',
+  // E-way bills - entities `ewaybill`, `ewaybill_place`, `ewaybill_transporter`.
+  EWAY_BILL_SAVED: 'ewaybill.saved',
+  EWAY_BILL_NUMBER_SAVED: 'ewaybill.number_saved',
+  EWAY_BILL_CANCELLED: 'ewaybill.cancelled',
+  EWAY_BILL_FILE_MADE: 'ewaybill.file_made',
+  EWAY_SETTINGS_SAVED: 'ewaybill.settings_saved',
+  EWAY_PLACE_SAVED: 'ewaybill.place_saved',
+  EWAY_TRANSPORTER_SAVED: 'ewaybill.transporter_saved',
   // Cash plan - entities `cash_plan_item`, `cash_plan_settings`.
   CASH_PLAN_ITEM_SAVED: 'cash_plan.item_saved',
   CASH_PLAN_ITEM_REMOVED: 'cash_plan.item_removed',

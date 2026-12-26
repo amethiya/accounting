@@ -15,6 +15,8 @@ import {
   type StockRow,
   type StockSummaryQuery,
   type StockSummaryResponse,
+  type StockSpeedQuery,
+  type StockSpeedResponse,
   type StockValuationQuery,
   type StockValuationResponse,
   type ValuationMethodsResponse,
@@ -25,6 +27,7 @@ import * as godownRepo from './inventory.godowns.repository.js';
 import { quantityOnHand } from './inventory.ledger.js';
 import * as repo from './inventory.repository.js';
 import { getStockSource } from './inventory.sources.js';
+import { speedOf } from './inventory.speed.js';
 import type { InventoryCtx } from './inventory.types.js';
 import {
   itemLedger,
@@ -37,7 +40,8 @@ import {
   valuationAsOf,
 } from './inventory.valuation.service.js';
 import { AppError } from '../../common/errors.js';
-import { financialYearOf } from '../accounting/accounting.rules.js';
+import { daysBetween } from '../../common/module-kit.js';
+import { addDays, financialYearOf } from '../accounting/accounting.rules.js';
 import * as accountingService from '../accounting/accounting.service.js';
 import * as mastersService from '../masters/masters.service.js';
 import * as settingsService from '../settings/settings.service.js';
@@ -379,6 +383,59 @@ export async function lowStockReport(ctx: InventoryCtx, query: LowStockQuery): P
   }
   rows.sort((a, b) => new Decimal(b.shortfall).cmp(a.shortfall) || a.itemName.localeCompare(b.itemName, 'en', { sensitivity: 'base' }) || a.itemId.localeCompare(b.itemId));
   return { meta: { key: 'low_stock', generatedAt: new Date().toISOString(), asOf, currency: 'INR', warnings: [] }, asOf, rows, total: rows.length };
+}
+
+/**
+ * T-6702: fast and slow stock. How much of each item went out in the period, how long what is left will last at that pace,
+ * and which items did not move at all. Items with nothing in stock and nothing moved are left out. Slowest first.
+ */
+export async function stockSpeedReport(ctx: InventoryCtx, query: StockSpeedQuery): Promise<StockSpeedResponse> {
+  const { today, booksStartDate } = await accountingService.resolveReadDate(ctx, undefined);
+  if (query.dateFrom > query.dateTo || query.dateFrom > today) throw rangeInvalid('from');
+  // Days still to come have no sales in them, so they must not slow the average down.
+  const until = query.dateTo > today ? today : query.dateTo;
+  const days = daysBetween(query.dateFrom, until) + 1;
+  const catalogue = await mastersService.listGoodsForStock(ctx.client, ctx.companyId, query.search);
+  const closingOf = new Map((await quantityOnHand(ctx, { asOf: until })).map((r) => [r.itemId, r.quantity]));
+  const openingOf = new Map((await quantityOnHand(ctx, { asOf: addDays(query.dateFrom, -1) })).map((r) => [r.itemId, r.quantity]));
+  const flowOf = new Map((await repo.sumItemFlow(ctx.client, ctx.companyId, query.dateFrom, until)).map((r) => [r.itemId, r]));
+
+  const counts: StockSpeedResponse['counts'] = { fast: 0, normal: 0, slow: 0, not_moving: 0 };
+  const rows: StockSpeedResponse['rows'] = [];
+  for (const item of catalogue) {
+    const flow = flowOf.get(item.id);
+    const left = closingOf.get(item.id) ?? qty4(0);
+    const moved = flow !== undefined && !(new Decimal(flow.inward).isZero() && new Decimal(flow.outward).isZero());
+    if (new Decimal(left).isZero() && !moved) continue;
+    const pace = speedOf({ outward: flow?.outward ?? '0', closing: left, days, fastDays: query.fastDays, slowDays: query.slowDays });
+    counts[pace.speed] += 1;
+    if (query.speed && query.speed !== pace.speed) continue;
+    rows.push({
+      itemId: item.id,
+      itemName: item.name,
+      unit: item.unit,
+      // Before the books began the stock ledger is empty: the item's own opening stock is what was there.
+      opening: query.dateFrom <= booksStartDate ? qty4(item.openingStock) : (openingOf.get(item.id) ?? qty4(0)),
+      inward: flow?.inward ?? qty4(0),
+      outward: flow?.outward ?? qty4(0),
+      closing: left,
+      lastOutOn: flow?.lastOutOn ?? null,
+      ...pace,
+    });
+  }
+  const order = { not_moving: 0, slow: 1, normal: 2, fast: 3 } as const;
+  rows.sort((a, b) => order[a.speed] - order[b.speed] || (b.daysLeft ?? 0) - (a.daysLeft ?? 0) || a.itemName.localeCompare(b.itemName, 'en', { sensitivity: 'base' }) || a.itemId.localeCompare(b.itemId));
+  return {
+    meta: { key: 'stock_speed', generatedAt: new Date().toISOString(), range: { from: query.dateFrom, to: query.dateTo }, currency: 'INR', warnings: [] },
+    dateFrom: query.dateFrom,
+    dateTo: query.dateTo,
+    days,
+    fastDays: query.fastDays,
+    slowDays: query.slowDays,
+    rows,
+    counts,
+    total: rows.length,
+  };
 }
 
 // ----------------------------------------------------------------- nav summary (#10)

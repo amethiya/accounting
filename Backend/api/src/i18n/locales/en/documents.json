@@ -100,7 +100,8 @@
     "cess": "Cess",
     "roundOff": "Round off",
     "grandTotal": "Grand total",
-    "rcmPayable": "Tax payable by recipient under reverse charge"
+    "rcmPayable": "Tax payable by recipient under reverse charge",
+    "tcs": "TCS at {{rate}}"
   },
   "breakup": {
     "title": "Tax summary",

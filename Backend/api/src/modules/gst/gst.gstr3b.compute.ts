@@ -66,10 +66,11 @@ export function computeGstr3b(input: Gstr3bInput): Gstr3bCore {
     rows.reduce((acc, r) => addTaxable(acc, new Decimal(r.taxable), parse(r)), zeroTaxable());
 
   let a = zeroTaxable();
-  for (const s of ['b2b', 'b2cl', 'b2cs']) a = addTaxable(a, sectionTaxable(s).taxable, sectionTaxable(s).heads);
+  for (const s of ['b2b', 'b2cl', 'b2cs', 'at']) a = addTaxable(a, sectionTaxable(s).taxable, sectionTaxable(s).heads);
   const cdnr = sectionTaxable('cdnr');
   const cdnurB2clSum = sumRows(cdnurB2cl);
-  a = { taxable: a.taxable.minus(cdnr.taxable).minus(cdnurB2clSum.taxable), heads: sub(sub(a.heads, cdnr.heads), cdnurB2clSum.heads) };
+  const used = sectionTaxable('atadj'); // T-6704: the invoice now carries the tax the advance paid
+  a = { taxable: a.taxable.minus(cdnr.taxable).minus(cdnurB2clSum.taxable).minus(used.taxable), heads: sub(sub(sub(a.heads, cdnr.heads), cdnurB2clSum.heads), used.heads) };
 
   const exp = sectionTaxable('exp');
   const cdnurExpSum = sumRows(cdnurExp);

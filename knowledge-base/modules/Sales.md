@@ -42,3 +42,7 @@ Not in this module as built: payment recording against invoices ([[Banking]]), r
 **Portal:** User Portal
 
 **Build sequence:** Step 13, after [[Inventory]] and [[Review Pipeline]]. Numbering open questions resolved through [[Company Settings and Number Series]].
+
+## Added 2026-12-26
+
+- TCS can be added on the sales invoice itself (T-6707); the entry goes to [[TDS and TCS]] when the invoice is posted and leaves with it.

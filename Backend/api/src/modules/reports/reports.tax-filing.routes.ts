@@ -1,4 +1,10 @@
 import {
+  gstPaymentRegisterQuery,
+  gstPaymentRegisterResponse,
+  itcRegisterQuery,
+  itcRegisterResponse,
+  rcmRegisterQuery,
+  rcmRegisterResponse,
   interestChargesSummaryQuery,
   interestChargesSummaryResponse,
   statementCategorySummaryQuery,
@@ -30,5 +36,21 @@ export const reportsTaxFilingRoutes: FastifyPluginAsyncZod = async (app) => {
       schema: { tags, querystring: interestChargesSummaryQuery, response: { 200: interestChargesSummaryResponse } },
     },
     controller.makeRunHandler('interest_charges_summary'),
+  );
+  // T-6705: the GST registers.
+  app.get(
+    '/reports/rcm-register',
+    { config: { requiredPermission: 'reports.view' }, preValidation, schema: { tags, querystring: rcmRegisterQuery, response: { 200: rcmRegisterResponse } } },
+    controller.makeRunHandler('rcm_register'),
+  );
+  app.get(
+    '/reports/itc-register',
+    { config: { requiredPermission: 'reports.view' }, preValidation, schema: { tags, querystring: itcRegisterQuery, response: { 200: itcRegisterResponse } } },
+    controller.makeRunHandler('itc_register'),
+  );
+  app.get(
+    '/reports/gst-payment-register',
+    { config: { requiredPermission: 'reports.view' }, preValidation, schema: { tags, querystring: gstPaymentRegisterQuery, response: { 200: gstPaymentRegisterResponse } } },
+    controller.makeRunHandler('gst_payment_register'),
   );
 };

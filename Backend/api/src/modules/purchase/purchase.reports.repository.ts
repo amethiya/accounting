@@ -470,3 +470,14 @@ export async function amountsByLedgerAndItem(client: PoolClient, f: { companyId:
   );
   return rows;
 }
+
+/** T-6703: posted debit notes against a bill, one row each, dated on or before `asOf`. */
+export async function listDebitNoteEvents(client: PoolClient, companyId: string, asOf: string): Promise<{ targetId: string; date: string; amount: string }[]> {
+  const { rows } = await client.query<{ target_id: string; d: string; amount: string }>(
+    `SELECT original_bill_id AS target_id, date::text AS d, grand_total::text AS amount
+       FROM purchase_documents
+      WHERE company_id = $1 AND doc_type = 'debit_note' AND status = 'posted' AND original_bill_id IS NOT NULL AND date <= $2::date`,
+    [companyId, asOf],
+  );
+  return rows.map((r) => ({ targetId: r.target_id, date: r.d, amount: r.amount }));
+}

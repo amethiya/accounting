@@ -2,9 +2,10 @@ import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { NoticesCard, PracticeNoticesCard, SmallSuppliersCard } from './WatchCards.js';
+import { NoticesCard, PracticeNoticesCard, SmallSuppliersCard, TaxDeductedCard } from './WatchCards.js';
 import * as notices from '../../shared/api/notices.js';
 import * as suppliers from '../../shared/api/small-suppliers.js';
+import * as tds from '../../shared/api/tds.js';
 import { useSessionStore } from '../../shared/model/session.store.js';
 import { renderPage } from '../../shared/testing/renderPage.js';
 import { resetSessionForTest } from '../../shared/testing/sessionTestUtils.js';
@@ -14,6 +15,7 @@ const FIRM = '22222222-2222-4222-8222-222222222222';
 const getNotices = vi.spyOn(notices, 'getNoticeSummary');
 const listForFirm = vi.spyOn(notices, 'listPracticeNotices');
 const getSuppliers = vi.spyOn(suppliers, 'getSmallSupplierSummary');
+const getTds = vi.spyOn(tds, 'getTdsDue');
 const none = { count: 0, amount: '0.00' };
 
 const signIn = (permissions: string[]) => useSessionStore.setState({ status: 'authenticated', activeCompanyId: COMPANY, contextStatus: 'ready', permissions });
@@ -21,7 +23,7 @@ const signIn = (permissions: string[]) => useSessionStore.setState({ status: 'au
 beforeEach(() => {
   resetSessionForTest();
   signIn(['gst.view', 'purchase.view']);
-  for (const spy of [getNotices, listForFirm, getSuppliers]) spy.mockReset();
+  for (const spy of [getNotices, listForFirm, getSuppliers, getTds]) spy.mockReset();
 });
 
 describe('the cards to keep an eye on', () => {
@@ -49,6 +51,25 @@ describe('the cards to keep an eye on', () => {
     expect(screen.getByText('To pay before 31-03-2027')).toBeInTheDocument();
   });
 
+  it('adds up TDS and TCS to pay, with the date and what is late', async () => {
+    signIn(['tds.view']);
+    const kind = { payBy: null, owed: '0.00', lateTax: '0.00', interest: '0.00', toRecord: 0, returnDueOn: '2027-01-31' };
+    getTds.mockResolvedValue({
+      today: '2026-12-23',
+      kinds: [
+        { ...kind, kind: 'tds', form: '140', owed: '10000.00', payBy: '2026-12-07', lateTax: '4000.00', interest: '120.00', toRecord: 2 },
+        { ...kind, kind: 'tcs', form: '143', owed: '2360.00', payBy: '2027-01-07' },
+      ],
+    });
+    await renderPage(<TaxDeductedCard />, '/', '/');
+    expect(await screen.findByText('₹12,360.00')).toBeInTheDocument();
+    expect(screen.getByText('TDS ₹10,000.00, TCS ₹2,360.00')).toBeInTheDocument();
+    expect(screen.getByText('07-12-2026')).toHaveClass('text-danger');
+    expect(screen.getByText('₹120.00 interest if paid today')).toBeInTheDocument();
+    expect(screen.getByText('Next statement by 31-01-2027')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Open TDS and TCS' })).toHaveAttribute('href', '/tds');
+  });
+
   it('says so when nothing is waiting, and can try again after a failure', async () => {
     getSuppliers.mockResolvedValue({ today: '2026-12-23', late: none, soon: none, byYearEnd: none, yearEnd: '2027-03-31', notAsked: 0 });
     getNotices.mockRejectedValue(new Error('down'));
@@ -61,8 +82,8 @@ describe('the cards to keep an eye on', () => {
 
   it('asks for nothing and shows nothing without the permission', async () => {
     signIn(['company.view']);
-    await renderPage(<><NoticesCard /><PracticeNoticesCard firmId={FIRM} /><SmallSuppliersCard /></>, '/', '/');
+    await renderPage(<><NoticesCard /><PracticeNoticesCard firmId={FIRM} /><SmallSuppliersCard /><TaxDeductedCard /></>, '/', '/');
     await waitFor(() => expect(screen.queryByRole('heading')).not.toBeInTheDocument());
-    for (const spy of [getNotices, listForFirm, getSuppliers]) expect(spy).not.toHaveBeenCalled();
+    for (const spy of [getNotices, listForFirm, getSuppliers, getTds]) expect(spy).not.toHaveBeenCalled();
   });
 });

@@ -23,6 +23,7 @@ import {
   tdsPartiesResponse,
   tdsPartyParams,
   tdsPendingResponse,
+  tdsDueView,
   tdsPeriodQuery,
   tdsSectionsResponse,
   tdsSettingsView,
@@ -58,6 +59,7 @@ export const tdsRoutes: FastifyPluginAsyncZod = async (app) => {
     { config: { requiredPermission: 'tds.view' }, preValidation, schema: { tags, querystring: tdsPeriodQuery, response: { 200: tdsSummaryView } } },
     controller.getSummary,
   );
+  app.get('/tds/due', { config: { requiredPermission: 'tds.view' }, preValidation, schema: { tags, response: { 200: tdsDueView } } }, controller.getDue);
   app.get(
     '/tds/pending',
     { config: { requiredPermission: 'tds.view' }, preValidation, schema: { tags, querystring: tdsPeriodQuery, response: { 200: tdsPendingResponse } } },

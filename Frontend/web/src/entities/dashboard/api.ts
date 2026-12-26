@@ -11,6 +11,7 @@ import type {
   DashboardPeriodKey,
   PracticeChartKey,
   PracticeDashboardView,
+  TickerView,
   UpdateDashboardLayoutBody,
 } from '@books/shared';
 
@@ -39,6 +40,11 @@ export function getBusinessAlerts(): Promise<BusinessAlertsView> {
 /** `GET /dashboard/business/gst` (T-2702): this return period's liability snapshot, or `registered: false`. */
 export function getBusinessGst(): Promise<BusinessGstSnapshotView> {
   return apiFetch<BusinessGstSnapshotView>('/dashboard/business/gst');
+}
+
+/** `GET /dashboard/ticker` (T-6709): the moving strip's figures, already cut to what this person may see. */
+export function getTicker(signal?: AbortSignal): Promise<TickerView> {
+  return apiFetch<TickerView>('/dashboard/ticker', { signal });
 }
 
 /** `GET /practice/dashboard` (T-2703), always sent in the firm's scope. Requests fields arrive as `null` without `tasks.view`. */

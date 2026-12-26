@@ -97,6 +97,8 @@ export const isLoansRoute = specialistPrefix('loans');
 export const isSmallSuppliersRoute = specialistPrefix('small-suppliers');
 /** `rbac-matrix-notices.test.ts` — tax notices, and the firm's list of them. */
 export const isNoticesRoute = (r: EnumeratedRoute): boolean => specialistPrefix('notices')(r) || specialistPrefix('practice/notices')(r);
+/** `rbac-matrix-late-interest.test.ts` — the rates behind interest on late payments. */
+export const isLateInterestRoute = specialistPrefix('late-interest');
 /** `rbac-matrix-cash-plan.test.ts` — cash in the next 90 days. */
 export const isCashPlanRoute = specialistPrefix('cash-plan');
 /** `rbac-matrix-crm.test.ts` — sales leads. */
@@ -264,6 +266,7 @@ export const ALL_ROUTE_PARTITIONS: RoutePartition[] = [
   { name: 'market-yard', predicate: isMarketYardRoute },
   { name: 'small-suppliers', predicate: isSmallSuppliersRoute },
   { name: 'notices', predicate: isNoticesRoute },
+  { name: 'late-interest', predicate: isLateInterestRoute },
   { name: 'cash-plan', predicate: isCashPlanRoute },
   { name: 'crm', predicate: isCrmRoute },
   { name: 'files (company file store)', predicate: isFilesRoute },

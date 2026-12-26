@@ -50,6 +50,10 @@ export interface HeaderRow {
   cessTotal: string;
   roundOff: string;
   grandTotal: string;
+  tcsSectionCode: string | null;
+  tcsRate: string | null;
+  tcsBase: string | null;
+  tcsAmount: string;
   quotationOutcome: 'open' | 'accepted' | 'declined' | null;
   closedAt: string | null;
   closeReason: string | null;
@@ -156,6 +160,10 @@ const HEADER_COLS: Record<keyof HeaderRow, ColKind> = {
   cessTotal: 'num',
   roundOff: 'num',
   grandTotal: 'num',
+  tcsSectionCode: 'text',
+  tcsRate: 'num',
+  tcsBase: 'num',
+  tcsAmount: 'num',
   quotationOutcome: 'text',
   closedAt: 'ts',
   closeReason: 'text',

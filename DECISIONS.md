@@ -1850,3 +1850,12 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-6803 · No commission or market fee rate is filled in — they differ by state and yard, and a wrong default would reach bills.
 - T-6803 · The market yard uses the sales permission keys — the same people make bills.
 - T-6803 · Bagged goods are limited by bags, loose goods by weight — bags are weighed again at the auction, so their first weight is only a guide.
+- T-6702 · Item speed is what went out per day in the chosen days, slowest first; the person picks the days, no fixed limit for "slow".
+- T-6703 · Interest on late payments is only counted, never posted — it is owed only once the company sends a bill for it; there is no default rate.
+- T-6704 · GST on advances is for services only — goods have been free of it since Notification 66/2017.
+- T-6706 · E-way bills are made as a file and uploaded by a person; exports are refused with "make it on the portal" — the live link needs a licence.
+- T-6706 · E-way bills go with "GST working" in the plan, not with e-invoice — nothing here needs a paid service.
+- T-6707 · TCS is never chosen by itself on an invoice, only marked "usual for this customer" — whether the law wants it depends on the goods and the use.
+- T-6707 · TCS is worked out on the bill with GST and round-off, as the TCS page already does.
+- T-6708 · The TDS and TCS card is on by default for people with the TDS right; it says so when nothing is waiting.
+- T-6709 · The ticker is off by default and has a stop button — moving text distracts some people and blocks others.

@@ -745,6 +745,7 @@ export const ERROR_REASONS = [
   'TDS_BANK_LEDGER_INVALID',
   'TDS_VOUCHER_LINKED',
   'TDS_ENTRY_IN_DEPOSIT',
+  'TDS_ENTRY_ON_INVOICE',
   'TDS_SOURCE_HAS_ENTRY',
   'TDS_SETTINGS_VERSION_CONFLICT',
   'TDS_EXPORT_CONFIRM_REQUIRED',
@@ -845,6 +846,14 @@ export const ERROR_REASONS = [
   // Loans
   'LOAN_PAYMENT_TOO_LARGE',
   'LOAN_REPAYMENT_NOT_LATEST',
+  // GST on advances
+  'GST_ADVANCE_TOO_LARGE',
+  'GST_ADVANCE_IN_USE',
+  'GST_ADVANCE_RECEIPT_LINKED',
+  'GST_ADVANCE_INVOICE_LINKED',
+  'EWAY_BILL_LIVE',
+  'EWAY_BILL_NUMBER_USED',
+  'EWAY_BILL_NOT_READY',
   // Tax notices
   'NOTICE_FILES_FULL',
   // Sales leads
@@ -1187,6 +1196,7 @@ export interface ReasonsWithParams {
   TDS_BASE_EXCEEDS_DOCUMENT: { remaining: string };
   TDS_CERTIFICATE_RATE_INVALID: { rate: string };
   TDS_ENTRY_STATE_INVALID: { state: string };
+  TDS_ENTRY_ON_INVOICE: { number: string };
   TDS_DEPOSIT_ENTRIES_INVALID: { count: number };
   TDS_DEPOSIT_DATE_INVALID: { from: string };
   TDS_HELD_EXCEEDS_INVOICE: { unpaid: string };
@@ -1221,6 +1231,10 @@ export interface ReasonsWithParams {
   BILLING_INVOICE_STATE_INVALID: { status: string };
   NOTICE_FILES_FULL: { max: number };
   LOAN_PAYMENT_TOO_LARGE: { outstanding: string };
+  GST_ADVANCE_TOO_LARGE: { max: string };
+  EWAY_BILL_LIVE: { number: string };
+  EWAY_BILL_NUMBER_USED: { number: string };
+  EWAY_BILL_NOT_READY: { count: number };
   PAYROLL_MONTH_EXISTS: { month: string };
   PAYROLL_NET_NEGATIVE: { name: string };
   PAYROLL_MONTH_CLOSED: { month: string };

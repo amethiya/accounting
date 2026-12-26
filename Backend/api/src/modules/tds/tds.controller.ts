@@ -67,6 +67,10 @@ export async function getSummary(request: FastifyRequest, reply: FastifyReply): 
   await ok(reply, await read.getSummary(await ctxOf(request), request.query as TdsPeriodQuery));
 }
 
+export async function getDue(request: FastifyRequest, reply: FastifyReply): Promise<void> {
+  await ok(reply, await read.getDue(await ctxOf(request)));
+}
+
 export async function getPending(request: FastifyRequest, reply: FastifyReply): Promise<void> {
   await ok(reply, await read.getPending(await ctxOf(request), request.query as TdsPeriodQuery));
 }

@@ -11,6 +11,7 @@ export * from './PackingPage.js';
 export * from './StockCountPage.js';
 export * from './StockCountsPage.js';
 export * from './StockPage.js';
+export * from './StockSpeedPage.js';
 export * from './StockValuationPage.js';
 export * from './TransferPage.js';
 export * from './TransfersPage.js';

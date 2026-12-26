@@ -139,8 +139,12 @@ const newestFirst = (a: OnAccountItem, b: OnAccountItem): number => {
   return n !== 0 ? n : a.id.localeCompare(b.id);
 };
 
-export async function listOnAccount(ctx: BankingCtx, query: OnAccountListQuery): Promise<OnAccountListResponse> {
-  const onlyUnsettled = query.onlyUnsettled === 'true';
+type OnAccountFilter = Pick<OnAccountListQuery, 'partyId' | 'side' | 'origin' | 'from' | 'to'> & { onlyUnsettled: boolean };
+
+/** Every on-account amount that fits, newest first, unpaged. Read-only; needs no caller rights beyond the company. */
+export async function gatherOnAccount(db: Pick<BankingCtx, 'client' | 'companyId'>, query: OnAccountFilter): Promise<OnAccountItem[]> {
+  const ctx = db as BankingCtx;
+  const { onlyUnsettled } = query;
   const everyParty = await masters.listPartiesWithLedgers(ctx.client, ctx.companyId);
   const allByLedger = new Map(everyParty.map((p) => [p.ledgerId, p]));
   const parties = query.partyId ? everyParty.filter((p) => p.partyId === query.partyId) : everyParty;
@@ -209,12 +213,15 @@ export async function listOnAccount(ctx: BankingCtx, query: OnAccountListQuery):
     });
   }
 
-  const shown = items
+  return items
     .filter((i) => !onlyUnsettled || new Decimal(i.unsettled).gt(0))
     .filter((i) => !query.side || i.side === query.side)
     .filter((i) => !query.origin || i.origin === query.origin)
     .sort(newestFirst);
+}
 
+export async function listOnAccount(ctx: BankingCtx, query: OnAccountListQuery): Promise<OnAccountListResponse> {
+  const shown = await gatherOnAccount(ctx, { ...query, onlyUnsettled: query.onlyUnsettled === 'true' });
   let credit = ZERO;
   let debit = ZERO;
   for (const i of shown) {

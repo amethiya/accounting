@@ -229,3 +229,6 @@ export async function listBillsForAgeing(
 
 /** T-6801: what each purchase ledger spent on each item, debit notes taken off. Read-only. */
 export const purchasesByLedgerAndItem = (ctx: PurchaseReportCtx, q: { dateFrom: string; dateTo: string }) => repo.amountsByLedgerAndItem(ctx.client, { companyId: ctx.companyId, ...q });
+
+/** T-6703: the debit notes that lowered each bill, day by day. */
+export const debitNoteEvents = (ctx: PurchaseReportCtx, asOf: string) => repo.listDebitNoteEvents(ctx.client, ctx.companyId, asOf);

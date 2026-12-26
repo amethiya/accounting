@@ -1,3 +1,4 @@
+import './tds.invoice-tcs.js';
 import * as held from './tds.held.service.js';
 import * as read from './tds.read.service.js';
 import * as repo from './tds.repository.js';
@@ -16,7 +17,10 @@ for (const sourceType of ['purchase_bill', 'expense', 'sales_invoice']) {
   registerVoucherVoidGuard(sourceType, async (ctx, sourceId) => {
     await repo.lockCompany(ctx.client, ctx.companyId);
     const tdsCtx = ctx as unknown as TdsCtx;
-    if ((await write.hasLiveEntry(tdsCtx, sourceId)) || (await held.hasLiveHeld(tdsCtx, sourceId))) throw new AppError('TDS_SOURCE_HAS_ENTRY');
+    const live = await write.liveEntriesOn(tdsCtx, sourceId);
+    // TCS charged on the invoice itself goes with the invoice, unless it is already paid to the government.
+    if (live.some((e) => e.view.depositId !== null)) throw new AppError('TDS_ENTRY_IN_DEPOSIT');
+    if (live.some((e) => !e.onInvoice) || (await held.hasLiveHeld(tdsCtx, sourceId))) throw new AppError('TDS_SOURCE_HAS_ENTRY');
   });
 }
 

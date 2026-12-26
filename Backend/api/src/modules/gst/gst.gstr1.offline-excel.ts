@@ -1,4 +1,4 @@
-import { INDIAN_STATES, type Gstr1DocRow, type Gstr1HsnRow } from '@books/shared';
+import { INDIAN_STATES, type Gstr1AdvanceRow, type Gstr1DocRow, type Gstr1HsnRow } from '@books/shared';
 
 import type { Gstr1Working } from './gst.gstr1.compute.js';
 import type { TemplateColumn, TemplateSheet } from '../../lib/excel.js';
@@ -138,6 +138,14 @@ export function toOfflineSheets(working: Gstr1Working): TemplateSheet[] {
     rows: rows.nil.map((r) => ({ cells: [NIL_LABEL[r.supplyType] ?? r.supplyType, r.nilRated, r.exempt, r.nonGst] })),
   };
 
+  /** Table 11A and 11B; the tool wants the advance without its tax. */
+  const advanceSheet = (name: 'at' | 'atadj', header: string, list: Gstr1AdvanceRow[]): TemplateSheet => ({
+    name,
+    columns: [text('Place Of Supply', 24), text('Applicable % of Tax Rate', 16), rateColumn(), money(header), money('Cess Amount')],
+    rows: list.map((r) => ({ cells: [posText(r.placeOfSupply), EMPTY_PERCENT, r.rate, r.taxable, r.cess] })),
+  });
+  const advances = [advanceSheet('at', 'Gross Advance Received', rows.at), advanceSheet('atadj', 'Gross Advance Adjusted', rows.atadj)];
+
   const hsnColumns = (): TemplateColumn[] => [
     text('HSN'),
     text('Description', 30),
@@ -175,5 +183,5 @@ export function toOfflineSheets(working: Gstr1Working): TemplateSheet[] {
     rows: shops.map((r) => ({ cells: ['Liable to collect tax u/s 52(TCS)', r.shopGstin, r.shopName, r.taxable, r.igst, r.cgst, r.sgst, r.cess] })),
   };
 
-  return [b2b, b2cl, b2cs, cdnr, cdnur, exp, exemp, ...hsnSheets, docs, ...(shops.length > 0 ? [eco] : [])];
+  return [b2b, b2cl, b2cs, cdnr, cdnur, exp, ...advances, exemp, ...hsnSheets, docs, ...(shops.length > 0 ? [eco] : [])];
 }

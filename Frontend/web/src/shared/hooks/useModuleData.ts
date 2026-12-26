@@ -3,13 +3,14 @@ import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tansta
 import { useCompanyKey } from './useCompanyKey.js';
 
 /** A read of a specialist module, cached under the active company. `key` names the call and carries its parameters. */
-export function useModuleQuery<T>(key: readonly unknown[], load: (signal: AbortSignal) => Promise<T>, enabled = true) {
+export function useModuleQuery<T>(key: readonly unknown[], load: (signal: AbortSignal) => Promise<T>, enabled = true, timing: { staleTime?: number; refetchInterval?: number } = {}) {
   const companyKey = useCompanyKey();
   return useQuery({
     queryKey: ['module', companyKey, ...key],
     queryFn: ({ signal }) => load(signal),
     enabled: enabled && companyKey !== '',
     placeholderData: keepPreviousData,
+    ...timing,
   });
 }
 

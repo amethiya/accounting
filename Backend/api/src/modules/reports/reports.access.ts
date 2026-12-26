@@ -35,7 +35,7 @@ const stockValuation: Row = {
   export: ['inventory.export', 'accounting.view'],
   print: ['inventory.print', 'accounting.view'],
 };
-/** `due_dates` is side-dependent: the base set is only the reports key; the side key is added per request. */
+/** These are side-dependent: the base set is only the reports key; the side key is added per request. */
 const dueDates: Row = { view: ['reports.view'], export: ['reports.export'], print: ['reports.print'] };
 
 export const REPORT_ACCESS: Record<ReportKey, Row> = {
@@ -50,6 +50,7 @@ export const REPORT_ACCESS: Record<ReportKey, Row> = {
   balance_sheet: profit,
   balance_sheet_ca: profit,
   cash_flow: profit,
+  fund_flow: profit,
   party_statement: profit,
   balance_confirmation: profit,
   sales_register: sales,
@@ -68,22 +69,31 @@ export const REPORT_ACCESS: Record<ReportKey, Row> = {
   expense_register: expenses,
   expense_category_summary: expenses,
   due_dates: dueDates,
+  // T-6703: customers' side needs sales, suppliers' side purchases, exactly as the due-date list.
+  late_payment_interest: dueDates,
   stock_summary: stock,
   godown_stock: stock,
   stock_movement: stock,
   low_stock: stock,
+  stock_speed: stock,
   stock_valuation: stockValuation,
   brs: banking,
   cheque_register: banking,
   statement_category_summary: rule('statement.view'),
   interest_charges_summary: profit,
+  // T-6705: tax on what was bought follows purchases; what was paid is a ledger, so it follows accounting.
+  rcm_register: purchase,
+  itc_register: purchase,
+  gst_payment_register: accounting,
 };
 
 const DUE_DATES_SIDE_KEY = { receivable: 'sales.view', payable: 'purchase.view' } as const satisfies Record<string, PermissionKey>;
 
-/** The per-request extra key of a side-dependent report (`due_dates` with `side`), else nothing. */
+const SIDED: readonly ReportKey[] = ['due_dates', 'late_payment_interest'];
+
+/** The per-request extra key of a side-dependent report, else nothing. */
 function extraKeys(key: ReportKey, params?: { side?: string }): PermissionKey[] {
-  if (key !== 'due_dates') return [];
+  if (!SIDED.includes(key)) return [];
   const side = params?.side;
   return side === 'receivable' || side === 'payable' ? [DUE_DATES_SIDE_KEY[side]] : [];
 }
@@ -95,8 +105,8 @@ export function missingKey(caller: ReportCaller, key: ReportKey, action: ReportA
   for (const needed of [...row[action], ...extraKeys(key, params)]) {
     if (!caller.permissions.has(needed)) return needed;
   }
-  // Without a side, `due_dates` needs at least one side's key.
-  if (key === 'due_dates' && !params?.side && !caller.permissions.has('sales.view') && !caller.permissions.has('purchase.view')) {
+  // Without a side, such a report needs at least one side's key.
+  if (SIDED.includes(key) && !params?.side && !caller.permissions.has('sales.view') && !caller.permissions.has('purchase.view')) {
     return 'sales.view';
   }
   return null;

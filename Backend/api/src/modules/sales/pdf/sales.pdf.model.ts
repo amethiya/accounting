@@ -265,6 +265,7 @@ export function buildPdfModel(input: PdfModelInput): PdfModel {
   }
   if (showCess) row(t('totals.cess'), formatRupees(detail.totals.cessTotal));
   if (!isZero(detail.totals.roundOff)) row(t('totals.roundOff'), formatRupees(detail.totals.roundOff));
+  if (detail.tcs) row(t('totals.tcs', { rate: formatPercent(detail.tcs.rate) }), formatRupees(detail.tcs.amount));
   row(t('totals.grandTotal'), formatRupees(detail.totals.grandTotal), true);
 
   const breakup: PdfBreakupRow[] = detail.breakup.map((b) => {

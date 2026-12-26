@@ -3,6 +3,7 @@ import {
   itemLedgerQuery,
   lowStockQuery,
   stockByGodownQuery,
+  stockSpeedQuery,
   stockSummaryQuery,
   stockValuationQuery,
   type ReportTable,
@@ -289,6 +290,62 @@ registerReport(
         cells: { item: r.itemName, unit: r.unit, quantity: r.quantity, reorderLevel: r.reorderLevel, shortfall: r.shortfall },
       })),
       footnoteKeys: [],
+    }),
+  }),
+);
+
+// ------------------------------------------------------------------ fast and slow stock (T-6702)
+
+registerReport(
+  defineReport({
+    key: 'stock_speed',
+    params: stockSpeedQuery,
+    run: async (ctx, params) => {
+      const data = await stock.stockSpeedReport(inv(ctx), params);
+      guardTotal(data.total);
+      return data;
+    },
+    toTable: async (_ctx, data, params): Promise<ReportTable> => ({
+      titleKey: 'title.stock_speed',
+      subtitle: {
+        range: { from: data.dateFrom, to: data.dateTo },
+        filters: [
+          { labelKey: 'filter.fastDays', value: String(data.fastDays) },
+          { labelKey: 'filter.slowDays', value: String(data.slowDays) },
+          ...(params.speed ? [{ labelKey: 'filter.speed', valueKey: `speed.${params.speed}` }] : []),
+          ...(params.search ? [{ labelKey: 'filter.search', value: params.search }] : []),
+        ],
+      },
+      orientation: 'landscape',
+      columns: [
+        col('item', 'text'),
+        col('unit', 'text'),
+        col('openingQty', 'quantity'),
+        col('inward', 'quantity'),
+        col('outward', 'quantity'),
+        col('closingQty', 'quantity'),
+        col('perDay', 'quantity'),
+        col('daysLeft', 'count'),
+        col('lastOutOn', 'date'),
+        col('speed', 'text'),
+      ],
+      rows: data.rows.map((r) => ({
+        kind: 'data',
+        depth: 0,
+        cells: {
+          item: r.itemName,
+          unit: r.unit,
+          openingQty: r.opening,
+          inward: r.inward,
+          outward: r.outward,
+          closingQty: r.closing,
+          perDay: r.perDay,
+          daysLeft: r.daysLeft === null ? null : String(r.daysLeft),
+          lastOutOn: r.lastOutOn,
+          speed: { labelKey: `speed.${r.speed}` },
+        },
+      })),
+      footnoteKeys: ['footnote.stockSpeed'],
     }),
   }),
 );

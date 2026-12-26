@@ -49,6 +49,8 @@ export const homeEntries: FeatureEntry[] = [
         'will I run out of cash',
         'tax notices on dashboard',
         'small supplier payments on dashboard',
+        'TDS to pay on dashboard',
+        'TCS summary on dashboard',
         'insights',
         'change dashboard period',
         'overdue alerts',

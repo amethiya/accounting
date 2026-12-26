@@ -57,7 +57,7 @@ export const salesEntries: FeatureEntry[] = [
     en: {
       title: 'New invoice',
       description: 'Raise a GST invoice: pick the customer, add items and see GST and the total update.',
-      synonyms: ['raise invoice', 'create invoice', 'make invoice', 'make bill', 'new sales bill', 'create tax invoice', 'new sales voucher', 'bill banao'],
+      synonyms: ['raise invoice', 'create invoice', 'make invoice', 'make bill', 'new sales bill', 'create tax invoice', 'new sales voucher', 'bill banao', 'TCS on invoice', 'collect TCS on bill'],
       guide: {
         steps: [
           'Choose New invoice on the Invoices tab, or Create then New invoice on Home.',
@@ -66,13 +66,13 @@ export const salesEntries: FeatureEntry[] = [
           'In the lines, pick an Item, then enter Qty, Rate, Discount and GST. Enter on the last field adds a line.',
           'Choose Save draft to keep working, or Save and post to enter it in the books.',
         ],
-        tips: ['Ctrl or Cmd with Enter saves the draft. Press ? for all keys.', 'Posting enters the books and moves stock and a posted invoice cannot be edited.', REVIEW_TIP_EN],
+        tips: ['Ctrl or Cmd with Enter saves the draft. Press ? for all keys.', 'Posting enters the books and moves stock and a posted invoice cannot be edited.', 'Selling scrap or other goods that carry TCS? Open More details and choose it under Tax collected at source. It is added to the bill and to your TCS list.', REVIEW_TIP_EN],
       },
     },
     hi: {
       title: 'नया इनवॉइस',
       description: 'GST इनवॉइस बनाएँ: ग्राहक चुनें, आइटम जोड़ें और GST व कुल रकम अपने आप देखें।',
-      synonyms: ['इनवॉइस बनाओ', 'नया बिल बनाओ', 'bill banao', 'invoice banao', 'naya bikri bill', 'sales bill banao'],
+      synonyms: ['इनवॉइस बनाओ', 'नया बिल बनाओ', 'bill banao', 'invoice banao', 'naya bikri bill', 'sales bill banao', 'इनवॉइस पर TCS', 'bill par TCS'],
       guide: {
         steps: [
           '“इनवॉइस” टैब पर “नया इनवॉइस” दबाएँ, या “होम” पर “बनाएँ” में “नया इनवॉइस” चुनें।',
@@ -81,7 +81,7 @@ export const salesEntries: FeatureEntry[] = [
           'लाइनों में “आइटम” चुनें, फिर “मात्रा”, “दर”, “छूट” और GST भरें। आख़िरी खाने पर Enter नई लाइन जोड़ता है।',
           'काम जारी रखने के लिए “ड्राफ़्ट सहेजें”, या बही में चढ़ाने के लिए “सहेजें और पोस्ट करें” दबाएँ।',
         ],
-        tips: ['Ctrl या Cmd के साथ Enter ड्राफ़्ट सेव करता है।', REVIEW_TIP_HI],
+        tips: ['Ctrl या Cmd के साथ Enter ड्राफ़्ट सेव करता है।', 'स्क्रैप जैसा TCS वाला माल बेच रहे हैं? अतिरिक्त जानकारी खोलें और “स्रोत पर एकत्र कर (TCS)” में चुनें। यह बिल और TCS सूची में जुड़ जाता है।', REVIEW_TIP_HI],
       },
     },
   }),

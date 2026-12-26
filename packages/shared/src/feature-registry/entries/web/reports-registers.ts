@@ -236,7 +236,7 @@ const ROWS: Row[] = [
     en: {
       title: 'Purchase register',
       description: 'Every posted purchase bill of a period with GST split, reverse charge and input tax credit.',
-      synonyms: ['purchase report', 'purchase register', 'purchase book', 'monthly purchases', 'bill register', 'gst purchase report', 'input tax register', 'itc register'],
+      synonyms: ['purchase report', 'purchase register', 'purchase book', 'monthly purchases', 'bill register', 'gst purchase report', 'input tax register'],
       guide: {
         steps: [
           'Open Reports, then Purchase register. It opens on this financial year.',

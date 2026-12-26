@@ -421,7 +421,8 @@
       "summary": "Stock summary",
       "godown": "Godown-wise",
       "valuation": "Valuation",
-      "lowStock": "Low stock"
+      "lowStock": "Low stock",
+      "speed": "Fast and slow"
     },
     "col": {
       "costFlag": "Cost",
@@ -492,6 +493,32 @@
       "in": "In",
       "out": "Out"
     }
+  },
+  "speed": {
+    "hint": "Out means sold or sent out and not returned, plus used in production. Transfers and stock corrections are not counted. Slowest items are first.",
+    "col": {
+      "speed": "Speed",
+      "opening": "Opening",
+      "inward": "In",
+      "outward": "Out",
+      "closing": "Left",
+      "perDay": "Out per day",
+      "daysLeft": "Days it lasts",
+      "lastOutOn": "Last went out"
+    },
+    "kind": {
+      "fast": "Fast",
+      "normal": "Normal",
+      "slow": "Slow",
+      "not_moving": "Not moving"
+    },
+    "all": "All items",
+    "never": "Never",
+    "fastIf": "Fast if it lasts up to",
+    "slowIf": "Slow if it lasts over",
+    "days_one": "{{count}} day",
+    "days_other": "{{count}} days",
+    "empty": "No stock moved in this period"
   },
   "barcodes": {
     "view": {

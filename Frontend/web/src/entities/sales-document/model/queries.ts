@@ -10,6 +10,7 @@ import {
   getRecurringProfile,
   getSalesDefaults,
   getSalesDocument,
+  getSalesTcsOptions,
   listCreditNotes,
   listInvoices,
   listRecurringProfiles,
@@ -28,6 +29,19 @@ export function useSalesDefaults(companyId?: string, enabled = true) {
     queryKey: salesKeys.defaults(companyKey),
     queryFn: ({ signal }) => getSalesDefaults(signal, companyId),
     enabled: enabled && companyKey !== '',
+    staleTime: 60_000,
+  });
+}
+
+/** T-6707: the kinds of sale that carry TCS for this customer. Empty for a customer or date where none applies. */
+export function useSalesTcsOptions(customerId: string | undefined, date: string, companyId?: string) {
+  const sessionKey = useCompanyKey();
+  const companyKey = companyId ?? sessionKey;
+  return useQuery({
+    queryKey: salesKeys.list(companyKey, 'tcs-options', { customerId, date }),
+    queryFn: ({ signal }) => getSalesTcsOptions(customerId as string, date, signal, companyId),
+    enabled: customerId !== undefined && date !== '' && companyKey !== '',
+    placeholderData: keepPreviousData,
     staleTime: 60_000,
   });
 }

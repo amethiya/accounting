@@ -197,6 +197,37 @@ export async function sumAllocationsAsOf(
   return new Map(rows.map((r) => [r.target_id, { settled: r.settled, refunded: r.refunded }]));
 }
 
+export interface AllocationEvent {
+  targetId: string;
+  date: string;
+  /** Signed: what it takes off the bill. A bounced cheque comes back, below zero, on the day it bounced. */
+  amount: string;
+}
+
+/** T-6703: every change to what is unpaid on these documents, day by day, up to `asOf`. The same rows `sumAllocationsAsOf` adds up. */
+export async function listAllocationEvents(client: PoolClient, companyId: string, targetType: AllocationTargetType, asOf: string): Promise<AllocationEvent[]> {
+  const { rows } = await client.query<{ target_id: string; d: string; amount: string }>(
+    `WITH money AS (
+       SELECT a.target_id, d.date AS d, CASE a.effect WHEN 'settle' THEN a.amount ELSE -a.amount END AS amount,
+              CASE WHEN d.status = 'bounced' THEN d.bounced_on END AS back_on
+         FROM banking_allocations a
+         JOIN banking_documents d ON d.company_id = a.company_id AND d.id = a.banking_document_id
+        WHERE a.company_id = $1 AND a.target_type = $2::banking_alloc_target AND d.date <= $3::date
+          AND ((a.released_at IS NULL AND d.status = 'posted') OR (a.release_reason = 'bounced' AND d.status = 'bounced'))
+       UNION ALL
+       SELECT s.target_id, v.voucher_date, CASE s.effect WHEN 'settle' THEN s.amount ELSE -s.amount END, NULL::date
+         FROM voucher_settlements s
+         JOIN vouchers v ON v.company_id = s.company_id AND v.id = s.voucher_id
+        WHERE s.company_id = $1 AND s.target_type = $2::banking_alloc_target AND s.released_at IS NULL AND v.voucher_date <= $3::date
+     )
+     SELECT target_id, d::text AS d, amount::text AS amount FROM money
+     UNION ALL
+     SELECT target_id, back_on::text, (-amount)::text FROM money WHERE back_on <= $3::date`,
+    [companyId, targetType, asOf],
+  );
+  return rows.map((r) => ({ targetId: r.target_id, date: r.d, amount: r.amount }));
+}
+
 /** T-1710 D1: whether the company has ever reallocated a posted document's allocations (as-at figures then use the current targets). */
 export async function hasReallocations(client: PoolClient, companyId: string): Promise<boolean> {
   const { rows } = await client.query<{ x: number }>(

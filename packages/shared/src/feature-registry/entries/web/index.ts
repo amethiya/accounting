@@ -22,6 +22,7 @@ import { practiceEntries } from './practice.js';
 import { procurementEntries } from './procurement.js';
 import { projectsEntries } from './projects.js';
 import { purchasesEntries } from './purchases.js';
+import { reportsFundsAndGstEntries } from './reports-funds-and-gst.js';
 import { reportsEntries } from './reports.js';
 import { salesEntries } from './sales.js';
 import { settingsEntries } from './settings.js';
@@ -47,6 +48,7 @@ export const WEB_FEATURES: FeatureEntry[] = [
   ...booksTransferEntries,
   ...mastersEntries,
   ...reportsEntries,
+  ...reportsFundsAndGstEntries,
   ...gstEntries,
   ...tdsEntries,
   ...practiceEntries,

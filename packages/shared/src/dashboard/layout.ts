@@ -8,7 +8,7 @@ export const DASHBOARDS = ['business', 'practice'] as const;
 export const dashboardName = z.enum(DASHBOARDS);
 export type DashboardName = z.infer<typeof dashboardName>;
 
-export const BUSINESS_WIDGET_KEYS = [...BUSINESS_CHART_KEYS, 'trend', 'ageing', 'topLists', 'expenses', 'gstReturn', 'notices', 'smallSuppliers'] as const;
+export const BUSINESS_WIDGET_KEYS = [...BUSINESS_CHART_KEYS, 'trend', 'ageing', 'topLists', 'expenses', 'gstReturn', 'notices', 'taxDeducted', 'smallSuppliers'] as const;
 export type BusinessWidgetKey = (typeof BUSINESS_WIDGET_KEYS)[number];
 export const PRACTICE_WIDGET_KEYS = [...PRACTICE_CHART_KEYS, 'reviewAge', 'clientHealth', 'notices'] as const;
 export type PracticeWidgetKey = (typeof PRACTICE_WIDGET_KEYS)[number];
@@ -38,6 +38,7 @@ export const DEFAULT_DASHBOARD_LAYOUT: {
     { key: 'expenses', shown: true },
     { key: 'gstReturn', shown: true },
     { key: 'notices', shown: true },
+    { key: 'taxDeducted', shown: true },
     { key: 'smallSuppliers', shown: true },
     { key: 'gstByMonth', shown: false },
     { key: 'salesByState', shown: false },

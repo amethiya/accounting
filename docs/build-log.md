@@ -1089,3 +1089,8 @@ Append with: `echo "$(date '+%Y-%m-%d %H:%M') | T-XXXX | backend-dev | build-sta
 2026-12-26 | T-6801 | project thread | build-done | trading account for each line of business, equal in total to the profit and loss account; migration 0180; API, permission and screen tests; no browser check; no reviewer verdict
 2026-12-26 | T-6802 | project thread | build-done | share trading accounts: trades with their entries, oldest-first cost, yearly profit; migration 0181; API, permission, matching and screen tests; no browser check; no reviewer verdict
 2026-12-26 | T-6803 | project thread | build-done | market yard (APMC): goods in, auction sales, buyer and seller bills with the yard's own charges, register; migration 0182; API, permission and screen tests; no browser check; no reviewer verdict
+2026-12-26 | T-6701, T-6702, T-6703, T-6705 | project thread | build-done | six reports; migration 0170; server and screen tests; not looked at in a browser; no reviewer verdict
+2026-12-26 | T-6704 | project thread | build-done | GST on advances; migration 0171; server and screen tests; not looked at in a browser; no reviewer verdict
+2026-12-26 | T-6706 | project thread | build-done | e-way bill details, upload file, number on the document; migration 0172; no real upload tried; server and screen tests; not looked at in a browser; no reviewer verdict
+2026-12-26 | T-6707 | project thread | build-done | TCS on the sales invoice; migration 0173; server and screen tests; not looked at in a browser; no reviewer verdict
+2026-12-26 | T-6708, T-6709 | project thread | build-done | TDS and TCS dashboard card, ticker; no migration; server and screen tests; not looked at in a browser; no reviewer verdict

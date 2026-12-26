@@ -32,6 +32,7 @@ import * as repo from './sales.documents.repository.js';
 import { conversionIssues, consumptionByType, linksFor, lockSourceDocuments, resolveSources } from './sales.links.js';
 import * as ordersRepo from './sales.orders.repository.js';
 import { buildSalesVoucher, SalesVoucherBuildError, type SalesVoucherLedgers } from './sales.posting.js';
+import { invoiceTcs } from './sales.tcs.js';
 import type { SalesCtx, SalesExtraHeader, SalesTypeSpec } from './sales.types.js';
 import { AUDIT_ACTIONS } from '../../common/audit-contract.js';
 import { checkRequired, report } from '../../common/entry-rules.js';
@@ -268,6 +269,8 @@ export async function prepare(ctx: SalesCtx, spec: SalesTypeSpec, body: SalesBod
   if (body.agentId && !agent) throw new AppError('SALES_AGENT_NOT_FOUND');
 
   const t = computed.totals;
+  // T-6707: collected on what the customer owes with GST, and added to it.
+  const tcs = spec.docType === 'sales_invoice' && body.tcsSectionCode ? await invoiceTcs().work(ctx, { customerId: customer.id, date: body.date, sectionCode: body.tcsSectionCode, base: t.grandTotal }) : null;
   const header: repo.HeaderWrite = {
     date: body.date,
     dueDate,
@@ -301,7 +304,11 @@ export async function prepare(ctx: SalesCtx, spec: SalesTypeSpec, body: SalesBod
     igstTotal: t.igstTotal,
     cessTotal: t.cessTotal,
     roundOff: t.roundOff,
-    grandTotal: t.grandTotal,
+    grandTotal: new Decimal(t.grandTotal).plus(tcs?.amount ?? 0).toFixed(2),
+    tcsSectionCode: tcs?.sectionCode ?? null,
+    tcsRate: tcs?.rate ?? null,
+    tcsBase: tcs?.base ?? null,
+    tcsAmount: tcs?.amount ?? '0.00',
   };
   return { header, lines };
 }
@@ -644,7 +651,8 @@ export async function ledgersFor(ctx: SalesCtx, header: repo.HeaderRow, env: Env
     const total = { output_cgst: header.cgstTotal, output_sgst: header.sgstTotal, output_igst: header.igstTotal, output_cess: header.cessTotal }[k];
     return !new Decimal(total).isZero();
   });
-  const resolved = await accountingService.resolveLedgerDefaults(ctx, ['sales', ...wanted] as const);
+  const tcs = new Decimal(header.tcsAmount).isZero() ? [] : (['tcs_payable'] as const);
+  const resolved = await accountingService.resolveLedgerDefaults(ctx, ['sales', ...wanted, ...tcs] as const);
   const any = resolved as Record<string, { id: string } | undefined>;
   if (!header.salesLedgerId) throw new AppError('SALES_LEDGER_INVALID');
   return {
@@ -654,6 +662,7 @@ export async function ledgersFor(ctx: SalesCtx, header: repo.HeaderRow, env: Env
     outputSgst: any.output_sgst?.id ?? '',
     outputIgst: any.output_igst?.id ?? '',
     outputCess: any.output_cess?.id ?? '',
+    tcsPayable: any.tcs_payable?.id ?? '',
     roundOff: env.defaults.roundOff.ledger?.id ?? null,
   };
 }
@@ -856,6 +865,7 @@ export async function getDetail(ctx: SalesCtx, spec: SalesTypeSpec, id: string, 
       roundOff: header.roundOff,
       grandTotal: header.grandTotal,
     },
+    tcs: header.tcsSectionCode ? { sectionCode: header.tcsSectionCode, rate: new Decimal(header.tcsRate ?? 0).toString(), base: header.tcsBase ?? '0.00', amount: header.tcsAmount } : null,
     breakup,
     issues,
     links,

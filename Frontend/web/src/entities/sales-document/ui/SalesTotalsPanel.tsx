@@ -1,4 +1,4 @@
-import type { SalesTaxBreakupRow, SalesTotalsView } from '@books/shared';
+import type { SalesTaxBreakupRow, SalesTcsView, SalesTotalsView } from '@books/shared';
 
 import { useSalesTranslation } from '../../../shared/i18n/index.js';
 import { formatMoney, formatPercent } from '../../../shared/lib/money.js';
@@ -11,6 +11,8 @@ export interface SalesTotalsPanelProps {
   /** `UTGST` is a label only; the figure is the SGST one (Q-SAL-03 A). */
   stateHalfLabel: 'SGST' | 'UTGST';
   breakup: readonly SalesTaxBreakupRow[];
+  /** TCS collected on top of the bill; already inside the grand total. */
+  tcs?: Pick<SalesTcsView, 'rate' | 'amount'> | null | undefined;
   /** `live` marks figures computed in the browser while typing; the saved document's figures replace them. */
   live?: boolean | undefined;
 }
@@ -22,7 +24,7 @@ const isZero = (amount: string): boolean => !/[1-9]/.test(amount);
  * non-zero, round-off, the grand total and a collapsible breakup by rate. Every amount is a decimal string, formatted
  * as a string (never parsed into a number).
  */
-export function SalesTotalsPanel({ totals, regime, stateHalfLabel, breakup, live }: SalesTotalsPanelProps) {
+export function SalesTotalsPanel({ totals, regime, stateHalfLabel, breakup, tcs, live }: SalesTotalsPanelProps) {
   const { t } = useSalesTranslation();
   const rows: Array<{ key: string; label: string; amount: string }> = [{ key: 'taxable', label: t('sales:totals.taxable'), amount: totals.taxableTotal }];
   if (regime === 'inter') {
@@ -51,6 +53,12 @@ export function SalesTotalsPanel({ totals, regime, stateHalfLabel, breakup, live
           <dt className="text-text-muted">{t('sales:totals.roundOff')}</dt>
           <dd className="text-right tabular-nums">{formatMoney(totals.roundOff)}</dd>
         </div>
+        {tcs ? (
+          <div className="contents" data-testid="total-tcs">
+            <dt className="text-text-muted">{t('sales:totals.tcs', { rate: formatPercent(tcs.rate) })}</dt>
+            <dd className="text-right tabular-nums">{formatMoney(tcs.amount)}</dd>
+          </div>
+        ) : null}
         <div className="contents" data-testid="total-grandTotal">
           <dt className="border-t border-border-strong pt-3 text-base font-semibold text-text">{t('sales:totals.grandTotal')}</dt>
           <dd className="border-t border-border-strong pt-3 text-right text-xl font-semibold tabular-nums text-text">{formatMoney(totals.grandTotal)}</dd>

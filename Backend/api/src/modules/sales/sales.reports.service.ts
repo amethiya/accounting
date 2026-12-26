@@ -86,6 +86,7 @@ export async function salesRegister(ctx: SalesReportCtx, q: SalesRegisterQuery):
     igst: amount(r.igst),
     cess: amount(r.cess),
     roundOff: amount(r.round_off),
+    tcs: amount(r.tcs),
     total: amount(r.total),
   });
   return {
@@ -104,6 +105,7 @@ export async function salesRegister(ctx: SalesReportCtx, q: SalesRegisterQuery):
       igst: amount(r.igst),
       cess: amount(r.cess),
       roundOff: amount(r.round_off),
+    tcs: amount(r.tcs),
       total: amount(r.total),
       status: r.status,
       voucherId: r.voucher_id,
@@ -293,3 +295,6 @@ export async function listInvoicesForAgeing(
 
 /** T-6801: what each sales ledger took from each item, credit notes taken off. Read-only. */
 export const salesByLedgerAndItem = (ctx: SalesReportCtx, q: { dateFrom: string; dateTo: string }) => repo.amountsByLedgerAndItem(ctx.client, { companyId: ctx.companyId, ...q });
+
+/** T-6703: the credit notes that lowered each bill, day by day. */
+export const creditNoteEvents = (ctx: SalesReportCtx, asOf: string) => repo.listCreditNoteEvents(ctx.client, ctx.companyId, asOf);

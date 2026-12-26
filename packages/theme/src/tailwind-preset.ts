@@ -67,6 +67,9 @@ const preset: Config = {
       zIndex,
       transitionDuration: { DEFAULT: 'var(--motion-duration-base)', ...asVars('duration', MOTION_DURATION) },
       animationDuration: { DEFAULT: 'var(--motion-duration-base)', ...asVars('duration', MOTION_DURATION) },
+      // The ticker (T-6709): two equal runs side by side, moved by one of them. Its speed is a reading speed, not a motion token.
+      keyframes: { ticker: { from: { transform: 'translateX(0)' }, to: { transform: 'translateX(-50%)' } } },
+      animation: { ticker: 'ticker 45s linear infinite' },
       transitionTimingFunction: { DEFAULT: 'var(--motion-ease-standard)', ...asVars('ease', MOTION_EASE) },
       animationTimingFunction: { DEFAULT: 'var(--motion-ease-standard)', ...asVars('ease', MOTION_EASE) },
     },

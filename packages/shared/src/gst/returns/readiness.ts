@@ -13,6 +13,7 @@ export const READINESS_CODES = [
   'pending_documents',
   'pos_other_territory',
   'advances_not_reported',
+  'advance_not_used',
   'shop_gstin_missing',
   'shop_number_missing',
 ] as const;
@@ -35,6 +36,7 @@ export const READINESS_SEVERITY: Readonly<Record<ReadinessCode, ReadinessSeverit
   pending_documents: 'info',
   pos_other_territory: 'info',
   advances_not_reported: 'info',
+  advance_not_used: 'warning',
   shop_gstin_missing: 'error',
   shop_number_missing: 'warning',
 };
@@ -42,7 +44,7 @@ export const READINESS_SEVERITY: Readonly<Record<ReadinessCode, ReadinessSeverit
 export const READINESS_SAMPLE_MAX = 20;
 
 export const readinessSample = z.object({
-  kind: z.enum(['sales_invoice', 'credit_note', 'tax_rate', 'unit', 'item', 'shop']),
+  kind: z.enum(['sales_invoice', 'credit_note', 'tax_rate', 'unit', 'item', 'shop', 'voucher', 'advance']),
   id: z.string().nullable(),
   label: z.string(),
   date: z.string().nullable(),
