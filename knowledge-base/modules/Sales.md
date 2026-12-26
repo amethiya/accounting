@@ -46,3 +46,5 @@ Not in this module as built: payment recording against invoices ([[Banking]]), r
 ## Added 2026-12-26
 
 - TCS can be added on the sales invoice itself (T-6707); the entry goes to [[TDS and TCS]] when the invoice is posted and leaves with it.
+
+**While billing (2026-12-26):** the last price and older prices under a line, what the customer owes, and quantity totals. Built, not merged. Ticket T-6503.

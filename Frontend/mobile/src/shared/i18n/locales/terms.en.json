@@ -1467,7 +1467,13 @@
       "SETTINGS_CERTIFICATE_NO_KEY": "This certificate has no private key, so it cannot sign. Export it again with its private key.",
       "SETTINGS_CERTIFICATE_EXPIRED": "This certificate has expired. Upload the new one.",
       "BANKING_CHEQUE_NOT_OURS": "Only a cheque that you write yourself can be printed.",
-      "PRINTING_PDF_UNAVAILABLE": "The PDF could not be made right now. Try again in a moment."
+      "PRINTING_PDF_UNAVAILABLE": "The PDF could not be made right now. Try again in a moment.",
+      "ENTRY_NARRATION_REQUIRED": "Write a narration first. Your company asks for one on this kind of entry.",
+      "ENTRY_REFERENCE_REQUIRED": "Type the reference number first. Your company asks for one on this kind of entry.",
+      "ENTRY_STOCK_SHORT": "There is not enough stock of {{item}}: it would go to {{quantity}}. Your company does not allow stock below zero here.",
+      "ENTRY_CREDIT_LIMIT": "This takes the customer over their credit limit of {{limit}}: they owe {{outstanding}} and this is {{total}} more.",
+      "ENTRY_CUSTOMER_OVERDUE": "This customer has overdue invoices: {{count}}, for {{amount}} in all, the oldest due on {{since}}.",
+      "ENTRY_PRICE_CHANGED": "The rate on line {{lineNo}} is not the rate set on the item."
     },
     "param": {
       "linkedKind": {

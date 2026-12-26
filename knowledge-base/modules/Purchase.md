@@ -39,3 +39,5 @@ One `purchase_documents` table holds purchase orders, bills and debit notes (mig
 **Portal:** User Portal
 
 **Build sequence:** Phase 3 — one of the first three `postVoucher()` consumers alongside [[Sales]] and [[Expenses]] (roadmap §1.2). Debit-note numbering runs on the Q-PUR defaults (series `purchase.debit_note`).
+
+**While billing (2026-12-26):** the last price and older prices under a line, and quantity totals. Built, not merged. Ticket T-6503. Purchase bills print since T-6508.
