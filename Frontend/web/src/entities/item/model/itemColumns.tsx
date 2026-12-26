@@ -46,6 +46,12 @@ export function useItemColumns(): ColumnDef<ItemRow, unknown>[] {
       meta: { mobile: 'detail' },
     },
     {
+      id: 'group',
+      header: t('masters:item.field.groupId.label'),
+      accessorFn: (row) => row.groupName ?? '—',
+      meta: { mobile: 'detail' },
+    },
+    {
       id: 'unit',
       header: t('masters:item.field.unit.label'),
       accessorFn: (row) => row.unit,

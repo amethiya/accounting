@@ -59,3 +59,5 @@ Masters' Zod schemas moved into `@books/shared/masters` (backend schema files no
 **Portal:** User Portal (`Frontend/web`) only — T-0311 explicitly excludes `Frontend/admin`.
 
 **Build sequence:** Phase 3 — the first build step within the phase; nothing can post to a ledger that doesn't exist yet (roadmap §1.2). Complete as of 2026-09-28.
+
+**More details (2026-12-26):** short name, UIN, CIN, Udyam number and bank details on a customer or supplier; short name on a ledger. Built, not merged. Ticket T-6501.

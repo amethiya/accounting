@@ -62,6 +62,7 @@ export function PartyForm({ mode, party, defaultPartyType, onSaved, onCancel }: 
             { name: 'name', type: 'text', label: t('masters:party.field.name.label'), required: true },
             { name: 'partyType', type: 'segmented', label: t('masters:party.field.partyType.label'), required: true, options: partyTypeOptions(t) },
             { name: 'legalName', type: 'text', label: t('masters:party.field.legalName.label') },
+            { name: 'alias', type: 'text', label: t('masters:party.field.alias.label'), hint: t('masters:party.field.alias.hint') },
           ],
         },
         {
@@ -70,6 +71,9 @@ export function PartyForm({ mode, party, defaultPartyType, onSaved, onCancel }: 
             { name: 'gstin', type: 'text', label: t('masters:party.field.gstin.label'), uppercase: true },
             { name: 'pan', type: 'text', label: t('masters:party.field.pan.label'), uppercase: true },
             { name: 'stateCode', type: 'combobox', label: t('masters:party.field.stateCode.label'), required: true, options: stateOptions, placeholder: t('masters:party.field.stateCode.placeholder') },
+            { name: 'udyamNumber', type: 'text', label: t('masters:party.field.udyamNumber.label'), hint: t('masters:party.field.udyamNumber.hint'), uppercase: true },
+            { name: 'cin', type: 'text', label: t('masters:party.field.cin.label'), hint: t('masters:party.field.cin.hint'), uppercase: true },
+            { name: 'uin', type: 'text', label: t('masters:party.field.uin.label'), hint: t('masters:party.field.uin.hint'), uppercase: true },
           ],
           content: ({ values }) => <DuplicateGstinNotice gstin={values.gstin} partyId={party?.id} />,
         },
@@ -87,6 +91,14 @@ export function PartyForm({ mode, party, defaultPartyType, onSaved, onCancel }: 
           fields: [
             { name: 'phone', type: 'phone', label: t('masters:party.field.phone.label') },
             { name: 'email', type: 'email', label: t('masters:party.field.email.label') },
+          ],
+        },
+        {
+          title: t('masters:party.form.section.bank'),
+          fields: [
+            { name: 'bankName', type: 'text', label: t('masters:party.field.bankName.label') },
+            { name: 'bankAccountNumber', type: 'text', label: t('masters:party.field.bankAccountNumber.label'), inputMode: 'numeric' },
+            { name: 'bankIfsc', type: 'text', label: t('masters:party.field.bankIfsc.label'), uppercase: true },
           ],
         },
         {

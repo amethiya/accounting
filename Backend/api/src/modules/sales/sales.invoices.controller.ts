@@ -1,4 +1,4 @@
-import type { CreateInvoiceBody, SalesPostBody, SalesVoidBody, SetInvoiceAgentBody } from '@books/shared';
+import type { CreateInvoiceBody, CustomerStandingQuery, PriceHistoryQuery, SalesPostBody, SalesVoidBody, SetInvoiceAgentBody } from '@books/shared';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 
 import * as agents from './sales.agents.service.js';
@@ -23,6 +23,16 @@ const TYPE = 'sales_invoice';
 export async function defaults(request: FastifyRequest, reply: FastifyReply): Promise<void> {
   const ctx = await salesCtxOf(request);
   await reply.status(HTTP_STATUS.OK).send(await core.getDefaults(ctx));
+}
+
+export async function priceHistory(request: FastifyRequest, reply: FastifyReply): Promise<void> {
+  const ctx = await salesCtxOf(request);
+  await reply.status(HTTP_STATUS.OK).send(await core.priceHistory(ctx, request.query as PriceHistoryQuery));
+}
+
+export async function customerStanding(request: FastifyRequest, reply: FastifyReply): Promise<void> {
+  const ctx = await salesCtxOf(request);
+  await reply.status(HTTP_STATUS.OK).send(await core.customerStanding(ctx, (request.query as CustomerStandingQuery).customerId));
 }
 
 /** `sales.create`; `post: true` also needs `sales.approve`, the direct-post gate (D5) and `confirmed: true`. */

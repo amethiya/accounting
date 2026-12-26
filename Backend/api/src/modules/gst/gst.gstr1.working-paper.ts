@@ -23,6 +23,8 @@ const SECTION_TITLE: Record<Gstr1Section, string> = {
   cdnur: 'Credit notes - unregistered (9B)',
   exp: 'Exports (6A)',
   nil: 'Nil, exempt and non-GST (8)',
+  at: 'Advances received (11A)',
+  atadj: 'Advances now invoiced (11B)',
   hsn: 'HSN summary (12)',
   docs: 'Documents issued (13)',
   eco: 'Sales through online shops (14)',
@@ -41,7 +43,8 @@ export const CHECK_TITLE: Record<ReadinessCode, string> = {
   pos_other_territory: 'Place of supply is Other Territory',
   shop_gstin_missing: 'Online shop without its GSTIN (left out of Table 14)',
   shop_number_missing: 'Online shop sale without an invoice number (not in Table 13)',
-  advances_not_reported: 'Advances received (Table 11) are not reported',
+  advances_not_reported: 'Receipt not matched to an invoice (is it an advance for services?)',
+  advance_not_used: 'Advance not taken off the invoice it paid for',
 };
 
 export interface WorkingPaperInput {
@@ -91,7 +94,7 @@ export function buildWorkingPaperSheets(input: WorkingPaperInput): TemplateSheet
     rows: [
       ...working.sections.map((s) => ({ cells: [SECTION_TITLE[s.section], String(s.documentCount), s.invoiceValue, s.taxable, s.igst, s.cgst, s.sgst, s.cess] as (string | null)[] })),
       {
-        cells: ['Net outward tax (credit notes deducted)', null, null, working.totals.taxable, working.totals.igst, working.totals.cgst, working.totals.sgst, working.totals.cess],
+        cells: ['Net outward tax (credit notes and advances now invoiced deducted)', null, null, working.totals.taxable, working.totals.igst, working.totals.cgst, working.totals.sgst, working.totals.cess],
         bold: true,
         topBorder: true,
       },
@@ -158,6 +161,15 @@ export function buildWorkingPaperSheets(input: WorkingPaperInput): TemplateSheet
       preamble: [...heading.slice(0, 2), SECTION_TITLE.nil],
       columns: [text('Supply type', 24), money('Nil rated'), money('Exempt'), money('Non-GST')],
       rows: rows.nil.map((r) => ({ cells: [r.supplyType, r.nilRated, r.exempt, r.nonGst] })),
+    });
+  }
+  for (const table of ['at', 'atadj'] as const) {
+    if (rows[table].length === 0) continue;
+    sheets.push({
+      name: SECTION_TITLE[table].replace(/ \(.*/, ''),
+      preamble: [...heading.slice(0, 2), SECTION_TITLE[table]],
+      columns: [text('Place of supply', 24), text('Supply'), num('Rate %'), money('Advance without tax'), money('IGST'), money('CGST'), money('SGST / UTGST'), money('Cess')],
+      rows: rows[table].map((r) => ({ cells: [posText(r.placeOfSupply), r.supplyType === 'INTER' ? 'Inter-State' : 'Intra-State', r.rate, r.taxable, r.igst, r.cgst, r.sgst, r.cess] })),
     });
   }
   if (rows.hsn.length > 0) {

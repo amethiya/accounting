@@ -52,6 +52,8 @@ export const LEDGER_DEFAULT_KEYS = [
   { key: 'tds_interest', groupKey: 'indirect_expenses', name: 'Interest and Late Fees on TDS/TCS' },
   // T-5502: tax customers held back before paying us, claimed in the company's own return. T-5503: small balances written off.
   { key: 'tds_receivable', groupKey: 'loans_advances_asset', name: 'TDS Receivable', onDemand: true },
+  // T-6704: GST paid on money received before the invoice, until the invoice takes it over.
+  { key: 'gst_on_advances', groupKey: 'loans_advances_asset', name: 'GST on Advances Received', onDemand: true },
   { key: 'discount_allowed', groupKey: 'indirect_expenses', name: 'Discount Allowed', onDemand: true },
   { key: 'discount_received', groupKey: 'indirect_income', name: 'Discount Received', onDemand: true },
   // Payroll
@@ -69,6 +71,17 @@ export const LEDGER_DEFAULT_KEYS = [
   { key: 'fx_realised', groupKey: 'indirect_income', name: 'Exchange Gain and Loss', onDemand: true },
   { key: 'fx_unrealised', groupKey: 'indirect_income', name: 'Unrealised Exchange Gain and Loss', onDemand: true },
   { key: 'fx_bank_charges', groupKey: 'indirect_expenses', name: 'Bank Charges', onDemand: true },
+  // Shares
+  { key: 'shares_investment', groupKey: 'investments', name: 'Investment in Shares', onDemand: true },
+  { key: 'shares_trading', groupKey: 'current_assets', name: 'Shares Held for Trading', onDemand: true },
+  { key: 'shares_gain_short', groupKey: 'indirect_income', name: 'Short-term Gain on Shares', onDemand: true },
+  { key: 'shares_gain_long', groupKey: 'indirect_income', name: 'Long-term Gain on Shares', onDemand: true },
+  { key: 'shares_trading_result', groupKey: 'direct_income', name: 'Share Trading Profit and Loss', onDemand: true },
+  { key: 'shares_intraday_result', groupKey: 'direct_income', name: 'Intraday Share Profit and Loss', onDemand: true },
+  { key: 'shares_stt', groupKey: 'indirect_expenses', name: 'Securities Transaction Tax', onDemand: true },
+  { key: 'dividend_income', groupKey: 'indirect_income', name: 'Dividend Income', onDemand: true },
+  // Market yard: goods sold for others, between the buyer's bill and the seller's bill.
+  { key: 'yard_goods', groupKey: 'current_liabilities', name: 'Market Yard Goods', onDemand: true },
 ] as const satisfies readonly LedgerDefaultDef[];
 
 export type LedgerDefaultKey = (typeof LEDGER_DEFAULT_KEYS)[number]['key'];

@@ -67,7 +67,7 @@ export interface LotResult {
 /** Goods past their date must not reach a customer or go into a product. Sending them back or writing them off is fine. */
 const REFUSES_EXPIRED: ReadonlySet<StockMovementKind> = new Set<StockMovementKind>(['sale_out', 'challan_out', 'production_out']);
 /** These screens have no place to choose a serial number, so stock may leave without one and be settled on the Batches page. */
-const MAY_SKIP_SERIALS: ReadonlySet<StockMovementKind> = new Set<StockMovementKind>(['production_out']);
+const MAY_SKIP_SERIALS: ReadonlySet<StockMovementKind> = new Set<StockMovementKind>(['production_out', 'packing_out']);
 /** A customer can only bring back a lot we once had. */
 const NEEDS_KNOWN_LOT: ReadonlySet<StockMovementKind> = new Set<StockMovementKind>(['sales_return_in']);
 

@@ -1,6 +1,6 @@
 import type { AiBill } from '@books/shared';
 
-import { newSalesLine, trimDecimal } from './form.js';
+import { newSalesLine, salesItemOption, trimDecimal } from './form.js';
 import type { SalesCustomerOption, SalesLineState } from './form.js';
 import { getMaster } from '../../../shared/api/masters.js';
 
@@ -23,7 +23,7 @@ export async function salesSuggestion(bill: AiBill): Promise<SalesSuggestion> {
         return {
           ...newSalesLine(),
           readAs: line.text,
-          item: item && { id: item.id, name: item.name, code: item.code, unit: item.unit, itemType: item.itemType, hsnCode: item.hsnCode, taxRateId: item.taxRateId, saleRate: known },
+          item: item && { ...salesItemOption(item), saleRate: known },
           hsnCode: line.hsnCode || (item?.hsnCode ?? ''),
           quantity: line.quantity,
           // No price was said: the item's usual one, which the person sees and can change.

@@ -75,13 +75,15 @@ export const salesRegisterRow = z.object({
   igst: money,
   cess: money,
   roundOff: money,
+  /** T-6707: TCS collected on the invoice, inside its total. */
+  tcs: money,
   total: money,
   status: docStatusView,
   voucherId: uuid.nullable(),
 });
 export type SalesRegisterRow = z.infer<typeof salesRegisterRow>;
 
-export const salesRegisterTotals = gstTotals.extend({ roundOff: money, total: money });
+export const salesRegisterTotals = gstTotals.extend({ roundOff: money, tcs: money, total: money });
 export type SalesRegisterTotals = z.infer<typeof salesRegisterTotals>;
 
 export const salesRegisterGroup = z.object({ key: z.string(), label: z.string(), totals: salesRegisterTotals });

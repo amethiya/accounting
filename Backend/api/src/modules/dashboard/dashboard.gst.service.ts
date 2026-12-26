@@ -29,15 +29,25 @@ const sum = (h: Gstr3bHeads) => ({
   total: new Decimal(h.igst).plus(h.cgst).plus(h.sgst).plus(h.cess).toFixed(2),
 });
 
+function gstCtxOf(ctx: DashboardCtx): GstCtx {
+  return { client: ctx.client, companyId: ctx.companyId, actor: { userId: ctx.actor.userId, ip: ctx.actor.ip ?? '', requestId: ctx.actor.requestId ?? '' } };
+}
+
+/** T-6709: the last day of the GSTR-3B being filed now; null when it is filed, or the company has no GSTIN. */
+export async function gstReturnDue(ctx: DashboardCtx): Promise<string | null> {
+  const profile = await tenancyService.getCompanyTaxProfile(ctx.client, ctx.companyId);
+  if (!profile.gstin || !profile.stateCode) return null;
+  const gstCtx = gstCtxOf(ctx);
+  const { returnFrequency } = await gstSettings.readSettings(gstCtx);
+  const period = await gstPeriods.getPeriod(gstCtx, 'gstr3b', periodToFile(todayInKolkata(), returnFrequency));
+  return period.status === 'filed' ? null : period.due.date;
+}
+
 export async function businessGst(ctx: DashboardCtx): Promise<BusinessGstSnapshotView> {
   const profile = await tenancyService.getCompanyTaxProfile(ctx.client, ctx.companyId);
   if (!profile.gstin || !profile.stateCode) return { registered: false };
 
-  const gstCtx: GstCtx = {
-    client: ctx.client,
-    companyId: ctx.companyId,
-    actor: { userId: ctx.actor.userId, ip: ctx.actor.ip ?? '', requestId: ctx.actor.requestId ?? '' },
-  };
+  const gstCtx = gstCtxOf(ctx);
   const frequency = (await gstSettings.readSettings(gstCtx)).returnFrequency;
   const period = periodToFile(todayInKolkata(), frequency);
   const [working, gstr1, gstr3bPeriod] = await Promise.all([

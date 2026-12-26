@@ -38,6 +38,12 @@ import type {
 } from "../../../entities/banking-document/index.js";
 import { UnmatchedNotice } from "../../../entities/banking-on-account/index.js";
 import {
+  askedFor,
+  narrationProps,
+  useEntryRules,
+  usePrintAfterSave,
+} from "../../../entities/company-settings/index.js";
+import {
   useFetchReviewStatus,
   useReviewerName,
 } from "../../../entities/review-item/index.js";
@@ -56,6 +62,7 @@ import {
 } from "../../../shared/api/banking.js";
 import type { BankingKind, BankingWrite } from "../../../shared/api/banking.js";
 import { ApiError } from "../../../shared/api/client.js";
+import { fetchBankingPdf } from "../../../shared/api/printing.js";
 import { useKeyboardShortcuts } from "../../../shared/hooks/useKeyboardShortcuts.js";
 import { usePermission } from "../../../shared/hooks/usePermission.js";
 import {
@@ -168,6 +175,8 @@ function ReceiptPaymentEntry({
 }: BankingDocumentEntryProps) {
   const reviewer = mode === "reviewer";
   const isReceipt = kind === "receipts";
+  const rules = useEntryRules(isReceipt ? "receipt" : "payment", !reviewer);
+  const printAfterSave = usePrintAfterSave(isReceipt ? "receipt" : "payment", "banking.print", !reviewer);
   const { t } = useBankingTranslation();
   const fieldError = useFieldErrorText();
   const baseId = useId();
@@ -466,6 +475,7 @@ function ReceiptPaymentEntry({
           number: result.document.number ?? "",
         }),
       });
+    printAfterSave(() => fetchBankingPdf(result.document.id));
     onDone(result.document, "posted", { warnings: result.warnings });
   }
 
@@ -917,7 +927,7 @@ function ReceiptPaymentEntry({
 
       <SectionCard title={t("banking:entry.section.notes")}>
         <div className="grid gap-x-4 gap-y-4 md:grid-cols-2">
-          <Field label={t("banking:entry.reference")} id={`${baseId}-ref`}>
+          <Field label={askedFor(t("banking:entry.reference"), rules.referenceRequired)} id={`${baseId}-ref`}>
             <Input
               id={`${baseId}-ref`}
               value={draft.reference}
@@ -927,8 +937,9 @@ function ReceiptPaymentEntry({
               onChange={(e) => patch({ reference: e.target.value })}
             />
           </Field>
-          <Field label={t("banking:entry.narration")} id={`${baseId}-narr`}>
+          <Field label={askedFor(t("banking:entry.narration"), rules.narrationRequired)} id={`${baseId}-narr`}>
             <Textarea
+              {...narrationProps(rules)}
               id={`${baseId}-narr`}
               value={draft.narration}
               maxLength={1000}

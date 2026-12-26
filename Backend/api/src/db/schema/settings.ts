@@ -35,6 +35,7 @@ export const companySettings = pgTable('company_settings', {
   printWatermarkPendingReview: boolean('print_watermark_pending_review').notNull().default(false),
   upiId: text('upi_id'),
   printDesign: jsonb('print_design'),
+  entryRules: jsonb('entry_rules').notNull(),
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
   updatedBy: uuid('updated_by').references(() => users.id),
 });

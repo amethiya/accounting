@@ -13,7 +13,7 @@ export async function listTdsDocuments(client: PoolClient, companyId: string, fi
   const byId = 'id' in filter;
   const { rows } = await client.query<TdsDocumentRecord>(
     `SELECT d.id, d.number, d.date::text AS date, d.customer_id AS party_id,
-            (d.grand_total - COALESCE((SELECT SUM(n.grand_total) FROM sales_documents n
+            (d.grand_total - d.tcs_amount - COALESCE((SELECT SUM(n.grand_total) FROM sales_documents n
                WHERE n.company_id = d.company_id AND n.original_invoice_id = d.id AND n.doc_type = 'credit_note' AND n.status = 'posted'), 0))::text AS amount
        FROM sales_documents d
       WHERE d.company_id = $1 AND d.doc_type = 'sales_invoice' AND d.status = 'posted'

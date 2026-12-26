@@ -1,10 +1,13 @@
 import {
   balanceSheetQuery,
   cashFlowQuery,
+  fundFlowQuery,
   profitAndLossQuery,
   type BalanceSheetResponse,
   type CashFlowResponse,
   type CashFlowRow,
+  type FundFlowLine,
+  type FundFlowResponse,
   type ProfitAndLossResponse,
   type ReportCell,
   type ReportTable,
@@ -18,6 +21,7 @@ import { defineReport, registerReport } from './reports.registry.js';
 import type { ReportCtx } from './reports.types.js';
 import { formatDate } from '../../lib/format.js';
 import * as accountingCashFlow from '../accounting/accounting.cash-flow.service.js';
+import * as accountingFundFlow from '../accounting/accounting.fund-flow.service.js';
 import * as accountingReports from '../accounting/accounting.reports.service.js';
 
 /**
@@ -202,6 +206,65 @@ registerReport(
           ...stockFootnotes(data.meta.warnings),
           ...(data.meta.warnings.some((w) => w.code === 'REPORTS_CASH_FLOW_UNCLASSIFIED_GROUP') ? ['footnote.cashFlowUnclassified'] : []),
         ],
+      };
+    },
+  }),
+);
+
+// ------------------------------------------------------------------ T-6701 fund flow
+
+const FUND_COLUMNS: ReportTableColumn[] = [
+  { key: 'name', labelKey: 'col.particulars', kind: 'text' },
+  { key: 'opening', labelKey: 'col.openingBalance', kind: 'signed_money' },
+  { key: 'closing', labelKey: 'col.closingBalance', kind: 'signed_money' },
+  { key: 'a0', labelKey: 'col.amount', kind: 'signed_money' },
+];
+
+registerReport(
+  defineReport({
+    key: 'fund_flow',
+    params: fundFlowQuery,
+    run: (ctx, params) => accountingFundFlow.fundFlow(acct(ctx), params),
+    toTable: async (_ctx, data: FundFlowResponse, params): Promise<ReportTable> => {
+      const nameOf = (l: Pick<FundFlowLine, 'name' | 'labelKey'>): ReportCell => (l.labelKey ? label(`fund.${l.labelKey}`) : l.name);
+      const lines = (rows: FundFlowLine[]): ReportTableRow[] => rows.map((r) => ({ kind: 'data', depth: 1, cells: { name: nameOf(r), a0: r.amount } }));
+      const side = (key: 'asset' | 'liability'): ReportTableRow[] =>
+        data.workingCapital.rows
+          .filter((r) => r.side === key)
+          .map((r) => ({ kind: 'data', depth: 1, cells: { name: nameOf(r), opening: r.opening, closing: r.closing, a0: r.change } }));
+      return {
+        titleKey: 'title.fund_flow',
+        subtitle: {
+          range: { from: params.dateFrom, to: params.dateTo },
+          filters: [
+            { labelKey: 'filter.financialYear', value: data.range.fyLabel },
+            ...(params.showZero ? [{ labelKey: 'filter.showZero', valueKey: 'value.shown' }] : []),
+          ],
+        },
+        orientation: 'landscape',
+        columns: FUND_COLUMNS,
+        rows: [
+          heading('section.fundsFromOperations'),
+          ...lines(data.operations.rows),
+          totalRow('subtotal', 'fund.funds', [data.operations.total]),
+          heading('section.sources'),
+          ...lines(data.sources.rows),
+          totalRow('subtotal', 'row.sourcesTotal', [data.sources.total]),
+          heading('section.applications'),
+          ...lines(data.applications.rows),
+          totalRow('subtotal', 'row.applicationsTotal', [data.applications.total]),
+          totalRow('total', 'row.fundsNet', [data.net]),
+          heading('section.currentAssets'),
+          ...side('asset'),
+          heading('section.currentLiabilities'),
+          ...side('liability'),
+          {
+            kind: 'total',
+            depth: 0,
+            cells: { name: label('row.workingCapital'), opening: data.workingCapital.opening, closing: data.workingCapital.closing, a0: data.workingCapital.change },
+          },
+        ],
+        footnoteKeys: ['footnote.fundFlow', ...stockFootnotes(data.meta.warnings)],
       };
     },
   }),

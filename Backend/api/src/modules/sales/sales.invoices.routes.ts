@@ -1,13 +1,19 @@
 import {
   copyInvoiceBody,
   createInvoiceBody,
+  customerStanding,
+  customerStandingQuery,
   invoiceListQuery,
+  priceHistoryQuery,
+  priceHistoryResponse,
   salesDefaultsView,
   salesDocumentDetail,
   salesExpectedVersionBody,
   salesIdParams,
   salesInvoiceListResponse,
   salesPostBody,
+  salesTcsOptions,
+  salesTcsOptionsQuery,
   salesVoidBody,
   salesWriteResponse,
   setInvoiceAgentBody,
@@ -15,10 +21,11 @@ import {
 } from '@books/shared';
 import { z } from 'zod';
 
-import { companyGuard, makeSalesDocumentController } from './sales.documents.controller.js';
+import { companyGuard, makeSalesDocumentController, salesCtxOf } from './sales.documents.controller.js';
 import * as invoiceController from './sales.invoices.controller.js';
 import { INVOICE_SPEC } from './sales.invoices.service.js';
 import './sales.guards.js';
+import { invoiceTcs } from './sales.tcs.js';
 import type { FastifyPluginAsyncZod } from '../../common/http.js';
 
 /**
@@ -38,6 +45,21 @@ export const salesInvoicesRoutes: FastifyPluginAsyncZod = async (app) => {
     '/sales/defaults',
     { config: { requiredPermission: 'sales.view' }, preValidation, schema: { tags, response: { 200: salesDefaultsView } } },
     invoiceController.defaults,
+  );
+  app.get(
+    '/sales/price-history',
+    { config: { requiredPermission: 'sales.view' }, preValidation, schema: { tags, querystring: priceHistoryQuery, response: { 200: priceHistoryResponse } } },
+    invoiceController.priceHistory,
+  );
+  app.get(
+    '/sales/customer-standing',
+    { config: { requiredPermission: 'sales.view' }, preValidation, schema: { tags, querystring: customerStandingQuery, response: { 200: customerStanding } } },
+    invoiceController.customerStanding,
+  );
+  app.get(
+    '/sales/tcs-options',
+    { config: { requiredPermission: 'sales.view' }, preValidation, schema: { tags, querystring: salesTcsOptionsQuery, response: { 200: salesTcsOptions } } },
+    async (request) => ({ items: await invoiceTcs().options(await salesCtxOf(request), request.query) }),
   );
   app.get(
     '/sales/invoices',

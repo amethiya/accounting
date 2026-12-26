@@ -6,6 +6,7 @@ import type { TFunction } from 'i18next';
 import { amountInWords } from '../../../lib/amount-in-words.js';
 import { formatAmount, formatDate, formatPercent, formatQuantity, formatRate, formatRupees } from '../../../lib/format.js';
 import type { DocumentBrand } from '../../branding/branding.service.js';
+import { signatureBlock, type SignatureBlock, type SignatureLook } from '../../printing/printing.signature.js';
 import type { ScanToPay } from '../sales.scan-to-pay.js';
 
 /**
@@ -37,6 +38,8 @@ export interface PdfModelInput {
   brand: DocumentBrand;
   locale: string;
   copy: CopyKind;
+  /** T-6510: the company's signature, if it has one. */
+  signing?: SignatureLook;
 }
 
 export interface PdfParty {
@@ -57,7 +60,9 @@ export interface PdfLine {
   lotsText?: string | null;
   hsn: string;
   quantity: string;
+  free: string | null;
   unit: string;
+  holds: string | null;
   rate: string;
   discount: string;
   taxable: string;
@@ -110,7 +115,9 @@ export interface PdfModel {
   terms: string | null;
   bank: Array<{ label: string; value: string }> | null;
   scanToPay: { qr: string; amount: string; upiId: string } | null;
-  signature: { forCompany: string; label: string } | null;
+  signature: SignatureBlock | null;
+  /** Numbered and neither a draft, with the reviewer nor cancelled. */
+  issued: boolean;
   footer: string | null;
 }
 
@@ -229,7 +236,10 @@ export function buildPdfModel(input: PdfModelInput): PdfModel {
       lotsText: lotsText(t, l.lots ?? []),
       hsn: l.hsnCode ?? '',
       quantity: isQuantity && l.quantity !== null ? formatQuantity(l.quantity) : '',
+      free: isZero(l.freeQuantity ?? '0') ? null : t('table.free', { quantity: formatQuantity(l.freeQuantity ?? '0') }),
       unit: isQuantity ? l.item.unit : '',
+      // What one of a second unit holds, so the reader can count the pieces.
+      holds: isQuantity && l.stockUnit && l.stockUnit !== l.item.unit ? `${formatQuantity(l.unitFactor ?? '1')} ${l.stockUnit}` : null,
       rate: isQuantity && l.rate !== null ? formatRate(l.rate) : '',
       discount: isZero(l.discountAmount) ? '' : formatAmount(l.discountAmount),
       taxable: formatAmount(l.taxableAmount),
@@ -255,6 +265,7 @@ export function buildPdfModel(input: PdfModelInput): PdfModel {
   }
   if (showCess) row(t('totals.cess'), formatRupees(detail.totals.cessTotal));
   if (!isZero(detail.totals.roundOff)) row(t('totals.roundOff'), formatRupees(detail.totals.roundOff));
+  if (detail.tcs) row(t('totals.tcs', { rate: formatPercent(detail.tcs.rate) }), formatRupees(detail.tcs.amount));
   row(t('totals.grandTotal'), formatRupees(detail.totals.grandTotal), true);
 
   const breakup: PdfBreakupRow[] = detail.breakup.map((b) => {
@@ -275,6 +286,10 @@ export function buildPdfModel(input: PdfModelInput): PdfModel {
     ? { name: detail.shipTo.name, addressLines: splitLines(detail.shipTo.address), stateText: stateText(detail.shipTo.stateCode) }
     : null;
 
+  const watermark = watermarkOf(input);
+  // With the reviewer it is not final either, whether or not the company prints a mark for that.
+  const issued = detail.number !== null && detail.status !== 'voided' && detail.review?.state !== 'submitted' && detail.review?.state !== 'returned';
+
   return {
     t,
     locale: input.locale,
@@ -285,7 +300,7 @@ export function buildPdfModel(input: PdfModelInput): PdfModel {
     title: t(TITLE_KEY[detail.docType]),
     titleNote: detail.docType === 'proforma_invoice' ? t('proformaNote') : null,
     copyLabel: COPY_TYPES.includes(detail.docType) ? t(`copy.${input.copy}`) : null,
-    watermark: watermarkOf(input),
+    watermark,
     paper: print.paperSize === 'a5' ? 'A5' : 'A4',
     logoDataUri: print.showLogo ? input.logoDataUri : null,
     supplier: supplierOf(input.profile, detail.supplier, design),
@@ -323,8 +338,9 @@ export function buildPdfModel(input: PdfModelInput): PdfModel {
         : null,
     scanToPay: input.scanToPay ? { qr: input.scanToPay.qr, amount: formatRupees(input.scanToPay.amount), upiId: input.scanToPay.upiId } : null,
     signature: print.showSignature
-      ? { forCompany: t('signature.for', { company: input.profile.legalName ?? input.profile.name }), label: print.signatoryLabel ?? t('signature.authorised') }
+      ? signatureBlock({ t, company: input.profile.legalName ?? input.profile.name, label: print.signatoryLabel, signing: input.signing, issued })
       : null,
+    issued,
     footer: print.footer,
   };
 }

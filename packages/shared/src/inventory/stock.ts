@@ -21,6 +21,13 @@ export const stockSummaryQuery = z.object({
     .enum(['true', 'false'])
     .optional()
     .transform((v) => v === 'true'),
+  /** Items holding more than their maximum. */
+  overOnly: z
+    .enum(['true', 'false'])
+    .optional()
+    .transform((v) => v === 'true'),
+  groupId: z.string().uuid().optional(),
+  categoryId: z.string().uuid().optional(),
   page: z.coerce.number().int().min(1).default(1),
   pageSize: z.coerce.number().int().min(1).max(200).default(50),
   sort: z.enum(['name', 'code', 'quantity', 'value']).default('name'),
@@ -36,6 +43,8 @@ export const stockRow = z.object({
   quantity: z.string(),
   reorderLevel: z.string(),
   belowReorder: z.boolean(),
+  maxStock: z.string().nullable().optional(),
+  aboveMaximum: z.boolean().optional(),
   unitCost: nullableMoney,
   value: nullableMoney,
   costMissing: z.boolean().nullable(),
@@ -47,7 +56,7 @@ export const stockSummaryResponse = z.object({
   page: z.number().int(),
   pageSize: z.number().int(),
   total: z.number().int(),
-  totals: z.object({ itemCount: z.number().int(), lowStockCount: z.number().int(), totalValue: nullableMoney }),
+  totals: z.object({ itemCount: z.number().int(), lowStockCount: z.number().int(), overStockCount: z.number().int().optional(), totalValue: nullableMoney }),
   asOf: isoDateString,
   valuesVisible: z.boolean(),
   method: valuationMethod,
@@ -157,6 +166,28 @@ export const setValuationMethodBody = z.object({ method: valuationMethod }).stri
 export type SetValuationMethodBody = z.infer<typeof setValuationMethodBody>;
 export const valuationMethodParams = z.object({ financialYearId: z.string().uuid() });
 
+// T-6606: a value method for one item. Without one the item follows the company.
+export const itemValuationMethods = z.object({
+  item: z.object({ id: z.string().uuid(), name: z.string() }),
+  years: z.array(
+    z.object({
+      financialYearId: z.string().uuid(),
+      label: z.string(),
+      /** The one in force for the item. */
+      method: valuationMethod,
+      /** The item's own, or null while it follows the company. */
+      own: valuationMethod.nullable(),
+      companyMethod: valuationMethod,
+      changeable: z.boolean(),
+      lockedReason: z.enum(['has_movements', 'period_locked']).nullable(),
+    }),
+  ),
+});
+export type ItemValuationMethods = z.infer<typeof itemValuationMethods>;
+export const setItemValuationMethodBody = z.object({ method: valuationMethod.nullable() }).strict();
+export type SetItemValuationMethodBody = z.infer<typeof setItemValuationMethodBody>;
+export const itemValuationMethodParams = itemLedgerParams.extend({ financialYearId: z.string().uuid() });
+
 
 // ----------------------------------------------------------------- T-1708 report reads
 
@@ -178,6 +209,8 @@ export const stockValuationRow = z.object({
   unitCost: z.string(),
   value: z.string(),
   costMissing: z.boolean(),
+  /** Set when the item has a value method of its own. */
+  ownMethod: valuationMethod.optional(),
 });
 export type StockValuationRow = z.infer<typeof stockValuationRow>;
 
@@ -215,3 +248,56 @@ export const lowStockResponse = z.object({
   total: z.number().int(),
 });
 export type LowStockResponse = z.infer<typeof lowStockResponse>;
+
+/**
+ * T-6702: how quickly each item goes out. Quantities only. `outward` is what was sold or sent out and not returned, plus
+ * what production used; transfers between godowns and stock corrections are not counted.
+ */
+export const STOCK_SPEEDS = ['fast', 'normal', 'slow', 'not_moving'] as const;
+export const stockSpeed = z.enum(STOCK_SPEEDS);
+export type StockSpeed = z.infer<typeof stockSpeed>;
+
+const daysParam = (fallback: number) => z.coerce.number().int().min(1).max(3650).default(fallback);
+export const stockSpeedQuery = z
+  .object({
+    dateFrom: isoDateString,
+    dateTo: isoDateString,
+    speed: stockSpeed.optional(),
+    search: z.string().trim().min(1).optional(),
+    /** Stock that lasts no longer than this many days is fast. */
+    fastDays: daysParam(30),
+    /** Stock that lasts longer than this many days is slow. */
+    slowDays: daysParam(90),
+  })
+  .refine((q) => q.slowDays >= q.fastDays, { path: ['slowDays'], message: VALIDATION_CODES.TOO_SMALL });
+export type StockSpeedQuery = z.infer<typeof stockSpeedQuery>;
+
+export const stockSpeedRow = z.object({
+  itemId: z.string().uuid(),
+  itemName: z.string(),
+  unit: z.string(),
+  opening: z.string(),
+  inward: z.string(),
+  outward: z.string(),
+  closing: z.string(),
+  /** Average outward a day over the period. */
+  perDay: z.string(),
+  /** Whole days the closing stock lasts at that pace; null when nothing went out. */
+  daysLeft: z.number().int().nullable(),
+  lastOutOn: z.string().nullable(),
+  speed: stockSpeed,
+});
+export type StockSpeedRow = z.infer<typeof stockSpeedRow>;
+
+export const stockSpeedResponse = z.object({
+  meta: reportMeta,
+  dateFrom: isoDateString,
+  dateTo: isoDateString,
+  days: z.number().int(),
+  fastDays: z.number().int(),
+  slowDays: z.number().int(),
+  rows: z.array(stockSpeedRow),
+  counts: z.object({ fast: z.number().int(), normal: z.number().int(), slow: z.number().int(), not_moving: z.number().int() }),
+  total: z.number().int(),
+});
+export type StockSpeedResponse = z.infer<typeof stockSpeedResponse>;

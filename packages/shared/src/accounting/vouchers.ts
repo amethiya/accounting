@@ -222,6 +222,8 @@ export const voucherDetailView = voucherSummaryView.extend({
   /** Not source-owned, not reversed, draft or posted, and the date is not locked. */
   editable: z.boolean(),
   ownerModule: z.string().nullable(),
+  /** T-6506: closed by the auditor's password. */
+  audited: z.boolean(),
 });
 export type VoucherDetailView = z.infer<typeof voucherDetailView>;
 

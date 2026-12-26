@@ -6,6 +6,7 @@ import { useFieldArray, useForm, useWatch } from 'react-hook-form';
 import { EntryGrid } from './EntryGrid.js';
 import { ShortcutSheet } from './ShortcutSheet.js';
 import { TotalsBar } from './TotalsBar.js';
+import { askedFor, narrationProps, useEntryRules, usePrintAfterSave } from '../../../entities/company-settings/index.js';
 import { useCostCentreOptions } from '../../../entities/cost-centre/index.js';
 import type { LedgerOption } from '../../../entities/ledger/index.js';
 import { buildLedgerGroupIndex, useAllLedgerGroups } from '../../../entities/ledger-group/index.js';
@@ -22,6 +23,7 @@ import { useCreateVoucher } from '../../../features/create-voucher/index.js';
 import { EditReasonDialog, useUpdateVoucher } from '../../../features/edit-voucher/index.js';
 import { PostVoucherDialog, usePostDraft } from '../../../features/post-voucher/index.js';
 import { SubmitForReviewDialog, useNewEntryIntent, useSubmitForReview } from '../../../features/submit-for-review/index.js';
+import { fetchVoucherPdf } from '../../../shared/api/printing.js';
 import { usePermission } from '../../../shared/hooks/usePermission.js';
 import { enumLabel, i18n, translateApiError, useFieldErrorText, useReviewTranslation } from '../../../shared/i18n/index.js';
 import { todayIso } from '../../../shared/lib/dates.js';
@@ -80,6 +82,10 @@ export interface VoucherEntryProps {
   companyId?: string | undefined;
   /** Create mode only: starting values from another screen (T-4214), instead of a blank entry. */
   prefill?: JournalPrefill | undefined;
+  /** Create mode only: the entry is a memo (T-6504). It is handed to the page and never becomes a voucher here. */
+  onSaveMemo?: ((body: BuiltEntry['body']) => Promise<void>) | undefined;
+  /** After `onSaveMemo`: the page leaves the form. */
+  onSaved?: (() => void) | undefined;
 }
 
 const COLUMN_BY_SUFFIX: CellColumn[] = ['ledger', 'debit', 'credit', 'narration'];
@@ -110,8 +116,10 @@ function ruleText(rule: string): string | null {
  * save a draft; only `accounting.approve` holders see "Save and post" (behind a confirmation).
  * Editing a posted voucher asks for a reason. Server problems land on the grid cell they name.
  */
-function VoucherEntryForm({ mode, type, onTypeChange, voucher, onDone, onCancel, onReload, role = 'author', companyId, prefill }: VoucherEntryProps) {
+function VoucherEntryForm({ mode, type, onTypeChange, voucher, onDone, onCancel, onReload, role = 'author', companyId, prefill, onSaveMemo, onSaved }: VoucherEntryProps) {
   const reviewer = role === 'reviewer';
+  const rules = useEntryRules('manual_voucher', !reviewer);
+  const printAfterSave = usePrintAfterSave('manual_voucher', 'accounting.print', !reviewer);
   const { t } = useReviewTranslation();
   const fieldError = useFieldErrorText();
   const baseId = useId();
@@ -130,7 +138,9 @@ function VoucherEntryForm({ mode, type, onTypeChange, voucher, onDone, onCancel,
   // Under review (no edit mode) the form is read-only; while the answer loads it stays editable and the server decides.
   const reviewAllowsEdit = !editingDraft || caps === undefined || caps.editMode !== null;
   const intent =
-    mode === 'create'
+    onSaveMemo
+      ? 'draft'
+      : mode === 'create'
       ? newIntent
       : !editingDraft || !caps
         ? 'draft'
@@ -143,7 +153,7 @@ function VoucherEntryForm({ mode, type, onTypeChange, voucher, onDone, onCancel,
   const draftAllowed = reviewer
     ? mode === 'edit' && voucher?.status === 'draft'
     : mode === 'create'
-      ? canCreate
+      ? canCreate || (Boolean(onSaveMemo) && canEdit)
       : voucher?.status === 'draft' && canEdit && reviewAllowsEdit;
   const postAllowed = !reviewer && draftAllowed && canApprove && intent === 'post';
   const submitAllowed = !reviewer && draftAllowed && intent === 'submit';
@@ -320,7 +330,10 @@ function VoucherEntryForm({ mode, type, onTypeChange, voucher, onDone, onCancel,
     if (!built) return;
     setBusy(true);
     try {
-      if (mode === 'create') {
+      if (onSaveMemo) {
+        await onSaveMemo(built.body);
+        onSaved?.();
+      } else if (mode === 'create') {
         const result = await create.mutateAsync({ ...built.body, type: type as 'journal', post: false });
         onDone(result, 'draft');
       } else if (voucher) {
@@ -342,12 +355,14 @@ function VoucherEntryForm({ mode, type, onTypeChange, voucher, onDone, onCancel,
     try {
       if (mode === 'create') {
         const result = await create.mutateAsync({ ...built.body, type: type as 'journal', post: true });
+        printAfterSave(() => fetchVoucherPdf(result.id));
         onDone(result, 'posted');
       } else if (voucher) {
         // A draft: save the edits, then post that version.
         const saved = await update.mutateAsync({ id: voucher.id, body: { ...built.body, expectedVersion: version.current } });
         version.current = saved.version;
         const posted = await postDraft.mutateAsync({ id: voucher.id, expectedVersion: saved.version });
+        printAfterSave(() => fetchVoucherPdf(posted.id));
         onDone(posted, 'posted');
       }
     } catch (error) {
@@ -570,14 +585,14 @@ function VoucherEntryForm({ mode, type, onTypeChange, voucher, onDone, onCancel,
                 className="tabular-nums text-text-muted"
               />
             </FormField>
-            <FormField label={t('accounting:entry.field.reference')} id={`${baseId}-h-reference`} error={fieldError(errors.reference) ?? ''}>
+            <FormField label={askedFor(t('accounting:entry.field.reference'), rules.referenceRequired)} id={`${baseId}-h-reference`} error={fieldError(errors.reference) ?? ''}>
               <Input maxLength={100} disabled={headerDisabled} autoComplete="off" {...register('reference')} />
             </FormField>
             <FormField label={t('accounting:entry.field.referenceDate')} id={`${baseId}-h-referenceDate`} error={fieldError(errors.referenceDate) ?? ''}>
               <Input type="date" disabled={headerDisabled} {...register('referenceDate')} />
             </FormField>
-            <FormField label={t('accounting:entry.field.narration')} id={`${baseId}-h-narration`} error={fieldError(errors.narration) ?? ''} className="md:col-span-2 lg:col-span-4">
-              <Input maxLength={1000} disabled={headerDisabled} autoComplete="off" {...register('narration')} />
+            <FormField label={askedFor(t('accounting:entry.field.narration'), rules.narrationRequired)} id={`${baseId}-h-narration`} error={fieldError(errors.narration) ?? ''} className="md:col-span-2 lg:col-span-4">
+              <Input {...narrationProps(rules)} maxLength={1000} disabled={headerDisabled} autoComplete="off" {...register('narration')} />
             </FormField>
           </FormGrid>
         </section>
@@ -626,7 +641,7 @@ function VoucherEntryForm({ mode, type, onTypeChange, voucher, onDone, onCancel,
                   {draftAllowed ? (
                     <SaveTip action="draft">
 <Button type="button" variant={postAllowed || submitAllowed ? 'outline' : 'primary'} loading={busy && !postOpen} disabled={!canSubmit} onClick={() => void saveDraft()}>
-                      {reviewer ? t('review:reviewScreen.edit.save') : t('accounting:entry.action.saveDraft')}
+                      {onSaveMemo ? t('accounting:memo.save') : reviewer ? t('review:reviewScreen.edit.save') : t('accounting:entry.action.saveDraft')}
                     </Button>
 </SaveTip>
                   ) : null}

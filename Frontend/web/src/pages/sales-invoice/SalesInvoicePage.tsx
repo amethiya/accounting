@@ -10,6 +10,7 @@ import {
   DocumentNumber,
   DocumentSummaryCard,
   INVOICES_PATH,
+  EwayBillLink,
   PackingListLink,
   SalesIssuesBanner,
   SALES_SEGMENT_TYPES,
@@ -44,6 +45,7 @@ import {
   Button,
   Can,
   DescriptionList,
+FreeGoods,
   FadeIn,
   LotList,
   MoreActions,
@@ -203,6 +205,7 @@ function ViewInvoice({ id }: { id: string }) {
         actions={
           <div className="flex flex-wrap items-center gap-2">
             <RecordHistoryButton entityType="sales_document" entityId={doc.id} hasReviewPanel={Boolean(reviewItem)} />
+            <EwayBillLink doc={doc} />
             <PackingListLink doc={doc} />
             <PrintSalesDocument type="sales_invoice" doc={doc} />
             <ShareSalesDocument doc={doc} />
@@ -536,7 +539,7 @@ function Details({ doc }: { doc: SalesDocumentDetail }) {
                     <LotList lots={line.lots} />
                   </td>
                   <td className="px-3 py-2 tabular-nums">{line.hsnCode ?? dash}</td>
-                  <td className="px-3 py-2 text-right tabular-nums">{line.quantity ? `${formatQuantity(line.quantity)} ${line.item.unit}` : dash}</td>
+                  <td className="px-3 py-2 text-right tabular-nums">{line.quantity ? `${formatQuantity(line.quantity)} ${line.item.unit}` : dash}<FreeGoods line={line} /></td>
                   <td className="px-3 py-2 text-right tabular-nums">{line.rate ? formatRate(line.rate) : dash}</td>
                   <td className="px-3 py-2 text-right tabular-nums">
                     {line.discount ? (line.discount.kind === 'percent' ? formatPercent(line.discount.value) : formatMoney(line.discountAmount)) : dash}
@@ -580,7 +583,7 @@ function Details({ doc }: { doc: SalesDocumentDetail }) {
         ) : (
           <div aria-hidden="true" className="hidden lg:block" />
         )}
-        <SalesTotalsPanel totals={doc.totals} regime={doc.taxRegime} stateHalfLabel={doc.stateHalfLabel} breakup={doc.breakup} />
+        <SalesTotalsPanel totals={doc.totals} regime={doc.taxRegime} stateHalfLabel={doc.stateHalfLabel} breakup={doc.breakup} tcs={doc.tcs} />
       </div>
     </div>
   );

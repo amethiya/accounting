@@ -3,14 +3,20 @@ import {
   REVIEW_DOCUMENT_TYPES,
   findCompanyFeature,
   findReviewDocumentType,
+  ENTRY_RULE_TYPES,
+  resolveEntryRules,
   type DocumentDefaultsResponse,
   type DocumentDefaultsView,
+  type EntryRuleKey,
+  type EntryRuleType,
+  type EntryRules,
   type FeatureView,
   DEFAULT_PRINT_DESIGN,
   printDesign,
   type PrintDesign,
   type PrintView,
   type PutDocumentDefaultsBody,
+  type PutEntryRulesBody,
   type PutFeaturesBody,
   type PutGeneralBody,
   type PutPrintBody,
@@ -176,6 +182,11 @@ export async function getDocumentDefaults(client: PoolClient, companyId: string)
   return documentDefaultsOf(client, companyId, await loadSettings(client, companyId));
 }
 
+/** The company's own rules for one kind of entry (T-6502). */
+export async function getEntryRules(client: PoolClient, companyId: string, type: EntryRuleType): Promise<EntryRules> {
+  return resolveEntryRules((await loadSettings(client, companyId)).entryRules)[type];
+}
+
 export async function getPrintSettings(client: PoolClient, companyId: string): Promise<PrintView> {
   return printOf(client, companyId, await loadSettings(client, companyId));
 }
@@ -214,6 +225,7 @@ async function viewOf(client: PoolClient, companyId: string, s?: SettingsRow): P
     version: settings.version,
     general: { defaultLocale: settings.defaultLocale as SettingsView['general']['defaultLocale'] },
     documentDefaults,
+    entryRules: resolveEntryRules(settings.entryRules),
     print,
     review: {
       policy: settings.reviewPolicy,
@@ -237,6 +249,7 @@ export async function getDocumentDefaultsView(ctx: SettingsCtx): Promise<Documen
     version: s.version,
     defaultLocale: s.defaultLocale as DocumentDefaultsResponse['defaultLocale'],
     documentDefaults: await documentDefaultsOf(ctx.client, ctx.companyId, s),
+    entryRules: resolveEntryRules(s.entryRules),
     features: featuresOf(await repo.listToggles(ctx.client, ctx.companyId)),
     watermarkPendingReview: s.printWatermarkPendingReview,
   };
@@ -307,6 +320,25 @@ export async function putDocumentDefaults(ctx: SettingsCtx, body: PutDocumentDef
     },
     version: before.version + 1,
   });
+  return viewOf(ctx.client, ctx.companyId);
+}
+
+/** Only the kinds sent are changed. A rule that does not belong to a kind is refused, so nobody relies on one that does nothing. */
+export async function putEntryRules(ctx: SettingsCtx, body: PutEntryRulesBody): Promise<SettingsView> {
+  const before = await lockAndCheck(ctx, body.expectedVersion);
+  const current = resolveEntryRules(before.entryRules);
+  const next = { ...current };
+  const changes: Array<{ documentType: string; rule: string }> = [];
+  for (const [type, rules] of Object.entries(body.rules) as Array<[EntryRuleType, Partial<EntryRules>]>) {
+    for (const rule of Object.keys(rules) as EntryRuleKey[]) {
+      if (!(ENTRY_RULE_TYPES[type] as readonly EntryRuleKey[]).includes(rule)) throw badField(`rules.${type}.${rule}`, 'INVALID');
+      if (rules[rule] !== undefined && rules[rule] !== current[type][rule]) changes.push({ documentType: type, rule });
+    }
+    next[type] = { ...current[type], ...rules };
+  }
+  await repo.updateEntryRules(ctx.client, ctx.companyId, ctx.actor.userId, next);
+  // The narration text is the company's own words, so the log says which rule changed, not what was typed.
+  await audit(ctx, AUDIT_ACTIONS.SETTINGS_ENTRY_RULES_CHANGED, { changes, version: before.version + 1 });
   return viewOf(ctx.client, ctx.companyId);
 }
 

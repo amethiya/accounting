@@ -78,6 +78,7 @@ export const ledgers = pgTable(
     openingDrCr: drCr('opening_dr_cr').notNull().default('dr'),
     /** T-1705: an expense ledger whose charge needs no cash (depreciation); the cash flow adds it back. */
     isNonCashExpense: boolean('is_non_cash_expense').notNull().default(false),
+    alias: text('alias'),
   },
   (table) => [
     uniqueIndex('ledgers_company_name_key').on(table.companyId, sql`lower(${table.name})`),
@@ -154,6 +155,13 @@ export const parties = pgTable(
     creditDays: integer('credit_days'),
     /** T-1301 D10: optional credit limit (Q-ACC-08 A). Masters stores it; sales warns with it, never blocks. */
     creditLimit: numeric('credit_limit', { precision: 18, scale: 2 }),
+    alias: text('alias'),
+    uin: text('uin'),
+    cin: text('cin'),
+    udyamNumber: text('udyam_number'),
+    bankName: text('bank_name'),
+    bankAccountNumber: text('bank_account_number'),
+    bankIfsc: text('bank_ifsc'),
     /** The 1:1 control-ledger link is one-directional (here only) so the two can never disagree. */
     ledgerId: uuid('ledger_id').references(() => ledgers.id, { onDelete: 'restrict' }),
   },
@@ -204,6 +212,18 @@ export const items = pgTable(
     /** `none`, `batch` or `serial`: how the units of this item are told apart in stock. */
     tracking: text('tracking').notNull().default('none'),
     tracksExpiry: boolean('tracks_expiry').notNull().default(false),
+    // T-6601 to T-6604; `0160_item_details.sql` is the source of truth, checks and the unique barcode indexes included.
+    alias: text('alias'),
+    barcode: text('barcode'),
+    description: text('description'),
+    groupId: uuid('group_id'),
+    categoryId: uuid('category_id'),
+    maxStock: numeric('max_stock', { precision: 18, scale: 4 }).notNull().default('0'),
+    altUnit: text('alt_unit'),
+    altUnitFactor: numeric('alt_unit_factor', { precision: 18, scale: 6 }),
+    altBarcode: text('alt_barcode'),
+    schemeBuyQuantity: numeric('scheme_buy_quantity', { precision: 18, scale: 4 }),
+    schemeFreeQuantity: numeric('scheme_free_quantity', { precision: 18, scale: 4 }),
   },
   (table) => [
     uniqueIndex('items_company_name_key').on(table.companyId, sql`lower(${table.name})`),

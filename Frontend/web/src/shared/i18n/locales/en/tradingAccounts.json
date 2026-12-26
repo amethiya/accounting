@@ -1,0 +1,81 @@
+{
+  "page": {
+    "title": "Trading accounts by line of business",
+    "description": "A trading account of its own for each line of business, so you see where the gross profit comes from."
+  },
+  "tab": {
+    "report": "Trading accounts",
+    "lines": "Lines of business",
+    "items": "Items",
+    "ledgers": "Accounts"
+  },
+  "line": {
+    "what": "Lines of business",
+    "name": "Name",
+    "one": "Line of business",
+    "items": "Items",
+    "ledgers": "Accounts",
+    "status": "Status",
+    "active": "In use",
+    "inactive": "Not in use",
+    "add": "Add line",
+    "edit": "Edit",
+    "emptyTitle": "No lines of business yet",
+    "emptyBody": "Add one for each part of the business, such as Garments and Footwear. Then give items and accounts to it."
+  },
+  "section": {
+    "purchases": "Purchases",
+    "directExpenses": "Direct expenses",
+    "sales": "Sales",
+    "directIncome": "Direct income"
+  },
+  "row": {
+    "openingStock": "Opening stock",
+    "purchases": "Purchases",
+    "directExpenses": "Direct expenses",
+    "sales": "Sales",
+    "directIncome": "Direct income",
+    "closingStock": "Closing stock",
+    "grossProfit": "Gross profit or loss",
+    "percent": "Gross profit on sales"
+  },
+  "report": {
+    "particulars": "Particulars",
+    "none": "Not assigned",
+    "total": "Total",
+    "hint": "The total is the same as the gross profit in your profit and loss account. \"Not assigned\" holds what you have not given to a line yet.",
+    "noLines": "Add your lines of business first. Until then everything is in one column.",
+    "costMissing_one": "{{count}} item has stock without a cost, so its stock value is zero here.",
+    "costMissing_other": "{{count}} items have stock without a cost, so their stock value is zero here."
+  },
+  "assign": {
+    "to": "Give to",
+    "action": "Give {{count}} selected",
+    "pick": "Choose a line",
+    "takeOff": "No line (take off)",
+    "done": "Saved",
+    "show": "Show",
+    "all": "All",
+    "none": "Not assigned yet",
+    "selectRow": "Select {{name}}",
+    "selectAll": "Select every row on this page",
+    "itemsHint": "Sales, purchases and stock of an item go to its line.",
+    "ledgersHint": "Give an account to a line only when all of it belongs there, such as freight for one shop. Leave shared sales and purchase accounts alone: they are split by the items on each bill."
+  },
+  "item": {
+    "what": "Items",
+    "search": "Search by name or code",
+    "name": "Item",
+    "code": "Code",
+    "type": "Type",
+    "goods": "Goods",
+    "service": "Service",
+    "empty": "No items found"
+  },
+  "ledger": {
+    "what": "Accounts",
+    "name": "Account",
+    "section": "Part of the trading account",
+    "empty": "No trading accounts in your books yet"
+  }
+}

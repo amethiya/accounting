@@ -104,6 +104,11 @@ export const salesDocuments = pgTable('sales_documents', {
   recurringOccurrence: date('recurring_occurrence'),
   copiedFromId: uuid('copied_from_id'),
   voucherId: uuid('voucher_id'),
+  /** T-6707: TCS on the invoice, inside `grand_total` (`0173_invoice_tcs.sql`). */
+  tcsSectionCode: text('tcs_section_code'),
+  tcsRate: numeric('tcs_rate', { precision: 7, scale: 4 }),
+  tcsBase: money('tcs_base'),
+  tcsAmount: money('tcs_amount').notNull().default('0'),
   agentId: uuid('agent_id'),
   agentCommissionPercent: rate('agent_commission_percent'),
   idempotencyKey: text('idempotency_key'),
@@ -135,6 +140,9 @@ export const salesDocumentLines = pgTable('sales_document_lines', {
   unit: text('unit').notNull(),
   godownId: uuid('godown_id'),
   quantity: rate('quantity'),
+  /** T-6602, T-6603: how much of the item's own unit one unit of the line holds, and goods given free with it. */
+  unitFactor: numeric('unit_factor', { precision: 18, scale: 6 }).notNull().default('1'),
+  freeQuantity: rate('free_quantity').notNull().default('0'),
   rate: rate('rate'),
   discountKind: salesDiscountKind('discount_kind'),
   discountValue: rate('discount_value'),

@@ -227,6 +227,8 @@
     "manufacturing": "Manufacturing",
     "shop_billing": "Shop billing",
     "foreign_currency": "Foreign currency",
+    "shares": "Shares",
+    "market_yard": "Market yard",
     "team": "Team and access",
     "settings": "Settings"
   }

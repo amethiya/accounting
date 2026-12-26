@@ -168,6 +168,21 @@ export async function countUnknownLogin(email: string, windowSeconds: number): P
   return count;
 }
 
+// ------------------------------------------------------------ audit password (T-6506)
+
+const auditTriesKey = (companyId: string): string => `audit-password:${companyId}`;
+
+/** Counts one try of a company's audit password. Kept outside the database, so a refused request still counts. */
+export async function countAuditPasswordTry(companyId: string, windowSeconds: number): Promise<number> {
+  const count = await sessionRedis.incr(auditTriesKey(companyId));
+  if (count === 1) await sessionRedis.expire(auditTriesKey(companyId), windowSeconds);
+  return count;
+}
+
+export async function clearAuditPasswordTries(companyId: string): Promise<void> {
+  await sessionRedis.del(auditTriesKey(companyId));
+}
+
 // ------------------------------------------------------------ password reset
 
 const resetKey = (token: string): string => `password-reset:${hashToken(token)}`;

@@ -14,8 +14,12 @@ export const ledgerResponse = z.object({
   openingDrCr: drCr,
   /** T-1705: expense ledger whose charge is non-cash (cash flow adds it back). */
   isNonCashExpense: z.boolean(),
+  /** A short name, searched like the name. */
+  alias: z.string().nullable(),
 });
 export type LedgerResponse = z.infer<typeof ledgerResponse>;
+
+const ledgerAlias = z.string().trim().min(1).max(60);
 
 export const createLedgerBody = z.object({
   name: z.string().trim().min(1),
@@ -24,6 +28,7 @@ export const createLedgerBody = z.object({
   openingBalance: unsignedMoneyString.optional(),
   openingDrCr: drCr.optional(),
   isNonCashExpense: z.boolean().optional(),
+  alias: ledgerAlias.optional(),
 });
 export type CreateLedgerBody = z.infer<typeof createLedgerBody>;
 
@@ -45,6 +50,7 @@ export const updateLedgerBody = z
     openingBalance: unsignedMoneyString.optional(),
     openingDrCr: drCr.optional(),
     isNonCashExpense: z.boolean().optional(),
+    alias: ledgerAlias.nullable().optional(),
   })
   .strict();
 export type UpdateLedgerBody = z.infer<typeof updateLedgerBody>;

@@ -164,7 +164,16 @@
       "batches": "Batches and serial numbers",
       "jobWork": "Job work",
       "importDocuments": "Sales and purchases from Excel",
-      "onlineSales": "Online shop sales"
+      "onlineSales": "Online shop sales",
+      "gstAdvances": "Advances",
+      "ewayBills": "E-way bills",
+      "shares": "Shares",
+      "marketYard": "Market yard",
+      "tradingAccounts": "Trading by line of business",
+      "itemGroups": "Item groups",
+      "stockCounts": "Stock counting",
+      "barcodes": "Barcode labels",
+      "packing": "Packing material"
     },
     "followUpsDue_one": "{{count}} follow-up due",
     "followUpsDue_other": "{{count}} follow-ups due",
@@ -250,7 +259,8 @@
       "approvals": "Approval rules",
       "billing": "Plan and billing",
       "refer": "Refer and earn",
-      "roles": "Roles"
+      "roles": "Roles",
+      "entryRules": "Entry rules"
     },
     "description": "Everything about how your company is set up.",
     "desc": {
@@ -268,7 +278,8 @@
       "approvals": "Who must approve, by amount",
       "billing": "Your plan, what you use and your bills",
       "refer": "Your code, and money off your bills",
-      "roles": "What each role lets people do"
+      "roles": "What each role lets people do",
+      "entryRules": "Required fields, warnings and automatic narration"
     }
   },
   "crumb": {

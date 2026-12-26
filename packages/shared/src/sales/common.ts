@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 import { isoDateString, quantityString, unitCostString } from '../inventory/kinds.js';
+import { lineUnitInputs, lineUnitViews } from '../inventory/line-units.js';
 import { lotPicks, lotPickView } from '../inventory/lots.js';
 import { listQuery } from '../pagination.js';
 import { reviewHeadView, reviewState } from '../review/engine.js';
@@ -79,6 +80,7 @@ export const salesLineInput = z
     /** Overrides the item's HSN/SAC (4 to 8 digits). */
     hsnCode: hsnCodeShape.nullish(),
     quantity: quantityString,
+    ...lineUnitInputs,
     rate: unitCostString,
     discount: salesDiscountInput.nullish(),
     /** Overrides the item's GST rate: another active `tax_rates` row. */
@@ -152,6 +154,8 @@ export const salesIdParams = z.object({ id: z.string().uuid() });
 /** Warnings never block drafts, posting or issuing (Q-INV-05 A, Q-ACC-08 A), except a conversion that exceeds its remaining quantity at submit, post or issue. */
 export const SALES_WARNING_CODES = [
   'SALES_CREDIT_LIMIT_EXCEEDED',
+  'ENTRY_CUSTOMER_OVERDUE',
+  'ENTRY_PRICE_CHANGED',
   'SALES_GSTIN_STATE_MISMATCH',
   'SALES_QUOTATION_EXPIRED',
   'SALES_CONVERSION_EXCEEDS_REMAINING',
@@ -163,6 +167,7 @@ export const SALES_WARNING_CODES = [
 
 /**
  * Params per warning: SALES_CREDIT_LIMIT_EXCEEDED { limit, outstanding, total };
+ * ENTRY_CUSTOMER_OVERDUE { count, amount, since }; ENTRY_PRICE_CHANGED { lineNo };
  * SALES_GSTIN_STATE_MISMATCH { gstinState, stateCode }; SALES_QUOTATION_EXPIRED { validUntil };
  * SALES_CONVERSION_EXCEEDS_REMAINING { lineNo, remaining }; STOCK_GOES_NEGATIVE and DATE_IN_FUTURE
  * keep the T-1201 params.
@@ -260,6 +265,7 @@ export const salesDocumentLineView = z.object({
   cessAmount: amount,
   lineTotal: amount,
   lots: z.array(lotPickView).optional(),
+  ...lineUnitViews,
   source: z.object({ documentId: z.string().uuid(), docType: salesDocType, number: z.string().nullable(), lineId: z.string().uuid() }).nullable(),
   fulfilledQuantity: z.string().nullable(),
   creditedQuantity: z.string().nullable(),
@@ -279,6 +285,10 @@ export const salesTotalsView = z.object({
   grandTotal: amount,
 });
 export type SalesTotalsView = z.infer<typeof salesTotalsView>;
+
+/** T-6707: TCS on the invoice, already inside `grandTotal`. */
+export const salesTcsView = z.object({ sectionCode: z.string(), rate: z.string(), base: amount, amount });
+export type SalesTcsView = z.infer<typeof salesTcsView>;
 
 export const salesBreakupRow = z.object({
   taxRate: z.string(),
@@ -310,6 +320,7 @@ export const salesDocumentDetail = salesDocumentSummary.extend({
   validUntil: z.string().nullable(),
   lines: z.array(salesDocumentLineView),
   totals: salesTotalsView,
+  tcs: salesTcsView.nullish(),
   breakup: z.array(salesBreakupRow),
   issues: salesIssues,
   links: z.object({

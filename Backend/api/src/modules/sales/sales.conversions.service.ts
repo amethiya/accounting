@@ -7,6 +7,8 @@ import {
   type SalesDocType,
   type SalesIssue,
   type SalesLineInput,
+  freeShare,
+  stockQuantityOf,
 } from '@books/shared';
 import { Decimal } from 'decimal.js';
 
@@ -91,6 +93,10 @@ export async function convert(ctx: SalesCtx, body: ConversionBody): Promise<{ id
   for (const { request, header } of sources) {
     const own = sourceLines.get(header.id)!;
     const picks: Array<{ line: repo.LineRow; quantity: Decimal }> = [];
+    const freeFor = (line: repo.LineRow, quantity: Decimal): string => {
+      const left = remaining.get(line.id);
+      return freeShare({ quantity: line.quantity ?? '1', freeQuantity: line.freeQuantity }, quantity, { quantity: left?.quantity ?? 0, free: left?.free ?? 0 });
+    };
     if (request.lines) {
       request.lines.forEach((r, i) => {
         const line = own.find((l) => l.id === r.lineId);
@@ -103,7 +109,7 @@ export async function convert(ctx: SalesCtx, body: ConversionBody): Promise<{ id
         if (line.quantity !== null && left && left.gt(ZERO)) picks.push({ line, quantity: left });
       }
     }
-    for (const { line, quantity } of picks) lines.push(lineFor(line, quantity, targetType));
+    for (const { line, quantity } of picks) lines.push(lineFor(line, quantity, freeFor(line, quantity), targetType));
   }
   if (lines.length === 0) throw new AppError('SALES_CONVERSION_SOURCE_INVALID', { documentId: first.id });
 
@@ -133,7 +139,7 @@ export async function convert(ctx: SalesCtx, body: ConversionBody): Promise<{ id
 }
 
 /** One target line from a source line: the source's rate, discount and tax rate at the given quantity. */
-function lineFor(line: repo.LineRow, quantity: Decimal, targetType: ConversionTargetType): SalesLineInput {
+function lineFor(line: repo.LineRow, quantity: Decimal, freeQuantity: string, targetType: ConversionTargetType): SalesLineInput {
   let discount: SalesLineInput['discount'] = null;
   if (line.discountKind && line.discountValue !== null) {
     // An amount discount belongs to the whole source quantity: take its share for a part quantity.
@@ -143,13 +149,15 @@ function lineFor(line: repo.LineRow, quantity: Decimal, targetType: ConversionTa
         : new Decimal(line.discountValue);
     discount = { kind: line.discountKind, value: value.toFixed(4) };
   }
-  const lots = carryLots(line.lots, quantity);
+  const lots = carryLots(line.lots, stockQuantityOf({ quantity: quantity.toFixed(4), freeQuantity, unitFactor: line.unitFactor }));
   return {
     itemId: line.itemId,
     ...(lots.length > 0 ? { lots } : {}),
     description: line.description,
     hsnCode: line.hsnCode,
     quantity: quantity.toFixed(4),
+    unit: line.unit,
+    freeQuantity,
     rate: line.rate ?? '0',
     discount,
     taxRateId: line.taxRateId,

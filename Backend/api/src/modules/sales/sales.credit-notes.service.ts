@@ -2,9 +2,11 @@ import {
   SALES_SERIES_KEY,
   computeCreditLine,
   computeCreditTotals,
+  narrationFor,
   nudgeToTarget,
   remainingGrossOf,
   splitGrossAcrossLines,
+  stockQuantityOf,
   type CreateCreditNoteBody,
   type CreditNoteBody,
   type CreditNoteKind,
@@ -19,7 +21,7 @@ import { Decimal } from 'decimal.js';
 import * as creditRepo from './sales.credit-notes.repository.js';
 import * as repo from './sales.documents.repository.js';
 import * as core from './sales.documents.service.js';
-import { lockSourceDocuments } from './sales.links.js';
+import { lockSourceDocuments, remainingForSourceLines } from './sales.links.js';
 import type { SalesCtx, SalesTypeSpec } from './sales.types.js';
 import { AppError } from '../../common/errors.js';
 import * as accountingService from '../accounting/accounting.service.js';
@@ -27,6 +29,7 @@ import { registerVoucherSource } from '../accounting/accounting.service.js';
 import * as inventoryService from '../inventory/inventory.service.js';
 import { registerStockSource } from '../inventory/inventory.service.js';
 import * as reviewService from '../review/review.service.js';
+import * as settingsService from '../settings/settings.service.js';
 
 /**
  * T-1305: credit notes (sales returns and value adjustments). Always against ONE posted invoice
@@ -73,6 +76,7 @@ async function validateCreditNote(ctx: SalesCtx, headerArg: unknown, mode: 'draf
   const lines = await repo.listLines(ctx.client, ctx.companyId, header.id);
   const invoiceLines = new Map((await repo.listLines(ctx.client, ctx.companyId, invoice.id)).map((l) => [l.id, l]));
   const credited = await creditRepo.creditedByInvoiceLine(ctx.client, ctx.companyId, [...invoiceLines.keys()], header.id);
+  const freeLeft = await remainingForSourceLines(ctx.client, ctx.companyId, [...invoiceLines.keys()], { excludeDocumentId: header.id });
   // Several lines of this note may take from one invoice line: they share what is left.
   const taken = new Map<string, { quantity: Decimal; taxable: Decimal }>();
   for (const line of lines) {
@@ -89,6 +93,12 @@ async function validateCreditNote(ctx: SalesCtx, headerArg: unknown, mode: 'draf
         overCredit.push({ code: 'SALES_CREDIT_NOTE_EXCEEDS_INVOICE', params: { lineNo: line.lineNo, remaining: Decimal.max(left, 0).toFixed() }, lineNo: line.lineNo });
       }
     }
+    // T-6603: no more free goods come back than went out.
+    const free = freeLeft.get(line.sourceLineId)?.free ?? ZERO;
+    if (new Decimal(line.freeQuantity).gt(free) && !overCredit.some((i) => i.lineNo === line.lineNo)) {
+      overCredit.push({ code: 'SALES_CREDIT_NOTE_EXCEEDS_INVOICE', params: { lineNo: line.lineNo, remaining: Decimal.max(free, 0).toFixed() }, lineNo: line.lineNo });
+    }
+    freeLeft.set(line.sourceLineId, { quantity: null, taxable: ZERO, free: free.minus(line.freeQuantity) });
     const leftTaxable = new Decimal(source.taxableAmount).minus(before.taxable).minus(already.taxable);
     if (new Decimal(line.taxableAmount).gt(leftTaxable) && !overCredit.some((i) => i.lineNo === line.lineNo)) {
       overCredit.push({ code: 'SALES_CREDIT_NOTE_EXCEEDS_INVOICE', params: { lineNo: line.lineNo, remaining: Decimal.max(leftTaxable, 0).toFixed(2) }, lineNo: line.lineNo });
@@ -157,7 +167,7 @@ async function prepare(
 
   const lots =
     body.kind === 'return'
-      ? await inventoryService.cleanLots(ctx, body.lines.map((l) => ({ itemId: byId.get(l.sourceLineId)?.itemId ?? '', quantity: l.quantity ?? null, lots: l.lots })))
+      ? await inventoryService.cleanLots(ctx, body.lines.map((l) => ({ itemId: byId.get(l.sourceLineId)?.itemId ?? '', quantity: stockQuantityOf({ quantity: l.quantity ?? null, freeQuantity: l.freeQuantity, unitFactor: byId.get(l.sourceLineId)?.unitFactor }).toFixed(4), lots: l.lots })))
       : [];
 
   const taxCtx = { supplierStateCode: invoice.supplierStateCode, placeOfSupply: invoice.placeOfSupply, pricesIncludeTax: invoice.pricesIncludeTax };
@@ -213,6 +223,8 @@ async function prepare(
       description: input.description?.length ? input.description : source.description,
       hsnCode: source.hsnCode,
       unit: source.unit,
+      unitFactor: source.unitFactor,
+      freeQuantity: isReturn ? fixed4(input.freeQuantity ?? '0') : '0',
       godownId,
       quantity: isReturn ? fixed4(input.quantity!) : null,
       rate: isReturn ? source.rate : null,
@@ -260,7 +272,7 @@ async function prepare(
     godownId: defaultGodown?.id ?? null,
     customerReference: null,
     customerReferenceDate: null,
-    notes: body.notes || null,
+    notes: narrationFor(await settingsService.getEntryRules(ctx.client, ctx.companyId, 'credit_note'), body.notes, { party: invoice.customerName, reference: invoice.number, date: body.date }),
     terms: null,
     creditNoteKind: body.kind,
     originalInvoiceId: invoice.id,
@@ -342,6 +354,7 @@ export async function createFromInvoice(ctx: SalesCtx, invoiceId: string, body: 
 
   const lines: CreditNoteBody['lines'] = [];
   if (body.kind === 'return') {
+    const freeLeft = await remainingForSourceLines(ctx.client, ctx.companyId, invoiceLines.map((l) => l.id));
     const credited = await creditRepo.creditedByInvoiceLine(ctx.client, ctx.companyId, invoiceLines.map((l) => l.id));
     const challan = await creditRepo.challanGodowns(ctx.client, ctx.companyId, invoiceLines.map((l) => l.id));
     const candidates = invoiceLines.map((l) => ({ line: l, godownId: l.godownId ?? challan.get(l.id) ?? null }));
@@ -354,8 +367,9 @@ export async function createFromInvoice(ctx: SalesCtx, invoiceId: string, body: 
       const g = godownId ? godowns.get(godownId) : undefined;
       // A godown that is no longer usable falls back to the default one at posting, so the click never fails on it.
       const usable = env.inventoryEnabled && line.itemType === 'goods' && g && g.status === 'active' && (env.multiGodown || g.isDefault);
-      const lots = inventoryService.carryLots(line.lots, left);
-      lines.push({ sourceLineId: line.id, quantity: left.toFixed(4), ...(usable ? { godownId } : {}), ...(lots.length > 0 ? { lots } : {}) });
+      const free = Decimal.max(freeLeft.get(line.id)?.free ?? 0, 0).toFixed(4);
+      const lots = inventoryService.carryLots(line.lots, stockQuantityOf({ quantity: left.toFixed(4), freeQuantity: free, unitFactor: line.unitFactor }));
+      lines.push({ sourceLineId: line.id, quantity: left.toFixed(4), freeQuantity: free, ...(usable ? { godownId } : {}), ...(lots.length > 0 ? { lots } : {}) });
     }
     if (lines.length === 0) throw new AppError('SALES_CREDIT_NOTE_EXCEEDS_INVOICE', { lineNo: 0, remaining: '0' });
   }

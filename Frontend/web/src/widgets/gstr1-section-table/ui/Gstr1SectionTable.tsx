@@ -23,7 +23,7 @@ export interface Gstr1SectionTableProps {
 const noop = () => undefined;
 
 /**
- * One table for all ten GSTR-1 sections, each with its own column set (T-1912 D3). Presentational: the page owns the query,
+ * One table for all twelve GSTR-1 sections, each with its own column set (T-1912 D3). Presentational: the page owns the query,
  * the paging and the search. Money is formatted from the server's decimal strings; totals come from the server or `sumMoney`.
  */
 export function Gstr1SectionTable({ data, loading, periodLabel, hsnSplit = 'all', hsnPrefix = '' }: Gstr1SectionTableProps) {
@@ -67,6 +67,17 @@ export function Gstr1SectionTable({ data, loading, periodLabel, hsnSplit = 'all'
           data={data.rows}
           getRowId={(r) => r.documentId}
           {...(data.rows.length > 0 ? { totals: { label: t('gst:gstr1.totals.section'), cells: totalCells(data.totals, true) } } : {})}
+        />
+      );
+    case 'at':
+    case 'atadj':
+      return (
+        <DataTable
+          {...common}
+          columns={b2csColumns(t)}
+          data={data.rows}
+          getRowId={(r) => `${r.placeOfSupply}|${r.supplyType}|${r.rate}`}
+          {...(data.rows.length > 0 ? { totals: { label: t('gst:gstr1.totals.section'), cells: totalCells(data.totals, false) } } : {})}
         />
       );
     case 'b2cs':

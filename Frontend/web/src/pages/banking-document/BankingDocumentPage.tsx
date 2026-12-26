@@ -41,12 +41,15 @@ import {
 import { BounceChequeDialog } from "../../features/bounce-cheque/index.js";
 import { DiscardBankingAction } from "../../features/discard-banking-document/index.js";
 import { PostBankingAction } from "../../features/post-banking-document/index.js";
+import { PrintChequeAction } from "../../features/print-cheque/index.js";
+import { PrintPdfMenu } from "../../features/print-pdf/index.js";
 import { ReallocateBankingAction } from "../../features/reallocate-banking-document/index.js";
 import { SettleRemainingNotice } from "../../features/settle-balance/index.js";
 import { useSubmitForReview } from "../../features/submit-for-review/index.js";
 import { VoidBankingAction } from "../../features/void-banking-document/index.js";
 import type { BankingKind } from "../../shared/api/banking.js";
 import { ApiError } from "../../shared/api/client.js";
+import { fetchBankingPdf } from "../../shared/api/printing.js";
 import { usePermission } from "../../shared/hooks/usePermission.js";
 import {
   enumLabel,
@@ -111,6 +114,9 @@ const BACK_CLASS =
   "inline-flex items-center gap-1 text-sm font-medium text-primary underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 const TABLE = "w-full border-collapse text-sm";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** A cheque can be written for a payment that stands or is about to. */
+const draftOrPosted = (doc: BankingDocumentDetail): boolean => doc.status === "draft" || doc.status === "posted";
 
 interface ArrivalState {
   warnings?: BankingIssue[] | undefined;
@@ -334,6 +340,8 @@ function ViewDocument({ kind, id }: { kind: BankingKind; id: string }) {
           }
           actions={
             <div className="flex flex-wrap items-center gap-2">
+              <PrintPdfMenu permission="banking.print" doc={doc} load={(options) => fetchBankingPdf(doc.id, options)} />
+              {doc.cheque && kind !== "receipts" && draftOrPosted(doc) && !isUnderReview(doc.review) ? <PrintChequeAction documentId={doc.id} /> : null}
               <RecordHistoryButton entityType="banking_document" entityId={doc.id} hasReviewPanel={Boolean(reviewItem)} />
               <Actions
                 kind={kind}

@@ -1,4 +1,5 @@
 import {
+  priceHistoryResponse,
   createDebitNoteResponse,
   purchaseAttachmentListResponse,
   purchaseAttachmentResponse,
@@ -9,6 +10,7 @@ import {
   purchaseWriteResponse,
 } from '@books/shared';
 import type {
+  PriceHistoryResponse,
   BillBody,
   BillListQuery,
   DebitNoteBody,
@@ -72,6 +74,12 @@ export type PurchaseSegmentType = keyof typeof PURCHASE_SEGMENT;
 
 const docPath = (type: PurchaseSegmentType, id?: string, action?: string): string =>
   `/purchase/${PURCHASE_SEGMENT[type]}${id ? `/${encodeURIComponent(id)}` : ''}${action ? `/${action}` : ''}`;
+
+/** What the item sold for or cost before: the newest bill to this party, and the latest bills of everyone (T-6503). */
+export async function getPurchasePriceHistory(itemId: string, partyId: string | null, signal?: AbortSignal, companyId?: string): Promise<PriceHistoryResponse> {
+  const raw = await apiFetch<unknown>(`/purchase/price-history?itemId=${itemId}${partyId ? `&partyId=${partyId}` : ''}`, { signal, ...forCompany(companyId) });
+  return checked(priceHistoryResponse, raw, 'GET /purchase/price-history');
+}
 
 export async function getPurchaseDefaults(signal?: AbortSignal, companyId?: string): Promise<PurchaseDefaultsView> {
   const raw = await apiFetch<unknown>('/purchase/defaults', { signal, ...forCompany(companyId) });
@@ -240,11 +248,11 @@ export function fetchPurchaseAttachmentContent(documentId: string, attachmentId:
   return apiFetch<BlobDownload>(path, { responseType: 'blob', signal: options.signal, ...forCompany(options.companyId) });
 }
 
-export type PurchasePdfType = 'purchase_order' | 'debit_note';
+export type PurchasePdfType = 'purchase_order' | 'purchase_bill' | 'debit_note';
 
 /**
- * The PDF of a purchase order or debit note (T-1407 #1-#2). Needs the bearer token and company header, so it is fetched
- * as a blob. `download` asks for an attachment; its Content-Disposition filename is on the result. Bills do not print.
+ * The PDF of a purchase order, bill or debit note (T-1407, T-6508). Needs the bearer token and company header, so it is fetched
+ * as a blob. `download` asks for an attachment; its Content-Disposition filename is on the result.
  */
 export function fetchPurchasePdf(type: PurchasePdfType, id: string, options: { download?: boolean; signal?: AbortSignal; companyId?: string } = {}): Promise<BlobDownload> {
   const path = `${docPath(type, id, 'pdf')}${options.download ? '?download=1' : ''}`;
@@ -258,6 +266,7 @@ export function fetchPurchasePdf(type: PurchasePdfType, id: string, options: { d
 export const purchaseKeys = {
   all: ['purchase'] as const,
   company: (companyKey: string) => ['purchase', companyKey] as const,
+  prices: (companyKey: string, itemId: string, partyId: string) => ['purchase', companyKey, 'price-history', itemId, partyId] as const,
   defaults: (companyKey: string) => ['purchase', companyKey, 'defaults'] as const,
   list: (companyKey: string, type: string, params: object) => ['purchase', companyKey, type, 'list', params] as const,
   detail: (companyKey: string, type: string, id: string) => ['purchase', companyKey, type, 'detail', id] as const,

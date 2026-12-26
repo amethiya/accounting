@@ -6,7 +6,7 @@ import { HTTP_STATUS } from '../../../common/http.js';
 import { purchaseCtxOf } from '../purchase.documents.controller.js';
 
 /** T-1407: HTTP translation. The document type comes from the route, never the client; the company from the session. */
-export function makePurchasePdfHandler(docType: Extract<PurchaseDocType, 'purchase_order' | 'debit_note'>) {
+export function makePurchasePdfHandler(docType: Extract<PurchaseDocType, 'purchase_order' | 'purchase_bill' | 'debit_note'>) {
   return async function handler(request: FastifyRequest, reply: FastifyReply): Promise<void> {
     const ctx = await purchaseCtxOf(request);
     const { id } = request.params as { id: string };

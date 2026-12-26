@@ -4,6 +4,7 @@ import {
   INDIAN_STATES,
   PARTY_STATES,
   PLACE_OF_SUPPLY_CODES,
+  narrationFor,
   stateKindOf,
   type ExpenseBody,
   type ExpenseCategoryOption,
@@ -33,6 +34,7 @@ import {
 } from './expenses.posting.js';
 import type { ExpensesCtx } from './expenses.types.js';
 import { AUDIT_ACTIONS } from '../../common/audit-contract.js';
+import { checkRequired } from '../../common/entry-rules.js';
 import { AppError } from '../../common/errors.js';
 import * as accountingService from '../accounting/accounting.service.js';
 import { recordOn } from '../audit/audit.service.js';
@@ -280,7 +282,7 @@ export async function prepare(ctx: ExpensesCtx, body: ExpenseSaveBody, env: Envi
     pricesIncludeTax,
     roundOffEnabled,
     reference: body.reference?.length ? body.reference : null,
-    notes: body.notes?.length ? body.notes : null,
+    notes: narrationFor(await settingsService.getEntryRules(ctx.client, ctx.companyId, 'expense'), body.notes, { party: snapshotName, reference: vendorBillNumber ?? body.reference, date: body.date }),
     costCentreId: body.costCentreId ?? null,
     grossTotal: t.grossTotal,
     taxableTotal: t.taxableTotal,
@@ -561,6 +563,8 @@ export async function validateHeader(
       warnings.push({ code: 'EXPENSE_VENDOR_BILL_DUPLICATE', params: { expenseId: d.id, number: d.number ?? '' } });
     }
   }
+
+  checkRequired(await settingsService.getEntryRules(ctx.client, ctx.companyId, 'expense'), { blocking, warnings }, { narration: header.notes, reference: header.vendorBillNumber ?? header.reference });
 
   // ---- warnings
   if (new Decimal(header.itcTotal).gt(ZERO) && !header.vendorBillNumber) warnings.push({ code: 'EXPENSE_BILL_NUMBER_MISSING' });

@@ -33,7 +33,7 @@ import { stateName, translateApiError, usePurchaseTranslation } from '../../shar
 import { formatDate, formatDateTime } from '../../shared/lib/dates.js';
 import { compareMoney, formatMoney, formatPercent, formatQuantity, formatRate, subMoney, sumMoney } from '../../shared/lib/money.js';
 import { usePageCrumb } from '../../shared/lib/page-crumb.js';
-import { Alert, ApiErrorState, Button, Can, DescriptionList, FadeIn, MoreActions, PageContainer, PageHeader, PageSkeleton, SectionCard, StatusChip, toast } from '../../shared/ui/index.js';
+import { Alert, ApiErrorState, Button, Can, DescriptionList, FreeGoods, FadeIn, MoreActions, PageContainer, PageHeader, PageSkeleton, SectionCard, StatusChip, toast } from '../../shared/ui/index.js';
 import { PurchaseAttachmentsPane } from '../../widgets/purchase-attachments/index.js';
 import { PurchaseDocumentEntry } from '../../widgets/purchase-document-entry/index.js';
 import type { PurchaseEntryOutcome } from '../../widgets/purchase-document-entry/index.js';
@@ -518,7 +518,7 @@ function Details({ doc }: { doc: PurchaseDocumentDetail }) {
                     {line.godown ? <span className="block text-xs text-text-subtle">{line.godown.name}</span> : null}
                   </td>
                   <td className="px-3 py-2 tabular-nums">{line.hsnCode ?? dash}</td>
-                  <td className="px-3 py-2 text-right tabular-nums">{line.quantity ? `${formatQuantity(line.quantity)} ${line.item.unit}` : dash}</td>
+                  <td className="px-3 py-2 text-right tabular-nums">{line.quantity ? `${formatQuantity(line.quantity)} ${line.item.unit}` : dash}<FreeGoods line={line} /></td>
                   {fulfilment ? (
                     <>
                       <td className="px-3 py-2 text-right tabular-nums">

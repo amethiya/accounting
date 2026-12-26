@@ -22,6 +22,13 @@ export interface PartyFormValues {
   creditDays: string;
   /** Optional, customers and both-type parties only; blank = no limit (T-1314 D3). A decimal string, never a number. */
   creditLimit: string;
+  alias: string;
+  uin: string;
+  cin: string;
+  udyamNumber: string;
+  bankName: string;
+  bankAccountNumber: string;
+  bankIfsc: string;
 }
 
 export function blankPartyFormValues(defaultPartyType: PartyType): PartyFormValues {
@@ -44,6 +51,13 @@ export function blankPartyFormValues(defaultPartyType: PartyType): PartyFormValu
     openingDrCr: 'dr',
     creditDays: '',
     creditLimit: '',
+    alias: '',
+    uin: '',
+    cin: '',
+    udyamNumber: '',
+    bankName: '',
+    bankAccountNumber: '',
+    bankIfsc: '',
   };
 }
 
@@ -65,6 +79,13 @@ export function partyToFormValues(party: PartyResponse): PartyFormValues {
     openingDrCr: party.openingDrCr,
     creditDays: party.creditDays === null ? '' : String(party.creditDays),
     creditLimit: party.creditLimit ?? '',
+    alias: party.alias ?? '',
+    uin: party.uin ?? '',
+    cin: party.cin ?? '',
+    udyamNumber: party.udyamNumber ?? '',
+    bankName: party.bankName ?? '',
+    bankAccountNumber: party.bankAccountNumber ?? '',
+    bankIfsc: party.bankIfsc ?? '',
   };
 }
 
@@ -105,6 +126,13 @@ export function partyFormValuesToPayload(
     openingDrCr: values.openingDrCr,
     creditDays: creditDays === '' ? (mode === 'create' ? undefined : null) : Number.parseInt(creditDays, 10),
     creditLimit: creditLimit === '' ? (mode === 'create' ? undefined : null) : creditLimit,
+    alias: emptyToAbsent(mode, values.alias),
+    uin: emptyToAbsent(mode, values.uin),
+    cin: emptyToAbsent(mode, values.cin),
+    udyamNumber: emptyToAbsent(mode, values.udyamNumber),
+    bankName: emptyToAbsent(mode, values.bankName),
+    bankAccountNumber: emptyToAbsent(mode, values.bankAccountNumber),
+    bankIfsc: emptyToAbsent(mode, values.bankIfsc),
   };
 }
 
@@ -142,6 +170,13 @@ export function buildPartyFormSchema(mode: 'create' | 'edit') {
       openingDrCr: z.enum(['dr', 'cr']),
       creditDays: z.string(),
       creditLimit: z.string(),
+      alias: z.string(),
+      uin: z.string(),
+      cin: z.string(),
+      udyamNumber: z.string(),
+      bankName: z.string(),
+      bankAccountNumber: z.string(),
+      bankIfsc: z.string(),
     })
     .superRefine((values, ctx) => {
       const payload = partyFormValuesToPayload(values, mode);

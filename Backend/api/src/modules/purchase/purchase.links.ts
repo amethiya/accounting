@@ -33,6 +33,8 @@ export interface SourceLineRow {
   number: string | null;
   supplierId: string;
   itemId: string;
+  unit: string;
+  unitFactor: string;
   quantity: string | null;
   taxableAmount: string;
 }
@@ -48,10 +50,12 @@ export async function findSourceLines(client: PoolClient, companyId: string, lin
     number: string | null;
     supplier_id: string;
     item_id: string;
+    unit: string;
+    unit_factor: string;
     quantity: string | null;
     taxable_amount: string;
   }>(
-    `SELECT l.id AS line_id, d.id AS document_id, d.doc_type, d.status, d.number, d.supplier_id, l.item_id,
+    `SELECT l.id AS line_id, d.id AS document_id, d.doc_type, d.status, d.number, d.supplier_id, l.item_id, l.unit, trim_scale(l.unit_factor)::text AS unit_factor,
             l.quantity::text AS quantity, l.taxable_amount::text AS taxable_amount
        FROM purchase_document_lines l
        JOIN purchase_documents d ON d.company_id = l.company_id AND d.id = l.document_id
@@ -67,6 +71,8 @@ export async function findSourceLines(client: PoolClient, companyId: string, lin
       number: r.number,
       supplierId: r.supplier_id,
       itemId: r.item_id,
+      unit: r.unit,
+      unitFactor: r.unit_factor,
       quantity: r.quantity,
       taxableAmount: r.taxable_amount,
     });
@@ -76,6 +82,7 @@ export async function findSourceLines(client: PoolClient, companyId: string, lin
 
 export interface Remaining {
   quantity: Decimal | null;
+  free: Decimal;
   taxable: Decimal;
 }
 
@@ -95,12 +102,12 @@ export async function remainingForSourceLines(
 ): Promise<Map<string, Remaining>> {
   const out = new Map<string, Remaining>();
   if (sourceLineIds.length === 0) return out;
-  const { rows } = await client.query<{ id: string; quantity: string | null; taxable_amount: string; used_qty: string; used_taxable: string }>(
-    `SELECT s.id, s.quantity::text AS quantity, s.taxable_amount::text AS taxable_amount,
+  const { rows } = await client.query<{ id: string; quantity: string | null; free_quantity: string; taxable_amount: string; used_qty: string; used_free: string; used_taxable: string }>(
+    `SELECT s.id, s.quantity::text AS quantity, s.free_quantity::text AS free_quantity, COALESCE(u.f, 0)::text AS used_free, s.taxable_amount::text AS taxable_amount,
             COALESCE(u.q, 0)::text AS used_qty, COALESCE(u.t, 0)::text AS used_taxable
        FROM purchase_document_lines s
        LEFT JOIN LATERAL (
-         SELECT sum(c.quantity) AS q, sum(c.taxable_amount) AS t
+         SELECT sum(c.quantity) AS q, sum(c.free_quantity) AS f, sum(c.taxable_amount) AS t
            FROM purchase_document_lines c
            JOIN purchase_documents d ON d.company_id = c.company_id AND d.id = c.document_id
           WHERE c.company_id = s.company_id AND c.source_line_id = s.id
@@ -113,6 +120,7 @@ export async function remainingForSourceLines(
   for (const r of rows) {
     out.set(r.id, {
       quantity: r.quantity === null ? null : new Decimal(r.quantity).minus(r.used_qty),
+      free: new Decimal(r.free_quantity).minus(r.used_free),
       taxable: new Decimal(r.taxable_amount).minus(r.used_taxable),
     });
   }
@@ -222,11 +230,11 @@ export async function consumptionByType(
   client: PoolClient,
   companyId: string,
   sourceLineIds: string[],
-): Promise<Map<string, Map<PurchaseDocType, { quantity: Decimal; taxable: Decimal; postedQuantity: Decimal }>>> {
-  const out = new Map<string, Map<PurchaseDocType, { quantity: Decimal; taxable: Decimal; postedQuantity: Decimal }>>();
+): Promise<Map<string, Map<PurchaseDocType, { quantity: Decimal; free: Decimal; taxable: Decimal; postedQuantity: Decimal }>>> {
+  const out = new Map<string, Map<PurchaseDocType, { quantity: Decimal; free: Decimal; taxable: Decimal; postedQuantity: Decimal }>>();
   if (sourceLineIds.length === 0) return out;
-  const { rows } = await client.query<{ source_line_id: string; doc_type: PurchaseDocType; q: string; t: string; pq: string }>(
-    `SELECT c.source_line_id, d.doc_type, COALESCE(sum(c.quantity), 0)::text AS q, sum(c.taxable_amount)::text AS t,
+  const { rows } = await client.query<{ source_line_id: string; doc_type: PurchaseDocType; q: string; f: string; t: string; pq: string }>(
+    `SELECT c.source_line_id, d.doc_type, COALESCE(sum(c.quantity), 0)::text AS q, sum(c.free_quantity)::text AS f, sum(c.taxable_amount)::text AS t,
             COALESCE(sum(c.quantity) FILTER (WHERE d.status = 'posted'), 0)::text AS pq
        FROM purchase_document_lines c
        JOIN purchase_documents d ON d.company_id = c.company_id AND d.id = c.document_id
@@ -236,7 +244,7 @@ export async function consumptionByType(
   );
   for (const r of rows) {
     const byType = out.get(r.source_line_id) ?? new Map();
-    byType.set(r.doc_type, { quantity: new Decimal(r.q), taxable: new Decimal(r.t), postedQuantity: new Decimal(r.pq) });
+    byType.set(r.doc_type, { quantity: new Decimal(r.q), free: new Decimal(r.f), taxable: new Decimal(r.t), postedQuantity: new Decimal(r.pq) });
     out.set(r.source_line_id, byType);
   }
   return out;

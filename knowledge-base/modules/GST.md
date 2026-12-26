@@ -54,3 +54,9 @@ The PRD itself flags these as current-as-of-mid-2026 and subject to change by no
 
 - Bills in GSTR-2B that are not in the books become drafts in [[Purchase]] (`POST /gst/itc-match/draft-bills`).
 - Online shop sales from [[Integrations]] are an extra outward source and fill Table 14 by shop GSTIN.
+
+## Added 2026-12-26 (T-6704, T-6705, T-6706)
+
+- GST on advances for services (`modules/gst-advances`, web `/gst/advances`): tables 11A and 11B of GSTR-1.
+- E-way bill details and the upload file (`modules/eway-bills`, web `/gst/eway-bills`), fed by [[Sales]]. No live connection ([[Excluded Scope]]).
+- Reverse charge, input credit and GST payment registers in [[Reports]].

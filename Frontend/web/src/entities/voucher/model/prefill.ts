@@ -6,7 +6,9 @@ export interface JournalPrefill {
   date: string;
   narration: string;
   /** Debit and credit are canonical decimal strings; one side per line. */
-  lines: { ledger: { id: string; name: string; groupName: string }; debit: string; credit: string }[];
+  lines: { ledger: { id: string; name: string; groupName: string }; debit: string; credit: string; narration?: string | undefined; costCentreId?: string | undefined }[];
+  reference?: string | undefined;
+  referenceDate?: string | undefined;
 }
 
 /** Where the settled document is, so the posted journal can point the user at the On account page to match it. */

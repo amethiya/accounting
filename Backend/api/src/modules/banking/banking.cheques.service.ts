@@ -80,6 +80,9 @@ async function toViews(ctx: BankingCtx, rows: repo.ChequeRow[]): Promise<ChequeR
   }));
 }
 
+/** T-6505: post-dated cheques whose day has come, for the morning check. */
+export const waitingCheques = repo.countWaitingCheques;
+
 /** #1: the register page plus the per-status counts of the current filter (without `status`). */
 export async function list(ctx: BankingCtx, query: ChequeListQuery): Promise<ChequeListResponse> {
   const today = await docRepo.today(ctx.client);

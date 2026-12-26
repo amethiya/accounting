@@ -1,4 +1,4 @@
-import { SETTLEMENT_BASE_LIMIT, type LotPickView, type SalesDocStatus, type SalesDocType, type SettlementBase, type SettlementBaseFilter } from '@books/shared';
+import { type PriceHistoryRow, SETTLEMENT_BASE_LIMIT, type LotPickView, type SalesDocStatus, type SalesDocType, type SettlementBase, type SettlementBaseFilter } from '@books/shared';
 import type { PoolClient } from 'pg';
 
 /**
@@ -50,6 +50,10 @@ export interface HeaderRow {
   cessTotal: string;
   roundOff: string;
   grandTotal: string;
+  tcsSectionCode: string | null;
+  tcsRate: string | null;
+  tcsBase: string | null;
+  tcsAmount: string;
   quotationOutcome: 'open' | 'accepted' | 'declined' | null;
   closedAt: string | null;
   closeReason: string | null;
@@ -82,7 +86,13 @@ export interface LineRow {
   hsnCode: string | null;
   unit: string;
   godownId: string | null;
+  /** How many of the item's own unit one `unit` holds. */
+  unitFactor: string;
   quantity: string | null;
+  /** Given without charge, in `unit`. */
+  freeQuantity: string;
+  /** (quantity + free) in the item's own unit: what moves in stock. The database works it out. */
+  stockQuantity: string | null;
   rate: string | null;
   discountKind: 'percent' | 'amount' | null;
   discountValue: string | null;
@@ -150,6 +160,10 @@ const HEADER_COLS: Record<keyof HeaderRow, ColKind> = {
   cessTotal: 'num',
   roundOff: 'num',
   grandTotal: 'num',
+  tcsSectionCode: 'text',
+  tcsRate: 'num',
+  tcsBase: 'num',
+  tcsAmount: 'num',
   quotationOutcome: 'text',
   closedAt: 'ts',
   closeReason: 'text',
@@ -205,6 +219,9 @@ const LINE_COLS = [
   'unit',
   'godown_id',
   'quantity',
+  'unit_factor',
+  'free_quantity',
+  'stock_quantity',
   'rate',
   'discount_kind',
   'discount_value',
@@ -228,6 +245,9 @@ const LINE_COLS = [
 ] as const;
 const LINE_NUMERIC = new Set([
   'quantity',
+  'unit_factor',
+  'free_quantity',
+  'stock_quantity',
   'rate',
   'discount_value',
   'gross_amount',
@@ -414,7 +434,11 @@ export interface LineWrite {
   hsnCode: string | null;
   unit: string;
   godownId: string | null;
+  /** How many of the item's own unit one `unit` holds. */
+  unitFactor: string;
   quantity: string | null;
+  /** Given without charge, in `unit`. */
+  freeQuantity: string;
   rate: string | null;
   discountKind: 'percent' | 'amount' | null;
   discountValue: string | null;
@@ -462,7 +486,9 @@ const WRITE_LINE_KEYS = [
   'hsnCode',
   'unit',
   'godownId',
+  'unitFactor',
   'quantity',
+  'freeQuantity',
   'rate',
   'discountKind',
   'discountValue',
@@ -662,4 +688,30 @@ export async function listDraftsInRange(client: PoolClient, companyId: string, d
     [companyId, docTypes, from, to],
   );
   return rows.map((r) => ({ docType: r.doc_type, id: r.id }));
+}
+
+/** The newest posted bills of an item, for one party or for anyone (T-6503). A price of zero, such as a free sample, is no price. */
+export async function listPrices(client: PoolClient, companyId: string, itemId: string, partyId: string | null, limit: number): Promise<PriceHistoryRow[]> {
+  const { rows } = await client.query<PriceHistoryRow>(
+    `SELECT h.id AS "documentId", h.number, h.date::text AS date, h.customer_id AS "partyId", h.customer_name AS "partyName", l.quantity::text AS quantity, l.unit, trim_scale(l.unit_factor)::text AS "unitFactor",
+            l.rate::text AS rate, l.discount_kind AS "discountKind", l.discount_value::text AS "discountValue", h.prices_include_tax AS "pricesIncludeTax"
+       FROM sales_document_lines l JOIN sales_documents h ON h.id = l.document_id AND h.company_id = l.company_id
+      WHERE l.company_id = $1 AND l.item_id = $2 AND h.doc_type = 'sales_invoice' AND h.status = 'posted' AND l.rate > 0
+        AND ($3::uuid IS NULL OR h.customer_id = $3)
+      ORDER BY h.date DESC, h.issued_at DESC, l.line_no LIMIT $4`,
+    [companyId, itemId, partyId, limit],
+  );
+  return rows;
+}
+
+/** Posted invoices of a customer past their due date, oldest first. Paid ones are included: the settlement says which are open. */
+export async function listPastDue(client: PoolClient, companyId: string, customerId: string): Promise<Array<{ id: string; dueDate: string }>> {
+  const { rows } = await client.query<{ id: string; dueDate: string }>(
+    `SELECT id, due_date::text AS "dueDate" FROM sales_documents
+      WHERE company_id = $1 AND customer_id = $2 AND doc_type = 'sales_invoice' AND status = 'posted'
+        AND due_date < (now() AT TIME ZONE 'Asia/Kolkata')::date
+      ORDER BY due_date, number`,
+    [companyId, customerId],
+  );
+  return rows;
 }

@@ -1,10 +1,11 @@
-import { PLACE_OF_SUPPLY_CODES } from '@books/shared';
-import type { SalesDiscountKind, SalesDocumentDetail, SalesIssue } from '@books/shared';
+import { PLACE_OF_SUPPLY_CODES, tdsTaxOn } from '@books/shared';
+import type { BarcodeLookup, SalesDiscountKind, SalesDocumentDetail, SalesIssue } from '@books/shared';
 import { Keyboard, Plus, Trash2, TriangleAlert } from 'lucide-react';
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
 
 import { SalesEntryShortcutSheet } from './SalesEntryShortcutSheet.js';
+import { askedFor, narrationProps, useEntryRules, useFeatureOn, usePrintAfterSave } from '../../../entities/company-settings/index.js';
 import { useGodownOptions } from '../../../entities/godown/index.js';
 import { LedgerCombobox } from '../../../entities/ledger/index.js';
 import type { LedgerOption } from '../../../entities/ledger/index.js';
@@ -16,33 +17,42 @@ import {
   SalesItemCombobox,
   SalesTotalsPanel,
   computeLiveTotals,
+  isBlankSalesLine,
   linesFromDetail,
   newSalesLine,
+  salesItemFills,
+  salesItemOption,
   nonBlankRows,
   serverFormErrors,
-  trimDecimal,
+
   useInvalidateSales,
   useSalesDefaults,
   useSalesTaxRates,
+  useSalesTcsOptions,
   validateInvoice,
   validateTemplate,
 } from '../../../entities/sales-document/index.js';
 import type { FormErrors, SalesAgentOption, SalesCustomerOption, SalesItemOption, SalesLineState, SalesSuggestion, SalesTemplateHandle, SalesTemplateSeed } from '../../../entities/sales-document/index.js';
 import { QuantityCell, useAvailability } from '../../../entities/stock/index.js';
 import { IssueSalesDocumentDialog } from '../../../features/issue-sales-document/index.js';
+import { CustomerStandingNote, LastPrice, QuantityTotals } from '../../../features/item-prices/index.js';
+import { LineUnitFields } from '../../../features/line-units/index.js';
 import { LotPicker } from '../../../features/pick-lots/index.js';
 import { PostSalesDocumentDialog, usePostSalesDocument } from '../../../features/post-sales-document/index.js';
+import { ScanBox } from '../../../features/scan-barcode/index.js';
 import { SubmitForReviewDialog, useSubmitForReview } from '../../../features/submit-for-review/index.js';
 import { PartyForm } from '../../../features/upsert-party/index.js';
 import { ApiError } from '../../../shared/api/client.js';
 import { createSalesDocument, issueSalesDocument, updateSalesDocument } from '../../../shared/api/sales.js';
 import type { SalesSegmentType, SalesWrite } from '../../../shared/api/sales.js';
+import { fetchSalesPdf } from '../../../shared/api/salesPdf.js';
 import { useKeyboardShortcuts } from '../../../shared/hooks/useKeyboardShortcuts.js';
 import { usePermission } from '../../../shared/hooks/usePermission.js';
 import { stateName, translateApiError, useFieldErrorText, useSalesTranslation } from '../../../shared/i18n/index.js';
 import { addDaysIso, todayIso } from '../../../shared/lib/dates.js';
 import { attemptKeys } from '../../../shared/lib/idempotency.js';
-import { compareMoney, formatMoney, formatQuantity, sumMoney } from '../../../shared/lib/money.js';
+import { OWN_UNIT, stockQuantityText, withQuantity, withScanned } from '../../../shared/lib/lineUnits.js';
+import { compareMoney, formatMoney, formatPercent, formatQuantity, sumMoney } from '../../../shared/lib/money.js';
 import { withDefined } from '../../../shared/lib/optional-props.js';
 import {
   Alert,
@@ -156,6 +166,8 @@ function SalesDocumentEntryForm({
   const postAllowed = !reviewer && !template && draftAllowed && directActionsAllowed && issueKey;
   const submitAllowed = !reviewer && !template && draftAllowed && directActionsAllowed && canCreate;
 
+  const rules = useEntryRules(type, !reviewer);
+  const printAfterSave = usePrintAfterSave(type, 'sales.print', !reviewer);
   const defaultsQuery = useSalesDefaults(companyId);
   const defaults = defaultsQuery.data;
   const taxRatesQuery = useSalesTaxRates(companyId);
@@ -192,6 +204,7 @@ function SalesDocumentEntryForm({
   );
   const [godownId, setGodownId] = useState(doc?.godown?.id ?? templateSeed?.godownId ?? '');
   const [agent, setAgent] = useState<SalesAgentOption | null>(doc?.agent ?? null);
+  const [tcsSectionCode, setTcsSectionCode] = useState(doc?.tcs?.sectionCode ?? '');
   const [dueDays, setDueDays] = useState(templateSeed?.dueDays ?? '');
   const [moreOpen, setMoreOpen] = useState(false);
   const [lines, setLines] = useState<SalesLineState[]>(() => (doc ? linesFromDetail(doc) : templateSeed && templateSeed.lines.length > 0 ? templateSeed.lines : suggestion && suggestion.lines.length > 0 ? suggestion.lines : [newSalesLine()]));
@@ -235,6 +248,8 @@ function SalesDocumentEntryForm({
   const [submitTarget, setSubmitTarget] = useState<{ saved: SalesWrite; reviewer: string } | null>(null);
   const dialogFinished = useRef(false);
 
+  const offersOn = useFeatureOn('free_quantity');
+
   // ------------------------------------------------------------------ lines
   const setLine = (row: number, patch: Partial<SalesLineState>) => setLines((prev) => prev.map((l, i) => (i === row ? { ...l, ...patch } : l)));
   const focusCell = useCallback(
@@ -267,18 +282,22 @@ function SalesDocumentEntryForm({
       setLine(row, { item: null, lots: [] });
       return;
     }
-    // The item fills what it knows: HSN/SAC, GST rate and (where the caller may see rates) the sale rate.
+    // The item fills what it knows: HSN/SAC, GST rate, its description and (where the caller may see rates) its rate.
     // On a line that AI help read from a paper, the paper's rate and GST stay.
     const read = lines[row]?.readAs ? lines[row] : undefined;
+    const fills = salesItemFills(item);
     setLine(row, {
-      item,
-      lots: [],
-      hsnCode: item.hsnCode ?? '',
-      taxRateId: read?.taxRateId || (item.taxRateId ?? ''),
-      // A zero sale rate means none was set on the item, so the rate stays blank for the user to type.
-      ...(!read?.rate && item.saleRate && /[1-9]/.test(item.saleRate) ? { rate: trimDecimal(item.saleRate, 2) } : {}),
+      ...fills,
+      ...(read?.taxRateId ? { taxRateId: read.taxRateId } : {}),
+      ...(read?.rate ? { rate: read.rate } : {}),
+      ...(lines[row]?.description ? { description: lines[row].description } : {}),
+      ...withQuantity(OWN_UNIT, item, lines[row]?.quantity ?? '', offersOn),
     });
     focusCell(row, 'quantity');
+  };
+  const addScanned = (found: BarcodeLookup) => {
+    const item = salesItemOption(found.item);
+    setLines((prev) => withScanned(prev, found, () => ({ ...newSalesLine(), ...salesItemFills(item) }), isBlankSalesLine, offersOn));
   };
 
   // ------------------------------------------------------------------ live totals and availability
@@ -295,6 +314,15 @@ function SalesDocumentEntryForm({
       }),
     [lines, taxRates, supplierState, placeOfSupply, pricesIncludeTax, defaults?.roundOff.enabled],
   );
+  // T-6707: TCS goes on top of the bill with its GST. The server works it out again when the invoice is saved.
+  const tcsOptions = useSalesTcsOptions(invoice && !template ? customer?.id : undefined, date, companyId).data?.items ?? [];
+  const usualTcs = tcsOptions.some((o) => o.usual);
+  // A customer who usually pays TCS: open the section, so the choice is not missed.
+  useEffect(() => {
+    if (usualTcs) setMoreOpen(true);
+  }, [usualTcs]);
+  const tcsOption = tcsOptions.find((o) => o.code === tcsSectionCode);
+  const liveTcs = live && tcsOption ? { rate: tcsOption.rate, amount: tdsTaxOn(live.result.totals.grandTotal, tcsOption.rate) } : null;
   const regime = live?.result.regime ?? (placeOfSupply && supplierState && placeOfSupply === supplierState ? 'intra' : 'inter');
   const interState = Boolean(placeOfSupply && supplierState && regime === 'inter');
 
@@ -327,6 +355,7 @@ function SalesDocumentEntryForm({
     godownId,
     multiGodown,
     ...(showAgent ? { agent } : {}),
+    tcsSectionCode: customer ? tcsSectionCode : '',
     lines,
   });
 
@@ -409,11 +438,14 @@ function SalesDocumentEntryForm({
     setPostTarget(saved);
   }
 
+  const printIfAsked = (id: string) => printAfterSave(() => fetchSalesPdf(type, id, { copy: 'original' }));
+
   async function confirmPost() {
     if (!postTarget) return;
     const result = await post.mutateAsync({ id: postTarget.document.id, expectedVersion: postTarget.document.version });
     dialogFinished.current = true;
     toast({ tone: 'success', title: t('sales:toast.posted', { number: result.document.number ?? '' }) });
+    printIfAsked(result.document.id);
     onDone(result.document, 'posted', { warnings: result.warnings });
   }
 
@@ -423,6 +455,7 @@ function SalesDocumentEntryForm({
     void invalidate();
     dialogFinished.current = true;
     toast({ tone: 'success', title: t(`sales:toast.issued.${orderType}`, { number: result.document.number ?? '' }) });
+    printIfAsked(result.document.id);
     onDone(result.document, 'issued', { warnings: result.warnings });
   }
 
@@ -559,6 +592,7 @@ function SalesDocumentEntryForm({
             {customer ? (
               <span className="text-xs text-text-muted">{[customer.gstin, stateName(t, customer.stateCode)].filter(Boolean).join(' · ')}</span>
             ) : null}
+            {customer && !template && doc?.status !== 'posted' ? <CustomerStandingNote customerId={customer.id} companyId={companyId} /> : null}
             {canAddCustomer && !reviewer && !template ? (
               <button
                 type="button"
@@ -677,7 +711,7 @@ function SalesDocumentEntryForm({
               <Textarea id={`${baseId}-shipaddr`} value={shipAddress} maxLength={500} rows={2} disabled={disabled} onChange={(e) => setShipAddress(e.target.value)} />
             </Field>
             <div className="flex flex-col gap-3">
-              <Field label={t('sales:entry.customerReference')} id={`${baseId}-custref`}>
+              <Field label={askedFor(t('sales:entry.customerReference'), rules.referenceRequired)} id={`${baseId}-custref`}>
                 <Input id={`${baseId}-custref`} value={customerReference} maxLength={60} disabled={disabled} autoComplete="off" onChange={(e) => setCustomerReference(e.target.value)} />
               </Field>
               <Field label={t('sales:entry.customerReferenceDate')} id={`${baseId}-custrefdate`}>
@@ -708,6 +742,21 @@ function SalesDocumentEntryForm({
                   disabled={disabled}
                   placeholder={defaults?.salesLedger?.name ?? t('sales:entry.salesLedgerDefault')}
                 />
+              </Field>
+            ) : null}
+            {tcsOptions.length > 0 ? (
+              <Field label={t('sales:tcs.field')} error={fieldError(errors['tcsSectionCode'])} id={`${baseId}-tcs`}>
+                <Select
+                  id={`${baseId}-tcs`}
+                  options={[
+                    { value: '', label: t('sales:tcs.none') },
+                    ...tcsOptions.map((o) => ({ value: o.code, label: t(o.usual ? 'sales:tcs.optionUsual' : 'sales:tcs.option', { name: o.name, rate: formatPercent(o.rate) }) })),
+                  ]}
+                  value={tcsSectionCode}
+                  disabled={disabled}
+                  onValueChange={setTcsSectionCode}
+                />
+                <span className="text-xs text-text-muted">{t(tcsOption?.noPan ? 'sales:tcs.noPan' : 'sales:tcs.hint')}</span>
               </Field>
             ) : null}
             {showAgent ? (
@@ -748,6 +797,7 @@ function SalesDocumentEntryForm({
         </div>
 
         <SectionCard title={t('sales:entry.section.items')} className="overflow-hidden" bodyClassName="p-0">
+          {companyId ? null : <ScanBox onFound={addScanned} disabled={disabled} className="border-b border-border p-3" />}
           <div className="overflow-x-auto">
           <div role="table" aria-label={t(`sales:entry.grid.labelOf.${type}`)} className="flex flex-col lg:min-w-[60rem]" onKeyDown={onGridKeyDown}>
             <div role="row" className={`hidden gap-2 rounded-t-md bg-header px-3 py-2 text-sm font-semibold text-header-foreground lg:grid ${COLUMNS}`}>
@@ -781,7 +831,7 @@ function SalesDocumentEntryForm({
               const result = live && live.rowIndex.has(row) ? live.result.lines[live.rowIndex.get(row) as number] : undefined;
               const showAvailable = stockHints && line.item?.itemType === 'goods';
               const available = line.item && showAvailable ? availableOf(lineGodown(line), line.item.id) : undefined;
-              const short = available !== undefined && validQty(line.quantity) && compareMoney(line.quantity.trim(), available) === 1;
+              const short = available !== undefined && validQty(line.quantity) && compareMoney(stockQuantityText(line), available) === 1;
               const overRemaining = doc && line.serverLineNo > 0 ? remainingWarning(doc, line.serverLineNo) : null;
               const rowTax = result ? sumMoney([result.cgstAmount, result.sgstAmount, result.igstAmount, result.cessAmount]) : null;
               return (
@@ -825,7 +875,7 @@ function SalesDocumentEntryForm({
                     <DecimalField
                       id={cellId(baseId, row, 'quantity')}
                       value={line.quantity}
-                      onChange={(quantity) => setLine(row, { quantity })}
+                      onChange={(quantity) => setLine(row, withQuantity(line, line.item, quantity, offersOn))}
                       maxDp={4}
                       preview={() => null}
                       disabled={disabled}
@@ -833,10 +883,10 @@ function SalesDocumentEntryForm({
                       aria-label={t('sales:entry.grid.quantityOf', { n })}
                       aria-invalid={Boolean(qtyError)}
                     />
-                    {line.item ? <span className="text-right text-xs text-text-subtle">{line.item.unit}</span> : null}
+                    <LineUnitFields item={line.item} line={line} onChange={(patch) => setLine(row, patch)} n={n} disabled={disabled} unitFixed={line.sourceLineId !== ''} freeError={fieldError(errors[`lines.${row}.freeQuantity`])} />
                     {qtyError ? <span className="text-xs text-danger">{qtyError}</span> : null}
                     {stockType && !template && line.item?.itemType === 'goods' ? (
-                      <LotPicker item={line.item} quantity={line.quantity} godownId={lineGodown(line)} direction="out" value={line.lots} onChange={(lots) => setLine(row, { lots })} disabled={disabled} companyId={companyId} />
+                      <LotPicker item={line.item} quantity={stockQuantityText(line)} godownId={lineGodown(line)} direction="out" value={line.lots} onChange={(lots) => setLine(row, { lots })} disabled={disabled} companyId={companyId} />
                     ) : null}
                     {line.sourceLabel ? (
                       <span className="text-xs text-text-muted" data-testid={`source-${row}`}>
@@ -870,6 +920,19 @@ function SalesDocumentEntryForm({
                       aria-invalid={Boolean(rateError)}
                     />
                     {rateError ? <span className="text-xs text-danger">{rateError}</span> : null}
+                    {line.item && !template ? (
+                      <LastPrice
+                        side="sales"
+                        item={line.item}
+                        party={customer}
+                        companyId={companyId}
+                        pricesIncludeTax={pricesIncludeTax}
+                        fill={rules.lastRate && line.serverLineNo === 0 && !line.readAs && !line.sourceLabel}
+                        unitFactor={line.unitFactor}
+                        onRate={(rate) => setLine(row, { rate })}
+                        disabled={disabled}
+                      />
+                    ) : null}
                   </div>
                   <div role="cell" className="flex flex-col gap-0.5">
                     <span className="text-xs text-text-muted lg:sr-only">{t('sales:entry.grid.discount')}</span>
@@ -996,6 +1059,7 @@ function SalesDocumentEntryForm({
               <Plus aria-hidden="true" className="h-4 w-4" />
               {t('sales:entry.addLine')}
             </Button>
+            <QuantityTotals lines={lines.map((l) => ({ quantity: l.quantity, unit: l.unit || l.item?.unit }))} />
             <Button type="button" variant="ghost" size="sm" onClick={() => setHelpOpen(true)}>
               <Keyboard aria-hidden="true" className="h-4 w-4" />
               {t('sales:entry.shortcutsButton')}
@@ -1006,8 +1070,8 @@ function SalesDocumentEntryForm({
 
         <SectionCard title={t('sales:entry.section.notesTerms')}>
           <div className="grid gap-4 md:grid-cols-2">
-            <Field label={t('sales:entry.notes')} id={`${baseId}-notes`}>
-              <Textarea id={`${baseId}-notes`} value={notes} maxLength={2000} rows={3} disabled={disabled} onChange={(e) => setNotes(e.target.value)} />
+            <Field label={askedFor(t('sales:entry.notes'), rules.narrationRequired)} id={`${baseId}-notes`}>
+              <Textarea {...narrationProps(rules)} id={`${baseId}-notes`} value={notes} maxLength={2000} rows={3} disabled={disabled} onChange={(e) => setNotes(e.target.value)} />
             </Field>
             <Field label={t('sales:entry.terms')} id={`${baseId}-terms`}>
               <Textarea id={`${baseId}-terms`} value={terms} maxLength={2000} rows={3} disabled={disabled} onChange={(e) => setTerms(e.target.value)} />
@@ -1019,9 +1083,16 @@ function SalesDocumentEntryForm({
 
         <aside aria-label={t('sales:totals.title')} className="xl:sticky xl:top-20">
           {live ? (
-            <SalesTotalsPanel totals={live.result.totals} regime={live.result.regime} stateHalfLabel={live.result.stateHalfLabel} breakup={live.result.breakup} live />
+            <SalesTotalsPanel
+              totals={liveTcs ? { ...live.result.totals, grandTotal: sumMoney([live.result.totals.grandTotal, liveTcs.amount]) } : live.result.totals}
+              regime={live.result.regime}
+              stateHalfLabel={live.result.stateHalfLabel}
+              breakup={live.result.breakup}
+              tcs={liveTcs}
+              live
+            />
           ) : serverTotals && doc ? (
-            <SalesTotalsPanel totals={serverTotals} regime={doc.taxRegime} stateHalfLabel={doc.stateHalfLabel} breakup={doc.breakup} />
+            <SalesTotalsPanel totals={serverTotals} regime={doc.taxRegime} stateHalfLabel={doc.stateHalfLabel} breakup={doc.breakup} tcs={doc.tcs} />
           ) : (
             <div className="rounded-lg border border-border bg-surface p-5 text-sm text-text-muted shadow-card" data-testid="sales-totals-empty">
               {t('sales:totals.empty')}

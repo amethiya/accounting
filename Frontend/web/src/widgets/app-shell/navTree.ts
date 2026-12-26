@@ -30,6 +30,7 @@ import {
   Signature,
   Users,
   Wallet,
+  Truck,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
@@ -104,6 +105,10 @@ export type NavLeafId =
   | 'hsnCodes'
   | 'yearEnd'
   | 'costCentres'
+  | 'itemGroups'
+  | 'stockCounts'
+  | 'barcodes'
+  | 'packing'
   | 'budgets'
   | 'importBooks'
   | 'importDocuments'
@@ -116,6 +121,8 @@ export type NavLeafId =
   | 'gstOverview'
   | 'gstGstr1'
   | 'gstGstr3b'
+  | 'ewayBills'
+  | 'gstAdvances'
   | 'gstHsnSummary'
   | 'gstGstr2b'
   | 'gstSettings'
@@ -147,6 +154,9 @@ export type NavLeafId =
   | 'manufacturing'
   | 'batches'
   | 'jobWork'
+  | 'marketYard'
+  | 'shares'
+  | 'tradingAccounts'
   | 'counter'
   | 'foreignCurrency'
   | 'settings';
@@ -273,6 +283,7 @@ export const NAV_SECTIONS: NavSection[] = [
       { id: 'onlineSales', path: '/online-sales', permission: 'imports.view' },
       { id: 'counter', path: '/pos/counter', permission: 'pos.view', feature: 'module.pos', matchPrefixes: ['/pos'] },
       { id: 'leads', path: '/leads/board', permission: 'crm.view', feature: 'module.crm', matchPrefixes: ['/leads'] },
+      { id: 'marketYard', path: '/market-yard/lots', permission: 'sales.view', feature: 'module.market_yard', matchPrefixes: ['/market-yard'] },
       { id: 'projects', path: '/projects/list', permission: 'projects.view', feature: 'module.projects', matchPrefixes: ['/projects'] },
       { id: 'customers', path: '/masters/customers', permission: 'masters.view' },
     ],
@@ -332,10 +343,14 @@ export const NAV_SECTIONS: NavSection[] = [
       { id: 'transfers', path: '/inventory/transfers', permission: 'inventory.view', feature: 'inventory.multiGodown' },
       { id: 'adjustments', path: '/inventory/adjustments', permission: 'inventory.view', feature: 'inventory.enabled' },
       { id: 'batches', path: '/inventory/batches', permission: 'inventory.view', feature: 'module.stock_batches' },
+      { id: 'stockCounts', path: '/inventory/counts', permission: 'inventory.view', feature: 'inventory.enabled' },
+      { id: 'barcodes', path: '/inventory/barcodes', permission: 'inventory.view', feature: 'module.barcodes' },
+      { id: 'packing', path: '/inventory/packing', permission: 'inventory.view', feature: 'module.packing_material' },
       { id: 'manufacturing', path: '/manufacturing/orders', permission: 'manufacturing.view', feature: 'module.manufacturing', matchPrefixes: ['/manufacturing'] },
       { id: 'jobWork', path: '/job-work/orders', permission: 'manufacturing.view', feature: 'module.job_work', matchPrefixes: ['/job-work'] },
       { id: 'godowns', path: '/inventory/godowns', permission: 'inventory.view', feature: 'inventory.multiGodown' },
       { id: 'items', path: '/masters/items', permission: 'masters.view', matchPrefixes: ['/inventory/items'] },
+      { id: 'itemGroups', path: '/masters/item-groups', permission: 'masters.view' },
     ],
   },
   {
@@ -356,6 +371,8 @@ export const NAV_SECTIONS: NavSection[] = [
       { id: 'dayBook', path: '/accounting/day-book', permission: 'reports.view' },
       { id: 'ledgers', path: '/accounting/ledgers', permission: 'reports.view', allOf: PROFIT_FIGURE_KEYS },
       { id: 'trialBalance', path: '/accounting/trial-balance', permission: 'reports.view', allOf: PROFIT_FIGURE_KEYS },
+      { id: 'tradingAccounts', path: '/trading-accounts/report', permission: 'reports.view', allOf: PROFIT_FIGURE_KEYS, feature: 'module.trading_accounts', matchPrefixes: ['/trading-accounts'] },
+      { id: 'shares', path: '/shares/holdings', permission: 'accounting.view', feature: 'module.share_accounts', matchPrefixes: ['/shares'] },
       { id: 'budgets', path: '/budgets', permission: 'budgets.view' },
       { id: 'chartOfAccounts', path: '/masters/ledger-groups', permission: 'masters.view' },
       { id: 'ledgerMasters', path: '/masters/ledgers', permission: 'masters.view' },
@@ -389,6 +406,8 @@ export const NAV_SECTIONS: NavSection[] = [
       { id: 'gstOverview', path: '/gst', permission: 'gst.view' },
       { id: 'gstGstr1', path: '/gst/gstr1', permission: 'gst.view' },
       { id: 'gstGstr3b', path: '/gst/gstr3b', permission: 'gst.view' },
+      { id: 'ewayBills', path: '/gst/eway-bills', icon: Truck, permission: 'ewaybill.view' },
+      { id: 'gstAdvances', path: '/gst/advances', icon: HandCoins, permission: 'gst.view' },
       { id: 'gstHsnSummary', path: '/gst/hsn-summary', permission: 'gst.view' },
       { id: 'gstGstr2b', path: '/gst/gstr2b', permission: 'gst.view' },
       { id: 'notices', path: '/notices', icon: MailWarning, permission: 'gst.view' },

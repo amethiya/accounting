@@ -740,6 +740,42 @@ export const ERROR_CATALOG = {
     status: 409,
     en: 'The books are locked through {{lockedThrough}}.',
   },
+  ACCOUNTING_AUDIT_LOCKED: {
+    code: C.PERIOD_LOCKED,
+    status: 409,
+    en: 'The auditor has closed the books through {{lockedThrough}}. The audit password is needed to open them.',
+  },
+  ACCOUNTING_AUDIT_LOCKED_LEDGER: {
+    code: C.PERIOD_LOCKED,
+    status: 409,
+    en: 'The auditor has closed the ledger {{ledger}} for this date. The audit password is needed to open it.',
+  },
+  ACCOUNTING_AUDIT_LOCKED_VOUCHER: {
+    code: C.PERIOD_LOCKED,
+    status: 409,
+    en: 'The auditor has closed this voucher. The audit password is needed to open it.',
+  },
+  ACCOUNTING_AUDIT_PASSWORD_MISSING: {
+    code: C.CONFLICT,
+    status: 409,
+    en: 'Set an audit password first.',
+  },
+  ACCOUNTING_AUDIT_PASSWORD_WRONG: {
+    code: C.VALIDATION_FAILED,
+    status: 422,
+    en: 'The audit password is not correct.',
+  },
+  ACCOUNTING_AUDIT_RESET_SUPPORT_ONLY: { code: C.FORBIDDEN, status: 403, en: 'Only our support team can remove an audit password.' },
+  ACCOUNTING_AUDIT_PASSWORD_BLOCKED: {
+    code: C.RATE_LIMITED,
+    status: 429,
+    en: 'Too many wrong passwords. Try again in {{minutes}} minutes.',
+  },
+  ACCOUNTING_AUDIT_VOUCHER_NOT_POSTED: {
+    code: C.CONFLICT,
+    status: 409,
+    en: 'Only a posted voucher can be marked as audited.',
+  },
   ACCOUNTING_BEFORE_BOOKS_START: {
     code: C.VALIDATION_FAILED,
     status: 422,
@@ -945,11 +981,25 @@ export const ERROR_CATALOG = {
   NUMBERING_FY_NOT_FOUND: { code: C.NOT_FOUND, status: 404, en: 'Financial year not found.' },
   NUMBERING_FY_CLOSED: { code: C.CONFLICT, status: 409, en: 'Financial year {{label}} is closed.' },
   // ------------------------------------------------------------- T-0901
+  SETTINGS_SIGNATURE_IMAGE_TYPE: { code: C.VALIDATION_FAILED, status: 415, en: 'The signature must be a PNG, JPEG or WebP picture.' },
+  SETTINGS_SIGNATURE_FILE_TOO_LARGE: { code: C.VALIDATION_FAILED, status: 413, en: 'This file is larger than {{maxKb}} KB.' },
+  SETTINGS_SIGNATURE_NOT_FOUND: { code: C.NOT_FOUND, status: 404, en: 'No signature picture has been uploaded.' },
+  SETTINGS_CERTIFICATE_UNREADABLE: { code: C.VALIDATION_FAILED, status: 422, en: 'The certificate could not be opened. Check that it is a .pfx or .p12 file and that the password is right.' },
+  SETTINGS_CERTIFICATE_NO_KEY: { code: C.VALIDATION_FAILED, status: 422, en: 'This certificate has no private key, so it cannot sign. Export it again with its private key.' },
+  SETTINGS_CERTIFICATE_EXPIRED: { code: C.VALIDATION_FAILED, status: 422, en: 'This certificate has expired. Upload the new one.' },
+  BANKING_CHEQUE_NOT_OURS: { code: C.CONFLICT, status: 409, en: 'Only a cheque that you write yourself can be printed.' },
+  PRINTING_PDF_UNAVAILABLE: { code: C.PARSER_UNAVAILABLE, status: 503, en: 'The PDF could not be made right now. Try again in a moment.' },
   SETTINGS_VERSION_CONFLICT: {
     code: C.CONFLICT,
     status: 409,
     en: 'The settings were changed by someone else (now version {{current}}). Refresh and try again.',
   },
+  ENTRY_NARRATION_REQUIRED: { code: C.CONFLICT, status: 409, en: 'Write a narration first. Your company asks for one on this kind of entry.' },
+  ENTRY_REFERENCE_REQUIRED: { code: C.CONFLICT, status: 409, en: 'Type the reference number first. Your company asks for one on this kind of entry.' },
+  ENTRY_STOCK_SHORT: { code: C.CONFLICT, status: 409, en: 'There is not enough stock of {{item}}: it would go to {{quantity}}. Your company does not allow stock below zero here.' },
+  ENTRY_CREDIT_LIMIT: { code: C.CONFLICT, status: 409, en: 'This takes the customer over their credit limit of {{limit}}: they owe {{outstanding}} and this is {{total}} more.' },
+  ENTRY_CUSTOMER_OVERDUE: { code: C.CONFLICT, status: 409, en: 'This customer has {{count}} overdue invoices, {{amount}} in all, the oldest due on {{since}}.' },
+  ENTRY_PRICE_CHANGED: { code: C.CONFLICT, status: 409, en: 'The rate on line {{lineNo}} is not the rate set on the item.' },
   SETTINGS_ROUND_OFF_LEDGER_REQUIRED: {
     code: C.VALIDATION_FAILED,
     status: 400,
@@ -1041,6 +1091,20 @@ export const ERROR_CATALOG = {
   APPROVAL_RULE_TYPE_INVALID: { code: C.VALIDATION_FAILED, status: 400, en: 'This document type cannot have an approval rule.' },
   APPROVAL_RULE_ROLE_INVALID: { code: C.VALIDATION_FAILED, status: 400, en: 'The role at level {{level}} cannot approve these documents.' },
   // ---------------------------------------------------------------- M21
+  // Stock features from the requirements brief (T-66xx)
+  MASTERS_ITEM_GROUP_NOT_FOUND: { code: C.NOT_FOUND, status: 404, en: 'This group no longer exists.' },
+  MASTERS_ITEM_GROUP_NAME_TAKEN: { code: C.CONFLICT, status: 409, en: 'A group with this name already exists.' },
+  SALES_UNIT_INVALID: { code: C.VALIDATION_FAILED, status: 422, en: 'The item on line {{lineNo}} is not sold in the unit "{{unit}}".' },
+  PURCHASE_UNIT_INVALID: { code: C.VALIDATION_FAILED, status: 422, en: 'The item on line {{lineNo}} is not bought in the unit "{{unit}}".' },
+  INVENTORY_BARCODE_NOT_FOUND: { code: C.NOT_FOUND, status: 404, en: 'No item has the barcode {{code}}.' },
+  INVENTORY_BARCODE_ITEM_INACTIVE: { code: C.CONFLICT, status: 409, en: '"{{item}}" is inactive, so it cannot be added.' },
+  INVENTORY_BARCODE_NUMBERS_USED_UP: { code: C.CONFLICT, status: 409, en: 'No more own barcode numbers are free.' },
+  INVENTORY_BARCODE_PRICE_MISSING: { code: C.VALIDATION_FAILED, status: 422, en: 'Give {{item}} a sale price first: this scale label carries a price, not a weight.' },
+  INVENTORY_PACKING_ITEM_INVALID: { code: C.VALIDATION_FAILED, status: 422, en: '"{{item}}" cannot be used here. Choose active goods, and not the item itself.' },
+  INVENTORY_COUNT_NOT_FOUND: { code: C.NOT_FOUND, status: 404, en: 'This counting sheet no longer exists.' },
+  INVENTORY_COUNT_CLOSED: { code: C.CONFLICT, status: 409, en: 'This counting sheet is finished or discarded, so it cannot be changed.' },
+  INVENTORY_COUNT_NOTHING_COUNTED: { code: C.VALIDATION_FAILED, status: 422, en: 'Enter what was counted for at least one item first.' },
+  INVENTORY_COUNT_TOO_MANY: { code: C.VALIDATION_FAILED, status: 422, en: 'One counting sheet holds at most {{max}} items. Choose a group, or make a sheet for each part of the store.' },
   MASTERS_COST_CENTRE_NOT_FOUND: { code: C.NOT_FOUND, status: 404, en: 'This cost centre no longer exists.' },
   MASTERS_COST_CENTRE_NAME_TAKEN: { code: C.CONFLICT, status: 409, en: 'A cost centre with this name or code already exists.' },
   ACCOUNTING_COST_CENTRE_INVALID: { code: C.VALIDATION_FAILED, status: 422, en: 'A cost centre on this entry does not exist or is inactive.' },
@@ -1537,6 +1601,17 @@ export const ERROR_CATALOG = {
   // Loans
   LOAN_PAYMENT_TOO_LARGE: { code: C.CONFLICT, status: 409, en: "Only {{outstanding}} is left to pay on this loan." },
   LOAN_REPAYMENT_NOT_LATEST: { code: C.CONFLICT, status: 409, en: "Only the latest repayment can be undone, and not after the interest rate was changed." },
+  // GST on advances
+  GST_ADVANCE_TOO_LARGE: { code: C.CONFLICT, status: 409, en: "You can use up to {{max}} here." },
+  GST_ADVANCE_IN_USE: { code: C.CONFLICT, status: 409, en: "This advance is already used on an invoice. Undo that first." },
+  GST_ADVANCE_RECEIPT_LINKED: { code: C.CONFLICT, status: 409, en: "GST on this advance is recorded. Cancel it under GST, Advances first." },
+  GST_ADVANCE_INVOICE_LINKED: { code: C.CONFLICT, status: 409, en: "An advance is used on this invoice. Undo that under GST, Advances first." },
+  // E-way bills
+  EWAY_BILL_LIVE: { code: C.CONFLICT, status: 409, en: "This invoice has e-way bill {{number}}. Cancel the e-way bill first." },
+  EWAY_BILL_NUMBER_USED: { code: C.CONFLICT, status: 409, en: "E-way bill {{number}} is already saved on another invoice." },
+  EWAY_BILL_NOT_READY: { code: C.CONFLICT, status: 409, en: "Not ready for the file: {{count}}. Fill in their details or fix what is missing." },
+  // TCS on the invoice
+  TDS_ENTRY_ON_INVOICE: { code: C.CONFLICT, status: 409, en: "This TCS is part of invoice {{number}}. Cancel the invoice to undo it." },
   // Tax notices
   NOTICE_FILES_FULL: { code: C.CONFLICT, status: 409, en: "A notice can hold up to {{max}} papers. Remove one first." },
   // Sales leads
@@ -1569,6 +1644,15 @@ export const ERROR_CATALOG = {
   PRODUCTION_UNDO_LATEST_ONLY: { code: C.CONFLICT, status: 409, en: "Only the newest step can be undone. Undo the later ones first." },
   JOB_MORE_THAN_OUT: { code: C.CONFLICT, status: 409, en: 'Only {{available}} of "{{item}}" is left on this job.' },
   JOB_GOODS_STILL_OUT: { code: C.CONFLICT, status: 409, en: 'Goods are still out on this job. Record what came back, was used or was lost first.' },
+  // Trading accounts, shares, market yard
+  TRADING_ACCOUNTS_FULL: { code: C.CONFLICT, status: 409, en: 'You can have at most {{max}} trading accounts.' },
+  SHARES_NOT_ENOUGH: { code: C.CONFLICT, status: 409, en: 'Only {{available}} of {{name}} were held on {{date}}.' },
+  SHARES_LATER_SALE: { code: C.CONFLICT, status: 409, en: 'This would change the shares that sale {{code}} took. Undo that sale first.' },
+  YARD_LOT_SHORT: { code: C.CONFLICT, status: 409, en: 'Only {{available}} is left of these goods.' },
+  YARD_ITEM_TAXED: { code: C.CONFLICT, status: 409, en: '{{item}} carries GST, so it needs a normal sales invoice. The market yard is for goods without GST.' },
+  YARD_LOT_HAS_SALES: { code: C.CONFLICT, status: 409, en: 'Some of these goods are already sold. Remove the sales first.' },
+  YARD_SALE_BILLED: { code: C.CONFLICT, status: 409, en: 'This sale is on bill {{code}}. Cancel that bill first.' },
+  YARD_CHARGES_TOO_HIGH: { code: C.CONFLICT, status: 409, en: 'The charges are more than the goods are worth.' },
   // Shop billing
   POS_SHIFT_REQUIRED: { code: C.CONFLICT, status: 409, en: "Start your shift before you make a sale." },
   POS_SHIFT_OPEN: { code: C.CONFLICT, status: 409, en: "You already have a shift open. Close it first." },

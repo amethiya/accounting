@@ -76,6 +76,7 @@ export const setLinesOrder = (db: Db, lineIds: string[], orderId: string) =>
 /** Accepted (received less rejected) quantity of an order line over receipts that stand. */
 const ACCEPTED = `(SELECT COALESCE(sum(g.received - g.rejected), 0) FROM goods_receipt_lines g JOIN goods_receipts r ON r.company_id = g.company_id AND r.id = g.receipt_id AND r.status = 'posted'
   WHERE g.company_id = l.company_id AND g.order_line_id = l.id)`;
+const FREE_CAME = ACCEPTED.replace('g.received - g.rejected', 'g.free_quantity');
 const BILLED = `(SELECT COALESCE(sum(b.quantity), 0) FROM purchase_document_lines b JOIN purchase_documents d ON d.company_id = b.company_id AND d.id = b.document_id AND d.status ${LIVE}
   WHERE b.company_id = l.company_id AND b.source_line_id = l.id)`;
 
@@ -125,13 +126,18 @@ export interface OrderLineRecord {
   accepted: string;
   billed: string;
   godownId: string | null;
+  unitFactor: string;
+  /** Free goods on the order, and how many of them came with receipts that stand. */
+  free: string;
+  freeCame: string;
   unitCost: string;
 }
 export const listOrderLines = (db: Db, orderId: string) =>
   many<OrderLineRecord>(
     db,
     `SELECT l.id, l.item_id AS "itemId", l.item_name AS "itemName", l.unit, ${qty('l.quantity', 'ordered')}, ${qty(ACCEPTED, 'accepted')}, ${qty(BILLED, 'billed')}, l.godown_id AS "godownId",
-        COALESCE(l.stock_unit_cost, round(l.taxable_amount / l.quantity, 4))::text AS "unitCost"
+        ${qty('l.unit_factor', 'unitFactor')}, ${qty('l.free_quantity', 'free')}, ${qty(FREE_CAME, 'freeCame')},
+        COALESCE(l.stock_unit_cost, round(l.taxable_amount / l.stock_quantity, 4))::text AS "unitCost"
        FROM purchase_document_lines l WHERE l.company_id = $1 AND l.document_id = $2 AND l.item_type = 'goods' AND l.quantity IS NOT NULL ORDER BY l.line_no`,
     [db.companyId, orderId],
   );
@@ -186,13 +192,14 @@ export interface ReceiptLineRecord {
   unit: string;
   received: string;
   rejected: string;
+  free: string;
   reason: string | null;
   lots: LotPickView[];
 }
 export const listReceiptLines = (db: Db, id: string) =>
   many<ReceiptLineRecord>(
     db,
-    `SELECT g.id, l.item_id AS "itemId", l.item_name AS "itemName", l.unit, ${qty('g.received', 'received')}, ${qty('g.rejected', 'rejected')}, g.reason, g.lots
+    `SELECT g.id, l.item_id AS "itemId", l.item_name AS "itemName", l.unit, ${qty('g.received', 'received')}, ${qty('g.rejected', 'rejected')}, ${qty('g.free_quantity', 'free')}, g.reason, g.lots
        FROM goods_receipt_lines g JOIN purchase_document_lines l ON l.company_id = g.company_id AND l.id = g.order_line_id WHERE g.company_id = $1 AND g.receipt_id = $2 ORDER BY l.line_no`,
     [db.companyId, id],
   );

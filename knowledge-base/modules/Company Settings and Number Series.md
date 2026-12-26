@@ -18,3 +18,4 @@ updated: 2026-10-21
 
 **Feature record:** `docs/features/company-settings-number-series/v1.md`. Plan: `docs/product-plan.md`. Roadmap: [[Module Roadmap]].
 
+**Requirements brief (2026-12-26):** Entry rules for each kind of entry (`/settings/entry-rules`), applied by [[Sales]], [[Purchase]], [[Banking]] and [[Accounting]]; Signature on documents (`/settings/printing?view=signature`). Built, not merged. Tickets T-6502, T-6510. Record: `docs/features/accounts-and-entries-extras/v2.md`.

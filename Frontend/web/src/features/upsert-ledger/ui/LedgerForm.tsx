@@ -63,6 +63,7 @@ export function LedgerForm({ mode, ledger, onSaved, onCancel }: LedgerFormProps)
           fields: [
             { name: 'name', type: 'text', label: t('masters:ledger.field.name.label'), required: true },
             { name: 'code', type: 'text', label: t('masters:ledger.field.code.label') },
+            { name: 'alias', type: 'text', label: t('masters:party.field.alias.label'), hint: t('masters:party.field.alias.hint') },
             { name: 'groupId', type: 'combobox', label: t('masters:ledger.field.groupId.label'), required: true, options: groupOptions, hint: currentNature ? t('masters:ledger.field.groupId.hint') : undefined },
           ],
         },

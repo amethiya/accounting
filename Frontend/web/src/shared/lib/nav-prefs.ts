@@ -40,3 +40,21 @@ export function writeSidebarCollapsed(collapsed: boolean): void {
     // Storage unavailable: the preference simply is not remembered.
   }
 }
+
+export const TICKER_PAUSED_KEY = 'books:ticker:paused:v1';
+
+export function readTickerPaused(): boolean {
+  try {
+    return window.localStorage.getItem(TICKER_PAUSED_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+export function writeTickerPaused(paused: boolean): void {
+  try {
+    window.localStorage.setItem(TICKER_PAUSED_KEY, paused ? '1' : '0');
+  } catch {
+    // Storage unavailable: the preference simply is not remembered.
+  }
+}

@@ -20,6 +20,8 @@ export interface ItemOption {
 export interface ItemPickerProps {
   value: ItemOption | null;
   onChange: (item: ItemOption | null) => void;
+  /** What the empty box says; left out, "Search items". */
+  placeholder?: string;
   /** Goods hold stock; leave out to offer services too. */
   itemType?: 'goods' | 'service' | undefined;
   id?: string | undefined;
@@ -31,7 +33,7 @@ export interface ItemPickerProps {
 }
 
 /** Searches the company's active items, goods and services, as the user types. */
-export function ItemPicker({ value, onChange, itemType, id, className, disabled, ...aria }: ItemPickerProps) {
+export function ItemPicker({ placeholder, value, onChange, itemType, id, className, disabled, ...aria }: ItemPickerProps) {
   const { t } = useAppTranslation('common');
   const companyKey = useCompanyKey();
   const [search, setSearch] = useState('');
@@ -56,7 +58,7 @@ export function ItemPicker({ value, onChange, itemType, id, className, disabled,
       onValueChange={(next) => onChange(next ? (byId.get(next) ?? null) : null)}
       onSearchChange={setSearch}
       loading={result.isFetching && debounced !== search.trim()}
-      placeholder={t('record.searchItem')}
+      placeholder={placeholder ?? t('record.searchItem')}
       emptyText={t('record.noMatch')}
       {...(id ? { id } : {})}
       {...(className ? { className } : {})}

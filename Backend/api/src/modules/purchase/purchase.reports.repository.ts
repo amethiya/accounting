@@ -273,10 +273,11 @@ const ITEM_CTE = `
     SELECT l.item_id,
            (array_agg(l.item_name ORDER BY d.date DESC, d.id))[1] AS item_name,
            (array_agg(l.hsn_code ORDER BY d.date DESC, d.id))[1] AS hsn_code,
-           (array_agg(l.unit ORDER BY d.date DESC, d.id))[1] AS unit,
-           COALESCE(SUM(CASE WHEN d.doc_type = 'purchase_bill' AND l.line_kind = 'quantity' THEN COALESCE(l.quantity, 0) END), 0) AS purchase_qty,
+           -- Quantities are in the item's own unit, free goods included, whatever unit a line was typed in.
+           COALESCE((array_agg(l.unit ORDER BY d.date DESC, d.id) FILTER (WHERE l.unit_factor = 1))[1], (SELECT i.unit FROM items i WHERE i.company_id = $1 AND i.id = l.item_id)) AS unit,
+           COALESCE(SUM(CASE WHEN d.doc_type = 'purchase_bill' AND l.line_kind = 'quantity' THEN COALESCE(l.stock_quantity, 0) END), 0) AS purchase_qty,
            COALESCE(SUM(CASE WHEN d.doc_type = 'purchase_bill' THEN l.taxable_amount END), 0) AS purchase_taxable,
-           COALESCE(SUM(CASE WHEN d.doc_type = 'debit_note' AND l.line_kind = 'quantity' THEN COALESCE(l.quantity, 0) END), 0) AS return_qty,
+           COALESCE(SUM(CASE WHEN d.doc_type = 'debit_note' AND l.line_kind = 'quantity' THEN COALESCE(l.stock_quantity, 0) END), 0) AS return_qty,
            COALESCE(SUM(CASE WHEN d.doc_type = 'debit_note' THEN l.taxable_amount END), 0) AS return_taxable,
            COALESCE(SUM(CASE WHEN d.doc_type = 'purchase_bill' THEN l.cgst_amount + l.sgst_amount + l.igst_amount + l.cess_amount END), 0) AS purchase_tax,
            COALESCE(SUM(CASE WHEN d.doc_type = 'debit_note' THEN l.cgst_amount + l.sgst_amount + l.igst_amount + l.cess_amount END), 0) AS return_tax,
@@ -455,4 +456,28 @@ export async function listBillsForAgeing(
     [companyId, asOf, partyIds, afterId],
   );
   return rows;
+}
+
+/** What each purchase ledger spent on each item: posted bills less debit notes, with the tax that could not be claimed back. */
+export async function amountsByLedgerAndItem(client: PoolClient, f: { companyId: string; dateFrom: string; dateTo: string }): Promise<{ ledgerId: string; itemId: string | null; amount: string }[]> {
+  const { rows } = await client.query<{ ledgerId: string; itemId: string | null; amount: string }>(
+    `SELECT d.purchase_ledger_id AS "ledgerId", l.item_id AS "itemId",
+            sum(CASE WHEN d.doc_type = 'debit_note' THEN -(l.taxable_amount + l.cost_tax_amount) ELSE l.taxable_amount + l.cost_tax_amount END)::text AS amount
+       FROM purchase_documents d JOIN purchase_document_lines l ON l.company_id = d.company_id AND l.document_id = d.id
+      WHERE d.company_id = $1 AND d.status = 'posted' AND d.doc_type IN ('purchase_bill', 'debit_note') AND d.purchase_ledger_id IS NOT NULL AND d.date BETWEEN $2::date AND $3::date
+      GROUP BY 1, 2`,
+    [f.companyId, f.dateFrom, f.dateTo],
+  );
+  return rows;
+}
+
+/** T-6703: posted debit notes against a bill, one row each, dated on or before `asOf`. */
+export async function listDebitNoteEvents(client: PoolClient, companyId: string, asOf: string): Promise<{ targetId: string; date: string; amount: string }[]> {
+  const { rows } = await client.query<{ target_id: string; d: string; amount: string }>(
+    `SELECT original_bill_id AS target_id, date::text AS d, grand_total::text AS amount
+       FROM purchase_documents
+      WHERE company_id = $1 AND doc_type = 'debit_note' AND status = 'posted' AND original_bill_id IS NOT NULL AND date <= $2::date`,
+    [companyId, asOf],
+  );
+  return rows.map((r) => ({ targetId: r.target_id, date: r.d, amount: r.amount }));
 }

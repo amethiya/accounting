@@ -35,6 +35,8 @@ export const GST_RULE_DEFS = [
   { key: 'gstr9_due', kind: 'monthDay' },
   { key: 'gstr9_turnover_limit', kind: 'money' },
   { key: 'gstr9c_turnover_limit', kind: 'money' },
+  // T-6706: goods worth more than this need an e-way bill. A state may set its own limit for goods that stay inside it.
+  { key: 'eway_bill_threshold', kind: 'money' },
 ] as const satisfies readonly GstRuleDef[];
 
 export const GST_RULE_KEYS = GST_RULE_DEFS.map((d) => d.key) as unknown as readonly [

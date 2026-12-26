@@ -101,6 +101,9 @@ export const purchaseDocumentLines = pgTable('purchase_document_lines', {
   unit: text('unit').notNull(),
   godownId: uuid('godown_id'),
   quantity: rate('quantity'),
+  /** T-6602, T-6603: how much of the item's own unit one unit of the line holds, and goods given free with it. */
+  unitFactor: numeric('unit_factor', { precision: 18, scale: 6 }).notNull().default('1'),
+  freeQuantity: rate('free_quantity').notNull().default('0'),
   rate: rate('rate'),
   discountKind: salesDiscountKind('discount_kind'),
   discountValue: rate('discount_value'),

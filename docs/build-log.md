@@ -1069,3 +1069,28 @@ Append with: `echo "$(date '+%Y-%m-%d %H:%M') | T-XXXX | backend-dev | build-sta
 2026-12-24 | T-6301 | project thread | build-done | customer and admin portals used end to end in a browser, 20 faults fixed (list in the ticket), 58 new browser tests, server tests for the server faults; no migration; no reviewer verdict
 2026-12-24 | T-6401 | project thread | build-done | accountant portal used end to end in a browser, 11 faults fixed (list in the ticket), 28 new browser tests, unit and server tests for the faults; joined with T-6201 and T-6301; no migration; no reviewer verdict
 2026-12-24 | T-6402 | project thread | build-done | stock transfers and adjustments take the Idempotency-Key header, web form sends it; migration 0135; server and browser tests; no reviewer verdict
+2026-12-26 | T-6501 | project thread | build-done | more details on parties and ledgers; migration 0150; server and screen tests; no reviewer verdict
+2026-12-26 | T-6502 | project thread | build-done | rules for 14 kinds of entry; migration 0151; server and screen tests; no reviewer verdict
+2026-12-26 | T-6503 | project thread | build-done | last price, price history and what a customer owes, on the entry forms; no migration; server and screen tests; no reviewer verdict
+2026-12-26 | T-6504 | project thread | build-done | memo entries outside the books; migration 0152; server and screen tests; no reviewer verdict
+2026-12-26 | T-6505 | project thread | build-done | alerts for post-dated cheques; no migration; server and screen tests; no reviewer verdict
+2026-12-26 | T-6506 | project thread | build-done | auditor's lock with its own password, kept by the database; migration 0153; server and screen tests; no reviewer verdict
+2026-12-26 | T-6507 | project thread | build-done | sign-in history for a company and a firm; migration 0154; server and screen tests; no reviewer verdict
+2026-12-26 | T-6508 | project thread | build-done | receipts, payments, contras, vouchers and purchase bills as PDF, print after posting; no migration; server and screen tests; no reviewer verdict
+2026-12-26 | T-6509 | project thread | build-done | cheque printing with a layout for each bank account; migration 0155; server and screen tests; no reviewer verdict
+2026-12-26 | T-6510 | project thread | build-done | signature picture and digital signature on issued documents; migration 0156; server and screen tests; no reviewer verdict
+2026-12-26 | T-6601 | project thread | build-done | item groups, categories, short name, barcode, description and maximum stock; migration 0160; server, screen and browser tests; no reviewer verdict
+2026-12-26 | T-6602 | project thread | build-done | second unit on items and on sales and purchase lines; migrations 0160 and 0161; server, screen and browser tests; no reviewer verdict
+2026-12-26 | T-6603 | project thread | build-done | free goods on sales, purchases and returns, with an offer on the item; migration 0161; server, screen and browser tests; no reviewer verdict
+2026-12-26 | T-6604 | project thread | build-done | scanning on documents, shop counter and counting sheets, own numbers, label printing, weighing scale labels; migration 0163; server, screen and browser tests; labels read back from the printed PDF; no reviewer verdict
+2026-12-26 | T-6605 | project thread | build-done | packing material leaves stock with a sale; migration 0164; server, screen and browser tests; no reviewer verdict
+2026-12-26 | T-6606 | project thread | build-done | value method for one item in one year; migration 0162; server, screen and browser tests; no reviewer verdict
+2026-12-26 | T-6607 | project thread | build-done | stock counting sheet that makes a draft adjustment; migration 0165; server, screen and browser tests; no reviewer verdict
+2026-12-26 | T-6801 | project thread | build-done | trading account for each line of business, equal in total to the profit and loss account; migration 0180; API, permission and screen tests; no browser check; no reviewer verdict
+2026-12-26 | T-6802 | project thread | build-done | share trading accounts: trades with their entries, oldest-first cost, yearly profit; migration 0181; API, permission, matching and screen tests; no browser check; no reviewer verdict
+2026-12-26 | T-6803 | project thread | build-done | market yard (APMC): goods in, auction sales, buyer and seller bills with the yard's own charges, register; migration 0182; API, permission and screen tests; no browser check; no reviewer verdict
+2026-12-26 | T-6701, T-6702, T-6703, T-6705 | project thread | build-done | six reports; migration 0170; server and screen tests; not looked at in a browser; no reviewer verdict
+2026-12-26 | T-6704 | project thread | build-done | GST on advances; migration 0171; server and screen tests; not looked at in a browser; no reviewer verdict
+2026-12-26 | T-6706 | project thread | build-done | e-way bill details, upload file, number on the document; migration 0172; no real upload tried; server and screen tests; not looked at in a browser; no reviewer verdict
+2026-12-26 | T-6707 | project thread | build-done | TCS on the sales invoice; migration 0173; server and screen tests; not looked at in a browser; no reviewer verdict
+2026-12-26 | T-6708, T-6709 | project thread | build-done | TDS and TCS dashboard card, ticker; no migration; server and screen tests; not looked at in a browser; no reviewer verdict

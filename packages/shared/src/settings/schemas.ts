@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { entryRulesView } from './entry-rules.js';
 import { printDesign } from './print-design.js';
 import { effectiveReviewPolicy, reviewPolicy } from './registry.js';
 import { UPI_ID_PATTERN } from '../sales/upi.js';
@@ -127,6 +128,7 @@ export const settingsView = z.object({
   version: z.number().int(),
   general: z.object({ defaultLocale: localeCode }),
   documentDefaults: documentDefaultsView,
+  entryRules: entryRulesView,
   print: printView,
   review: z.object({
     policy: reviewPolicy,
@@ -151,7 +153,15 @@ export const documentDefaultsResponse = z.object({
   version: z.number().int(),
   defaultLocale: localeCode,
   documentDefaults: documentDefaultsView,
+  entryRules: entryRulesView,
   features: z.array(featureView),
   watermarkPendingReview: z.boolean(),
 });
 export type DocumentDefaultsResponse = z.infer<typeof documentDefaultsResponse>;
+
+/** T-6510: the signature on printed documents. The certificate itself never leaves the server. */
+export const signatureView = z.object({
+  image: z.object({ updatedAt: z.string() }).nullable(),
+  certificate: z.object({ name: z.string(), issuer: z.string().nullable(), validFrom: z.string(), validTo: z.string(), inForce: z.boolean() }).nullable(),
+});
+export type SignatureView = z.infer<typeof signatureView>;

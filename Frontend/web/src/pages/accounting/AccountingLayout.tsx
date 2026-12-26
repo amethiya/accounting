@@ -37,6 +37,7 @@ export function AccountingLayout() {
 
   const tabs = [
     { path: '/accounting/vouchers', key: 'vouchers', show: true },
+    { path: '/accounting/memos', key: 'memos', show: true },
     { path: '/accounting/day-book', key: 'dayBook', show: canReports },
     { path: '/accounting/ledgers', key: 'ledgers', show: canReports && canProfitFigures },
     { path: '/accounting/trial-balance', key: 'trialBalance', show: canReports && canProfitFigures },

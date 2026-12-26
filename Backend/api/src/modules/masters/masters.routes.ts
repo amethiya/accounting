@@ -1,4 +1,4 @@
-import { costCentreResponse, createCostCentreBody, listCostCentresQuery, updateCostCentreBody } from '@books/shared';
+import { costCentreResponse, createCostCentreBody, createItemGroupBody, itemGroupResponse, listCostCentresQuery, listItemGroupsQuery, updateCostCentreBody, updateItemGroupBody } from '@books/shared';
 import type { FastifyRequest } from 'fastify';
 
 import { createBankAccountBody, bankAccountResponse, listBankAccountsQuery, updateBankAccountBody } from './masters.bank-accounts.schema.js';
@@ -114,6 +114,22 @@ export const mastersRoutes: FastifyPluginAsyncZod = async (app) => {
       create: service.createItem,
       update: service.updateItem,
       setStatus: service.setItemStatus,
+    },
+  });
+
+  registerMasterResource(app, {
+    path: 'item-groups',
+    responseSchema: itemGroupResponse,
+    listQuerySchema: listItemGroupsQuery,
+    createBodySchema: createItemGroupBody,
+    updateBodySchema: updateItemGroupBody,
+    permissions: MASTERS_PERMISSIONS,
+    ops: {
+      list: service.listItemGroups,
+      get: service.getItemGroup,
+      create: service.createItemGroup,
+      update: service.updateItemGroup,
+      setStatus: service.setItemGroupStatus,
     },
   });
 

@@ -16,7 +16,7 @@ import { formatDate } from '../../../shared/lib/dates.js';
 import { Skeleton } from '../../../shared/ui/index.js';
 import { BusinessNoteCard } from '../../../widgets/ai-business-note/index.js';
 import { DashboardCards } from '../../../widgets/dashboard-charts/index.js';
-import { NoticesCard, SmallSuppliersCard } from '../WatchCards.js';
+import { NoticesCard, SmallSuppliersCard, TaxDeductedCard } from '../WatchCards.js';
 
 // The trend chart pulls in the charting library, so it loads after the first paint (T-4219).
 const TrendCard = lazy(() => import('./TrendCard.js').then((m) => ({ default: m.TrendCard })));
@@ -131,6 +131,7 @@ export function BusinessDashboard({ showTiles = true }: { showTiles?: boolean })
           ),
           gstReturn: <GstSnapshotCard />,
           notices: <NoticesCard />,
+          taxDeducted: <TaxDeductedCard />,
           smallSuppliers: <SmallSuppliersCard />,
         }}
       />

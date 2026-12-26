@@ -14,7 +14,8 @@
       "taxRates": "Tax Rates",
       "hsnCodes": "HSN / SAC",
       "expenseCategories": "Expense Categories",
-      "costCentres": "Cost Centres"
+      "costCentres": "Cost Centres",
+      "itemGroups": "Item groups"
     },
     "filter": {
       "all": "All",
@@ -102,6 +103,10 @@
       "costCentres": {
         "title": "Cost centres",
         "description": "Branches, departments or projects you want to see separately."
+      },
+      "itemGroups": {
+        "title": "Item groups",
+        "description": "Groups and categories to sort your items by."
       }
     }
   },
@@ -222,7 +227,8 @@
         "tax": "GST and tax",
         "contact": "Contact",
         "address": "Address",
-        "accounting": "Opening balance and credit"
+        "accounting": "Opening balance and credit",
+        "bank": "Bank details"
       },
       "creditLimit": {
         "label": "Credit limit (₹)",
@@ -300,6 +306,31 @@
       },
       "creditDays": {
         "label": "Credit days"
+      },
+      "alias": {
+        "label": "Short name",
+        "hint": "Type this in any search to find it quickly."
+      },
+      "udyamNumber": {
+        "label": "Udyam number",
+        "hint": "UDYAM-XX-00-0000000"
+      },
+      "cin": {
+        "label": "CIN",
+        "hint": "Company registration number, 21 characters."
+      },
+      "uin": {
+        "label": "UIN",
+        "hint": "Only for embassies and UN bodies."
+      },
+      "bankName": {
+        "label": "Bank name"
+      },
+      "bankAccountNumber": {
+        "label": "Account number"
+      },
+      "bankIfsc": {
+        "label": "IFSC"
       }
     }
   },
@@ -312,7 +343,9 @@
         "basic": "Basic",
         "tax": "Tax",
         "pricing": "Pricing",
-        "stock": "Stock"
+        "stock": "Stock",
+        "grouping": "Name, group and barcode",
+        "unitsAndOffer": "Second unit and offer"
       }
     },
     "action": {
@@ -327,7 +360,11 @@
       "filter": {
         "type": "Filter by type",
         "taxRate": "Filter by GST rate",
-        "allTaxRates": "All GST rates"
+        "allTaxRates": "All GST rates",
+        "group": "Filter by group",
+        "allGroups": "All groups",
+        "category": "Filter by category",
+        "allCategories": "All categories"
       },
       "column": {
         "hsnCode": "HSN"
@@ -383,6 +420,50 @@
       "tracksExpiry": {
         "label": "Has an expiry date",
         "hint": "The expiry date is asked for whenever stock comes in."
+      },
+      "alias": {
+        "label": "Short name",
+        "hint": "A quick name to find it by while billing."
+      },
+      "barcode": {
+        "label": "Barcode",
+        "hint": "Click here and scan the packet, or type the number under the bars."
+      },
+      "description": {
+        "label": "Description",
+        "hint": "Added to the line whenever you pick this item."
+      },
+      "groupId": {
+        "label": "Group",
+        "none": "No group",
+        "hint": "Make groups on the “Item groups” page."
+      },
+      "categoryId": {
+        "label": "Category",
+        "none": "No category"
+      },
+      "maxStock": {
+        "label": "Maximum stock",
+        "hint": "You are told when stock goes above this. Zero means no limit."
+      },
+      "altUnit": {
+        "label": "Second unit",
+        "hint": "A bigger pack you also buy or sell in, for example BOX."
+      },
+      "altUnitFactor": {
+        "label": "How many in one",
+        "hint": "A box of 12 pieces: type 12."
+      },
+      "altBarcode": {
+        "label": "Barcode of the second unit",
+        "hint": "The number on the box, when it has its own."
+      },
+      "schemeBuyQuantity": {
+        "label": "Offer: buy",
+        "hint": "Buy 10, get 1 free: type 10 here and 1 in the next box. It fills in on sales by itself."
+      },
+      "schemeFreeQuantity": {
+        "label": "Offer: get free"
       }
     }
   },
@@ -578,6 +659,40 @@
       "code": {
         "label": "Short code",
         "hint": "Optional."
+      }
+    }
+  },
+  "itemGroup": {
+    "form": {
+      "title": "Item group",
+      "titleCreate": "New item group",
+      "titleEdit": "Edit item group"
+    },
+    "action": {
+      "new": "New group or category"
+    },
+    "list": {
+      "searchPlaceholder": "Search groups and categories…",
+      "resourcePlural": "groups and categories",
+      "empty": {
+        "title": "No groups or categories yet"
+      }
+    },
+    "kind": {
+      "group": "Group",
+      "category": "Category"
+    },
+    "field": {
+      "name": {
+        "label": "Name",
+        "hint": "For example Snacks, Sarees or Spare parts."
+      },
+      "kind": {
+        "label": "Kind",
+        "hint": "Two separate lists. Each item can have one group and one category, for example group Snacks and category Imported."
+      },
+      "itemCount": {
+        "label": "Items"
       }
     }
   }

@@ -1,4 +1,4 @@
-import type { CreateBillBody, PurchasePostBody, PurchaseVoidBody } from '@books/shared';
+import type { CreateBillBody, PriceHistoryQuery, PurchasePostBody, PurchaseVoidBody } from '@books/shared';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 
 import * as bills from './purchase.bills.service.js';
@@ -22,6 +22,11 @@ const TYPE = 'purchase_bill';
 export async function defaults(request: FastifyRequest, reply: FastifyReply): Promise<void> {
   const ctx = await purchaseCtxOf(request);
   await reply.status(HTTP_STATUS.OK).send(await core.getDefaults(ctx));
+}
+
+export async function priceHistory(request: FastifyRequest, reply: FastifyReply): Promise<void> {
+  const ctx = await purchaseCtxOf(request);
+  await reply.status(HTTP_STATUS.OK).send(await core.priceHistory(ctx, request.query as PriceHistoryQuery));
 }
 
 /** `purchase.create`; `post: true` also needs `purchase.approve`, the direct-post gate (D5) and `confirmed: true`. */

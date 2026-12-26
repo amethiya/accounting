@@ -9,11 +9,16 @@ import {
   tdsTaxOn,
   tdsYearRange,
   TDS_FORM,
+  TDS_KINDS,
+  tdsQuarterOf,
+  tdsTaxYearOf,
   type TdsDepositView,
   type TdsDocumentType,
+  type TdsDueView,
   type TdsEntryView,
   type TdsKind,
   type TdsLimitDocument,
+  type TdsOwed,
   type TdsPartyRow,
   type TdsPendingResponse,
   type TdsPeriodQuery,
@@ -376,4 +381,47 @@ export async function getSummary(ctx: TdsCtx, query: TdsPeriodQuery): Promise<Td
     }),
     canPost: await journal.canPostDirect(ctx),
   };
+}
+
+/** T-6708: tax recorded and not yet paid, this tax year and the one before. */
+export async function owedNow(ctx: TdsCtx): Promise<TdsOwed[]> {
+  const today = todayIst();
+  const from = tdsYearRange(tdsTaxYearOf(today) - 1).from;
+  const out: TdsOwed[] = [];
+  for (const kind of TDS_KINDS) {
+    const entries = await loadEntries(ctx, await repo.listEntries(ctx.client, ctx.companyId, { kind, from, to: today }));
+    const open = entries.filter((e) => e.view.state === 'recorded').map((e) => ({ ...e, dueOn: tdsDepositDueDate(e.deductionDate.slice(0, 7)) }));
+    const late = open.filter((e) => e.dueOn < today);
+    out.push({
+      kind,
+      owed: sum(open.map((e) => e.tax)),
+      payBy: open.map((e) => e.dueOn).sort()[0] ?? null,
+      lateTax: sum(late.map((e) => e.tax)),
+      interest: sum(late.map((e) => tdsLateInterest(e.tax, e.deductionDate, today))),
+    });
+  }
+  return out;
+}
+
+/** The dashboard card: what to pay, what is late, what is still to be recorded, and the next statement. */
+export async function getDue(ctx: TdsCtx): Promise<TdsDueView> {
+  const today = todayIst();
+  const taxYear = tdsTaxYearOf(today);
+  // The statement of the last quarter stays the next one to file until its last day has passed.
+  const previous = shiftQuarter(today);
+  const previousDue = tdsReturnDueDate(previous.taxYear, previous.quarter);
+  const returnDueOn = previousDue >= today ? previousDue : tdsReturnDueDate(taxYear, tdsQuarterOf(today));
+  const kinds: TdsDueView['kinds'] = [];
+  for (const owed of await owedNow(ctx)) {
+    const { pending } = await workYear(ctx, owed.kind, taxYear);
+    kinds.push({ ...owed, toRecord: pending.filter((p) => p.liableOn <= today).length, form: TDS_FORM[owed.kind], returnDueOn });
+  }
+  return { today, kinds };
+}
+
+/** The quarter before the one `today` is in. */
+function shiftQuarter(today: string): { taxYear: number; quarter: ReturnType<typeof tdsQuarterOf> } {
+  const start = tdsQuarterRange(tdsTaxYearOf(today), tdsQuarterOf(today)).from;
+  const before = new Date(Date.parse(`${start}T00:00:00Z`) - 86_400_000).toISOString().slice(0, 10);
+  return { taxYear: tdsTaxYearOf(before), quarter: tdsQuarterOf(before) };
 }

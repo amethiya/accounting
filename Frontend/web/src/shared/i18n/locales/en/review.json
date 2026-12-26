@@ -1067,6 +1067,7 @@
   },
   "common": {
     "column": {
+      "free": "Free",
       "lots": "Batches or serial numbers"
     }
   }

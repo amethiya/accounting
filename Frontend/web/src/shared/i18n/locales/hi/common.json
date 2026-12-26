@@ -182,5 +182,40 @@
   "chooseCompany": {
     "title": "पहले कंपनी चुनें",
     "description": "आप एक से ज़्यादा कंपनियों के साथ काम करते हैं। जिसे खोलना है उसे चुनें, फिर यह पेज उसके आँकड़े दिखाएगा।"
+  },
+  "lineUnits": {
+    "unitOf": "यूनिट, लाइन {{n}}",
+    "holds": "1 {{unit}} = {{holds}} {{own}}",
+    "free": "मुफ़्त",
+    "freeOf": "मुफ़्त मात्रा, लाइन {{n}}",
+    "offer": "ऑफ़र: {{buy}} खरीदें, {{free}} मुफ़्त",
+    "plusFree": "+ {{quantity}} मुफ़्त",
+    "freeReturned": "वापस आया मुफ़्त माल",
+    "freeReturnedOf": "वापस आया मुफ़्त माल, लाइन {{n}}",
+    "freeLeft": "{{quantity}} मुफ़्त दिए गए थे"
+  },
+  "scan": {
+    "label": "बारकोड स्कैन करें",
+    "placeholder": "स्कैन करें, या नंबर लिखकर Enter दबाएँ",
+    "added": "{{item}}: {{quantity}} {{unit}} जोड़ा गया",
+    "failed": "{{code}}: {{reason}}"
+  },
+  "pdf": {
+    "menu": "प्रिंट",
+    "menuLabel": "प्रिंट, पूर्वावलोकन या डाउनलोड",
+    "preview": "पूर्वावलोकन",
+    "download": "डाउनलोड",
+    "print": "प्रिंट",
+    "dialogTitle": "PDF पूर्वावलोकन · {{number}}",
+    "dialogDescription": "दस्तावेज़ का पूर्वावलोकन, जैसा वह प्रिंट होगा।",
+    "frameTitle": "{{number}} की PDF",
+    "loading": "PDF तैयार हो रही है…",
+    "unavailable": "PDF अभी तैयार नहीं हो सकी। थोड़ी देर बाद फिर कोशिश करें।",
+    "rowLabel": "{{number}} के प्रिंट विकल्प",
+    "toast": {
+      "downloaded": "PDF डाउनलोड हो गई।",
+      "popupBlocked": "आपके ब्राउज़र ने प्रिंट टैब रोक दिया। पॉप-अप की अनुमति दें और फिर कोशिश करें।"
+    },
+    "draft": "ड्राफ़्ट"
   }
 }

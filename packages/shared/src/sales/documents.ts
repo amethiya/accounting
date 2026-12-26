@@ -25,6 +25,8 @@ export const invoiceBody = z
     dueDate: isoDateString.nullish(),
     /** Defaults to the `sales` ledger default; must be an active income ledger (Q-SAL-07 A). */
     salesLedgerId: z.string().uuid().nullish(),
+    /** T-6707: collect TCS on this invoice under this section. The server works out the rate and the amount. */
+    tcsSectionCode: z.string().trim().min(1).max(20).nullish(),
   })
   .strict();
 export type InvoiceBody = z.infer<typeof invoiceBody>;
@@ -40,6 +42,14 @@ export const copyInvoiceBody = z.object({}).strict();
 export type CopyInvoiceBody = z.infer<typeof copyInvoiceBody>;
 
 export const salesInvoiceListResponse = paginated(salesDocumentSummary);
+
+/** `GET /sales/tcs-options`: the kinds of sale that carry TCS on a date, the customer's usual one first. */
+export const salesTcsOptionsQuery = z.object({ customerId: z.string().uuid(), date: isoDateString });
+export type SalesTcsOptionsQuery = z.infer<typeof salesTcsOptionsQuery>;
+export const salesTcsOption = z.object({ code: z.string(), name: z.string(), rate: z.string(), noPan: z.boolean(), usual: z.boolean() });
+export type SalesTcsOption = z.infer<typeof salesTcsOption>;
+export const salesTcsOptions = z.object({ items: z.array(salesTcsOption) });
+export type SalesTcsOptions = z.infer<typeof salesTcsOptions>;
 
 // ------------------------------------------------- quotations, orders, challans
 

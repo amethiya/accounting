@@ -142,7 +142,12 @@
     "sign_off_due": "आपकी मंज़ूरी का इंतज़ार है: {{figures}}",
     "sign_off_approved": "आपके ग्राहक ने मंज़ूर किया: {{figures}}",
     "sign_off_changes": "आपके ग्राहक ने बदलाव माँगे हैं: {{figures}}",
-    "sign_off_outdated": "आँकड़े बदल गए हैं, इसलिए मंज़ूरी अब मान्य नहीं है: {{figures}}"
+    "sign_off_outdated": "आँकड़े बदल गए हैं, इसलिए मंज़ूरी अब मान्य नहीं है: {{figures}}",
+    "cheques_to_deposit_one": "मिला हुआ {{count}} चेक {{dueOn}} को जमा कर सकते हैं",
+    "cheques_to_deposit_other": "मिले हुए {{count}} चेक {{dueOn}} को जमा कर सकते हैं",
+    "cheques_to_clear_one": "आपका दिया हुआ {{count}} चेक {{dueOn}} की तारीख का है: बैंक में पैसा रखें",
+    "cheques_to_clear_other": "आपके दिए हुए {{count}} चेक {{dueOn}} की तारीख के हैं: बैंक में पैसा रखें",
+    "memo_due": "मेमो एंट्री {{ref}} की याद, तारीख {{dueOn}}"
   },
   "paper": {
     "sales_bill": "बिक्री के बिल",

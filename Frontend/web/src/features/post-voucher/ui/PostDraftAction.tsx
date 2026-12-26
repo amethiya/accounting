@@ -2,6 +2,8 @@ import type { VoucherDetailView } from '@books/shared';
 import { useState } from 'react';
 
 import { PostVoucherDialog } from './PostVoucherDialog.js';
+import { usePrintAfterSave } from '../../../entities/company-settings/index.js';
+import { fetchVoucherPdf } from '../../../shared/api/printing.js';
 import { translateApiError, useAccountingTranslation } from '../../../shared/i18n/index.js';
 import { Button, Can, toast } from '../../../shared/ui/index.js';
 import { usePostDraft } from '../model/usePostDraft.js';
@@ -18,11 +20,13 @@ export function PostDraftAction({ voucher, onPosted, onStale }: PostDraftActionP
   const { t } = useAccountingTranslation();
   const [open, setOpen] = useState(false);
   const mutation = usePostDraft();
+  const printAfterSave = usePrintAfterSave('manual_voucher', 'accounting.print');
 
   async function confirm() {
     try {
       await mutation.mutateAsync({ id: voucher.id, expectedVersion: voucher.version });
       toast({ tone: 'success', title: t('accounting:post.toast') });
+      printAfterSave(() => fetchVoucherPdf(voucher.id));
       onPosted();
     } catch (error) {
       toast({ tone: 'danger', title: translateApiError(error) });

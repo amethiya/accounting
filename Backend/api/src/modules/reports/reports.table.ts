@@ -31,6 +31,9 @@ export function moneyOrBlank(amount: string): string | null {
   return new Decimal(amount).isZero() ? null : amount;
 }
 
+/** `18.0000` as `18%`. */
+export const trimPercent = (rate: string): string => `${new Decimal(rate).toString()}%`;
+
 export const balanceCell = (b: ReportBalanceCell): ReportBalanceCell => ({ amount: b.amount, side: b.side });
 
 /** The cell as plain text for the requester's language: labels resolved, money in lakh grouping, dates DD-MM-YYYY. */

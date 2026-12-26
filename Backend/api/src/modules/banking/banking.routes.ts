@@ -1,4 +1,5 @@
 import './banking.sources.js';
+import { bankingChequePrintRoutes } from './banking.cheque-print.routes.js';
 import { bankingChequesRoutes } from './banking.cheques.routes.js';
 import { bankingContraRoutes } from './banking.contra.routes.js';
 import { bankingDocumentsRoutes } from './banking.documents.routes.js';
@@ -19,6 +20,7 @@ import type { FastifyPluginAsyncZod } from '../../common/http.js';
 export const bankingRoutes: FastifyPluginAsyncZod = async (app) => {
   await app.register(bankingSettlementsRoutes);
   await app.register(bankingChequesRoutes);
+  await app.register(bankingChequePrintRoutes);
   await app.register(bankingReconciliationRoutes);
   await app.register(bankingContraRoutes);
   await app.register(bankingSalesReceiptsRoutes);

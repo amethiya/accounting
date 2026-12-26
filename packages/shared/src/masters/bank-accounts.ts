@@ -15,7 +15,7 @@ export const ifscShape = z
   .regex(/^[A-Z]{4}0[A-Z0-9]{6}$/, VALIDATION_CODES.IFSC_INVALID);
 
 /** 9 to 18 digits, as Indian banks issue them. Spaces and dashes are how people copy them, so they are taken out. */
-const accountNumberShape = z
+export const accountNumberShape = z
   .string()
   .transform((v) => v.replace(/[\s-]/g, ''))
   .pipe(z.string().min(1).regex(/^\d{9,18}$/, VALIDATION_CODES.ACCOUNT_NUMBER_INVALID));

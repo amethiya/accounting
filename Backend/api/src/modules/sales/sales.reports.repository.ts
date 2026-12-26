@@ -37,6 +37,7 @@ export interface RegisterRowRecord {
   igst: string;
   cess: string;
   round_off: string;
+  tcs: string;
   total: string;
   status: 'posted' | 'voided';
   voucher_id: string | null;
@@ -61,7 +62,7 @@ export async function listSalesRegister(client: PoolClient, f: SalesRegisterFilt
     `SELECT d.id, d.number, d.date::text AS date, d.due_date::text AS due_date, d.customer_id, d.customer_name,
             d.customer_gstin, d.tax_regime::text AS tax_regime, d.taxable_total::text AS taxable,
             d.cgst_total::text AS cgst, d.sgst_total::text AS sgst, d.igst_total::text AS igst,
-            d.cess_total::text AS cess, d.round_off::text AS round_off, d.grand_total::text AS total,
+            d.cess_total::text AS cess, d.round_off::text AS round_off, d.tcs_amount::text AS tcs, d.grand_total::text AS total,
             d.status::text AS status, d.voucher_id
        FROM sales_documents d
       WHERE d.company_id = $1 AND d.doc_type = 'sales_invoice' AND d.status::text = ANY($2::text[])
@@ -82,6 +83,7 @@ export interface RegisterTotalsRecord {
   igst: string;
   cess: string;
   round_off: string;
+  tcs: string;
   total: string;
 }
 
@@ -95,6 +97,7 @@ export async function salesRegisterTotals(client: PoolClient, f: SalesRegisterFi
             COALESCE(SUM(d.igst_total) FILTER (WHERE d.status = 'posted'), 0)::text AS igst,
             COALESCE(SUM(d.cess_total) FILTER (WHERE d.status = 'posted'), 0)::text AS cess,
             COALESCE(SUM(d.round_off) FILTER (WHERE d.status = 'posted'), 0)::text AS round_off,
+            COALESCE(SUM(d.tcs_amount) FILTER (WHERE d.status = 'posted'), 0)::text AS tcs,
             COALESCE(SUM(d.grand_total) FILTER (WHERE d.status = 'posted'), 0)::text AS total
        FROM sales_documents d
       WHERE d.company_id = $1 AND d.doc_type = 'sales_invoice' AND d.status::text = ANY($2::text[])
@@ -102,7 +105,7 @@ export async function salesRegisterTotals(client: PoolClient, f: SalesRegisterFi
         AND ($5::uuid IS NULL OR d.customer_id = $5::uuid)`,
     [f.companyId, statuses(f.includeVoided), f.dateFrom, f.dateTo, f.customerId ?? null],
   );
-  return rows[0] ?? { count: ZERO, taxable: ZERO, cgst: ZERO, sgst: ZERO, igst: ZERO, cess: ZERO, round_off: ZERO, total: ZERO };
+  return rows[0] ?? { count: ZERO, taxable: ZERO, cgst: ZERO, sgst: ZERO, igst: ZERO, cess: ZERO, round_off: ZERO, tcs: ZERO, total: ZERO };
 }
 
 export interface GroupRecord extends Omit<RegisterTotalsRecord, 'count'> {
@@ -124,6 +127,7 @@ export async function salesRegisterGroups(client: PoolClient, f: SalesRegisterFi
             COALESCE(SUM(d.igst_total) FILTER (WHERE d.status = 'posted'), 0)::text AS igst,
             COALESCE(SUM(d.cess_total) FILTER (WHERE d.status = 'posted'), 0)::text AS cess,
             COALESCE(SUM(d.round_off) FILTER (WHERE d.status = 'posted'), 0)::text AS round_off,
+            COALESCE(SUM(d.tcs_amount) FILTER (WHERE d.status = 'posted'), 0)::text AS tcs,
             COALESCE(SUM(d.grand_total) FILTER (WHERE d.status = 'posted'), 0)::text AS total
        FROM sales_documents d
       WHERE d.company_id = $1 AND d.doc_type = 'sales_invoice' AND d.status::text = ANY($2::text[])
@@ -187,8 +191,8 @@ export async function listReturns(client: PoolClient, f: ReturnsFilter, paging: 
   return rows;
 }
 
-export async function returnsTotals(client: PoolClient, f: ReturnsFilter): Promise<Omit<RegisterTotalsRecord, 'round_off'>> {
-  const { rows } = await client.query<Omit<RegisterTotalsRecord, 'round_off'>>(
+export async function returnsTotals(client: PoolClient, f: ReturnsFilter): Promise<Omit<RegisterTotalsRecord, 'round_off' | 'tcs'>> {
+  const { rows } = await client.query<Omit<RegisterTotalsRecord, 'round_off' | 'tcs'>>(
     `SELECT COUNT(*)::text AS count,
             COALESCE(SUM(d.taxable_total) FILTER (WHERE d.status = 'posted'), 0)::text AS taxable,
             COALESCE(SUM(d.cgst_total) FILTER (WHERE d.status = 'posted'), 0)::text AS cgst,
@@ -235,10 +239,11 @@ const ITEM_CTE = `
     SELECT l.item_id,
            (array_agg(l.item_name ORDER BY d.date DESC, d.id))[1] AS item_name,
            (array_agg(l.hsn_code ORDER BY d.date DESC, d.id))[1] AS hsn_code,
-           (array_agg(l.unit ORDER BY d.date DESC, d.id))[1] AS unit,
-           COALESCE(SUM(CASE WHEN d.doc_type = 'sales_invoice' AND l.line_kind = 'quantity' THEN COALESCE(l.quantity, 0) END), 0) AS sales_qty,
+           -- Quantities are in the item's own unit, free goods included, whatever unit a line was typed in.
+           COALESCE((array_agg(l.unit ORDER BY d.date DESC, d.id) FILTER (WHERE l.unit_factor = 1))[1], (SELECT i.unit FROM items i WHERE i.company_id = $1 AND i.id = l.item_id)) AS unit,
+           COALESCE(SUM(CASE WHEN d.doc_type = 'sales_invoice' AND l.line_kind = 'quantity' THEN COALESCE(l.stock_quantity, 0) END), 0) AS sales_qty,
            COALESCE(SUM(CASE WHEN d.doc_type = 'sales_invoice' THEN l.taxable_amount END), 0) AS sales_taxable,
-           COALESCE(SUM(CASE WHEN d.doc_type = 'credit_note' AND l.line_kind = 'quantity' THEN COALESCE(l.quantity, 0) END), 0) AS return_qty,
+           COALESCE(SUM(CASE WHEN d.doc_type = 'credit_note' AND l.line_kind = 'quantity' THEN COALESCE(l.stock_quantity, 0) END), 0) AS return_qty,
            COALESCE(SUM(CASE WHEN d.doc_type = 'credit_note' THEN l.taxable_amount END), 0) AS return_taxable,
            COALESCE(SUM(CASE WHEN d.doc_type = 'sales_invoice' THEN l.cgst_amount + l.sgst_amount + l.igst_amount + l.cess_amount END), 0) AS sales_tax,
            COALESCE(SUM(CASE WHEN d.doc_type = 'credit_note' THEN l.cgst_amount + l.sgst_amount + l.igst_amount + l.cess_amount END), 0) AS return_tax,
@@ -498,4 +503,27 @@ export async function listInvoicesForAgeing(
     [companyId, asOf, partyIds, afterId],
   );
   return rows;
+}
+
+/** What each sales ledger took from each item: posted invoices less credit notes, before GST. */
+export async function amountsByLedgerAndItem(client: PoolClient, f: { companyId: string; dateFrom: string; dateTo: string }): Promise<{ ledgerId: string; itemId: string | null; amount: string }[]> {
+  const { rows } = await client.query<{ ledgerId: string; itemId: string | null; amount: string }>(
+    `SELECT d.sales_ledger_id AS "ledgerId", l.item_id AS "itemId", sum(CASE WHEN d.doc_type = 'credit_note' THEN -l.taxable_amount ELSE l.taxable_amount END)::text AS amount
+       FROM sales_documents d JOIN sales_document_lines l ON l.company_id = d.company_id AND l.document_id = d.id
+      WHERE d.company_id = $1 AND d.status = 'posted' AND d.doc_type IN ('sales_invoice', 'credit_note') AND d.sales_ledger_id IS NOT NULL AND d.date BETWEEN $2::date AND $3::date
+      GROUP BY 1, 2`,
+    [f.companyId, f.dateFrom, f.dateTo],
+  );
+  return rows;
+}
+
+/** T-6703: posted credit notes against a bill, one row each, dated on or before `asOf`. */
+export async function listCreditNoteEvents(client: PoolClient, companyId: string, asOf: string): Promise<{ targetId: string; date: string; amount: string }[]> {
+  const { rows } = await client.query<{ target_id: string; d: string; amount: string }>(
+    `SELECT original_invoice_id AS target_id, date::text AS d, grand_total::text AS amount
+       FROM sales_documents
+      WHERE company_id = $1 AND doc_type = 'credit_note' AND status = 'posted' AND original_invoice_id IS NOT NULL AND date <= $2::date`,
+    [companyId, asOf],
+  );
+  return rows.map((r) => ({ targetId: r.target_id, date: r.d, amount: r.amount }));
 }

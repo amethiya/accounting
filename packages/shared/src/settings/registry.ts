@@ -70,6 +70,10 @@ export const COMPANY_FEATURES = [
   { key: 'inventory', module: 'inventory', default: true, available: true },
   { key: 'multi_godown', module: 'inventory', default: false, available: true },
   { key: 'stock_batches', module: 'inventory', default: false, available: true },
+  { key: 'second_units', module: 'inventory', default: false, available: true },
+  { key: 'free_quantity', module: 'inventory', default: false, available: true },
+  { key: 'barcodes', module: 'inventory', default: false, available: true },
+  { key: 'packing_material', module: 'inventory', default: false, available: true },
   { key: 'cost_centres', module: 'masters', default: false, available: false },
   // Specialist features: off until the company switches them on; the menu shows them only then.
   { key: 'fixed_assets', module: 'fixedassets', default: false, available: true },
@@ -82,6 +86,10 @@ export const COMPANY_FEATURES = [
   { key: 'job_work', module: 'manufacturing', default: false, available: true },
   { key: 'pos', module: 'pos', default: false, available: true },
   { key: 'multi_currency', module: 'multicurrency', default: false, available: true },
+  { key: 'share_accounts', module: 'accounting', default: false, available: true },
+  { key: 'market_yard', module: 'sales', default: false, available: true },
+  { key: 'trading_accounts', module: 'accounting', default: false, available: true },
+  { key: 'ticker', module: 'dashboard', default: false, available: true },
 ] as const satisfies readonly CompanyFeatureDef[];
 
 export type CompanyFeatureKey = (typeof COMPANY_FEATURES)[number]['key'];

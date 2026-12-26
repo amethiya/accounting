@@ -171,7 +171,8 @@
     "roundOff": "Round-off",
     "grandTotal": "Grand total",
     "breakup": "Tax breakup by rate",
-    "rate": "GST rate"
+    "rate": "GST rate",
+    "tcs": "TCS at {{rate}}"
   },
   "confirmPost": {
     "title": "Post this invoice?",
@@ -245,7 +246,8 @@
     "reopenQuotation": "Reopen",
     "closeOrder": "Close order",
     "reopenOrder": "Reopen order",
-    "more": "More"
+    "more": "More",
+    "ewayBill": "E-way bill"
   },
   "toast": {
     "posted": "Invoice {{number}} posted",
@@ -292,7 +294,9 @@
     "SALES_QUOTATION_EXPIRED": "The quotation was valid until {{validUntil}}.",
     "SALES_CONVERSION_EXCEEDS_REMAINING": "Line {{lineNo}} is more than the quantity remaining ({{remaining}}).",
     "STOCK_GOES_NEGATIVE": "{{item}} in {{godown}} would be {{quantity}} on {{date}}. Stock below zero is allowed, but check the quantity.",
-    "DATE_IN_FUTURE": "The invoice date is in the future."
+    "DATE_IN_FUTURE": "The invoice date is in the future.",
+    "ENTRY_CUSTOMER_OVERDUE": "This customer has overdue invoices: {{count}}, for {{amount}} in all, the oldest due on {{since}}.",
+    "ENTRY_PRICE_CHANGED": "The rate on line {{lineNo}} is not the rate set on the item."
   },
   "customerPicker": {
     "placeholder": "Search customers…",
@@ -1127,5 +1131,13 @@
     "marks": "Marks on the box",
     "marksHint": "For example the buyer's name and port.",
     "sizeOf": "Size and weight of one box"
+  },
+  "tcs": {
+    "field": "Tax collected at source (TCS)",
+    "none": "No TCS on this sale",
+    "option": "{{name}} ({{rate}})",
+    "optionUsual": "{{name}} ({{rate}}), usual for this customer",
+    "hint": "Needed only for some goods, such as scrap. It is added on top of the bill, after GST.",
+    "noPan": "This customer has no PAN, so the higher rate applies. Add the PAN to the customer to use the normal rate."
   }
 }

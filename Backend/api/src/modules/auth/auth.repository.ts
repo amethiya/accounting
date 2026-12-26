@@ -1,8 +1,10 @@
+import type { SignInItem } from '@books/shared';
 import { and, eq, inArray, isNull, or, sql } from 'drizzle-orm';
 import type { InferSelectModel } from 'drizzle-orm';
 import { drizzle, type NodePgDatabase } from 'drizzle-orm/node-postgres';
 import type { PoolClient } from 'pg';
 
+import { AUDIT_ACTIONS } from '../../common/audit-contract.js';
 import { db } from '../../db/client.js';
 import * as schema from '../../db/schema/index.js';
 import { userMfaRecoveryCodes, userSessions, users } from '../../db/schema/index.js';
@@ -378,6 +380,57 @@ export async function listLiveSessions(userId: string): Promise<SessionRow[]> {
       .from(userSessions)
       .where(and(eq(userSessions.userId, userId), isNull(userSessions.revokedAt))),
   );
+}
+
+export interface SignInWindow {
+  userId: string;
+  /** Only what happened from here on, up to `to`. */
+  from: Date;
+  to: Date | null;
+}
+export interface SignInRow {
+  id: string;
+  userId: string;
+  at: Date;
+  result: SignInItem['result'];
+  failure: SignInItem['failure'];
+  device: string | null;
+  ipAddress: string | null;
+  endedAt: Date | null;
+  end: SignInItem['end'];
+  total: number;
+}
+
+/**
+ * Sign-ins and failed tries of the people named, newest first (T-6507). Reads other people's sessions, so it runs with
+ * platform reach in a transaction of its own; the caller decides whose, and between which moments.
+ */
+export async function listSignIns(windows: SignInWindow[], filter: { result: string | null; dateFrom: string | null; dateTo: string | null; limit: number; offset: number }): Promise<SignInRow[]> {
+  if (windows.length === 0) return [];
+  return db.transaction(async (tx) => {
+    await tx.execute(sql`SELECT set_config('app.scope_type', 'platform', true)`);
+    const { rows } = await tx.execute(sql`
+      WITH who AS (
+        SELECT * FROM jsonb_to_recordset(${JSON.stringify(windows)}::jsonb) AS w("userId" uuid, "from" timestamptz, "to" timestamptz)
+      ), events AS (
+        SELECT s.id::text AS id, s.user_id, s.created_at AS at, 'signed_in' AS result, NULL::text AS failure, s.device_label AS device, host(s.ip_address) AS ip,
+               COALESCE(s.revoked_at, CASE WHEN s.expires_at <= now() THEN s.expires_at END) AS ended_at,
+               COALESCE(s.revoked_reason::text, CASE WHEN s.expires_at <= now() THEN 'expired' END) AS ended_by
+          FROM user_sessions s JOIN who w ON w."userId" = s.user_id AND s.created_at >= w."from" AND (w."to" IS NULL OR s.created_at <= w."to")
+        UNION ALL
+        SELECT a.id::text, w."userId", a.occurred_at, 'failed', a.summary->>'reason', a.summary->>'device', host(a.actor_ip), NULL, NULL
+          FROM audit_log a JOIN who w ON a.entity_id = w."userId"::text AND a.occurred_at >= w."from" AND (w."to" IS NULL OR a.occurred_at <= w."to")
+         WHERE a.entity_type = 'user' AND a.action = ${AUDIT_ACTIONS.LOGIN_FAILED}
+      )
+      SELECT id, user_id AS "userId", at, result, failure, device, ip AS "ipAddress", ended_at AS "endedAt", ended_by AS "end", count(*) OVER ()::int AS total
+        FROM events
+       WHERE (${filter.result}::text IS NULL OR result = ${filter.result})
+         AND (${filter.dateFrom}::date IS NULL OR (at AT TIME ZONE 'Asia/Kolkata')::date >= ${filter.dateFrom}::date)
+         AND (${filter.dateTo}::date IS NULL OR (at AT TIME ZONE 'Asia/Kolkata')::date <= ${filter.dateTo}::date)
+       ORDER BY at DESC, id
+       LIMIT ${filter.limit} OFFSET ${filter.offset}`);
+    return rows as unknown as SignInRow[];
+  });
 }
 
 export async function insertRecoveryCodes(userId: string, codeHashes: string[]): Promise<void> {

@@ -1,6 +1,8 @@
 import {
   billListQuery,
   createBillBody,
+  priceHistoryQuery,
+  priceHistoryResponse,
   purchaseBillListResponse,
   purchaseDefaultsView,
   purchaseDocumentDetail,
@@ -36,6 +38,11 @@ export const purchaseBillsRoutes: FastifyPluginAsyncZod = async (app) => {
     '/purchase/defaults',
     { config: { requiredPermission: 'purchase.view' }, preValidation, schema: { tags, response: { 200: purchaseDefaultsView } } },
     billController.defaults,
+  );
+  app.get(
+    '/purchase/price-history',
+    { config: { requiredPermission: 'purchase.view' }, preValidation, schema: { tags, querystring: priceHistoryQuery, response: { 200: priceHistoryResponse } } },
+    billController.priceHistory,
   );
   app.get(
     '/purchase/bills',

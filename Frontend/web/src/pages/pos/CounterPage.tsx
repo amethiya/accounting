@@ -51,15 +51,15 @@ function StartShift() {
 }
 
 /** Items to tap, and a box a barcode scanner can type into: Enter adds the exact code, or the only match. */
-function ItemFinder({ onAdd }: { onAdd: (item: PosItem) => void }) {
+function ItemFinder({ onAdd }: { onAdd: (item: PosItem, quantity: string) => void }) {
   const { t } = usePosTranslation();
   const [text, setText] = useState('');
   const [missing, setMissing] = useState(false);
   const box = useRef<HTMLInputElement>(null);
   const search = useDebouncedValue(text.trim(), 220);
   const query = useModuleQuery(['pos', 'items', search], (signal) => listPosItems(search, signal));
-  const add = (item: PosItem) => {
-    onAdd(item);
+  const add = (item: PosItem, quantity = '1') => {
+    onAdd(item, quantity);
     setText('');
     setMissing(false);
     box.current?.focus();
@@ -67,9 +67,9 @@ function ItemFinder({ onAdd }: { onAdd: (item: PosItem) => void }) {
   const enter = async () => {
     if (!text.trim()) return;
     // The scanner is faster than the list on screen, so ask for exactly what was typed.
-    const { items, exact } = await listPosItems(text.trim());
+    const { items, exact, quantity } = await listPosItems(text.trim());
     const hit = items.find((i) => i.id === exact) ?? (items.length === 1 ? items[0] : undefined);
-    if (hit) add(hit);
+    if (hit) add(hit, hit.id === exact ? quantity : undefined);
     else setMissing(items.length === 0);
   };
   return (
@@ -124,10 +124,10 @@ function Till({ counter }: { counter: PosCounter }) {
   const current = settled === now && !quote.isPlaceholderData && !quote.isError ? quote.data : undefined;
   const change = (at: number, next: Partial<CartRow>) => setRows((prev) => prev.map((r, i) => (i === at ? { ...r, ...next } : r)));
   const drop = (at: number) => setRows((prev) => prev.filter((_, i) => i !== at));
-  const add = (item: PosItem) =>
+  const add = (item: PosItem, quantity: string) =>
     setRows((prev) => {
       const at = prev.findIndex((r) => r.item.id === item.id);
-      return at < 0 ? [...prev, { item, quantity: '1', rate: item.rate, discount: '', lots: [] }] : prev.map((r, i) => (i === at ? { ...r, quantity: step(r.quantity, 1) } : r));
+      return at < 0 ? [...prev, { item, quantity, rate: item.rate, discount: '', lots: [] }] : prev.map((r, i) => (i === at ? { ...r, quantity: step(r.quantity, Number(quantity)) } : r));
     });
   const reset = () => {
     setRows([]);

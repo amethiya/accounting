@@ -50,7 +50,17 @@ function StockValuationBody() {
 
   const columns = useMemo<ColumnDef<StockValuationRow, unknown>[]>(
     () => [
-      { id: 'item', header: t('inventory:stock.col.item'), accessorFn: (r) => r.itemName, meta: { mobile: 'title' } },
+      {
+        id: 'item',
+        header: t('inventory:stock.col.item'),
+        cell: ({ row: { original: r } }) => (
+          <span className="flex flex-col">
+            {r.itemName}
+            {r.ownMethod ? <span className="text-xs text-text-muted">{t('inventory:valuation.itemOwn', { method: enumLabel(t, 'valuationMethod', r.ownMethod) })}</span> : null}
+          </span>
+        ),
+        meta: { mobile: 'title' },
+      },
       { id: 'unit', header: t('inventory:stock.col.unit'), accessorFn: (r) => r.unit, meta: { mobile: 'detail' } },
       {
         id: 'quantity',

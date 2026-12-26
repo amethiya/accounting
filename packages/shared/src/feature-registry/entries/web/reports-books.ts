@@ -264,7 +264,7 @@ export const reportsBooksEntries: FeatureEntry[] = [
       en: {
         title: 'Cash flow',
         description: 'Where cash came from and where it went in a period, split into operating, investing and financing.',
-        synonyms: ['cash flow', 'cash flow statement', 'cashflow', 'fund flow', 'funds flow', 'operating cash flow', 'cash flow statement indirect', 'AS 3 cash flow'],
+        synonyms: ['cash flow', 'cash flow statement', 'cashflow', 'operating cash flow', 'cash flow statement indirect', 'AS 3 cash flow'],
         guide: {
           steps: [
             'Open Reports, then Cash flow.',
@@ -280,7 +280,7 @@ export const reportsBooksEntries: FeatureEntry[] = [
       hi: {
         title: 'नकद प्रवाह',
         description: 'किसी अवधि में नकद कहाँ से आया और कहाँ गया, परिचालन, निवेश और वित्तपोषण में बाँटकर।',
-        synonyms: ['नकद प्रवाह', 'नकदी प्रवाह विवरण', 'cash flow', 'paisa kahan gaya', 'cashflow statement', 'fund flow'],
+        synonyms: ['नकद प्रवाह', 'नकदी प्रवाह विवरण', 'cash flow', 'paisa kahan gaya', 'cashflow statement'],
         guide: {
           steps: [
             '“रिपोर्ट” खोलें, फिर “नकद प्रवाह”।',

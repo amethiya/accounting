@@ -1,3 +1,4 @@
+import { resolveEntryRules } from '@books/shared';
 import type { PackingListView, SalesDefaultsView, SalesDocumentDetail, SettingsView } from '@books/shared';
 
 /** Server answers for the sales screens' tests, taken from the demo company with its ids replaced. */
@@ -211,6 +212,7 @@ export const testSettings: SettingsView = {
     roundOff: { enabled: true, ledger: { id: '00000000-0000-4000-8000-000000000015', name: 'Round Off' } },
     defaultPaymentTermsDays: 0,
   },
+  entryRules: resolveEntryRules({}),
   print: {
     paperSize: 'a4',
     showLogo: true,

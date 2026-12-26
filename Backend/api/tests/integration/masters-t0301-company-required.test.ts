@@ -113,7 +113,7 @@ function sendRequest(server: FastifyInstance['server'], method: string, path: st
 let token: string;
 
 beforeAll(async () => {
-  // Logged in ONCE, cached — a fresh login per one of the 45 cases below
+  // Logged in ONCE, cached — a fresh login per one of the 50 cases below
   // would double this file's request budget against `security.plugin.ts`'s
   // 100 req/min cap for no reason (every case uses the same role and the
   // cases run strictly sequentially within this file, so there is no
@@ -121,9 +121,9 @@ beforeAll(async () => {
   token = await loginAs(app, 'super-admin');
 });
 
-describe('T-0301 AC 5 — COMPANY_REQUIRED on all 45 masters routes (platform-scoped caller, no X-Company-Id)', () => {
-  it('sanity: exactly 45 masters routes are live', () => {
-    expect(masterRoutes).toHaveLength(45);
+describe('T-0301 AC 5 — COMPANY_REQUIRED on all 50 masters routes (platform-scoped caller, no X-Company-Id)', () => {
+  it('sanity: exactly 50 masters routes are live', () => {
+    expect(masterRoutes).toHaveLength(50);
   });
 
   it.each(masterRoutes.map((r) => [`${r.method} ${r.url}`, r] as const))('%s -> 403 COMPANY_REQUIRED', async (_label, route) => {

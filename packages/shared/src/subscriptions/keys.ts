@@ -24,7 +24,7 @@ export const PLAN_FEATURES = [
   { key: 'feature.banking', modules: ['banking'], blocksReading: false, paths: ['/banking'], built: true },
   { key: 'feature.statement', modules: ['statement'], blocksReading: false, paths: ['/statement'], built: true },
   { key: 'feature.inventory', modules: ['inventory'], blocksReading: false, paths: ['/inventory'], built: true },
-  { key: 'feature.gst_working', modules: ['gst'], blocksReading: true, paths: ['/gst'], built: true },
+  { key: 'feature.gst_working', modules: ['gst', 'ewaybill'], blocksReading: true, paths: ['/gst'], built: true },
   /** Posting into the books. A free client's accountant can prepare work but not post it (Q-PLAN-10 A). Checked in the one posting path. */
   { key: 'feature.posting', modules: [], blocksReading: false, paths: [], built: true },
   { key: 'feature.white_label', modules: ['branding'], blocksReading: false, paths: [], built: true },
@@ -35,7 +35,7 @@ export const PLAN_FEATURES = [
   { key: 'feature.assistant', modules: [], blocksReading: true, paths: ['/ask'], built: true },
   { key: 'feature.custom_roles', modules: [], blocksReading: false, paths: [], built: true },
   { key: 'feature.itr_papers', modules: [], blocksReading: false, paths: [], built: false, everyPlan: true },
-  { key: 'feature.einvoice', modules: ['einvoice', 'ewaybill'], blocksReading: false, paths: [], built: false },
+  { key: 'feature.einvoice', modules: ['einvoice'], blocksReading: false, paths: [], built: false },
 ] as const satisfies readonly PlanFeatureDefinition[];
 
 export type PlanFeatureKey = (typeof PLAN_FEATURES)[number]['key'];

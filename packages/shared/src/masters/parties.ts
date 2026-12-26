@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { accountNumberShape, ifscShape } from './bank-accounts.js';
 import { drCr, masterBaseFields, masterListQuery, unsignedMoneyString } from './common.js';
 import { FOREIGN_STATE_CODE, GST_STATE_CODES } from './indian-states.js';
 import { VALIDATION_CODES, type ValidationCode } from '../validation-codes.js';
@@ -30,6 +31,13 @@ export const panShape = z
 
 export const stateCodeShape = z.string().trim().refine((code) => GST_STATE_CODES.has(code), VALIDATION_CODES.STATE_CODE_INVALID);
 
+/** A UN body or embassy's GST number. */
+export const uinShape = z.string().trim().toUpperCase().regex(/^\d{4}[A-Z]{3}\d{5}[0-9A-Z]{3}$/, VALIDATION_CODES.FORMAT_INVALID);
+/** A company's registration number with the Ministry of Corporate Affairs. */
+export const cinShape = z.string().trim().toUpperCase().regex(/^[LU]\d{5}[A-Z]{2}\d{4}[A-Z]{3}\d{6}$/, VALIDATION_CODES.FORMAT_INVALID);
+/** Registration as a micro, small or medium business. */
+export const udyamShape = z.string().trim().toUpperCase().regex(/^UDYAM-[A-Z]{2}-\d{2}-\d{7}$/, VALIDATION_CODES.FORMAT_INVALID);
+
 export const pincodeShape = z.string().trim().regex(/^[1-9][0-9]{5}$/, VALIDATION_CODES.PINCODE_INVALID);
 export const phoneShape = z.string().trim().regex(/^\+?[0-9]{10,15}$/, VALIDATION_CODES.PHONE_INVALID);
 
@@ -43,6 +51,8 @@ const partyPhone = z
   .min(1)
   .max(30)
   .refine((v) => /^\+?\d{8,15}$/.test(v.replace(/[\s()-]/g, '')), VALIDATION_CODES.PHONE_INVALID);
+/** A short name people type to find the record. */
+export const partyAlias = z.string().trim().min(1).max(60);
 const creditDaysCount = z.number().int().min(0).max(999);
 
 /**
@@ -82,6 +92,13 @@ export const partyResponse = z.object({
   creditDays: z.number().int().nullable(),
   /** T-1301 D10 (Q-ACC-08 A): optional. Masters stores it; Sales warns with it and never blocks. */
   creditLimit: unsignedMoneyString.nullable(),
+  alias: z.string().nullable(),
+  uin: z.string().nullable(),
+  cin: z.string().nullable(),
+  udyamNumber: z.string().nullable(),
+  bankName: z.string().nullable(),
+  bankAccountNumber: z.string().nullable(),
+  bankIfsc: z.string().nullable(),
   /** Always set — every party gets a control ledger auto-created at creation. Never client-supplied (T-0301). */
   ledgerId: z.string().uuid().nullable(),
 });
@@ -110,6 +127,13 @@ export const createPartyBody = z.object({
   openingDrCr: drCr.optional(),
   creditDays: creditDaysCount.optional(),
   creditLimit: unsignedMoneyString.nullable().optional(),
+  alias: partyAlias.optional(),
+  uin: uinShape.optional(),
+  cin: cinShape.optional(),
+  udyamNumber: udyamShape.optional(),
+  bankName: partyText.optional(),
+  bankAccountNumber: accountNumberShape.optional(),
+  bankIfsc: ifscShape.optional(),
 });
 export type CreatePartyBody = z.infer<typeof createPartyBody>;
 
@@ -132,6 +156,13 @@ export const updatePartyBody = z
     openingDrCr: drCr.optional(),
     creditDays: creditDaysCount.nullable().optional(),
     creditLimit: unsignedMoneyString.nullable().optional(),
+    alias: partyAlias.nullable().optional(),
+    uin: uinShape.nullable().optional(),
+    cin: cinShape.nullable().optional(),
+    udyamNumber: udyamShape.nullable().optional(),
+    bankName: partyText.nullable().optional(),
+    bankAccountNumber: accountNumberShape.nullable().optional(),
+    bankIfsc: ifscShape.nullable().optional(),
   })
   .strict();
 export type UpdatePartyBody = z.infer<typeof updatePartyBody>;

@@ -97,6 +97,8 @@ export const isLoansRoute = specialistPrefix('loans');
 export const isSmallSuppliersRoute = specialistPrefix('small-suppliers');
 /** `rbac-matrix-notices.test.ts` — tax notices, and the firm's list of them. */
 export const isNoticesRoute = (r: EnumeratedRoute): boolean => specialistPrefix('notices')(r) || specialistPrefix('practice/notices')(r);
+/** `rbac-matrix-late-interest.test.ts` — the rates behind interest on late payments. */
+export const isLateInterestRoute = specialistPrefix('late-interest');
 /** `rbac-matrix-cash-plan.test.ts` — cash in the next 90 days. */
 export const isCashPlanRoute = specialistPrefix('cash-plan');
 /** `rbac-matrix-crm.test.ts` — sales leads. */
@@ -152,6 +154,12 @@ export const isProcurementRoute = specialistPrefix('procurement');
 export const isManufacturingRoute = (r: EnumeratedRoute): boolean => specialistPrefix('manufacturing')(r) || specialistPrefix('job-work')(r);
 /** `rbac-matrix-pos.test.ts` — shop billing. */
 export const isPosRoute = specialistPrefix('pos');
+/** `rbac-matrix-trading-accounts.test.ts` — a trading account for each line of business. */
+export const isTradingAccountsRoute = specialistPrefix('trading-accounts');
+/** `rbac-matrix-shares.test.ts` — share accounts. */
+export const isSharesRoute = specialistPrefix('shares');
+/** `rbac-matrix-market-yard.test.ts` — market yard. */
+export const isMarketYardRoute = specialistPrefix('market-yard');
 
 /** `rbac-matrix-billing-a.test.ts` (T-2201..T-2204): the seller's side, plans and subscriptions. */
 export const isPlansAndSubscriptionsRoute = (r: EnumeratedRoute): boolean =>
@@ -163,7 +171,7 @@ export const isBillingRoute = (r: EnumeratedRoute): boolean =>
 
 /** `rbac-matrix-planning.test.ts` — M20 approval rules, M21 budgets and cost centres. `rbac-matrix-company-groups.test.ts` — M25 group reports. */
 export const isPlanningRoute = (r: EnumeratedRoute): boolean =>
-  ['/api/v1/settings/approval-rules', '/api/v1/budgets', '/api/v1/masters/cost-centres'].some((base) => r.url === base || r.url.startsWith(`${base}/`));
+  ['/api/v1/settings/approval-rules', '/api/v1/budgets', '/api/v1/masters/cost-centres', '/api/v1/masters/item-groups'].some((base) => r.url === base || r.url.startsWith(`${base}/`));
 export const isCompanyGroupsRoute = (r: EnumeratedRoute): boolean => r.url === '/api/v1/company-groups' || r.url.startsWith('/api/v1/company-groups/');
 
 /** `rbac-matrix-custom-roles.test.ts` — M48: a company's and a firm's own roles. The partner's list is in the partners partition. */
@@ -181,10 +189,10 @@ const under = (r: EnumeratedRoute, ...bases: string[]): boolean => bases.some((b
 export const isOwnAccountRoute = (r: EnumeratedRoute): boolean => !isBillingRoute(r) && under(r, '/me');
 /** `rbac-matrix-company-people.test.ts`: one company's profile, logo, people, invitations and who has access. */
 export const isCompanyPeopleRoute = (r: EnumeratedRoute): boolean =>
-  under(r, '/companies/:id/profile', '/companies/:id/logo', '/companies/:id/access', '/companies/:id/members', '/companies/:id/assignable-roles', '/companies/:id/invitations');
+  under(r, '/companies/:id/profile', '/companies/:id/logo', '/companies/:id/access', '/companies/:id/members', '/companies/:id/sign-ins', '/companies/:id/assignable-roles', '/companies/:id/invitations');
 /** `rbac-matrix-firm-people.test.ts`: an accounting firm's clients, people and invitations. */
 export const isFirmPeopleRoute = (r: EnumeratedRoute): boolean =>
-  !isPartnerOnboardingRoute(r) && under(r, '/ca-firms/:firmId/clients', '/ca-firms/:firmId/members', '/ca-firms/:firmId/assignable-roles', '/ca-firms/:firmId/invitations');
+  !isPartnerOnboardingRoute(r) && under(r, '/ca-firms/:firmId/clients', '/ca-firms/:firmId/members', '/ca-firms/:firmId/assignable-roles', '/ca-firms/:firmId/invitations', '/ca-firms/:firmId/sign-ins');
 /** `rbac-matrix-audit-details.test.ts`: the audit log's filters, export and single entries. */
 export const isAuditDetailsRoute = (r: EnumeratedRoute): boolean => !isAuditHealthRoute(r) && under(r, '/audit');
 /** `rbac-matrix-statement.test.ts`: bank statement import and matching. */
@@ -253,8 +261,12 @@ export const ALL_ROUTE_PARTITIONS: RoutePartition[] = [
   { name: 'billing-b (bills/settings/own billing)', predicate: isBillingRoute },
   { name: 'fixed-assets', predicate: isFixedAssetsRoute },
   { name: 'loans', predicate: isLoansRoute },
+  { name: 'trading-accounts', predicate: isTradingAccountsRoute },
+  { name: 'shares', predicate: isSharesRoute },
+  { name: 'market-yard', predicate: isMarketYardRoute },
   { name: 'small-suppliers', predicate: isSmallSuppliersRoute },
   { name: 'notices', predicate: isNoticesRoute },
+  { name: 'late-interest', predicate: isLateInterestRoute },
   { name: 'cash-plan', predicate: isCashPlanRoute },
   { name: 'crm', predicate: isCrmRoute },
   { name: 'files (company file store)', predicate: isFilesRoute },

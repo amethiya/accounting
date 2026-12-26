@@ -1198,3 +1198,33 @@ Small and medium decisions are in `DECISIONS.md`. Full option wording for each I
 - **Why it is big:** it replaces the PO's earlier rule of one session per person. Two phones, or two computers, still cannot be signed in together.
 - **Status:** `built-on-recommendation`
 - **Affects:** M0.1, M37.
+
+### 105. Q-SHARE-01 · Which purchase is a sold share matched to?
+
+- A. The oldest one still held **(recommended)**
+- B. The average cost of all of them
+
+- **Recommendation:** A. It is what the tax department uses for shares in a demat account.
+- **Why it is big:** it decides the profit of every sale and whether it is short-term or long-term.
+- **Status:** `built-on-recommendation`
+- **Affects:** M61.
+
+### 106. Q-YARD-01 · Whose goods are they in a market yard?
+
+- A. The seller's: the company is an agent and earns commission **(recommended)**
+- B. The company's own: it buys from the farmer and sells to the trader
+
+- **Recommendation:** A. A company that buys for itself can already use purchase bills and sales invoices.
+- **Why it is big:** with B every deal is a sale and a purchase of the company, with stock and turnover.
+- **Status:** `built-on-recommendation`
+- **Affects:** M62, M5, M6, M14.
+
+### 107. Q-YARD-02 · Is GST charged on market yard commission?
+
+- A. No, and goods with GST above 0% are refused **(recommended)**
+- B. Yes, at a rate the company sets
+
+- **Recommendation:** A. Commission for selling or buying farm produce is exempt. An accountant should confirm it for the goods the company handles.
+- **Why it is big:** a wrong answer means tax charged wrongly, or not charged. These bills are not in the GST figures yet.
+- **Status:** `built-on-recommendation`
+- **Affects:** M62, M12.

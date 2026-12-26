@@ -1,7 +1,7 @@
 import type { PdfParty, PurchasePdfModel } from './purchase.pdf.model.js';
-import { purchasePdfCss } from './purchase.pdf.styles.js';
-import { html, raw, escapeHtml, type Raw } from '../../../lib/html.js';
-import { pdfFooterText } from '../../branding/branding.email-layout.js';
+import { html, type Raw } from '../../../lib/html.js';
+import { letterheadHtml, metaHtml, pageHtml } from '../../printing/printing.layout.js';
+import { signatureHtml } from '../../printing/printing.signature.js';
 
 /**
  * T-1407 D1/D3: the HTML of a purchase order or debit note, as pure functions over the print model. Every
@@ -42,8 +42,8 @@ function linesTable(m: PurchasePdfModel): Raw {
       <td class="left">${l.serial}</td>
       <td class="left item">${l.item}${l.description ? html`<span class="sub pre">${l.description}</span>` : ''}</td>
       <td>${l.hsn}</td>
-      <td>${l.quantity}</td>
-      <td>${l.unit}</td>
+      <td>${l.quantity}${l.free ? html`<span class="sub">${l.free}</span>` : ''}</td>
+      <td>${l.unit}${l.holds ? html`<span class="sub">${l.holds}</span>` : ''}</td>
       <td>${l.rate}</td>
       <td>${l.discount}</td>
       <td>${l.taxable}</td>
@@ -61,36 +61,11 @@ function linesTable(m: PurchasePdfModel): Raw {
 /** The whole document. */
 export function purchasePdfHtml(m: PurchasePdfModel): string {
   const { t } = m;
-  const doc = html`<!doctype html>
-<html lang="${m.locale}">
-<head>
-<meta charset="utf-8">
-<title>${m.title}</title>
-<style>${raw(purchasePdfCss(m.brand, { paper: m.paper, locale: m.locale }))}</style>
-</head>
-<body>
-${m.watermark ? html`<div class="watermark">${m.watermark}</div>` : ''}
-<div class="doc">
-  <div class="head">
-    <div class="company">
-      ${m.logoDataUri ? html`<img class="logo" alt="" src="${m.logoDataUri}">` : ''}
-      <div>
-        <div class="muted">${t('label.from')}</div>
-        <div class="company-name">${m.from.name}</div>
-        ${m.from.addressLines.map((l) => html`<div class="muted">${l}</div>`)}
-        ${m.from.stateText ? html`<div class="muted">${t('label.state')}: ${m.from.stateText}</div>` : ''}
-        ${m.from.gstin ? html`<div>${t('label.gstin')}: ${m.from.gstin}</div>` : ''}
-        ${m.from.pan ? html`<div>${t('label.pan')}: ${m.from.pan}</div>` : ''}
-        ${m.from.phone ? html`<div class="muted">${t('label.phone')}: ${m.from.phone}</div>` : ''}
-        ${m.from.email ? html`<div class="muted">${t('label.email')}: ${m.from.email}</div>` : ''}
-      </div>
-    </div>
-    <div class="title-block"><div class="title">${m.title}</div></div>
-  </div>
+  return pageHtml(m, html`${letterheadHtml(m, m.from)}
 
   <div class="grid">
     <div class="box">
-      <table class="meta"><tbody>${m.meta.map((r) => html`<tr><td>${r.label}</td><td>${r.value}</td></tr>`)}</tbody></table>
+      ${metaHtml(m.meta)}
     </div>
     <div class="box">
       <h3>${t('label.to')}</h3>
@@ -114,22 +89,8 @@ ${m.watermark ? html`<div class="watermark">${m.watermark}</div>` : ''}
       ${m.terms ? html`<div class="box"><h3>${t('terms')}</h3><div class="pre">${m.terms}</div></div>` : ''}
     </div>
     ${m.signature
-      ? html`<div class="signature"><div>${m.signature.forCompany}</div><div class="space"></div><div class="line">${m.signature.label}</div></div>`
-      : '<div></div>'}
+      ? signatureHtml(m.signature)
+      : html`<div></div>`}
   </div>
-  ${m.footer ? html`<div class="footer-note pre">${m.footer}</div>` : ''}
-</div>
-</body>
-</html>`;
-  return doc.value;
-}
-
-/** Chromium's footer: "Page x of y". The footer cannot read the page's stylesheet, so the muted text colour is passed in. */
-export function purchasePdfFooter(m: PurchasePdfModel): string {
-  const size = m.paper === 'A5' ? '7px' : '8px';
-  const color = escapeHtml(m.brand.colors.textMuted);
-  const left = pdfFooterText(m.brand, m.locale);
-  const pager = `${escapeHtml(m.t('page.page'))} <span class="pageNumber"></span> ${escapeHtml(m.t('page.of'))} <span class="totalPages"></span>`;
-  if (!left) return `<div style="width:100%;font-family:system-ui,sans-serif;font-size:${size};text-align:center;color:${color};padding:0 12mm;">${pager}</div>`;
-  return `<div style="width:100%;font-family:system-ui,sans-serif;font-size:${size};color:${color};padding:0 12mm;display:flex;justify-content:space-between;"><span>${escapeHtml(left)}</span><span>${pager}</span></div>`;
+  ${m.footer ? html`<div class="footer-note pre">${m.footer}</div>` : ''}`);
 }

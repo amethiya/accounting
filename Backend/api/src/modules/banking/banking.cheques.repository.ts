@@ -134,3 +134,15 @@ export async function setPresentedOn(client: PoolClient, companyId: string, id: 
     [companyId, id, presentedOn, userId],
   );
 }
+
+/** T-6505: cheques still waiting as drafts whose date falls in these days, counted for each day and direction. */
+export async function countWaitingCheques(client: PoolClient, companyId: string, from: string, to: string): Promise<Array<{ date: string; received: boolean; count: number }>> {
+  const { rows } = await client.query<{ date: string; received: boolean; count: number }>(
+    `SELECT cheque_date::text AS date, doc_type = 'receipt' AS received, count(*)::int AS count
+       FROM banking_documents
+      WHERE company_id = $1 AND instrument = 'cheque' AND status = 'draft' AND cheque_number IS NOT NULL AND cheque_date BETWEEN $2 AND $3
+      GROUP BY 1, 2 ORDER BY 1, 2`,
+    [companyId, from, to],
+  );
+  return rows;
+}

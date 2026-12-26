@@ -586,6 +586,34 @@
       "hint": "Bills of micro and small suppliers, which the law wants paid within 15 to 45 days.",
       "empty": "No small supplier is waiting for payment.",
       "link": "Open small suppliers"
+    },
+    "taxDeducted": {
+      "title": "TDS and TCS to pay",
+      "hint": "Tax you held back from suppliers or collected from customers, to pay to the government.",
+      "empty": "No TDS or TCS is waiting to be paid.",
+      "link": "Open TDS and TCS",
+      "toPay": "To pay",
+      "split": "TDS {{tds}}, TCS {{tcs}}",
+      "payBy": "Pay by",
+      "none": "Nothing due",
+      "late": "Late",
+      "interest": "{{amount}} interest if paid today",
+      "toRecord": "Still to record",
+      "statement": "Next statement by {{date}}"
     }
+  },
+  "ticker": {
+    "title": "Moving figures",
+    "cash": "Cash in hand",
+    "bank": "In the bank",
+    "overdueReceivables": "Customers are late with",
+    "overduePayables": "You are late with",
+    "gstDue": "GST return",
+    "tdsDue": "TDS and TCS to pay",
+    "lowStock": "Items low in stock",
+    "by": "by {{date}}",
+    "wasDue": "was due {{date}}",
+    "pause": "Stop the moving figures",
+    "play": "Start the moving figures"
   }
 }

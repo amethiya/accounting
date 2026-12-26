@@ -7,8 +7,8 @@ import type { FastifyPluginAsyncZod } from '../../common/http.js';
 import { closePdfBrowser } from '../../lib/pdf.js';
 
 /**
- * Purchase PDFs, `/api/v1/purchase/.../pdf` (T-1407). Purchase orders and debit notes print; bills do not
- * (Q-PUR-25 A). Every route declares its `requiredPermission` literally at the call site and takes no company
+ * Purchase PDFs, `/api/v1/purchase/.../pdf` (T-1407). Purchase orders, debit notes and (T-6508) bills
+ * print. Every route declares its `requiredPermission` literally at the call site and takes no company
  * id from the client. The type in the path must match the document (`PURCHASE_DOCUMENT_NOT_FOUND` otherwise).
  */
 const plainQuery = z.object({ download: z.enum(['0', '1']).default('0') });
@@ -26,6 +26,11 @@ export const purchasePdfRoutes: FastifyPluginAsyncZod = async (app) => {
     '/purchase/orders/:id/pdf',
     { config: { requiredPermission: 'purchase.print' }, preValidation, schema: { tags, params, querystring: plainQuery } },
     makePurchasePdfHandler('purchase_order'),
+  );
+  app.get(
+    '/purchase/bills/:id/pdf',
+    { config: { requiredPermission: 'purchase.print' }, preValidation, schema: { tags, params, querystring: plainQuery } },
+    makePurchasePdfHandler('purchase_bill'),
   );
   app.get(
     '/purchase/debit-notes/:id/pdf',

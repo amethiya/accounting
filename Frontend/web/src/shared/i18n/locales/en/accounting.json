@@ -8,7 +8,8 @@
       "trialBalance": "Trial balance",
       "yearEnd": "Year end",
       "settings": "Settings",
-      "booksCheck": "Check with AI"
+      "booksCheck": "Check with AI",
+      "memos": "Memo entries"
     }
   },
   "voucher": {
@@ -518,5 +519,100 @@
   "page": {
     "title": "Accounting",
     "description": "Vouchers, the day book, ledgers and the trial balance of your books."
+  },
+  "memo": {
+    "about": "Entries you want to remember but not count yet. They change no balance and no report until you put them in the books.",
+    "new": "New memo entry",
+    "editTitle": "Change {{code}}",
+    "save": "Save memo",
+    "saved": "{{code}} is saved. It is not in the books.",
+    "what": "memo entries",
+    "search": "Search number, narration or reference",
+    "emptyTitle": "No memo entries",
+    "emptyBody": "Note down an entry that may happen later, such as a cheque you will give next month.",
+    "back": "Back to memo entries",
+    "details": "Details",
+    "edit": "Change",
+    "cancel": "Cancel memo",
+    "convert": "Put in the books",
+    "convertTitle": "Put this entry in the books?",
+    "convertBody": "A draft voucher is made with these lines. Check it and post it.",
+    "convertDate": "Date of the voucher",
+    "cancelTitle": "Cancel this memo entry?",
+    "cancelBody": "It stays in the list as cancelled. The books do not change.",
+    "draftVoucher": "Draft voucher",
+    "remindHint": "You get a reminder that morning.",
+    "status": {
+      "open": "Waiting",
+      "in_books": "In the books",
+      "cancelled": "Cancelled",
+      "all": "All"
+    },
+    "field": {
+      "code": "Number",
+      "date": "Date",
+      "type": "Type",
+      "narration": "Narration",
+      "remindOn": "Remind me on",
+      "amount": "Amount",
+      "status": "Status",
+      "reference": "Reference",
+      "voucher": "Voucher",
+      "ledger": "Ledger",
+      "debit": "Debit",
+      "credit": "Credit"
+    }
+  },
+  "auditLock": {
+    "title": "Auditor’s lock",
+    "description": "Close audited books, ledgers or vouchers with a password of their own.",
+    "none": "Nothing is locked as audited.",
+    "listLabel": "Locked as audited",
+    "by": "Locked by {{who}} on {{when}}",
+    "item": {
+      "date": "All entries through {{date}}",
+      "ledger": "Ledger {{ledger}} through {{date}}",
+      "voucher": "Voucher {{number}} of {{date}}"
+    },
+    "open": "Open",
+    "openOne": "Open {{what}}",
+    "openTitle": "Open what was audited",
+    "openBody": "{{what}} can be changed again after this.",
+    "opened": "Opened. It can be changed again.",
+    "lock": "Lock as audited",
+    "lockBody": "Nobody can add, edit or void these entries until the audit password opens them, not even the owner.",
+    "lockConfirm": "Lock",
+    "locked": "Locked as audited",
+    "lockVoucher": "Lock as audited",
+    "lockVoucherBody": "Voucher {{number}} can then be changed only after the audit password opens it.",
+    "what": "What to lock",
+    "kind": {
+      "date": "All books",
+      "ledger": "One ledger"
+    },
+    "ledger": "Ledger",
+    "throughDate": "Lock through",
+    "note": "Note",
+    "passwordField": "Audit password",
+    "passwordBy": "Audit password set by {{who}} on {{when}}.",
+    "noPassword": "Set an audit password first, and let your auditor type it. It is separate from everyone’s sign-in password.",
+    "askPassword": "Someone who can approve entries has to set an audit password first.",
+    "setPassword": "Set audit password",
+    "changePassword": "Change audit password",
+    "setBody": "Keep it safe. Nobody can look it up later; if it is lost, only our support team can remove it.",
+    "current": "Present audit password",
+    "next": "New audit password",
+    "again": "Type it again",
+    "tooShort": "Use at least {{min}} characters.",
+    "notSame": "The two passwords are not the same.",
+    "savePassword": "Save password",
+    "passwordSaved": "Audit password saved",
+    "reset": "Remove audit password",
+    "resetBody": "Do this only when the company has asked because the password is lost. What is locked stays locked, and a new password can then be set.",
+    "resetDone": "Audit password removed",
+    "notice": {
+      "title": "Audited and locked",
+      "body": "The auditor closed this entry. It can be changed only after the audit password opens it, in Accounting settings."
+    }
   }
 }

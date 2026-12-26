@@ -287,7 +287,7 @@ export function TdsOverviewPage() {
                           {t('tds:match.button')}
                         </Button>
                       ) : null}
-                      {row.state === 'recorded' || row.state === 'draft' ? (
+                      {!row.onInvoice && (row.state === 'recorded' || row.state === 'draft') ? (
                         <Button type="button" size="sm" variant="outline" onClick={() => setOpen({ type: 'cancelEntry', entry: row })}>
                           {t('tds:cancel.button')}
                         </Button>

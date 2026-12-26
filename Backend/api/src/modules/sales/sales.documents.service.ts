@@ -1,8 +1,14 @@
 import {
+  ENTRY_RULE_TYPES,
   PLACE_OF_SUPPLY_CODES,
+  PRICE_HISTORY_ROWS,
   SALES_MAX_LINES,
+  narrationFor,
+  type CustomerStanding,
   type LotPickView,
   type Paginated,
+  type PriceHistoryQuery,
+  type PriceHistoryResponse,
   type SalesDefaultsView,
   type SalesDocumentDetail,
   type SalesDocumentLineView,
@@ -14,6 +20,9 @@ import {
   type TaxLineInput,
   type VoucherPreview,
   stateKindOf,
+  itemUnitViews,
+  lineRateInUnit,
+  stockQuantityOf,
 } from '@books/shared';
 import { Decimal } from 'decimal.js';
 
@@ -23,9 +32,12 @@ import * as repo from './sales.documents.repository.js';
 import { conversionIssues, consumptionByType, linksFor, lockSourceDocuments, resolveSources } from './sales.links.js';
 import * as ordersRepo from './sales.orders.repository.js';
 import { buildSalesVoucher, SalesVoucherBuildError, type SalesVoucherLedgers } from './sales.posting.js';
+import { invoiceTcs } from './sales.tcs.js';
 import type { SalesCtx, SalesExtraHeader, SalesTypeSpec } from './sales.types.js';
 import { AUDIT_ACTIONS } from '../../common/audit-contract.js';
+import { checkRequired, report } from '../../common/entry-rules.js';
 import { AppError } from '../../common/errors.js';
+import { resolveLineUnit } from '../../common/line-units.js';
 import * as accountingService from '../accounting/accounting.service.js';
 import { recordOn } from '../audit/audit.service.js';
 import * as bankingSettlement from '../banking/banking.settlement.service.js';
@@ -172,7 +184,18 @@ export async function prepare(ctx: SalesCtx, spec: SalesTypeSpec, body: SalesBod
   // A challan line keeps its godown even when it converts from an order (stock leaves from it, T-1304 D4); other linked lines carry none (D9).
   const keepsLineGodown = spec.stock?.kind === 'challan_out';
   // Batches belong to goods that move with this document, so an order or a quotation keeps none.
-  const lots = spec.stock ? await inventoryService.cleanLots(ctx, body.lines) : [];
+  // T-6602: the unit each line is in. T-6603: free goods move with the line and are never charged.
+  const units = body.lines.map((l, i) => {
+    const item = items.get(l.itemId);
+    if (!item) throw new AppError('SALES_ITEM_INVALID', { lineNo: i + 1 });
+    const unit = resolveLineUnit(l.unit, item, l.sourceLineId ? sources.get(l.sourceLineId) : undefined);
+    if (!unit) throw new AppError('SALES_UNIT_INVALID', { lineNo: i + 1, unit: l.unit ?? '' });
+    return { ...unit, freeQuantity: fixed4(l.freeQuantity ?? '0') };
+  });
+  const stockQuantities = body.lines.map((l, i) => stockQuantityOf({ quantity: l.quantity, ...units[i]! }));
+  const tooSmall = stockQuantities.findIndex((q) => q.isZero());
+  if (tooSmall >= 0) throw new AppError('REQUEST_VALIDATION_FAILED', undefined, { fieldIssues: { [`lines.${tooSmall}.quantity`]: [{ code: 'TOO_SMALL' }] } });
+  const lots = spec.stock ? await inventoryService.cleanLots(ctx, body.lines.map((l, i) => ({ itemId: l.itemId, quantity: stockQuantities[i]!.toFixed(4), lots: l.lots }))) : [];
   const taxInputs: TaxLineInput[] = [];
   const lineBases = body.lines.map((l, i) => {
     const lineNo = i + 1;
@@ -212,10 +235,12 @@ export async function prepare(ctx: SalesCtx, spec: SalesTypeSpec, body: SalesBod
       itemType: b.item.itemType,
       description: b.l.description?.length ? b.l.description : null,
       hsnCode: b.hsnCode ?? null,
-      unit: b.item.unit,
+      unit: units[i]!.unit,
+      unitFactor: units[i]!.unitFactor,
       // A line from a challan or any source carries no godown (D9); service lines never have one.
       godownId: b.item.itemType === 'goods' && (!b.l.sourceLineId || keepsLineGodown) ? (b.l.godownId ?? null) : null,
       quantity: fixed4(b.l.quantity),
+      freeQuantity: units[i]!.freeQuantity,
       rate: fixed4(b.l.rate),
       discountKind: b.l.discount?.kind ?? null,
       discountValue: b.l.discount ? fixed4(b.l.discount.value) : null,
@@ -239,10 +264,13 @@ export async function prepare(ctx: SalesCtx, spec: SalesTypeSpec, body: SalesBod
     };
   });
 
+  const rules = await settingsService.getEntryRules(ctx.client, ctx.companyId, spec.docType);
   const agent = body.agentId ? await agentsRepo.findAgent(ctx.client, ctx.companyId, body.agentId) : null;
   if (body.agentId && !agent) throw new AppError('SALES_AGENT_NOT_FOUND');
 
   const t = computed.totals;
+  // T-6707: collected on what the customer owes with GST, and added to it.
+  const tcs = spec.docType === 'sales_invoice' && body.tcsSectionCode ? await invoiceTcs().work(ctx, { customerId: customer.id, date: body.date, sectionCode: body.tcsSectionCode, base: t.grandTotal }) : null;
   const header: repo.HeaderWrite = {
     date: body.date,
     dueDate,
@@ -264,7 +292,7 @@ export async function prepare(ctx: SalesCtx, spec: SalesTypeSpec, body: SalesBod
     godownId: headerGodown,
     customerReference: body.customerReference || null,
     customerReferenceDate: body.customerReferenceDate || null,
-    notes: body.notes || null,
+    notes: narrationFor(rules, body.notes, { party: customer.name, reference: body.customerReference, date: body.date }),
     terms: body.terms || null,
     agentId: agent?.id ?? null,
     agentCommissionPercent: agent ? (body.agentCommissionPercent ?? agent.commissionPercent) : null,
@@ -276,7 +304,11 @@ export async function prepare(ctx: SalesCtx, spec: SalesTypeSpec, body: SalesBod
     igstTotal: t.igstTotal,
     cessTotal: t.cessTotal,
     roundOff: t.roundOff,
-    grandTotal: t.grandTotal,
+    grandTotal: new Decimal(t.grandTotal).plus(tcs?.amount ?? 0).toFixed(2),
+    tcsSectionCode: tcs?.sectionCode ?? null,
+    tcsRate: tcs?.rate ?? null,
+    tcsBase: tcs?.base ?? null,
+    tcsAmount: tcs?.amount ?? '0.00',
   };
   return { header, lines };
 }
@@ -411,18 +443,19 @@ export async function stockLinesOf(
   spec: SalesTypeSpec,
   header: repo.HeaderRow,
   lines: repo.LineRow[],
-): Promise<Array<{ itemId: string; godownId: string; direction: 'in' | 'out'; kind: 'sale_out' | 'challan_out' | 'sales_return_in'; quantity: string; sourceLineId: string; lots: LotPickView[] }>> {
+): Promise<Array<{ itemId: string; godownId: string; direction: 'in' | 'out'; kind: 'sale_out' | 'challan_out' | 'sales_return_in' | 'packing_out'; quantity: string; sourceLineId?: string; lots?: LotPickView[] }>> {
   if (!spec.stock) return [];
   const fallback = header.godownId ?? (await inventoryService.getDefaultGodown(ctx))?.id ?? null;
   const out = [];
   for (const l of lines) {
-    if (l.itemType !== 'goods' || l.quantity === null) continue;
+    if (l.itemType !== 'goods' || l.stockQuantity === null) continue;
     if (l.sourceDocType === 'delivery_challan') continue; // Q-INV-06 A: the challan already moved it
     const godownId = l.godownId ?? fallback;
     if (!godownId) throw new AppError('SALES_GODOWN_INVALID', { lineNo: l.lineNo });
-    out.push({ itemId: l.itemId, godownId, direction: spec.stock.direction, kind: spec.stock.kind, quantity: l.quantity, sourceLineId: l.id, lots: l.lots });
+    out.push({ itemId: l.itemId, godownId, direction: spec.stock.direction, kind: spec.stock.kind, quantity: l.stockQuantity, sourceLineId: l.id, lots: l.lots });
   }
-  return out;
+  // The boxes, bags and tape the goods go out in (T-6605). A return does not bring them back.
+  return spec.stock.direction === 'out' ? [...out, ...(await inventoryService.packingLinesFor(ctx, out))] : out;
 }
 
 const toIssue = (err: AppError): SalesIssue => {
@@ -508,6 +541,18 @@ export async function validate(
     warnings.push(...extra.warnings);
   }
 
+  const rules = await settingsService.getEntryRules(ctx.client, ctx.companyId, spec.docType);
+  const issues = { blocking, warnings };
+  checkRequired(rules, issues, { narration: header.notes, ...(spec.docType === 'credit_note' ? {} : { reference: header.customerReference }) });
+  if (rules.priceChange !== 'allow' && !copiesInvoice) {
+    for (const l of lines) {
+      const usual = items.get(l.itemId)?.saleRate;
+      // A line taken from an order or a quotation keeps the rate agreed there.
+      if (l.sourceLineId || !l.rate || !usual || new Decimal(usual).isZero() || new Decimal(lineRateInUnit(usual, '1', l.unitFactor)).eq(l.rate)) continue;
+      report(rules.priceChange, issues, { code: 'ENTRY_PRICE_CHANGED', params: { lineNo: l.lineNo }, lineNo: l.lineNo });
+    }
+  }
+
   // ---- warnings
   if (header.date > e.today) warnings.push({ code: 'DATE_IN_FUTURE', params: { date: header.date, today: e.today } });
   const p = party as Awaited<ReturnType<typeof mastersService.getParty>> | null;
@@ -515,16 +560,21 @@ export async function validate(
     if (p.gstin && p.gstin.slice(0, 2) !== header.customerStateCode) {
       warnings.push({ code: 'SALES_GSTIN_STATE_MISMATCH', params: { gstinState: p.gstin.slice(0, 2), stateCode: header.customerStateCode } });
     }
-    // D10: warn, never block. Only before posting (a posted invoice is already in the balance).
-    if (spec.creditLimit && p.creditLimit !== null && p.ledgerId && header.status === 'draft') {
+    // D10: warn unless the company's rule says stop. Only before posting (a posted invoice is already in the balance).
+    if (spec.creditLimit && rules.creditLimit !== 'allow' && p.creditLimit !== null && p.ledgerId && header.status === 'draft') {
       const outstanding = new Decimal(await accountingService.getLedgerClosingBalance(ctx, p.ledgerId, e.today));
       if (outstanding.plus(grand).gt(p.creditLimit)) {
-        warnings.push({ code: 'SALES_CREDIT_LIMIT_EXCEEDED', params: { limit: new Decimal(p.creditLimit).toFixed(2), outstanding: outstanding.toFixed(2), total: grand.toFixed(2) } });
+        const params = { limit: new Decimal(p.creditLimit).toFixed(2), outstanding: outstanding.toFixed(2), total: grand.toFixed(2) };
+        report(rules.creditLimit, issues, { code: 'SALES_CREDIT_LIMIT_EXCEEDED', params }, { code: 'ENTRY_CREDIT_LIMIT', params });
       }
+    }
+    if (rules.overdue !== 'allow' && ENTRY_RULES_WITH_OVERDUE.has(spec.docType) && header.status === 'draft') {
+      const late = await overdueOf(ctx, header.customerId);
+      if (late.count > 0) report(rules.overdue, issues, { code: 'ENTRY_CUSTOMER_OVERDUE', params: { count: late.count, amount: late.amount, since: late.since } });
     }
   }
 
-  // Stock: what posting would write, previewed for a negative-stock warning (never blocks).
+  // Stock: what posting would write, previewed for a negative-stock warning (or a stop, by the company's rule).
   if (spec.stock && e.inventoryEnabled && blocking.length === 0) {
     await guard(async () => {
       const movement = await stockLinesOf(ctx, spec, header, lines);
@@ -535,10 +585,48 @@ export async function validate(
         { date: header.date, lines: movement },
       );
       if (preview.lotError && mode === 'post') throw preview.lotError;
-      for (const w of preview.warnings) warnings.push({ code: w.code, params: w.params });
+      for (const w of preview.warnings) {
+        if (w.code !== 'STOCK_GOES_NEGATIVE') warnings.push({ code: w.code, params: w.params });
+        else if (spec.stock?.direction === 'in') warnings.push({ code: w.code, params: w.params });
+        else {
+          const item = lines.find((l) => l.itemId === w.params['itemId'])?.itemName ?? '';
+          report(rules.negativeStock, issues, { code: w.code, params: w.params }, { code: 'ENTRY_STOCK_SHORT', params: { item, quantity: String(w.params['quantity'] ?? '') } });
+        }
+      }
     });
   }
   return { blocking, warnings };
+}
+
+const ENTRY_RULES_WITH_OVERDUE: ReadonlySet<string> = new Set(Object.entries(ENTRY_RULE_TYPES).flatMap(([type, keys]) => ((keys as readonly string[]).includes('overdue') ? [type] : [])));
+
+/** This customer's posted invoices past their due date with money still to come. */
+export async function overdueOf(ctx: SalesCtx, customerId: string): Promise<{ count: number; amount: string; since: string }> {
+  const late = await repo.listPastDue(ctx.client, ctx.companyId, customerId);
+  const owed = new Map((await bankingSettlement.getSettlements(ctx, 'sales_invoice', late.map((d) => d.id))).map((s) => [s.targetId, new Decimal(s.balance)]));
+  const open = late.filter((d) => owed.get(d.id)?.gt(ZERO));
+  return { count: open.length, amount: open.reduce((sum, d) => sum.plus(owed.get(d.id)!), ZERO).toFixed(2), since: open[0]?.dueDate ?? '' };
+}
+
+/** What the customer owes today, for the person typing their next bill (T-6503). */
+export async function customerStanding(ctx: SalesCtx, customerId: string): Promise<CustomerStanding> {
+  const party = await loadCustomer(ctx, customerId);
+  const today = await repo.today(ctx.client);
+  const late = await overdueOf(ctx, customerId);
+  return {
+    outstanding: party.ledgerId ? new Decimal(await accountingService.getLedgerClosingBalance(ctx, party.ledgerId, today)).toFixed(2) : '0.00',
+    creditLimit: party.creditLimit,
+    creditDays: party.creditDays,
+    overdueCount: late.count,
+    overdueAmount: late.amount,
+    oldestDueDate: late.since || null,
+  };
+}
+
+export async function priceHistory(ctx: SalesCtx, query: PriceHistoryQuery): Promise<PriceHistoryResponse> {
+  const rows = await repo.listPrices(ctx.client, ctx.companyId, query.itemId, null, PRICE_HISTORY_ROWS);
+  const last = query.partyId ? (await repo.listPrices(ctx.client, ctx.companyId, query.itemId, query.partyId, 1))[0] ?? null : null;
+  return { last, rows };
 }
 
 /** Rethrows the first blocking issue as its typed error (post, issue and submit refuse with the reason). */
@@ -563,7 +651,8 @@ export async function ledgersFor(ctx: SalesCtx, header: repo.HeaderRow, env: Env
     const total = { output_cgst: header.cgstTotal, output_sgst: header.sgstTotal, output_igst: header.igstTotal, output_cess: header.cessTotal }[k];
     return !new Decimal(total).isZero();
   });
-  const resolved = await accountingService.resolveLedgerDefaults(ctx, ['sales', ...wanted] as const);
+  const tcs = new Decimal(header.tcsAmount).isZero() ? [] : (['tcs_payable'] as const);
+  const resolved = await accountingService.resolveLedgerDefaults(ctx, ['sales', ...wanted, ...tcs] as const);
   const any = resolved as Record<string, { id: string } | undefined>;
   if (!header.salesLedgerId) throw new AppError('SALES_LEDGER_INVALID');
   return {
@@ -573,6 +662,7 @@ export async function ledgersFor(ctx: SalesCtx, header: repo.HeaderRow, env: Env
     outputSgst: any.output_sgst?.id ?? '',
     outputIgst: any.output_igst?.id ?? '',
     outputCess: any.output_cess?.id ?? '',
+    tcsPayable: any.tcs_payable?.id ?? '',
     roundOff: env.defaults.roundOff.ledger?.id ?? null,
   };
 }
@@ -688,7 +778,7 @@ export async function getDetail(ctx: SalesCtx, spec: SalesTypeSpec, id: string, 
   const env = await loadEnvironment(ctx);
   const [summary] = await summaries(ctx, spec, [header]);
 
-  const itemInfo = new Map((await mastersService.getItemsByIds(ctx.client, ctx.companyId, lines.map((l) => l.itemId))).map((i) => [i.id, i.code]));
+  const itemInfo = new Map((await mastersService.getItemsByIds(ctx.client, ctx.companyId, lines.map((l) => l.itemId))).map((i) => [i.id, i]));
   const godowns = new Map(
     (await inventoryService.getGodownsByIds(ctx, [header.godownId, ...lines.map((l) => l.godownId)].filter((x): x is string => !!x))).map((g) => [g.id, g.name]),
   );
@@ -714,7 +804,7 @@ export async function getDetail(ctx: SalesCtx, spec: SalesTypeSpec, id: string, 
       id: l.id,
       lineNo: l.lineNo,
       lineKind: l.lineKind,
-      item: { id: l.itemId, name: l.itemName, code: itemInfo.get(l.itemId) ?? null, unit: l.unit, itemType: l.itemType },
+      item: { id: l.itemId, name: l.itemName, code: itemInfo.get(l.itemId)?.code ?? null, unit: l.unit, itemType: l.itemType },
       description: l.description,
       hsnCode: l.hsnCode,
       godown: l.godownId ? { id: l.godownId, name: godowns.get(l.godownId) ?? '' } : null,
@@ -734,8 +824,13 @@ export async function getDetail(ctx: SalesCtx, spec: SalesTypeSpec, id: string, 
       cessAmount: l.cessAmount,
       lineTotal: l.lineTotal,
       lots: l.lots,
+      unitFactor: new Decimal(l.unitFactor).toString(),
+      stockUnit: itemInfo.get(l.itemId)?.unit ?? l.unit,
+      ...(itemInfo.has(l.itemId) ? itemUnitViews(itemInfo.get(l.itemId)!) : {}),
+      freeQuantity: l.freeQuantity,
       source: l.sourceDocumentId && l.sourceLineId && l.sourceDocType ? { documentId: l.sourceDocumentId, docType: l.sourceDocType, number: l.sourceNumber, lineId: l.sourceLineId } : null,
       fulfilledQuantity: spec.docType === 'sales_order' || spec.docType === 'delivery_challan' ? sum(['delivery_challan', 'sales_invoice']).toFixed(4) : null,
+      ...(isCredited ? { returnedFree: (credited?.free ?? ZERO).toFixed(4) } : {}),
       creditedQuantity: isCredited ? (credited?.quantity ?? ZERO).toFixed(4) : null,
       creditedTaxable: isCredited ? (credited?.taxable ?? ZERO).toFixed(2) : null,
     };
@@ -770,6 +865,7 @@ export async function getDetail(ctx: SalesCtx, spec: SalesTypeSpec, id: string, 
       roundOff: header.roundOff,
       grandTotal: header.grandTotal,
     },
+    tcs: header.tcsSectionCode ? { sectionCode: header.tcsSectionCode, rate: new Decimal(header.tcsRate ?? 0).toString(), base: header.tcsBase ?? '0.00', amount: header.tcsAmount } : null,
     breakup,
     issues,
     links,

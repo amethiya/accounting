@@ -171,7 +171,8 @@
     "roundOff": "राउंड-ऑफ़",
     "grandTotal": "कुल योग",
     "breakup": "दर के अनुसार टैक्स का ब्योरा",
-    "rate": "जीएसटी दर"
+    "rate": "जीएसटी दर",
+    "tcs": "TCS {{rate}}"
   },
   "confirmPost": {
     "title": "यह इनवॉइस पोस्ट करें?",
@@ -245,7 +246,8 @@
     "reopenQuotation": "फिर से खोलें",
     "closeOrder": "ऑर्डर बंद करें",
     "reopenOrder": "ऑर्डर फिर से खोलें",
-    "more": "और"
+    "more": "और",
+    "ewayBill": "ई-वे बिल"
   },
   "toast": {
     "posted": "इनवॉइस {{number}} पोस्ट हो गया",
@@ -292,7 +294,9 @@
     "SALES_QUOTATION_EXPIRED": "कोटेशन {{validUntil}} तक मान्य था।",
     "SALES_CONVERSION_EXCEEDS_REMAINING": "पंक्ति {{lineNo}} बची हुई मात्रा ({{remaining}}) से ज़्यादा है।",
     "STOCK_GOES_NEGATIVE": "{{godown}} में {{item}} {{date}} को {{quantity}} रह जाएगा। शून्य से कम स्टॉक की अनुमति है, पर मात्रा जाँच लें।",
-    "DATE_IN_FUTURE": "इनवॉइस की तारीख़ भविष्य की है।"
+    "DATE_IN_FUTURE": "इनवॉइस की तारीख़ भविष्य की है।",
+    "ENTRY_CUSTOMER_OVERDUE": "इस ग्राहक के {{count}} इनवॉइस समय से ऊपर हैं, कुल {{amount}}, सबसे पुराने की तारीख {{since}} थी।",
+    "ENTRY_PRICE_CHANGED": "लाइन {{lineNo}} की दर आइटम पर तय दर से अलग है।"
   },
   "customerPicker": {
     "placeholder": "ग्राहक खोजें…",
@@ -1127,5 +1131,13 @@
     "marks": "बॉक्स पर लिखे निशान",
     "marksHint": "जैसे खरीदार का नाम और बंदरगाह।",
     "sizeOf": "एक बॉक्स का आकार और वज़न"
+  },
+  "tcs": {
+    "field": "स्रोत पर एकत्र कर (TCS)",
+    "none": "इस बिक्री पर TCS नहीं",
+    "option": "{{name}} ({{rate}})",
+    "optionUsual": "{{name}} ({{rate}}), इस ग्राहक के लिए सामान्य",
+    "hint": "यह केवल कुछ माल पर लगता है, जैसे स्क्रैप। यह GST के बाद बिल में जोड़ा जाता है।",
+    "noPan": "इस ग्राहक का PAN नहीं है, इसलिए ऊँची दर लगेगी। सामान्य दर के लिए ग्राहक में PAN जोड़ें।"
   }
 }

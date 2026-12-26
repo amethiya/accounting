@@ -19,4 +19,5 @@ afterAll(async () => {
 
 const routes: EnumeratedRoute[] = allRoutes.filter(isAccountingRoute);
 
-runRouteMatrix({ getApp: () => app, routes });
+// Removing a lost audit password is for our support staff only (T-6506).
+runRouteMatrix({ getApp: () => app, routes, handlerForbiddenReasons: ['ACCOUNTING_AUDIT_RESET_SUPPORT_ONLY'] });

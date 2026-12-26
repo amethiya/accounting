@@ -30,10 +30,10 @@ function lookup(key: string, params?: Params): string | null {
   return i18n.exists(key, params ?? {}) ? translateDynamic(key, params ?? {}) : null;
 }
 
-/** The words for one reason, with a batch's expiry date written the way the app writes dates. Null for an unknown reason. */
+/** The words for one reason, with any date in it written the way the app writes dates. Null for an unknown reason. */
 export function reasonText(reason: string, params: Params = {}): string | null {
-  const expiry = String(params['expiry'] ?? '');
-  return lookup(`errors:reason.${reason}`, isIsoDate(expiry) ? { ...params, expiry: formatDate(expiry) } : params);
+  const shown = Object.fromEntries(Object.entries(params).map(([key, value]) => [key, typeof value === 'string' && isIsoDate(value) ? formatDate(value) : value]));
+  return lookup(`errors:reason.${reason}`, shown);
 }
 
 /** Reasons that may arrive wrapped in `REVIEW_SUBMIT_BLOCKED` and have their own, more useful wording. */

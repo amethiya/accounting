@@ -220,6 +220,14 @@ export const ERROR_REASONS = [
   'ACCOUNTING_TYPE_RULE_VIOLATED',
   'ACCOUNTING_TYPE_NOT_MANUAL',
   'ACCOUNTING_PERIOD_LOCKED',
+  'ACCOUNTING_AUDIT_LOCKED',
+  'ACCOUNTING_AUDIT_LOCKED_LEDGER',
+  'ACCOUNTING_AUDIT_LOCKED_VOUCHER',
+  'ACCOUNTING_AUDIT_PASSWORD_MISSING',
+  'ACCOUNTING_AUDIT_PASSWORD_WRONG',
+  'ACCOUNTING_AUDIT_PASSWORD_BLOCKED',
+  'ACCOUNTING_AUDIT_RESET_SUPPORT_ONLY',
+  'ACCOUNTING_AUDIT_VOUCHER_NOT_POSTED',
   'ACCOUNTING_BEFORE_BOOKS_START',
   'ACCOUNTING_DATE_TOO_FAR_AHEAD',
   'ACCOUNTING_FY_CLOSED',
@@ -269,6 +277,14 @@ export const ERROR_REASONS = [
   'NUMBERING_FY_NOT_FOUND',
   'NUMBERING_FY_CLOSED',
   // T-0901
+  'SETTINGS_SIGNATURE_IMAGE_TYPE',
+  'SETTINGS_SIGNATURE_FILE_TOO_LARGE',
+  'SETTINGS_SIGNATURE_NOT_FOUND',
+  'SETTINGS_CERTIFICATE_UNREADABLE',
+  'SETTINGS_CERTIFICATE_NO_KEY',
+  'SETTINGS_CERTIFICATE_EXPIRED',
+  'BANKING_CHEQUE_NOT_OURS',
+  'PRINTING_PDF_UNAVAILABLE',
   'SETTINGS_VERSION_CONFLICT',
   'SETTINGS_ROUND_OFF_LEDGER_REQUIRED',
   'SETTINGS_ROUND_OFF_LEDGER_INVALID',
@@ -277,6 +293,13 @@ export const ERROR_REASONS = [
   'SETTINGS_DOCUMENT_TYPE_NOT_REVIEWABLE',
   'SETTINGS_FEATURE_UNKNOWN',
   'SETTINGS_FEATURE_UNAVAILABLE',
+  // T-6502
+  'ENTRY_NARRATION_REQUIRED',
+  'ENTRY_REFERENCE_REQUIRED',
+  'ENTRY_STOCK_SHORT',
+  'ENTRY_CREDIT_LIMIT',
+  'ENTRY_CUSTOMER_OVERDUE',
+  'ENTRY_PRICE_CHANGED',
   // T-1001
   'REVIEW_TYPE_UNKNOWN',
   'REVIEW_TYPE_NOT_REVIEWABLE',
@@ -321,6 +344,20 @@ export const ERROR_REASONS = [
   'APPROVAL_RULE_TYPE_INVALID',
   'APPROVAL_RULE_ROLE_INVALID',
   // M21
+  // Stock features from the requirements brief (T-66xx)
+  'MASTERS_ITEM_GROUP_NOT_FOUND',
+  'MASTERS_ITEM_GROUP_NAME_TAKEN',
+  'SALES_UNIT_INVALID',
+  'PURCHASE_UNIT_INVALID',
+  'INVENTORY_BARCODE_NOT_FOUND',
+  'INVENTORY_BARCODE_ITEM_INACTIVE',
+  'INVENTORY_BARCODE_NUMBERS_USED_UP',
+  'INVENTORY_BARCODE_PRICE_MISSING',
+  'INVENTORY_PACKING_ITEM_INVALID',
+  'INVENTORY_COUNT_NOT_FOUND',
+  'INVENTORY_COUNT_CLOSED',
+  'INVENTORY_COUNT_NOTHING_COUNTED',
+  'INVENTORY_COUNT_TOO_MANY',
   'MASTERS_COST_CENTRE_NOT_FOUND',
   'MASTERS_COST_CENTRE_NAME_TAKEN',
   'ACCOUNTING_COST_CENTRE_INVALID',
@@ -709,6 +746,7 @@ export const ERROR_REASONS = [
   'TDS_BANK_LEDGER_INVALID',
   'TDS_VOUCHER_LINKED',
   'TDS_ENTRY_IN_DEPOSIT',
+  'TDS_ENTRY_ON_INVOICE',
   'TDS_SOURCE_HAS_ENTRY',
   'TDS_SETTINGS_VERSION_CONFLICT',
   'TDS_EXPORT_CONFIRM_REQUIRED',
@@ -809,6 +847,14 @@ export const ERROR_REASONS = [
   // Loans
   'LOAN_PAYMENT_TOO_LARGE',
   'LOAN_REPAYMENT_NOT_LATEST',
+  // GST on advances
+  'GST_ADVANCE_TOO_LARGE',
+  'GST_ADVANCE_IN_USE',
+  'GST_ADVANCE_RECEIPT_LINKED',
+  'GST_ADVANCE_INVOICE_LINKED',
+  'EWAY_BILL_LIVE',
+  'EWAY_BILL_NUMBER_USED',
+  'EWAY_BILL_NOT_READY',
   // Tax notices
   'NOTICE_FILES_FULL',
   // Sales leads
@@ -841,6 +887,15 @@ export const ERROR_REASONS = [
   'PRODUCTION_UNDO_LATEST_ONLY',
   'JOB_MORE_THAN_OUT',
   'JOB_GOODS_STILL_OUT',
+  // Trading accounts, shares, market yard
+  'TRADING_ACCOUNTS_FULL',
+  'SHARES_NOT_ENOUGH',
+  'SHARES_LATER_SALE',
+  'YARD_LOT_SHORT',
+  'YARD_ITEM_TAXED',
+  'YARD_LOT_HAS_SALES',
+  'YARD_SALE_BILLED',
+  'YARD_CHARGES_TOO_HIGH',
   // Shop billing
   'POS_SHIFT_REQUIRED',
   'POS_SHIFT_OPEN',
@@ -921,6 +976,9 @@ export interface ReasonsWithParams {
   ACCOUNTING_TYPE_RULE_VIOLATED: { type: string; rule: string };
   ACCOUNTING_TYPE_NOT_MANUAL: { type: string };
   ACCOUNTING_PERIOD_LOCKED: { lockedThrough: string };
+  ACCOUNTING_AUDIT_LOCKED: { lockedThrough: string };
+  ACCOUNTING_AUDIT_LOCKED_LEDGER: { ledger: string };
+  ACCOUNTING_AUDIT_PASSWORD_BLOCKED: { minutes: number };
   ACCOUNTING_BEFORE_BOOKS_START: { booksStartDate: string };
   ACCOUNTING_DATE_TOO_FAR_AHEAD: { maxDate: string };
   ACCOUNTING_FY_CLOSED: { label: string };
@@ -942,6 +1000,7 @@ export interface ReasonsWithParams {
   ACCOUNTING_RANGE_SPANS_FY: { fyLabel: string };
   ACCOUNTING_RANGE_TOO_LONG: { maxDays: number };
   COMPANY_LOGO_TOO_LARGE: { maxBytes: number };
+  SETTINGS_SIGNATURE_FILE_TOO_LARGE: { maxKb: number };
   SETTINGS_VERSION_CONFLICT: { current: number };
   SETTINGS_DOCUMENT_TYPE_UNKNOWN: { documentType: string };
   SETTINGS_DOCUMENT_TYPE_NOT_REVIEWABLE: { documentType: string };
@@ -982,6 +1041,12 @@ export interface ReasonsWithParams {
   INVENTORY_VERSION_CONFLICT: { expected: number; current: number };
   INVENTORY_METHOD_LOCKED: { reason: string };
   JOB_MORE_THAN_OUT: { item: string; available: string };
+  TRADING_ACCOUNTS_FULL: { max: number };
+  SHARES_NOT_ENOUGH: { name: string; available: string; date: string };
+  SHARES_LATER_SALE: { code: string };
+  YARD_LOT_SHORT: { available: string };
+  YARD_ITEM_TAXED: { item: string };
+  YARD_SALE_BILLED: { code: string };
   INVENTORY_LOT_NOT_TRACKED: { item: string };
   INVENTORY_LOT_QUANTITY: { item: string };
   INVENTORY_LOT_REPEATED: { item: string; lot: string };
@@ -1000,6 +1065,13 @@ export interface ReasonsWithParams {
   SALES_VERSION_CONFLICT: { expected: number; current: number };
   SALES_FEATURE_DISABLED: { feature: string };
   SALES_ITEM_INVALID: { lineNo: number };
+  SALES_UNIT_INVALID: { lineNo: number; unit: string };
+  PURCHASE_UNIT_INVALID: { lineNo: number; unit: string };
+  INVENTORY_BARCODE_NOT_FOUND: { code: string };
+  INVENTORY_BARCODE_ITEM_INACTIVE: { item: string };
+  INVENTORY_BARCODE_PRICE_MISSING: { item: string };
+  INVENTORY_PACKING_ITEM_INVALID: { item: string };
+  INVENTORY_COUNT_TOO_MANY: { max: number };
   SALES_TAX_RATE_REQUIRED: { lineNo: number };
   SALES_TAX_RATE_INVALID: { lineNo: number };
   SALES_HSN_REQUIRED: { lineNo: number };
@@ -1125,6 +1197,7 @@ export interface ReasonsWithParams {
   TDS_BASE_EXCEEDS_DOCUMENT: { remaining: string };
   TDS_CERTIFICATE_RATE_INVALID: { rate: string };
   TDS_ENTRY_STATE_INVALID: { state: string };
+  TDS_ENTRY_ON_INVOICE: { number: string };
   TDS_DEPOSIT_ENTRIES_INVALID: { count: number };
   TDS_DEPOSIT_DATE_INVALID: { from: string };
   TDS_HELD_EXCEEDS_INVOICE: { unpaid: string };
@@ -1159,6 +1232,10 @@ export interface ReasonsWithParams {
   BILLING_INVOICE_STATE_INVALID: { status: string };
   NOTICE_FILES_FULL: { max: number };
   LOAN_PAYMENT_TOO_LARGE: { outstanding: string };
+  GST_ADVANCE_TOO_LARGE: { max: string };
+  EWAY_BILL_LIVE: { number: string };
+  EWAY_BILL_NUMBER_USED: { number: string };
+  EWAY_BILL_NOT_READY: { count: number };
   PAYROLL_MONTH_EXISTS: { month: string };
   PAYROLL_NET_NEGATIVE: { name: string };
   PAYROLL_MONTH_CLOSED: { month: string };
@@ -1174,6 +1251,10 @@ export interface ReasonsWithParams {
   FX_OVER_OPEN: { open: string };
   FX_RATE_MISSING: { currency: string; date: string };
   FX_REVALUED_LATER: { date: string };
+  ENTRY_STOCK_SHORT: { item: string; quantity: string };
+  ENTRY_CREDIT_LIMIT: { limit: string; outstanding: string; total: string };
+  ENTRY_CUSTOMER_OVERDUE: { count: number; amount: string; since: string };
+  ENTRY_PRICE_CHANGED: { lineNo: number };
 }
 
 /** Compile-time guard: every key above must be a real reason. */

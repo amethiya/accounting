@@ -3,7 +3,7 @@ import { useReferral } from '../../entities/referral/index.js';
 import { useActingContext } from '../../shared/hooks/useActingContext.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 
-export type SettingsSectionKey = 'company' | 'users' | 'roles' | 'access' | 'documents' | 'printing' | 'review' | 'approvals' | 'numbering' | 'features' | 'inventory' | 'language' | 'billing' | 'refer' | 'audit';
+export type SettingsSectionKey = 'company' | 'users' | 'roles' | 'access' | 'documents' | 'entryRules' | 'printing' | 'review' | 'approvals' | 'numbering' | 'features' | 'inventory' | 'language' | 'billing' | 'refer' | 'audit';
 
 export interface SettingsSection {
   path: string;
@@ -35,6 +35,7 @@ export function useSettingsSections(): readonly SettingsSection[] {
     { path: '/settings/roles', key: 'roles', show: canRoles && clientSide },
     { path: '/settings/access', key: 'access', show: canUsers && clientSide },
     { path: '/settings/documents', key: 'documents', show: canSettings },
+    { path: '/settings/entry-rules', key: 'entryRules', show: canSettings },
     { path: '/settings/printing', key: 'printing', show: canSettings },
     { path: '/settings/review', key: 'review', show: canSettings },
     { path: '/settings/approval-rules', key: 'approvals', show: canSettings },

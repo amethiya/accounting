@@ -1,4 +1,4 @@
-import type { Paginated } from '@books/shared';
+import { narrationFor, type Paginated } from '@books/shared';
 import { Decimal } from 'decimal.js';
 
 import { withAccountingErrors } from './accounting.errors.js';
@@ -21,7 +21,7 @@ import {
   type NormalisedLine,
   type Totals,
 } from './accounting.rules.js';
-import { assertNotOwnedBySource, runVoucherChangeGuards, runVoucherVoidGuards } from './accounting.sources.js';
+import { YEAR_END_SOURCE_TYPE, assertNotOwnedBySource, runVoucherChangeGuards, runVoucherVoidGuards } from './accounting.sources.js';
 import type {
   AccountingCtx,
   AccountingSettings,
@@ -37,10 +37,12 @@ import type {
 } from './accounting.types.js';
 import { findClosedYearEndingFrom } from './accounting.year-end.repository.js';
 import { AUDIT_ACTIONS } from '../../common/audit-contract.js';
+import { checkRequired, type EntryIssues } from '../../common/entry-rules.js';
 import { AppError } from '../../common/errors.js';
 import { recordOn } from '../audit/audit.service.js';
 import * as mastersService from '../masters/masters.service.js';
 import * as numberingService from '../numbering/numbering.service.js';
+import * as settingsService from '../settings/settings.service.js';
 import { assertPostingAllowed } from '../subscriptions/subscriptions.entitlements.js';
 
 export { registerVoucherSource, registerVoucherVoidGuard, registerVoucherChangeGuard } from './accounting.sources.js';
@@ -77,9 +79,11 @@ async function environment(ctx: AccountingCtx): Promise<Environment> {
   };
 }
 
-function assertDateOpen(env: Environment, date: string): void {
-  if (env.settings.lockedThrough !== null && date <= env.settings.lockedThrough) {
-    throw new AppError('ACCOUNTING_PERIOD_LOCKED', { lockedThrough: env.settings.lockedThrough });
+function assertDateOpen(env: Environment, date: string, opts: { afterAudit?: boolean } = {}): void {
+  const { auditedThrough, periodLock } = env.settings;
+  if (auditedThrough !== null && date <= auditedThrough && !opts.afterAudit) throw new AppError('ACCOUNTING_AUDIT_LOCKED', { lockedThrough: auditedThrough });
+  if (periodLock !== null && date <= periodLock) {
+    throw new AppError('ACCOUNTING_PERIOD_LOCKED', { lockedThrough: periodLock });
   }
 }
 
@@ -239,6 +243,21 @@ async function assertCostCentres(ctx: AccountingCtx, lines: NormalisedLine[], al
   if (Object.keys(fieldIssues).length > 0) throw new AppError('ACCOUNTING_COST_CENTRE_INVALID', undefined, { fieldIssues });
 }
 
+/** T-6502: a hand-written entry left without a narration gets the company's own text. One made by a module has its own words. */
+async function withNarration(ctx: AccountingCtx, input: VoucherInput): Promise<VoucherInput> {
+  if (input.source || input.narration?.trim()) return input;
+  const rules = await settingsService.getEntryRules(ctx.client, ctx.companyId, 'manual_voucher');
+  return { ...input, narration: narrationFor(rules, input.narration, { reference: input.reference, date: input.date }) };
+}
+
+/** T-6502: what the company asks for on a hand-written entry before it goes into the books. */
+async function assertEntryRules(ctx: AccountingCtx, input: Pick<VoucherInput, 'narration' | 'reference'>): Promise<void> {
+  const issues: EntryIssues = { blocking: [], warnings: [] };
+  checkRequired(await settingsService.getEntryRules(ctx.client, ctx.companyId, 'manual_voucher'), issues, { narration: input.narration ?? null, reference: input.reference ?? null });
+  const first = issues.blocking[0];
+  if (first) throw new AppError(first.code as 'ENTRY_NARRATION_REQUIRED');
+}
+
 /**
  * Validation shared by every write and by the dry run. `full` = what posting
  * requires (balance, type rule, books start, lock). A draft only needs shape,
@@ -252,6 +271,7 @@ async function prepare(
   mode: { full: boolean; dryRun: boolean; allowInactiveCentres?: boolean },
 ): Promise<Prepared> {
   assertHeaderShape(input);
+  if (mode.full && !input.source && !mode.allowInactiveCentres) await assertEntryRules(ctx, input);
   const lines = normaliseLines(input.lines);
   const totals = totalsOf(lines);
   if (mode.full) assertBalanced(totals);
@@ -265,7 +285,8 @@ async function prepare(
   await assertCostCentres(ctx, lines, mode.allowInactiveCentres);
 
   assertDateInRange(env, input.date);
-  if (mode.full) assertDateOpen(env, input.date);
+  // A year is closed after its audit, so its transfer entry is let through.
+  if (mode.full) assertDateOpen(env, input.date, { afterAudit: input.source?.type === YEAR_END_SOURCE_TYPE });
 
   const bounds = financialYearOf(input.date, env.startMonth);
   let fy: FinancialYear | null;
@@ -412,11 +433,18 @@ export async function getFyStartMonth(ctx: AccountingCtx): Promise<number> {
 }
 
 /** D12-2: a read-only dry run returning the same errors a post would, plus warnings. */
-export async function validateVoucher(ctx: AccountingCtx, input: VoucherInput): Promise<{ warnings: VoucherWarning[] }> {
+export async function validateVoucher(ctx: AccountingCtx, raw: VoucherInput): Promise<{ warnings: VoucherWarning[] }> {
+  const input = await withNarration(ctx, raw);
   const env = await environment(ctx);
   const prepared = await prepare(ctx, env, input, { full: true, dryRun: true });
   await assertSourceFree(ctx, input.source);
   return { warnings: prepared.warnings };
+}
+
+/** T-6504: a memo entry is checked like a draft, and must balance. A locked period does not matter: it is not in the books. */
+export async function validateMemo(ctx: AccountingCtx, input: VoucherInput): Promise<void> {
+  const prepared = await prepare(ctx, await environment(ctx), input, { full: false, dryRun: true });
+  assertBalanced(prepared.totals);
 }
 
 // ---------------------------------------------------------------- posting
@@ -507,7 +535,7 @@ export async function postVoucher(ctx: AccountingCtx, input: VoucherInput, opts:
 
 /** `postVoucher` for an HTTP route: also says whether the call was an idempotent replay. */
 export async function postVoucherTracked(ctx: AccountingCtx, input: VoucherInput, opts: PostOptions = {}): Promise<WriteResult> {
-  return postNew(ctx, input, opts, { event: 'posted', auditAction: AUDIT_ACTIONS.ACCOUNTING_VOUCHER_POSTED });
+  return postNew(ctx, await withNarration(ctx, input), opts, { event: 'posted', auditAction: AUDIT_ACTIONS.ACCOUNTING_VOUCHER_POSTED });
 }
 
 // ------------------------------------------------------------------ drafts
@@ -517,7 +545,8 @@ export async function createDraftVoucher(ctx: AccountingCtx, input: VoucherInput
 }
 
 /** `createDraftVoucher` for an HTTP route: honours `input.idempotency` and reports a replay. */
-export async function createDraftVoucherTracked(ctx: AccountingCtx, input: VoucherInput): Promise<WriteResult> {
+export async function createDraftVoucherTracked(ctx: AccountingCtx, raw: VoucherInput): Promise<WriteResult> {
+  const input = await withNarration(ctx, raw);
   const replay = await findReplay(ctx, input.idempotency);
   if (replay) return { voucher: replay, replayed: true };
   const env = await environment(ctx);
@@ -562,12 +591,13 @@ export async function createDraftVoucherTracked(ctx: AccountingCtx, input: Vouch
 export async function updateDraftVoucher(
   ctx: AccountingCtx,
   id: string,
-  input: VoucherInput,
+  raw: VoucherInput,
   expectedVersion: number,
   opts: { viaSourceModule?: string } = {},
 ): Promise<VoucherDetail> {
   const current = await lockVoucher(ctx, id);
   assertStatus(current, 'draft', 'edited');
+  const input = await withNarration(ctx, raw);
   assertNotOwnedBySource(current.sourceType, opts.viaSourceModule);
   await runVoucherChangeGuards(ctx, id, 'edit');
   assertVersion(current, expectedVersion);
@@ -673,10 +703,11 @@ export async function discardDraftVoucher(
 export async function editPostedVoucher(
   ctx: AccountingCtx,
   id: string,
-  input: VoucherInput,
+  raw: VoucherInput,
   opts: { expectedVersion: number; reason?: string },
 ): Promise<VoucherDetail> {
   const current = await lockVoucher(ctx, id);
+  const input = await withNarration(ctx, raw);
   assertStatus(current, 'posted', 'edited');
   assertNotOwnedBySource(current.sourceType, undefined);
   await runVoucherChangeGuards(ctx, id, 'edit');
@@ -880,6 +911,11 @@ export async function getSettings(ctx: AccountingCtx): Promise<AccountingSetting
   return settings;
 }
 
+/** Holds the books' settings row: voucher writes read it, so they wait for this transaction and then see what it changed. */
+export async function holdBooks(ctx: AccountingCtx): Promise<void> {
+  await repo.findSettings(ctx.client, ctx.companyId, true);
+}
+
 /** Changeable only while the company has no posted voucher (D7, BKA07). */
 export async function setBooksStart(ctx: AccountingCtx, date: string): Promise<AccountingSettings> {
   if (!isValidIsoDate(date)) {
@@ -915,8 +951,8 @@ export async function setPeriodLock(
   }
   const before = await repo.findSettings(ctx.client, ctx.companyId, true);
   if (!before) throw new Error('accounting_settings row missing: company was not provisioned.');
-  if (before.lockedThrough !== input.expectedLockedThrough) {
-    throw new AppError('ACCOUNTING_LOCK_CHANGED', before.lockedThrough ? { current: before.lockedThrough } : undefined);
+  if (before.periodLock !== input.expectedLockedThrough) {
+    throw new AppError('ACCOUNTING_LOCK_CHANGED', before.periodLock ? { current: before.periodLock } : undefined);
   }
   if (input.lockedThrough !== null && input.lockedThrough > (await repo.today(ctx.client))) {
     throw new AppError('ACCOUNTING_LOCK_IN_FUTURE');
@@ -934,11 +970,11 @@ export async function setPeriodLock(
       companyId: ctx.companyId,
       entityType: 'accounting_settings',
       entityId: ctx.companyId,
-      summary: { from: before.lockedThrough, to: input.lockedThrough },
+      summary: { from: before.periodLock, to: input.lockedThrough },
     },
     { userId: ctx.actor.userId, ip: ctx.actor.ip, requestId: ctx.actor.requestId },
   );
-  return { ...before, lockedThrough: input.lockedThrough };
+  return { ...before, periodLock: input.lockedThrough, lockedThrough: [input.lockedThrough, before.auditedThrough].filter((d) => d !== null).sort().at(-1) ?? null };
 }
 
 // ------------------------------------------------ public reads for banking (T-4202 D5)

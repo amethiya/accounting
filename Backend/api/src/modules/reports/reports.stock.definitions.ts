@@ -3,6 +3,7 @@ import {
   itemLedgerQuery,
   lowStockQuery,
   stockByGodownQuery,
+  stockSpeedQuery,
   stockSummaryQuery,
   stockValuationQuery,
   type ReportTable,
@@ -17,6 +18,7 @@ import type { ReportCtx } from './reports.types.js';
 import { AppError } from '../../common/errors.js';
 import { canSeeCost } from '../../common/value-visibility.js';
 import * as stock from '../inventory/inventory.stock.service.js';
+import * as mastersService from '../masters/masters.service.js';
 
 /**
  * T-1708 - the five stock reports. `stock_summary`, `godown_stock` and `stock_movement` call the M14 read
@@ -40,6 +42,16 @@ const nonZero = (amount: string): string | null => (new Decimal(amount).isZero()
 
 async function godownFilter(ctx: ReportCtx, godownId: string | undefined) {
   return godownId ? [{ labelKey: 'filter.godown', value: await stock.godownNameOf(inv(ctx), godownId) }] : [];
+}
+
+async function itemGroupFilters(ctx: ReportCtx, params: { groupId?: string | undefined; categoryId?: string | undefined }) {
+  const ids = [params.groupId, params.categoryId].filter((id): id is string => id !== undefined);
+  if (ids.length === 0) return [];
+  const names = await mastersService.getItemGroupNames(ctx.client, ctx.companyId, ids);
+  return [
+    ...(params.groupId ? [{ labelKey: 'filter.itemGroup', value: names.get(params.groupId) ?? '' }] : []),
+    ...(params.categoryId ? [{ labelKey: 'filter.itemCategory', value: names.get(params.categoryId) ?? '' }] : []),
+  ];
 }
 
 // ------------------------------------------------------------------ stock summary
@@ -83,7 +95,9 @@ registerReport(
           filters: [
             ...(await godownFilter(ctx, params.godownId)),
             ...(params.search ? [{ labelKey: 'filter.search', value: params.search }] : []),
+            ...(await itemGroupFilters(ctx, params)),
             ...(params.lowOnly ? [{ labelKey: 'filter.lowOnly', valueKey: 'value.yes' }] : []),
+            ...(params.overOnly ? [{ labelKey: 'filter.overOnly', valueKey: 'value.yes' }] : []),
             ...(v ? [{ labelKey: 'filter.valuationMethod', valueKey: `method.${data.method}` }] : []),
           ],
         },
@@ -276,6 +290,62 @@ registerReport(
         cells: { item: r.itemName, unit: r.unit, quantity: r.quantity, reorderLevel: r.reorderLevel, shortfall: r.shortfall },
       })),
       footnoteKeys: [],
+    }),
+  }),
+);
+
+// ------------------------------------------------------------------ fast and slow stock (T-6702)
+
+registerReport(
+  defineReport({
+    key: 'stock_speed',
+    params: stockSpeedQuery,
+    run: async (ctx, params) => {
+      const data = await stock.stockSpeedReport(inv(ctx), params);
+      guardTotal(data.total);
+      return data;
+    },
+    toTable: async (_ctx, data, params): Promise<ReportTable> => ({
+      titleKey: 'title.stock_speed',
+      subtitle: {
+        range: { from: data.dateFrom, to: data.dateTo },
+        filters: [
+          { labelKey: 'filter.fastDays', value: String(data.fastDays) },
+          { labelKey: 'filter.slowDays', value: String(data.slowDays) },
+          ...(params.speed ? [{ labelKey: 'filter.speed', valueKey: `speed.${params.speed}` }] : []),
+          ...(params.search ? [{ labelKey: 'filter.search', value: params.search }] : []),
+        ],
+      },
+      orientation: 'landscape',
+      columns: [
+        col('item', 'text'),
+        col('unit', 'text'),
+        col('openingQty', 'quantity'),
+        col('inward', 'quantity'),
+        col('outward', 'quantity'),
+        col('closingQty', 'quantity'),
+        col('perDay', 'quantity'),
+        col('daysLeft', 'count'),
+        col('lastOutOn', 'date'),
+        col('speed', 'text'),
+      ],
+      rows: data.rows.map((r) => ({
+        kind: 'data',
+        depth: 0,
+        cells: {
+          item: r.itemName,
+          unit: r.unit,
+          openingQty: r.opening,
+          inward: r.inward,
+          outward: r.outward,
+          closingQty: r.closing,
+          perDay: r.perDay,
+          daysLeft: r.daysLeft === null ? null : String(r.daysLeft),
+          lastOutOn: r.lastOutOn,
+          speed: { labelKey: `speed.${r.speed}` },
+        },
+      })),
+      footnoteKeys: ['footnote.stockSpeed'],
     }),
   }),
 );

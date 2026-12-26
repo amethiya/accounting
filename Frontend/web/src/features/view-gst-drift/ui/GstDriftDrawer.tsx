@@ -24,6 +24,9 @@ function docPath(doc: Pick<GstDriftDoc, 'type' | 'id'>): string {
       return debitNotePath(doc.id);
     case 'expense':
       return `/expenses/${doc.id}`;
+    case 'gst_advance':
+    case 'gst_advance_use':
+      return '/gst/advances';
   }
 }
 

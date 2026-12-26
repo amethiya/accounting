@@ -17,13 +17,14 @@ const MAX_CONCURRENT = 2;
 const RENDER_TIMEOUT_MS = 15_000;
 
 export interface PdfOptions {
-  format: 'A4' | 'A5';
+  /** A paper name, or an exact size in millimetres, such as a cheque's. */
+  format: 'A4' | 'A5' | { width: number; height: number };
   /** Print margins (CSS lengths). */
   margin: { top: string; right: string; bottom: string; left: string };
-  /** The footer markup; Chromium fills `.pageNumber` and `.totalPages`. */
-  footerTemplate: string;
+  /** The footer markup; Chromium fills `.pageNumber` and `.totalPages`. None on a cheque. */
+  footerTemplate?: string;
   /** The module-owned reason raised when the renderer is unavailable (T-1407); defaults to the sales one. */
-  unavailableReason?: 'SALES_PDF_UNAVAILABLE' | 'PURCHASE_PDF_UNAVAILABLE' | 'REPORTS_PDF_UNAVAILABLE';
+  unavailableReason?: 'SALES_PDF_UNAVAILABLE' | 'PURCHASE_PDF_UNAVAILABLE' | 'REPORTS_PDF_UNAVAILABLE' | 'PRINTING_PDF_UNAVAILABLE';
   /** Landscape orientation (T-1702: wide report tables). Defaults to portrait. */
   landscape?: boolean;
 }
@@ -85,13 +86,13 @@ async function renderOnce(html: string, options: PdfOptions): Promise<PdfResult>
     const page = await context.newPage();
     await page.setContent(html, { waitUntil: 'load', timeout: RENDER_TIMEOUT_MS });
     const pdf = await page.pdf({
-      format: options.format,
+      ...(typeof options.format === 'string' ? { format: options.format } : { width: `${options.format.width}mm`, height: `${options.format.height}mm` }),
       landscape: options.landscape ?? false,
       printBackground: true,
       margin: options.margin,
-      displayHeaderFooter: true,
+      displayHeaderFooter: options.footerTemplate !== undefined,
       headerTemplate: '<span></span>',
-      footerTemplate: options.footerTemplate,
+      ...(options.footerTemplate === undefined ? {} : { footerTemplate: options.footerTemplate }),
     });
     return { pdf: Buffer.from(pdf), blockedRequests };
   } finally {

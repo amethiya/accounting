@@ -38,6 +38,8 @@ export function salesIssueText(issue: SalesIssue, names?: IssueNames): string {
     switch (issue.code) {
       case 'SALES_CREDIT_LIMIT_EXCEEDED':
         return dynamicT(warningKey, { limit: money(p['limit']), outstanding: money(p['outstanding']), total: money(p['total']) });
+      case 'ENTRY_CUSTOMER_OVERDUE':
+        return dynamicT(warningKey, { count: p['count'], amount: money(p['amount']), since: p['since'] ? formatDate(String(p['since'])) : '' });
       case 'STOCK_GOES_NEGATIVE':
         return dynamicT(warningKey, {
           item: names?.item?.(String(p['itemId'])) ?? dynamicT('sales:warning.anItem'),

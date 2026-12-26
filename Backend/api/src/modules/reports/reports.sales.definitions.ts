@@ -72,6 +72,7 @@ registerReport(
         { key: 'igst', labelKey: 'col.igst', kind: 'money' },
         { key: 'cess', labelKey: 'col.cess', kind: 'money' },
         { key: 'roundOff', labelKey: 'col.roundOff', kind: 'signed_money' },
+        { key: 'tcs', labelKey: 'col.tcs', kind: 'money' },
         { key: 'total', labelKey: 'col.total', kind: 'money' },
         ...(params.includeVoided ? [{ key: 'status', labelKey: 'col.status', kind: 'text' as const }] : []),
       ];
@@ -106,6 +107,7 @@ registerReport(
             igst: moneyOrBlank(r.igst),
             cess: moneyOrBlank(r.cess),
             roundOff: moneyOrBlank(r.roundOff),
+            tcs: moneyOrBlank(r.tcs),
             total: r.total,
             ...(params.includeVoided ? { status: statusCell(r.status) } : {}),
           },

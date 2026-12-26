@@ -2,6 +2,7 @@ import type { PdfModel, PdfParty } from './sales.pdf.model.js';
 import { salesPdfCss } from './sales.pdf.styles.js';
 import { html, raw, escapeHtml, type Raw } from '../../../lib/html.js';
 import { pdfFooterText } from '../../branding/branding.email-layout.js';
+import { signatureHtml } from '../../printing/printing.signature.js';
 
 /**
  * T-1307 D6: the HTML of a sales document, as pure functions over the print model. Every interpolation goes
@@ -98,8 +99,8 @@ function linesTable(m: PdfModel): Raw {
       <td class="left">${l.serial}</td>
       <td class="left item">${l.item}${l.description ? html`<span class="sub pre">${l.description}</span>` : ''}${l.lotsText ? html`<span class="sub">${l.lotsText}</span>` : ''}</td>
       <td>${l.hsn}</td>
-      <td>${l.quantity}</td>
-      <td>${l.unit}</td>
+      <td>${l.quantity}${l.free ? html`<span class="sub">${l.free}</span>` : ''}</td>
+      <td>${l.unit}${l.holds ? html`<span class="sub">${l.holds}</span>` : ''}</td>
       <td>${l.rate}</td>
       ${m.showDiscount ? html`<td>${l.discount}</td>` : ''}
       <td>${l.taxable}</td>
@@ -180,7 +181,7 @@ export function salesPdfHtml(m: PdfModel): string {
         : ''}
     </div>
     ${m.signature
-      ? html`<div class="signature"><div>${m.signature.forCompany}</div><div class="space"></div><div class="line">${m.signature.label}</div></div>`
+      ? signatureHtml(m.signature)
       : ''}
   </div>
   ${m.footer ? html`<div class="footer-note pre">${m.footer}</div>` : ''}

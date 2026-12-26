@@ -1,8 +1,9 @@
-import type { MemberListQuery, ReactivateMemberBody, SetMemberRolesBody } from '@books/shared';
+import type { MemberListQuery, ReactivateMemberBody, SetMemberRolesBody, SignInQuery } from '@books/shared';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 import type { PoolClient } from 'pg';
 
 import * as service from './users.members.service.js';
+import { listSignIns as readSignIns } from './users.sign-ins.service.js';
 import type { AuthContext, TenancyContext } from '../../common/context.js';
 import { AppError } from '../../common/errors.js';
 import { HTTP_STATUS } from '../../common/http.js';
@@ -53,6 +54,12 @@ export async function listMembers(request: FastifyRequest<{ Params: ScopeParams;
   const ctx = requireCtx(request);
   const scope = await scopeOf(request, ctx);
   return reply.status(HTTP_STATUS.OK).send(await service.listMembers(ctx.pg, scope, ctx.auth.userId, request.query));
+}
+
+export async function listSignIns(request: FastifyRequest<{ Params: ScopeParams; Querystring: SignInQuery }>, reply: FastifyReply) {
+  const ctx = requireCtx(request);
+  const scope = await scopeOf(request, ctx);
+  return reply.status(HTTP_STATUS.OK).send(await readSignIns(ctx.pg, scope, ctx.auth.userId, request.query));
 }
 
 export async function getMember(request: FastifyRequest<{ Params: CompanyUserParams | FirmUserParams | PartnerUserParams | PlatformUserParams }>, reply: FastifyReply) {

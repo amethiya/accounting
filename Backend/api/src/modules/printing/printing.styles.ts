@@ -1,9 +1,9 @@
 import { generateCssVars } from '@books/theme/core';
 
-import type { DocumentBrand } from '../../branding/branding.service.js';
+import type { DocumentBrand } from '../branding/branding.service.js';
 
 /**
- * T-1407 D2: the stylesheet of a purchase document. The only colour values come from the brand, through
+ * T-1407 D2: the stylesheet of a printed purchase document, receipt, payment or voucher. The only colour values come from the brand, through
  * `generateCssVars`, as variables on `:root`; the component CSS below references `var(--color-*)`, the brand
  * radius (`var(--radius)`) and `var(--font-family)` only. There is no colour literal in this folder
  * (HANDOFF section 9.6). No web fonts are fetched: the brand's font family falls back to the system's.
@@ -14,7 +14,12 @@ export function brandVariablesCss(brand: DocumentBrand): string {
   return `:root {\n${Object.entries(vars).map(([name, value]) => `  ${name}: ${value};`).join('\n')}\n}`;
 }
 
-export function purchasePdfCss(brand: DocumentBrand, opts: { paper: 'A4' | 'A5'; locale: string }): string {
+/** The room for a signature, with the company's picture in it when there is one (T-6510). */
+export const signatureCss = (small: boolean): string => `.signature .space { height: ${small ? '34px' : '48px'}; display: flex; justify-content: flex-end; align-items: center; }
+.signature .space img { max-height: 100%; max-width: 160px; object-fit: contain; }
+.signature .signed { font-size: ${small ? '6.5pt' : '7.5pt'}; color: var(--color-text-muted); }`;
+
+export function documentCss(brand: DocumentBrand, opts: { paper: 'A4' | 'A5'; locale: string }): string {
   const small = opts.paper === 'A5';
   const base = small ? '8pt' : '9pt';
   const devanagari = opts.locale === 'hi' ? "'Noto Sans Devanagari', " : '';
@@ -68,7 +73,7 @@ table.breakup td { border: 1px solid var(--color-border); padding: 2px 4px; text
 .pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 .bottom { display: grid; grid-template-columns: 1.3fr 1fr; gap: 10px; margin-top: 8px; break-inside: avoid; }
 .signature { text-align: right; padding-top: 6px; }
-.signature .space { height: ${small ? '34px' : '48px'}; }
+${signatureCss(small)}
 .signature .line { border-top: 1px solid var(--color-border-strong); padding-top: 3px; }
 .watermark {
   position: fixed; top: 38%; left: 0; right: 0; text-align: center;
@@ -78,5 +83,10 @@ table.breakup td { border: 1px solid var(--color-border); padding: 2px 4px; text
 table.totals tr.note td { font-size: ${small ? '7pt' : '8pt'}; color: var(--color-text-muted); }
 table.lines td.center, table.lines th.center { text-align: center; }
 .footer-note { margin-top: 8px; text-align: center; color: var(--color-text-muted); }
+.slip-amount { margin-top: 8px; display: flex; justify-content: space-between; align-items: baseline; padding: 6px 8px; border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-primary-subtle); }
+.slip-amount .value { font-size: ${small ? '12pt' : '15pt'}; font-weight: 700; color: var(--color-primary); }
+.signs { display: flex; align-items: flex-end; gap: 24px; margin-top: 16px; break-inside: avoid; }
+.signs .signature { flex: 1; min-width: 0; }
+.signs .signature.left { text-align: left; }
 `;
 }

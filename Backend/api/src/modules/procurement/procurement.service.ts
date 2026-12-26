@@ -1,26 +1,28 @@
-import type {
-  BillMatchAcceptBody,
-  BillMatchQuery,
-  BillMatchView,
-  GoodsReceiptBody,
-  GoodsReceiptDetail,
-  GoodsReceiptView,
-  OpenOrderQuery,
-  OpenOrderView,
-  ProcurementSettings,
-  ReasonBody,
-  ReceivableOrder,
-  RecordListQuery,
-  RequisitionBody,
-  RequisitionDecisionBody,
-  RequisitionDetail,
-  RequisitionListQuery,
-  RequisitionOrderBody,
-  RequisitionUpdateBody,
-  RequisitionView,
-  SupplierScoreQuery,
-  SupplierScoreRow,
-  VersionBody,
+import {
+  freeShare,
+  stockQuantityOf,
+  type BillMatchAcceptBody,
+  type BillMatchQuery,
+  type BillMatchView,
+  type GoodsReceiptBody,
+  type GoodsReceiptDetail,
+  type GoodsReceiptView,
+  type OpenOrderQuery,
+  type OpenOrderView,
+  type ProcurementSettings,
+  type ReasonBody,
+  type ReceivableOrder,
+  type RecordListQuery,
+  type RequisitionBody,
+  type RequisitionDecisionBody,
+  type RequisitionDetail,
+  type RequisitionListQuery,
+  type RequisitionOrderBody,
+  type RequisitionUpdateBody,
+  type RequisitionView,
+  type SupplierScoreQuery,
+  type SupplierScoreRow,
+  type VersionBody,
 } from '@books/shared';
 import { Decimal } from 'decimal.js';
 
@@ -198,6 +200,8 @@ export async function getOrder(ctx: ModuleCtx, id: string): Promise<ReceivableOr
       id: l.id,
       item: { id: l.itemId, name: l.itemName },
       unit: l.unit,
+      unitFactor: l.unitFactor,
+      freeToCome: Decimal.max(0, new Decimal(l.free).minus(l.freeCame)).toString(),
       ordered: l.ordered,
       accepted: l.accepted,
       billed: l.billed,
@@ -228,7 +232,7 @@ export async function getReceipt(ctx: ModuleCtx, id: string): Promise<GoodsRecei
     godown: r.godownId ? { id: r.godownId, name: r.godownName ?? '' } : null,
     notes: r.notes,
     voidReason: r.voidReason,
-    lines: (await repo.listReceiptLines(ctx, id)).map((l) => ({ id: l.id, item: { id: l.itemId, name: l.itemName }, unit: l.unit, received: l.received, rejected: l.rejected, reason: l.reason, lots: l.lots })),
+    lines: (await repo.listReceiptLines(ctx, id)).map((l) => ({ id: l.id, item: { id: l.itemId, name: l.itemName }, unit: l.unit, received: l.received, rejected: l.rejected, free: l.free, reason: l.reason, lots: l.lots })),
   };
 }
 
@@ -253,19 +257,23 @@ export async function receiveGoods(ctx: ModuleCtx, body: GoodsReceiptBody): Prom
     const accepted = new Decimal(l.received).minus(l.rejected);
     const limit = new Decimal(line.ordered).times(new Decimal(quantityTolerance).div(100).plus(1));
     if (accepted.plus(line.accepted).gt(limit)) throw fieldError(`lines.${i}.received`, 'TOO_LARGE');
-    return Number(l.received) > 0 ? [{ ...l, line, accepted }] : [];
+    const left = { quantity: Decimal.max(0, new Decimal(line.ordered).minus(line.accepted)), free: new Decimal(line.free).minus(line.freeCame) };
+    const free = l.free ?? (accepted.gt(0) ? freeShare({ quantity: line.ordered, freeQuantity: line.free }, accepted, left) : '0');
+    if (new Decimal(free).gt(Decimal.max(0, left.free))) throw fieldError(`lines.${i}.free`, 'TOO_LARGE');
+    const stock = stockQuantityOf({ quantity: accepted.toString(), freeQuantity: free, unitFactor: line.unitFactor });
+    return Number(l.received) > 0 ? [{ ...l, line, free, stock }] : [];
   });
   // The batches of what was accepted; rejected goods never enter stock.
-  const lots = await inventory.cleanLots(ctx, lines.map((l) => ({ itemId: l.line.itemId, quantity: l.accepted.toFixed(4), lots: l.lots })));
+  const lots = await inventory.cleanLots(ctx, lines.map((l) => ({ itemId: l.line.itemId, quantity: l.stock.toFixed(4), lots: l.lots })));
   const godownId = body.godownId ?? order.godownId ?? (await inventory.getDefaultGodown(ctx))?.id ?? null;
   const code = await nextCode(ctx, 'GR');
   const id = await insertRow(ctx, 'goods_receipts', { code, order_id: order.id, received_on: body.date, delivery_note: body.deliveryNote, godown_id: godownId, notes: body.notes, ...madeBy(ctx) });
   const movements = [];
   for (const [i, l] of lines.entries()) {
     const lineId = await insertRow(ctx, 'goods_receipt_lines', {
-      lots: JSON.stringify(lots[i]), receipt_id: id, order_line_id: l.orderLineId, received: l.received, rejected: l.rejected, reason: l.reason, ...madeBy(ctx) });
+      lots: JSON.stringify(lots[i]), receipt_id: id, order_line_id: l.orderLineId, received: l.received, rejected: l.rejected, free_quantity: l.free, reason: l.reason, ...madeBy(ctx) });
     const place = body.godownId ?? l.line.godownId ?? godownId;
-    if (l.accepted.gt(0) && place) movements.push({ itemId: l.line.itemId, godownId: place, direction: 'in' as const, kind: 'purchase_in' as const, quantity: l.accepted.toFixed(4), unitCost: l.line.unitCost, sourceLineId: lineId, lots: lots[i]! });
+    if (l.stock.gt(0) && place) movements.push({ itemId: l.line.itemId, godownId: place, direction: 'in' as const, kind: 'purchase_in' as const, quantity: l.stock.toFixed(4), unitCost: l.line.unitCost, sourceLineId: lineId, lots: lots[i]! });
   }
   // Rejected goods go back to the supplier and never enter stock.
   if (movements.length > 0 && (await settingsService.isFeatureEnabled(ctx.client, ctx.companyId, 'inventory'))) await inventory.recordMovements(ctx, SOURCE(id), { date: body.date, lines: movements });

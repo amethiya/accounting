@@ -2,6 +2,8 @@ import type { SalesDocumentDetail } from '@books/shared';
 import { useState } from 'react';
 
 import { PostSalesDocumentDialog } from './PostSalesDocumentDialog.js';
+import { usePrintAfterSave } from '../../../entities/company-settings/index.js';
+import { fetchSalesPdf } from '../../../shared/api/salesPdf.js';
 import { useSalesTranslation } from '../../../shared/i18n/index.js';
 import { Button, Can, toast } from '../../../shared/ui/index.js';
 import { usePostSalesDocument } from '../model/usePostSalesDocument.js';
@@ -21,11 +23,13 @@ export function PostSalesDocumentAction({ doc, onPosted, onStale, onSubmitInstea
   const { t } = useSalesTranslation();
   const [open, setOpen] = useState(false);
   const mutation = usePostSalesDocument(type);
+  const printAfterSave = usePrintAfterSave(type, 'sales.print');
 
   async function confirm() {
     try {
       const result = await mutation.mutateAsync({ id: doc.id, expectedVersion: doc.version });
       toast({ tone: 'success', title: t(type === 'credit_note' ? 'sales:creditNote.toast.posted' : 'sales:toast.posted', { number: result.document.number ?? '' }) });
+      printAfterSave(() => fetchSalesPdf(type, doc.id, { copy: 'original' }));
       onPosted(result);
     } catch (error) {
       // A review-required answer is handled inside the dialog; anything else reloads the document.

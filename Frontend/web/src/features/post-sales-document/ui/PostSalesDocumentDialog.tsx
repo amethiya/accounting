@@ -7,7 +7,7 @@ import type { IssueNames } from '../../../entities/sales-document/index.js';
 import { ApiError } from '../../../shared/api/client.js';
 import { enumLabel, stateName, translateApiError, useSalesTranslation } from '../../../shared/i18n/index.js';
 import { formatDate } from '../../../shared/lib/dates.js';
-import { formatMoney, formatQuantity } from '../../../shared/lib/money.js';
+import { formatMoney, formatPercent, formatQuantity } from '../../../shared/lib/money.js';
 import {
   Alert,
   Button,
@@ -133,6 +133,12 @@ export function PostSalesDocumentDialog({ open, onOpenChange, doc, warnings, onC
               <dd className="text-right font-medium tabular-nums">{formatMoney(tx.roundOff)}</dd>
             </>
           )}
+          {doc.tcs ? (
+            <>
+              <dt className="text-text-muted">{t('sales:totals.tcs', { rate: formatPercent(doc.tcs.rate) })}</dt>
+              <dd className="text-right font-medium tabular-nums">{formatMoney(doc.tcs.amount)}</dd>
+            </>
+          ) : null}
           <dt className="font-semibold text-text">{t('sales:totals.grandTotal')}</dt>
           <dd className="text-right font-semibold tabular-nums text-text">{formatMoney(tx.grandTotal)}</dd>
         </dl>

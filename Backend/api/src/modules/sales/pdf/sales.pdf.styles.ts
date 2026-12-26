@@ -2,6 +2,7 @@ import type { PrintTextSize } from '@books/shared';
 import { generateCssVars } from '@books/theme/core';
 
 import type { DocumentBrand } from '../../branding/branding.service.js';
+import { signatureCss } from '../../printing/printing.styles.js';
 
 /**
  * T-1307 D4: the stylesheet of a sales document. The only colour values come from the brand, through
@@ -124,7 +125,7 @@ table.breakup td { border: 1px solid var(--color-border); padding: 2px 4px; text
 .scan-to-pay .qr { width: ${small ? '26mm' : '32mm'}; height: ${small ? '26mm' : '32mm'}; flex-shrink: 0; }
 .scan-to-pay .amount { font-size: ${pt(10, 12)}; font-weight: 700; }
 .signature { text-align: right; padding-top: 6px; }
-.signature .space { height: ${small ? '34px' : '48px'}; }
+${signatureCss(small)}
 .signature .line { border-top: 1px solid var(--color-border-strong); padding-top: 3px; }
 .watermark {
   position: fixed; top: 38%; left: 0; right: 0; text-align: center;

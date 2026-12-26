@@ -179,5 +179,39 @@
       "invite": "i",
       "help": "?"
     }
+  },
+  "signIns": {
+    "title": "Sign-in history",
+    "description": "When each person signed in, from which device, and tries that failed. Only since they joined here.",
+    "at": "Time",
+    "user": "Person",
+    "result": "Result",
+    "device": "Device",
+    "ip": "Internet address",
+    "ended": "Signed out",
+    "everyone": "Everyone",
+    "all": "All",
+    "from": "From",
+    "to": "To",
+    "stillIn": "Signed in now",
+    "results": {
+      "signed_in": "Signed in",
+      "failed": "Failed try"
+    },
+    "failure": {
+      "bad_password": "Wrong password",
+      "bad_mfa": "Wrong code",
+      "locked": "Account was locked"
+    },
+    "end": {
+      "logout": "Signed out",
+      "superseded": "Signed in on another device",
+      "password_change": "Password changed",
+      "mfa_reset": "Two-step sign-in reset",
+      "admin": "Signed out by an administrator",
+      "expired": "Session ran out"
+    },
+    "emptyTitle": "No sign-ins found",
+    "emptyBody": "Change the filters to see more."
   }
 }

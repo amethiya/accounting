@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { udyamShape } from '../masters/parties.js';
 import { isoDay, optionalDay, recordListQuery } from '../module-common/index.js';
 import { paginated } from '../pagination.js';
 import { VALIDATION_CODES } from '../validation-codes.js';
@@ -23,13 +24,7 @@ export function smallSupplierDays(s: { size: EnterpriseSize; isTrader: boolean; 
   return s.agreedDays === null ? SMALL_SUPPLIER_DAYS_NO_AGREEMENT : Math.min(s.agreedDays, SMALL_SUPPLIER_DAYS_MAX);
 }
 
-const udyamNumber = z
-  .string()
-  .trim()
-  .toUpperCase()
-  .regex(/^UDYAM-[A-Z]{2}-\d{2}-\d{7}$/, VALIDATION_CODES.FORMAT_INVALID)
-  .nullable()
-  .default(null);
+const udyamNumber = udyamShape.nullable().default(null);
 
 export const smallSupplierBody = z
   .object({

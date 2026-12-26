@@ -123,6 +123,8 @@ export interface EntryRow {
   tax: string;
   note: string | null;
   voucherId: string;
+  /** T-6707: charged on the invoice itself, whose voucher it shares. */
+  onInvoice: boolean;
   /** Every deposit this entry was ever put in; at most one of them is live. */
   depositIds: string[];
 }
@@ -130,7 +132,7 @@ export interface EntryRow {
 const ENTRY_SELECT = `SELECT e.id, e.kind, e.party_id AS "partyId", e.party_name AS "partyName", e.party_pan AS pan, e.section_code AS "sectionCode",
         e.source_type AS "sourceType", e.source_id AS "sourceId", e.source_number AS "sourceNumber", e.deduction_date::text AS "deductionDate",
         e.base_amount::text AS base, e.rate::text AS rate, e.rate_reason AS "rateReason", e.certificate_number AS "certificateNumber",
-        e.tax_amount::text AS tax, e.note, e.voucher_id AS "voucherId",
+        e.tax_amount::text AS tax, e.note, e.voucher_id AS "voucherId", COALESCE(e.client_ref = e.source_id, false) AS "onInvoice",
         ARRAY(SELECT d.deposit_id FROM tds_deposit_entries d WHERE d.company_id = e.company_id AND d.entry_id = e.id) AS "depositIds"
    FROM tds_entries e WHERE e.company_id = $1`;
 
@@ -162,7 +164,7 @@ export async function insertEntry(
   client: PoolClient,
   companyId: string,
   userId: string,
-  e: Omit<EntryRow, 'depositIds'> & { clientRef: string },
+  e: Omit<EntryRow, 'depositIds' | 'onInvoice'> & { clientRef: string },
 ): Promise<void> {
   await client.query(
     `INSERT INTO tds_entries (id, company_id, kind, party_id, party_name, party_pan, section_code, source_type, source_id, source_number,

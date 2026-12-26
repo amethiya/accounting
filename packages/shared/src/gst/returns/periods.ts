@@ -83,7 +83,7 @@ export type TransitionGstReturnBody = z.infer<typeof transitionGstReturnBody>;
 
 // ---------------------------------------------------------------------------------------------- drift
 
-export const gstDriftDocTypes = ['sales_invoice', 'credit_note', 'purchase_bill', 'debit_note', 'expense'] as const;
+export const gstDriftDocTypes = ['sales_invoice', 'credit_note', 'purchase_bill', 'debit_note', 'expense', 'gst_advance', 'gst_advance_use'] as const;
 
 export const gstDriftFacts = z.object({
   date: z.string(),

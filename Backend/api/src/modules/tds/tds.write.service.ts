@@ -120,7 +120,7 @@ async function loadDeposit(ctx: TdsCtx, id: string): Promise<read.LoadedDeposit>
 }
 
 /** Live tax recorded on one document (used here and by the void guard). */
-async function liveEntriesOn(ctx: TdsCtx, sourceId: string): Promise<read.LoadedEntry[]> {
+export async function liveEntriesOn(ctx: TdsCtx, sourceId: string): Promise<read.LoadedEntry[]> {
   // An impossible date range leaves only the document's own entries.
   const none = { from: '9999-01-01', to: '9999-01-01', sourceIds: [sourceId] };
   const rows = [...(await repo.listEntries(ctx.client, ctx.companyId, { kind: 'tds', ...none })), ...(await repo.listEntries(ctx.client, ctx.companyId, { kind: 'tcs', ...none }))];
@@ -239,6 +239,8 @@ export async function cancelEntry(ctx: TdsCtx, id: string, body: CancelTdsBody):
   const entry = await loadEntry(ctx, id);
   if (entry.view.state === 'depositing' || entry.view.state === 'deposited') throw new AppError('TDS_ENTRY_IN_DEPOSIT');
   if (entry.view.state === 'cancelled') throw new AppError('TDS_ENTRY_STATE_INVALID', { state: entry.view.state });
+  // Its voucher is the invoice's own, so undoing one means undoing the other.
+  if (entry.onInvoice) throw new AppError('TDS_ENTRY_ON_INVOICE', { number: entry.sourceNumber ?? '' });
   await journal.cancelVoucher(ctx, { id: entry.voucherId, status: entry.voucherStatus, version: entry.voucherVersion }, body.reason);
   await audit(ctx, AUDIT_ACTIONS.TDS_ENTRY_CANCELLED, 'tds_entry', id, { kind: entry.kind, tax: entry.tax, voucherId: entry.voucherId, reason: body.reason });
   return { entry: (await loadEntry(ctx, id)).view, matchedToBill: false };

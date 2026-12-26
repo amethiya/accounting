@@ -12,6 +12,7 @@ import { jobWorkEntries } from './job-work.js';
 import { leadsEntries } from './leads.js';
 import { loansEntries } from './loans.js';
 import { manufacturingEntries } from './manufacturing.js';
+import { marketYardEntries } from './market-yard.js';
 import { mastersEntries } from './masters.js';
 import { moneyWatchEntries } from './money-watch.js';
 import { multicurrencyEntries } from './multicurrency.js';
@@ -21,11 +22,14 @@ import { practiceEntries } from './practice.js';
 import { procurementEntries } from './procurement.js';
 import { projectsEntries } from './projects.js';
 import { purchasesEntries } from './purchases.js';
+import { reportsFundsAndGstEntries } from './reports-funds-and-gst.js';
 import { reportsEntries } from './reports.js';
 import { salesEntries } from './sales.js';
 import { settingsEntries } from './settings.js';
+import { sharesEntries } from './shares.js';
 import { statementEntries } from './statement.js';
 import { tdsEntries } from './tds.js';
+import { tradingAccountsEntries } from './trading-accounts.js';
 import type { FeatureEntry, RouteExclusion } from '../../types.js';
 
 export const WEB_FEATURES: FeatureEntry[] = [
@@ -37,10 +41,14 @@ export const WEB_FEATURES: FeatureEntry[] = [
   ...statementEntries,
   ...inventoryEntries,
   ...jobWorkEntries,
+  ...marketYardEntries,
+  ...sharesEntries,
+  ...tradingAccountsEntries,
   ...accountingEntries,
   ...booksTransferEntries,
   ...mastersEntries,
   ...reportsEntries,
+  ...reportsFundsAndGstEntries,
   ...gstEntries,
   ...tdsEntries,
   ...practiceEntries,

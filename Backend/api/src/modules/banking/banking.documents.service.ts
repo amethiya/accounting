@@ -1,6 +1,7 @@
 import {
   BANKING_SERIES_KEYS,
   BANKING_VOUCHER_SOURCE,
+  narrationFor,
   type AllocationInput,
   type AllocationView,
   type BankingCounterpartyInput,
@@ -28,12 +29,14 @@ import { staleChequeMatchIds } from './banking.reconciliation.stale.js';
 import { getSettlements, lockTargets, validateAllocations, type ResolvedAllocation } from './banking.settlement.service.js';
 import type { BankingCtx } from './banking.types.js';
 import { AUDIT_ACTIONS } from '../../common/audit-contract.js';
+import { checkRequired } from '../../common/entry-rules.js';
 import { AppError } from '../../common/errors.js';
 import { env } from '../../config/env.js';
 import * as accountingService from '../accounting/accounting.service.js';
 import { recordOn } from '../audit/audit.service.js';
 import * as mastersService from '../masters/masters.service.js';
 import * as reviewService from '../review/review.service.js';
+import * as settingsService from '../settings/settings.service.js';
 
 /**
  * T-1603 D1: the receipts and payments core. Save (create and update, which resolve and snapshot), discard, list,
@@ -218,7 +221,7 @@ export async function prepare(ctx: BankingCtx, docType: PaymentDocType, body: Re
     chequeDate: body.cheque?.date ?? null,
     chequeBank: trimmed(body.cheque?.bank),
     reference: trimmed(body.reference),
-    narration: trimmed(body.narration),
+    narration: narrationFor(await settingsService.getEntryRules(ctx.client, ctx.companyId, docType), body.narration, { party: cp.name, reference: body.instrumentReference || body.cheque?.number || body.reference, date: body.date }),
   };
   return { header, allocations, warnings };
 }
@@ -275,7 +278,7 @@ export async function prepareContra(ctx: BankingCtx, body: ContraBody): Promise<
     chequeDate: body.cheque?.date ?? null,
     chequeBank: trimmed(body.cheque?.bank),
     reference: trimmed(body.reference),
-    narration: trimmed(body.narration),
+    narration: narrationFor(await settingsService.getEntryRules(ctx.client, ctx.companyId, 'contra'), body.narration, { reference: body.instrumentReference || body.cheque?.number || body.reference, date: body.date }),
   };
 }
 
@@ -484,6 +487,7 @@ export async function validateHeader(ctx: BankingCtx, h: repo.HeaderRow, mode: '
   if (party && new Decimal(h.onAccountAmount).gt(ZERO)) {
     warnings.push({ code: docType === 'receipt' ? 'BANKING_ADVANCE_NO_GST' : 'BANKING_ON_ACCOUNT', params: { amount: h.onAccountAmount } });
   }
+  checkRequired(await settingsService.getEntryRules(ctx.client, ctx.companyId, h.docType), { blocking, warnings }, { narration: h.narration, reference: h.instrumentReference ?? h.chequeNumber ?? h.reference });
   if (h.date > today) warnings.push({ code: 'DATE_IN_FUTURE', params: { date: h.date, today } });
   return { blocking, warnings };
 }
@@ -522,6 +526,7 @@ async function validateContraHeader(ctx: BankingCtx, h: repo.HeaderRow, mode: 'd
       (mode === 'post' ? blocking : warnings).push(issue);
     }
   }
+  checkRequired(await settingsService.getEntryRules(ctx.client, ctx.companyId, h.docType), { blocking, warnings }, { narration: h.narration, reference: h.instrumentReference ?? h.chequeNumber ?? h.reference });
   if (h.date > today) warnings.push({ code: 'DATE_IN_FUTURE', params: { date: h.date, today } });
   return { blocking, warnings };
 }

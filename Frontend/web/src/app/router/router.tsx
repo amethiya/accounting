@@ -91,6 +91,8 @@ const loadGst = () => import('../../pages/gst/index.js');
 const loadGstGstr1 = () => import('../../pages/gst-gstr1/index.js');
 const loadGstGstr3b = () => import('../../pages/gst-gstr3b/index.js');
 const loadGstGstr2b = () => import('../../pages/gst-gstr2b/index.js');
+const loadEwayBills = () => import('../../pages/eway-bills/index.js');
+const loadGstAdvances = () => import('../../pages/gst-advances/index.js');
 const loadGstHsnSummary = () => import('../../pages/gst-hsn-summary/index.js');
 const loadSettingsBilling = () => import('../../pages/settings-billing/index.js');
 const loadSettingsRefer = () => import('../../pages/settings-refer/index.js');
@@ -108,6 +110,9 @@ const loadPayroll = () => import('../../pages/payroll/index.js');
 const loadProjects = () => import('../../pages/projects/index.js');
 const loadProcurement = () => import('../../pages/procurement/index.js');
 const loadJobWork = () => import('../../pages/job-work/index.js');
+const loadMarketYard = () => import('../../pages/market-yard/index.js');
+const loadShares = () => import('../../pages/shares/index.js');
+const loadTradingAccounts = () => import('../../pages/trading-accounts/index.js');
 const loadManufacturing = () => import('../../pages/manufacturing/index.js');
 const loadPos = () => import('../../pages/pos/index.js');
 const loadFx = () => import('../../pages/multicurrency/index.js');
@@ -118,6 +123,7 @@ const loadPracticePapers = () => import('../../pages/practice-papers/index.js');
 const loadFiles = () => import('../../pages/files/index.js');
 const loadRequests = () => import('../../pages/requests/index.js');
 const loadSubmissions = () => import('../../pages/submissions/index.js');
+const loadBankingChequeLayout = () => import('../../pages/banking-cheque-layout/index.js');
 const loadBankingSmallBalances = () => import('../../pages/banking-small-balances/index.js');
 const loadBankingLayout = () => import('../../widgets/banking-layout/index.js');
 const loadExpensesLayout = () => import('../../widgets/expenses-layout/index.js');
@@ -177,6 +183,25 @@ const JobOrderPage = page(loadJobWork, 'JobOrderPage');
 const JobOutPage = page(loadJobWork, 'JobOutPage');
 const JobRegisterPage = page(loadJobWork, 'JobRegisterPage');
 const JobChallanPage = page(loadJobWork, 'JobChallanPage');
+const MarketYardLayout = page(loadMarketYard, 'MarketYardLayout');
+const YardLotsPage = page(loadMarketYard, 'YardLotsPage');
+const YardLotPage = page(loadMarketYard, 'YardLotPage');
+const YardToBillPage = page(loadMarketYard, 'YardToBillPage');
+const YardMakeBillPage = page(loadMarketYard, 'YardMakeBillPage');
+const YardBillsPage = page(loadMarketYard, 'YardBillsPage');
+const YardBillPage = page(loadMarketYard, 'YardBillPage');
+const YardRegisterPage = page(loadMarketYard, 'YardRegisterPage');
+const YardChargesPage = page(loadMarketYard, 'YardChargesPage');
+const SharesLayout = page(loadShares, 'SharesLayout');
+const ShareHoldingsPage = page(loadShares, 'ShareHoldingsPage');
+const ShareTradesPage = page(loadShares, 'ShareTradesPage');
+const ShareGainsPage = page(loadShares, 'ShareGainsPage');
+const ScripsPage = page(loadShares, 'ScripsPage');
+const TradingAccountsLayout = page(loadTradingAccounts, 'TradingAccountsLayout');
+const TradingReportPage = page(loadTradingAccounts, 'TradingReportPage');
+const TradingLinesPage = page(loadTradingAccounts, 'TradingLinesPage');
+const TradingItemsPage = page(loadTradingAccounts, 'TradingItemsPage');
+const TradingLedgersPage = page(loadTradingAccounts, 'TradingLedgersPage');
 const ManufacturingLayout = page(loadManufacturing, 'ManufacturingLayout');
 const WorkOrdersPage = page(loadManufacturing, 'WorkOrdersPage');
 const WorkOrderPage = page(loadManufacturing, 'WorkOrderPage');
@@ -229,6 +254,11 @@ const ItrPackPage = page(loadReports, 'ItrPackPage');
 const ProfitAndLossPage = page(loadReports, 'ProfitAndLossPage');
 const BalanceSheetPage = page(loadReports, 'BalanceSheetPage');
 const CaBalanceSheetPage = page(loadReports, 'CaBalanceSheetPage');
+const FundFlowPage = page(loadReports, 'FundFlowPage');
+const LateInterestPage = page(loadReports, 'LateInterestPage');
+const RcmRegisterPage = page(loadReports, 'RcmRegisterPage');
+const ItcRegisterPage = page(loadReports, 'ItcRegisterPage');
+const GstPaymentRegisterPage = page(loadReports, 'GstPaymentRegisterPage');
 const CashFlowPage = page(loadReports, 'CashFlowPage');
 const AccountingLayout = page(loadAccounting, 'AccountingLayout');
 const AccountingSettingsPage = page(loadAccounting, 'AccountingSettingsPage');
@@ -237,6 +267,9 @@ const DayBookPage = page(loadAccounting, 'DayBookPage');
 const AccountingLedgersPage = page(loadAccounting, 'LedgersPage');
 const LedgerStatementPage = page(loadAccounting, 'LedgerStatementPage');
 const TrialBalancePage = page(loadAccounting, 'TrialBalancePage');
+const MemoEntryPage = page(loadAccounting, 'MemoEntryPage');
+const MemoPage = page(loadAccounting, 'MemoPage');
+const MemosPage = page(loadAccounting, 'MemosPage');
 const VoucherEntryPage = page(loadAccounting, 'VoucherEntryPage');
 const VoucherPage = page(loadAccounting, 'VoucherPage');
 const VouchersPage = page(loadAccounting, 'VouchersPage');
@@ -253,6 +286,7 @@ const BudgetsPage = page(loadBudgets, 'BudgetsPage');
 const BudgetFormPage = page(loadBudgets, 'BudgetFormPage');
 const BudgetReportPage = page(loadBudgets, 'BudgetReportPage');
 const CostCentreSummaryPage = page(loadBudgets, 'CostCentreSummaryPage');
+const BankingChequeLayoutPage = page(loadBankingChequeLayout, 'BankingChequeLayoutPage');
 const BankingChequesPage = page(loadBankingCheques, 'BankingChequesPage');
 const BankingContrasPage = page(loadBankingContras, 'BankingContrasPage');
 const BankingDocumentPage = page(loadBankingDocument, 'BankingDocumentPage');
@@ -271,12 +305,17 @@ const NotificationsPage = page(loadNotifications, 'NotificationsPage');
 const FeatureDirectoryPage = page(loadFeatureDirectory, 'FeatureDirectoryPage');
 const AdjustmentPage = page(loadInventory, 'AdjustmentPage');
 const AdjustmentsPage = page(loadInventory, 'AdjustmentsPage');
+const BarcodesPage = page(loadInventory, 'BarcodesPage');
 const BatchPage = page(loadInventory, 'BatchPage');
 const BatchesPage = page(loadInventory, 'BatchesPage');
 const GodownsPage = page(loadInventory, 'GodownsPage');
 const InventoryLayout = page(loadInventory, 'InventoryLayout');
 const ItemLedgerPage = page(loadInventory, 'ItemLedgerPage');
+const StockSpeedPage = page(loadInventory, 'StockSpeedPage');
 const LowStockPage = page(loadInventory, 'LowStockPage');
+const PackingPage = page(loadInventory, 'PackingPage');
+const StockCountPage = page(loadInventory, 'StockCountPage');
+const StockCountsPage = page(loadInventory, 'StockCountsPage');
 const StockPage = page(loadInventory, 'StockPage');
 const StockValuationPage = page(loadInventory, 'StockValuationPage');
 const TransferPage = page(loadInventory, 'TransferPage');
@@ -284,6 +323,7 @@ const TransfersPage = page(loadInventory, 'TransfersPage');
 const BankAccountsPage = page(loadMasters, 'BankAccountsPage');
 const CustomersPage = page(loadMasters, 'CustomersPage');
 const CostCentresPage = page(loadMasters, 'CostCentresPage');
+const ItemGroupsPage = page(loadMasters, 'ItemGroupsPage');
 const ExpenseCategoriesPage = page(loadMasters, 'ExpenseCategoriesPage');
 const HsnCodesPage = page(loadMasters, 'HsnCodesPage');
 const ItemsPage = page(loadMasters, 'ItemsPage');
@@ -336,6 +376,7 @@ const SalesRecurringListPage = page(loadSalesRecurring, 'SalesRecurringListPage'
 const SalesRecurringPage = page(loadSalesRecurring, 'SalesRecurringPage');
 const SettingsApprovalRulesPage = page(loadSettings, 'SettingsApprovalRulesPage');
 const SettingsDocumentsPage = page(loadSettings, 'SettingsDocumentsPage');
+const SettingsEntryRulesPage = page(loadSettings, 'SettingsEntryRulesPage');
 const SettingsFeaturesPage = page(loadSettings, 'SettingsFeaturesPage');
 const SettingsInventoryPage = page(loadSettings, 'SettingsInventoryPage');
 const SettingsLanguagePage = page(loadSettings, 'SettingsLanguagePage');
@@ -359,6 +400,8 @@ const GstSettingsPage = page(loadGst, 'GstSettingsPage');
 const Gstr1Page = page(loadGstGstr1, 'Gstr1Page');
 const Gstr2bPage = page(loadGstGstr2b, 'Gstr2bPage');
 const Gstr3bPage = page(loadGstGstr3b, 'Gstr3bPage');
+const EwayBillsPage = page(loadEwayBills, 'EwayBillsPage');
+const GstAdvancesPage = page(loadGstAdvances, 'GstAdvancesPage');
 const HsnSummaryPage = page(loadGstHsnSummary, 'HsnSummaryPage');
 const SettingsCompanyPage = page(loadSettingsCompany, 'SettingsCompanyPage');
 const SettingsRolesPage = page(loadSettingsRoles, 'SettingsRolesPage');
@@ -637,6 +680,7 @@ const router = createBrowserRouter([
               { path: 'small-balances', element: <BankingSmallBalancesPage /> },
               { path: 'contras', element: <BankingContrasPage /> },
               { path: 'cheques', element: <BankingChequesPage /> },
+              { path: 'cheque-layout', element: <BankingChequeLayoutPage /> },
               { path: 'reconciliation', element: <BankingReconciliationPage /> },
               { path: 'reconciliation/:bankAccountId', element: <BankingReconciliationAccountPage /> },
             ],
@@ -737,10 +781,28 @@ const router = createBrowserRouter([
                   </RequirePermission>
                 ),
               },
+              { path: 'memos', element: <MemosPage /> },
               { path: 'year-end', element: <YearEndListPage /> },
               { path: 'year-end/:fyId', element: <YearEndPage /> },
               { path: 'settings', element: <AccountingSettingsPage /> },
             ],
+          },
+          {
+            path: 'memos/new',
+            element: (
+              <RequirePermission permission="accounting.create">
+                <MemoEntryPage />
+              </RequirePermission>
+            ),
+          },
+          { path: 'memos/:id', element: <MemoPage /> },
+          {
+            path: 'memos/:id/edit',
+            element: (
+              <RequirePermission permission="accounting.edit">
+                <MemoEntryPage />
+              </RequirePermission>
+            ),
           },
           {
             path: 'vouchers/new',
@@ -780,6 +842,7 @@ const router = createBrowserRouter([
           { path: 'hsn-codes', element: <HsnCodesPage /> },
           { path: 'expense-categories', element: <ExpenseCategoriesPage /> },
           { path: 'cost-centres', element: <CostCentresPage /> },
+          { path: 'item-groups', element: <ItemGroupsPage /> },
         ],
       },
       {
@@ -993,6 +1056,46 @@ const router = createBrowserRouter([
         element: (
           <RequirePermission permission="reports.view" allOf={PROFIT_FIGURE_KEYS}>
             <CashFlowPage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'reports/fund-flow',
+        element: (
+          <RequirePermission permission="reports.view" allOf={PROFIT_FIGURE_KEYS}>
+            <FundFlowPage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'reports/late-payment-interest',
+        element: (
+          <RequirePermission permission="reports.view">
+            <LateInterestPage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'reports/rcm-register',
+        element: (
+          <RequirePermission permission="reports.view" allOf={['purchase.view']}>
+            <RcmRegisterPage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'reports/itc-register',
+        element: (
+          <RequirePermission permission="reports.view" allOf={['purchase.view']}>
+            <ItcRegisterPage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'reports/gst-payment-register',
+        element: (
+          <RequirePermission permission="reports.view" allOf={['accounting.view']}>
+            <GstPaymentRegisterPage />
           </RequirePermission>
         ),
       },
@@ -1265,6 +1368,22 @@ const router = createBrowserRouter([
         ),
       },
       {
+        path: 'gst/eway-bills',
+        element: (
+          <RequirePermission permission="ewaybill.view">
+            <EwayBillsPage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'gst/advances',
+        element: (
+          <RequirePermission permission="gst.view">
+            <GstAdvancesPage />
+          </RequirePermission>
+        ),
+      },
+      {
         path: 'gst/hsn-summary',
         element: (
           <RequirePermission permission="gst.view">
@@ -1430,6 +1549,76 @@ const router = createBrowserRouter([
         ],
       },
       {
+        path: 'market-yard',
+        element: (
+          <RequirePermission permission="sales.view">
+            <MarketYardLayout />
+          </RequirePermission>
+        ),
+        children: [
+          { index: true, element: <Navigate to="/market-yard/lots" replace /> },
+          { path: 'lots', element: <YardLotsPage /> },
+          { path: 'lots/:id', element: <YardLotPage /> },
+          { path: 'to-bill', element: <YardToBillPage /> },
+          {
+            path: 'to-bill/:side/:partyId',
+            element: (
+              <RequirePermission permission="sales.approve">
+                <YardMakeBillPage />
+              </RequirePermission>
+            ),
+          },
+          { path: 'bills', element: <YardBillsPage /> },
+          { path: 'bills/:id', element: <YardBillPage /> },
+          { path: 'register', element: <YardRegisterPage /> },
+          { path: 'charges', element: <YardChargesPage /> },
+        ],
+      },
+      {
+        path: 'shares',
+        element: (
+          <RequirePermission permission="accounting.view">
+            <SharesLayout />
+          </RequirePermission>
+        ),
+        children: [
+          { index: true, element: <Navigate to="/shares/holdings" replace /> },
+          { path: 'holdings', element: <ShareHoldingsPage /> },
+          { path: 'trades', element: <ShareTradesPage /> },
+          {
+            path: 'gains',
+            element: (
+              <RequirePermission permission="reports.view" allOf={PROFIT_FIGURE_KEYS}>
+                <ShareGainsPage />
+              </RequirePermission>
+            ),
+          },
+          { path: 'scrips', element: <ScripsPage /> },
+        ],
+      },
+      {
+        path: 'trading-accounts',
+        element: (
+          <RequirePermission permission="accounting.view">
+            <TradingAccountsLayout />
+          </RequirePermission>
+        ),
+        children: [
+          { index: true, element: <Navigate to="/trading-accounts/report" replace /> },
+          {
+            path: 'report',
+            element: (
+              <RequirePermission permission="reports.view" allOf={PROFIT_FIGURE_KEYS}>
+                <TradingReportPage />
+              </RequirePermission>
+            ),
+          },
+          { path: 'lines', element: <TradingLinesPage /> },
+          { path: 'items', element: <TradingItemsPage /> },
+          { path: 'ledgers', element: <TradingLedgersPage /> },
+        ],
+      },
+      {
         path: 'manufacturing',
         element: (
           <RequirePermission permission="manufacturing.view">
@@ -1537,6 +1726,7 @@ const router = createBrowserRouter([
           { path: 'reports', element: <Navigate to="/inventory/reports/low-stock" replace /> },
           { path: 'reports/valuation', element: <StockValuationPage /> },
           { path: 'reports/low-stock', element: <LowStockPage /> },
+          { path: 'reports/speed', element: <StockSpeedPage /> },
           { path: 'transfers', element: <TransfersPage /> },
           {
             path: 'transfers/new',
@@ -1559,6 +1749,10 @@ const router = createBrowserRouter([
           { path: 'adjustments/:id', element: <AdjustmentPage /> },
           { path: 'batches', element: <BatchesPage /> },
           { path: 'batches/:id', element: <BatchPage /> },
+          { path: 'counts', element: <StockCountsPage /> },
+          { path: 'counts/:id', element: <StockCountPage /> },
+          { path: 'barcodes', element: <BarcodesPage /> },
+          { path: 'packing', element: <PackingPage /> },
           { path: 'items', element: <ItemsPage /> },
           { path: 'godowns', element: <GodownsPage /> },
         ],
@@ -1791,6 +1985,14 @@ const router = createBrowserRouter([
             element: (
               <RequirePermission permission="settings.view">
                 <SettingsDocumentsPage />
+              </RequirePermission>
+            ),
+          },
+          {
+            path: 'entry-rules',
+            element: (
+              <RequirePermission permission="settings.view">
+                <SettingsEntryRulesPage />
               </RequirePermission>
             ),
           },

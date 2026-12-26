@@ -7,7 +7,7 @@ import type { ReactNode } from 'react';
 import { ApiErrorState } from './ApiErrorState.js';
 import type { UseListQueryParamsResult } from '../hooks/useListQueryParams.js';
 
-export interface PlainTableProps<T> extends Pick<DataTableProps<T>, 'columns' | 'loading' | 'error' | 'search' | 'filters' | 'pagination' | 'toolbarStart' | 'toolbarEnd'> {
+export interface PlainTableProps<T> extends Pick<DataTableProps<T>, 'columns' | 'loading' | 'error' | 'search' | 'filters' | 'pagination' | 'toolbarStart' | 'toolbarEnd' | 'selection' | 'notice'> {
   tableId: string;
   rows: T[];
   emptyTitle: string;

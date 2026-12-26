@@ -69,9 +69,9 @@ export function prefillToEntry(prefill: JournalPrefill): EntryValues {
   return {
     date: prefill.date,
     narration: prefill.narration,
-    reference: '',
-    referenceDate: '',
-    lines: prefill.lines.map((line) => ({ ledger: { ...line.ledger }, debit: sideText(line.debit), credit: sideText(line.credit), narration: '', costCentreId: '' })),
+    reference: prefill.reference ?? '',
+    referenceDate: prefill.referenceDate ?? '',
+    lines: prefill.lines.map((line) => ({ ledger: { ...line.ledger }, debit: sideText(line.debit), credit: sideText(line.credit), narration: line.narration ?? '', costCentreId: line.costCentreId ?? '' })),
   };
 }
 

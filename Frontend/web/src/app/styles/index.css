@@ -23,6 +23,18 @@ body {
   }
 }
 
+/* Pages that exist only on paper (labels, a blank counting sheet): they stand alone in the body, so nothing else takes room. */
+@media screen {
+  [data-print-only] {
+    display: none;
+  }
+}
+@media print {
+  body:has(> [data-print-only]) > :not([data-print-only]) {
+    display: none !important;
+  }
+}
+
 /* A table cell that names its row is as light or bold as its row; browsers make every `th` bold. */
 @layer base {
   th {

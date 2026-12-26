@@ -4,8 +4,10 @@ import {
   type ItemLedgerQuery,
   type ItemLedgerResponse,
   type ItemLedgerRow,
+  type ItemValuationMethods,
   type LowStockQuery,
   type LowStockResponse,
+  type SetItemValuationMethodBody,
   type SetValuationMethodBody,
   type StockByGodownQuery,
   type StockByGodownResponse,
@@ -13,6 +15,8 @@ import {
   type StockRow,
   type StockSummaryQuery,
   type StockSummaryResponse,
+  type StockSpeedQuery,
+  type StockSpeedResponse,
   type StockValuationQuery,
   type StockValuationResponse,
   type ValuationMethodsResponse,
@@ -23,10 +27,21 @@ import * as godownRepo from './inventory.godowns.repository.js';
 import { quantityOnHand } from './inventory.ledger.js';
 import * as repo from './inventory.repository.js';
 import { getStockSource } from './inventory.sources.js';
+import { speedOf } from './inventory.speed.js';
 import type { InventoryCtx } from './inventory.types.js';
-import { itemLedger, listValuationMethods, methodInForce, setValuationMethod, valuationAsOf } from './inventory.valuation.service.js';
+import {
+  itemLedger,
+  itemValuationMethods,
+  listValuationMethods,
+  methodInForce,
+  ownMethodsAt,
+  setItemValuationMethod,
+  setValuationMethod,
+  valuationAsOf,
+} from './inventory.valuation.service.js';
 import { AppError } from '../../common/errors.js';
-import { financialYearOf } from '../accounting/accounting.rules.js';
+import { daysBetween } from '../../common/module-kit.js';
+import { addDays, financialYearOf } from '../accounting/accounting.rules.js';
 import * as accountingService from '../accounting/accounting.service.js';
 import * as mastersService from '../masters/masters.service.js';
 import * as settingsService from '../settings/settings.service.js';
@@ -54,6 +69,9 @@ const isLow = (item: { reorderLevel: string; status: string }, quantity: Decimal
   return item.status === 'active' && level.gt(0) && new Decimal(quantity).lte(level);
 };
 
+/** Items holding more than the most the company wants to keep. */
+const isOver = (item: { maxStock: string }, quantity: Decimal.Value): boolean => new Decimal(item.maxStock).gt(0) && new Decimal(quantity).gt(item.maxStock);
+
 // ----------------------------------------------------------------- stock summary (#7)
 
 export async function stockSummary(ctx: InventoryCtx, query: StockSummaryQuery, valuesVisible: boolean): Promise<StockSummaryResponse> {
@@ -64,7 +82,9 @@ export async function stockSummary(ctx: InventoryCtx, query: StockSummaryQuery, 
   await requireGodownExists(ctx, query.godownId);
 
   const wanted = query.itemIds ? new Set(query.itemIds) : null;
-  const catalogue = (await mastersService.listGoodsForStock(ctx.client, ctx.companyId, query.search)).filter((i) => !wanted || wanted.has(i.id));
+  const catalogue = (await mastersService.listGoodsForStock(ctx.client, ctx.companyId, query.search)).filter(
+    (i) => (!wanted || wanted.has(i.id)) && (!query.groupId || i.groupId === query.groupId) && (!query.categoryId || i.categoryId === query.categoryId),
+  );
   const itemIds = wanted ? [...wanted] : undefined;
 
   // Per-item quantity in scope (and value + cost when visible).
@@ -100,7 +120,9 @@ export async function stockSummary(ctx: InventoryCtx, query: StockSummaryQuery, 
     // D4: inactive items appear only while they hold stock at `asOf`.
     if (item.status === 'inactive' && new Decimal(q).isZero()) continue;
     const below = isLow(item, companyQty.get(item.id) ?? '0');
+    const over = isOver(item, companyQty.get(item.id) ?? '0');
     if (query.lowOnly && !below) continue;
+    if (query.overOnly && !over) continue;
     candidates.push({
       item,
       row: {
@@ -111,6 +133,8 @@ export async function stockSummary(ctx: InventoryCtx, query: StockSummaryQuery, 
         quantity: q,
         reorderLevel: item.reorderLevel,
         belowReorder: below,
+        maxStock: item.maxStock,
+        aboveMaximum: over,
         unitCost: valuesVisible ? (unitCost.get(item.id) ?? null) : null,
         value: valuesVisible ? (value.get(item.id) ?? null) : null,
         costMissing: valuesVisible ? (costMissing.get(item.id) ?? false) : null,
@@ -142,7 +166,7 @@ export async function stockSummary(ctx: InventoryCtx, query: StockSummaryQuery, 
     page: query.page,
     pageSize: query.pageSize,
     total,
-    totals: { itemCount: total, lowStockCount: candidates.filter((c) => c.row.belowReorder).length, totalValue },
+    totals: { itemCount: total, lowStockCount: candidates.filter((c) => c.row.belowReorder).length, overStockCount: candidates.filter((c) => c.row.aboveMaximum).length, totalValue },
     asOf,
     valuesVisible,
     method: await methodInForce(ctx, asOf),
@@ -198,10 +222,15 @@ function rangeInvalid(field: 'from' | 'to'): AppError {
   return new AppError('REQUEST_VALIDATION_FAILED', undefined, { fieldIssues: { [field]: [{ code: 'DATE_RANGE_INVALID' }] } });
 }
 
-export async function itemLedgerPage(ctx: InventoryCtx, itemId: string, query: ItemLedgerQuery, valuesVisible: boolean): Promise<ItemLedgerResponse> {
+async function requireGoods(ctx: InventoryCtx, itemId: string): Promise<mastersService.StockItem> {
   const [item] = await mastersService.getStockItems(ctx.client, ctx.companyId, [itemId]);
   if (!item) throw new AppError('MASTERS_ITEM_NOT_FOUND');
   if (item.itemType !== 'goods') throw new AppError('INVENTORY_ITEM_NOT_STOCKABLE', { item: item.name });
+  return item;
+}
+
+export async function itemLedgerPage(ctx: InventoryCtx, itemId: string, query: ItemLedgerQuery, valuesVisible: boolean): Promise<ItemLedgerResponse> {
+  const item = await requireGoods(ctx, itemId);
   await requireGodownExists(ctx, query.godownId);
 
   const { date: to, startMonth, booksStartDate } = await accountingService.resolveReadDate(ctx, query.to);
@@ -212,7 +241,7 @@ export async function itemLedgerPage(ctx: InventoryCtx, itemId: string, query: I
   if (financialYearOf(from, startMonth).startDate !== fy.startDate) throw rangeInvalid('from'); // one financial year per request (D6)
 
   const result = await itemLedger(ctx, { itemId, from, to, ...(query.godownId ? { godownId: query.godownId } : {}) });
-  const method = await methodInForce(ctx, to);
+  const method = await methodInForce(ctx, to, itemId);
 
   const offset = (query.page - 1) * query.pageSize;
   const slice = result.rows.slice(offset, offset + query.pageSize);
@@ -288,6 +317,7 @@ export async function stockValuationReport(ctx: InventoryCtx, query: StockValuat
   const catalogue = await mastersService.listGoodsForStock(ctx.client, ctx.companyId, query.search);
   const valuation = await valuationAsOf(ctx, { asOf, ...(query.godownId ? { godownId: query.godownId } : {}) });
   const byItem = new Map(valuation.rows.map((r) => [r.itemId, r]));
+  const ownMethods = await ownMethodsAt(ctx, asOf);
 
   const rows: StockValuationResponse['rows'] = [];
   let totalValue = new Decimal(0);
@@ -300,7 +330,7 @@ export async function stockValuationReport(ctx: InventoryCtx, query: StockValuat
     const value = r?.value ?? '0.00';
     totalValue = totalValue.plus(value);
     if (r?.costMissing) costMissingCount += 1;
-    rows.push({ itemId: item.id, itemName: item.name, unit: item.unit, quantity, unitCost: r?.unitCost ?? '0.00', value, costMissing: r?.costMissing ?? false });
+    rows.push({ itemId: item.id, itemName: item.name, unit: item.unit, quantity, unitCost: r?.unitCost ?? '0.00', value, costMissing: r?.costMissing ?? false, ...(ownMethods.has(item.id) ? { ownMethod: ownMethods.get(item.id)! } : {}) });
   }
   rows.sort((a, b) => a.itemName.localeCompare(b.itemName, 'en', { sensitivity: 'base' }) || a.itemId.localeCompare(b.itemId));
   const start = (query.page - 1) * query.pageSize;
@@ -355,6 +385,59 @@ export async function lowStockReport(ctx: InventoryCtx, query: LowStockQuery): P
   return { meta: { key: 'low_stock', generatedAt: new Date().toISOString(), asOf, currency: 'INR', warnings: [] }, asOf, rows, total: rows.length };
 }
 
+/**
+ * T-6702: fast and slow stock. How much of each item went out in the period, how long what is left will last at that pace,
+ * and which items did not move at all. Items with nothing in stock and nothing moved are left out. Slowest first.
+ */
+export async function stockSpeedReport(ctx: InventoryCtx, query: StockSpeedQuery): Promise<StockSpeedResponse> {
+  const { today, booksStartDate } = await accountingService.resolveReadDate(ctx, undefined);
+  if (query.dateFrom > query.dateTo || query.dateFrom > today) throw rangeInvalid('from');
+  // Days still to come have no sales in them, so they must not slow the average down.
+  const until = query.dateTo > today ? today : query.dateTo;
+  const days = daysBetween(query.dateFrom, until) + 1;
+  const catalogue = await mastersService.listGoodsForStock(ctx.client, ctx.companyId, query.search);
+  const closingOf = new Map((await quantityOnHand(ctx, { asOf: until })).map((r) => [r.itemId, r.quantity]));
+  const openingOf = new Map((await quantityOnHand(ctx, { asOf: addDays(query.dateFrom, -1) })).map((r) => [r.itemId, r.quantity]));
+  const flowOf = new Map((await repo.sumItemFlow(ctx.client, ctx.companyId, query.dateFrom, until)).map((r) => [r.itemId, r]));
+
+  const counts: StockSpeedResponse['counts'] = { fast: 0, normal: 0, slow: 0, not_moving: 0 };
+  const rows: StockSpeedResponse['rows'] = [];
+  for (const item of catalogue) {
+    const flow = flowOf.get(item.id);
+    const left = closingOf.get(item.id) ?? qty4(0);
+    const moved = flow !== undefined && !(new Decimal(flow.inward).isZero() && new Decimal(flow.outward).isZero());
+    if (new Decimal(left).isZero() && !moved) continue;
+    const pace = speedOf({ outward: flow?.outward ?? '0', closing: left, days, fastDays: query.fastDays, slowDays: query.slowDays });
+    counts[pace.speed] += 1;
+    if (query.speed && query.speed !== pace.speed) continue;
+    rows.push({
+      itemId: item.id,
+      itemName: item.name,
+      unit: item.unit,
+      // Before the books began the stock ledger is empty: the item's own opening stock is what was there.
+      opening: query.dateFrom <= booksStartDate ? qty4(item.openingStock) : (openingOf.get(item.id) ?? qty4(0)),
+      inward: flow?.inward ?? qty4(0),
+      outward: flow?.outward ?? qty4(0),
+      closing: left,
+      lastOutOn: flow?.lastOutOn ?? null,
+      ...pace,
+    });
+  }
+  const order = { not_moving: 0, slow: 1, normal: 2, fast: 3 } as const;
+  rows.sort((a, b) => order[a.speed] - order[b.speed] || (b.daysLeft ?? 0) - (a.daysLeft ?? 0) || a.itemName.localeCompare(b.itemName, 'en', { sensitivity: 'base' }) || a.itemId.localeCompare(b.itemId));
+  return {
+    meta: { key: 'stock_speed', generatedAt: new Date().toISOString(), range: { from: query.dateFrom, to: query.dateTo }, currency: 'INR', warnings: [] },
+    dateFrom: query.dateFrom,
+    dateTo: query.dateTo,
+    days,
+    fastDays: query.fastDays,
+    slowDays: query.slowDays,
+    rows,
+    counts,
+    total: rows.length,
+  };
+}
+
 // ----------------------------------------------------------------- nav summary (#10)
 
 export async function inventorySummary(ctx: InventoryCtx): Promise<InventorySummaryResponse> {
@@ -397,6 +480,16 @@ export async function valuationMethodsView(ctx: InventoryCtx): Promise<Valuation
     });
   }
   return { years };
+}
+
+export async function itemValuationMethodsView(ctx: InventoryCtx, itemId: string): Promise<ItemValuationMethods> {
+  const item = await requireGoods(ctx, itemId);
+  return { item: { id: item.id, name: item.name }, years: await itemValuationMethods(ctx, itemId) };
+}
+
+export async function setItemValuationMethodView(ctx: InventoryCtx, itemId: string, financialYearId: string, body: SetItemValuationMethodBody): Promise<ItemValuationMethods> {
+  await setItemValuationMethod(ctx, await requireGoods(ctx, itemId), financialYearId, body.method);
+  return itemValuationMethodsView(ctx, itemId);
 }
 
 export async function setValuationMethodView(ctx: InventoryCtx, financialYearId: string, body: SetValuationMethodBody): Promise<ValuationMethodsResponse> {

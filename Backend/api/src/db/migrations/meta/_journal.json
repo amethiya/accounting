@@ -687,6 +687,146 @@
       "when": 1787483700135,
       "tag": "0135_stock_document_idempotency",
       "breakpoints": true
+    },
+    {
+      "idx": 150,
+      "version": "7",
+      "when": 1787483700150,
+      "tag": "0150_party_details",
+      "breakpoints": true
+    },
+    {
+      "idx": 151,
+      "version": "7",
+      "when": 1787483700151,
+      "tag": "0151_entry_rules",
+      "breakpoints": true
+    },
+    {
+      "idx": 152,
+      "version": "7",
+      "when": 1787483700152,
+      "tag": "0152_memo_entries",
+      "breakpoints": true
+    },
+    {
+      "idx": 153,
+      "version": "7",
+      "when": 1787483700153,
+      "tag": "0153_audit_lock",
+      "breakpoints": true
+    },
+    {
+      "idx": 154,
+      "version": "7",
+      "when": 1787483700154,
+      "tag": "0154_sign_in_history",
+      "breakpoints": true
+    },
+    {
+      "idx": 155,
+      "version": "7",
+      "when": 1787483700155,
+      "tag": "0155_cheque_printing",
+      "breakpoints": true
+    },
+    {
+      "idx": 156,
+      "version": "7",
+      "when": 1787483700156,
+      "tag": "0156_company_signature",
+      "breakpoints": true
+    },
+    {
+      "idx": 160,
+      "version": "7",
+      "when": 1787483700160,
+      "tag": "0160_item_details",
+      "breakpoints": true
+    },
+    {
+      "idx": 161,
+      "version": "7",
+      "when": 1787483700161,
+      "tag": "0161_line_units_and_free_quantity",
+      "breakpoints": true
+    },
+    {
+      "idx": 162,
+      "version": "7",
+      "when": 1787483700162,
+      "tag": "0162_item_valuation_methods",
+      "breakpoints": true
+    },
+    {
+      "idx": 163,
+      "version": "7",
+      "when": 1787483700163,
+      "tag": "0163_barcode_settings",
+      "breakpoints": true
+    },
+    {
+      "idx": 164,
+      "version": "7",
+      "when": 1787483700164,
+      "tag": "0164_packing_material",
+      "breakpoints": true
+    },
+    {
+      "idx": 165,
+      "version": "7",
+      "when": 1787483700165,
+      "tag": "0165_stock_counts",
+      "breakpoints": true
+    },
+    {
+      "idx": 170,
+      "version": "7",
+      "when": 1787483700170,
+      "tag": "0170_late_interest_terms",
+      "breakpoints": true
+    },
+    {
+      "idx": 171,
+      "version": "7",
+      "when": 1787483700171,
+      "tag": "0171_gst_advances",
+      "breakpoints": true
+    },
+    {
+      "idx": 172,
+      "version": "7",
+      "when": 1787483700172,
+      "tag": "0172_eway_bills",
+      "breakpoints": true
+    },
+    {
+      "idx": 173,
+      "version": "7",
+      "when": 1787483700173,
+      "tag": "0173_invoice_tcs",
+      "breakpoints": true
+    },
+    {
+      "idx": 136,
+      "version": "7",
+      "when": 1787483700180,
+      "tag": "0180_trading_accounts",
+      "breakpoints": true
+    },
+    {
+      "idx": 137,
+      "version": "7",
+      "when": 1787483700181,
+      "tag": "0181_share_accounts",
+      "breakpoints": true
+    },
+    {
+      "idx": 138,
+      "version": "7",
+      "when": 1787483700182,
+      "tag": "0182_market_yard",
+      "breakpoints": true
     }
   ]
 }

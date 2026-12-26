@@ -44,6 +44,10 @@ export function notificationDestination(link: NotificationLink): NotificationDes
       return inCompany(link.companyId, `/notices/${link.noticeId}`);
     case 'cashPlan':
       return inCompany(link.companyId, '/banking/cash-plan');
+    case 'cheques':
+      return inCompany(link.companyId, '/banking/cheques');
+    case 'memo':
+      return inCompany(link.companyId, `/accounting/memos/${link.memoId}`);
     case 'months':
       return inCompany(link.companyId, '/papers/months');
     case 'practiceMonths':

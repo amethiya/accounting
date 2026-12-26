@@ -4,6 +4,7 @@ import { useId, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 
+import { askedFor, narrationProps, useEntryRules } from '../../../entities/company-settings/index.js';
 import { useGodownOptions } from '../../../entities/godown/index.js';
 import { useFetchReviewStatus, useReviewerName } from '../../../entities/review-item/index.js';
 import {
@@ -16,6 +17,7 @@ import {
   newAdjustmentRow,
   ownTakeBySource,
   remainingOf,
+  freeLeft,
   returnRowsFrom,
   useInvalidateSales,
   useInvoice,
@@ -31,6 +33,7 @@ import type { SalesWrite } from '../../../shared/api/sales.js';
 import { usePermission } from '../../../shared/hooks/usePermission.js';
 import { enumLabel, stateName, translateApiError, useFieldErrorText, useSalesTranslation } from '../../../shared/i18n/index.js';
 import { formatDate } from '../../../shared/lib/dates.js';
+import { stockQuantityText } from '../../../shared/lib/lineUnits.js';
 import { formatMoney, formatQuantity, sumMoney } from '../../../shared/lib/money.js';
 import { Alert, Button, Combobox, DecimalField, FormActions, Input, SectionCard, Select, Textarea, toast, SaveTip } from '../../../shared/ui/index.js';
 import { withLeaveGuard } from '../../../shared/ui/leaveGuard.js';
@@ -72,6 +75,7 @@ const CELL = 'h-8 py-1 text-sm';
  */
 function CreditNoteEntryForm({ doc, mode, companyId, directActionsAllowed = true, onDone, onCancel, onReload }: CreditNoteEntryProps) {
   const reviewer = mode === 'reviewer';
+  const rules = useEntryRules('credit_note', !reviewer);
   const { t } = useSalesTranslation();
   const fieldError = useFieldErrorText();
   const baseId = useId();
@@ -130,7 +134,7 @@ function CreditNoteEntryForm({ doc, mode, companyId, directActionsAllowed = true
   );
 
   const setReturn = (lineId: string, patch: Partial<ReturnRow>) =>
-    setReturns((prev) => ({ ...prev, [lineId]: { qty: prev[lineId]?.qty ?? '', godownId: prev[lineId]?.godownId ?? '', lots: prev[lineId]?.lots ?? [], ...patch } }));
+    setReturns((prev) => ({ ...prev, [lineId]: { qty: prev[lineId]?.qty ?? '', free: prev[lineId]?.free ?? '', godownId: prev[lineId]?.godownId ?? '', lots: prev[lineId]?.lots ?? [], ...patch } }));
   const setAdjustment = (key: string, patch: Partial<AdjustmentRow>) => setAdjustments((prev) => prev.map((r) => (r.key === key ? { ...r, ...patch } : r)));
 
   function showServerError(error: unknown) {
@@ -275,8 +279,8 @@ function CreditNoteEntryForm({ doc, mode, companyId, directActionsAllowed = true
             </Field>
           </div>
           <div className="md:col-span-2 lg:col-span-4">
-            <Field label={t('sales:entry.notes')} id={`${baseId}-notes`}>
-              <Textarea id={`${baseId}-notes`} value={notes} maxLength={2000} rows={2} disabled={disabled} onChange={(e) => setNotes(e.target.value)} />
+            <Field label={askedFor(t('sales:entry.notes'), rules.narrationRequired)} id={`${baseId}-notes`}>
+              <Textarea {...narrationProps(rules)} id={`${baseId}-notes`} value={notes} maxLength={2000} rows={2} disabled={disabled} onChange={(e) => setNotes(e.target.value)} />
             </Field>
           </div>
         </div>
@@ -310,7 +314,7 @@ function CreditNoteEntryForm({ doc, mode, companyId, directActionsAllowed = true
               </div>
               {returnLines.map((line) => {
                 const rem = remainingOf(line, own.get(line.id));
-                const row = returns[line.id] ?? { qty: '', godownId: '', lots: [] };
+                const row = returns[line.id] ?? { qty: '', free: '', godownId: '', lots: [] };
                 const result = live?.lines.get(line.id);
                 const err = rowError(`return.${line.id}`, rem.quantity ?? '0', false);
                 const unit = line.item.unit;
@@ -359,8 +363,25 @@ function CreditNoteEntryForm({ doc, mode, companyId, directActionsAllowed = true
                         </span>
                       ) : null}
                       {err ? <span className="text-xs text-danger">{err}</span> : null}
+                      {Number(line.freeQuantity ?? '0') > 0 ? (
+                        <label className="mt-1 flex flex-col gap-0.5 text-xs text-text-muted">
+                          {t('common:lineUnits.freeReturned')}
+                          <DecimalField
+                            value={row.free}
+                            onChange={(free) => setReturn(line.id, { free })}
+                            maxDp={4}
+                            preview={() => null}
+                            disabled={disabled}
+                            className={CELL}
+                            aria-label={t('common:lineUnits.freeReturnedOf', { n: line.lineNo })}
+                            aria-invalid={Boolean(errors[`free.${line.id}`])}
+                          />
+                          {t('common:lineUnits.freeLeft', { quantity: formatQuantity(freeLeft(line, own.get(line.id))) })}
+                          {errors[`free.${line.id}`] ? <span className="text-danger">{fieldError(errors[`free.${line.id}`])}</span> : null}
+                        </label>
+                      ) : null}
                       {line.item.itemType === 'goods' ? (
-                        <LotPicker item={line.item} quantity={row.qty} godownId={row.godownId || line.godown?.id} direction="in" value={row.lots} onChange={(lots) => setReturn(line.id, { lots })} disabled={disabled} companyId={companyId} />
+                        <LotPicker item={line.item} quantity={stockQuantityText({ quantity: row.qty, freeQuantity: row.free, unitFactor: line.unitFactor ?? '1' })} godownId={row.godownId || line.godown?.id} direction="in" value={row.lots} onChange={(lots) => setReturn(line.id, { lots })} disabled={disabled} companyId={companyId} />
                       ) : null}
                     </div>
                     <div role="cell" className="flex flex-col gap-0.5">

@@ -24,6 +24,7 @@ import { isReviewConflict, postedChangeBlocked, useFetchReviewStatus, useReviewS
 import { CreateDebitNoteAction } from '../../features/create-debit-note/index.js';
 import { DiscardPurchaseDocumentAction } from '../../features/discard-purchase-document/index.js';
 import { PostPurchaseDocumentAction } from '../../features/post-purchase-document/index.js';
+import { PrintPurchaseDocument } from '../../features/print-purchase-document/index.js';
 import { RecordDocumentPaymentAction } from '../../features/record-document-payment/index.js';
 import { useSubmitForReview } from '../../features/submit-for-review/index.js';
 import { VoidPurchaseDocumentAction } from '../../features/void-purchase-document/index.js';
@@ -33,7 +34,7 @@ import { stateName, translateApiError, usePurchaseTranslation } from '../../shar
 import { formatDate, formatDateTime } from '../../shared/lib/dates.js';
 import { formatMoney, formatPercent, formatQuantity, formatRate, isPositiveMoney, sumMoney } from '../../shared/lib/money.js';
 import { usePageCrumb } from '../../shared/lib/page-crumb.js';
-import { Alert, ApiErrorState, Button, Can, DescriptionList, FadeIn, LotList, MoreActions, PageContainer, PageHeader, PageSkeleton, SectionCard, StatusChip, toast } from '../../shared/ui/index.js';
+import { Alert, ApiErrorState, Button, Can, DescriptionList, FreeGoods, FadeIn, LotList, MoreActions, PageContainer, PageHeader, PageSkeleton, SectionCard, StatusChip, toast } from '../../shared/ui/index.js';
 import { useAiFill } from '../../widgets/ai-bill-fill/index.js';
 import { DocumentPaymentsPanel } from '../../widgets/document-payments-panel/index.js';
 import { PurchaseAttachmentsPane } from '../../widgets/purchase-attachments/index.js';
@@ -192,6 +193,7 @@ function ViewBill({ id }: { id: string }) {
         meta={<PurchaseStatusChip status={doc.status} review={doc.review} size="md" />}
         actions={
           <div className="flex flex-wrap items-center gap-2">
+            <PrintPurchaseDocument type="purchase_bill" doc={doc} />
             <RecordHistoryButton entityType="purchase_document" entityId={doc.id} hasReviewPanel={Boolean(reviewItem)} />
             <Actions
               doc={doc}
@@ -557,7 +559,7 @@ function Details({ doc }: { doc: PurchaseDocumentDetail }) {
                     <LotList lots={line.lots} />
                   </td>
                   <td className="px-3 py-2 tabular-nums">{line.hsnCode ?? dash}</td>
-                  <td className="px-3 py-2 text-right tabular-nums">{line.quantity ? `${formatQuantity(line.quantity)} ${line.item.unit}` : dash}</td>
+                  <td className="px-3 py-2 text-right tabular-nums">{line.quantity ? `${formatQuantity(line.quantity)} ${line.item.unit}` : dash}<FreeGoods line={line} /></td>
                   {posted ? (
                     <>
                       <td className="px-3 py-2 text-right tabular-nums" data-testid={`line-returned-${line.lineNo}`}>

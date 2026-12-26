@@ -32,7 +32,7 @@ async function lockForChange(ctx: AccountingCtx, financialYearId: string, expect
   if (status !== expected) throw new AppError(expected === 'open' ? 'YEAR_END_ALREADY_CLOSED' : 'YEAR_END_NOT_CLOSED');
   const settings = await repo.findSettings(ctx.client, ctx.companyId, true);
   if (!settings) throw new Error('accounting_settings row missing: company was not provisioned.');
-  return { fy: await loadFinancialYear(ctx, financialYearId), lockedThrough: settings.lockedThrough };
+  return { fy: await loadFinancialYear(ctx, financialYearId), lockedThrough: settings.periodLock };
 }
 
 async function auditYear(ctx: AccountingCtx, action: string, fy: FinancialYear, summary: Record<string, unknown>): Promise<void> {

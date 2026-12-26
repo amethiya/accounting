@@ -41,3 +41,5 @@ PRD §8's architecture diagram bundles "Masters · Vouchers · GST · Sales · P
 **Portal:** User Portal
 
 **Build sequence:** Phase 3 — the voucher-engine chokepoint every other Phase 3+ module depends on; built second, immediately after [[Masters]] (roadmap §1.2).
+
+**Requirements brief (2026-12-26):** memo entries (`/accounting/memos`, outside every balance until put in the books), the auditor's lock with its own password (kept by the database), and Print on every voucher. Built, not merged. Tickets T-6504, T-6506, T-6508. Record: `docs/features/accounts-and-entries-extras/v2.md`.

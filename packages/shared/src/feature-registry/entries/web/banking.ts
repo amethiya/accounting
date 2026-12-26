@@ -363,6 +363,43 @@ export const bankingEntries: FeatureEntry[] = [
     },
   }),
   webEntry({
+    id: 'web.banking.chequeLayout',
+    category: 'banking',
+    route: '/banking/cheque-layout',
+    allOf: VIEW,
+    related: ['web.banking.cheques', 'web.banking.payments'],
+    en: {
+      title: 'Cheque printing',
+      description: 'Print the date, name and amount on your own bank cheques, placed right for each bank.',
+      synonyms: ['print cheque', 'cheque printing', 'cheque layout', 'cheque format', 'cheque leaf', 'cheque template', 'write cheque', 'account payee'],
+      guide: {
+        steps: [
+          'Open Banking, then Cheques, then Cheque layout, and choose the bank account.',
+          'Measure your cheque and type the positions in millimetres. The preview follows.',
+          'Choose Print a trial page, print it on plain paper and hold it over a real cheque.',
+          'Choose Save layout.',
+          'Open a payment made by cheque and choose Print cheque.',
+        ],
+        tips: ['Print at actual size, not “fit to page”.', 'A cheque printed before shows a warning, so the same leaf is not printed twice by mistake.'],
+      },
+    },
+    hi: {
+      title: 'चेक प्रिंटिंग',
+      description: 'अपने बैंक के चेक पर तारीख, नाम और राशि सही जगह प्रिंट करें।',
+      synonyms: ['चेक प्रिंट', 'cheque print karna', 'चेक का लेआउट', 'cheque par naam', 'चेक छापना', 'account payee cheque'],
+      guide: {
+        steps: [
+          '“बैंकिंग” खोलें, फिर “चेक”, फिर “चेक का लेआउट”, और बैंक खाता चुनें।',
+          'अपना चेक नापें और जगहें मिलीमीटर में लिखें। पूर्वावलोकन साथ-साथ बदलता है।',
+          '“नमूना पेज प्रिंट करें” दबाएँ, सादे कागज़ पर छापें और असली चेक पर रखकर देखें।',
+          '“लेआउट सहेजें” दबाएँ।',
+          'चेक से किया भुगतान खोलें और “चेक प्रिंट करें” दबाएँ।',
+        ],
+        tips: ['असली साइज़ में प्रिंट करें, “fit to page” में नहीं।', 'पहले छपे चेक पर चेतावनी दिखती है, ताकि वही चेक गलती से दो बार न छपे।'],
+      },
+    },
+  }),
+  webEntry({
     id: 'web.banking.reconciliation',
     category: 'banking',
     route: '/banking/reconciliation',

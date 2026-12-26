@@ -1820,3 +1820,42 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-6401 · Leaving a half-filled document asks first, but signing out or changing the company does not — what was typed belongs to the company it was typed in.
 - T-6401 · An item of type service takes a SAC code of 4 or 6 digits starting with 99 in its HSN field — no new column, and old items keep working.
 - T-6401 · A new loan rate works out the instalment on what will be owed on its start date — the instalments before it stay as agreed.
+- T-6502 · Entry rules stop posting, never saving a draft — half-finished work must be kept.
+- T-6503 · A last price typed with tax included is not filled into a bill typed without it — the two are not the same price.
+- T-6504 · Memo entries have their own table, not a voucher type — so no report can count them by mistake.
+- T-6506 · A lost audit password is removed by platform staff only, and the locks stay — the owner must not be able to open the auditor's lock.
+- T-6508 · Purchase bills print now, changing Q-PUR-25 A — the brief asks for it. They print as the supplier’s document and unsigned.
+- T-6509 · A cheque can be printed from a draft payment — the leaf is often written before the payment is posted.
+- T-6509 · Money moved between our own accounts by cheque is drawn in the company’s name — the name can be changed before printing.
+- T-6510 · An expired certificate stops signing but not printing — a bill must go out; Settings shows the warning.
+- T-6510 · The signing certificate is encrypted with a key from `JWT_SECRET`, like the AI key — no new secret to manage.
+- T-6601 · Groups and categories are one table with two kinds — same fields, and an item takes one of each.
+- T-6602 · A line keeps the unit, quantity and price as typed and remembers what the unit held that day — the bill prints as agreed and old documents never change.
+- T-6603 · Free goods add nothing to the taxable value, and the HSN summary counts only charged goods — nothing was charged for them; an accountant should confirm.
+- T-6603 · An offer on an item fills free goods on sales, not on purchases — what a supplier gives is on their bill.
+- T-6604 · Our own numbers start with 29 and scale labels with 2 or 20 to 28 — both ranges are for use inside a shop, and they never clash.
+- T-6604 · The price on a printed label includes GST — it is what the shopper pays.
+- T-6604 · At the shop counter a scanned box counts as its pieces — the counter sells in the item's own unit.
+- T-6605 · Packing never stops a sale, and goods that come back do not bring their packing back — the box is usually spoiled.
+- T-6606 · An item's value method follows the same locks as the company's, but looks only at that item's stock — a new item can still choose in the middle of a year.
+- T-6607 · A finished count makes a draft adjustment, never a posted one — somebody looks at the differences before stock and profit change.
+- T-6607 · The counting sheet hides what the books say until asked — people count instead of copying.
+- T-6801 · What belongs to no line of business has its own column — the total must always match the profit and loss account.
+- T-6801 · An account given to a line goes there whole; shared sales and purchase accounts are split by the items on the bills — nobody has to split entries by hand.
+- T-6801 · At most 20 lines — more columns cannot be read side by side.
+- T-6802 · Shares already held are not posted — their value is the opening balance of the shares account, and posting would count it twice.
+- T-6802 · A trade is undone and entered again, never edited — an edit could silently change the profit of later sales.
+- T-6802 · Shares use the accounting permission keys — no new key to give out, and the people who post entries are the same.
+- T-6802 · Market prices only show a value on screen — the books stay at cost.
+- T-6803 · No commission or market fee rate is filled in — they differ by state and yard, and a wrong default would reach bills.
+- T-6803 · The market yard uses the sales permission keys — the same people make bills.
+- T-6803 · Bagged goods are limited by bags, loose goods by weight — bags are weighed again at the auction, so their first weight is only a guide.
+- T-6702 · Item speed is what went out per day in the chosen days, slowest first; the person picks the days, no fixed limit for "slow".
+- T-6703 · Interest on late payments is only counted, never posted — it is owed only once the company sends a bill for it; there is no default rate.
+- T-6704 · GST on advances is for services only — goods have been free of it since Notification 66/2017.
+- T-6706 · E-way bills are made as a file and uploaded by a person; exports are refused with "make it on the portal" — the live link needs a licence.
+- T-6706 · E-way bills go with "GST working" in the plan, not with e-invoice — nothing here needs a paid service.
+- T-6707 · TCS is never chosen by itself on an invoice, only marked "usual for this customer" — whether the law wants it depends on the goods and the use.
+- T-6707 · TCS is worked out on the bill with GST and round-off, as the TCS page already does.
+- T-6708 · The TDS and TCS card is on by default for people with the TDS right; it says so when nothing is waiting.
+- T-6709 · The ticker is off by default and has a stop button — moving text distracts some people and blocks others.

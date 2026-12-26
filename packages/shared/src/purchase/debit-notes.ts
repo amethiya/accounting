@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { settleAmountString, settlePrefill } from '../documents/settle-split.js';
 import { isoDateString, quantityString, unitCostString } from '../inventory/kinds.js';
 import { lotPicks } from '../inventory/lots.js';
+import { unsignedRateString } from '../masters/common.js';
 import { paginated } from '../pagination.js';
 import { expectedVersion } from '../sales/common.js';
 import { VALIDATION_CODES } from '../validation-codes.js';
@@ -18,6 +19,8 @@ export const debitNoteLineInput = z
     sourceLineId: z.string().uuid(),
     /** `return` debit notes. */
     quantity: quantityString.optional(),
+    /** Free goods coming back too, in the line's unit. */
+    freeQuantity: unsignedRateString.optional(),
     /** `adjustment` debit notes: the taxable amount to debit. */
     amount: unitCostString.optional(),
     description: z.string().trim().max(500, VALIDATION_CODES.TOO_LONG).nullish(),

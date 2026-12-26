@@ -3,7 +3,9 @@ import { Link, useParams, useSearchParams } from 'react-router-dom';
 
 import { GodownSelect } from '../../entities/godown/index.js';
 import { useFinancialYearStartMonth, useInventorySummary, useItemLedger } from '../../entities/stock/index.js';
+import { EditItemValuationMethod } from '../../features/edit-item-valuation-method/index.js';
 import { ReportFilterBar, ReportRangePicker, spansFinancialYears, useReportRange } from '../../features/pick-report-range/index.js';
+import { usePermission } from '../../shared/hooks/usePermission.js';
 import { useAppTranslation, useInventoryTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
 import { Alert, Label, PageHeader, Skeleton } from '../../shared/ui/index.js';
@@ -23,6 +25,7 @@ export function ItemLedgerPage() {
   const { t } = useInventoryTranslation();
   const { t: tr } = useAppTranslation('reports');
   const summary = useInventorySummary();
+  const canSeeValues = usePermission('accounting.view');
   const startMonthKnown = useFinancialYearStartMonth();
   const startMonth = startMonthKnown ?? 4;
   const { range, setRange, today } = useReportRange('thisFy', startMonth);
@@ -98,6 +101,7 @@ export function ItemLedgerPage() {
           }
         />
       )}
+      {canSeeValues && itemId ? <EditItemValuationMethod itemId={itemId} /> : null}
     </div>
   );
 }

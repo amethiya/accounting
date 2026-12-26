@@ -38,7 +38,13 @@
     "interest_charges_summary": "Interest & Charges Summary",
     "agent_summary": "Sales by Agent",
     "agent_sales": "Agent Sales, Bill by Bill",
-    "balance_sheet_ca": "Balance Sheet (CA format)"
+    "balance_sheet_ca": "Balance Sheet (CA format)",
+    "fund_flow": "Fund Flow Statement",
+    "stock_speed": "Fast and Slow Moving Stock",
+    "late_payment_interest": "Interest on Late Payments",
+    "rcm_register": "Reverse Charge Register",
+    "itc_register": "Input Tax Credit Register",
+    "gst_payment_register": "GST Payment Register"
   },
   "col": {
     "date": "Date",
@@ -183,7 +189,28 @@
     "commissionPercent": "Commission %",
     "noteNumber": "Note",
     "thisYear": "This year",
-    "previousYear": "Last year"
+    "previousYear": "Last year",
+    "openingBalance": "Opening",
+    "closingBalance": "Closing",
+    "openingQty": "Opening qty",
+    "closingQty": "Left in stock",
+    "perDay": "Out per day",
+    "daysLeft": "Days it lasts",
+    "lastOutOn": "Last went out",
+    "speed": "Speed",
+    "ratePerYear": "Rate a year",
+    "lateDays": "Late days",
+    "interest": "Interest",
+    "totalTax": "Total tax",
+    "creditTaken": "Credit taken",
+    "creditBlocked": "Credit not allowed",
+    "creditReversed": "Credit given back",
+    "challanRef": "Challan or return",
+    "creditUsed": "Paid with credit",
+    "taxDue": "Tax to pay in cash",
+    "taxPaid": "Paid",
+    "stillToPay": "Still to pay",
+    "tcs": "TCS"
   },
   "row": {
     "opening": "Opening balance",
@@ -235,7 +262,12 @@
     "moneyInTotal": "Total money in",
     "interestPaidTotal": "Total interest and charges paid",
     "interestReceivedTotal": "Total interest received",
-    "noLedgers": "No matching ledgers"
+    "noLedgers": "No matching ledgers",
+    "sourcesTotal": "Total sources",
+    "applicationsTotal": "Total uses",
+    "fundsNet": "Sources less uses",
+    "workingCapital": "Working capital",
+    "stretch": "Days counted (from, to)"
   },
   "side": {
     "dr": "Dr",
@@ -280,7 +312,14 @@
     "bucket": "Ageing bucket",
     "minAmount": "Minimum amount",
     "ledgersIncluded": "Ledgers included",
-    "previousYear": "Last year as on"
+    "previousYear": "Last year as on",
+    "fastDays": "Fast if it lasts up to (days)",
+    "slowDays": "Slow if it lasts over (days)",
+    "speed": "Speed",
+    "credit": "Credit",
+    "overOnly": "Above maximum only",
+    "itemGroup": "Item group",
+    "itemCategory": "Item category"
   },
   "value": {
     "yes": "Included",
@@ -336,7 +375,13 @@
     "cashFlowUnclassified": "Some ledgers are in your own account groups and were counted as operating activities.",
     "agentCommission": "Amounts are before GST. Commission uses the rate kept with each bill; a return takes back the commission of its invoice.",
     "caFormatNotes": "The notes are part of this balance sheet. Balances on the other side of a line, such as an advance from a customer, are shown as what they are, so the total can be higher than in the ordinary balance sheet.",
-    "caFormatReview": "Prepared from the books. Have a Chartered Accountant check it before use."
+    "caFormatReview": "Prepared from the books. Have a Chartered Accountant check it before use.",
+    "fundFlow": "Sources less uses equals the change in working capital: current assets less current liabilities.",
+    "stockSpeed": "Out means sold or sent out and not returned, plus used in production. Transfers and stock corrections are not counted.",
+    "lateInterest": "Simple interest at your own yearly rate, from the day after the free days end. This report posts nothing. Raise a bill to charge it, and ask your accountant about GST on it.",
+    "rcmRegister": "Tax the company pays to the government itself instead of the supplier. A debit note shows below zero.",
+    "itcRegister": "Credit as recorded on each bill. What you may claim in a month also depends on GSTR-2B. A debit note shows below zero.",
+    "gstPaymentRegister": "Movements on the GST Payable ledger, which the monthly GST set-off fills and the challan payment clears."
   },
   "header": {
     "gstin": "GSTIN",
@@ -394,7 +439,8 @@
     "purchase_in": "Purchase",
     "purchase_return_out": "Purchase return",
     "production_out": "Used in production",
-    "production_in": "Made in production"
+    "production_in": "Made in production",
+    "packing_out": "Packing used"
   },
   "creditNoteKind": {
     "return": "Sales return",
@@ -416,7 +462,12 @@
     "moneyOut": "Money out (purchases and expenses)",
     "moneyIn": "Money in (sales and receipts)",
     "interestPaid": "Interest and charges paid",
-    "interestReceived": "Interest received"
+    "interestReceived": "Interest received",
+    "fundsFromOperations": "Funds from operations",
+    "sources": "Where funds came from",
+    "applications": "Where funds were used",
+    "currentAssets": "Current assets",
+    "currentLiabilities": "Current liabilities"
   },
   "debitNoteKind": {
     "return": "Purchase return",
@@ -646,5 +697,31 @@
       "receivables_over_six_months": "Due for more than six months",
       "receivables_other": "Others"
     }
+  },
+  "fund": {
+    "profit": "Net profit for the period",
+    "provisions": "Less: provisions set against current assets",
+    "funds": "Funds from operations",
+    "stock": "Closing stock"
+  },
+  "speed": {
+    "fast": "Fast",
+    "normal": "Normal",
+    "slow": "Slow",
+    "not_moving": "Not moving"
+  },
+  "inward": {
+    "purchase_bill": "Purchase bill",
+    "debit_note": "Debit note",
+    "expense": "Expense"
+  },
+  "credit": {
+    "taken": "Credit taken",
+    "not_taken": "Credit not allowed or given back",
+    "reverse_charge": "Reverse charge"
+  },
+  "gstPayment": {
+    "due": "Tax worked out",
+    "paid": "Payment"
   }
 }

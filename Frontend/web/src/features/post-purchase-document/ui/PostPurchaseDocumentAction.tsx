@@ -2,6 +2,8 @@ import type { PurchaseDocumentDetail } from '@books/shared';
 import { useState } from 'react';
 
 import { PostPurchaseDocumentDialog } from './PostPurchaseDocumentDialog.js';
+import { usePrintAfterSave } from '../../../entities/company-settings/index.js';
+import { fetchPurchasePdf } from '../../../shared/api/purchase.js';
 import { usePurchaseTranslation } from '../../../shared/i18n/index.js';
 import { Button, Can, toast } from '../../../shared/ui/index.js';
 import { usePostPurchaseBill } from '../model/usePostPurchaseBill.js';
@@ -21,11 +23,13 @@ export function PostPurchaseDocumentAction({ doc, type = 'purchase_bill', onPost
   const { t } = usePurchaseTranslation();
   const [open, setOpen] = useState(false);
   const mutation = usePostPurchaseBill(type);
+  const printAfterSave = usePrintAfterSave(type, 'purchase.print');
 
   async function confirm() {
     try {
       const result = await mutation.mutateAsync({ id: doc.id, expectedVersion: doc.version });
       toast({ tone: 'success', title: t(type === 'debit_note' ? 'purchase:debitNote.toast.posted' : 'purchase:toast.posted', { number: result.document.number ?? '' }) });
+      printAfterSave(() => fetchPurchasePdf(type, doc.id));
       onPosted(result);
     } catch (error) {
       // A review-required answer is handled inside the dialog; anything else reloads the document.

@@ -1,5 +1,6 @@
 export * from './BankAccountsPage.js';
 export * from './CostCentresPage.js';
+export * from './ItemGroupsPage.js';
 export * from './CustomersPage.js';
 export * from './ExpenseCategoriesPage.js';
 export * from './HsnCodesPage.js';

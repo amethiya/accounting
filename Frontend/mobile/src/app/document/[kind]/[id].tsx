@@ -51,6 +51,7 @@ function Body({ document }: { document: Detail }) {
           <Row key={label} label={label} value={formatMoney(amount)} />
         ))}
         {nonZero(totals.roundOff) ? <Row label={t('bills.roundOff')} value={formatMoney(totals.roundOff)} /> : null}
+        {!isBill(document) && document.tcs ? <Row label={t('bills.tcs')} value={formatMoney(document.tcs.amount)} /> : null}
         <Row label={t('bills.total')} value={formatMoney(totals.grandTotal)} strong />
       </Card>
     </>

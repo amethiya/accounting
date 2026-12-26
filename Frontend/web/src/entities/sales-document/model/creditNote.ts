@@ -24,6 +24,7 @@ import { compareMoney, completeTypedAmount, isPositiveMoney, normalizeDecimalInp
 export interface OwnTake {
   quantity: string;
   taxable: string;
+  free: string;
 }
 
 /** The credit note's own saved lines, summed per invoice line (several of its lines may point at one invoice line). */
@@ -32,8 +33,8 @@ export function ownTakeBySource(doc: SalesDocumentDetail | undefined): Map<strin
   for (const l of doc?.lines ?? []) {
     const id = l.source?.lineId;
     if (!id) continue;
-    const prev = out.get(id) ?? { quantity: '0.0000', taxable: '0.00' };
-    out.set(id, { quantity: sumMoney([prev.quantity, l.quantity ?? '0']), taxable: sumMoney([prev.taxable, l.taxableAmount]) });
+    const prev = out.get(id) ?? { quantity: '0.0000', taxable: '0.00', free: '0.0000' };
+    out.set(id, { quantity: sumMoney([prev.quantity, l.quantity ?? '0']), taxable: sumMoney([prev.taxable, l.taxableAmount]), free: sumMoney([prev.free, l.freeQuantity ?? '0']) });
   }
   return out;
 }
@@ -64,9 +65,17 @@ export function remainingOf(line: SalesDocumentLineView, own: OwnTake | undefine
   };
 }
 
+/** Free goods of the line that can still come back; "0" when it had none. */
+export function freeLeft(line: SalesDocumentLineView, own: OwnTake | undefined): string {
+  const left = subMoney(line.freeQuantity ?? '0', subMoney(line.returnedFree ?? '0', own?.free ?? '0'));
+  return left.startsWith('-') ? '0' : left;
+}
+
 /** Return quantities: one entry per invoice line, as typed. Zero or empty means the line is not returned. */
 export interface ReturnRow {
   qty: string;
+  /** Free goods that come back with it. */
+  free: string;
   godownId: string;
   lots: LotPick[];
 }
@@ -85,7 +94,7 @@ export function returnRowsFrom(doc: SalesDocumentDetail): Record<string, ReturnR
   for (const l of doc.lines) {
     const id = l.source?.lineId;
     if (!id || l.lineKind !== 'quantity' || rows[id]) continue;
-    rows[id] = { qty: l.quantity ? trimDecimal(l.quantity) : '', godownId: l.godown?.id ?? '', lots: lotsFromView(l.lots) };
+    rows[id] = { qty: l.quantity ? trimDecimal(l.quantity) : '', free: isPositiveMoney(l.freeQuantity ?? '0') ? trimDecimal(l.freeQuantity ?? '') : '', godownId: l.godown?.id ?? '', lots: lotsFromView(l.lots) };
   }
   return rows;
 }
@@ -146,7 +155,9 @@ export function validateCreditNote(draft: CreditDraft, forSubmit: boolean): { bo
       }
       const remaining = remainingOf(line, draft.own.get(line.id)).quantity ?? '0';
       if (compareMoney(qty, remaining) === 1) errors[`return.${line.id}`] = encodeFieldIssue({ code: 'TOO_LARGE', params: { max: trimDecimal(remaining) } });
-      lines.push({ sourceLineId: line.id, quantity: qty, ...(draft.multiGodown && row.godownId ? { godownId: row.godownId } : {}), ...lotsBody(row.lots) });
+      const free = canonicalPositive(row.free, 4);
+      if (free !== null && compareMoney(free, freeLeft(line, draft.own.get(line.id))) === 1) errors[`free.${line.id}`] = encodeFieldIssue({ code: 'TOO_LARGE', params: { max: trimDecimal(freeLeft(line, draft.own.get(line.id))) } });
+      lines.push({ sourceLineId: line.id, quantity: qty, ...(free ? { freeQuantity: free } : {}), ...(draft.multiGodown && row.godownId ? { godownId: row.godownId } : {}), ...lotsBody(row.lots) });
       sent.push({ kind: 'return', lineId: line.id });
     }
   } else {

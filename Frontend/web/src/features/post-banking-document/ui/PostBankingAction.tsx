@@ -3,7 +3,9 @@ import { useState } from "react";
 
 import { PostBankingDialog } from "./PostBankingDialog.js";
 import { isPostDated } from "../../../entities/banking-document/index.js";
+import { usePrintAfterSave } from '../../../entities/company-settings/index.js';
 import type { BankingKind } from "../../../shared/api/banking.js";
+import { fetchBankingPdf } from '../../../shared/api/printing.js';
 import { useBankingTranslation } from "../../../shared/i18n/index.js";
 import { formatDate } from "../../../shared/lib/dates.js";
 import { Button, Can, DisabledReason, toast } from "../../../shared/ui/index.js";
@@ -32,6 +34,7 @@ export function PostBankingAction({
   const { t } = useBankingTranslation();
   const [open, setOpen] = useState(false);
   const mutation = usePostBankingDocument();
+  const printAfterSave = usePrintAfterSave(doc.docType, 'banking.print');
   const postDated = isPostDated(
     doc.instrument,
     doc.cheque?.date ?? "",
@@ -51,6 +54,7 @@ export function PostBankingAction({
           number: result.document.number ?? "",
         }),
       });
+      printAfterSave(() => fetchBankingPdf(doc.id));
       onPosted(result);
     } catch (error) {
       // A review-required answer is handled inside the dialog; anything else reloads the document.

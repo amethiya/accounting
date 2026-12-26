@@ -11,6 +11,7 @@ import { registerStockSource } from '../inventory/inventory.service.js';
  *
  * sale:   Dr customer control ledger grand_total
  *         Cr sales ledger taxable_total; Cr output CGST / SGST / IGST / cess for each non-zero total
+ *         Cr TCS payable tcs_amount, when the invoice collects it
  *         round_off > 0 -> Cr round-off ledger; round_off < 0 -> Dr it with the absolute value
  * return: every side swapped (voucher type credit_note)
  * Zero lines are omitted. There is no stock or cost voucher (Q-INV-07 A).
@@ -24,6 +25,8 @@ export interface SalesVoucherDoc {
   igstTotal: string;
   cessTotal: string;
   roundOff: string;
+  /** TCS collected with the invoice; inside `grandTotal`. */
+  tcsAmount?: string;
 }
 
 export interface SalesVoucherLedgers {
@@ -33,6 +36,8 @@ export interface SalesVoucherLedgers {
   outputSgst: string;
   outputIgst: string;
   outputCess: string;
+  /** Needed only when the document carries TCS. */
+  tcsPayable?: string;
   /** Needed only when the document has a non-zero round-off. */
   roundOff: string | null;
 }
@@ -62,6 +67,7 @@ export function buildSalesVoucher(doc: SalesVoucherDoc, ledgers: SalesVoucherLed
   put(credits, ledgers.outputSgst, doc.sgstTotal);
   put(credits, ledgers.outputIgst, doc.igstTotal);
   put(credits, ledgers.outputCess, doc.cessTotal);
+  put(credits, ledgers.tcsPayable ?? '', doc.tcsAmount ?? '0');
 
   const roundOff = new Decimal(doc.roundOff);
   if (!roundOff.isZero()) {

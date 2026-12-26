@@ -49,6 +49,7 @@ const RULES: { key: string; effectiveFrom: string; value: string; note: string }
   { key: 'gstr9_turnover_limit', effectiveFrom: '2017-07-01', value: '20000000.00', note: 'Aggregate turnover up to Rs 2 crore need not file GSTR-9: yearly notifications for earlier years, notification 15/2025-Central Tax from FY 2024-25.' },
   { key: 'gstr9c_turnover_limit', effectiveFrom: '2017-07-01', value: '20000000.00', note: 'GSTR-9C above Rs 2 crore of aggregate turnover for FY 2017-18.' },
   { key: 'gstr9c_turnover_limit', effectiveFrom: '2018-04-01', value: '50000000.00', note: 'GSTR-9C above Rs 5 crore of aggregate turnover from FY 2018-19 (rule 80(3) CGST Rules).' },
+  { key: 'eway_bill_threshold', effectiveFrom: '2018-04-01', value: '50000.00', note: 'E-way bill needed for goods worth more than Rs 50,000 (rule 138(1) CGST Rules).' },
 ];
 
 const UQC: [string, string][] = [

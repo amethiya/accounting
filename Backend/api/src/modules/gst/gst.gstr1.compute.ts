@@ -1,6 +1,7 @@
 import {
   GSTR1_SECTIONS,
   resolveUqc,
+  type Gstr1AdvanceRow,
   type Gstr1B2csRow,
   type Gstr1DocRow,
   type Gstr1DocsRow,
@@ -16,6 +17,7 @@ import {
 } from '@books/shared';
 import { Decimal } from 'decimal.js';
 
+import type { AdvanceForReturn } from '../gst-advances/gst-advances.service.js';
 import type { ShopRef } from '../online-sales/online-sales.gst.service.js';
 import type { OutwardDocument as SalesDocument, OutwardLine } from '../sales/sales.gst.service.js';
 
@@ -34,6 +36,8 @@ export interface Gstr1Input {
   period: string;
   range: GstPeriodRange;
   documents: OutwardDocument[];
+  /** Live advances dated up to the end of the period, with their uses up to then (T-6704). */
+  advances: AdvanceForReturn[];
   /** Value of a statutory rule in force on a date. Throws when the rule is missing. */
   ruleAsOf: (key: GstRuleKey, asOf: string) => string;
   /** Stored 0 % classifications; a rate with no entry is treated as `nil_rated` (Q-GST-13 A). */
@@ -59,6 +63,8 @@ export interface Gstr1Working {
     cdnur: Gstr1DocRow[];
     exp: Gstr1DocRow[];
     nil: Gstr1NilRow[];
+    at: Gstr1AdvanceRow[];
+    atadj: Gstr1AdvanceRow[];
     hsn: Gstr1HsnRow[];
     docs: Gstr1DocsRow[];
     eco: Gstr1EcoRow[];
@@ -147,6 +153,11 @@ class SectionAcc extends Sums {
   }
 }
 
+interface AdvanceGroup {
+  row: Pick<Gstr1AdvanceRow, 'placeOfSupply' | 'supplyType' | 'rate'>;
+  sums: Sums;
+}
+
 function itemsOf(lines: OutwardLine[]): Gstr1Item[] {
   const byRate = new Map<string, Sums>();
   for (const l of lines) {
@@ -198,7 +209,7 @@ export function computeGstr1(input: Gstr1Input): Gstr1Working {
   const { range } = input;
   const posted = input.documents.filter((d) => d.status === 'posted');
 
-  const rows: Gstr1Working['rows'] = { b2b: [], b2cl: [], b2cs: [], cdnr: [], cdnur: [], exp: [], nil: [], hsn: [], docs: [], eco: [] };
+  const rows: Gstr1Working['rows'] = { b2b: [], b2cl: [], b2cs: [], cdnr: [], cdnur: [], exp: [], nil: [], at: [], atadj: [], hsn: [], docs: [], eco: [] };
   const acc = Object.fromEntries(GSTR1_SECTIONS.map((s) => [s, new SectionAcc()])) as Record<Gstr1Section, SectionAcc>;
 
   const b2cs = new Map<string, { pos: string; supply: 'INTRA' | 'INTER'; rate: string; sums: Sums }>();
@@ -348,6 +359,32 @@ export function computeGstr1(input: Gstr1Input): Gstr1Working {
     acc.b2cs.cess = acc.b2cs.cess.plus(e.sums.cess);
   }
 
+  // Table 11 (T-6704). An advance and an invoice for it in the same period cancel out and are reported by the invoice alone.
+  const advances = { at: new Map<string, AdvanceGroup>(), atadj: new Map<string, AdvanceGroup>() };
+  const addAdvance = (table: 'at' | 'atadj', a: AdvanceForReturn, amounts: Pick<AdvanceForReturn, 'gross' | 'taxable' | 'igst' | 'cgst' | 'sgst' | 'cess'>, sign: 1 | -1): void => {
+    const row = { placeOfSupply: a.placeOfSupply, supplyType: a.regime === 'inter' ? ('INTER' as const) : ('INTRA' as const), rate: norm(a.taxRate) };
+    const key = `${row.placeOfSupply}|${row.supplyType}|${row.rate}`;
+    const e = advances[table].get(key) ?? { row, sums: new Sums() };
+    for (const into of [e.sums, acc[table]]) for (const h of ['taxable', 'igst', 'cgst', 'sgst', 'cess'] as const) into[h] = into[h].plus(new Decimal(amounts[h]).times(sign));
+    acc[table].value = acc[table].value.plus(new Decimal(amounts.gross).times(sign));
+    acc[table].docs.add(a.id);
+    advances[table].set(key, e);
+  };
+  for (const a of input.advances) {
+    const mine = a.uses.filter((u) => u.date >= range.from && u.date <= range.to);
+    const receivedNow = a.date >= range.from && a.date <= range.to;
+    if (receivedNow) {
+      if (mine.reduce((left, u) => left.minus(u.gross), new Decimal(a.gross)).isZero()) continue;
+      addAdvance('at', a, a, 1);
+    }
+    for (const u of mine) addAdvance(receivedNow ? 'at' : 'atadj', a, u, receivedNow ? -1 : 1);
+  }
+  for (const table of ['at', 'atadj'] as const) {
+    rows[table] = [...advances[table].values()]
+      .sort((a, b) => a.row.placeOfSupply.localeCompare(b.row.placeOfSupply) || a.row.supplyType.localeCompare(b.row.supplyType) || new Decimal(a.row.rate).comparedTo(b.row.rate))
+      .map(({ row, sums }) => ({ ...row, taxable: money(sums.taxable), igst: money(sums.igst), cgst: money(sums.cgst), sgst: money(sums.sgst), cess: money(sums.cess) }));
+  }
+
   // Nil rows.
   rows.nil = NIL_ORDER.filter((t) => nil.has(t)).map((t) => {
     const e = nil.get(t)!;
@@ -437,8 +474,8 @@ export function computeGstr1(input: Gstr1Input): Gstr1Working {
   });
 
   const net = new Sums();
-  for (const s of ['b2b', 'b2cl', 'b2cs', 'exp'] as const) addTotals(net, acc[s], 1);
-  for (const s of ['cdnr', 'cdnur'] as const) addTotals(net, acc[s], -1);
+  for (const s of ['b2b', 'b2cl', 'b2cs', 'exp', 'at'] as const) addTotals(net, acc[s], 1);
+  for (const s of ['cdnr', 'cdnur', 'atadj'] as const) addTotals(net, acc[s], -1);
 
   return {
     period: input.period,

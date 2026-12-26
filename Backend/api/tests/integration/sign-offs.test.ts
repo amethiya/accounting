@@ -235,7 +235,7 @@ describe('the firm and the alerts', () => {
     expect(askedOf.map(([who]) => who)).not.toEqual(expect.arrayContaining(['data-entry-operator']));
     expect(new Set(askedOf.map(([who]) => who)).size).toBe(askedOf.length);
 
-    await runJob(pool, { kind: 'due_scan' }, new Date('2027-01-05T03:00:00Z'));
+    await runJob(pool, { kind: 'due_scan' }, new Date(`${ANSWER_BY}T03:00:00Z`));
     expect(await told(one.id, 'sign_off_due')).toContainEqual(['business-owner', 'signOff']);
 
     await approve(one.id);
@@ -245,7 +245,7 @@ describe('the firm and the alerts', () => {
     expect(approvedTo.every(([, to]) => to === 'practiceSignOff')).toBe(true);
 
     const voucher = await post();
-    await runJob(pool, { kind: 'due_scan' }, new Date('2027-01-06T03:00:00Z')); // nobody opened it: the morning check finds it
+    await runJob(pool, { kind: 'due_scan' }, new Date(Date.parse(`${ANSWER_BY}T03:00:00Z`) + 86_400_000)); // nobody opened it: the morning check finds it
     expect((await api.sql<{ s: string }>('SELECT status AS s FROM sign_offs WHERE id = $1', [one.id]))[0]!.s).toBe('outdated');
     const lapsed = await told(one.id, 'sign_off_outdated');
     expect(lapsed).toContainEqual(['business-owner', 'signOff']);

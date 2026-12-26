@@ -424,3 +424,11 @@ export async function allocationTotalsAsOf(
 export async function companyHasReallocations(ctx: Pick<BankingCtx, 'client' | 'companyId'>): Promise<boolean> {
   return repo.hasReallocations(ctx.client, ctx.companyId);
 }
+
+/** T-6703: the same settlements as `allocationTotalsAsOf`, one row per change and day. */
+export async function allocationEvents(
+  ctx: Pick<BankingCtx, 'client' | 'companyId'>,
+  args: { targetType: AllocationTargetType; asOf: string },
+): Promise<repo.AllocationEvent[]> {
+  return repo.listAllocationEvents(ctx.client, ctx.companyId, args.targetType, args.asOf);
+}

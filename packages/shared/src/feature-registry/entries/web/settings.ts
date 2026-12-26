@@ -44,6 +44,30 @@ export const settingsEntries: FeatureEntry[] = [
     },
   }),
   e({
+    id: 'web.settings.signIns',
+    route: '/settings/users?view=sign-ins',
+    allOf: ['users.view'],
+    related: ['web.settings.users', 'web.settings.audit'],
+    en: {
+      title: 'Sign-in history',
+      description: 'See who signed in, when, from which device, and which tries failed.',
+      synonyms: ['login history', 'who logged in', 'last login', 'failed login', 'login record', 'sign in log'],
+      guide: {
+        steps: ['Open Settings, then Users.', 'Go down to Sign-in history.', 'Choose Filters to pick a person, the result or the dates.'],
+        tips: ['A wrong password or a locked account is listed too.'],
+      },
+    },
+    hi: {
+      title: 'साइन-इन का इतिहास',
+      description: 'देखें किसने, कब और किस डिवाइस से साइन इन किया, और कौन सी कोशिशें असफल रहीं।',
+      synonyms: ['लॉगिन हिस्ट्री', 'login history', 'किसने लॉगिन किया', 'आखिरी लॉगिन'],
+      guide: {
+        steps: ['“सेटिंग” खोलें, फिर “यूज़र”।', 'नीचे “साइन-इन का इतिहास” देखें।', '“फ़िल्टर” से व्यक्ति, नतीजा या तारीख चुनें।'],
+        tips: ['गलत पासवर्ड और लॉक खाता भी सूची में दिखते हैं।'],
+      },
+    },
+  }),
+  e({
     id: 'web.settings.users',
     route: '/settings/users',
     allOf: ['users.view'],
@@ -152,6 +176,42 @@ export const settingsEntries: FeatureEntry[] = [
     },
   }),
   e({
+    id: 'web.settings.entryRules',
+    route: '/settings/entry-rules',
+    allOf: SV,
+    related: ['web.settings.documents', 'web.settings.numbering'],
+    en: {
+      title: 'Entry rules',
+      description: 'For each kind of entry: what must be filled in, what gives a warning, what is stopped, and the automatic narration.',
+      synonyms: ['voucher settings', 'voucher configuration', 'narration required', 'automatic narration', 'auto narration', 'stop negative stock', 'block credit limit', 'overdue customer warning', 'last rate', 'print after saving', 'reference number required'],
+      guide: {
+        steps: [
+          'Open Settings, then Entry rules.',
+          'Pick the Kind of entry, such as Sales invoice or Payment.',
+          'Tick what must be filled in, and type an Automatic narration if you want one.',
+          'For each check choose Allow, Warn or Stop.',
+          'Choose Save changes.',
+        ],
+        tips: ['A draft is always saved. The rules apply when the entry is posted or sent for review.', SAVE_TIP_EN],
+      },
+    },
+    hi: {
+      title: 'एंट्री के नियम',
+      description: 'हर तरह की एंट्री के लिए: क्या भरना ज़रूरी है, किस पर चेतावनी आए, क्या रुक जाए, और अपने आप आने वाला नैरेशन।',
+      synonyms: ['वाउचर सेटिंग', 'voucher settings', 'नैरेशन ज़रूरी', 'auto narration', 'negative stock roko', 'क्रेडिट सीमा रोकें', 'पिछली दर'],
+      guide: {
+        steps: [
+          '“सेटिंग” खोलें, फिर “एंट्री के नियम”।',
+          '“एंट्री का प्रकार” चुनें, जैसे सेल्स इनवॉइस या भुगतान।',
+          'जो भरना ज़रूरी है उस पर टिक करें, और चाहें तो “अपने आप आने वाला नैरेशन” लिखें।',
+          'हर जाँच के लिए “चलने दें”, “चेतावनी दें” या “रोक दें” चुनें।',
+          '“बदलाव सहेजें” दबाएँ।',
+        ],
+        tips: ['ड्राफ़्ट हमेशा सहेजा जाता है। नियम पोस्ट करते या समीक्षा में भेजते समय लगते हैं।', SAVE_TIP_HI],
+      },
+    },
+  }),
+  e({
     id: 'web.settings.printing',
     route: '/settings/printing',
     allOf: SV,
@@ -186,6 +246,40 @@ export const settingsEntries: FeatureEntry[] = [
           '“बदलाव सहेजें” दबाएँ।',
         ],
         tips: ['टेक्स्ट खानों में बचे अक्षर दिखते हैं।', SAVE_TIP_HI],
+      },
+    },
+  }),
+  e({
+    id: 'web.settings.signature',
+    route: '/settings/printing?view=signature',
+    allOf: SV,
+    related: ['web.settings.printing'],
+    en: {
+      title: 'Signature on documents',
+      description: 'Put a picture of your signature on what you print, and sign the PDF with a certificate.',
+      synonyms: ['signature', 'digital signature', 'DSC', 'sign invoice', 'authorised signatory', 'signature image', 'pfx certificate', 'sign pdf', 'stamp on invoice'],
+      guide: {
+        steps: [
+          'Open Settings, then Printing, and find Signature on documents.',
+          'Choose Add signature and pick a picture of the signature.',
+          'To sign the PDF itself, choose Add certificate, pick the .pfx or .p12 file and type its password.',
+          'Print any issued document. The signature is on it.',
+        ],
+        tips: ['Drafts and cancelled documents are never signed.', 'A certificate on a USB token cannot be used here.'],
+      },
+    },
+    hi: {
+      title: 'दस्तावेज़ों पर हस्ताक्षर',
+      description: 'प्रिंट पर अपने हस्ताक्षर का चित्र लगाएँ और PDF पर सर्टिफ़िकेट से हस्ताक्षर करें।',
+      synonyms: ['हस्ताक्षर', 'डिजिटल हस्ताक्षर', 'dsc', 'invoice par sign', 'digital signature lagana', 'साइन', 'signature photo'],
+      guide: {
+        steps: [
+          '“सेटिंग” खोलें, फिर “प्रिंटिंग”, और “दस्तावेज़ों पर हस्ताक्षर” देखें।',
+          '“हस्ताक्षर जोड़ें” दबाएँ और हस्ताक्षर का चित्र चुनें।',
+          'PDF पर ही हस्ताक्षर के लिए “सर्टिफ़िकेट जोड़ें” दबाएँ, .pfx या .p12 फ़ाइल चुनें और उसका पासवर्ड लिखें।',
+          'कोई भी जारी दस्तावेज़ प्रिंट करें। हस्ताक्षर उस पर होगा।',
+        ],
+        tips: ['ड्राफ़्ट और रद्द दस्तावेज़ों पर हस्ताक्षर नहीं होता।', 'USB टोकन वाला सर्टिफ़िकेट यहाँ नहीं चलता।'],
       },
     },
   }),
@@ -290,6 +384,40 @@ export const settingsEntries: FeatureEntry[] = [
           '“बदलाव सहेजें” दबाएँ।',
         ],
         tips: ['GST दस्तावेज़ 16 अक्षर तक सीमित हैं।', 'बंद वित्त वर्ष बदला नहीं जा सकता।'],
+      },
+    },
+  }),
+  e({
+    id: 'web.settings.ticker',
+    route: '/settings/features?feature=ticker',
+    allOf: SV,
+    related: ['web.settings.features', 'web.home.dashboard', 'web.tds.home'],
+    en: {
+      title: 'Ticker (moving figures)',
+      description: 'A thin strip under the top bar that shows cash, bank, late payments, tax dates and low stock, moving along.',
+      synonyms: ['ticker', 'scrolling bar', 'running text', 'moving strip', 'news ticker', 'live figures', 'marquee'],
+      guide: {
+        steps: [
+          'Open Settings, then Features.',
+          'Switch on Moving figures under the top bar (ticker).',
+          'Choose Save changes. The strip appears on every page of this company.',
+          'Choose a figure in the strip to open its page. Point at the strip, or use its button, to stop it.',
+        ],
+        tips: ['Each person sees only the figures their role may see.', 'The strip stands still for anyone who asked their computer for less motion.', SAVE_TIP_EN],
+      },
+    },
+    hi: {
+      title: 'टिकर (चलते आँकड़े)',
+      description: 'ऊपरी पट्टी के नीचे एक पतली पट्टी, जिसमें नकद, बैंक, देरी वाले भुगतान, टैक्स की तारीखें और कम स्टॉक चलते रहते हैं।',
+      synonyms: ['टिकर', 'चलती पट्टी', 'chalti patti', 'ticker', 'scrolling patti', 'चलते आँकड़े'],
+      guide: {
+        steps: [
+          '“सेटिंग” खोलें, फिर “सुविधाएँ”।',
+          '“ऊपरी पट्टी के नीचे चलते आँकड़े (टिकर)” चालू करें।',
+          '“बदलाव सहेजें” दबाएँ। पट्टी इस कंपनी के हर पेज पर दिखेगी।',
+          'किसी आँकड़े को दबाकर उसका पेज खोलें। पट्टी रोकने के लिए उस पर माउस रखें या उसका बटन दबाएँ।',
+        ],
+        tips: ['हर व्यक्ति को वही आँकड़े दिखते हैं जो उसकी भूमिका देख सकती है।', SAVE_TIP_HI],
       },
     },
   }),

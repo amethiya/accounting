@@ -8,7 +8,7 @@ import { SalesDocumentDetails, SalesDocumentSummary } from './SalesDocumentDetai
 import { KIND_KEY } from './salesDocumentKind.js';
 import { SalesDocumentReviewPanel } from './SalesDocumentReviewPanel.js';
 import { isReviewConflict, postedChangeBlocked, useFetchReviewStatus, useReviewStatus, useReviewerName } from '../../entities/review-item/index.js';
-import { PackingListLink, SalesIssuesBanner, SalesStatusChip, salesDocumentPath, salesListPath, useSalesDocument } from '../../entities/sales-document/index.js';
+import { EwayBillLink, PackingListLink, SalesIssuesBanner, SalesStatusChip, salesDocumentPath, salesListPath, useSalesDocument } from '../../entities/sales-document/index.js';
 import { CloseSalesOrderActions } from '../../features/close-sales-order/index.js';
 import { ConvertSalesDocumentActions } from '../../features/convert-sales-document/index.js';
 import { DiscardSalesDocumentAction } from '../../features/discard-sales-document/index.js';
@@ -163,6 +163,7 @@ function ViewDocument({ type, id }: { type: SalesOrderLikeType; id: string }) {
         meta={<SalesStatusChip status={doc.status} review={doc.review} size="md" />}
         actions={
           <div className="flex flex-wrap items-center gap-2">
+          <EwayBillLink doc={doc} />
           <PackingListLink doc={doc} />
           <PrintSalesDocument type={type} doc={doc} />
           <Actions

@@ -169,6 +169,15 @@ export const AUDIT_ACTIONS = {
   ACCOUNTING_VOUCHER_REVERSED: 'accounting.voucher_reversed',
   ACCOUNTING_BOOKS_START_CHANGED: 'accounting.books_start_changed',
   ACCOUNTING_PERIOD_LOCK_CHANGED: 'accounting.period_lock_changed',
+  // T-6506. Entity `audit_lock`. Never a password, not even a hash.
+  ACCOUNTING_AUDIT_PASSWORD_SET: 'accounting.audit_password_set',
+  ACCOUNTING_AUDIT_PASSWORD_RESET: 'accounting.audit_password_reset',
+  ACCOUNTING_AUDIT_LOCKED: 'accounting.audit_locked',
+  ACCOUNTING_AUDIT_UNLOCKED: 'accounting.audit_unlocked',
+  // Entity `memo_entry` (T-6504).
+  ACCOUNTING_MEMO_SAVED: 'accounting.memo_saved',
+  ACCOUNTING_MEMO_CONVERTED: 'accounting.memo_converted',
+  ACCOUNTING_MEMO_CANCELLED: 'accounting.memo_cancelled',
   // T-2002 - year-end. Entity `financial_year`. The summary carries the lock change, so no separate lock event is written.
   ACCOUNTING_YEAR_CLOSED: 'accounting.year_closed',
   ACCOUNTING_YEAR_REOPENED: 'accounting.year_reopened',
@@ -186,10 +195,23 @@ export const AUDIT_ACTIONS = {
   // Batches and serial numbers. Entity `stock_lot`, or `item` when existing stock is given its batches.
   INVENTORY_LOT_UPDATED: 'inventory.lot.updated',
   INVENTORY_LOTS_ASSIGNED: 'inventory.lots.assigned',
+  // T-6604 to T-6607. Entities `item`, `barcode_settings` (id = company id) and `stock_count`.
+  INVENTORY_ITEM_VALUATION_METHOD_SET: 'inventory.item_valuation_method.set',
+  INVENTORY_BARCODE_SETTINGS_CHANGED: 'inventory.barcode_settings.changed',
+  INVENTORY_PACKING_SETUP_CHANGED: 'inventory.packing_setup.changed',
+  INVENTORY_STOCK_COUNT_CREATED: 'inventory.stock_count.created',
+  INVENTORY_STOCK_COUNT_FINISHED: 'inventory.stock_count.finished',
+  INVENTORY_STOCK_COUNT_DISCARDED: 'inventory.stock_count.discarded',
   // T-0901 — company settings. Entity `company_settings`, id = company id. No free text (terms, footer) in summaries.
   SETTINGS_GENERAL_CHANGED: 'settings.general_changed',
+  SETTINGS_ENTRY_RULES_CHANGED: 'settings.entry_rules_changed',
   SETTINGS_DOCUMENT_DEFAULTS_CHANGED: 'settings.document_defaults_changed',
   SETTINGS_PRINT_CHANGED: 'settings.print_changed',
+  // T-6510. Says which part and whether it was set or removed, never what is in it.
+  SETTINGS_SIGNATURE_CHANGED: 'settings.signature_changed',
+  // T-6509
+  BANKING_CHEQUE_LAYOUT_CHANGED: 'banking.cheque_layout_changed',
+  BANKING_CHEQUE_PRINTED: 'banking.cheque_printed',
   SETTINGS_REVIEW_POLICY_CHANGED: 'settings.review_policy_changed',
   SETTINGS_FEATURES_CHANGED: 'settings.features_changed',
   // T-1001 — review pipeline. Entity `review_item`. Summary: type, description, amount, number, from/to state, route; never snapshots or comment text.
@@ -472,6 +494,22 @@ export const AUDIT_ACTIONS = {
   NOTICE_REOPENED: 'notices.reopened',
   NOTICE_FILE_ADDED: 'notices.file_added',
   NOTICE_FILE_REMOVED: 'notices.file_removed',
+  // Interest on late payments - entity `late_interest_term`.
+  LATE_INTEREST_TERM_SAVED: 'late_interest.term_saved',
+  LATE_INTEREST_TERM_REMOVED: 'late_interest.term_removed',
+  // GST on advances - entity `gst_advance`.
+  GST_ADVANCE_RECORDED: 'gst.advance_recorded',
+  GST_ADVANCE_ADJUSTED: 'gst.advance_adjusted',
+  GST_ADVANCE_ADJUSTMENT_UNDONE: 'gst.advance_adjustment_undone',
+  GST_ADVANCE_CANCELLED: 'gst.advance_cancelled',
+  // E-way bills - entities `ewaybill`, `ewaybill_place`, `ewaybill_transporter`.
+  EWAY_BILL_SAVED: 'ewaybill.saved',
+  EWAY_BILL_NUMBER_SAVED: 'ewaybill.number_saved',
+  EWAY_BILL_CANCELLED: 'ewaybill.cancelled',
+  EWAY_BILL_FILE_MADE: 'ewaybill.file_made',
+  EWAY_SETTINGS_SAVED: 'ewaybill.settings_saved',
+  EWAY_PLACE_SAVED: 'ewaybill.place_saved',
+  EWAY_TRANSPORTER_SAVED: 'ewaybill.transporter_saved',
   // Cash plan - entities `cash_plan_item`, `cash_plan_settings`.
   CASH_PLAN_ITEM_SAVED: 'cash_plan.item_saved',
   CASH_PLAN_ITEM_REMOVED: 'cash_plan.item_removed',
@@ -520,6 +558,22 @@ export const AUDIT_ACTIONS = {
   JOB_ORDER_CLOSED: 'job_work.order_closed',
   JOB_GOODS_MOVED: 'job_work.goods_moved',
   JOB_STEP_UNDONE: 'job_work.step_undone',
+  // Trading accounts - entity `trading_account`; summaries carry names and counts, never profit.
+  TRADING_ACCOUNT_SAVED: 'trading_accounts.saved',
+  TRADING_ACCOUNT_ASSIGNED: 'trading_accounts.assigned',
+  // Shares - entities `share_scrip`, `share_trade`; summaries carry code, name, date, quantity and value, never the gain.
+  SHARE_SCRIP_SAVED: 'shares.scrip_saved',
+  SHARE_PRICE_SET: 'shares.price_set',
+  SHARE_TRADE_SAVED: 'shares.trade_saved',
+  SHARE_TRADE_UNDONE: 'shares.trade_undone',
+  // Market yard - entities `yard_charge`, `yard_lot`, `yard_sale`, `yard_bill`; summaries carry codes, weights and amounts.
+  YARD_CHARGE_SAVED: 'market_yard.charge_saved',
+  YARD_LOT_SAVED: 'market_yard.lot_saved',
+  YARD_LOT_VOIDED: 'market_yard.lot_voided',
+  YARD_SALE_SAVED: 'market_yard.sale_saved',
+  YARD_SALE_VOIDED: 'market_yard.sale_voided',
+  YARD_BILL_MADE: 'market_yard.bill_made',
+  YARD_BILL_VOIDED: 'market_yard.bill_voided',
   // Shop billing - entities `pos_shift`, `pos_sale`, `pos_settings`; summaries carry totals and ways of paying, never references.
   POS_SETTINGS_SAVED: 'pos.settings_saved',
   POS_SHIFT_OPENED: 'pos.shift_opened',

@@ -1,4 +1,4 @@
-import { Boxes, Building2, ChevronLeft, ChevronRight, ClipboardCheck, FileText, Gift, Hash, Languages, ListChecks, Printer, ScrollText, ShieldCheck, ToggleRight, UserCog, Users, Wallet } from 'lucide-react';
+import { Boxes, Building2, ChevronLeft, ChevronRight, ClipboardCheck, FileText, Gift, Hash, Languages, ListChecks, Printer, ScrollText, ShieldCheck, SlidersHorizontal, ToggleRight, UserCog, Users, Wallet } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { Link, Navigate, Outlet, useLocation } from 'react-router-dom';
 
@@ -14,6 +14,7 @@ const ICONS: Record<SettingsSectionKey, LucideIcon> = {
   roles: UserCog,
   access: ShieldCheck,
   documents: FileText,
+  entryRules: SlidersHorizontal,
   printing: Printer,
   review: ClipboardCheck,
   approvals: ListChecks,
