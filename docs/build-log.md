@@ -1069,3 +1069,10 @@ Append with: `echo "$(date '+%Y-%m-%d %H:%M') | T-XXXX | backend-dev | build-sta
 2026-12-24 | T-6301 | project thread | build-done | customer and admin portals used end to end in a browser, 20 faults fixed (list in the ticket), 58 new browser tests, server tests for the server faults; no migration; no reviewer verdict
 2026-12-24 | T-6401 | project thread | build-done | accountant portal used end to end in a browser, 11 faults fixed (list in the ticket), 28 new browser tests, unit and server tests for the faults; joined with T-6201 and T-6301; no migration; no reviewer verdict
 2026-12-24 | T-6402 | project thread | build-done | stock transfers and adjustments take the Idempotency-Key header, web form sends it; migration 0135; server and browser tests; no reviewer verdict
+2026-12-26 | T-6601 | project thread | build-done | item groups, categories, short name, barcode, description and maximum stock; migration 0160; server, screen and browser tests; no reviewer verdict
+2026-12-26 | T-6602 | project thread | build-done | second unit on items and on sales and purchase lines; migrations 0160 and 0161; server, screen and browser tests; no reviewer verdict
+2026-12-26 | T-6603 | project thread | build-done | free goods on sales, purchases and returns, with an offer on the item; migration 0161; server, screen and browser tests; no reviewer verdict
+2026-12-26 | T-6604 | project thread | build-done | scanning on documents, shop counter and counting sheets, own numbers, label printing, weighing scale labels; migration 0163; server, screen and browser tests; labels read back from the printed PDF; no reviewer verdict
+2026-12-26 | T-6605 | project thread | build-done | packing material leaves stock with a sale; migration 0164; server, screen and browser tests; no reviewer verdict
+2026-12-26 | T-6606 | project thread | build-done | value method for one item in one year; migration 0162; server, screen and browser tests; no reviewer verdict
+2026-12-26 | T-6607 | project thread | build-done | stock counting sheet that makes a draft adjustment; migration 0165; server, screen and browser tests; no reviewer verdict
