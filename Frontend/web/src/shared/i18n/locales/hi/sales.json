@@ -292,7 +292,9 @@
     "SALES_QUOTATION_EXPIRED": "कोटेशन {{validUntil}} तक मान्य था।",
     "SALES_CONVERSION_EXCEEDS_REMAINING": "पंक्ति {{lineNo}} बची हुई मात्रा ({{remaining}}) से ज़्यादा है।",
     "STOCK_GOES_NEGATIVE": "{{godown}} में {{item}} {{date}} को {{quantity}} रह जाएगा। शून्य से कम स्टॉक की अनुमति है, पर मात्रा जाँच लें।",
-    "DATE_IN_FUTURE": "इनवॉइस की तारीख़ भविष्य की है।"
+    "DATE_IN_FUTURE": "इनवॉइस की तारीख़ भविष्य की है।",
+    "ENTRY_CUSTOMER_OVERDUE": "इस ग्राहक के {{count}} इनवॉइस समय से ऊपर हैं, कुल {{amount}}, सबसे पुराने की तारीख {{since}} थी।",
+    "ENTRY_PRICE_CHANGED": "लाइन {{lineNo}} की दर आइटम पर तय दर से अलग है।"
   },
   "customerPicker": {
     "placeholder": "ग्राहक खोजें…",

@@ -300,5 +300,62 @@
       "title": "Delete \"{{name}}\"?",
       "body": "New documents will no longer need these approvals. Documents already waiting are not changed."
     }
+  },
+  "entryRules": {
+    "title": "Entry rules",
+    "description": "Set what each kind of entry must have, what it warns about and what it stops.",
+    "type": "Kind of entry",
+    "group": {
+      "narration": "What must be filled in",
+      "checks": "Checks before it is posted",
+      "speed": "Faster entry"
+    },
+    "level": {
+      "allow": "Allow",
+      "warn": "Warn",
+      "stop": "Stop"
+    },
+    "rule": {
+      "narrationRequired": {
+        "label": "A narration is needed",
+        "hint": "On bills, the narration is the Notes box. A draft can be saved without it."
+      },
+      "narrationText": {
+        "label": "Automatic narration",
+        "hint": "Used when the box is left empty. You can write {party}, {reference} and {date}."
+      },
+      "narrationEnter": {
+        "label": "Enter leaves the narration box",
+        "hint": "Press Shift and Enter for a new line."
+      },
+      "referenceRequired": {
+        "label": "A reference number is needed",
+        "hint": "Such as the customer’s order number, the cheque number or the bank’s reference."
+      },
+      "negativeStock": {
+        "label": "Stock goes below zero",
+        "hint": "When more is sent out than there is."
+      },
+      "creditLimit": {
+        "label": "Customer goes over their credit limit",
+        "hint": "Counts what they already owe and this bill."
+      },
+      "overdue": {
+        "label": "Customer has overdue bills",
+        "hint": "Bills past their due date with money still to come."
+      },
+      "priceChange": {
+        "label": "Rate differs from the item’s rate",
+        "hint": "Only for items that have a rate set."
+      },
+      "lastRate": {
+        "label": "Fill in the last rate",
+        "hint": "The rate this customer or supplier had last time, when there is one."
+      },
+      "printAfterSave": {
+        "label": "Print as soon as it is posted",
+        "hint": "Opens the print window by itself."
+      }
+    }
   }
 }

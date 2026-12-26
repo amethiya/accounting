@@ -250,7 +250,8 @@
       "approvals": "Approval rules",
       "billing": "Plan and billing",
       "refer": "Refer and earn",
-      "roles": "Roles"
+      "roles": "Roles",
+      "entryRules": "Entry rules"
     },
     "description": "Everything about how your company is set up.",
     "desc": {
@@ -268,7 +269,8 @@
       "approvals": "Who must approve, by amount",
       "billing": "Your plan, what you use and your bills",
       "refer": "Your code, and money off your bills",
-      "roles": "What each role lets people do"
+      "roles": "What each role lets people do",
+      "entryRules": "Required fields, warnings and automatic narration"
     }
   },
   "crumb": {

@@ -196,7 +196,8 @@
     "PURCHASE_GSTIN_STATE_MISMATCH": "आपूर्तिकर्ता का जीएसटीआईएन राज्य कोड {{gstinState}} से शुरू होता है, पर उनका राज्य {{stateCode}} है। आपूर्तिकर्ता की जाँच करें।",
     "PURCHASE_CONVERSION_EXCEEDS_REMAINING": "पंक्ति {{lineNo}} बची हुई मात्रा ({{remaining}}) से ज़्यादा है।",
     "STOCK_GOES_NEGATIVE": "{{godown}} में {{item}} {{date}} को {{quantity}} रह जाएगा। शून्य से कम स्टॉक की अनुमति है, पर मात्रा जाँच लें।",
-    "DATE_IN_FUTURE": "बिल की तारीख़ {{date}} भविष्य की है (आज {{today}} है)।"
+    "DATE_IN_FUTURE": "बिल की तारीख़ {{date}} भविष्य की है (आज {{today}} है)।",
+    "ENTRY_PRICE_CHANGED": "लाइन {{lineNo}} की दर आइटम पर तय दर से अलग है।"
   },
   "actions": {
     "edit": "बदलें",

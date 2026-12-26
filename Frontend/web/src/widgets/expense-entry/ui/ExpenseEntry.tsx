@@ -6,6 +6,7 @@ import type { KeyboardEvent, ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 
 import { ExpenseEntryShortcutSheet } from './ExpenseEntryShortcutSheet.js';
+import { askedFor, narrationProps, useEntryRules } from '../../../entities/company-settings/index.js';
 import { useCostCentreOptions } from '../../../entities/cost-centre/index.js';
 import {
   ExpenseIssuesBanner,
@@ -141,6 +142,7 @@ function ExpenseEntryForm({
   onReload,
 }: ExpenseEntryProps) {
   const reviewer = mode === 'reviewer';
+  const rules = useEntryRules('expense', !reviewer);
   const template = mode === 'template';
   const seeded = Boolean(doc ?? templateSeed);
   const { t } = useExpensesTranslation();
@@ -1233,12 +1235,12 @@ function ExpenseEntryForm({
 
       <SectionCard title={t('expenses:entry.section.notes')}>
         <div className="grid gap-4 [@container_(min-width:34rem)]:grid-cols-2">
-          <Field label={t('expenses:entry.reference')} id={`${baseId}-ref`}>
+          <Field label={askedFor(t('expenses:entry.reference'), rules.referenceRequired)} id={`${baseId}-ref`}>
             <Input id={`${baseId}-ref`} value={reference} maxLength={60} autoComplete="off" disabled={disabled} onChange={(e) => setReference(e.target.value)} />
             <span className="text-xs text-text-muted">{t('expenses:entry.referenceHint')}</span>
           </Field>
-          <Field label={t('expenses:entry.notes')} id={`${baseId}-notes`}>
-            <Textarea id={`${baseId}-notes`} value={notes} maxLength={2000} rows={3} disabled={disabled} onChange={(e) => setNotes(e.target.value)} />
+          <Field label={askedFor(t('expenses:entry.notes'), rules.narrationRequired)} id={`${baseId}-notes`}>
+            <Textarea {...narrationProps(rules)} id={`${baseId}-notes`} value={notes} maxLength={2000} rows={3} disabled={disabled} onChange={(e) => setNotes(e.target.value)} />
           </Field>
           {costCentres.length > 0 || costCentreId ? (
             <Field label={t('expenses:entry.costCentre')} id={`${baseId}-centre`} {...(errors['costCentreId'] ? { error: fieldError(errors['costCentreId']) } : {})}>

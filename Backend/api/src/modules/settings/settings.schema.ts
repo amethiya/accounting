@@ -6,6 +6,7 @@
 export {
   documentDefaultsResponse,
   putDocumentDefaultsBody,
+  putEntryRulesBody,
   putFeaturesBody,
   putGeneralBody,
   putPrintBody,
@@ -14,6 +15,7 @@ export {
 } from '@books/shared';
 export type {
   PutDocumentDefaultsBody,
+  PutEntryRulesBody,
   PutFeaturesBody,
   PutGeneralBody,
   PutPrintBody,

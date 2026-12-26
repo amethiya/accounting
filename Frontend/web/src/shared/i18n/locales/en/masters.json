@@ -222,7 +222,8 @@
         "tax": "GST and tax",
         "contact": "Contact",
         "address": "Address",
-        "accounting": "Opening balance and credit"
+        "accounting": "Opening balance and credit",
+        "bank": "Bank details"
       },
       "creditLimit": {
         "label": "Credit limit (₹)",
@@ -300,6 +301,31 @@
       },
       "creditDays": {
         "label": "Credit days"
+      },
+      "alias": {
+        "label": "Short name",
+        "hint": "Type this in any search to find it quickly."
+      },
+      "udyamNumber": {
+        "label": "Udyam number",
+        "hint": "UDYAM-XX-00-0000000"
+      },
+      "cin": {
+        "label": "CIN",
+        "hint": "Company registration number, 21 characters."
+      },
+      "uin": {
+        "label": "UIN",
+        "hint": "Only for embassies and UN bodies."
+      },
+      "bankName": {
+        "label": "Bank name"
+      },
+      "bankAccountNumber": {
+        "label": "Account number"
+      },
+      "bankIfsc": {
+        "label": "IFSC"
       }
     }
   },

@@ -950,6 +950,12 @@ export const ERROR_CATALOG = {
     status: 409,
     en: 'The settings were changed by someone else (now version {{current}}). Refresh and try again.',
   },
+  ENTRY_NARRATION_REQUIRED: { code: C.CONFLICT, status: 409, en: 'Write a narration first. Your company asks for one on this kind of entry.' },
+  ENTRY_REFERENCE_REQUIRED: { code: C.CONFLICT, status: 409, en: 'Type the reference number first. Your company asks for one on this kind of entry.' },
+  ENTRY_STOCK_SHORT: { code: C.CONFLICT, status: 409, en: 'There is not enough stock of {{item}}: it would go to {{quantity}}. Your company does not allow stock below zero here.' },
+  ENTRY_CREDIT_LIMIT: { code: C.CONFLICT, status: 409, en: 'This takes the customer over their credit limit of {{limit}}: they owe {{outstanding}} and this is {{total}} more.' },
+  ENTRY_CUSTOMER_OVERDUE: { code: C.CONFLICT, status: 409, en: 'This customer has {{count}} overdue invoices, {{amount}} in all, the oldest due on {{since}}.' },
+  ENTRY_PRICE_CHANGED: { code: C.CONFLICT, status: 409, en: 'The rate on line {{lineNo}} is not the rate set on the item.' },
   SETTINGS_ROUND_OFF_LEDGER_REQUIRED: {
     code: C.VALIDATION_FAILED,
     status: 400,

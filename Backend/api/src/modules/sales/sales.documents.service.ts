@@ -1,8 +1,14 @@
 import {
+  ENTRY_RULE_TYPES,
   PLACE_OF_SUPPLY_CODES,
+  PRICE_HISTORY_ROWS,
   SALES_MAX_LINES,
+  narrationFor,
+  type CustomerStanding,
   type LotPickView,
   type Paginated,
+  type PriceHistoryQuery,
+  type PriceHistoryResponse,
   type SalesDefaultsView,
   type SalesDocumentDetail,
   type SalesDocumentLineView,
@@ -25,6 +31,7 @@ import * as ordersRepo from './sales.orders.repository.js';
 import { buildSalesVoucher, SalesVoucherBuildError, type SalesVoucherLedgers } from './sales.posting.js';
 import type { SalesCtx, SalesExtraHeader, SalesTypeSpec } from './sales.types.js';
 import { AUDIT_ACTIONS } from '../../common/audit-contract.js';
+import { checkRequired, report } from '../../common/entry-rules.js';
 import { AppError } from '../../common/errors.js';
 import * as accountingService from '../accounting/accounting.service.js';
 import { recordOn } from '../audit/audit.service.js';
@@ -239,6 +246,7 @@ export async function prepare(ctx: SalesCtx, spec: SalesTypeSpec, body: SalesBod
     };
   });
 
+  const rules = await settingsService.getEntryRules(ctx.client, ctx.companyId, spec.docType);
   const agent = body.agentId ? await agentsRepo.findAgent(ctx.client, ctx.companyId, body.agentId) : null;
   if (body.agentId && !agent) throw new AppError('SALES_AGENT_NOT_FOUND');
 
@@ -264,7 +272,7 @@ export async function prepare(ctx: SalesCtx, spec: SalesTypeSpec, body: SalesBod
     godownId: headerGodown,
     customerReference: body.customerReference || null,
     customerReferenceDate: body.customerReferenceDate || null,
-    notes: body.notes || null,
+    notes: narrationFor(rules, body.notes, { party: customer.name, reference: body.customerReference, date: body.date }),
     terms: body.terms || null,
     agentId: agent?.id ?? null,
     agentCommissionPercent: agent ? (body.agentCommissionPercent ?? agent.commissionPercent) : null,
@@ -508,6 +516,18 @@ export async function validate(
     warnings.push(...extra.warnings);
   }
 
+  const rules = await settingsService.getEntryRules(ctx.client, ctx.companyId, spec.docType);
+  const issues = { blocking, warnings };
+  checkRequired(rules, issues, { narration: header.notes, ...(spec.docType === 'credit_note' ? {} : { reference: header.customerReference }) });
+  if (rules.priceChange !== 'allow' && !copiesInvoice) {
+    for (const l of lines) {
+      const usual = items.get(l.itemId)?.saleRate;
+      // A line taken from an order or a quotation keeps the rate agreed there.
+      if (l.sourceLineId || !l.rate || !usual || new Decimal(usual).isZero() || new Decimal(usual).eq(l.rate)) continue;
+      report(rules.priceChange, issues, { code: 'ENTRY_PRICE_CHANGED', params: { lineNo: l.lineNo }, lineNo: l.lineNo });
+    }
+  }
+
   // ---- warnings
   if (header.date > e.today) warnings.push({ code: 'DATE_IN_FUTURE', params: { date: header.date, today: e.today } });
   const p = party as Awaited<ReturnType<typeof mastersService.getParty>> | null;
@@ -515,16 +535,21 @@ export async function validate(
     if (p.gstin && p.gstin.slice(0, 2) !== header.customerStateCode) {
       warnings.push({ code: 'SALES_GSTIN_STATE_MISMATCH', params: { gstinState: p.gstin.slice(0, 2), stateCode: header.customerStateCode } });
     }
-    // D10: warn, never block. Only before posting (a posted invoice is already in the balance).
-    if (spec.creditLimit && p.creditLimit !== null && p.ledgerId && header.status === 'draft') {
+    // D10: warn unless the company's rule says stop. Only before posting (a posted invoice is already in the balance).
+    if (spec.creditLimit && rules.creditLimit !== 'allow' && p.creditLimit !== null && p.ledgerId && header.status === 'draft') {
       const outstanding = new Decimal(await accountingService.getLedgerClosingBalance(ctx, p.ledgerId, e.today));
       if (outstanding.plus(grand).gt(p.creditLimit)) {
-        warnings.push({ code: 'SALES_CREDIT_LIMIT_EXCEEDED', params: { limit: new Decimal(p.creditLimit).toFixed(2), outstanding: outstanding.toFixed(2), total: grand.toFixed(2) } });
+        const params = { limit: new Decimal(p.creditLimit).toFixed(2), outstanding: outstanding.toFixed(2), total: grand.toFixed(2) };
+        report(rules.creditLimit, issues, { code: 'SALES_CREDIT_LIMIT_EXCEEDED', params }, { code: 'ENTRY_CREDIT_LIMIT', params });
       }
+    }
+    if (rules.overdue !== 'allow' && ENTRY_RULES_WITH_OVERDUE.has(spec.docType) && header.status === 'draft') {
+      const late = await overdueOf(ctx, header.customerId);
+      if (late.count > 0) report(rules.overdue, issues, { code: 'ENTRY_CUSTOMER_OVERDUE', params: { count: late.count, amount: late.amount, since: late.since } });
     }
   }
 
-  // Stock: what posting would write, previewed for a negative-stock warning (never blocks).
+  // Stock: what posting would write, previewed for a negative-stock warning (or a stop, by the company's rule).
   if (spec.stock && e.inventoryEnabled && blocking.length === 0) {
     await guard(async () => {
       const movement = await stockLinesOf(ctx, spec, header, lines);
@@ -535,10 +560,48 @@ export async function validate(
         { date: header.date, lines: movement },
       );
       if (preview.lotError && mode === 'post') throw preview.lotError;
-      for (const w of preview.warnings) warnings.push({ code: w.code, params: w.params });
+      for (const w of preview.warnings) {
+        if (w.code !== 'STOCK_GOES_NEGATIVE') warnings.push({ code: w.code, params: w.params });
+        else if (spec.stock?.direction === 'in') warnings.push({ code: w.code, params: w.params });
+        else {
+          const item = lines.find((l) => l.itemId === w.params['itemId'])?.itemName ?? '';
+          report(rules.negativeStock, issues, { code: w.code, params: w.params }, { code: 'ENTRY_STOCK_SHORT', params: { item, quantity: String(w.params['quantity'] ?? '') } });
+        }
+      }
     });
   }
   return { blocking, warnings };
+}
+
+const ENTRY_RULES_WITH_OVERDUE: ReadonlySet<string> = new Set(Object.entries(ENTRY_RULE_TYPES).flatMap(([type, keys]) => ((keys as readonly string[]).includes('overdue') ? [type] : [])));
+
+/** This customer's posted invoices past their due date with money still to come. */
+export async function overdueOf(ctx: SalesCtx, customerId: string): Promise<{ count: number; amount: string; since: string }> {
+  const late = await repo.listPastDue(ctx.client, ctx.companyId, customerId);
+  const owed = new Map((await bankingSettlement.getSettlements(ctx, 'sales_invoice', late.map((d) => d.id))).map((s) => [s.targetId, new Decimal(s.balance)]));
+  const open = late.filter((d) => owed.get(d.id)?.gt(ZERO));
+  return { count: open.length, amount: open.reduce((sum, d) => sum.plus(owed.get(d.id)!), ZERO).toFixed(2), since: open[0]?.dueDate ?? '' };
+}
+
+/** What the customer owes today, for the person typing their next bill (T-6503). */
+export async function customerStanding(ctx: SalesCtx, customerId: string): Promise<CustomerStanding> {
+  const party = await loadCustomer(ctx, customerId);
+  const today = await repo.today(ctx.client);
+  const late = await overdueOf(ctx, customerId);
+  return {
+    outstanding: party.ledgerId ? new Decimal(await accountingService.getLedgerClosingBalance(ctx, party.ledgerId, today)).toFixed(2) : '0.00',
+    creditLimit: party.creditLimit,
+    creditDays: party.creditDays,
+    overdueCount: late.count,
+    overdueAmount: late.amount,
+    oldestDueDate: late.since || null,
+  };
+}
+
+export async function priceHistory(ctx: SalesCtx, query: PriceHistoryQuery): Promise<PriceHistoryResponse> {
+  const rows = await repo.listPrices(ctx.client, ctx.companyId, query.itemId, null, PRICE_HISTORY_ROWS);
+  const last = query.partyId ? (await repo.listPrices(ctx.client, ctx.companyId, query.itemId, query.partyId, 1))[0] ?? null : null;
+  return { last, rows };
 }
 
 /** Rethrows the first blocking issue as its typed error (post, issue and submit refuse with the reason). */

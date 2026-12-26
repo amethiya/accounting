@@ -13,6 +13,7 @@ import type {
   PrintPreviewBody,
   PrintPreviewResponse,
   PutDocumentDefaultsBody,
+  PutEntryRulesBody,
   PutFeaturesBody,
   PutGeneralBody,
   PutPrintBody,
@@ -61,6 +62,7 @@ async function putSection(path: string, body: unknown): Promise<SettingsView> {
 
 export const putGeneral = (body: PutGeneralBody) => putSection('general', body);
 export const putDocumentDefaults = (body: PutDocumentDefaultsBody) => putSection('document-defaults', body);
+export const putEntryRules = (body: PutEntryRulesBody) => putSection('entry-rules', body);
 export const putPrint = (body: PutPrintBody) => putSection('print', body);
 export const putReviewPolicy = (body: PutReviewPolicyBody) => putSection('review-policy', body);
 export const putFeatures = (body: PutFeaturesBody) => putSection('features', body);

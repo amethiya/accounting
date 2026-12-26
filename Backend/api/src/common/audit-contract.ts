@@ -188,6 +188,7 @@ export const AUDIT_ACTIONS = {
   INVENTORY_LOTS_ASSIGNED: 'inventory.lots.assigned',
   // T-0901 — company settings. Entity `company_settings`, id = company id. No free text (terms, footer) in summaries.
   SETTINGS_GENERAL_CHANGED: 'settings.general_changed',
+  SETTINGS_ENTRY_RULES_CHANGED: 'settings.entry_rules_changed',
   SETTINGS_DOCUMENT_DEFAULTS_CHANGED: 'settings.document_defaults_changed',
   SETTINGS_PRINT_CHANGED: 'settings.print_changed',
   SETTINGS_REVIEW_POLICY_CHANGED: 'settings.review_policy_changed',

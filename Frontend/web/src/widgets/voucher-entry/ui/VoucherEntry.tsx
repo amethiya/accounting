@@ -6,6 +6,7 @@ import { useFieldArray, useForm, useWatch } from 'react-hook-form';
 import { EntryGrid } from './EntryGrid.js';
 import { ShortcutSheet } from './ShortcutSheet.js';
 import { TotalsBar } from './TotalsBar.js';
+import { askedFor, narrationProps, useEntryRules } from '../../../entities/company-settings/index.js';
 import { useCostCentreOptions } from '../../../entities/cost-centre/index.js';
 import type { LedgerOption } from '../../../entities/ledger/index.js';
 import { buildLedgerGroupIndex, useAllLedgerGroups } from '../../../entities/ledger-group/index.js';
@@ -112,6 +113,7 @@ function ruleText(rule: string): string | null {
  */
 function VoucherEntryForm({ mode, type, onTypeChange, voucher, onDone, onCancel, onReload, role = 'author', companyId, prefill }: VoucherEntryProps) {
   const reviewer = role === 'reviewer';
+  const rules = useEntryRules('manual_voucher', !reviewer);
   const { t } = useReviewTranslation();
   const fieldError = useFieldErrorText();
   const baseId = useId();
@@ -570,14 +572,14 @@ function VoucherEntryForm({ mode, type, onTypeChange, voucher, onDone, onCancel,
                 className="tabular-nums text-text-muted"
               />
             </FormField>
-            <FormField label={t('accounting:entry.field.reference')} id={`${baseId}-h-reference`} error={fieldError(errors.reference) ?? ''}>
+            <FormField label={askedFor(t('accounting:entry.field.reference'), rules.referenceRequired)} id={`${baseId}-h-reference`} error={fieldError(errors.reference) ?? ''}>
               <Input maxLength={100} disabled={headerDisabled} autoComplete="off" {...register('reference')} />
             </FormField>
             <FormField label={t('accounting:entry.field.referenceDate')} id={`${baseId}-h-referenceDate`} error={fieldError(errors.referenceDate) ?? ''}>
               <Input type="date" disabled={headerDisabled} {...register('referenceDate')} />
             </FormField>
-            <FormField label={t('accounting:entry.field.narration')} id={`${baseId}-h-narration`} error={fieldError(errors.narration) ?? ''} className="md:col-span-2 lg:col-span-4">
-              <Input maxLength={1000} disabled={headerDisabled} autoComplete="off" {...register('narration')} />
+            <FormField label={askedFor(t('accounting:entry.field.narration'), rules.narrationRequired)} id={`${baseId}-h-narration`} error={fieldError(errors.narration) ?? ''} className="md:col-span-2 lg:col-span-4">
+              <Input {...narrationProps(rules)} maxLength={1000} disabled={headerDisabled} autoComplete="off" {...register('narration')} />
             </FormField>
           </FormGrid>
         </section>

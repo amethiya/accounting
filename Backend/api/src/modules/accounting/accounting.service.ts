@@ -1,4 +1,4 @@
-import type { Paginated } from '@books/shared';
+import { narrationFor, type Paginated } from '@books/shared';
 import { Decimal } from 'decimal.js';
 
 import { withAccountingErrors } from './accounting.errors.js';
@@ -37,10 +37,12 @@ import type {
 } from './accounting.types.js';
 import { findClosedYearEndingFrom } from './accounting.year-end.repository.js';
 import { AUDIT_ACTIONS } from '../../common/audit-contract.js';
+import { checkRequired, type EntryIssues } from '../../common/entry-rules.js';
 import { AppError } from '../../common/errors.js';
 import { recordOn } from '../audit/audit.service.js';
 import * as mastersService from '../masters/masters.service.js';
 import * as numberingService from '../numbering/numbering.service.js';
+import * as settingsService from '../settings/settings.service.js';
 import { assertPostingAllowed } from '../subscriptions/subscriptions.entitlements.js';
 
 export { registerVoucherSource, registerVoucherVoidGuard, registerVoucherChangeGuard } from './accounting.sources.js';
@@ -239,6 +241,21 @@ async function assertCostCentres(ctx: AccountingCtx, lines: NormalisedLine[], al
   if (Object.keys(fieldIssues).length > 0) throw new AppError('ACCOUNTING_COST_CENTRE_INVALID', undefined, { fieldIssues });
 }
 
+/** T-6502: a hand-written entry left without a narration gets the company's own text. One made by a module has its own words. */
+async function withNarration(ctx: AccountingCtx, input: VoucherInput): Promise<VoucherInput> {
+  if (input.source || input.narration?.trim()) return input;
+  const rules = await settingsService.getEntryRules(ctx.client, ctx.companyId, 'manual_voucher');
+  return { ...input, narration: narrationFor(rules, input.narration, { reference: input.reference, date: input.date }) };
+}
+
+/** T-6502: what the company asks for on a hand-written entry before it goes into the books. */
+async function assertEntryRules(ctx: AccountingCtx, input: Pick<VoucherInput, 'narration' | 'reference'>): Promise<void> {
+  const issues: EntryIssues = { blocking: [], warnings: [] };
+  checkRequired(await settingsService.getEntryRules(ctx.client, ctx.companyId, 'manual_voucher'), issues, { narration: input.narration ?? null, reference: input.reference ?? null });
+  const first = issues.blocking[0];
+  if (first) throw new AppError(first.code as 'ENTRY_NARRATION_REQUIRED');
+}
+
 /**
  * Validation shared by every write and by the dry run. `full` = what posting
  * requires (balance, type rule, books start, lock). A draft only needs shape,
@@ -252,6 +269,7 @@ async function prepare(
   mode: { full: boolean; dryRun: boolean; allowInactiveCentres?: boolean },
 ): Promise<Prepared> {
   assertHeaderShape(input);
+  if (mode.full && !input.source && !mode.allowInactiveCentres) await assertEntryRules(ctx, input);
   const lines = normaliseLines(input.lines);
   const totals = totalsOf(lines);
   if (mode.full) assertBalanced(totals);
@@ -412,7 +430,8 @@ export async function getFyStartMonth(ctx: AccountingCtx): Promise<number> {
 }
 
 /** D12-2: a read-only dry run returning the same errors a post would, plus warnings. */
-export async function validateVoucher(ctx: AccountingCtx, input: VoucherInput): Promise<{ warnings: VoucherWarning[] }> {
+export async function validateVoucher(ctx: AccountingCtx, raw: VoucherInput): Promise<{ warnings: VoucherWarning[] }> {
+  const input = await withNarration(ctx, raw);
   const env = await environment(ctx);
   const prepared = await prepare(ctx, env, input, { full: true, dryRun: true });
   await assertSourceFree(ctx, input.source);
@@ -507,7 +526,7 @@ export async function postVoucher(ctx: AccountingCtx, input: VoucherInput, opts:
 
 /** `postVoucher` for an HTTP route: also says whether the call was an idempotent replay. */
 export async function postVoucherTracked(ctx: AccountingCtx, input: VoucherInput, opts: PostOptions = {}): Promise<WriteResult> {
-  return postNew(ctx, input, opts, { event: 'posted', auditAction: AUDIT_ACTIONS.ACCOUNTING_VOUCHER_POSTED });
+  return postNew(ctx, await withNarration(ctx, input), opts, { event: 'posted', auditAction: AUDIT_ACTIONS.ACCOUNTING_VOUCHER_POSTED });
 }
 
 // ------------------------------------------------------------------ drafts
@@ -517,7 +536,8 @@ export async function createDraftVoucher(ctx: AccountingCtx, input: VoucherInput
 }
 
 /** `createDraftVoucher` for an HTTP route: honours `input.idempotency` and reports a replay. */
-export async function createDraftVoucherTracked(ctx: AccountingCtx, input: VoucherInput): Promise<WriteResult> {
+export async function createDraftVoucherTracked(ctx: AccountingCtx, raw: VoucherInput): Promise<WriteResult> {
+  const input = await withNarration(ctx, raw);
   const replay = await findReplay(ctx, input.idempotency);
   if (replay) return { voucher: replay, replayed: true };
   const env = await environment(ctx);
@@ -562,12 +582,13 @@ export async function createDraftVoucherTracked(ctx: AccountingCtx, input: Vouch
 export async function updateDraftVoucher(
   ctx: AccountingCtx,
   id: string,
-  input: VoucherInput,
+  raw: VoucherInput,
   expectedVersion: number,
   opts: { viaSourceModule?: string } = {},
 ): Promise<VoucherDetail> {
   const current = await lockVoucher(ctx, id);
   assertStatus(current, 'draft', 'edited');
+  const input = await withNarration(ctx, raw);
   assertNotOwnedBySource(current.sourceType, opts.viaSourceModule);
   await runVoucherChangeGuards(ctx, id, 'edit');
   assertVersion(current, expectedVersion);
@@ -673,10 +694,11 @@ export async function discardDraftVoucher(
 export async function editPostedVoucher(
   ctx: AccountingCtx,
   id: string,
-  input: VoucherInput,
+  raw: VoucherInput,
   opts: { expectedVersion: number; reason?: string },
 ): Promise<VoucherDetail> {
   const current = await lockVoucher(ctx, id);
+  const input = await withNarration(ctx, raw);
   assertStatus(current, 'posted', 'edited');
   assertNotOwnedBySource(current.sourceType, undefined);
   await runVoucherChangeGuards(ctx, id, 'edit');

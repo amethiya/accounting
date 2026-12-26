@@ -1,6 +1,7 @@
 import {
   PURCHASE_SERIES_KEY,
   computeCreditLine,
+  narrationFor,
   nudgeToTarget,
   remainingGrossOf,
   splitGrossAcrossLines,
@@ -25,6 +26,7 @@ import { registerVoucherSource } from '../accounting/accounting.service.js';
 import * as inventoryService from '../inventory/inventory.service.js';
 import { registerStockSource } from '../inventory/inventory.service.js';
 import * as reviewService from '../review/review.service.js';
+import * as settingsService from '../settings/settings.service.js';
 import './purchase.posting.js';
 
 /**
@@ -292,7 +294,7 @@ async function prepare(
     purchaseLedgerId: bill.purchaseLedgerId,
     godownId: env.inventoryEnabled ? (bill.godownId ?? defaultGodown?.id ?? null) : null,
     supplierReference: null,
-    notes: body.notes || null,
+    notes: narrationFor(await settingsService.getEntryRules(ctx.client, ctx.companyId, 'debit_note'), body.notes, { party: bill.supplierName, reference: bill.supplierBillNumber, date: body.date }),
     terms: null,
     debitNoteKind: body.kind,
     originalBillId: bill.id,

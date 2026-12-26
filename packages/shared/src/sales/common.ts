@@ -152,6 +152,8 @@ export const salesIdParams = z.object({ id: z.string().uuid() });
 /** Warnings never block drafts, posting or issuing (Q-INV-05 A, Q-ACC-08 A), except a conversion that exceeds its remaining quantity at submit, post or issue. */
 export const SALES_WARNING_CODES = [
   'SALES_CREDIT_LIMIT_EXCEEDED',
+  'ENTRY_CUSTOMER_OVERDUE',
+  'ENTRY_PRICE_CHANGED',
   'SALES_GSTIN_STATE_MISMATCH',
   'SALES_QUOTATION_EXPIRED',
   'SALES_CONVERSION_EXCEEDS_REMAINING',
@@ -163,6 +165,7 @@ export const SALES_WARNING_CODES = [
 
 /**
  * Params per warning: SALES_CREDIT_LIMIT_EXCEEDED { limit, outstanding, total };
+ * ENTRY_CUSTOMER_OVERDUE { count, amount, since }; ENTRY_PRICE_CHANGED { lineNo };
  * SALES_GSTIN_STATE_MISMATCH { gstinState, stateCode }; SALES_QUOTATION_EXPIRED { validUntil };
  * SALES_CONVERSION_EXCEEDS_REMAINING { lineNo, remaining }; STOCK_GOES_NEGATIVE and DATE_IN_FUTURE
  * keep the T-1201 params.

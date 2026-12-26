@@ -196,7 +196,8 @@
     "PURCHASE_GSTIN_STATE_MISMATCH": "The supplier's GSTIN starts with state code {{gstinState}}, but their state is {{stateCode}}. Check the supplier.",
     "PURCHASE_CONVERSION_EXCEEDS_REMAINING": "Line {{lineNo}} is more than the quantity remaining ({{remaining}}).",
     "STOCK_GOES_NEGATIVE": "{{item}} in {{godown}} would be {{quantity}} on {{date}}. Stock below zero is allowed, but check the quantity.",
-    "DATE_IN_FUTURE": "The bill date {{date}} is in the future (today is {{today}})."
+    "DATE_IN_FUTURE": "The bill date {{date}} is in the future (today is {{today}}).",
+    "ENTRY_PRICE_CHANGED": "The rate on line {{lineNo}} is not the rate set on the item."
   },
   "actions": {
     "edit": "Edit",

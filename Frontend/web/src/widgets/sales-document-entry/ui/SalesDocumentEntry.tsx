@@ -5,6 +5,7 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import type { KeyboardEvent, ReactNode } from 'react';
 
 import { SalesEntryShortcutSheet } from './SalesEntryShortcutSheet.js';
+import { askedFor, narrationProps, useEntryRules } from '../../../entities/company-settings/index.js';
 import { useGodownOptions } from '../../../entities/godown/index.js';
 import { LedgerCombobox } from '../../../entities/ledger/index.js';
 import type { LedgerOption } from '../../../entities/ledger/index.js';
@@ -30,6 +31,7 @@ import {
 import type { FormErrors, SalesAgentOption, SalesCustomerOption, SalesItemOption, SalesLineState, SalesSuggestion, SalesTemplateHandle, SalesTemplateSeed } from '../../../entities/sales-document/index.js';
 import { QuantityCell, useAvailability } from '../../../entities/stock/index.js';
 import { IssueSalesDocumentDialog } from '../../../features/issue-sales-document/index.js';
+import { CustomerStandingNote, LastPrice, QuantityTotals } from '../../../features/item-prices/index.js';
 import { LotPicker } from '../../../features/pick-lots/index.js';
 import { PostSalesDocumentDialog, usePostSalesDocument } from '../../../features/post-sales-document/index.js';
 import { SubmitForReviewDialog, useSubmitForReview } from '../../../features/submit-for-review/index.js';
@@ -37,6 +39,7 @@ import { PartyForm } from '../../../features/upsert-party/index.js';
 import { ApiError } from '../../../shared/api/client.js';
 import { createSalesDocument, issueSalesDocument, updateSalesDocument } from '../../../shared/api/sales.js';
 import type { SalesSegmentType, SalesWrite } from '../../../shared/api/sales.js';
+import { fetchSalesPdf } from '../../../shared/api/salesPdf.js';
 import { useKeyboardShortcuts } from '../../../shared/hooks/useKeyboardShortcuts.js';
 import { usePermission } from '../../../shared/hooks/usePermission.js';
 import { stateName, translateApiError, useFieldErrorText, useSalesTranslation } from '../../../shared/i18n/index.js';
@@ -44,6 +47,7 @@ import { addDaysIso, todayIso } from '../../../shared/lib/dates.js';
 import { attemptKeys } from '../../../shared/lib/idempotency.js';
 import { compareMoney, formatMoney, formatQuantity, sumMoney } from '../../../shared/lib/money.js';
 import { withDefined } from '../../../shared/lib/optional-props.js';
+import { printPdf } from '../../../shared/lib/print.js';
 import {
   Alert,
   Button,
@@ -142,6 +146,7 @@ function SalesDocumentEntryForm({
   const canSeeLedgers = usePermission('accounting.view');
   const canAddCustomer = usePermission('masters.create');
   const canSeeStock = usePermission('inventory.view');
+  const canPrint = usePermission('sales.print');
   const editing = mode === 'edit' || reviewer;
   const invoice = type === 'sales_invoice';
   /** A quotation and a proforma say until when their prices hold. */
@@ -156,6 +161,7 @@ function SalesDocumentEntryForm({
   const postAllowed = !reviewer && !template && draftAllowed && directActionsAllowed && issueKey;
   const submitAllowed = !reviewer && !template && draftAllowed && directActionsAllowed && canCreate;
 
+  const rules = useEntryRules(type, !reviewer);
   const defaultsQuery = useSalesDefaults(companyId);
   const defaults = defaultsQuery.data;
   const taxRatesQuery = useSalesTaxRates(companyId);
@@ -409,11 +415,18 @@ function SalesDocumentEntryForm({
     setPostTarget(saved);
   }
 
+  /** The bill is saved whatever the printer does, so a failure to print is only said. */
+  function printIfAsked(id: string) {
+    if (!rules.printAfterSave || !canPrint) return;
+    printPdf(() => fetchSalesPdf(type, id, { copy: 'original' })).catch((error: unknown) => toast({ tone: 'danger', title: translateApiError(error) }));
+  }
+
   async function confirmPost() {
     if (!postTarget) return;
     const result = await post.mutateAsync({ id: postTarget.document.id, expectedVersion: postTarget.document.version });
     dialogFinished.current = true;
     toast({ tone: 'success', title: t('sales:toast.posted', { number: result.document.number ?? '' }) });
+    printIfAsked(result.document.id);
     onDone(result.document, 'posted', { warnings: result.warnings });
   }
 
@@ -423,6 +436,7 @@ function SalesDocumentEntryForm({
     void invalidate();
     dialogFinished.current = true;
     toast({ tone: 'success', title: t(`sales:toast.issued.${orderType}`, { number: result.document.number ?? '' }) });
+    printIfAsked(result.document.id);
     onDone(result.document, 'issued', { warnings: result.warnings });
   }
 
@@ -559,6 +573,7 @@ function SalesDocumentEntryForm({
             {customer ? (
               <span className="text-xs text-text-muted">{[customer.gstin, stateName(t, customer.stateCode)].filter(Boolean).join(' · ')}</span>
             ) : null}
+            {customer && !template && doc?.status !== 'posted' ? <CustomerStandingNote customerId={customer.id} companyId={companyId} /> : null}
             {canAddCustomer && !reviewer && !template ? (
               <button
                 type="button"
@@ -677,7 +692,7 @@ function SalesDocumentEntryForm({
               <Textarea id={`${baseId}-shipaddr`} value={shipAddress} maxLength={500} rows={2} disabled={disabled} onChange={(e) => setShipAddress(e.target.value)} />
             </Field>
             <div className="flex flex-col gap-3">
-              <Field label={t('sales:entry.customerReference')} id={`${baseId}-custref`}>
+              <Field label={askedFor(t('sales:entry.customerReference'), rules.referenceRequired)} id={`${baseId}-custref`}>
                 <Input id={`${baseId}-custref`} value={customerReference} maxLength={60} disabled={disabled} autoComplete="off" onChange={(e) => setCustomerReference(e.target.value)} />
               </Field>
               <Field label={t('sales:entry.customerReferenceDate')} id={`${baseId}-custrefdate`}>
@@ -870,6 +885,18 @@ function SalesDocumentEntryForm({
                       aria-invalid={Boolean(rateError)}
                     />
                     {rateError ? <span className="text-xs text-danger">{rateError}</span> : null}
+                    {line.item && !template ? (
+                      <LastPrice
+                        side="sales"
+                        item={line.item}
+                        party={customer}
+                        companyId={companyId}
+                        pricesIncludeTax={pricesIncludeTax}
+                        fill={rules.lastRate && line.serverLineNo === 0 && !line.readAs && !line.sourceLabel}
+                        onRate={(rate) => setLine(row, { rate })}
+                        disabled={disabled}
+                      />
+                    ) : null}
                   </div>
                   <div role="cell" className="flex flex-col gap-0.5">
                     <span className="text-xs text-text-muted lg:sr-only">{t('sales:entry.grid.discount')}</span>
@@ -996,6 +1023,7 @@ function SalesDocumentEntryForm({
               <Plus aria-hidden="true" className="h-4 w-4" />
               {t('sales:entry.addLine')}
             </Button>
+            <QuantityTotals lines={lines.map((l) => ({ quantity: l.quantity, unit: l.item?.unit }))} />
             <Button type="button" variant="ghost" size="sm" onClick={() => setHelpOpen(true)}>
               <Keyboard aria-hidden="true" className="h-4 w-4" />
               {t('sales:entry.shortcutsButton')}
@@ -1006,8 +1034,8 @@ function SalesDocumentEntryForm({
 
         <SectionCard title={t('sales:entry.section.notesTerms')}>
           <div className="grid gap-4 md:grid-cols-2">
-            <Field label={t('sales:entry.notes')} id={`${baseId}-notes`}>
-              <Textarea id={`${baseId}-notes`} value={notes} maxLength={2000} rows={3} disabled={disabled} onChange={(e) => setNotes(e.target.value)} />
+            <Field label={askedFor(t('sales:entry.notes'), rules.narrationRequired)} id={`${baseId}-notes`}>
+              <Textarea {...narrationProps(rules)} id={`${baseId}-notes`} value={notes} maxLength={2000} rows={3} disabled={disabled} onChange={(e) => setNotes(e.target.value)} />
             </Field>
             <Field label={t('sales:entry.terms')} id={`${baseId}-terms`}>
               <Textarea id={`${baseId}-terms`} value={terms} maxLength={2000} rows={3} disabled={disabled} onChange={(e) => setTerms(e.target.value)} />

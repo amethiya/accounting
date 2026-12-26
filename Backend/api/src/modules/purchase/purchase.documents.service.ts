@@ -1,9 +1,13 @@
 import {
   PLACE_OF_SUPPLY_CODES,
+  PRICE_HISTORY_ROWS,
   PURCHASE_MAX_LINES,
+  narrationFor,
   stateKindOf,
   type LotPickView,
   type Paginated,
+  type PriceHistoryQuery,
+  type PriceHistoryResponse,
   type PurchaseDefaultsView,
   type PurchaseDocumentDetail,
   type PurchaseDocumentLineView,
@@ -30,6 +34,7 @@ import {
 } from './purchase.posting.js';
 import type { PurchaseCtx, PurchaseExtraHeader, PurchaseTypeSpec } from './purchase.types.js';
 import { AUDIT_ACTIONS } from '../../common/audit-contract.js';
+import { checkRequired, report } from '../../common/entry-rules.js';
 import { AppError } from '../../common/errors.js';
 import * as accountingService from '../accounting/accounting.service.js';
 import { recordOn } from '../audit/audit.service.js';
@@ -310,7 +315,7 @@ export async function prepare(ctx: PurchaseCtx, spec: PurchaseTypeSpec, body: Pu
     purchaseLedgerId,
     godownId: headerGodown,
     supplierReference: body.supplierReference || null,
-    notes: body.notes || null,
+    notes: narrationFor(await settingsService.getEntryRules(ctx.client, ctx.companyId, spec.docType), body.notes, { party: supplier.name, reference: supplierBillNumber, date: body.date }),
     terms: spec.headerFields.orderFields ? (body.terms || null) : null,
     grossTotal: t.grossTotal,
     discountTotal: t.discountTotal,
@@ -585,6 +590,18 @@ export async function validate(
     warnings.push(...extra.warnings);
   }
 
+  const rules = await settingsService.getEntryRules(ctx.client, ctx.companyId, spec.docType);
+  const issues = { blocking, warnings };
+  checkRequired(rules, issues, { narration: header.notes });
+  if (rules.priceChange !== 'allow' && !copiesBill) {
+    for (const l of lines) {
+      const usual = items.get(l.itemId)?.purchaseRate;
+      // A line taken from an order keeps the rate agreed there.
+      if (l.sourceLineId || !l.rate || !usual || new Decimal(usual).isZero() || new Decimal(usual).eq(l.rate)) continue;
+      report(rules.priceChange, issues, { code: 'ENTRY_PRICE_CHANGED', params: { lineNo: l.lineNo }, lineNo: l.lineNo });
+    }
+  }
+
   // ---- warnings
   if (header.date > e.today) warnings.push({ code: 'DATE_IN_FUTURE', params: { date: header.date, today: e.today } });
   if (header.supplierGstin && header.supplierGstin.slice(0, 2) !== header.supplierStateCode) {
@@ -601,10 +618,21 @@ export async function validate(
       if (movement.length === 0) return;
       const preview = await inventoryService.previewMovements(ctx, { module: 'purchase', type: spec.reviewType, id: header.id }, { date: header.date, lines: movement });
       if (preview.lotError && mode === 'post') throw preview.lotError;
-      for (const w of preview.warnings) warnings.push({ code: w.code, params: w.params });
+      for (const w of preview.warnings) {
+        const item = lines.find((l) => l.itemId === w.params['itemId'])?.itemName ?? '';
+        if (w.code !== 'STOCK_GOES_NEGATIVE') warnings.push({ code: w.code, params: w.params });
+        else report(rules.negativeStock, issues, { code: w.code, params: w.params }, { code: 'ENTRY_STOCK_SHORT', params: { item, quantity: String(w.params['quantity'] ?? '') } });
+      }
     });
   }
   return { blocking, warnings };
+}
+
+/** What the item cost before, on this supplier's bills and on anyone's (T-6503). */
+export async function priceHistory(ctx: PurchaseCtx, query: PriceHistoryQuery): Promise<PriceHistoryResponse> {
+  const rows = await repo.listPrices(ctx.client, ctx.companyId, query.itemId, null, PRICE_HISTORY_ROWS);
+  const last = query.partyId ? (await repo.listPrices(ctx.client, ctx.companyId, query.itemId, query.partyId, 1))[0] ?? null : null;
+  return { last, rows };
 }
 
 /** Rethrows the first blocking issue as its typed error (post, issue and submit refuse with the reason). */

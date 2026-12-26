@@ -336,6 +336,7 @@ const SalesRecurringListPage = page(loadSalesRecurring, 'SalesRecurringListPage'
 const SalesRecurringPage = page(loadSalesRecurring, 'SalesRecurringPage');
 const SettingsApprovalRulesPage = page(loadSettings, 'SettingsApprovalRulesPage');
 const SettingsDocumentsPage = page(loadSettings, 'SettingsDocumentsPage');
+const SettingsEntryRulesPage = page(loadSettings, 'SettingsEntryRulesPage');
 const SettingsFeaturesPage = page(loadSettings, 'SettingsFeaturesPage');
 const SettingsInventoryPage = page(loadSettings, 'SettingsInventoryPage');
 const SettingsLanguagePage = page(loadSettings, 'SettingsLanguagePage');
@@ -1791,6 +1792,14 @@ const router = createBrowserRouter([
             element: (
               <RequirePermission permission="settings.view">
                 <SettingsDocumentsPage />
+              </RequirePermission>
+            ),
+          },
+          {
+            path: 'entry-rules',
+            element: (
+              <RequirePermission permission="settings.view">
+                <SettingsEntryRulesPage />
               </RequirePermission>
             ),
           },

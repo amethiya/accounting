@@ -4,6 +4,7 @@ import { useId, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 
+import { askedFor, narrationProps, useEntryRules } from '../../../entities/company-settings/index.js';
 import { useGodownOptions } from '../../../entities/godown/index.js';
 import { useFetchReviewStatus, useReviewerName } from '../../../entities/review-item/index.js';
 import {
@@ -72,6 +73,7 @@ const CELL = 'h-8 py-1 text-sm';
  */
 function CreditNoteEntryForm({ doc, mode, companyId, directActionsAllowed = true, onDone, onCancel, onReload }: CreditNoteEntryProps) {
   const reviewer = mode === 'reviewer';
+  const rules = useEntryRules('credit_note', !reviewer);
   const { t } = useSalesTranslation();
   const fieldError = useFieldErrorText();
   const baseId = useId();
@@ -275,8 +277,8 @@ function CreditNoteEntryForm({ doc, mode, companyId, directActionsAllowed = true
             </Field>
           </div>
           <div className="md:col-span-2 lg:col-span-4">
-            <Field label={t('sales:entry.notes')} id={`${baseId}-notes`}>
-              <Textarea id={`${baseId}-notes`} value={notes} maxLength={2000} rows={2} disabled={disabled} onChange={(e) => setNotes(e.target.value)} />
+            <Field label={askedFor(t('sales:entry.notes'), rules.narrationRequired)} id={`${baseId}-notes`}>
+              <Textarea {...narrationProps(rules)} id={`${baseId}-notes`} value={notes} maxLength={2000} rows={2} disabled={disabled} onChange={(e) => setNotes(e.target.value)} />
             </Field>
           </div>
         </div>

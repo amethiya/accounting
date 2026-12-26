@@ -12,10 +12,11 @@ export interface LedgerFormValues {
   openingDrCr: DrCr;
   /** Only meaningful under an expense group; the form clears it when the group is not one (T-1728 D7). */
   isNonCashExpense: boolean;
+  alias: string;
 }
 
 export function blankLedgerFormValues(defaultGroupId = ''): LedgerFormValues {
-  return { name: '', code: '', groupId: defaultGroupId, openingBalance: '0.00', openingDrCr: 'dr', isNonCashExpense: false };
+  return { name: '', code: '', groupId: defaultGroupId, openingBalance: '0.00', openingDrCr: 'dr', isNonCashExpense: false, alias: '' };
 }
 
 export function ledgerToFormValues(ledger: LedgerResponse): LedgerFormValues {
@@ -26,11 +27,13 @@ export function ledgerToFormValues(ledger: LedgerResponse): LedgerFormValues {
     openingBalance: ledger.openingBalance,
     openingDrCr: ledger.openingDrCr,
     isNonCashExpense: ledger.isNonCashExpense,
+    alias: ledger.alias ?? '',
   };
 }
 
 function toPayload(values: LedgerFormValues, mode: 'create' | 'edit'): Record<string, unknown> {
   const code = values.code.trim();
+  const alias = values.alias.trim();
   return {
     name: values.name.trim(),
     code: code === '' ? (mode === 'create' ? undefined : null) : code,
@@ -38,6 +41,7 @@ function toPayload(values: LedgerFormValues, mode: 'create' | 'edit'): Record<st
     openingBalance: values.openingBalance,
     openingDrCr: values.openingDrCr,
     isNonCashExpense: values.isNonCashExpense,
+    alias: alias === '' ? (mode === 'create' ? undefined : null) : alias,
   };
 }
 
@@ -58,6 +62,7 @@ export function buildLedgerFormSchema(mode: 'create' | 'edit') {
       openingBalance: z.string(),
       openingDrCr: z.enum(['dr', 'cr']),
       isNonCashExpense: z.boolean(),
+      alias: z.string(),
     })
     .superRefine((values, ctx) => {
       const payload = toPayload(values, mode);

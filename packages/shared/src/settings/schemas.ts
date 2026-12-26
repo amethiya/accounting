@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { entryRulesView } from './entry-rules.js';
 import { printDesign } from './print-design.js';
 import { effectiveReviewPolicy, reviewPolicy } from './registry.js';
 import { UPI_ID_PATTERN } from '../sales/upi.js';
@@ -127,6 +128,7 @@ export const settingsView = z.object({
   version: z.number().int(),
   general: z.object({ defaultLocale: localeCode }),
   documentDefaults: documentDefaultsView,
+  entryRules: entryRulesView,
   print: printView,
   review: z.object({
     policy: reviewPolicy,
@@ -151,6 +153,7 @@ export const documentDefaultsResponse = z.object({
   version: z.number().int(),
   defaultLocale: localeCode,
   documentDefaults: documentDefaultsView,
+  entryRules: entryRulesView,
   features: z.array(featureView),
   watermarkPendingReview: z.boolean(),
 });

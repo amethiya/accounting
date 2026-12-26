@@ -1,4 +1,4 @@
-import { SETTLEMENT_BASE_LIMIT, type LotPickView, type PurchaseDocStatus, type PurchaseDocType, type SettlementBase, type SettlementBaseFilter } from '@books/shared';
+import { type PriceHistoryRow, SETTLEMENT_BASE_LIMIT, type LotPickView, type PurchaseDocStatus, type PurchaseDocType, type SettlementBase, type SettlementBaseFilter } from '@books/shared';
 import type { PoolClient } from 'pg';
 
 /**
@@ -729,4 +729,18 @@ export async function listDraftsInRange(client: PoolClient, companyId: string, d
     [companyId, docTypes, from, to],
   );
   return rows.map((r) => ({ docType: r.doc_type, id: r.id }));
+}
+
+/** The newest posted bills of an item, for one party or for anyone (T-6503). A price of zero, such as a free sample, is no price. */
+export async function listPrices(client: PoolClient, companyId: string, itemId: string, partyId: string | null, limit: number): Promise<PriceHistoryRow[]> {
+  const { rows } = await client.query<PriceHistoryRow>(
+    `SELECT h.id AS "documentId", h.number, h.date::text AS date, h.supplier_id AS "partyId", h.supplier_name AS "partyName", l.quantity::text AS quantity, l.unit,
+            l.rate::text AS rate, l.discount_kind AS "discountKind", l.discount_value::text AS "discountValue", h.prices_include_tax AS "pricesIncludeTax"
+       FROM purchase_document_lines l JOIN purchase_documents h ON h.id = l.document_id AND h.company_id = l.company_id
+      WHERE l.company_id = $1 AND l.item_id = $2 AND h.doc_type = 'purchase_bill' AND h.status = 'posted' AND l.rate > 0
+        AND ($3::uuid IS NULL OR h.supplier_id = $3)
+      ORDER BY h.date DESC, h.issued_at DESC, l.line_no LIMIT $4`,
+    [companyId, itemId, partyId, limit],
+  );
+  return rows;
 }

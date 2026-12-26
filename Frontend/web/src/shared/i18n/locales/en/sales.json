@@ -292,7 +292,9 @@
     "SALES_QUOTATION_EXPIRED": "The quotation was valid until {{validUntil}}.",
     "SALES_CONVERSION_EXCEEDS_REMAINING": "Line {{lineNo}} is more than the quantity remaining ({{remaining}}).",
     "STOCK_GOES_NEGATIVE": "{{item}} in {{godown}} would be {{quantity}} on {{date}}. Stock below zero is allowed, but check the quantity.",
-    "DATE_IN_FUTURE": "The invoice date is in the future."
+    "DATE_IN_FUTURE": "The invoice date is in the future.",
+    "ENTRY_CUSTOMER_OVERDUE": "This customer has overdue invoices: {{count}}, for {{amount}} in all, the oldest due on {{since}}.",
+    "ENTRY_PRICE_CHANGED": "The rate on line {{lineNo}} is not the rate set on the item."
   },
   "customerPicker": {
     "placeholder": "Search customers…",

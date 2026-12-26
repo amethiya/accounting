@@ -31,6 +31,13 @@ export interface PartyRow {
   /** T-1301 D10: decimal string, or null when no limit is set. */
   creditLimit: string | null;
   ledgerId: string | null;
+  alias: string | null;
+  uin: string | null;
+  cin: string | null;
+  udyamNumber: string | null;
+  bankName: string | null;
+  bankAccountNumber: string | null;
+  bankIfsc: string | null;
 }
 
 interface PartyDbRow {
@@ -56,6 +63,13 @@ interface PartyDbRow {
   credit_days: number | null;
   credit_limit: string | null;
   ledger_id: string | null;
+  alias: string | null;
+  uin: string | null;
+  cin: string | null;
+  udyam_number: string | null;
+  bank_name: string | null;
+  bank_account_number: string | null;
+  bank_ifsc: string | null;
 }
 
 function mapRow(row: PartyDbRow): PartyRow {
@@ -82,6 +96,13 @@ function mapRow(row: PartyDbRow): PartyRow {
     creditDays: row.credit_days,
     creditLimit: row.credit_limit,
     ledgerId: row.ledger_id,
+    alias: row.alias,
+    uin: row.uin,
+    cin: row.cin,
+    udyamNumber: row.udyam_number,
+    bankName: row.bank_name,
+    bankAccountNumber: row.bank_account_number,
+    bankIfsc: row.bank_ifsc,
   };
 }
 
@@ -93,7 +114,7 @@ function mapRow(row: PartyDbRow): PartyRow {
 const COLUMNS = `p.id, p.status, p.is_system, p.created_at, p.updated_at, p.name, p.party_type, p.legal_name, p.gstin, p.pan,
   p.state_code, p.phone, p.email, p.address_line1, p.address_line2, p.city, p.pincode,
   COALESCE(l.opening_balance, 0) AS opening_balance, COALESCE(l.opening_dr_cr, 'dr') AS opening_dr_cr,
-  p.credit_days, p.credit_limit, p.ledger_id`;
+  p.credit_days, p.credit_limit, p.ledger_id, p.alias, p.uin, p.cin, p.udyam_number, p.bank_name, p.bank_account_number, p.bank_ifsc`;
 
 const FROM = `parties p LEFT JOIN ledgers l ON l.id = p.ledger_id`;
 
@@ -120,7 +141,7 @@ export async function listParties(client: PoolClient, filter: ListPartiesFilter)
   if (filter.search) {
     params.push(`%${filter.search}%`);
     const p = params.length;
-    conditions.push(`(p.name ILIKE $${p} OR p.gstin ILIKE $${p} OR p.phone ILIKE $${p} OR p.email ILIKE $${p})`);
+    conditions.push(`(p.name ILIKE $${p} OR p.alias ILIKE $${p} OR p.gstin ILIKE $${p} OR p.phone ILIKE $${p} OR p.email ILIKE $${p})`);
   }
   if (filter.type) {
     if (filter.type === 'both') add('p.party_type = ?', 'both');
@@ -169,13 +190,21 @@ export interface InsertPartyInput {
   creditDays: number | null;
   creditLimit: string | null;
   ledgerId: string;
+  alias: string | null;
+  uin: string | null;
+  cin: string | null;
+  udyamNumber: string | null;
+  bankName: string | null;
+  bankAccountNumber: string | null;
+  bankIfsc: string | null;
 }
 
 export async function insertParty(client: PoolClient, input: InsertPartyInput): Promise<PartyRow> {
   const { rows } = await client.query<{ id: string }>(
     `INSERT INTO parties (company_id, name, party_type, legal_name, gstin, pan, state_code, phone, email,
-       address_line1, address_line2, city, pincode, credit_days, credit_limit, ledger_id)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16)
+       address_line1, address_line2, city, pincode, credit_days, credit_limit, ledger_id,
+       alias, uin, cin, udyam_number, bank_name, bank_account_number, bank_ifsc)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23)
      RETURNING id`,
     [
       input.companyId,
@@ -194,6 +223,13 @@ export async function insertParty(client: PoolClient, input: InsertPartyInput): 
       input.creditDays,
       input.creditLimit,
       input.ledgerId,
+      input.alias,
+      input.uin,
+      input.cin,
+      input.udyamNumber,
+      input.bankName,
+      input.bankAccountNumber,
+      input.bankIfsc,
     ],
   );
   const row = rows[0];
@@ -221,6 +257,13 @@ export interface UpdatePartyInput {
   pincode?: string | null;
   creditDays?: number | null;
   creditLimit?: string | null;
+  alias?: string | null;
+  uin?: string | null;
+  cin?: string | null;
+  udyamNumber?: string | null;
+  bankName?: string | null;
+  bankAccountNumber?: string | null;
+  bankIfsc?: string | null;
 }
 
 export async function updateParty(client: PoolClient, companyId: string, id: string, patch: UpdatePartyInput): Promise<PartyRow | null> {
@@ -246,6 +289,13 @@ export async function updateParty(client: PoolClient, companyId: string, id: str
   if (patch.pincode !== undefined) assign('pincode', patch.pincode);
   if (patch.creditDays !== undefined) assign('credit_days', patch.creditDays);
   if (patch.creditLimit !== undefined) assign('credit_limit', patch.creditLimit);
+  if (patch.alias !== undefined) assign('alias', patch.alias);
+  if (patch.uin !== undefined) assign('uin', patch.uin);
+  if (patch.cin !== undefined) assign('cin', patch.cin);
+  if (patch.udyamNumber !== undefined) assign('udyam_number', patch.udyamNumber);
+  if (patch.bankName !== undefined) assign('bank_name', patch.bankName);
+  if (patch.bankAccountNumber !== undefined) assign('bank_account_number', patch.bankAccountNumber);
+  if (patch.bankIfsc !== undefined) assign('bank_ifsc', patch.bankIfsc);
   if (sets.length === 0) return findPartyById(client, companyId, id);
   sets.push('updated_at = now()');
   values.push(id, companyId);

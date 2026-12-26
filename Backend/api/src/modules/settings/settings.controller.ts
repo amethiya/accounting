@@ -1,6 +1,6 @@
 import type { FastifyReply, FastifyRequest } from 'fastify';
 
-import type { PutDocumentDefaultsBody, PutFeaturesBody, PutGeneralBody, PutPrintBody, PutReviewPolicyBody } from './settings.schema.js';
+import type { PutDocumentDefaultsBody, PutEntryRulesBody, PutFeaturesBody, PutGeneralBody, PutPrintBody, PutReviewPolicyBody } from './settings.schema.js';
 import * as service from './settings.service.js';
 import type { SettingsCtx } from './settings.types.js';
 import { AppError } from '../../common/errors.js';
@@ -40,6 +40,10 @@ export async function putGeneral(request: FastifyRequest, reply: FastifyReply): 
 
 export async function putDocumentDefaults(request: FastifyRequest, reply: FastifyReply): Promise<void> {
   await reply.status(HTTP_STATUS.OK).send(await service.putDocumentDefaults(settingsCtx(request), request.body as PutDocumentDefaultsBody));
+}
+
+export async function putEntryRules(request: FastifyRequest, reply: FastifyReply): Promise<void> {
+  await reply.status(HTTP_STATUS.OK).send(await service.putEntryRules(settingsCtx(request), request.body as PutEntryRulesBody));
 }
 
 export async function putPrint(request: FastifyRequest, reply: FastifyReply): Promise<void> {

@@ -847,7 +847,13 @@
     "SMALL_BALANCE_VOUCHER_LINKED": "This voucher cleared small balances. Undo it from Small balances instead.",
     "BACKUP_OFF": "Backups are not set up on this server yet.",
     "BACKUP_NOT_FOUND": "This backup is no longer there. Newer ones may have replaced it.",
-    "ASSET_DISPOSAL_IN_FUTURE": "An asset cannot be sold or scrapped on a future date."
+    "ASSET_DISPOSAL_IN_FUTURE": "An asset cannot be sold or scrapped on a future date.",
+    "ENTRY_NARRATION_REQUIRED": "Write a narration first. Your company asks for one on this kind of entry.",
+    "ENTRY_REFERENCE_REQUIRED": "Type the reference number first. Your company asks for one on this kind of entry.",
+    "ENTRY_STOCK_SHORT": "There is not enough stock of {{item}}: it would go to {{quantity}}. Your company does not allow stock below zero here.",
+    "ENTRY_CREDIT_LIMIT": "This takes the customer over their credit limit of {{limit}}: they owe {{outstanding}} and this is {{total}} more.",
+    "ENTRY_CUSTOMER_OVERDUE": "This customer has overdue invoices: {{count}}, for {{amount}} in all, the oldest due on {{since}}.",
+    "ENTRY_PRICE_CHANGED": "The rate on line {{lineNo}} is not the rate set on the item."
   },
   "param": {
     "linkedKind": {

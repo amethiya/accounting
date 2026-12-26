@@ -29,6 +29,8 @@ export interface SettingsRow {
   upiId: string | null;
   /** The stored jsonb; `designOf` in the service reads it. */
   printDesign: unknown;
+  /** The stored jsonb; `resolveEntryRules` reads it. */
+  entryRules: unknown;
   updatedAt: Date;
   updatedBy: string | null;
   updatedByName: string | null;

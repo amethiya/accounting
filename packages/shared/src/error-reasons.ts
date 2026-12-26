@@ -277,6 +277,13 @@ export const ERROR_REASONS = [
   'SETTINGS_DOCUMENT_TYPE_NOT_REVIEWABLE',
   'SETTINGS_FEATURE_UNKNOWN',
   'SETTINGS_FEATURE_UNAVAILABLE',
+  // T-6502
+  'ENTRY_NARRATION_REQUIRED',
+  'ENTRY_REFERENCE_REQUIRED',
+  'ENTRY_STOCK_SHORT',
+  'ENTRY_CREDIT_LIMIT',
+  'ENTRY_CUSTOMER_OVERDUE',
+  'ENTRY_PRICE_CHANGED',
   // T-1001
   'REVIEW_TYPE_UNKNOWN',
   'REVIEW_TYPE_NOT_REVIEWABLE',
@@ -1174,6 +1181,10 @@ export interface ReasonsWithParams {
   FX_OVER_OPEN: { open: string };
   FX_RATE_MISSING: { currency: string; date: string };
   FX_REVALUED_LATER: { date: string };
+  ENTRY_STOCK_SHORT: { item: string; quantity: string };
+  ENTRY_CREDIT_LIMIT: { limit: string; outstanding: string; total: string };
+  ENTRY_CUSTOMER_OVERDUE: { count: number; amount: string; since: string };
+  ENTRY_PRICE_CHANGED: { lineNo: number };
 }
 
 /** Compile-time guard: every key above must be a real reason. */

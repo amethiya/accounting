@@ -4,6 +4,7 @@ import { useId, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 
+import { askedFor, narrationProps, useEntryRules } from '../../../entities/company-settings/index.js';
 import { useGodownOptions } from '../../../entities/godown/index.js';
 import {
   PurchaseIssuesBanner,
@@ -72,6 +73,7 @@ const CELL = 'h-8 py-1 text-sm';
  */
 function DebitNoteEntryForm({ doc, mode, companyId, directActionsAllowed = true, onDone, onCancel, onReload }: DebitNoteEntryProps) {
   const reviewer = mode === 'reviewer';
+  const rules = useEntryRules('debit_note', !reviewer);
   const { t } = usePurchaseTranslation();
   const fieldError = useFieldErrorText();
   const baseId = useId();
@@ -481,8 +483,8 @@ function DebitNoteEntryForm({ doc, mode, companyId, directActionsAllowed = true,
         {errors['lines'] ? <p className="text-sm text-danger">{fieldError(errors['lines'])}</p> : null}
 
         <SectionCard title={t('purchase:debitNote.section.notes')}>
-          <Field label={t('purchase:entry.notes')} id={`${baseId}-notes`}>
-            <Textarea id={`${baseId}-notes`} value={notes} maxLength={2000} rows={3} disabled={disabled} onChange={(e) => setNotes(e.target.value)} />
+          <Field label={askedFor(t('purchase:entry.notes'), rules.narrationRequired)} id={`${baseId}-notes`}>
+            <Textarea {...narrationProps(rules)} id={`${baseId}-notes`} value={notes} maxLength={2000} rows={3} disabled={disabled} onChange={(e) => setNotes(e.target.value)} />
           </Field>
         </SectionCard>
         <p className="text-xs text-text-subtle">{t('purchase:debitNote.liveHint')}</p>

@@ -152,6 +152,42 @@ export const settingsEntries: FeatureEntry[] = [
     },
   }),
   e({
+    id: 'web.settings.entryRules',
+    route: '/settings/entry-rules',
+    allOf: SV,
+    related: ['web.settings.documents', 'web.settings.numbering'],
+    en: {
+      title: 'Entry rules',
+      description: 'For each kind of entry: what must be filled in, what gives a warning, what is stopped, and the automatic narration.',
+      synonyms: ['voucher settings', 'voucher configuration', 'narration required', 'automatic narration', 'auto narration', 'stop negative stock', 'block credit limit', 'overdue customer warning', 'last rate', 'print after saving', 'reference number required'],
+      guide: {
+        steps: [
+          'Open Settings, then Entry rules.',
+          'Pick the Kind of entry, such as Sales invoice or Payment.',
+          'Tick what must be filled in, and type an Automatic narration if you want one.',
+          'For each check choose Allow, Warn or Stop.',
+          'Choose Save changes.',
+        ],
+        tips: ['A draft is always saved. The rules apply when the entry is posted or sent for review.', SAVE_TIP_EN],
+      },
+    },
+    hi: {
+      title: 'एंट्री के नियम',
+      description: 'हर तरह की एंट्री के लिए: क्या भरना ज़रूरी है, किस पर चेतावनी आए, क्या रुक जाए, और अपने आप आने वाला नैरेशन।',
+      synonyms: ['वाउचर सेटिंग', 'voucher settings', 'नैरेशन ज़रूरी', 'auto narration', 'negative stock roko', 'क्रेडिट सीमा रोकें', 'पिछली दर'],
+      guide: {
+        steps: [
+          '“सेटिंग” खोलें, फिर “एंट्री के नियम”।',
+          '“एंट्री का प्रकार” चुनें, जैसे सेल्स इनवॉइस या भुगतान।',
+          'जो भरना ज़रूरी है उस पर टिक करें, और चाहें तो “अपने आप आने वाला नैरेशन” लिखें।',
+          'हर जाँच के लिए “चलने दें”, “चेतावनी दें” या “रोक दें” चुनें।',
+          '“बदलाव सहेजें” दबाएँ।',
+        ],
+        tips: ['ड्राफ़्ट हमेशा सहेजा जाता है। नियम पोस्ट करते या समीक्षा में भेजते समय लगते हैं।', SAVE_TIP_HI],
+      },
+    },
+  }),
+  e({
     id: 'web.settings.printing',
     route: '/settings/printing',
     allOf: SV,

@@ -267,6 +267,7 @@
     "purchase_document_discarded": "Purchase document discarded",
     "settings_general_changed": "Settings changed",
     "settings_document_defaults_changed": "Document defaults changed",
+    "settings_entry_rules_changed": "Entry rules changed",
     "settings_print_changed": "Print settings changed",
     "settings_review_policy_changed": "Review policy changed",
     "settings_features_changed": "Features changed",

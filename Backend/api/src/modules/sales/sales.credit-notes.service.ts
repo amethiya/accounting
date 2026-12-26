@@ -2,6 +2,7 @@ import {
   SALES_SERIES_KEY,
   computeCreditLine,
   computeCreditTotals,
+  narrationFor,
   nudgeToTarget,
   remainingGrossOf,
   splitGrossAcrossLines,
@@ -27,6 +28,7 @@ import { registerVoucherSource } from '../accounting/accounting.service.js';
 import * as inventoryService from '../inventory/inventory.service.js';
 import { registerStockSource } from '../inventory/inventory.service.js';
 import * as reviewService from '../review/review.service.js';
+import * as settingsService from '../settings/settings.service.js';
 
 /**
  * T-1305: credit notes (sales returns and value adjustments). Always against ONE posted invoice
@@ -260,7 +262,7 @@ async function prepare(
     godownId: defaultGodown?.id ?? null,
     customerReference: null,
     customerReferenceDate: null,
-    notes: body.notes || null,
+    notes: narrationFor(await settingsService.getEntryRules(ctx.client, ctx.companyId, 'credit_note'), body.notes, { party: invoice.customerName, reference: invoice.number, date: body.date }),
     terms: null,
     creditNoteKind: body.kind,
     originalInvoiceId: invoice.id,

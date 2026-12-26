@@ -3,6 +3,7 @@ import { useNumberSeries } from '../../entities/number-series/index.js';
 import { EditCompanyFeaturesForm } from '../../features/edit-company-features/index.js';
 import { EditCompanyLanguageForm } from '../../features/edit-company-language/index.js';
 import { EditDocumentDefaultsForm } from '../../features/edit-document-defaults/index.js';
+import { EditEntryRulesForm } from '../../features/edit-entry-rules/index.js';
 import { EditNumberSeries } from '../../features/edit-number-series/index.js';
 import { EditPrintSettingsForm } from '../../features/edit-print-settings/index.js';
 import { EditReviewPolicyForm } from '../../features/edit-review-policy/index.js';
@@ -18,6 +19,16 @@ export function SettingsDocumentsPage() {
   return (
     <SettingsSectionFrame title={t('settings:documents.title')} description={t('settings:documents.description')}>
       {(settings, canEdit) => <EditDocumentDefaultsForm settings={settings} canEdit={canEdit} />}
+    </SettingsSectionFrame>
+  );
+}
+
+/** Settings, Entry rules (T-6502). */
+export function SettingsEntryRulesPage() {
+  const { t } = useSettingsTranslation();
+  return (
+    <SettingsSectionFrame title={t('settings:entryRules.title')} description={t('settings:entryRules.description')}>
+      {(settings, canEdit) => <EditEntryRulesForm settings={settings} canEdit={canEdit} />}
     </SettingsSectionFrame>
   );
 }

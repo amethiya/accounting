@@ -1,4 +1,6 @@
 import {
+  customerStanding,
+  priceHistoryResponse,
   conversionCandidatesView,
   recurringProfileDetail,
   recurringProfileView,
@@ -11,6 +13,8 @@ import {
   salesWriteResponse,
 } from '@books/shared';
 import type {
+  CustomerStanding,
+  PriceHistoryResponse,
   ConversionBody,
   ConversionCandidatesView,
   CreateInvoiceBody,
@@ -68,6 +72,18 @@ export interface SalesWrite {
 
 const BASE = '/sales/invoices';
 const path = (id?: string, action?: string): string => `${BASE}${id ? `/${encodeURIComponent(id)}` : ''}${action ? `/${action}` : ''}`;
+
+/** What the item sold for or cost before: the newest bill to this party, and the latest bills of everyone (T-6503). */
+export async function getSalesPriceHistory(itemId: string, partyId: string | null, signal?: AbortSignal, companyId?: string): Promise<PriceHistoryResponse> {
+  const raw = await apiFetch<unknown>(`/sales/price-history?itemId=${itemId}${partyId ? `&partyId=${partyId}` : ''}`, { signal, ...forCompany(companyId) });
+  return checked(priceHistoryResponse, raw, 'GET /sales/price-history');
+}
+
+/** What a customer owes today, and how much of it is late. */
+export async function getCustomerStanding(customerId: string, signal?: AbortSignal, companyId?: string): Promise<CustomerStanding> {
+  const raw = await apiFetch<unknown>(`/sales/customer-standing?customerId=${customerId}`, { signal, ...forCompany(companyId) });
+  return checked(customerStanding, raw, 'GET /sales/customer-standing');
+}
 
 export async function getSalesDefaults(signal?: AbortSignal, companyId?: string): Promise<SalesDefaultsView> {
   const raw = await apiFetch<unknown>('/sales/defaults', { signal, ...forCompany(companyId) });
@@ -320,6 +336,8 @@ export async function runRecurringNow(id: string): Promise<RecurringRunNowRespon
 export const salesKeys = {
   all: ['sales'] as const,
   company: (companyKey: string) => ['sales', companyKey] as const,
+  prices: (companyKey: string, itemId: string, partyId: string) => ['sales', companyKey, 'price-history', itemId, partyId] as const,
+  standing: (companyKey: string, customerId: string) => ['sales', companyKey, 'standing', customerId] as const,
   defaults: (companyKey: string) => ['sales', companyKey, 'defaults'] as const,
   list: (companyKey: string, type: string, params: object) => ['sales', companyKey, type, 'list', params] as const,
   detail: (companyKey: string, type: string, id: string) => ['sales', companyKey, type, 'detail', id] as const,

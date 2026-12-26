@@ -6,6 +6,7 @@ import type { KeyboardEvent, ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 
 import { PurchaseEntryShortcutSheet } from './PurchaseEntryShortcutSheet.js';
+import { askedFor, narrationProps, useEntryRules } from '../../../entities/company-settings/index.js';
 import { useGodownOptions } from '../../../entities/godown/index.js';
 import { LedgerCombobox } from '../../../entities/ledger/index.js';
 import type { LedgerOption } from '../../../entities/ledger/index.js';
@@ -31,6 +32,7 @@ import {
 import type { FormErrors, PurchaseItemOption, PurchaseLineState, PurchaseSuggestion, PurchaseSupplierOption } from '../../../entities/purchase-document/index.js';
 import { useFetchReviewStatus, useReviewerName } from '../../../entities/review-item/index.js';
 import { IssuePurchaseOrderDialog, useIssuePurchaseOrder } from '../../../features/issue-purchase-order/index.js';
+import { LastPrice, QuantityTotals } from '../../../features/item-prices/index.js';
 import { LotPicker } from '../../../features/pick-lots/index.js';
 import { PostPurchaseDocumentDialog, usePostPurchaseBill } from '../../../features/post-purchase-document/index.js';
 import { SubmitForReviewDialog, useSubmissionRequired, useSubmitForReview } from '../../../features/submit-for-review/index.js';
@@ -132,6 +134,7 @@ function PurchaseDocumentEntryForm({
   /** A purchase order is issued by `purchase.create` holders (Q-PUR-16 A), not `purchase.approve`. */
   const issueAllowed = order && !reviewer && draftAllowed && directActionsAllowed && canCreate && !submissionRequired;
 
+  const rules = useEntryRules(documentType, !reviewer);
   const defaultsQuery = usePurchaseDefaults(companyId);
   const defaults = defaultsQuery.data;
   const taxRatesQuery = usePurchaseTaxRates(companyId);
@@ -903,6 +906,18 @@ function PurchaseDocumentEntryForm({
                       aria-invalid={Boolean(rateError)}
                     />
                     {rateError ? <span className="text-xs text-danger">{rateError}</span> : null}
+                    {line.item ? (
+                      <LastPrice
+                        side="purchase"
+                        item={line.item}
+                        party={supplier}
+                        companyId={companyId}
+                        pricesIncludeTax={pricesIncludeTax}
+                        fill={rules.lastRate && line.serverLineNo === 0 && !line.readAs}
+                        onRate={(rate) => setLine(row, { rate })}
+                        disabled={disabled}
+                      />
+                    ) : null}
                   </div>
                   <div role="cell" className="flex flex-col gap-0.5">
                     <span className="text-xs text-text-muted xl:sr-only">{t('purchase:entry.grid.discount')}</span>
@@ -1059,6 +1074,7 @@ function PurchaseDocumentEntryForm({
                 <Plus aria-hidden="true" className="h-4 w-4" />
                 {t('purchase:entry.addLine')}
               </Button>
+              <QuantityTotals lines={lines.map((l) => ({ quantity: l.quantity, unit: l.item?.unit }))} />
               <Button type="button" variant="ghost" size="sm" disabled={itcDisabled} aria-pressed={allRcm} onClick={toggleAllRcm}>
                 <Repeat aria-hidden="true" className="h-4 w-4" />
                 {allRcm ? t('purchase:entry.rcmAllOff') : t('purchase:entry.rcmAll')}
@@ -1080,8 +1096,8 @@ function PurchaseDocumentEntryForm({
                 <span className="text-xs text-text-muted">{t('purchase:order.entry.termsHint')}</span>
               </Field>
             ) : null}
-            <Field label={t('purchase:entry.notes')} id={`${baseId}-notes`}>
-              <Textarea id={`${baseId}-notes`} value={notes} maxLength={2000} rows={3} disabled={disabled} onChange={(e) => setNotes(e.target.value)} />
+            <Field label={askedFor(t('purchase:entry.notes'), rules.narrationRequired)} id={`${baseId}-notes`}>
+              <Textarea {...narrationProps(rules)} id={`${baseId}-notes`} value={notes} maxLength={2000} rows={3} disabled={disabled} onChange={(e) => setNotes(e.target.value)} />
             </Field>
           </div>
         </SectionCard>

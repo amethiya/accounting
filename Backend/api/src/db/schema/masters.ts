@@ -78,6 +78,7 @@ export const ledgers = pgTable(
     openingDrCr: drCr('opening_dr_cr').notNull().default('dr'),
     /** T-1705: an expense ledger whose charge needs no cash (depreciation); the cash flow adds it back. */
     isNonCashExpense: boolean('is_non_cash_expense').notNull().default(false),
+    alias: text('alias'),
   },
   (table) => [
     uniqueIndex('ledgers_company_name_key').on(table.companyId, sql`lower(${table.name})`),
@@ -154,6 +155,13 @@ export const parties = pgTable(
     creditDays: integer('credit_days'),
     /** T-1301 D10: optional credit limit (Q-ACC-08 A). Masters stores it; sales warns with it, never blocks. */
     creditLimit: numeric('credit_limit', { precision: 18, scale: 2 }),
+    alias: text('alias'),
+    uin: text('uin'),
+    cin: text('cin'),
+    udyamNumber: text('udyam_number'),
+    bankName: text('bank_name'),
+    bankAccountNumber: text('bank_account_number'),
+    bankIfsc: text('bank_ifsc'),
     /** The 1:1 control-ledger link is one-directional (here only) so the two can never disagree. */
     ledgerId: uuid('ledger_id').references(() => ledgers.id, { onDelete: 'restrict' }),
   },

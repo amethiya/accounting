@@ -12,6 +12,7 @@ export interface LedgerRow {
   openingBalance: string;
   openingDrCr: 'dr' | 'cr';
   isNonCashExpense: boolean;
+  alias: string | null;
 }
 
 interface LedgerDbRow {
@@ -26,6 +27,7 @@ interface LedgerDbRow {
   opening_balance: string;
   opening_dr_cr: 'dr' | 'cr';
   is_non_cash_expense: boolean;
+  alias: string | null;
 }
 
 function mapRow(row: LedgerDbRow): LedgerRow {
@@ -43,10 +45,11 @@ function mapRow(row: LedgerDbRow): LedgerRow {
     openingBalance: row.opening_balance,
     openingDrCr: row.opening_dr_cr,
     isNonCashExpense: row.is_non_cash_expense,
+    alias: row.alias,
   };
 }
 
-const COLUMNS = `id, status, is_system, created_at, updated_at, name, code, group_id, opening_balance, opening_dr_cr, is_non_cash_expense`;
+const COLUMNS = `id, status, is_system, created_at, updated_at, name, code, group_id, opening_balance, opening_dr_cr, is_non_cash_expense, alias`;
 
 export interface ListLedgersFilter {
   companyId: string;
@@ -69,7 +72,7 @@ export async function listLedgers(client: PoolClient, filter: ListLedgersFilter)
   if (filter.status !== 'all') add('status = ?', filter.status);
   if (filter.search) {
     params.push(`%${filter.search}%`);
-    conditions.push(`(name ILIKE $${params.length} OR code ILIKE $${params.length})`);
+    conditions.push(`(name ILIKE $${params.length} OR code ILIKE $${params.length} OR alias ILIKE $${params.length})`);
   }
   if (filter.groupId) add('group_id = ?', filter.groupId);
   const where = `WHERE ${conditions.join(' AND ')}`;
@@ -110,14 +113,15 @@ export interface InsertLedgerInput {
   openingDrCr: 'dr' | 'cr';
   isSystem: boolean;
   isNonCashExpense?: boolean;
+  alias?: string | null;
 }
 
 export async function insertLedger(client: PoolClient, input: InsertLedgerInput): Promise<LedgerRow> {
   const { rows } = await client.query<LedgerDbRow>(
-    `INSERT INTO ledgers (company_id, name, code, group_id, opening_balance, opening_dr_cr, is_system, is_non_cash_expense)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+    `INSERT INTO ledgers (company_id, name, code, group_id, opening_balance, opening_dr_cr, is_system, is_non_cash_expense, alias)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
      RETURNING ${COLUMNS}`,
-    [input.companyId, input.name, input.code, input.groupId, input.openingBalance, input.openingDrCr, input.isSystem, input.isNonCashExpense === true],
+    [input.companyId, input.name, input.code, input.groupId, input.openingBalance, input.openingDrCr, input.isSystem, input.isNonCashExpense === true, input.alias ?? null],
   );
   const row = rows[0];
   if (!row) throw new Error('insertLedger: INSERT ... RETURNING produced no row.');
@@ -131,6 +135,7 @@ export interface UpdateLedgerInput {
   openingBalance?: string;
   openingDrCr?: 'dr' | 'cr';
   isNonCashExpense?: boolean;
+  alias?: string | null;
 }
 
 export async function updateLedger(client: PoolClient, companyId: string, id: string, patch: UpdateLedgerInput): Promise<LedgerRow | null> {
@@ -148,6 +153,7 @@ export async function updateLedger(client: PoolClient, companyId: string, id: st
   if (patch.openingBalance !== undefined) assign('opening_balance', patch.openingBalance);
   if (patch.openingDrCr !== undefined) assign('opening_dr_cr', patch.openingDrCr);
   if (patch.isNonCashExpense !== undefined) assign('is_non_cash_expense', patch.isNonCashExpense);
+  if (patch.alias !== undefined) assign('alias', patch.alias);
   if (sets.length === 0) return findLedgerById(client, companyId, id);
   sets.push('updated_at = now()');
   values.push(id, companyId);

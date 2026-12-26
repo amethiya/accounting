@@ -2,6 +2,7 @@ import * as controller from './settings.controller.js';
 import {
   documentDefaultsResponse,
   putDocumentDefaultsBody,
+  putEntryRulesBody,
   putFeaturesBody,
   putGeneralBody,
   putPrintBody,
@@ -45,6 +46,12 @@ export const settingsRoutes: FastifyPluginAsyncZod = async (app) => {
     '/settings/document-defaults',
     { config: { requiredPermission: 'settings.edit' }, preValidation, schema: { tags, body: putDocumentDefaultsBody, response: { 200: settingsView } } },
     controller.putDocumentDefaults,
+  );
+
+  app.put(
+    '/settings/entry-rules',
+    { config: { requiredPermission: 'settings.edit' }, preValidation, schema: { tags, body: putEntryRulesBody, response: { 200: settingsView } } },
+    controller.putEntryRules,
   );
 
   app.put(

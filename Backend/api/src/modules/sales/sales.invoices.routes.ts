@@ -1,7 +1,11 @@
 import {
   copyInvoiceBody,
   createInvoiceBody,
+  customerStanding,
+  customerStandingQuery,
   invoiceListQuery,
+  priceHistoryQuery,
+  priceHistoryResponse,
   salesDefaultsView,
   salesDocumentDetail,
   salesExpectedVersionBody,
@@ -38,6 +42,16 @@ export const salesInvoicesRoutes: FastifyPluginAsyncZod = async (app) => {
     '/sales/defaults',
     { config: { requiredPermission: 'sales.view' }, preValidation, schema: { tags, response: { 200: salesDefaultsView } } },
     invoiceController.defaults,
+  );
+  app.get(
+    '/sales/price-history',
+    { config: { requiredPermission: 'sales.view' }, preValidation, schema: { tags, querystring: priceHistoryQuery, response: { 200: priceHistoryResponse } } },
+    invoiceController.priceHistory,
+  );
+  app.get(
+    '/sales/customer-standing',
+    { config: { requiredPermission: 'sales.view' }, preValidation, schema: { tags, querystring: customerStandingQuery, response: { 200: customerStanding } } },
+    invoiceController.customerStanding,
   );
   app.get(
     '/sales/invoices',
