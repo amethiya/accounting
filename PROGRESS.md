@@ -35,6 +35,7 @@ Full history: `docs/progress-history.md` · Ticket-level events: `docs/build-log
 - T-6301 Customer and admin portals tested end to end: 20 faults fixed and 58 browser tests written 2026-12-24 (no migration), awaiting review.
 - T-6401 Accountant portal tested end to end: 11 faults fixed and 28 browser tests written 2026-12-24 (no migration), awaiting review.
 - T-6402 A stock transfer or adjustment is saved once when the connection drops: built with tests 2026-12-24 (migration 0135), awaiting review.
+- T-6701 to T-6709 Requirements brief, GST and reports: fund flow, fast and slow stock, late payment interest, three GST registers, GST on advances, e-way bill details and file, TCS on the invoice, TDS and TCS card, ticker; built with tests 2026-12-26 (migrations 0170 to 0173), not looked at in a browser, awaiting review. Pending: a CA's check of `docs/open-questions.md` 11 to 14 and a first e-way bill file tried on the portal.
 
 ## In progress
 - M16 Alerts and email copies, step 26 (T-2601): built, no reviewer verdict yet. Real email waits for a mail provider.

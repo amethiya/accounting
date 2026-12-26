@@ -19,3 +19,7 @@ updated: 2026-12-23
 **Feature record:** `docs/features/tds-tcs/v2.md`. Plan: `docs/product-plan.md`. Roadmap: [[Module Roadmap]].
 
 **Tax customers held back (T-5502):** `/tds/held-back` records tax a customer deducted before paying, takes it off the [[Sales]] invoice through [[Banking]] settlements, and keeps the proof. Built, not merged. Ticket: `docs/tickets/T-5502-customer-held-back-tax.md`.
+
+## Added 2026-12-26
+
+- TCS charged on a [[Sales]] invoice is recorded by the invoice (`tds.invoice-tcs.ts`, T-6707). Card "TDS and TCS to pay" on the [[Dashboard]] (`GET /tds/due`, T-6708).

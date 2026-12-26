@@ -53,3 +53,7 @@ So Auditor gets full view + export everywhere (matches HANDOFF §5.3's "view + e
 **Build sequence:** Core set lands with Phase 3 (Books through Sales/Purchase); GST reports with Phase 5; Inventory reports with Phase 7 (HANDOFF §8) — roadmap §4.1 doesn't consolidate this module into one phase.
 
 **CA format (2026-12-23, not reviewed):** the balance sheet in ICAI's layout for non-corporate entities, built from the figures of the ordinary one ([[Accounting]]). `docs/features/reports/v4.md`.
+
+## Added 2026-12-26
+
+- Fund flow, interest on late payments, reverse charge, input credit and GST payment registers (T-6701, T-6703, T-6705); fast and slow stock lives in [[Inventory]] (T-6702).

@@ -23,3 +23,7 @@ updated: 2026-12-23
 **Status:** Done, as in `PROGRESS.md`. Since 2026-12-23: 15 charts, and each person chooses their cards (T-2731, T-2732), plus two admin charts (T-2733). Not built: per-month trend click-through.
 
 **Feature record:** `docs/features/dashboard/v3.md`. Roadmap: [[Module Roadmap]].
+
+## Added 2026-12-26
+
+- Card "TDS and TCS to pay" and the ticker under the top bar (`GET /dashboard/ticker`, company feature `ticker`, off by default), T-6708 and T-6709.

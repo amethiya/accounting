@@ -7,4 +7,7 @@ DROP TABLE IF EXISTS eway_bills;
 DROP TABLE IF EXISTS eway_settings;
 DROP TABLE IF EXISTS eway_transporters;
 DROP TABLE IF EXISTS eway_places;
+-- GST rules are append-only while the app runs. Only the rows this migration brought in are taken out, by the migration role.
+ALTER TABLE gst_rules DISABLE TRIGGER gst_rules_append_only;
 DELETE FROM gst_rules WHERE key = 'eway_bill_threshold';
+ALTER TABLE gst_rules ENABLE TRIGGER gst_rules_append_only;

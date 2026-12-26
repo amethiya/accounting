@@ -145,3 +145,20 @@ A login that supersedes a session between a successful refresh rotation and `reg
 
 ### 10. Statement `RBAC_PERMISSION_MISSING` param name
 The ticket says `{ key }`; the existing reason (rbac plugin, all modules) uses `{ permission }`. **Default adopted:** `permission`, so the web needs no special case.
+
+## T-6701 to T-6709 (requirements brief) open questions
+
+### 11. Advances from customers without a GSTIN in another state (T-6704)
+**Default adopted:** they are in GSTR-3B 3.1, not in table 3.2. A CA should confirm.
+
+### 12. Giving an advance back to the customer (T-6704)
+**Default adopted:** not built. The person makes a journal and corrects the return by hand.
+
+### 13. Invoice value in GSTR-1 when TCS is on the invoice (T-6707)
+**Default adopted:** the invoice value includes the TCS, because the customer owes it on that invoice. Taxable value and GST do not change. A CA should confirm.
+
+### 14. Credit notes and TCS (T-6707)
+**Default adopted:** a credit note does not lower TCS. To undo it, cancel the invoice before the TCS is paid.
+
+### 15. The e-way bill upload file (T-6706)
+The official format file refused a download, so the fields follow public guides. **Default adopted:** the file is built from those. A person with a portal login should try the first one before relying on it.

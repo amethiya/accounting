@@ -1069,3 +1069,8 @@ Append with: `echo "$(date '+%Y-%m-%d %H:%M') | T-XXXX | backend-dev | build-sta
 2026-12-24 | T-6301 | project thread | build-done | customer and admin portals used end to end in a browser, 20 faults fixed (list in the ticket), 58 new browser tests, server tests for the server faults; no migration; no reviewer verdict
 2026-12-24 | T-6401 | project thread | build-done | accountant portal used end to end in a browser, 11 faults fixed (list in the ticket), 28 new browser tests, unit and server tests for the faults; joined with T-6201 and T-6301; no migration; no reviewer verdict
 2026-12-24 | T-6402 | project thread | build-done | stock transfers and adjustments take the Idempotency-Key header, web form sends it; migration 0135; server and browser tests; no reviewer verdict
+2026-12-26 | T-6701, T-6702, T-6703, T-6705 | project thread | build-done | six reports; migration 0170; server and screen tests; not looked at in a browser; no reviewer verdict
+2026-12-26 | T-6704 | project thread | build-done | GST on advances; migration 0171; server and screen tests; not looked at in a browser; no reviewer verdict
+2026-12-26 | T-6706 | project thread | build-done | e-way bill details, upload file, number on the document; migration 0172; no real upload tried; server and screen tests; not looked at in a browser; no reviewer verdict
+2026-12-26 | T-6707 | project thread | build-done | TCS on the sales invoice; migration 0173; server and screen tests; not looked at in a browser; no reviewer verdict
+2026-12-26 | T-6708, T-6709 | project thread | build-done | TDS and TCS dashboard card, ticker; no migration; server and screen tests; not looked at in a browser; no reviewer verdict
