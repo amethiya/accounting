@@ -1094,3 +1094,7 @@ Append with: `echo "$(date '+%Y-%m-%d %H:%M') | T-XXXX | backend-dev | build-sta
 2026-12-26 | T-6706 | project thread | build-done | e-way bill details, upload file, number on the document; migration 0172; no real upload tried; server and screen tests; not looked at in a browser; no reviewer verdict
 2026-12-26 | T-6707 | project thread | build-done | TCS on the sales invoice; migration 0173; server and screen tests; not looked at in a browser; no reviewer verdict
 2026-12-26 | T-6708, T-6709 | project thread | build-done | TDS and TCS dashboard card, ticker; no migration; server and screen tests; not looked at in a browser; no reviewer verdict
+2026-12-26 | T-6901 | project thread | build-done | papers wait on the phone without internet; no migration; server, app and browser tests, and a simulated Android phone; no reviewer verdict
+2026-12-26 | T-6902 | project thread | build-done | phone app for the platform admin; no migration; server, app and browser tests, and a simulated Android phone; no reviewer verdict
+2026-12-26 | T-6903 | project thread | build-done | GST status, reminders and tax notices on the phone; no migration; server, app and browser tests, and a simulated Android phone; no reviewer verdict
+2026-12-26 | T-6904 | project thread | build-done | invoice with a UPI code and payment reminders on the phone; new request GET /sales/invoices/:id/payment-code; no migration; server, app and browser tests, and a simulated Android phone; no reviewer verdict

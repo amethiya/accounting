@@ -68,4 +68,4 @@ The phone's camera, share sheet, secure storage and file system are stand-ins in
 - The app's own wording is in `src/shared/i18n/locales/en.json` and `hi.json`. `terms.*.json` holds words for things the server names (errors, alerts, statuses); a test fails when the server gains an error without words here.
 - `src/shared/session/tabs.ts` decides who gets which tabs.
 - Tokens are kept in the phone's secure storage only.
-- A request that lost its signal is never sent again by itself, so an approval cannot be posted twice.
+- A request that lost its signal is never sent again by itself, so an approval cannot be posted twice. Papers and bill photos are the exception (`src/features/outbox`): the app keeps its own copy, sends it when the internet is back and the app is open, and the server keeps the same file only once.

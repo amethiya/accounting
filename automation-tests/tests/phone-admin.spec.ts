@@ -119,6 +119,8 @@ test('follows up an enquiry from the website', async ({ phone }) => {
   await tap(phone, 'New enquiries');
   await box(phone, 'Search by name, email or business').fill(name);
   await expect(words(phone, 'Please show me the app on Monday')).toBeVisible();
+  // The list first shows everybody. The press must come after it is narrowed down.
+  await expect(phone.getByRole('button', { name: 'Mark as contacted' }).filter({ visible: true })).toHaveCount(1);
   await expect(button(phone, 'Write to visitor@example.com')).toBeVisible();
   await expectFits(phone);
   await tap(phone, 'Mark as contacted');

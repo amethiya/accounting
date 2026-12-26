@@ -203,7 +203,7 @@ live('phone app', () => {
     expect(await screen.findByText('Pending review', {}, WAIT)).toBeTruthy();
   });
 
-  it('makes an invoice and shows the code to pay it', async () => {
+  it('makes an invoice, and says how buyers could scan to pay it', async () => {
     await signIn('business-owner');
     await fireEvent.press(await screen.findByRole('button', { name: 'Make an invoice' }, WAIT));
     await fireEvent.press(await screen.findByRole('button', { name: 'Choose a customer' }, WAIT));
@@ -219,7 +219,7 @@ live('phone app', () => {
     const finish = await screen.findByRole('button', { name: /^(Confirm|Send for approval)$/ }, WAIT);
     await fireEvent.press(finish);
     await fireEvent.press((await screen.findAllByRole('button', { name: /^(Confirm|Send for approval)$/ }, WAIT))[0]!);
-    expect(await screen.findByText(/^Scan to pay ₹/, {}, WAIT)).toBeTruthy();
+    expect(await screen.findByText(/^Add your UPI ID in the website settings/, {}, WAIT)).toBeTruthy();
   });
 
   it('shows a platform admin what needs attention, and a firm in full', async () => {
