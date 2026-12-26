@@ -16,6 +16,7 @@ import { listOutward } from './gst.source.js';
 import type { GstCtx } from './gst.types.js';
 import { AppError } from '../../common/errors.js';
 import * as expensesGst from '../expenses/expenses.gst.service.js';
+import * as gstAdvances from '../gst-advances/gst-advances.service.js';
 import * as purchaseGst from '../purchase/purchase.gst.service.js';
 
 /**
@@ -78,14 +79,22 @@ function toDoc(type: SnapshotDoc['type'], id: string, number: string | null, fac
 }
 
 async function outwardDocs(ctx: GstCtx, range: { from: string; to: string }): Promise<SnapshotDoc[]> {
-  const docs = await listOutward(ctx, range);
-  return docs
+  const [docs, advances] = await Promise.all([listOutward(ctx, range), gstAdvances.listForReturn(ctx, range)]);
+  // T-6704: an advance counts in the month the money came, and each use in the month of its invoice.
+  const inRange = (r: { date: string }): boolean => r.date >= range.from && r.date <= range.to;
+  const factsOf = (a: gstAdvances.AdvanceForReturn, r: { date: string } & Totals): GstDriftFacts => ({ date: r.date, gstin: null, placeOfSupply: a.placeOfSupply, taxable: r.taxable, igst: r.igst, cgst: r.cgst, sgst: r.sgst, cess: r.cess });
+  const advanceDocs = advances.flatMap((a) => [
+    ...(inRange(a) ? [toDoc('gst_advance', a.id, a.receiptNumber, factsOf(a, a))] : []),
+    ...a.uses.filter(inRange).map((u) => toDoc('gst_advance_use', u.id, u.invoiceNumber, factsOf(a, u))),
+  ]);
+  const own = docs
     .filter((d) => d.status === 'posted')
     .map((d) => {
       const t = sum(d.lines.map((l) => ({ taxable: l.taxableAmount, igst: l.igst, cgst: l.cgst, sgst: l.sgst, cess: l.cess })));
       const doc = toDoc(d.docType, d.id, d.number, { date: d.date, gstin: d.customerGstin, placeOfSupply: d.placeOfSupply, ...t });
       return d.shop ? { ...doc, viaShop: true } : doc;
     });
+  return [...own, ...advanceDocs];
 }
 
 async function inwardDocs(ctx: GstCtx, range: { from: string; to: string }): Promise<SnapshotDoc[]> {

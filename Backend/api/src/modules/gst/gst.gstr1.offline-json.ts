@@ -1,4 +1,4 @@
-import type { Gstr1DocRow, Gstr1Item } from '@books/shared';
+import type { Gstr1AdvanceRow, Gstr1DocRow, Gstr1Item } from '@books/shared';
 import { Decimal } from 'decimal.js';
 
 import type { Gstr1Working } from './gst.gstr1.compute.js';
@@ -149,6 +149,17 @@ export function toOfflineJson(working: Gstr1Working, options: OfflineJsonOptions
   if (rows.nil.length > 0) {
     out.nil = { inv: rows.nil.map((r) => ({ sply_ty: r.supplyType, nil_amt: money(r.nilRated), expt_amt: money(r.exempt), ngsup_amt: money(r.nonGst) })) };
   }
+
+  // Table 11A and 11B. `ad_amt` leaves the tax out; a state's own supply carries the two halves, any other the whole.
+  const advanceItem = (r: Gstr1AdvanceRow): Json => ({
+    rt: rate(r.rate),
+    ad_amt: money(r.taxable),
+    ...(r.supplyType === 'INTER' ? { iamt: money(r.igst) } : { camt: money(r.cgst), samt: money(r.sgst) }),
+    csamt: money(r.cess),
+  });
+  const advanceTable = (list: Gstr1AdvanceRow[]): Json => groupBy(list, (r) => `${r.placeOfSupply}|${r.supplyType}`).map(([, of]) => ({ pos: of[0]!.placeOfSupply, sply_ty: of[0]!.supplyType, itms: of.map(advanceItem) }));
+  if (rows.at.length > 0) out.at = advanceTable(rows.at);
+  if (rows.atadj.length > 0) out.txpd = advanceTable(rows.atadj);
 
   if (rows.hsn.length > 0) {
     const hsnRow = (r: Gstr1Working['rows']['hsn'][number], n: number): Json => ({

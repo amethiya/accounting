@@ -91,6 +91,7 @@ const loadGst = () => import('../../pages/gst/index.js');
 const loadGstGstr1 = () => import('../../pages/gst-gstr1/index.js');
 const loadGstGstr3b = () => import('../../pages/gst-gstr3b/index.js');
 const loadGstGstr2b = () => import('../../pages/gst-gstr2b/index.js');
+const loadGstAdvances = () => import('../../pages/gst-advances/index.js');
 const loadGstHsnSummary = () => import('../../pages/gst-hsn-summary/index.js');
 const loadSettingsBilling = () => import('../../pages/settings-billing/index.js');
 const loadSettingsRefer = () => import('../../pages/settings-refer/index.js');
@@ -365,6 +366,7 @@ const GstSettingsPage = page(loadGst, 'GstSettingsPage');
 const Gstr1Page = page(loadGstGstr1, 'Gstr1Page');
 const Gstr2bPage = page(loadGstGstr2b, 'Gstr2bPage');
 const Gstr3bPage = page(loadGstGstr3b, 'Gstr3bPage');
+const GstAdvancesPage = page(loadGstAdvances, 'GstAdvancesPage');
 const HsnSummaryPage = page(loadGstHsnSummary, 'HsnSummaryPage');
 const SettingsCompanyPage = page(loadSettingsCompany, 'SettingsCompanyPage');
 const SettingsRolesPage = page(loadSettingsRoles, 'SettingsRolesPage');
@@ -1307,6 +1309,14 @@ const router = createBrowserRouter([
         element: (
           <RequirePermission permission="gst.view">
             <Gstr2bPage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'gst/advances',
+        element: (
+          <RequirePermission permission="gst.view">
+            <GstAdvancesPage />
           </RequirePermission>
         ),
       },

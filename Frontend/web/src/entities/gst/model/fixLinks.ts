@@ -22,6 +22,9 @@ function sampleLink(sample: ReadinessSample): string | null {
       return '/gst/settings#units';
     case 'item':
       return sample.id ? `/inventory/items?panel=${sample.id}` : '/inventory/items';
+    case 'voucher':
+    case 'advance':
+      return '/gst/advances';
     case 'shop':
       return '/online-sales';
     default:
@@ -37,6 +40,7 @@ export function readinessFixes(check: ReadinessCheck, period: string): Readiness
   }
   if (check.code === 'unit_unmapped') return [{ key: 'units', to: '/gst/settings#units', label: null }];
   if (check.code === 'unclassified_zero_rate') return [{ key: 'zero', to: '/gst/settings#zero-rates', label: null }];
+  if (check.code === 'advances_not_reported' || check.code === 'advance_not_used') return [{ key: 'advances', to: '/gst/advances', label: null }];
   if (check.code === 'company_not_registered') return [{ key: 'company', to: '/settings/company', label: null }];
   const out: ReadinessFix[] = [];
   const seen = new Set<string>();

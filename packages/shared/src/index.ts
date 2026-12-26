@@ -31,6 +31,7 @@ export * from './loans/index.js';
 export * from './small-suppliers/index.js';
 export * from './notices/index.js';
 export * from './cash-plan/index.js';
+export * from './gst-advances/index.js';
 export * from './gst/index.js';
 export * from './health.js';
 export * from './imports/index.js';

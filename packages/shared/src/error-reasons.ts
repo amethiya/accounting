@@ -809,6 +809,11 @@ export const ERROR_REASONS = [
   // Loans
   'LOAN_PAYMENT_TOO_LARGE',
   'LOAN_REPAYMENT_NOT_LATEST',
+  // GST on advances
+  'GST_ADVANCE_TOO_LARGE',
+  'GST_ADVANCE_IN_USE',
+  'GST_ADVANCE_RECEIPT_LINKED',
+  'GST_ADVANCE_INVOICE_LINKED',
   // Tax notices
   'NOTICE_FILES_FULL',
   // Sales leads
@@ -1159,6 +1164,7 @@ export interface ReasonsWithParams {
   BILLING_INVOICE_STATE_INVALID: { status: string };
   NOTICE_FILES_FULL: { max: number };
   LOAN_PAYMENT_TOO_LARGE: { outstanding: string };
+  GST_ADVANCE_TOO_LARGE: { max: string };
   PAYROLL_MONTH_EXISTS: { month: string };
   PAYROLL_NET_NEGATIVE: { name: string };
   PAYROLL_MONTH_CLOSED: { month: string };

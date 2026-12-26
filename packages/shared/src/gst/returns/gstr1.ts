@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { readinessCheckSummary } from './readiness.js';
 
 /** T-1902: the GSTR-1 working contracts. Every money and quantity value is a decimal string. */
-export const GSTR1_SECTIONS = ['b2b', 'b2cl', 'b2cs', 'cdnr', 'cdnur', 'exp', 'nil', 'hsn', 'docs', 'eco'] as const;
+export const GSTR1_SECTIONS = ['b2b', 'b2cl', 'b2cs', 'cdnr', 'cdnur', 'exp', 'nil', 'at', 'atadj', 'hsn', 'docs', 'eco'] as const;
 export const gstr1Section = z.enum(GSTR1_SECTIONS);
 export type Gstr1Section = z.infer<typeof gstr1Section>;
 
@@ -32,7 +32,7 @@ export const gstr1SummaryView = z.object({
   range: z.object({ from: z.string(), to: z.string() }),
   company: z.object({ gstin: z.string(), legalName: z.string(), stateCode: z.string() }),
   sections: z.array(gstr1SectionTotals),
-  /** Net outward tax: B2B + B2CL + B2CS + EXP minus the credit notes in CDNR and CDNUR (B2CS is already net). */
+  /** Net outward tax: B2B + B2CL + B2CS + EXP + advances received, minus the credit notes and the advances now invoiced (B2CS is already net). */
   totals: z.object({ taxable: money, igst: money, cgst: money, sgst: money, cess: money }),
   checks: z.array(readinessCheckSummary),
   rulesUsed: z.object({
@@ -119,6 +119,13 @@ export const gstr1DocsRow = z.object({
 export type Gstr1DocsRow = z.infer<typeof gstr1DocsRow>;
 
 /**
+ * T-6704, Table 11: money received before the invoice (`at`, 11A) and earlier advances now covered by an invoice (`atadj`,
+ * 11B), one row per place of supply and rate. `taxable` is the advance without its tax.
+ */
+export const gstr1AdvanceRow = gstr1B2csRow;
+export type Gstr1AdvanceRow = Gstr1B2csRow;
+
+/**
  * Table 14(a): what was sold through each online shop that collects tax at source, net of returns. The same sales are also
  * in Tables 4 to 10, so this section is never added to the return's totals.
  */
@@ -157,6 +164,8 @@ export const gstr1SectionResponse = z.discriminatedUnion('section', [
   sectionResponse('cdnur', gstr1DocRow),
   sectionResponse('exp', gstr1DocRow),
   sectionResponse('nil', gstr1NilRow),
+  sectionResponse('at', gstr1AdvanceRow),
+  sectionResponse('atadj', gstr1AdvanceRow),
   sectionResponse('hsn', gstr1HsnRow),
   sectionResponse('docs', gstr1DocsRow),
   sectionResponse('eco', gstr1EcoRow),

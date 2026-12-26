@@ -84,7 +84,9 @@ export function computeChecks(source: GstSource, working: Gstr1Working): Readine
   const pending = new Bucket();
   for (let i = 0; i < source.unposted; i += 1) pending.keys.add(String(i));
   const advances = new Bucket();
-  advances.keys.add('table-11');
+  for (const r of source.advanceIssues.unreported) advances.add(r.id, { kind: 'voucher', id: r.id, label: r.label, date: r.date, detail: r.party });
+  const advanceNotUsed = new Bucket();
+  for (const a of source.advanceIssues.toUse) advanceNotUsed.add(a.id, { kind: 'advance', id: a.id, label: a.label, date: a.date, detail: a.party });
 
   const all: ReadinessCheck[] = [
     toCheck('hsn_missing', hsnMissing),
@@ -95,6 +97,7 @@ export function computeChecks(source: GstSource, working: Gstr1Working): Readine
     toCheck('unit_unmapped', unitUnmapped),
     toCheck('unclassified_zero_rate', unclassified),
     toCheck('late_credit_note', late),
+    toCheck('advance_not_used', advanceNotUsed),
     toCheck('shop_number_missing', shopNumber),
     toCheck('pending_documents', pending),
     toCheck('pos_other_territory', otherTerritory),

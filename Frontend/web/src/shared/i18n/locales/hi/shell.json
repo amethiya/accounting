@@ -164,7 +164,8 @@
       "batches": "बैच और सीरियल नंबर",
       "jobWork": "जॉब वर्क",
       "importDocuments": "Excel से बिक्री और खरीद",
-      "onlineSales": "ऑनलाइन दुकान की बिक्री"
+      "onlineSales": "ऑनलाइन दुकान की बिक्री",
+      "gstAdvances": "एडवांस"
     },
     "followUpsDue_one": "{{count}} फॉलो-अप देय",
     "followUpsDue_other": "{{count}} फॉलो-अप देय",

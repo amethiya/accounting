@@ -475,6 +475,11 @@ export const AUDIT_ACTIONS = {
   // Interest on late payments - entity `late_interest_term`.
   LATE_INTEREST_TERM_SAVED: 'late_interest.term_saved',
   LATE_INTEREST_TERM_REMOVED: 'late_interest.term_removed',
+  // GST on advances - entity `gst_advance`.
+  GST_ADVANCE_RECORDED: 'gst.advance_recorded',
+  GST_ADVANCE_ADJUSTED: 'gst.advance_adjusted',
+  GST_ADVANCE_ADJUSTMENT_UNDONE: 'gst.advance_adjustment_undone',
+  GST_ADVANCE_CANCELLED: 'gst.advance_cancelled',
   // Cash plan - entities `cash_plan_item`, `cash_plan_settings`.
   CASH_PLAN_ITEM_SAVED: 'cash_plan.item_saved',
   CASH_PLAN_ITEM_REMOVED: 'cash_plan.item_removed',

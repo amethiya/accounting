@@ -221,6 +221,31 @@ export const gstEntries: FeatureEntry[] = [
     },
   }),
   webEntry({
+    id: 'web.gst.advances',
+    category: 'gst',
+    route: '/gst/advances',
+    allOf: GV,
+    related: ['web.gst.gstr1', 'web.gst.home'],
+    en: {
+      title: 'GST on advances',
+      description: 'Record GST on money a customer paid before the invoice, and take it back when the invoice is made.',
+      synonyms: ['GST on advance received', 'advance receipt GST', 'tax on advance payment', 'GSTR-1 table 11', 'adjust advance on invoice', 'receipt before invoice'],
+      guide: {
+        steps: ['Record the money received as a receipt, as usual.', 'Open GST, then Advances.', 'Next to the receipt, choose Record GST and pick the rate and the state.', 'When the invoice is ready, choose Use on invoice.'],
+        tips: ['This is for services. Money received in advance for goods has no GST until the invoice.', 'If the invoice is in the same month, you can skip this.'],
+      },
+    },
+    hi: {
+      title: 'एडवांस पर GST',
+      description: 'ग्राहक ने इनवॉइस से पहले जो पैसा दिया उस पर GST दर्ज करें, और इनवॉइस बनने पर उसे वापस लें।',
+      synonyms: ['एडवांस पर जीएसटी', 'एडवांस रसीद जीएसटी', 'advance par GST'],
+      guide: {
+        steps: ['मिले पैसे की रसीद हमेशा की तरह दर्ज करें।', 'GST खोलें, फिर एडवांस।', 'रसीद के आगे “GST दर्ज करें” चुनें और दर व राज्य चुनें।', 'इनवॉइस तैयार होने पर “इनवॉइस में लगाएँ” चुनें।'],
+        tips: ['यह सेवाओं के लिए है। माल के एडवांस पर इनवॉइस तक GST नहीं लगता।', 'इनवॉइस उसी महीने का हो तो यह छोड़ सकते हैं।'],
+      },
+    },
+  }),
+  webEntry({
     id: 'web.gst.hsn_summary',
     category: 'gst',
     route: '/gst/hsn-summary',

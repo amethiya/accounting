@@ -1537,6 +1537,11 @@ export const ERROR_CATALOG = {
   // Loans
   LOAN_PAYMENT_TOO_LARGE: { code: C.CONFLICT, status: 409, en: "Only {{outstanding}} is left to pay on this loan." },
   LOAN_REPAYMENT_NOT_LATEST: { code: C.CONFLICT, status: 409, en: "Only the latest repayment can be undone, and not after the interest rate was changed." },
+  // GST on advances
+  GST_ADVANCE_TOO_LARGE: { code: C.CONFLICT, status: 409, en: "You can use up to {{max}} here." },
+  GST_ADVANCE_IN_USE: { code: C.CONFLICT, status: 409, en: "This advance is already used on an invoice. Undo that first." },
+  GST_ADVANCE_RECEIPT_LINKED: { code: C.CONFLICT, status: 409, en: "GST on this advance is recorded. Cancel it under GST, Advances first." },
+  GST_ADVANCE_INVOICE_LINKED: { code: C.CONFLICT, status: 409, en: "An advance is used on this invoice. Undo that under GST, Advances first." },
   // Tax notices
   NOTICE_FILES_FULL: { code: C.CONFLICT, status: 409, en: "A notice can hold up to {{max}} papers. Remove one first." },
   // Sales leads

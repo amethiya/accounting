@@ -48,7 +48,7 @@ function matches(section: Gstr1Section, row: Record<string, unknown>, needle: st
       ? ['hsn', 'description']
       : section === 'docs'
         ? ['seriesKey', 'from', 'to']
-        : section === 'b2cs'
+        : section === 'b2cs' || section === 'at' || section === 'atadj'
           ? ['placeOfSupply']
           : section === 'nil'
             ? ['supplyType']

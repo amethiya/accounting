@@ -52,6 +52,8 @@ export const LEDGER_DEFAULT_KEYS = [
   { key: 'tds_interest', groupKey: 'indirect_expenses', name: 'Interest and Late Fees on TDS/TCS' },
   // T-5502: tax customers held back before paying us, claimed in the company's own return. T-5503: small balances written off.
   { key: 'tds_receivable', groupKey: 'loans_advances_asset', name: 'TDS Receivable', onDemand: true },
+  // T-6704: GST paid on money received before the invoice, until the invoice takes it over.
+  { key: 'gst_on_advances', groupKey: 'loans_advances_asset', name: 'GST on Advances Received', onDemand: true },
   { key: 'discount_allowed', groupKey: 'indirect_expenses', name: 'Discount Allowed', onDemand: true },
   { key: 'discount_received', groupKey: 'indirect_income', name: 'Discount Received', onDemand: true },
   // Payroll
