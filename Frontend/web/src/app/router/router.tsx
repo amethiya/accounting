@@ -237,6 +237,9 @@ const DayBookPage = page(loadAccounting, 'DayBookPage');
 const AccountingLedgersPage = page(loadAccounting, 'LedgersPage');
 const LedgerStatementPage = page(loadAccounting, 'LedgerStatementPage');
 const TrialBalancePage = page(loadAccounting, 'TrialBalancePage');
+const MemoEntryPage = page(loadAccounting, 'MemoEntryPage');
+const MemoPage = page(loadAccounting, 'MemoPage');
+const MemosPage = page(loadAccounting, 'MemosPage');
 const VoucherEntryPage = page(loadAccounting, 'VoucherEntryPage');
 const VoucherPage = page(loadAccounting, 'VoucherPage');
 const VouchersPage = page(loadAccounting, 'VouchersPage');
@@ -738,10 +741,28 @@ const router = createBrowserRouter([
                   </RequirePermission>
                 ),
               },
+              { path: 'memos', element: <MemosPage /> },
               { path: 'year-end', element: <YearEndListPage /> },
               { path: 'year-end/:fyId', element: <YearEndPage /> },
               { path: 'settings', element: <AccountingSettingsPage /> },
             ],
+          },
+          {
+            path: 'memos/new',
+            element: (
+              <RequirePermission permission="accounting.create">
+                <MemoEntryPage />
+              </RequirePermission>
+            ),
+          },
+          { path: 'memos/:id', element: <MemoPage /> },
+          {
+            path: 'memos/:id/edit',
+            element: (
+              <RequirePermission permission="accounting.edit">
+                <MemoEntryPage />
+              </RequirePermission>
+            ),
           },
           {
             path: 'vouchers/new',

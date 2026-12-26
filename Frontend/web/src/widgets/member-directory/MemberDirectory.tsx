@@ -4,6 +4,7 @@ import type { ColumnDef } from '@tanstack/react-table';
 import { HelpCircle, Plus } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
+import { SignInHistory } from './SignInHistory.js';
 import {
   InvitationStatusBadge,
   MemberAvatar,
@@ -35,6 +36,7 @@ import {
   EmptyState,
   rowChangedClass,
   rowSettledClass,
+  ScrollTarget,
   SectionCard,
   Select,
   StatusChip,
@@ -386,6 +388,10 @@ export function MemberDirectory({ scope, scopeName }: MemberDirectoryProps) {
           }
         />
       </SectionCard>
+
+      <ScrollTarget name="sign-ins">
+        <SignInHistory scope={scope} />
+      </ScrollTarget>
 
       {inviteOpen ? <InviteMemberDialog open={inviteOpen} onOpenChange={setInviteOpen} scope={scope} /> : null}
       {dialog?.kind === 'roles' ? (

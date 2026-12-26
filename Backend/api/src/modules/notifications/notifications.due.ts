@@ -5,6 +5,8 @@ import { addDays } from './notifications.dates.js';
 import { monthDrafts, requestDraft, signOffDrafts } from './notifications.events.js';
 import * as recipients from './notifications.recipients.js';
 import type { AlertDraft } from './notifications.types.js';
+import * as memos from '../accounting/accounting.memos.service.js';
+import * as cheques from '../banking/banking.cheques.service.js';
 import * as cashPlan from '../cash-plan/cash-plan.service.js';
 import * as requestsService from '../client-requests/client-requests.service.js';
 import { isReminderDay, monthsOf } from '../customer-portal/customer-portal.months.service.js';
@@ -116,13 +118,15 @@ export async function companyDueAlerts(client: PoolClient, companyId: string, to
   const system = { client, companyId, actor: { userId: '' } };
   const lastDays = await smallSuppliers.lastDays(system, today, from, addDays(today, SMALL_SUPPLIER_LEAD_DAYS));
   const replies = await notices.dueBetween(system, from, addDays(today, Math.max(...NOTICE_LEAD_DAYS)));
+  const chequeDays = await cheques.waitingCheques(client, companyId, from, tomorrow);
+  const memosDue = await memos.remindersBetween(system, from, today);
   // No one is asking, so the plan is worked out with no permissions at all: it only reads.
   const lowOn = await cashPlan.firstLowDay({ ...system, via: { scopeType: 'company', scopeId: companyId }, permissions: new Set() });
   const signOff = await signOffs.dailyCheck(client, companyId);
   const toSignOff = signOff.waiting.filter((r) => r.dueOn !== null && isReminderDay(r.dueOn, today));
   const openMonths = (await monthsOf(client, companyId, today)).filter((m) => m.state !== 'complete' && isReminderDay(m.dueOn, today));
   await tenancyService.openJobPlatformSession(client);
-  const found = [requests, calls, toPay, late, returns, lastDays, replies, signOff.outdated, toSignOff, openMonths];
+  const found = [requests, calls, toPay, late, returns, lastDays, replies, signOff.outdated, toSignOff, openMonths, chequeDays, memosDue];
   if (found.every((list) => list.length === 0) && lowOn === null) return [];
 
   const people = await tenancyService.listCompanyPeople(client, companyId);
@@ -222,6 +226,13 @@ export async function companyDueAlerts(client: PoolClient, companyId: string, to
       { to: 'notice', companyId, noticeId: n.id },
       `notice:${n.id}:${n.replyBy}:${stage}`,
     );
+  }
+  for (const c of chequeDays) {
+    const kind = c.received ? 'cheques_to_deposit' : 'cheques_to_clear';
+    tell(recipients.workersOn(people, 'banking.view', 'banking.create'), kind, null, { count: c.count, dueOn: c.date }, { to: 'cheques', companyId }, `${kind}:${companyId}:${c.date}`);
+  }
+  for (const m of memosDue) {
+    tell(recipients.workersOn(people, 'accounting.view', 'accounting.create'), 'memo_due', m.id, { ref: m.code, dueOn: m.remindOn }, { to: 'memo', companyId, memoId: m.id }, `memo:${m.id}:${m.remindOn}`);
   }
   if (lowOn !== null) tell(recipients.workersOn(people, 'banking.view', 'banking.share'), 'cash_low', null, { dueOn: lowOn }, { to: 'cashPlan', companyId }, `cash-low:${companyId}:${weekOf(today)}`);
   return drafts;

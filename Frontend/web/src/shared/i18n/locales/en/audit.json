@@ -219,7 +219,9 @@
     "stock_lot": "Batch or serial number",
     "item": "Item",
     "job_order": "Job",
-    "online_shop": "Online shop"
+    "online_shop": "Online shop",
+    "memo_entry": "Memo entry",
+    "audit_lock": "Auditor’s lock"
   },
   "action": {
     "auth_login": "Signed in",
@@ -397,7 +399,14 @@
     "job_work_step_undone": "Job work step undone",
     "online_sales_shop_created": "Online shop added",
     "online_sales_shop_updated": "Online shop changed",
-    "gst_draft_bills_made": "Draft bills made from GSTR-2B"
+    "gst_draft_bills_made": "Draft bills made from GSTR-2B",
+    "accounting_memo_saved": "Memo entry saved",
+    "accounting_memo_converted": "Memo entry put in the books",
+    "accounting_memo_cancelled": "Memo entry cancelled",
+    "accounting_audit_password_set": "Audit password set",
+    "accounting_audit_password_reset": "Audit password removed by support",
+    "accounting_audit_locked": "Closed by the auditor",
+    "accounting_audit_unlocked": "Opened with the audit password"
   },
   "field": {
     "gstin": "GSTIN",

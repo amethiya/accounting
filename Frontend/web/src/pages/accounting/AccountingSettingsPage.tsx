@@ -1,4 +1,5 @@
 import { useAccountingSettings, useFinancialYears } from '../../entities/accounting-book/index.js';
+import { AuditLockControl } from '../../features/audit-lock/index.js';
 import { BooksStartForm } from '../../features/set-books-start/index.js';
 import { PeriodLockControl } from '../../features/set-period-lock/index.js';
 import { useAccountingTranslation } from '../../shared/i18n/index.js';
@@ -6,6 +7,7 @@ import { formatDate } from '../../shared/lib/dates.js';
 import {
   FadeIn,
   ReportErrorState,
+  ScrollTarget,
   SectionCard,
   Skeleton,
   StatusChip,
@@ -86,6 +88,12 @@ export function AccountingSettingsPage() {
           <SectionCard title={t('accounting:settings.lock.title')} description={t('accounting:settings.lock.description')}>
             <PeriodLockControl settings={data} />
           </SectionCard>
+
+          <ScrollTarget name="audit-lock">
+            <SectionCard title={t('accounting:auditLock.title')} description={t('accounting:auditLock.description')}>
+              <AuditLockControl />
+            </SectionCard>
+          </ScrollTarget>
         </FadeIn>
       )}
     </div>

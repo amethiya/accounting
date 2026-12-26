@@ -57,6 +57,8 @@ function actorContext(meta: RequestMeta): { ip?: string | null; requestId?: stri
   return { ip: meta.ipAddress, ...(meta.requestId !== undefined ? { requestId: meta.requestId } : {}) };
 }
 
+const deviceOf = (meta: RequestMeta): string | null => (meta.client === 'phone' ? 'Phone app' : deriveDeviceLabel(meta.userAgent));
+
 function invalidCredentials(): AppError {
   // Deliberately identical for "no such user" and "wrong password" — do not
   // let a caller enumerate which part failed.
@@ -122,7 +124,7 @@ async function verifyCredentials(user: repo.UserRow, password: string, mfaCode: 
 
   if (!(await repo.reservePasswordAttempt(user.id, MAX_FAILED_LOGIN_ATTEMPTS, LOCKOUT_SECONDS))) {
     await recordAudit(
-      authAuditEvent(AUDIT_ACTIONS.LOGIN_FAILED, { entityType: 'user', entityId: user.id, summary: { reason: 'locked' } }),
+      authAuditEvent(AUDIT_ACTIONS.LOGIN_FAILED, { entityType: 'user', entityId: user.id, summary: { reason: 'locked', device: deviceOf(meta) } }),
       buildActor(actorContext(meta), user.id),
     );
     throw new AppError('AUTH_ACCOUNT_LOCKED');
@@ -131,7 +133,7 @@ async function verifyCredentials(user: repo.UserRow, password: string, mfaCode: 
   const passwordOk = await verifyPassword(user.passwordHash, password);
   if (!passwordOk) {
     await recordAudit(
-      authAuditEvent(AUDIT_ACTIONS.LOGIN_FAILED, { entityType: 'user', entityId: user.id, summary: { reason: 'bad_password' } }),
+      authAuditEvent(AUDIT_ACTIONS.LOGIN_FAILED, { entityType: 'user', entityId: user.id, summary: { reason: 'bad_password', device: deviceOf(meta) } }),
       buildActor(actorContext(meta), user.id),
     );
     throw invalidCredentials();
@@ -145,7 +147,7 @@ async function verifyCredentials(user: repo.UserRow, password: string, mfaCode: 
     const mfaOk = await verifyMfaCode(user.id, user.mfaSecret, mfaCode);
     if (!mfaOk) {
       await recordAudit(
-        authAuditEvent(AUDIT_ACTIONS.LOGIN_FAILED, { entityType: 'user', entityId: user.id, summary: { reason: 'bad_mfa' } }),
+        authAuditEvent(AUDIT_ACTIONS.LOGIN_FAILED, { entityType: 'user', entityId: user.id, summary: { reason: 'bad_mfa', device: deviceOf(meta) } }),
         buildActor(actorContext(meta), user.id),
       );
       // The password was right, so say which of the two is wrong.
@@ -229,7 +231,7 @@ export async function startSession(
 ): Promise<StartedSession> {
   const refreshToken = generateRefreshToken();
   const sessionKind = meta.client ?? 'web';
-  const deviceLabel = sessionKind === 'phone' ? 'Phone app' : deriveDeviceLabel(meta.userAgent);
+  const deviceLabel = deviceOf(meta);
   const { newSessionId, supersededIds } = await repo.createSessionSuperseding(
     {
       userId: user.id,
@@ -738,6 +740,9 @@ export async function listSessions(userId: string, actorTenancy: TenancyContext)
     lastSeenAt: row.lastSeenAt,
   }));
 }
+
+/** T-6507: the sign-ins of the people named, each between the moments given. The caller decides who may be named. */
+export const listSignIns = repo.listSignIns;
 
 export async function adminRevokeSession(
   userId: string,

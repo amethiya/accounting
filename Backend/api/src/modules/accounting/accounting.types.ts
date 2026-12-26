@@ -62,7 +62,12 @@ export interface PostOptions {
 
 export interface AccountingSettings {
   booksStartDate: string;
+  /** The day up to which nothing can change: the later of the period lock and the auditor's. */
   lockedThrough: string | null;
+  /** The period lock alone, as shown and moved in Settings. */
+  periodLock: string | null;
+  /** T-6506: what the auditor closed. */
+  auditedThrough: string | null;
 }
 
 export interface FinancialYear {

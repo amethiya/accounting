@@ -853,7 +853,14 @@
     "ENTRY_STOCK_SHORT": "There is not enough stock of {{item}}: it would go to {{quantity}}. Your company does not allow stock below zero here.",
     "ENTRY_CREDIT_LIMIT": "This takes the customer over their credit limit of {{limit}}: they owe {{outstanding}} and this is {{total}} more.",
     "ENTRY_CUSTOMER_OVERDUE": "This customer has overdue invoices: {{count}}, for {{amount}} in all, the oldest due on {{since}}.",
-    "ENTRY_PRICE_CHANGED": "The rate on line {{lineNo}} is not the rate set on the item."
+    "ENTRY_PRICE_CHANGED": "The rate on line {{lineNo}} is not the rate set on the item.",
+    "ACCOUNTING_AUDIT_LOCKED": "The auditor has closed the books through {{lockedThrough}}. The audit password is needed to open them.",
+    "ACCOUNTING_AUDIT_LOCKED_LEDGER": "The auditor has closed the ledger {{ledger}} for this date. The audit password is needed to open it.",
+    "ACCOUNTING_AUDIT_LOCKED_VOUCHER": "The auditor has closed this voucher. The audit password is needed to open it.",
+    "ACCOUNTING_AUDIT_PASSWORD_MISSING": "Set an audit password first.",
+    "ACCOUNTING_AUDIT_PASSWORD_WRONG": "The audit password is not correct.",
+    "ACCOUNTING_AUDIT_PASSWORD_BLOCKED": "Too many wrong passwords. Try again in {{minutes}} minutes.",
+    "ACCOUNTING_AUDIT_VOUCHER_NOT_POSTED": "Only a posted voucher can be marked as audited."
   },
   "param": {
     "linkedKind": {

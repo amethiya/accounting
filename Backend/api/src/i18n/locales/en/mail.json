@@ -106,7 +106,12 @@
       "sign_off_due": "Still waiting for your approval: {{figures}}",
       "sign_off_approved": "Approved by your customer: {{figures}}",
       "sign_off_changes": "Your customer asks for changes: {{figures}}",
-      "sign_off_outdated": "The figures changed, so the approval no longer counts: {{figures}}"
+      "sign_off_outdated": "The figures changed, so the approval no longer counts: {{figures}}",
+      "cheques_to_deposit_one": "{{count}} cheque you received can be deposited on {{dueOn}}",
+      "cheques_to_deposit_other": "{{count}} cheques you received can be deposited on {{dueOn}}",
+      "cheques_to_clear_one": "{{count}} cheque you gave is dated {{dueOn}}: keep money in the bank",
+      "cheques_to_clear_other": "{{count}} cheques you gave are dated {{dueOn}}: keep money in the bank",
+      "memo_due": "Reminder for memo entry {{ref}}, set for {{dueOn}}"
     },
     "paper": {
       "sales_bill": "Sales bills",

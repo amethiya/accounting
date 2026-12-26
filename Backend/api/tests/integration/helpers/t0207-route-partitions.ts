@@ -181,7 +181,7 @@ const under = (r: EnumeratedRoute, ...bases: string[]): boolean => bases.some((b
 export const isOwnAccountRoute = (r: EnumeratedRoute): boolean => !isBillingRoute(r) && under(r, '/me');
 /** `rbac-matrix-company-people.test.ts`: one company's profile, logo, people, invitations and who has access. */
 export const isCompanyPeopleRoute = (r: EnumeratedRoute): boolean =>
-  under(r, '/companies/:id/profile', '/companies/:id/logo', '/companies/:id/access', '/companies/:id/members', '/companies/:id/assignable-roles', '/companies/:id/invitations');
+  under(r, '/companies/:id/profile', '/companies/:id/logo', '/companies/:id/access', '/companies/:id/members', '/companies/:id/sign-ins', '/companies/:id/assignable-roles', '/companies/:id/invitations');
 /** `rbac-matrix-firm-people.test.ts`: an accounting firm's clients, people and invitations. */
 export const isFirmPeopleRoute = (r: EnumeratedRoute): boolean =>
   !isPartnerOnboardingRoute(r) && under(r, '/ca-firms/:firmId/clients', '/ca-firms/:firmId/members', '/ca-firms/:firmId/assignable-roles', '/ca-firms/:firmId/invitations');

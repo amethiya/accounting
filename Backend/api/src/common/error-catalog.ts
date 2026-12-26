@@ -740,6 +740,41 @@ export const ERROR_CATALOG = {
     status: 409,
     en: 'The books are locked through {{lockedThrough}}.',
   },
+  ACCOUNTING_AUDIT_LOCKED: {
+    code: C.PERIOD_LOCKED,
+    status: 409,
+    en: 'The auditor has closed the books through {{lockedThrough}}. The audit password is needed to open them.',
+  },
+  ACCOUNTING_AUDIT_LOCKED_LEDGER: {
+    code: C.PERIOD_LOCKED,
+    status: 409,
+    en: 'The auditor has closed the ledger {{ledger}} for this date. The audit password is needed to open it.',
+  },
+  ACCOUNTING_AUDIT_LOCKED_VOUCHER: {
+    code: C.PERIOD_LOCKED,
+    status: 409,
+    en: 'The auditor has closed this voucher. The audit password is needed to open it.',
+  },
+  ACCOUNTING_AUDIT_PASSWORD_MISSING: {
+    code: C.CONFLICT,
+    status: 409,
+    en: 'Set an audit password first.',
+  },
+  ACCOUNTING_AUDIT_PASSWORD_WRONG: {
+    code: C.VALIDATION_FAILED,
+    status: 422,
+    en: 'The audit password is not correct.',
+  },
+  ACCOUNTING_AUDIT_PASSWORD_BLOCKED: {
+    code: C.RATE_LIMITED,
+    status: 429,
+    en: 'Too many wrong passwords. Try again in {{minutes}} minutes.',
+  },
+  ACCOUNTING_AUDIT_VOUCHER_NOT_POSTED: {
+    code: C.CONFLICT,
+    status: 409,
+    en: 'Only a posted voucher can be marked as audited.',
+  },
   ACCOUNTING_BEFORE_BOOKS_START: {
     code: C.VALIDATION_FAILED,
     status: 422,

@@ -81,6 +81,8 @@ export interface VoucherEntryProps {
   companyId?: string | undefined;
   /** Create mode only: starting values from another screen (T-4214), instead of a blank entry. */
   prefill?: JournalPrefill | undefined;
+  /** Create mode only: the entry is a memo (T-6504). It is handed to the page and never becomes a voucher here. */
+  onSaveMemo?: ((body: BuiltEntry['body']) => Promise<void>) | undefined;
 }
 
 const COLUMN_BY_SUFFIX: CellColumn[] = ['ledger', 'debit', 'credit', 'narration'];
@@ -111,7 +113,7 @@ function ruleText(rule: string): string | null {
  * save a draft; only `accounting.approve` holders see "Save and post" (behind a confirmation).
  * Editing a posted voucher asks for a reason. Server problems land on the grid cell they name.
  */
-function VoucherEntryForm({ mode, type, onTypeChange, voucher, onDone, onCancel, onReload, role = 'author', companyId, prefill }: VoucherEntryProps) {
+function VoucherEntryForm({ mode, type, onTypeChange, voucher, onDone, onCancel, onReload, role = 'author', companyId, prefill, onSaveMemo }: VoucherEntryProps) {
   const reviewer = role === 'reviewer';
   const rules = useEntryRules('manual_voucher', !reviewer);
   const { t } = useReviewTranslation();
@@ -132,7 +134,9 @@ function VoucherEntryForm({ mode, type, onTypeChange, voucher, onDone, onCancel,
   // Under review (no edit mode) the form is read-only; while the answer loads it stays editable and the server decides.
   const reviewAllowsEdit = !editingDraft || caps === undefined || caps.editMode !== null;
   const intent =
-    mode === 'create'
+    onSaveMemo
+      ? 'draft'
+      : mode === 'create'
       ? newIntent
       : !editingDraft || !caps
         ? 'draft'
@@ -145,7 +149,7 @@ function VoucherEntryForm({ mode, type, onTypeChange, voucher, onDone, onCancel,
   const draftAllowed = reviewer
     ? mode === 'edit' && voucher?.status === 'draft'
     : mode === 'create'
-      ? canCreate
+      ? canCreate || (Boolean(onSaveMemo) && canEdit)
       : voucher?.status === 'draft' && canEdit && reviewAllowsEdit;
   const postAllowed = !reviewer && draftAllowed && canApprove && intent === 'post';
   const submitAllowed = !reviewer && draftAllowed && intent === 'submit';
@@ -322,7 +326,9 @@ function VoucherEntryForm({ mode, type, onTypeChange, voucher, onDone, onCancel,
     if (!built) return;
     setBusy(true);
     try {
-      if (mode === 'create') {
+      if (onSaveMemo) {
+        await onSaveMemo(built.body);
+      } else if (mode === 'create') {
         const result = await create.mutateAsync({ ...built.body, type: type as 'journal', post: false });
         onDone(result, 'draft');
       } else if (voucher) {
@@ -628,7 +634,7 @@ function VoucherEntryForm({ mode, type, onTypeChange, voucher, onDone, onCancel,
                   {draftAllowed ? (
                     <SaveTip action="draft">
 <Button type="button" variant={postAllowed || submitAllowed ? 'outline' : 'primary'} loading={busy && !postOpen} disabled={!canSubmit} onClick={() => void saveDraft()}>
-                      {reviewer ? t('review:reviewScreen.edit.save') : t('accounting:entry.action.saveDraft')}
+                      {onSaveMemo ? t('accounting:memo.save') : reviewer ? t('review:reviewScreen.edit.save') : t('accounting:entry.action.saveDraft')}
                     </Button>
 </SaveTip>
                   ) : null}

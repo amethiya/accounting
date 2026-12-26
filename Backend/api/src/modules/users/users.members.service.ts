@@ -161,6 +161,9 @@ async function loadMembers(client: PoolClient, scope: MemberScope, actorUserId: 
   return views;
 }
 
+/** Everyone who is or was a member here. */
+export const listEveryone = (client: PoolClient, scope: MemberScope, actorUserId: string): Promise<Member[]> => loadMembers(client, scope, actorUserId);
+
 /** `GET …/members`. */
 export async function listMembers(
   client: PoolClient,

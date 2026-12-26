@@ -1414,7 +1414,14 @@
       "AI_WRITTEN_NEEDED": "Confirm that you hold the customer's written permission.",
       "BACKUP_OFF": "Backups are not set up on this server yet.",
       "BACKUP_NOT_FOUND": "This backup is no longer there. Newer ones may have replaced it.",
-      "ASSET_DISPOSAL_IN_FUTURE": "An asset cannot be sold or scrapped on a future date."
+      "ASSET_DISPOSAL_IN_FUTURE": "An asset cannot be sold or scrapped on a future date.",
+      "ACCOUNTING_AUDIT_LOCKED": "The auditor has closed the books through {{lockedThrough}}. The audit password is needed to open them.",
+      "ACCOUNTING_AUDIT_LOCKED_LEDGER": "The auditor has closed the ledger {{ledger}} for this date. The audit password is needed to open it.",
+      "ACCOUNTING_AUDIT_LOCKED_VOUCHER": "The auditor has closed this voucher. The audit password is needed to open it.",
+      "ACCOUNTING_AUDIT_PASSWORD_MISSING": "Set an audit password first.",
+      "ACCOUNTING_AUDIT_PASSWORD_WRONG": "The audit password is not correct.",
+      "ACCOUNTING_AUDIT_PASSWORD_BLOCKED": "Too many wrong passwords. Try again in {{minutes}} minutes.",
+      "ACCOUNTING_AUDIT_VOUCHER_NOT_POSTED": "Only a posted voucher can be marked as audited."
     },
     "param": {
       "linkedKind": {
@@ -2604,7 +2611,12 @@
       "sign_off_due": "Still waiting for your approval: {{figures}}",
       "sign_off_approved": "Approved by your customer: {{figures}}",
       "sign_off_changes": "Your customer asks for changes: {{figures}}",
-      "sign_off_outdated": "The figures changed, so the approval no longer counts: {{figures}}"
+      "sign_off_outdated": "The figures changed, so the approval no longer counts: {{figures}}",
+      "cheques_to_deposit_one": "{{count}} cheque you received can be deposited on {{dueOn}}",
+      "cheques_to_deposit_other": "{{count}} cheques you received can be deposited on {{dueOn}}",
+      "cheques_to_clear_one": "{{count}} cheque you gave is dated {{dueOn}}: keep money in the bank",
+      "cheques_to_clear_other": "{{count}} cheques you gave are dated {{dueOn}}: keep money in the bank",
+      "memo_due": "Reminder for memo entry {{ref}}, set for {{dueOn}}"
     },
     "paper": {
       "sales_bill": "Sales bills",

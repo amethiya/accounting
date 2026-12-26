@@ -31,6 +31,7 @@ import {
   TAX_RATE_DEFAULTS,
   type SystemGroupKey,
 } from '../../db/seeds/masters-defaults.js';
+import { auditLockError } from '../accounting/accounting.errors.js';
 import { recordOn } from '../audit/audit.service.js';
 
 /**
@@ -127,6 +128,7 @@ function throwIfPeriodLocked(err: unknown): void {
     const detail = (err as { detail?: string }).detail;
     throw new AppError('ACCOUNTING_PERIOD_LOCKED', { lockedThrough: detail ?? '' }, { cause: err });
   }
+  if (err && typeof err === 'object' && (err as { code?: string }).code === 'BKA08') throw auditLockError((err as { detail?: string }).detail, err);
 }
 
 async function uniqueGuarded<T>(

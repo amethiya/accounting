@@ -21,7 +21,7 @@ import {
   type NormalisedLine,
   type Totals,
 } from './accounting.rules.js';
-import { assertNotOwnedBySource, runVoucherChangeGuards, runVoucherVoidGuards } from './accounting.sources.js';
+import { YEAR_END_SOURCE_TYPE, assertNotOwnedBySource, runVoucherChangeGuards, runVoucherVoidGuards } from './accounting.sources.js';
 import type {
   AccountingCtx,
   AccountingSettings,
@@ -79,9 +79,11 @@ async function environment(ctx: AccountingCtx): Promise<Environment> {
   };
 }
 
-function assertDateOpen(env: Environment, date: string): void {
-  if (env.settings.lockedThrough !== null && date <= env.settings.lockedThrough) {
-    throw new AppError('ACCOUNTING_PERIOD_LOCKED', { lockedThrough: env.settings.lockedThrough });
+function assertDateOpen(env: Environment, date: string, opts: { afterAudit?: boolean } = {}): void {
+  const { auditedThrough, periodLock } = env.settings;
+  if (auditedThrough !== null && date <= auditedThrough && !opts.afterAudit) throw new AppError('ACCOUNTING_AUDIT_LOCKED', { lockedThrough: auditedThrough });
+  if (periodLock !== null && date <= periodLock) {
+    throw new AppError('ACCOUNTING_PERIOD_LOCKED', { lockedThrough: periodLock });
   }
 }
 
@@ -283,7 +285,8 @@ async function prepare(
   await assertCostCentres(ctx, lines, mode.allowInactiveCentres);
 
   assertDateInRange(env, input.date);
-  if (mode.full) assertDateOpen(env, input.date);
+  // A year is closed after its audit, so its transfer entry is let through.
+  if (mode.full) assertDateOpen(env, input.date, { afterAudit: input.source?.type === YEAR_END_SOURCE_TYPE });
 
   const bounds = financialYearOf(input.date, env.startMonth);
   let fy: FinancialYear | null;
@@ -436,6 +439,12 @@ export async function validateVoucher(ctx: AccountingCtx, raw: VoucherInput): Pr
   const prepared = await prepare(ctx, env, input, { full: true, dryRun: true });
   await assertSourceFree(ctx, input.source);
   return { warnings: prepared.warnings };
+}
+
+/** T-6504: a memo entry is checked like a draft, and must balance. A locked period does not matter: it is not in the books. */
+export async function validateMemo(ctx: AccountingCtx, input: VoucherInput): Promise<void> {
+  const prepared = await prepare(ctx, await environment(ctx), input, { full: false, dryRun: true });
+  assertBalanced(prepared.totals);
 }
 
 // ---------------------------------------------------------------- posting
@@ -902,6 +911,11 @@ export async function getSettings(ctx: AccountingCtx): Promise<AccountingSetting
   return settings;
 }
 
+/** Holds the books' settings row: voucher writes read it, so they wait for this transaction and then see what it changed. */
+export async function holdBooks(ctx: AccountingCtx): Promise<void> {
+  await repo.findSettings(ctx.client, ctx.companyId, true);
+}
+
 /** Changeable only while the company has no posted voucher (D7, BKA07). */
 export async function setBooksStart(ctx: AccountingCtx, date: string): Promise<AccountingSettings> {
   if (!isValidIsoDate(date)) {
@@ -937,8 +951,8 @@ export async function setPeriodLock(
   }
   const before = await repo.findSettings(ctx.client, ctx.companyId, true);
   if (!before) throw new Error('accounting_settings row missing: company was not provisioned.');
-  if (before.lockedThrough !== input.expectedLockedThrough) {
-    throw new AppError('ACCOUNTING_LOCK_CHANGED', before.lockedThrough ? { current: before.lockedThrough } : undefined);
+  if (before.periodLock !== input.expectedLockedThrough) {
+    throw new AppError('ACCOUNTING_LOCK_CHANGED', before.periodLock ? { current: before.periodLock } : undefined);
   }
   if (input.lockedThrough !== null && input.lockedThrough > (await repo.today(ctx.client))) {
     throw new AppError('ACCOUNTING_LOCK_IN_FUTURE');
@@ -956,11 +970,11 @@ export async function setPeriodLock(
       companyId: ctx.companyId,
       entityType: 'accounting_settings',
       entityId: ctx.companyId,
-      summary: { from: before.lockedThrough, to: input.lockedThrough },
+      summary: { from: before.periodLock, to: input.lockedThrough },
     },
     { userId: ctx.actor.userId, ip: ctx.actor.ip, requestId: ctx.actor.requestId },
   );
-  return { ...before, lockedThrough: input.lockedThrough };
+  return { ...before, periodLock: input.lockedThrough, lockedThrough: [input.lockedThrough, before.auditedThrough].filter((d) => d !== null).sort().at(-1) ?? null };
 }
 
 // ------------------------------------------------ public reads for banking (T-4202 D5)

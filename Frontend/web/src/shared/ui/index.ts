@@ -21,3 +21,4 @@ export * from './MasterStatusChip.js';
 export * from './PoweredBy.js';
 export * from './VoucherLink.js';
 export { SaveTip } from './SaveTip.js';
+export { ScrollTarget } from './ScrollTarget.js';

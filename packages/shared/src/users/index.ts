@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { isoDay } from '../module-common/index.js';
 import { listQuery, paginated } from '../pagination.js';
 
 /**
@@ -70,6 +71,37 @@ export const memberListQuery = listQuery.extend({
   status: z.enum(['active', 'deactivated', 'all']).default('active'),
 });
 export type MemberListQuery = z.infer<typeof memberListQuery>;
+
+/**
+ * T-6507: when the people here signed in, from what, and how it ended; and the tries that failed. A person who works in
+ * several companies has one sign-in for all of them, so only what happened while they belonged here is shown.
+ */
+export const SIGN_IN_RESULTS = ['signed_in', 'failed'] as const;
+export const SIGN_IN_FAILURES = ['bad_password', 'bad_mfa', 'locked'] as const;
+export const SIGN_IN_ENDS = ['logout', 'superseded', 'password_change', 'mfa_reset', 'admin', 'expired'] as const;
+export const signInQuery = z.object({
+  page: z.coerce.number().int().min(1).default(1),
+  pageSize: z.coerce.number().int().min(1).max(100).default(25),
+  userId: z.string().uuid().optional(),
+  result: z.enum(SIGN_IN_RESULTS).optional(),
+  dateFrom: isoDay.optional(),
+  dateTo: isoDay.optional(),
+});
+export type SignInQuery = z.infer<typeof signInQuery>;
+export const signInItem = z.object({
+  id: z.string(),
+  user: z.object({ id: z.string().uuid(), name: z.string(), login: z.string() }),
+  at: z.string(),
+  result: z.enum(SIGN_IN_RESULTS),
+  failure: z.enum(SIGN_IN_FAILURES).nullable(),
+  device: z.string().nullable(),
+  ipAddress: z.string().nullable(),
+  /** Null for a failed try, and while the person is still signed in. */
+  endedAt: z.string().nullable(),
+  end: z.enum(SIGN_IN_ENDS).nullable(),
+});
+export type SignInItem = z.infer<typeof signInItem>;
+export const signInList = paginated(signInItem);
 
 export const companyMemberParams = z.object({ id: z.string().uuid() });
 export const companyMemberUserParams = z.object({ id: z.string().uuid(), userId: z.string().uuid() });

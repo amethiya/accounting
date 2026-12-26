@@ -219,7 +219,9 @@
     "stock_lot": "बैच या सीरियल नंबर",
     "item": "आइटम",
     "job_order": "जॉब",
-    "online_shop": "ऑनलाइन दुकान"
+    "online_shop": "ऑनलाइन दुकान",
+    "memo_entry": "मेमो एंट्री",
+    "audit_lock": "ऑडिटर का लॉक"
   },
   "action": {
     "auth_login": "साइन इन किया",
@@ -397,7 +399,14 @@
     "job_work_step_undone": "जॉब वर्क का कदम वापस लिया",
     "online_sales_shop_created": "ऑनलाइन दुकान जोड़ी",
     "online_sales_shop_updated": "ऑनलाइन दुकान बदली",
-    "gst_draft_bills_made": "GSTR-2B से ड्राफ़्ट बिल बनाए"
+    "gst_draft_bills_made": "GSTR-2B से ड्राफ़्ट बिल बनाए",
+    "accounting_memo_saved": "मेमो एंट्री सहेजी गई",
+    "accounting_memo_converted": "मेमो एंट्री बही में डाली गई",
+    "accounting_memo_cancelled": "मेमो एंट्री रद्द की गई",
+    "accounting_audit_password_set": "ऑडिट पासवर्ड तय किया",
+    "accounting_audit_password_reset": "सपोर्ट ने ऑडिट पासवर्ड हटाया",
+    "accounting_audit_locked": "ऑडिटर ने बंद किया",
+    "accounting_audit_unlocked": "ऑडिट पासवर्ड से खोला गया"
   },
   "field": {
     "gstin": "GSTIN",

@@ -30,6 +30,8 @@ import {
   reactivatedCaFirmMember,
   reactivatedMember,
   setMemberRolesBody,
+  signInList,
+  signInQuery,
 } from '@books/shared';
 
 import * as controller from './users.controller.js';
@@ -48,6 +50,15 @@ import { loginResponse } from '../auth/auth.schema.js';
  */
 export const usersRoutes: FastifyPluginAsyncZod = async (app) => {
   // ---------------------------------------------------------- companies
+  app.get(
+    '/companies/:id/sign-ins',
+    {
+      config: { requiredPermission: 'users.view' },
+      schema: { tags: ['users'], summary: 'When the people here signed in, and the tries that failed', params: companyMemberParams, querystring: signInQuery, response: { 200: signInList } },
+    },
+    controller.listSignIns,
+  );
+
   app.get(
     '/companies/:id/members',
     {
@@ -203,6 +214,15 @@ export const usersRoutes: FastifyPluginAsyncZod = async (app) => {
     },
     controller.listAssignableRoles,
   );
+  app.get(
+    '/ca-firms/:firmId/sign-ins',
+    {
+      config: { requiredPermission: 'users.view' },
+      schema: { tags: ['users'], summary: 'When the people here signed in, and the tries that failed', params: caFirmMemberParams, querystring: signInQuery, response: { 200: signInList } },
+    },
+    controller.listSignIns,
+  );
+
   // ---------------------------------------------------------- partners (M44)
   app.get(
     '/partners/:partnerId/members',

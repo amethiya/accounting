@@ -8,6 +8,7 @@ import {
   profile,
   reactivatedCaFirmMember,
   reactivatedMember,
+  signInList,
 } from '@books/shared';
 import type {
   AcceptInvitationBody,
@@ -22,6 +23,7 @@ import type {
   Profile,
   ReactivateMemberBody,
   SetMemberRolesBody,
+  SignInQuery,
   UpdateProfileBody,
 } from '@books/shared';
 import type { z } from 'zod';
@@ -81,6 +83,12 @@ export async function listMembers(scope: UsersScope, query: Partial<MemberListQu
   return scope.kind === 'company'
     ? checked(memberList, raw, 'GET members')
     : checked(caFirmMemberList, raw, 'GET members');
+}
+
+/** T-6507: sign-ins of the people here, newest first. */
+export async function listSignIns(scope: UsersScope, query: Partial<SignInQuery>, signal?: AbortSignal) {
+  const { prefix, options } = scopeRequest(scope);
+  return checked(signInList, await apiFetch<unknown>(withQuery(`${prefix}/sign-ins`, query), { ...options, signal }), 'GET sign-ins');
 }
 
 export async function listAssignableRoles(scope: UsersScope, signal?: AbortSignal): Promise<AssignableRole[]> {

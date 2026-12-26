@@ -97,6 +97,7 @@ export interface Books {
   startMonth: number;
   booksStartDate: string;
   lockedThrough: string | null;
+  periodLock: string | null;
   today: string;
   /** Start of the financial year that holds the books start date: the only one where Masters openings count for P&L ledgers. */
   firstFyStart: string;
@@ -110,6 +111,7 @@ export async function loadBooks(ctx: AccountingCtx): Promise<Books> {
     startMonth,
     booksStartDate: settings.booksStartDate,
     lockedThrough: settings.lockedThrough,
+    periodLock: settings.periodLock,
     today: await repo.today(ctx.client),
     firstFyStart: financialYearOf(settings.booksStartDate, startMonth).startDate,
   };
@@ -227,6 +229,12 @@ function lineViewOf(
   };
 }
 
+/** Voucher lines with their ledgers' names, for a record that is not a voucher yet (T-6504). */
+export async function lineViews(ctx: AccountingCtx, lines: Parameters<typeof lineViewOf>[0][]): Promise<VoucherLineView[]> {
+  const names = await ledgerNames(ctx, lines.map((l) => l.ledgerId));
+  return lines.map((l) => lineViewOf(l, names));
+}
+
 /** Builds the full voucher view from an engine detail. `books` is passed in when the caller already has it. */
 export async function detailView(ctx: AccountingCtx, detail: VoucherDetail, books?: Books): Promise<VoucherDetailView> {
   const b = books ?? (await loadBooks(ctx));
@@ -234,7 +242,8 @@ export async function detailView(ctx: AccountingCtx, detail: VoucherDetail, book
   const names = await ledgerNames(ctx, detail.lines.map((l) => l.ledgerId));
   const who = await userRefs(ctx, [detail.createdBy, detail.approvedBy, detail.voidedBy]);
   const owner = getVoucherSource(detail.sourceType)?.ownerModule ?? null;
-  const locked = b.lockedThrough !== null && detail.date <= b.lockedThrough;
+  const audited = await repo.isAudited(ctx.client, ctx.companyId, detail.id);
+  const locked = audited || (b.lockedThrough !== null && detail.date <= b.lockedThrough);
   return {
     id: detail.id,
     type: detail.type,
@@ -259,6 +268,7 @@ export async function detailView(ctx: AccountingCtx, detail: VoucherDetail, book
     voidReason: detail.voidReason,
     editable: (detail.status === 'draft' || detail.status === 'posted') && owner === null && reversal === null && !locked,
     ownerModule: owner,
+    audited,
   };
 }
 
@@ -361,7 +371,7 @@ export async function getSettingsView(ctx: AccountingCtx): Promise<AccountingSet
   const fy = financialYearOf(b.today, b.startMonth);
   return {
     booksStartDate: b.booksStartDate,
-    lockedThrough: b.lockedThrough,
+    lockedThrough: b.periodLock,
     financialYearStartMonth: b.startMonth,
     hasPostedVouchers: await reports.hasPostedVouchers(ctx.client, ctx.companyId),
     currentFinancialYear: { label: fy.label, startDate: fy.startDate, endDate: fy.endDate },

@@ -31,7 +31,7 @@ export async function getOverview(ctx: AccountingCtx, financialYearId: string, o
   const settings = await repo.findSettings(ctx.client, ctx.companyId);
   const history = await yearRepo.listClosings(ctx.client, ctx.companyId, fy.id);
   const live = fy.status === 'closed' ? (history.find((c) => c.status === 'closed') ?? null) : null;
-  const current = settings?.lockedThrough ?? null;
+  const current = settings?.periodLock ?? null;
   const base = {
     financialYear: { id: fy.id, label: fy.label, startDate: fy.startDate, endDate: fy.endDate },
     today: await repo.today(ctx.client),

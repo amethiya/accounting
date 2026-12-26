@@ -3,6 +3,8 @@ import { serializerCompiler, validatorCompiler, type ZodTypeProvider } from 'fas
 
 import { API_PREFIX } from './config/constants.js';
 import { env } from './config/env.js';
+import { accountingAuditLockRoutes } from './modules/accounting/accounting.audit-lock.routes.js';
+import { accountingMemosRoutes } from './modules/accounting/accounting.memos.routes.js';
 import { accountingRoutes } from './modules/accounting/accounting.routes.js';
 import { aiAdminRoutes, aiRoutes } from './modules/ai/ai.routes.js';
 import { assistantRoutes } from './modules/assistant/assistant.routes.js';
@@ -130,6 +132,8 @@ export function buildApp(): FastifyInstance {
   void app.register(mastersRoutes, { prefix: API_PREFIX });
   void app.register(statementRoutes, { prefix: API_PREFIX });
   void app.register(accountingRoutes, { prefix: API_PREFIX });
+  void app.register(accountingAuditLockRoutes, { prefix: API_PREFIX });
+  void app.register(accountingMemosRoutes, { prefix: API_PREFIX });
   void app.register(settingsRoutes, { prefix: API_PREFIX });
   void app.register(numberingRoutes, { prefix: API_PREFIX });
   void app.register(reviewRoutes, { prefix: API_PREFIX });

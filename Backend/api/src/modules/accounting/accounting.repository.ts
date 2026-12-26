@@ -438,12 +438,28 @@ export async function today(client: PoolClient): Promise<string> {
 }
 
 export async function findSettings(client: PoolClient, companyId: string, forUpdate = false): Promise<AccountingSettings | null> {
-  const { rows } = await client.query<{ books_start_date: string; locked_through: string | null }>(
-    `SELECT books_start_date::text AS books_start_date, locked_through::text AS locked_through
-       FROM accounting_settings WHERE company_id = $1${forUpdate ? ' FOR UPDATE' : ''}`,
+  const { rows } = await client.query<AccountingSettings>(
+    `SELECT s.books_start_date::text AS "booksStartDate", s.locked_through::text AS "periodLock", a.through_date::text AS "auditedThrough",
+            GREATEST(s.locked_through, a.through_date)::text AS "lockedThrough"
+       FROM accounting_settings s LEFT JOIN audit_locks a ON a.company_id = s.company_id AND a.kind = 'date' AND a.released_at IS NULL
+      WHERE s.company_id = $1${forUpdate ? ' FOR UPDATE OF s' : ''}`,
     [companyId],
   );
-  return rows[0] ? { booksStartDate: rows[0].books_start_date, lockedThrough: rows[0].locked_through } : null;
+  return rows[0] ?? null;
+}
+
+/** T-6506: whether the auditor closed this posted voucher: by its date, by one of its ledgers, or by itself. */
+export async function isAudited(client: PoolClient, companyId: string, voucherId: string): Promise<boolean> {
+  const { rows } = await client.query<{ audited: boolean }>(
+    `SELECT EXISTS (
+       SELECT 1 FROM vouchers v JOIN audit_locks a ON a.company_id = v.company_id AND a.released_at IS NULL
+        WHERE v.company_id = $1 AND v.id = $2 AND v.status = 'posted'
+          AND (a.voucher_id = v.id OR (a.kind = 'date' AND v.voucher_date <= a.through_date)
+               OR (a.kind = 'ledger' AND v.voucher_date <= a.through_date
+                   AND EXISTS (SELECT 1 FROM voucher_lines l WHERE l.company_id = v.company_id AND l.voucher_id = v.id AND l.superseded_at IS NULL AND l.ledger_id = a.ledger_id)))) AS audited`,
+    [companyId, voucherId],
+  );
+  return rows[0]!.audited;
 }
 
 export async function insertSettingsIfAbsent(client: PoolClient, companyId: string, booksStartDate: string): Promise<void> {

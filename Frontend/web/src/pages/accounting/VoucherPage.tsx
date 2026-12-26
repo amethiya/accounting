@@ -17,6 +17,7 @@ import {
   sourceLink,
   useVoucher,
 } from '../../entities/voucher/index.js';
+import { AuditVoucherAction } from '../../features/audit-lock/index.js';
 import { DiscardDraftAction } from '../../features/discard-voucher-draft/index.js';
 import { PostDraftAction } from '../../features/post-voucher/index.js';
 import { RaiseRequestAction, raiseLinkLabel } from '../../features/raise-client-request/index.js';
@@ -248,7 +249,15 @@ function Actions({ voucher, status, statusReady, onChanged, onSubmitted, onNavig
       }}
     />
   );
-  if (owned) return ask;
+  const audit = <AuditVoucherAction voucher={voucher} onLocked={onChanged} />;
+  if (owned) {
+    return (
+      <>
+        {ask}
+        {audit}
+      </>
+    );
+  }
   // A reviewable draft shows nothing until the server has said what it may do: never offered, then taken away (fail-closed).
   const legacy = status === null;
   const gate = statusReady && !practiceControlled;
@@ -299,6 +308,7 @@ function Actions({ voucher, status, statusReady, onChanged, onSubmitted, onNavig
           <VoidVoucherAction voucher={voucher} onVoided={onChanged} />
         </>
       ) : null}
+      {audit}
       {posted && !reversed && gate ? <ReverseVoucherAction voucher={voucher} onReversed={(r) => onNavigate(`/accounting/vouchers/${r.id}`)} /> : null}
     </>
   );
@@ -308,7 +318,7 @@ function Notices({ voucher }: { voucher: VoucherDetailView }) {
   const { t } = useAccountingTranslation();
   const owned = voucher.ownerModule !== null;
   const link = sourceLink(voucher.source);
-  const locked = voucher.status === 'posted' && !owned && !voucher.editable && voucher.reversedByVoucherId === null;
+  const locked = voucher.status === 'posted' && !owned && !voucher.audited && !voucher.editable && voucher.reversedByVoucherId === null;
   return (
     <>
       {owned ? (
@@ -360,6 +370,7 @@ function Notices({ voucher }: { voucher: VoucherDetailView }) {
           }
         />
       ) : null}
+      {voucher.audited ? <Alert tone="info" title={t('accounting:auditLock.notice.title')} description={t('accounting:auditLock.notice.body')} /> : null}
       {locked ? <Alert tone="info" title={t('accounting:viewer.locked.title')} description={t('accounting:viewer.locked.body')} /> : null}
     </>
   );

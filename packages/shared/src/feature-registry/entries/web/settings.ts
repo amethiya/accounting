@@ -44,6 +44,30 @@ export const settingsEntries: FeatureEntry[] = [
     },
   }),
   e({
+    id: 'web.settings.signIns',
+    route: '/settings/users?view=sign-ins',
+    allOf: ['users.view'],
+    related: ['web.settings.users', 'web.settings.audit'],
+    en: {
+      title: 'Sign-in history',
+      description: 'See who signed in, when, from which device, and which tries failed.',
+      synonyms: ['login history', 'who logged in', 'last login', 'failed login', 'login record', 'sign in log'],
+      guide: {
+        steps: ['Open Settings, then Users.', 'Go down to Sign-in history.', 'Choose Filters to pick a person, the result or the dates.'],
+        tips: ['A wrong password or a locked account is listed too.'],
+      },
+    },
+    hi: {
+      title: 'साइन-इन का इतिहास',
+      description: 'देखें किसने, कब और किस डिवाइस से साइन इन किया, और कौन सी कोशिशें असफल रहीं।',
+      synonyms: ['लॉगिन हिस्ट्री', 'login history', 'किसने लॉगिन किया', 'आखिरी लॉगिन'],
+      guide: {
+        steps: ['“सेटिंग” खोलें, फिर “यूज़र”।', 'नीचे “साइन-इन का इतिहास” देखें।', '“फ़िल्टर” से व्यक्ति, नतीजा या तारीख चुनें।'],
+        tips: ['गलत पासवर्ड और लॉक खाता भी सूची में दिखते हैं।'],
+      },
+    },
+  }),
+  e({
     id: 'web.settings.users',
     route: '/settings/users',
     allOf: ['users.view'],

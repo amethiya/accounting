@@ -853,7 +853,14 @@
     "ENTRY_STOCK_SHORT": "{{item}} का स्टॉक कम है: यह {{quantity}} हो जाएगा। आपकी कंपनी यहाँ शून्य से कम स्टॉक की अनुमति नहीं देती।",
     "ENTRY_CREDIT_LIMIT": "इससे ग्राहक अपनी {{limit}} की क्रेडिट सीमा से ऊपर चला जाएगा: उन पर {{outstanding}} बाकी है और यह {{total}} और है।",
     "ENTRY_CUSTOMER_OVERDUE": "इस ग्राहक के {{count}} इनवॉइस का भुगतान समय से ऊपर है, कुल {{amount}}, सबसे पुराने की तारीख {{since}} थी।",
-    "ENTRY_PRICE_CHANGED": "लाइन {{lineNo}} की दर आइटम पर तय दर से अलग है।"
+    "ENTRY_PRICE_CHANGED": "लाइन {{lineNo}} की दर आइटम पर तय दर से अलग है।",
+    "ACCOUNTING_AUDIT_LOCKED": "ऑडिटर ने {{lockedThrough}} तक की बही बंद की है। खोलने के लिए ऑडिट पासवर्ड चाहिए।",
+    "ACCOUNTING_AUDIT_LOCKED_LEDGER": "ऑडिटर ने इस तारीख के लिए लेजर {{ledger}} बंद किया है। खोलने के लिए ऑडिट पासवर्ड चाहिए।",
+    "ACCOUNTING_AUDIT_LOCKED_VOUCHER": "ऑडिटर ने यह वाउचर बंद किया है। खोलने के लिए ऑडिट पासवर्ड चाहिए।",
+    "ACCOUNTING_AUDIT_PASSWORD_MISSING": "पहले ऑडिट पासवर्ड तय करें।",
+    "ACCOUNTING_AUDIT_PASSWORD_WRONG": "ऑडिट पासवर्ड सही नहीं है।",
+    "ACCOUNTING_AUDIT_PASSWORD_BLOCKED": "कई बार गलत पासवर्ड डाला गया। {{minutes}} मिनट बाद फिर कोशिश करें।",
+    "ACCOUNTING_AUDIT_VOUCHER_NOT_POSTED": "सिर्फ़ पोस्ट किया हुआ वाउचर ऑडिट किया हुआ माना जा सकता है।"
   },
   "param": {
     "linkedKind": {

@@ -21,6 +21,8 @@ describe('notificationDestination', () => {
     [{ to: 'papers', companyId: 'c1' }, company, '/papers'],
     [{ to: 'practicePapers', firmId: 'f1', companyId: 'c1' }, firm, '/practice/papers?customer=c1'],
     [{ to: 'smallSuppliers', companyId: 'c1' }, company, '/purchase/small-suppliers'],
+    [{ to: 'cheques', companyId: 'c1' }, company, '/banking/cheques'],
+    [{ to: 'memo', companyId: 'c1', memoId: 'm1' }, company, '/accounting/memos/m1'],
     [{ to: 'notice', companyId: 'c1', noticeId: 'n1' }, company, '/notices/n1'],
     [{ to: 'cashPlan', companyId: 'c1' }, company, '/banking/cash-plan'],
     [{ to: 'practiceClients', firmId: 'f1' }, firm, '/practice/clients'],

@@ -26,6 +26,15 @@ function fixed2(value: string | undefined): string {
   }
 }
 
+/** T-6506: the detail of a refused change names what the auditor locked, as `kind|day or name`. */
+export function auditLockError(detail: string | undefined, cause: unknown): AppError {
+  const at = (detail ?? '').indexOf('|');
+  const [kind, what] = [(detail ?? '').slice(0, at), (detail ?? '').slice(at + 1)];
+  if (kind === 'ledger') return new AppError('ACCOUNTING_AUDIT_LOCKED_LEDGER', { ledger: what }, { cause });
+  if (kind === 'voucher') return new AppError('ACCOUNTING_AUDIT_LOCKED_VOUCHER', undefined, { cause });
+  return new AppError('ACCOUNTING_AUDIT_LOCKED', { lockedThrough: what }, { cause });
+}
+
 /** Returns the typed error for a known guard violation, or `null` for anything else. */
 export function mapAccountingDbError(err: unknown): AppError | null {
   if (!err || typeof err !== 'object') return null;
@@ -48,6 +57,8 @@ export function mapAccountingDbError(err: unknown): AppError | null {
       return new AppError('ACCOUNTING_FY_CLOSED', { label: e.detail ?? '' }, { cause: err });
     case 'BKA07':
       return new AppError('ACCOUNTING_BOOKS_START_LOCKED', undefined, { cause: err });
+    case 'BKA08':
+      return auditLockError(e.detail, err);
     case '23505':
       if (e.constraint === 'vouchers_live_source_key') return new AppError('ACCOUNTING_SOURCE_ALREADY_POSTED', undefined, { cause: err });
       if (e.constraint === 'vouchers_live_reversal_key') return new AppError('ACCOUNTING_ALREADY_REVERSED', undefined, { cause: err });

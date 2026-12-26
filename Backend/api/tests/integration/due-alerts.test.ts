@@ -88,4 +88,30 @@ describe('the morning check', () => {
     expect(await low()).toMatchObject([{ params: { dueOn: today }, link: { to: 'cashPlan', companyId } }]);
     await good(owner.put('/cash-plan/settings', { minBalance: '0', customerDelayDays: 0, warn: false, version: settings.version + 2 }));
   });
+
+  it('reminds of a memo entry on its day, until it is in the books', async () => {
+    const { data: ledgers } = await good(owner.get('/masters/ledgers?pageSize=100'));
+    const [one, two] = ledgers.filter((l: { isSystem: boolean }) => !l.isSystem).slice(0, 2).length === 2 ? ledgers.filter((l: { isSystem: boolean }) => !l.isSystem) : ledgers;
+    const memo = await good(
+      owner.post('/accounting/memos', { type: 'journal', date: today, remindOn: day(5), narration: 'Rent to be agreed', lines: [{ ledgerId: one.id, debit: '100.00', credit: '0' }, { ledgerId: two.id, debit: '0', credit: '100.00' }] }),
+    );
+    const mine = async (n: number) => (await alerts(day(n))).filter((a) => a.entityId === memo.id);
+    expect(await mine(4)).toEqual([]);
+    expect((await mine(5))[0]).toMatchObject({ kind: 'memo_due', params: { ref: memo.code, dueOn: day(5) }, link: { to: 'memo', companyId, memoId: memo.id } });
+    await good(owner.post(`/accounting/memos/${memo.id}/convert`, { version: memo.version, date: today }));
+    expect(await mine(5)).toEqual([]);
+  });
+
+  it('tells about a post-dated cheque the day before it can go to the bank', async () => {
+    const { data: parties } = await good(owner.get('/masters/parties?pageSize=100'));
+    const customer = parties.find((p: { partyType: string }) => p.partyType !== 'supplier');
+    const { data: banks } = await good(owner.get('/masters/bank-accounts'));
+    const cheque = { date: today, counterparty: { kind: 'party', partyId: customer.id }, amount: '500.00', instrument: 'cheque', cheque: { number: '004512', date: day(20), bank: 'State Bank' }, cashBankLedgerId: banks[0].ledgerId };
+    await good(owner.post('/banking/receipts', cheque));
+    const mine = async (n: number) => unique((await alerts(day(n))).filter((a) => a.kind === 'cheques_to_deposit' && a.params.dueOn === day(20)));
+    expect(await mine(18)).toEqual([]);
+    const [told] = await mine(19);
+    expect(told).toMatchObject({ params: { count: 1, dueOn: day(20) }, link: { to: 'cheques', companyId } });
+    expect((await mine(20))[0]!.dedupeKey).toBe(told!.dedupeKey);
+  });
 });

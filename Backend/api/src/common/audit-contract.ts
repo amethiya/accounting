@@ -169,6 +169,15 @@ export const AUDIT_ACTIONS = {
   ACCOUNTING_VOUCHER_REVERSED: 'accounting.voucher_reversed',
   ACCOUNTING_BOOKS_START_CHANGED: 'accounting.books_start_changed',
   ACCOUNTING_PERIOD_LOCK_CHANGED: 'accounting.period_lock_changed',
+  // T-6506. Entity `audit_lock`. Never a password, not even a hash.
+  ACCOUNTING_AUDIT_PASSWORD_SET: 'accounting.audit_password_set',
+  ACCOUNTING_AUDIT_PASSWORD_RESET: 'accounting.audit_password_reset',
+  ACCOUNTING_AUDIT_LOCKED: 'accounting.audit_locked',
+  ACCOUNTING_AUDIT_UNLOCKED: 'accounting.audit_unlocked',
+  // Entity `memo_entry` (T-6504).
+  ACCOUNTING_MEMO_SAVED: 'accounting.memo_saved',
+  ACCOUNTING_MEMO_CONVERTED: 'accounting.memo_converted',
+  ACCOUNTING_MEMO_CANCELLED: 'accounting.memo_cancelled',
   // T-2002 - year-end. Entity `financial_year`. The summary carries the lock change, so no separate lock event is written.
   ACCOUNTING_YEAR_CLOSED: 'accounting.year_closed',
   ACCOUNTING_YEAR_REOPENED: 'accounting.year_reopened',

@@ -85,6 +85,79 @@ export const accountingEntries: FeatureEntry[] = [
     },
   }),
   webEntry({
+    id: 'web.accounting.auditLock',
+    category: 'accounting',
+    route: '/accounting/settings?view=audit-lock',
+    allOf: AV,
+    related: ['web.accounting.settings'],
+    en: {
+      title: 'Auditor’s lock',
+      description: 'Lock audited books, one ledger or one voucher with a separate password.',
+      synonyms: ['audit lock', 'lock audited accounts', 'audit password', 'freeze books', 'lock voucher', 'auditor password'],
+      guide: {
+        steps: [
+          'Open Accounting, then Settings, and find Auditor’s lock.',
+          'Choose Set audit password. Let the auditor type it.',
+          'Choose Lock as audited. Pick All books or One ledger, and the date to lock through.',
+          'Type the audit password and choose Lock.',
+          'To change something later, choose Open next to it and type the password.',
+        ],
+        tips: ['To lock a single voucher, open it and choose Lock as audited.'],
+      },
+    },
+    hi: {
+      title: 'ऑडिटर का लॉक',
+      description: 'ऑडिट की हुई बही, एक लेजर या एक वाउचर को अलग पासवर्ड से बंद करें।',
+      synonyms: ['ऑडिट लॉक', 'audit lock', 'ऑडिट पासवर्ड', 'बही बंद करो', 'वाउचर लॉक'],
+      guide: {
+        steps: [
+          '“लेखा” खोलें, फिर “सेटिंग्स”, और “ऑडिटर का लॉक” देखें।',
+          '“ऑडिट पासवर्ड तय करें” दबाएँ। पासवर्ड ऑडिटर को डालने दें।',
+          '“ऑडिट के तौर पर बंद करें” दबाएँ। “पूरी बही” या “एक लेजर” चुनें, और तारीख डालें।',
+          'ऑडिट पासवर्ड डालें और “बंद करें” दबाएँ।',
+          'बाद में कुछ बदलना हो तो उसके आगे “खोलें” दबाएँ और पासवर्ड डालें।',
+        ],
+        tips: ['एक वाउचर बंद करने के लिए उसे खोलें और “ऑडिट के तौर पर बंद करें” दबाएँ।'],
+      },
+    },
+  }),
+  webEntry({
+    id: 'web.accounting.memos',
+    category: 'accounting',
+    route: '/accounting/memos',
+    aliasRoutes: ['/accounting/memos/new'],
+    allOf: AV,
+    related: ['web.accounting.vouchers', 'web.banking.cheques'],
+    en: {
+      title: 'Memo entries',
+      description: 'Entries noted down that are not in the books yet, with a reminder date.',
+      synonyms: ['memorandum voucher', 'memo voucher', 'provisional entry', 'reminder entry', 'suspense note', 'optional voucher'],
+      guide: {
+        steps: [
+          'Open Accounting, then Memo entries.',
+          'Choose New memo entry, and set Remind me on if you want a reminder.',
+          'Add the debit and credit lines, then choose Save memo.',
+          'When it really happens, open it and choose Put in the books. Check the draft voucher and post it.',
+        ],
+        tips: ['A memo entry changes no balance and no report.'],
+      },
+    },
+    hi: {
+      title: 'मेमो एंट्री',
+      description: 'लिखी हुई एंट्री जो अभी बही में नहीं है, याद दिलाने की तारीख के साथ।',
+      synonyms: ['मेमोरेंडम वाउचर', 'memo voucher', 'याद दिलाने वाली एंट्री', 'memorandum'],
+      guide: {
+        steps: [
+          '“लेखा” खोलें, फिर “मेमो एंट्री”।',
+          '“नई मेमो एंट्री” दबाएँ, और चाहें तो “याद दिलाने की तारीख” डालें।',
+          'डेबिट और क्रेडिट की लाइनें जोड़ें, फिर “मेमो सहेजें” दबाएँ।',
+          'जब सच में लेन-देन हो, इसे खोलकर “बही में डालें” दबाएँ। ड्राफ़्ट वाउचर देखकर पोस्ट करें।',
+        ],
+        tips: ['मेमो एंट्री से कोई बैलेंस या रिपोर्ट नहीं बदलती।'],
+      },
+    },
+  }),
+  webEntry({
     id: 'web.accounting.dayBook',
     category: 'accounting',
     route: '/accounting/day-book',
