@@ -27,6 +27,7 @@ const OTHER_CARDS = {
   expenses: { title: 'business.expenses.title', hint: 'business.expenses.description' },
   gstReturn: { title: 'business.gst.title', hint: 'charts.choose.gstHint' },
   notices: { title: 'watch.notices.title', hint: 'watch.notices.hint' },
+  taxDeducted: { title: 'watch.taxDeducted.title', hint: 'watch.taxDeducted.hint' },
   smallSuppliers: { title: 'watch.smallSuppliers.title', hint: 'watch.smallSuppliers.hint' },
   reviewAge: { title: 'practice.dash.ageing.title', hint: 'practice.dash.ageing.description' },
   clientHealth: { title: 'practice.dash.health.title', hint: 'practice.dash.health.description' },

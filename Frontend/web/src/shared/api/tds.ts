@@ -1,6 +1,7 @@
 import {
   tdsDepositView,
   tdsDepositsResponse,
+  tdsDueView,
   tdsEntriesResponse,
   tdsEntryResult,
   tdsHeldInvoicesResponse,
@@ -52,6 +53,9 @@ function checked<S extends z.ZodTypeAny>(schema: S, raw: unknown, what: string):
   }
   return raw as z.infer<S>;
 }
+
+/** T-6708: what is waiting to be paid, late or still to be recorded today. */
+export const getTdsDue = async (signal?: AbortSignal) => checked(tdsDueView, await apiFetch<unknown>('/tds/due', { signal }), 'GET /tds/due');
 
 export interface TdsPeriod {
   kind: TdsKind;

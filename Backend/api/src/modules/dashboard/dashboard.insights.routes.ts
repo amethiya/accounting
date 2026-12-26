@@ -1,4 +1,4 @@
-import { businessAlertsView, businessGstSnapshotView, businessTopQuery, businessTopView } from '@books/shared';
+import { businessAlertsView, businessGstSnapshotView, businessTopQuery, businessTopView, tickerView } from '@books/shared';
 
 import * as controller from './dashboard.controller.js';
 import type { FastifyPluginAsyncZod } from '../../common/http.js';
@@ -27,5 +27,11 @@ export const dashboardInsightsRoutes: FastifyPluginAsyncZod = async (app) => {
     '/dashboard/business/gst',
     { config: { requiredPermission: 'gst.view' }, preValidation, schema: { tags, response: { 200: businessGstSnapshotView } } },
     controller.getBusinessGst,
+  );
+
+  app.get(
+    '/dashboard/ticker',
+    { config: { requiredPermission: 'company.view' }, preValidation, schema: { tags, response: { 200: tickerView } } },
+    controller.getTicker,
   );
 };

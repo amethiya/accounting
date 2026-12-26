@@ -1,16 +1,17 @@
 import type { NoticeSummary } from '@books/shared';
 import { useQuery } from '@tanstack/react-query';
-import { MailWarning, Store } from 'lucide-react';
+import { MailWarning, ReceiptIndianRupee, Store } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 import { listPracticeNotices, getNoticeSummary } from '../../shared/api/notices.js';
 import { getSmallSupplierSummary } from '../../shared/api/small-suppliers.js';
+import { getTdsDue } from '../../shared/api/tds.js';
 import { useModuleQuery } from '../../shared/hooks/useModuleData.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { useAppTranslation, useNoticesTranslation, useSmallSuppliersTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
-import { formatMoney } from '../../shared/lib/money.js';
+import { formatMoney, sumMoney } from '../../shared/lib/money.js';
 import { Button, Card, Skeleton, cn } from '../../shared/ui/index.js';
 
 interface Figure {
@@ -22,7 +23,7 @@ interface Figure {
 }
 
 interface WatchCardProps {
-  card: 'notices' | 'smallSuppliers';
+  card: 'notices' | 'smallSuppliers' | 'taxDeducted';
   icon: LucideIcon;
   to: string;
   /** `undefined` while loading; an empty list means nothing needs a look. */
@@ -123,4 +124,33 @@ export function SmallSuppliersCard() {
   ];
   const nothing = s && s.late.count + s.soon.count + s.byYearEnd.count + s.notAsked === 0;
   return <WatchCard card="smallSuppliers" icon={Store} to="/purchase/small-suppliers" figures={nothing ? [] : figures} query={query} />;
+}
+
+/** T-6708: tax held back from suppliers (TDS) and collected from customers (TCS) that has to go to the government. */
+export function TaxDeductedCard() {
+  const { t } = useAppTranslation('dashboard');
+  const canView = usePermission('tds.view');
+  const query = useModuleQuery(['tds', 'due'], getTdsDue, canView);
+  if (!canView) return null;
+
+  const kinds = query.data?.kinds;
+  const total = (pick: 'owed' | 'lateTax' | 'interest') => sumMoney((kinds ?? []).map((k) => k[pick]));
+  const isZero = (amount: string) => !/[1-9]/.test(amount);
+  const payBy = kinds?.flatMap((k) => (k.payBy ? [k.payBy] : [])).sort()[0];
+  const toRecord = (kinds ?? []).reduce((n, k) => n + k.toRecord, 0);
+  const statement = kinds?.[0]?.returnDueOn;
+  const owedOf = (kind: 'tds' | 'tcs') => formatMoney(kinds?.find((k) => k.kind === kind)?.owed ?? '0');
+  const figures: Figure[] | undefined = kinds && [
+    { label: t('watch.taxDeducted.toPay'), value: formatMoney(total('owed')), note: t('watch.taxDeducted.split', { tds: owedOf('tds'), tcs: owedOf('tcs') }) },
+    { label: t('watch.taxDeducted.payBy'), value: payBy ? formatDate(payBy) : t('watch.taxDeducted.none'), late: !isZero(total('lateTax')) },
+    {
+      label: t('watch.taxDeducted.late'),
+      value: formatMoney(total('lateTax')),
+      late: !isZero(total('lateTax')),
+      ...(isZero(total('interest')) ? {} : { note: t('watch.taxDeducted.interest', { amount: formatMoney(total('interest')) }) }),
+    },
+    { label: t('watch.taxDeducted.toRecord'), value: String(toRecord), ...(statement ? { note: t('watch.taxDeducted.statement', { date: formatDate(statement) }) } : {}) },
+  ];
+  const nothing = kinds && isZero(total('owed')) && toRecord === 0;
+  return <WatchCard card="taxDeducted" icon={ReceiptIndianRupee} to="/tds" figures={nothing ? [] : figures} query={query} />;
 }

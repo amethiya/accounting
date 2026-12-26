@@ -294,6 +294,40 @@ export const settingsEntries: FeatureEntry[] = [
     },
   }),
   e({
+    id: 'web.settings.ticker',
+    route: '/settings/features?feature=ticker',
+    allOf: SV,
+    related: ['web.settings.features', 'web.home.dashboard', 'web.tds.home'],
+    en: {
+      title: 'Ticker (moving figures)',
+      description: 'A thin strip under the top bar that shows cash, bank, late payments, tax dates and low stock, moving along.',
+      synonyms: ['ticker', 'scrolling bar', 'running text', 'moving strip', 'news ticker', 'live figures', 'marquee'],
+      guide: {
+        steps: [
+          'Open Settings, then Features.',
+          'Switch on Moving figures under the top bar (ticker).',
+          'Choose Save changes. The strip appears on every page of this company.',
+          'Choose a figure in the strip to open its page. Point at the strip, or use its button, to stop it.',
+        ],
+        tips: ['Each person sees only the figures their role may see.', 'The strip stands still for anyone who asked their computer for less motion.', SAVE_TIP_EN],
+      },
+    },
+    hi: {
+      title: 'टिकर (चलते आँकड़े)',
+      description: 'ऊपरी पट्टी के नीचे एक पतली पट्टी, जिसमें नकद, बैंक, देरी वाले भुगतान, टैक्स की तारीखें और कम स्टॉक चलते रहते हैं।',
+      synonyms: ['टिकर', 'चलती पट्टी', 'chalti patti', 'ticker', 'scrolling patti', 'चलते आँकड़े'],
+      guide: {
+        steps: [
+          '“सेटिंग” खोलें, फिर “सुविधाएँ”।',
+          '“ऊपरी पट्टी के नीचे चलते आँकड़े (टिकर)” चालू करें।',
+          '“बदलाव सहेजें” दबाएँ। पट्टी इस कंपनी के हर पेज पर दिखेगी।',
+          'किसी आँकड़े को दबाकर उसका पेज खोलें। पट्टी रोकने के लिए उस पर माउस रखें या उसका बटन दबाएँ।',
+        ],
+        tips: ['हर व्यक्ति को वही आँकड़े दिखते हैं जो उसकी भूमिका देख सकती है।', SAVE_TIP_HI],
+      },
+    },
+  }),
+  e({
     id: 'web.settings.features',
     route: '/settings/features',
     allOf: SV,

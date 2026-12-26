@@ -240,6 +240,7 @@
       "manufacturing": "उत्पादन",
       "pos": "दुकान बिलिंग (POS)",
       "multi_currency": "विदेशी मुद्रा",
+      "ticker": "ऊपरी पट्टी के नीचे चलते आँकड़े (टिकर)",
       "proforma_invoices": "प्रोफॉर्मा",
       "sales_agents": "एजेंट और दलाल",
       "stock_batches": "बैच, एक्सपायरी तारीख और सीरियल नंबर",

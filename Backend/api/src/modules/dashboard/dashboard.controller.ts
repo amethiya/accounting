@@ -4,6 +4,7 @@ import type { FastifyReply, FastifyRequest } from 'fastify';
 import * as gstService from './dashboard.gst.service.js';
 import * as insights from './dashboard.insights.service.js';
 import * as service from './dashboard.service.js';
+import { ticker } from './dashboard.ticker.service.js';
 import type { DashboardCaller, DashboardCtx } from './dashboard.types.js';
 import { type AuthContext, type TenancyContext } from '../../common/context.js';
 import { AppError } from '../../common/errors.js';
@@ -62,4 +63,10 @@ export async function getBusinessAlerts(request: FastifyRequest, reply: FastifyR
 export async function getBusinessGst(request: FastifyRequest, reply: FastifyReply): Promise<void> {
   const { ctx } = scoped(request);
   await reply.status(HTTP_STATUS.OK).send(await gstService.businessGst(ctx));
+}
+
+/** T-6709 */
+export async function getTicker(request: FastifyRequest, reply: FastifyReply): Promise<void> {
+  const { auth, tenancy, ctx } = scoped(request);
+  await reply.status(HTTP_STATUS.OK).send(await ticker(ctx, await callerOf(auth, tenancy)));
 }

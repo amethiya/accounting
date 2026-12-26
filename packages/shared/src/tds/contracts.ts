@@ -297,5 +297,22 @@ export const tdsSummaryView = z.object({
 });
 export type TdsSummaryView = z.infer<typeof tdsSummaryView>;
 
+/** T-6708: what is waiting to be paid to the government today, for the dashboard card. */
+export const tdsOwed = z.object({
+  kind: tdsKind,
+  owed: z.string(),
+  /** The last day for the oldest unpaid tax; null when nothing is unpaid. */
+  payBy: day.nullable(),
+  lateTax: z.string(),
+  /** Interest on the late part if it is paid today. */
+  interest: z.string(),
+});
+export type TdsOwed = z.infer<typeof tdsOwed>;
+export const tdsDueView = z.object({
+  today: day,
+  kinds: z.array(tdsOwed.extend({ toRecord: z.number().int(), form: z.string(), returnDueOn: day })),
+});
+export type TdsDueView = z.infer<typeof tdsDueView>;
+
 export const tdsExportQuery = tdsPeriodQuery.extend({ confirmed: z.enum(['true', 'false']).default('false') });
 export type TdsExportQuery = z.infer<typeof tdsExportQuery>;

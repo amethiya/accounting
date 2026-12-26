@@ -72,7 +72,7 @@ export async function businessTop(ctx: DashboardCtx, caller: DashboardCaller, q:
 // ---------------------------------------------------------------- alerts (D2)
 
 /** Overdue bills: the amount is the outstanding report's `total - notDue` (so it equals the report), the count the due-dates overdue block. */
-async function overdueFigure(ctx: DashboardCtx, side: OutstandingSide, today: string) {
+export async function overdueFigure(ctx: DashboardCtx, side: OutstandingSide, today: string) {
   const [bills, due] = await Promise.all([
     outstandingService.outstanding(ctx, side, { asOf: today, view: 'bill', basis: 'due_date', overdueOnly: false, page: 1, pageSize: 1 }),
     outstandingService.dueDates(ctx, { side, from: today, to: today, includeOverdue: true }),
@@ -93,7 +93,7 @@ async function dueThisWeekFigure(ctx: DashboardCtx, side: OutstandingSide, today
   return { count: n, amount: money(amount) };
 }
 
-async function lowStockFigure(ctx: DashboardCtx) {
+export async function lowStockFigure(ctx: DashboardCtx) {
   const s = await inventoryStock.inventorySummary({ client: ctx.client, companyId: ctx.companyId, actor: ctx.actor });
   return s.inventoryEnabled ? { count: s.lowStockCount } : null;
 }

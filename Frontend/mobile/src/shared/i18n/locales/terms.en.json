@@ -240,6 +240,7 @@
       "manufacturing": "Manufacturing",
       "pos": "Shop billing (POS)",
       "multi_currency": "Foreign currency",
+      "ticker": "Moving figures under the top bar (ticker)",
       "proforma_invoices": "Proforma invoices",
       "sales_agents": "Agents and brokers",
       "stock_batches": "Batches, expiry dates and serial numbers",
