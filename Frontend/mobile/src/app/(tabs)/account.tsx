@@ -4,6 +4,7 @@ import { useRouter } from 'expo-router';
 import { useState } from 'react';
 
 import { PhoneAlerts } from '../../features/alerts/PhoneAlerts';
+import { useOutbox } from '../../features/outbox/outbox';
 import { errorText, LANGUAGES, setLanguage, useT } from '../../shared/i18n';
 import type { Language } from '../../shared/i18n';
 import { canLock, setLock, useLock } from '../../shared/phone/lock';
@@ -46,6 +47,7 @@ export default function Account() {
   const router = useRouter();
   const user = useSession((s) => s.user);
   const workspace = useSession((s) => s.workspace);
+  const unsent = useOutbox((s) => s.items.length);
   const [asking, setAsking] = useState(false);
   const [busy, setBusy] = useState(false);
   return (
@@ -69,6 +71,7 @@ export default function Account() {
       <Button kind="secondary" label={t('actions.signOut')} onPress={() => setAsking(true)} />
       <Txt as="small" color="textSubtle" style={{ textAlign: 'center' }}>{t('account.version', { version: Constants.expoConfig?.version ?? '' })}</Txt>
       <Sheet open={asking} title={t('account.signOutTitle')} busy={busy} onClose={() => setAsking(false)}>
+        {unsent > 0 ? <Notice tone="warning">{t('outbox.signOut', { count: unsent })}</Notice> : null}
         <Txt>{t('account.signOutBody')}</Txt>
         <Button
           kind="danger"

@@ -1,29 +1,56 @@
 import type {
+  AdminFirmDetail,
+  AdminFirmList,
+  AdminHome,
+  AdminUsageQuery,
+  AdminUsageView,
+  AdminUser,
+  AdminUserAction,
+  AdminUserList,
+  BillingInvoiceListResponse,
+  BillingInvoiceView,
   BusinessAlertsView,
   BusinessSummaryView,
   CompanyWithVia,
+  CreateInvoiceBody,
+  CreatePartyBody,
   CurrentBrand,
   DiscoveredCompany,
   ExpenseReceiptListResponse,
   ExpenseReceiptResponse,
+  InvoiceBody,
+  InvoicePaymentCode,
+  InvoiceShareLink,
+  ItemResponse,
   MarkMonthBody,
   MyPermissionsResponse,
   MyScopeEntry,
+  NoticeBody,
+  NoticeDetail,
+  NoticeView,
   NotificationListResponse,
   NotificationUnreadCountView,
   NotificationView,
+  OutstandingPartyResponse,
   Paginated,
+  PartyResponse,
   PhoneBody,
+  PlanListResponse,
   PortalMonthsView,
   PortalStatusBody,
   PortalUploadListResponse,
   PortalUploadResponse,
   PortalUploadStatus,
+  PracticeGstStatusResponse,
+  PracticeMonthListResponse,
+  PracticeNoticeResponse,
   PracticeUploadListResponse,
   PurchaseDocumentDetail,
   PurchaseDocumentSummary,
   QueueListResponse,
   QueueSummaryView,
+  ReminderPreviewResponse,
+  ReminderView,
   ReportCatalogResponse,
   ReportKey,
   ReportTableView,
@@ -33,16 +60,24 @@ import type {
   ReviewItemListResponse,
   ReviewItemResponse,
   ReviewStatusView,
+  SalesDefaultsView,
   SalesDocumentDetail,
   SalesDocumentSummary,
+  SalesWriteResponse,
+  SendReminderBody,
   SettlementView,
   SignOffDetailView,
   SignOffListResponse,
+  SubscriptionDetail,
+  SubscriptionListResponse,
   TaskDiscussionView,
   TaskListResponse,
   TaskStatus,
   TaskSummaryView,
   TaskView,
+  WebsiteLead,
+  WebsiteLeadListResponse,
+  WebsiteLeadStatus,
 } from '@books/shared';
 
 import { api, query } from './client';
@@ -137,7 +172,7 @@ export const openAmounts = (kind: 'bill' | 'invoice', ids: string[], signal?: Ab
 
 export const listMyReceipts = (signal?: AbortSignal) =>
   api<ExpenseReceiptListResponse>('/expenses/receipts?uploadedBy=me&pageSize=20', signal ? { signal } : {});
-export const uploadReceipt = (body: FormData) => api<ExpenseReceiptResponse>('/expenses/receipts', { method: 'POST', body });
+export const uploadReceipt = (body: FormData, companyId: string) => api<ExpenseReceiptResponse>('/expenses/receipts', { method: 'POST', body, ...inCompany(companyId) });
 
 // ------------------------------------------------------------------ alerts
 
@@ -154,7 +189,7 @@ export const listPapers = (params: { status?: PortalUploadStatus; page: number }
   api<PortalUploadListResponse>(query('/portal/uploads', { ...params, pageSize: 30 }), signal ? { signal } : {});
 export const listCustomerPapers = (params: { status: PortalUploadStatus; search: string; page: number }, signal?: AbortSignal) =>
   api<PracticeUploadListResponse>(query('/practice/portal/uploads', { ...params, pageSize: 30 }), signal ? { signal } : {});
-export const sendPapers = (body: FormData) => api<PortalUploadResponse>('/portal/uploads', { method: 'POST', body });
+export const sendPapers = (body: FormData, companyId: string) => api<PortalUploadResponse>('/portal/uploads', { method: 'POST', body, ...inCompany(companyId) });
 export const paperFile = (id: string, companyId: string | undefined) => api<Uint8Array<ArrayBuffer>>(`/portal/uploads/${id}/content`, { accept: 'bytes', ...inCompany(companyId) });
 export const markPapers = (body: PortalStatusBody, companyId: string | undefined) => api<{ updated: number }>('/portal/uploads/status', { method: 'POST', body, ...inCompany(companyId) });
 export const removePaper = (id: string) => api<void>(`/portal/uploads/${id}`, { method: 'DELETE' });
@@ -201,3 +236,68 @@ export const updateTask = (id: string, body: { expectedVersion: number; status?:
 export const taskDiscussion = (id: string, signal?: AbortSignal) => api<TaskDiscussionView>(`/practice/tasks/${id}/discussion`, signal ? { signal } : {});
 export const tickStep = (id: string, stepId: string, done: boolean) => api<TaskDiscussionView>(`/practice/tasks/${id}/steps/${stepId}`, { method: 'PUT', body: { done } });
 export const addTaskComment = (id: string, body: string) => api<TaskDiscussionView>(`/practice/tasks/${id}/comments`, { method: 'POST', body: { body } });
+
+// ------------------------------------------------------------ platform team
+
+export interface PageParams {
+  search: string;
+  page: number;
+}
+const paged = (path: string, params: Record<string, string | number | undefined>) => query(path, { ...params, pageSize: 30 });
+
+export const adminHome = (signal?: AbortSignal) => api<AdminHome>('/admin/home', signal ? { signal } : {});
+export const adminFirms = (params: PageParams & { health?: string }, signal?: AbortSignal) => api<AdminFirmList>(paged('/admin/firms', { ...params }), signal ? { signal } : {});
+export const adminFirm = (id: string, signal?: AbortSignal) => api<AdminFirmDetail>(`/admin/firms/${id}`, signal ? { signal } : {});
+export const setFirmStatus = (id: string, status: 'active' | 'suspended') => api<unknown>(`/ca-firms/${id}`, { method: 'PATCH', body: { status } });
+export const adminUsers = (params: PageParams & { state?: string }, signal?: AbortSignal) => api<AdminUserList>(paged('/admin/users', { ...params }), signal ? { signal } : {});
+export const changeUser = (id: string, action: AdminUserAction) => api<AdminUser>(`/admin/users/${id}/${action}`, { method: 'POST' });
+export const adminUsage = (params: AdminUsageQuery, signal?: AbortSignal) => api<AdminUsageView>(query('/admin/usage', { ...params }), signal ? { signal } : {});
+export const plansOnSale = (signal?: AbortSignal) => api<PlanListResponse>('/admin/plans?status=active', signal ? { signal } : {});
+export const planCustomers = (params: PageParams & { state?: string }, signal?: AbortSignal) => api<SubscriptionListResponse>(paged('/admin/subscriptions', { ...params }), signal ? { signal } : {});
+export const planCustomer = (id: string, signal?: AbortSignal) => api<SubscriptionDetail>(`/admin/subscriptions/${id}`, signal ? { signal } : {});
+export const changePlan = (id: string, body: { version: number; planId: string; when: 'now' | 'renewal' }) => api<SubscriptionDetail>(`/admin/subscriptions/${id}/change-plan`, { method: 'POST', body });
+export const extendTrial = (id: string, body: { version: number; days: number }) => api<SubscriptionDetail>(`/admin/subscriptions/${id}/extend-trial`, { method: 'POST', body });
+export const planBills = (params: PageParams & { status?: string }, signal?: AbortSignal) => api<BillingInvoiceListResponse>(paged('/admin/billing/invoices', { ...params }), signal ? { signal } : {});
+export const markBillPaid = (id: string, body: { paidOn: string; reference: string }) => api<BillingInvoiceView>(`/admin/billing/invoices/${id}/mark-paid`, { method: 'POST', body });
+export const listEnquiries = (params: PageParams & { status: WebsiteLeadStatus }, signal?: AbortSignal) => api<WebsiteLeadListResponse>(paged('/platform/website-leads', { ...params }), signal ? { signal } : {});
+export const setEnquiry = (id: string, status: WebsiteLeadStatus) => api<WebsiteLead>(`/platform/website-leads/${id}`, { method: 'PATCH', body: { status } });
+
+// ------------------------------------------------------- all clients of a firm
+
+export const gstStatus = (params: PageParams & { period: string; status?: string }, signal?: AbortSignal) =>
+  api<PracticeGstStatusResponse>(paged('/practice/gst/status', { ...params }), signal ? { signal } : {});
+const MONTH_PAGE = 100;
+export const clientMonths = (params: { period: string; page: number }, signal?: AbortSignal) =>
+  api<PracticeMonthListResponse>(query('/practice/portal/months', { ...params, pageSize: MONTH_PAGE }), signal ? { signal } : {});
+export const remindClients = (period: string, companyIds: string[]) => api<{ reminded: number }>('/practice/portal/months/remind', { method: 'POST', body: { period, companyIds } });
+
+// ------------------------------------------------------------- tax notices
+
+export const clientNotices = (params: PageParams & { show: string }, signal?: AbortSignal) => api<PracticeNoticeResponse>(paged('/practice/notices', { ...params }), signal ? { signal } : {});
+export const listNotices = (params: PageParams & { show: string }, signal?: AbortSignal) => api<Paginated<NoticeView>>(paged('/notices', { ...params }), signal ? { signal } : {});
+export const getNotice = (id: string, companyId: string | undefined, signal?: AbortSignal) => api<NoticeDetail>(`/notices/${id}`, { ...inCompany(companyId), ...(signal ? { signal } : {}) });
+export const addNotice = (body: NoticeBody, companyId: string | undefined) => api<NoticeDetail>('/notices', { method: 'POST', body, ...inCompany(companyId) });
+export const addNoticeFile = (id: string, body: FormData, companyId: string | undefined) => api<unknown>(`/notices/${id}/files`, { method: 'POST', body, ...inCompany(companyId) });
+export const noticeFile = (id: string, fileId: string, companyId: string | undefined) => api<Uint8Array<ArrayBuffer>>(`/notices/${id}/files/${fileId}/content`, { accept: 'bytes', ...inCompany(companyId) });
+export const replyNotice = (id: string, body: { repliedOn: string; reply: string; replyReference: string | null; version: number }, companyId: string | undefined) =>
+  api<NoticeDetail>(`/notices/${id}/reply`, { method: 'POST', body, ...inCompany(companyId) });
+
+// ---------------------------------------------------------- making a bill
+
+export const listCustomers = (params: PageParams, signal?: AbortSignal) => api<Paginated<PartyResponse>>(paged('/masters/parties', { ...params, type: 'customer', status: 'active' }), signal ? { signal } : {});
+export const getCustomer = (id: string, signal?: AbortSignal) => api<PartyResponse>(`/masters/parties/${id}`, signal ? { signal } : {});
+export const addCustomer = (body: CreatePartyBody) => api<PartyResponse>('/masters/parties', { method: 'POST', body });
+export const listItems = (params: PageParams, signal?: AbortSignal) => api<Paginated<ItemResponse>>(paged('/masters/items', { ...params, status: 'active' }), signal ? { signal } : {});
+export const salesDefaults = (signal?: AbortSignal) => api<SalesDefaultsView>('/sales/defaults', signal ? { signal } : {});
+export const createInvoice = (body: Omit<CreateInvoiceBody, 'post'>, onceKey: string) => api<SalesWriteResponse>('/sales/invoices', { method: 'POST', body, onceKey });
+export const updateInvoice = (id: string, body: InvoiceBody & { expectedVersion: number }) => api<SalesWriteResponse>(`/sales/invoices/${id}`, { method: 'PUT', body });
+export const confirmInvoice = (id: string, expectedVersion: number) => api<SalesWriteResponse>(`/sales/invoices/${id}/post`, { method: 'POST', body: { expectedVersion, confirmed: true } });
+export const paymentCode = (id: string, signal?: AbortSignal) => api<InvoicePaymentCode>(`/sales/invoices/${id}/payment-code`, signal ? { signal } : {});
+export const shareLink = (id: string) => api<InvoiceShareLink>(`/sales/invoices/${id}/share`, { method: 'POST', body: { channel: 'whatsapp' } });
+
+// ----------------------------------------------------- who owes money
+
+export const listOwed = (params: PageParams, signal?: AbortSignal) =>
+  api<OutstandingPartyResponse>(paged('/reports/receivables', { ...params, view: 'party', sort: 'max_overdue' }), signal ? { signal } : {});
+export const reminderPreview = (partyId: string, signal?: AbortSignal) => api<ReminderPreviewResponse>('/payment-tracking/reminders/preview', { method: 'POST', body: { partyId }, ...(signal ? { signal } : {}) });
+export const sendReminder = (body: SendReminderBody) => api<ReminderView>('/payment-tracking/reminders', { method: 'POST', body });

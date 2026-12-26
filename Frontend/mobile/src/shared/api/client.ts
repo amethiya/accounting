@@ -20,12 +20,14 @@ export class ApiError extends Error {
 }
 
 export interface RequestOptions {
-  method?: 'GET' | 'POST' | 'PUT' | 'DELETE';
+  method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
   body?: object;
   /** Overrides the current workspace. `null` sends none (finding companies, signing in). */
   workspace?: Pick<Workspace, 'kind' | 'id'> | null;
   signal?: AbortSignal;
   accept?: 'json' | 'bytes';
+  /** The same key twice makes one document, so a save that lost its answer can be sent again. */
+  onceKey?: string;
 }
 
 interface Tokens {
@@ -46,6 +48,8 @@ export function buildHeaders(options: RequestOptions, accessToken: string | null
   const workspace = options.workspace === undefined ? current : options.workspace;
   if (workspace?.kind === 'company') headers['X-Company-Id'] = workspace.id;
   else if (workspace?.kind === 'firm') headers['X-Scope'] = `ca_firm:${workspace.id}`;
+  else if (workspace?.kind === 'platform') headers['X-Scope'] = 'platform';
+  if (options.onceKey) headers['Idempotency-Key'] = options.onceKey;
   return headers;
 }
 

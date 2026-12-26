@@ -7,6 +7,7 @@ import { errorText, useT } from '../shared/i18n';
 import { useDebounced } from '../shared/lib/useDebounced';
 import { signOut } from '../shared/session/start';
 import { useSession } from '../shared/session/store';
+import { PLATFORM } from '../shared/session/types';
 import type { Workspace } from '../shared/session/types';
 import { Button, Empty, Failed, Field, ListRow, Loading, Notice, Screen, Txt } from '../shared/ui';
 
@@ -29,6 +30,7 @@ export default function WorkspaceScreen() {
     getNextPageParam: (last) => (last.page < last.totalPages ? last.page + 1 : undefined),
     placeholderData: keepPreviousData,
   });
+  const isPlatform = scopes.data?.data.some((s) => s.scopeType === 'platform') === true;
   const firms = (scopes.data?.data ?? []).filter((s) => s.scopeType === 'ca_firm' && s.scopeId !== null);
   const rows = companies.data?.pages.flatMap((p) => p.data) ?? [];
 
@@ -51,6 +53,7 @@ export default function WorkspaceScreen() {
   return (
     <Screen title={t('workspace.title')} {...(current ? { onBack: () => router.back() } : {})}>
       {error ? <Notice tone="danger">{error}</Notice> : null}
+      {isPlatform ? <ListRow title={t('workspace.platform')} caption={t('workspace.platformHint')} onPress={() => void choose(() => Promise.resolve(PLATFORM))} /> : null}
       {firms.map((f) => (
         <ListRow key={f.scopeId} title={f.name} caption={t('workspace.firm')} onPress={() => void choose(() => Promise.resolve({ kind: 'firm', id: f.scopeId ?? '', name: f.name }))} />
       ))}

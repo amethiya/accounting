@@ -1,6 +1,6 @@
 import { sessionStorage } from './storage';
 import { useSession } from './store';
-import { parseStoredSession } from './types';
+import { parseStoredSession, PLATFORM } from './types';
 import type { Workspace } from './types';
 import { refreshTokens } from '../api/client';
 import { listCompanies, listScopes, logout, openCompany } from '../api/endpoints';
@@ -27,6 +27,7 @@ export async function resumeSession(): Promise<void> {
 
 /** Where to land after signing in: the person's own firm or company. Null when they must choose. */
 async function firstWorkspace(scope: LoginResult['defaultScope']): Promise<Workspace | null> {
+  if (scope?.scopeType === 'platform') return PLATFORM;
   if (scope?.scopeType === 'company' && scope.scopeId) {
     const company = await openCompany(scope.scopeId);
     return { kind: 'company', id: company.id, name: company.name };

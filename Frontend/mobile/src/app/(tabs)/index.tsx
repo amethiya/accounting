@@ -7,13 +7,16 @@ import { View } from 'react-native';
 import { Bell } from '../../features/alerts/Bell';
 import { PhoneAlerts } from '../../features/alerts/PhoneAlerts';
 import { periodText } from '../../features/alerts/sentence';
+import { PlatformHome } from '../../features/platform/PlatformHome';
 import { businessAlerts, businessSummary, firmQueueSummary, listCustomerPapers, listPapers, listSignOffs, listWaitingForMe, paperMonths, taskSummary } from '../../shared/api/endpoints';
 import { useT } from '../../shared/i18n';
-import { compareMoney, formatMoney, formatMoneyCompact } from '../../shared/lib/money';
+import { compareMoney, formatMoneyCompact } from '../../shared/lib/money';
 import { useSession } from '../../shared/session/store';
+import { mayBill, maySeeOwed } from '../../shared/session/tabs';
 import { useAccess, useWorkspaceKey } from '../../shared/session/useAccess';
 import { useReload } from '../../shared/session/useReload';
-import { Button, Card, Chip, Failed, Loading, Screen, Txt } from '../../shared/ui';
+import { Button, Card, Chip, Failed, Figure, Loading, NoticeIcon, PlusIcon, RupeeIcon, Screen, SendIcon, Shortcuts, TasksIcon, Txt } from '../../shared/ui';
+import type { Shortcut } from '../../shared/ui';
 
 function Waiting({ count, late }: { count: number; late: number }) {
   const { t } = useT();
@@ -23,19 +26,6 @@ function Waiting({ count, late }: { count: number; late: number }) {
       <Txt as="heading">{count > 0 ? t('home.waiting', { count }) : t('home.waitingNone')}</Txt>
       {late > 0 ? <Chip tone="warning" label={t('home.late', { count: late })} /> : null}
       {count > 0 ? <Button label={t('home.review')} onPress={() => router.navigate('/(tabs)/approvals')} /> : null}
-    </Card>
-  );
-}
-
-function Figure({ label, amount, note, noteTone }: { label: string; amount: string; note?: string; noteTone?: 'warning' | 'danger' | 'neutral' }) {
-  const { language } = useT();
-  return (
-    <Card style={{ flexBasis: '47%', flexGrow: 1 }}>
-      <Txt as="small" color="textMuted">{label}</Txt>
-      <View accessible accessibilityLabel={formatMoney(amount)}>
-        <Txt as="figure">{formatMoneyCompact(amount, language)}</Txt>
-      </View>
-      {note ? <Chip label={note} tone={noteTone ?? 'neutral'} /> : null}
     </Card>
   );
 }
@@ -101,6 +91,11 @@ function CompanyHome() {
   const d = summary.data;
   const overdrawn = d?.cashBank && d.cashBank.total.side === 'cr' && isOver(d.cashBank.total.amount) ? ({ note: t('home.overdrawn'), noteTone: 'danger' } as const) : {};
   const due = alerts.data?.dueThisWeek?.payable;
+  const more: Shortcut[] = [
+    ...(mayBill(access.can) ? [{ label: t('newBill.title'), icon: PlusIcon, onPress: () => router.push('/new-bill') }] : []),
+    ...(maySeeOwed(access.can) ? [{ label: t('owed.title'), icon: RupeeIcon, onPress: () => router.push('/owed') }] : []),
+    ...(!simple && access.can('gst.view') ? [{ label: t('notices.title'), icon: NoticeIcon, onPress: () => router.push('/notices') }] : []),
+  ];
   return (
     <Screen inTabs title={t('home.hello', { name })} subtitle={workspace} action={<Bell />} {...reload}>
       <PhoneAlerts onlyOffer />
@@ -119,6 +114,7 @@ function CompanyHome() {
           {due && due.count > 0 ? <Figure label={t('home.dueThisWeek')} amount={due.amount} note={t('home.billCount', { count: due.count })} /> : null}
         </View>
       ) : null}
+      <Shortcuts items={more} />
       {mayRead ? <Button kind="secondary" label={t('reports.title')} onPress={() => router.navigate('/(tabs)/reports')} /> : null}
       {mayScan ? <Button kind="secondary" label={t('home.scan')} onPress={() => router.push('/capture')} /> : null}
     </Screen>
@@ -139,6 +135,11 @@ function FirmHome() {
   const tasks = useQuery({ queryKey: [...key, 'tasks', 'summary'], queryFn: ({ signal }) => taskSummary(signal), enabled: seesTasks });
   const queue = useQuery({ queryKey: [...key, 'review', 'summary'], queryFn: ({ signal }) => firmQueueSummary(signal) });
   const newPapers = papers.data?.counts.new ?? 0;
+  const more: Shortcut[] = [
+    ...(can('company.view') ? [{ label: t('gst.title'), icon: TasksIcon, onPress: () => router.push('/gst-status') }] : []),
+    ...(can('portal.approve') ? [{ label: t('nudge.title'), icon: SendIcon, onPress: () => router.push('/nudge') }] : []),
+    ...(can('gst.view') ? [{ label: t('notices.title'), icon: NoticeIcon, onPress: () => router.push('/notices') }] : []),
+  ];
   return (
     <Screen inTabs title={t('home.hello', { name })} subtitle={workspace} action={<Bell />} {...reload}>
       <PhoneAlerts onlyOffer />
@@ -158,6 +159,7 @@ function FirmHome() {
           to="/(tabs)/tasks"
         />
       ) : null}
+      <Shortcuts items={more} />
       <Button kind="secondary" label={t('home.customerReports')} onPress={() => router.push('/customers')} />
       <Button kind="secondary" label={t('workspace.choose')} onPress={() => router.push('/workspace')} />
     </Screen>
@@ -166,5 +168,6 @@ function FirmHome() {
 
 export default function Home() {
   const kind = useSession((s) => s.workspace?.kind);
+  if (kind === 'platform') return <PlatformHome />;
   return kind === 'firm' ? <FirmHome /> : <CompanyHome />;
 }

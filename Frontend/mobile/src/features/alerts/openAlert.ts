@@ -21,7 +21,11 @@ export function screenOf(link: NotificationLink): Href | null {
     case 'practicePapers':
       return '/(tabs)/papers';
     case 'practiceMonths':
-      return link.companyId ? '/(tabs)/papers' : null;
+      return link.companyId ? '/(tabs)/papers' : '/nudge';
+    case 'notice':
+      return { pathname: '/notice/[id]', params: { id: link.noticeId } };
+    case 'followUps':
+      return '/owed';
     case 'signOff':
       return { pathname: '/sign-off/[id]', params: { id: link.signOffId } };
     case 'practiceSignOff':

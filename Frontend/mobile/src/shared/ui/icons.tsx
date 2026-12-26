@@ -30,3 +30,10 @@ export const BellIcon = (p: IconProps) => <Icon {...p}><Path d="M6 10a6 6 0 0 1 
 export const FileIcon = (p: IconProps) => <Icon {...p}><Path d="M12 16V5M8 9l4-4 4 4M5 15v5h14v-5" /></Icon>;
 export const LockIcon = (p: IconProps) => <Icon {...p}><Rect x={5} y={11} width={14} height={10} rx={2} /><Path d="M8 11V7.5a4 4 0 0 1 8 0V11" /></Icon>;
 export const CheckIcon = (p: IconProps) => <Icon {...p}><Path d="m5 12.5 4.5 4.5L19 7.5" /></Icon>;
+export const PlusIcon = (p: IconProps) => <Icon {...p}><Path d="M12 5v14M5 12h14" /></Icon>;
+export const RupeeIcon = (p: IconProps) => <Icon {...p}><Path d="M7 4h10M7 8h10M7 4c6 0 7 8 0 8l7 8" /></Icon>;
+export const NoticeIcon = (p: IconProps) => <Icon {...p}><Path d="M5 3h14v18H5zM9 8h6M12 12v3M12 18v.01" /></Icon>;
+export const SendIcon = (p: IconProps) => <Icon {...p}><Path d="M21 3 10 14M21 3l-7 18-4-7-7-4z" /></Icon>;
+export const FirmIcon = (p: IconProps) => <Icon {...p}><Path d="M4 21V5l8-2v18M12 8h8v13M2 21h20M7.5 8v.01M7.5 12v.01M7.5 16v.01M16 12v.01M16 16v.01" /></Icon>;
+export const PeopleIcon = (p: IconProps) => <Icon {...p}><Circle cx={9} cy={8} r={3.5} /><Path d="M2.5 20c0-3.5 3-5.5 6.5-5.5s6.5 2 6.5 5.5M15.5 5a3.5 3.5 0 0 1 0 6.5M18 15c2.200.8 3.500 2.600 3.500 5" /></Icon>;
+export const PhoneIcon = (p: IconProps) => <Icon {...p}><Path d="M5 3h4l2 5-2.500 1.500a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z" /></Icon>;

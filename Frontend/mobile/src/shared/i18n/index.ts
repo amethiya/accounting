@@ -74,6 +74,10 @@ export const signOffText = (part: 'subject' | 'section' | 'row' | 'status', key:
 /** A key of the `notifications` terms. Alerts name what happened by kind, so the key is only known at run time. */
 export const alertText = (key: string, params?: Params): string | null => lookup(`notifications:${key}`, params);
 
+/** Words the website already has for the platform team's lists and for tax notices. */
+export const platformText = (key: string, params?: Params): string => lookup(`platform:${key}`, params) ?? key;
+export const noticeText = (key: string, params?: Params): string => lookup(`notices:${key}`, params) ?? key;
+
 export const yesNo = (value: 'yes' | 'no'): string => lookup(`common:${value}`) ?? value;
 export const noGstText = (): string => lookup('expenses:review.gstRate.none') ?? '';
 

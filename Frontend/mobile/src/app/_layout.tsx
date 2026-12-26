@@ -8,6 +8,9 @@ import { AppState, Platform, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { PushTaps } from '../features/alerts/PushTaps';
+import { keepOnlyOf, senderMark } from '../features/outbox/outbox';
+import { OutboxRunner } from '../features/outbox/OutboxRunner';
+import { SendPapers } from '../features/papers/SendPapers';
 import { ApiError } from '../shared/api/client';
 import { refreshBrand } from '../shared/brand/store';
 import { isTestBuild, savedServer, saveServer } from '../shared/config';
@@ -41,17 +44,22 @@ useSession.subscribe((state, before) => {
     clearFiles();
     clearShownAlerts();
   }
+  // Signed in again, or signed out by choice. A session that only ran out keeps the unsent papers for the same person.
+  if (state.epoch !== before.epoch && (state.user || state.signOutReason === null)) keepOnlyOf(state.user?.id ?? null);
 });
 
 function Offline() {
   const { t } = useT();
   const [server, setServer] = useState(savedServer);
   const [badServer, setBadServer] = useState(false);
+  const [sending, setSending] = useState(false);
+  const maySend = useSession((s) => s.workspace?.kind === 'company' && preferences.read('sender') === senderMark(s.user?.id, s.workspace.id));
   function retry() {
     // A computer's address on Wi-Fi changes, so a test build must be able to follow it.
     if (isTestBuild && !saveServer(server)) return setBadServer(true);
     void resumeSession();
   }
+  if (sending) return <SendPapers offline onBack={() => setSending(false)} />;
   return (
     <Screen title={t('state.offlineTitle')}>
       <Empty>{t('state.offlineBody')}</Empty>
@@ -59,6 +67,7 @@ function Offline() {
         <Field label={t('testBuild.server')} hint={t('testBuild.serverHelp')} error={badServer ? t('testBuild.serverRequired') : null} value={server} onChangeText={setServer} autoCapitalize="none" autoCorrect={false} keyboardType="url" />
       ) : null}
       <Button label={t('actions.retry')} onPress={retry} />
+      {maySend ? <Button kind="secondary" label={t('outbox.offlineSend')} onPress={() => setSending(true)} /> : null}
     </Screen>
   );
 }
@@ -118,6 +127,18 @@ function Navigator() {
         <Stack.Screen name="customers" />
         <Stack.Screen name="customer/[id]" />
         <Stack.Screen name="task/[id]" />
+        <Stack.Screen name="new-bill" options={{ gestureEnabled: false }} />
+        <Stack.Screen name="owed/index" />
+        <Stack.Screen name="owed/[id]" />
+        <Stack.Screen name="gst-status" />
+        <Stack.Screen name="nudge" />
+        <Stack.Screen name="notices" />
+        <Stack.Screen name="notice/[id]" />
+        <Stack.Screen name="new-notice" />
+        <Stack.Screen name="firm/[id]" />
+        <Stack.Screen name="plan/[id]" />
+        <Stack.Screen name="enquiries" />
+        <Stack.Screen name="usage" />
       </Stack.Protected>
       <Stack.Protected guard={signedIn}>
         <Stack.Screen name="workspace" />
@@ -160,6 +181,7 @@ export default function RootLayout() {
         <StatusBar style="auto" />
         <BrandSync />
         <FreshOnMove />
+        <OutboxRunner />
         {pushIsPossible ? <PushTaps /> : null}
         <LockGate>
           <Navigator />

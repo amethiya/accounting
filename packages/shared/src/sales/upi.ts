@@ -1,4 +1,5 @@
 import { Decimal } from 'decimal.js';
+import { z } from 'zod';
 
 /**
  * Scan to pay (M22): a UPI payment link (`upi://pay?...`, NPCI UPI Linking Specification 1.6) built from the company's own
@@ -37,3 +38,14 @@ export function buildUpiUri(input: UpiPaymentInput): string | null {
   // The `@` of the UPI ID stays literal, as in the specification's examples; the pattern above leaves nothing to escape.
   return `upi://pay?pa=${input.upiId}&${pairs.map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&')}`;
 }
+
+/** `GET /sales/invoices/:id/payment-code`: the code for the phone's screen. */
+export const invoicePaymentCode = z.object({
+  /** What is still due; `0.00` when paid, cancelled or not numbered yet. */
+  amountDue: z.string(),
+  /** False until the company sets its UPI ID. */
+  hasUpiId: z.boolean(),
+  /** Null when there is nothing to pay or no UPI ID. */
+  code: z.object({ upiId: z.string(), /** A `data:` URI of a PNG image, which a phone can draw. */ image: z.string() }).nullable(),
+});
+export type InvoicePaymentCode = z.infer<typeof invoicePaymentCode>;

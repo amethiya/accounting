@@ -8,7 +8,7 @@ import { shownTabs } from '../../shared/session/tabs';
 import type { Tab } from '../../shared/session/tabs';
 import { useAccess } from '../../shared/session/useAccess';
 import { useTheme } from '../../shared/theme';
-import { AccountIcon, ApprovalsIcon, BillsIcon, HomeIcon, PapersIcon, ReportsIcon, TasksIcon } from '../../shared/ui';
+import { AccountIcon, ApprovalsIcon, BillsIcon, FirmIcon, HomeIcon, PapersIcon, PeopleIcon, ReportsIcon, RupeeIcon, TasksIcon } from '../../shared/ui';
 import type { IconProps } from '../../shared/ui';
 
 const TABS: readonly { name: Tab; title: AppKey; icon: (p: IconProps) => React.JSX.Element }[] = [
@@ -18,6 +18,9 @@ const TABS: readonly { name: Tab; title: AppKey; icon: (p: IconProps) => React.J
   { name: 'bills', title: 'tabs.bills', icon: BillsIcon },
   { name: 'reports', title: 'tabs.reports', icon: ReportsIcon },
   { name: 'tasks', title: 'tabs.tasks', icon: TasksIcon },
+  { name: 'firms', title: 'tabs.firms', icon: FirmIcon },
+  { name: 'users', title: 'tabs.users', icon: PeopleIcon },
+  { name: 'plans', title: 'tabs.plans', icon: RupeeIcon },
   { name: 'account', title: 'tabs.account', icon: AccountIcon },
 ];
 

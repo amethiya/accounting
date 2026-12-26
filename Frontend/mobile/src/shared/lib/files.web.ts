@@ -1,15 +1,7 @@
-import type { ImagePickerAsset } from 'expo-image-picker';
-
 /** Browser preview of `files.ts`. */
 export function shareFile(bytes: Uint8Array<ArrayBuffer>, _name: string, mimeType: string): Promise<boolean> {
   window.open(URL.createObjectURL(new Blob([bytes], { type: mimeType })), '_blank');
   return Promise.resolve(true);
-}
-
-export function photoBody(photo: ImagePickerAsset): FormData {
-  const body = new FormData();
-  if (photo.file) body.append('file', photo.file, photo.fileName ?? 'bill.jpg');
-  return body;
 }
 
 export const openFile = shareFile;
@@ -23,3 +15,9 @@ export async function papersBody(fields: Record<string, string>, files: readonly
   for (const f of files) body.append('file', await (await fetch(f.uri)).blob(), f.name);
   return body;
 }
+
+/** The browser preview keeps what waits only while the page is open. */
+export const keepForSending = <F>(_id: string, files: readonly F[]): F[] => [...files];
+export const dropKept = (): void => undefined;
+export const readKeptList = (): string | null => null;
+export const writeKeptList = (): void => undefined;

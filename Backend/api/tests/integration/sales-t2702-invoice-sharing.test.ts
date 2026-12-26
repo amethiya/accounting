@@ -1,4 +1,4 @@
-import { invoiceShareLink, invoiceShareView, sharedInvoice } from '@books/shared';
+import { invoicePaymentCode, invoiceShareLink, invoiceShareView, sharedInvoice } from '@books/shared';
 import type { FastifyInstance } from 'fastify';
 import type { Client } from 'pg';
 import request from 'supertest';
@@ -155,5 +155,28 @@ describe('when a link stops working', () => {
       await db.query(`UPDATE companies SET status = 'active' WHERE id = $1`, [companyId]);
     }
     expect((await lookup(token)).status).toBe(200);
+  });
+});
+
+describe('the payment code on the phone', () => {
+  const codeOf = async (id: string) => {
+    const res = await request(app.server).get(`/api/v1/sales/invoices/${id}/payment-code`).set('Authorization', `Bearer ${owner}`).set('X-Company-Id', companyId);
+    expect(res.status).toBe(200);
+    return invoicePaymentCode.parse(res.body);
+  };
+
+  it('asks for what is due, as a picture', async () => {
+    const doc = await invoice(`status = 'draft' AND number IS NOT NULL`);
+    const pay = await codeOf(doc.id);
+    expect(pay).toMatchObject({ amountDue: doc.grand_total, hasUpiId: true, code: { upiId: 'demo.shop@okbank' } });
+    expect(pay.code?.image.startsWith('data:image/png;base64,')).toBe(true);
+  });
+
+  it('gives no code before the invoice has a number, or without a UPI ID', async () => {
+    expect((await codeOf((await invoice('number IS NULL')).id)).code).toBeNull();
+    const doc = await invoice(`status = 'draft' AND number IS NOT NULL`);
+    await db.query('UPDATE company_settings SET upi_id = NULL WHERE company_id = $1', [companyId]);
+    expect(await codeOf(doc.id)).toMatchObject({ hasUpiId: false, code: null });
+    await db.query(`UPDATE company_settings SET upi_id = 'demo.shop@okbank' WHERE company_id = $1`, [companyId]);
   });
 });

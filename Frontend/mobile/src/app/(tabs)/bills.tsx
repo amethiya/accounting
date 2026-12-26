@@ -10,6 +10,7 @@ import { formatDate } from '../../shared/lib/dates';
 import { formatMoney } from '../../shared/lib/money';
 import { useDebounced } from '../../shared/lib/useDebounced';
 import { useSession } from '../../shared/session/store';
+import { mayBill, maySeeOwed } from '../../shared/session/tabs';
 import { useAccess, useWorkspaceKey } from '../../shared/session/useAccess';
 import { useReload } from '../../shared/session/useReload';
 import { useTheme } from '../../shared/theme';
@@ -97,6 +98,8 @@ export default function Bills() {
           {allowed.length > 1 ? (
             <Segments value={kind} onChange={setPicked} options={[{ key: 'bill', label: t('bills.toPay') }, { key: 'invoice', label: t('bills.toCollect') }]} />
           ) : null}
+          {kind === 'invoice' && mayBill(can) ? <Button label={t('newBill.title')} onPress={() => router.push('/new-bill')} /> : null}
+          {kind === 'invoice' && maySeeOwed(can) ? <Button kind="secondary" label={t('owed.title')} onPress={() => router.push('/owed')} /> : null}
           <DocumentList key={kind} kind={kind} />
         </>
       ) : (
