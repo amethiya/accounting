@@ -29,14 +29,14 @@ export const findPartyNamed = (db: Db, name: string) =>
 // ------------------------------------------------------------------ items
 
 /** Active items by name or code, the exact code first. A code is what a barcode scanner types. */
-export const listItems = (db: Db, search: string | undefined) =>
+export const listItems = (db: Db, search: string | undefined, itemId: string | null = null) =>
   many<PosItem & { exact: boolean }>(
     db,
     `SELECT i.id, i.name, i.code, i.unit, trim_scale(i.sale_rate)::text AS rate, trim_scale(r.rate)::text AS "taxRate", i.tracking, COALESCE(lower(i.code) = lower($3), false) AS exact
        FROM items i LEFT JOIN tax_rates r ON r.company_id = i.company_id AND r.id = i.tax_rate_id
-      WHERE i.company_id = $1 AND i.status = 'active' AND ($2::text IS NULL OR i.name ILIKE $2 OR i.code ILIKE $2)
+      WHERE i.company_id = $1 AND i.status = 'active' AND ($2::text IS NULL OR i.name ILIKE $2 OR i.code ILIKE $2 OR i.alias ILIKE $2) AND ($4::uuid IS NULL OR i.id = $4)
       ORDER BY exact DESC, i.name LIMIT 24`,
-    [db.companyId, likeTerm(search), search ?? null],
+    [db.companyId, likeTerm(search), search ?? null, itemId],
   );
 
 // ------------------------------------------------------------------ shifts
@@ -191,7 +191,7 @@ export async function report(db: Db, from: string, to: string): Promise<PosRepor
   );
   const items = await many<{ id: string; name: string; unit: string; quantity: string; total: string }>(
     db,
-    `SELECT l.item_id AS id, max(l.item_name) AS name, max(l.unit) AS unit, trim_scale(sum(l.quantity * x.sign))::text AS quantity, sum(l.line_total * x.sign)::numeric(18,2)::text AS total
+    `SELECT l.item_id AS id, max(l.item_name) AS name, max(l.unit) AS unit, trim_scale(sum(l.stock_quantity * x.sign))::text AS quantity, sum(l.line_total * x.sign)::numeric(18,2)::text AS total
        FROM (SELECT s.document_id, ${SIGN} AS sign ${LIVE}) x JOIN sales_document_lines l ON l.company_id = $1 AND l.document_id = x.document_id
       GROUP BY l.item_id ORDER BY sum(l.line_total * x.sign) DESC LIMIT 20`,
     p,

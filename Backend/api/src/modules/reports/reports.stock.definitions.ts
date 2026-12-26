@@ -17,6 +17,7 @@ import type { ReportCtx } from './reports.types.js';
 import { AppError } from '../../common/errors.js';
 import { canSeeCost } from '../../common/value-visibility.js';
 import * as stock from '../inventory/inventory.stock.service.js';
+import * as mastersService from '../masters/masters.service.js';
 
 /**
  * T-1708 - the five stock reports. `stock_summary`, `godown_stock` and `stock_movement` call the M14 read
@@ -40,6 +41,16 @@ const nonZero = (amount: string): string | null => (new Decimal(amount).isZero()
 
 async function godownFilter(ctx: ReportCtx, godownId: string | undefined) {
   return godownId ? [{ labelKey: 'filter.godown', value: await stock.godownNameOf(inv(ctx), godownId) }] : [];
+}
+
+async function itemGroupFilters(ctx: ReportCtx, params: { groupId?: string | undefined; categoryId?: string | undefined }) {
+  const ids = [params.groupId, params.categoryId].filter((id): id is string => id !== undefined);
+  if (ids.length === 0) return [];
+  const names = await mastersService.getItemGroupNames(ctx.client, ctx.companyId, ids);
+  return [
+    ...(params.groupId ? [{ labelKey: 'filter.itemGroup', value: names.get(params.groupId) ?? '' }] : []),
+    ...(params.categoryId ? [{ labelKey: 'filter.itemCategory', value: names.get(params.categoryId) ?? '' }] : []),
+  ];
 }
 
 // ------------------------------------------------------------------ stock summary
@@ -83,7 +94,9 @@ registerReport(
           filters: [
             ...(await godownFilter(ctx, params.godownId)),
             ...(params.search ? [{ labelKey: 'filter.search', value: params.search }] : []),
+            ...(await itemGroupFilters(ctx, params)),
             ...(params.lowOnly ? [{ labelKey: 'filter.lowOnly', valueKey: 'value.yes' }] : []),
+            ...(params.overOnly ? [{ labelKey: 'filter.overOnly', valueKey: 'value.yes' }] : []),
             ...(v ? [{ labelKey: 'filter.valuationMethod', valueKey: `method.${data.method}` }] : []),
           ],
         },

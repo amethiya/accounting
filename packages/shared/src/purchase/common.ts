@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 import { isoDateString, quantityString, unitCostString } from '../inventory/kinds.js';
+import { lineUnitInputs, lineUnitViews } from '../inventory/line-units.js';
 import { lotPicks, lotPickView } from '../inventory/lots.js';
 import { listQuery } from '../pagination.js';
 import { reviewHeadView, reviewState } from '../review/engine.js';
@@ -62,6 +63,7 @@ export const purchaseLineInput = z
     /** Overrides the item's HSN/SAC (4 to 8 digits). */
     hsnCode: hsnCodeShape.nullish(),
     quantity: quantityString,
+    ...lineUnitInputs,
     rate: unitCostString,
     discount: salesDiscountInput.nullish(),
     /** Overrides the item's GST rate: another active `tax_rates` row. */
@@ -240,6 +242,7 @@ export const purchaseDocumentLineView = z.object({
   stockUnitCost: z.string().nullable(),
   lineTotal: amount,
   lots: z.array(lotPickView).optional(),
+  ...lineUnitViews,
   source: z.object({ documentId: z.string().uuid(), docType: purchaseDocType, number: z.string().nullable(), lineId: z.string().uuid() }).nullable(),
   /** Quantity billed by live bills, drafts included (they reserve the order). */
   billedQuantity: z.string().nullable(),

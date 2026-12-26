@@ -164,7 +164,11 @@
       "batches": "Batches and serial numbers",
       "jobWork": "Job work",
       "importDocuments": "Sales and purchases from Excel",
-      "onlineSales": "Online shop sales"
+      "onlineSales": "Online shop sales",
+      "itemGroups": "Item groups",
+      "stockCounts": "Stock counting",
+      "barcodes": "Barcode labels",
+      "packing": "Packing material"
     },
     "followUpsDue_one": "{{count}} follow-up due",
     "followUpsDue_other": "{{count}} follow-ups due",

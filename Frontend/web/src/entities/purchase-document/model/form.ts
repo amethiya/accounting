@@ -1,5 +1,6 @@
 import { PLACE_OF_SUPPLY_CODES, computePurchaseTax } from '@books/shared';
 import type {
+  ItemResponse,
   LotPick,
   PurchaseDocumentDetail,
   PurchaseItcEligibility,
@@ -12,11 +13,13 @@ import type {
 
 import type { BillWriteBody } from '../../../shared/api/purchase.js';
 import { encodeFieldIssue } from '../../../shared/i18n/index.js';
+import { OWN_UNIT, itemUnitsOf, lineUnitsBody, unitsFromView } from '../../../shared/lib/lineUnits.js';
+import type { ItemUnits, LineUnits } from '../../../shared/lib/lineUnits.js';
 import { lotsBody, lotsFromView } from '../../../shared/lib/lots.js';
 import { completeTypedAmount, normalizeDecimalInput } from '../../../shared/lib/money.js';
 
 /** What a picked item carries into a line: unit, kind, HSN/SAC, GST rate and the purchase rate (null when the caller may not see rates). */
-export interface PurchaseItemOption {
+export interface PurchaseItemOption extends ItemUnits {
   id: string;
   name: string;
   code: string | null;
@@ -25,6 +28,23 @@ export interface PurchaseItemOption {
   hsnCode: string | null;
   taxRateId: string | null;
   purchaseRate: string | null;
+  /** The item's own description, for a new line. */
+  description?: string | null | undefined;
+}
+
+export function purchaseItemOption(i: ItemResponse): PurchaseItemOption {
+  return {
+    id: i.id,
+    name: i.name,
+    code: i.code,
+    unit: i.unit,
+    itemType: i.itemType,
+    hsnCode: i.hsnCode,
+    taxRateId: i.taxRateId,
+    purchaseRate: i.ratesVisible.cost ? i.purchaseRate : null,
+    description: i.description,
+    ...itemUnitsOf(i),
+  };
 }
 
 export interface PurchaseSupplierOption {
@@ -35,7 +55,7 @@ export interface PurchaseSupplierOption {
   creditDays: number | null;
 }
 
-export interface PurchaseLineState {
+export interface PurchaseLineState extends LineUnits {
   key: string;
   item: PurchaseItemOption | null;
   description: string;
@@ -67,6 +87,7 @@ let counter = 0;
 const nextKey = (): string => `p${Date.now().toString(36)}${(counter += 1)}`;
 
 export const newPurchaseLine = (): PurchaseLineState => ({
+  ...OWN_UNIT,
   key: nextKey(),
   item: null,
   description: '',
@@ -85,6 +106,19 @@ export const newPurchaseLine = (): PurchaseLineState => ({
   serverLineNo: 0,
 });
 
+/** What picking an item puts on a line. A zero rate means none was set on the item, so the rate stays blank to type. */
+export function purchaseItemFills(item: PurchaseItemOption): Pick<PurchaseLineState, 'item' | 'lots' | 'hsnCode' | 'taxRateId'> & Partial<PurchaseLineState> {
+  return {
+    ...OWN_UNIT,
+    item,
+    lots: [],
+    hsnCode: item.hsnCode ?? '',
+    taxRateId: item.taxRateId ?? '',
+    ...(item.purchaseRate && /[1-9]/.test(item.purchaseRate) ? { rate: trimDecimal(item.purchaseRate, 2) } : {}),
+    ...(item.description ? { description: item.description } : {}),
+  };
+}
+
 /** Drops trailing zeros of the fraction, never below `minDp` digits. String edits only. */
 export function trimDecimal(value: string, minDp = 0): string {
   const match = /^(-?)(\d+)(?:\.(\d+))?$/.exec(value.trim());
@@ -96,33 +130,38 @@ export function trimDecimal(value: string, minDp = 0): string {
 
 export function purchaseLinesFromDetail(doc: PurchaseDocumentDetail): PurchaseLineState[] {
   if (doc.lines.length === 0) return [newPurchaseLine()];
-  return doc.lines.map((l) => ({
-    key: nextKey(),
-    item: {
-      id: l.item.id,
-      name: l.item.name,
-      code: l.item.code,
-      unit: l.item.unit,
-      itemType: l.item.itemType,
-      hsnCode: l.hsnCode,
+  return doc.lines.map((l) => {
+    const units = unitsFromView(l);
+    return {
+      ...units.line,
+      key: nextKey(),
+      item: {
+        id: l.item.id,
+        name: l.item.name,
+        code: l.item.code,
+        unit: units.ownUnit,
+        itemType: l.item.itemType,
+        hsnCode: l.hsnCode,
+        taxRateId: l.taxRate.id,
+        purchaseRate: null,
+        ...units.item,
+      },
+      description: l.description ?? '',
+      hsnCode: l.hsnCode ?? '',
+      quantity: l.quantity ? trimDecimal(l.quantity) : '',
+      rate: l.rate ? trimDecimal(l.rate, 2) : '',
+      discountKind: l.discount?.kind ?? 'percent',
+      discountValue: l.discount ? trimDecimal(l.discount.value) : '',
       taxRateId: l.taxRate.id,
-      purchaseRate: null,
-    },
-    description: l.description ?? '',
-    hsnCode: l.hsnCode ?? '',
-    quantity: l.quantity ? trimDecimal(l.quantity) : '',
-    rate: l.rate ? trimDecimal(l.rate, 2) : '',
-    discountKind: l.discount?.kind ?? 'percent',
-    discountValue: l.discount ? trimDecimal(l.discount.value) : '',
-    taxRateId: l.taxRate.id,
-    godownId: l.godown?.id ?? '',
-    lots: lotsFromView(l.lots),
-    reverseCharge: l.reverseCharge,
-    itc: l.itcEligibility,
-    sourceLineId: l.source?.lineId ?? '',
-    sourceLabel: l.source?.number ?? '',
-    serverLineNo: l.lineNo,
-  }));
+      godownId: l.godown?.id ?? '',
+      lots: lotsFromView(l.lots),
+      reverseCharge: l.reverseCharge,
+      itc: l.itcEligibility,
+      sourceLineId: l.source?.lineId ?? '',
+      sourceLabel: l.source?.number ?? '',
+      serverLineNo: l.lineNo,
+    };
+  });
 }
 
 /** A line the user has not started: no item and no quantity. Ignored on save, so the trailing empty row never blocks. */
@@ -185,6 +224,7 @@ export function validateBill(draft: BillDraft): { body: BillWriteBody | null; er
     if (!l.item) errors[`lines.${i}.itemId`] = encodeFieldIssue({ code: 'REQUIRED' });
     const q = quantityProblem(l.quantity);
     if (q) errors[`lines.${i}.quantity`] = q;
+    if (l.freeQuantity.trim() !== '' && !DECIMAL_4.test(l.freeQuantity.trim())) errors[`lines.${i}.freeQuantity`] = encodeFieldIssue({ code: 'RATE_FORMAT_INVALID' });
     const r = rateProblem(l.rate);
     if (r) errors[`lines.${i}.rate`] = r;
     if (l.discountValue.trim() !== '' && !DECIMAL_4.test(l.discountValue.trim())) errors[`lines.${i}.discount`] = encodeFieldIssue({ code: 'RATE_FORMAT_INVALID' });
@@ -218,6 +258,7 @@ export function validateBill(draft: BillDraft): { body: BillWriteBody | null; er
         discount,
         ...(l.taxRateId ? { taxRateId: l.taxRateId } : {}),
         ...(draft.multiGodown && l.godownId ? { godownId: l.godownId } : {}),
+        ...lineUnitsBody(l),
         ...lotsBody(l.lots),
         reverseCharge: draft.recipientRegistered ? l.reverseCharge : false,
         itcEligibility: l.itc,

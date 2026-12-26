@@ -5,6 +5,7 @@ import {
   nudgeToTarget,
   remainingGrossOf,
   splitGrossAcrossLines,
+  stockQuantityOf,
   summarizePurchaseLines,
   type CreateDebitNoteBody,
   type DebitNoteBody,
@@ -18,7 +19,7 @@ import { Decimal } from 'decimal.js';
 import * as debitRepo from './purchase.debit-notes.repository.js';
 import * as repo from './purchase.documents.repository.js';
 import * as core from './purchase.documents.service.js';
-import { lockSourceDocuments } from './purchase.links.js';
+import { lockSourceDocuments, remainingForSourceLines } from './purchase.links.js';
 import type { PurchaseCtx, PurchaseTypeSpec } from './purchase.types.js';
 import { AppError } from '../../common/errors.js';
 import * as accountingService from '../accounting/accounting.service.js';
@@ -79,6 +80,7 @@ async function validateDebitNote(ctx: PurchaseCtx, headerArg: unknown, mode: 'dr
   const lines = await repo.listLines(ctx.client, ctx.companyId, header.id);
   const billLines = new Map((await repo.listLines(ctx.client, ctx.companyId, bill.id)).map((l) => [l.id, l]));
   const debited = await debitRepo.debitedByBillLine(ctx.client, ctx.companyId, [...billLines.keys()], { excludeDocumentId: header.id, finalOnly: mode === 'post' });
+  const freeLeft = await remainingForSourceLines(ctx.client, ctx.companyId, [...billLines.keys()], { excludeDocumentId: header.id, finalOnly: mode === 'post' });
   // Several lines of this note may take from one bill line: they share what is left.
   const taken = new Map<string, { quantity: Decimal; taxable: Decimal }>();
   for (const line of lines) {
@@ -95,6 +97,12 @@ async function validateDebitNote(ctx: PurchaseCtx, headerArg: unknown, mode: 'dr
         overDebit.push({ code: 'PURCHASE_DEBIT_NOTE_EXCEEDS_BILL', params: { lineNo: line.lineNo, remaining: Decimal.max(left, 0).toFixed() }, lineNo: line.lineNo });
       }
     }
+    // T-6603: no more free goods come back than went out.
+    const free = freeLeft.get(line.sourceLineId)?.free ?? ZERO;
+    if (new Decimal(line.freeQuantity).gt(free) && !overDebit.some((i) => i.lineNo === line.lineNo)) {
+      overDebit.push({ code: 'PURCHASE_DEBIT_NOTE_EXCEEDS_BILL', params: { lineNo: line.lineNo, remaining: Decimal.max(free, 0).toFixed() }, lineNo: line.lineNo });
+    }
+    freeLeft.set(line.sourceLineId, { quantity: null, taxable: ZERO, free: free.minus(line.freeQuantity) });
     const leftTaxable = new Decimal(source.taxableAmount).minus(before.taxable).minus(already.taxable);
     if (new Decimal(line.taxableAmount).gt(leftTaxable) && !overDebit.some((i) => i.lineNo === line.lineNo)) {
       overDebit.push({ code: 'PURCHASE_DEBIT_NOTE_EXCEEDS_BILL', params: { lineNo: line.lineNo, remaining: Decimal.max(leftTaxable, 0).toFixed(2) }, lineNo: line.lineNo });
@@ -160,7 +168,7 @@ async function prepare(
 
   const lots =
     body.kind === 'return'
-      ? await inventoryService.cleanLots(ctx, body.lines.map((l) => ({ itemId: byId.get(l.sourceLineId)?.itemId ?? '', quantity: l.quantity ?? null, lots: l.lots })))
+      ? await inventoryService.cleanLots(ctx, body.lines.map((l) => ({ itemId: byId.get(l.sourceLineId)?.itemId ?? '', quantity: stockQuantityOf({ quantity: l.quantity ?? null, freeQuantity: l.freeQuantity, unitFactor: byId.get(l.sourceLineId)?.unitFactor }).toFixed(4), lots: l.lots })))
       : [];
 
   const taxCtx = { supplierStateCode: bill.supplierStateCode, placeOfSupply: bill.placeOfSupply, pricesIncludeTax: bill.pricesIncludeTax };
@@ -238,6 +246,8 @@ async function prepare(
       description: input.description?.length ? input.description : source.description,
       hsnCode: source.hsnCode,
       unit: source.unit,
+      unitFactor: source.unitFactor,
+      freeQuantity: isReturn ? fixed4(input.freeQuantity ?? '0') : '0',
       godownId,
       quantity: isReturn ? fixed4(input.quantity!) : null,
       rate: isReturn ? source.rate : null,
@@ -379,6 +389,7 @@ export async function createFromBill(ctx: PurchaseCtx, billId: string, body: Cre
 
   const lines: DebitNoteBody['lines'] = [];
   if (body.kind === 'return') {
+    const freeLeft = await remainingForSourceLines(ctx.client, ctx.companyId, billLines.map((l) => l.id));
     const debited = await debitRepo.debitedByBillLine(ctx.client, ctx.companyId, billLines.map((l) => l.id));
     // The godown the goods went into: the bill line's, else the bill's own (D4); unusable ones fall back at posting.
     const candidates = billLines.map((l) => ({ line: l, godownId: l.godownId ?? bill.godownId ?? null }));
@@ -390,8 +401,9 @@ export async function createFromBill(ctx: PurchaseCtx, billId: string, body: Cre
       if (!left.gt(0) || !new Decimal(line.taxableAmount).minus(before.taxable).gt(0)) continue;
       const g = godownId ? godowns.get(godownId) : undefined;
       const usable = env.inventoryEnabled && line.itemType === 'goods' && g && g.status === 'active' && (env.multiGodown || g.isDefault);
-      const lots = inventoryService.carryLots(line.lots, left);
-      lines.push({ sourceLineId: line.id, quantity: left.toFixed(4), ...(usable ? { godownId } : {}), ...(lots.length > 0 ? { lots } : {}) });
+      const free = Decimal.max(freeLeft.get(line.id)?.free ?? 0, 0).toFixed(4);
+      const lots = inventoryService.carryLots(line.lots, stockQuantityOf({ quantity: left.toFixed(4), freeQuantity: free, unitFactor: line.unitFactor }));
+      lines.push({ sourceLineId: line.id, quantity: left.toFixed(4), freeQuantity: free, ...(usable ? { godownId } : {}), ...(lots.length > 0 ? { lots } : {}) });
     }
     if (lines.length === 0) throw new AppError('PURCHASE_DEBIT_NOTE_EXCEEDS_BILL', { lineNo: 0, remaining: '0' });
   }

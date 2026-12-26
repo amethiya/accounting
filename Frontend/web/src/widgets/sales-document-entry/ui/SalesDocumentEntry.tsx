@@ -1,11 +1,11 @@
 import { PLACE_OF_SUPPLY_CODES } from '@books/shared';
-import type { SalesDiscountKind, SalesDocumentDetail, SalesIssue } from '@books/shared';
+import type { BarcodeLookup, SalesDiscountKind, SalesDocumentDetail, SalesIssue } from '@books/shared';
 import { Keyboard, Plus, Trash2, TriangleAlert } from 'lucide-react';
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
 
 import { SalesEntryShortcutSheet } from './SalesEntryShortcutSheet.js';
-import { askedFor, narrationProps, useEntryRules, usePrintAfterSave } from '../../../entities/company-settings/index.js';
+import { askedFor, narrationProps, useEntryRules, useFeatureOn, usePrintAfterSave } from '../../../entities/company-settings/index.js';
 import { useGodownOptions } from '../../../entities/godown/index.js';
 import { LedgerCombobox } from '../../../entities/ledger/index.js';
 import type { LedgerOption } from '../../../entities/ledger/index.js';
@@ -17,11 +17,14 @@ import {
   SalesItemCombobox,
   SalesTotalsPanel,
   computeLiveTotals,
+  isBlankSalesLine,
   linesFromDetail,
   newSalesLine,
+  salesItemFills,
+  salesItemOption,
   nonBlankRows,
   serverFormErrors,
-  trimDecimal,
+
   useInvalidateSales,
   useSalesDefaults,
   useSalesTaxRates,
@@ -32,8 +35,10 @@ import type { FormErrors, SalesAgentOption, SalesCustomerOption, SalesItemOption
 import { QuantityCell, useAvailability } from '../../../entities/stock/index.js';
 import { IssueSalesDocumentDialog } from '../../../features/issue-sales-document/index.js';
 import { CustomerStandingNote, LastPrice, QuantityTotals } from '../../../features/item-prices/index.js';
+import { LineUnitFields } from '../../../features/line-units/index.js';
 import { LotPicker } from '../../../features/pick-lots/index.js';
 import { PostSalesDocumentDialog, usePostSalesDocument } from '../../../features/post-sales-document/index.js';
+import { ScanBox } from '../../../features/scan-barcode/index.js';
 import { SubmitForReviewDialog, useSubmitForReview } from '../../../features/submit-for-review/index.js';
 import { PartyForm } from '../../../features/upsert-party/index.js';
 import { ApiError } from '../../../shared/api/client.js';
@@ -45,6 +50,7 @@ import { usePermission } from '../../../shared/hooks/usePermission.js';
 import { stateName, translateApiError, useFieldErrorText, useSalesTranslation } from '../../../shared/i18n/index.js';
 import { addDaysIso, todayIso } from '../../../shared/lib/dates.js';
 import { attemptKeys } from '../../../shared/lib/idempotency.js';
+import { OWN_UNIT, stockQuantityText, withQuantity, withScanned } from '../../../shared/lib/lineUnits.js';
 import { compareMoney, formatMoney, formatQuantity, sumMoney } from '../../../shared/lib/money.js';
 import { withDefined } from '../../../shared/lib/optional-props.js';
 import {
@@ -240,6 +246,8 @@ function SalesDocumentEntryForm({
   const [submitTarget, setSubmitTarget] = useState<{ saved: SalesWrite; reviewer: string } | null>(null);
   const dialogFinished = useRef(false);
 
+  const offersOn = useFeatureOn('free_quantity');
+
   // ------------------------------------------------------------------ lines
   const setLine = (row: number, patch: Partial<SalesLineState>) => setLines((prev) => prev.map((l, i) => (i === row ? { ...l, ...patch } : l)));
   const focusCell = useCallback(
@@ -272,18 +280,22 @@ function SalesDocumentEntryForm({
       setLine(row, { item: null, lots: [] });
       return;
     }
-    // The item fills what it knows: HSN/SAC, GST rate and (where the caller may see rates) the sale rate.
+    // The item fills what it knows: HSN/SAC, GST rate, its description and (where the caller may see rates) its rate.
     // On a line that AI help read from a paper, the paper's rate and GST stay.
     const read = lines[row]?.readAs ? lines[row] : undefined;
+    const fills = salesItemFills(item);
     setLine(row, {
-      item,
-      lots: [],
-      hsnCode: item.hsnCode ?? '',
-      taxRateId: read?.taxRateId || (item.taxRateId ?? ''),
-      // A zero sale rate means none was set on the item, so the rate stays blank for the user to type.
-      ...(!read?.rate && item.saleRate && /[1-9]/.test(item.saleRate) ? { rate: trimDecimal(item.saleRate, 2) } : {}),
+      ...fills,
+      ...(read?.taxRateId ? { taxRateId: read.taxRateId } : {}),
+      ...(read?.rate ? { rate: read.rate } : {}),
+      ...(lines[row]?.description ? { description: lines[row].description } : {}),
+      ...withQuantity(OWN_UNIT, item, lines[row]?.quantity ?? '', offersOn),
     });
     focusCell(row, 'quantity');
+  };
+  const addScanned = (found: BarcodeLookup) => {
+    const item = salesItemOption(found.item);
+    setLines((prev) => withScanned(prev, found, () => ({ ...newSalesLine(), ...salesItemFills(item) }), isBlankSalesLine, offersOn));
   };
 
   // ------------------------------------------------------------------ live totals and availability
@@ -758,6 +770,7 @@ function SalesDocumentEntryForm({
         </div>
 
         <SectionCard title={t('sales:entry.section.items')} className="overflow-hidden" bodyClassName="p-0">
+          {companyId ? null : <ScanBox onFound={addScanned} disabled={disabled} className="border-b border-border p-3" />}
           <div className="overflow-x-auto">
           <div role="table" aria-label={t(`sales:entry.grid.labelOf.${type}`)} className="flex flex-col lg:min-w-[60rem]" onKeyDown={onGridKeyDown}>
             <div role="row" className={`hidden gap-2 rounded-t-md bg-header px-3 py-2 text-sm font-semibold text-header-foreground lg:grid ${COLUMNS}`}>
@@ -791,7 +804,7 @@ function SalesDocumentEntryForm({
               const result = live && live.rowIndex.has(row) ? live.result.lines[live.rowIndex.get(row) as number] : undefined;
               const showAvailable = stockHints && line.item?.itemType === 'goods';
               const available = line.item && showAvailable ? availableOf(lineGodown(line), line.item.id) : undefined;
-              const short = available !== undefined && validQty(line.quantity) && compareMoney(line.quantity.trim(), available) === 1;
+              const short = available !== undefined && validQty(line.quantity) && compareMoney(stockQuantityText(line), available) === 1;
               const overRemaining = doc && line.serverLineNo > 0 ? remainingWarning(doc, line.serverLineNo) : null;
               const rowTax = result ? sumMoney([result.cgstAmount, result.sgstAmount, result.igstAmount, result.cessAmount]) : null;
               return (
@@ -835,7 +848,7 @@ function SalesDocumentEntryForm({
                     <DecimalField
                       id={cellId(baseId, row, 'quantity')}
                       value={line.quantity}
-                      onChange={(quantity) => setLine(row, { quantity })}
+                      onChange={(quantity) => setLine(row, withQuantity(line, line.item, quantity, offersOn))}
                       maxDp={4}
                       preview={() => null}
                       disabled={disabled}
@@ -843,10 +856,10 @@ function SalesDocumentEntryForm({
                       aria-label={t('sales:entry.grid.quantityOf', { n })}
                       aria-invalid={Boolean(qtyError)}
                     />
-                    {line.item ? <span className="text-right text-xs text-text-subtle">{line.item.unit}</span> : null}
+                    <LineUnitFields item={line.item} line={line} onChange={(patch) => setLine(row, patch)} n={n} disabled={disabled} unitFixed={line.sourceLineId !== ''} freeError={fieldError(errors[`lines.${row}.freeQuantity`])} />
                     {qtyError ? <span className="text-xs text-danger">{qtyError}</span> : null}
                     {stockType && !template && line.item?.itemType === 'goods' ? (
-                      <LotPicker item={line.item} quantity={line.quantity} godownId={lineGodown(line)} direction="out" value={line.lots} onChange={(lots) => setLine(row, { lots })} disabled={disabled} companyId={companyId} />
+                      <LotPicker item={line.item} quantity={stockQuantityText(line)} godownId={lineGodown(line)} direction="out" value={line.lots} onChange={(lots) => setLine(row, { lots })} disabled={disabled} companyId={companyId} />
                     ) : null}
                     {line.sourceLabel ? (
                       <span className="text-xs text-text-muted" data-testid={`source-${row}`}>
@@ -888,6 +901,7 @@ function SalesDocumentEntryForm({
                         companyId={companyId}
                         pricesIncludeTax={pricesIncludeTax}
                         fill={rules.lastRate && line.serverLineNo === 0 && !line.readAs && !line.sourceLabel}
+                        unitFactor={line.unitFactor}
                         onRate={(rate) => setLine(row, { rate })}
                         disabled={disabled}
                       />
@@ -1018,7 +1032,7 @@ function SalesDocumentEntryForm({
               <Plus aria-hidden="true" className="h-4 w-4" />
               {t('sales:entry.addLine')}
             </Button>
-            <QuantityTotals lines={lines.map((l) => ({ quantity: l.quantity, unit: l.item?.unit }))} />
+            <QuantityTotals lines={lines.map((l) => ({ quantity: l.quantity, unit: l.unit || l.item?.unit }))} />
             <Button type="button" variant="ghost" size="sm" onClick={() => setHelpOpen(true)}>
               <Keyboard aria-hidden="true" className="h-4 w-4" />
               {t('sales:entry.shortcutsButton')}

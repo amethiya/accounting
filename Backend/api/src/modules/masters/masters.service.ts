@@ -1,4 +1,4 @@
-import { isSacCode, partyDetailProblems, type CostCentreResponse, type CreateCostCentreBody, type ItemTracking, type ListCostCentresQuery, type Paginated, type PartyType, type UpdateCostCentreBody } from '@books/shared';
+import { isSacCode, partyDetailProblems, type CostCentreResponse, type CreateCostCentreBody, type CreateItemGroupBody, type ItemGroupResponse, type ListItemGroupsQuery, type UpdateItemGroupBody, type ItemTracking, type ListCostCentresQuery, type Paginated, type PartyType, type UpdateCostCentreBody } from '@books/shared';
 import { Decimal } from 'decimal.js';
 import type { PoolClient } from 'pg';
 
@@ -9,6 +9,7 @@ import * as expenseCategoriesRepo from './masters.expense-categories.repository.
 import type { CreateExpenseCategoryBody, ExpenseCategoryResponse, ListExpenseCategoriesQuery, UpdateExpenseCategoryBody } from './masters.expense-categories.schema.js';
 import * as hsnCodesRepo from './masters.hsn-codes.repository.js';
 import type { CreateHsnCodeBody, HsnCodeResponse, ListHsnCodesQuery, UpdateHsnCodeBody } from './masters.hsn-codes.schema.js';
+import * as itemGroupsRepo from './masters.item-groups.repository.js';
 import * as itemsRepo from './masters.items.repository.js';
 import type { CreateItemBody, ItemRecord, ListItemsQuery, UpdateItemBody } from './masters.items.schema.js';
 import * as ledgerGroupsRepo from './masters.ledger-groups.repository.js';
@@ -83,6 +84,7 @@ type UniqueReason =
   | 'MASTERS_PARTY_NAME_TAKEN'
   | 'MASTERS_PARTY_LEDGER_NAME_TAKEN'
   | 'MASTERS_ITEM_NAME_OR_CODE_TAKEN'
+  | 'MASTERS_ITEM_GROUP_NAME_TAKEN'
   | 'MASTERS_BANK_ACCOUNT_TAKEN'
   | 'MASTERS_BANK_ACCOUNT_LEDGER_NAME_TAKEN'
   | 'MASTERS_TAX_RATE_NAME_TAKEN'
@@ -778,6 +780,8 @@ const ITEM_SORT: Record<string, string> = { name: 'name', code: 'code', createdA
 const ITEM_UNIQUE_FIELDS: Record<string, string[]> = {
   items_company_name_key: ['name'],
   items_company_code_key: ['code'],
+  items_company_barcode_key: ['barcode'],
+  items_company_alt_barcode_key: ['altBarcode'],
 };
 
 /** Only goods come in batches or with serial numbers. */
@@ -797,6 +801,61 @@ function assertItemHsnRule(itemType: string, hsnCode: string | null | undefined)
   }
 }
 
+type ItemDetails = Pick<
+  ItemRecord,
+  'unit' | 'groupId' | 'categoryId' | 'barcode' | 'altUnit' | 'altUnitFactor' | 'altBarcode' | 'schemeBuyQuantity' | 'schemeFreeQuantity'
+>;
+
+const itemIssue = (field: string, code: 'REQUIRED' | 'NOT_FOUND' | 'ALREADY_EXISTS' | 'SAME_AS_UNIT'): AppError =>
+  new AppError('REQUEST_VALIDATION_FAILED', undefined, { fieldIssues: { [field]: [{ code }] } });
+
+/** T-6601: the rules that need the whole item, so create and update agree. `id` is the item itself when it exists. */
+async function assertItemDetails(client: PoolClient, companyId: string, item: ItemDetails, id: string | null): Promise<void> {
+  const pair = (a: keyof ItemDetails, b: keyof ItemDetails): void => {
+    if (item[a] !== null && item[b] === null) throw itemIssue(b, 'REQUIRED');
+    if (item[a] === null && item[b] !== null) throw itemIssue(a, 'REQUIRED');
+  };
+  pair('altUnit', 'altUnitFactor');
+  pair('schemeBuyQuantity', 'schemeFreeQuantity');
+  if (item.altUnit !== null && item.altUnit === item.unit) throw itemIssue('altUnit', 'SAME_AS_UNIT');
+  if (item.altBarcode !== null && item.altUnit === null) throw itemIssue('altUnit', 'REQUIRED');
+
+  const wanted = [['groupId', 'group'] as const, ['categoryId', 'category'] as const].filter(([field]) => item[field] !== null);
+  const groups = new Map((await itemGroupsRepo.findItemGroupsByIds(client, companyId, wanted.map(([field]) => item[field]!))).map((g) => [g.id, g]));
+  for (const [field, kind] of wanted) if (groups.get(item[field]!)?.kind !== kind) throw itemIssue(field, 'NOT_FOUND');
+
+  // One number never means two things: not on another item, and not both the piece and the box of this one.
+  if (item.barcode !== null && item.barcode === item.altBarcode) throw itemIssue('altBarcode', 'ALREADY_EXISTS');
+  const codes = [item.barcode, item.altBarcode].filter((c): c is string => c !== null);
+  for (const other of await itemsRepo.findItemsByBarcodes(client, companyId, codes)) {
+    if (other.id === id) continue;
+    throw itemIssue(item.barcode !== null && [other.barcode, other.altBarcode].includes(item.barcode) ? 'barcode' : 'altBarcode', 'ALREADY_EXISTS');
+  }
+}
+
+const DETAIL_KEYS = [
+  'alias', 'barcode', 'description', 'groupId', 'categoryId', 'maxStock', 'altUnit', 'altUnitFactor', 'altBarcode', 'schemeBuyQuantity', 'schemeFreeQuantity',
+] as const satisfies ReadonlyArray<keyof itemsRepo.ItemDetailColumns>;
+
+/** The details a request names; one it leaves out is not touched. */
+function itemDetailsOf(body: Pick<UpdateItemBody, (typeof DETAIL_KEYS)[number]>): Partial<itemsRepo.ItemDetailColumns> {
+  return Object.fromEntries(DETAIL_KEYS.filter((k) => body[k] !== undefined).map((k) => [k, body[k]]));
+}
+
+const NO_ITEM_DETAILS = {
+  groupId: null, categoryId: null, barcode: null, altUnit: null, altUnitFactor: null, altBarcode: null, schemeBuyQuantity: null, schemeFreeQuantity: null,
+};
+
+/** T-6604: items carrying one of these barcodes, on the piece or on the box, any status. */
+export async function getItemsByBarcodes(client: PoolClient, companyId: string, codes: string[]): Promise<ItemRecord[]> {
+  return itemsRepo.findItemsByBarcodes(client, companyId, codes);
+}
+
+/** T-6604: the items a weighing scale's item number can mean, the best match first. */
+export async function getItemsByNumber(client: PoolClient, companyId: string, number: string): Promise<ItemRecord[]> {
+  return itemsRepo.findItemsByNumber(client, companyId, number);
+}
+
 export async function listItems(client: PoolClient, companyId: string, query: ListItemsQuery): Promise<Paginated<ItemRecord>> {
   const { column, dir } = parseSort(query.sort, ITEM_SORT, 'name');
   const { rows, total } = await itemsRepo.listItems(client, {
@@ -807,6 +866,8 @@ export async function listItems(client: PoolClient, companyId: string, query: Li
     ...(query.search !== undefined ? { search: query.search } : {}),
     ...(query.itemType !== undefined ? { itemType: query.itemType } : {}),
     ...(query.taxRateId !== undefined ? { taxRateId: query.taxRateId } : {}),
+    ...(query.groupId !== undefined ? { groupId: query.groupId } : {}),
+    ...(query.categoryId !== undefined ? { categoryId: query.categoryId } : {}),
     sortColumn: column as 'name' | 'code' | 'created_at',
     sortDir: dir,
   });
@@ -838,6 +899,8 @@ export async function createItem(
     const rate = await taxRatesRepo.findTaxRateById(client, companyId, body.taxRateId);
     if (!rate) throw new AppError('MASTERS_TAX_RATE_NOT_FOUND');
   }
+  const details = itemDetailsOf(body);
+  await assertItemDetails(client, companyId, { ...NO_ITEM_DETAILS, ...details, unit: body.unit }, null);
   const created = await uniqueGuarded(
     () =>
       itemsRepo.insertItem(client, {
@@ -855,6 +918,7 @@ export async function createItem(
         reorderLevel: body.reorderLevel ?? '0',
         tracking: body.tracking ?? 'none',
         tracksExpiry: body.tracksExpiry ?? false,
+        ...details,
       }),
     'MASTERS_ITEM_NAME_OR_CODE_TAKEN',
     ITEM_UNIQUE_FIELDS,
@@ -912,6 +976,15 @@ export interface StockItem {
   reorderLevel: string;
   tracking: ItemTracking;
   tracksExpiry: boolean;
+  alias: string | null;
+  barcode: string | null;
+  groupId: string | null;
+  groupName: string | null;
+  categoryId: string | null;
+  categoryName: string | null;
+  maxStock: string;
+  altUnit: string | null;
+  altUnitFactor: string | null;
 }
 
 /** T-1203: the whole goods catalogue for stock reports (name order); `search` matches name or code. */
@@ -938,6 +1011,15 @@ function toStockItem(r: itemsRepo.ItemRow): StockItem {
     reorderLevel: r.reorderLevel,
     tracking: r.tracking,
     tracksExpiry: r.tracksExpiry,
+    alias: r.alias,
+    barcode: r.barcode,
+    groupId: r.groupId,
+    groupName: r.groupName,
+    categoryId: r.categoryId,
+    categoryName: r.categoryName,
+    maxStock: r.maxStock,
+    altUnit: r.altUnit,
+    altUnitFactor: r.altUnitFactor,
   };
 }
 
@@ -961,6 +1043,11 @@ export async function updateItem(
     const rate = await taxRatesRepo.findTaxRateById(client, companyId, body.taxRateId);
     if (!rate) throw new AppError('MASTERS_TAX_RATE_NOT_FOUND');
   }
+
+  const details = itemDetailsOf(body);
+  // Taking the second unit away takes its number and its barcode with it.
+  if (details.altUnit === null) Object.assign(details, { altUnitFactor: null, altBarcode: null });
+  await assertItemDetails(client, companyId, { ...existing, ...details, unit: body.unit ?? existing.unit }, id);
 
   await runItemChangeGuards(
     { client, companyId, actor },
@@ -991,6 +1078,7 @@ export async function updateItem(
         ...(body.reorderLevel !== undefined ? { reorderLevel: body.reorderLevel } : {}),
         ...(body.tracking !== undefined ? { tracking: body.tracking } : {}),
         ...(body.tracksExpiry !== undefined ? { tracksExpiry: body.tracksExpiry } : {}),
+        ...details,
       }),
     'MASTERS_ITEM_NAME_OR_CODE_TAKEN',
     ITEM_UNIQUE_FIELDS,
@@ -1457,6 +1545,65 @@ export async function setCostCentreStatus(client: PoolClient, companyId: string,
 /** By id, any status, for modules that tag or report by cost centre. Read-only. */
 export async function getCostCentresByIds(client: PoolClient, companyId: string, ids: string[]): Promise<costCentresRepo.CostCentreRow[]> {
   return costCentresRepo.findCostCentresByIds(client, companyId, ids);
+}
+
+// ---------------------------------------------------------------- item_groups (T-6601)
+
+const ITEM_GROUP_SORT: Record<string, string> = { name: 'name', createdAt: 'created_at' };
+
+export async function listItemGroups(client: PoolClient, companyId: string, query: ListItemGroupsQuery): Promise<Paginated<ItemGroupResponse>> {
+  const { column, dir } = parseSort(query.sort, ITEM_GROUP_SORT, 'name');
+  const { rows, total } = await itemGroupsRepo.listItemGroups(client, {
+    companyId,
+    kind: query.kind ?? null,
+    status: query.status,
+    search: query.search ?? null,
+    page: query.page,
+    pageSize: query.pageSize,
+    sortColumn: column as 'name' | 'created_at',
+    sortDir: dir,
+  });
+  return toPaginated(rows, total, query.page, query.pageSize);
+}
+
+export async function getItemGroup(client: PoolClient, companyId: string, id: string): Promise<ItemGroupResponse> {
+  const [row] = await itemGroupsRepo.findItemGroupsByIds(client, companyId, [id]);
+  if (!row) throw new AppError('MASTERS_ITEM_GROUP_NOT_FOUND');
+  return row;
+}
+
+export async function getItemGroupNames(client: PoolClient, companyId: string, ids: string[]): Promise<Map<string, string>> {
+  return new Map((await itemGroupsRepo.findItemGroupsByIds(client, companyId, ids)).map((g) => [g.id, g.name]));
+}
+
+const itemGroupGuarded = <T>(run: () => Promise<T>): Promise<T> => uniqueGuarded(run, 'MASTERS_ITEM_GROUP_NAME_TAKEN', ['name']);
+
+export async function createItemGroup(client: PoolClient, companyId: string, body: CreateItemGroupBody, actor: Actor): Promise<ItemGroupResponse> {
+  const created = await itemGroupGuarded(() => itemGroupsRepo.insertItemGroup(client, companyId, body.kind, body.name));
+  await auditMaster(client, companyId, actor, AUDIT_ACTIONS.MASTER_CREATED, 'item_group', created.id, { name: created.name, kind: created.kind });
+  return created;
+}
+
+async function saveItemGroup(client: PoolClient, companyId: string, id: string, patch: { name?: string | undefined; status?: MasterStatusValue }): Promise<ItemGroupResponse> {
+  const current = await getItemGroup(client, companyId, id);
+  const updated = await itemGroupGuarded(() =>
+    itemGroupsRepo.updateItemGroup(client, companyId, id, { name: patch.name ?? current.name, status: patch.status ?? current.status }),
+  );
+  if (!updated) throw new AppError('MASTERS_ITEM_GROUP_NOT_FOUND');
+  return updated;
+}
+
+export async function updateItemGroup(client: PoolClient, companyId: string, id: string, body: UpdateItemGroupBody, actor: Actor): Promise<ItemGroupResponse> {
+  const updated = await saveItemGroup(client, companyId, id, body);
+  await auditMaster(client, companyId, actor, AUDIT_ACTIONS.MASTER_UPDATED, 'item_group', id, { patch: body });
+  return updated;
+}
+
+/** An inactive group stays on its items and in reports; it is no longer offered for an item. */
+export async function setItemGroupStatus(client: PoolClient, companyId: string, id: string, status: MasterStatusValue, actor: Actor): Promise<ItemGroupResponse> {
+  const updated = await saveItemGroup(client, companyId, id, { status });
+  await auditMaster(client, companyId, actor, AUDIT_ACTIONS.MASTER_STATUS_CHANGED, 'item_group', id, { status });
+  return updated;
 }
 
 // ----------------------------------------------------- default provisioning

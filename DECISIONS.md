@@ -1829,3 +1829,14 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-6509 · Money moved between our own accounts by cheque is drawn in the company’s name — the name can be changed before printing.
 - T-6510 · An expired certificate stops signing but not printing — a bill must go out; Settings shows the warning.
 - T-6510 · The signing certificate is encrypted with a key from `JWT_SECRET`, like the AI key — no new secret to manage.
+- T-6601 · Groups and categories are one table with two kinds — same fields, and an item takes one of each.
+- T-6602 · A line keeps the unit, quantity and price as typed and remembers what the unit held that day — the bill prints as agreed and old documents never change.
+- T-6603 · Free goods add nothing to the taxable value, and the HSN summary counts only charged goods — nothing was charged for them; an accountant should confirm.
+- T-6603 · An offer on an item fills free goods on sales, not on purchases — what a supplier gives is on their bill.
+- T-6604 · Our own numbers start with 29 and scale labels with 2 or 20 to 28 — both ranges are for use inside a shop, and they never clash.
+- T-6604 · The price on a printed label includes GST — it is what the shopper pays.
+- T-6604 · At the shop counter a scanned box counts as its pieces — the counter sells in the item's own unit.
+- T-6605 · Packing never stops a sale, and goods that come back do not bring their packing back — the box is usually spoiled.
+- T-6606 · An item's value method follows the same locks as the company's, but looks only at that item's stock — a new item can still choose in the middle of a year.
+- T-6607 · A finished count makes a draft adjustment, never a posted one — somebody looks at the differences before stock and profit change.
+- T-6607 · The counting sheet hides what the books say until asked — people count instead of copying.

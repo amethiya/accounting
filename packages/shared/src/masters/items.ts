@@ -10,6 +10,8 @@ export type ItemType = z.infer<typeof itemType>;
 export const listItemsQuery = masterListQuery.extend({
   itemType: itemType.optional(),
   taxRateId: z.string().uuid().optional(),
+  groupId: z.string().uuid().optional(),
+  categoryId: z.string().uuid().optional(),
 });
 export type ListItemsQuery = z.infer<typeof listItemsQuery>;
 
@@ -33,6 +35,26 @@ const itemFields = {
   tracking: itemTracking,
   /** Its batches or units carry an expiry date, which must then be typed when they come in. */
   tracksExpiry: z.boolean(),
+  /** A short name to find it by, next to the full name. */
+  alias: z.string().nullable(),
+  /** The number printed as bars on one unit. */
+  barcode: z.string().nullable(),
+  /** Goes on every new line of this item. */
+  description: z.string().nullable(),
+  groupId: z.string().uuid().nullable(),
+  groupName: z.string().nullable(),
+  categoryId: z.string().uuid().nullable(),
+  categoryName: z.string().nullable(),
+  /** Zero: no upper limit. */
+  maxStock: unsignedRateString,
+  /** A second, bigger unit it is also bought or sold in; one of it holds `altUnitFactor` of `unit`. Both or neither. */
+  altUnit: z.string().nullable(),
+  altUnitFactor: z.string().nullable(),
+  /** The bars on one `altUnit`, a box for example. */
+  altBarcode: z.string().nullable(),
+  /** "Buy this many, get that many free", in `unit`. Both or neither. */
+  schemeBuyQuantity: z.string().nullable(),
+  schemeFreeQuantity: z.string().nullable(),
 };
 
 /** The full row as stored: server-internal (services, guards). Never sent to a client as is. */
@@ -73,6 +95,32 @@ const itemHsnCode = z.string().trim().min(1).regex(/^(\d{4}|\d{6}|\d{8})$/, VALI
 /** A SAC, the code for services: 4 or 6 digits starting with 99. */
 export const isSacCode = (code: string): boolean => /^99(\d{2}|\d{4})$/.test(code);
 
+export const BARCODE_PATTERN = /^[\x21-\x7e]+( [\x21-\x7e]+)*$/;
+const barcodeField = z.string().trim().min(1).max(48).regex(BARCODE_PATTERN, VALIDATION_CODES.BARCODE_INVALID);
+
+/** How many small units one big unit holds: more than zero, up to 6 decimals. */
+export const unitFactorString = z
+  .string()
+  .regex(/^\d{1,9}(\.\d{1,6})?$/, VALIDATION_CODES.RATE_FORMAT_INVALID)
+  .refine((v) => /[1-9]/.test(v), VALIDATION_CODES.NOT_POSITIVE);
+
+const positiveRate = unsignedRateString.refine((v) => /[1-9]/.test(v), VALIDATION_CODES.NOT_POSITIVE);
+
+/** What came with groups, barcodes, second units and offers. The pairs are checked in `masters.service.ts` against the stored item. */
+const itemDetailInputs = {
+  alias: z.string().trim().min(1).max(40).nullable().optional(),
+  barcode: barcodeField.nullable().optional(),
+  description: z.string().trim().min(1).max(500).nullable().optional(),
+  groupId: z.string().uuid().nullable().optional(),
+  categoryId: z.string().uuid().nullable().optional(),
+  maxStock: unsignedRateString.optional(),
+  altUnit: unitField.nullable().optional(),
+  altUnitFactor: unitFactorString.nullable().optional(),
+  altBarcode: barcodeField.nullable().optional(),
+  schemeBuyQuantity: positiveRate.nullable().optional(),
+  schemeFreeQuantity: positiveRate.nullable().optional(),
+};
+
 export const createItemBody = z.object({
   name: z.string().trim().min(1),
   code: z.string().trim().min(1).optional(),
@@ -88,6 +136,7 @@ export const createItemBody = z.object({
   reorderLevel: unsignedRateString.optional(),
   tracking: itemTracking.optional(),
   tracksExpiry: z.boolean().optional(),
+  ...itemDetailInputs,
 });
 export type CreateItemBody = z.infer<typeof createItemBody>;
 
@@ -107,6 +156,7 @@ export const updateItemBody = z
     reorderLevel: unsignedRateString.optional(),
     tracking: itemTracking.optional(),
     tracksExpiry: z.boolean().optional(),
+    ...itemDetailInputs,
   })
   .strict();
 export type UpdateItemBody = z.infer<typeof updateItemBody>;

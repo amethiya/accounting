@@ -36,6 +36,12 @@ describe('the counter', () => {
     await waitFor(() => expect(view.sent()[0]).toMatchObject({ path: '/pos/shifts', body: { openingCash: '500.00' } }));
   });
 
+  it('adds what the scanned barcode stands for: a box of 12, or the weight on a scale label', async () => {
+    const view = await renderModulePage(<CounterPage />, { permissions: cashier, api: { ...api, 'GET /pos/items': { items: [pen], exact: pen.id, quantity: '12' } } });
+    await userEvent.setup().type(await screen.findByLabelText(/barcode|scan|code/i), '8901234567894{Enter}');
+    await waitFor(() => expect(view.requests.some((r) => r.path === '/pos/quote' && (r.body as { lines: Array<{ quantity: string }> }).lines[0]?.quantity === '12')).toBe(true));
+  });
+
   it('adds a scanned item twice as two, takes cash, shows the change and starts a new bill', async () => {
     const view = await renderModulePage(<CounterPage />, { permissions: cashier, api: { ...api, 'POST /pos/sales': sale } });
     const user = userEvent.setup();

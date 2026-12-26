@@ -5,7 +5,7 @@ import type { UseListQueryParamsResult } from '../../../shared/hooks/useListQuer
 import { isIsoDate } from '../../../shared/lib/dates.js';
 
 const SORT_KEYS = ['name', 'quantity', 'value'] as const;
-const FILTER_KEYS = ['asOf', 'godownId', 'low', 'view'] as const;
+const FILTER_KEYS = ['asOf', 'godownId', 'low', 'over', 'groupId', 'categoryId', 'view'] as const;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export type StockView = 'items' | 'godown';
@@ -16,6 +16,9 @@ export interface StockFilters {
   asOf: string | undefined;
   godownId: string | undefined;
   lowOnly: boolean;
+  overOnly: boolean;
+  groupId: string | undefined;
+  categoryId: string | undefined;
   view: StockView;
   setView: (value: StockView) => void;
 }
@@ -35,9 +38,12 @@ export function useStockFilters(): StockFilters {
       asOf: isIsoDate(filters.asOf) ? filters.asOf : undefined,
       godownId: filters.godownId && UUID.test(filters.godownId) ? filters.godownId : undefined,
       lowOnly: filters.low === '1',
+      overOnly: filters.over === '1',
+      groupId: filters.groupId && UUID.test(filters.groupId) ? filters.groupId : undefined,
+      categoryId: filters.categoryId && UUID.test(filters.categoryId) ? filters.categoryId : undefined,
       view: filters.view === 'godown' ? 'godown' : 'items',
       setView: (value) => setFilter('view', value === 'godown' ? 'godown' : null),
     }),
-    [list, filters.asOf, filters.godownId, filters.low, filters.view, setFilter],
+    [list, filters.asOf, filters.godownId, filters.low, filters.over, filters.groupId, filters.categoryId, filters.view, setFilter],
   );
 }

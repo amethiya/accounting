@@ -15,6 +15,7 @@ import {
   debitClampToRemaining,
   debitOwnTakeBySource,
   debitRemainingOf,
+  debitFreeLeft,
   debitReturnRowsFrom,
   newDebitAdjustmentRow,
   usePurchaseDefaults,
@@ -32,6 +33,7 @@ import type { PurchaseWrite } from '../../../shared/api/purchase.js';
 import { usePermission } from '../../../shared/hooks/usePermission.js';
 import { enumLabel, stateName, translateApiError, useFieldErrorText, usePurchaseTranslation } from '../../../shared/i18n/index.js';
 import { formatDate } from '../../../shared/lib/dates.js';
+import { stockQuantityText } from '../../../shared/lib/lineUnits.js';
 import { formatMoney, formatQuantity } from '../../../shared/lib/money.js';
 import { Alert, Button, Combobox, DecimalField, FormActions, Input, SectionCard, Select, Textarea, toast, SaveTip } from '../../../shared/ui/index.js';
 import { withLeaveGuard } from '../../../shared/ui/leaveGuard.js';
@@ -126,7 +128,7 @@ function DebitNoteEntryForm({ doc, mode, companyId, directActionsAllowed = true,
   );
 
   const setReturn = (lineId: string, patch: Partial<DebitReturnRow>) =>
-    setReturns((prev) => ({ ...prev, [lineId]: { qty: prev[lineId]?.qty ?? '', godownId: prev[lineId]?.godownId ?? '', lots: prev[lineId]?.lots ?? [], ...patch } }));
+    setReturns((prev) => ({ ...prev, [lineId]: { qty: prev[lineId]?.qty ?? '', free: prev[lineId]?.free ?? '', godownId: prev[lineId]?.godownId ?? '', lots: prev[lineId]?.lots ?? [], ...patch } }));
   const setAdjustment = (key: string, patch: Partial<DebitAdjustmentRow>) => setAdjustments((prev) => prev.map((r) => (r.key === key ? { ...r, ...patch } : r)));
 
   function showServerError(error: unknown) {
@@ -299,7 +301,7 @@ function DebitNoteEntryForm({ doc, mode, companyId, directActionsAllowed = true,
               </div>
               {returnLines.map((line) => {
                 const rem = debitRemainingOf(line, own.get(line.id));
-                const row = returns[line.id] ?? { qty: '', godownId: '', lots: [] };
+                const row = returns[line.id] ?? { qty: '', free: '', godownId: '', lots: [] };
                 const result = live?.lines.get(line.id);
                 const err = rowError(`return.${line.id}`, rem.quantity ?? '0', false);
                 return (
@@ -351,8 +353,25 @@ function DebitNoteEntryForm({ doc, mode, companyId, directActionsAllowed = true,
                           {err}
                         </span>
                       ) : null}
+                      {Number(line.freeQuantity ?? '0') > 0 ? (
+                        <label className="mt-1 flex flex-col gap-0.5 text-xs text-text-muted">
+                          {t('common:lineUnits.freeReturned')}
+                          <DecimalField
+                            value={row.free}
+                            onChange={(free) => setReturn(line.id, { free })}
+                            maxDp={4}
+                            preview={() => null}
+                            disabled={disabled}
+                            className={CELL}
+                            aria-label={t('common:lineUnits.freeReturnedOf', { n: line.lineNo })}
+                            aria-invalid={Boolean(errors[`free.${line.id}`])}
+                          />
+                          {t('common:lineUnits.freeLeft', { quantity: formatQuantity(debitFreeLeft(line, own.get(line.id))) })}
+                          {errors[`free.${line.id}`] ? <span className="text-danger">{fieldError(errors[`free.${line.id}`])}</span> : null}
+                        </label>
+                      ) : null}
                       {line.item.itemType === 'goods' ? (
-                        <LotPicker item={line.item} quantity={row.qty} godownId={row.godownId || line.godown?.id} direction="out" value={row.lots} onChange={(lots) => setReturn(line.id, { lots })} disabled={disabled} companyId={companyId} />
+                        <LotPicker item={line.item} quantity={stockQuantityText({ quantity: row.qty, freeQuantity: row.free, unitFactor: line.unitFactor ?? '1' })} godownId={row.godownId || line.godown?.id} direction="out" value={row.lots} onChange={(lots) => setReturn(line.id, { lots })} disabled={disabled} companyId={companyId} />
                       ) : null}
                     </div>
                     <div role="cell" className="flex flex-col gap-0.5">

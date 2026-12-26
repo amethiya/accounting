@@ -82,6 +82,16 @@ describe('rules for each kind of entry', () => {
     await level('allow');
   });
 
+  it('compare a box with the price of a box', async () => {
+    const nail = await c.item('Nail', { saleRate: '10', openingStock: '500', openingRate: '5', altUnit: 'BOX', altUnitFactor: '12' });
+    await c.ok(rules({ sales_invoice: { priceChange: 'stop' } }));
+    const box = (rate: string) => bill([{ itemId: nail, quantity: '2', unit: 'BOX', rate }]);
+    expect(JSON.stringify((await post(await draft(box('10')))).body)).toContain('ENTRY_PRICE_CHANGED');
+    await sell(box('120'));
+    await c.ok(rules({ sales_invoice: { priceChange: 'allow' } }));
+    expect((await c.ok(c.get(`/sales/price-history?itemId=${nail}&partyId=${customer}`))).last).toMatchObject({ rate: '120.0000', unit: 'BOX', unitFactor: '12' });
+  });
+
   it('stop a customer who has gone over the limit or is late', async () => {
     await c.ok(rules({ sales_invoice: { creditLimit: 'stop', overdue: 'warn' } }));
     const big = await draft(bill([line('9000')]));

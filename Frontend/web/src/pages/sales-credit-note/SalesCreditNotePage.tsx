@@ -29,7 +29,7 @@ import { enumLabel, stateName, translateApiError, useSalesTranslation } from '..
 import { formatDate, formatDateTime } from '../../shared/lib/dates.js';
 import { formatMoney, formatPercent, formatQuantity, formatRate, sumMoney } from '../../shared/lib/money.js';
 import { usePageCrumb } from '../../shared/lib/page-crumb.js';
-import { Alert, ApiErrorState, Button, Can, DescriptionList, FadeIn, LotList, MoreActions, PageContainer, PageHeader, PageSkeleton, SectionCard, toast } from '../../shared/ui/index.js';
+import { Alert, ApiErrorState, Button, Can, DescriptionList, FreeGoods, FadeIn, LotList, MoreActions, PageContainer, PageHeader, PageSkeleton, SectionCard, toast } from '../../shared/ui/index.js';
 import { CreditNoteEntry } from '../../widgets/credit-note-entry/index.js';
 import type { CreditNoteEntryOutcome } from '../../widgets/credit-note-entry/index.js';
 import { RecordHistoryButton } from '../../widgets/record-history/index.js';
@@ -411,7 +411,7 @@ function Details({ doc }: { doc: SalesDocumentDetail }) {
                     {line.godown ? <span className="block text-xs text-text-subtle">{line.godown.name}</span> : null}
                     <LotList lots={line.lots} />
                   </td>
-                  <td className="px-3 py-2 text-right tabular-nums">{line.quantity ? `${formatQuantity(line.quantity)} ${line.item.unit}` : dash}</td>
+                  <td className="px-3 py-2 text-right tabular-nums">{line.quantity ? `${formatQuantity(line.quantity)} ${line.item.unit}` : dash}<FreeGoods line={line} /></td>
                   <td className="px-3 py-2 text-right tabular-nums">{line.rate ? formatRate(line.rate) : dash}</td>
                   <td className="px-3 py-2 text-right tabular-nums">{formatMoney(line.taxableAmount)}</td>
                   <td className="px-3 py-2 text-right tabular-nums">{formatPercent(line.taxRate.rate)}</td>

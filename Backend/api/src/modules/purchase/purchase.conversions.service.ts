@@ -1,4 +1,4 @@
-import type { PurchaseConversionBody, PurchaseConversionCandidatesQuery, PurchaseConversionCandidatesView, PurchaseIssue, PurchaseLineBody } from '@books/shared';
+import { freeShare, type PurchaseConversionBody, type PurchaseConversionCandidatesQuery, type PurchaseConversionCandidatesView, type PurchaseIssue, type PurchaseLineBody } from '@books/shared';
 import { Decimal } from 'decimal.js';
 
 import { BILL_SPEC } from './purchase.bills.service.js';
@@ -57,6 +57,10 @@ export async function convert(ctx: PurchaseCtx, body: PurchaseConversionBody): P
   for (const { request, header } of sources) {
     const own = sourceLines.get(header.id)!;
     const picks: Array<{ line: repo.LineRow; quantity: Decimal }> = [];
+    const freeFor = (line: repo.LineRow, quantity: Decimal): string => {
+      const left = remaining.get(line.id);
+      return freeShare({ quantity: line.quantity ?? '1', freeQuantity: line.freeQuantity }, quantity, { quantity: left?.quantity ?? 0, free: left?.free ?? 0 });
+    };
     if (request.lines) {
       request.lines.forEach((r, i) => {
         const line = own.find((l) => l.id === r.lineId);
@@ -69,7 +73,7 @@ export async function convert(ctx: PurchaseCtx, body: PurchaseConversionBody): P
         if (line.quantity !== null && left && left.gt(ZERO)) picks.push({ line, quantity: left });
       }
     }
-    for (const { line, quantity } of picks) lines.push(lineFor(line, quantity));
+    for (const { line, quantity } of picks) lines.push(lineFor(line, quantity, freeFor(line, quantity)));
   }
   if (lines.length === 0) throw new AppError('PURCHASE_CONVERSION_SOURCE_INVALID', { documentId: first.id });
 
@@ -88,7 +92,7 @@ export async function convert(ctx: PurchaseCtx, body: PurchaseConversionBody): P
 }
 
 /** One bill line from an order line: the order's rate, discount, tax rate, RCM and ITC flags at the given quantity. */
-function lineFor(line: repo.LineRow, quantity: Decimal): PurchaseLineBody {
+function lineFor(line: repo.LineRow, quantity: Decimal, freeQuantity: string): PurchaseLineBody {
   let discount: PurchaseLineBody['discount'] = null;
   if (line.discountKind && line.discountValue !== null) {
     // An amount discount belongs to the whole order quantity: take its share for a part quantity.
@@ -103,6 +107,8 @@ function lineFor(line: repo.LineRow, quantity: Decimal): PurchaseLineBody {
     description: line.description,
     hsnCode: line.hsnCode,
     quantity: quantity.toFixed(4),
+    unit: line.unit,
+    freeQuantity,
     rate: line.rate ?? '0',
     discount,
     taxRateId: line.taxRateId,

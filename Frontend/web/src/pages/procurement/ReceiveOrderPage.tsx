@@ -10,6 +10,7 @@ import { usePermission } from '../../shared/hooks/usePermission.js';
 import { useProcurementTranslation } from '../../shared/i18n/index.js';
 import { blankToNull } from '../../shared/lib/blank-to-null.js';
 import { formatDate, todayIso } from '../../shared/lib/dates.js';
+import { stockQuantityText } from '../../shared/lib/lineUnits.js';
 import { lotsBody } from '../../shared/lib/lots.js';
 import { formatQuantity, normalizeDecimalInput, subMoney } from '../../shared/lib/money.js';
 import { ApiErrorState, BackLink, Can, ConfirmAction, DescriptionList, Input, PlainTable, QuantityField, Form, SectionCard, Skeleton, StatusChip, col, toast } from '../../shared/ui/index.js';
@@ -21,6 +22,8 @@ const accepted = (row: { received: string; rejected: string }): string => {
   const received = normalizeDecimalInput(row.received, 4);
   return received ? subMoney(received, normalizeDecimalInput(row.rejected, 4) ?? '0') : '';
 };
+
+const givesFree = (line: ReceivableOrder['lines'][number]): boolean => Number(line.freeToCome ?? 0) > 0;
 
 /** What came, line by line. Lines already complete are left out; a line that did not come is set to nothing. */
 function ReceiveForm({ order }: { order: ReceivableOrder }) {
@@ -34,8 +37,8 @@ function ReceiveForm({ order }: { order: ReceivableOrder }) {
     <Form
       columns={3}
       schema={goodsReceiptBody}
-      initialValues={{ date: todayIso(), deliveryNote: '', godownId: NONE as string, notes: '', lines: open.map((l) => ({ orderLineId: l.id, received: l.remaining, rejected: '', reason: '', lots: [] as LotPick[] })) }}
-      toBody={({ lines, godownId, ...v }) => ({ ...blankToNull(v), orderId: order.id, godownId: godownId === NONE ? null : godownId, lines: lines.map(({ lots, ...l }) => ({ ...blankToNull(l), ...lotsBody(lots) })) })}
+      initialValues={{ date: todayIso(), deliveryNote: '', godownId: NONE as string, notes: '', lines: open.map((l) => ({ orderLineId: l.id, received: l.remaining, rejected: '', free: l.freeToCome ?? '0', reason: '', lots: [] as LotPick[] })) }}
+      toBody={({ lines, godownId, ...v }) => ({ ...blankToNull(v), orderId: order.id, godownId: godownId === NONE ? null : godownId, lines: lines.map(({ lots, free, ...l }, i) => ({ ...blankToNull(l), ...(givesFree(open[i]!) ? { free: free || '0' } : {}), ...lotsBody(lots) })) })}
       submitLabel={t('procurement:receive.save')}
       onSubmit={async (body) => {
         const made = await receive.mutateAsync(body);
@@ -62,7 +65,7 @@ function ReceiveForm({ order }: { order: ReceivableOrder }) {
               const row = values.lines[i]!;
               const change = (patch: Partial<typeof row>) => set({ lines: values.lines.map((l, at) => (at === i ? { ...l, ...patch } : l)) });
               const name = (label: string) => `${label}: ${line.item.name}`;
-              const error = errorOf(`lines.${i}.received`) ?? errorOf(`lines.${i}.rejected`) ?? errorOf(`lines.${i}.reason`);
+              const error = errorOf(`lines.${i}.received`) ?? errorOf(`lines.${i}.rejected`) ?? errorOf(`lines.${i}.free`) ?? errorOf(`lines.${i}.reason`);
               return (
                 <div key={line.id} className="grid items-end gap-3 rounded-md border border-border p-3 md:grid-cols-[1fr_8rem_8rem_12rem]">
                   <div className="min-w-0 self-center text-sm">
@@ -81,8 +84,14 @@ function ReceiveForm({ order }: { order: ReceivableOrder }) {
                     {t('procurement:field.reason')}
                     <Input aria-label={name(t('procurement:field.reason'))} maxLength={200} value={row.reason} disabled={!Number(row.rejected)} onChange={(e) => change({ reason: e.target.value })} />
                   </label>
+                  {givesFree(line) ? (
+                    <label className="flex w-32 flex-col gap-1 text-xs text-text-muted md:col-start-2">
+                      {t('procurement:field.free')}
+                      <QuantityField aria-label={name(t('procurement:field.free'))} value={row.free} onChange={(free) => change({ free })} />
+                    </label>
+                  ) : null}
                   <div className="md:col-span-full">
-                    <LotPicker item={line.item} quantity={accepted(row)} direction="in" value={row.lots} onChange={(lots) => change({ lots })} />
+                    <LotPicker item={line.item} quantity={accepted(row) && stockQuantityText({ quantity: accepted(row), freeQuantity: row.free, unitFactor: line.unitFactor ?? '1' })} direction="in" value={row.lots} onChange={(lots) => change({ lots })} />
                   </div>
                   {error ? <p className="text-xs text-danger md:col-span-full">{error}</p> : null}
                 </div>

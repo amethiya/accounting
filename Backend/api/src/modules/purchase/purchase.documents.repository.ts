@@ -82,7 +82,13 @@ export interface LineRow {
   hsnCode: string | null;
   unit: string;
   godownId: string | null;
+  /** How many of the item's own unit one `unit` holds. */
+  unitFactor: string;
   quantity: string | null;
+  /** Given without charge, in `unit`. */
+  freeQuantity: string;
+  /** (quantity + free) in the item's own unit: what moves in stock. The database works it out. */
+  stockQuantity: string | null;
   rate: string | null;
   discountKind: 'percent' | 'amount' | null;
   discountValue: string | null;
@@ -209,6 +215,9 @@ const LINE_COLS = [
   'unit',
   'godown_id',
   'quantity',
+  'unit_factor',
+  'free_quantity',
+  'stock_quantity',
   'rate',
   'discount_kind',
   'discount_value',
@@ -237,6 +246,9 @@ const LINE_COLS = [
 ] as const;
 const LINE_NUMERIC = new Set([
   'quantity',
+  'unit_factor',
+  'free_quantity',
+  'stock_quantity',
   'rate',
   'discount_value',
   'gross_amount',
@@ -387,7 +399,11 @@ export interface LineWrite {
   hsnCode: string | null;
   unit: string;
   godownId: string | null;
+  /** How many of the item's own unit one `unit` holds. */
+  unitFactor: string;
   quantity: string | null;
+  /** Given without charge, in `unit`. */
+  freeQuantity: string;
   rate: string | null;
   discountKind: 'percent' | 'amount' | null;
   discountValue: string | null;
@@ -440,7 +456,9 @@ const WRITE_LINE_KEYS = [
   'hsnCode',
   'unit',
   'godownId',
+  'unitFactor',
   'quantity',
+  'freeQuantity',
   'rate',
   'discountKind',
   'discountValue',
@@ -734,7 +752,7 @@ export async function listDraftsInRange(client: PoolClient, companyId: string, d
 /** The newest posted bills of an item, for one party or for anyone (T-6503). A price of zero, such as a free sample, is no price. */
 export async function listPrices(client: PoolClient, companyId: string, itemId: string, partyId: string | null, limit: number): Promise<PriceHistoryRow[]> {
   const { rows } = await client.query<PriceHistoryRow>(
-    `SELECT h.id AS "documentId", h.number, h.date::text AS date, h.supplier_id AS "partyId", h.supplier_name AS "partyName", l.quantity::text AS quantity, l.unit,
+    `SELECT h.id AS "documentId", h.number, h.date::text AS date, h.supplier_id AS "partyId", h.supplier_name AS "partyName", l.quantity::text AS quantity, l.unit, trim_scale(l.unit_factor)::text AS "unitFactor",
             l.rate::text AS rate, l.discount_kind AS "discountKind", l.discount_value::text AS "discountValue", h.prices_include_tax AS "pricesIncludeTax"
        FROM purchase_document_lines l JOIN purchase_documents h ON h.id = l.document_id AND h.company_id = l.company_id
       WHERE l.company_id = $1 AND l.item_id = $2 AND h.doc_type = 'purchase_bill' AND h.status = 'posted' AND l.rate > 0

@@ -5,6 +5,7 @@ import { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import { useGodownOptions } from '../../../entities/godown/index.js';
+import { itemGroupOptions, useItemGroups } from '../../../entities/item-group/index.js';
 import {
   CostMissingIcon,
   LowStockChip,
@@ -53,6 +54,9 @@ export function StockSummaryTable() {
   const godownId = multiGodown ? filters.godownId : undefined;
   const view = multiGodown ? filters.view : 'items';
   const today = todayIso();
+  const groups = useItemGroups();
+  const groupOptions = itemGroupOptions(groups, 'group', filters.groupId);
+  const categoryOptions = itemGroupOptions(groups, 'category', filters.categoryId);
 
   const itemsQuery = useStockSummary(
     {
@@ -60,6 +64,9 @@ export function StockSummaryTable() {
       godownId,
       search: list.search || undefined,
       lowOnly: filters.lowOnly || undefined,
+      overOnly: filters.overOnly || undefined,
+      groupId: filters.groupId,
+      categoryId: filters.categoryId,
       page: list.page,
       pageSize: list.pageSize,
       sort: (list.sort?.key as 'name' | 'quantity' | 'value' | undefined) ?? 'name',
@@ -76,6 +83,9 @@ export function StockSummaryTable() {
   const itemsData: StockSummaryResponse | undefined = view === 'items' ? itemsQuery.data : undefined;
   const godownData: StockByGodownResponse | undefined = view === 'godown' ? godownQuery.data : undefined;
   const valuesVisible = (itemsData ?? godownData)?.valuesVisible === true;
+
+  // The column is there only for a company that sets maximums.
+  const usesMaximum = filters.overOnly || itemsData?.items.some((r) => /[1-9]/.test(r.maxStock ?? '')) === true;
 
   const itemColumns = useMemo<ColumnDef<StockRow, unknown>[]>(() => {
     const columns: ColumnDef<StockRow, unknown>[] = [
@@ -96,6 +106,7 @@ export function StockSummaryTable() {
         cell: ({ row }) => (
           <span className="inline-flex items-center justify-end gap-2">
             {row.original.belowReorder ? <LowStockChip /> : null}
+            {row.original.aboveMaximum ? <StatusChip tone="info">{t('inventory:stock.overChip')}</StatusChip> : null}
             <QuantityCell value={row.original.quantity} unit={row.original.unit} />
           </span>
         ),
@@ -108,6 +119,14 @@ export function StockSummaryTable() {
         meta: { align: 'right', kind: 'number', mobile: 'detail' },
       },
     ];
+    if (usesMaximum) {
+      columns.push({
+        id: 'maxStock',
+        header: t('inventory:stock.col.maxStock'),
+        cell: ({ row }) => (/[1-9]/.test(row.original.maxStock ?? '') ? <QuantityCell value={row.original.maxStock ?? '0'} /> : '—'),
+        meta: { align: 'right', kind: 'number', mobile: 'detail' },
+      });
+    }
     if (valuesVisible) {
       columns.push(
         {
@@ -130,7 +149,7 @@ export function StockSummaryTable() {
       );
     }
     return columns;
-  }, [t, valuesVisible]);
+  }, [t, valuesVisible, usesMaximum]);
 
   const godownColumns = useMemo<ColumnDef<GodownRow, unknown>[]>(() => {
     const columns: ColumnDef<GodownRow, unknown>[] = [
@@ -155,7 +174,7 @@ export function StockSummaryTable() {
     return columns;
   }, [t, valuesVisible]);
 
-  const hasFilters = Boolean(list.search) || filters.lowOnly || Boolean(godownId);
+  const hasFilters = Boolean(list.search) || filters.lowOnly || filters.overOnly || Boolean(godownId ?? filters.groupId ?? filters.categoryId);
   const filterSuffix = godownId ? `?godownId=${godownId}` : '';
   const page = view === 'items' ? itemsData : godownData;
   const total = page?.total ?? 0;
@@ -179,6 +198,9 @@ export function StockSummaryTable() {
           ...(godownId ? { godownId } : {}),
           ...(list.search ? { search: list.search } : {}),
           ...(filters.lowOnly ? { lowOnly: true } : {}),
+          ...(filters.overOnly ? { overOnly: true } : {}),
+          ...(filters.groupId ? { groupId: filters.groupId } : {}),
+          ...(filters.categoryId ? { categoryId: filters.categoryId } : {}),
         }
       : { ...(filters.asOf ? { asOf: filters.asOf } : {}), ...(godownId ? { godownId } : {}) };
   const exportSummary = [
@@ -186,6 +208,7 @@ export function StockSummaryTable() {
     { label: tr('export.summary.view'), value: t(view === 'items' ? 'inventory:stock.view.items' : 'inventory:stock.view.godown') },
     ...(list.search && view === 'items' ? [{ label: tr('export.summary.search'), value: list.search }] : []),
     ...(filters.lowOnly && view === 'items' ? [{ label: t('inventory:stock.lowOnly'), value: t('inventory:reports.yes') }] : []),
+    ...(filters.overOnly && view === 'items' ? [{ label: t('inventory:stock.overOnly'), value: t('inventory:reports.yes') }] : []),
   ];
 
   // What both tables share: only the search differs, because the godown view has none.
@@ -202,7 +225,10 @@ export function StockSummaryTable() {
           placeholder: t('inventory:godown.all'),
           options: (godowns.data?.data ?? []).map((g) => ({ value: g.id, label: g.name })),
         },
+        { type: 'select', name: 'groupId', hidden: view !== 'items' || groupOptions.length === 0, label: t('inventory:stock.group'), placeholder: t('inventory:stock.allGroups'), options: groupOptions },
+        { type: 'select', name: 'categoryId', hidden: view !== 'items' || categoryOptions.length === 0, label: t('inventory:stock.category'), placeholder: t('inventory:stock.allCategories'), options: categoryOptions },
         { type: 'checkbox', name: 'low', on: '1', hidden: view !== 'items', label: t('inventory:stock.lowOnly') },
+        { type: 'checkbox', name: 'over', on: '1', hidden: view !== 'items', label: t('inventory:stock.overOnly') },
       ],
       values: list.filters,
       onApply: list.setFilters,

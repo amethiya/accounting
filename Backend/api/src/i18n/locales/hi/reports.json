@@ -280,7 +280,10 @@
     "bucket": "आयु श्रेणी",
     "minAmount": "न्यूनतम राशि",
     "ledgersIncluded": "शामिल खाते",
-    "previousYear": "पिछला वर्ष, दिनांक"
+    "previousYear": "पिछला वर्ष, दिनांक",
+    "overOnly": "केवल अधिकतम से ज़्यादा",
+    "itemGroup": "आइटम समूह",
+    "itemCategory": "आइटम श्रेणी"
   },
   "value": {
     "yes": "शामिल",
@@ -394,7 +397,8 @@
     "purchase_in": "खरीद",
     "purchase_return_out": "खरीद वापसी",
     "production_out": "उत्पादन में लगा",
-    "production_in": "उत्पादन से मिला"
+    "production_in": "उत्पादन से मिला",
+    "packing_out": "पैकिंग में लगा"
   },
   "creditNoteKind": {
     "return": "बिक्री वापसी",

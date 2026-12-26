@@ -6,6 +6,7 @@ import { useCompanyKey } from '../../../shared/hooks/useCompanyKey.js';
 import { useDebouncedValue } from '../../../shared/hooks/useDebouncedValue.js';
 import { useSalesTranslation } from '../../../shared/i18n/index.js';
 import { Combobox } from '../../../shared/ui/index.js';
+import { salesItemOption } from '../model/form.js';
 import type { SalesItemOption } from '../model/form.js';
 
 export interface SalesItemComboboxProps {
@@ -46,16 +47,7 @@ export function SalesItemCombobox({ value, onChange, id, inputClassName, disable
   const { options, byId } = useMemo(() => {
     const map = new Map<string, SalesItemOption>();
     for (const i of result.data?.data ?? []) {
-      map.set(i.id, {
-        id: i.id,
-        name: i.name,
-        code: i.code,
-        unit: i.unit,
-        itemType: i.itemType,
-        hsnCode: i.hsnCode,
-        taxRateId: i.taxRateId,
-        saleRate: i.ratesVisible.sale ? i.saleRate : null,
-      });
+      map.set(i.id, salesItemOption(i));
     }
     if (value && !map.has(value.id)) map.set(value.id, value);
     const list = [...map.values()].map((i) => ({ value: i.id, label: i.name, hint: [i.code, i.unit].filter(Boolean).join(' · ') }));

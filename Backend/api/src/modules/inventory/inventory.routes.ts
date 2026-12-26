@@ -1,8 +1,11 @@
+import { inventoryBarcodesRoutes } from './inventory.barcodes.routes.js';
+import { inventoryCountsRoutes } from './inventory.counts.routes.js';
 import { inventoryDocumentsRoutes } from './inventory.documents.routes.js';
 import { inventoryGodownsRoutes } from './inventory.godowns.routes.js';
 import './inventory.guards.js';
 import { inventoryItemsRoutes } from './inventory.items.routes.js';
 import { inventoryLotsRoutes } from './inventory.lots.routes.js';
+import { inventoryPackingRoutes } from './inventory.packing.routes.js';
 import { inventoryStockRoutes } from './inventory.stock.routes.js';
 import { closingStockValue, openingStockValue } from './inventory.valuation.service.js';
 import './inventory.year-end-check.js';
@@ -27,4 +30,7 @@ export const inventoryRoutes: FastifyPluginAsyncZod = async (app) => {
   await app.register(inventoryDocumentsRoutes);
   await app.register(inventoryItemsRoutes);
   await app.register(inventoryLotsRoutes);
+  await app.register(inventoryBarcodesRoutes);
+  await app.register(inventoryPackingRoutes);
+  await app.register(inventoryCountsRoutes);
 };

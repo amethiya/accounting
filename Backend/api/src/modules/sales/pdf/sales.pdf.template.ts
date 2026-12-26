@@ -99,8 +99,8 @@ function linesTable(m: PdfModel): Raw {
       <td class="left">${l.serial}</td>
       <td class="left item">${l.item}${l.description ? html`<span class="sub pre">${l.description}</span>` : ''}${l.lotsText ? html`<span class="sub">${l.lotsText}</span>` : ''}</td>
       <td>${l.hsn}</td>
-      <td>${l.quantity}</td>
-      <td>${l.unit}</td>
+      <td>${l.quantity}${l.free ? html`<span class="sub">${l.free}</span>` : ''}</td>
+      <td>${l.unit}${l.holds ? html`<span class="sub">${l.holds}</span>` : ''}</td>
       <td>${l.rate}</td>
       ${m.showDiscount ? html`<td>${l.discount}</td>` : ''}
       <td>${l.taxable}</td>

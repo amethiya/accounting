@@ -243,7 +243,11 @@
       "proforma_invoices": "Proforma invoices",
       "sales_agents": "Agents and brokers",
       "stock_batches": "Batches, expiry dates and serial numbers",
-      "job_work": "Job work"
+      "job_work": "Job work",
+      "second_units": "Two units for one item (box and piece)",
+      "free_quantity": "Free goods on bills (buy 10, get 1)",
+      "barcodes": "Barcodes and labels",
+      "packing_material": "Packing material"
     },
     "paperSize": {
       "a4": "A4",
@@ -281,7 +285,8 @@
       "purchase_in": "Purchase receipt",
       "purchase_return_out": "Purchase return",
       "production_out": "Used in production",
-      "production_in": "Made in production"
+      "production_in": "Made in production",
+      "packing_out": "Packing used"
     },
     "stockAdjustmentReason": {
       "shortage": "Shortage",
@@ -1415,6 +1420,19 @@
       "BACKUP_OFF": "Backups are not set up on this server yet.",
       "BACKUP_NOT_FOUND": "This backup is no longer there. Newer ones may have replaced it.",
       "ASSET_DISPOSAL_IN_FUTURE": "An asset cannot be sold or scrapped on a future date.",
+      "MASTERS_ITEM_GROUP_NOT_FOUND": "This group no longer exists.",
+      "MASTERS_ITEM_GROUP_NAME_TAKEN": "A group with this name already exists.",
+      "SALES_UNIT_INVALID": "The item on line {{lineNo}} is not sold in the unit \"{{unit}}\".",
+      "PURCHASE_UNIT_INVALID": "The item on line {{lineNo}} is not bought in the unit \"{{unit}}\".",
+      "INVENTORY_BARCODE_NOT_FOUND": "No item has the barcode {{code}}.",
+      "INVENTORY_BARCODE_ITEM_INACTIVE": "\"{{item}}\" is inactive, so it cannot be added.",
+      "INVENTORY_BARCODE_NUMBERS_USED_UP": "No more own barcode numbers are free.",
+      "INVENTORY_BARCODE_PRICE_MISSING": "Give {{item}} a sale price first: this scale label carries a price, not a weight.",
+      "INVENTORY_PACKING_ITEM_INVALID": "\"{{item}}\" cannot be used here. Choose active goods, and not the item itself.",
+      "INVENTORY_COUNT_NOT_FOUND": "This counting sheet no longer exists.",
+      "INVENTORY_COUNT_CLOSED": "This counting sheet is finished or discarded, so it cannot be changed.",
+      "INVENTORY_COUNT_NOTHING_COUNTED": "Enter what was counted for at least one item first.",
+      "INVENTORY_COUNT_TOO_MANY": "One counting sheet holds at most {{max}} items. Choose a group, or make a sheet for each part of the store.",
       "ACCOUNTING_AUDIT_LOCKED": "The auditor has closed the books through {{lockedThrough}}. The audit password is needed to open them.",
       "ACCOUNTING_AUDIT_LOCKED_LEDGER": "The auditor has closed the ledger {{ledger}} for this date. The audit password is needed to open it.",
       "ACCOUNTING_AUDIT_LOCKED_VOUCHER": "The auditor has closed this voucher. The audit password is needed to open it.",

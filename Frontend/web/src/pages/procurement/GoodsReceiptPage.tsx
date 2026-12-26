@@ -6,7 +6,7 @@ import { useModuleMutation, useModuleQuery } from '../../shared/hooks/useModuleD
 import { useProcurementTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
 import { formatQuantity } from '../../shared/lib/money.js';
-import { ApiErrorState, BackLink, Can, DescriptionList, LotList, PlainTable, ReasonAction, SectionCard, Skeleton, StatusChip, col } from '../../shared/ui/index.js';
+import { ApiErrorState, BackLink, Can, DescriptionList, FreeGoods, LotList, PlainTable, ReasonAction, SectionCard, Skeleton, StatusChip, col } from '../../shared/ui/index.js';
 
 /** `/procurement/receipts/:id`. */
 export function GoodsReceiptPage() {
@@ -62,7 +62,7 @@ export function GoodsReceiptPage() {
                 <LotList lots={l.lots} />
               </>
             ), { mobile: 'title' }),
-            col('received', t('procurement:field.arrived'), (l) => `${formatQuantity(l.received)} ${l.unit}`, { kind: 'number' }),
+            col('received', t('procurement:field.arrived'), (l) => <>{`${formatQuantity(l.received)} ${l.unit}`}<FreeGoods line={{ freeQuantity: l.free }} /></>, { kind: 'number' }),
             col('rejected', t('procurement:field.rejected'), (l) => formatQuantity(l.rejected), { kind: 'number' }),
             col('reason', t('procurement:field.reason'), (l) => l.reason ?? '—'),
           ]}

@@ -9,6 +9,7 @@ import {
   Percent,
   Receipt,
   Split,
+  Tags,
   Truck,
   Users,
 } from "lucide-react";
@@ -27,7 +28,8 @@ type HubResource =
   | "tax-rates"
   | "hsn-codes"
   | "expense-categories"
-  | "cost-centres";
+  | "cost-centres"
+  | "item-groups";
 
 interface HubCard {
   key:
@@ -40,7 +42,8 @@ interface HubCard {
     | "taxRates"
     | "hsnCodes"
     | "expenseCategories"
-    | "costCentres";
+    | "costCentres"
+    | "itemGroups";
   path: string;
   icon: LucideIcon;
   resource: HubResource;
@@ -84,6 +87,7 @@ const SECTIONS: HubSection[] = [
     key: "inventory",
     cards: [
       { key: "items", path: "/masters/items", icon: Boxes, resource: "items" },
+      { key: "itemGroups", path: "/masters/item-groups", icon: Tags, resource: "item-groups" },
     ],
   },
   {

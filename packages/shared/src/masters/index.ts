@@ -9,3 +9,4 @@ export * from './tax-rates.js';
 export * from './hsn-codes.js';
 export * from './expense-categories.js';
 export * from './cost-centres.js';
+export * from './item-groups.js';

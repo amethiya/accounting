@@ -7,7 +7,7 @@ import { CustomerStandingNote, LastPrice, QuantityTotals } from './index.js';
 import { renderModulePage } from '../../shared/testing/moduleTestUtils.js';
 
 const ID = '00000000-0000-4000-8000-00000000000';
-const row = (over: Partial<PriceHistoryRow> = {}): PriceHistoryRow => ({ documentId: `${ID}1`, number: 'INV/1', date: '2026-06-01', partyId: `${ID}2`, partyName: 'Asha', quantity: '5.0000', unit: 'NOS', rate: '120.5000', discountKind: null, discountValue: null, pricesIncludeTax: false, ...over });
+const row = (over: Partial<PriceHistoryRow> = {}): PriceHistoryRow => ({ documentId: `${ID}1`, number: 'INV/1', date: '2026-06-01', partyId: `${ID}2`, partyName: 'Asha', quantity: '5.0000', unit: 'NOS', unitFactor: '1', rate: '120.5000', discountKind: null, discountValue: null, pricesIncludeTax: false, ...over });
 const other = row({ documentId: `${ID}3`, number: 'INV/2', partyId: `${ID}4`, partyName: 'Other', rate: '150.0000' });
 const props = { side: 'sales' as const, item: { id: `${ID}5`, name: 'Chair' }, party: { id: `${ID}2`, name: 'Asha' }, pricesIncludeTax: false };
 const api = { 'GET /sales/price-history': { last: row(), rows: [other, row()] } };
@@ -37,6 +37,13 @@ describe('the last price under a line', () => {
     await screen.findByRole('button', { name: /Last/ });
     expect(never).not.toHaveBeenCalled();
   });
+});
+
+it('works out an older price for a box when the line is in boxes', async () => {
+  const onRate = vi.fn();
+  await renderModulePage(<LastPrice {...props} unitFactor="12" fill onRate={onRate} />, { permissions, api });
+  await waitFor(() => expect(onRate).toHaveBeenCalledWith('1446'));
+  expect(await screen.findByRole('button', { name: /Last: .*1,446\.00/ })).toBeInTheDocument();
 });
 
 it('says what a customer owes and what is late, and nothing when nothing is owed', async () => {

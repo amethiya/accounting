@@ -10,6 +10,8 @@ export const priceHistoryRow = z.object({
   partyName: z.string(),
   quantity: z.string(),
   unit: z.string(),
+  /** How many of the item's own unit one `unit` holds; the rate is for one `unit`. */
+  unitFactor: z.string(),
   rate: z.string(),
   discountKind: z.enum(['percent', 'amount']).nullable(),
   discountValue: z.string().nullable(),

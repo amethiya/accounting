@@ -276,12 +276,16 @@ const NotificationsPage = page(loadNotifications, 'NotificationsPage');
 const FeatureDirectoryPage = page(loadFeatureDirectory, 'FeatureDirectoryPage');
 const AdjustmentPage = page(loadInventory, 'AdjustmentPage');
 const AdjustmentsPage = page(loadInventory, 'AdjustmentsPage');
+const BarcodesPage = page(loadInventory, 'BarcodesPage');
 const BatchPage = page(loadInventory, 'BatchPage');
 const BatchesPage = page(loadInventory, 'BatchesPage');
 const GodownsPage = page(loadInventory, 'GodownsPage');
 const InventoryLayout = page(loadInventory, 'InventoryLayout');
 const ItemLedgerPage = page(loadInventory, 'ItemLedgerPage');
 const LowStockPage = page(loadInventory, 'LowStockPage');
+const PackingPage = page(loadInventory, 'PackingPage');
+const StockCountPage = page(loadInventory, 'StockCountPage');
+const StockCountsPage = page(loadInventory, 'StockCountsPage');
 const StockPage = page(loadInventory, 'StockPage');
 const StockValuationPage = page(loadInventory, 'StockValuationPage');
 const TransferPage = page(loadInventory, 'TransferPage');
@@ -289,6 +293,7 @@ const TransfersPage = page(loadInventory, 'TransfersPage');
 const BankAccountsPage = page(loadMasters, 'BankAccountsPage');
 const CustomersPage = page(loadMasters, 'CustomersPage');
 const CostCentresPage = page(loadMasters, 'CostCentresPage');
+const ItemGroupsPage = page(loadMasters, 'ItemGroupsPage');
 const ExpenseCategoriesPage = page(loadMasters, 'ExpenseCategoriesPage');
 const HsnCodesPage = page(loadMasters, 'HsnCodesPage');
 const ItemsPage = page(loadMasters, 'ItemsPage');
@@ -805,6 +810,7 @@ const router = createBrowserRouter([
           { path: 'hsn-codes', element: <HsnCodesPage /> },
           { path: 'expense-categories', element: <ExpenseCategoriesPage /> },
           { path: 'cost-centres', element: <CostCentresPage /> },
+          { path: 'item-groups', element: <ItemGroupsPage /> },
         ],
       },
       {
@@ -1584,6 +1590,10 @@ const router = createBrowserRouter([
           { path: 'adjustments/:id', element: <AdjustmentPage /> },
           { path: 'batches', element: <BatchesPage /> },
           { path: 'batches/:id', element: <BatchPage /> },
+          { path: 'counts', element: <StockCountsPage /> },
+          { path: 'counts/:id', element: <StockCountPage /> },
+          { path: 'barcodes', element: <BarcodesPage /> },
+          { path: 'packing', element: <PackingPage /> },
           { path: 'items', element: <ItemsPage /> },
           { path: 'godowns', element: <GodownsPage /> },
         ],

@@ -4,6 +4,7 @@ import { creditNoteKind, expectedVersion, salesDocumentListQuery, salesDocumentS
 import { settleAmountString, settlePrefill } from '../documents/settle-split.js';
 import { isoDateString, quantityString, unitCostString } from '../inventory/kinds.js';
 import { lotPicks } from '../inventory/lots.js';
+import { unsignedRateString } from '../masters/common.js';
 import { paginated } from '../pagination.js';
 import { VALIDATION_CODES } from '../validation-codes.js';
 
@@ -17,6 +18,8 @@ export const creditNoteLineInput = z
     sourceLineId: z.string().uuid(),
     /** `return` credit notes. */
     quantity: quantityString.optional(),
+    /** Free goods coming back too, in the line's unit. */
+    freeQuantity: unsignedRateString.optional(),
     /** `adjustment` credit notes: the taxable amount to credit. */
     amount: unitCostString.optional(),
     description: z.string().trim().max(500, VALIDATION_CODES.TOO_LONG).nullish(),

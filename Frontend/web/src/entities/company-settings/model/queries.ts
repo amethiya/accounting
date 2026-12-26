@@ -1,3 +1,4 @@
+import type { CompanyFeatureKey } from '@books/shared';
 import { useQuery } from '@tanstack/react-query';
 
 import { getDocumentDefaults, getSettings, settingsKeys } from '../../../shared/api/settings.js';
@@ -32,4 +33,9 @@ export function useDocumentDefaults(enabled = true) {
     enabled: enabled && allowed && companyKey !== '',
     staleTime: 60_000,
   });
+}
+
+/** Whether the company has switched a feature on. "Not yet" and "may not see" count as off. */
+export function useFeatureOn(key: CompanyFeatureKey): boolean {
+  return useDocumentDefaults().data?.features.find((f) => f.key === key)?.enabled === true;
 }

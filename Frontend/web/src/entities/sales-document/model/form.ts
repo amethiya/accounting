@@ -1,5 +1,6 @@
 import { PLACE_OF_SUPPLY_CODES, agentCommissionPercent, computeSalesTax } from '@books/shared';
 import type {
+  ItemResponse,
   LotPick,
   SalesDiscountKind,
   SalesInvoiceTemplate,
@@ -13,11 +14,13 @@ import type {
 import type { SalesDocumentWriteBody } from '../../../shared/api/sales.js';
 import { encodeFieldIssue } from '../../../shared/i18n/index.js';
 import { todayIso } from '../../../shared/lib/dates.js';
+import { OWN_UNIT, itemUnitsOf, lineUnitsBody, unitsFromView } from '../../../shared/lib/lineUnits.js';
+import type { ItemUnits, LineUnits } from '../../../shared/lib/lineUnits.js';
 import { lotsBody, lotsFromView } from '../../../shared/lib/lots.js';
 import { completeTypedAmount, normalizeDecimalInput } from '../../../shared/lib/money.js';
 
 /** What a picked item carries into a line: unit, kind, HSN/SAC, GST rate and the sale rate (null when the caller may not see rates). */
-export interface SalesItemOption {
+export interface SalesItemOption extends ItemUnits {
   id: string;
   name: string;
   code: string | null;
@@ -26,6 +29,23 @@ export interface SalesItemOption {
   hsnCode: string | null;
   taxRateId: string | null;
   saleRate: string | null;
+  /** The item's own description, for a new line. */
+  description?: string | null | undefined;
+}
+
+export function salesItemOption(i: ItemResponse): SalesItemOption {
+  return {
+    id: i.id,
+    name: i.name,
+    code: i.code,
+    unit: i.unit,
+    itemType: i.itemType,
+    hsnCode: i.hsnCode,
+    taxRateId: i.taxRateId,
+    saleRate: i.ratesVisible.sale ? i.saleRate : null,
+    description: i.description,
+    ...itemUnitsOf(i),
+  };
 }
 
 export interface SalesCustomerOption {
@@ -43,7 +63,7 @@ export interface SalesAgentOption {
   commissionPercent: string;
 }
 
-export interface SalesLineState {
+export interface SalesLineState extends LineUnits {
   key: string;
   item: SalesItemOption | null;
   description: string;
@@ -71,6 +91,7 @@ let counter = 0;
 const nextKey = (): string => `s${Date.now().toString(36)}${(counter += 1)}`;
 
 export const newSalesLine = (): SalesLineState => ({
+  ...OWN_UNIT,
   key: nextKey(),
   item: null,
   description: '',
@@ -87,6 +108,19 @@ export const newSalesLine = (): SalesLineState => ({
   serverLineNo: 0,
 });
 
+/** What picking an item puts on a line. A zero rate means none was set on the item, so the rate stays blank to type. */
+export function salesItemFills(item: SalesItemOption): Pick<SalesLineState, 'item' | 'lots' | 'hsnCode' | 'taxRateId'> & Partial<SalesLineState> {
+  return {
+    ...OWN_UNIT,
+    item,
+    lots: [],
+    hsnCode: item.hsnCode ?? '',
+    taxRateId: item.taxRateId ?? '',
+    ...(item.saleRate && /[1-9]/.test(item.saleRate) ? { rate: trimDecimal(item.saleRate, 2) } : {}),
+    ...(item.description ? { description: item.description } : {}),
+  };
+}
+
 /** Drops trailing zeros of the fraction, never below `minDp` digits. String edits only. */
 export function trimDecimal(value: string, minDp = 0): string {
   const match = /^(-?)(\d+)(?:\.(\d+))?$/.exec(value.trim());
@@ -98,31 +132,36 @@ export function trimDecimal(value: string, minDp = 0): string {
 
 export function linesFromDetail(doc: SalesDocumentDetail): SalesLineState[] {
   if (doc.lines.length === 0) return [newSalesLine()];
-  return doc.lines.map((l) => ({
-    key: nextKey(),
-    item: {
-      id: l.item.id,
-      name: l.item.name,
-      code: l.item.code,
-      unit: l.item.unit,
-      itemType: l.item.itemType,
-      hsnCode: l.hsnCode,
+  return doc.lines.map((l) => {
+    const units = unitsFromView(l);
+    return {
+      ...units.line,
+      key: nextKey(),
+      item: {
+        id: l.item.id,
+        name: l.item.name,
+        code: l.item.code,
+        unit: units.ownUnit,
+        itemType: l.item.itemType,
+        hsnCode: l.hsnCode,
+        taxRateId: l.taxRate.id,
+        saleRate: null,
+        ...units.item,
+      },
+      description: l.description ?? '',
+      hsnCode: l.hsnCode ?? '',
+      quantity: l.quantity ? trimDecimal(l.quantity) : '',
+      rate: l.rate ? trimDecimal(l.rate, 2) : '',
+      discountKind: l.discount?.kind ?? 'percent',
+      discountValue: l.discount ? trimDecimal(l.discount.value) : '',
       taxRateId: l.taxRate.id,
-      saleRate: null,
-    },
-    description: l.description ?? '',
-    hsnCode: l.hsnCode ?? '',
-    quantity: l.quantity ? trimDecimal(l.quantity) : '',
-    rate: l.rate ? trimDecimal(l.rate, 2) : '',
-    discountKind: l.discount?.kind ?? 'percent',
-    discountValue: l.discount ? trimDecimal(l.discount.value) : '',
-    taxRateId: l.taxRate.id,
-    godownId: l.godown?.id ?? '',
-    lots: lotsFromView(l.lots),
-    sourceLineId: l.source?.lineId ?? '',
-    sourceLabel: l.source?.number ?? '',
-    serverLineNo: l.lineNo,
-  }));
+      godownId: l.godown?.id ?? '',
+      lots: lotsFromView(l.lots),
+      sourceLineId: l.source?.lineId ?? '',
+      sourceLabel: l.source?.number ?? '',
+      serverLineNo: l.lineNo,
+    };
+  });
 }
 
 /** A line the user has not started: no item and no quantity. Ignored on save, so the trailing empty row never blocks. */
@@ -189,6 +228,7 @@ export function validateInvoice(draft: InvoiceDraft): { body: SalesDocumentWrite
     if (!l.item) errors[`lines.${i}.itemId`] = encodeFieldIssue({ code: 'REQUIRED' });
     const q = quantityProblem(l.quantity);
     if (q) errors[`lines.${i}.quantity`] = q;
+    if (l.freeQuantity.trim() !== '' && !DECIMAL_4.test(l.freeQuantity.trim())) errors[`lines.${i}.freeQuantity`] = encodeFieldIssue({ code: 'RATE_FORMAT_INVALID' });
     const r = rateProblem(l.rate);
     if (r) errors[`lines.${i}.rate`] = r;
     if (l.discountValue.trim() !== '' && !DECIMAL_4.test(l.discountValue.trim())) errors[`lines.${i}.discount`] = encodeFieldIssue({ code: 'RATE_FORMAT_INVALID' });
@@ -228,6 +268,7 @@ export function validateInvoice(draft: InvoiceDraft): { body: SalesDocumentWrite
         discount,
         ...(l.taxRateId ? { taxRateId: l.taxRateId } : {}),
         ...(draft.multiGodown && l.godownId ? { godownId: l.godownId } : {}),
+        ...lineUnitsBody(l),
         ...lotsBody(l.lots),
         ...(l.sourceLineId ? { sourceLineId: l.sourceLineId } : {}),
       };

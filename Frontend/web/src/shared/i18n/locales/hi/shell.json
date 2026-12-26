@@ -164,7 +164,11 @@
       "batches": "बैच और सीरियल नंबर",
       "jobWork": "जॉब वर्क",
       "importDocuments": "Excel से बिक्री और खरीद",
-      "onlineSales": "ऑनलाइन दुकान की बिक्री"
+      "onlineSales": "ऑनलाइन दुकान की बिक्री",
+      "itemGroups": "आइटम समूह",
+      "stockCounts": "स्टॉक की गिनती",
+      "barcodes": "बारकोड लेबल",
+      "packing": "पैकिंग सामग्री"
     },
     "followUpsDue_one": "{{count}} फॉलो-अप देय",
     "followUpsDue_other": "{{count}} फॉलो-अप देय",

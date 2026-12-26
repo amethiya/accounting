@@ -7,6 +7,7 @@ import {
   inventorySummaryResponse,
   itemLedgerResponse,
   itemResponse,
+  itemValuationMethods,
   lowStockResponse,
   paginated,
   stockByGodownResponse,
@@ -27,6 +28,7 @@ import type {
   InventorySummaryResponse,
   ItemLedgerResponse,
   ItemResponse,
+  ItemValuationMethods,
   LowStockResponse,
   Paginated,
   StockByGodownResponse,
@@ -71,6 +73,9 @@ export interface StockSummaryParams {
   itemIds?: string | undefined;
   search?: string | undefined;
   lowOnly?: boolean | undefined;
+  overOnly?: boolean | undefined;
+  groupId?: string | undefined;
+  categoryId?: string | undefined;
   page?: number | undefined;
   pageSize?: number | undefined;
   sort?: 'name' | 'code' | 'quantity' | 'value' | undefined;
@@ -195,6 +200,17 @@ export async function putValuationMethod(financialYearId: string, method: Valuat
   const path = `/inventory/valuation-methods/${encodeURIComponent(financialYearId)}`;
   const raw = await apiFetch<unknown>(path, { method: 'PUT', body: { method } });
   return checked(valuationMethodsResponse, raw, `PUT ${path}`);
+}
+
+/** T-6606: one item's own method, or null while it follows the company. */
+export async function getItemValuationMethods(itemId: string, signal?: AbortSignal): Promise<ItemValuationMethods> {
+  const path = `/inventory/items/${encodeURIComponent(itemId)}/valuation-methods`;
+  return checked(itemValuationMethods, await apiFetch<unknown>(path, { signal }), `GET ${path}`);
+}
+
+export async function putItemValuationMethod(itemId: string, financialYearId: string, method: ValuationMethod | null): Promise<ItemValuationMethods> {
+  const path = `/inventory/items/${encodeURIComponent(itemId)}/valuation-methods/${encodeURIComponent(financialYearId)}`;
+  return checked(itemValuationMethods, await apiFetch<unknown>(path, { method: 'PUT', body: { method } }), `PUT ${path}`);
 }
 
 /** T-1209: goods items through the stock-keeping door (no item type, rates the caller may not see are refused). */

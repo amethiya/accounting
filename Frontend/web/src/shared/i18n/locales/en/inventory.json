@@ -10,7 +10,10 @@
     "transfers": "Transfers",
     "adjustments": "Adjustments",
     "reports": "Reports",
-    "batches": "Batches"
+    "batches": "Batches",
+    "counts": "Counting",
+    "barcodes": "Barcode labels",
+    "packing": "Packing material"
   },
   "disabled": {
     "title": "Inventory is turned off",
@@ -32,7 +35,8 @@
       "reorderLevel": "Reorder level",
       "unitCost": "Unit cost",
       "value": "Value",
-      "godown": "Godown"
+      "godown": "Godown",
+      "maxStock": "Maximum"
     },
     "header": {
       "items": "Items",
@@ -57,7 +61,13 @@
     "chip": {
       "asOf": "As of {{date}}",
       "godown": "Godown filter on"
-    }
+    },
+    "overOnly": "Above maximum only",
+    "overChip": "Above maximum",
+    "group": "Item group",
+    "allGroups": "All groups",
+    "category": "Category",
+    "allCategories": "All categories"
   },
   "ledger": {
     "title": "Item ledger",
@@ -172,7 +182,12 @@
     "toast": {
       "saved": "Valuation method for {{fy}} saved",
       "failed": "Could not change the method"
-    }
+    },
+    "itemOwn": "Valued by {{method}}",
+    "asCompany": "Same as the company ({{method}})",
+    "itemTitle": "How this item is valued",
+    "itemBody": "Most items follow the company. Give this one its own method only if your accountant asks for it.",
+    "itemConfirm": "This changes the value of this item’s stock in {{fy}}, and with it your closing stock and profit."
   },
   "item": {
     "viewStock": "View stock"
@@ -477,5 +492,153 @@
       "in": "In",
       "out": "Out"
     }
+  },
+  "barcodes": {
+    "view": {
+      "labels": "Print labels",
+      "scale": "Weighing scale"
+    },
+    "goods": "Which goods",
+    "goodsBody": "Add items, then say how many labels you want of each.",
+    "addItem": "Add an item",
+    "addGroup": "Add a whole group",
+    "pickGroup": "Choose a group or category",
+    "missing_one": "{{count}} item has no barcode yet",
+    "missing_other": "{{count}} items have no barcode yet",
+    "give": "Give them numbers",
+    "given_one": "{{count}} item has a number now",
+    "given_other": "{{count}} items have numbers now",
+    "emptyTitle": "No goods chosen yet",
+    "emptyBody": "Pick an item, a whole group, or scan a packet.",
+    "none": "No barcode",
+    "unitOf": "Label for which unit: {{item}}",
+    "copies": "Labels",
+    "copiesOf": "How many labels: {{item}}",
+    "removeItem": "Remove {{item}}",
+    "paper": "Paper",
+    "paperBody": "When the print window opens, keep the scale at 100%.",
+    "size": "Label size",
+    "sheet": "A4 sheet, {{count}} labels ({{width}} × {{height}} mm)",
+    "roll": "Label printer, {{width}} × {{height}} mm",
+    "top": "Line at the top (your shop’s name)",
+    "skip": "Labels already used on the sheet",
+    "skipHint": "Printing starts after these.",
+    "showPrice": "Print the price, GST included",
+    "tight": "The bars may be too thin to scan. Use a bigger label for: {{items}}",
+    "tooMany": "Print at most {{most}} labels at a time.",
+    "print_one": "Print {{count}} label",
+    "print_other": "Print {{count}} labels"
+  },
+  "scale": {
+    "title": "Labels from your weighing scale",
+    "body": "A shop scale prints a 13-digit number that holds the item and its weight or price. Copy these settings from the scale once, and the app reads its labels.",
+    "on": "Read labels from the scale",
+    "prefix": "Number starts with",
+    "prefixHint": "Usually 2, or 20 to 28.",
+    "itemDigits": "Digits for the item",
+    "itemDigitsHint": "The item number in the scale must be the same as the item’s code or barcode here.",
+    "valueKind": "What the label holds",
+    "valueDigits": "Digits for the weight or price",
+    "valueDecimals": "Digits after the point",
+    "valueDecimalsHint": "3 when the scale prints grams and the item is sold in kilograms.",
+    "example": "How a label is read",
+    "part": {
+      "prefix": "Start",
+      "item": "Item",
+      "weight": "Weight",
+      "price": "Price",
+      "check": "Check digit"
+    },
+    "means": {
+      "weight": "Item number {{item}}, quantity {{value}}",
+      "price": "Item number {{item}}, price ₹{{value}} with GST. The quantity is worked out from the item’s price."
+    }
+  },
+  "packing": {
+    "view": {
+      "setup": "What goes with what",
+      "usage": "How much was used"
+    },
+    "rule": "{{quantity}} {{material}} for every {{per}} {{unit}}",
+    "materials": "Boxes, bags, tape and labels",
+    "material": "Material",
+    "howMuch": "How much",
+    "forEvery": "For every ({{unit}})",
+    "wholeOnly": "Round up",
+    "setupOf": "Packing for {{item}}",
+    "setupBody": "This leaves stock by itself whenever the item is sold. “Round up” means a half-filled box still uses a whole box.",
+    "search": "Search items",
+    "pickItem": "Which item is packed?",
+    "add": "Add an item",
+    "emptyTitle": "No packing set up yet",
+    "emptyBody": "Say which box or bag goes with which goods, and it leaves stock with every sale.",
+    "goods": "Goods",
+    "goesWith": "Packed with",
+    "used": "Used",
+    "left": "Left in stock",
+    "usageEmpty": "No packing material was used in these days",
+    "days": "Days"
+  },
+  "counts": {
+    "new": "New counting sheet",
+    "newBody": "The sheet lists your items. Count them, and the app works out the differences.",
+    "start": "Start counting",
+    "date": "Date of the count",
+    "dateHint": "Compared with the stock at the end of this day.",
+    "store": "Store",
+    "mainStore": "Main store",
+    "fill": {
+      "label": "Items on the sheet",
+      "all": "All items",
+      "in_stock": "Only items the books say are in stock",
+      "empty": "Start empty and add as I scan"
+    },
+    "note": "Note",
+    "search": "Search by note or store",
+    "anyStatus": "Any status",
+    "status": {
+      "open": "Counting",
+      "done": "Finished",
+      "discarded": "Thrown away"
+    },
+    "emptyTitle": "No counting sheets yet",
+    "emptyBody": "Start one when you want to check that the shelves match the books.",
+    "counted": "Counted",
+    "progress": "{{counted}} of {{items}} items counted",
+    "by": "Started by",
+    "countedOf": "Counted: {{item}}",
+    "notCounted": "Not counted",
+    "book": "In the books",
+    "difference": "Difference",
+    "same": "Matches",
+    "back": "All counting sheets",
+    "sheetOf": "Stock count, {{date}}",
+    "printBlank": "Print a blank sheet",
+    "discard": "Throw away",
+    "discardBody": "The sheet is closed and stock stays as it is.",
+    "finish": "Finish counting",
+    "finishBody": "The differences go into a draft stock adjustment. Stock changes only when you post that draft.",
+    "finishLeft_one": "{{count}} item is not counted yet and will be left as it is. The differences go into a draft stock adjustment.",
+    "finishLeft_other": "{{count}} items are not counted yet and will be left as they are. The differences go into a draft stock adjustment.",
+    "finished": "Counting finished",
+    "adjusted": "Stock was corrected from this count",
+    "toPost": "One step left: post the stock adjustment made from this count",
+    "openAdjustment": "Open the stock adjustment",
+    "allMatched": "Everything counted matches the books",
+    "scanned": "{{item}}: {{counted}} {{unit}} counted so far",
+    "addItem": "Add an item to the sheet",
+    "noItems": "The sheet is empty",
+    "noItemsBody": "Scan a packet or add an item to begin.",
+    "findItem": "Find an item on this sheet",
+    "show": {
+      "label": "Which items",
+      "all": "All",
+      "left": "Not counted",
+      "differs": "Different"
+    },
+    "showBooks": "Show what the books say",
+    "noMatch": "No items here",
+    "code": "Code",
+    "countedBy": "Counted by: ____________________    Signature: ____________________"
   }
 }

@@ -90,7 +90,7 @@ export type OpenOrderView = z.infer<typeof openOrderView>;
 export const receivableOrder = openOrderView.extend({
   godownId: z.string().uuid().nullable(),
   lines: z.array(
-    z.object({ id: z.string().uuid(), item: refView, unit: z.string(), ordered: z.string(), accepted: z.string(), billed: z.string(), remaining: z.string() }),
+    z.object({ id: z.string().uuid(), item: refView, unit: z.string(), unitFactor: z.string().optional(), freeToCome: z.string().optional(), ordered: z.string(), accepted: z.string(), billed: z.string(), remaining: z.string() }),
   ),
 });
 export type ReceivableOrder = z.infer<typeof receivableOrder>;
@@ -103,7 +103,7 @@ export const goodsReceiptBody = z
     godownId: optionalId,
     notes: optionalText(1000),
     lines: z
-      .array(z.object({ orderLineId: requiredId, received: quantityOrZero, rejected: quantityOrZero, reason: optionalText(200), lots: lotPicks.optional() }).strict())
+      .array(z.object({ orderLineId: requiredId, received: quantityOrZero, rejected: quantityOrZero, /** Free goods that came along; left out, the order's share of them. */ free: quantityOrZero.optional(), reason: optionalText(200), lots: lotPicks.optional() }).strict())
       .min(1, VALIDATION_CODES.TOO_FEW)
       .max(500, VALIDATION_CODES.TOO_MANY),
   })
@@ -132,7 +132,7 @@ export const goodsReceiptDetail = goodsReceiptView.extend({
   godown: refView.nullable(),
   notes: z.string().nullable(),
   voidReason: z.string().nullable(),
-  lines: z.array(z.object({ id: z.string().uuid(), item: refView, unit: z.string(), received: z.string(), rejected: z.string(), reason: z.string().nullable(), lots: z.array(lotPickView).optional() })),
+  lines: z.array(z.object({ id: z.string().uuid(), item: refView, unit: z.string(), received: z.string(), rejected: z.string(), free: z.string().optional(), reason: z.string().nullable(), lots: z.array(lotPickView).optional() })),
 });
 export type GoodsReceiptDetail = z.infer<typeof goodsReceiptDetail>;
 export const goodsReceiptListQuery = recordListQuery;

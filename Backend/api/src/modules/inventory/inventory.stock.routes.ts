@@ -3,8 +3,11 @@ import {
   itemLedgerParams,
   itemLedgerQuery,
   itemLedgerResponse,
+  itemValuationMethodParams,
+  itemValuationMethods,
   lowStockQuery,
   lowStockResponse,
+  setItemValuationMethodBody,
   setValuationMethodBody,
   stockByGodownQuery,
   stockByGodownResponse,
@@ -75,5 +78,19 @@ export const inventoryStockRoutes: FastifyPluginAsyncZod = async (app) => {
       schema: { tags, params: valuationMethodParams, body: setValuationMethodBody, response: { 200: valuationMethodsResponse } },
     },
     controller.setValuationMethod,
+  );
+  app.get(
+    '/inventory/items/:itemId/valuation-methods',
+    { config: { requiredPermission: 'inventory.view' }, preValidation, schema: { tags, params: itemLedgerParams, response: { 200: itemValuationMethods } } },
+    controller.itemValuationMethods,
+  );
+  app.put(
+    '/inventory/items/:itemId/valuation-methods/:financialYearId',
+    {
+      config: { requiredPermission: 'settings.edit' },
+      preValidation,
+      schema: { tags, params: itemValuationMethodParams, body: setItemValuationMethodBody, response: { 200: itemValuationMethods } },
+    },
+    controller.setItemValuationMethod,
   );
 };

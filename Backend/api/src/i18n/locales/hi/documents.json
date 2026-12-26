@@ -72,6 +72,7 @@
     "billNumber": "हमारा बिल नं."
   },
   "table": {
+    "free": "+ {{quantity}} मुफ़्त",
     "serial": "#",
     "item": "आइटम और विवरण",
     "hsn": "HSN/SAC",

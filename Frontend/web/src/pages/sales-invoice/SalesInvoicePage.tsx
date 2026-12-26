@@ -44,6 +44,7 @@ import {
   Button,
   Can,
   DescriptionList,
+FreeGoods,
   FadeIn,
   LotList,
   MoreActions,
@@ -536,7 +537,7 @@ function Details({ doc }: { doc: SalesDocumentDetail }) {
                     <LotList lots={line.lots} />
                   </td>
                   <td className="px-3 py-2 tabular-nums">{line.hsnCode ?? dash}</td>
-                  <td className="px-3 py-2 text-right tabular-nums">{line.quantity ? `${formatQuantity(line.quantity)} ${line.item.unit}` : dash}</td>
+                  <td className="px-3 py-2 text-right tabular-nums">{line.quantity ? `${formatQuantity(line.quantity)} ${line.item.unit}` : dash}<FreeGoods line={line} /></td>
                   <td className="px-3 py-2 text-right tabular-nums">{line.rate ? formatRate(line.rate) : dash}</td>
                   <td className="px-3 py-2 text-right tabular-nums">
                     {line.discount ? (line.discount.kind === 'percent' ? formatPercent(line.discount.value) : formatMoney(line.discountAmount)) : dash}

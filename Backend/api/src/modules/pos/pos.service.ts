@@ -32,6 +32,7 @@ import { assertMayPost, assertState, auditModule, fieldError, found, insertRow, 
 import * as accounting from '../accounting/accounting.service.js';
 import * as banking from '../banking/banking.documents.service.js';
 import { getSettlements } from '../banking/banking.settlement.service.js';
+import * as barcodes from '../inventory/inventory.barcodes.service.js';
 import * as inventory from '../inventory/inventory.service.js';
 import * as masters from '../masters/masters.service.js';
 import * as reviewService from '../review/review.service.js';
@@ -116,9 +117,21 @@ export async function getCounter(ctx: ModuleCtx): Promise<PosCounter> {
   };
 }
 export async function listItems(ctx: ModuleCtx, search: string | undefined): Promise<PosItemList> {
-  const rows = await repo.listItems(ctx, search || undefined);
+  let rows = await repo.listItems(ctx, search || undefined);
+  let quantity: string | undefined;
+  // Not a code: perhaps a barcode, of a piece, of a box or from the weighing scale.
+  if (search && !rows.some((r) => r.exact) && (await settingsService.isFeatureEnabled(ctx.client, ctx.companyId, 'barcodes'))) {
+    const hit = await barcodes.scan(ctx, search).catch((error: unknown) => {
+      if (error instanceof AppError) return null;
+      throw error;
+    });
+    if (hit) {
+      rows = (await repo.listItems(ctx, undefined, hit.item.id)).map((r) => ({ ...r, exact: true }));
+      quantity = new Decimal(hit.quantity).times(hit.unitFactor).toString();
+    }
+  }
   const lots = await inventory.lotsEnabled(ctx);
-  return { items: rows.map(({ exact: _exact, ...i }) => ({ ...i, tracking: lots ? i.tracking : ('none' as const) })), exact: rows.find((r) => r.exact)?.id ?? null };
+  return { items: rows.map(({ exact: _exact, ...i }) => ({ ...i, tracking: lots ? i.tracking : ('none' as const) })), exact: rows.find((r) => r.exact)?.id ?? null, ...(quantity ? { quantity } : {}) };
 }
 /** A UPI code for the amount due, when the company has a UPI ID. It records nothing. */
 export async function getUpiCode(ctx: ModuleCtx, amount: string): Promise<PosUpiCode> {

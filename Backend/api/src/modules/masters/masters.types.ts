@@ -16,6 +16,7 @@ export const MASTER_ENTITY_TYPES = [
   'hsn_code',
   'expense_category',
   'cost_centre',
+  'item_group',
 ] as const;
 
 export type MasterEntityType = (typeof MASTER_ENTITY_TYPES)[number];

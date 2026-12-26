@@ -1,4 +1,4 @@
-import type { PriceHistoryRow } from '@books/shared';
+import { lineRateInUnit, type PriceHistoryRow } from '@books/shared';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from 'react';
 
@@ -17,6 +17,8 @@ export interface LastPriceProps {
   companyId?: string | undefined;
   /** Prices on the bill being typed include tax; a last price typed the other way is shown but not filled in. */
   pricesIncludeTax: boolean;
+  /** How many of the item's own unit the line's unit holds; an older price for another unit is worked out for this one. */
+  unitFactor?: string | undefined;
   /** Fill the rate in by itself, once, when this party has bought or sold the item before. */
   fill: boolean;
   onRate: (rate: string) => void;
@@ -24,7 +26,7 @@ export interface LastPriceProps {
 }
 
 /** Under a line's rate: what this customer or supplier had last time, and a way to see the older prices (T-6503). */
-export function LastPrice({ side, item, party, companyId, pricesIncludeTax, fill, onRate, disabled }: LastPriceProps) {
+export function LastPrice({ side, item, party, companyId, pricesIncludeTax, unitFactor = '1', fill, onRate, disabled }: LastPriceProps) {
   const { t } = useAppTranslation('prices');
   const sessionKey = useCompanyKey();
   const companyKey = companyId ?? sessionKey;
@@ -37,6 +39,8 @@ export function LastPrice({ side, item, party, companyId, pricesIncludeTax, fill
     staleTime: 60_000,
   });
   const last = query.data?.last ?? null;
+  const rateFor = (row: PriceHistoryRow) => trimRate(Number(row.unitFactor) === Number(unitFactor) ? row.rate : lineRateInUnit(row.rate, row.unitFactor, unitFactor));
+  const lastRate = last ? rateFor(last) : '';
   const same = last !== null && last.pricesIncludeTax === pricesIncludeTax;
 
   // Once for each item and party: a rate the person then types is theirs.
@@ -45,8 +49,8 @@ export function LastPrice({ side, item, party, companyId, pricesIncludeTax, fill
   useEffect(() => {
     if (!fill || !last || !same || filled.current === key) return;
     filled.current = key;
-    onRate(trimRate(last.rate));
-  }, [fill, last, same, key, onRate]);
+    onRate(lastRate);
+  }, [fill, last, lastRate, same, key, onRate]);
 
   if (!query.data || (query.data.rows.length === 0 && !last)) return null;
   return (
@@ -57,7 +61,7 @@ export function LastPrice({ side, item, party, companyId, pricesIncludeTax, fill
         onClick={() => setOpen(true)}
         className="self-end rounded-sm text-right text-xs font-medium text-primary underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
-        {last ? t('last', { rate: formatMoney(last.rate) }) : t('older')}
+        {last ? t('last', { rate: formatMoney(lastRate) }) : t('older')}
       </button>
       {open ? (
         <Dialog open onOpenChange={setOpen}>
@@ -77,7 +81,7 @@ export function LastPrice({ side, item, party, companyId, pricesIncludeTax, fill
                   disabled
                     ? undefined
                     : (row) => {
-                        onRate(trimRate(row.rate));
+                        onRate(rateFor(row));
                         setOpen(false);
                       }
                 }

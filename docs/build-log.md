@@ -1079,3 +1079,10 @@ Append with: `echo "$(date '+%Y-%m-%d %H:%M') | T-XXXX | backend-dev | build-sta
 2026-12-26 | T-6508 | project thread | build-done | receipts, payments, contras, vouchers and purchase bills as PDF, print after posting; no migration; server and screen tests; no reviewer verdict
 2026-12-26 | T-6509 | project thread | build-done | cheque printing with a layout for each bank account; migration 0155; server and screen tests; no reviewer verdict
 2026-12-26 | T-6510 | project thread | build-done | signature picture and digital signature on issued documents; migration 0156; server and screen tests; no reviewer verdict
+2026-12-26 | T-6601 | project thread | build-done | item groups, categories, short name, barcode, description and maximum stock; migration 0160; server, screen and browser tests; no reviewer verdict
+2026-12-26 | T-6602 | project thread | build-done | second unit on items and on sales and purchase lines; migrations 0160 and 0161; server, screen and browser tests; no reviewer verdict
+2026-12-26 | T-6603 | project thread | build-done | free goods on sales, purchases and returns, with an offer on the item; migration 0161; server, screen and browser tests; no reviewer verdict
+2026-12-26 | T-6604 | project thread | build-done | scanning on documents, shop counter and counting sheets, own numbers, label printing, weighing scale labels; migration 0163; server, screen and browser tests; labels read back from the printed PDF; no reviewer verdict
+2026-12-26 | T-6605 | project thread | build-done | packing material leaves stock with a sale; migration 0164; server, screen and browser tests; no reviewer verdict
+2026-12-26 | T-6606 | project thread | build-done | value method for one item in one year; migration 0162; server, screen and browser tests; no reviewer verdict
+2026-12-26 | T-6607 | project thread | build-done | stock counting sheet that makes a draft adjustment; migration 0165; server, screen and browser tests; no reviewer verdict

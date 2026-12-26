@@ -39,6 +39,8 @@ Stock summary · Stock movement (item ledger) · Stock valuation · Low-stock li
 
 **Batches, expiry dates and serial numbers** (T-5801, built, not merged): an item can be kept by batch or serial number; every document that moves stock can name them. See `docs/features/stock-batches/v2.md`.
 
+**Item groups, second unit, free goods, barcodes and labels, packing material, value method per item, stock counting** (T-6601 to T-6607, built, not merged): see `docs/features/stock-extras/v2.md`. [[Sales]] and [[Purchase]] lines carry the unit and the free goods; [[POS]] reads the same barcodes.
+
 **Portal:** User Portal
 
 **Build sequence:** Phase 7 (HANDOFF §8 / roadmap §4.1); gates Procurement & Vendor Management's 7.5 slot (GRN needs stock) and Manufacturing's Phase 9 slot.
