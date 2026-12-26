@@ -32,6 +32,7 @@ While any test runs, it also fails if a screen crashes or the server gives an er
 | Journals, day book, ledgers, trial balance, locking a period | `accounting` |
 | Closing the year | `year-end` |
 | Stock, godowns, transfers, adjustments, low stock | `stock` |
+| Entry rules, last prices, memo entries, auditor's lock, printed slips and cheques | `accounts-extras` |
 | Two units, free goods, barcodes and labels, packing material, value method per item, counting | `stock-extras` |
 | Reports, downloads as Excel and PDF, home screen, income-tax papers | `reports` |
 | GSTR-1, GSTR-3B, HSN summary, return status, TDS | `gst-and-tds` |
