@@ -59,7 +59,7 @@ export default function Account() {
       </Card>
       <Card>
         <Txt as="small" color="textMuted">{t('account.workspace')}</Txt>
-        <Txt as="heading">{workspace?.name ?? ''}</Txt>
+        <Txt as="heading">{workspace?.kind === 'platform' ? t('workspace.platform') : (workspace?.name ?? '')}</Txt>
         <Button kind="secondary" label={t('actions.change')} onPress={() => router.push('/workspace')} />
       </Card>
       <Card>

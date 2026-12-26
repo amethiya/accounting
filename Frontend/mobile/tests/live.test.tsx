@@ -27,7 +27,7 @@ jest.mock('expo-image-picker', () => ({
 }));
 jest.mock('expo-intent-launcher', () => ({ startActivityAsync: () => Promise.resolve({}) }));
 jest.mock('expo-file-system', () => ({
-  Paths: { cache: 'file:///cache' },
+  Paths: { cache: 'file:///cache', document: 'file:///document' },
   Directory: class {
     exists = false;
     uri: string;
@@ -35,11 +35,13 @@ jest.mock('expo-file-system', () => ({
       this.uri = parts.join('/');
     }
     create() {}
+    delete() {}
     toString() {
       return this.uri;
     }
   },
   File: class {
+    exists = false;
     uri: string;
     name: string;
     type = 'image/jpeg';
@@ -49,6 +51,8 @@ jest.mock('expo-file-system', () => ({
       this.name = this.uri.split('/').at(-1) ?? '';
     }
     create() {}
+    copySync() {}
+    writeSync() {}
     write(bytes: Uint8Array) {
       // Sharing.shareAsync below only gets the address, so check the file's contents here.
       if (this.uri.endsWith('.pdf') && Buffer.from(bytes).subarray(0, 5).toString() !== '%PDF-') throw new Error('not a PDF');
@@ -199,6 +203,47 @@ live('phone app', () => {
     expect(await screen.findByText('Pending review', {}, WAIT)).toBeTruthy();
   });
 
+  it('makes an invoice and shows the code to pay it', async () => {
+    await signIn('business-owner');
+    await fireEvent.press(await screen.findByRole('button', { name: 'Make an invoice' }, WAIT));
+    await fireEvent.press(await screen.findByRole('button', { name: 'Choose a customer' }, WAIT));
+    await fireEvent.press((await screen.findAllByRole('button', { name: /^Sharma Traders/ }, WAIT))[0]!);
+    await fireEvent.press(await screen.findByRole('button', { name: 'Add an item' }, WAIT));
+    await fireEvent.press((await screen.findAllByRole('button', { name: /^Demo Widget/ }, WAIT))[0]!);
+    await fireEvent.changeText(await screen.findByLabelText(/^Quantity/, {}, WAIT), '1');
+    await fireEvent.changeText(screen.getByLabelText(/^Rate/), '500');
+    // This item has no GST rate of its own.
+    await fireEvent.press(await screen.findByRole('radio', { name: /18/ }, WAIT));
+    await fireEvent.press(screen.getByRole('button', { name: 'Check the invoice' }));
+    expect(await screen.findByText('Is this right?', {}, WAIT)).toBeTruthy();
+    const finish = await screen.findByRole('button', { name: /^(Confirm|Send for approval)$/ }, WAIT);
+    await fireEvent.press(finish);
+    await fireEvent.press((await screen.findAllByRole('button', { name: /^(Confirm|Send for approval)$/ }, WAIT))[0]!);
+    expect(await screen.findByText(/^Scan to pay ₹/, {}, WAIT)).toBeTruthy();
+  });
+
+  it('shows a platform admin what needs attention, and a firm in full', async () => {
+    await signIn('platform-admin');
+    expect(await screen.findByText('Needs your attention', {}, WAIT)).toBeTruthy();
+    await openTab('Firms');
+    await fireEvent.press((await screen.findAllByRole('button', { name: /^Demo CA Firm/ }, WAIT))[0]!);
+    expect(await screen.findByRole('button', { name: 'Stop this firm' }, WAIT)).toBeTruthy();
+  });
+
+  it('adds a tax notice with its photo', async () => {
+    await signIn('business-owner');
+    await fireEvent.press(await screen.findByRole('button', { name: 'Tax notices' }, WAIT));
+    await fireEvent.press(await screen.findByRole('button', { name: 'Add a notice' }, WAIT));
+    await fireEvent.press(await screen.findByRole('radio', { name: 'GST' }, WAIT));
+    await fireEvent.changeText(screen.getByLabelText('What is it about?'), 'Late return of October');
+    await fireEvent.changeText(screen.getByLabelText('Reply by'), '31-12-2030');
+    await fireEvent.press(screen.getByRole('button', { name: 'Choose photos' }));
+    await screen.findByRole('button', { name: /^Take out Photo/ }, WAIT);
+    await fireEvent.press(screen.getByRole('button', { name: 'Save the notice' }));
+    expect(await screen.findByRole('button', { name: 'Record the reply' }, WAIT)).toBeTruthy();
+    expect(await screen.findByRole('button', { name: /^Photo .*\.jpg/ }, WAIT)).toBeTruthy();
+  });
+
   it('lets a person switch company, language and sign out', async () => {
     await signIn('two-companies', 'Demo Company A');
     await openTab('Account');
@@ -275,7 +320,7 @@ live('phone app', () => {
     it('lets the accountant work through the papers', async () => {
       await signIn('ca-owner');
       await fireEvent.press(await screen.findByRole('button', { name: 'Open papers' }, WAIT));
-      await fireEvent.press((await screen.findAllByRole('button', { name: /^Demo Company A, Purchase bills/ }, WAIT))[0]!);
+      await fireEvent.press((await screen.findAllByRole('button', { name: /^Demo Company A\s*Purchase bills/ }, WAIT))[0]!);
       await fireEvent.press(await screen.findByRole('button', { name: 'Ask to send again' }, WAIT));
       await fireEvent.press(await screen.findByRole('radio', { name: /not clear/ }));
       await fireEvent.press(screen.getByRole('button', { name: 'Ask again' }));

@@ -60,11 +60,11 @@ export const sizeOf = (uri: string): number => new File(uri).size;
  * code, so each part carries the name the person knows. The server looks at the contents to tell what a file is: the type
  * is left open, because Android cannot name it for a file with a space in its name.
  */
-export function papersBody(fields: Record<string, string>, files: readonly PickedFile[]): FormData {
+export function papersBody(fields: Record<string, string>, files: readonly PickedFile[]): Promise<FormData> {
   const body = new FormData();
   for (const [name, value] of Object.entries(fields)) body.append(name, value);
   for (const { uri, name } of files) body.append('file', { name, type: 'application/octet-stream', bytes: () => new File(uri).bytes() } as unknown as Blob);
-  return body;
+  return Promise.resolve(body);
 }
 
 /** Copies of papers and reports do not stay behind on a phone that signed out. */
@@ -91,6 +91,9 @@ export function keepForSending(id: string, files: readonly PickedFile[]): Picked
     return { ...f, uri: kept.uri };
   });
 }
+
+/** Where a kept file is today. An iPhone moves the app's folder with every update, so a saved address can be out of date. */
+export const keptAddress = (id: string, uri: string): string => new File(outbox(id), uri.split('/').at(-1) ?? '').uri;
 
 export function dropKept(id: string): void {
   const dir = outbox(id);

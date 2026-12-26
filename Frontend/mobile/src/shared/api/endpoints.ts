@@ -64,6 +64,7 @@ import type {
   SalesDocumentDetail,
   SalesDocumentSummary,
   SalesWriteResponse,
+  TaxRateResponse,
   SendReminderBody,
   SettlementView,
   SignOffDetailView,
@@ -288,6 +289,7 @@ export const listCustomers = (params: PageParams, signal?: AbortSignal) => api<P
 export const getCustomer = (id: string, signal?: AbortSignal) => api<PartyResponse>(`/masters/parties/${id}`, signal ? { signal } : {});
 export const addCustomer = (body: CreatePartyBody) => api<PartyResponse>('/masters/parties', { method: 'POST', body });
 export const listItems = (params: PageParams, signal?: AbortSignal) => api<Paginated<ItemResponse>>(paged('/masters/items', { ...params, status: 'active' }), signal ? { signal } : {});
+export const taxRates = (signal?: AbortSignal) => api<Paginated<TaxRateResponse>>(query('/masters/tax-rates', { status: 'active', pageSize: 100 }), signal ? { signal } : {});
 export const salesDefaults = (signal?: AbortSignal) => api<SalesDefaultsView>('/sales/defaults', signal ? { signal } : {});
 export const createInvoice = (body: Omit<CreateInvoiceBody, 'post'>, onceKey: string) => api<SalesWriteResponse>('/sales/invoices', { method: 'POST', body, onceKey });
 export const updateInvoice = (id: string, body: InvoiceBody & { expectedVersion: number }) => api<SalesWriteResponse>(`/sales/invoices/${id}`, { method: 'PUT', body });

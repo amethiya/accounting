@@ -18,8 +18,8 @@ export function useAlertsKey(): readonly [string, 'myAlerts'] {
 /** What this person may do in the open workspace. It only hides buttons: the server checks every request itself. */
 export function useAccess() {
   const key = useWorkspaceKey();
-  const hasWorkspace = useSession((s) => s.workspace !== null);
-  const result = useQuery({ queryKey: [...key, 'permissions'], queryFn: ({ signal }) => myPermissions(signal), enabled: hasWorkspace });
+  const ready = useSession((s) => s.status === 'signedIn' && s.workspace !== null);
+  const result = useQuery({ queryKey: [...key, 'permissions'], queryFn: ({ signal }) => myPermissions(signal), enabled: ready });
   const granted = result.data?.permissions ?? [];
   return { ...result, can: (permission: string) => granted.includes(permission), canApprove: granted.some((p) => p.endsWith('.approve')) };
 }

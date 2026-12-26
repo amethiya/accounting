@@ -34,7 +34,7 @@ for (const language of ['English', 'हिन्दी'] as const) {
     await expect(words(phone, ACCOUNT[language])).toBeVisible();
     await expectFits(phone);
     test.slow();
-    await visit(phone, ['', '/papers', '/bills', '/reports', '/send', '/alerts', '/sign-offs', '/workspace']);
+    await visit(phone, ['', '/papers', '/bills', '/reports', '/send', '/alerts', '/sign-offs', '/workspace', '/new-bill', '/owed']);
     await visit(phone, REPORTS.map((report) => `/report/${report}`));
   });
 
@@ -44,7 +44,16 @@ for (const language of ['English', 'हिन्दी'] as const) {
     await choose(phone, language);
     await expect(words(phone, ACCOUNT[language])).toBeVisible();
     await expectFits(phone);
-    await visit(phone, ['', '/papers', '/approvals', '/tasks', '/customers', '/workspace', '/alerts']);
+    await visit(phone, ['', '/papers', '/approvals', '/tasks', '/customers', '/workspace', '/alerts', '/gst-status', '/nudge', '/notices', '/new-notice']);
+  });
+
+  test(`an admin's screens in ${language}`, async ({ phone }, info) => {
+    await signInOnPhone(phone, `autotest-setup${6 + info.parallelIndex}@example.com`);
+    await openTab(phone, 'Account');
+    await choose(phone, language);
+    await expect(words(phone, ACCOUNT[language])).toBeVisible();
+    await expectFits(phone);
+    await visit(phone, ['', '/firms', '/users', '/plans', '/plans?show=customers', '/enquiries', '/usage', '/workspace', '/alerts']);
   });
 }
 
@@ -54,12 +63,12 @@ async function visit(page: Page, paths: string[]): Promise<void> {
       const refused: string[] = [];
       const note = (response: { status: () => number; url: () => string }) => void (response.status() >= 400 && refused.push(`${response.status()} ${response.url()}`));
       page.on('response', note);
-      await page.goto(new URL(path, page.url()).href);
+      await page.goto(new URL(path || '/', page.url()).href);
       await page.waitForLoadState('networkidle');
       page.off('response', note);
       expect(refused).toEqual([]);
       await expect(button(page, /^(Try again|फिर से कोशिश करें)$/)).toHaveCount(0);
-      if (process.env.PHONE_PICTURES) await page.screenshot({ path: `${process.env.PHONE_PICTURES}/${test.info().title}${path.replaceAll('/', '-')}.png` });
+      if (process.env.PHONE_PICTURES) await page.screenshot({ path: `${process.env.PHONE_PICTURES}/${test.info().title}${path.replaceAll(/[/?=]/g, '-')}.png` });
       await expectFits(page);
     });
   }

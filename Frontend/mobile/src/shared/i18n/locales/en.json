@@ -719,7 +719,9 @@
     "scan": "Scan to pay {{amount}}",
     "codeLabel": "UPI payment code",
     "checkMoney": "Check that the money arrived in your own UPI app. Then record the payment on the website.",
-    "noUpiId": "Add your UPI ID in the website settings, and buyers can scan to pay here."
+    "noUpiId": "Add your UPI ID in the website settings, and buyers can scan to pay here.",
+    "tax": "GST rate",
+    "taxMissing": "Choose the GST rate."
   },
   "owed": {
     "title": "Who owes money",

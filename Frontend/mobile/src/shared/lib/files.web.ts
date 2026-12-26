@@ -18,6 +18,7 @@ export async function papersBody(fields: Record<string, string>, files: readonly
 
 /** The browser preview keeps what waits only while the page is open. */
 export const keepForSending = <F>(_id: string, files: readonly F[]): F[] => [...files];
+export const keptAddress = (_id: string, uri: string): string => uri;
 export const dropKept = (): void => undefined;
 export const readKeptList = (): string | null => null;
 export const writeKeptList = (): void => undefined;

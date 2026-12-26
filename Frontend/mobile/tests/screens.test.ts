@@ -8,6 +8,7 @@ import { dayOf, lineOf, rangeDates } from '../src/features/reports/reports';
 import { signOffTitle } from '../src/features/signOffs/text';
 import { dueDate } from '../src/features/tasks/due';
 import { initI18n } from '../src/shared/i18n';
+import { typedAmount } from '../src/shared/lib/money';
 import { cellText } from '../src/shared/lib/snapshot';
 import { shownTabs } from '../src/shared/session/tabs';
 
@@ -94,13 +95,23 @@ it('turns a due choice into a date', () => {
   expect([dueDate('today', today), dueDate('tomorrow', today), dueDate('month', today), dueDate('none', today)]).toEqual(['2026-12-31', '2027-01-01', '2026-12-31', null]);
 });
 
+describe('an amount typed by hand', () => {
+  it('takes what people type, and nothing the server would refuse', () => {
+    expect(typedAmount('12,500.50')).toBe('12500.50');
+    expect(typedAmount(' 3 ')).toBe('3');
+    for (const wrong of ['', '0', '0.00', '-5', '1.2.3', 'ten', '1e5']) expect(typedAmount(wrong)).toBeNull();
+  });
+});
+
 describe('tabs', () => {
-  const tabs = (kind: 'firm' | 'company', ...keys: string[]) => [...shownTabs(kind, (k) => keys.includes(k))];
+  const tabs = (kind: 'firm' | 'company' | 'platform', ...keys: string[]) => [...shownTabs(kind, (k) => keys.includes(k))];
   it('gives each kind of person their own five', () => {
     expect(tabs('company', 'portal.view', 'portal.create', 'sales.view')).toEqual(['index', 'papers', 'reports', 'bills', 'account']);
     expect(tabs('company', 'portal.view', 'portal.create', 'sales.view', 'accounting.create')).toEqual(['index', 'papers', 'approvals', 'bills', 'account']);
     expect(tabs('firm', 'portal.view', 'tasks.view')).toEqual(['index', 'papers', 'approvals', 'tasks', 'account']);
     expect(tabs('company')).toEqual(['index', 'approvals', 'account']);
+    expect(tabs('platform', 'company.view', 'users.view', 'plans.view')).toEqual(['index', 'firms', 'users', 'plans', 'account']);
+    expect(tabs('platform', 'company.view')).toEqual(['index', 'firms', 'account']);
   });
 });
 

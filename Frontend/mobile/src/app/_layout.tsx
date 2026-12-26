@@ -34,6 +34,8 @@ const queryClient = new QueryClient({
       // A lost signal or a server hiccup is worth one more try; a clear "no" is not.
       retry: (count, error) => count < 1 && (!(error instanceof ApiError) || error.status === 0 || error.status >= 500),
     },
+    // Always tried, so that a photo without a signal is kept at once and any other work says that it failed.
+    mutations: { networkMode: 'always' },
   },
 });
 

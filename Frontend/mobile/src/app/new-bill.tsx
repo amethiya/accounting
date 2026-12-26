@@ -10,14 +10,14 @@ import type { Finish } from '../features/newBill/finish';
 import { PickCustomer } from '../features/newBill/PickCustomer';
 import type { Customer } from '../features/newBill/PickCustomer';
 import { PickItem } from '../features/newBill/PickItem';
-import { createInvoice, reviewStatus, salesDefaults, updateInvoice } from '../shared/api/endpoints';
+import { createInvoice, reviewStatus, salesDefaults, taxRates, updateInvoice } from '../shared/api/endpoints';
 import { blockingText, errorText, useT, warningText } from '../shared/i18n';
 import { toIsoDate } from '../shared/lib/dates';
-import { typableAmount, typedAmount } from '../shared/lib/money';
+import { compareMoney, typableAmount, typedAmount } from '../shared/lib/money';
 import { useAccess, useWorkspaceKey } from '../shared/session/useAccess';
 import { useBack } from '../shared/session/useBack';
 import { useTheme } from '../shared/theme';
-import { Button, Card, Failed, Field, ListRow, Loading, Notice, PlusIcon, Screen, Sheet, Txt } from '../shared/ui';
+import { Button, Card, Choices, Failed, Field, ListRow, Loading, Notice, PlusIcon, Screen, Sheet, Txt } from '../shared/ui';
 
 interface Line {
   key: string;
@@ -26,6 +26,9 @@ interface Line {
   unit: string;
   quantity: string;
   rate: string;
+  /** Asked for here only when the item itself has none. */
+  askTax: boolean;
+  taxRateId: string | null;
 }
 type Step = 'write' | 'customer' | 'item' | 'check';
 
@@ -51,6 +54,8 @@ export default function NewBill() {
   const attempt = useRef({ text: '', key: '' });
 
   const defaults = useQuery({ queryKey: [...key, 'salesDefaults'], queryFn: ({ signal }) => salesDefaults(signal) });
+  const taxes = useQuery({ queryKey: [...key, 'taxRates'], queryFn: ({ signal }) => taxRates(signal), enabled: lines.some((l) => l.askTax) });
+  const byRate = [...(taxes.data?.data ?? [])].sort((a, b) => compareMoney(a.rate, b.rate));
   const review = useQuery({ queryKey: [...key, 'review', 'status', draft?.id, draft?.version], queryFn: ({ signal }) => reviewStatus('sales_invoice', draft?.id ?? '', signal), enabled: draft !== null });
   const finish = finishKind(review.data, can);
 
@@ -96,15 +101,16 @@ export default function NewBill() {
   const edit = (at: string, next: Partial<Line>) => setLines(lines.map((l) => (l.key === at ? { ...l, ...next } : l)));
   const wrongQuantity = (l: Line) => (typedAmount(l.quantity, 4) ? null : t('newBill.quantityWrong'));
   const wrongRate = (l: Line) => (typedAmount(l.rate, 4) ? null : t('newBill.rateWrong'));
+  const wrongTax = (l: Line) => (l.askTax && !l.taxRateId ? t('newBill.taxMissing') : null);
   function toCheck() {
     setTried(true);
     if (!customer) return setProblem(t('newBill.customerMissing'));
     if (lines.length === 0) return setProblem(t('newBill.itemMissing'));
-    if (lines.some((l) => wrongQuantity(l) ?? wrongRate(l))) return setProblem(t('notices.checkFields'));
+    if (lines.some((l) => wrongQuantity(l) ?? wrongRate(l) ?? wrongTax(l))) return setProblem(t('notices.checkFields'));
     save.mutate({
       date: draft?.date ?? toIsoDate(new Date()),
       customerId: customer.id,
-      lines: lines.map((l) => ({ itemId: l.itemId, quantity: typedAmount(l.quantity, 4) ?? '', rate: typedAmount(l.rate, 4) ?? '' })),
+      lines: lines.map((l) => ({ itemId: l.itemId, quantity: typedAmount(l.quantity, 4) ?? '', rate: typedAmount(l.rate, 4) ?? '', ...(l.taxRateId ? { taxRateId: l.taxRateId } : {}) })),
     });
   }
 
@@ -126,7 +132,7 @@ export default function NewBill() {
       <PickItem
         onBack={() => setStep('write')}
         onPick={(i) => {
-          setLines([...lines, { key: newKey(), itemId: i.id, name: i.name, unit: i.unit, quantity: '1', rate: i.saleRate && /[1-9]/.test(i.saleRate) ? typableAmount(i.saleRate) : '' }]);
+          setLines([...lines, { key: newKey(), itemId: i.id, name: i.name, unit: i.unit, quantity: '1', rate: i.saleRate && /[1-9]/.test(i.saleRate) ? typableAmount(i.saleRate) : '', askTax: !i.taxRateId, taxRateId: null }]);
           setProblem(null);
           setStep('write');
         }}
@@ -187,6 +193,9 @@ export default function NewBill() {
                   <Field label={t(defaults.data.pricesIncludeTax ? 'newBill.rateWithTax' : 'newBill.rateBeforeTax')} value={l.rate} onChangeText={(rate) => edit(l.key, { rate })} keyboardType="decimal-pad" selectTextOnFocus error={tried ? wrongRate(l) : null} />
                 </View>
               </View>
+              {l.askTax ? <Choices label={t('newBill.tax')} value={l.taxRateId} onChange={(taxRateId) => edit(l.key, { taxRateId })} options={byRate.map((r) => ({ key: r.id, label: r.name }))} /> : null}
+              {l.askTax && taxes.isError ? <Failed error={taxes.error} onRetry={() => void taxes.refetch()} /> : null}
+              {tried && wrongTax(l) ? <Txt as="small" color="danger">{wrongTax(l)}</Txt> : null}
               <Button kind="plain" style={{ alignSelf: 'flex-start', paddingHorizontal: 0 }} label={t('newBill.takeOut', { name: l.name })} onPress={() => setLines(lines.filter((x) => x.key !== l.key))} />
             </Card>
           ))}

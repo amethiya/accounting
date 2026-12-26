@@ -3,7 +3,7 @@ import { create } from 'zustand';
 
 import { ApiError } from '../../shared/api/client';
 import { sendPapers, uploadReceipt } from '../../shared/api/endpoints';
-import { dropKept, keepForSending, papersBody, readKeptList, writeKeptList } from '../../shared/lib/files';
+import { dropKept, keepForSending, keptAddress, papersBody, readKeptList, writeKeptList } from '../../shared/lib/files';
 import type { PickedFile } from '../../shared/lib/files';
 import { useSession } from '../../shared/session/store';
 
@@ -30,7 +30,7 @@ export interface Answers {
 function saved(): Outgoing[] {
   try {
     const list = JSON.parse(readKeptList() ?? '[]') as Outgoing[];
-    return Array.isArray(list) ? list : [];
+    return Array.isArray(list) ? list.map((item) => ({ ...item, files: item.files.map((f) => ({ ...f, uri: keptAddress(item.id, f.uri) })) })) : [];
   } catch {
     return [];
   }
