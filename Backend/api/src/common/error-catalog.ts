@@ -1542,6 +1542,10 @@ export const ERROR_CATALOG = {
   GST_ADVANCE_IN_USE: { code: C.CONFLICT, status: 409, en: "This advance is already used on an invoice. Undo that first." },
   GST_ADVANCE_RECEIPT_LINKED: { code: C.CONFLICT, status: 409, en: "GST on this advance is recorded. Cancel it under GST, Advances first." },
   GST_ADVANCE_INVOICE_LINKED: { code: C.CONFLICT, status: 409, en: "An advance is used on this invoice. Undo that under GST, Advances first." },
+  // E-way bills
+  EWAY_BILL_LIVE: { code: C.CONFLICT, status: 409, en: "This invoice has e-way bill {{number}}. Cancel the e-way bill first." },
+  EWAY_BILL_NUMBER_USED: { code: C.CONFLICT, status: 409, en: "E-way bill {{number}} is already saved on another invoice." },
+  EWAY_BILL_NOT_READY: { code: C.CONFLICT, status: 409, en: "Not ready for the file: {{count}}. Fill in their details or fix what is missing." },
   // Tax notices
   NOTICE_FILES_FULL: { code: C.CONFLICT, status: 409, en: "A notice can hold up to {{max}} papers. Remove one first." },
   // Sales leads

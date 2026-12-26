@@ -245,7 +245,8 @@
     "reopenQuotation": "फिर से खोलें",
     "closeOrder": "ऑर्डर बंद करें",
     "reopenOrder": "ऑर्डर फिर से खोलें",
-    "more": "और"
+    "more": "और",
+    "ewayBill": "ई-वे बिल"
   },
   "toast": {
     "posted": "इनवॉइस {{number}} पोस्ट हो गया",

@@ -814,6 +814,9 @@ export const ERROR_REASONS = [
   'GST_ADVANCE_IN_USE',
   'GST_ADVANCE_RECEIPT_LINKED',
   'GST_ADVANCE_INVOICE_LINKED',
+  'EWAY_BILL_LIVE',
+  'EWAY_BILL_NUMBER_USED',
+  'EWAY_BILL_NOT_READY',
   // Tax notices
   'NOTICE_FILES_FULL',
   // Sales leads
@@ -1165,6 +1168,9 @@ export interface ReasonsWithParams {
   NOTICE_FILES_FULL: { max: number };
   LOAN_PAYMENT_TOO_LARGE: { outstanding: string };
   GST_ADVANCE_TOO_LARGE: { max: string };
+  EWAY_BILL_LIVE: { number: string };
+  EWAY_BILL_NUMBER_USED: { number: string };
+  EWAY_BILL_NOT_READY: { count: number };
   PAYROLL_MONTH_EXISTS: { month: string };
   PAYROLL_NET_NEGATIVE: { name: string };
   PAYROLL_MONTH_CLOSED: { month: string };

@@ -1001,5 +1001,147 @@
       "cancelled": "Cancelled",
       "toUse": "Use on invoice now"
     }
+  },
+  "eway": {
+    "title": "E-way bills",
+    "description": "Papers that must travel with goods above the limit. Fill in the transport here, make the bill on the government site, and save its number.",
+    "portalNote": "This app does not connect to the government site. Download the file here, upload it there under Generate Bulk, then save the number you get.",
+    "setup": "Addresses and transporters",
+    "show": "What to show",
+    "view": {
+      "sales_invoice": "Invoices",
+      "delivery_challan": "Delivery challans",
+      "setup": "Addresses and transporters"
+    },
+    "search": "Search number or customer",
+    "dates": "Document date",
+    "status": {
+      "needed": "To do",
+      "ready": "Details filled",
+      "done": "Number saved",
+      "not_needed": "Not needed",
+      "fileMade": "File downloaded"
+    },
+    "empty": {
+      "needed": "Nothing needs an e-way bill",
+      "ready": "No details waiting for a number",
+      "done": "No e-way bill numbers saved",
+      "not_needed": "No documents within the limit"
+    },
+    "emptyBody": "Looked at documents from {{from}} to {{to}}.",
+    "col": {
+      "document": "Number",
+      "date": "Date",
+      "customer": "Customer",
+      "to": "Goes to",
+      "value": "Goods value"
+    },
+    "toFix": "Something to fix",
+    "expired": "Ended {{date}}",
+    "selectRow": "Choose {{number}}",
+    "selectAll": "Choose all on this page",
+    "fileTitle": "File for the government site",
+    "inFile_one": "{{count}} document in the file.",
+    "inFile_other": "{{count}} documents in the file.",
+    "leftOut_one": "{{count}} left out until it is fixed.",
+    "leftOut_other": "{{count}} left out until they are fixed.",
+    "download": "Download file",
+    "fileMade": "File downloaded. Upload it on the e-way bill site.",
+    "save": "Save",
+    "saveDetails": "Save details",
+    "detailsSaved": "Details saved",
+    "saveNumber": "Save number",
+    "numberSaved": "E-way bill number saved",
+    "next": "Now make the e-way bill",
+    "nextBody": "Download the file and upload it on the e-way bill site, or type the details there. Then save the 12-digit number here.",
+    "noDetails": "No details filled in yet",
+    "firstPlace": "First add the address your goods leave from.",
+    "ownVehicle": "None, our own vehicle",
+    "openDocument": "Open the document",
+    "cancel": "Cancel e-way bill",
+    "removeDetails": "Remove details",
+    "cancelTitle": "Cancel this e-way bill?",
+    "cancelBody": "Cancel it on the government site too. That is only possible within 24 hours of making it.",
+    "removeTitle": "Remove these details?",
+    "removeBody": "The document goes back to the list of what is still to do.",
+    "history": "Cancelled before",
+    "withoutNumber": "No number",
+    "places": "Dispatch addresses",
+    "placesHint": "Where your goods leave from: office, godown or factory.",
+    "addPlace": "Add address",
+    "editPlace": "Change address",
+    "noPlaces": "No dispatch address yet",
+    "transporters": "Transporters",
+    "addTransporter": "Add transporter",
+    "editTransporter": "Change transporter",
+    "noTransporters": "No transporter yet",
+    "limit": "Limit",
+    "limitHint": "Goods worth more than {{limit}} need an e-way bill.",
+    "inUse": {
+      "active": "In use",
+      "inactive": "Not in use",
+      "usual": "Usual address"
+    },
+    "section": {
+      "from": "From",
+      "to": "To",
+      "transport": "Transport"
+    },
+    "mode": {
+      "road": "Road",
+      "rail": "Rail",
+      "air": "Air",
+      "ship": "Ship"
+    },
+    "reason": {
+      "job_work": "Job work",
+      "own_use": "For own use",
+      "exhibition": "Exhibition or fair",
+      "line_sales": "Line sales",
+      "recipient_unknown": "Buyer not known yet",
+      "others": "Something else"
+    },
+    "problem": {
+      "hsn_missing": "An item on this document has no HSN code. The government site needs one for every item.",
+      "number_too_long": "The government site takes up to 16 letters, digits, / and - in a document number.",
+      "export": "This goes to another country. Make its e-way bill directly on the government site."
+    },
+    "field": {
+      "status": "Status",
+      "placeName": "Name",
+      "address": "Address",
+      "city": "City or town",
+      "pincode": "PIN code",
+      "state": "State",
+      "registered": "This is the address on our GST registration",
+      "isDefault": "Use this one unless I choose another",
+      "transporterName": "Transporter",
+      "transporterId": "Transporter ID",
+      "phone": "Phone",
+      "ownStateLimit": "Limit inside your own state",
+      "from": "Goods leave from",
+      "reason": "Why the goods move",
+      "reasonText": "In a few words",
+      "distance": "Distance in km",
+      "mode": "How they travel",
+      "transporter": "Transporter",
+      "vehicle": "Vehicle number",
+      "transportDoc": "Transport receipt number",
+      "transportDocDate": "Transport receipt date",
+      "overDimensional": "Oversized load",
+      "number": "E-way bill number",
+      "date": "Made on",
+      "validUntil": "Valid until"
+    },
+    "hint": {
+      "placeName": "For example, Main godown.",
+      "registered": "Untick it for a godown that is somewhere else.",
+      "transporterId": "Their GSTIN, or the 15-character number they give you.",
+      "ownStateLimit": "Some states allow more for goods that stay inside the state. Leave empty to use the national limit.",
+      "distance": "Enter 0 and the government site works it out from the PIN codes.",
+      "vehicle": "May come later if you choose a transporter.",
+      "transportDoc": "Lorry receipt, railway receipt or airway bill.",
+      "number": "The 12 digits from the government site."
+    }
   }
 }

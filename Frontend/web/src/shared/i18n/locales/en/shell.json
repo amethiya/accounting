@@ -165,7 +165,8 @@
       "jobWork": "Job work",
       "importDocuments": "Sales and purchases from Excel",
       "onlineSales": "Online shop sales",
-      "gstAdvances": "Advances"
+      "gstAdvances": "Advances",
+      "ewayBills": "E-way bills"
     },
     "followUpsDue_one": "{{count}} follow-up due",
     "followUpsDue_other": "{{count}} follow-ups due",

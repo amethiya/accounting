@@ -415,7 +415,8 @@
     "ewaybill_cancelled": "E-way bill cancelled",
     "ewaybill_file_made": "E-way bill file downloaded",
     "ewaybill_transporter_saved": "Transporter saved",
-    "ewaybill_place_saved": "Dispatch address saved"
+    "ewaybill_place_saved": "Dispatch address saved",
+    "ewaybill_settings_saved": "E-way bill limit changed"
   },
   "field": {
     "gstin": "GSTIN",

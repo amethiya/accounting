@@ -245,7 +245,8 @@
     "reopenQuotation": "Reopen",
     "closeOrder": "Close order",
     "reopenOrder": "Reopen order",
-    "more": "More"
+    "more": "More",
+    "ewayBill": "E-way bill"
   },
   "toast": {
     "posted": "Invoice {{number}} posted",

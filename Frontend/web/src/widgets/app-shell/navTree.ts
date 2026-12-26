@@ -30,6 +30,7 @@ import {
   Signature,
   Users,
   Wallet,
+  Truck,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
@@ -116,6 +117,7 @@ export type NavLeafId =
   | 'gstOverview'
   | 'gstGstr1'
   | 'gstGstr3b'
+  | 'ewayBills'
   | 'gstAdvances'
   | 'gstHsnSummary'
   | 'gstGstr2b'
@@ -390,6 +392,7 @@ export const NAV_SECTIONS: NavSection[] = [
       { id: 'gstOverview', path: '/gst', permission: 'gst.view' },
       { id: 'gstGstr1', path: '/gst/gstr1', permission: 'gst.view' },
       { id: 'gstGstr3b', path: '/gst/gstr3b', permission: 'gst.view' },
+      { id: 'ewayBills', path: '/gst/eway-bills', icon: Truck, permission: 'ewaybill.view' },
       { id: 'gstAdvances', path: '/gst/advances', icon: HandCoins, permission: 'gst.view' },
       { id: 'gstHsnSummary', path: '/gst/hsn-summary', permission: 'gst.view' },
       { id: 'gstGstr2b', path: '/gst/gstr2b', permission: 'gst.view' },

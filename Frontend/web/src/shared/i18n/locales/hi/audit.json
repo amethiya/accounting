@@ -415,7 +415,8 @@
     "ewaybill_cancelled": "ई-वे बिल रद्द हुआ",
     "ewaybill_file_made": "ई-वे बिल फ़ाइल डाउनलोड हुई",
     "ewaybill_transporter_saved": "ट्रांसपोर्टर सेव हुआ",
-    "ewaybill_place_saved": "माल भेजने का पता सेव हुआ"
+    "ewaybill_place_saved": "माल भेजने का पता सेव हुआ",
+    "ewaybill_settings_saved": "ई-वे बिल की सीमा बदली"
   },
   "field": {
     "gstin": "GSTIN",

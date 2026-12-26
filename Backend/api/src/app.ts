@@ -14,8 +14,6 @@ import { brandingPublicRoutes } from './modules/branding/branding.public.routes.
 import { brandingRoutes } from './modules/branding/branding.routes.js';
 import { budgetsRoutes } from './modules/budgets/budgets.routes.js';
 import { caWorkspaceRoutes } from './modules/ca-workspace/ca-workspace.routes.js';
-import { gstAdvancesRoutes } from './modules/gst-advances/gst-advances.routes.js';
-import { lateInterestRoutes } from './modules/late-interest/late-interest.routes.js';
 import { cashPlanRoutes } from './modules/cash-plan/cash-plan.routes.js';
 import { clientPortalRoutes } from './modules/client-portal/client-portal.routes.js';
 import { clientRequestsRoutes } from './modules/client-requests/client-requests.routes.js';
@@ -25,16 +23,19 @@ import { customRolesRoutes } from './modules/custom-roles/custom-roles.routes.js
 import { customerPortalRoutes } from './modules/customer-portal/customer-portal.routes.js';
 import { dashboardRoutes } from './modules/dashboard/dashboard.routes.js';
 import { documentsRoutes } from './modules/documents/documents.routes.js';
+import { ewayBillsRoutes } from './modules/eway-bills/eway-bills.routes.js';
 import { expensesRoutes } from './modules/expenses/expenses.routes.js';
 import { exportsRoutes } from './modules/exports/exports.routes.js';
 import { firmFeesRoutes } from './modules/firm-fees/firm-fees.routes.js';
 import { fixedAssetsRoutes } from './modules/fixed-assets/fixed-assets.routes.js';
 import { gstPlatformRoutes } from './modules/gst/gst.platform.routes.js';
 import { gstRoutes } from './modules/gst/gst.routes.js';
+import { gstAdvancesRoutes } from './modules/gst-advances/gst-advances.routes.js';
 import { healthRoutes } from './modules/health/health.routes.js';
 import { importsRoutes } from './modules/imports/imports.routes.js';
 import { inventoryRoutes } from './modules/inventory/inventory.routes.js';
 import { jobWorkRoutes } from './modules/job-work/job-work.routes.js';
+import { lateInterestRoutes } from './modules/late-interest/late-interest.routes.js';
 import { loansRoutes } from './modules/loans/loans.routes.js';
 import { manufacturingRoutes } from './modules/manufacturing/manufacturing.routes.js';
 import { mastersRoutes } from './modules/masters/masters.routes.js';
@@ -184,6 +185,7 @@ export function buildApp(): FastifyInstance {
   void app.register(smallSuppliersRoutes, { prefix: API_PREFIX });
   void app.register(noticesRoutes, { prefix: API_PREFIX });
   void app.register(gstAdvancesRoutes, { prefix: API_PREFIX });
+  void app.register(ewayBillsRoutes, { prefix: API_PREFIX });
   void app.register(lateInterestRoutes, { prefix: API_PREFIX });
   void app.register(cashPlanRoutes, { prefix: API_PREFIX });
   void app.register(crmRoutes, { prefix: API_PREFIX });

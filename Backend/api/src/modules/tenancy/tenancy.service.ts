@@ -283,6 +283,13 @@ export async function getCompanyTaxProfile(client: PoolClient, companyId: string
   return { gstin: company.gstin, stateCode: company.stateCode, name: company.name };
 }
 
+/** T-6706: the caller's own company's address, as a start for the place goods leave from. */
+export async function getCompanyAddress(client: PoolClient, companyId: string): Promise<{ address: string; place: string; pincode: string; stateCode: string }> {
+  const company = await repo.findCompanyById(client, companyId);
+  if (!company) throw companyForbidden();
+  return { address: [company.addressLine1, company.addressLine2].filter(Boolean).join(', '), place: company.city ?? '', pincode: company.pincode ?? '', stateCode: company.stateCode ?? '' };
+}
+
 /** T-4901: name, PAN and address of the caller's own company, for the tax deduction working paper. The PAN falls back to the GSTIN's. */
 export async function getCompanyDeductorProfile(client: PoolClient, companyId: string): Promise<{ name: string; pan: string | null; address: string }> {
   const company = await repo.findCompanyById(client, companyId);

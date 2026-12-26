@@ -221,6 +221,36 @@ export const gstEntries: FeatureEntry[] = [
     },
   }),
   webEntry({
+    id: 'web.gst.eway_bills',
+    category: 'gst',
+    route: '/gst/eway-bills',
+    allOf: ['ewaybill.view'],
+    related: ['web.gst.home', 'web.gst.advances'],
+    en: {
+      title: 'E-way bills',
+      description: 'See which invoices need an e-way bill, fill in the transport, download the file for the government site and save the number.',
+      synonyms: ['eway bill', 'way bill', 'e way bill number', 'transporter list', 'dispatch from address', 'vehicle number', 'lorry receipt', 'bulk e-way bill file', 'goods transport document'],
+      guide: {
+        steps: [
+          'Open GST, then E-way bills. The first list shows invoices above the limit.',
+          'Click an invoice, choose where the goods leave from, and fill in the distance and vehicle.',
+          'Download the file and upload it on the government e-way bill site.',
+          'Save the 12-digit number you get there.',
+        ],
+        tips: ['Under Details filled you can tick many invoices and download one file.', 'Add godowns and transporters once under Addresses and transporters.'],
+      },
+    },
+    hi: {
+      title: 'ई-वे बिल',
+      description: 'देखें किन इनवॉइस को ई-वे बिल चाहिए, ट्रांसपोर्ट भरें, सरकारी साइट की फ़ाइल डाउनलोड करें और नंबर सेव करें।',
+      synonyms: ['ई वे बिल', 'ट्रांसपोर्टर सूची', 'गाड़ी नंबर', 'माल भेजने का पता'],
+      guide: {
+        steps: ['GST खोलें, फिर ई-वे बिल। पहली सूची में सीमा से ऊपर के इनवॉइस हैं।', 'इनवॉइस पर क्लिक करें, माल कहाँ से निकलेगा चुनें, दूरी और गाड़ी भरें।', 'फ़ाइल डाउनलोड करके सरकारी ई-वे बिल साइट पर अपलोड करें।', 'वहाँ मिला 12 अंकों का नंबर सेव करें।'],
+        tips: ['“जानकारी भरी” में कई इनवॉइस चुनकर एक ही फ़ाइल बना सकते हैं।', 'गोदाम और ट्रांसपोर्टर एक बार “पते और ट्रांसपोर्टर” में जोड़ें।'],
+      },
+    },
+  }),
+  webEntry({
     id: 'web.gst.advances',
     category: 'gst',
     route: '/gst/advances',

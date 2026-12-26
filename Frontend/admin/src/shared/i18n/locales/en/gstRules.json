@@ -33,7 +33,8 @@
     "gstr3b_due_day_quarterly": { "name": "GSTR-3B due day (quarterly filers)", "help": "Due day of the month after the quarter" },
     "gstr9_due": { "name": "GSTR-9 due date", "help": "Month and day (MM-DD) after the end of the year" },
     "gstr9_turnover_limit": { "name": "GSTR-9 turnover limit", "help": "Businesses up to this yearly turnover need not file" },
-    "gstr9c_turnover_limit": { "name": "GSTR-9C turnover limit", "help": "Businesses above this yearly turnover also file GSTR-9C" }
+    "gstr9c_turnover_limit": { "name": "GSTR-9C turnover limit", "help": "Businesses above this yearly turnover also file GSTR-9C" },
+    "eway_bill_threshold": { "name": "E-way bill limit", "help": "Goods worth more than this need an e-way bill" }
   },
   "uqc": {
     "title": "UQC codes",

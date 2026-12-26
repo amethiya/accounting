@@ -165,7 +165,8 @@
       "jobWork": "जॉब वर्क",
       "importDocuments": "Excel से बिक्री और खरीद",
       "onlineSales": "ऑनलाइन दुकान की बिक्री",
-      "gstAdvances": "एडवांस"
+      "gstAdvances": "एडवांस",
+      "ewayBills": "ई-वे बिल"
     },
     "followUpsDue_one": "{{count}} फॉलो-अप देय",
     "followUpsDue_other": "{{count}} फॉलो-अप देय",
