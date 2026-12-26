@@ -500,3 +500,15 @@ export async function listInvoicesForAgeing(
   );
   return rows;
 }
+
+/** What each sales ledger took from each item: posted invoices less credit notes, before GST. */
+export async function amountsByLedgerAndItem(client: PoolClient, f: { companyId: string; dateFrom: string; dateTo: string }): Promise<{ ledgerId: string; itemId: string | null; amount: string }[]> {
+  const { rows } = await client.query<{ ledgerId: string; itemId: string | null; amount: string }>(
+    `SELECT d.sales_ledger_id AS "ledgerId", l.item_id AS "itemId", sum(CASE WHEN d.doc_type = 'credit_note' THEN -l.taxable_amount ELSE l.taxable_amount END)::text AS amount
+       FROM sales_documents d JOIN sales_document_lines l ON l.company_id = d.company_id AND l.document_id = d.id
+      WHERE d.company_id = $1 AND d.status = 'posted' AND d.doc_type IN ('sales_invoice', 'credit_note') AND d.sales_ledger_id IS NOT NULL AND d.date BETWEEN $2::date AND $3::date
+      GROUP BY 1, 2`,
+    [f.companyId, f.dateFrom, f.dateTo],
+  );
+  return rows;
+}

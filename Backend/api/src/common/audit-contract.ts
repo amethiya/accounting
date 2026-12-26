@@ -542,6 +542,22 @@ export const AUDIT_ACTIONS = {
   JOB_ORDER_CLOSED: 'job_work.order_closed',
   JOB_GOODS_MOVED: 'job_work.goods_moved',
   JOB_STEP_UNDONE: 'job_work.step_undone',
+  // Trading accounts - entity `trading_account`; summaries carry names and counts, never profit.
+  TRADING_ACCOUNT_SAVED: 'trading_accounts.saved',
+  TRADING_ACCOUNT_ASSIGNED: 'trading_accounts.assigned',
+  // Shares - entities `share_scrip`, `share_trade`; summaries carry code, name, date, quantity and value, never the gain.
+  SHARE_SCRIP_SAVED: 'shares.scrip_saved',
+  SHARE_PRICE_SET: 'shares.price_set',
+  SHARE_TRADE_SAVED: 'shares.trade_saved',
+  SHARE_TRADE_UNDONE: 'shares.trade_undone',
+  // Market yard - entities `yard_charge`, `yard_lot`, `yard_sale`, `yard_bill`; summaries carry codes, weights and amounts.
+  YARD_CHARGE_SAVED: 'market_yard.charge_saved',
+  YARD_LOT_SAVED: 'market_yard.lot_saved',
+  YARD_LOT_VOIDED: 'market_yard.lot_voided',
+  YARD_SALE_SAVED: 'market_yard.sale_saved',
+  YARD_SALE_VOIDED: 'market_yard.sale_voided',
+  YARD_BILL_MADE: 'market_yard.bill_made',
+  YARD_BILL_VOIDED: 'market_yard.bill_voided',
   // Shop billing - entities `pos_shift`, `pos_sale`, `pos_settings`; summaries carry totals and ways of paying, never references.
   POS_SETTINGS_SAVED: 'pos.settings_saved',
   POS_SHIFT_OPENED: 'pos.shift_opened',

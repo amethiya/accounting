@@ -1,0 +1,176 @@
+{
+  "page": {
+    "title": "Market yard",
+    "description": "Goods that come in from sellers, the auction to buyers, and the bills for both."
+  },
+  "tab": {
+    "lots": "Goods in",
+    "toBill": "Bills to make",
+    "bills": "Bills",
+    "register": "Register",
+    "charges": "Charges"
+  },
+  "side": {
+    "buyer": "Buyers",
+    "seller": "Sellers"
+  },
+  "sideOne": {
+    "buyer": "Buyer",
+    "seller": "Seller"
+  },
+  "basis": {
+    "percent": "Percent of goods value",
+    "per_bag": "Per bag",
+    "per_quintal": "Per quintal (100 kg)",
+    "fixed": "Fixed amount on a bill"
+  },
+  "treatment": {
+    "income": "Our income (commission)",
+    "payable": "Collected for someone else (market fee, labour)"
+  },
+  "treatmentShort": {
+    "income": "Our income",
+    "payable": "To pay over"
+  },
+  "status": {
+    "open": "To sell",
+    "sold": "Sold",
+    "voided": "Cancelled",
+    "all": "All"
+  },
+  "field": {
+    "code": "Lot",
+    "date": "Date",
+    "seller": "Seller",
+    "buyer": "Buyer",
+    "party": "Name",
+    "item": "Goods",
+    "bags": "Bags",
+    "weight": "Weight (kg)",
+    "vehicle": "Vehicle number",
+    "note": "Note",
+    "rate": "Rate",
+    "ratePer": "Rate is for",
+    "amount": "Amount",
+    "left": "Left to sell",
+    "sold": "Sold",
+    "status": "Status",
+    "billed": "Billed"
+  },
+  "unit": {
+    "1": "1 kg",
+    "20": "20 kg",
+    "40": "40 kg",
+    "100": "100 kg (quintal)"
+  },
+  "rateText": "{{rate}} per {{kg}} kg",
+  "lots": {
+    "what": "Goods in",
+    "new": "Record goods in",
+    "search": "Search by lot, seller or goods",
+    "emptyTitle": "No goods here",
+    "emptyBody": "Record what a seller brings in. Then record who bought it and at what rate.",
+    "bagsHint": "Enter 0 for loose goods.",
+    "weightHint": "For bags this is only a first weighing. Bills use the weight at the auction.",
+    "itemHint": "Goods with GST above 0% cannot be used here."
+  },
+  "lot": {
+    "back": "All goods in",
+    "sell": "Record sale",
+    "sellTitle": "Sale from lot {{code}}",
+    "sales": "Sales of this lot",
+    "noSales": "Nothing sold yet",
+    "cancel": "Cancel lot",
+    "cancelTitle": "Cancel this lot?",
+    "cancelBody": "Use this when the lot was entered by mistake or the seller took the goods back.",
+    "cancelled": "Lot cancelled",
+    "undoSale": "Undo",
+    "undoSaleTitle": "Undo this sale?",
+    "undoSaleBody": "The goods go back to \"left to sell\".",
+    "saleUndone": "Sale undone",
+    "soldOf": "{{bags}} bags, {{weight}} kg",
+    "keep": "Keep it"
+  },
+  "toBill": {
+    "what": "Bills to make",
+    "count": "Sales to bill",
+    "amount": "Goods value to bill",
+    "balance": "Account balance",
+    "balanceHint": "Dr is money they owe you. Cr is money you owe them. It can include other dealings too.",
+    "empty": "Nothing to bill",
+    "make": "Make bill",
+    "title": {
+      "buyer": "Bill to {{name}}",
+      "seller": "Sale statement for {{name}}"
+    },
+    "date": "Bill date",
+    "pickSales": "Sales on this bill",
+    "pickCharges": "Charges",
+    "noCharges": "No charges are set up for this side. You can add them under Charges.",
+    "goods": "Goods value",
+    "chargesTotal": {
+      "buyer": "Charges added",
+      "seller": "Charges taken off"
+    },
+    "total": {
+      "buyer": "Buyer pays",
+      "seller": "Seller gets"
+    },
+    "saved": "Bill {{code}} made",
+    "pickOne": "Tick at least one sale.",
+    "select": "Include lot {{code}}",
+    "rateOf": "Rate of {{name}}",
+    "use": "Charge {{name}}"
+  },
+  "bills": {
+    "what": "Bills",
+    "search": "Search by number or name",
+    "code": "Number",
+    "side": "For",
+    "both": "Both",
+    "total": "Total",
+    "charges": "Charges",
+    "goods": "Goods value",
+    "emptyTitle": "No bills yet",
+    "emptyBody": "Make them under Bills to make.",
+    "back": "All bills",
+    "buyerTitle": "Bill for goods",
+    "sellerTitle": "Sale statement",
+    "cancel": "Cancel bill",
+    "cancelTitle": "Cancel this bill?",
+    "cancelBody": "Its entry is cancelled and its sales can be billed again.",
+    "cancelled": "Bill cancelled",
+    "voidNote": "This bill is cancelled: {{reason}}",
+    "to": "To",
+    "signature": "For {{name}}",
+    "payNote": "Record the money under Banking, Receipts or Payments."
+  },
+  "register": {
+    "from": "From",
+    "to": "To",
+    "empty": "No sales in this period",
+    "charges": "Charges on bills of this period",
+    "noCharges": "No charges in this period",
+    "goods": "On goods worth",
+    "total": "Total",
+    "cut": "Only the first 2,000 sales are listed. The totals cover all of them. Choose a shorter period to see the rest."
+  },
+  "charges": {
+    "what": "Charges",
+    "add": "Add charge",
+    "edit": "Edit charge",
+    "name": "Name",
+    "side": "Put on the bill of",
+    "basis": "Worked out as",
+    "rate": "Rate",
+    "treatment": "Whose money it is",
+    "ledger": "Account in the books",
+    "ledgerHint": "Leave blank to make one with this name.",
+    "status": "Status",
+    "active": "In use",
+    "inactive": "Not in use",
+    "emptyTitle": "No charges yet",
+    "emptyBody": "Add your commission, the market fee and labour. Rates differ by state and yard, so none are filled in.",
+    "fixedNote": "Bills already made keep their own rates."
+  }
+}

@@ -457,3 +457,16 @@ export async function listBillsForAgeing(
   );
   return rows;
 }
+
+/** What each purchase ledger spent on each item: posted bills less debit notes, with the tax that could not be claimed back. */
+export async function amountsByLedgerAndItem(client: PoolClient, f: { companyId: string; dateFrom: string; dateTo: string }): Promise<{ ledgerId: string; itemId: string | null; amount: string }[]> {
+  const { rows } = await client.query<{ ledgerId: string; itemId: string | null; amount: string }>(
+    `SELECT d.purchase_ledger_id AS "ledgerId", l.item_id AS "itemId",
+            sum(CASE WHEN d.doc_type = 'debit_note' THEN -(l.taxable_amount + l.cost_tax_amount) ELSE l.taxable_amount + l.cost_tax_amount END)::text AS amount
+       FROM purchase_documents d JOIN purchase_document_lines l ON l.company_id = d.company_id AND l.document_id = d.id
+      WHERE d.company_id = $1 AND d.status = 'posted' AND d.doc_type IN ('purchase_bill', 'debit_note') AND d.purchase_ledger_id IS NOT NULL AND d.date BETWEEN $2::date AND $3::date
+      GROUP BY 1, 2`,
+    [f.companyId, f.dateFrom, f.dateTo],
+  );
+  return rows;
+}

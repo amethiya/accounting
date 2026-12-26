@@ -1086,3 +1086,6 @@ Append with: `echo "$(date '+%Y-%m-%d %H:%M') | T-XXXX | backend-dev | build-sta
 2026-12-26 | T-6605 | project thread | build-done | packing material leaves stock with a sale; migration 0164; server, screen and browser tests; no reviewer verdict
 2026-12-26 | T-6606 | project thread | build-done | value method for one item in one year; migration 0162; server, screen and browser tests; no reviewer verdict
 2026-12-26 | T-6607 | project thread | build-done | stock counting sheet that makes a draft adjustment; migration 0165; server, screen and browser tests; no reviewer verdict
+2026-12-26 | T-6801 | project thread | build-done | trading account for each line of business, equal in total to the profit and loss account; migration 0180; API, permission and screen tests; no browser check; no reviewer verdict
+2026-12-26 | T-6802 | project thread | build-done | share trading accounts: trades with their entries, oldest-first cost, yearly profit; migration 0181; API, permission, matching and screen tests; no browser check; no reviewer verdict
+2026-12-26 | T-6803 | project thread | build-done | market yard (APMC): goods in, auction sales, buyer and seller bills with the yard's own charges, register; migration 0182; API, permission and screen tests; no browser check; no reviewer verdict

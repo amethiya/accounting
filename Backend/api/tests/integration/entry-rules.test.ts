@@ -27,7 +27,7 @@ const sell = async (body: object) => {
 
 beforeAll(async () => {
   h = await startHarness();
-  c = await h.company([]);
+  c = await h.company(['second_units']);
   chair = await c.item('Chair', { saleRate: '100' });
   customer = (await c.ok(c.post('/masters/parties', { name: 'Asha Traders', partyType: 'customer', stateCode: '27', creditDays: 15, creditLimit: '5000' }))).id;
   supplier = (await c.ok(c.post('/masters/parties', { name: 'Wood House', partyType: 'supplier', stateCode: '27' }))).id;

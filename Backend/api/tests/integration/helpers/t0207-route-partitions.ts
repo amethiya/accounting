@@ -152,6 +152,12 @@ export const isProcurementRoute = specialistPrefix('procurement');
 export const isManufacturingRoute = (r: EnumeratedRoute): boolean => specialistPrefix('manufacturing')(r) || specialistPrefix('job-work')(r);
 /** `rbac-matrix-pos.test.ts` — shop billing. */
 export const isPosRoute = specialistPrefix('pos');
+/** `rbac-matrix-trading-accounts.test.ts` — a trading account for each line of business. */
+export const isTradingAccountsRoute = specialistPrefix('trading-accounts');
+/** `rbac-matrix-shares.test.ts` — share accounts. */
+export const isSharesRoute = specialistPrefix('shares');
+/** `rbac-matrix-market-yard.test.ts` — market yard. */
+export const isMarketYardRoute = specialistPrefix('market-yard');
 
 /** `rbac-matrix-billing-a.test.ts` (T-2201..T-2204): the seller's side, plans and subscriptions. */
 export const isPlansAndSubscriptionsRoute = (r: EnumeratedRoute): boolean =>
@@ -253,6 +259,9 @@ export const ALL_ROUTE_PARTITIONS: RoutePartition[] = [
   { name: 'billing-b (bills/settings/own billing)', predicate: isBillingRoute },
   { name: 'fixed-assets', predicate: isFixedAssetsRoute },
   { name: 'loans', predicate: isLoansRoute },
+  { name: 'trading-accounts', predicate: isTradingAccountsRoute },
+  { name: 'shares', predicate: isSharesRoute },
+  { name: 'market-yard', predicate: isMarketYardRoute },
   { name: 'small-suppliers', predicate: isSmallSuppliersRoute },
   { name: 'notices', predicate: isNoticesRoute },
   { name: 'cash-plan', predicate: isCashPlanRoute },

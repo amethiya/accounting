@@ -877,6 +877,15 @@ export const ERROR_REASONS = [
   'PRODUCTION_UNDO_LATEST_ONLY',
   'JOB_MORE_THAN_OUT',
   'JOB_GOODS_STILL_OUT',
+  // Trading accounts, shares, market yard
+  'TRADING_ACCOUNTS_FULL',
+  'SHARES_NOT_ENOUGH',
+  'SHARES_LATER_SALE',
+  'YARD_LOT_SHORT',
+  'YARD_ITEM_TAXED',
+  'YARD_LOT_HAS_SALES',
+  'YARD_SALE_BILLED',
+  'YARD_CHARGES_TOO_HIGH',
   // Shop billing
   'POS_SHIFT_REQUIRED',
   'POS_SHIFT_OPEN',
@@ -1022,6 +1031,12 @@ export interface ReasonsWithParams {
   INVENTORY_VERSION_CONFLICT: { expected: number; current: number };
   INVENTORY_METHOD_LOCKED: { reason: string };
   JOB_MORE_THAN_OUT: { item: string; available: string };
+  TRADING_ACCOUNTS_FULL: { max: number };
+  SHARES_NOT_ENOUGH: { name: string; available: string; date: string };
+  SHARES_LATER_SALE: { code: string };
+  YARD_LOT_SHORT: { available: string };
+  YARD_ITEM_TAXED: { item: string };
+  YARD_SALE_BILLED: { code: string };
   INVENTORY_LOT_NOT_TRACKED: { item: string };
   INVENTORY_LOT_QUANTITY: { item: string };
   INVENTORY_LOT_REPEATED: { item: string; lot: string };

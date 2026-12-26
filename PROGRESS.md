@@ -37,6 +37,7 @@ Full history: `docs/progress-history.md` · Ticket-level events: `docs/build-log
 - T-6402 A stock transfer or adjustment is saved once when the connection drops: built with tests 2026-12-24 (migration 0135), awaiting review.
 - T-6501 to T-6510 Accounts and entries from the requirements brief: party and ledger details, entry rules, last price, memo entries, post-dated cheque alerts, auditor's lock, sign-in history, printed vouchers, cheque printing, signatures; built with tests 2026-12-26 (migrations 0150 to 0156), awaiting review.
 - M14 Item groups, second unit, free goods, barcodes and labels, packing material, value method per item and stock counting, T-6601 to T-6607: built with tests 2026-12-26 (migrations 0160 to 0165), tried in a browser, awaiting review.
+- Special business items of the requirements brief, T-6801 to T-6803: a trading account for each line of business (M63), share trading accounts (M61), market yard trading (M62); each off until turned on under Settings, Features; built with tests 2026-12-26 (migrations 0180 to 0182), not looked at in a browser, awaiting review. Pending: an accountant's check of the share holding periods and of GST on yard commission. As built: `docs/features/{trading-accounts,share-accounts,market-yard}/v2.md`.
 
 ## In progress
 - M16 Alerts and email copies, step 26 (T-2601): built, no reviewer verdict yet. Real email waits for a mail provider.
