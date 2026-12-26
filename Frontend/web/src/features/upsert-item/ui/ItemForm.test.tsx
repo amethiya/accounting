@@ -52,7 +52,7 @@ describe('the code of a service', () => {
 });
 
 describe('the second unit, the offer and the barcode', () => {
-  const open = (...on: string[]) =>
+  const open = (...on: Parameters<typeof featuresOn>) =>
     renderModulePage(<ItemForm mode="edit" item={phone} onSaved={nothing} onCancel={nothing} />, {
       permissions: ['masters.view', 'masters.edit', 'company.view'],
       api: { 'GET /settings/document-defaults': featuresOn(...on), 'GET /masters/tax-rates': onePage([]), 'GET /masters/item-groups': onePage([]), [`PATCH /masters/items/${id}`]: phone },
