@@ -1,0 +1,143 @@
+{
+  "page": {
+    "title": "Shares",
+    "description": "Shares and funds you hold, what they cost, and the profit when you sell."
+  },
+  "tab": {
+    "holdings": "Holdings",
+    "trades": "Trades",
+    "gains": "Profit by year",
+    "scrips": "Companies and funds"
+  },
+  "kind": {
+    "listed": "Listed share",
+    "equity_fund": "Equity fund",
+    "unlisted": "Unlisted share",
+    "other": "Other"
+  },
+  "portfolio": {
+    "investment": "Investment",
+    "trading": "Trading stock"
+  },
+  "trade": {
+    "opening": "Already held",
+    "buy": "Buy",
+    "sell": "Sell",
+    "intraday": "Same-day trade",
+    "bonus": "Bonus shares",
+    "split": "Split or merge",
+    "dividend": "Dividend"
+  },
+  "term": {
+    "short": "Short-term",
+    "long": "Long-term"
+  },
+  "status": {
+    "active": "In use",
+    "inactive": "Not in use",
+    "all": "All"
+  },
+  "field": {
+    "scrip": "Company or fund",
+    "name": "Name",
+    "symbol": "Symbol",
+    "isin": "ISIN",
+    "kind": "Type",
+    "months": "Months for long-term",
+    "price": "Market price",
+    "priceDate": "Price date",
+    "status": "Status",
+    "portfolio": "Held as",
+    "date": "Date",
+    "what": "What happened",
+    "quantity": "Quantity",
+    "rate": "Rate",
+    "buyRate": "Buying rate",
+    "sellRate": "Selling rate",
+    "costRate": "Cost of one share",
+    "charges": "Brokerage and other charges",
+    "stt": "Securities transaction tax (STT)",
+    "tds": "Tax held back (TDS)",
+    "amount": "Amount",
+    "dividend": "Dividend before tax",
+    "settle": "Money goes through",
+    "broker": "Broker",
+    "money": "Bank or cash account",
+    "splitFrom": "Every",
+    "splitTo": "Becomes",
+    "reference": "Contract note number",
+    "note": "Note",
+    "code": "Number",
+    "cost": "Cost",
+    "average": "Average cost",
+    "value": "Value today",
+    "gain": "Gain or loss"
+  },
+  "settle": {
+    "broker": "Broker's account",
+    "bank": "Bank or cash"
+  },
+  "hint": {
+    "months": "Leave blank for the usual period: {{count}} months. Your accountant can confirm it.",
+    "opening": "Used only to match later sales. It makes no entry: put the value in the opening balance of the shares account.",
+    "costRate": "Include brokerage and other charges.",
+    "charges": "Brokerage, GST, stamp duty and exchange fees together.",
+    "stt": "Kept apart, because it is not part of the cost.",
+    "bonus": "Extra shares received free. Their cost is zero.",
+    "split": "For a 1 to 5 split, enter 1 and 5. The total cost stays the same.",
+    "priceClear": "Update the market price after a split."
+  },
+  "holdings": {
+    "emptyTitle": "No shares held",
+    "emptyBody": "Record a purchase, or what you already hold, under Trades.",
+    "updatePrice": "Update price",
+    "noPrice": "No price",
+    "withoutPrice_one": "{{count}} holding has no price and is not in the value.",
+    "withoutPrice_other": "{{count}} holdings have no price and are not in the value.",
+    "valueNote": "Prices are the ones you type in. The books keep shares at cost.",
+    "lots": "Purchases still held",
+    "lotsTitle": "{{name}}: purchases still held",
+    "boughtOn": "Bought on",
+    "longFrom": "Long-term from",
+    "asOf": "on {{date}}"
+  },
+  "trades": {
+    "what": "Trades",
+    "new": "Record trade",
+    "search": "Search by company, number or contract note",
+    "emptyTitle": "No trades yet",
+    "emptyBody": "Add the company or fund first, then record what you bought or already hold.",
+    "undo": "Undo",
+    "undoTitle": "Undo this trade?",
+    "undoBody": "Its entry is cancelled and the holding goes back. To correct a trade, undo it and record it again.",
+    "undone": "Trade undone",
+    "ratio": "{{from}} to {{to}}",
+    "noScrip": "Add a company or fund first."
+  },
+  "gains": {
+    "year": "Financial year",
+    "empty": "No shares sold in this year",
+    "short": "Short-term gain",
+    "long": "Long-term gain",
+    "trading": "Trading profit",
+    "intraday": "Same-day profit",
+    "dividend": "Dividend",
+    "tds": "Tax held back on dividend",
+    "stt": "STT paid",
+    "soldOn": "Sold on",
+    "proceeds": "Sale value after charges",
+    "term": "Term",
+    "old": "Bought before 1 February 2018",
+    "oldNote": "Some shares were bought before 1 February 2018. The tax law allows a different cost for them, so ask your accountant.",
+    "taxNote": "Oldest shares are sold first. This page shows profit, not the tax to pay."
+  },
+  "scrip": {
+    "what": "Companies and funds",
+    "add": "Add company or fund",
+    "edit": "Edit company or fund",
+    "search": "Search by name, symbol or ISIN",
+    "emptyTitle": "No companies or funds yet",
+    "emptyBody": "Add each share or fund you hold.",
+    "pick": "Choose a company or fund"
+  }
+}

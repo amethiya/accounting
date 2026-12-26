@@ -85,6 +85,8 @@ Recommended decimal-phase slots for these eight (3.5, 4.5, 5.5, 6.5, 7.5, 9) now
 - [[Fixed Assets]] — asset register, dual Companies Act / Income Tax Act depreciation, disposal, posts through [[Accounting]]
 - [[Loan and EMI Tracker|Loan & EMI Tracker]] — loan accounts and EMI schedules, including CA-relevant tracking of a client's personal loans
 - [[Multi-Currency and Export Billing|Multi-Currency & Export Billing]] — foreign-currency invoices/bills, exchange-rate gain/loss, export invoice GST (LUT) treatment
+- [[Share Accounts]] — shares and funds held, trades, profit by year, posts through [[Accounting]]
+- [[Trading Accounts by Line]] — gross profit of each line of business, read from [[Sales]], [[Purchase]] and [[Inventory]]
 
 **Operations extensions**
 
@@ -96,6 +98,7 @@ Recommended decimal-phase slots for these eight (3.5, 4.5, 5.5, 6.5, 7.5, 9) now
 
 - [[POS]] — retail billing screen, tender split, shift/day-close reconciliation, posts through the same [[Sales]]/[[Accounting]] path
 - [[Manufacturing - BOM and Work Orders|Manufacturing — BOM & Work Orders]] — bill of materials, work orders converting raw-material to finished-goods [[Inventory]] stock, basic production costing
+- [[Market Yard]] — commission agent in an agricultural yard: goods in, auction, bills for both sides, posts through [[Accounting]]
 
 ## Reading the dependency direction
 

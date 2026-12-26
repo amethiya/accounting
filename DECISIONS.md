@@ -1820,3 +1820,13 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-6401 · Leaving a half-filled document asks first, but signing out or changing the company does not — what was typed belongs to the company it was typed in.
 - T-6401 · An item of type service takes a SAC code of 4 or 6 digits starting with 99 in its HSN field — no new column, and old items keep working.
 - T-6401 · A new loan rate works out the instalment on what will be owed on its start date — the instalments before it stay as agreed.
+- T-6801 · What belongs to no line of business has its own column — the total must always match the profit and loss account.
+- T-6801 · An account given to a line goes there whole; shared sales and purchase accounts are split by the items on the bills — nobody has to split entries by hand.
+- T-6801 · At most 20 lines — more columns cannot be read side by side.
+- T-6802 · Shares already held are not posted — their value is the opening balance of the shares account, and posting would count it twice.
+- T-6802 · A trade is undone and entered again, never edited — an edit could silently change the profit of later sales.
+- T-6802 · Shares use the accounting permission keys — no new key to give out, and the people who post entries are the same.
+- T-6802 · Market prices only show a value on screen — the books stay at cost.
+- T-6803 · No commission or market fee rate is filled in — they differ by state and yard, and a wrong default would reach bills.
+- T-6803 · The market yard uses the sales permission keys — the same people make bills.
+- T-6803 · Bagged goods are limited by bags, loose goods by weight — bags are weighed again at the auction, so their first weight is only a guide.

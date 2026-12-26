@@ -290,3 +290,6 @@ export async function listInvoicesForAgeing(
     after = page[page.length - 1]!.id;
   }
 }
+
+/** T-6801: what each sales ledger took from each item, credit notes taken off. Read-only. */
+export const salesByLedgerAndItem = (ctx: SalesReportCtx, q: { dateFrom: string; dateTo: string }) => repo.amountsByLedgerAndItem(ctx.client, { companyId: ctx.companyId, ...q });

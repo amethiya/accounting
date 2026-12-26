@@ -108,6 +108,9 @@ const loadPayroll = () => import('../../pages/payroll/index.js');
 const loadProjects = () => import('../../pages/projects/index.js');
 const loadProcurement = () => import('../../pages/procurement/index.js');
 const loadJobWork = () => import('../../pages/job-work/index.js');
+const loadMarketYard = () => import('../../pages/market-yard/index.js');
+const loadShares = () => import('../../pages/shares/index.js');
+const loadTradingAccounts = () => import('../../pages/trading-accounts/index.js');
 const loadManufacturing = () => import('../../pages/manufacturing/index.js');
 const loadPos = () => import('../../pages/pos/index.js');
 const loadFx = () => import('../../pages/multicurrency/index.js');
@@ -177,6 +180,25 @@ const JobOrderPage = page(loadJobWork, 'JobOrderPage');
 const JobOutPage = page(loadJobWork, 'JobOutPage');
 const JobRegisterPage = page(loadJobWork, 'JobRegisterPage');
 const JobChallanPage = page(loadJobWork, 'JobChallanPage');
+const MarketYardLayout = page(loadMarketYard, 'MarketYardLayout');
+const YardLotsPage = page(loadMarketYard, 'YardLotsPage');
+const YardLotPage = page(loadMarketYard, 'YardLotPage');
+const YardToBillPage = page(loadMarketYard, 'YardToBillPage');
+const YardMakeBillPage = page(loadMarketYard, 'YardMakeBillPage');
+const YardBillsPage = page(loadMarketYard, 'YardBillsPage');
+const YardBillPage = page(loadMarketYard, 'YardBillPage');
+const YardRegisterPage = page(loadMarketYard, 'YardRegisterPage');
+const YardChargesPage = page(loadMarketYard, 'YardChargesPage');
+const SharesLayout = page(loadShares, 'SharesLayout');
+const ShareHoldingsPage = page(loadShares, 'ShareHoldingsPage');
+const ShareTradesPage = page(loadShares, 'ShareTradesPage');
+const ShareGainsPage = page(loadShares, 'ShareGainsPage');
+const ScripsPage = page(loadShares, 'ScripsPage');
+const TradingAccountsLayout = page(loadTradingAccounts, 'TradingAccountsLayout');
+const TradingReportPage = page(loadTradingAccounts, 'TradingReportPage');
+const TradingLinesPage = page(loadTradingAccounts, 'TradingLinesPage');
+const TradingItemsPage = page(loadTradingAccounts, 'TradingItemsPage');
+const TradingLedgersPage = page(loadTradingAccounts, 'TradingLedgersPage');
 const ManufacturingLayout = page(loadManufacturing, 'ManufacturingLayout');
 const WorkOrdersPage = page(loadManufacturing, 'WorkOrdersPage');
 const WorkOrderPage = page(loadManufacturing, 'WorkOrderPage');
@@ -1427,6 +1449,76 @@ const router = createBrowserRouter([
           { path: 'out', element: <JobOutPage /> },
           { path: 'register', element: <JobRegisterPage /> },
           { path: 'challans/:id', element: <JobChallanPage /> },
+        ],
+      },
+      {
+        path: 'market-yard',
+        element: (
+          <RequirePermission permission="sales.view">
+            <MarketYardLayout />
+          </RequirePermission>
+        ),
+        children: [
+          { index: true, element: <Navigate to="/market-yard/lots" replace /> },
+          { path: 'lots', element: <YardLotsPage /> },
+          { path: 'lots/:id', element: <YardLotPage /> },
+          { path: 'to-bill', element: <YardToBillPage /> },
+          {
+            path: 'to-bill/:side/:partyId',
+            element: (
+              <RequirePermission permission="sales.approve">
+                <YardMakeBillPage />
+              </RequirePermission>
+            ),
+          },
+          { path: 'bills', element: <YardBillsPage /> },
+          { path: 'bills/:id', element: <YardBillPage /> },
+          { path: 'register', element: <YardRegisterPage /> },
+          { path: 'charges', element: <YardChargesPage /> },
+        ],
+      },
+      {
+        path: 'shares',
+        element: (
+          <RequirePermission permission="accounting.view">
+            <SharesLayout />
+          </RequirePermission>
+        ),
+        children: [
+          { index: true, element: <Navigate to="/shares/holdings" replace /> },
+          { path: 'holdings', element: <ShareHoldingsPage /> },
+          { path: 'trades', element: <ShareTradesPage /> },
+          {
+            path: 'gains',
+            element: (
+              <RequirePermission permission="reports.view" allOf={PROFIT_FIGURE_KEYS}>
+                <ShareGainsPage />
+              </RequirePermission>
+            ),
+          },
+          { path: 'scrips', element: <ScripsPage /> },
+        ],
+      },
+      {
+        path: 'trading-accounts',
+        element: (
+          <RequirePermission permission="accounting.view">
+            <TradingAccountsLayout />
+          </RequirePermission>
+        ),
+        children: [
+          { index: true, element: <Navigate to="/trading-accounts/report" replace /> },
+          {
+            path: 'report',
+            element: (
+              <RequirePermission permission="reports.view" allOf={PROFIT_FIGURE_KEYS}>
+                <TradingReportPage />
+              </RequirePermission>
+            ),
+          },
+          { path: 'lines', element: <TradingLinesPage /> },
+          { path: 'items', element: <TradingItemsPage /> },
+          { path: 'ledgers', element: <TradingLedgersPage /> },
         ],
       },
       {

@@ -229,7 +229,10 @@
     "proforma_invoices": "Proforma invoices",
     "sales_agents": "Agents and brokers",
     "stock_batches": "Batches, expiry dates and serial numbers",
-    "job_work": "Job work"
+    "job_work": "Job work",
+    "share_accounts": "Share trading accounts",
+    "market_yard": "Market yard (APMC) trading",
+    "trading_accounts": "Separate trading accounts by line of business"
   },
   "paperSize": {
     "a4": "A4",

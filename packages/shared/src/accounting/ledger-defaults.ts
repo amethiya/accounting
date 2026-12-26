@@ -69,6 +69,17 @@ export const LEDGER_DEFAULT_KEYS = [
   { key: 'fx_realised', groupKey: 'indirect_income', name: 'Exchange Gain and Loss', onDemand: true },
   { key: 'fx_unrealised', groupKey: 'indirect_income', name: 'Unrealised Exchange Gain and Loss', onDemand: true },
   { key: 'fx_bank_charges', groupKey: 'indirect_expenses', name: 'Bank Charges', onDemand: true },
+  // Shares
+  { key: 'shares_investment', groupKey: 'investments', name: 'Investment in Shares', onDemand: true },
+  { key: 'shares_trading', groupKey: 'current_assets', name: 'Shares Held for Trading', onDemand: true },
+  { key: 'shares_gain_short', groupKey: 'indirect_income', name: 'Short-term Gain on Shares', onDemand: true },
+  { key: 'shares_gain_long', groupKey: 'indirect_income', name: 'Long-term Gain on Shares', onDemand: true },
+  { key: 'shares_trading_result', groupKey: 'direct_income', name: 'Share Trading Profit and Loss', onDemand: true },
+  { key: 'shares_intraday_result', groupKey: 'direct_income', name: 'Intraday Share Profit and Loss', onDemand: true },
+  { key: 'shares_stt', groupKey: 'indirect_expenses', name: 'Securities Transaction Tax', onDemand: true },
+  { key: 'dividend_income', groupKey: 'indirect_income', name: 'Dividend Income', onDemand: true },
+  // Market yard: goods sold for others, between the buyer's bill and the seller's bill.
+  { key: 'yard_goods', groupKey: 'current_liabilities', name: 'Market Yard Goods', onDemand: true },
 ] as const satisfies readonly LedgerDefaultDef[];
 
 export type LedgerDefaultKey = (typeof LEDGER_DEFAULT_KEYS)[number]['key'];

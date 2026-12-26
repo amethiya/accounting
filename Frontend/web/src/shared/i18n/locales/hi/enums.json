@@ -229,7 +229,10 @@
     "proforma_invoices": "प्रोफॉर्मा",
     "sales_agents": "एजेंट और दलाल",
     "stock_batches": "बैच, एक्सपायरी तारीख और सीरियल नंबर",
-    "job_work": "जॉब वर्क"
+    "job_work": "जॉब वर्क",
+    "share_accounts": "शेयर ट्रेडिंग खाते",
+    "market_yard": "मंडी (APMC) का काम",
+    "trading_accounts": "हर व्यवसाय का अलग ट्रेडिंग खाता"
   },
   "paperSize": {
     "a4": "A4",

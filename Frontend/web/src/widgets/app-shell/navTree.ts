@@ -147,6 +147,9 @@ export type NavLeafId =
   | 'manufacturing'
   | 'batches'
   | 'jobWork'
+  | 'marketYard'
+  | 'shares'
+  | 'tradingAccounts'
   | 'counter'
   | 'foreignCurrency'
   | 'settings';
@@ -273,6 +276,7 @@ export const NAV_SECTIONS: NavSection[] = [
       { id: 'onlineSales', path: '/online-sales', permission: 'imports.view' },
       { id: 'counter', path: '/pos/counter', permission: 'pos.view', feature: 'module.pos', matchPrefixes: ['/pos'] },
       { id: 'leads', path: '/leads/board', permission: 'crm.view', feature: 'module.crm', matchPrefixes: ['/leads'] },
+      { id: 'marketYard', path: '/market-yard/lots', permission: 'sales.view', feature: 'module.market_yard', matchPrefixes: ['/market-yard'] },
       { id: 'projects', path: '/projects/list', permission: 'projects.view', feature: 'module.projects', matchPrefixes: ['/projects'] },
       { id: 'customers', path: '/masters/customers', permission: 'masters.view' },
     ],
@@ -356,6 +360,8 @@ export const NAV_SECTIONS: NavSection[] = [
       { id: 'dayBook', path: '/accounting/day-book', permission: 'reports.view' },
       { id: 'ledgers', path: '/accounting/ledgers', permission: 'reports.view', allOf: PROFIT_FIGURE_KEYS },
       { id: 'trialBalance', path: '/accounting/trial-balance', permission: 'reports.view', allOf: PROFIT_FIGURE_KEYS },
+      { id: 'tradingAccounts', path: '/trading-accounts/report', permission: 'reports.view', allOf: PROFIT_FIGURE_KEYS, feature: 'module.trading_accounts', matchPrefixes: ['/trading-accounts'] },
+      { id: 'shares', path: '/shares/holdings', permission: 'accounting.view', feature: 'module.share_accounts', matchPrefixes: ['/shares'] },
       { id: 'budgets', path: '/budgets', permission: 'budgets.view' },
       { id: 'chartOfAccounts', path: '/masters/ledger-groups', permission: 'masters.view' },
       { id: 'ledgerMasters', path: '/masters/ledgers', permission: 'masters.view' },

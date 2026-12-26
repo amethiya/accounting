@@ -138,7 +138,10 @@
     "portal": "Customer papers",
     "sign_off": "Sign-offs",
     "job_work": "Job work",
-    "online_sales": "Online shop sales"
+    "online_sales": "Online shop sales",
+    "shares": "Shares",
+    "market_yard": "Market yard",
+    "trading_accounts": "Trading accounts"
   },
   "entity": {
     "company": "Company",
@@ -219,7 +222,14 @@
     "stock_lot": "Batch or serial number",
     "item": "Item",
     "job_order": "Job",
-    "online_shop": "Online shop"
+    "online_shop": "Online shop",
+    "trading_account": "Line of business",
+    "share_scrip": "Company or fund",
+    "share_trade": "Share trade",
+    "yard_charge": "Market yard charge",
+    "yard_lot": "Market yard lot",
+    "yard_sale": "Market yard sale",
+    "yard_bill": "Market yard bill"
   },
   "action": {
     "auth_login": "Signed in",
@@ -396,7 +406,20 @@
     "job_work_step_undone": "Job work step undone",
     "online_sales_shop_created": "Online shop added",
     "online_sales_shop_updated": "Online shop changed",
-    "gst_draft_bills_made": "Draft bills made from GSTR-2B"
+    "gst_draft_bills_made": "Draft bills made from GSTR-2B",
+    "trading_accounts_saved": "Line of business saved",
+    "trading_accounts_assigned": "Items or accounts given to a line of business",
+    "shares_scrip_saved": "Company or fund saved",
+    "shares_price_set": "Share price updated",
+    "shares_trade_saved": "Share trade recorded",
+    "shares_trade_undone": "Share trade undone",
+    "market_yard_charge_saved": "Market yard charge saved",
+    "market_yard_lot_saved": "Market yard goods recorded",
+    "market_yard_lot_voided": "Market yard lot cancelled",
+    "market_yard_sale_saved": "Market yard sale recorded",
+    "market_yard_sale_voided": "Market yard sale undone",
+    "market_yard_bill_made": "Market yard bill made",
+    "market_yard_bill_voided": "Market yard bill cancelled"
   },
   "field": {
     "gstin": "GSTIN",

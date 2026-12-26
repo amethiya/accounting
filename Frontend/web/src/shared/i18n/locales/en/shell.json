@@ -164,7 +164,10 @@
       "batches": "Batches and serial numbers",
       "jobWork": "Job work",
       "importDocuments": "Sales and purchases from Excel",
-      "onlineSales": "Online shop sales"
+      "onlineSales": "Online shop sales",
+      "shares": "Shares",
+      "marketYard": "Market yard",
+      "tradingAccounts": "Trading by line of business"
     },
     "followUpsDue_one": "{{count}} follow-up due",
     "followUpsDue_other": "{{count}} follow-ups due",

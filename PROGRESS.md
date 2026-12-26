@@ -35,6 +35,7 @@ Full history: `docs/progress-history.md` · Ticket-level events: `docs/build-log
 - T-6301 Customer and admin portals tested end to end: 20 faults fixed and 58 browser tests written 2026-12-24 (no migration), awaiting review.
 - T-6401 Accountant portal tested end to end: 11 faults fixed and 28 browser tests written 2026-12-24 (no migration), awaiting review.
 - T-6402 A stock transfer or adjustment is saved once when the connection drops: built with tests 2026-12-24 (migration 0135), awaiting review.
+- Special business items of the requirements brief, T-6801 to T-6803: a trading account for each line of business (M63), share trading accounts (M61), market yard trading (M62); each off until turned on under Settings, Features; built with tests 2026-12-26 (migrations 0180 to 0182), not looked at in a browser, awaiting review. Pending: an accountant's check of the share holding periods and of GST on yard commission. As built: `docs/features/{trading-accounts,share-accounts,market-yard}/v2.md`.
 
 ## In progress
 - M16 Alerts and email copies, step 26 (T-2601): built, no reviewer verdict yet. Real email waits for a mail provider.

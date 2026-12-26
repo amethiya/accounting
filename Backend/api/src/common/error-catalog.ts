@@ -1569,6 +1569,15 @@ export const ERROR_CATALOG = {
   PRODUCTION_UNDO_LATEST_ONLY: { code: C.CONFLICT, status: 409, en: "Only the newest step can be undone. Undo the later ones first." },
   JOB_MORE_THAN_OUT: { code: C.CONFLICT, status: 409, en: 'Only {{available}} of "{{item}}" is left on this job.' },
   JOB_GOODS_STILL_OUT: { code: C.CONFLICT, status: 409, en: 'Goods are still out on this job. Record what came back, was used or was lost first.' },
+  // Trading accounts, shares, market yard
+  TRADING_ACCOUNTS_FULL: { code: C.CONFLICT, status: 409, en: 'You can have at most {{max}} trading accounts.' },
+  SHARES_NOT_ENOUGH: { code: C.CONFLICT, status: 409, en: 'Only {{available}} of {{name}} were held on {{date}}.' },
+  SHARES_LATER_SALE: { code: C.CONFLICT, status: 409, en: 'This would change the shares that sale {{code}} took. Undo that sale first.' },
+  YARD_LOT_SHORT: { code: C.CONFLICT, status: 409, en: 'Only {{available}} is left of these goods.' },
+  YARD_ITEM_TAXED: { code: C.CONFLICT, status: 409, en: '{{item}} carries GST, so it needs a normal sales invoice. The market yard is for goods without GST.' },
+  YARD_LOT_HAS_SALES: { code: C.CONFLICT, status: 409, en: 'Some of these goods are already sold. Remove the sales first.' },
+  YARD_SALE_BILLED: { code: C.CONFLICT, status: 409, en: 'This sale is on bill {{code}}. Cancel that bill first.' },
+  YARD_CHARGES_TOO_HIGH: { code: C.CONFLICT, status: 409, en: 'The charges are more than the goods are worth.' },
   // Shop billing
   POS_SHIFT_REQUIRED: { code: C.CONFLICT, status: 409, en: "Start your shift before you make a sale." },
   POS_SHIFT_OPEN: { code: C.CONFLICT, status: 409, en: "You already have a shift open. Close it first." },

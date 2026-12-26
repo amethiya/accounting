@@ -353,3 +353,33 @@ export type FxT = TFunction<typeof MULTICURRENCY_NAMESPACES>;
 export function useFxTranslation() {
   return useTranslation(MULTICURRENCY_NAMESPACES);
 }
+
+/** Namespaces the Trading accounts screens read: their own strings, enum labels, generic actions, field-error codes and error reasons. */
+export const TRADING_ACCOUNTS_NAMESPACES = ['tradingAccounts', 'enums', 'common', 'validation', 'errors'] as const;
+
+/** `t` as the Trading accounts screens receive it. Keys are written with the namespace prefix. */
+export type TradingAccountsT = TFunction<typeof TRADING_ACCOUNTS_NAMESPACES>;
+
+export function useTradingAccountsTranslation() {
+  return useTranslation(TRADING_ACCOUNTS_NAMESPACES);
+}
+
+/** Namespaces the Shares screens read: their own strings, enum labels, generic actions, field-error codes and error reasons. */
+export const SHARES_NAMESPACES = ['shares', 'enums', 'common', 'validation', 'errors'] as const;
+
+/** `t` as the Shares screens receive it. Keys are written with the namespace prefix. */
+export type SharesT = TFunction<typeof SHARES_NAMESPACES>;
+
+export function useSharesTranslation() {
+  return useTranslation(SHARES_NAMESPACES);
+}
+
+/** Namespaces the Market yard screens read: their own strings, enum labels, generic actions, field-error codes and error reasons. */
+export const MARKET_YARD_NAMESPACES = ['marketYard', 'enums', 'common', 'validation', 'errors'] as const;
+
+/** `t` as the Market yard screens receive it. Keys are written with the namespace prefix. */
+export type MarketYardT = TFunction<typeof MARKET_YARD_NAMESPACES>;
+
+export function useMarketYardTranslation() {
+  return useTranslation(MARKET_YARD_NAMESPACES);
+}

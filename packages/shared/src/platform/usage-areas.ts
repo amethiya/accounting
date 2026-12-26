@@ -5,7 +5,7 @@
 export const USAGE_AREAS = [
   'dashboard', 'client_overview', 'client_requests', 'firm_tasks', 'review', 'year_end', 'statements', 'sales', 'purchases', 'expenses', 'banking', 'payment_follow_up', 'accounting',
   'masters', 'inventory', 'gst', 'tds', 'reports', 'files', 'import_export', 'client_portal', 'budgets', 'group_reports', 'assistant', 'fixed_assets', 'loans', 'leads', 'payroll',
-  'projects', 'procurement', 'manufacturing', 'shop_billing', 'foreign_currency', 'team', 'settings',
+  'projects', 'procurement', 'manufacturing', 'shop_billing', 'foreign_currency', 'shares', 'market_yard', 'team', 'settings',
 ] as const;
 export type UsageArea = (typeof USAGE_AREAS)[number];
 
@@ -62,6 +62,9 @@ const RULES: readonly (readonly [string, UsageArea, 'saves only'?])[] = [
   ['manufacturing', 'manufacturing'],
   ['pos', 'shop_billing'],
   ['multicurrency', 'foreign_currency'],
+  ['shares', 'shares'],
+  ['market-yard', 'market_yard'],
+  ['trading-accounts', 'reports'],
   ['settings', 'settings'],
 ];
 const COMPILED = RULES.map(([prefix, area, only]) => ({ parts: prefix.split('/'), area, savesOnly: only !== undefined }));
