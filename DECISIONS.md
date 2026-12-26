@@ -1820,3 +1820,12 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-6401 · Leaving a half-filled document asks first, but signing out or changing the company does not — what was typed belongs to the company it was typed in.
 - T-6401 · An item of type service takes a SAC code of 4 or 6 digits starting with 99 in its HSN field — no new column, and old items keep working.
 - T-6401 · A new loan rate works out the instalment on what will be owed on its start date — the instalments before it stay as agreed.
+- T-6502 · Entry rules stop posting, never saving a draft — half-finished work must be kept.
+- T-6503 · A last price typed with tax included is not filled into a bill typed without it — the two are not the same price.
+- T-6504 · Memo entries have their own table, not a voucher type — so no report can count them by mistake.
+- T-6506 · A lost audit password is removed by platform staff only, and the locks stay — the owner must not be able to open the auditor's lock.
+- T-6508 · Purchase bills print now, changing Q-PUR-25 A — the brief asks for it. They print as the supplier’s document and unsigned.
+- T-6509 · A cheque can be printed from a draft payment — the leaf is often written before the payment is posted.
+- T-6509 · Money moved between our own accounts by cheque is drawn in the company’s name — the name can be changed before printing.
+- T-6510 · An expired certificate stops signing but not printing — a bill must go out; Settings shows the warning.
+- T-6510 · The signing certificate is encrypted with a key from `JWT_SECRET`, like the AI key — no new secret to manage.

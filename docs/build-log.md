@@ -1069,3 +1069,13 @@ Append with: `echo "$(date '+%Y-%m-%d %H:%M') | T-XXXX | backend-dev | build-sta
 2026-12-24 | T-6301 | project thread | build-done | customer and admin portals used end to end in a browser, 20 faults fixed (list in the ticket), 58 new browser tests, server tests for the server faults; no migration; no reviewer verdict
 2026-12-24 | T-6401 | project thread | build-done | accountant portal used end to end in a browser, 11 faults fixed (list in the ticket), 28 new browser tests, unit and server tests for the faults; joined with T-6201 and T-6301; no migration; no reviewer verdict
 2026-12-24 | T-6402 | project thread | build-done | stock transfers and adjustments take the Idempotency-Key header, web form sends it; migration 0135; server and browser tests; no reviewer verdict
+2026-12-26 | T-6501 | project thread | build-done | more details on parties and ledgers; migration 0150; server and screen tests; no reviewer verdict
+2026-12-26 | T-6502 | project thread | build-done | rules for 14 kinds of entry; migration 0151; server and screen tests; no reviewer verdict
+2026-12-26 | T-6503 | project thread | build-done | last price, price history and what a customer owes, on the entry forms; no migration; server and screen tests; no reviewer verdict
+2026-12-26 | T-6504 | project thread | build-done | memo entries outside the books; migration 0152; server and screen tests; no reviewer verdict
+2026-12-26 | T-6505 | project thread | build-done | alerts for post-dated cheques; no migration; server and screen tests; no reviewer verdict
+2026-12-26 | T-6506 | project thread | build-done | auditor's lock with its own password, kept by the database; migration 0153; server and screen tests; no reviewer verdict
+2026-12-26 | T-6507 | project thread | build-done | sign-in history for a company and a firm; migration 0154; server and screen tests; no reviewer verdict
+2026-12-26 | T-6508 | project thread | build-done | receipts, payments, contras, vouchers and purchase bills as PDF, print after posting; no migration; server and screen tests; no reviewer verdict
+2026-12-26 | T-6509 | project thread | build-done | cheque printing with a layout for each bank account; migration 0155; server and screen tests; no reviewer verdict
+2026-12-26 | T-6510 | project thread | build-done | signature picture and digital signature on issued documents; migration 0156; server and screen tests; no reviewer verdict

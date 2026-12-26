@@ -357,5 +357,35 @@
         "hint": "Opens the print window by itself."
       }
     }
+  },
+  "signature": {
+    "title": "Signature on documents",
+    "what": "the signature",
+    "description": "Goes on every invoice, order, note, receipt and voucher once it is issued. Drafts and cancelled documents are never signed.",
+    "image": "Picture of a signature",
+    "imageHint": "A PNG, JPEG or WebP up to 512 KB. A clear background looks best.",
+    "imageAlt": "The company’s signature",
+    "noImage": "No signature yet",
+    "addImage": "Add signature",
+    "replaceImage": "Replace signature",
+    "removeImage": "Remove signature",
+    "imageSaved": "Signature saved.",
+    "certificate": "Digital signature",
+    "certificateHint": "A certificate file (.pfx or .p12) signs the PDF, so anyone can check that it was not changed. A certificate on a USB token cannot be used here.",
+    "validTo": "Valid until {{date}}",
+    "inForce": "Signing",
+    "notInForce": "Not signing",
+    "expired": "This certificate is not valid today, so documents print without a digital signature. Add a new one.",
+    "addCertificate": "Add certificate",
+    "replaceCertificate": "Replace certificate",
+    "removeCertificate": "Remove certificate",
+    "certificateSaved": "Certificate saved. New documents will be signed.",
+    "certificateBody": "The file and its password are kept encrypted. They are used only to sign your documents and can never be downloaded again.",
+    "file": "Certificate file",
+    "password": "Certificate password",
+    "saveCertificate": "Save certificate",
+    "removeImageTitle": "Remove the signature picture?",
+    "removeCertificateTitle": "Remove the certificate?",
+    "removeBody": "New prints will come without it. You can add it again later."
   }
 }

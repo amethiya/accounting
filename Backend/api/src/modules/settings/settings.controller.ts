@@ -12,7 +12,7 @@ import { HTTP_STATUS } from '../../common/http.js';
  * no company gets a typed 403 before any body is parsed. Copy of the
  * accounting guard, deliberately not imported from it.
  */
-function settingsCtx(request: FastifyRequest): SettingsCtx {
+export function settingsCtx(request: FastifyRequest): SettingsCtx {
   if (!request.pg || !request.auth || !request.tenancy) throw new AppError('TENANCY_SCOPE_REQUIRED');
   if (request.tenancy.companyId === null) throw new AppError('TENANCY_COMPANY_REQUIRED');
   return {

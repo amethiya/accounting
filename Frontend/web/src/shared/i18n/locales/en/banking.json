@@ -874,5 +874,64 @@
       "keep": "Keep it",
       "done": "Undone"
     }
+  },
+  "chequePrint": {
+    "action": "Print cheque",
+    "title": "Print this cheque",
+    "description": "Put the cheque leaf in the printer, check the name, then print.",
+    "printedBefore": "Already printed on {{at}} by {{by}}",
+    "printedBeforeHint": "Print again only if that leaf was spoiled.",
+    "noLayout": "The cheque of {{bank}} has not been measured yet, so a common size is used.",
+    "setLayout": "Set up the cheque layout",
+    "number": "Cheque no.",
+    "date": "Cheque date",
+    "amount": "Amount",
+    "words": "In words",
+    "payee": "Pay to",
+    "accountPayee": "Mark “A/C payee only”",
+    "again": "Print again"
+  },
+  "chequeLayout": {
+    "title": "Positions",
+    "what": "the cheque layout",
+    "link": "Cheque layout",
+    "description": "Each bank places the boxes on its cheque a little differently. Set where the date, name and amount go once for each bank account.",
+    "account": "Bank account",
+    "none": "No bank account yet",
+    "noneHint": "Add a bank account first. Its cheques can then be set up here.",
+    "previewTitle": "Preview",
+    "previewHint": "To scale, with made-up details.",
+    "previewLabel": "A sample cheque with the positions you typed",
+    "trial": "Print a trial page",
+    "trialHint": "Print it on plain paper at actual size and hold it over a real cheque before you use a leaf.",
+    "measure": "In millimetres, from the top left corner of the cheque.",
+    "save": "Save layout",
+    "saved": "Cheque layout saved.",
+    "reset": "Use the common size",
+    "outOfRange": "Check this number",
+    "group": {
+      "leaf": "Cheque",
+      "date": "Date boxes",
+      "payee": "Name",
+      "words": "Amount in words",
+      "amount": "Amount in figures",
+      "crossing": "“A/C payee only” mark"
+    },
+    "field": {
+      "width": "Width",
+      "height": "Height",
+      "fontSize": "Text size",
+      "x": "From the left",
+      "y": "From the top",
+      "spacing": "Gap between boxes",
+      "secondX": "Second line, from the left",
+      "lineGap": "Gap between lines"
+    },
+    "sample": {
+      "payee": "Asha Traders Private Limited",
+      "words": "One Lakh Twenty Three Thousand Four Hundred Fifty Six Only",
+      "amount": "**1,23,456.00**",
+      "crossing": "A/C PAYEE ONLY"
+    }
   }
 }

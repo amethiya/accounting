@@ -660,23 +660,6 @@
       "notes": "Notes"
     }
   },
-  "print": {
-    "menu": "Print",
-    "menuLabel": "Print, preview or download",
-    "preview": "Preview",
-    "download": "Download",
-    "print": "Print",
-    "dialogTitle": "PDF preview · {{number}}",
-    "dialogDescription": "Preview of the document as it will print.",
-    "frameTitle": "PDF of {{number}}",
-    "loading": "Preparing the PDF…",
-    "unavailable": "The PDF could not be produced right now. Try again in a moment.",
-    "rowLabel": "Print options for {{number}}",
-    "toast": {
-      "downloaded": "PDF downloaded.",
-      "popupBlocked": "Your browser blocked the print tab. Allow pop-ups and try again."
-    }
-  },
   "summary": {
     "supplier": "Supplier",
     "amount": "Amount payable",

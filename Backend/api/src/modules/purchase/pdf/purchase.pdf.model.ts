@@ -5,6 +5,7 @@ import type { TFunction } from 'i18next';
 import { amountInWords } from '../../../lib/amount-in-words.js';
 import { formatAmount, formatDate, formatPercent, formatQuantity, formatRate, formatRupees } from '../../../lib/format.js';
 import type { DocumentBrand } from '../../branding/branding.service.js';
+import { signatureBlock, type SignatureBlock, type SignatureLook } from '../../printing/printing.signature.js';
 
 /**
  * T-1407 D3: the print model of a purchase order or debit note. A pure function of what the service gathered
@@ -20,6 +21,8 @@ export interface PurchasePdfModelInput {
   logoDataUri: string | null;
   brand: DocumentBrand;
   locale: string;
+  /** T-6510: the company's signature, if it has one. */
+  signing?: SignatureLook;
 }
 
 export interface PdfParty {
@@ -71,7 +74,9 @@ export interface PurchasePdfModel {
   amountInWords: string;
   notes: string | null;
   terms: string | null;
-  signature: { forCompany: string; label: string } | null;
+  signature: SignatureBlock | null;
+  /** Numbered and neither a draft, with the reviewer nor cancelled. */
+  issued: boolean;
   footer: string | null;
 }
 
@@ -116,7 +121,12 @@ function metaOf(input: PurchasePdfModelInput): PurchasePdfModel['meta'] {
     if (value) rows.push({ label, value });
   };
   const isOrder = detail.docType === 'purchase_order';
-  add(t(isOrder ? 'label.purchaseOrderNumber' : 'label.debitNoteNumber'), detail.number);
+  if (detail.docType === 'purchase_bill') {
+    add(t('label.supplierBillNumber'), detail.supplierBillNumber);
+    add(t('label.supplierBillDate'), detail.supplierBillDate && formatDate(detail.supplierBillDate));
+    add(t('label.billNumber'), detail.number);
+    add(t('label.dueDate'), detail.dueDate && formatDate(detail.dueDate));
+  } else add(t(isOrder ? 'label.purchaseOrderNumber' : 'label.debitNoteNumber'), detail.number);
   add(t('label.date'), formatDate(detail.date));
   if (isOrder && detail.expectedDate) add(t('label.expectedDelivery'), formatDate(detail.expectedDate));
   add(t('label.placeOfSupply'), stateText(detail.placeOfSupply));
@@ -180,24 +190,32 @@ export function buildPurchasePdfModel(input: PurchasePdfModelInput): PurchasePdf
   row(t('totals.grandTotal'), formatRupees(tt.grandTotal), true);
   if (!isZero(tt.rcmTaxTotal)) row(t('totals.rcmPayable'), formatRupees(tt.rcmTaxTotal), false, true);
 
+  // A bill is the supplier's document to us; an order or debit note is ours to them.
+  const isBill = detail.docType === 'purchase_bill';
+  const watermark = watermarkOf(input);
+  // With the reviewer it is not final either, whether or not the company prints a mark for that.
+  const issued = detail.number !== null && detail.status !== 'voided' && detail.review?.state !== 'submitted' && detail.review?.state !== 'returned';
+  const company = companyParty(input.profile, detail);
+  const supplier: PdfParty = {
+    name: detail.supplierSnapshot.name,
+    addressLines: splitLines(detail.supplierSnapshot.address),
+    gstin: detail.supplierSnapshot.gstin,
+    stateText: stateText(detail.supplierSnapshot.stateCode),
+    pan: null,
+    phone: null,
+    email: null,
+  };
+
   return {
     t,
     locale: input.locale,
     brand,
-    title: t(detail.docType === 'purchase_order' ? 'title.purchaseOrder' : 'title.debitNote'),
-    watermark: watermarkOf(input),
+    title: t(isBill ? 'title.purchaseBill' : detail.docType === 'purchase_order' ? 'title.purchaseOrder' : 'title.debitNote'),
+    watermark,
     paper: print.paperSize === 'a5' ? 'A5' : 'A4',
-    logoDataUri: print.showLogo ? input.logoDataUri : null,
-    from: companyParty(input.profile, detail),
-    to: {
-      name: detail.supplierSnapshot.name,
-      addressLines: splitLines(detail.supplierSnapshot.address),
-      gstin: detail.supplierSnapshot.gstin,
-      stateText: stateText(detail.supplierSnapshot.stateCode),
-      pan: null,
-      phone: null,
-      email: null,
-    },
+    logoDataUri: print.showLogo && !isBill ? input.logoDataUri : null,
+    from: isBill ? supplier : company,
+    to: isBill ? company : supplier,
     meta: metaOf(input),
     regime: detail.taxRegime,
     firstTaxLabel: intra ? t('table.cgst') : t('table.igst'),
@@ -208,10 +226,12 @@ export function buildPurchasePdfModel(input: PurchasePdfModelInput): PurchasePdf
     totals,
     amountInWords: amountInWords(tt.grandTotal),
     notes: detail.notes,
-    terms: detail.terms ?? print.terms,
-    signature: print.showSignature
-      ? { forCompany: t('signature.for', { company: input.profile.legalName ?? input.profile.name }), label: print.signatoryLabel ?? t('signature.authorised') }
-      : null,
-    footer: print.footer,
+    terms: isBill ? null : (detail.terms ?? print.terms),
+    signature:
+      print.showSignature && !isBill
+        ? signatureBlock({ t, company: input.profile.legalName ?? input.profile.name, label: print.signatoryLabel, signing: input.signing, issued })
+        : null,
+    issued,
+    footer: isBill ? null : print.footer,
   };
 }

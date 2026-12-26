@@ -248,11 +248,11 @@ export function fetchPurchaseAttachmentContent(documentId: string, attachmentId:
   return apiFetch<BlobDownload>(path, { responseType: 'blob', signal: options.signal, ...forCompany(options.companyId) });
 }
 
-export type PurchasePdfType = 'purchase_order' | 'debit_note';
+export type PurchasePdfType = 'purchase_order' | 'purchase_bill' | 'debit_note';
 
 /**
- * The PDF of a purchase order or debit note (T-1407 #1-#2). Needs the bearer token and company header, so it is fetched
- * as a blob. `download` asks for an attachment; its Content-Disposition filename is on the result. Bills do not print.
+ * The PDF of a purchase order, bill or debit note (T-1407, T-6508). Needs the bearer token and company header, so it is fetched
+ * as a blob. `download` asks for an attachment; its Content-Disposition filename is on the result.
  */
 export function fetchPurchasePdf(type: PurchasePdfType, id: string, options: { download?: boolean; signal?: AbortSignal; companyId?: string } = {}): Promise<BlobDownload> {
   const path = `${docPath(type, id, 'pdf')}${options.download ? '?download=1' : ''}`;

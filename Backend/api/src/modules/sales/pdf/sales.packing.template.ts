@@ -5,6 +5,7 @@ import type { PdfModel } from './sales.pdf.model.js';
 import { documentHead, documentPage, party, shipToBox } from './sales.pdf.template.js';
 import { formatQuantity } from '../../../lib/format.js';
 import { html } from '../../../lib/html.js';
+import { signatureHtml } from '../../printing/printing.signature.js';
 
 /**
  * The packing list on paper: the same letterhead, layout and colours as the invoice, and the boxes instead of the
@@ -71,7 +72,7 @@ export function packingListHtml(m: PdfModel, list: PackingListView): string {
   </div>
   ${list.notes ? html`<div class="box gap"><h3>${t('notes')}</h3><div class="pre">${list.notes}</div></div>` : ''}
   <div class="bottom"><div></div>
-    ${m.signature ? html`<div class="signature"><div>${m.signature.forCompany}</div><div class="space"></div><div class="line">${m.signature.label}</div></div>` : ''}
+    ${m.signature ? signatureHtml(m.signature) : ''}
   </div>`,
   );
 }

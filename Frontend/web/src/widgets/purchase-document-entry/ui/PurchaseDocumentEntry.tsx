@@ -6,7 +6,7 @@ import type { KeyboardEvent, ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 
 import { PurchaseEntryShortcutSheet } from './PurchaseEntryShortcutSheet.js';
-import { askedFor, narrationProps, useEntryRules } from '../../../entities/company-settings/index.js';
+import { askedFor, narrationProps, useEntryRules, usePrintAfterSave } from '../../../entities/company-settings/index.js';
 import { useGodownOptions } from '../../../entities/godown/index.js';
 import { LedgerCombobox } from '../../../entities/ledger/index.js';
 import type { LedgerOption } from '../../../entities/ledger/index.js';
@@ -38,7 +38,7 @@ import { PostPurchaseDocumentDialog, usePostPurchaseBill } from '../../../featur
 import { SubmitForReviewDialog, useSubmissionRequired, useSubmitForReview } from '../../../features/submit-for-review/index.js';
 import { PartyForm } from '../../../features/upsert-party/index.js';
 import { ApiError } from '../../../shared/api/client.js';
-import { createBill, createPurchaseOrder, updateBill, updatePurchaseOrder } from '../../../shared/api/purchase.js';
+import { createBill, createPurchaseOrder, fetchPurchasePdf, updateBill, updatePurchaseOrder } from '../../../shared/api/purchase.js';
 import type { BillWriteBody, OrderWriteBody, PurchaseWrite } from '../../../shared/api/purchase.js';
 import { useKeyboardShortcuts } from '../../../shared/hooks/useKeyboardShortcuts.js';
 import { usePermission } from '../../../shared/hooks/usePermission.js';
@@ -135,6 +135,7 @@ function PurchaseDocumentEntryForm({
   const issueAllowed = order && !reviewer && draftAllowed && directActionsAllowed && canCreate && !submissionRequired;
 
   const rules = useEntryRules(documentType, !reviewer);
+  const printAfterSave = usePrintAfterSave(documentType, 'purchase.print', !reviewer);
   const defaultsQuery = usePurchaseDefaults(companyId);
   const defaults = defaultsQuery.data;
   const taxRatesQuery = usePurchaseTaxRates(companyId);
@@ -419,6 +420,7 @@ function PurchaseDocumentEntryForm({
       tone: 'success',
       title: t('purchase:order.toast.issued', { number: result.document.number ?? '' }),
     });
+    printAfterSave(() => fetchPurchasePdf(documentType, result.document.id));
     onDone(result.document, 'issued', { warnings: result.warnings });
   }
 
@@ -433,6 +435,7 @@ function PurchaseDocumentEntryForm({
       tone: 'success',
       title: t('purchase:toast.posted', { number: result.document.number ?? '' }),
     });
+    printAfterSave(() => fetchPurchasePdf(documentType, result.document.id));
     onDone(result.document, 'posted', { warnings: result.warnings });
   }
 

@@ -158,3 +158,10 @@ export const documentDefaultsResponse = z.object({
   watermarkPendingReview: z.boolean(),
 });
 export type DocumentDefaultsResponse = z.infer<typeof documentDefaultsResponse>;
+
+/** T-6510: the signature on printed documents. The certificate itself never leaves the server. */
+export const signatureView = z.object({
+  image: z.object({ updatedAt: z.string() }).nullable(),
+  certificate: z.object({ name: z.string(), issuer: z.string().nullable(), validFrom: z.string(), validTo: z.string(), inForce: z.boolean() }).nullable(),
+});
+export type SignatureView = z.infer<typeof signatureView>;

@@ -200,6 +200,11 @@ export const AUDIT_ACTIONS = {
   SETTINGS_ENTRY_RULES_CHANGED: 'settings.entry_rules_changed',
   SETTINGS_DOCUMENT_DEFAULTS_CHANGED: 'settings.document_defaults_changed',
   SETTINGS_PRINT_CHANGED: 'settings.print_changed',
+  // T-6510. Says which part and whether it was set or removed, never what is in it.
+  SETTINGS_SIGNATURE_CHANGED: 'settings.signature_changed',
+  // T-6509
+  BANKING_CHEQUE_LAYOUT_CHANGED: 'banking.cheque_layout_changed',
+  BANKING_CHEQUE_PRINTED: 'banking.cheque_printed',
   SETTINGS_REVIEW_POLICY_CHANGED: 'settings.review_policy_changed',
   SETTINGS_FEATURES_CHANGED: 'settings.features_changed',
   // T-1001 — review pipeline. Entity `review_item`. Summary: type, description, amount, number, from/to state, route; never snapshots or comment text.

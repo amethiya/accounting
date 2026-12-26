@@ -5,7 +5,7 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import type { KeyboardEvent, ReactNode } from 'react';
 
 import { SalesEntryShortcutSheet } from './SalesEntryShortcutSheet.js';
-import { askedFor, narrationProps, useEntryRules } from '../../../entities/company-settings/index.js';
+import { askedFor, narrationProps, useEntryRules, usePrintAfterSave } from '../../../entities/company-settings/index.js';
 import { useGodownOptions } from '../../../entities/godown/index.js';
 import { LedgerCombobox } from '../../../entities/ledger/index.js';
 import type { LedgerOption } from '../../../entities/ledger/index.js';
@@ -47,7 +47,6 @@ import { addDaysIso, todayIso } from '../../../shared/lib/dates.js';
 import { attemptKeys } from '../../../shared/lib/idempotency.js';
 import { compareMoney, formatMoney, formatQuantity, sumMoney } from '../../../shared/lib/money.js';
 import { withDefined } from '../../../shared/lib/optional-props.js';
-import { printPdf } from '../../../shared/lib/print.js';
 import {
   Alert,
   Button,
@@ -146,7 +145,6 @@ function SalesDocumentEntryForm({
   const canSeeLedgers = usePermission('accounting.view');
   const canAddCustomer = usePermission('masters.create');
   const canSeeStock = usePermission('inventory.view');
-  const canPrint = usePermission('sales.print');
   const editing = mode === 'edit' || reviewer;
   const invoice = type === 'sales_invoice';
   /** A quotation and a proforma say until when their prices hold. */
@@ -162,6 +160,7 @@ function SalesDocumentEntryForm({
   const submitAllowed = !reviewer && !template && draftAllowed && directActionsAllowed && canCreate;
 
   const rules = useEntryRules(type, !reviewer);
+  const printAfterSave = usePrintAfterSave(type, 'sales.print', !reviewer);
   const defaultsQuery = useSalesDefaults(companyId);
   const defaults = defaultsQuery.data;
   const taxRatesQuery = useSalesTaxRates(companyId);
@@ -415,11 +414,7 @@ function SalesDocumentEntryForm({
     setPostTarget(saved);
   }
 
-  /** The bill is saved whatever the printer does, so a failure to print is only said. */
-  function printIfAsked(id: string) {
-    if (!rules.printAfterSave || !canPrint) return;
-    printPdf(() => fetchSalesPdf(type, id, { copy: 'original' })).catch((error: unknown) => toast({ tone: 'danger', title: translateApiError(error) }));
-  }
+  const printIfAsked = (id: string) => printAfterSave(() => fetchSalesPdf(type, id, { copy: 'original' }));
 
   async function confirmPost() {
     if (!postTarget) return;

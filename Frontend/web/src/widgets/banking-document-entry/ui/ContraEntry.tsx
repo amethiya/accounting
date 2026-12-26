@@ -27,6 +27,7 @@ import {
   askedFor,
   narrationProps,
   useEntryRules,
+  usePrintAfterSave,
 } from "../../../entities/company-settings/index.js";
 import {
   useFetchReviewStatus,
@@ -46,6 +47,7 @@ import {
 } from "../../../shared/api/banking.js";
 import type { BankingWrite } from "../../../shared/api/banking.js";
 import { ApiError } from "../../../shared/api/client.js";
+import { fetchBankingPdf } from "../../../shared/api/printing.js";
 import { usePermission } from "../../../shared/hooks/usePermission.js";
 import {
   enumLabel,
@@ -85,6 +87,7 @@ export function ContraEntry({
 }: BankingDocumentEntryProps) {
   const reviewer = mode === "reviewer";
   const rules = useEntryRules("contra", !reviewer);
+  const printAfterSave = usePrintAfterSave("contra", "banking.print", !reviewer);
   const { t } = useBankingTranslation();
   const fieldError = useFieldErrorText();
   const baseId = useId();
@@ -267,6 +270,7 @@ export function ContraEntry({
         number: result.document.number ?? "",
       }),
     });
+    printAfterSave(() => fetchBankingPdf(result.document.id));
     onDone(result.document, "posted", { warnings: result.warnings });
   }
 

@@ -980,6 +980,14 @@ export const ERROR_CATALOG = {
   NUMBERING_FY_NOT_FOUND: { code: C.NOT_FOUND, status: 404, en: 'Financial year not found.' },
   NUMBERING_FY_CLOSED: { code: C.CONFLICT, status: 409, en: 'Financial year {{label}} is closed.' },
   // ------------------------------------------------------------- T-0901
+  SETTINGS_SIGNATURE_IMAGE_TYPE: { code: C.VALIDATION_FAILED, status: 415, en: 'The signature must be a PNG, JPEG or WebP picture.' },
+  SETTINGS_SIGNATURE_FILE_TOO_LARGE: { code: C.VALIDATION_FAILED, status: 413, en: 'This file is larger than {{maxKb}} KB.' },
+  SETTINGS_SIGNATURE_NOT_FOUND: { code: C.NOT_FOUND, status: 404, en: 'No signature picture has been uploaded.' },
+  SETTINGS_CERTIFICATE_UNREADABLE: { code: C.VALIDATION_FAILED, status: 422, en: 'The certificate could not be opened. Check that it is a .pfx or .p12 file and that the password is right.' },
+  SETTINGS_CERTIFICATE_NO_KEY: { code: C.VALIDATION_FAILED, status: 422, en: 'This certificate has no private key, so it cannot sign. Export it again with its private key.' },
+  SETTINGS_CERTIFICATE_EXPIRED: { code: C.VALIDATION_FAILED, status: 422, en: 'This certificate has expired. Upload the new one.' },
+  BANKING_CHEQUE_NOT_OURS: { code: C.CONFLICT, status: 409, en: 'Only a cheque that you write yourself can be printed.' },
+  PRINTING_PDF_UNAVAILABLE: { code: C.PARSER_UNAVAILABLE, status: 503, en: 'The PDF could not be made right now. Try again in a moment.' },
   SETTINGS_VERSION_CONFLICT: {
     code: C.CONFLICT,
     status: 409,

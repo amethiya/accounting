@@ -118,6 +118,7 @@ const loadPracticePapers = () => import('../../pages/practice-papers/index.js');
 const loadFiles = () => import('../../pages/files/index.js');
 const loadRequests = () => import('../../pages/requests/index.js');
 const loadSubmissions = () => import('../../pages/submissions/index.js');
+const loadBankingChequeLayout = () => import('../../pages/banking-cheque-layout/index.js');
 const loadBankingSmallBalances = () => import('../../pages/banking-small-balances/index.js');
 const loadBankingLayout = () => import('../../widgets/banking-layout/index.js');
 const loadExpensesLayout = () => import('../../widgets/expenses-layout/index.js');
@@ -256,6 +257,7 @@ const BudgetsPage = page(loadBudgets, 'BudgetsPage');
 const BudgetFormPage = page(loadBudgets, 'BudgetFormPage');
 const BudgetReportPage = page(loadBudgets, 'BudgetReportPage');
 const CostCentreSummaryPage = page(loadBudgets, 'CostCentreSummaryPage');
+const BankingChequeLayoutPage = page(loadBankingChequeLayout, 'BankingChequeLayoutPage');
 const BankingChequesPage = page(loadBankingCheques, 'BankingChequesPage');
 const BankingContrasPage = page(loadBankingContras, 'BankingContrasPage');
 const BankingDocumentPage = page(loadBankingDocument, 'BankingDocumentPage');
@@ -641,6 +643,7 @@ const router = createBrowserRouter([
               { path: 'small-balances', element: <BankingSmallBalancesPage /> },
               { path: 'contras', element: <BankingContrasPage /> },
               { path: 'cheques', element: <BankingChequesPage /> },
+              { path: 'cheque-layout', element: <BankingChequeLayoutPage /> },
               { path: 'reconciliation', element: <BankingReconciliationPage /> },
               { path: 'reconciliation/:bankAccountId', element: <BankingReconciliationAccountPage /> },
             ],

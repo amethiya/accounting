@@ -24,6 +24,7 @@ import { isReviewConflict, postedChangeBlocked, useFetchReviewStatus, useReviewS
 import { CreateDebitNoteAction } from '../../features/create-debit-note/index.js';
 import { DiscardPurchaseDocumentAction } from '../../features/discard-purchase-document/index.js';
 import { PostPurchaseDocumentAction } from '../../features/post-purchase-document/index.js';
+import { PrintPurchaseDocument } from '../../features/print-purchase-document/index.js';
 import { RecordDocumentPaymentAction } from '../../features/record-document-payment/index.js';
 import { useSubmitForReview } from '../../features/submit-for-review/index.js';
 import { VoidPurchaseDocumentAction } from '../../features/void-purchase-document/index.js';
@@ -192,6 +193,7 @@ function ViewBill({ id }: { id: string }) {
         meta={<PurchaseStatusChip status={doc.status} review={doc.review} size="md" />}
         actions={
           <div className="flex flex-wrap items-center gap-2">
+            <PrintPurchaseDocument type="purchase_bill" doc={doc} />
             <RecordHistoryButton entityType="purchase_document" entityId={doc.id} hasReviewPanel={Boolean(reviewItem)} />
             <Actions
               doc={doc}

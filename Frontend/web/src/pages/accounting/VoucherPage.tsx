@@ -20,10 +20,12 @@ import {
 import { AuditVoucherAction } from '../../features/audit-lock/index.js';
 import { DiscardDraftAction } from '../../features/discard-voucher-draft/index.js';
 import { PostDraftAction } from '../../features/post-voucher/index.js';
+import { PrintPdfMenu } from '../../features/print-pdf/index.js';
 import { RaiseRequestAction, raiseLinkLabel } from '../../features/raise-client-request/index.js';
 import { ReverseVoucherAction } from '../../features/reverse-voucher/index.js';
 import { VoidVoucherAction } from '../../features/void-voucher/index.js';
 import { ApiError } from '../../shared/api/client.js';
+import { fetchVoucherPdf } from '../../shared/api/printing.js';
 import { useAllPermissions } from '../../shared/hooks/useAllPermissions.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { enumLabel, useAccountingTranslation, useRequestsTranslation, useReviewTranslation } from '../../shared/i18n/index.js';
@@ -129,6 +131,8 @@ export function VoucherPage() {
         title={`${enumLabel(t, 'voucherType', voucher.type)} · ${voucher.number ?? t('accounting:voucher.noNumber')}`}
         {...withDefined('description', voucher.narration ?? undefined)}
         actions={
+          <>
+          <PrintPdfMenu permission="accounting.print" doc={voucher} load={(options) => fetchVoucherPdf(voucher.id, options)} />
           <Actions
             voucher={voucher}
             status={status ?? null}
@@ -140,6 +144,7 @@ export function VoucherPage() {
             onSubmitted={(reviewer) => setSubmittedTo(reviewer)}
             onNavigate={(to) => void navigate(to)}
           />
+          </>
         }
       />
 

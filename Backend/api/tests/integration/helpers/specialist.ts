@@ -24,7 +24,9 @@ export interface TestCompany {
   patch(path: string, body: object): Promise<Reply>;
   del(path: string): Promise<Reply>;
   /** A multipart upload: the text fields, then each file under `file`. */
-  upload(path: string, fields: Record<string, string>, files: { name: string; content: Buffer }[]): Promise<Reply>;
+  upload(path: string, fields: Record<string, string>, files: { name: string; content: Buffer }[], method?: 'post' | 'put'): Promise<Reply>;
+  /** A file the server makes, such as a PDF: a GET, or a POST when there is a body. `body` is a Buffer. */
+  file(path: string, body?: object): Promise<Reply>;
   delete(path: string): Promise<Reply>;
   /** Fails with the server's answer when the status is not a 2xx one. */
   ok(reply: Promise<Reply>): Promise<Reply['body']>;
@@ -41,11 +43,11 @@ export interface Harness {
   app: FastifyInstance;
   company(features: string[], stateCode?: string): Promise<TestCompany>;
   /** The same calls as a demo-company user of one role. */
-  as(role: string): Promise<Pick<TestCompany, 'get' | 'post' | 'put' | 'patch' | 'del' | 'upload'>>;
+  as(role: string): Promise<Pick<TestCompany, 'get' | 'post' | 'put' | 'patch' | 'del' | 'upload' | 'file'>>;
   /** The same calls inside the accounting firm of one role. */
-  asFirm(role: string): Promise<Pick<TestCompany, 'get' | 'post' | 'put' | 'patch' | 'del' | 'upload'>>;
+  asFirm(role: string): Promise<Pick<TestCompany, 'get' | 'post' | 'put' | 'patch' | 'del' | 'upload' | 'file'>>;
   /** The platform's own people, outside every company. */
-  platform: Pick<TestCompany, 'get' | 'post' | 'put' | 'patch' | 'del' | 'upload'>;
+  platform: Pick<TestCompany, 'get' | 'post' | 'put' | 'patch' | 'del' | 'upload' | 'file'>;
   close(): Promise<void>;
 }
 
@@ -77,12 +79,18 @@ export async function startHarness(): Promise<Harness> {
       put: (path: string, body: object) => send('put', path, body),
       patch: (path: string, body: object) => send('patch', path, body),
       del: (path: string) => send('delete', path),
-      upload: async (path: string, fields: Record<string, string>, files: { name: string; content: Buffer }[]): Promise<Reply> => {
-        const req = request(app.server).post(`/api/v1${path}`).set('Authorization', `Bearer ${token}`).set('Idempotency-Key', randomUUID());
+      upload: async (path: string, fields: Record<string, string>, files: { name: string; content: Buffer }[], method: 'post' | 'put' = 'post'): Promise<Reply> => {
+        const req = request(app.server)[method](`/api/v1${path}`).set('Authorization', `Bearer ${token}`).set('Idempotency-Key', randomUUID());
         if (companyId) void req.set('X-Company-Id', companyId);
         for (const [key, value] of Object.entries(fields)) void req.field(key, value);
         for (const f of files) void req.attach('file', f.content, f.name);
         const res = await req;
+        return { status: res.status, body: res.body };
+      },
+      file: async (path: string, body?: object): Promise<Reply> => {
+        const req = request(app.server)[body ? 'post' : 'get'](`/api/v1${path}`).set('Authorization', `Bearer ${token}`).set('Idempotency-Key', randomUUID()).responseType('blob');
+        if (companyId) void req.set('X-Company-Id', companyId);
+        const res = await (body ? req.send(body) : req);
         return { status: res.status, body: res.body };
       },
       delete: (path: string) => send('delete', path),

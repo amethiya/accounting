@@ -7,7 +7,18 @@
     "deliveryChallan": "डिलीवरी चालान",
     "purchaseOrder": "खरीद ऑर्डर",
     "debitNote": "डेबिट नोट",
-    "proformaInvoice": "प्रोफ़ॉर्मा इनवॉइस"
+    "proformaInvoice": "प्रोफ़ॉर्मा इनवॉइस",
+    "purchaseBill": "खरीद बिल",
+    "voucher": {
+      "receipt": "रसीद",
+      "payment": "भुगतान वाउचर",
+      "contra": "कॉन्ट्रा वाउचर",
+      "journal": "जर्नल वाउचर",
+      "sales": "बिक्री वाउचर",
+      "purchase": "खरीद वाउचर",
+      "debit_note": "डेबिट नोट वाउचर",
+      "credit_note": "क्रेडिट नोट वाउचर"
+    }
   },
   "copy": {
     "original": "प्राप्तकर्ता के लिए मूल प्रति",
@@ -17,7 +28,8 @@
   "watermark": {
     "draft": "ड्राफ़्ट",
     "pendingReview": "समीक्षा बाकी",
-    "cancelled": "रद्द"
+    "cancelled": "रद्द",
+    "bounced": "बाउंस"
   },
   "label": {
     "invoiceNumber": "इनवॉइस नं.",
@@ -56,7 +68,8 @@
     "supplierBillDate": "आपूर्तिकर्ता के बिल की तारीख",
     "supplierReference": "आपूर्तिकर्ता संदर्भ",
     "yes": "हाँ",
-    "proformaNumber": "प्रोफ़ॉर्मा नं."
+    "proformaNumber": "प्रोफ़ॉर्मा नं.",
+    "billNumber": "हमारा बिल नं."
   },
   "table": {
     "serial": "#",
@@ -107,7 +120,9 @@
   },
   "signature": {
     "for": "{{company}} की ओर से",
-    "authorised": "अधिकृत हस्ताक्षरकर्ता"
+    "authorised": "अधिकृत हस्ताक्षरकर्ता",
+    "digital": "{{name}} ने {{date}} को डिजिटल हस्ताक्षर किया",
+    "receiver": "पाने वाले के हस्ताक्षर"
   },
   "page": {
     "page": "पेज",
@@ -163,5 +178,37 @@
     "batches": "बैच {{list}}",
     "serials": "सीरियल नं. {{list}}",
     "expiry": "एक्सपायरी {{month}}"
+  },
+  "slip": {
+    "number": "वाउचर नं.",
+    "receivedFrom": "से प्राप्त",
+    "paidTo": "को भुगतान",
+    "fromAccount": "खाते से",
+    "toAccount": "खाते में",
+    "receivedIn": "में जमा",
+    "paidFrom": "से दिया",
+    "mode": "माध्यम",
+    "amount": "राशि",
+    "chequeNumber": "चेक नं.",
+    "chequeDate": "चेक की तारीख",
+    "chequeBank": "बैंक",
+    "reference": "संदर्भ",
+    "referenceDate": "संदर्भ की तारीख",
+    "against": "के बदले",
+    "onAccount": "ऑन अकाउंट",
+    "narration": "विवरण",
+    "ledger": "लेजर",
+    "debit": "डेबिट",
+    "credit": "क्रेडिट",
+    "total": "कुल",
+    "preparedBy": "तैयार किया",
+    "instrument": {
+      "cash": "नकद",
+      "cheque": "चेक",
+      "bank_transfer": "बैंक ट्रांसफर",
+      "upi": "यूपीआई",
+      "card": "कार्ड",
+      "other": "अन्य"
+    }
   }
 }

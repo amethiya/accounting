@@ -221,7 +221,8 @@
     "job_order": "Job",
     "online_shop": "Online shop",
     "memo_entry": "Memo entry",
-    "audit_lock": "Auditor’s lock"
+    "audit_lock": "Auditor’s lock",
+    "bank_account": "Bank account"
   },
   "action": {
     "auth_login": "Signed in",
@@ -406,7 +407,10 @@
     "accounting_audit_password_set": "Audit password set",
     "accounting_audit_password_reset": "Audit password removed by support",
     "accounting_audit_locked": "Closed by the auditor",
-    "accounting_audit_unlocked": "Opened with the audit password"
+    "accounting_audit_unlocked": "Opened with the audit password",
+    "settings_signature_changed": "Signature on documents changed",
+    "banking_cheque_layout_changed": "Cheque layout changed",
+    "banking_cheque_printed": "Cheque printed"
   },
   "field": {
     "gstin": "GSTIN",

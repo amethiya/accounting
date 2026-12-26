@@ -7,11 +7,12 @@ import { EditEntryRulesForm } from '../../features/edit-entry-rules/index.js';
 import { EditNumberSeries } from '../../features/edit-number-series/index.js';
 import { EditPrintSettingsForm } from '../../features/edit-print-settings/index.js';
 import { EditReviewPolicyForm } from '../../features/edit-review-policy/index.js';
+import { EditSignature } from '../../features/edit-signature/index.js';
 import { EditValuationMethod } from '../../features/edit-valuation-method/index.js';
 import { ManageApprovalRules } from '../../features/manage-approval-rules/index.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { useInventoryTranslation, useSettingsTranslation } from '../../shared/i18n/index.js';
-import { ApiErrorState, FadeIn, PageHeader, Skeleton } from '../../shared/ui/index.js';
+import { ApiErrorState, FadeIn, PageHeader, ScrollTarget, Skeleton } from '../../shared/ui/index.js';
 
 /** Settings, Documents and defaults (T-0903 D5). */
 export function SettingsDocumentsPage() {
@@ -38,7 +39,14 @@ export function SettingsPrintPage() {
   const { t } = useSettingsTranslation();
   return (
     <SettingsSectionFrame title={t('settings:print.title')} description={t('settings:print.description')}>
-      {(settings, canEdit) => <EditPrintSettingsForm settings={settings} canEdit={canEdit} />}
+      {(settings, canEdit) => (
+        <div className="flex flex-col gap-6">
+          <EditPrintSettingsForm settings={settings} canEdit={canEdit} />
+          <ScrollTarget name="signature">
+            <EditSignature canEdit={canEdit} />
+          </ScrollTarget>
+        </div>
+      )}
     </SettingsSectionFrame>
   );
 }

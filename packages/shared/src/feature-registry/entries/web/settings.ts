@@ -250,6 +250,40 @@ export const settingsEntries: FeatureEntry[] = [
     },
   }),
   e({
+    id: 'web.settings.signature',
+    route: '/settings/printing?view=signature',
+    allOf: SV,
+    related: ['web.settings.printing'],
+    en: {
+      title: 'Signature on documents',
+      description: 'Put a picture of your signature on what you print, and sign the PDF with a certificate.',
+      synonyms: ['signature', 'digital signature', 'DSC', 'sign invoice', 'authorised signatory', 'signature image', 'pfx certificate', 'sign pdf', 'stamp on invoice'],
+      guide: {
+        steps: [
+          'Open Settings, then Printing, and find Signature on documents.',
+          'Choose Add signature and pick a picture of the signature.',
+          'To sign the PDF itself, choose Add certificate, pick the .pfx or .p12 file and type its password.',
+          'Print any issued document. The signature is on it.',
+        ],
+        tips: ['Drafts and cancelled documents are never signed.', 'A certificate on a USB token cannot be used here.'],
+      },
+    },
+    hi: {
+      title: 'दस्तावेज़ों पर हस्ताक्षर',
+      description: 'प्रिंट पर अपने हस्ताक्षर का चित्र लगाएँ और PDF पर सर्टिफ़िकेट से हस्ताक्षर करें।',
+      synonyms: ['हस्ताक्षर', 'डिजिटल हस्ताक्षर', 'dsc', 'invoice par sign', 'digital signature lagana', 'साइन', 'signature photo'],
+      guide: {
+        steps: [
+          '“सेटिंग” खोलें, फिर “प्रिंटिंग”, और “दस्तावेज़ों पर हस्ताक्षर” देखें।',
+          '“हस्ताक्षर जोड़ें” दबाएँ और हस्ताक्षर का चित्र चुनें।',
+          'PDF पर ही हस्ताक्षर के लिए “सर्टिफ़िकेट जोड़ें” दबाएँ, .pfx या .p12 फ़ाइल चुनें और उसका पासवर्ड लिखें।',
+          'कोई भी जारी दस्तावेज़ प्रिंट करें। हस्ताक्षर उस पर होगा।',
+        ],
+        tips: ['ड्राफ़्ट और रद्द दस्तावेज़ों पर हस्ताक्षर नहीं होता।', 'USB टोकन वाला सर्टिफ़िकेट यहाँ नहीं चलता।'],
+      },
+    },
+  }),
+  e({
     id: 'web.settings.review',
     route: '/settings/review',
     allOf: SV,

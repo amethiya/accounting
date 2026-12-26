@@ -44,8 +44,6 @@ import type { FilterField } from '../../../shared/ui/index.js';
 /** An order has no supplier bill or due date; a bill has no billing state (T-1413 D2). */
 const ORDER_ONLY = new Set(['billing', 'expectedDate']);
 const BILL_ONLY = new Set(['supplierBillNumber', 'supplierBillDate', 'dueDate', 'payment']);
-/** Bills do not print (Q-PUR-25 A). */
-const PRINTABLE_ONLY = new Set(['print']);
 
 export interface PurchaseDocumentListProps {
   /** The document type listed: bills, orders or debit notes (T-1414). */
@@ -235,15 +233,15 @@ export function PurchaseDocumentList({ type = 'purchase_bill' }: PurchaseDocumen
       },
       {
         id: 'print',
-        header: t('purchase:print.menu'),
+        header: t('common:pdf.menu'),
         enableSorting: false,
-        cell: ({ row }) => (type === 'purchase_bill' ? null : <PrintPurchaseDocument type={type} doc={row.original} variant="icon" />),
-        meta: { align: 'right', kind: 'text', label: t('purchase:print.menu'), hideable: false, mobile: 'hidden' },
+        cell: ({ row }) => <PrintPurchaseDocument type={type} doc={row.original} variant="icon" />,
+        meta: { align: 'right', kind: 'text', label: t('common:pdf.menu'), hideable: false, mobile: 'hidden' },
       },
     ],
     [t, tBanking, today, type, settlements],
   );
-  const visibleColumns = useMemo(() => columns.filter((c) => (c.id === 'payment' && !canSeePayments ? false : !order && !debit && PRINTABLE_ONLY.has(c.id ?? '') ? false : order ? !BILL_ONLY.has(c.id ?? '') : debit ? !BILL_ONLY.has(c.id ?? '') && !ORDER_ONLY.has(c.id ?? '') : !ORDER_ONLY.has(c.id ?? ''))), [columns, order, debit, canSeePayments]);
+  const visibleColumns = useMemo(() => columns.filter((c) => (c.id === 'payment' && !canSeePayments ? false : order ? !BILL_ONLY.has(c.id ?? '') : debit ? !BILL_ONLY.has(c.id ?? '') && !ORDER_ONLY.has(c.id ?? '') : !ORDER_ONLY.has(c.id ?? ''))), [columns, order, debit, canSeePayments]);
   const hasFilters = Boolean(status || reviewState || supplierId || dateFrom || dateTo || overdue || derived || kind || params.search);
   const rows = query.data?.data ?? [];
   const copy = {

@@ -542,6 +542,9 @@ export function ChequeRegister() {
           role="group"
           aria-label={reportActionsLabel}
         >
+          <Button asChild variant="outline">
+            <Link to="/banking/cheque-layout">{t("banking:chequeLayout.link")}</Link>
+          </Button>
           <ExportReportButton
             reportKey="cheque_register"
             title={reportTitle}

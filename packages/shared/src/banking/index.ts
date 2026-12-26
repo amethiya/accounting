@@ -1,4 +1,5 @@
 export * from './allocations.js';
+export * from './cheque-printing.js';
 export * from './cheques.js';
 export * from './common.js';
 export * from './compute.js';

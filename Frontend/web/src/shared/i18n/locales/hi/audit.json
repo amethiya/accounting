@@ -221,7 +221,8 @@
     "job_order": "जॉब",
     "online_shop": "ऑनलाइन दुकान",
     "memo_entry": "मेमो एंट्री",
-    "audit_lock": "ऑडिटर का लॉक"
+    "audit_lock": "ऑडिटर का लॉक",
+    "bank_account": "बैंक खाता"
   },
   "action": {
     "auth_login": "साइन इन किया",
@@ -406,7 +407,10 @@
     "accounting_audit_password_set": "ऑडिट पासवर्ड तय किया",
     "accounting_audit_password_reset": "सपोर्ट ने ऑडिट पासवर्ड हटाया",
     "accounting_audit_locked": "ऑडिटर ने बंद किया",
-    "accounting_audit_unlocked": "ऑडिट पासवर्ड से खोला गया"
+    "accounting_audit_unlocked": "ऑडिट पासवर्ड से खोला गया",
+    "settings_signature_changed": "दस्तावेज़ों का हस्ताक्षर बदला",
+    "banking_cheque_layout_changed": "चेक का लेआउट बदला",
+    "banking_cheque_printed": "चेक प्रिंट किया"
   },
   "field": {
     "gstin": "GSTIN",

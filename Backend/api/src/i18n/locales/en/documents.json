@@ -7,7 +7,18 @@
     "deliveryChallan": "Delivery Challan",
     "purchaseOrder": "Purchase Order",
     "debitNote": "Debit Note",
-    "proformaInvoice": "Proforma Invoice"
+    "proformaInvoice": "Proforma Invoice",
+    "purchaseBill": "Purchase Bill",
+    "voucher": {
+      "receipt": "Receipt",
+      "payment": "Payment Voucher",
+      "contra": "Contra Voucher",
+      "journal": "Journal Voucher",
+      "sales": "Sales Voucher",
+      "purchase": "Purchase Voucher",
+      "debit_note": "Debit Note Voucher",
+      "credit_note": "Credit Note Voucher"
+    }
   },
   "copy": {
     "original": "Original for Recipient",
@@ -17,7 +28,8 @@
   "watermark": {
     "draft": "Draft",
     "pendingReview": "Pending review",
-    "cancelled": "Cancelled"
+    "cancelled": "Cancelled",
+    "bounced": "Bounced"
   },
   "label": {
     "invoiceNumber": "Invoice No.",
@@ -56,7 +68,8 @@
     "supplierBillDate": "Supplier bill date",
     "supplierReference": "Supplier reference",
     "yes": "Yes",
-    "proformaNumber": "Proforma No."
+    "proformaNumber": "Proforma No.",
+    "billNumber": "Our bill no."
   },
   "table": {
     "serial": "#",
@@ -107,7 +120,9 @@
   },
   "signature": {
     "for": "For {{company}}",
-    "authorised": "Authorised signatory"
+    "authorised": "Authorised signatory",
+    "digital": "Digitally signed by {{name}} on {{date}}",
+    "receiver": "Receiver’s signature"
   },
   "page": {
     "page": "Page",
@@ -163,5 +178,37 @@
     "batches": "Batch {{list}}",
     "serials": "Serial no. {{list}}",
     "expiry": "exp {{month}}"
+  },
+  "slip": {
+    "number": "Voucher no.",
+    "receivedFrom": "Received from",
+    "paidTo": "Paid to",
+    "fromAccount": "From account",
+    "toAccount": "To account",
+    "receivedIn": "Received in",
+    "paidFrom": "Paid from",
+    "mode": "Mode",
+    "amount": "Amount",
+    "chequeNumber": "Cheque no.",
+    "chequeDate": "Cheque date",
+    "chequeBank": "Drawn on",
+    "reference": "Reference",
+    "referenceDate": "Reference date",
+    "against": "Against",
+    "onAccount": "On account",
+    "narration": "Narration",
+    "ledger": "Ledger",
+    "debit": "Debit",
+    "credit": "Credit",
+    "total": "Total",
+    "preparedBy": "Prepared by",
+    "instrument": {
+      "cash": "Cash",
+      "cheque": "Cheque",
+      "bank_transfer": "Bank transfer",
+      "upi": "UPI",
+      "card": "Card",
+      "other": "Other"
+    }
   }
 }

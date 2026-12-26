@@ -6,7 +6,7 @@ import { useFieldArray, useForm, useWatch } from 'react-hook-form';
 import { EntryGrid } from './EntryGrid.js';
 import { ShortcutSheet } from './ShortcutSheet.js';
 import { TotalsBar } from './TotalsBar.js';
-import { askedFor, narrationProps, useEntryRules } from '../../../entities/company-settings/index.js';
+import { askedFor, narrationProps, useEntryRules, usePrintAfterSave } from '../../../entities/company-settings/index.js';
 import { useCostCentreOptions } from '../../../entities/cost-centre/index.js';
 import type { LedgerOption } from '../../../entities/ledger/index.js';
 import { buildLedgerGroupIndex, useAllLedgerGroups } from '../../../entities/ledger-group/index.js';
@@ -23,6 +23,7 @@ import { useCreateVoucher } from '../../../features/create-voucher/index.js';
 import { EditReasonDialog, useUpdateVoucher } from '../../../features/edit-voucher/index.js';
 import { PostVoucherDialog, usePostDraft } from '../../../features/post-voucher/index.js';
 import { SubmitForReviewDialog, useNewEntryIntent, useSubmitForReview } from '../../../features/submit-for-review/index.js';
+import { fetchVoucherPdf } from '../../../shared/api/printing.js';
 import { usePermission } from '../../../shared/hooks/usePermission.js';
 import { enumLabel, i18n, translateApiError, useFieldErrorText, useReviewTranslation } from '../../../shared/i18n/index.js';
 import { todayIso } from '../../../shared/lib/dates.js';
@@ -116,6 +117,7 @@ function ruleText(rule: string): string | null {
 function VoucherEntryForm({ mode, type, onTypeChange, voucher, onDone, onCancel, onReload, role = 'author', companyId, prefill, onSaveMemo }: VoucherEntryProps) {
   const reviewer = role === 'reviewer';
   const rules = useEntryRules('manual_voucher', !reviewer);
+  const printAfterSave = usePrintAfterSave('manual_voucher', 'accounting.print', !reviewer);
   const { t } = useReviewTranslation();
   const fieldError = useFieldErrorText();
   const baseId = useId();
@@ -350,12 +352,14 @@ function VoucherEntryForm({ mode, type, onTypeChange, voucher, onDone, onCancel,
     try {
       if (mode === 'create') {
         const result = await create.mutateAsync({ ...built.body, type: type as 'journal', post: true });
+        printAfterSave(() => fetchVoucherPdf(result.id));
         onDone(result, 'posted');
       } else if (voucher) {
         // A draft: save the edits, then post that version.
         const saved = await update.mutateAsync({ id: voucher.id, body: { ...built.body, expectedVersion: version.current } });
         version.current = saved.version;
         const posted = await postDraft.mutateAsync({ id: voucher.id, expectedVersion: saved.version });
+        printAfterSave(() => fetchVoucherPdf(posted.id));
         onDone(posted, 'posted');
       }
     } catch (error) {

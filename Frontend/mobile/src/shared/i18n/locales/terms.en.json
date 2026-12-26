@@ -1421,7 +1421,15 @@
       "ACCOUNTING_AUDIT_PASSWORD_MISSING": "Set an audit password first.",
       "ACCOUNTING_AUDIT_PASSWORD_WRONG": "The audit password is not correct.",
       "ACCOUNTING_AUDIT_PASSWORD_BLOCKED": "Too many wrong passwords. Try again in {{minutes}} minutes.",
-      "ACCOUNTING_AUDIT_VOUCHER_NOT_POSTED": "Only a posted voucher can be marked as audited."
+      "ACCOUNTING_AUDIT_VOUCHER_NOT_POSTED": "Only a posted voucher can be marked as audited.",
+      "SETTINGS_SIGNATURE_IMAGE_TYPE": "The signature must be a PNG, JPEG or WebP picture.",
+      "SETTINGS_SIGNATURE_FILE_TOO_LARGE": "This file is larger than {{maxKb}} KB.",
+      "SETTINGS_SIGNATURE_NOT_FOUND": "No signature picture has been uploaded.",
+      "SETTINGS_CERTIFICATE_UNREADABLE": "The certificate could not be opened. Check that it is a .pfx or .p12 file and that the password is right.",
+      "SETTINGS_CERTIFICATE_NO_KEY": "This certificate has no private key, so it cannot sign. Export it again with its private key.",
+      "SETTINGS_CERTIFICATE_EXPIRED": "This certificate has expired. Upload the new one.",
+      "BANKING_CHEQUE_NOT_OURS": "Only a cheque that you write yourself can be printed.",
+      "PRINTING_PDF_UNAVAILABLE": "The PDF could not be made right now. Try again in a moment."
     },
     "param": {
       "linkedKind": {
