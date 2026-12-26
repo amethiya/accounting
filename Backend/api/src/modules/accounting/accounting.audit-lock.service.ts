@@ -67,7 +67,7 @@ export async function setPassword(ctx: ModuleCtx, body: AuditPasswordBody): Prom
 
 /** A forgotten password: only our own support staff can remove it. What is locked stays locked. */
 export async function resetPassword(ctx: ModuleCtx): Promise<AuditLockView> {
-  if (!isSupport(ctx)) throw new AppError('RBAC_PERMISSION_MISSING', { permission: 'accounting.approve' });
+  if (!isSupport(ctx)) throw new AppError('ACCOUNTING_AUDIT_RESET_SUPPORT_ONLY');
   await ctx.client.query(`DELETE FROM audit_passwords WHERE company_id = $1`, [ctx.companyId]);
   await clearAuditPasswordTries(ctx.companyId);
   await auditModule(ctx, AUDIT_ACTIONS.ACCOUNTING_AUDIT_PASSWORD_RESET, 'audit_lock', ctx.companyId, {});

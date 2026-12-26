@@ -765,6 +765,7 @@ export const ERROR_CATALOG = {
     status: 422,
     en: 'The audit password is not correct.',
   },
+  ACCOUNTING_AUDIT_RESET_SUPPORT_ONLY: { code: C.FORBIDDEN, status: 403, en: 'Only our support team can remove an audit password.' },
   ACCOUNTING_AUDIT_PASSWORD_BLOCKED: {
     code: C.RATE_LIMITED,
     status: 429,

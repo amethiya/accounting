@@ -1458,6 +1458,7 @@
       "ACCOUNTING_AUDIT_LOCKED_VOUCHER": "ऑडिटर ने यह वाउचर बंद किया है। खोलने के लिए ऑडिट पासवर्ड चाहिए।",
       "ACCOUNTING_AUDIT_PASSWORD_MISSING": "पहले ऑडिट पासवर्ड तय करें।",
       "ACCOUNTING_AUDIT_PASSWORD_WRONG": "ऑडिट पासवर्ड सही नहीं है।",
+      "ACCOUNTING_AUDIT_RESET_SUPPORT_ONLY": "ऑडिट पासवर्ड केवल हमारी सहायता टीम हटा सकती है।",
       "ACCOUNTING_AUDIT_PASSWORD_BLOCKED": "कई बार गलत पासवर्ड डाला गया। {{minutes}} मिनट बाद फिर कोशिश करें।",
       "ACCOUNTING_AUDIT_VOUCHER_NOT_POSTED": "सिर्फ़ पोस्ट किया हुआ वाउचर ऑडिट किया हुआ माना जा सकता है।",
       "SETTINGS_SIGNATURE_IMAGE_TYPE": "हस्ताक्षर PNG, JPEG या WebP चित्र होना चाहिए।",

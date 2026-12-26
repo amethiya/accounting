@@ -57,5 +57,7 @@ describe('sign-in history', () => {
     expect((await c.get(`/companies/${c.id}/sign-ins`)).body.total).toBe(0);
     await request(h.app.server).post('/api/v1/auth/login').send({ email: demoEmail('accountant-manager'), password: 'wrong' });
     expect((await c.get(`/companies/${c.id}/sign-ins`)).body).toMatchObject({ total: 1, data: [{ failure: 'bad_password' }] });
+    // Other files expect this demo person in one company only.
+    await c.sql(`DELETE FROM user_role_assignments WHERE user_id = $1 AND scope_id = $2`, [user!.id, c.id]);
   });
 });
