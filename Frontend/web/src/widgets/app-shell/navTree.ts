@@ -104,6 +104,10 @@ export type NavLeafId =
   | 'hsnCodes'
   | 'yearEnd'
   | 'costCentres'
+  | 'itemGroups'
+  | 'stockCounts'
+  | 'barcodes'
+  | 'packing'
   | 'budgets'
   | 'importBooks'
   | 'importDocuments'
@@ -332,10 +336,14 @@ export const NAV_SECTIONS: NavSection[] = [
       { id: 'transfers', path: '/inventory/transfers', permission: 'inventory.view', feature: 'inventory.multiGodown' },
       { id: 'adjustments', path: '/inventory/adjustments', permission: 'inventory.view', feature: 'inventory.enabled' },
       { id: 'batches', path: '/inventory/batches', permission: 'inventory.view', feature: 'module.stock_batches' },
+      { id: 'stockCounts', path: '/inventory/counts', permission: 'inventory.view', feature: 'inventory.enabled' },
+      { id: 'barcodes', path: '/inventory/barcodes', permission: 'inventory.view', feature: 'module.barcodes' },
+      { id: 'packing', path: '/inventory/packing', permission: 'inventory.view', feature: 'module.packing_material' },
       { id: 'manufacturing', path: '/manufacturing/orders', permission: 'manufacturing.view', feature: 'module.manufacturing', matchPrefixes: ['/manufacturing'] },
       { id: 'jobWork', path: '/job-work/orders', permission: 'manufacturing.view', feature: 'module.job_work', matchPrefixes: ['/job-work'] },
       { id: 'godowns', path: '/inventory/godowns', permission: 'inventory.view', feature: 'inventory.multiGodown' },
       { id: 'items', path: '/masters/items', permission: 'masters.view', matchPrefixes: ['/inventory/items'] },
+      { id: 'itemGroups', path: '/masters/item-groups', permission: 'masters.view' },
     ],
   },
   {

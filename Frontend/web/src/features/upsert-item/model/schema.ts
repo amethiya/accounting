@@ -18,7 +18,22 @@ export interface ItemFormValues {
   reorderLevel: string;
   tracking: ItemTracking;
   tracksExpiry: boolean;
+  alias: string;
+  barcode: string;
+  description: string;
+  groupId: string;
+  categoryId: string;
+  maxStock: string;
+  altUnit: string;
+  altUnitFactor: string;
+  altBarcode: string;
+  schemeBuyQuantity: string;
+  schemeFreeQuantity: string;
 }
+
+/** The fields that are empty until the person fills them in; empty is "none" for the server. */
+const OPTIONAL_TEXT = ['alias', 'barcode', 'description', 'groupId', 'categoryId', 'altUnitFactor', 'altBarcode', 'schemeBuyQuantity', 'schemeFreeQuantity'] as const;
+const trimZeros = (v: string | null): string => (v?.includes('.') ? v.replace(/\.?0+$/, '') : (v ?? ''));
 
 export function blankItemFormValues(): ItemFormValues {
   return {
@@ -35,6 +50,17 @@ export function blankItemFormValues(): ItemFormValues {
     reorderLevel: '0.0000',
     tracking: 'none',
     tracksExpiry: false,
+    alias: '',
+    barcode: '',
+    description: '',
+    groupId: '',
+    categoryId: '',
+    maxStock: '0.0000',
+    altUnit: '',
+    altUnitFactor: '',
+    altBarcode: '',
+    schemeBuyQuantity: '',
+    schemeFreeQuantity: '',
   };
 }
 
@@ -53,6 +79,17 @@ export function itemToFormValues(item: ItemResponse): ItemFormValues {
     reorderLevel: item.reorderLevel,
     tracking: item.tracking,
     tracksExpiry: item.tracksExpiry,
+    alias: item.alias ?? '',
+    barcode: item.barcode ?? '',
+    description: item.description ?? '',
+    groupId: item.groupId ?? '',
+    categoryId: item.categoryId ?? '',
+    maxStock: item.maxStock,
+    altUnit: item.altUnit ?? '',
+    altUnitFactor: trimZeros(item.altUnitFactor),
+    altBarcode: item.altBarcode ?? '',
+    schemeBuyQuantity: trimZeros(item.schemeBuyQuantity),
+    schemeFreeQuantity: trimZeros(item.schemeFreeQuantity),
   };
 }
 
@@ -87,6 +124,9 @@ function toPayload(values: ItemFormValues, mode: 'create' | 'edit'): Record<stri
     // A service holds no stock, so it has no batches either.
     tracking: values.itemType === 'goods' ? values.tracking : 'none',
     tracksExpiry: values.itemType === 'goods' && values.tracking !== 'none' && values.tracksExpiry,
+    maxStock: values.maxStock,
+    altUnit: emptyToAbsent(mode, values.altUnit.toUpperCase()),
+    ...Object.fromEntries(OPTIONAL_TEXT.map((name) => [name, emptyToAbsent(mode, values[name])])),
   };
 }
 
@@ -114,6 +154,12 @@ export function itemUpdatePayload(values: ItemFormValues, visible: VisibleRates 
   return withoutHiddenRates(updateItemBody.parse(toPayload(values, 'edit')), visible);
 }
 
+/** Filled in together or not at all. */
+const PAIRS = [
+  ['altUnit', 'altUnitFactor'],
+  ['schemeBuyQuantity', 'schemeFreeQuantity'],
+] as const;
+
 /**
  * Client-side validation mirroring the API (T-0311 WP-E2): every issue
  * `createItemBody`/`updateItemBody` would raise, plus the UI-only "HSN is
@@ -137,6 +183,17 @@ export function buildItemFormSchema(mode: 'create' | 'edit') {
       reorderLevel: z.string(),
       tracking: itemTracking,
       tracksExpiry: z.boolean(),
+      alias: z.string(),
+      barcode: z.string(),
+      description: z.string(),
+      groupId: z.string(),
+      categoryId: z.string(),
+      maxStock: z.string(),
+      altUnit: z.string(),
+      altUnitFactor: z.string(),
+      altBarcode: z.string(),
+      schemeBuyQuantity: z.string(),
+      schemeFreeQuantity: z.string(),
     })
     .superRefine((values, ctx) => {
       const payload = toPayload(values, mode);
@@ -145,6 +202,11 @@ export function buildItemFormSchema(mode: 'create' | 'edit') {
       if (!result.success) {
         for (const issue of result.error.issues) {
           ctx.addIssue({ code: z.ZodIssueCode.custom, message: zodIssueToken(issue), path: issue.path });
+        }
+      }
+      for (const [one, other] of PAIRS) {
+        if ((values[one].trim() === '') !== (values[other].trim() === '')) {
+          ctx.addIssue({ code: z.ZodIssueCode.custom, message: VALIDATION_CODES.REQUIRED, path: [values[one].trim() === '' ? one : other] });
         }
       }
       if (values.itemType === 'goods' && values.hsnCode.trim() === '') {

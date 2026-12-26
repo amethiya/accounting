@@ -1,5 +1,6 @@
 import {
   inStoreNumber,
+  priceWithGst,
   readScaleLabel,
   type BarcodeLookup,
   type BarcodeNumbers,
@@ -60,8 +61,7 @@ export interface ScannedItem {
 /** An item's price with its GST in, which is what a scale prints. */
 async function priceWithTax(ctx: ModuleCtx, item: ItemRecord): Promise<Decimal> {
   const rate = item.taxRateId ? (await mastersService.getTaxRatesByIds(ctx.client, ctx.companyId, [item.taxRateId]))[0] : undefined;
-  const percent = new Decimal(rate?.rate ?? 0).plus(rate?.cessRate ?? 0);
-  return new Decimal(item.saleRate).times(percent.div(100).plus(1));
+  return priceWithGst(item, rate);
 }
 
 /** What a scanned number stands for. The whole number is looked for first, so a printed barcode always wins over a scale label. */

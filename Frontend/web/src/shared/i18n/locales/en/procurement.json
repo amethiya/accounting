@@ -34,7 +34,8 @@
     "rejected": "Sent back",
     "reason": "Why sent back",
     "billed": "Billed",
-    "item": "Item"
+    "item": "Item",
+    "free": "Free goods"
   },
   "status": {
     "draft": "Draft",

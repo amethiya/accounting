@@ -219,7 +219,10 @@
     "stock_lot": "Batch or serial number",
     "item": "Item",
     "job_order": "Job",
-    "online_shop": "Online shop"
+    "online_shop": "Online shop",
+    "item_group": "Item group",
+    "barcode_settings": "Weighing scale settings",
+    "stock_count": "Stock count"
   },
   "action": {
     "auth_login": "Signed in",
@@ -396,7 +399,13 @@
     "job_work_step_undone": "Job work step undone",
     "online_sales_shop_created": "Online shop added",
     "online_sales_shop_updated": "Online shop changed",
-    "gst_draft_bills_made": "Draft bills made from GSTR-2B"
+    "gst_draft_bills_made": "Draft bills made from GSTR-2B",
+    "inventory_item_valuation_method_set": "Value method of an item set",
+    "inventory_packing_setup_changed": "Packing of an item changed",
+    "inventory_barcode_settings_changed": "Weighing scale settings changed",
+    "inventory_stock_count_created": "Stock count started",
+    "inventory_stock_count_finished": "Stock count finished",
+    "inventory_stock_count_discarded": "Stock count thrown away"
   },
   "field": {
     "gstin": "GSTIN",

@@ -182,5 +182,22 @@
   "chooseCompany": {
     "title": "पहले कंपनी चुनें",
     "description": "आप एक से ज़्यादा कंपनियों के साथ काम करते हैं। जिसे खोलना है उसे चुनें, फिर यह पेज उसके आँकड़े दिखाएगा।"
+  },
+  "lineUnits": {
+    "unitOf": "यूनिट, लाइन {{n}}",
+    "holds": "1 {{unit}} = {{holds}} {{own}}",
+    "free": "मुफ़्त",
+    "freeOf": "मुफ़्त मात्रा, लाइन {{n}}",
+    "offer": "ऑफ़र: {{buy}} खरीदें, {{free}} मुफ़्त",
+    "plusFree": "+ {{quantity}} मुफ़्त",
+    "freeReturned": "वापस आया मुफ़्त माल",
+    "freeReturnedOf": "वापस आया मुफ़्त माल, लाइन {{n}}",
+    "freeLeft": "{{quantity}} मुफ़्त दिए गए थे"
+  },
+  "scan": {
+    "label": "बारकोड स्कैन करें",
+    "placeholder": "स्कैन करें, या नंबर लिखकर Enter दबाएँ",
+    "added": "{{item}}: {{quantity}} {{unit}} जोड़ा गया",
+    "failed": "{{code}}: {{reason}}"
   }
 }

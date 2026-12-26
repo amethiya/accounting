@@ -17,7 +17,7 @@ export const inventoryEntries: FeatureEntry[] = [
     en: {
       title: 'Stock',
       description: 'Quantity and value of every item you hold, by item or by godown, as of any date.',
-      synonyms: ['stock summary', 'stock on hand', 'stock balance', 'closing stock quantity', 'godown wise stock', 'current stock', 'stock report', 'stock movement', 'item movement', 'inward outward', 'stock in out report', 'stock flow', 'item ledger'],
+      synonyms: ['stock summary', 'stock on hand', 'stock balance', 'closing stock quantity', 'godown wise stock', 'current stock', 'stock report', 'stock movement', 'item movement', 'inward outward', 'stock in out report', 'stock flow', 'item ledger', 'overstock', 'above maximum'],
       guide: {
         steps: [
           'Open Inventory from the left menu. Stock is the first tab.',
@@ -26,7 +26,7 @@ export const inventoryEntries: FeatureEntry[] = [
           'Turn on Low stock only to see items at or below their reorder level.',
           'Open an item to see every movement with a running balance.',
         ],
-        tips: ['Value uses the valuation method set in Settings, Inventory.', 'An item with no cost recorded shows an incomplete value.'],
+        tips: ['Value uses the valuation method set in Settings, Inventory.', 'One item can have its own value method: open the item and choose How this item is valued.', 'An item with no cost recorded shows an incomplete value.'],
       },
     },
     hi: {
@@ -41,7 +41,7 @@ export const inventoryEntries: FeatureEntry[] = [
           '“केवल कम स्टॉक” चालू करें, फिर रीऑर्डर स्तर या उससे कम वाले आइटम दिखेंगे।',
           'किसी आइटम को खोलकर हर हलचल और चालू शेष देखें।',
         ],
-        tips: ['कीमत “सेटिंग” के “इन्वेंटरी” में चुनी विधि से निकलती है।', 'जिस आइटम की लागत दर्ज नहीं, उसकी कीमत अधूरी दिखती है।'],
+        tips: ['कीमत “सेटिंग” के “इन्वेंटरी” में चुनी विधि से निकलती है।', 'किसी एक आइटम का अलग तरीका रखना हो तो उसे खोलकर “इस आइटम का मूल्य कैसे निकलता है” देखें।', 'जिस आइटम की लागत दर्ज नहीं, उसकी कीमत अधूरी दिखती है।'],
       },
     },
   }),
@@ -277,6 +277,7 @@ export const inventoryEntries: FeatureEntry[] = [
       synonyms: [
         'product listing', 'stock listing', 'item list', 'inventory list', 'goods list', 'product master',
         'item master', 'products', 'SKU list', 'stock list', 'add product', 'create item',
+        'second unit', 'box and piece', 'alternate unit', 'unit conversion', 'free quantity', 'buy one get one', 'scheme', 'maximum stock', 'short name',
       ],
       guide: {
         steps: [
@@ -286,7 +287,12 @@ export const inventoryEntries: FeatureEntry[] = [
           'Set an HSN/SAC code and a reorder level if you track stock.',
           'Save. The item is then available on invoices and bills.',
         ],
-        tips: ['Deactivate an item instead of deleting it.', 'Stock quantity is on the Stock tab, not here.'],
+        tips: [
+          'Deactivate an item instead of deleting it.',
+          'Stock quantity is on the Stock tab, not here.',
+          'To sell by box and by piece, turn on Two units for one item under Settings, Features, then set the second unit on the item.',
+          'For offers such as buy 10, get 1, turn on Free goods on bills under Settings, Features, then set the offer on the item.',
+        ],
       },
     },
     hi: {
@@ -301,7 +307,160 @@ export const inventoryEntries: FeatureEntry[] = [
           'स्टॉक रखते हों तो HSN/SAC कोड और रीऑर्डर स्तर डालें।',
           '“सहेजें” चुनें। आइटम इनवॉइस और बिल में मिलने लगता है।',
         ],
-        tips: ['आइटम मिटाने की जगह “निष्क्रिय करें” चुनें।', 'स्टॉक की मात्रा “स्टॉक” टैब में है, यहाँ नहीं।'],
+        tips: [
+          'आइटम मिटाने की जगह “निष्क्रिय करें” चुनें।',
+          'स्टॉक की मात्रा “स्टॉक” टैब में है, यहाँ नहीं।',
+          'डिब्बे और पीस दोनों में बेचना हो तो “सुविधाएँ” में “एक आइटम की दो यूनिट (डिब्बा और पीस)” चालू करें।',
+          '10 पर 1 मुफ़्त जैसे ऑफ़र के लिए “सुविधाएँ” में “बिल पर मुफ़्त माल (10 खरीदें, 1 मुफ़्त)” चालू करें।',
+        ],
+      },
+    },
+  }),
+  webEntry({
+    id: 'web.inventory.item_groups',
+    category: 'inventory',
+    route: '/masters/item-groups',
+    allOf: ['masters.view', 'inventory.view'],
+    featureGate: 'inventory',
+    related: ['web.inventory.items', 'web.inventory.stock'],
+    en: {
+      title: 'Item groups',
+      description: 'Groups and categories that sort your products, so lists and stock reports can be narrowed to one of them.',
+      synonyms: ['product group', 'product category', 'item category', 'item type list', 'stock group', 'brand list', 'sort items'],
+      guide: {
+        steps: [
+          'Open Masters, then Item groups.',
+          'Choose New group or category and give it a name.',
+          'Open an item and pick its group and category.',
+          'On Items and on Stock, use the group and category filters.',
+        ],
+        tips: ['A group that is no longer used can be made inactive.'],
+      },
+    },
+    hi: {
+      title: 'आइटम समूह',
+      description: 'समूह और श्रेणियाँ, जिनसे सामान की सूची और स्टॉक रिपोर्ट छाँटी जाती है।',
+      synonyms: ['सामान का समूह', 'श्रेणी', 'maal ka group', 'product category', 'item group'],
+      guide: {
+        steps: [
+          '“मास्टर्स” खोलें, फिर “आइटम समूह”।',
+          '“नया समूह या श्रेणी” चुनें और नाम लिखें।',
+          'आइटम खोलकर उसका समूह और श्रेणी चुनें।',
+          '“आइटम” और “स्टॉक” में समूह और श्रेणी से छाँटें।',
+        ],
+      },
+    },
+  }),
+  webEntry({
+    id: 'web.inventory.counts',
+    category: 'inventory',
+    route: '/inventory/counts',
+    allOf: VIEW,
+    featureGate: 'inventory',
+    related: ['web.inventory.stock', 'web.inventory.adjustments'],
+    en: {
+      title: 'Stock counting',
+      description: 'Count what is on the shelf, compare it with the books and correct the difference.',
+      synonyms: ['physical stock', 'stock taking', 'stock count sheet', 'physical verification', 'stock audit', 'count stock', 'inventory count', 'cycle count', 'stock mismatch'],
+      guide: {
+        steps: [
+          'Open Inventory, then Counting, and choose New counting sheet.',
+          'Pick the date and which items to count.',
+          'Type what you find beside each item. Print a blank sheet if you count on paper.',
+          'Choose Finish counting.',
+          'Open the stock adjustment it made, check it and post it.',
+        ],
+        tips: ['An item you do not count is left as it is.', 'Turn on Show what the books say to see the differences while counting.'],
+      },
+    },
+    hi: {
+      title: 'स्टॉक की गिनती',
+      description: 'अलमारी का माल गिनें, खातों से मिलाएँ और अंतर ठीक करें।',
+      synonyms: ['स्टॉक गिनना', 'माल की गिनती', 'maal ginna', 'physical stock', 'stock milana', 'stock taking'],
+      guide: {
+        steps: [
+          '“इन्वेंटरी” में “गिनती” खोलें और “नई गिनती शीट” चुनें।',
+          'तारीख और गिनने वाले आइटम चुनें।',
+          'हर आइटम के आगे लिखें कि कितना मिला। कागज़ पर गिनना हो तो “खाली शीट छापें” चुनें।',
+          '“गिनती पूरी करें” चुनें।',
+          'इससे बना स्टॉक समायोजन खोलें, जाँचें और पोस्ट करें।',
+        ],
+        tips: ['जो आइटम नहीं गिना, वह जैसा है वैसा रहता है।'],
+      },
+    },
+  }),
+  webEntry({
+    id: 'web.inventory.barcodes',
+    category: 'inventory',
+    route: '/inventory/barcodes',
+    allOf: VIEW,
+    featureGate: 'barcodes',
+    related: ['web.inventory.items', 'web.inventory.counts'],
+    en: {
+      title: 'Barcodes and labels',
+      description: 'Give items a barcode, print labels, and read the labels of a weighing scale.',
+      synonyms: ['barcode', 'print barcode', 'barcode label', 'sticker printing', 'price tag', 'mrp sticker', 'scan item', 'scanner', 'weighing scale', 'weight label', 'ean', 'qr sticker'],
+      guide: {
+        steps: [
+          'Turn on Barcodes and labels under Settings, Features.',
+          'Open Inventory, then Barcode labels.',
+          'Add the items, then choose Give them numbers for those with no barcode.',
+          'Set how many labels of each, pick the label size and print.',
+          'On an invoice or bill, click the scan box and scan the packet.',
+        ],
+        tips: ['For a weighing scale, open Weighing scale on the same page and copy its settings once.'],
+      },
+    },
+    hi: {
+      title: 'बारकोड और लेबल',
+      description: 'आइटम को बारकोड दें, लेबल छापें और तौल मशीन के लेबल पढ़ें।',
+      synonyms: ['बारकोड', 'लेबल छापना', 'स्टिकर', 'barcode print', 'sticker chhapna', 'taul machine', 'स्कैन'],
+      guide: {
+        steps: [
+          '“सेटिंग” की “सुविधाएँ” में “बारकोड और लेबल” चालू करें।',
+          '“इन्वेंटरी” में “बारकोड लेबल” खोलें।',
+          'आइटम जोड़ें। जिनका बारकोड नहीं है, उनके लिए “उन्हें नंबर दें” चुनें।',
+          'हर एक के कितने लेबल चाहिए लिखें, लेबल का आकार चुनें और छापें।',
+          'इनवॉइस या बिल में स्कैन वाले खाने पर क्लिक करके पैकेट स्कैन करें।',
+        ],
+        tips: ['तौल मशीन के लिए इसी पेज पर “तौल मशीन” खोलें और उसकी सेटिंग एक बार भरें।'],
+      },
+    },
+  }),
+  webEntry({
+    id: 'web.inventory.packing',
+    category: 'inventory',
+    route: '/inventory/packing',
+    allOf: VIEW,
+    featureGate: 'packing_material',
+    related: ['web.inventory.items', 'web.inventory.stock'],
+    en: {
+      title: 'Packing material',
+      description: 'Say which box, bag or tape goes with which goods, so it leaves stock with every sale.',
+      synonyms: ['packing material', 'packaging stock', 'box stock', 'carton', 'bag', 'tape', 'wrapping', 'packing used', 'packaging consumption'],
+      guide: {
+        steps: [
+          'Turn on Packing material under Settings, Features.',
+          'Add your boxes and bags as items.',
+          'Open Inventory, then Packing material, and choose Add an item.',
+          'Pick the goods, then the material and how much goes with them.',
+          'Open How much was used to see what each day of sales took.',
+        ],
+        tips: ['Low packing material shows on the Stock tab like any other item.'],
+      },
+    },
+    hi: {
+      title: 'पैकिंग सामग्री',
+      description: 'बताएँ कि किस माल के साथ कौन सा डिब्बा, थैला या टेप लगता है, ताकि हर बिक्री पर वह स्टॉक से घटे।',
+      synonyms: ['पैकिंग', 'डिब्बा', 'थैला', 'packing material', 'dabba stock', 'carton'],
+      guide: {
+        steps: [
+          '“सेटिंग” की “सुविधाएँ” में “पैकिंग सामग्री” चालू करें।',
+          'अपने डिब्बे और थैले आइटम के रूप में जोड़ें।',
+          '“इन्वेंटरी” में “पैकिंग सामग्री” खोलें और “आइटम जोड़ें” चुनें।',
+          'माल चुनें, फिर सामग्री और वह कितनी लगती है।',
+          '“कितना लगा” खोलकर देखें कि बिक्री में कितनी सामग्री लगी।',
+        ],
       },
     },
   }),

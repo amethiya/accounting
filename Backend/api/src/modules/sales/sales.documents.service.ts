@@ -14,6 +14,7 @@ import {
   type TaxLineInput,
   type VoucherPreview,
   stateKindOf,
+  itemUnitViews,
   stockQuantityOf,
 } from '@books/shared';
 import { Decimal } from 'decimal.js';
@@ -752,6 +753,7 @@ export async function getDetail(ctx: SalesCtx, spec: SalesTypeSpec, id: string, 
       lots: l.lots,
       unitFactor: new Decimal(l.unitFactor).toString(),
       stockUnit: itemInfo.get(l.itemId)?.unit ?? l.unit,
+      ...(itemInfo.has(l.itemId) ? itemUnitViews(itemInfo.get(l.itemId)!) : {}),
       freeQuantity: l.freeQuantity,
       source: l.sourceDocumentId && l.sourceLineId && l.sourceDocType ? { documentId: l.sourceDocumentId, docType: l.sourceDocType, number: l.sourceNumber, lineId: l.sourceLineId } : null,
       fulfilledQuantity: spec.docType === 'sales_order' || spec.docType === 'delivery_challan' ? sum(['delivery_challan', 'sales_invoice']).toFixed(4) : null,

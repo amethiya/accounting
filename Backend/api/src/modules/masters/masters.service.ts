@@ -1554,6 +1554,10 @@ export async function getItemGroup(client: PoolClient, companyId: string, id: st
   return row;
 }
 
+export async function getItemGroupNames(client: PoolClient, companyId: string, ids: string[]): Promise<Map<string, string>> {
+  return new Map((await itemGroupsRepo.findItemGroupsByIds(client, companyId, ids)).map((g) => [g.id, g.name]));
+}
+
 const itemGroupGuarded = <T>(run: () => Promise<T>): Promise<T> => uniqueGuarded(run, 'MASTERS_ITEM_GROUP_NAME_TAKEN', ['name']);
 
 export async function createItemGroup(client: PoolClient, companyId: string, body: CreateItemGroupBody, actor: Actor): Promise<ItemGroupResponse> {

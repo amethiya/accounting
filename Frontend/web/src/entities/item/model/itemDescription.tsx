@@ -12,6 +12,10 @@ export function itemDescriptionItems(
 ): DescriptionItem[] {
   return [
     { label: t('masters:item.field.code.label'), value: item.code ?? '—' },
+    ...(item.alias ? [{ label: t('masters:item.field.alias.label'), value: item.alias }] : []),
+    ...(item.barcode ? [{ label: t('masters:item.field.barcode.label'), value: item.barcode }] : []),
+    ...(item.groupName ? [{ label: t('masters:item.field.groupId.label'), value: item.groupName }] : []),
+    ...(item.categoryName ? [{ label: t('masters:item.field.categoryId.label'), value: item.categoryName }] : []),
     { label: t('masters:item.field.itemType.label'), value: enumLabel(t, 'itemType', item.itemType) },
     { label: t('masters:item.field.unit.label'), value: item.unit },
     { label: t('masters:item.field.hsnCode.label'), value: item.hsnCode ?? '—' },
@@ -21,6 +25,14 @@ export function itemDescriptionItems(
     { label: t('masters:item.field.openingStock.label'), value: formatQuantity(item.openingStock) },
     { label: t('masters:item.field.openingStockRate.label'), value: item.openingStockRate === null ? '—' : formatRate(item.openingStockRate) },
     { label: t('masters:item.field.reorderLevel.label'), value: formatQuantity(item.reorderLevel) },
+    ...(/[1-9]/.test(item.maxStock) ? [{ label: t('masters:item.field.maxStock.label'), value: formatQuantity(item.maxStock) }] : []),
+    ...(item.altUnit && item.altUnitFactor
+      ? [{ label: t('masters:item.field.altUnit.label'), value: t('common:lineUnits.holds', { unit: item.altUnit, holds: formatQuantity(item.altUnitFactor), own: item.unit }) }]
+      : []),
+    ...(item.schemeBuyQuantity && item.schemeFreeQuantity
+      ? [{ label: t('masters:item.form.section.unitsAndOffer'), value: t('common:lineUnits.offer', { buy: formatQuantity(item.schemeBuyQuantity), free: formatQuantity(item.schemeFreeQuantity) }) }]
+      : []),
+    ...(item.description ? [{ label: t('masters:item.field.description.label'), value: item.description }] : []),
     ...(item.tracking === 'none'
       ? []
       : [

@@ -1,3 +1,4 @@
+import { Decimal } from 'decimal.js';
 import { z } from 'zod';
 
 import { itemResponse } from '../masters/items.js';
@@ -46,3 +47,8 @@ export const barcodeNumbersBody = z.object({ itemIds: z.array(z.string().uuid())
 export type BarcodeNumbersBody = z.infer<typeof barcodeNumbersBody>;
 export const barcodeNumbers = z.object({ items: z.array(z.object({ id: z.string().uuid(), barcode: z.string() })) });
 export type BarcodeNumbers = z.infer<typeof barcodeNumbers>;
+
+/** What a shopper pays for one unit: an item's sale rate with its GST and cess in. Scales and labels show this price. */
+export function priceWithGst(item: { saleRate: string }, rate: { rate: string; cessRate: string } | undefined): Decimal {
+  return new Decimal(item.saleRate).times(new Decimal(rate?.rate ?? 0).plus(rate?.cessRate ?? 0).div(100).plus(1));
+}

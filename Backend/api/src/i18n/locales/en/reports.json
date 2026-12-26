@@ -280,7 +280,10 @@
     "bucket": "Ageing bucket",
     "minAmount": "Minimum amount",
     "ledgersIncluded": "Ledgers included",
-    "previousYear": "Last year as on"
+    "previousYear": "Last year as on",
+    "overOnly": "Above maximum only",
+    "itemGroup": "Item group",
+    "itemCategory": "Item category"
   },
   "value": {
     "yes": "Included",
@@ -394,7 +397,8 @@
     "purchase_in": "Purchase",
     "purchase_return_out": "Purchase return",
     "production_out": "Used in production",
-    "production_in": "Made in production"
+    "production_in": "Made in production",
+    "packing_out": "Packing used"
   },
   "creditNoteKind": {
     "return": "Sales return",

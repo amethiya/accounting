@@ -182,5 +182,22 @@
   "chooseCompany": {
     "title": "Choose a company first",
     "description": "You work with more than one company. Choose the one you want to open, then this page will show its figures."
+  },
+  "lineUnits": {
+    "unitOf": "Unit, line {{n}}",
+    "holds": "1 {{unit}} = {{holds}} {{own}}",
+    "free": "Free",
+    "freeOf": "Free quantity, line {{n}}",
+    "offer": "Offer: buy {{buy}}, get {{free}}",
+    "plusFree": "+ {{quantity}} free",
+    "freeReturned": "Free goods back",
+    "freeReturnedOf": "Free goods returned, line {{n}}",
+    "freeLeft": "of {{quantity}} given free"
+  },
+  "scan": {
+    "label": "Scan a barcode",
+    "placeholder": "Scan, or type the number and press Enter",
+    "added": "{{item}}: {{quantity}} {{unit}} added",
+    "failed": "{{code}}: {{reason}}"
   }
 }

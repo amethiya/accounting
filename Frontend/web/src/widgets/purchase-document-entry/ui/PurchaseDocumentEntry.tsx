@@ -1,5 +1,5 @@
 import { PLACE_OF_SUPPLY_CODES } from '@books/shared';
-import type { PurchaseDocumentDetail, PurchaseIssue, PurchaseItcEligibility, SalesDiscountKind } from '@books/shared';
+import type { BarcodeLookup, PurchaseDocumentDetail, PurchaseIssue, PurchaseItcEligibility, SalesDiscountKind } from '@books/shared';
 import { Keyboard, Plus, Repeat, Trash2, TriangleAlert } from 'lucide-react';
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
@@ -19,6 +19,8 @@ import {
   computeLivePurchaseTotals,
   isBlankPurchaseLine,
   newPurchaseLine,
+  purchaseItemFills,
+  purchaseItemOption,
   purchaseLinesFromDetail,
   purchaseNonBlankRows,
   purchaseServerFormErrors,
@@ -31,8 +33,10 @@ import {
 import type { FormErrors, PurchaseItemOption, PurchaseLineState, PurchaseSuggestion, PurchaseSupplierOption } from '../../../entities/purchase-document/index.js';
 import { useFetchReviewStatus, useReviewerName } from '../../../entities/review-item/index.js';
 import { IssuePurchaseOrderDialog, useIssuePurchaseOrder } from '../../../features/issue-purchase-order/index.js';
+import { LineUnitFields } from '../../../features/line-units/index.js';
 import { LotPicker } from '../../../features/pick-lots/index.js';
 import { PostPurchaseDocumentDialog, usePostPurchaseBill } from '../../../features/post-purchase-document/index.js';
+import { ScanBox } from '../../../features/scan-barcode/index.js';
 import { SubmitForReviewDialog, useSubmissionRequired, useSubmitForReview } from '../../../features/submit-for-review/index.js';
 import { PartyForm } from '../../../features/upsert-party/index.js';
 import { ApiError } from '../../../shared/api/client.js';
@@ -43,6 +47,7 @@ import { usePermission } from '../../../shared/hooks/usePermission.js';
 import { encodeFieldIssue, enumLabel, stateName, translateApiError, useFieldErrorText, usePurchaseTranslation } from '../../../shared/i18n/index.js';
 import { addDaysIso, todayIso } from '../../../shared/lib/dates.js';
 import { attemptKeys } from '../../../shared/lib/idempotency.js';
+import { OWN_UNIT, stockQuantityText, withQuantity, withScanned } from '../../../shared/lib/lineUnits.js';
 import { compareMoney, formatMoney } from '../../../shared/lib/money.js';
 import { Alert, Button, DecimalField, Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, FormActions, Input, SectionCard, Select, Textarea, toast, SaveTip } from '../../../shared/ui/index.js';
 import { withLeaveGuard } from '../../../shared/ui/leaveGuard.js';
@@ -228,6 +233,9 @@ function PurchaseDocumentEntryForm({
   } | null>(null);
   const dialogFinished = useRef(false);
 
+  // An item's offer is for customers; on a bill the free goods are what the supplier sent.
+  const offersOn = false;
+
   // ------------------------------------------------------------------ lines
   const setLine = (row: number, patch: Partial<PurchaseLineState>) => setLines((prev) => prev.map((l, i) => (i === row ? { ...l, ...patch } : l)));
   const focusCell = useCallback(
@@ -260,18 +268,22 @@ function PurchaseDocumentEntryForm({
       setLine(row, { item: null, lots: [] });
       return;
     }
-    // The item fills what it knows: HSN/SAC, GST rate and (where the caller may see cost rates) the purchase rate.
+    // The item fills what it knows: HSN/SAC, GST rate, its description and (where the caller may see rates) its rate.
     // On a line that AI help read from a paper, the paper's rate and GST stay.
     const read = lines[row]?.readAs ? lines[row] : undefined;
+    const fills = purchaseItemFills(item);
     setLine(row, {
-      item,
-      lots: [],
-      hsnCode: item.hsnCode ?? '',
-      taxRateId: read?.taxRateId || (item.taxRateId ?? ''),
-      // A zero purchase rate means none was set on the item, so the rate stays blank for the user to type.
-      ...(!read?.rate && item.purchaseRate && /[1-9]/.test(item.purchaseRate) ? { rate: trimDecimal(item.purchaseRate, 2) } : {}),
+      ...fills,
+      ...(read?.taxRateId ? { taxRateId: read.taxRateId } : {}),
+      ...(read?.rate ? { rate: read.rate } : {}),
+      ...(lines[row]?.description ? { description: lines[row].description } : {}),
+      ...withQuantity(OWN_UNIT, item, lines[row]?.quantity ?? '', offersOn),
     });
     focusCell(row, 'quantity');
+  };
+  const addScanned = (found: BarcodeLookup) => {
+    const item = purchaseItemOption(found.item);
+    setLines((prev) => withScanned(prev, found, () => ({ ...newPurchaseLine(), ...purchaseItemFills(item) }), isBlankPurchaseLine, offersOn));
   };
 
   // ------------------------------------------------------------------ live totals
@@ -790,6 +802,7 @@ function PurchaseDocumentEntryForm({
         </div>
 
         <SectionCard title={t('purchase:entry.section.items')} className="overflow-hidden" bodyClassName="p-0">
+          {companyId ? null : <ScanBox onFound={addScanned} disabled={disabled} className="border-b border-border p-3" />}
           <div className="overflow-x-auto">
           <div role="table" aria-label={order ? t('purchase:order.entry.grid') : t('purchase:entry.grid.label')} className="flex flex-col xl:min-w-[62rem]" onKeyDown={onGridKeyDown}>
             <div role="row" className={`hidden gap-2 rounded-t-md bg-header px-3 py-2 text-sm font-semibold text-header-foreground xl:grid ${COLUMNS}`}>
@@ -861,7 +874,7 @@ function PurchaseDocumentEntryForm({
                     <DecimalField
                       id={cellId(baseId, row, 'quantity')}
                       value={line.quantity}
-                      onChange={(quantity) => setLine(row, { quantity })}
+                      onChange={(quantity) => setLine(row, withQuantity(line, line.item, quantity, offersOn))}
                       maxDp={4}
                       preview={() => null}
                       disabled={disabled}
@@ -869,10 +882,10 @@ function PurchaseDocumentEntryForm({
                       aria-label={t('purchase:entry.grid.quantityOf', { n })}
                       aria-invalid={Boolean(qtyError)}
                     />
-                    {line.item ? <span className="text-right text-xs text-text-subtle">{line.item.unit}</span> : null}
+                    <LineUnitFields item={line.item} line={line} onChange={(patch) => setLine(row, patch)} n={n} disabled={disabled} unitFixed={line.sourceLineId !== ''} freeError={fieldError(errors[`lines.${row}.freeQuantity`])} />
                     {qtyError ? <span className="text-xs text-danger">{qtyError}</span> : null}
                     {!order && line.item?.itemType === 'goods' ? (
-                      <LotPicker item={line.item} quantity={line.quantity} godownId={multiGodown ? line.godownId || godownId : undefined} direction="in" value={line.lots} onChange={(lots) => setLine(row, { lots })} disabled={disabled} companyId={companyId} />
+                      <LotPicker item={line.item} quantity={stockQuantityText(line)} godownId={multiGodown ? line.godownId || godownId : undefined} direction="in" value={line.lots} onChange={(lots) => setLine(row, { lots })} disabled={disabled} companyId={companyId} />
                     ) : null}
                     {line.sourceLabel ? (
                       <span className="text-xs text-text-muted" data-testid={`source-${row}`}>

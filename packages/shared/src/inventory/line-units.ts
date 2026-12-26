@@ -22,7 +22,23 @@ export const lineUnitViews = {
   freeQuantity: z.string().optional(),
   /** Free goods already returned by live notes; on an invoice or bill line. */
   returnedFree: z.string().optional(),
+  /** The item's second unit and its offer, for a form that changes the line. */
+  secondUnit: z.object({ unit: z.string(), factor: z.string() }).nullable().optional(),
+  offer: z.object({ buy: z.string(), free: z.string() }).nullable().optional(),
 };
+
+/** The item's side of `lineUnitViews`. */
+export function itemUnitViews(item: { altUnit: string | null; altUnitFactor: string | null; schemeBuyQuantity: string | null; schemeFreeQuantity: string | null }) {
+  return {
+    secondUnit: item.altUnit && item.altUnitFactor ? { unit: item.altUnit, factor: item.altUnitFactor } : null,
+    offer: item.schemeBuyQuantity && item.schemeFreeQuantity ? { buy: item.schemeBuyQuantity, free: item.schemeFreeQuantity } : null,
+  };
+}
+
+/** A price for one unit, as the price for another unit of the same goods: 10 a piece is 120 a box of 12. */
+export function lineRateInUnit(rate: string, fromFactor: string, toFactor: string): string {
+  return new Decimal(rate).div(fromFactor).times(toFactor).toDecimalPlaces(4, Decimal.ROUND_HALF_UP).toFixed();
+}
 
 export interface LineAmounts {
   quantity: string | null;
@@ -62,3 +78,5 @@ export function freeShare(line: { quantity: string; freeQuantity: string }, take
   const whole = new Decimal(line.freeQuantity).isInteger();
   return Decimal.min(most, whole ? share.floor() : share.toDecimalPlaces(4, Decimal.ROUND_DOWN)).toFixed(4);
 }
+
+export const addQuantities = (a: string, b: string): string => new Decimal(a || 0).plus(b || 0).toDecimalPlaces(4, Decimal.ROUND_HALF_UP).toFixed();

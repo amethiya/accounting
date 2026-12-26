@@ -281,7 +281,8 @@
       "purchase_in": "Purchase receipt",
       "purchase_return_out": "Purchase return",
       "production_out": "Used in production",
-      "production_in": "Made in production"
+      "production_in": "Made in production",
+      "packing_out": "Packing used"
     },
     "stockAdjustmentReason": {
       "shortage": "Shortage",

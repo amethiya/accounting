@@ -281,7 +281,8 @@
       "purchase_in": "खरीद से आया",
       "purchase_return_out": "खरीद वापसी",
       "production_out": "उत्पादन में लगा",
-      "production_in": "उत्पादन से मिला"
+      "production_in": "उत्पादन से मिला",
+      "packing_out": "पैकिंग में लगा"
     },
     "stockAdjustmentReason": {
       "shortage": "कमी",

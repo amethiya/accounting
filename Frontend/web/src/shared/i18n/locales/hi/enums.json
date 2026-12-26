@@ -229,7 +229,11 @@
     "proforma_invoices": "प्रोफॉर्मा",
     "sales_agents": "एजेंट और दलाल",
     "stock_batches": "बैच, एक्सपायरी तारीख और सीरियल नंबर",
-    "job_work": "जॉब वर्क"
+    "job_work": "जॉब वर्क",
+    "second_units": "एक आइटम की दो यूनिट (डिब्बा और पीस)",
+    "free_quantity": "बिल पर मुफ़्त माल (10 खरीदें, 1 मुफ़्त)",
+    "barcodes": "बारकोड और लेबल",
+    "packing_material": "पैकिंग सामग्री"
   },
   "paperSize": {
     "a4": "A4",
@@ -267,7 +271,8 @@
     "purchase_in": "खरीद से आया",
     "purchase_return_out": "खरीद वापसी",
     "production_out": "उत्पादन में लगा",
-    "production_in": "उत्पादन से मिला"
+    "production_in": "उत्पादन से मिला",
+    "packing_out": "पैकिंग में लगा"
   },
   "stockAdjustmentReason": {
     "shortage": "कमी",

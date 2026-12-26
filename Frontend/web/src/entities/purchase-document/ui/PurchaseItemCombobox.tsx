@@ -6,6 +6,7 @@ import { useCompanyKey } from '../../../shared/hooks/useCompanyKey.js';
 import { useDebouncedValue } from '../../../shared/hooks/useDebouncedValue.js';
 import { usePurchaseTranslation } from '../../../shared/i18n/index.js';
 import { Combobox } from '../../../shared/ui/index.js';
+import { purchaseItemOption } from '../model/form.js';
 import type { PurchaseItemOption } from '../model/form.js';
 
 export interface PurchaseItemComboboxProps {
@@ -46,16 +47,7 @@ export function PurchaseItemCombobox({ value, onChange, id, inputClassName, disa
   const { options, byId } = useMemo(() => {
     const map = new Map<string, PurchaseItemOption>();
     for (const i of result.data?.data ?? []) {
-      map.set(i.id, {
-        id: i.id,
-        name: i.name,
-        code: i.code,
-        unit: i.unit,
-        itemType: i.itemType,
-        hsnCode: i.hsnCode,
-        taxRateId: i.taxRateId,
-        purchaseRate: i.ratesVisible.cost ? i.purchaseRate : null,
-      });
+      map.set(i.id, purchaseItemOption(i));
     }
     if (value && !map.has(value.id)) map.set(value.id, value);
     const list = [...map.values()].map((i) => ({ value: i.id, label: i.name, hint: [i.code, i.unit].filter(Boolean).join(' · ') }));

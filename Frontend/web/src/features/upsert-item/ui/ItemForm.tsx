@@ -2,9 +2,10 @@ import { ITEM_TRACKING } from '@books/shared';
 import type { ItemResponse } from '@books/shared';
 
 import { UnitField } from './UnitField.js';
-import { useDocumentDefaults } from '../../../entities/company-settings/index.js';
+import { useFeatureOn } from '../../../entities/company-settings/index.js';
 import { useUqcCodes } from '../../../entities/gst/index.js';
 import { itemTypeOptions } from '../../../entities/item/index.js';
+import { itemGroupOptions, useItemGroups } from '../../../entities/item-group/index.js';
 import { taxRateOptionsWithCurrent, useAllTaxRates } from '../../../entities/tax-rate/index.js';
 import { usePermission } from '../../../shared/hooks/usePermission.js';
 import { useSaveRecord } from '../../../shared/hooks/useSaveRecord.js';
@@ -28,7 +29,11 @@ export function ItemForm({ mode, item, onSaved, onCancel }: ItemFormProps) {
   const route = useItemWriteRoute(mode, item);
   const { create, update } = useItemSave(route);
   const { visible, viaInventory } = route;
-  const keepsBatches = useDocumentDefaults().data?.features.find((f) => f.key === 'stock_batches')?.enabled === true;
+  const keepsBatches = useFeatureOn('stock_batches');
+  const barcodesOn = useFeatureOn('barcodes');
+  const unitsOn = useFeatureOn('second_units') || Boolean(item?.altUnit);
+  const offersOn = useFeatureOn('free_quantity') || Boolean(item?.schemeBuyQuantity);
+  const groups = useItemGroups();
   const uqcCodes = useUqcCodes();
   // The unit hint mentions UQC suggestions only when the list is actually there (gst.view held and loaded).
   const canSuggestUnits = usePermission('gst.view') && uqcCodes.data !== undefined;
@@ -58,6 +63,7 @@ export function ItemForm({ mode, item, onSaved, onCancel }: ItemFormProps) {
           fields: [
             { name: 'name', type: 'text', label: t('masters:item.field.name.label'), required: true },
             { name: 'code', type: 'text', label: t('masters:item.field.code.label') },
+            { name: 'alias', type: 'text', label: t('masters:item.field.alias.label'), hint: t('masters:item.field.alias.hint'), autoComplete: 'off', validation: { maxLength: 40 } },
             // Through the stock-keeping door only goods exist (T-1207 D7), so there is nothing to choose.
             { name: 'itemType', type: 'segmented', label: t('masters:item.field.itemType.label'), required: true, options: itemTypeOptions(t), show: () => !viaInventory },
             {
@@ -68,6 +74,39 @@ export function ItemForm({ mode, item, onSaved, onCancel }: ItemFormProps) {
               hint: canSuggestUnits ? t('masters:item.field.unit.hintGst') : t('masters:item.field.unit.hint'),
               render: ({ value, onChange }) => <UnitField value={value as string} onChange={onChange} />,
             },
+            {
+              name: 'groupId',
+              type: 'select',
+              label: t('masters:item.field.groupId.label'),
+              hint: t('masters:item.field.groupId.hint'),
+              options: [{ value: '', label: t('masters:item.field.groupId.none') }, ...itemGroupOptions(groups, 'group', item?.groupId)],
+            },
+            {
+              name: 'categoryId',
+              type: 'select',
+              label: t('masters:item.field.categoryId.label'),
+              options: [{ value: '', label: t('masters:item.field.categoryId.none') }, ...itemGroupOptions(groups, 'category', item?.categoryId)],
+            },
+            { name: 'barcode', type: 'text', label: t('masters:item.field.barcode.label'), hint: t('masters:item.field.barcode.hint'), autoComplete: 'off', show: () => barcodesOn || Boolean(item?.barcode), validation: { maxLength: 48 } },
+            { name: 'description', type: 'textarea', label: t('masters:item.field.description.label'), hint: t('masters:item.field.description.hint'), wide: true, validation: { maxLength: 500 } },
+          ],
+        },
+        {
+          title: t('masters:item.form.section.unitsAndOffer'),
+          show: () => unitsOn || offersOn,
+          fields: [
+            {
+              name: 'altUnit',
+              type: 'custom',
+              label: t('masters:item.field.altUnit.label'),
+              hint: t('masters:item.field.altUnit.hint'),
+              show: () => unitsOn,
+              render: ({ value, onChange }) => <UnitField value={value as string} onChange={onChange} />,
+            },
+            { name: 'altUnitFactor', type: 'quantity', label: t('masters:item.field.altUnitFactor.label'), hint: t('masters:item.field.altUnitFactor.hint'), show: () => unitsOn },
+            { name: 'altBarcode', type: 'text', label: t('masters:item.field.altBarcode.label'), hint: t('masters:item.field.altBarcode.hint'), autoComplete: 'off', show: (v) => unitsOn && barcodesOn && v.altUnit !== '', validation: { maxLength: 48 } },
+            { name: 'schemeBuyQuantity', type: 'quantity', label: t('masters:item.field.schemeBuyQuantity.label'), hint: t('masters:item.field.schemeBuyQuantity.hint'), show: () => offersOn },
+            { name: 'schemeFreeQuantity', type: 'quantity', label: t('masters:item.field.schemeFreeQuantity.label'), show: () => offersOn },
           ],
         },
         {
@@ -97,6 +136,7 @@ export function ItemForm({ mode, item, onSaved, onCancel }: ItemFormProps) {
             { name: 'openingStock', type: 'quantity', label: t('masters:item.field.openingStock.label') },
             { name: 'openingStockRate', type: 'rate', label: t('masters:item.field.openingStockRate.label'), show: () => visible.cost },
             { name: 'reorderLevel', type: 'quantity', label: t('masters:item.field.reorderLevel.label') },
+            { name: 'maxStock', type: 'quantity', label: t('masters:item.field.maxStock.label'), hint: t('masters:item.field.maxStock.hint') },
             {
               name: 'tracking',
               type: 'select',
