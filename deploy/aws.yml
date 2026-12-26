@@ -10,9 +10,10 @@ Parameters:
     AllowedPattern: '[A-Za-z0-9._+-]+@[A-Za-z0-9.-]+'
   InstanceType:
     Type: String
-    Default: t3.large
-    AllowedValues: [t3.medium, t3.large, t3.xlarge]
-    Description: Server size. t3.medium is half the price with half the memory (4 GB).
+    Default: m7i-flex.large
+    # AWS's free account plan refuses every size but the first two (and some too small for Vitta).
+    AllowedValues: [m7i-flex.large, c7i-flex.large, t3.large, t3.xlarge]
+    Description: Server size. The first two work on a free AWS account. m7i-flex.large has 8 GB of memory, c7i-flex.large 4 GB.
   GitHubAlreadyConnected:
     Type: String
     Default: 'no'
@@ -69,7 +70,9 @@ Resources:
   # The database lives on this server's disk, so nothing here may delete the server.
   Server:
     Type: AWS::EC2::Instance
-    DeletionPolicy: Retain
+    # Made after whatever AWS might refuse, so a failed setup leaves no protected server running up a bill.
+    DependsOn: GitHubRole
+    DeletionPolicy: RetainExceptOnCreate
     UpdateReplacePolicy: Retain
     Properties:
       ImageId: !Ref UbuntuImage
@@ -180,37 +183,41 @@ Resources:
                 token.actions.githubusercontent.com:aud: sts.amazonaws.com
                 # Only this repository's develop branch. The numbers are GitHub's ids for the owner and the repository.
                 token.actions.githubusercontent.com:sub: repo:amethiya@42060830/accounting@1504026439:ref:refs/heads/develop
-      Policies:
-        - PolicyName: deploy
-          PolicyDocument:
-            Version: '2012-10-17'
-            Statement:
-              - Effect: Allow
-                Action: ecr:GetAuthorizationToken
-                Resource: '*'
-              - Effect: Allow
-                Action:
-                  - ecr:BatchCheckLayerAvailability
-                  - ecr:BatchGetImage
-                  - ecr:CompleteLayerUpload
-                  - ecr:GetDownloadUrlForLayer
-                  - ecr:InitiateLayerUpload
-                  - ecr:PutImage
-                  - ecr:UploadLayerPart
-                Resource:
-                  - !GetAtt ApiImages.Arn
-                  - !GetAtt ParserImages.Arn
-                  - !GetAtt WebImages.Arn
-                  - !GetAtt AdminImages.Arn
-                  - !GetAtt SiteImages.Arn
-              - Effect: Allow
-                Action: ssm:SendCommand
-                Resource:
-                  - !Sub arn:${AWS::Partition}:ssm:${AWS::Region}::document/AWS-RunShellScript
-                  - !Sub arn:${AWS::Partition}:ec2:${AWS::Region}:${AWS::AccountId}:instance/${Server}
-              - Effect: Allow
-                Action: ssm:GetCommandInvocation
-                Resource: '*'
+
+  GitHubPermissions:
+    Type: AWS::IAM::Policy
+    Properties:
+      PolicyName: deploy
+      Roles: [!Ref GitHubRole]
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Action: ecr:GetAuthorizationToken
+            Resource: '*'
+          - Effect: Allow
+            Action:
+              - ecr:BatchCheckLayerAvailability
+              - ecr:BatchGetImage
+              - ecr:CompleteLayerUpload
+              - ecr:GetDownloadUrlForLayer
+              - ecr:InitiateLayerUpload
+              - ecr:PutImage
+              - ecr:UploadLayerPart
+            Resource:
+              - !GetAtt ApiImages.Arn
+              - !GetAtt ParserImages.Arn
+              - !GetAtt WebImages.Arn
+              - !GetAtt AdminImages.Arn
+              - !GetAtt SiteImages.Arn
+          - Effect: Allow
+            Action: ssm:SendCommand
+            Resource:
+              - !Sub arn:${AWS::Partition}:ssm:${AWS::Region}::document/AWS-RunShellScript
+              - !Sub arn:${AWS::Partition}:ec2:${AWS::Region}:${AWS::AccountId}:instance/${Server}
+          - Effect: Allow
+            Action: ssm:GetCommandInvocation
+            Resource: '*'
 
 Outputs:
   AWSROLEARN:
