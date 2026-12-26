@@ -1,4 +1,4 @@
-import type { ItemLedgerQuery, LowStockQuery, SetValuationMethodBody, StockByGodownQuery, StockSummaryQuery, StockValuationQuery } from '@books/shared';
+import type { ItemLedgerQuery, LowStockQuery, SetValuationMethodBody, StockByGodownQuery, StockSpeedQuery, StockSummaryQuery, StockValuationQuery } from '@books/shared';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 
 import { inventoryCtx } from './inventory.godowns.controller.js';
@@ -57,4 +57,8 @@ export async function valuationReport(request: FastifyRequest, reply: FastifyRep
 
 export async function lowStockReport(request: FastifyRequest, reply: FastifyReply) {
   return reply.status(HTTP_STATUS.OK).send(await stock.lowStockReport(inventoryCtx(request), request.query as LowStockQuery));
+}
+
+export async function speedReport(request: FastifyRequest, reply: FastifyReply) {
+  return reply.status(HTTP_STATUS.OK).send(await stock.stockSpeedReport(inventoryCtx(request), request.query as StockSpeedQuery));
 }

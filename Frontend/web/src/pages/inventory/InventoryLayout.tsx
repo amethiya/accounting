@@ -96,6 +96,7 @@ export function InventoryLayout() {
     { key: 'godown', to: '/inventory/stock?view=godown', show: multiGodown, active: false },
     { key: 'valuation', to: '/inventory/reports/valuation', show: canSeeValues, active: pathname.startsWith('/inventory/reports/valuation') },
     { key: 'lowStock', to: '/inventory/reports/low-stock', show: true, active: pathname.startsWith('/inventory/reports/low-stock') },
+    { key: 'speed', to: '/inventory/reports/speed', show: true, active: pathname.startsWith('/inventory/reports/speed') },
   ] as const).filter((link) => link.show);
 
   return (

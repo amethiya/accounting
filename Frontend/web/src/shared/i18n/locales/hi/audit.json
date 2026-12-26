@@ -138,7 +138,9 @@
     "portal": "ग्राहक के कागज़ात",
     "sign_off": "मंज़ूरियाँ",
     "job_work": "जॉब वर्क",
-    "online_sales": "ऑनलाइन दुकान की बिक्री"
+    "online_sales": "ऑनलाइन दुकान की बिक्री",
+    "late_interest": "देर से भुगतान पर ब्याज",
+    "ewaybill": "ई-वे बिल"
   },
   "entity": {
     "company": "कंपनी",
@@ -219,7 +221,12 @@
     "stock_lot": "बैच या सीरियल नंबर",
     "item": "आइटम",
     "job_order": "जॉब",
-    "online_shop": "ऑनलाइन दुकान"
+    "online_shop": "ऑनलाइन दुकान",
+    "late_interest_term": "देरी के ब्याज की दर",
+    "gst_advance": "एडवांस पर GST",
+    "ewaybill": "ई-वे बिल",
+    "ewaybill_transporter": "ट्रांसपोर्टर",
+    "ewaybill_place": "माल भेजने का पता"
   },
   "action": {
     "auth_login": "साइन इन किया",
@@ -396,7 +403,19 @@
     "job_work_step_undone": "जॉब वर्क का कदम वापस लिया",
     "online_sales_shop_created": "ऑनलाइन दुकान जोड़ी",
     "online_sales_shop_updated": "ऑनलाइन दुकान बदली",
-    "gst_draft_bills_made": "GSTR-2B से ड्राफ़्ट बिल बनाए"
+    "gst_draft_bills_made": "GSTR-2B से ड्राफ़्ट बिल बनाए",
+    "late_interest_term_saved": "देरी के ब्याज की दर सेव हुई",
+    "late_interest_term_removed": "देरी के ब्याज की दर हटाई गई",
+    "gst_advance_recorded": "एडवांस पर GST दर्ज हुआ",
+    "gst_advance_adjusted": "एडवांस इनवॉइस में लगाया गया",
+    "gst_advance_adjustment_undone": "एडवांस का उपयोग वापस लिया गया",
+    "gst_advance_cancelled": "एडवांस पर GST रद्द हुआ",
+    "ewaybill_saved": "ई-वे बिल की जानकारी सेव हुई",
+    "ewaybill_number_saved": "ई-वे बिल नंबर सेव हुआ",
+    "ewaybill_cancelled": "ई-वे बिल रद्द हुआ",
+    "ewaybill_file_made": "ई-वे बिल फ़ाइल डाउनलोड हुई",
+    "ewaybill_transporter_saved": "ट्रांसपोर्टर सेव हुआ",
+    "ewaybill_place_saved": "माल भेजने का पता सेव हुआ"
   },
   "field": {
     "gstin": "GSTIN",

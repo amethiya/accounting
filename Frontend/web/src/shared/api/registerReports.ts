@@ -1,4 +1,10 @@
 import {
+  fundFlowResponse,
+  gstPaymentRegisterResponse,
+  itcRegisterResponse,
+  lateInterestResponse,
+  rcmRegisterResponse,
+  stockSpeedResponse,
   agentSalesResponse,
   agentSummaryResponse,
   customerSummaryResponse,
@@ -16,6 +22,15 @@ import {
   supplierSummaryResponse,
 } from '@books/shared';
 import type {
+  FundFlowResponse,
+  GstPaymentRegisterResponse,
+  ItcRegisterQuery,
+  ItcRegisterResponse,
+  LateInterestQuery,
+  LateInterestResponse,
+  RcmRegisterResponse,
+  StockSpeedQuery,
+  StockSpeedResponse,
   InterestChargesSummaryResponse,
   StatementCategorySummaryQuery,
   StatementCategorySummaryResponse,
@@ -118,3 +133,20 @@ export const getStatementCategorySummary = (p: StatementCategorySummaryParams) =
   get<StatementCategorySummaryResponse>('/reports/statement-category-summary', statementCategorySummaryResponse, p);
 export const getInterestChargesSummary = (p: InterestChargesSummaryParams) =>
   get<InterestChargesSummaryResponse>('/reports/interest-charges-summary', interestChargesSummaryResponse, p);
+
+// ---------------------------------------------------------------- fund flow, late interest, GST registers, stock speed (T-6701 to T-6705)
+
+interface Range {
+  dateFrom: string;
+  dateTo: string;
+}
+export type FundFlowParams = Range & { showZero?: boolean };
+export type LateInterestParams = Lean<LateInterestQuery>;
+export type ItcRegisterParams = Lean<ItcRegisterQuery>;
+export type StockSpeedParams = Lean<StockSpeedQuery>;
+export const getFundFlow = (p: FundFlowParams) => get<FundFlowResponse>('/reports/fund-flow', fundFlowResponse, p);
+export const getLateInterest = (p: LateInterestParams) => get<LateInterestResponse>('/reports/late-payment-interest', lateInterestResponse, p);
+export const getRcmRegister = (p: Range) => get<RcmRegisterResponse>('/reports/rcm-register', rcmRegisterResponse, p);
+export const getItcRegister = (p: ItcRegisterParams) => get<ItcRegisterResponse>('/reports/itc-register', itcRegisterResponse, p);
+export const getGstPaymentRegister = (p: Range) => get<GstPaymentRegisterResponse>('/reports/gst-payment-register', gstPaymentRegisterResponse, p);
+export const getStockSpeed = (p: StockSpeedParams) => get<StockSpeedResponse>('/inventory/reports/speed', stockSpeedResponse, p);

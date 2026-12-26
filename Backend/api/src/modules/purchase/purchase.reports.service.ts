@@ -226,3 +226,6 @@ export async function listBillsForAgeing(
     after = page[page.length - 1]!.id;
   }
 }
+
+/** T-6703: the debit notes that lowered each bill, day by day. */
+export const debitNoteEvents = (ctx: PurchaseReportCtx, asOf: string) => repo.listDebitNoteEvents(ctx.client, ctx.companyId, asOf);

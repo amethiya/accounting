@@ -7,6 +7,7 @@ export * from './InventoryLayout.js';
 export * from './ItemLedgerPage.js';
 export * from './LowStockPage.js';
 export * from './StockPage.js';
+export * from './StockSpeedPage.js';
 export * from './StockValuationPage.js';
 export * from './TransferPage.js';
 export * from './TransfersPage.js';

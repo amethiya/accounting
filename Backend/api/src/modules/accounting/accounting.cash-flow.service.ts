@@ -30,7 +30,20 @@ interface LineGroup {
   userDefined: boolean;
 }
 
+/** T-6701: what the fund flow statement needs beside the statement itself, from the same reading of the books. */
+export interface CashFlowWorking {
+  response: CashFlowResponse;
+  /** Every current asset, current liability and cash ledger, with its signed balances (a debit is positive). */
+  workingCapital: { ledgerId: string; name: string; nature: string; opening: Decimal; closing: Decimal }[];
+  /** Sum of the non-cash counter lines on current assets and liabilities, such as a provision for bad debts (a debit is positive). */
+  counterOnWorkingCapital: Decimal;
+}
+
 export async function cashFlow(ctx: AccountingCtx, query: CashFlowQuery): Promise<CashFlowResponse> {
+  return (await cashFlowWorking(ctx, query)).response;
+}
+
+export async function cashFlowWorking(ctx: AccountingCtx, query: CashFlowQuery): Promise<CashFlowWorking> {
   const { dateFrom, dateTo } = query;
   const issues: Record<string, { code: 'DATE_INVALID' | 'DATE_RANGE_INVALID' }[]> = {};
   if (!isValidIsoDate(dateFrom)) issues.dateFrom = [{ code: 'DATE_INVALID' }];
@@ -147,9 +160,15 @@ export async function cashFlow(ctx: AccountingCtx, query: CashFlowQuery): Promis
   let cashClosing = ZERO;
   const unclassifiedGroups = new Map<string, string>();
   let fixedAssetsMovement = ZERO;
+  const workingCapitalLedgers: CashFlowWorking['workingCapital'] = [];
+  let counterOnWorkingCapital = ZERO;
   for (const l of ledgers) {
     const c = classOf.get(l.id)!;
     const a = ledgerAmounts.get(l.id)!;
+    if (c.bucket === 'cash' || c.bucket === 'operating') {
+      workingCapitalLedgers.push({ ledgerId: l.id, name: l.name, nature: l.nature, opening: a.opening, closing: a.closing });
+      if (c.bucket === 'operating') counterOnWorkingCapital = counterOnWorkingCapital.plus(counterOn.get(l.id) ?? ZERO);
+    }
     if (c.bucket === 'cash') {
       cashOpening = cashOpening.plus(a.opening);
       cashClosing = cashClosing.plus(a.closing);
@@ -231,7 +250,7 @@ export async function cashFlow(ctx: AccountingCtx, query: CashFlowQuery): Promis
     warnings.push({ code: 'REPORTS_CASH_FLOW_NO_NON_CASH_LEDGER', params: {} });
   }
 
-  return {
+  const response: CashFlowResponse = {
     meta: { key: 'cash_flow', generatedAt: new Date().toISOString(), range: { from: dateFrom, to: dateTo }, currency: 'INR', warnings },
     range: { dateFrom, dateTo, fyLabel: fy.label },
     classificationVersion: CASH_FLOW_CLASSIFICATION_VERSION,
@@ -250,6 +269,7 @@ export async function cashFlow(ctx: AccountingCtx, query: CashFlowQuery): Promis
     difference: difference.toFixed(2),
     balanced,
   };
+  return { response, workingCapital: workingCapitalLedgers, counterOnWorkingCapital };
 }
 
 function byName(x: { name: string }, y: { name: string }): number {

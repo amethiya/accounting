@@ -10,8 +10,8 @@ export type ReportGroup = (typeof REPORT_GROUPS)[number];
 /** Keys per group, in catalogue order (D4). */
 export const REPORT_KEYS_BY_GROUP = {
   books: ['day_book', 'cash_book', 'bank_book', 'ledger_statement', 'ledger_balances', 'journal_register'],
-  financial: ['trial_balance', 'profit_and_loss', 'balance_sheet', 'balance_sheet_ca', 'cash_flow'],
-  party: ['party_statement', 'receivables', 'payables', 'due_dates', 'balance_confirmation'],
+  financial: ['trial_balance', 'profit_and_loss', 'balance_sheet', 'balance_sheet_ca', 'cash_flow', 'fund_flow'],
+  party: ['party_statement', 'receivables', 'payables', 'due_dates', 'balance_confirmation', 'late_payment_interest'],
   registers: [
     'sales_register',
     'sales_returns_register',
@@ -27,9 +27,9 @@ export const REPORT_KEYS_BY_GROUP = {
     'expense_register',
     'expense_category_summary',
   ],
-  inventory: ['stock_summary', 'godown_stock', 'stock_movement', 'stock_valuation', 'low_stock'],
+  inventory: ['stock_summary', 'godown_stock', 'stock_movement', 'stock_valuation', 'low_stock', 'stock_speed'],
   banking: ['brs', 'cheque_register', 'statement_category_summary'],
-  tax_filing: ['interest_charges_summary'],
+  tax_filing: ['interest_charges_summary', 'rcm_register', 'itc_register', 'gst_payment_register'],
 } as const satisfies Record<ReportGroup, readonly string[]>;
 
 export const REPORT_KEYS = [

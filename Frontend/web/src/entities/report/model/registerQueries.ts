@@ -7,15 +7,21 @@ import {
   getCustomerSummary,
   getExpenseCategorySummary,
   getExpenseRegister,
+  getFundFlow,
+  getGstPaymentRegister,
   getInterestChargesSummary,
   getItemWisePurchases,
   getItemWiseSales,
+  getItcRegister,
+  getLateInterest,
   getPurchaseRegister,
   getPurchaseReturnsRegister,
   getQuotationRegister,
+  getRcmRegister,
   getSalesRegister,
   getSalesReturnsRegister,
   getStatementCategorySummary,
+  getStockSpeed,
   getSupplierSummary,
   registerReportKeys,
 } from '../../../shared/api/registerReports.js';
@@ -64,3 +70,9 @@ export const useInterestChargesSummary = (p: P<typeof getInterestChargesSummary>
   useRegister('interest-charges-summary', p, getInterestChargesSummary, enabled);
 export const useAgentSummary = (p: P<typeof getAgentSummary>, enabled = true) => useRegister('agent-summary', p, getAgentSummary, enabled);
 export const useAgentSales = (p: P<typeof getAgentSales>, enabled = true) => useRegister('agent-sales', p, getAgentSales, enabled);
+export const useFundFlow = (p: P<typeof getFundFlow>, enabled = true) => useRegister('fund-flow', p, getFundFlow, enabled);
+export const useLateInterest = (p: P<typeof getLateInterest>, enabled = true) => useRegister('late-payment-interest', p, getLateInterest, enabled);
+export const useRcmRegister = (p: P<typeof getRcmRegister>, enabled = true) => useRegister('rcm-register', p, getRcmRegister, enabled);
+export const useItcRegister = (p: P<typeof getItcRegister>, enabled = true) => useRegister('itc-register', p, getItcRegister, enabled);
+export const useGstPaymentRegister = (p: P<typeof getGstPaymentRegister>, enabled = true) => useRegister('gst-payment-register', p, getGstPaymentRegister, enabled);
+export const useStockSpeed = (p: P<typeof getStockSpeed>, enabled = true) => useRegister('stock-speed', p, getStockSpeed, enabled);

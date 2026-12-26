@@ -687,6 +687,13 @@
       "when": 1787483700135,
       "tag": "0135_stock_document_idempotency",
       "breakpoints": true
+    },
+    {
+      "idx": 170,
+      "version": "7",
+      "when": 1787483700170,
+      "tag": "0170_late_interest_terms",
+      "breakpoints": true
     }
   ]
 }

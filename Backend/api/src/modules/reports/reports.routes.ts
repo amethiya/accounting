@@ -36,6 +36,10 @@ import {
   balanceSheetQuery,
   cashFlowQuery,
   cashFlowResponse,
+  fundFlowQuery,
+  fundFlowResponse,
+  lateInterestQuery,
+  lateInterestResponse,
   balanceSheetResponse,
   profitAndLossQuery,
   profitAndLossResponse,
@@ -119,6 +123,17 @@ export const reportsRoutes: FastifyPluginAsyncZod = async (app) => {
     '/reports/cash-flow',
     { config: { requiredPermission: 'reports.view' }, preValidation, schema: { tags, querystring: cashFlowQuery, response: { 200: cashFlowResponse } } },
     controller.makeRunHandler('cash_flow'),
+  );
+  app.get(
+    '/reports/fund-flow',
+    { config: { requiredPermission: 'reports.view' }, preValidation, schema: { tags, querystring: fundFlowQuery, response: { 200: fundFlowResponse } } },
+    controller.makeRunHandler('fund_flow'),
+  );
+  // T-6703: `reports.access.ts` adds the side's own key (sales or purchases).
+  app.get(
+    '/reports/late-payment-interest',
+    { config: { requiredPermission: 'reports.view' }, preValidation, schema: { tags, querystring: lateInterestQuery, response: { 200: lateInterestResponse } } },
+    controller.makeRunHandler('late_payment_interest'),
   );
 
   // T-1706: sales registers. Declared key is the first view key; `reports.access.ts` adds `sales.view`.

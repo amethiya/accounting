@@ -229,6 +229,11 @@ const ItrPackPage = page(loadReports, 'ItrPackPage');
 const ProfitAndLossPage = page(loadReports, 'ProfitAndLossPage');
 const BalanceSheetPage = page(loadReports, 'BalanceSheetPage');
 const CaBalanceSheetPage = page(loadReports, 'CaBalanceSheetPage');
+const FundFlowPage = page(loadReports, 'FundFlowPage');
+const LateInterestPage = page(loadReports, 'LateInterestPage');
+const RcmRegisterPage = page(loadReports, 'RcmRegisterPage');
+const ItcRegisterPage = page(loadReports, 'ItcRegisterPage');
+const GstPaymentRegisterPage = page(loadReports, 'GstPaymentRegisterPage');
 const CashFlowPage = page(loadReports, 'CashFlowPage');
 const AccountingLayout = page(loadAccounting, 'AccountingLayout');
 const AccountingSettingsPage = page(loadAccounting, 'AccountingSettingsPage');
@@ -276,6 +281,7 @@ const BatchesPage = page(loadInventory, 'BatchesPage');
 const GodownsPage = page(loadInventory, 'GodownsPage');
 const InventoryLayout = page(loadInventory, 'InventoryLayout');
 const ItemLedgerPage = page(loadInventory, 'ItemLedgerPage');
+const StockSpeedPage = page(loadInventory, 'StockSpeedPage');
 const LowStockPage = page(loadInventory, 'LowStockPage');
 const StockPage = page(loadInventory, 'StockPage');
 const StockValuationPage = page(loadInventory, 'StockValuationPage');
@@ -997,6 +1003,46 @@ const router = createBrowserRouter([
         ),
       },
       {
+        path: 'reports/fund-flow',
+        element: (
+          <RequirePermission permission="reports.view" allOf={PROFIT_FIGURE_KEYS}>
+            <FundFlowPage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'reports/late-payment-interest',
+        element: (
+          <RequirePermission permission="reports.view">
+            <LateInterestPage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'reports/rcm-register',
+        element: (
+          <RequirePermission permission="reports.view" allOf={['purchase.view']}>
+            <RcmRegisterPage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'reports/itc-register',
+        element: (
+          <RequirePermission permission="reports.view" allOf={['purchase.view']}>
+            <ItcRegisterPage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'reports/gst-payment-register',
+        element: (
+          <RequirePermission permission="reports.view" allOf={['accounting.view']}>
+            <GstPaymentRegisterPage />
+          </RequirePermission>
+        ),
+      },
+      {
         path: 'reports/party-statement',
         element: (
           <RequirePermission permission="reports.view" allOf={PROFIT_FIGURE_KEYS}>
@@ -1537,6 +1583,7 @@ const router = createBrowserRouter([
           { path: 'reports', element: <Navigate to="/inventory/reports/low-stock" replace /> },
           { path: 'reports/valuation', element: <StockValuationPage /> },
           { path: 'reports/low-stock', element: <LowStockPage /> },
+          { path: 'reports/speed', element: <StockSpeedPage /> },
           { path: 'transfers', element: <TransfersPage /> },
           {
             path: 'transfers/new',

@@ -431,3 +431,31 @@ export async function existsLiveMovementInRange(
   );
   return rows.length > 0;
 }
+
+// ===================================================================== T-6702
+
+export interface ItemFlowRow {
+  itemId: string;
+  inward: string;
+  outward: string;
+  lastOutOn: string | null;
+}
+
+/**
+ * What came in and what went out per item between two dates, and the last day anything went out up to `to`. Outward is sales
+ * and challans less what customers returned, plus production use; a transfer moves stock, it does not use it.
+ */
+export async function sumItemFlow(client: PoolClient, companyId: string, from: string, to: string): Promise<ItemFlowRow[]> {
+  const { rows } = await client.query<{ item_id: string; inward: string; outward: string; last_out_on: string | null }>(
+    `SELECT item_id,
+            COALESCE(sum(quantity) FILTER (WHERE movement_date >= $2::date AND kind::text IN ('purchase_in', 'production_in')), 0)::numeric(18,4)::text AS inward,
+            COALESCE(sum(CASE WHEN kind::text = 'sales_return_in' THEN -quantity ELSE quantity END)
+              FILTER (WHERE movement_date >= $2::date AND kind::text IN ('sale_out', 'challan_out', 'production_out', 'sales_return_in')), 0)::numeric(18,4)::text AS outward,
+            max(movement_date) FILTER (WHERE kind::text IN ('sale_out', 'challan_out', 'production_out'))::text AS last_out_on
+       FROM stock_movements
+      WHERE company_id = $1 AND voided_at IS NULL AND movement_date <= $3::date
+      GROUP BY item_id`,
+    [companyId, from, to],
+  );
+  return rows.map((r) => ({ itemId: r.item_id, inward: r.inward, outward: r.outward, lastOutOn: r.last_out_on }));
+}

@@ -215,3 +215,56 @@ export const lowStockResponse = z.object({
   total: z.number().int(),
 });
 export type LowStockResponse = z.infer<typeof lowStockResponse>;
+
+/**
+ * T-6702: how quickly each item goes out. Quantities only. `outward` is what was sold or sent out and not returned, plus
+ * what production used; transfers between godowns and stock corrections are not counted.
+ */
+export const STOCK_SPEEDS = ['fast', 'normal', 'slow', 'not_moving'] as const;
+export const stockSpeed = z.enum(STOCK_SPEEDS);
+export type StockSpeed = z.infer<typeof stockSpeed>;
+
+const daysParam = (fallback: number) => z.coerce.number().int().min(1).max(3650).default(fallback);
+export const stockSpeedQuery = z
+  .object({
+    dateFrom: isoDateString,
+    dateTo: isoDateString,
+    speed: stockSpeed.optional(),
+    search: z.string().trim().min(1).optional(),
+    /** Stock that lasts no longer than this many days is fast. */
+    fastDays: daysParam(30),
+    /** Stock that lasts longer than this many days is slow. */
+    slowDays: daysParam(90),
+  })
+  .refine((q) => q.slowDays >= q.fastDays, { path: ['slowDays'], message: VALIDATION_CODES.TOO_SMALL });
+export type StockSpeedQuery = z.infer<typeof stockSpeedQuery>;
+
+export const stockSpeedRow = z.object({
+  itemId: z.string().uuid(),
+  itemName: z.string(),
+  unit: z.string(),
+  opening: z.string(),
+  inward: z.string(),
+  outward: z.string(),
+  closing: z.string(),
+  /** Average outward a day over the period. */
+  perDay: z.string(),
+  /** Whole days the closing stock lasts at that pace; null when nothing went out. */
+  daysLeft: z.number().int().nullable(),
+  lastOutOn: z.string().nullable(),
+  speed: stockSpeed,
+});
+export type StockSpeedRow = z.infer<typeof stockSpeedRow>;
+
+export const stockSpeedResponse = z.object({
+  meta: reportMeta,
+  dateFrom: isoDateString,
+  dateTo: isoDateString,
+  days: z.number().int(),
+  fastDays: z.number().int(),
+  slowDays: z.number().int(),
+  rows: z.array(stockSpeedRow),
+  counts: z.object({ fast: z.number().int(), normal: z.number().int(), slow: z.number().int(), not_moving: z.number().int() }),
+  total: z.number().int(),
+});
+export type StockSpeedResponse = z.infer<typeof stockSpeedResponse>;

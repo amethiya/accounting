@@ -290,3 +290,6 @@ export async function listInvoicesForAgeing(
     after = page[page.length - 1]!.id;
   }
 }
+
+/** T-6703: the credit notes that lowered each bill, day by day. */
+export const creditNoteEvents = (ctx: SalesReportCtx, asOf: string) => repo.listCreditNoteEvents(ctx.client, ctx.companyId, asOf);

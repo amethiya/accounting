@@ -248,6 +248,30 @@
     "balance_sheet_ca": {
       "title": "Balance sheet (CA format)",
       "description": "The layout ICAI advises for shops and partnerships, with notes and last year beside it."
+    },
+    "fund_flow": {
+      "title": "Fund flow",
+      "description": "Where long-term money came from, where it was used, and the change in working capital."
+    },
+    "late_payment_interest": {
+      "title": "Interest on late payments",
+      "description": "What bills paid after their due date cost at your own yearly rate."
+    },
+    "rcm_register": {
+      "title": "Reverse charge register",
+      "description": "Bills where you pay the GST yourself, and the credit you may take."
+    },
+    "itc_register": {
+      "title": "Input tax credit register",
+      "description": "GST on every purchase and expense: credit taken, not allowed, or given back."
+    },
+    "gst_payment_register": {
+      "title": "GST payment register",
+      "description": "GST worked out each month, what credit covered, what you paid and what is left."
+    },
+    "stock_speed": {
+      "title": "Fast and slow stock",
+      "description": "How quickly each item goes out, and items that do not move."
     }
   },
   "cashBook": {
@@ -1347,5 +1371,144 @@
         "other": "Anything else a reader should know."
       }
     }
+  },
+  "fundFlow": {
+    "col": {
+      "particulars": "Particulars",
+      "amount": "Amount (₹)",
+      "opening": "Opening (₹)",
+      "closing": "Closing (₹)",
+      "change": "Change (₹)"
+    },
+    "line": {
+      "profit": "Net profit for the period",
+      "provisions": "Less: provisions set against current assets",
+      "funds": "Funds from operations",
+      "stock": "Stock"
+    },
+    "operations": {
+      "title": "Funds from operations",
+      "total": "Funds from operations"
+    },
+    "sources": {
+      "title": "Where funds came from",
+      "total": "Total sources"
+    },
+    "applications": {
+      "title": "Where funds were used",
+      "total": "Total uses"
+    },
+    "net": "Sources less uses",
+    "none": "Nothing in this period",
+    "asset": "Current assets",
+    "liability": "Current liabilities",
+    "workingCapital": "Working capital",
+    "workingCapitalHint": "Current assets less current liabilities. The change here equals sources less uses above. A liability shows below zero.",
+    "notBalanced": "This statement does not balance. The difference is {{amount}}. Please tell support."
+  },
+  "gstRegisters": {
+    "total": "Total",
+    "col": {
+      "number": "Number",
+      "date": "Date",
+      "type": "Type",
+      "supplier": "Supplier",
+      "gstin": "GSTIN",
+      "taxable": "Taxable",
+      "igst": "IGST",
+      "cgst": "CGST",
+      "sgst": "SGST",
+      "cess": "Cess",
+      "tax": "Total tax",
+      "credit": "Credit you may take",
+      "taken": "Credit taken",
+      "blocked": "Not allowed",
+      "reversed": "Given back",
+      "entry": "Entry",
+      "reference": "Challan or return",
+      "details": "Details",
+      "creditUsed": "Paid with credit",
+      "due": "To pay in cash",
+      "paid": "Paid",
+      "balance": "Still to pay",
+      "supplierGstin": "GSTIN"
+    },
+    "type": {
+      "purchase_bill": "Purchase bill",
+      "debit_note": "Debit note",
+      "expense": "Expense"
+    },
+    "rcm": {
+      "hint": "You pay this GST to the government instead of the supplier. A debit note shows below zero.",
+      "empty": "No reverse charge bills in this period",
+      "emptyBody": "Tick reverse charge on a purchase or expense line to see it here."
+    },
+    "itc": {
+      "filter": "Credit",
+      "all": "All",
+      "taken": "Credit taken",
+      "not_taken": "Not allowed or given back",
+      "reverse_charge": "Reverse charge",
+      "hint": "Credit as recorded on each bill. What you may claim in a month also depends on GSTR-2B.",
+      "empty": "No bills with GST in this period"
+    },
+    "payments": {
+      "opening": "At the start",
+      "closing": "At the end",
+      "due": "Tax worked out",
+      "paid": "Payment",
+      "hint": "Filled by the monthly GST set-off in GSTR-3B, and cleared by the challan payment you make from there.",
+      "empty": "No GST set-off or payment in this period",
+      "emptyBody": "Open GST, then GSTR-3B, and make the set-off for a month."
+    }
+  },
+  "lateInterest": {
+    "side": "Whose bills",
+    "receivable": "Customers",
+    "payable": "Suppliers",
+    "hint": "Simple interest on the unpaid amount, from the day after the free days end. This is a calculation only: nothing is posted. To charge it, raise a bill, and ask your accountant about GST on it.",
+    "rates": "Interest rates",
+    "ratesHint": "One rate for everyone, and a different one for anyone you choose.",
+    "noRates": "No rate set yet",
+    "setForAll": "Set a rate for everyone",
+    "addOne": {
+      "receivable": "Add a rate for one customer",
+      "payable": "Add a rate for one supplier"
+    },
+    "everyone": {
+      "receivable": "All other customers",
+      "payable": "All other suppliers"
+    },
+    "party": {
+      "receivable": "Customer",
+      "payable": "Supplier"
+    },
+    "appliesTo": "Applies to",
+    "rate": "Interest a year",
+    "rateHint": "For example 18. Use 0 for no interest.",
+    "freeDays": "Free days",
+    "freeDaysHint": "Days after the due date before interest starts.",
+    "formTitle": "Interest rate",
+    "change": "Change",
+    "remove": "Remove",
+    "removeTitle": "Remove this rate?",
+    "removeOne": "{{name}} goes back to the rate for everyone.",
+    "removeAll": "Only parties with their own rate will be charged interest.",
+    "col": {
+      "party": "Party and bill",
+      "dueDate": "Due date",
+      "billAmount": "Bill amount",
+      "unpaid": "Unpaid",
+      "rate": "Rate a year",
+      "days": "Late days",
+      "interest": "Interest"
+    },
+    "stretch": "{{from}} to {{to}}",
+    "total_one": "Total ({{count}} bill)",
+    "total_other": "Total ({{count}} bills)",
+    "empty": "No late bills in this period",
+    "emptyBody": "Every bill was paid in time, or its rate is 0.",
+    "setRateFirst": "Set an interest rate first",
+    "setRateFirstBody": "Type in the yearly rate you charge below. Then this report works out the interest."
   }
 }

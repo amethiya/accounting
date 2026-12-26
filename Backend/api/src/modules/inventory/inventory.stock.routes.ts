@@ -10,6 +10,8 @@ import {
   stockByGodownResponse,
   stockSummaryQuery,
   stockSummaryResponse,
+  stockSpeedQuery,
+  stockSpeedResponse,
   stockValuationQuery,
   stockValuationResponse,
   valuationMethodParams,
@@ -56,6 +58,11 @@ export const inventoryStockRoutes: FastifyPluginAsyncZod = async (app) => {
     '/inventory/reports/low-stock',
     { config: { requiredPermission: 'inventory.view' }, preValidation, schema: { tags, querystring: lowStockQuery, response: { 200: lowStockResponse } } },
     controller.lowStockReport,
+  );
+  app.get(
+    '/inventory/reports/speed',
+    { config: { requiredPermission: 'inventory.view' }, preValidation, schema: { tags, querystring: stockSpeedQuery, response: { 200: stockSpeedResponse } } },
+    controller.speedReport,
   );
   app.get(
     '/inventory/summary',

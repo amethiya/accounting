@@ -30,6 +30,7 @@ export const REPORT_REGISTRY: Partial<Record<ReportKey, ReportRegistryEntry>> = 
   entry('balance_sheet', '/reports/balance-sheet'),
   entry('balance_sheet_ca', '/reports/balance-sheet-ca'),
   entry('cash_flow', '/reports/cash-flow'),
+  entry('fund_flow', '/reports/fund-flow'),
   entry('sales_register', '/reports/sales-register'),
   entry('sales_returns_register', '/reports/sales-returns'),
   entry('item_wise_sales', '/reports/item-wise-sales'),
@@ -46,6 +47,10 @@ export const REPORT_REGISTRY: Partial<Record<ReportKey, ReportRegistryEntry>> = 
   // T-2012 D1: tax-filing support.
   entry('statement_category_summary', '/reports/statement-category-summary'),
   entry('interest_charges_summary', '/reports/interest-charges-summary'),
+  entry('rcm_register', '/reports/rcm-register'),
+  entry('itc_register', '/reports/itc-register'),
+  entry('gst_payment_register', '/reports/gst-payment-register'),
+  entry('late_payment_interest', '/reports/late-payment-interest'),
   entry('party_statement', '/reports/party-statement'),
   entry('balance_confirmation', '/reports/party-statement'),
   // T-1725 D1: payment tracking has its own section (Outstanding), one tab per report.
@@ -58,6 +63,7 @@ export const REPORT_REGISTRY: Partial<Record<ReportKey, ReportRegistryEntry>> = 
   entry('stock_movement', '/inventory/stock', true),
   entry('stock_valuation', '/inventory/reports/valuation', true),
   entry('low_stock', '/inventory/reports/low-stock', true),
+  entry('stock_speed', '/inventory/reports/speed', true),
 ]);
 
 const warned = new Set<string>();

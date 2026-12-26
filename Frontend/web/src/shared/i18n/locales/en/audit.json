@@ -138,7 +138,9 @@
     "portal": "Customer papers",
     "sign_off": "Sign-offs",
     "job_work": "Job work",
-    "online_sales": "Online shop sales"
+    "online_sales": "Online shop sales",
+    "late_interest": "Interest on late payments",
+    "ewaybill": "E-way bills"
   },
   "entity": {
     "company": "Company",
@@ -219,7 +221,12 @@
     "stock_lot": "Batch or serial number",
     "item": "Item",
     "job_order": "Job",
-    "online_shop": "Online shop"
+    "online_shop": "Online shop",
+    "late_interest_term": "Late payment interest rate",
+    "gst_advance": "GST on advance",
+    "ewaybill": "E-way bill",
+    "ewaybill_transporter": "Transporter",
+    "ewaybill_place": "Dispatch address"
   },
   "action": {
     "auth_login": "Signed in",
@@ -396,7 +403,19 @@
     "job_work_step_undone": "Job work step undone",
     "online_sales_shop_created": "Online shop added",
     "online_sales_shop_updated": "Online shop changed",
-    "gst_draft_bills_made": "Draft bills made from GSTR-2B"
+    "gst_draft_bills_made": "Draft bills made from GSTR-2B",
+    "late_interest_term_saved": "Late payment interest rate saved",
+    "late_interest_term_removed": "Late payment interest rate removed",
+    "gst_advance_recorded": "GST on advance recorded",
+    "gst_advance_adjusted": "Advance used against an invoice",
+    "gst_advance_adjustment_undone": "Use of an advance undone",
+    "gst_advance_cancelled": "GST on advance cancelled",
+    "ewaybill_saved": "E-way bill details saved",
+    "ewaybill_number_saved": "E-way bill number saved",
+    "ewaybill_cancelled": "E-way bill cancelled",
+    "ewaybill_file_made": "E-way bill file downloaded",
+    "ewaybill_transporter_saved": "Transporter saved",
+    "ewaybill_place_saved": "Dispatch address saved"
   },
   "field": {
     "gstin": "GSTIN",
