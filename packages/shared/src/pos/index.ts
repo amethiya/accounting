@@ -95,8 +95,11 @@ export const posItemQuery = z.object({ search: z.string().trim().max(100).option
 export type PosItemQuery = z.infer<typeof posItemQuery>;
 export const posItem = z.object({ id: z.string().uuid(), name: z.string(), code: z.string().nullable(), unit: z.string(), rate: z.string(), taxRate: z.string().nullable(), tracking: itemTracking.optional() });
 export type PosItem = z.infer<typeof posItem>;
-/** `exact` is the item whose code was typed or scanned in full. */
-export const posItemList = z.object({ items: z.array(posItem), exact: z.string().uuid().nullable() });
+/**
+ * `exact` is the item whose code or barcode was typed or scanned in full. `quantity` is what that scan stands for, in the
+ * item's own unit: 12 for the barcode of a box, the weight for a label from the scale.
+ */
+export const posItemList = z.object({ items: z.array(posItem), exact: z.string().uuid().nullable(), quantity: z.string().optional() });
 export type PosItemList = z.infer<typeof posItemList>;
 
 // ------------------------------------------------------------------ sales

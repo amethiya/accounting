@@ -19,7 +19,7 @@ const sell = async (lines: object[]) => {
 
 beforeAll(async () => {
   h = await startHarness();
-  c = await h.company(['inventory', 'multi_godown', 'barcodes', 'packing_material', 'second_units']);
+  c = await h.company(['inventory', 'multi_godown', 'barcodes', 'packing_material', 'second_units', 'pos']);
   customer = (await c.ok(c.post('/masters/parties', { name: 'Walk Inn', partyType: 'customer', stateCode: '27' }))).id;
 }, 60_000);
 afterAll(() => h.close());
@@ -50,6 +50,14 @@ describe('barcodes', () => {
     expect(await c.ok(lookup(label('210004207375')))).toMatchObject({ quantity: '1.25' });
     expect((await c.put('/inventory/barcodes/settings', { ...settings, version: saved.version })).status).toBe(409);
     expect((await refusal(c.put('/inventory/barcodes/settings', { ...settings, itemDigits: 6, version: saved.version + 1 }))).fields).toHaveProperty('valueDigits');
+  });
+
+  it('are found at the shop counter too: a box is 24 pieces, a scale label its weight', async () => {
+    const counter = (search: string) => c.ok(c.get(`/pos/items?search=${search}`));
+    expect(await counter('MILK-1')).toMatchObject({ exact: milk, quantity: '1' });
+    expect(await counter('MILK-24')).toMatchObject({ exact: milk, quantity: '24', items: [{ id: milk }] });
+    expect(await counter(label('210004207375'))).toMatchObject({ exact: cheese, quantity: '1.25' });
+    expect(await counter('Milk')).toMatchObject({ exact: null, items: [{ id: milk }] });
   });
 
   it('gives a number to goods that came without one, once', async () => {

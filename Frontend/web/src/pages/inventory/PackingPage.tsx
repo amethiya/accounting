@@ -125,6 +125,7 @@ function Setups({ views }: { views: ReactNode }) {
                 itemType="goods"
                 value={null}
                 aria-label={t('inventory:packing.pickItem')}
+                placeholder={t('inventory:packing.pickItem')}
                 onChange={(item) => {
                   if (!item) return;
                   setPicking(false);

@@ -15,7 +15,7 @@ import { usePermission } from '../../shared/hooks/usePermission.js';
 import { translateApiError, useInventoryTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
 import { formatQuantity, normalizeDecimalInput } from '../../shared/lib/money.js';
-import { Alert, ApiErrorState, BackLink, Checkbox, ConfirmAction, DecimalField, EmptyState, FormField, Input, PlainTable, PrintButton, SectionCard, SegmentedControl, Skeleton, StatusChip, col } from '../../shared/ui/index.js';
+import { Alert, ApiErrorState, BackLink, Checkbox, ConfirmAction, EmptyState, FormField, Input, PlainTable, PrintButton, SectionCard, SegmentedControl, Skeleton, StatusChip, col } from '../../shared/ui/index.js';
 
 const SHOW = ['all', 'left', 'differs'] as const;
 type Show = (typeof SHOW)[number];
@@ -53,7 +53,7 @@ function CountedInput({ line, onSave }: { line: StockCountLineView; onSave: (lin
       data-count-box=""
       className="ml-auto w-28"
     >
-      <DecimalField value={text} onChange={setText} onBlur={commit} maxDp={4} preview={() => null} className="text-right" aria-label={t('inventory:counts.countedOf', { item: line.item.name })} />
+      <Input value={text} onChange={(e) => setText(e.target.value)} onBlur={commit} inputMode="decimal" autoComplete="off" maxLength={16} className="text-right" aria-label={t('inventory:counts.countedOf', { item: line.item.name })} />
     </div>
   );
 }

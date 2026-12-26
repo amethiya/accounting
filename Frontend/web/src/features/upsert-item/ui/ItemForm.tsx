@@ -63,7 +63,6 @@ export function ItemForm({ mode, item, onSaved, onCancel }: ItemFormProps) {
           fields: [
             { name: 'name', type: 'text', label: t('masters:item.field.name.label'), required: true },
             { name: 'code', type: 'text', label: t('masters:item.field.code.label') },
-            { name: 'alias', type: 'text', label: t('masters:item.field.alias.label'), hint: t('masters:item.field.alias.hint'), autoComplete: 'off', validation: { maxLength: 40 } },
             // Through the stock-keeping door only goods exist (T-1207 D7), so there is nothing to choose.
             { name: 'itemType', type: 'segmented', label: t('masters:item.field.itemType.label'), required: true, options: itemTypeOptions(t), show: () => !viaInventory },
             {
@@ -74,39 +73,6 @@ export function ItemForm({ mode, item, onSaved, onCancel }: ItemFormProps) {
               hint: canSuggestUnits ? t('masters:item.field.unit.hintGst') : t('masters:item.field.unit.hint'),
               render: ({ value, onChange }) => <UnitField value={value as string} onChange={onChange} />,
             },
-            {
-              name: 'groupId',
-              type: 'select',
-              label: t('masters:item.field.groupId.label'),
-              hint: t('masters:item.field.groupId.hint'),
-              options: [{ value: '', label: t('masters:item.field.groupId.none') }, ...itemGroupOptions(groups, 'group', item?.groupId)],
-            },
-            {
-              name: 'categoryId',
-              type: 'select',
-              label: t('masters:item.field.categoryId.label'),
-              options: [{ value: '', label: t('masters:item.field.categoryId.none') }, ...itemGroupOptions(groups, 'category', item?.categoryId)],
-            },
-            { name: 'barcode', type: 'text', label: t('masters:item.field.barcode.label'), hint: t('masters:item.field.barcode.hint'), autoComplete: 'off', show: () => barcodesOn || Boolean(item?.barcode), validation: { maxLength: 48 } },
-            { name: 'description', type: 'textarea', label: t('masters:item.field.description.label'), hint: t('masters:item.field.description.hint'), wide: true, validation: { maxLength: 500 } },
-          ],
-        },
-        {
-          title: t('masters:item.form.section.unitsAndOffer'),
-          show: () => unitsOn || offersOn,
-          fields: [
-            {
-              name: 'altUnit',
-              type: 'custom',
-              label: t('masters:item.field.altUnit.label'),
-              hint: t('masters:item.field.altUnit.hint'),
-              show: () => unitsOn,
-              render: ({ value, onChange }) => <UnitField value={value as string} onChange={onChange} />,
-            },
-            { name: 'altUnitFactor', type: 'quantity', label: t('masters:item.field.altUnitFactor.label'), hint: t('masters:item.field.altUnitFactor.hint'), show: () => unitsOn },
-            { name: 'altBarcode', type: 'text', label: t('masters:item.field.altBarcode.label'), hint: t('masters:item.field.altBarcode.hint'), autoComplete: 'off', show: (v) => unitsOn && barcodesOn && v.altUnit !== '', validation: { maxLength: 48 } },
-            { name: 'schemeBuyQuantity', type: 'quantity', label: t('masters:item.field.schemeBuyQuantity.label'), hint: t('masters:item.field.schemeBuyQuantity.hint'), show: () => offersOn },
-            { name: 'schemeFreeQuantity', type: 'quantity', label: t('masters:item.field.schemeFreeQuantity.label'), show: () => offersOn },
           ],
         },
         {
@@ -152,6 +118,45 @@ export function ItemForm({ mode, item, onSaved, onCancel }: ItemFormProps) {
               hint: t('masters:item.field.tracksExpiry.hint'),
               show: (v) => keepsBatches && v.itemType === 'goods' && v.tracking !== 'none',
             },
+          ],
+        },
+        {
+          title: t('masters:item.form.section.grouping'),
+          fields: [
+            { name: 'alias', type: 'text', label: t('masters:item.field.alias.label'), hint: t('masters:item.field.alias.hint'), autoComplete: 'off', validation: { maxLength: 40 } },
+            {
+              name: 'groupId',
+              type: 'select',
+              label: t('masters:item.field.groupId.label'),
+              hint: t('masters:item.field.groupId.hint'),
+              options: [{ value: '', label: t('masters:item.field.groupId.none') }, ...itemGroupOptions(groups, 'group', item?.groupId)],
+            },
+            {
+              name: 'categoryId',
+              type: 'select',
+              label: t('masters:item.field.categoryId.label'),
+              options: [{ value: '', label: t('masters:item.field.categoryId.none') }, ...itemGroupOptions(groups, 'category', item?.categoryId)],
+            },
+            { name: 'barcode', type: 'text', label: t('masters:item.field.barcode.label'), hint: t('masters:item.field.barcode.hint'), autoComplete: 'off', show: () => barcodesOn || Boolean(item?.barcode), validation: { maxLength: 48 } },
+            { name: 'description', type: 'textarea', label: t('masters:item.field.description.label'), hint: t('masters:item.field.description.hint'), wide: true, validation: { maxLength: 500 } },
+          ],
+        },
+        {
+          title: t('masters:item.form.section.unitsAndOffer'),
+          show: () => unitsOn || offersOn,
+          fields: [
+            {
+              name: 'altUnit',
+              type: 'custom',
+              label: t('masters:item.field.altUnit.label'),
+              hint: t('masters:item.field.altUnit.hint'),
+              show: () => unitsOn,
+              render: ({ value, onChange }) => <UnitField value={value as string} onChange={onChange} />,
+            },
+            { name: 'altUnitFactor', type: 'quantity', label: t('masters:item.field.altUnitFactor.label'), hint: t('masters:item.field.altUnitFactor.hint'), show: () => unitsOn },
+            { name: 'altBarcode', type: 'text', label: t('masters:item.field.altBarcode.label'), hint: t('masters:item.field.altBarcode.hint'), autoComplete: 'off', show: (v) => unitsOn && barcodesOn && v.altUnit !== '', validation: { maxLength: 48 } },
+            { name: 'schemeBuyQuantity', type: 'quantity', label: t('masters:item.field.schemeBuyQuantity.label'), hint: t('masters:item.field.schemeBuyQuantity.hint'), show: () => offersOn },
+            { name: 'schemeFreeQuantity', type: 'quantity', label: t('masters:item.field.schemeFreeQuantity.label'), show: () => offersOn },
           ],
         },
       ]}

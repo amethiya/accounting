@@ -228,15 +228,17 @@ export function BarcodesPage() {
   const scale = list.filters.view === 'scale';
   return (
     <div className="flex flex-col gap-4">
-      <SegmentedControl
-        aria-label={t('inventory:nav.barcodes')}
-        options={[
-          { value: 'labels', label: t('inventory:barcodes.view.labels') },
-          { value: 'scale', label: t('inventory:barcodes.view.scale') },
-        ]}
-        value={scale ? 'scale' : 'labels'}
-        onValueChange={(v) => list.setFilter('view', v === 'scale' ? 'scale' : null)}
-      />
+      <div className="self-start">
+        <SegmentedControl
+          aria-label={t('inventory:nav.barcodes')}
+          options={[
+            { value: 'labels', label: t('inventory:barcodes.view.labels') },
+            { value: 'scale', label: t('inventory:barcodes.view.scale') },
+          ]}
+          value={scale ? 'scale' : 'labels'}
+          onValueChange={(v) => list.setFilter('view', v === 'scale' ? 'scale' : null)}
+        />
+      </div>
       {scale ? <ScaleLabelSettings /> : <PrintLabels />}
     </div>
   );
