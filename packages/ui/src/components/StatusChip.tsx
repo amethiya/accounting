@@ -9,7 +9,7 @@ export type StatusChipTone = 'neutral' | 'info' | 'success' | 'warning' | 'dange
 export type StatusChipSize = 'sm' | 'md';
 
 const TONE_CLASSES: Record<StatusChipTone, string> = {
-  neutral: 'bg-surface-muted text-text-muted',
+  neutral: 'bg-border text-text-muted',
   info: 'bg-info-subtle text-info',
   success: 'bg-success-subtle text-success',
   warning: 'bg-warning-subtle text-warning',
@@ -28,7 +28,7 @@ export const STATUS_ICONS: Record<StatusChipTone, LucideIcon> = {
 };
 
 const SIZE_CLASSES: Record<StatusChipSize, string> = {
-  sm: 'gap-1 px-2 py-0.5 text-xs',
+  sm: 'gap-1 px-2.5 py-0.5 text-sm',
   md: 'gap-1.5 px-2.5 py-1 text-sm',
 };
 

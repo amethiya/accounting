@@ -59,19 +59,20 @@ describe('theme-mode store', () => {
     expect(document.documentElement.style.colorScheme).toBe('dark');
   });
 
-  it('a corrupt stored value rehydrates the store as "system"', async () => {
+  it('a corrupt stored value rehydrates the store as "light"', async () => {
     window.localStorage.setItem(THEME_MODE_STORAGE_KEY, 'not-a-real-mode');
     stubMatchMedia();
     const { useThemeModeStore } = await import('./theme-mode.store.js');
 
-    expect(useThemeModeStore.getState().preference).toBe('system');
+    expect(useThemeModeStore.getState().preference).toBe('light');
   });
 
   it('attaches the matchMedia listener only while the preference is "system"', async () => {
+    window.localStorage.setItem(THEME_MODE_STORAGE_KEY, 'system');
     const mql = stubMatchMedia();
     const { useThemeModeStore } = await import('./theme-mode.store.js');
 
-    // No stored preference -> defaults to 'system' -> listener attached at import time.
+    // Attached at import time, because the stored preference is 'system'.
     expect(mql.addEventListener).toHaveBeenCalledTimes(1);
     expect(mql.removeEventListener).toHaveBeenCalledTimes(0);
 
@@ -88,6 +89,7 @@ describe('theme-mode store', () => {
   });
 
   it('reacts live to an OS preference change while "system" is selected', async () => {
+    window.localStorage.setItem(THEME_MODE_STORAGE_KEY, 'system');
     const mql = stubMatchMedia();
     const { useThemeModeStore } = await import('./theme-mode.store.js');
 
@@ -100,6 +102,7 @@ describe('theme-mode store', () => {
   });
 
   it('stops reacting to OS changes once switched away from "system"', async () => {
+    window.localStorage.setItem(THEME_MODE_STORAGE_KEY, 'system');
     const mql = stubMatchMedia();
     const { useThemeModeStore } = await import('./theme-mode.store.js');
 

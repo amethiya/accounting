@@ -34,12 +34,12 @@ export interface StatCardTrend {
 /** What the figure means: money in (`success`), waiting (`info`), needs a look (`warning`), late (`danger`). */
 export type StatCardTone = 'primary' | 'info' | 'success' | 'warning' | 'danger';
 
-const TONE: Record<StatCardTone, { card: string; ink: string }> = {
-  primary: { card: 'bg-primary-subtle', ink: 'text-primary' },
-  info: { card: 'bg-info-subtle', ink: 'text-info' },
-  success: { card: 'bg-success-subtle', ink: 'text-success' },
-  warning: { card: 'bg-warning-subtle', ink: 'text-warning' },
-  danger: { card: 'bg-danger-subtle', ink: 'text-danger' },
+const TONE: Record<StatCardTone, { card: string; ink: string; tile: string }> = {
+  primary: { card: 'bg-primary-subtle', ink: 'text-primary', tile: 'bg-primary text-primary-foreground' },
+  info: { card: 'bg-info-subtle', ink: 'text-info', tile: 'bg-info text-info-foreground' },
+  success: { card: 'bg-success-subtle', ink: 'text-success', tile: 'bg-success text-success-foreground' },
+  warning: { card: 'bg-warning-subtle', ink: 'text-warning', tile: 'bg-warning text-warning-foreground' },
+  danger: { card: 'bg-danger-subtle', ink: 'text-danger', tile: 'bg-danger text-danger-foreground' },
 };
 
 /** The tone of a card that names none: the same sign has the same colour on every screen. */
@@ -85,11 +85,11 @@ const TREND_TONE: Record<StatCardTrend['tone'], string> = {
 const TREND_ICON = { up: ArrowUpRight, down: ArrowDownRight, flat: ArrowRight } as const;
 
 const CARD =
-  'rounded-lg p-4 text-left';
+  'rounded-lg px-3.5 py-3 text-left';
 const INTERACTIVE =
   'transition-shadow motion-safe:hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background';
 
-/** A KPI tile: label, large tabular figure, optional trend, status badge and footer. */
+/** A KPI tile: a solid icon, the label and the figure on one line; trend, description and footer below when given. */
 export function StatCard({
   label,
   value,
@@ -112,36 +112,40 @@ export function StatCard({
   const named = tone ?? ICON_TONE.get(Icon) ?? 'primary';
   // Nothing late is not an alarm: a zero keeps the calm colour.
   const calm = (value === 0 || value === '0') && (named === 'danger' || named === 'warning');
-  const { card, ink } = TONE[calm ? 'primary' : named];
+  const { card, ink, tile } = TONE[calm ? 'primary' : named];
   const body = (
-    <div className="flex h-full items-start gap-3">
-      <span aria-hidden="true" className={cn('flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-surface', ink)}>
-        <Icon className="h-5 w-5" />
-      </span>
-      <div className="flex min-w-0 flex-1 flex-col gap-1">
-        <div className="flex flex-wrap items-center gap-x-2">
-          <span className={cn('text-sm font-medium', ink)}>{label}</span>
+    <>
+      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+        <span aria-hidden="true" className={cn('flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-md', tile)}>
+          <Icon className="h-4 w-4" />
+        </span>
+        <span className="flex min-w-0 flex-1 basis-20 flex-wrap items-center gap-x-2">
+          <span className={cn('text-base font-medium', ink)}>{label}</span>
           {status ? (
             <Badge variant="neutral" className="whitespace-nowrap">
               {status}
             </Badge>
           ) : null}
-        </div>
+        </span>
         {loading ? (
-          <Skeleton className="h-8 w-28" />
+          <Skeleton className="ml-auto h-6 w-20" />
         ) : (
-          <p className={cn('break-words text-2xl font-semibold tabular-nums', ink)}>{value}</p>
+          <p className={cn('ml-auto min-w-0 break-words text-right text-lg font-bold tabular-nums', ink)}>{value}</p>
         )}
-        {trend && TrendIcon && !loading ? (
-          <p className={cn('flex items-center gap-1 text-sm font-medium', TREND_TONE[trend.tone])}>
-            <TrendIcon aria-hidden="true" className="h-4 w-4 shrink-0" />
-            {trend.label}
-          </p>
-        ) : null}
-        {description ? <p className="text-sm text-text-muted">{description}</p> : null}
-        {footer ? <div className="border-t border-border pt-2 text-sm text-text-muted">{footer}</div> : null}
       </div>
-    </div>
+      {(trend && !loading) || description || footer ? (
+        <div className="mt-1.5 flex flex-col gap-1">
+          {trend && TrendIcon && !loading ? (
+            <p className={cn('flex items-center gap-1 text-sm font-medium', TREND_TONE[trend.tone])}>
+              <TrendIcon aria-hidden="true" className="h-4 w-4 shrink-0" />
+              {trend.label}
+            </p>
+          ) : null}
+          {description ? <p className="text-sm text-text-muted">{description}</p> : null}
+          {footer ? <div className="border-t border-border pt-2 text-sm text-text-muted">{footer}</div> : null}
+        </div>
+      ) : null}
+    </>
   );
 
   if (href) {

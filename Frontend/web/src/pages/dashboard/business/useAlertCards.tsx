@@ -52,7 +52,8 @@ export function useAlertCards(visibleLeaves: ReadonlySet<NavLeafId>): AlertCards
         label={t('attention.overdueReceivables.label')}
         icon={HandCoins}
         count={a.count}
-        value={<span className="text-danger">{formatMoney(a.amount)}</span>}
+        tone="danger"
+        value={formatMoney(a.amount)}
         hint={t('attention.overdueReceivables.hint', { count: a.count })}
         to={receivablesTo}
       />,
@@ -66,7 +67,8 @@ export function useAlertCards(visibleLeaves: ReadonlySet<NavLeafId>): AlertCards
         label={t('attention.overduePayables.label')}
         icon={Wallet}
         count={a.count}
-        value={<span className="text-danger">{formatMoney(a.amount)}</span>}
+        tone="danger"
+        value={formatMoney(a.amount)}
         hint={t('attention.overduePayables.hint', { count: a.count })}
         to={payablesTo}
       />,

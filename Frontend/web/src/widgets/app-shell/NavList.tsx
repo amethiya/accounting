@@ -177,7 +177,7 @@ interface LeafLinkProps {
 }
 type NavSectionIcon = VisibleNavSection['icon'];
 
-/** One 36px row. The active row carries `sidebarActive`, `aria-current="page"` and a 2px `primary` indicator on the left. */
+/** One 36px row. The active row carries `sidebarActive`, `aria-current="page"`. */
 function LeafLink({ leaf, label, active, iconFallback, nested = false, tabbable = true, onNavigate }: LeafLinkProps) {
   const Icon = leaf.icon ?? iconFallback;
   const link = useRef<HTMLAnchorElement>(null);
@@ -195,14 +195,13 @@ function LeafLink({ leaf, label, active, iconFallback, nested = false, tabbable 
       tabIndex={tabbable ? undefined : -1}
       onClick={onNavigate}
       className={cn(
-        'relative flex h-9 items-center gap-3 rounded-md pr-3 text-sm font-medium text-sidebar-foreground transition-colors',
+        'relative flex h-9 items-center gap-3 rounded-md pr-3 text-base font-medium text-sidebar-foreground transition-colors',
         nested ? 'pl-10' : 'pl-3',
         'hover:bg-sidebar-hover',
         FOCUS_RING,
-        active && 'bg-sidebar-active text-sidebar-active-foreground',
+        active && 'bg-sidebar-active font-semibold text-sidebar-active-foreground',
       )}
     >
-      {active ? <span aria-hidden="true" className="absolute inset-y-1.5 left-0 w-0.5 rounded-full bg-primary" /> : null}
       {!nested && Icon ? <Icon className="h-[18px] w-[18px] shrink-0" aria-hidden="true" /> : null}
       <span className="truncate">{label}</span>
       <LeafBadge leaf={leaf} />
@@ -225,7 +224,6 @@ function RailLink({ leaf, label, active, iconFallback }: Omit<LeafLinkProps, 'ne
           active && 'bg-sidebar-active text-sidebar-active-foreground',
         )}
       >
-        {active ? <span aria-hidden="true" className="absolute inset-y-2 left-0 w-0.5 rounded-full bg-primary" /> : null}
         {Icon ? <Icon className="h-[18px] w-[18px]" aria-hidden="true" /> : null}
         {leaf.badge ? (
           <span className="sr-only">
@@ -285,7 +283,6 @@ function RailFlyout({ section, activeLeafId, label, leafLabel }: { section: Visi
             hasActive && 'bg-sidebar-active text-sidebar-active-foreground',
           )}
         >
-          {hasActive ? <span aria-hidden="true" className="absolute inset-y-2 left-0 w-0.5 rounded-full bg-primary" /> : null}
           <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
         </button>
       </PopoverTrigger>
@@ -301,7 +298,7 @@ function RailFlyout({ section, activeLeafId, label, leafLabel }: { section: Visi
           if (hoverOpened.current) event.preventDefault();
         }}
       >
-        <p className="px-2 pb-1 pt-1.5 text-xs font-medium uppercase tracking-wide text-sidebar-muted">{label}</p>
+        <p className="px-2 pb-1 pt-1.5 text-sm font-semibold text-sidebar-muted">{label}</p>
         <ul className="flex flex-col gap-0.5">
           {section.items.map((leaf) => (
             <li key={leaf.id}>
@@ -314,7 +311,7 @@ function RailFlyout({ section, activeLeafId, label, leafLabel }: { section: Visi
   );
 }
 
-/** An expandable group: header button (chevron, uppercase muted label) over an animated list of leaves. */
+/** An expandable group: header button (icon, label, chevron) over an animated list of leaves. */
 function NavGroup({
   section,
   label,
@@ -342,14 +339,14 @@ function NavGroup({
         aria-controls={panelId}
         onClick={onToggle}
         className={cn(
-          'flex h-9 w-full items-center gap-3 rounded-md px-3 text-xs font-medium uppercase tracking-wide text-sidebar-muted transition-colors hover:bg-sidebar-hover hover:text-sidebar-foreground',
+          'flex h-9 w-full items-center gap-3 rounded-md px-3 text-base font-medium text-sidebar-foreground transition-colors hover:bg-sidebar-hover',
           FOCUS_RING,
         )}
       >
         <Icon className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
         <span className="truncate">{label}</span>
         <ChevronDown
-          className={cn('ml-auto h-4 w-4 shrink-0 transition-transform', expanded ? 'rotate-0' : '-rotate-90')}
+          className={cn('ml-auto h-4 w-4 shrink-0 text-sidebar-muted transition-transform', expanded ? 'rotate-0' : '-rotate-90')}
           aria-hidden="true"
         />
       </button>

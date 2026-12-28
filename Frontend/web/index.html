@@ -10,7 +10,7 @@
     <script>
       // Pre-paint theme-mode bootstrap (T-0311 D1). Runs before the module script,
       // synchronously, so `data-theme` is set before first paint — this is what
-      // prevents a white flash when the OS is in dark mode. No colour values here on
+      // prevents a white flash for someone who chose the dark look. No colour values here on
       // purpose: only `color-scheme` (a browser-native hint, not a hex) can affect the
       // canvas before any CSS has loaded. Wrapped in try/catch because a private-mode
       // or storage-disabled browser must still render, just without a saved
@@ -23,7 +23,7 @@
           var stored = window.localStorage.getItem('booksERP.web.themeMode');
           if (stored === 'light' || stored === 'dark') {
             mode = stored;
-          } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          } else if (stored === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
             mode = 'dark';
           }
         } catch (e) {

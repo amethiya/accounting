@@ -10,8 +10,7 @@
         var mode = 'light';
         try {
           var stored = localStorage.getItem('site.theme');
-          if (stored === 'light' || stored === 'dark') mode = stored;
-          else if (matchMedia('(prefers-color-scheme: dark)').matches) mode = 'dark';
+          if (stored === 'dark') mode = stored;
         } catch (e) {
           // Storage unavailable: stay light.
         }

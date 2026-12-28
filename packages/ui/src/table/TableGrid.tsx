@@ -166,7 +166,14 @@ function GridRow<T>({ row, selection, selectionConfig, onRowClick, rowActions, r
         </TableCell>
       ) : null}
       {row.getVisibleCells().map((cell, index) => (
-        <TableCell key={cell.id} kind={cell.column.columnDef.meta?.kind} align={cell.column.columnDef.meta?.align} sticky={stickyAt(index)}>
+        <TableCell
+          key={cell.id}
+          kind={cell.column.columnDef.meta?.kind}
+          align={cell.column.columnDef.meta?.align}
+          sticky={stickyAt(index)}
+          // A row that opens something shows it: its name has the look of a link.
+          className={onRowClick && index === 0 && (cell.column.columnDef.meta?.kind ?? 'text') === 'text' ? 'font-semibold text-primary [&_.text-text]:text-primary' : undefined}
+        >
           {flexRender(cell.column.columnDef.cell, cell.getContext())}
         </TableCell>
       ))}

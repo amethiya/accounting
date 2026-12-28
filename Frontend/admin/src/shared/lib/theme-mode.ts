@@ -21,16 +21,17 @@ export const THEME_MODE_STORAGE_KEY = 'booksERP.admin.themeMode';
 const preferenceSchema = z.enum(['light', 'dark', 'system']);
 
 /** Read the stored preference. Absent, corrupt, or hand-edited storage all collapse
- * to `'system'` — never a thrown error. */
+ * to `'light'`, the look the app ships with — never a thrown error. Dark, or following
+ * the computer (`'system'`), is something a person chooses in the profile menu. */
 export function readPreference(): ThemeModePreference {
   let raw: string | null;
   try {
     raw = window.localStorage.getItem(THEME_MODE_STORAGE_KEY);
   } catch {
-    return 'system';
+    return 'light';
   }
   const parsed = preferenceSchema.safeParse(raw);
-  return parsed.success ? parsed.data : 'system';
+  return parsed.success ? parsed.data : 'light';
 }
 
 /** Persist a preference. Never throws — a storage failure (private mode, quota) just

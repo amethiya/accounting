@@ -1866,3 +1866,6 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-6904 · The payment code is a picture made by the server — the same code as on the printed invoice, and no new part in the app.
 - T-6904 · A WhatsApp reminder opens the person's own WhatsApp with the text ready — nothing goes out without them pressing send.
 - Sample data on a server · Records are entered through the app's own requests, and the password is typed on the server — the books balance like real ones, and this public repository holds no password.
+- T-7001 · Light is the default everywhere, and only a person's own choice turns dark on — the PO picked a light design, and following the computer hid it.
+- T-7001 · The phone app is always light — it has no switch for it, and its look should match the portals.
+- T-7001 · Descriptions stay under the figure on the compact number cards — the pick has none, but here they say which period or what is counted.

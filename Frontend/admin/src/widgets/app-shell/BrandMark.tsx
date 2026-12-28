@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 import { useTheme } from '../../shared/hooks/useTheme.js';
 import { useAppTranslation } from '../../shared/i18n/index.js';
+import { logoOnInkClass } from '../../shared/lib/brand-logo.js';
 import { Badge, cn } from '../../shared/ui/index.js';
 
 export interface BrandMarkProps {
@@ -31,7 +32,7 @@ export function BrandMark({ logoOnly = false, nameClassName, onInk = false, clas
         <img
           src={brand.logo}
           alt={t('topbar.logoAlt')}
-          className={cn('h-8 w-8 shrink-0', onInk && 'rounded-md bg-surface p-1')}
+          className={cn('h-8 w-8 shrink-0', onInk && logoOnInkClass(brand.logo))}
           onError={() => setLogoFailed(true)}
         />
       )}

@@ -83,8 +83,8 @@ export function PapersByMonth({ months, onSend }: { months: PortalSummaryView['m
       bodyClassName="overflow-x-auto p-0"
     >
       <table className="w-full min-w-[36rem] text-sm">
-        <thead>
-          <tr className="border-b border-border text-left text-text-muted">
+        <thead className="bg-header text-header-foreground">
+          <tr className="text-left">
             <th scope="col" className="px-4 py-2 font-medium">
               {t('column.month')}
             </th>

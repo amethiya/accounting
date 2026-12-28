@@ -79,7 +79,7 @@ export function HeaderSearch({ currentFeature }: HeaderSearchProps) {
         aria-label={t('trigger.label')}
         aria-haspopup="dialog"
         className={cn(
-          'flex h-9 min-w-0 items-center gap-2 rounded-md border border-border bg-surface-muted px-2.5 text-sm text-text-muted transition-colors hover:border-border-strong hover:text-text',
+          'flex h-9 min-w-0 items-center gap-2 rounded-full border border-border-strong bg-surface px-3 text-sm text-text-muted transition-colors hover:border-primary hover:text-text',
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
           'md:w-64 lg:w-72',
         )}
