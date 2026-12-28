@@ -14,7 +14,6 @@ on:
 
 permissions:
   contents: read
-  id-token: write # signs in to AWS without a stored key
 
 # One deploy at a time. A newer merge waits for the one that is running.
 concurrency:
@@ -39,7 +38,8 @@ jobs:
       - uses: aws-actions/configure-aws-credentials@v6
         id: aws
         with:
-          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           aws-region: ${{ vars.AWS_REGION }}
       - uses: docker/setup-buildx-action@v4
       - uses: docker/login-action@v4
@@ -69,7 +69,8 @@ jobs:
     steps:
       - uses: aws-actions/configure-aws-credentials@v6
         with:
-          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           aws-region: ${{ vars.AWS_REGION }}
       - name: Deploy on the server
         env:
