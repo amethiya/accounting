@@ -34,8 +34,8 @@ const envSchema = z.object({
   FILE_STORAGE_PATH: z.string().min(1, 'FILE_STORAGE_PATH is required'),
   PARSER_SERVICE_URL: z.string().url('PARSER_SERVICE_URL must be a valid URL'),
   DEFAULT_BRAND: z.string().min(1, 'DEFAULT_BRAND is required'),
-  /** Global per-IP request limit per minute (@fastify/rate-limit). */
-  RATE_LIMIT_MAX: z.coerce.number().int().min(1).default(100),
+  /** Global per-IP request limit per minute (@fastify/rate-limit). One page load of the portal makes 30 to 70 requests, and an office shares one address, so 100 locked accountants out; 3000 is what docker-compose.prod.yml already sets. */
+  RATE_LIMIT_MAX: z.coerce.number().int().min(1).default(3000),
   /** The addresses of the reverse proxy in front of the API (IP, CIDR, or `uniquelocal` for a private network). With it the rate limit and the audit log see the visitor's address, not the proxy's. Unset when browsers call the API directly: they could then make up their own address. */
   TRUST_PROXY: z.string().trim().min(1).optional(),
   /** T-0703: how long an invitation link stays valid. 168 hours = 7 days (Q-USR-01 A). */

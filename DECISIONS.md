@@ -1869,3 +1869,6 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-7001 · Light is the default everywhere, and only a person's own choice turns dark on — the PO picked a light design, and following the computer hid it.
 - T-7001 · The phone app is always light — it has no switch for it, and its look should match the portals.
 - T-7001 · Descriptions stay under the figure on the compact number cards — the pick has none, but here they say which period or what is counted.
+- Accountant test fixes · A 429 while the app checks the open company keeps that company, like a network failure — the server was busy, it did not refuse access.
+- Accountant test fixes · RATE_LIMIT_MAX defaults to 3000 a minute, the value docker-compose.prod.yml already sets — one page load makes 30 to 70 requests and an office shares one address, so 100 locked accountants out.
+- Accountant test fixes · Sample GSTINs already written are corrected on the next run only where the database allows it; posted sample invoices keep the old one — posted documents are never edited, and sample data is no reason to switch that guard off.

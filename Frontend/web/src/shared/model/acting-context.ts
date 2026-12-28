@@ -54,7 +54,9 @@ export async function syncActingContext(): Promise<void> {
     } catch (error) {
       if (useSessionStore.getState().sessionEpoch !== epoch) return;
       const state = useSessionStore.getState();
-      if (error instanceof ApiError && (error.status === 0 || error.status >= 500)) {
+      // A busy server (429) says nothing about the context either: treat it like a network failure, never as a refusal,
+      // or a rate-limited reload would drop the client the accountant had open.
+      if (error instanceof ApiError && (error.status === 0 || error.status === 429 || error.status >= 500)) {
         state.setContextStatus('ready');
         return;
       }

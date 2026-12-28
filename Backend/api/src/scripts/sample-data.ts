@@ -1,3 +1,4 @@
+import { gstinCheckChar } from '@books/shared';
 import type { FastifyInstance } from 'fastify';
 import { randomUUID } from 'node:crypto';
 import pg from 'pg';
@@ -62,7 +63,8 @@ class Client {
 }
 
 const money = (value: number): string => value.toFixed(2);
-const gstinOf = (state: string, pan: string): string => `${state}${pan}1Z5`;
+/** A GSTIN whose last character is the real check digit, so the GST screens accept it. */
+const gstinOf = (state: string, pan: string): string => `${state}${pan}1Z${gstinCheckChar(`${state}${pan}1Z`) ?? ''}`;
 const today = (): string => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
 
 function addDays(date: string, days: number): string {
@@ -282,6 +284,64 @@ async function ensureRole(pool: pg.Pool, userId: string, slug: string, scopeType
   );
 }
 
+/**
+ * Runs before 2026-12-28 wrote every sample GSTIN with a made-up last character `5`, which the GST screens rightly refuse.
+ * Each GSTIN is built from a sample PAN, so the old value can only be sample data: put the right check digit everywhere it was
+ * written, posted documents included, so GSTR-1 can be exported.
+ */
+async function repairGstins(pool: pg.Pool): Promise<void> {
+  const pairs = new Map<string, string>();
+  for (const spec of SAMPLE_COMPANIES) {
+    for (const p of [spec, ...spec.suppliers, ...spec.customers]) {
+      if (!p.pan) continue;
+      const old = `${p.state}${p.pan}1Z5`;
+      const right = gstinOf(p.state, p.pan);
+      if (old !== right) pairs.set(old, right);
+    }
+  }
+  if (pairs.size === 0) return;
+  const { rows: columns } = await pool.query<{ table_name: string; column_name: string; has_status: boolean }>(
+    `SELECT c.table_name, c.column_name,
+            EXISTS (SELECT 1 FROM information_schema.columns s WHERE s.table_schema = 'public' AND s.table_name = c.table_name AND s.column_name = 'status') AS has_status
+     FROM information_schema.columns c
+     JOIN information_schema.tables t ON t.table_schema = c.table_schema AND t.table_name = c.table_name AND t.table_type = 'BASE TABLE'
+     WHERE c.table_schema = 'public' AND c.column_name ILIKE '%gstin%' AND c.data_type IN ('text', 'character varying')`,
+  );
+  const olds = [...pairs.keys()];
+  const rights = olds.map((old) => pairs.get(old)!);
+  let changed = 0;
+  // One connection for the whole transaction: the pool would drop its connection, and the transaction, at the first error.
+  const db = await pool.connect();
+  await db.query('BEGIN');
+  try {
+    for (const { table_name: table, column_name: column, has_status: hasStatus } of columns) {
+      const update = (onlyDrafts: boolean) =>
+        db.query(
+          `UPDATE public.${pg.escapeIdentifier(table)} AS t SET ${pg.escapeIdentifier(column)} = m.right_value
+           FROM unnest($1::text[], $2::text[]) AS m(old_value, right_value)
+           WHERE t.${pg.escapeIdentifier(column)} = m.old_value${onlyDrafts ? " AND t.status::text = 'draft'" : ''}`,
+          [olds, rights],
+        );
+      // Posted documents are guarded by the database and are never edited: only their drafts are corrected.
+      await db.query('SAVEPOINT gstin');
+      try {
+        changed += (await update(false)).rowCount ?? 0;
+      } catch (error) {
+        await db.query('ROLLBACK TO SAVEPOINT gstin');
+        if (!hasStatus) throw error;
+        changed += (await update(true)).rowCount ?? 0;
+      }
+    }
+    await db.query('COMMIT');
+  } catch (error) {
+    await db.query('ROLLBACK');
+    throw error;
+  } finally {
+    db.release();
+  }
+  if (changed > 0) console.warn(`Corrected ${changed} GSTINs of the sample companies. Documents posted before keep the old one.`);
+}
+
 async function main(): Promise<void> {
   const [, name, domain] = /^([^@\s]+)@([^@\s]+\.[^@\s]+)$/.exec(process.argv[2]?.trim().toLowerCase() ?? '') ?? [];
   const password = process.env['SAMPLE_PASSWORD'];
@@ -329,6 +389,8 @@ async function main(): Promise<void> {
     console.warn(`${spec.name}: ${await fillCompany(client, companyId, spec, index + 1)} records.`);
     companyIds.push(companyId);
   }
+
+  await repairGstins(owner);
 
   // The customer gets a login the way an accountant gives one, and then the chosen password.
   if (!(await one(owner, 'SELECT id FROM users WHERE lower(email) = $1', [emails.customer]))) {
