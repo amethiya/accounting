@@ -91,7 +91,7 @@ export function PapersByMonth({ months, onSend }: { months: PortalSummaryView['m
             {PORTAL_UPLOAD_KINDS.map((kind) => (
               <th key={kind} scope="col" className="px-2 py-2 text-center font-medium">
                 <span className="inline-flex items-center gap-1.5">
-                  <PaperKindIcon kind={kind} />
+                  <PaperKindIcon kind={kind} className="h-4 w-4 shrink-0" />
                   {t(`kind.${kind}`)}
                 </span>
               </th>
