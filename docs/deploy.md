@@ -10,26 +10,32 @@ Changes to documents, browser tests and the phone app alone do not start a relea
 
 ### 1. Make everything in AWS
 
-1. Sign in to AWS and pick your region at the top right, for example **Asia Pacific (Mumbai)**.
+1. Sign in to AWS. The region at the top right should be the one your account was given, for example **Asia Pacific (Mumbai)**. An account from the new sign-up cannot use another.
 2. Open **CloudFormation > Create stack > With new resources**, choose **Upload a template file** and upload `deploy/aws.yml`.
 3. Stack name: `vitta`. Fill in your email and leave the rest.
-4. On the last page tick **I acknowledge that AWS CloudFormation might create IAM resources**, then **Submit**.
+4. On the last page tick **I acknowledge that AWS CloudFormation might create IAM resources with custom names**, then **Submit**.
 5. Wait for `CREATE_COMPLETE`, then open the **Outputs** tab.
 
-This makes the server with a fixed address, its firewall, storage for the images, and a role that lets GitHub deploy.
+This makes the server with a fixed address, its firewall, storage for the images, and a user, `vitta-github`, that may only deploy.
 
-### 2. Copy the six Outputs into GitHub
+### 2. Make the key GitHub signs in with
 
-In the repository: **Settings > Secrets and variables > Actions**. Each line in Outputs says which name it belongs to.
+Open **IAM > Users > vitta-github > Security credentials > Create access key**. Choose **Application running outside AWS**, then create it. AWS shows the secret once, so keep the page open until both parts are in GitHub.
+
+### 3. Copy the values into GitHub
+
+In the repository: **Settings > Secrets and variables > Actions**. Each line in the stack's Outputs says which name it belongs to.
 
 | Tab | Names |
 |---|---|
-| Secrets | `AWS_ROLE_ARN`, `EC2_INSTANCE_ID` |
+| Secrets | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `EC2_INSTANCE_ID` |
 | Variables | `VITE_SITE_URL`, `VITE_WEB_APP_URL`, `VITE_ADMIN_URL`, and last `AWS_REGION`, which switches releases on |
 
-There is no AWS key to add. GitHub signs in with a pass that expires within the hour, and AWS accepts it only from this repository's `develop` branch.
+The key can store images and run commands on this one server, nothing else in AWS. That still means full control of the server, so keep it only in GitHub's secrets. If it leaks, or once in a while, make a second key on the same page, change both secrets, then delete the old one.
 
-### 3. Release and sign in
+GitHub could sign in without a stored key, but AWS accounts from the new sign-up (`settings.aws.com`) [block that](https://docs.aws.amazon.com/accounts/latest/reference/scps-and-rcps-for-projects.html) on the free and the paid plan.
+
+### 4. Release and sign in
 
 Merge a pull request into `develop` and watch **Actions > Deploy**. The three addresses are the same ones you copied from Outputs.
 

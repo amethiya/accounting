@@ -14,18 +14,10 @@ Parameters:
     # AWS's free account plan refuses every size but the first two (and some too small for Vitta).
     AllowedValues: [m7i-flex.large, c7i-flex.large, t3.large, t3.xlarge]
     Description: Server size. The first two work on a free AWS account. m7i-flex.large has 8 GB of memory, c7i-flex.large 4 GB.
-  GitHubAlreadyConnected:
-    Type: String
-    Default: 'no'
-    AllowedValues: ['no', 'yes']
-    Description: Say yes only if IAM > Identity providers already lists token.actions.githubusercontent.com.
   UbuntuImage:
     Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
     Default: /aws/service/canonical/ubuntu/server/24.04/stable/current/amd64/hvm/ebs-gp3/ami-id
     Description: Leave as it is.
-
-Conditions:
-  ConnectGitHub: !Equals [!Ref GitHubAlreadyConnected, 'no']
 
 Resources:
   # --- The server --------------------------------------------------------------
@@ -71,7 +63,7 @@ Resources:
   Server:
     Type: AWS::EC2::Instance
     # Made after whatever AWS might refuse, so a failed setup leaves no protected server running up a bill.
-    DependsOn: GitHubRole
+    DependsOn: GitHubUser
     DeletionPolicy: RetainExceptOnCreate
     UpdateReplacePolicy: Retain
     Properties:
@@ -158,37 +150,19 @@ Resources:
         LifecyclePolicyText: '{"rules": [{"rulePriority": 1, "action": {"type": "expire"}, "selection": {"tagStatus": "any", "countType": "imageCountMoreThan", "countNumber": 10}}]}'
 
   # --- What GitHub may do ----------------------------------------------------------
-  GitHubConnection:
-    Type: AWS::IAM::OIDCProvider
-    Condition: ConnectGitHub
+  # GitHub signs in as this user with an access key. AWS accounts from the new sign-up (settings.aws.com)
+  # refuse the way without a stored key: their fixed policy denies iam:*Provider*.
+  # The key is made by hand, so that its secret never shows up in this stack.
+  GitHubUser:
+    Type: AWS::IAM::User
     Properties:
-      Url: https://token.actions.githubusercontent.com
-      ClientIdList: [sts.amazonaws.com]
-
-  GitHubRole:
-    Type: AWS::IAM::Role
-    Properties:
-      AssumeRolePolicyDocument:
-        Version: '2012-10-17'
-        Statement:
-          - Effect: Allow
-            Principal:
-              Federated: !If
-                - ConnectGitHub
-                - !Ref GitHubConnection
-                - !Sub arn:${AWS::Partition}:iam::${AWS::AccountId}:oidc-provider/token.actions.githubusercontent.com
-            Action: sts:AssumeRoleWithWebIdentity
-            Condition:
-              StringEquals:
-                token.actions.githubusercontent.com:aud: sts.amazonaws.com
-                # Only this repository's develop branch. The numbers are GitHub's ids for the owner and the repository.
-                token.actions.githubusercontent.com:sub: repo:amethiya@42060830/accounting@1504026439:ref:refs/heads/develop
+      UserName: vitta-github
 
   GitHubPermissions:
     Type: AWS::IAM::Policy
     Properties:
       PolicyName: deploy
-      Roles: [!Ref GitHubRole]
+      Users: [!Ref GitHubUser]
       PolicyDocument:
         Version: '2012-10-17'
         Statement:
@@ -220,9 +194,6 @@ Resources:
             Resource: '*'
 
 Outputs:
-  AWSROLEARN:
-    Description: GitHub secret AWS_ROLE_ARN
-    Value: !GetAtt GitHubRole.Arn
   EC2INSTANCEID:
     Description: GitHub secret EC2_INSTANCE_ID
     Value: !Ref Server
