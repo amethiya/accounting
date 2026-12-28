@@ -55,6 +55,28 @@ Keep `BACKUP_KEY` somewhere safe outside AWS: without it no backup can be opened
 - When the credit or the six months run out, AWS closes the account, and deletes everything 90 days later unless you upgrade. Do not keep real books there on the free plan.
 - If the stack fails, open its **Events** tab and read the first red line. Delete the failed stack before trying again.
 
+## Sample companies and test sign-ins
+
+To let someone try the app, add three made-up companies (electricals, food, furniture) with about nine months of purchases, sales, stock, payments and expenses, and one test sign-in for each portal. The server must be on. Open **EC2 > Instances > vitta > Connect > Session Manager > Connect** and run, with your own email address:
+
+```bash
+sudo sh /opt/accounting/deploy/sample-data.sh name@example.com
+```
+
+Type a password when it asks. After about two minutes it lists the three sign-ins:
+
+| Portal | Email |
+|---|---|
+| Admin | `name@example.com` |
+| Accountant | `name.accountant@example.com` |
+| Customer | `name.customer@example.com` |
+
+They are separate because signing in on a second computer or browser ends the first sign-in of the same email. The first admin from the setup keeps working.
+
+Run the same command again to set another password, or if it was cut off: it adds only what is missing. An email that is already used in the app for something else is refused. A company that was cut off halfway leaves the accountant's list and is started over.
+
+The admin sign-in can see and change everything on the server. Use a strong password, and never write one in this repository, which is public. Before real customers use the app, deactivate the three test people: the admin in the admin portal, the other two in the accountant portal.
+
 ## Before real customers use it
 
 Without a domain name the app runs on plain HTTP, so passwords travel unprotected. Point three names at the server's address, set them in `/opt/accounting/.env` as shown in `docs/docker.md`, change the three `VITE_` variables in GitHub to match, and release again.

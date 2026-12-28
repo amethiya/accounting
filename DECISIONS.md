@@ -1865,3 +1865,4 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-6902 · No prices or sign-up on the phone for customers — the app stores ask for a share of what is sold inside an app.
 - T-6904 · The payment code is a picture made by the server — the same code as on the printed invoice, and no new part in the app.
 - T-6904 · A WhatsApp reminder opens the person's own WhatsApp with the text ready — nothing goes out without them pressing send.
+- Sample data on a server · Records are entered through the app's own requests, and the password is typed on the server — the books balance like real ones, and this public repository holds no password.

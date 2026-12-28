@@ -29,7 +29,7 @@ To look around with sample companies, on your own computer only:
 docker compose -f docker-compose.prod.yml --env-file .env.docker run --rm migrate node --import tsx src/db/seeds/index.ts
 ```
 
-**Never do that on a server.** The sample logins all share a password that is printed in the public README.
+**Never do that on a server.** The sample logins all share a password that is printed in the public README. For a server there is `deploy/sample-data.sh`, see [deploy.md](deploy.md#sample-companies-and-test-sign-ins).
 
 ## On the server
 
