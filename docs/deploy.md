@@ -52,6 +52,9 @@ Keep `BACKUP_KEY` somewhere safe outside AWS: without it no backup can be opened
 - AWS's free plan refuses most server sizes. Keep the default, `m7i-flex.large` (8 GB of memory). `c7i-flex.large` is a little cheaper but has 4 GB.
 - Left on all the time, everything costs about $82 a month in Mumbai (prices of December 2026), so a $100 credit lasts about five weeks.
 - To make it last, stop the server when nobody is testing: **EC2 > Instances > vitta > Instance state > Stop**. The address, the data and the settings stay, and the app comes back by itself after **Start**. Stopped, it costs about $8 a month. A release fails while the server is stopped.
+- To do that by the clock, upload `deploy/hours.yml` in CloudFormation as a second stack named `vitta-hours`, and choose the server, the hours (India time) and the days. It never touches the first stack. To change the hours, update `vitta-hours`; to end the timer, delete it. A server started by hand is still switched off at the stop hour.
+- On 4 hours a day, $100 lasts nearly 6 months from Monday to Friday, or nearly 5 months with weekends. AWS adds $20 for each task done from **Explore AWS** on its home page, such as setting up a cost budget.
+- After a merge while the server is off, the release fails at `deploy`. Once the server is on, open the newest run and choose **Re-run jobs > Re-run failed jobs**. Do not merge in the last 15 minutes before the stop hour.
 - When the credit or the six months run out, AWS closes the account, and deletes everything 90 days later unless you upgrade. Do not keep real books there on the free plan.
 - If the stack fails, open its **Events** tab and read the first red line. Delete the failed stack before trying again.
 

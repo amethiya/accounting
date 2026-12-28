@@ -1,0 +1,75 @@
+# Switches the Vitta server on and off by the clock, so a free AWS credit lasts longer. How to use it: docs/deploy.md
+# Its own small stack, separate from deploy/aws.yml: this one is safe to update or delete at any time.
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Starts and stops the Vitta server at set hours
+
+Parameters:
+  Server:
+    Type: AWS::EC2::Instance::Id
+    Description: Choose the server named vitta.
+  StartHour:
+    Type: Number
+    Default: 18
+    MinValue: 0
+    MaxValue: 23
+    Description: Hour to switch on, India time, 0 to 23. 18 is 6 PM.
+  StopHour:
+    Type: Number
+    Default: 22
+    MinValue: 0
+    MaxValue: 23
+    Description: Hour to switch off, India time, later on the same day. 22 is 10 PM.
+  StartDays:
+    Type: String
+    Default: Monday to Friday
+    AllowedValues: [Monday to Friday, Every day]
+    Description: Days on which the server is switched on.
+
+Conditions:
+  EveryDay: !Equals [!Ref StartDays, Every day]
+
+Resources:
+  ClockRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: { Service: scheduler.amazonaws.com }
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: start-and-stop
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: [ec2:StartInstances, ec2:StopInstances]
+                Resource: !Sub arn:${AWS::Partition}:ec2:${AWS::Region}:${AWS::AccountId}:instance/${Server}
+
+  SwitchOn:
+    Type: AWS::Scheduler::Schedule
+    Properties:
+      Description: Switch the Vitta server on
+      ScheduleExpression: !Sub
+        - cron(0 ${StartHour} ? * ${Days} *)
+        - Days: !If [EveryDay, '*', MON-FRI]
+      ScheduleExpressionTimezone: Asia/Kolkata
+      FlexibleTimeWindow: { Mode: 'OFF' }
+      Target:
+        Arn: !Sub arn:${AWS::Partition}:scheduler:::aws-sdk:ec2:startInstances
+        RoleArn: !GetAtt ClockRole.Arn
+        Input: !Sub '{"InstanceIds": ["${Server}"]}'
+
+  # Every day, also at weekends: it catches a server that someone switched on by hand and forgot.
+  SwitchOff:
+    Type: AWS::Scheduler::Schedule
+    Properties:
+      Description: Switch the Vitta server off
+      ScheduleExpression: !Sub cron(0 ${StopHour} ? * * *)
+      ScheduleExpressionTimezone: Asia/Kolkata
+      FlexibleTimeWindow: { Mode: 'OFF' }
+      Target:
+        Arn: !Sub arn:${AWS::Partition}:scheduler:::aws-sdk:ec2:stopInstances
+        RoleArn: !GetAtt ClockRole.Arn
+        Input: !Sub '{"InstanceIds": ["${Server}"]}'
