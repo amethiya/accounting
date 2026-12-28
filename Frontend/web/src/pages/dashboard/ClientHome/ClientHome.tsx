@@ -58,10 +58,7 @@ export function ClientHome({ home }: { home: ClientHomeView }) {
       ) : null}
       <ClientKpiStrip />
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-        <div className="lg:col-span-4">
-          <AccountantCard firmName={model.firmName} reviewPolicy={home.context.reviewPolicy} />
-        </div>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:col-span-8">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:col-span-12">
           <StatCard tone="warning"
             label={t('client.stats.needsYou.label')}
             icon={ListChecks}
@@ -85,10 +82,13 @@ export function ClientHome({ home }: { home: ClientHomeView }) {
             {...linkProps(hasSubmissions ? POSTED_HREF : undefined)}
           />
         </div>
-        <div className="lg:col-span-7">
+        <div className="lg:col-span-4">
+          <AccountantCard firmName={model.firmName} reviewPolicy={home.context.reviewPolicy} />
+        </div>
+        <div className="lg:col-span-8">
           <NeedsYouList items={model.items} showSubmissions={hasSubmissions} showRequests={hasRequests} />
         </div>
-        <div className="lg:col-span-5">
+        <div className="lg:col-span-12">
           <ActivityFeed items={home.activity} />
         </div>
         {canViewUsers ? (

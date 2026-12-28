@@ -48,24 +48,25 @@ const LIGHT: Partial<Record<ColorToken, Shade>> = {
   sidebarBorder: [0.356, 0.049],
 };
 
+// A near-grey page, clearly lighter cards, and the light look's own sidebar, so the three never run together.
 const DARK: Partial<Record<ColorToken, Shade>> = {
-  background: [0.194, 0.02],
-  surface: [0.23, 0.024],
-  surfaceMuted: [0.27, 0.028],
-  surfaceElevated: [0.289, 0.03],
-  border: [0.326, 0.031],
-  borderStrong: [0.597, 0.031],
-  text: [0.944, 0.011],
-  textMuted: [0.777, 0.024],
-  textSubtle: [0.693, 0.028],
+  background: [0.175, 0.004],
+  surface: [0.235, 0.006],
+  surfaceMuted: [0.278, 0.008],
+  surfaceElevated: [0.298, 0.009],
+  border: [0.35, 0.01],
+  borderStrong: [0.61, 0.014],
+  text: [0.944, 0.005],
+  textMuted: [0.785, 0.01],
+  textSubtle: [0.705, 0.012],
   primaryForeground: [0.245, 0.044],
-  primarySubtle: [0.317, 0.047],
-  sidebar: [0.18, 0.019],
+  primarySubtle: [0.33, 0.052],
+  sidebar: [0.276, 0.042],
   sidebarForeground: [0.946, 0.012],
-  sidebarMuted: [0.722, 0.034],
-  sidebarHover: [0.247, 0.028],
-  sidebarActive: [0.324, 0.045],
-  sidebarBorder: [0.277, 0.029],
+  sidebarMuted: [0.759, 0.031],
+  sidebarHover: [0.333, 0.05],
+  sidebarActive: [0.385, 0.055],
+  sidebarBorder: [0.356, 0.049],
 };
 
 /** The chroma the tables above were tuned for: a greyer brand colour gives greyer neutrals. */

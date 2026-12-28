@@ -5,25 +5,28 @@ import { Link } from 'react-router-dom';
 
 import { useAppTranslation } from '../../../shared/i18n/index.js';
 import { StatCard } from '../../../shared/ui/index.js';
+import type { StatCardTone } from '../../../shared/ui/index.js';
 
 interface AlertCardProps {
   label: string;
   icon: LucideIcon;
-  /** `null` count means nothing to do: the card shows "All clear" in success text (still a link). */
+  /** `null` count means nothing to do: the card shows "All clear" in the success tone (still a link). */
   count: number;
   value: ReactNode;
   hint: string;
   to: string | null;
+  tone?: StatCardTone;
 }
 
-export function AlertCard({ label, icon, count, value, hint, to }: AlertCardProps) {
+export function AlertCard({ label, icon, count, value, hint, to, tone }: AlertCardProps) {
   const { t } = useAppTranslation('dashboard');
   return (
     <StatCard
       label={label}
       icon={icon}
       description={count === 0 ? t('attention.allClearHint') : hint}
-      value={count === 0 ? <span className="text-xl text-success">{t('attention.allClear')}</span> : value}
+      value={count === 0 ? t('attention.allClear') : value}
+      tone={count === 0 ? 'success' : tone}
       {...(to ? { href: to, linkComponent: Link } : {})}
     />
   );

@@ -19,6 +19,6 @@ describe('StatusBadge', () => {
 
   it('shows Inactive in neutral tone', () => {
     renderWithText(<StatusBadge status="inactive" />);
-    expect(screen.getByText('Inactive')).toHaveClass('bg-surface-muted', 'text-text-muted');
+    expect(screen.getByText('Inactive')).toHaveClass('bg-border', 'text-text-muted');
   });
 });

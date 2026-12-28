@@ -10,7 +10,11 @@ import { assertBrand } from '../src/brand.js';
 import { THEME_COLORS, withThemeColor } from '../src/palette.js';
 
 const root = fileURLToPath(new URL('../../../', import.meta.url));
-const BRAND_FILES = ['Frontend/web/src/app/theme/brands/default.json', 'Frontend/admin/src/app/theme/brands/default.json'];
+const BRAND_FILES = [
+  'Frontend/web/src/app/theme/brands/default.json',
+  'Frontend/admin/src/app/theme/brands/default.json',
+  'Frontend/mobile/src/shared/brand/default.json',
+];
 const PHONE_FILE = 'Frontend/mobile/app.json';
 
 const asked = process.argv[2] ?? '';

@@ -180,7 +180,7 @@ export default function RootLayout() {
   return (
     <QueryClientProvider client={queryClient}>
       <SafeAreaProvider>
-        <StatusBar style="auto" />
+        <StatusBar style="dark" />
         <BrandSync />
         <FreshOnMove />
         <OutboxRunner />

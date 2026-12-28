@@ -4,8 +4,9 @@ import type { ReactNode } from 'react';
 
 import { useBrandMeta, useTheme } from '../../shared/hooks/useTheme.js';
 import { useAppTranslation } from '../../shared/i18n/index.js';
+import { logoOnInkClass } from '../../shared/lib/brand-logo.js';
 import { supportLinks } from '../../shared/lib/brandSupport.js';
-import { PoweredBy } from '../../shared/ui/index.js';
+import { PoweredBy, cn } from '../../shared/ui/index.js';
 
 // The language picker pulls in the Radix select (~30 kB); it is a footer control, so it loads after the card (T-4219 AC1).
 const LanguageSelect = lazy(() =>
@@ -43,7 +44,7 @@ export function AuthLayout({ children, compactHeading, footer }: AuthLayoutProps
     <img
       src={brand.logo}
       alt={t('auth:logoAlt')}
-      className="h-10 w-10 shrink-0 rounded-md bg-surface p-1"
+      className={cn('h-10 w-10 shrink-0', logoOnInkClass(brand.logo))}
       onError={() => setLogoFailed(true)}
     />
   );

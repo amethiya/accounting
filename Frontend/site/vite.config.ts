@@ -13,6 +13,7 @@ export default defineConfig(({ isSsrBuild }) => ({
       // One brand file names the product everywhere. The API's seed reads the same folder (seed-brands.ts), so a rename
       // or a new palette is one edit there and this site follows on its next build.
       '@brands': at('../web/src/app/theme/brands'),
+      '@brand-assets': at('../web/public/brands/default'),
     },
   },
   esbuild: { legalComments: 'eof' },

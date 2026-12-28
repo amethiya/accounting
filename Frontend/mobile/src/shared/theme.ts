@@ -1,5 +1,4 @@
 import type { Brand } from '@books/theme/core';
-import { useColorScheme } from 'react-native';
 
 import { shippedBrand, useBrand } from './brand/store';
 
@@ -10,8 +9,7 @@ export const radius = Number.parseInt(shippedBrand.radius, 10) || 8;
 /** Android's recommended smallest touch target. */
 export const TOUCH = 48;
 
-export function useTheme(): { colors: Colors; dark: boolean } {
-  const dark = useColorScheme() === 'dark';
-  const brand = useBrand((s) => s.brand);
-  return { colors: dark ? brand.darkColors : brand.colors, dark };
+/** Always the light look, whatever the phone is set to: it is the look the product ships with, and the app has no switch for it. */
+export function useTheme(): { colors: Colors } {
+  return { colors: useBrand((s) => s.brand).colors };
 }

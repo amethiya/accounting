@@ -9,7 +9,7 @@ export type BadgeTone = 'neutral' | 'success' | 'warning' | 'danger' | 'info';
 export type BadgeVariant = BadgeTone;
 
 const TONE_CLASSES: Record<BadgeTone, string> = {
-  neutral: 'bg-surface-muted text-text-muted',
+  neutral: 'bg-border text-text-muted',
   success: 'bg-success-subtle text-success',
   warning: 'bg-warning-subtle text-warning',
   danger: 'bg-danger-subtle text-danger',
@@ -25,7 +25,7 @@ export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(
     <span
       ref={ref}
       className={cn(
-        'inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium',
+        'inline-flex items-center rounded-full px-2.5 py-0.5 text-sm font-semibold',
         TONE_CLASSES[variant],
         className,
       )}

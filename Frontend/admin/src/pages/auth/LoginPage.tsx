@@ -6,10 +6,11 @@ import { CredentialsForm, ScopeChooser, useLoginFlow } from '../../features/logi
 import { LanguageSelect } from '../../features/switch-language/index.js';
 import { useBrandMeta, useTheme } from '../../shared/hooks/useTheme.js';
 import { useAppTranslation } from '../../shared/i18n/index.js';
+import { logoOnInkClass } from '../../shared/lib/brand-logo.js';
 import { supportLinks } from '../../shared/lib/brandSupport.js';
 import { useSessionStore } from '../../shared/model/session.store.js';
 import type { SignOutReasonKey } from '../../shared/model/session.store.js';
-import { Alert, Card, CardContent, CardDescription, CardHeader, CardTitle, PoweredBy } from '../../shared/ui/index.js';
+import { Alert, Card, CardContent, CardDescription, CardHeader, CardTitle, PoweredBy, cn } from '../../shared/ui/index.js';
 
 interface LoginLocationState {
   reason?: SignOutReasonKey | null;
@@ -47,7 +48,7 @@ export function LoginPage() {
     <img
       src={brand.logo}
       alt={t('auth:logoAlt')}
-      className="h-10 w-10 shrink-0 rounded-md bg-surface p-1"
+      className={cn('h-10 w-10 shrink-0', logoOnInkClass(brand.logo))}
       onError={() => setLogoFailed(true)}
     />
   );

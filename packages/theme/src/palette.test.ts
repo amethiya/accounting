@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { fixtureBrand } from './__fixtures__/fixtureBrand.js';
-import { contrastViolations } from './contrast.js';
+import { contrastRatio, contrastViolations } from './contrast.js';
 import { THEME_COLORS, withThemeColor } from './palette.js';
 
 const HEX = /^#[0-9A-F]{6}$/;
@@ -32,6 +32,13 @@ describe('withThemeColor', () => {
     }
     for (const status of STATUS) expect(next.colors[status]).toBe(fixtureBrand.colors[status]);
     expect(fixtureBrand).toEqual(before);
+  });
+
+  it('keeps the dark page, cards and sidebar apart', () => {
+    const { darkColors: dark } = withThemeColor(fixtureBrand, '#0B6B4F');
+    const light = (token: 'background' | 'surface' | 'sidebar') => contrastRatio(dark[token], '#000000');
+    expect(light('surface') / light('background')).toBeGreaterThan(1.1);
+    expect(light('sidebar') / light('background')).toBeGreaterThan(1.25);
   });
 
   it('gives the same result however many colours were tried before', () => {

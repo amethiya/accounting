@@ -6,7 +6,7 @@ Source of truth for values: the brand JSON files (`Frontend/web/src/app/theme/br
 
 ## 1. Visual direction
 
-**Evergreen ledger** (picked by the PO on 2026-12-23, `docs/tickets/T-5401-new-look.md`). A deep green sidebar, a light neutral canvas (`background`) carrying white cards (`surface`), one confident green used for the title band, table heads, the open tab and the main button, and generous whitespace around dense, perfectly aligned number columns. Dark mode is a coloured dark (deep navy-grey), not monochrome black and white; dark `primary` is a light tint of the brand hue.
+**Evergreen ledger** (picked by the PO on 2026-12-23, `docs/tickets/T-5401-new-look.md`). A deep green sidebar, a light neutral canvas (`background`) carrying white cards (`surface`), one confident green used for the title band, table heads, the open tab and the main button, and generous whitespace around dense, perfectly aligned number columns. **The light look is the default in every portal, whatever the computer or phone is set to** (T-7001). Dark is something a person chooses in the profile menu: a near-grey page, clearly lighter cards and the light look's own green sidebar, so the three never run together; dark `primary` is a light tint of the brand hue.
 
 Three adjectives: **calm, precise, trustworthy.** A user who handles money all day should feel the screen is quiet, that every figure lines up, and that nothing is decorative.
 
@@ -18,6 +18,8 @@ What we avoid:
 - More than one primary action per view.
 
 Everything is white-label: a partner changes the look by editing one brand JSON file. No component ever contains a colour, a font name or a brand name.
+
+Reference: the PO's picks, option by option, on https://claude.ai/artifact/E1FWcGZYkUDw7qfT7uDzfo (1A 2A 3H 4L 5F 6E 7E 8D 9A 10A 11B 12A 13E 14B 15A).
 
 ## 2. Colour tokens
 
@@ -73,7 +75,7 @@ Four derived colours come from the brand's own (`generateCssVars.ts`), so a part
 
 ## 3. Typography
 
-Font: Inter Variable, self-hosted (`@fontsource-variable/inter`, no CDN). The brand `fontFamily` is `'Inter Variable', Inter, system-ui, sans-serif`, still a brand knob. Plain Inter: no stylistic sets are turned on.
+Font: Figtree Variable, self-hosted (no CDN). The brand `fontFamily` is `'Figtree Variable', Figtree, system-ui, sans-serif`, still a brand knob.
 
 Scale (`packages/theme/src/tokens/base.ts`, structural, not brand):
 
@@ -113,7 +115,7 @@ Number rules:
 ## 6. Data tables
 
 - Header: `sm`, semibold, sentence case, `header-foreground` on `header`, sticky. Never uppercase. Every table is built from `packages/ui/src/table` (its README shows how), so lists, reports and previews look the same.
-- Row height 36px compact, 44px comfortable (density by mode, Q-UI-02 A). List rows are striped (`surface`, `background`). Row hover `surfaceMuted`; selected row `primarySubtle`.
+- Row height 36px compact, 44px comfortable (density by mode, Q-UI-02 A). List rows are striped (`surface`, `surfaceMuted`). Row hover and selected row `primarySubtle`. The first cell of a row that opens something is `primary`, like a link.
 - Sticky header always; sticky first column when the table is wider than its container.
 - Money columns right aligned, `tabular-nums`, grouped Indian style (lakh, crore) by `formatMoney`, Latin digits. Balances use `formatDrCr` (Dr/Cr suffix). Signed amounts carry a leading minus in `danger` tone.
 - Empty cell is an em dash "—". A real zero is "0.00" (Q-UX-08 A).
@@ -174,7 +176,7 @@ Left: the company dropdown, then "Find anything" (records, pages and actions). R
 
 ### Figures at the top
 
-`StatCard` is tinted with an icon tile. The tone says what the figure means (`success` money in, `info` waiting, `warning` needs a look, `danger` late); a zero that is good news falls back to the calm tone by itself.
+`StatCard` is a tinted, compact card (pick 4L): a solid icon tile, the label and the figure on one line, and any trend or description below. The tone says what the figure means (`success` money in, `info` waiting, `warning` needs a look, `danger` late); a zero that is good news falls back to the calm tone by itself.
 
 ### Choosing several
 

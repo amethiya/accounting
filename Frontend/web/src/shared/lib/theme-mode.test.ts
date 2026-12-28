@@ -48,8 +48,10 @@ describe('theme-mode — storage', () => {
     window.localStorage.clear();
   });
 
-  it('readPreference returns "system" with nothing stored', () => {
-    expect(readPreference()).toBe('system');
+  it('readPreference returns "light" with nothing stored, even on a computer set to dark', () => {
+    stubMatchMedia(true);
+    expect(readPreference()).toBe('light');
+    expect(resolveMode(readPreference())).toBe('light');
   });
 
   it('writePreference persists under THEME_MODE_STORAGE_KEY, and readPreference reads it back', () => {
@@ -58,9 +60,9 @@ describe('theme-mode — storage', () => {
     expect(readPreference()).toBe('dark');
   });
 
-  it('a corrupt stored value becomes "system" rather than throwing', () => {
+  it('a corrupt stored value becomes "light" rather than throwing', () => {
     window.localStorage.setItem(THEME_MODE_STORAGE_KEY, 'not-a-real-mode');
-    expect(readPreference()).toBe('system');
+    expect(readPreference()).toBe('light');
   });
 
   it('writePreference never throws even when localStorage.setItem fails (private mode, quota)', () => {
@@ -75,7 +77,7 @@ describe('theme-mode — storage', () => {
     const spy = vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
       throw new Error('storage disabled');
     });
-    expect(readPreference()).toBe('system');
+    expect(readPreference()).toBe('light');
     spy.mockRestore();
   });
 });

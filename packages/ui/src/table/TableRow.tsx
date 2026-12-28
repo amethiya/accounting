@@ -32,7 +32,7 @@ export function TableRow({ onOpen, selected, tone, className, ...props }: TableR
       {...(onOpen ? { tabIndex: 0, onClick: onOpen, onKeyDown: (event) => openOnKey(event, onOpen) } : {})}
       className={cn(
         sizes.row,
-        selected ? TONES.primary : tone ? TONES[tone] : 'bg-surface even:bg-background hover:bg-surface-muted',
+        selected ? TONES.primary : tone ? TONES[tone] : 'bg-surface even:bg-surface-muted hover:bg-primary-subtle',
         onOpen && 'cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring',
         className,
       )}

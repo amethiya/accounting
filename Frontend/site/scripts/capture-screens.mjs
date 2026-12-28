@@ -56,7 +56,8 @@ await Promise.all(
     await page.keyboard.press('Enter');
     await page.waitForURL((url) => !url.pathname.includes('login'));
     for (const [mode, name, path] of ['light', 'dark'].flatMap((m) => Object.entries(pages).map(([n, p]) => [m, n, p]))) {
-      await page.emulateMedia({ colorScheme: mode, reducedMotion: 'reduce' });
+      // The app opens light unless the person chose otherwise.
+      await page.evaluate((m) => localStorage.setItem('booksERP.web.themeMode', m), mode);
       await page.goto(APP + path);
       await page.locator('main :is(h1, h2)').first().waitFor();
       await page.waitForTimeout(2500); // data, charts and fonts settle
@@ -87,7 +88,8 @@ await browser.close();
 const SITE = process.env.SITE_DEV_URL || 'http://localhost:5177';
 const gl = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
 for (const mode of ['light', 'dark']) {
-  const page = await gl.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1.5, colorScheme: mode });
+  const page = await gl.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1.5 });
+  await page.addInitScript((m) => localStorage.setItem('site.theme', m), mode);
   await page.goto(SITE);
   await page.locator('canvas.opacity-100').waitFor();
   await page.evaluate(() => void window.scrollTo(0, window.innerHeight * 0.9));

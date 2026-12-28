@@ -16,6 +16,11 @@ describe('index.html pre-paint inline script', () => {
     expect(html).toContain(`'${THEME_MODE_STORAGE_KEY}'`);
   });
 
+  it('follows the computer only when the person chose that', () => {
+    const html = readFileSync(indexHtmlPath, 'utf-8');
+    expect(html).toContain("stored === 'system' && window.matchMedia");
+  });
+
   it('carries no colour values — only color-scheme prevents the white flash', () => {
     const html = readFileSync(indexHtmlPath, 'utf-8');
     const scriptMatch = /<script>([\s\S]*?)<\/script>/.exec(html);

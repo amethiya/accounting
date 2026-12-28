@@ -15,7 +15,7 @@
           var stored = window.localStorage.getItem('booksERP.admin.themeMode');
           if (stored === 'light' || stored === 'dark') {
             mode = stored;
-          } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          } else if (stored === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
             mode = 'dark';
           }
         } catch (e) {

@@ -1,6 +1,7 @@
 import { AGEING_BUCKETS, BILL_BUCKET_KEYS, BILL_OUTSTANDING_SORTS, PARTY_OUTSTANDING_SORTS } from '@books/shared';
 import type { BillBucket, OutstandingBillRow, OutstandingPartyRow, OutstandingSide, ReportKey, ReportWarning } from '@books/shared';
-import { X } from 'lucide-react';
+import { AlertTriangle, Clock, ReceiptText, Wallet, X } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
@@ -14,7 +15,7 @@ import { ReportFilterBar, ReportPeriodMeta } from '../../features/pick-report-ra
 import { useAllPermissions } from '../../shared/hooks/useAllPermissions.js';
 import { useAppTranslation } from '../../shared/i18n/index.js';
 import { formatDate, isIsoDate, todayIso } from '../../shared/lib/dates.js';
-import { formatMoney, sumMoney } from '../../shared/lib/money.js';
+import { compareMoney, formatMoney, sumMoney } from '../../shared/lib/money.js';
 import {
   Button,
   Checkbox,
@@ -27,6 +28,7 @@ import {
   StatCard,
   cn,
 } from '../../shared/ui/index.js';
+import type { StatCardTone } from '../../shared/ui/index.js';
 import { RegisterTable, layoutRows } from '../../widgets/register-table/index.js';
 import type { RegisterColumn } from '../../widgets/register-table/index.js';
 import { ReportViewer } from '../../widgets/report-viewer/index.js';
@@ -146,14 +148,33 @@ function MinAmountField({ url }: { url: OutstandingUrl }) {
   );
 }
 
-function Tiles({ items }: { items: readonly { key: string; label: string; value: string; description?: string; tone?: string }[] }) {
+type TileKey = 'total' | 'overdue' | 'notDue' | 'onAccount';
+const TILE_LOOK: Record<TileKey, { icon: LucideIcon; tone: StatCardTone }> = {
+  total: { icon: ReceiptText, tone: 'primary' },
+  overdue: { icon: AlertTriangle, tone: 'danger' },
+  notDue: { icon: Clock, tone: 'info' },
+  onAccount: { icon: Wallet, tone: 'success' },
+};
+
+interface Tile {
+  key: TileKey;
+  label: string;
+  value: string;
+  description?: string;
+  /** Nothing late: the calm colour, not an alarm. */
+  none?: boolean;
+}
+
+function Tiles({ items }: { items: readonly Tile[] }) {
   return (
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
       {items.map((item) => (
         <StatCard
           key={item.key}
           label={item.label}
-          value={<span className={cn('tabular-nums', item.tone)}>{item.value}</span>}
+          value={item.value}
+          icon={TILE_LOOK[item.key].icon}
+          tone={item.none ? 'primary' : TILE_LOOK[item.key].tone}
           {...(item.description ? { description: item.description } : {})}
         />
       ))}
@@ -437,12 +458,12 @@ function OutstandingBody({ side }: { side: OutstandingSide }) {
   if (view === 'party' && parties.data) {
     const totals = parties.data.totals;
     const overdue = sumMoney(BUCKET_COLUMN_KEYS.map((k) => totals.buckets[k]));
-    const tiles = [
+    const tiles: Tile[] = [
       { key: 'total', label: t('outstanding.tile.total'), value: formatMoney(totals.openTotal), description: t('outstanding.tile.parties', { count: totals.partyCount }) },
       ...(basis === 'due_date'
         ? [
-            { key: 'overdue', label: t('outstanding.tile.overdue'), value: formatMoney(overdue), tone: 'text-danger' },
-            { key: 'notDue', label: t('outstanding.tile.notDue'), value: formatMoney(totals.notDue) },
+            { key: 'overdue' as const, label: t('outstanding.tile.overdue'), value: formatMoney(overdue), none: compareMoney(overdue, '0') <= 0 },
+            { key: 'notDue' as const, label: t('outstanding.tile.notDue'), value: formatMoney(totals.notDue) },
           ]
         : []),
       { key: 'onAccount', label: t('outstanding.tile.onAccount'), value: formatMoney(totals.onAccount), description: t('outstanding.tile.onAccountHint') },
@@ -474,12 +495,12 @@ function OutstandingBody({ side }: { side: OutstandingSide }) {
   } else if (view === 'bill' && bills.data) {
     const totals = bills.data.totals;
     const overdue = sumMoney(BUCKET_COLUMN_KEYS.map((k) => totals.buckets[k]));
-    const tiles = [
+    const tiles: Tile[] = [
       { key: 'total', label: t('outstanding.tile.total'), value: formatMoney(totals.total), description: t('outstanding.tile.bills', { count: totals.count }) },
       ...(basis === 'due_date'
         ? [
-            { key: 'overdue', label: t('outstanding.tile.overdue'), value: formatMoney(overdue), tone: 'text-danger' },
-            { key: 'notDue', label: t('outstanding.tile.notDue'), value: formatMoney(totals.notDue) },
+            { key: 'overdue' as const, label: t('outstanding.tile.overdue'), value: formatMoney(overdue), none: compareMoney(overdue, '0') <= 0 },
+            { key: 'notDue' as const, label: t('outstanding.tile.notDue'), value: formatMoney(totals.notDue) },
           ]
         : []),
     ];
