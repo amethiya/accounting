@@ -29,6 +29,9 @@ describe('requests', () => {
     const firm = buildHeaders({}, 'tok', { kind: 'firm', id: 'f1', name: 'Firm' });
     expect(firm['X-Scope']).toBe('ca_firm:f1');
     expect(firm['X-Company-Id']).toBeUndefined();
+    const admin = buildHeaders({}, 'tok', { kind: 'platform', id: 'platform', name: '' });
+    expect(admin['X-Scope']).toBe('platform');
+    expect(admin['X-Company-Id']).toBeUndefined();
     // A client opened from the firm's list.
     expect(buildHeaders({ workspace: { kind: 'company', id: 'c9' } }, 'tok', { kind: 'firm', id: 'f1', name: 'Firm' })).toMatchObject({ 'X-Company-Id': 'c9' });
     expect(buildHeaders({ workspace: null }, 'tok', company)['X-Company-Id']).toBeUndefined();

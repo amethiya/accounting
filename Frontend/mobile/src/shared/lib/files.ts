@@ -1,5 +1,4 @@
 import { Directory, File, Paths } from 'expo-file-system';
-import type { ImagePickerAsset } from 'expo-image-picker';
 import * as IntentLauncher from 'expo-intent-launcher';
 import * as Sharing from 'expo-sharing';
 import { Platform } from 'react-native';
@@ -47,12 +46,6 @@ export async function openFile(bytes: Uint8Array<ArrayBuffer>, name: string, mim
 /** Keeps a picture for a moment and gives its address, so it can be shown on the screen. */
 export const keepForViewing = async (bytes: Uint8Array<ArrayBuffer>, name: string): Promise<string> => (await save(bytes, name)).uri;
 
-export function photoBody(photo: ImagePickerAsset): FormData {
-  const body = new FormData();
-  body.append('file', new File(photo.uri) as unknown as Blob);
-  return body;
-}
-
 export interface PickedFile {
   uri: string;
   name: string;
@@ -67,11 +60,11 @@ export const sizeOf = (uri: string): number => new File(uri).size;
  * code, so each part carries the name the person knows. The server looks at the contents to tell what a file is: the type
  * is left open, because Android cannot name it for a file with a space in its name.
  */
-export function papersBody(fields: Record<string, string>, files: readonly PickedFile[]): FormData {
+export function papersBody(fields: Record<string, string>, files: readonly PickedFile[]): Promise<FormData> {
   const body = new FormData();
   for (const [name, value] of Object.entries(fields)) body.append(name, value);
   for (const { uri, name } of files) body.append('file', { name, type: 'application/octet-stream', bytes: () => new File(uri).bytes() } as unknown as Blob);
-  return body;
+  return Promise.resolve(body);
 }
 
 /** Copies of papers and reports do not stay behind on a phone that signed out. */
@@ -82,4 +75,37 @@ export function clearFiles(): void {
   } catch {
     // Still in use; the phone empties its cache by itself.
   }
+}
+
+/** Files that wait for the internet. Unlike the cache above, the phone never empties this folder by itself, and no other app can read it. */
+const outbox = (...parts: string[]): Directory => new Directory(Paths.document, 'outbox', ...parts);
+const outboxList = (): File => new File(outbox(), 'list.json');
+
+/** Copies the files, because the camera's own copies may be gone by the time there is a signal. */
+export function keepForSending(id: string, files: readonly PickedFile[]): PickedFile[] {
+  const dir = outbox(id);
+  dir.create({ intermediates: true, idempotent: true });
+  return files.map((f, i) => {
+    const kept = new File(dir, `${i}${/\.[a-z0-9]+$/i.exec(f.name)?.[0] ?? ''}`);
+    new File(f.uri).copySync(kept, { overwrite: true });
+    return { ...f, uri: kept.uri };
+  });
+}
+
+/** Where a kept file is today. An iPhone moves the app's folder with every update, so a saved address can be out of date. */
+export const keptAddress = (id: string, uri: string): string => new File(outbox(id), uri.split('/').at(-1) ?? '').uri;
+
+export function dropKept(id: string): void {
+  const dir = outbox(id);
+  if (dir.exists) dir.delete();
+}
+
+export function readKeptList(): string | null {
+  const file = outboxList();
+  return file.exists ? file.textSync() : null;
+}
+
+export function writeKeptList(text: string): void {
+  outbox().create({ intermediates: true, idempotent: true });
+  outboxList().writeSync(text);
 }

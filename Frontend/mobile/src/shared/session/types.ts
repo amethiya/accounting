@@ -1,5 +1,11 @@
-/** Who the user is acting as: one company's books, or their accounting firm across all its clients. */
-export type Workspace = { kind: 'company'; id: string; name: string } | { kind: 'firm'; id: string; name: string };
+/** Who the user is acting as: one company's books, their accounting firm across all its clients, or the platform's own team. */
+export interface Workspace {
+  kind: 'company' | 'firm' | 'platform';
+  id: string;
+  name: string;
+}
+/** There is one platform, so it needs no id or name from the server. */
+export const PLATFORM: Workspace = { kind: 'platform', id: 'platform', name: '' };
 
 export interface SessionUser {
   id: string;
@@ -23,7 +29,7 @@ export function parseStoredSession(raw: string | null): StoredSession | null {
     if (!value || typeof value.refreshToken !== 'string' || value.refreshToken === '') return null;
     if (!value.user || typeof value.user.id !== 'string') return null;
     const w = value.workspace;
-    const workspace = w && (w.kind === 'company' || w.kind === 'firm') && typeof w.id === 'string' ? w : null;
+    const workspace = w && (w.kind === 'company' || w.kind === 'firm' || w.kind === 'platform') && typeof w.id === 'string' ? w : null;
     return { refreshToken: value.refreshToken, user: value.user, workspace };
   } catch {
     return null;

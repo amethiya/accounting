@@ -157,3 +157,14 @@ export function formatMoneyCompact(amount: string, locale: string = 'en'): strin
   const rupees = groupIndian((paise / 100n).toString());
   return `${prefix}₹${rupees}${paisePart === 0n ? '' : `.${paisePart.toString().padStart(2, '0')}`}`;
 }
+
+/** What a person types as an amount or a quantity ("1,250.50") as the server takes it, or null when it is not above zero. */
+export function typedAmount(text: string, decimals = 2): string | null {
+  const plain = text.replace(/[\s,₹]/g, '').replace(/^\./, '0.');
+  const [whole = '', fraction = '', ...rest] = plain.split('.');
+  if (rest.length > 0 || !/^\d{1,14}$/.test(whole) || !/^\d*$/.test(fraction) || fraction.length > decimals || !/[1-9]/.test(plain)) return null;
+  return fraction ? `${whole}.${fraction}` : whole;
+}
+
+/** The other way round, for a field: `1250.5000` is shown as `1250.5`. */
+export const typableAmount = (amount: string): string => amount.replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '');

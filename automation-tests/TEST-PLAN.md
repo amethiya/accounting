@@ -53,11 +53,14 @@ While any test runs, it also fails if a screen crashes or the server gives an er
 | Accounting firm: clients, review, tasks, requests, customer papers and logins, team | `accounting-firm` |
 | Admin portal: firms, businesses, users, plans, partners, brands, staff, support, GST rules, history | `admin-portal` |
 | Public website and demo requests | `website` |
-| Phone app, customer: send papers, what is missing, approve final figures, reports, bills | `phone-customer` |
+| Phone app, customer: send papers, what is missing, approve final figures, reports, bills, papers without internet | `phone-customer` |
 | Phone app, accountant: approve and send back, tasks, reports of a customer, changing company | `phone-accountant` |
 | Phone app, office clerk: send a bill for approval, photograph a bill | `phone-clerk` |
 | Phone app: what is overdue, partly paid and paid | `phone-bills` |
 | Phone app: signing in and out, first password, Hindi, two devices, no internet | `phone-account` |
+| Phone app, seller: make an invoice, code to scan, remind who owes money | `phone-selling` |
+| Phone app, accountant: GST returns of clients, reminding customers, tax notices | `phone-notices` |
+| Phone app, admin: stop and allow, unlock, plans and payments, enquiries, usage | `phone-admin` |
 | Phone app: every screen in English and Hindi, and whether the words fit | `every-phone-screen` |
 
 All files are in `tests/` and end with `.spec.ts`.

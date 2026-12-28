@@ -4,12 +4,15 @@ import * as ImagePicker from 'expo-image-picker';
 import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 
-import { listMyReceipts, uploadReceipt } from '../shared/api/endpoints';
+import { sendOrKeep } from '../features/outbox/outbox';
+import { WaitingToSend } from '../features/outbox/WaitingToSend';
+import { listMyReceipts } from '../shared/api/endpoints';
 import { errorText, useT } from '../shared/i18n';
 import { lostPhotos, PHOTO, takePhoto } from '../shared/lib/camera';
 import { formatDate } from '../shared/lib/dates';
-import { photoBody } from '../shared/lib/files';
+import { sizeOf } from '../shared/lib/files';
 import { formatMoney } from '../shared/lib/money';
+import { useSession } from '../shared/session/store';
 import { useWorkspaceKey } from '../shared/session/useAccess';
 import { useTheme } from '../shared/theme';
 import { Button, CameraIcon, Card, Chip, Empty, Failed, ImageIcon, ListRow, Loading, Notice, Screen, Txt } from '../shared/ui';
@@ -37,7 +40,8 @@ export default function Capture() {
   const router = useRouter();
   const key = useWorkspaceKey();
   const queryClient = useQueryClient();
-  const [message, setMessage] = useState<{ tone: 'success' | 'danger'; text: string } | null>(null);
+  const companyId = useSession((s) => s.workspace?.id ?? '');
+  const [message, setMessage] = useState<{ tone: 'success' | 'danger' | 'info'; text: string } | null>(null);
   const receipts = useQuery({
     queryKey: [...key, 'receipts'],
     queryFn: ({ signal }) => listMyReceipts(signal),
@@ -45,9 +49,10 @@ export default function Capture() {
   });
 
   const { mutate: send, isPending: sending } = useMutation({
-    mutationFn: (photo: ImagePicker.ImagePickerAsset) => uploadReceipt(photoBody(photo)),
+    mutationFn: (photo: ImagePicker.ImagePickerAsset) =>
+      sendOrKeep({ kind: 'receipt', companyId, fields: {}, files: [{ uri: photo.uri, name: photo.fileName ?? photo.uri.split('/').at(-1) ?? 'bill.jpg', size: photo.fileSize ?? sizeOf(photo.uri) }] }),
     onMutate: () => setMessage(null),
-    onSuccess: () => setMessage({ tone: 'success', text: t('capture.uploaded') }),
+    onSuccess: (answer) => setMessage(answer ? { tone: 'success', text: t('capture.uploaded') } : { tone: 'info', text: t('outbox.kept') }),
     onError: (error) => setMessage({ tone: 'danger', text: errorText(error) }),
     onSettled: () => queryClient.invalidateQueries({ queryKey: [...key, 'receipts'] }),
   });
@@ -77,6 +82,7 @@ export default function Capture() {
         <Button kind="secondary" label={t('capture.gallery')} disabled={sending} icon={<ImageIcon size={20} color={colors.text} />} onPress={() => void pick('gallery')} />
       </Card>
       {message ? <Notice tone={message.tone}>{message.text}</Notice> : null}
+      <WaitingToSend kind="receipt" />
       <Txt as="heading">{t('capture.mine')}</Txt>
       {receipts.isPending ? (
         <Loading />

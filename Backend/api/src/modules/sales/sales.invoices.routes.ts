@@ -4,6 +4,7 @@ import {
   customerStanding,
   customerStandingQuery,
   invoiceListQuery,
+  invoicePaymentCode,
   priceHistoryQuery,
   priceHistoryResponse,
   salesDefaultsView,
@@ -70,6 +71,11 @@ export const salesInvoicesRoutes: FastifyPluginAsyncZod = async (app) => {
     '/sales/invoices/:id',
     { config: { requiredPermission: 'sales.view' }, preValidation, schema: { tags, params: salesIdParams, response: { 200: salesDocumentDetail } } },
     shared.get,
+  );
+  app.get(
+    '/sales/invoices/:id/payment-code',
+    { config: { requiredPermission: 'sales.view' }, preValidation, schema: { tags, summary: 'The UPI code that asks for what is still due', params: salesIdParams, response: { 200: invoicePaymentCode } } },
+    invoiceController.paymentCode,
   );
   app.post(
     '/sales/invoices',

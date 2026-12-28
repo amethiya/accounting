@@ -1,9 +1,14 @@
-import { buildUpiUri, type SalesDocumentDetail } from '@books/shared';
+import { buildUpiUri, type InvoicePaymentCode, type SalesDocumentDetail } from '@books/shared';
 import { Decimal } from 'decimal.js';
 import QRCode from 'qrcode';
 
+import * as documents from './sales.documents.repository.js';
 import type { SalesCtx } from './sales.types.js';
+import type { TenancyContext } from '../../common/context.js';
+import { AppError } from '../../common/errors.js';
 import * as bankingSettlement from '../banking/banking.settlement.service.js';
+import * as settingsService from '../settings/settings.service.js';
+import * as profileService from '../tenancy/tenancy.profile.service.js';
 
 /**
  * M22 scan to pay: what is still due on an invoice, and the UPI code that asks for exactly that. The code is a plain UPI
@@ -41,4 +46,19 @@ export async function scanToPayOf(input: { upiId: string | null; payeeName: stri
   // Level M survives a creased or poorly printed page; the four-module margin is the quiet zone scanners need.
   const svg = await QRCode.toString(uri, { type: 'svg', errorCorrectionLevel: 'M', margin: 4 });
   return { upiId: input.upiId, amount: input.amount, uri, qr: `data:image/svg+xml;base64,${Buffer.from(svg, 'utf8').toString('base64')}` };
+}
+
+/** The same code for a phone's screen, as a PNG: a phone does not draw SVG images. */
+export async function paymentCode(ctx: SalesCtx, tenancy: TenancyContext, id: string): Promise<InvoicePaymentCode> {
+  const header = await documents.findHeader(ctx.client, ctx.companyId, id);
+  if (!header || header.docType !== 'sales_invoice') throw new AppError('SALES_DOCUMENT_NOT_FOUND');
+  const amountDue = await amountDueOf(ctx, { id, docType: header.docType, status: header.status, number: header.number, totals: { grandTotal: header.grandTotal } });
+  const { upiId } = await settingsService.getPrintSettings(ctx.client, ctx.companyId);
+  const profile = await profileService.getProfile(ctx.client, tenancy, ctx.companyId);
+  const uri = upiId && header.number !== null ? buildUpiUri({ upiId, payeeName: profile.legalName ?? profile.name, amount: amountDue, invoiceNumber: header.number }) : null;
+  return {
+    amountDue,
+    hasUpiId: upiId !== null,
+    code: upiId && uri ? { upiId, image: await QRCode.toDataURL(uri, { errorCorrectionLevel: 'M', margin: 4, width: 640 }) } : null,
+  };
 }

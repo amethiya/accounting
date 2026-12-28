@@ -3,6 +3,7 @@ import { keepPreviousData, useInfiniteQuery, useQuery } from '@tanstack/react-qu
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 
+import { WaitingToSend } from '../../features/outbox/WaitingToSend';
 import { MissingPapers } from '../../features/papers/Months';
 import { PaperRow } from '../../features/papers/PaperRow';
 import { listCustomerPapers, listPapers, paperMonths } from '../../shared/api/endpoints';
@@ -17,7 +18,10 @@ const STATUSES: readonly PortalUploadStatus[] = ['new', 'done', 'resend'];
 /** For the accounting firm: what all its customers sent. */
 function Inbox() {
   const { t } = useT();
+  const router = useRouter();
   const key = useWorkspaceKey();
+  const { can } = useAccess();
+  const mayRemind = can('portal.approve');
   const [status, setStatus] = useState<PortalUploadStatus>('new');
   const [search, setSearch] = useState('');
   const term = useDebounced(search.trim());
@@ -32,6 +36,7 @@ function Inbox() {
   const rows = list.data?.pages.flatMap((p) => p.data) ?? [];
   return (
     <Screen inTabs title={t('papers.inbox')} onRefresh={() => void list.refetch()} refreshing={list.isRefetching && !list.isFetchingNextPage}>
+      {mayRemind ? <Button kind="secondary" label={t('nudge.title')} onPress={() => router.push('/nudge')} /> : null}
       <Segments value={status} onChange={setStatus} options={STATUSES.map((s) => ({ key: s, label: `${t(`papers.status.accountant.${s}`)}${counts ? ` (${counts[s]})` : ''}` }))} />
       <Field label={t('papers.search')} value={search} onChangeText={setSearch} autoCorrect={false} />
       {list.isPending ? (
@@ -74,6 +79,7 @@ function MyPapers() {
   return (
     <Screen inTabs title={t('papers.title')} onRefresh={refresh} refreshing={list.isRefetching && !list.isFetchingNextPage}>
       {maySend ? <Button label={t('papers.send')} onPress={() => router.push('/send')} /> : null}
+      <WaitingToSend kind="papers" />
       {toSendAgain.length > 0 ? <Txt as="heading">{t('papers.again')}</Txt> : null}
       {toSendAgain.map((p) => (
         <PaperRow key={p.id} paper={p} />

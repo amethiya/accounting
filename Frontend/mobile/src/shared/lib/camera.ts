@@ -10,7 +10,7 @@ export const PHOTO: ImagePicker.ImagePickerOptions = {
   preferredAssetRepresentationMode: ImagePicker.UIImagePickerPreferredAssetRepresentationMode.Compatible,
 };
 
-type Screen = 'capture' | 'send';
+export type Screen = 'capture' | 'send' | 'notice';
 
 /** Null when the person does not let the app use the camera. */
 export async function takePhoto(screen: Screen): Promise<ImagePicker.ImagePickerAsset[] | null> {

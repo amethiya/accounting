@@ -5,7 +5,10 @@ import type { PressableProps, StyleProp, TextInputProps, TextProps, TextStyle, V
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AlertIcon, ApprovalsIcon, BackIcon, CheckIcon, ChevronIcon } from './icons';
+import type { IconProps } from './icons';
 import { errorText, useT } from '../i18n';
+import { formatDate, isIsoDate } from '../lib/dates';
+import { formatMoney, formatMoneyCompact } from '../lib/money';
 import { useLock } from '../phone/lock';
 import { radius, space, TOUCH, useTheme } from '../theme';
 import type { Colors } from '../theme';
@@ -215,6 +218,109 @@ export function ListRow({ title, amount, caption, chips, onPress }: { title: str
   );
 }
 
+/** `25122026` becomes `25-12-2026` while it is typed. */
+const withDashes = (typed: string): string => {
+  const d = typed.replace(/\D/g, '').slice(0, 8);
+  return [d.slice(0, 2), d.slice(2, 4), d.slice(4)].filter(Boolean).join('-');
+};
+
+/** A day typed with the number keys. `onChange` gets an ISO date, or '' while it is not a whole, real one. */
+export function DateField({ label, value, error, hint, onChange }: { label: string; value: string; error?: string | null; hint?: string; onChange: (iso: string) => void }) {
+  const [text, setText] = useState(value ? formatDate(value) : '');
+  // Set from outside, for example by a "Today" choice.
+  useEffect(() => {
+    if (value) setText(formatDate(value));
+  }, [value]);
+  const type = (typed: string) => {
+    const next = withDashes(typed);
+    setText(next);
+    const iso = next.split('-').reverse().join('-');
+    onChange(isIsoDate(iso) ? iso : '');
+  };
+  return <Field label={label} value={text} onChangeText={type} keyboardType="number-pad" placeholder="DD-MM-YYYY" maxLength={10} error={error ?? null} {...(hint ? { hint } : {})} />;
+}
+
+export interface Shortcut {
+  label: string;
+  icon: (p: IconProps) => React.JSX.Element;
+  onPress: () => void;
+}
+
+/** What has no tab: one picture and one name each, two in a row. */
+export function Shortcuts({ items }: { items: readonly Shortcut[] }) {
+  const { colors } = useTheme();
+  return (
+    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.md }}>
+      {items.map(({ label, icon: Icon, onPress }) => (
+        <Pressable
+          key={label}
+          accessibilityRole="button"
+          accessibilityLabel={label}
+          onPress={onPress}
+          style={({ pressed }) => [styles.card, styles.shortcut, { backgroundColor: pressed ? colors.surfaceMuted : colors.surface, borderColor: colors.border }]}
+        >
+          <View style={[styles.shortcutIcon, { backgroundColor: colors.primarySubtle }]}>
+            <Icon color={colors.primary} size={22} />
+          </View>
+          <Txt as="small" style={{ fontWeight: '600' }}>{label}</Txt>
+        </Pressable>
+      ))}
+    </View>
+  );
+}
+
+/** One line per thing, with a bar as long as its share of the largest. `part` is 0 to 1. */
+export function Bars({ rows }: { rows: readonly { key: string; label: string; value: string; part: number }[] }) {
+  const { colors } = useTheme();
+  return (
+    <View style={{ gap: space.md }}>
+      {rows.map((r) => (
+        <View key={r.key} accessible accessibilityLabel={`${r.label}: ${r.value}`} style={{ gap: space.xs }}>
+          <View style={{ flexDirection: 'row', gap: space.sm }}>
+            <Txt as="small" style={{ flex: 1 }}>{r.label}</Txt>
+            <Txt as="small" style={{ fontWeight: '600' }}>{r.value}</Txt>
+          </View>
+          <View style={{ height: 8, borderRadius: 4, backgroundColor: colors.surfaceMuted, overflow: 'hidden' }}>
+            <View style={{ height: 8, borderRadius: 4, width: `${Math.max(r.part > 0 ? 2 : 0, r.part * 100)}%`, backgroundColor: colors.primary }} />
+          </View>
+        </View>
+      ))}
+    </View>
+  );
+}
+
+/** Standing bars for a row of days or months, with the first and last one named. */
+export function Trend({ label, points, from, to }: { label: string; points: readonly { key: string; part: number }[]; from: string; to: string }) {
+  const { colors } = useTheme();
+  return (
+    <View accessible accessibilityLabel={label} style={{ gap: space.xs }}>
+      <View style={{ height: 96, flexDirection: 'row', alignItems: 'flex-end', gap: points.length > 20 ? 2 : 6 }}>
+        {points.map((p) => (
+          <View key={p.key} style={{ flex: 1, height: `${Math.max(2, p.part * 100)}%`, borderTopLeftRadius: 3, borderTopRightRadius: 3, backgroundColor: p.part > 0 ? colors.primary : colors.borderStrong }} />
+        ))}
+      </View>
+      <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+        <Txt as="small" color="textMuted">{from}</Txt>
+        <Txt as="small" color="textMuted">{to}</Txt>
+      </View>
+    </View>
+  );
+}
+
+/** One amount to know, short on the screen and in full for a screen reader. */
+export function Figure({ label, amount, note, noteTone }: { label: string; amount: string; note?: string; noteTone?: 'warning' | 'danger' | 'neutral' }) {
+  const { language } = useT();
+  return (
+    <Card style={{ flexBasis: '47%', flexGrow: 1 }}>
+      <Txt as="small" color="textMuted">{label}</Txt>
+      <View accessible accessibilityLabel={formatMoney(amount)}>
+        <Txt as="figure">{formatMoneyCompact(amount, language)}</Txt>
+      </View>
+      {note ? <Chip label={note} tone={noteTone ?? 'neutral'} /> : null}
+    </Card>
+  );
+}
+
 export function Loading() {
   const { colors } = useTheme();
   const { t } = useT();
@@ -318,7 +424,7 @@ export function Sheet({ open, title, busy = false, onClose, children }: { open: 
         <Pressable accessibilityLabel={t('actions.close')} onPress={close} style={[StyleSheet.absoluteFill, { backgroundColor: colors.overlay }]} />
         <View accessibilityViewIsModal style={[styles.sheet, { backgroundColor: colors.surfaceElevated, paddingBottom: space.lg + insets.bottom }]}>
           <Txt as="heading" style={{ fontSize: 20, lineHeight: 28 }}>{title}</Txt>
-          {children}
+          <ScrollView keyboardShouldPersistTaps="handled" style={{ flexGrow: 0 }} contentContainerStyle={{ gap: space.lg }}>{children}</ScrollView>
         </View>
       </KeyboardAvoidingView>
     </Modal>
@@ -339,11 +445,13 @@ const styles = StyleSheet.create({
   choice: { minHeight: 44, justifyContent: 'center', borderWidth: 1, borderRadius: radius, paddingHorizontal: space.md },
   tick: { flexDirection: 'row', alignItems: 'center', gap: space.md, minHeight: TOUCH },
   box: { width: 26, height: 26, borderWidth: 2, borderRadius: 6, alignItems: 'center', justifyContent: 'center' },
+  shortcut: { flexBasis: '45%', flexGrow: 1, minHeight: 92 },
+  shortcutIcon: { width: 38, height: 38, borderRadius: 19, alignItems: 'center', justifyContent: 'center' },
   listRow: { flexDirection: 'row', alignItems: 'center' },
   centre: { alignItems: 'center', justifyContent: 'center', gap: space.lg, paddingVertical: 48, paddingHorizontal: space.lg },
   header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: space.lg, paddingTop: space.md, paddingBottom: space.sm },
   back: { width: TOUCH, height: TOUCH, marginLeft: -space.md, alignItems: 'center', justifyContent: 'center' },
   content: { paddingHorizontal: space.lg, paddingTop: space.sm, gap: space.md, flexGrow: 1 },
   footer: { borderTopWidth: 1, padding: space.md, paddingHorizontal: space.lg, flexDirection: 'row', gap: space.md },
-  sheet: { borderTopLeftRadius: 20, borderTopRightRadius: 20, padding: space.xl, gap: space.lg },
+  sheet: { maxHeight: '88%', borderTopLeftRadius: 20, borderTopRightRadius: 20, padding: space.xl, gap: space.lg },
 });

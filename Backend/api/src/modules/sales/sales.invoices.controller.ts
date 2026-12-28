@@ -6,6 +6,7 @@ import { idempotencyOf, policyCtxOf, requireKey, salesCtxOf } from './sales.docu
 import * as core from './sales.documents.service.js';
 import * as invoices from './sales.invoices.service.js';
 import * as salesReview from './sales.review.js';
+import * as scanToPay from './sales.scan-to-pay.js';
 import { AppError } from '../../common/errors.js';
 import { HTTP_STATUS } from '../../common/http.js';
 import * as reviewService from '../review/review.service.js';
@@ -33,6 +34,12 @@ export async function priceHistory(request: FastifyRequest, reply: FastifyReply)
 export async function customerStanding(request: FastifyRequest, reply: FastifyReply): Promise<void> {
   const ctx = await salesCtxOf(request);
   await reply.status(HTTP_STATUS.OK).send(await core.customerStanding(ctx, (request.query as CustomerStandingQuery).customerId));
+}
+
+export async function paymentCode(request: FastifyRequest, reply: FastifyReply): Promise<void> {
+  const ctx = await salesCtxOf(request);
+  if (!request.tenancy) throw new AppError('TENANCY_SCOPE_REQUIRED');
+  await reply.status(HTTP_STATUS.OK).send(await scanToPay.paymentCode(ctx, request.tenancy, (request.params as IdParams).id));
 }
 
 /** `sales.create`; `post: true` also needs `sales.approve`, the direct-post gate (D5) and `confirmed: true`. */

@@ -2725,5 +2725,194 @@
       "cancelled": "Taken back",
       "outdated": "Figures changed"
     }
+  },
+  "platform": {
+    "attention": {
+      "bills_overdue_one": "{{count}} bill is overdue",
+      "bills_overdue_other": "{{count}} bills are overdue",
+      "trials_ending_one": "{{count}} free trial ends soon",
+      "trials_ending_other": "{{count}} free trials end soon",
+      "trials_ended_one": "{{count}} trial ended without a plan",
+      "trials_ended_other": "{{count}} trials ended without a plan",
+      "website_requests_one": "{{count}} website request to answer",
+      "website_requests_other": "{{count}} website requests to answer",
+      "support_waiting_one": "{{count}} support request waits for a customer's approval",
+      "support_waiting_other": "{{count}} support requests wait for a customer's approval",
+      "firms_not_started_one": "{{count}} accounting firm has not started",
+      "firms_not_started_other": "{{count}} accounting firms have not started",
+      "firms_quiet_one": "{{count}} accounting firm has gone quiet",
+      "firms_quiet_other": "{{count}} accounting firms have gone quiet",
+      "invitations_expired_one": "{{count}} invitation expired unused",
+      "invitations_expired_other": "{{count}} invitations expired unused",
+      "users_locked_one": "{{count}} person is locked out",
+      "users_locked_other": "{{count}} people are locked out"
+    },
+    "health": {
+      "active": "Active",
+      "quiet": "Quiet",
+      "not_started": "Not started",
+      "suspended": "Stopped"
+    },
+    "userState": {
+      "active": "Active",
+      "invited": "Invited",
+      "locked": "Locked",
+      "suspended": "Stopped"
+    },
+    "userKind": {
+      "platform": "Platform team",
+      "accountant": "Accountants",
+      "business": "Business users",
+      "none": "No workplace"
+    },
+    "userNote": {
+      "invited": "Invited, but has not set a password yet.",
+      "locked": "Locked after too many wrong passwords. Unlock to let them try again now.",
+      "suspended": "You stopped this sign-in. They cannot get in until you allow it."
+    },
+    "userAction": {
+      "suspend": "Stop sign-in",
+      "restore": "Allow sign-in",
+      "unlock": "Unlock",
+      "sign-out": "Sign out everywhere"
+    },
+    "userDone": {
+      "suspend": "{{name}} can no longer sign in",
+      "restore": "{{name}} can sign in again",
+      "unlock": "{{name}} is unlocked",
+      "sign-out": "{{name}} is signed out on every device"
+    },
+    "area": {
+      "dashboard": "Dashboard",
+      "client_overview": "Client overview",
+      "client_requests": "Requests to clients",
+      "firm_tasks": "Tasks and due dates",
+      "review": "Reviewing entries",
+      "year_end": "Year-end closing",
+      "statements": "Bank statement upload",
+      "sales": "Sales",
+      "purchases": "Purchases",
+      "expenses": "Expenses",
+      "banking": "Banking",
+      "payment_follow_up": "Payment follow-up",
+      "accounting": "Accounting entries",
+      "masters": "Customers, suppliers and accounts",
+      "inventory": "Stock",
+      "gst": "GST",
+      "tds": "TDS and TCS",
+      "reports": "Reports",
+      "files": "Files",
+      "import_export": "Import, export and backup",
+      "client_portal": "Customer portal",
+      "budgets": "Budgets",
+      "group_reports": "Group reports",
+      "assistant": "AI helper",
+      "fixed_assets": "Fixed assets",
+      "loans": "Loans",
+      "leads": "Leads",
+      "payroll": "Payroll",
+      "projects": "Projects and job costing",
+      "procurement": "Buying requests",
+      "manufacturing": "Manufacturing",
+      "shop_billing": "Shop billing",
+      "foreign_currency": "Foreign currency",
+      "shares": "Shares",
+      "market_yard": "Market yard",
+      "team": "Team and access",
+      "settings": "Settings"
+    },
+    "hint": {
+      "broken_one": "{{count}} request failed because of an error on our side",
+      "broken_other": "{{count}} requests failed because of an error on our side",
+      "wanted_one": "Tried {{count}} time by people whose plan does not have it",
+      "wanted_other": "Tried {{count}} times by people whose plan does not have it",
+      "confusing_one": "{{count}}% of saves were sent back for a correction",
+      "confusing_other": "{{count}}% of saves were sent back for a correction",
+      "falling_one": "{{count}}% fewer people than in the period before",
+      "falling_other": "{{count}}% fewer people than in the period before",
+      "slow_one": "{{count}} slow answer",
+      "slow_other": "{{count}} slow answers"
+    },
+    "advice": {
+      "broken": "Ask the developers to look at this first.",
+      "wanted": "Offer these customers a plan that has it.",
+      "confusing": "Make the form or its help text clearer.",
+      "falling": "Ask a few accountants why they stopped.",
+      "slow": "Ask the developers to make it faster."
+    },
+    "state": {
+      "trialing": "On trial",
+      "trial_ended": "Trial over",
+      "active": "Active",
+      "past_due": "Payment late",
+      "suspended": "Stopped",
+      "cancelled": "Cancelled",
+      "ended": "Ended"
+    },
+    "stateHelp": {
+      "trialing": "Everything in the plan works until the trial ends.",
+      "trial_ended": "The trial is over. Everything can be read and exported, but nothing can be changed until a plan is paid for.",
+      "active": "Everything in the plan works.",
+      "past_due": "A bill is overdue. Everything still works for now.",
+      "suspended": "A bill stayed unpaid too long. Everything can be read and exported, but nothing can be changed until it is paid.",
+      "cancelled": "No more bills are sent. The plan works until its time is over.",
+      "ended": "The cancelled plan has run out. Everything can be read and exported, but nothing can be changed."
+    },
+    "bill": {
+      "open": "To pay",
+      "overdue": "Overdue",
+      "paid": "Paid",
+      "void": "Cancelled"
+    },
+    "lead": {
+      "new": "New",
+      "contacted": "Contacted",
+      "closed": "Closed"
+    },
+    "leadAudience": {
+      "business": "Business owner",
+      "accountant": "Accountant or CA firm",
+      "partner": "Wants to resell"
+    }
+  },
+  "notices": {
+    "tax": {
+      "all": "All taxes",
+      "income_tax": "Income tax",
+      "gst": "GST",
+      "tds": "TDS",
+      "other": "Other"
+    },
+    "status": {
+      "open": "To reply",
+      "replied": "Replied",
+      "closed": "Closed"
+    },
+    "show": {
+      "open": "To reply",
+      "late": "Reply is late",
+      "soon": "Reply in 7 days",
+      "replied": "Replied, waiting",
+      "closed": "Closed",
+      "all": "All notices"
+    },
+    "left": {
+      "late_one": "{{count}} day late",
+      "late_other": "{{count}} days late",
+      "today": "Reply today",
+      "left_one": "{{count}} day left",
+      "left_other": "{{count}} days left"
+    },
+    "outcome": {
+      "no_demand": "Settled, nothing to pay",
+      "paid": "Tax paid",
+      "appeal": "Appeal filed",
+      "mistake": "Notice was a mistake"
+    },
+    "fileKind": {
+      "notice": "The notice",
+      "reply": "Our reply",
+      "support": "Supporting paper"
+    }
   }
 }

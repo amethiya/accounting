@@ -154,3 +154,24 @@ test('reads the reports and the bills', async ({ phone }) => {
   await expect(words(phone, 'Office Desk')).toBeVisible();
   await expectFits(phone);
 });
+
+test('keeps papers on the phone without internet, and sends them later', async ({ phone }) => {
+  await openTab(phone, 'Papers');
+  await expect(words(phone, 'Papers')).toBeVisible();
+  await tap(phone, 'Send papers');
+  await choose(phone, 'Bank statements');
+  await phone.context().setOffline(true);
+  await pickFile(phone, 'Choose a file', csv('no signal.csv'));
+  await tap(phone, /^Send 1 /);
+  await expect(words(phone, 'Kept on this phone')).toBeVisible();
+  await expectFits(phone);
+  await tap(phone, 'Back');
+  await expect(words(phone, 'Waiting for the internet')).toBeVisible();
+  await expect(words(phone, 'Waiting to be sent')).toBeVisible();
+  await tap(phone, 'Send now');
+  await expect(words(phone, 'Waiting to be sent')).toBeVisible();
+  await phone.context().setOffline(false);
+  await tap(phone, 'Send now');
+  await expect(button(phone, /no signal\.csv/)).toBeVisible();
+  await expect(words(phone, 'Waiting for the internet')).toBeHidden();
+});

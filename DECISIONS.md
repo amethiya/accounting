@@ -1859,3 +1859,9 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - T-6707 · TCS is worked out on the bill with GST and round-off, as the TCS page already does.
 - T-6708 · The TDS and TCS card is on by default for people with the TDS right; it says so when nothing is waiting.
 - T-6709 · The ticker is off by default and has a stop button — moving text distracts some people and blocks others.
+- T-6901 · Only papers and bill photos wait for the internet; invoices, approvals and notices say that they failed — those change the books or cannot be told apart when sent twice.
+- T-6901 · Waiting papers go while the app is open, not in the background — phones limit background work, so a promise there would not hold.
+- T-6902 · The admin gets the same phone app, with other tabs — one app to install and keep up to date.
+- T-6902 · No prices or sign-up on the phone for customers — the app stores ask for a share of what is sold inside an app.
+- T-6904 · The payment code is a picture made by the server — the same code as on the printed invoice, and no new part in the app.
+- T-6904 · A WhatsApp reminder opens the person's own WhatsApp with the text ready — nothing goes out without them pressing send.

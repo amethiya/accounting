@@ -11,7 +11,7 @@ export const sessionStorage = {
 };
 
 /** Small choices of this phone. Read at once when the app opens, so the lock is up before anything shows. */
-export type Preference = 'lock' | 'alerts' | 'language' | 'camera';
+export type Preference = 'lock' | 'alerts' | 'language' | 'camera' | 'sender';
 
 export const preferences = {
   read: (key: Preference): string | null => SecureStore.getItem(`bookserp.${key}`),
