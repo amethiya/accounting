@@ -1,4 +1,5 @@
 import type { EwayBill, EwayPlace, EwayTransporter } from '@books/shared';
+import type { PoolClient } from 'pg';
 
 import { many, one, type ModuleCtx } from '../../common/module-kit.js';
 
@@ -40,7 +41,7 @@ export const listBills = (db: Db, documentIds: string[], liveOnly = true) =>
     `SELECT b.id, b.document_id AS "documentId", b.place_id AS "placeId", p.name AS "placeName", b.to_address AS "toAddress", b.to_place AS "toPlace", b.to_pincode AS "toPincode",
             b.to_state_code::text AS "toStateCode", b.reason, b.reason_text AS "reasonText", b.mode, b.distance_km AS "distanceKm", b.transporter_id AS "transporterId",
             t.name AS "transporterName", b.transport_doc_number AS "transportDocNumber", b.transport_doc_date::text AS "transportDocDate", b.vehicle_number AS "vehicleNumber",
-            b.over_dimensional AS "overDimensional", b.number, b.date::text AS date, b.valid_until::text AS "validUntil", b.file_made_at AS "fileMadeAt",
+            b.over_dimensional AS "overDimensional", b.number, b.source, b.is_practice AS practice, b.date::text AS date, b.valid_until::text AS "validUntil", b.file_made_at AS "fileMadeAt",
             b.cancelled_at AS "cancelledAt", b.cancel_reason AS "cancelReason", b.version
        FROM eway_bills b
        JOIN eway_places p ON p.company_id = b.company_id AND p.id = b.place_id
@@ -52,3 +53,12 @@ export const listBills = (db: Db, documentIds: string[], liveOnly = true) =>
 
 export const markFileMade = (db: Db, billIds: string[]) =>
   db.client.query(`UPDATE eway_bills SET file_made_at = now() WHERE company_id = $1 AND id = ANY($2::uuid[])`, [db.companyId, billIds]);
+
+/** Takes practice numbers off and keeps the details, for one bill or, for the platform, in every company. */
+export async function clearPractice(client: PoolClient, only?: { companyId: string; id: string }): Promise<void> {
+  await client.query(
+    `UPDATE eway_bills SET number = NULL, date = NULL, valid_until = NULL, source = 'typed', is_practice = false, version = version + 1, updated_at = now()
+      WHERE is_practice AND ($1::uuid IS NULL OR (company_id = $1 AND id = $2))`,
+    [only?.companyId ?? null, only?.id ?? null],
+  );
+}

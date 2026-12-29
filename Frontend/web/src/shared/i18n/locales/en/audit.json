@@ -143,7 +143,9 @@
     "ewaybill": "E-way bills",
     "shares": "Shares",
     "market_yard": "Market yard",
-    "trading_accounts": "Trading accounts"
+    "trading_accounts": "Trading accounts",
+    "einvoice": "E-invoices",
+    "gst_connect": "GST connection"
   },
   "entity": {
     "company": "Company",
@@ -242,7 +244,9 @@
     "stock_count": "Stock count",
     "memo_entry": "Memo entry",
     "audit_lock": "Auditor’s lock",
-    "bank_account": "Bank account"
+    "bank_account": "Bank account",
+    "einvoice": "E-invoice",
+    "gst_connection": "GST connection"
   },
   "action": {
     "auth_login": "Signed in",
@@ -434,6 +438,15 @@
     "ewaybill_transporter_saved": "Transporter saved",
     "ewaybill_place_saved": "Dispatch address saved",
     "ewaybill_settings_saved": "E-way bill limit changed",
+    "ewaybill_made": "E-way bill made",
+    "ewaybill_vehicle_changed": "E-way bill vehicle changed",
+    "einvoice_settings_saved": "E-invoice settings changed",
+    "einvoice_details_saved": "E-invoice details saved",
+    "einvoice_file_made": "E-invoice file downloaded",
+    "einvoice_number_saved": "E-invoice number saved",
+    "einvoice_made": "E-invoice made",
+    "einvoice_cancelled": "E-invoice cancelled",
+    "gst_connect_company_switched": "Direct GST connection switched on or off",
     "trading_accounts_saved": "Line of business saved",
     "trading_accounts_assigned": "Items or accounts given to a line of business",
     "shares_scrip_saved": "Company or fund saved",

@@ -5,7 +5,7 @@ status: done
 
 # GST
 
-**Re-plan 2026-10-21:** scope is the tax engine and **return working data** only (GSTR-1/3B working, HSN, 2B match from an uploaded file, offline-tool JSON/Excel export). Filing, e-invoice IRN, e-way bill API and GSP fetch are in [[Excluded Scope]].
+**Re-plan 2026-10-21:** scope is the tax engine and **return working data** only (GSTR-1/3B working, HSN, 2B match from an uploaded file, offline-tool JSON/Excel export). Filing and GSP fetch are in [[Excluded Scope]]; e-invoices and the e-way bill connection came back on 2026-12-29 (T-7101 to T-7103).
 
 **Purpose (PRD §4.9, "staying GST-compliant without leaving the product"):** Tax engine — place-of-supply → CGST/SGST/IGST split, e-invoice, e-way bill, GSTR-1/3B workings, GSTR-2B match, HSN summary. GST rates and thresholds are never hard-coded (HANDOFF §9 rule 5) — they change by government notification, and the PRD's own cover page carries the same warning: rules are "current as of mid-2026 and must be re-checked against official notifications before release."
 
@@ -58,5 +58,7 @@ The PRD itself flags these as current-as-of-mid-2026 and subject to change by no
 ## Added 2026-12-26 (T-6704, T-6705, T-6706)
 
 - GST on advances for services (`modules/gst-advances`, web `/gst/advances`): tables 11A and 11B of GSTR-1.
-- E-way bill details and the upload file (`modules/eway-bills`, web `/gst/eway-bills`), fed by [[Sales]]. No live connection ([[Excluded Scope]]).
+- E-way bill details and the upload file (`modules/eway-bills`, web `/gst/eway-bills`), fed by [[Sales]]. The number, a change of vehicle and cancelling go directly when the connection is on (T-7103).
+- E-invoices (`modules/einvoices`, web `/gst/einvoices`): file, result, direct number, QR code on the [[Sales]] PDF, cancelling (T-7102).
+- The GST company behind both (`modules/gst-connect`, admin `/gst-connection`): practice mode or ClearTax, one interface (T-7101).
 - Reverse charge, input credit and GST payment registers in [[Reports]].

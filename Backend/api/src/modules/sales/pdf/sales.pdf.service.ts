@@ -19,6 +19,7 @@ import { letterhead, pdfFilename, type Letterhead } from '../../printing/printin
 import type { PrintSignature } from '../../settings/settings.signature.service.js';
 import * as core from '../sales.documents.service.js';
 import * as packing from '../sales.packing.service.js';
+import { einvoiceStampOf } from '../sales.reportable.service.js';
 import { amountDueOf, scanToPayOf } from '../sales.scan-to-pay.js';
 import type { SalesCtx, SalesTypeSpec } from '../sales.types.js';
 
@@ -81,7 +82,7 @@ export async function prepareSalesDocument(ctx: SalesCtx, tenancy: TenancyContex
     print.upiId && docType === 'sales_invoice'
       ? await scanToPayOf({ upiId: print.upiId, payeeName: payeeOf(head), amount: await amountDueOf(ctx, detail), number: detail.number })
       : null;
-  const model = buildPdfModel({ ...head, detail, bank: print.showBankDetails ? await bankOf(ctx, print.bankAccount?.id) : null, scanToPay, copy: opts.copy });
+  const model = buildPdfModel({ ...head, detail, bank: print.showBankDetails ? await bankOf(ctx, print.bankAccount?.id) : null, scanToPay, copy: opts.copy, einvoice: await einvoiceStampOf(ctx, detail.id) });
   return { docType, model, filename: pdfFilename(detail.number, detail.id), sign: model.issued ? head.signing.sign : null };
 }
 

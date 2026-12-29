@@ -446,3 +446,16 @@ export async function listForReports(client: PoolClient, companyId: string, filt
   );
   return rows.map((r) => ({ id: r.id, name: r.name, gstin: r.gstin, pan: r.pan, partyType: r.party_type, creditDays: r.credit_days, email: r.email, phone: r.phone, ledgerId: r.ledger_id, stateCode: r.state_code, status: r.status }));
 }
+
+/** T-7102: where parties are, for papers that go to the government. */
+export interface PartyAddressRow {
+  id: string;
+  legalName: string | null;
+  city: string | null;
+  pincode: string | null;
+}
+export async function listAddresses(client: PoolClient, companyId: string, partyIds: string[]): Promise<PartyAddressRow[]> {
+  if (partyIds.length === 0) return [];
+  const { rows } = await client.query<PartyAddressRow>(`SELECT id, legal_name AS "legalName", city, pincode FROM parties WHERE company_id = $1 AND id = ANY($2::uuid[])`, [companyId, partyIds]);
+  return rows;
+}

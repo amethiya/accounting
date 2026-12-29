@@ -143,7 +143,9 @@
     "ewaybill": "ई-वे बिल",
     "shares": "शेयर",
     "market_yard": "मंडी",
-    "trading_accounts": "ट्रेडिंग खाते"
+    "trading_accounts": "ट्रेडिंग खाते",
+    "einvoice": "ई-इनवॉइस",
+    "gst_connect": "GST कनेक्शन"
   },
   "entity": {
     "company": "कंपनी",
@@ -242,7 +244,9 @@
     "stock_count": "स्टॉक की गिनती",
     "memo_entry": "मेमो एंट्री",
     "audit_lock": "ऑडिटर का लॉक",
-    "bank_account": "बैंक खाता"
+    "bank_account": "बैंक खाता",
+    "einvoice": "ई-इनवॉइस",
+    "gst_connection": "GST कनेक्शन"
   },
   "action": {
     "auth_login": "साइन इन किया",
@@ -434,6 +438,15 @@
     "ewaybill_transporter_saved": "ट्रांसपोर्टर सेव हुआ",
     "ewaybill_place_saved": "माल भेजने का पता सेव हुआ",
     "ewaybill_settings_saved": "ई-वे बिल की सीमा बदली",
+    "ewaybill_made": "ई-वे बिल बना",
+    "ewaybill_vehicle_changed": "ई-वे बिल की गाड़ी बदली",
+    "einvoice_settings_saved": "ई-इनवॉइस सेटिंग बदली",
+    "einvoice_details_saved": "ई-इनवॉइस की जानकारी सेव हुई",
+    "einvoice_file_made": "ई-इनवॉइस फ़ाइल डाउनलोड हुई",
+    "einvoice_number_saved": "ई-इनवॉइस नंबर सेव हुआ",
+    "einvoice_made": "ई-इनवॉइस बना",
+    "einvoice_cancelled": "ई-इनवॉइस रद्द हुआ",
+    "gst_connect_company_switched": "सीधा GST कनेक्शन चालू या बंद हुआ",
     "trading_accounts_saved": "व्यवसाय सेव किया",
     "trading_accounts_assigned": "आइटम या खाते किसी व्यवसाय को दिए",
     "shares_scrip_saved": "कंपनी या फंड सेव किया",

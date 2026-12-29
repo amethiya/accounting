@@ -12,6 +12,7 @@ import { AiPage } from '../../pages/platform/AiPage.js';
 import { AuditLogPage } from '../../pages/platform/AuditLogPage.js';
 import { BackupsPage } from '../../pages/platform/BackupsPage.js';
 import { DataRetentionPage } from '../../pages/platform/DataRetentionPage.js';
+import { GstConnectionPage } from '../../pages/platform/GstConnectionPage.js';
 import { GstRulesPage } from '../../pages/platform/GstRulesPage.js';
 import { PlatformOverviewPage } from '../../pages/platform/PlatformOverviewPage.js';
 import { PlatformStaffPage } from '../../pages/platform/PlatformStaffPage.js';
@@ -62,6 +63,7 @@ const router = createBrowserRouter([
       { path: 'backups', element: <BackupsPage /> },
       { path: 'gst-rules', element: <GstRulesPage /> },
       { path: 'ai', element: <AiPage /> },
+      { path: 'gst-connection', element: <GstConnectionPage /> },
       { path: 'audit', element: <AuditLogPage /> },
       { path: '*', element: <NotFoundPage /> },
     ],

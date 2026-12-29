@@ -133,7 +133,8 @@
     "plans": "प्लान और बिलिंग",
     "tds": "TDS और TCS",
     "portal": "ग्राहक के कागज़ात",
-    "sign_off": "मंज़ूरियाँ"
+    "sign_off": "मंज़ूरियाँ",
+    "gst_connect": "GST कनेक्शन"
   },
   "entity": {
     "company": "कंपनी",
@@ -175,7 +176,8 @@
     "portal_login": "ग्राहक का लॉगिन",
     "paper_list": "कागज़ों की मासिक सूची",
     "paper_month": "एक महीने के कागज़",
-    "sign_off": "मंज़ूरी"
+    "sign_off": "मंज़ूरी",
+    "gst_connection": "GST कनेक्शन"
   },
   "action": {
     "auth_login": "साइन इन किया",
@@ -275,7 +277,12 @@
     "sign_off_changes_asked": "ग्राहक ने बदलाव माँगे",
     "sign_off_cancelled": "मंज़ूरी का अनुरोध रद्द किया गया",
     "sign_off_outdated": "मंज़ूरी अब मान्य नहीं: आँकड़े बदल गए",
-    "platform_backup_started": "बैकअप शुरू किया"
+    "platform_backup_started": "बैकअप शुरू किया",
+    "gst_connect_settings_saved": "GST कंपनी बदली",
+    "gst_connect_key_changed": "GST कंपनी की कुंजी डाली",
+    "gst_connect_key_removed": "GST कंपनी की कुंजी हटाई",
+    "gst_connect_switched": "GST कनेक्शन चालू या बंद हुआ",
+    "gst_connect_company_switched": "सीधा GST कनेक्शन चालू या बंद हुआ"
   },
   "field": {
     "gstin": "GSTIN",

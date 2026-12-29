@@ -1883,3 +1883,10 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - PO design request 2026-12-29 · Every table follows pick D1, the hand-built ones on document and entry screens too; page numbers take the place of the words First, Previous, Next and Last; compact lists in a practice keep their 36px rows — a firm reads long lists.
 - T-7003 · A person's colours are kept in the browser, like light and dark, not on the account — no migration, and the sign-in page has them too; on another computer they choose again.
 - T-7003 · A person may also choose other colours in a partner's branded portal — the partner's name and logo stay, and Standard is the partner's look.
+- T-7101 · The GST company is behind one interface with a practice one and ClearTax — no GST company was chosen; ClearTax publishes its calls openly and takes the government's own e-invoice layout, so another is cheap to add.
+- T-7101 · Two switches: the platform's and the company's own — sending invoices to an outside company needs the customer's yes.
+- T-7101 · Changing the account deletes all practice numbers — they must never stand beside real ones.
+- T-7102 · A company switches e-invoices on itself, with a start date — its turnover in earlier years is not in the app, and old invoices must not fill the list.
+- T-7102 · Corrected addresses and SEZ or export details are kept beside the invoice, not in it — posted documents are never edited.
+- T-7102 · Without a QR code from the government the invoice prints without one, and the list asks for it — the app never draws its own.
+- T-7103 · A practice e-way bill does not hold back cancelling an invoice — nothing exists at the government.

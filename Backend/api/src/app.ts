@@ -25,6 +25,7 @@ import { customRolesRoutes } from './modules/custom-roles/custom-roles.routes.js
 import { customerPortalRoutes } from './modules/customer-portal/customer-portal.routes.js';
 import { dashboardRoutes } from './modules/dashboard/dashboard.routes.js';
 import { documentsRoutes } from './modules/documents/documents.routes.js';
+import { einvoicesRoutes } from './modules/einvoices/einvoices.routes.js';
 import { ewayBillsRoutes } from './modules/eway-bills/eway-bills.routes.js';
 import { expensesRoutes } from './modules/expenses/expenses.routes.js';
 import { exportsRoutes } from './modules/exports/exports.routes.js';
@@ -33,6 +34,7 @@ import { fixedAssetsRoutes } from './modules/fixed-assets/fixed-assets.routes.js
 import { gstPlatformRoutes } from './modules/gst/gst.platform.routes.js';
 import { gstRoutes } from './modules/gst/gst.routes.js';
 import { gstAdvancesRoutes } from './modules/gst-advances/gst-advances.routes.js';
+import { gstConnectAdminRoutes, gstConnectRoutes } from './modules/gst-connect/gst-connect.routes.js';
 import { healthRoutes } from './modules/health/health.routes.js';
 import { importsRoutes } from './modules/imports/imports.routes.js';
 import { inventoryRoutes } from './modules/inventory/inventory.routes.js';
@@ -197,6 +199,9 @@ export function buildApp(): FastifyInstance {
   void app.register(noticesRoutes, { prefix: API_PREFIX });
   void app.register(gstAdvancesRoutes, { prefix: API_PREFIX });
   void app.register(ewayBillsRoutes, { prefix: API_PREFIX });
+  void app.register(einvoicesRoutes, { prefix: API_PREFIX });
+  void app.register(gstConnectRoutes, { prefix: API_PREFIX });
+  void app.register(gstConnectAdminRoutes, { prefix: API_PREFIX });
   void app.register(lateInterestRoutes, { prefix: API_PREFIX });
   void app.register(cashPlanRoutes, { prefix: API_PREFIX });
   void app.register(crmRoutes, { prefix: API_PREFIX });

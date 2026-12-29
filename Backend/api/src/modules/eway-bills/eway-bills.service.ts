@@ -12,25 +12,28 @@ import {
   type EwaySettingsBody,
   type EwaySetup,
   type EwayTransporterUpdateBody,
-  type ReasonBody,
+  type EwayVehicleBody,
+  type GovernmentCancelBody,
 } from '@books/shared';
 import { Decimal } from 'decimal.js';
 
-import { portalFile, toPortalBill } from './eway-bills.file.js';
+import { portalFile, toPortalBill, type PortalBill } from './eway-bills.file.js';
 import * as repo from './eway-bills.repository.js';
 import { AUDIT_ACTIONS } from '../../common/audit-contract.js';
 import { AppError } from '../../common/errors.js';
 import { assertRecordVersion, assertState, auditModule, fieldError, found, insertRow, isoTime, lockOn, toPage, uniqueName, updateRow, type ModuleCtx } from '../../common/module-kit.js';
 import * as accounting from '../accounting/accounting.service.js';
+import * as einvoices from '../einvoices/einvoices.service.js';
 import * as gstRules from '../gst/gst.rules.service.js';
 import * as gstSettings from '../gst/gst.settings.service.js';
+import * as connect from '../gst-connect/gst-connect.service.js';
 import * as masters from '../masters/masters.service.js';
 import { listGoodsMovements, listMovementLines, type GoodsMovement } from '../sales/sales.movements.service.js';
 import * as tenancy from '../tenancy/tenancy.service.js';
 
 /**
- * T-6706: e-way bills are prepared here and made by the user on the government portal. Saving details, writing the
- * bulk-upload file and storing the number that comes back; no connection to the portal and no entry in the books.
+ * T-6706: e-way bills are prepared here and made by the user on the government portal, with the bulk-upload file and the
+ * number that comes back. T-7103: or made straight through the GST company. No entry in the books either way.
  */
 const MODULE = 'eway-bills';
 const LIMIT_RULE = 'eway_bill_threshold';
@@ -39,9 +42,16 @@ const DOC_NUMBER = /^[A-Za-z0-9/-]{1,16}$/;
 
 /** An invoice with a live e-way bill cannot be cancelled first: the goods would travel on papers that no longer exist. */
 accounting.registerVoucherVoidGuard('sales_invoice', async (ctx, invoiceId) => {
-  const [bill] = await repo.listBills(ctx, [invoiceId]);
-  if (bill?.number) throw new AppError('EWAY_BILL_LIVE', { number: bill.number });
+  await refuseWhileLive(ctx, invoiceId);
 });
+/** The government keeps an e-invoice while an e-way bill rests on it. */
+einvoices.registerEinvoiceCancelGuard(refuseWhileLive);
+connect.registerPracticeCleaner((client) => repo.clearPractice(client));
+
+async function refuseWhileLive(ctx: Pick<ModuleCtx, 'client' | 'companyId'>, documentId: string): Promise<void> {
+  const [bill] = await repo.listBills(ctx, [documentId]);
+  if (bill?.number && !bill.practice) throw new AppError('EWAY_BILL_LIVE', { number: bill.number });
+}
 
 const view = ({ documentId: _documentId, fileMadeAt, cancelledAt, ...b }: repo.BillRow): EwayBill => ({
   ...b,
@@ -59,7 +69,7 @@ export async function setup(ctx: ModuleCtx): Promise<EwaySetup> {
     gstRules.getRule(ctx.client, LIMIT_RULE, gstRules.todayIst()),
     tenancy.getCompanyAddress(ctx.client, ctx.companyId),
   ]);
-  return { places, transporters, ownStateLimit, limit: limit ?? '0.00', company };
+  return { places, transporters, ownStateLimit, limit: limit ?? '0.00', company, connection: await connect.status(ctx) };
 }
 
 export async function savePlace(ctx: ModuleCtx, id: string | null, { version, ...body }: Omit<EwayPlaceUpdateBody, 'version'> & { version?: number }): Promise<EwaySetup> {
@@ -155,6 +165,7 @@ export async function list(ctx: ModuleCtx, q: EwayBillListQuery): Promise<EwayBi
       validUntil: bill?.validUntil ?? null,
       vehicleNumber: bill?.vehicleNumber ?? null,
       fileMadeAt: bill?.fileMadeAt ? isoTime(bill.fileMadeAt) : null,
+      practice: bill?.practice ?? false,
     });
   }
   return { ...toPage(q, rows.slice((q.page - 1) * q.pageSize, q.page * q.pageSize), rows.length), counts };
@@ -174,6 +185,7 @@ export async function detail(ctx: ModuleCtx, documentId: string): Promise<EwayBi
   return {
     ...rowOf(d, statusOf(d, live, await (await limitReader(ctx))(d)), live?.toStateCode ?? goesTo(d)),
     bill: live ? view(live) : null,
+    einvoiceFirst: (await einvoices.forEwayBill(ctx, documentId)).first,
     suggested: {
       toAddress: (elsewhere ? d.shipToAddress : (d.billingAddress ?? d.shipToAddress)) ?? '',
       toPlace: party?.city ?? '',
@@ -232,10 +244,12 @@ async function liveBill(ctx: ModuleCtx, documentId: string, version: number): Pr
 
 export async function saveNumber(ctx: ModuleCtx, documentId: string, body: EwayBillNumberBody): Promise<EwayBillDetail> {
   const live = await liveBill(ctx, documentId, body.version);
+  // One that came straight from the government is not retyped; a practice one gives way to the real one.
+  assertState(!live.number || live.source === 'typed' || live.practice);
   const d = await documentOf(ctx, documentId);
   if (body.date < d.date) throw fieldError('date', 'DATE_INVALID');
   try {
-    await updateRow(ctx, 'eway_bills', live.id, { number: body.number, date: body.date, valid_until: body.validUntil, updated_by: ctx.actor.userId });
+    await updateRow(ctx, 'eway_bills', live.id, { number: body.number, date: body.date, valid_until: body.validUntil, source: 'typed', is_practice: false, updated_by: ctx.actor.userId });
   } catch (error) {
     if ((error as { code?: string }).code === '23505') throw new AppError('EWAY_BILL_NUMBER_USED', { number: body.number });
     throw error;
@@ -244,15 +258,73 @@ export async function saveNumber(ctx: ModuleCtx, documentId: string, body: EwayB
   return detail(ctx, documentId);
 }
 
-export async function cancel(ctx: ModuleCtx, documentId: string, body: ReasonBody): Promise<EwayBillDetail> {
+export async function cancel(ctx: ModuleCtx, documentId: string, body: GovernmentCancelBody): Promise<EwayBillDetail> {
   const live = await liveBill(ctx, documentId, body.version);
-  await updateRow(ctx, 'eway_bills', live.id, { cancelled_at: new Date(), cancel_reason: body.reason, updated_by: ctx.actor.userId });
-  await auditModule(ctx, AUDIT_ACTIONS.EWAY_BILL_CANCELLED, 'ewaybill', live.id, { number: live.number, reason: body.reason });
+  if (live.practice) {
+    await repo.clearPractice(ctx.client, { companyId: ctx.companyId, id: live.id });
+  } else {
+    if (live.number && (await connect.reaches(ctx, live))) {
+      const { gstin } = await gstSettings.assertGstRegistered(ctx);
+      const connection = await connect.openConnection(ctx);
+      await connection.ask((p) => p.cancelEwayBill(gstin, { number: live.number!, reasonCode: body.reasonCode, reason: body.reason }));
+    }
+    await updateRow(ctx, 'eway_bills', live.id, { cancelled_at: new Date(), cancel_reason: body.reason, updated_by: ctx.actor.userId });
+  }
+  await auditModule(ctx, AUDIT_ACTIONS.EWAY_BILL_CANCELLED, 'ewaybill', live.id, { number: live.number, reason: body.reason, practice: live.practice });
   return detail(ctx, documentId);
 }
 
-/** The file for the portal's "Generate bulk". Every document asked for is in it, or the whole request is refused. */
-export async function makeFile(ctx: ModuleCtx, documentIds: string[]): Promise<{ body: string; filename: string }> {
+/** T-7103: gets the number straight from the government, on the e-invoice when the document has one. */
+export async function generate(ctx: ModuleCtx, documentId: string): Promise<EwayBillDetail> {
+  const connection = await connect.openConnection(ctx);
+  await lockOn(ctx, MODULE);
+  const einvoice = await einvoices.forEwayBill(ctx, documentId);
+  if (einvoice.first) throw new AppError('EWAY_BILL_NEEDS_EINVOICE');
+  const [{ document: d, bill, portal }] = (await portalBills(ctx, [documentId])) as [ReadyBill];
+  const made = await connection.ask((p) => p.makeEwayBill(portal.fromGstin, portal, einvoice.irn));
+  await updateRow(ctx, 'eway_bills', bill.id, { number: made.number, date: made.date, valid_until: made.validUntil, source: 'direct', is_practice: connection.practice, updated_by: ctx.actor.userId });
+  await auditModule(ctx, AUDIT_ACTIONS.EWAY_BILL_MADE, 'ewaybill', bill.id, { documentNumber: d.number, number: made.number, practice: connection.practice });
+  return detail(ctx, documentId);
+}
+
+/** T-7103: the vehicle that carries the goods now, when the number was made without one or the goods changed trucks. */
+export async function changeVehicle(ctx: ModuleCtx, documentId: string, body: EwayVehicleBody): Promise<EwayBillDetail> {
+  const live = await liveBill(ctx, documentId, body.version);
+  assertState(!!live.number && live.mode === 'road');
+  const reason = live.vehicleNumber ? body.reason : 'first';
+  if (live.vehicleNumber && reason === 'first') throw fieldError('reason', 'REQUIRED');
+  const d = await documentOf(ctx, documentId);
+  let validUntil = live.validUntil;
+  if (await connect.reaches(ctx, live)) {
+    const { gstin } = await gstSettings.assertGstRegistered(ctx);
+    const connection = await connect.openConnection(ctx);
+    const changed = await connection.ask((p) =>
+      p.changeVehicle(gstin, {
+        number: live.number!,
+        mode: 1,
+        vehicleNumber: body.vehicleNumber,
+        overDimensional: live.overDimensional,
+        fromPlace: body.fromPlace,
+        fromStateCode: body.fromStateCode,
+        reason,
+        remark: body.remark,
+        document: { number: d.number ?? '', type: d.docType === 'delivery_challan' ? 'CHL' : 'INV', date: d.date.split('-').reverse().join('/') },
+      }),
+    );
+    validUntil = changed.validUntil ?? validUntil;
+  }
+  await updateRow(ctx, 'eway_bills', live.id, { vehicle_number: body.vehicleNumber, valid_until: validUntil, updated_by: ctx.actor.userId });
+  await auditModule(ctx, AUDIT_ACTIONS.EWAY_VEHICLE_CHANGED, 'ewaybill', live.id, { number: live.number, from: live.vehicleNumber, to: body.vehicleNumber, reason, practice: live.practice });
+  return detail(ctx, documentId);
+}
+
+interface ReadyBill {
+  document: GoodsMovement;
+  bill: repo.BillRow;
+  portal: PortalBill;
+}
+/** The portal's layout of every document asked for, or a refusal that says how many are not ready. */
+async function portalBills(ctx: ModuleCtx, documentIds: string[]): Promise<ReadyBill[]> {
   const company = await gstSettings.assertGstRegistered(ctx);
   const [documents, bills, lines, places, transporters, uqcOf] = await Promise.all([
     listGoodsMovements(ctx, { ids: documentIds }),
@@ -265,22 +337,26 @@ export async function makeFile(ctx: ModuleCtx, documentIds: string[]): Promise<{
   const billOf = new Map(bills.map((b) => [b.documentId, b]));
   const ready = documents.filter((d) => billOf.has(d.id) && !billOf.get(d.id)!.number && problemsOf(d).length === 0);
   if (ready.length !== documentIds.length) throw new AppError('EWAY_BILL_NOT_READY', { count: documentIds.length - ready.length });
-  const body = portalFile(
-    // Oldest first, as the portal lists them.
-    ready.reverse().map((document) => {
-      const bill = billOf.get(document.id)!;
-      return toPortalBill({
-        company,
-        document,
-        bill,
-        lines: lines.filter((l) => l.documentId === document.id),
-        place: places.find((p) => p.id === bill.placeId)!,
-        transporter: transporters.find((t) => t.id === bill.transporterId) ?? null,
-        uqcOf,
-      });
-    }),
-  );
-  await repo.markFileMade(ctx, ready.map((d) => billOf.get(d.id)!.id));
+  // Oldest first, as the portal lists them.
+  return ready.reverse().map((document) => {
+    const bill = billOf.get(document.id)!;
+    const portal = toPortalBill({
+      company,
+      document,
+      bill,
+      lines: lines.filter((l) => l.documentId === document.id),
+      place: places.find((p) => p.id === bill.placeId)!,
+      transporter: transporters.find((t) => t.id === bill.transporterId) ?? null,
+      uqcOf,
+    });
+    return { document, bill, portal };
+  });
+}
+
+/** The file for the portal's "Generate bulk". */
+export async function makeFile(ctx: ModuleCtx, documentIds: string[]): Promise<{ body: string; filename: string }> {
+  const ready = await portalBills(ctx, documentIds);
+  await repo.markFileMade(ctx, ready.map((r) => r.bill.id));
   await auditModule(ctx, AUDIT_ACTIONS.EWAY_BILL_FILE_MADE, 'ewaybill', ctx.companyId, { count: ready.length });
-  return { body, filename: `EwayBills_${company.gstin}_${gstRules.todayIst()}.json` };
+  return { body: portalFile(ready.map((r) => r.portal)), filename: `EwayBills_${ready[0]!.portal.fromGstin}_${gstRules.todayIst()}.json` };
 }

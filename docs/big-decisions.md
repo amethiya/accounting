@@ -308,7 +308,7 @@ Small and medium decisions are in `DECISIONS.md`. Full option wording for each I
 
 - **Recommendation:** A. Your product vision note already excludes GST and ITR filing; the others need external vendors or certification.
 - **Why it is big:** Scope and external vendors.
-- **Status:** `built-on-default`
+- **Status:** `built-on-default`, except that the PO brought back e-invoices and the e-way bill connection on 2026-12-29 (T-7101 to T-7103)
 - **Affects:** Whole product (nothing built for these)
 
 ## Data retention (M2 and all uploads)
@@ -1228,3 +1228,13 @@ Small and medium decisions are in `DECISIONS.md`. Full option wording for each I
 - **Why it is big:** a wrong answer means tax charged wrongly, or not charged. These bills are not in the GST figures yet.
 - **Status:** `built-on-recommendation`
 - **Affects:** M62, M12.
+
+### 108. Q-GSP-01 · Which GST company passes e-invoices and e-way bills to the government?
+
+- A. ClearTax **(recommended to start with, built)**
+- B. Another approved company (Masters India, Cygnet, IRIS, NIC directly for a very large business)
+
+- **Recommendation:** A, once prices are compared. The app talks to any of them through one interface, so changing means one new file.
+- **Why it is big:** a contract and a price per document, and customers' invoices pass through that company.
+- **Status:** `built-on-recommendation`. Practice mode works without an account.
+- **Affects:** M12, T-7101 to T-7103.

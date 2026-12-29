@@ -11,7 +11,8 @@ import {
   ewaySetup,
   ewayTransporterBody,
   ewayTransporterUpdateBody,
-  reasonBody,
+  ewayVehicleBody,
+  governmentCancelBody,
   recordIdParams as params,
   type EwayBillBody,
   type EwayBillFileQuery,
@@ -20,7 +21,8 @@ import {
   type EwayPlaceUpdateBody,
   type EwaySettingsBody,
   type EwayTransporterUpdateBody,
-  type ReasonBody,
+  type EwayVehicleBody,
+  type GovernmentCancelBody,
 } from '@books/shared';
 
 import * as service from './eway-bills.service.js';
@@ -47,7 +49,9 @@ export const ewayBillsRoutes: FastifyPluginAsyncZod = async (app) => {
   app.get(`${base}/documents/:id`, { config: view, preValidation, schema: { tags, params, response: { 200: ewayBillDetail } } }, action<P>((ctx, { params: p }) => service.detail(ctx, p.id)));
   app.put(`${base}/documents/:id`, { config: edit, preValidation, schema: { tags, params, body: ewayBillBody, response: { 200: ewayBillDetail } } }, action<P, unknown, EwayBillBody>((ctx, { params: p, body }) => service.save(ctx, p.id, body)));
   app.post(`${base}/documents/:id/number`, { config: edit, preValidation, schema: { tags, params, body: ewayBillNumberBody, response: { 200: ewayBillDetail } } }, action<P, unknown, EwayBillNumberBody>((ctx, { params: p, body }) => service.saveNumber(ctx, p.id, body)));
-  app.post(`${base}/documents/:id/cancel`, { config: { requiredPermission: 'ewaybill.delete' }, preValidation, schema: { tags, params, body: reasonBody, response: { 200: ewayBillDetail } } }, action<P, unknown, ReasonBody>((ctx, { params: p, body }) => service.cancel(ctx, p.id, body)));
+  app.post(`${base}/documents/:id/cancel`, { config: { requiredPermission: 'ewaybill.delete' }, preValidation, schema: { tags, params, body: governmentCancelBody, response: { 200: ewayBillDetail } } }, action<P, unknown, GovernmentCancelBody>((ctx, { params: p, body }) => service.cancel(ctx, p.id, body)));
+  app.post(`${base}/documents/:id/generate`, { config: edit, preValidation, schema: { tags, params, response: { 200: ewayBillDetail } } }, action<P>((ctx, { params: p }) => service.generate(ctx, p.id)));
+  app.post(`${base}/documents/:id/vehicle`, { config: edit, preValidation, schema: { tags, params, body: ewayVehicleBody, response: { 200: ewayBillDetail } } }, action<P, unknown, EwayVehicleBody>((ctx, { params: p, body }) => service.changeVehicle(ctx, p.id, body)));
 
   // No response schema: the body is a file.
   app.get(`${base}/file`, { config: { requiredPermission: 'ewaybill.export' }, preValidation, schema: { tags, querystring: ewayBillFileQuery } }, async (request, reply) => {

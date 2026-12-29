@@ -1,14 +1,15 @@
 import { z } from 'zod';
 
 import { indianStateCode } from './states.js';
+import { gstConnectStatus, governmentNumberSource } from '../gst-connect/index.js';
 import { pincodeShape } from '../masters/parties.js';
 import { activeStatus, isoDay, moneyOrZero, optionalDay, optionalId, optionalPhone, optionalText, recordName, recordVersion } from '../module-common/index.js';
 import { listQuery, paginated } from '../pagination.js';
 import { VALIDATION_CODES } from '../validation-codes.js';
 
 /**
- * T-6706 - e-way bills, prepared here and made on the government portal. The app keeps the transport details, writes the
- * portal's bulk-upload file, and stores the number the portal gives back. Nothing is sent anywhere.
+ * T-6706 - e-way bills. The app keeps the transport details, writes the portal's bulk-upload file and stores the number
+ * that comes back. T-7101: a company that uses the direct connection gets the number without the file.
  */
 export const EWAY_BILL_MODES = ['road', 'rail', 'air', 'ship'] as const;
 export const ewayBillMode = z.enum(EWAY_BILL_MODES);
@@ -99,6 +100,7 @@ export const ewaySetup = z.object({
   ownStateLimit: money.nullable(),
   /** The company's own address, to start the first dispatch address from. */
   company: z.object({ address: z.string(), place: z.string(), pincode: z.string(), stateCode: z.string() }),
+  connection: gstConnectStatus,
 });
 export type EwaySetup = z.infer<typeof ewaySetup>;
 
@@ -153,6 +155,20 @@ export const ewayBillNumberBody = z
   .refine((b) => !b.validUntil || b.validUntil >= b.date, { path: ['validUntil'], message: VALIDATION_CODES.DATE_INVALID });
 export type EwayBillNumberBody = z.infer<typeof ewayBillNumberBody>;
 
+const vehicleNumber = z
+  .string({ invalid_type_error: VALIDATION_CODES.REQUIRED })
+  .transform((v) => v.replace(/[\s-]/g, '').toUpperCase())
+  .refine((v) => /^[A-Z0-9]{7,15}$/.test(v), VALIDATION_CODES.FORMAT_INVALID);
+/** Why another vehicle carries the goods, in the government's four words. `first` when none was given before. */
+export const EWAY_VEHICLE_REASONS = ['first', 'breakdown', 'transshipment', 'others'] as const;
+export const ewayVehicleReason = z.enum(EWAY_VEHICLE_REASONS);
+export type EwayVehicleReason = z.infer<typeof ewayVehicleReason>;
+/** A vehicle added or changed after the number was made. */
+export const ewayVehicleBody = z
+  .object({ vehicleNumber, fromPlace: recordName(50), fromStateCode: indianStateCode, reason: ewayVehicleReason, remark: recordName(50), version: recordVersion })
+  .strict();
+export type EwayVehicleBody = z.infer<typeof ewayVehicleBody>;
+
 export const ewayBill = z.object({
   id: z.string().uuid(),
   placeId: z.string().uuid(),
@@ -174,6 +190,9 @@ export const ewayBill = z.object({
   number: z.string().nullable(),
   date: z.string().nullable(),
   validUntil: z.string().nullable(),
+  source: governmentNumberSource,
+  /** The number is for practice only: goods must not travel on it. */
+  practice: z.boolean(),
   /** When it was last put in a file. */
   fileMadeAt: z.string().nullable(),
   cancelledAt: z.string().nullable(),
@@ -195,7 +214,7 @@ const row = {
   status: ewayBillStatus,
   problems: z.array(ewayBillProblem),
 };
-export const ewayBillRow = z.object({ ...row, ewayNumber: z.string().nullable(), validUntil: z.string().nullable(), vehicleNumber: z.string().nullable(), fileMadeAt: z.string().nullable() });
+export const ewayBillRow = z.object({ ...row, ewayNumber: z.string().nullable(), validUntil: z.string().nullable(), vehicleNumber: z.string().nullable(), fileMadeAt: z.string().nullable(), practice: z.boolean() });
 export type EwayBillRow = z.infer<typeof ewayBillRow>;
 
 export const ewayBillListQuery = listQuery
@@ -210,6 +229,8 @@ export const ewayBillDetail = z.object({
   ...row,
   /** The live details, if saved. */
   bill: ewayBill.nullable(),
+  /** T-7101: an invoice that needs an e-invoice gets that first; the government refuses its e-way bill otherwise. */
+  einvoiceFirst: z.boolean(),
   /** What the form starts from the first time: the ship-to address, else the customer's. */
   suggested: z.object({ toAddress: z.string(), toPlace: z.string(), toPincode: z.string(), toStateCode: z.string() }),
   /** Cancelled ones, newest first. */

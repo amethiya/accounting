@@ -19,4 +19,5 @@ afterAll(async () => {
 
 const routes: EnumeratedRoute[] = allRoutes.filter(isGstRoute);
 
-runRouteMatrix({ getApp: () => app, routes });
+// The admin routes: a firm or a company may hold settings.view, and the handler refuses every scope but the platform's.
+runRouteMatrix({ getApp: () => app, routes, handlerForbiddenReasons: ['TENANCY_SCOPE_FORBIDDEN'] });

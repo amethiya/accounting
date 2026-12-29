@@ -14,3 +14,4 @@ export * from './websiteLeads.js';
 export * from './plans.js';
 export * from './customers.js';
 export * from './ai.js';
+export * from './gstConnection.js';

@@ -295,8 +295,8 @@ Status verified against `Backend/api/src/modules`, `Frontend/web/src`, `Frontend
 | **M49** | **Payment tracking** (outstanding, ageing, due-date lists, reminders; PRD §4.10) | T1 | Not started | M5, M6, M8 |
 | **M50** | **Public product website** (marketing site: home/landing, features, how it works, pricing, for accountants/white-label, about, contact; realistic 3D and scroll animation, e.g. a ledger book that opens; i18n; SEO) | T1 | Not started | all product modules (content), M26 (pricing) |
 | X1 | GST return filing with GSTN | — | **Excluded** | — |
-| X2 | e-Invoice IRN generation and cancellation (IRP/GSP) | — | **Excluded** | — |
-| X3 | e-Way bill API generation | — | **Excluded** | — |
+| X2 | e-Invoice IRN generation and cancellation (IRP/GSP) | — | Built 2026-12-29 (T-7101, T-7102), needs a GSP account | M5, M12 |
+| X3 | e-Way bill API generation | — | Built 2026-12-29 (T-7101, T-7103), needs a GSP account | M5, M12 |
 | X4 | GSP connectivity (GSTR-2A/2B auto-fetch, GSTIN lookup API) | — | **Excluded** (uploaded portal JSON/Excel is in scope via M12/M15) | — |
 | X5 | ITR filing with the Income Tax Department | — | **Excluded** | — |
 | X6 | WhatsApp Business API (template messages) | — | **Excluded** for messages we start. Receiving papers and answering them was approved by the PO on 2026-12-23 and is built (T-5504) | — |

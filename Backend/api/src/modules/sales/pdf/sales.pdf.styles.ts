@@ -124,6 +124,10 @@ table.breakup td { border: 1px solid var(--color-border); padding: 2px 4px; text
 .scan-to-pay { display: flex; gap: 8px; align-items: center; break-inside: avoid; }
 .scan-to-pay .qr { width: ${small ? '26mm' : '32mm'}; height: ${small ? '26mm' : '32mm'}; flex-shrink: 0; }
 .scan-to-pay .amount { font-size: ${pt(10, 12)}; font-weight: 700; }
+.einvoice { display: flex; gap: 10px; align-items: center; break-inside: avoid; }
+.einvoice .qr { width: ${small ? '38mm' : '45mm'}; height: ${small ? '38mm' : '45mm'}; flex-shrink: 0; }
+.einvoice .long { overflow-wrap: anywhere; }
+.einvoice .practice { font-weight: 700; color: var(--color-danger); }
 .signature { text-align: right; padding-top: 6px; }
 ${signatureCss(small)}
 .signature .line { border-top: 1px solid var(--color-border-strong); padding-top: 3px; }

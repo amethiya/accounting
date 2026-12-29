@@ -212,5 +212,12 @@
       "card": "Card",
       "other": "Other"
     }
+  },
+  "einvoice": {
+    "title": "E-invoice",
+    "irn": "IRN",
+    "ackNumber": "Ack. No.",
+    "ackDate": "Ack. date",
+    "practice": "Practice only. This is not a government e-invoice."
   }
 }
