@@ -25,8 +25,8 @@ function isEdgeHeader(el: HTMLElement, edge: 'first' | 'last'): boolean {
 const ON_BAND = [
   '[&_[data-variant]]:border-header-border [&_[data-variant]]:bg-transparent [&_[data-variant]]:text-header-foreground',
   'hover:[&_[data-variant]]:bg-header-hover [&_[data-variant]]:ring-offset-header focus-visible:[&_[data-variant]]:ring-header-foreground',
-  '[&_[data-variant=primary][data-variant]]:border-transparent [&_[data-variant=primary][data-variant]]:bg-header-foreground [&_[data-variant=primary][data-variant]]:text-header',
-  'hover:[&_[data-variant=primary][data-variant]]:bg-header-foreground hover:[&_[data-variant=primary][data-variant]]:opacity-90',
+  '[&_[data-variant=primary][data-variant]]:border-transparent [&_[data-variant=primary][data-variant]]:bg-header-action [&_[data-variant=primary][data-variant]]:text-header-action-foreground',
+  'hover:[&_[data-variant=primary][data-variant]]:bg-header-action hover:[&_[data-variant=primary][data-variant]]:opacity-90',
   '[&_[data-variant=ghost][data-variant]]:border-transparent',
   '[&_[data-variant=danger][data-variant]]:border-transparent [&_[data-variant=danger][data-variant]]:bg-danger [&_[data-variant=danger][data-variant]]:text-danger-foreground',
   'hover:[&_[data-variant=danger][data-variant]]:bg-danger',
@@ -101,7 +101,7 @@ export function PageHeader({
       >
         <div className="flex min-w-0 items-center gap-3">
           {Icon ? (
-            <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-header-hover">
+            <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-header-tile text-header-tile-foreground">
               <Icon className="h-5 w-5" />
             </span>
           ) : null}

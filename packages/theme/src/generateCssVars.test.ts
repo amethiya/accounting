@@ -36,7 +36,7 @@ describe('generateCssVars — light mode', () => {
   it('emits one CSS variable per colour token, plus radius, font and the title band, for light mode by default', () => {
     assertBrand(fixtureBrand, 'fixture');
     const vars = generateCssVars(fixtureBrand);
-    expect(Object.keys(vars)).toHaveLength(COLOR_TOKENS.length + 2 + 4);
+    expect(Object.keys(vars)).toHaveLength(COLOR_TOKENS.length + 2 + 8);
     expect(vars['--color-primary']).toBe('#123456');
     expect(vars['--color-surface-muted']).toBe('#E8E8E8');
     expect(vars['--radius']).toBe('6px');
@@ -67,10 +67,12 @@ describe('generateCssVars — dark mode (T-0311 D1)', () => {
 });
 
 describe('page-title band', () => {
-  it('takes the primary in light mode and the primary tint in dark mode', () => {
+  it('is the primary in light mode, and a raised neutral with the primary on its button in dark mode', () => {
     assertBrand(fixtureBrand, 'fixture');
     expect(generateCssVars(fixtureBrand)['--color-header']).toBe(fixtureBrand.colors.primary);
-    expect(generateCssVars(fixtureBrand, 'dark')['--color-header']).toBe(fixtureBrand.darkColors.primarySubtle);
+    expect(generateCssVars(fixtureBrand)['--color-header-action']).toBe(fixtureBrand.colors.primaryForeground);
+    expect(generateCssVars(fixtureBrand, 'dark')['--color-header']).toBe(fixtureBrand.darkColors.surfaceElevated);
+    expect(generateCssVars(fixtureBrand, 'dark')['--color-header-action']).toBe(fixtureBrand.darkColors.primary);
     expect(toThemeStylesheet(fixtureBrand).split('--color-header:')).toHaveLength(3);
   });
 });

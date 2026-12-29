@@ -22,6 +22,9 @@ export async function opens(page: Page, path: string): Promise<void> {
   await expect(main(page).getByRole('heading').first()).toBeVisible({ timeout: 15_000 });
   await expect(main(page)).not.toContainText(PROBLEMS);
   expect(new URL(page.url()).pathname.startsWith(path) || path === '/', `${path} sent the person to ${page.url()}`).toBe(true);
+  // Only the page area scrolls. When the window itself can scroll, the menu and the top bar move away with it.
+  const extra = await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight);
+  expect(extra, `${path} lets the whole window scroll, menu included`).toBeLessThanOrEqual(0);
 }
 
 /** Everything Settings > Features can turn on: a screen of a feature that is off sends the person elsewhere. */

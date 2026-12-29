@@ -15,17 +15,36 @@ function colorsForMode(brand: Brand, mode: ThemeMode): Record<string, string> {
 }
 
 /**
- * The page-title band. Derived, not brand tokens, so every partner brand gets one without a new value: the brand's
- * primary in light mode, its quiet primary tint in dark mode (a full-strength band would glare there).
+ * The page-title band and table heads. Derived, not brand tokens, so every partner brand gets them without a new value.
+ * Light: the brand's primary, with its main button and icon tile in the ink on it. Dark: a raised neutral, where the
+ * brand's colour is kept for the main button and the icon tile (a coloured band on every page would glare there).
  */
 function headerVars(colors: Record<string, string>, mode: ThemeMode): Record<string, string> {
-  const band = mode === 'light' ? colors['primary'] : colors['primarySubtle'];
-  const ink = mode === 'light' ? colors['primaryForeground'] : colors['text'];
+  const pick = (token: string) => colors[token] ?? '';
+  if (mode === 'dark') {
+    return {
+      '--color-header': pick('surfaceElevated'),
+      '--color-header-foreground': pick('text'),
+      '--color-header-hover': `color-mix(in srgb, ${pick('text')} 10%, ${pick('surfaceElevated')})`,
+      '--color-header-border': pick('borderStrong'),
+      '--color-header-action': pick('primary'),
+      '--color-header-action-foreground': pick('primaryForeground'),
+      '--color-header-tile': pick('primarySubtle'),
+      '--color-header-tile-foreground': pick('primary'),
+    };
+  }
+  const band = pick('primary');
+  const ink = pick('primaryForeground');
+  const hover = `color-mix(in srgb, ${ink} 14%, ${band})`;
   return {
-    '--color-header': band ?? '',
-    '--color-header-foreground': ink ?? '',
-    '--color-header-hover': `color-mix(in srgb, ${ink} 14%, ${band})`,
+    '--color-header': band,
+    '--color-header-foreground': ink,
+    '--color-header-hover': hover,
     '--color-header-border': `color-mix(in srgb, ${ink} 50%, ${band})`,
+    '--color-header-action': ink,
+    '--color-header-action-foreground': band,
+    '--color-header-tile': hover,
+    '--color-header-tile-foreground': ink,
   };
 }
 
