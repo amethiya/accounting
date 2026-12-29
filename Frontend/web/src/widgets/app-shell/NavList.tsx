@@ -199,7 +199,7 @@ function LeafLink({ leaf, label, active, iconFallback, nested = false, tabbable 
         nested ? 'pl-10' : 'pl-3',
         'hover:bg-sidebar-hover',
         FOCUS_RING,
-        active && 'bg-sidebar-active font-semibold text-sidebar-active-foreground',
+        active && 'bg-sidebar-active font-semibold text-sidebar-active-foreground shadow-[inset_3px_0_0_var(--color-accent)]',
       )}
     >
       {!nested && Icon ? <Icon className="h-[18px] w-[18px] shrink-0" aria-hidden="true" /> : null}
@@ -221,7 +221,7 @@ function RailLink({ leaf, label, active, iconFallback }: Omit<LeafLinkProps, 'ne
         className={cn(
           'relative mx-auto flex h-10 w-10 items-center justify-center rounded-md text-sidebar-foreground transition-colors hover:bg-sidebar-hover',
           FOCUS_RING,
-          active && 'bg-sidebar-active text-sidebar-active-foreground',
+          active && 'bg-sidebar-active text-sidebar-active-foreground shadow-[inset_3px_0_0_var(--color-accent)]',
         )}
       >
         {Icon ? <Icon className="h-[18px] w-[18px]" aria-hidden="true" /> : null}
@@ -280,7 +280,7 @@ function RailFlyout({ section, activeLeafId, label, leafLabel }: { section: Visi
           className={cn(
             'relative mx-auto flex h-10 w-10 items-center justify-center rounded-md text-sidebar-foreground transition-colors hover:bg-sidebar-hover',
             FOCUS_RING,
-            hasActive && 'bg-sidebar-active text-sidebar-active-foreground',
+            hasActive && 'bg-sidebar-active text-sidebar-active-foreground shadow-[inset_3px_0_0_var(--color-accent)]',
           )}
         >
           <Icon className="h-[18px] w-[18px]" aria-hidden="true" />

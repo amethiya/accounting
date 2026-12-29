@@ -1,9 +1,7 @@
-import { useState } from 'react';
-
 import { useTheme } from '../../shared/hooks/useTheme.js';
 import { useAppTranslation } from '../../shared/i18n/index.js';
-import { logoOnInkClass } from '../../shared/lib/brand-logo.js';
-import { Badge, cn } from '../../shared/ui/index.js';
+import { useColorChoiceStore } from '../../shared/model/color-choice.store.js';
+import { Badge, BrandLogo, cn } from '../../shared/ui/index.js';
 
 export interface BrandMarkProps {
   /** Logo only (the rail, and phones where the topbar is tight). */
@@ -19,23 +17,16 @@ export interface BrandMarkProps {
 
 /**
  * Brand logo and name, always from the resolved brand (`useTheme()`), never a literal, so a
- * white-labeled instance shows the partner's own name (HANDOFF §7.3). The `<img>` hides itself on a
- * failed load rather than showing a broken-image icon; the name stays either way.
+ * white-labeled instance shows the partner's own name (HANDOFF §7.3). The logo hides itself on a
+ * failed load; the name stays either way.
  */
 export function BrandMark({ logoOnly = false, nameClassName, onInk = false, className, adminChip = false }: BrandMarkProps) {
   const brand = useTheme();
   const { t } = useAppTranslation('shell');
-  const [logoFailed, setLogoFailed] = useState(false);
+  const tinted = useColorChoiceStore((state) => state.choice !== 'standard');
   return (
     <div className={cn('flex min-w-0 items-center gap-2.5', className)}>
-      {logoFailed ? null : (
-        <img
-          src={brand.logo}
-          alt={t('topbar.logoAlt')}
-          className={cn('h-8 w-8 shrink-0', onInk && logoOnInkClass(brand.logo))}
-          onError={() => setLogoFailed(true)}
-        />
-      )}
+      <BrandLogo src={brand.logo} alt={t('topbar.logoAlt')} tinted={tinted} onInk={onInk} className="h-8 w-8 shrink-0" />
       {logoOnly ? null : <span className={cn('truncate text-md font-semibold', nameClassName)}>{brand.name}</span>}
       {logoOnly || !adminChip ? null : (
         <Badge variant="neutral" className="shrink-0">

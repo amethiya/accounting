@@ -1,5 +1,5 @@
 import { emailToLoginId } from '@books/shared';
-import { ChevronDown, KeyRound, LayoutGrid, LifeBuoy, LogOut, ShieldCheck, UserCog } from 'lucide-react';
+import { ChevronDown, KeyRound, LayoutGrid, LifeBuoy, LogOut, Palette, ShieldCheck, UserCog } from 'lucide-react';
 import { lazy, Suspense, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 
@@ -23,6 +23,7 @@ const ChangePasswordDialog = lazy(() =>
   import('../../features/change-password/ui/ChangePasswordDialog.js').then((m) => ({ default: m.ChangePasswordDialog })),
 );
 const TwoStepDialog = lazy(() => import('../../features/two-step-sign-in/ui/TwoStepDialog.js').then((m) => ({ default: m.TwoStepDialog })));
+const ColorsSheet = lazy(() => import('../../features/switch-colors/ColorsSheet.js').then((m) => ({ default: m.ColorsSheet })));
 const EditMyProfileSheet = lazy(() =>
   import('../../features/edit-my-profile/ui/EditMyProfileSheet.js').then((m) => ({ default: m.EditMyProfileSheet })),
 );
@@ -50,10 +51,10 @@ export function UserMenu() {
   const { support } = useBrandMeta();
   const contact = supportLinks(support)[0];
   const [profileOpen, setProfileOpen] = useState(false);
-  // The feature search opens these with `?change=password` and `?change=two-step`.
+  // The feature search opens these with `?change=password`, `?change=two-step` and `?change=colors`.
   const [params, setParams] = useSearchParams();
   const change = params.get('change');
-  const setChange = (what: 'password' | 'two-step' | null) =>
+  const setChange = (what: 'password' | 'two-step' | 'colors' | null) =>
     setParams(
       (now) => {
         const next = new URLSearchParams(now);
@@ -122,6 +123,10 @@ export function UserMenu() {
           <LanguageMenuItems />
           <DropdownMenuSeparator />
           <ThemeModeMenuItems />
+          <DropdownMenuItem onSelect={() => setChange('colors')}>
+            <Palette className="h-4 w-4" aria-hidden="true" />
+            {t('userMenu.colors.title')}
+          </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem onSelect={() => void navigate('/features')}>
             <LayoutGrid className="h-4 w-4" aria-hidden="true" />
@@ -155,6 +160,11 @@ export function UserMenu() {
       {change === 'two-step' ? (
         <Suspense fallback={null}>
           <TwoStepDialog onClose={() => setChange(null)} />
+        </Suspense>
+      ) : null}
+      {change === 'colors' ? (
+        <Suspense fallback={null}>
+          <ColorsSheet onClose={() => setChange(null)} />
         </Suspense>
       ) : null}
     </>
