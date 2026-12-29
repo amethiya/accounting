@@ -11,7 +11,7 @@ import { usePosTranslation } from '../../shared/i18n/index.js';
 import { newIdempotencyKey } from '../../shared/lib/idempotency.js';
 import { lotsBody } from '../../shared/lib/lots.js';
 import { formatQuantity } from '../../shared/lib/money.js';
-import { Alert, ApiErrorState, BackLink, Button, Can, Drawer, FormField, QuantityField, ReasonAction, Form, Skeleton, StatusChip, toast } from '../../shared/ui/index.js';
+import { Alert, ApiErrorState, BackLink, Button, Can, Drawer, Form, FormField, PageSkeleton, QuantityField, ReasonAction, StatusChip, toast } from '../../shared/ui/index.js';
 
 const LINES = 'lines';
 const LinesError = ({ message }: { message: string | undefined }) => (message ? <Alert tone="danger" title={message} /> : null);
@@ -63,7 +63,7 @@ export function PosSalePage() {
   const takeBack = useModuleMutation((body: PosReturnBody) => returnPosSale(id, body));
   if (query.isError) return <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('pos:tab.sales')} />;
   const s = query.data;
-  if (!s) return <Skeleton className="h-64 w-full" />;
+  if (!s) return <PageSkeleton variant="detail" />;
   return (
     <div className="flex flex-col gap-4">
       <BackLink to="/pos/sales">{t('pos:sale.back')}</BackLink>

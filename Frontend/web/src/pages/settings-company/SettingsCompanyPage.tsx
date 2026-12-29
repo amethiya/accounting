@@ -10,15 +10,7 @@ import { useActingContext } from '../../shared/hooks/useActingContext.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { enumLabel, htmlLang, stateName, useCompanyTranslation } from '../../shared/i18n/index.js';
 import type { CompanyT } from '../../shared/i18n/index.js';
-import {
-  Alert,
-  ApiErrorState,
-  DescriptionList,
-  FadeIn,
-  PageHeader,
-  SectionCard,
-  Skeleton,
-} from '../../shared/ui/index.js';
+import { Alert, ApiErrorState, CardSkeleton, DescriptionList, PageHeader, SectionCard } from '../../shared/ui/index.js';
 import type { DescriptionItem } from '../../shared/ui/index.js';
 
 function focusField(name: string) {
@@ -32,7 +24,7 @@ function CompletenessBanner({ missing }: { missing: string[] }) {
   const { t } = useCompanyTranslation();
   if (missing.length === 0) return null;
   return (
-    <FadeIn>
+    <div>
       <Alert
         tone="warning"
         title={t('company:banner.title', { count: missing.length })}
@@ -52,7 +44,7 @@ function CompletenessBanner({ missing }: { missing: string[] }) {
           </ul>
         }
       />
-    </FadeIn>
+    </div>
   );
 }
 
@@ -103,8 +95,7 @@ export function SettingsCompanyPage() {
   if (query.isPending) {
     return (
       <div className="flex flex-col gap-3" aria-busy="true">
-        <Skeleton className="h-7 w-1/3" />
-        <Skeleton className="h-40 w-full" />
+        <CardSkeleton className="h-40" />
       </div>
     );
   }
@@ -118,16 +109,16 @@ export function SettingsCompanyPage() {
       <PageHeader title={t('company:page.title')} description={t('company:page.description')} />
       <CompletenessBanner missing={profile.completeness.missing} />
       <CompanyLogoControl profile={profile} canEdit={canEdit} />
-      <FadeIn>
+      <div>
         {canEdit ? (
           <EditCompanyProfileForm profile={profile} fyStartLocked={(years.data?.length ?? 0) > 0} />
         ) : (
-          <SectionCard title={t('company:section.identity')} className="max-w-3xl">
+          <SectionCard title={t('company:section.identity')}>
             <DescriptionList items={profileItems(t, i18n.language, profile)} />
           </SectionCard>
         )}
-      </FadeIn>
-      <AgreementCard className="max-w-3xl" />
+      </div>
+      <AgreementCard />
     </div>
   );
 }

@@ -131,7 +131,7 @@ function Overview({ firmId }: { firmId: string }) {
   ];
 
   return (
-    <PageContainer width="wide">
+    <PageContainer>
       <PageHeader
         icon={LayoutList}
         title={t('clientOverview:title')}

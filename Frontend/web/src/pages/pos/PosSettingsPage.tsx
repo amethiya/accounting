@@ -5,7 +5,7 @@ import { getPosSettings, savePosSettings } from '../../shared/api/pos.js';
 import { useModuleMutation, useModuleQuery } from '../../shared/hooks/useModuleData.js';
 import { usePosTranslation } from '../../shared/i18n/index.js';
 import { blankToNull } from '../../shared/lib/blank-to-null.js';
-import { ApiErrorState, Form, SectionCard, Skeleton, toast } from '../../shared/ui/index.js';
+import { ApiErrorState, Form, PageSkeleton, SectionCard, toast } from '../../shared/ui/index.js';
 
 /** `/pos/settings`. */
 export function PosSettingsPage() {
@@ -14,7 +14,7 @@ export function PosSettingsPage() {
   const save = useModuleMutation(savePosSettings);
   if (query.isError) return <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('pos:tab.settings')} />;
   const s = query.data;
-  if (!s) return <Skeleton className="h-64 w-full" />;
+  if (!s) return <PageSkeleton variant="form" />;
   const account = (value: unknown, onChange: (next: unknown) => void, optional: boolean) => <CashBankSelect value={value as string} onChange={onChange} optional={optional} />;
   return (
     <SectionCard title={t('pos:settings.title')}>

@@ -6,7 +6,7 @@ import { useRateClassifications, useSaveRateClassifications } from '../../../ent
 import { ApiError } from '../../../shared/api/client.js';
 import { enumLabel, translateApiError, useGstTranslation } from '../../../shared/i18n/index.js';
 import { formatPercent } from '../../../shared/lib/money.js';
-import { Alert, ApiErrorState, Button, EmptyState, SectionCard, Select, Skeleton, StatusChip, toast } from '../../../shared/ui/index.js';
+import { Alert, ApiErrorState, Button, CardSkeleton, EmptyState, SectionCard, Select, StatusChip, toast } from '../../../shared/ui/index.js';
 
 const ROW = 'grid grid-cols-1 gap-2 px-1 py-3 sm:grid-cols-[minmax(0,1fr)_8rem_16rem] sm:items-center sm:gap-4';
 
@@ -36,7 +36,7 @@ export function ClassifyZeroRatesCard({ canEdit }: { canEdit: boolean }) {
   return (
     <SectionCard id="zero-rates" className="scroll-mt-24" title={t('gst:settings.zero.title')} description={t('gst:settings.zero.description')}>
       {query.isPending ? (
-        <Skeleton className="h-24 w-full" />
+        <CardSkeleton className="h-24" />
       ) : query.isError ? (
         <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('gst:settings.zero.title')} />
       ) : items.length === 0 ? (

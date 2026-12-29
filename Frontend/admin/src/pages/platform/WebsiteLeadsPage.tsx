@@ -103,7 +103,7 @@ export function WebsiteLeadsPage() {
   if (query.isError) {
     const forbidden = query.error instanceof ApiError && query.error.status === 403;
     return (
-      <PageContainer width="wide">
+      <PageContainer>
         {header}
         {forbidden ? (
           <EmptyState title={t('websiteLeads:error.noAccessTitle')} description={t('websiteLeads:error.noAccess')} />
@@ -125,7 +125,7 @@ export function WebsiteLeadsPage() {
   const data = query.data;
 
   return (
-    <PageContainer width="wide">
+    <PageContainer>
       {header}
       <DataTable<WebsiteLead>
         tableId="platform-website-leads"

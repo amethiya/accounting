@@ -12,20 +12,7 @@ import { formatDate } from '../../../shared/lib/dates.js';
 import { formatCount } from '../../../shared/lib/format-count.js';
 import { newIdempotencyKey } from '../../../shared/lib/idempotency.js';
 import { formatMoney } from '../../../shared/lib/money.js';
-import {
-  Alert,
-  Button,
-  Checkbox,
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  FadeIn,
-  Skeleton,
-  toast,
-} from '../../../shared/ui/index.js';
+import { Alert, Button, Checkbox, Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, Skeleton, toast } from '../../../shared/ui/index.js';
 import { SKIP_FIX_HREF, isFixable, postBodyOf, previewBodyOf } from '../model/postBody.js';
 
 export interface PostTxnsDialogProps {
@@ -118,7 +105,7 @@ export function PostTxnsDialog({ open, onOpenChange, selection, count, onPosted 
           {!result ? <DialogDescription>{t('statement:posting.dialog.description')}</DialogDescription> : null}
         </DialogHeader>
 
-        <FadeIn key={result ? 'done' : 'review'} className="flex flex-col gap-4">
+        <div key={result ? 'done' : 'review'} className="flex flex-col gap-4">
           {result ? (
             <div className="flex flex-col gap-3">
               <ul className="flex flex-col gap-1 text-sm tabular-nums text-text">
@@ -260,7 +247,7 @@ export function PostTxnsDialog({ open, onOpenChange, selection, count, onPosted 
               )}
             </>
           )}
-        </FadeIn>
+        </div>
 
         <DialogFooter>
           {result ? (

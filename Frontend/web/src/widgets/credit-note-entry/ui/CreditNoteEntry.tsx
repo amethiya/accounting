@@ -293,7 +293,7 @@ function CreditNoteEntryForm({ doc, mode, companyId, directActionsAllowed = true
         ) : isReturn ? (
           <SectionCard title={t('sales:entry.section.items')} className="overflow-hidden" bodyClassName="p-0">
             <div role="table" aria-label={t('sales:creditNote.grid.returnLabel')} className="flex flex-col">
-              <div role="row" className={`hidden gap-2 rounded-t-md bg-header px-3 py-2 text-sm font-semibold text-header-foreground lg:grid ${RETURN_COLUMNS}`}>
+              <div role="row" className={`hidden gap-2 rounded-t-md bg-primary-subtle px-3 py-2 text-sm font-bold text-primary lg:grid ${RETURN_COLUMNS}`}>
                 <span role="columnheader">{t('sales:entry.grid.item')}</span>
                 <span role="columnheader" className="text-right">
                   {t('sales:creditNote.grid.invoiced')}
@@ -409,7 +409,7 @@ function CreditNoteEntryForm({ doc, mode, companyId, directActionsAllowed = true
         ) : (
           <SectionCard title={t('sales:entry.section.items')} className="overflow-hidden" bodyClassName="p-0">
             <div role="table" aria-label={t('sales:creditNote.grid.adjustmentLabel')} className="flex flex-col">
-              <div role="row" className={`hidden gap-2 rounded-t-md bg-header px-3 py-2 text-sm font-semibold text-header-foreground lg:grid ${ADJ_COLUMNS}`}>
+              <div role="row" className={`hidden gap-2 rounded-t-md bg-primary-subtle px-3 py-2 text-sm font-bold text-primary lg:grid ${ADJ_COLUMNS}`}>
                 <span role="columnheader">{t('sales:creditNote.grid.invoiceLine')}</span>
                 <span role="columnheader" className="text-right">
                   {t('sales:creditNote.grid.leftToCredit')}

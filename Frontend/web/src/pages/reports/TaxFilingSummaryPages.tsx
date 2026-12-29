@@ -9,7 +9,7 @@ import { useMasterList } from '../../entities/master/index.js';
 import { LedgerMultiSelect, useInterestChargesSummary, useStatementCategorySummary } from '../../entities/report/index.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { useAppTranslation } from '../../shared/i18n/index.js';
-import { Button, EmptyState, FadeIn, Label } from '../../shared/ui/index.js';
+import { Button, EmptyState, Label } from '../../shared/ui/index.js';
 import { DrillLink, RegisterChoiceFilter } from '../../widgets/register-table/index.js';
 import { ReportTable } from '../../widgets/report-viewer/index.js';
 import type { ReportTableColumn, ReportTableRow } from '../../widgets/report-viewer/index.js';
@@ -108,9 +108,9 @@ function StatementCategorySummaryBody() {
         data.totals.transactions === 0 ? (
           <EmptyState title={t('taxFiling.statementEmpty')} description={t('registers.empty.body')} />
         ) : (
-          <FadeIn>
+          <div>
             <ReportTable<StatementLine> columns={columns} rows={rows} caption={t('items.statement_category_summary.title')} />
-          </FadeIn>
+          </div>
         )
       ) : null}
     </RegisterFrame>
@@ -209,11 +209,11 @@ function InterestChargesSummaryBody() {
       }
     >
       {data ? (
-        <FadeIn className="flex flex-col gap-5">
+        <div className="flex flex-col gap-5">
           <p className="text-sm text-text-muted">{data.selectedByName ? t('taxFiling.byName') : t('taxFiling.byChoice')}</p>
           <InterestSection title={t('taxFiling.paid')} totalLabel={t('taxFiling.paidTotal')} section={data.paid} dateFrom={reg.range.dateFrom} dateTo={reg.range.dateTo} />
           <InterestSection title={t('taxFiling.received')} totalLabel={t('taxFiling.receivedTotal')} section={data.received} dateFrom={reg.range.dateFrom} dateTo={reg.range.dateTo} />
-        </FadeIn>
+        </div>
       ) : null}
     </RegisterFrame>
   );

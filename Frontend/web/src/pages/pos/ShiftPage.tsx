@@ -11,7 +11,7 @@ import { usePosTranslation } from '../../shared/i18n/index.js';
 import { blankToNull } from '../../shared/lib/blank-to-null.js';
 import { formatDateTime } from '../../shared/lib/dates.js';
 import { compareMoney, formatMoney } from '../../shared/lib/money.js';
-import { ApiErrorState, BackLink, Button, Can, DescriptionList, Drawer, PlainTable, ReasonAction, Form, SectionCard, Skeleton, StatCard, StatusChip, VoucherLink, col, toast } from '../../shared/ui/index.js';
+import { ApiErrorState, BackLink, Button, Can, DescriptionList, Drawer, Form, PageSkeleton, PlainTable, ReasonAction, SectionCard, StatCard, StatusChip, VoucherLink, col, toast } from '../../shared/ui/index.js';
 
 const DIRECTIONS = ['out', 'in'] as const;
 
@@ -26,7 +26,7 @@ export function ShiftPage() {
   const settle = useModuleMutation((reason: string) => settleShift(id, reason));
   if (query.isError) return <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('pos:tab.shifts')} />;
   const s = query.data;
-  if (!s) return <Skeleton className="h-64 w-full" />;
+  if (!s) return <PageSkeleton variant="figures" />;
   const hide = () => setPanel(null);
   const saved = () => {
     toast({ tone: 'success', title: t('common:record.saved') });

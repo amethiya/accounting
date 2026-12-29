@@ -83,13 +83,13 @@ export function PapersByMonth({ months, onSend }: { months: PortalSummaryView['m
       bodyClassName="overflow-x-auto p-0"
     >
       <table className="w-full min-w-[36rem] text-sm">
-        <thead className="bg-header text-header-foreground">
+        <thead className="bg-primary-subtle text-primary">
           <tr className="text-left">
-            <th scope="col" className="px-4 py-2 font-medium">
+            <th scope="col" className="px-4 py-2 font-bold">
               {t('column.month')}
             </th>
             {PORTAL_UPLOAD_KINDS.map((kind) => (
-              <th key={kind} scope="col" className="px-2 py-2 text-center font-medium">
+              <th key={kind} scope="col" className="px-2 py-2 text-center font-bold">
                 <span className="inline-flex items-center gap-1.5">
                   <PaperKindIcon kind={kind} className="h-4 w-4 shrink-0" />
                   {t(`kind.${kind}`)}
@@ -103,7 +103,7 @@ export function PapersByMonth({ months, onSend }: { months: PortalSummaryView['m
             const month = formatMonth(period, i18n.language);
             return (
               <tr key={period} className="border-b border-border last:border-0">
-                <th scope="row" className="whitespace-nowrap px-4 py-1.5 text-left font-medium text-text">
+                <th scope="row" className="whitespace-nowrap px-4 py-1.5 text-left font-bold text-text">
                   {month}
                 </th>
                 {PORTAL_UPLOAD_KINDS.map((kind) => (

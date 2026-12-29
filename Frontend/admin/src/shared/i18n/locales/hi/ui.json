@@ -26,15 +26,11 @@
     "label": "पेज बदलें",
     "previous": "पिछला पेज",
     "next": "अगला पेज",
-    "previousShort": "पिछला",
-    "nextShort": "अगला",
     "rowsPerPage": "हर पेज पर पंक्तियाँ",
     "summary": "{{total}} में से {{from}}–{{to}} रिकॉर्ड",
     "pageOf": "पेज {{page}} / {{totalPages}}",
     "first": "पहला पेज",
-    "last": "आखिरी पेज",
-    "firstShort": "पहला",
-    "lastShort": "आखिरी"
+    "last": "आखिरी पेज"
   },
   "dataTable": {
     "selectPage": "इस पेज की सभी पंक्तियाँ चुनें",

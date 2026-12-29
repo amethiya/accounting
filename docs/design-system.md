@@ -6,7 +6,7 @@ Source of truth for values: the brand JSON files (`Frontend/web/src/app/theme/br
 
 ## 1. Visual direction
 
-**Evergreen ledger** (picked by the PO on 2026-12-23, `docs/tickets/T-5401-new-look.md`). A deep green sidebar, a light neutral canvas (`background`) carrying white cards (`surface`), one confident green used for the title band, table heads, the open tab and the main button, and generous whitespace around dense, perfectly aligned number columns. **The light look is the default in every portal, whatever the computer or phone is set to** (T-7001). Dark is something a person chooses in the profile menu (T-7002): a deep slate page, clearly lighter cards, and the sidebar and top bar as one quiet frame. Greys are the same slate for every brand; the brand's hue is kept for what can be pressed or is chosen (main button, link, open tab, current menu entry, icon tile).
+**Evergreen ledger** (picked by the PO on 2026-12-23, `docs/tickets/T-5401-new-look.md`). A deep green sidebar, a light neutral canvas (`background`) carrying white cards (`surface`), one confident green used for the title band, the open tab and the main button, and generous whitespace around dense, perfectly aligned number columns. **The light look is the default in every portal, whatever the computer or phone is set to** (T-7001). Dark is something a person chooses in the profile menu (T-7002): a deep slate page, clearly lighter cards, and the sidebar and top bar as one quiet frame. Greys are the same slate for every brand; the brand's hue is kept for what can be pressed or is chosen (main button, link, open tab, current menu entry, icon tile).
 
 Three adjectives: **calm, precise, trustworthy.** A user who handles money all day should feel the screen is quiet, that every figure lines up, and that nothing is decorative.
 
@@ -71,7 +71,7 @@ Rules:
 - Sidebar tokens only inside the shell navigation.
 - Contrast floor (checked per brand, both modes): `text`, `textMuted`, `textSubtle` on `surface` and `background` at least 4.5:1; every `*Foreground` on its base at least 4.5:1; `sidebarForeground` on `sidebar` at least 7:1; `sidebarMuted` on `sidebar` at least 4.5:1; `sidebarActiveForeground` on `sidebarActive` at least 4.5:1; `borderStrong` and each `chartN` on `surface` at least 3:1.
 
-Eight derived colours come from the brand's own (`generateCssVars.ts`), so a partner's brand needs no extra values: `header` (the title band and table heads), `header-foreground`, `header-hover`, `header-border`, `header-action` and `header-tile` (the band's main button and icon tile), each of the last two with its `-foreground`. In light mode they follow `primary`; in dark mode the band is `surfaceElevated`, and only the button and the tile carry the brand's colour.
+Eight derived colours come from the brand's own (`generateCssVars.ts`), so a partner's brand needs no extra values: `header` (the title band), `header-foreground`, `header-hover`, `header-border`, `header-action` and `header-tile` (the band's main button and icon tile), each of the last two with its `-foreground`. In light mode they follow `primary`; in dark mode the band is `surfaceElevated`, and only the button and the tile carry the brand's colour.
 
 ## 3. Typography
 
@@ -102,9 +102,10 @@ Number rules:
 
 - 4px grid (`spacing` tokens 1, 2, 3, 4, 5, 6, 8, 10, 12, 16).
 - Page gutter 24px at md and above, 16px below md. Section gap 24px. Card padding 20px (comfortable) or 16px (compact).
-- Page widths: `wide` (list and report pages, fluid up to 1600px), `default` (detail and entry pages, 1152px), `narrow` (settings forms, 768px). Content is centred in its width with the gutter as minimum margin.
+- Page width: every page fills the full width beside the sidebar, with only the page gutter as margin (PO, 2026-12-29). Do not centre page content or cap a page or its cards; single fields, dialogs and floating selection bars keep their own widths.
 - Breakpoints: `sm` 640, `md` 768, `lg` 1024, `xl` 1280. Design for 360px first: no horizontal page scroll at 360px (only a table's own container scrolls).
-- Sidebar: 256px expanded, 64px collapsed, a sheet below `lg`.
+- Sidebar: 256px expanded, 64px collapsed, a sheet below `lg`. One menu section is open at a time; opening another closes it. The menu scrolls without a visible scrollbar (`scrollbar-none`).
+- Toasts appear in the top right corner, under the top bar.
 - Only the page area (`main`) scrolls. The window never does, so the menu and the top bar stay in place. Every `overflow-*-auto` box is a positioned box (`tailwind-preset.ts`), so a hidden label or native input inside it cannot stretch the window. The automation tests check this on every screen.
 
 ## 5. Radius and elevation
@@ -115,8 +116,9 @@ Number rules:
 
 ## 6. Data tables
 
-- Header: `sm`, semibold, sentence case, `header-foreground` on `header`, sticky. Never uppercase. Every table is built from `packages/ui/src/table` (its README shows how), so lists, reports and previews look the same.
-- Row height 36px compact, 44px comfortable (density by mode, Q-UI-02 A). List rows are striped (`surface`, `surfaceMuted`). Row hover and selected row `primarySubtle`. The first cell of a row that opens something is `primary`, like a link.
+- Look (pick D1): a white card with a `primary-edge` border and the `shadow-tinted` glow of the number cards (no glow inside another card), thin lines between rows, no stripes. Money is semibold.
+- Header: bold, sentence case, `primary` on `primary-subtle`, sticky; the totals row wears the same. Never uppercase. Every table is built from `packages/ui/src/table` (its README shows how), so lists, reports and previews look the same.
+- Row height 36px compact, 52px comfortable (density by mode, Q-UI-02 A). Row hover and selected row `primarySubtle`. The first cell of a row that opens something is `primary`, like a link.
 - Sticky header always; sticky first column when the table is wider than its container.
 - Money columns right aligned, `tabular-nums`, grouped Indian style (lakh, crore) by `formatMoney`, Latin digits. Balances use `formatDrCr` (Dr/Cr suffix). Signed amounts carry a leading minus in `danger` tone.
 - Empty cell is an em dash "—". A real zero is "0.00" (Q-UX-08 A).
@@ -158,9 +160,9 @@ Motion tokens (`packages/theme/src/tokens/motion.ts`, structural, product-plan s
 
 Additional rules:
 
-- Page content crossfades only (opacity, no slide) on navigation.
+- No motion between pages: the header and the frames of the new page are there from the first moment.
 - Sidebar group expand and collapse is 180ms (`base`).
-- Skeleton to content is a crossfade, never a jump.
+- Data takes the place of the grey lines inside a frame that is already there: no fade, no jump.
 - `prefers-reduced-motion: reduce` collapses all durations and distances to zero; never gate meaning behind motion.
 
 ## 10. Page recipes
@@ -175,9 +177,19 @@ Every page has its own title and subtitle, never its section's. In a section lay
 
 Left: the company dropdown, then "Find anything" (records, pages and actions). Right: page help, alerts, and the profile with the person's name.
 
+### While a page loads
+
+The header (path, title, subtitle) and the real frames come first, grey only inside them, then the data.
+
+- The app shell draws the header by itself (`PageHeaderWhileLoading`) for as long as a loading page has none.
+- Give `StatCard` and `DataTable` their `loading` and render them from the start, with their real names and columns.
+- Where the frame depends on the data, use the matching placeholder: `PageSkeleton` (`list`, `figures`, `detail`, `form`), `TableSkeleton`, `CardGridSkeleton`, `CardSkeleton`. A bare `Skeleton` is for a line inside a frame, never for a whole block.
+- A section layout shows its header and tabs while it waits; only the part under them is a placeholder.
+- The code and the words of the other pages are fetched ahead when the browser is idle (`preloadPages`, `preloadNamespaces`), not when it asks to save data.
+
 ### Figures at the top
 
-`StatCard` is a tinted, compact card (pick 4L): a solid icon tile, the label and the figure on one line, and any trend or description below. The tone says what the figure means (`success` money in, `info` waiting, `warning` needs a look, `danger` late); a zero that is good news falls back to the calm tone by itself.
+`StatCard` is a tinted card with an edge and a soft shadow of its own colour (pick B5): the label with its icon at the right, the large figure, then `bars` for what the figure is made of, and any trend or text below. The figure shrinks to fit a narrow card. The tone says what the figure means (`success` money in, `info` waiting, `warning` needs a look, `danger` late); `plum`, `rust` and `olive` only tell cards of one row apart. A zero that is good news falls back to the calm tone by itself.
 
 ### Choosing several
 
@@ -185,11 +197,11 @@ Left: the company dropdown, then "Find anything" (records, pages and actions). R
 
 ### List page
 
-`PageHeader` (the path, then a slim band with icon, title, one-line description and the actions) then a section `TabNav` (folder tabs) if the area has sub-lists, then one `DataTable`, whose settings switch on the search, one Filters button that holds every filter until Apply, a removable tag per filter in use, the result count, the column chooser, the page total where money, and the pagination.
+`PageHeader` (the path, then a slim band with icon, title, one-line description and the actions) then a section `TabNav` (folder tabs) if the area has sub-lists, then one `DataTable`, whose settings switch on the search, one Filters button that holds every filter until Apply, a removable tag per filter in use, the result count, the column chooser, the page total where money, and the pagination. The pages bar is the foot of the table's own card, never a separate strip under it.
 
 States:
 
-- Loading: `PageSkeleton`.
+- Loading: the header, the toolbar and the table head at once, grey rows inside (`loading`).
 - No data at all: `EmptyState` variant `page`, with the primary action.
 - Filters return nothing: `EmptyState` variant `search`, with "Clear filters".
 - Error: `ApiErrorState`.

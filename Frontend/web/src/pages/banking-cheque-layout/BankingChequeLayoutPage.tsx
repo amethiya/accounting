@@ -9,7 +9,7 @@ import { useModuleMutation, useModuleQuery } from '../../shared/hooks/useModuleD
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { translateApiError, useBankingTranslation } from '../../shared/i18n/index.js';
 import { printPdf } from '../../shared/lib/print.js';
-import { Alert, ApiErrorState, Button, EmptyState, FormField, Input, SectionCard, Select, Skeleton, toast } from '../../shared/ui/index.js';
+import { Alert, ApiErrorState, Button, EmptyState, FormField, Input, PageSkeleton, SectionCard, Select, toast } from '../../shared/ui/index.js';
 
 /** The boxes of the form, in the order a person reads a cheque. A path names one number of the layout. */
 const GROUPS = {
@@ -46,7 +46,7 @@ export function BankingChequeLayoutPage() {
   const [search, setSearch] = useSearchParams();
   const defaults = useBankingDefaults();
   if (defaults.error) return <ApiErrorState error={defaults.error} onRetry={() => void defaults.refetch()} what={t('banking:chequeLayout.what')} />;
-  if (!defaults.data) return <Skeleton className="h-64 w-full" />;
+  if (!defaults.data) return <PageSkeleton variant="form" />;
   const accounts = defaults.data.cashBankLedgers.flatMap((l) => (l.bankAccount ? [l.bankAccount] : []));
   const account = accounts.find((a) => a.id === search.get('account')) ?? accounts[0];
   if (!account) return <EmptyState title={t('banking:chequeLayout.none')} description={t('banking:chequeLayout.noneHint')} />;
@@ -78,7 +78,7 @@ function LayoutForm({ bankAccountId }: { bankAccountId: string }) {
   }, [loaded]);
 
   if (query.error) return <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('banking:chequeLayout.what')} />;
-  if (!loaded) return <Skeleton className="h-64 w-full" />;
+  if (!loaded) return <PageSkeleton variant="form" />;
 
   const parsed = toLayout(values);
   const wrong = new Set(parsed.success ? [] : parsed.error.issues.map((i) => i.path.join('.')));

@@ -49,9 +49,42 @@ const motionBase = plugin(({ addBase }) => {
  * included. Those are `absolute`: with no positioned box around them they stretch the document instead, and the whole
  * page scrolls, menu and all, into empty space. A class that sets a position itself (`fixed`, `sticky`) still wins.
  */
-const scrollBase = plugin(({ addBase }) => {
+const scrollBase = plugin(({ addBase, addUtilities }) => {
   addBase({
     '.overflow-auto, .overflow-y-auto, .overflow-x-auto': { position: 'relative' },
+  });
+  // Still scrolls by wheel, touch and keyboard; only the bar is not drawn.
+  addUtilities({
+    '.scrollbar-none': { 'scrollbar-width': 'none', '-ms-overflow-style': 'none', '&::-webkit-scrollbar': { display: 'none' } },
+  });
+});
+
+const mix = (color: string, percent: number, into: string) => `color-mix(in srgb, ${color} ${percent}%, ${into})`;
+const primary = `var(${colorVarName('primary')})`;
+const glow = (ink: string) => `0 1px 2px ${mix(ink, 12, 'transparent')}, 0 8px 20px -4px ${mix(ink, 22, 'transparent')}`;
+const toneOf = (ink: string, fill: string) => ({ '--stat-ink': ink, '--stat-fill': fill });
+const subtleTone = (token: 'primary' | 'info' | 'success' | 'warning' | 'danger') =>
+  toneOf(`var(${colorVarName(token)})`, `var(${colorVarName(`${token}Subtle`)})`);
+/** Chart colours have no subtle pair, so both halves are mixed from the one token; the ink leans on the text colour to stay readable. */
+const chartTone = (token: 'chart4' | 'chart5' | 'chart6') =>
+  toneOf(mix(`var(${colorVarName(token)})`, 78, `var(${colorVarName('text')})`), mix(`var(${colorVarName(token)})`, 12, `var(${colorVarName('surface')})`));
+
+/** `StatCard`: a card tinted, edged and shadowed in its own tone. */
+const statCard = plugin(({ addComponents }) => {
+  addComponents({
+    '.stat-card': {
+      backgroundColor: 'var(--stat-fill)',
+      borderColor: mix('var(--stat-ink)', 30, 'var(--stat-fill)'),
+      boxShadow: glow('var(--stat-ink)'),
+    },
+    '.stat-primary': subtleTone('primary'),
+    '.stat-info': subtleTone('info'),
+    '.stat-success': subtleTone('success'),
+    '.stat-warning': subtleTone('warning'),
+    '.stat-danger': subtleTone('danger'),
+    '.stat-plum': chartTone('chart4'),
+    '.stat-rust': chartTone('chart5'),
+    '.stat-olive': chartTone('chart6'),
   });
 });
 
@@ -71,14 +104,15 @@ const preset: Config = {
   content: [],
   theme: {
     extend: {
-      colors,
+      // `primary-edge` and `shadow-tinted`: the edge and the glow of a card in the brand's colour (tables, like `StatCard`).
+      colors: { ...colors, 'primary-edge': mix(primary, 30, `var(${colorVarName('primarySubtle')})`) },
       borderRadius: radiusScale,
       fontFamily: {
         sans: 'var(--font-family)',
       },
       spacing,
       fontSize,
-      boxShadow: shadow,
+      boxShadow: { ...shadow, tinted: glow(primary) },
       zIndex,
       transitionDuration: { DEFAULT: 'var(--motion-duration-base)', ...asVars('duration', MOTION_DURATION) },
       animationDuration: { DEFAULT: 'var(--motion-duration-base)', ...asVars('duration', MOTION_DURATION) },
@@ -89,7 +123,7 @@ const preset: Config = {
       animationTimingFunction: { DEFAULT: 'var(--motion-ease-standard)', ...asVars('ease', MOTION_EASE) },
     },
   },
-  plugins: [tailwindcssAnimate, motionBase, scrollBase],
+  plugins: [tailwindcssAnimate, motionBase, scrollBase, statCard],
 };
 
 export default preset;

@@ -55,7 +55,7 @@ export function NewBrandPage() {
   const header = <PageHeader icon={Palette} title={t('branding:new.title')} description={t('branding:new.description')} />;
   if (!allowed) {
     return (
-      <PageContainer width="narrow">
+      <PageContainer>
         {header}
         <EmptyState title={t('branding:noAccess.title')} description={t('branding:noAccess.description')} />
       </PageContainer>
@@ -73,7 +73,7 @@ export function NewBrandPage() {
   };
 
   return (
-    <PageContainer width="narrow">
+    <PageContainer>
       {header}
       <SectionCard title={t('branding:new.cardTitle')}>
         <form

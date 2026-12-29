@@ -30,7 +30,7 @@ export function GstSnapshotCard() {
   if (query.isLoading) {
     return (
       <Card className="flex flex-col gap-3 p-4" aria-busy="true">
-        <Skeleton className="h-5 w-40" />
+        <h3 className="text-base font-semibold text-text">{t('business.gst.title')}</h3>
         <Skeleton className="h-16 w-full" />
       </Card>
     );

@@ -1,5 +1,5 @@
 export { i18n } from './instance.js';
-export { initI18n, PRELOAD_NAMESPACES } from './init.js';
+export { initI18n, preloadNamespaces, PRELOAD_NAMESPACES } from './init.js';
 export { DEFAULT_LOCALE, SUPPORTED_LOCALES, enabledLocales, isEnabledLocale, isPersistedLocale } from './locales.js';
 export type { LocaleCode, PersistedLocale, SupportedLocale } from './locales.js';
 export { LOCALE_STORAGE_KEY, applyDefaultLocale, htmlLang, resolveInitialLocale, setLocale, syncDocument } from './preference.js';

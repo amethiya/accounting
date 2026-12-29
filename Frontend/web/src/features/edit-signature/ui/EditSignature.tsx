@@ -7,7 +7,7 @@ import { fetchSignatureImage, getSignature, removeCertificate, removeSignatureIm
 import { useModuleMutation, useModuleQuery } from '../../../shared/hooks/useModuleData.js';
 import { translateApiError, useSettingsTranslation } from '../../../shared/i18n/index.js';
 import { formatDate } from '../../../shared/lib/dates.js';
-import { Alert, ApiErrorState, Button, ConfirmDialog, SectionCard, Skeleton, StatusChip, toast } from '../../../shared/ui/index.js';
+import { Alert, ApiErrorState, Button, CardSkeleton, ConfirmDialog, SectionCard, StatusChip, toast } from '../../../shared/ui/index.js';
 
 /** The signature put on printed documents (T-6510): a picture, and a certificate that signs the PDF itself. */
 export function EditSignature({ canEdit }: { canEdit: boolean }) {
@@ -22,11 +22,11 @@ export function EditSignature({ canEdit }: { canEdit: boolean }) {
   const view = query.data;
 
   return (
-    <SectionCard title={t('settings:signature.title')} description={t('settings:signature.description')} className="max-w-3xl">
+    <SectionCard title={t('settings:signature.title')} description={t('settings:signature.description')}>
       {query.error ? (
         <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('settings:signature.what')} />
       ) : !view ? (
-        <Skeleton className="h-32 w-full" />
+        <CardSkeleton className="h-32" />
       ) : (
         <div className="flex flex-col gap-6">
           {problem ? <Alert tone="danger" title={translateApiError(problem)} /> : null}

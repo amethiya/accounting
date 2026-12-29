@@ -13,7 +13,7 @@ import { usePermission } from '../../shared/hooks/usePermission.js';
 import { useProcurementTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
 import { formatMoney, formatQuantity } from '../../shared/lib/money.js';
-import { ApiErrorState, BackLink, Button, Can, Checkbox, ConfirmAction, DescriptionList, Drawer, PlainTable, ReasonAction, Form, SectionCard, Skeleton, StatusChip, col, toast } from '../../shared/ui/index.js';
+import { ApiErrorState, BackLink, Button, Can, Checkbox, ConfirmAction, DescriptionList, Drawer, Form, PageSkeleton, PlainTable, ReasonAction, SectionCard, StatusChip, col, toast } from '../../shared/ui/index.js';
 
 type Line = RequisitionDetail['lines'][number];
 
@@ -34,7 +34,7 @@ export function RequisitionPage() {
 
   if (query.isError) return <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('procurement:tab.requests')} />;
   const r = query.data;
-  if (!r) return <Skeleton className="h-64 w-full" />;
+  if (!r) return <PageSkeleton variant="detail" />;
   const waiting = r.lines.filter((l) => !l.order);
 
   return (

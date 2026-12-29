@@ -73,7 +73,7 @@ function Firms() {
   );
 
   return (
-    <PageContainer width="wide">
+    <PageContainer>
       <PageHeader
         icon={BookUser}
         title={t('firms.title')}

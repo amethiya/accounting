@@ -4,7 +4,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { useCompanyGroups } from '../../entities/company-group/index.js';
 import { CompanyGroupForm } from '../../features/upsert-company-group/index.js';
 import { useGroupReportsTranslation } from '../../shared/i18n/index.js';
-import { ApiErrorState, EmptyState, PageHeader, Skeleton } from '../../shared/ui/index.js';
+import { ApiErrorState, EmptyState, PageHeader, PageSkeleton } from '../../shared/ui/index.js';
 
 /** `/group-reports/new` and `/group-reports/:id/edit`. */
 export function GroupFormPage() {
@@ -17,7 +17,7 @@ export function GroupFormPage() {
     <div className="flex flex-col gap-6">
       <PageHeader icon={Building2} title={id ? t('groupReports:form.edit') : t('groupReports:form.create')} description={t('groupReports:form.description')} />
       {query.isPending ? (
-        <Skeleton className="h-64 w-full" />
+        <PageSkeleton variant="form" />
       ) : query.isError ? (
         <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('groupReports:list.what')} />
       ) : id && !group ? (

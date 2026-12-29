@@ -8,32 +8,7 @@ import { useModuleMutation, useModuleQuery } from '../../shared/hooks/useModuleD
 import { enumLabel, translateApiError, useAccountingTranslation } from '../../shared/i18n/index.js';
 import { formatDate, todayIso } from '../../shared/lib/dates.js';
 import { formatMoney } from '../../shared/lib/money.js';
-import {
-  ApiErrorState,
-  Button,
-  Can,
-  StatusChip,
-  ConfirmDialog,
-  DescriptionList,
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  FormField,
-  Input,
-  PageHeader,
-  SectionCard,
-  Skeleton,
-  Table,
-  TableBody,
-  TableCell,
-  TableColumn,
-  TableHeader,
-  TableRow,
-  toast,
-} from '../../shared/ui/index.js';
+import { ApiErrorState, Button, Can, ConfirmDialog, DescriptionList, Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, FormField, Input, PageHeader, PageSkeleton, SectionCard, StatusChip, Table, TableBody, TableCell, TableColumn, TableHeader, TableRow, toast } from '../../shared/ui/index.js';
 
 /** `/accounting/memos/:id` (T-6504): one memo entry; put it in the books, change it or cancel it. */
 export function MemoPage() {
@@ -58,7 +33,7 @@ export function MemoPage() {
 
   if (query.isError) return <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('accounting:memo.what')} />;
   const memo = query.data;
-  if (!memo) return <Skeleton className="h-64 w-full" />;
+  if (!memo) return <PageSkeleton variant="detail" />;
 
   return (
     <div className="flex flex-col gap-4">

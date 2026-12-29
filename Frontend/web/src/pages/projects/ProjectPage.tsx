@@ -13,7 +13,7 @@ import { usePermission } from '../../shared/hooks/usePermission.js';
 import { useProjectsTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
 import { formatMoney, formatQuantity, subMoney, sumMoney } from '../../shared/lib/money.js';
-import { ApiErrorState, BackLink, Button, Can, ConfirmAction, DescriptionList, Drawer, PlainTable, SectionCard, Skeleton, StatCard, StatusChip, VoucherLink, col, toast } from '../../shared/ui/index.js';
+import { ApiErrorState, BackLink, Button, Can, ConfirmAction, DescriptionList, Drawer, PageSkeleton, PlainTable, SectionCard, StatCard, StatusChip, VoucherLink, col, toast } from '../../shared/ui/index.js';
 
 interface PlanRow {
   id: string;
@@ -54,7 +54,7 @@ export function ProjectPage() {
 
   if (query.isError) return <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('projects:what')} />;
   const p = query.data;
-  if (!p) return <Skeleton className="h-64 w-full" />;
+  if (!p) return <PageSkeleton variant="detail" />;
   const saved = () => {
     toast({ tone: 'success', title: t('common:record.saved') });
     close();

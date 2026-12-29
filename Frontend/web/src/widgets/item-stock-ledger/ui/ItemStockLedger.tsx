@@ -8,22 +8,7 @@ import { enumLabel, translateFieldIssue, useInventoryTranslation } from '../../.
 import { formatDate } from '../../../shared/lib/dates.js';
 import { formatMoney, formatRate } from '../../../shared/lib/money.js';
 import { usePageCrumb } from '../../../shared/lib/page-crumb.js';
-import {
-  Alert,
-  ApiErrorState,
-  EmptyState,
-  FadeIn,
-  Pagination,
-  Skeleton,
-  StatusChip,
-  Table,
-  TableBody,
-  TableCell,
-  TableColumn,
-  TableFooter,
-  TableHeader,
-  TableRow,
-} from '../../../shared/ui/index.js';
+import { Alert, ApiErrorState, EmptyState, Skeleton, StatusChip, Table, TableBody, TableCell, TableColumn, TableFooter, TableHeader, TableRow } from '../../../shared/ui/index.js';
 
 export interface ItemStockLedgerProps {
   itemId: string;
@@ -90,7 +75,7 @@ export function ItemStockLedger({ itemId, params, enabled, onPageChange, onPageS
   const balanceValue = (b: Balance) => (valuesVisible && b.value !== null ? formatMoney(b.value) : null);
 
   return (
-    <FadeIn className="flex flex-col gap-3">
+    <div className="flex flex-col gap-3">
       <div className="grid gap-4 rounded-lg border border-border bg-surface p-5 shadow-card sm:grid-cols-3 sm:divide-x sm:divide-border">
         <div className="flex flex-col gap-1">
           <span className="text-xs font-medium text-text-muted">{t('inventory:ledger.item')}</span>
@@ -122,7 +107,7 @@ export function ItemStockLedger({ itemId, params, enabled, onPageChange, onPageS
       {rows.length === 0 && page === 1 ? (
         <EmptyState title={t('inventory:ledger.empty.title')} description={t('inventory:ledger.empty.body')} />
       ) : (
-        <Table maxHeight="none" className="min-w-[48rem]">
+        <Table maxHeight="none" pagination={{ page, pageSize, total, totalPages, onPageChange, onPageSizeChange }} className="min-w-[48rem]">
           <caption className="sr-only">{t('inventory:ledger.caption', { name: item.name })}</caption>
           <TableHeader>
             <tr>
@@ -242,15 +227,6 @@ export function ItemStockLedger({ itemId, params, enabled, onPageChange, onPageS
           </TableFooter>
         </Table>
       )}
-
-      <Pagination
-        page={page}
-        pageSize={pageSize}
-        total={total}
-        totalPages={totalPages}
-        onPageChange={onPageChange}
-        onPageSizeChange={onPageSizeChange}
-      />
-    </FadeIn>
+    </div>
   );
 }

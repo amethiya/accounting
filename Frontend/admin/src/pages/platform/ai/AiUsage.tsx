@@ -7,7 +7,7 @@ import { getAiUsage } from '../../../shared/api/index.js';
 import { useAppTranslation } from '../../../shared/i18n/index.js';
 import { formatMoney } from '../../../shared/lib/money.js';
 import { formatCount } from '../../../shared/lib/retention-format.js';
-import { DataTable, EmptyState, SectionCard, Skeleton, StatCard } from '../../../shared/ui/index.js';
+import { CardSkeleton, DataTable, EmptyState, SectionCard, StatCard } from '../../../shared/ui/index.js';
 import type { DataTableProps } from '../../../shared/ui/index.js';
 import { LoadFailed } from '../../../widgets/customer-tables/index.js';
 
@@ -19,7 +19,7 @@ export function AiUsage() {
   const { t, i18n } = useAppTranslation('ai');
   const usage = useQuery({ queryKey: AI_USAGE_KEY, queryFn: ({ signal }) => getAiUsage(signal), retry: false });
   if (usage.isError) return <LoadFailed query={usage} />;
-  if (!usage.data) return <Skeleton className="h-64 w-full" />;
+  if (!usage.data) return <CardSkeleton className="h-64" />;
   const data = usage.data;
   const n = (value: number) => formatCount(value, i18n.language);
 

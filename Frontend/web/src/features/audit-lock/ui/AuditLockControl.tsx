@@ -12,7 +12,7 @@ import { useModuleMutation, useModuleQuery } from '../../../shared/hooks/useModu
 import { usePermission } from '../../../shared/hooks/usePermission.js';
 import { translateApiError, useAccountingTranslation } from '../../../shared/i18n/index.js';
 import { formatDate, isIsoDate, todayIso } from '../../../shared/lib/dates.js';
-import { ApiErrorState, Button, ConfirmDialog, FormField, Input, SegmentedControl, Skeleton, toast } from '../../../shared/ui/index.js';
+import { ApiErrorState, Button, CardSkeleton, ConfirmDialog, FormField, Input, SegmentedControl, toast } from '../../../shared/ui/index.js';
 
 type Kind = 'date' | 'ledger';
 const EMPTY = { kind: 'date' as Kind, throughDate: '', ledger: null as LedgerOption | null, note: '' };
@@ -30,7 +30,7 @@ export function AuditLockControl() {
   const reset = useModuleMutation(removeAuditPassword);
 
   if (query.error) return <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('accounting:auditLock.title')} />;
-  if (!query.data) return <Skeleton className="h-20 w-full" />;
+  if (!query.data) return <CardSkeleton className="h-20" />;
   const { password, locks, canReset } = query.data;
   const opening = dialog !== null && typeof dialog === 'object' ? dialog : null;
   const close = () => setDialog(null);

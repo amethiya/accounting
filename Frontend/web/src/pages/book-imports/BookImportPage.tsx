@@ -9,7 +9,7 @@ import { AnswerBookImport } from '../../features/answer-book-import/index.js';
 import { ConfirmBookImport, DiscardBookImport, UndoBookImport } from '../../features/finish-book-import/index.js';
 import { i18n, useBookImportTranslation } from '../../shared/i18n/index.js';
 import { formatCount } from '../../shared/lib/format-count.js';
-import { Alert, ApiErrorState, Button, FadeIn, PageHeader, SectionCard, Skeleton } from '../../shared/ui/index.js';
+import { Alert, ApiErrorState, Button, CardSkeleton, PageHeader, SectionCard } from '../../shared/ui/index.js';
 import { BookImportRows, BookImportSummary } from '../../widgets/book-import-preview/index.js';
 
 /** The words for a code the worker stored on the import. */
@@ -146,7 +146,7 @@ export function BookImportPage({ purpose }: { purpose: ImportPurpose }) {
   }, [status, queryClient]);
 
   return (
-    <FadeIn className="flex flex-col gap-6">
+    <div className="flex flex-col gap-6">
       <PageHeader
         icon={PURPOSE_ICONS[purpose]}
         title={t(`bookImport:purpose.${purpose}.title`)}
@@ -160,7 +160,7 @@ export function BookImportPage({ purpose }: { purpose: ImportPurpose }) {
         secondaryActions={view ? <DiscardBookImport view={view} /> : null}
       />
       {query.isPending ? (
-        <Skeleton className="h-64 w-full" />
+        <CardSkeleton className="h-64" />
       ) : !view ? (
         <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('bookImport:page.what')} />
       ) : (
@@ -169,6 +169,6 @@ export function BookImportPage({ purpose }: { purpose: ImportPurpose }) {
           <Body view={view} />
         </>
       )}
-    </FadeIn>
+    </div>
   );
 }

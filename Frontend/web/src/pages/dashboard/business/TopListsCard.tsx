@@ -7,7 +7,7 @@ import type { DateWindow, TopListKind } from './drillDown.js';
 import { useBusinessTop } from '../../../entities/dashboard/index.js';
 import { useAppTranslation } from '../../../shared/i18n/index.js';
 import { formatMoney, formatQuantity, isPositiveMoney } from '../../../shared/lib/money.js';
-import { Button, Card, SegmentedControl, Skeleton } from '../../../shared/ui/index.js';
+import { Button, Card, CardSkeleton, SegmentedControl } from '../../../shared/ui/index.js';
 
 interface ListRow {
   id: string;
@@ -44,8 +44,8 @@ export function TopListsCard({ period }: TopListsCardProps) {
   if (query.isLoading) {
     return (
       <Card className="flex flex-col gap-3 p-4" aria-busy="true">
-        <Skeleton className="h-5 w-40" />
-        <Skeleton className="h-48 w-full" />
+        <h3 className="text-base font-semibold text-text">{t('business.top.title')}</h3>
+        <CardSkeleton className="h-48" />
       </Card>
     );
   }

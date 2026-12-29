@@ -22,7 +22,7 @@ import { UploadGstr2bDialog, UploadGstr2bPanel } from '../../features/upload-gst
 import { useDebouncedValue } from '../../shared/hooks/useDebouncedValue.js';
 import { htmlLang, useGstTranslation } from '../../shared/i18n/index.js';
 import { todayIso } from '../../shared/lib/dates.js';
-import { ApiErrorState, Button, FadeIn, Input, PageHeader, Pagination, SearchInput, Skeleton, toast } from '../../shared/ui/index.js';
+import { ApiErrorState, Button, CardSkeleton, Input, PageHeader, SearchInput, Skeleton, toast } from '../../shared/ui/index.js';
 import { Gstr2bUploadHistory } from '../../widgets/gstr2b-upload-history/index.js';
 import { ITC_TILE_STATUSES, ItcMatchTable, ItcSummaryStrip } from '../../widgets/itc-match-table/index.js';
 import type { ItcTileKey } from '../../widgets/itc-match-table/index.js';
@@ -162,7 +162,7 @@ export function Gstr2bPage() {
       <div className="flex flex-col gap-6">
         {header}
         <Skeleton className="h-12 w-full" />
-        <Skeleton className="h-64 w-full" />
+        <CardSkeleton className="h-64" />
       </div>
     );
   }
@@ -184,7 +184,7 @@ export function Gstr2bPage() {
       {!registered ? (
         <GstNotRegistered />
       ) : (
-        <FadeIn>
+        <div>
           <div className="flex flex-col gap-6">
             {!hasActive ? (
               <section className="flex flex-col gap-4 rounded-lg border border-border bg-surface p-4 sm:p-6" aria-labelledby="gstr2b-steps">
@@ -197,7 +197,7 @@ export function Gstr2bPage() {
                     <li>{t('gst:itc.steps.two')}</li>
                   </ol>
                 </div>
-                {summary.isPending || uploads.isPending ? <Skeleton className="h-40 w-full" /> : <UploadGstr2bPanel resumeUpload={resume} onReady={onReady} />}
+                {summary.isPending || uploads.isPending ? <CardSkeleton className="h-40" /> : <UploadGstr2bPanel resumeUpload={resume} onReady={onReady} />}
               </section>
             ) : (
               <ItcSummaryStrip summary={summary.data} loading={summary.isPending} active={active} onToggle={toggle} />
@@ -244,24 +244,26 @@ export function Gstr2bPage() {
               {list.isError ? (
                 <ApiErrorState error={list.error} onRetry={() => void list.refetch()} what={t('gst:itc.what')} />
               ) : (
-                <>
-                  <ItcMatchTable rows={list.data?.data} loading={list.isPending} period={period} periodLabel={periodLabel} />
-                  {total > pageSize ? (
-                    <Pagination
-                      page={page}
-                      pageSize={pageSize}
-                      total={total}
-                      totalPages={Math.max(1, Math.ceil(total / pageSize))}
-                      onPageChange={setPage}
-                      onPageSizeChange={setPageSize}
-                    />
-                  ) : null}
-                </>
+                <ItcMatchTable
+                  rows={list.data?.data}
+                  loading={list.isPending}
+                  period={period}
+                  periodLabel={periodLabel}
+                  pagination={{
+                    enabled: total > pageSize,
+                    page,
+                    pageSize,
+                    total,
+                    totalPages: Math.max(1, Math.ceil(total / pageSize)),
+                    onPageChange: setPage,
+                    onPageSizeChange: setPageSize,
+                  }}
+                />
               )}
             </section>
             ) : null}
           </div>
-        </FadeIn>
+        </div>
       )}
 
       <Gstr2bUploadHistory open={historyOpen} onOpenChange={setHistoryOpen} period={period} periodLabel={periodLabel} />

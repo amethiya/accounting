@@ -5,6 +5,7 @@ import type { ComponentPropsWithoutRef, ElementRef, HTMLAttributes } from 'react
 
 import { cn } from '../lib/cn.js';
 import { DIALOG_MOTION, OVERLAY_MOTION } from '../lib/motionClasses.js';
+import { InsideFrameContext } from '../lib/pageFrame.js';
 import { WindowRoot } from '../lib/WindowRoot.js';
 import { useUiText } from '../text/useUiText.js';
 
@@ -51,7 +52,7 @@ export const DialogContent = forwardRef<
       )}
       {...props}
     >
-      {children}
+      <InsideFrameContext.Provider value>{children}</InsideFrameContext.Provider>
       {hideClose ? null : (
         <DialogPrimitive.Close
           aria-label={text.dialog.close}

@@ -3,7 +3,7 @@ import { Navigate } from 'react-router-dom';
 import { SalesDocumentPage } from './SalesDocumentPage.js';
 import { INVOICES_PATH, SALES_TYPE_FEATURE_KEY, useSalesDefaults } from '../../entities/sales-document/index.js';
 import type { SalesOrderLikeType } from '../../shared/api/sales.js';
-import { Skeleton } from '../../shared/ui/index.js';
+import { TableSkeleton } from '../../shared/ui/index.js';
 import { SalesDocumentList } from '../../widgets/sales-document-list/index.js';
 
 /**
@@ -13,7 +13,7 @@ import { SalesDocumentList } from '../../widgets/sales-document-list/index.js';
  */
 function FeatureGate({ type, children }: { type: SalesOrderLikeType; children: React.ReactNode }) {
   const defaults = useSalesDefaults();
-  if (defaults.isLoading) return <Skeleton className="h-40 w-full" />;
+  if (defaults.isLoading) return <TableSkeleton />;
   if (!defaults.data?.features[SALES_TYPE_FEATURE_KEY[type]]) return <Navigate to={INVOICES_PATH} replace />;
   return <>{children}</>;
 }

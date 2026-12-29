@@ -11,7 +11,7 @@ import { useModuleMutation, useModuleQuery } from '../../shared/hooks/useModuleD
 import { useCashPlanTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
 import { formatMoney, formatMoneyCompact } from '../../shared/lib/money.js';
-import { Alert, ApiErrorState, Button, Can, ChartCard, Drawer, LineChart, PlainTable, Form, SectionCard, Skeleton, StatCard, col, toast } from '../../shared/ui/index.js';
+import { Alert, ApiErrorState, Button, Can, ChartCard, Drawer, Form, LineChart, PageSkeleton, PlainTable, SectionCard, StatCard, col, toast } from '../../shared/ui/index.js';
 
 /** `/banking/cash-plan`: money in the bank and in cash for each of the next 90 days, from what is already due. */
 export function CashPlanPage() {
@@ -22,7 +22,7 @@ export function CashPlanPage() {
 
   if (query.isError) return <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('cashPlan:what')} />;
   const plan = query.data;
-  if (!plan) return <Skeleton className="h-96 w-full" />;
+  if (!plan) return <PageSkeleton variant="figures" />;
   const limit = plan.settings.minBalance;
   const below = plan.firstBelow;
   const late = plan.lateFromCustomers;

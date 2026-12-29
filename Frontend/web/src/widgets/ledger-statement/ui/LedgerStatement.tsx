@@ -6,21 +6,7 @@ import type { LedgerStatementParams } from '../../../shared/api/accountingReport
 import { enumLabel, useAccountingTranslation } from '../../../shared/i18n/index.js';
 import { formatDate } from '../../../shared/lib/dates.js';
 import { formatDrCr, formatMoney, isPositiveMoney } from '../../../shared/lib/money.js';
-import {
-  EmptyState,
-  FadeIn,
-  Pagination,
-  ReportErrorState,
-  Skeleton,
-  StatusChip,
-  Table,
-  TableBody,
-  TableCell,
-  TableColumn,
-  TableFooter,
-  TableHeader,
-  TableRow,
-} from '../../../shared/ui/index.js';
+import { EmptyState, ReportErrorState, Skeleton, StatusChip, Table, TableBody, TableCell, TableColumn, TableFooter, TableHeader, TableRow } from '../../../shared/ui/index.js';
 
 export interface LedgerStatementProps {
   ledgerId: string;
@@ -64,7 +50,7 @@ export function LedgerStatement({ ledgerId, params, onPageChange, onPageSizeChan
   const { ledger, data, opening, closing, totals, pageOpening, page, pageSize, total, totalPages } = query.data;
 
   return (
-    <FadeIn className="flex flex-col gap-3">
+    <div className="flex flex-col gap-3">
       <div className="grid gap-4 rounded-lg border border-border bg-surface p-5 shadow-card sm:grid-cols-3">
         <div className="flex min-w-0 flex-col gap-1">
           <span className="text-xs font-medium text-text-muted">{t('accounting:ledgerStatement.ledger')}</span>
@@ -93,7 +79,7 @@ export function LedgerStatement({ ledgerId, params, onPageChange, onPageSizeChan
       {data.length === 0 && page === 1 ? (
         <EmptyState title={t('accounting:ledgerStatement.empty.title')} description={t('accounting:ledgerStatement.empty.body')} />
       ) : (
-        <Table maxHeight="fit" className="min-w-[46rem]">
+        <Table maxHeight="fit" pagination={{ page, pageSize, total, totalPages, onPageChange, onPageSizeChange }} className="min-w-[46rem]">
           <caption className="sr-only">{t('accounting:ledgerStatement.caption', { name: ledger.name })}</caption>
           <TableHeader>
             <tr>
@@ -164,15 +150,6 @@ export function LedgerStatement({ ledgerId, params, onPageChange, onPageSizeChan
           </TableFooter>
         </Table>
       )}
-
-      <Pagination
-        page={page}
-        pageSize={pageSize}
-        total={total}
-        totalPages={totalPages}
-        onPageChange={onPageChange}
-        onPageSizeChange={onPageSizeChange}
-      />
-    </FadeIn>
+    </div>
   );
 }

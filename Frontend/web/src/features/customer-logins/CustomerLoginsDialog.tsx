@@ -9,7 +9,7 @@ import { useCustomerLogins, useInvalidatePapers } from '../../entities/customer-
 import { createCustomerLogin, resetCustomerPassword, turnCustomerLogin } from '../../shared/api/customerPortal.js';
 import { translateApiError, useAppTranslation } from '../../shared/i18n/index.js';
 import { formatDateTime } from '../../shared/lib/dates.js';
-import { Alert, Button, Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Form, Skeleton, StatusChip, toast } from '../../shared/ui/index.js';
+import { Alert, Button, CardSkeleton, Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Form, StatusChip, toast } from '../../shared/ui/index.js';
 import type { StatusChipTone } from '../../shared/ui/index.js';
 
 const STATE_TONE: Record<CustomerLoginView['state'], StatusChipTone> = { active: 'success', waiting: 'info', expired: 'warning', off: 'neutral' };
@@ -46,7 +46,7 @@ function Body({ firmId, customer }: { firmId: string; customer: { id: string; na
   const turn = useMutation({ mutationFn: (input: { id: string; to: 'on' | 'off' }) => turnCustomerLogin(firmId, input.id, input.to) });
   const busy = reset.isPending || turn.isPending;
 
-  if (list.isPending) return <Skeleton className="h-40 w-full" />;
+  if (list.isPending) return <CardSkeleton className="h-40" />;
   if (!list.data) return <Alert tone="danger" title={translateApiError(list.error)} />;
   const { logins, canManage, canGiveFullAccess } = list.data;
 

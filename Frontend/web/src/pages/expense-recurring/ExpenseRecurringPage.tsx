@@ -32,7 +32,7 @@ import { i18n, translateApiError, useExpensesTranslation, useFieldErrorText } fr
 import { formatDate, formatDateTime } from '../../shared/lib/dates.js';
 import { formatMoney } from '../../shared/lib/money.js';
 import { usePageCrumb } from '../../shared/lib/page-crumb.js';
-import { Alert, ApiErrorState, Button, Card, FadeIn, FormActions, Input, PageHeader, SectionCard, Skeleton, toast } from '../../shared/ui/index.js';
+import { Alert, ApiErrorState, Button, Card, CardSkeleton, FormActions, Input, PageHeader, SectionCard, Skeleton, toast } from '../../shared/ui/index.js';
 import { ExpenseEntry } from '../../widgets/expense-entry/index.js';
 import { RecurringScheduleForm } from '../../widgets/recurring-schedule-form/index.js';
 
@@ -59,7 +59,7 @@ export function ExpenseRecurringPage() {
 function NewProfileGate() {
   const defaults = useExpenseDefaults();
   const canCreate = usePermission('expenses.create');
-  if (defaults.isLoading) return <Skeleton className="h-40 w-full" />;
+  if (defaults.isLoading) return <CardSkeleton className="h-40" />;
   if (!defaults.data?.features.recurringExpenses || !canCreate) return <Navigate to={EXPENSE_LIST_PATH} replace />;
   return (
     <div className="flex flex-col gap-4">
@@ -101,15 +101,14 @@ function ViewProfile({ id }: { id: string }) {
     return (
       <div className="flex flex-col gap-3" aria-busy="true">
         <Skeleton className="h-6 w-32" />
-        <Skeleton className="h-10 w-80" />
-        <Skeleton className="h-40 w-full" />
-        <Skeleton className="h-48 w-full" />
+        <CardSkeleton className="h-40" />
+        <CardSkeleton className="h-48" />
       </div>
     );
   }
 
   return (
-    <FadeIn className="flex flex-col gap-4">
+    <div className="flex flex-col gap-4">
       <BackLink />
       <PageHeader
         icon={Repeat}
@@ -159,7 +158,7 @@ function ViewProfile({ id }: { id: string }) {
       </Card>
       <ProfileForm key={`${profile.id}-${profile.version}`} profile={profile} onSaved={() => void query.refetch()} />
       <RecentExpenses profile={profile} />
-    </FadeIn>
+    </div>
   );
 }
 
@@ -259,7 +258,7 @@ function ProfileForm({ profile, onSaved }: { profile: ExpenseRecurringDetail | n
   });
 
   if (profile && partyQuery.error) return <ApiErrorState error={partyQuery.error} onRetry={() => void partyQuery.refetch()} what={t('expenses:recurring.what')} />;
-  if (profile && !seed) return <Skeleton className="h-64 w-full" />;
+  if (profile && !seed) return <CardSkeleton className="h-64" />;
 
   async function save() {
     setBanner(null);

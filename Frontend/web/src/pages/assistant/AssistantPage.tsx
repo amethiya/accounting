@@ -35,7 +35,7 @@ export function AssistantPage() {
   };
 
   return (
-    <div className="flex max-w-3xl flex-col gap-6">
+    <div className="flex flex-col gap-6">
       <PageHeader icon={MessageCircleQuestion} title={t('assistant:title')} description={t('assistant:description')} />
       <form
         className="flex flex-col gap-3 sm:flex-row sm:items-end"

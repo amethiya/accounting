@@ -30,7 +30,7 @@ export function PracticeRequestPage() {
   const { t } = useRequestsTranslation();
   if (!companyId || !requestId || !UUID.test(companyId) || !UUID.test(requestId)) {
     return (
-      <PageContainer width="default">
+      <PageContainer>
         <EmptyState
           title={t('requests:page.notFound')}
           action={
@@ -146,7 +146,7 @@ function RequestScreen({ companyId, requestId }: { companyId: string; requestId:
   );
 
   return (
-    <PageContainer width="default">
+    <PageContainer>
       <ClientRequestDetail requestId={requestId} companyId={companyId} breadcrumbs={header} />
     </PageContainer>
   );

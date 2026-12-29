@@ -7,7 +7,7 @@ import { useDebouncedValue } from '../../../shared/hooks/useDebouncedValue.js';
 import { translateApiError, useGstTranslation } from '../../../shared/i18n/index.js';
 import { formatDate } from '../../../shared/lib/dates.js';
 import { formatMoney, compareMoney, subMoney } from '../../../shared/lib/money.js';
-import { Button, Drawer, EmptyState, SearchInput, Skeleton, cn } from '../../../shared/ui/index.js';
+import { Button, CardSkeleton, Drawer, EmptyState, SearchInput, cn } from '../../../shared/ui/index.js';
 
 export interface LinkItcDrawerProps {
   open: boolean;
@@ -107,8 +107,8 @@ export function LinkItcDrawer({ open, onOpenChange, row, period }: LinkItcDrawer
         ) : null}
         {candidates.isPending ? (
           <div className="flex flex-col gap-2" aria-busy="true">
-            <Skeleton className="h-20 w-full" />
-            <Skeleton className="h-20 w-full" />
+            <CardSkeleton className="h-20" />
+            <CardSkeleton className="h-20" />
           </div>
         ) : candidates.isError ? (
           <p role="alert" className="text-sm text-danger">

@@ -6,7 +6,7 @@ import { useModuleQuery } from '../../shared/hooks/useModuleData.js';
 import { stateName, useJobWorkTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
 import { formatMoney, formatQuantity } from '../../shared/lib/money.js';
-import { ApiErrorState, BackLink, LotList, PrintSheet, Skeleton, Table, TableBody, TableCell, TableColumn, TableFooter, TableHeader, TableRow } from '../../shared/ui/index.js';
+import { ApiErrorState, BackLink, LotList, PageSkeleton, PrintSheet, Table, TableBody, TableCell, TableColumn, TableFooter, TableHeader, TableRow } from '../../shared/ui/index.js';
 
 function Party({ title, party: p }: { title: string; party: JobChallan['from'] }) {
   const { t } = useJobWorkTranslation();
@@ -28,7 +28,7 @@ export function JobChallanPage() {
   const query = useModuleQuery(['job-work', 'challan', id], (signal) => getJobChallan(id, signal));
   if (query.isError) return <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('jobWork:challan.title')} />;
   const c = query.data;
-  if (!c) return <Skeleton className="h-64 w-full" />;
+  if (!c) return <PageSkeleton variant="detail" />;
   const priced = c.total !== null;
   return (
     <div className="flex flex-col gap-4">

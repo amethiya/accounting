@@ -6,7 +6,7 @@ import { IMPORT_PATHS } from '../../entities/book-import/index.js';
 import { UploadBookImport } from '../../features/upload-book-import/index.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { useBookImportTranslation } from '../../shared/i18n/index.js';
-import { Button, FadeIn, PageHeader } from '../../shared/ui/index.js';
+import { Button, PageHeader } from '../../shared/ui/index.js';
 import { BookImportHistory } from '../../widgets/book-import-history/index.js';
 import { OnlineShops } from '../../widgets/online-shops/index.js';
 
@@ -21,7 +21,7 @@ export function BookImportsPage({ purpose }: { purpose: ImportPurpose }) {
   const navigate = useNavigate();
   const canExport = usePermission('exports.export');
   return (
-    <FadeIn className="flex flex-col gap-6">
+    <div className="flex flex-col gap-6">
       <PageHeader
         icon={PURPOSE_ICONS[purpose]}
         title={t(`bookImport:purpose.${purpose}.title`)}
@@ -37,6 +37,6 @@ export function BookImportsPage({ purpose }: { purpose: ImportPurpose }) {
       <UploadBookImport purpose={purpose} onUploaded={(created) => navigate(`${IMPORT_PATHS[purpose]}/${created.id}`)} />
       {purpose === 'shops' ? <OnlineShops /> : null}
       <BookImportHistory purpose={purpose} />
-    </FadeIn>
+    </div>
   );
 }

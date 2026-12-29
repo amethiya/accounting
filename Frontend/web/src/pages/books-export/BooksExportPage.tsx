@@ -6,7 +6,7 @@ import { ExportBooksForm } from '../../features/export-books/index.js';
 import { ReportRangePicker, useReportRange } from '../../features/pick-report-range/index.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { useBookImportTranslation } from '../../shared/i18n/index.js';
-import { Button, FadeIn, PageHeader } from '../../shared/ui/index.js';
+import { Button, PageHeader } from '../../shared/ui/index.js';
 
 /** `/export-books` (T-2104): the books as one file for Tally, or a workbook for BUSY, Miracle and Excel. */
 export function BooksExportPage() {
@@ -16,7 +16,7 @@ export function BooksExportPage() {
   const { range, setRange, today } = useReportRange('thisFy', startMonth);
   const canImport = usePermission('imports.view');
   return (
-    <FadeIn className="flex flex-col gap-6">
+    <div className="flex flex-col gap-6">
       <PageHeader
         icon={FolderOutput}
         title={t('bookImport:export.title')}
@@ -34,6 +34,6 @@ export function BooksExportPage() {
         to={range.dateTo}
         dates={<ReportRangePicker range={range} onChange={setRange} today={today} startMonth={startMonth} />}
       />
-    </FadeIn>
+    </div>
   );
 }

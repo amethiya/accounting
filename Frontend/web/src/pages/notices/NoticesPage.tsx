@@ -43,7 +43,7 @@ export function NoticesPage() {
   );
 
   return (
-    <PageContainer width="wide">
+    <PageContainer>
       <PageHeader title={t('notices:page.title')} description={t('notices:page.description')} icon={MailWarning} primaryAction={add} />
       <NoticeCards summary={summary.data} loading={summary.isLoading} onShow={(v) => list.setFilters({ show: v === 'open' ? null : v })} />
       <RecordTable<NoticeView>

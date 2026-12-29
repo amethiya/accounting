@@ -9,8 +9,7 @@ export const TabNav = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>
     <div
       ref={ref}
       className={cn(
-        'flex snap-x snap-mandatory items-end gap-1 overflow-x-auto border-b-2 border-primary pt-0.5',
-        '[-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
+        'flex snap-x snap-mandatory items-end gap-1 overflow-x-auto border-b-2 border-primary pt-0.5 scrollbar-none',
         className,
       )}
       {...props}

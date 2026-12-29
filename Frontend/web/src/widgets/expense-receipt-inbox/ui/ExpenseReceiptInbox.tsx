@@ -14,7 +14,7 @@ import { useExpensesTranslation } from '../../../shared/i18n/index.js';
 import { formatDate, formatDateTime } from '../../../shared/lib/dates.js';
 import { formatMoney } from '../../../shared/lib/money.js';
 import { useSessionStore } from '../../../shared/model/session.store.js';
-import { Button, Can, DataTable, EmptyState, Pagination, ReportErrorState, rowChangedClass, SegmentedControl, Skeleton, tablePages, TableToolbar } from '../../../shared/ui/index.js';
+import { Button, Can, CardSkeleton, DataTable, EmptyState, Pagination, ReportErrorState, SegmentedControl, TableToolbar, rowChangedClass, tablePages } from '../../../shared/ui/index.js';
 import type { FilterField } from '../../../shared/ui/index.js';
 
 const LINKED_VALUES = ['unlinked', 'used', 'all'] as const;
@@ -292,7 +292,7 @@ export function ExpenseReceiptInbox() {
       ) : query.isLoading ? (
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4" aria-busy="true">
           {[0, 1, 2, 3].map((i) => (
-            <Skeleton key={i} className="h-64 w-full rounded-lg" />
+            <CardSkeleton key={i} className="h-64" />
           ))}
         </div>
       ) : rows.length === 0 ? (

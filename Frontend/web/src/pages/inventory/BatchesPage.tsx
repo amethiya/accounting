@@ -11,25 +11,7 @@ import { useModuleMutation, useModuleQuery } from '../../shared/hooks/useModuleD
 import { translateApiError, useInventoryTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
 import { absMoney, formatQuantity } from '../../shared/lib/money.js';
-import {
-  Alert,
-  ApiErrorState,
-  Button,
-  Can,
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  PlainTable,
-  RecordTable,
-  SegmentedControl,
-  Skeleton,
-  StatCard,
-  StatusChip,
-  col,
-  toast,
-} from '../../shared/ui/index.js';
+import { Alert, ApiErrorState, Button, Can, CardSkeleton, Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, PlainTable, RecordTable, SegmentedControl, StatCard, StatusChip, col, toast } from '../../shared/ui/index.js';
 
 /** "Expiring soon" on this page means within this many days. */
 const SOON_DAYS = 90;
@@ -79,7 +61,7 @@ function AssignDialog({ row, onClose }: { row: WithoutLotRow; onClose: () => voi
             }}
           />
         ) : (
-          <Skeleton className="h-40 w-full" />
+          <CardSkeleton className="h-40" />
         )}
       </DialogContent>
     </Dialog>

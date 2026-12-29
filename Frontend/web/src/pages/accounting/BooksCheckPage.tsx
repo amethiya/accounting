@@ -13,7 +13,7 @@ import { askBooksCheck, getLatestAiRun } from '../../shared/api/ai.js';
 import { useAppTranslation } from '../../shared/i18n/index.js';
 import { formatDate, formatMonth, todayIso } from '../../shared/lib/dates.js';
 import { formatMoney } from '../../shared/lib/money.js';
-import { Alert, Badge, EmptyState, Label, SectionCard, Select, Skeleton } from '../../shared/ui/index.js';
+import { Alert, Badge, CardSkeleton, EmptyState, Label, SectionCard, Select } from '../../shared/ui/index.js';
 
 const MONTHS = 13;
 const PATH_OF: Record<AiBookEntry['kind'], (id: string) => string> = { sale: invoicePath, purchase: billPath, expense: expensePath };
@@ -34,7 +34,7 @@ export function BooksCheckPage() {
   const key = useAiStatusKey();
   const latest = useQuery({ queryKey: [...key, 'books-check'], queryFn: ({ signal }) => getLatestAiRun('books_check', signal), enabled: ready, staleTime: 0, refetchOnWindowFocus: false, retry: false });
   if (!shown) return <EmptyState icon={Sparkles} title={t('books.off')} description={t('books.offHint')} />;
-  if (ready && latest.isPending) return <Skeleton className="h-64 w-full" />;
+  if (ready && latest.isPending) return <CardSkeleton className="h-64" />;
   return <Check key={latest.data?.id ?? 'none'} latest={latest.data ?? null} />;
 }
 

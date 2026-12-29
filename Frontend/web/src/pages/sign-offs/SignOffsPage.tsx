@@ -29,7 +29,7 @@ export function SignOffsPage() {
     </Button>
   ) : undefined;
   return (
-    <PageContainer width="wide">
+    <PageContainer>
       <PageHeader icon={Signature} title={t('title')} description={t(canAsk ? 'description.accountant' : 'description.customer')} primaryAction={askButton} />
       <SignOffTable
         params={params}

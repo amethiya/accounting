@@ -70,7 +70,7 @@ export function Sidebar({ collapsed, onToggleCollapsed }: SidebarProps) {
       <div className={cn('flex h-14 shrink-0 items-center border-b border-sidebar-border', collapsed ? 'justify-center' : 'px-4')}>
         <BrandMark onInk adminChip logoOnly={collapsed} nameClassName="text-sidebar-foreground" />
       </div>
-      <nav className="flex-1 overflow-y-auto overflow-x-hidden p-2 pt-3" aria-label={t('nav.primaryLabel')}>
+      <nav className="flex-1 overflow-y-auto overflow-x-hidden scrollbar-none p-2 pt-3" aria-label={t('nav.primaryLabel')}>
         <NavList collapsed={collapsed} />
       </nav>
       <div className="flex shrink-0 flex-col gap-1 border-t border-sidebar-border p-2">

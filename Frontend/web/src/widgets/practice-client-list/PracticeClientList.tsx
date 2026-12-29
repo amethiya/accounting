@@ -212,7 +212,7 @@ export function PracticeClientList({ firmId, firmName }: PracticeClientListProps
   })();
 
   return (
-    <PageContainer width="wide">
+    <PageContainer>
       <PageHeader
         title={t('practice:clients.title')}
         description={firmName ? t('practice:clients.description', { firm: firmName }) : t('practice:clients.descriptionNoFirm')}

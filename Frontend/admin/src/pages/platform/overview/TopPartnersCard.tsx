@@ -2,7 +2,7 @@ import type { PlatformAnalyticsOverviewView } from '@books/shared';
 
 import { formatCount } from './format.js';
 import { useAppTranslation } from '../../../shared/i18n/index.js';
-import { EmptyState, SectionCard, Skeleton, Table, TableBody, TableCell, TableColumn, TableHeader, TableRow } from '../../../shared/ui/index.js';
+import { CardSkeleton, EmptyState, SectionCard, Table, TableBody, TableCell, TableColumn, TableHeader, TableRow } from '../../../shared/ui/index.js';
 
 /** The largest partners by company count. Platform scope only; the page does not render it for a partner admin. */
 export function TopPartnersCard({ partners }: { partners: NonNullable<PlatformAnalyticsOverviewView['topPartners']> | undefined }) {
@@ -12,7 +12,7 @@ export function TopPartnersCard({ partners }: { partners: NonNullable<PlatformAn
     <SectionCard title={t('overview.top.title')} description={t('overview.top.description')} bodyClassName="p-0">
       {partners === undefined ? (
         <div className="p-4">
-          <Skeleton className="h-24 w-full" />
+          <CardSkeleton className="h-24" />
         </div>
       ) : partners.length === 0 ? (
         <EmptyState variant="inline" title={t('overview.top.empty')} />

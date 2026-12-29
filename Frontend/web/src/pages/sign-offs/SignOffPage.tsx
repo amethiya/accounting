@@ -12,7 +12,7 @@ function OneSignOff({ companyId, id, list }: { companyId: string; id: string; li
   const { t } = useAppTranslation('signOff');
   const navigate = useNavigate();
   return (
-    <PageContainer width="wide">
+    <PageContainer>
       {UUID.test(id) && UUID.test(companyId) ? (
         <SignOffDetail
           key={id}

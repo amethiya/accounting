@@ -10,18 +10,7 @@ import type { FeatureAccess } from '../../features/feature-search/index.js';
 import { useAppTranslation } from '../../shared/i18n/index.js';
 import { requestFeatureSearch } from '../../shared/lib/feature-search-bus.js';
 import { usePageCrumb } from '../../shared/lib/page-crumb.js';
-import {
-  Button,
-  Card,
-  cn,
-  EmptyState,
-  PageHeader,
-  SectionCard,
-  SegmentedControl,
-  Skeleton,
-  StatusChip,
-  TableToolbar,
-} from '../../shared/ui/index.js';
+import { Button, Card, CardSkeleton, EmptyState, PageHeader, SectionCard, SegmentedControl, StatusChip, TableToolbar, cn } from '../../shared/ui/index.js';
 import { NAV_SECTIONS, useFeatureAccessContext } from '../../widgets/app-shell/index.js';
 
 type StatusFilter = 'all' | 'available' | 'comingSoon';
@@ -197,7 +186,7 @@ function DirectoryBody({ onRetry }: { onRetry: () => void }) {
         {header}
         <div role="status" aria-label={t('directory.loading')} className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           {Array.from({ length: 6 }, (_, i) => (
-            <Skeleton key={i} className="h-32 w-full" />
+            <CardSkeleton key={i} className="h-32" />
           ))}
         </div>
       </div>

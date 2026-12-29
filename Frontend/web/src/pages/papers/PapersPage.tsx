@@ -11,7 +11,7 @@ import { useListQueryParams } from '../../shared/hooks/useListQueryParams.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { useAppTranslation } from '../../shared/i18n/index.js';
 import { useSessionStore } from '../../shared/model/session.store.js';
-import { ApiErrorState, Button, EmptyState, PageContainer, PageHeader, Skeleton } from '../../shared/ui/index.js';
+import { ApiErrorState, Button, CardSkeleton, EmptyState, PageContainer, PageHeader } from '../../shared/ui/index.js';
 import { PAPER_FILTER_KEYS, paperQueryOf, usePaperList } from '../../widgets/paper-list/index.js';
 import { PaperTable } from '../../widgets/paper-table/index.js';
 import { PapersByMonth } from '../../widgets/papers-by-month/index.js';
@@ -65,9 +65,9 @@ export function PapersPage() {
   ) : null;
 
   return (
-    <PageContainer width="wide">
+    <PageContainer>
       <PageHeader icon={Inbox} title={t('portal:papers.title')} description={t(`portal:papers.description.${side}`)} primaryAction={sendButton} />
-      {summary.isPending ? <Skeleton className="h-64 w-full" /> : summary.data ? <PapersByMonth months={summary.data.months} onSend={canSend ? (kind, period) => setSending({ kind, period }) : undefined} /> : null}
+      {summary.isPending ? <CardSkeleton className="h-64" /> : summary.data ? <PapersByMonth months={summary.data.months} onSend={canSend ? (kind, period) => setSending({ kind, period }) : undefined} /> : null}
         <PaperTable
           papers={(data?.data ?? []).map((p) => ({ ...p, company: { id: companyId, name: companyName } }))}
           loading={list.isPending}

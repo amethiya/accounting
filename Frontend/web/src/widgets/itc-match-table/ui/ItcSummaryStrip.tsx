@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 import { GstHeadAmounts } from '../../../entities/gst/index.js';
 import { useGstTranslation } from '../../../shared/i18n/index.js';
 import { formatCount } from '../../../shared/lib/format-count.js';
-import { Skeleton, cn } from '../../../shared/ui/index.js';
+import { CardSkeleton, cn } from '../../../shared/ui/index.js';
 import { ITC_TILE_STATUSES } from '../model/tiles.js';
 import type { ItcTileKey } from '../model/tiles.js';
 
@@ -35,8 +35,8 @@ export function ItcSummaryStrip({ summary, loading, active, onToggle }: ItcSumma
   if (loading || !summary) {
     return (
       <div className="flex flex-col gap-3" aria-busy="true">
-        <Skeleton className="h-20 w-full" />
-        <Skeleton className="h-28 w-full" />
+        <CardSkeleton className="h-20" />
+        <CardSkeleton className="h-28" />
       </div>
     );
   }

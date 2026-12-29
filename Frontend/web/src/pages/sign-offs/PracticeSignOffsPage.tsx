@@ -48,7 +48,7 @@ function FirmSignOffs({ firmId }: { firmId: string }) {
   ) : undefined;
   const open = (s: { id: string; company: { id: string } }) => void navigate(`${PRACTICE_SIGN_OFFS_PATH}/${s.company.id}/${s.id}`);
   return (
-    <PageContainer width="wide">
+    <PageContainer>
       <PageHeader icon={Signature} title={t('title')} description={t('description.accountant')} primaryAction={askButton} />
       <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
         {TILES.map((tile) => (

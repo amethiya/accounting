@@ -8,14 +8,14 @@ import { useModuleQuery } from '../../shared/hooks/useModuleData.js';
 import { useProjectsTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
 import { formatMoney, formatQuantity, sumMoney } from '../../shared/lib/money.js';
-import { Checkbox, Form, Skeleton } from '../../shared/ui/index.js';
+import { CardSkeleton, Checkbox, Form } from '../../shared/ui/index.js';
 
 /** Bills time that is waiting, a fixed amount, or both. Everything unbilled starts ticked. */
 export function InvoiceForm({ project, onSubmit, onCancel }: { project: ProjectDetail; onSubmit: (body: ProjectInvoiceBody) => Promise<unknown>; onCancel: () => void }) {
   const { t } = useProjectsTranslation();
   const params = { page: 1, pageSize: 100, projectId: project.id, show: 'unbilled' };
   const query = useModuleQuery(['projects', 'time', params], (signal) => listProjectTime(params, signal));
-  if (!query.data) return <Skeleton className="h-40 w-full" />;
+  if (!query.data) return <CardSkeleton className="h-40" />;
   const rows = query.data.data;
   return (
     <Form

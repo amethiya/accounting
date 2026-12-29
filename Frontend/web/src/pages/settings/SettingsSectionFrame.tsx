@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { useCompanySettings } from '../../entities/company-settings/index.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { useSettingsTranslation } from '../../shared/i18n/index.js';
-import { ApiErrorState, FadeIn, PageHeader, Skeleton } from '../../shared/ui/index.js';
+import { ApiErrorState, CardSkeleton, PageHeader } from '../../shared/ui/index.js';
 
 export interface SettingsSectionFrameProps {
   title: string;
@@ -23,13 +23,12 @@ export function SettingsSectionFrame({ title, description, children }: SettingsS
       <PageHeader title={title} description={description} />
       {query.isPending ? (
         <div className="flex flex-col gap-3" aria-busy="true">
-          <Skeleton className="h-7 w-1/3" />
-          <Skeleton className="h-40 w-full" />
+          <CardSkeleton className="h-40" />
         </div>
       ) : query.isError ? (
         <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('settings:what')} />
       ) : (
-        <FadeIn>{children(query.data, canEdit)}</FadeIn>
+        <div>{children(query.data, canEdit)}</div>
       )}
     </div>
   );

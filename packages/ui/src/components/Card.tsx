@@ -2,14 +2,13 @@ import { forwardRef } from 'react';
 import type { HTMLAttributes } from 'react';
 
 import { cn } from '../lib/cn.js';
+import { InsideFrameContext } from '../lib/pageFrame.js';
 
 export const Card = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => (
-    <div
-      ref={ref}
-      className={cn('rounded-lg border border-border bg-surface shadow-sm', className)}
-      {...props}
-    />
+    <InsideFrameContext.Provider value>
+      <div ref={ref} className={cn('rounded-lg border border-border bg-surface shadow-sm', className)} {...props} />
+    </InsideFrameContext.Provider>
   ),
 );
 Card.displayName = 'Card';

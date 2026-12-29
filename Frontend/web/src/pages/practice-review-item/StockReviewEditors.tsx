@@ -4,15 +4,15 @@ import { useState } from 'react';
 import type { ReviewEditorProps } from './ManualVoucherEditor.js';
 import { useInventoryDoc } from '../../entities/inventory-doc/index.js';
 import { useReviewTranslation } from '../../shared/i18n/index.js';
-import { ApiErrorState, Skeleton } from '../../shared/ui/index.js';
+import { ApiErrorState, CardSkeleton } from '../../shared/ui/index.js';
 import { StockAdjustmentEntry } from '../../widgets/stock-adjustment-entry/index.js';
 import { StockTransferEntry } from '../../widgets/stock-transfer-entry/index.js';
 
 function Loading() {
   return (
     <div className="flex flex-col gap-3" aria-busy="true">
-      <Skeleton className="h-24 w-full" />
-      <Skeleton className="h-48 w-full" />
+      <CardSkeleton className="h-24" />
+      <CardSkeleton className="h-48" />
     </div>
   );
 }

@@ -11,9 +11,9 @@ DataTable
 ├─ Table             the rows on a computer
 │  ├─ TableHeader → TableColumn    titles, sorting
 │  ├─ TableBody   → TableRow → TableCell
-│  └─ TableFooter                  totals={...}
-├─ TableCards        the rows on a phone, one card each
-└─ Pagination        pagination={...}       First, Previous, Next, Last, rows per page, count
+│  ├─ TableFooter                  totals={...}
+│  └─ Pagination   pagination={...}  at the foot of the card: First, Previous, Next, Last, rows per page, count
+└─ TableCards        the rows on a phone, one card each, with the same pages bar after them
 ```
 
 Every setting is optional. Leave it out, or pass `enabled: false`, and that part is not there.
@@ -90,6 +90,6 @@ const fields: FilterField[] = [
 
 A report with groups or a grid with inputs uses the parts directly: `Table`, `TableHeader`, `TableColumn`,
 `TableBody`, `TableRow`, `TableCell`, `TableFooter`. `TableRow tone="muted"` colours a heading row, `TableCell rowHeader` names
-its row, and `Table maxHeight="fit"` keeps the titles and totals in view while the rows scroll. Do not write a bare `<table>` with its own classes.
+its row, and `Table maxHeight="fit"` keeps the titles and totals in view while the rows scroll. Pages belong to the table: pass `pagination` to `Table`, and do not place a `Pagination` under one. Do not write a bare `<table>` with its own classes.
 
 Colours come from the theme only, so a new theme reaches every table by itself.

@@ -5,7 +5,7 @@ import { useBudget, useBudgetList } from '../../entities/budget/index.js';
 import { BudgetForm } from '../../features/upsert-budget/index.js';
 import { useBudgetsTranslation } from '../../shared/i18n/index.js';
 import { todayIso } from '../../shared/lib/dates.js';
-import { ApiErrorState, PageHeader, Skeleton } from '../../shared/ui/index.js';
+import { ApiErrorState, PageHeader, PageSkeleton } from '../../shared/ui/index.js';
 
 /** `/budgets/new` and `/budgets/:id/edit`. */
 export function BudgetFormPage() {
@@ -44,7 +44,7 @@ export function BudgetFormPage() {
           onCancel={back}
         />
       ) : (
-        <Skeleton className="h-64 w-full" />
+        <PageSkeleton variant="form" />
       )}
     </div>
   );

@@ -20,17 +20,7 @@ import { GstDriftBanner } from '../../features/view-gst-drift/index.js';
 import { useDebouncedValue } from '../../shared/hooks/useDebouncedValue.js';
 import { htmlLang, useGstTranslation } from '../../shared/i18n/index.js';
 import { formatMoney } from '../../shared/lib/money.js';
-import {
-  ApiErrorState,
-  Button,
-  Drawer,
-  FadeIn,
-  PageHeader,
-  Pagination,
-  SearchInput,
-  SegmentedControl,
-  Skeleton,
-} from '../../shared/ui/index.js';
+import { ApiErrorState, Button, Drawer, PageHeader, SearchInput, SegmentedControl, Skeleton, TableSkeleton } from '../../shared/ui/index.js';
 import { GstReadinessChecklist } from '../../widgets/gst-readiness-checklist/index.js';
 import { Gstr1SectionTable, HsnSplitToggle } from '../../widgets/gstr1-section-table/index.js';
 import type { HsnSplitFilter } from '../../widgets/gstr1-section-table/index.js';
@@ -130,7 +120,7 @@ export function Gstr1Page() {
       <div className="flex flex-col gap-6">
         {header}
         <Skeleton className="h-12 w-full" />
-        <Skeleton className="h-64 w-full" />
+        <TableSkeleton />
       </div>
     );
   }
@@ -150,7 +140,7 @@ export function Gstr1Page() {
       {notRegistered ? (
         <GstNotRegistered />
       ) : (
-        <FadeIn>
+        <div>
           <div className="flex flex-col gap-4">
             <GstReturnStatusBar returnType="gstr1" period={period} />
             <GstDriftBanner returnType="gstr1" period={period} />
@@ -217,27 +207,24 @@ export function Gstr1Page() {
             {sectionQuery.isError ? (
               <ApiErrorState error={sectionQuery.error} onRetry={() => void sectionQuery.refetch()} what={t('gst:what')} />
             ) : (
-              <>
-                <Gstr1SectionTable
-                  data={sectionQuery.data?.section === section ? sectionQuery.data : undefined}
-                  loading={sectionQuery.isPending || sectionQuery.data?.section !== section}
-                  periodLabel={periodLabel}
-                  hsnSplit={hsnSplit}
-                />
-                {!isHsn && sectionQuery.data && sectionQuery.data.total > pageSize ? (
-                  <Pagination
-                    page={page}
-                    pageSize={pageSize}
-                    total={sectionQuery.data.total}
-                    totalPages={Math.max(1, Math.ceil(sectionQuery.data.total / pageSize))}
-                    onPageChange={setPage}
-                    onPageSizeChange={setPageSize}
-                  />
-                ) : null}
-              </>
+              <Gstr1SectionTable
+                data={sectionQuery.data?.section === section ? sectionQuery.data : undefined}
+                loading={sectionQuery.isPending || sectionQuery.data?.section !== section}
+                periodLabel={periodLabel}
+                hsnSplit={hsnSplit}
+                pagination={{
+                  enabled: !isHsn && (sectionQuery.data?.total ?? 0) > pageSize,
+                  page,
+                  pageSize,
+                  total: sectionQuery.data?.total ?? 0,
+                  totalPages: Math.max(1, Math.ceil((sectionQuery.data?.total ?? 0) / pageSize)),
+                  onPageChange: setPage,
+                  onPageSizeChange: setPageSize,
+                }}
+              />
             )}
           </div>
-        </FadeIn>
+        </div>
       )}
 
       <Drawer open={checklistOpen} onOpenChange={setChecklistOpen} title={t('gst:readiness.title')} description={t('gst:readiness.description')} size="lg">

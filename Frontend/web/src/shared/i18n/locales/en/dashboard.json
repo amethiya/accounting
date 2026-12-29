@@ -298,37 +298,39 @@
       "unknown": "No earlier figure to compare"
     },
     "kpi": {
+      "parts": {
+        "gross": "Gross",
+        "returns": "Returns",
+        "overdue": "Overdue",
+        "notDue": "Not due",
+        "bank": "Bank",
+        "cash": "Cash",
+        "thisPeriod": "This period",
+        "previousPeriod": "Previous period"
+      },
       "sales": {
         "label": "Sales",
-        "secondary": "Gross {{gross}} · Returns {{returns}}",
         "empty": "No sales recorded in this period",
         "create": "Create an invoice"
       },
       "purchases": {
         "label": "Purchases",
-        "secondary": "Gross {{gross}} · Returns {{returns}}",
         "empty": "No purchases recorded in this period"
       },
       "expenses": {
         "label": "Expenses",
-        "secondary": "Previous period {{previous}}",
         "empty": "No expenses recorded in this period"
       },
       "cashBank": {
         "label": "Cash and bank",
-        "secondary": "Cash {{cash}} · Bank {{bank}}",
         "empty": "No cash or bank balance yet"
       },
       "receivables": {
         "label": "Receivables",
-        "secondary_one": "Overdue {{overdue}} · {{count}} party",
-        "secondary_other": "Overdue {{overdue}} · {{count}} parties",
         "empty": "Nothing owed by customers"
       },
       "payables": {
         "label": "Payables",
-        "secondary_one": "Overdue {{overdue}} · {{count}} party",
-        "secondary_other": "Overdue {{overdue}} · {{count}} parties",
         "empty": "Nothing owed to suppliers"
       }
     },

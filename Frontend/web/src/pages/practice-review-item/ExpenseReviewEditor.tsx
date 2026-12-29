@@ -3,7 +3,7 @@ import { useState } from 'react';
 import type { ReviewEditorProps } from './ManualVoucherEditor.js';
 import { useExpense } from '../../entities/expense/index.js';
 import { useReviewTranslation } from '../../shared/i18n/index.js';
-import { ApiErrorState, Skeleton } from '../../shared/ui/index.js';
+import { ApiErrorState, CardSkeleton } from '../../shared/ui/index.js';
 import { ExpenseEntry } from '../../widgets/expense-entry/index.js';
 import { ExpenseReceiptPanel } from '../../widgets/expense-receipt-panel/index.js';
 
@@ -21,8 +21,8 @@ export function ExpenseReviewEditor({ item, companyId, onSaved, onCancel }: Revi
   if (!doc.data) {
     return (
       <div className="flex flex-col gap-3" aria-busy="true">
-        <Skeleton className="h-24 w-full" />
-        <Skeleton className="h-48 w-full" />
+        <CardSkeleton className="h-24" />
+        <CardSkeleton className="h-48" />
       </div>
     );
   }

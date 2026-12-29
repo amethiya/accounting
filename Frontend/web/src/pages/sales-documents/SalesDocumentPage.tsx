@@ -22,7 +22,7 @@ import type { SalesOrderLikeType } from '../../shared/api/sales.js';
 import { translateApiError, useSalesTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
 import { usePageCrumb } from '../../shared/lib/page-crumb.js';
-import { Alert, ApiErrorState, Button, Can, FadeIn, MoreActions, PageContainer, PageHeader, PageSkeleton, toast } from '../../shared/ui/index.js';
+import { Alert, ApiErrorState, Button, Can, MoreActions, PageContainer, PageHeader, PageSkeleton, toast } from '../../shared/ui/index.js';
 import { ReviewActions } from '../../widgets/review-panel/index.js';
 import { SalesDocumentEntry } from '../../widgets/sales-document-entry/index.js';
 import type { SalesEntryExtra, SalesEntryOutcome } from '../../widgets/sales-document-entry/index.js';
@@ -150,7 +150,7 @@ function ViewDocument({ type, id }: { type: SalesOrderLikeType; id: string }) {
   const shownNumber = arrival.number ?? doc.number;
 
   return (
-    <FadeIn>
+    <div>
     <PageContainer>
       <Link to={salesListPath(type)} state={{ changedId: arrival.changedId ?? id }} className={`${BACK_CLASS} max-md:hidden`}>
         <ArrowLeft aria-hidden="true" className="h-4 w-4" />
@@ -211,7 +211,7 @@ function ViewDocument({ type, id }: { type: SalesOrderLikeType; id: string }) {
         {reviewItem ? <SalesDocumentReviewPanel status={reviewItem} /> : null}
       </div>
     </PageContainer>
-    </FadeIn>
+    </div>
   );
 }
 

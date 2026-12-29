@@ -7,7 +7,7 @@ import { useCompanyLogoUrl, useInvalidateCompany } from '../../../entities/compa
 import { ApiError } from '../../../shared/api/client.js';
 import { deleteCompanyLogo, uploadCompanyLogo } from '../../../shared/api/companyProfile.js';
 import { translateApiError, useCompanyTranslation } from '../../../shared/i18n/index.js';
-import { Alert, Button, ConfirmDialog, FadeIn, SectionCard, Spinner, cn, toast } from '../../../shared/ui/index.js';
+import { Alert, Button, ConfirmDialog, SectionCard, Spinner, cn, toast } from '../../../shared/ui/index.js';
 import { checkLogoFile, LOGO_TYPES } from '../model/logoCheck.js';
 
 type Problem = { kind: 'type' | 'size' } | { kind: 'server'; error: unknown };
@@ -78,7 +78,7 @@ export function CompanyLogoControl({ profile, canEdit }: CompanyLogoControlProps
   else if (problem?.kind === 'server') problemText = serverText(problem.error, t('company:logo.error.upload'));
 
   return (
-    <SectionCard title={t('company:logo.heading')} description={canEdit ? t('company:logo.hint') : undefined} className="max-w-3xl">
+    <SectionCard title={t('company:logo.heading')} description={canEdit ? t('company:logo.hint') : undefined}>
       <div className="flex flex-col gap-3">
         {problemText ? <Alert tone="danger" title={problemText} /> : null}
         <div
@@ -97,9 +97,9 @@ export function CompanyLogoControl({ profile, canEdit }: CompanyLogoControlProps
           <div className="flex h-28 w-full shrink-0 items-center justify-center rounded-md border border-border bg-surface p-2 sm:w-44">
             {profile.logo ? (
               url ? (
-                <FadeIn key={profile.logo.updatedAt}>
+                <div key={profile.logo.updatedAt}>
                   <img src={url} alt={t('company:logo.alt', { name: profile.name })} className="max-h-24 max-w-full object-contain" />
-                </FadeIn>
+                </div>
               ) : (
                 <Spinner />
               )

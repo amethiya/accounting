@@ -800,7 +800,7 @@ function SalesDocumentEntryForm({
           {companyId ? null : <ScanBox onFound={addScanned} disabled={disabled} className="border-b border-border p-3" />}
           <div className="overflow-x-auto">
           <div role="table" aria-label={t(`sales:entry.grid.labelOf.${type}`)} className="flex flex-col lg:min-w-[60rem]" onKeyDown={onGridKeyDown}>
-            <div role="row" className={`hidden gap-2 rounded-t-md bg-header px-3 py-2 text-sm font-semibold text-header-foreground lg:grid ${COLUMNS}`}>
+            <div role="row" className={`hidden gap-2 rounded-t-md bg-primary-subtle px-3 py-2 text-sm font-bold text-primary lg:grid ${COLUMNS}`}>
               <span role="columnheader" className="text-center">
                 {t('sales:entry.grid.number')}
               </span>

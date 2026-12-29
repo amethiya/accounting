@@ -10,7 +10,7 @@ import { useSession } from '../../shared/hooks/useSession.js';
 import { useMarketYardTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
 import { formatMoney, formatQuantity, formatRate } from '../../shared/lib/money.js';
-import { Alert, ApiErrorState, BackLink, Button, Can, PrintSheet, ReasonDialog, Skeleton, Table, TableBody, TableCell, TableColumn, TableHeader, TableRow, VoucherLink, toast } from '../../shared/ui/index.js';
+import { Alert, ApiErrorState, BackLink, Button, Can, PageSkeleton, PrintSheet, ReasonDialog, Table, TableBody, TableCell, TableColumn, TableHeader, TableRow, VoucherLink, toast } from '../../shared/ui/index.js';
 
 /** `/market-yard/bills/:id`: one bill, to read, print or cancel. */
 export function YardBillPage() {
@@ -22,7 +22,7 @@ export function YardBillPage() {
   const cancel = useModuleMutation((body: ReasonBody) => voidYardBill(id, body));
   if (query.isError) return <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('marketYard:bills.what')} />;
   const bill = query.data;
-  if (!bill) return <Skeleton className="h-64 w-full" />;
+  if (!bill) return <PageSkeleton variant="detail" />;
   const other = bill.side === 'buyer' ? 'seller' : 'buyer';
   return (
     <div className="flex flex-col gap-4">

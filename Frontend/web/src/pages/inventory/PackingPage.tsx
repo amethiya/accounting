@@ -13,7 +13,7 @@ import { useModuleMutation, useModuleQuery } from '../../shared/hooks/useModuleD
 import { useInventoryTranslation } from '../../shared/i18n/index.js';
 import { todayIso } from '../../shared/lib/dates.js';
 import { formatQuantity } from '../../shared/lib/money.js';
-import { ApiErrorState, Button, Can, Checkbox, DateRangePicker, Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Form, LineEditor, PlainTable, QuantityField, RecordTable, SegmentedControl, Skeleton, col, toast } from '../../shared/ui/index.js';
+import { ApiErrorState, Button, Can, CardSkeleton, Checkbox, DateRangePicker, Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Form, LineEditor, PlainTable, QuantityField, RecordTable, SegmentedControl, col, toast } from '../../shared/ui/index.js';
 
 interface Row {
   materialItemId: ItemOption | null;
@@ -94,7 +94,7 @@ function SetupDialog({ item, onClose }: { item: { id: string; name: string }; on
           <DialogTitle>{t('inventory:packing.setupOf', { item: item.name })}</DialogTitle>
           <DialogDescription>{t('inventory:packing.setupBody')}</DialogDescription>
         </DialogHeader>
-        {query.isError ? <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('inventory:nav.packing')} /> : setup ? <SetupForm setup={setup} onClose={onClose} /> : <Skeleton className="h-40 w-full" />}
+        {query.isError ? <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('inventory:nav.packing')} /> : setup ? <SetupForm setup={setup} onClose={onClose} /> : <CardSkeleton className="h-40" />}
       </DialogContent>
     </Dialog>
   );

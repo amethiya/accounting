@@ -9,10 +9,10 @@ import { Topbar } from './Topbar.js';
 import { useFeatureAccessContext } from './useFeatureAccessContext.js';
 import { GuideDrawer, HowToUseButton, useCurrentFeature, useGuideStore } from '../../features/feature-guide/index.js';
 import { resolveFeatureAccess, useFeatureRegistry } from '../../features/feature-search/index.js';
-import { useAppTranslation } from '../../shared/i18n/index.js';
+import { preloadNamespaces, useAppTranslation } from '../../shared/i18n/index.js';
 import { requestFeatureSearch } from '../../shared/lib/feature-search-bus.js';
 import { readSidebarCollapsed, writeSidebarCollapsed } from '../../shared/lib/nav-prefs.js';
-import { DensityProvider, PageHeaderDefaultsContext, PageHeaderHelpContext } from '../../shared/ui/index.js';
+import { DensityProvider, PageHeaderDefaultsContext, PageHeaderHelpContext, PageHeaderWhileLoading, PageSkeleton } from '../../shared/ui/index.js';
 
 /**
  * Layout for every authenticated admin route (HANDOFF §4.3, T-4005). `lg` and above: the ink sidebar
@@ -24,8 +24,12 @@ export function AppShell() {
   const location = useLocation();
   const [collapsed, setCollapsed] = useState(() => readSidebarCollapsed());
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const { t } = useAppTranslation('shell');
   const { i18n } = useAppTranslation('featureSearch');
   const navigate = useNavigate();
+
+  // The words of the other pages, ahead of time, so opening one waits for its data only.
+  useEffect(() => void preloadNamespaces(), []);
   const navigationType = useNavigationType();
 
   // "How to use" (T-4107 D4): the registry loads once for the shell; the guide resolves the page's entry from the route.
@@ -60,10 +64,17 @@ export function AppShell() {
   const topbarHelp = currentFeatureId ? <HowToUseButton variant="topbar" onClick={() => openGuide(currentFeatureId)} /> : null;
   const currentFeature = current ? { id: current.entry.id, title: current.entry.text[language].title } : undefined;
 
+  const currentText = current?.entry.text[language];
   const headerDefaults = useMemo(() => {
     const match = matchNavLeaf(location.pathname);
-    return { icon: match?.leaf.icon ?? match?.section.icon, path: <AppBreadcrumbs /> };
-  }, [location.pathname]);
+    // The name is known ahead only for the pages in the menu; a record's name comes with the record, and Home greets.
+    const named = match && match.leaf.path === location.pathname && match.leaf.path !== '/';
+    return {
+      icon: match?.leaf.icon ?? match?.section.icon,
+      path: <AppBreadcrumbs />,
+      ...(named ? { title: currentText?.title ?? t(`nav.items.${match.leaf.id}`), description: currentText?.description } : {}),
+    };
+  }, [location.pathname, currentText, t]);
 
   function toggleCollapsed() {
     setCollapsed((value) => {
@@ -80,11 +91,12 @@ export function AppShell() {
         <div className="flex min-w-0 flex-1 flex-col">
           <Topbar onOpenNav={() => setMobileNavOpen(true)} help={topbarHelp} currentFeature={currentFeature} />
           <main className="relative flex-1 overflow-y-auto overscroll-contain bg-background px-4 pt-6 md:px-6">
-            {/* Route content cross-fades (opacity only). Keyed by pathname so a navigation replays it. */}
-            <div key={location.pathname} className="pb-6 animate-in fade-in duration-fast ease-enter">
+            {/* No fade between pages: the header and the frames are there from the first moment. */}
+            <div key={location.pathname} className="flex flex-col gap-6 pb-6">
               <PageHeaderDefaultsContext.Provider value={headerDefaults}>
                 <PageHeaderHelpContext.Provider value={help}>
-                  <Suspense fallback={null}>
+                  <PageHeaderWhileLoading />
+                  <Suspense fallback={<PageSkeleton variant="list" />}>
                     <Outlet />
                   </Suspense>
                 </PageHeaderHelpContext.Provider>

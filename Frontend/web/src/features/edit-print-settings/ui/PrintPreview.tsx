@@ -7,7 +7,7 @@ import { previewPrint, settingsKeys } from '../../../shared/api/settings.js';
 import { useCompanyKey } from '../../../shared/hooks/useCompanyKey.js';
 import { useDebouncedValue } from '../../../shared/hooks/useDebouncedValue.js';
 import { translateApiError, useSettingsTranslation } from '../../../shared/i18n/index.js';
-import { Alert, Button, Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, SectionCard, Skeleton, cn } from '../../../shared/ui/index.js';
+import { Alert, Button, CardSkeleton, Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, SectionCard, cn } from '../../../shared/ui/index.js';
 
 /** The page in CSS pixels at 96 dpi, as the server draws it on screen. */
 const PAGE = { a4: { width: 794, height: 1123 }, a5: { width: 559, height: 794 } } as const satisfies Record<PaperSize, { width: number; height: number }>;
@@ -60,7 +60,7 @@ export function PrintPreview({ body }: { body: PrintPreviewBody | null }) {
       }
     >
       <div className={cn('transition-opacity', query.isFetching && page ? 'opacity-60' : '')} aria-busy={query.isFetching}>
-        {query.isError ? <Alert tone="warning" title={translateApiError(query.error)} /> : page ? <PageFrame html={page.html} size={page.paperSize} title={t('settings:print.preview.title')} /> : <Skeleton className="h-96 w-full" />}
+        {query.isError ? <Alert tone="warning" title={translateApiError(query.error)} /> : page ? <PageFrame html={page.html} size={page.paperSize} title={t('settings:print.preview.title')} /> : <CardSkeleton className="h-96" />}
       </div>
       {large && page ? (
         <Dialog open onOpenChange={setLarge}>

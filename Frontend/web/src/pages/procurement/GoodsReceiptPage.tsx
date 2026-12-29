@@ -6,7 +6,7 @@ import { useModuleMutation, useModuleQuery } from '../../shared/hooks/useModuleD
 import { useProcurementTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
 import { formatQuantity } from '../../shared/lib/money.js';
-import { ApiErrorState, BackLink, Can, DescriptionList, FreeGoods, LotList, PlainTable, ReasonAction, SectionCard, Skeleton, StatusChip, col } from '../../shared/ui/index.js';
+import { ApiErrorState, BackLink, Can, DescriptionList, FreeGoods, LotList, PageSkeleton, PlainTable, ReasonAction, SectionCard, StatusChip, col } from '../../shared/ui/index.js';
 
 /** `/procurement/receipts/:id`. */
 export function GoodsReceiptPage() {
@@ -16,7 +16,7 @@ export function GoodsReceiptPage() {
   const undo = useModuleMutation((body: Parameters<typeof voidGoodsReceipt>[1]) => voidGoodsReceipt(id, body));
   if (query.isError) return <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('procurement:tab.receipts')} />;
   const r = query.data;
-  if (!r) return <Skeleton className="h-64 w-full" />;
+  if (!r) return <PageSkeleton variant="detail" />;
   return (
     <div className="flex flex-col gap-4">
       <BackLink to="/procurement/receipts">{t('procurement:receipt.back')}</BackLink>

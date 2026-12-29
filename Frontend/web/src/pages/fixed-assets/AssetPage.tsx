@@ -12,7 +12,7 @@ import { useModuleMutation, useModuleQuery } from '../../shared/hooks/useModuleD
 import { useAssetsTranslation } from '../../shared/i18n/index.js';
 import { formatDate, todayIso } from '../../shared/lib/dates.js';
 import { absMoney, formatMoney } from '../../shared/lib/money.js';
-import { Alert, ApiErrorState, Button, Can, DescriptionList, Drawer, PlainTable, ReasonDialog, Form, SectionCard, Skeleton, StatusChip, VoucherLink, col, toast } from '../../shared/ui/index.js';
+import { Alert, ApiErrorState, Button, Can, DescriptionList, Drawer, Form, PageSkeleton, PlainTable, ReasonDialog, SectionCard, StatusChip, VoucherLink, col, toast } from '../../shared/ui/index.js';
 
 /** `/fixed-assets/register/:id`: one asset, its depreciation, and selling or scrapping it. */
 export function AssetPage() {
@@ -27,7 +27,7 @@ export function AssetPage() {
 
   if (query.isError) return <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('assets:what')} />;
   const a = query.data;
-  if (!a) return <Skeleton className="h-64 w-full" />;
+  if (!a) return <PageSkeleton variant="detail" />;
   const loss = a.disposal?.gainOrLoss.startsWith('-') === true;
 
   return (

@@ -10,7 +10,7 @@ import { usePermission } from '../../../shared/hooks/usePermission.js';
 import { translateApiError, useAppTranslation } from '../../../shared/i18n/index.js';
 import { formatDateTime } from '../../../shared/lib/dates.js';
 import { formatRelative } from '../../../shared/lib/relativeTime.js';
-import { Card, DataTable, EmptyState, Skeleton, StatusChip, toast } from '../../../shared/ui/index.js';
+import { Card, CardSkeleton, DataTable, EmptyState, Skeleton, StatusChip, toast } from '../../../shared/ui/index.js';
 
 type Clients = PracticeDashboardView['clients'];
 
@@ -122,7 +122,7 @@ export function ClientHealthCard({ clients, showRequests, isError, onRetry }: Cl
     return (
       <Card className="flex flex-col gap-3 p-4">
         <Skeleton className="h-5 w-40" />
-        <Skeleton className="h-48 w-full" />
+        <CardSkeleton className="h-48" />
       </Card>
     );
   }

@@ -217,7 +217,7 @@ export function RequestsPage() {
     });
 
   return (
-    <PageContainer width="wide">
+    <PageContainer>
       <PageHeader
         title={t('requests:title')}
         description={t(`requests:description.${side}`)}

@@ -296,7 +296,7 @@ function StockAdjustmentEntryForm({ mode, role = 'author', companyId, doc, direc
         <FormSection title={t('inventory:docs.entry.section.items.title')} description={t('inventory:docs.entry.section.items.description')}>
         <div className="overflow-hidden rounded-lg border border-border bg-surface shadow-card">
           <div role="table" aria-label={t('inventory:docs.entry.grid.label')} className="flex flex-col" onKeyDown={onGridKeyDown}>
-            <div role="row" className={`hidden gap-2 rounded-t-md bg-header px-3 py-2 text-sm font-semibold text-header-foreground lg:grid ${columns}`}>
+            <div role="row" className={`hidden gap-2 rounded-t-md bg-primary-subtle px-3 py-2 text-sm font-bold text-primary lg:grid ${columns}`}>
               <span role="columnheader" className="text-center">
                 {t('inventory:docs.entry.grid.number')}
               </span>

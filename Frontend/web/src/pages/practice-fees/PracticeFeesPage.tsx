@@ -168,7 +168,7 @@ export function PracticeFeesPage() {
   const amountOf = { to_bill: data?.summary.toBill.amount, billed: data?.summary.billed.amount, not_due: undefined, no_fee: undefined };
 
   return (
-    <PageContainer width="wide">
+    <PageContainer>
       <PageHeader
         title={t('firmFees:title')}
         description={t('firmFees:description')}

@@ -6,7 +6,7 @@ import { MonthCard } from './MonthCard.js';
 import { useMonths } from '../../entities/customer-paper/index.js';
 import { CompanyMonthListDialog } from '../../features/month-list/index.js';
 import { useAppTranslation } from '../../shared/i18n/index.js';
-import { ApiErrorState, Button, EmptyState, Skeleton } from '../../shared/ui/index.js';
+import { ApiErrorState, Button, CardSkeleton, EmptyState } from '../../shared/ui/index.js';
 
 /** Every month one customer is asked about, newest first, for the customer and for the accountant alike. */
 export function CompanyMonths({ companyId, onSend }: { companyId: string; onSend?: ((kind: PortalUploadKind, period: string) => void) | undefined }) {
@@ -14,7 +14,7 @@ export function CompanyMonths({ companyId, onSend }: { companyId: string; onSend
   const query = useMonths(companyId);
   const [changing, setChanging] = useState(false);
   const data = query.data;
-  if (query.isPending) return <Skeleton className="h-72 w-full" />;
+  if (query.isPending) return <CardSkeleton className="h-72" />;
   if (!data) return <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('months.what')} />;
   return (
     <>

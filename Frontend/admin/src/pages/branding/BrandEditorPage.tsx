@@ -34,18 +34,7 @@ import { usePermission } from '../../shared/hooks/usePermission.js';
 import { useBrandMeta } from '../../shared/hooks/useTheme.js';
 import { translateApiError, useAppTranslation } from '../../shared/i18n/index.js';
 import { useSessionStore } from '../../shared/model/session.store.js';
-import {
-  Alert,
-  Button,
-  ConfirmDialog,
-  EmptyState,
-  PageContainer,
-  PageHeader,
-  SectionCard,
-  Skeleton,
-  StatusChip,
-  toast,
-} from '../../shared/ui/index.js';
+import { Alert, Button, CardSkeleton, ConfirmDialog, EmptyState, PageContainer, PageHeader, SectionCard, StatusChip, toast } from '../../shared/ui/index.js';
 import { BrandPreview } from '../../widgets/brand-preview/index.js';
 
 const EMAIL_SHAPE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -70,7 +59,7 @@ export function BrandEditorPage() {
   const title = t('branding:title');
   if (!canView) {
     return (
-      <PageContainer width="wide">
+      <PageContainer>
         <PageHeader icon={Palette} title={title} />
         <EmptyState title={t('branding:noAccess.title')} description={t('branding:noAccess.description')} />
       </PageContainer>
@@ -79,7 +68,7 @@ export function BrandEditorPage() {
   if (query.isError) {
     const notFound = query.error instanceof ApiError && (query.error.status === 404 || query.error.status === 403);
     return (
-      <PageContainer width="wide">
+      <PageContainer>
         <PageHeader icon={Palette} title={title} />
         {notFound ? (
           <EmptyState title={t('branding:notFound.title')} description={t('branding:notFound.description')} />
@@ -98,12 +87,12 @@ export function BrandEditorPage() {
   }
   if (!query.data) {
     return (
-      <PageContainer width="wide">
+      <PageContainer>
         <PageHeader icon={Palette} title={title} />
         <div role="status" aria-busy="true" className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <span className="sr-only">{t('common:state.loading')}</span>
-          <Skeleton className="h-96 w-full" />
-          <Skeleton className="h-96 w-full" />
+          <CardSkeleton className="h-96" />
+          <CardSkeleton className="h-96" />
         </div>
       </PageContainer>
     );
@@ -208,7 +197,7 @@ function BrandEditor({ initial }: { initial: BrandDetail }) {
   );
 
   return (
-    <PageContainer width="wide">
+    <PageContainer>
       <PageHeader
         icon={Palette}
         title={base.brand.name}

@@ -4,7 +4,7 @@ import type { ReviewEditorProps } from './ManualVoucherEditor.js';
 import { useSalesDocument } from '../../entities/sales-document/index.js';
 import type { SalesOrderLikeType } from '../../shared/api/sales.js';
 import { useReviewTranslation } from '../../shared/i18n/index.js';
-import { ApiErrorState, Skeleton } from '../../shared/ui/index.js';
+import { ApiErrorState, CardSkeleton } from '../../shared/ui/index.js';
 import { SalesDocumentEntry } from '../../widgets/sales-document-entry/index.js';
 
 /**
@@ -20,8 +20,8 @@ function SalesOrderLikeReviewEditor({ type, item, companyId, onSaved, onCancel }
   if (!doc.data) {
     return (
       <div className="flex flex-col gap-3" aria-busy="true">
-        <Skeleton className="h-24 w-full" />
-        <Skeleton className="h-48 w-full" />
+        <CardSkeleton className="h-24" />
+        <CardSkeleton className="h-48" />
       </div>
     );
   }

@@ -176,7 +176,7 @@ export const ReviewQueueTable = forwardRef<ReviewQueueTableHandle, ReviewQueueTa
     return reverse.key === def.key && reverse.dir === def.dir ? null : reverse;
   }
 
-  const th = 'h-9 whitespace-nowrap bg-header px-3 text-left text-sm font-semibold text-header-foreground';
+  const th = 'h-9 whitespace-nowrap bg-primary-subtle px-3 text-left text-sm font-bold text-primary';
   const td = 'px-3 align-middle';
 
   return (
@@ -185,7 +185,7 @@ export const ReviewQueueTable = forwardRef<ReviewQueueTableHandle, ReviewQueueTa
         ref={scrollRef}
         onScroll={onScroll}
         data-review-scroll=""
-        className="relative max-h-[calc(100vh-22rem)] min-h-[16rem] overflow-auto rounded-lg border border-border bg-surface shadow-card"
+        className="relative max-h-[calc(100vh-22rem)] min-h-[16rem] overflow-auto rounded-xl border border-primary-edge bg-surface shadow-tinted"
       >
         <table className="w-full min-w-[56rem] border-collapse text-sm" aria-rowcount={rows.length}>
           <caption className="sr-only">{t('review:inbox.table.caption')}</caption>

@@ -4,7 +4,7 @@ import type { ApprovalEditorProps } from './ManualVoucherEditor.js';
 import { useBankingDocument } from '../../entities/banking-document/index.js';
 import type { BankingKind } from '../../shared/api/banking.js';
 import { useReviewTranslation } from '../../shared/i18n/index.js';
-import { ApiErrorState, Skeleton } from '../../shared/ui/index.js';
+import { ApiErrorState, CardSkeleton } from '../../shared/ui/index.js';
 import { BankingDocumentEntry } from '../../widgets/banking-document-entry/index.js';
 
 /**
@@ -20,8 +20,8 @@ function BankingReviewEditor({ kind, item, companyId, onSaved, onCancel }: Appro
   if (!doc.data) {
     return (
       <div className="flex flex-col gap-3" aria-busy="true">
-        <Skeleton className="h-24 w-full" />
-        <Skeleton className="h-48 w-full" />
+        <CardSkeleton className="h-24" />
+        <CardSkeleton className="h-48" />
       </div>
     );
   }

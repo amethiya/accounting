@@ -13,7 +13,7 @@ import { ApiError, partnerTeam } from '../../shared/api/index.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { translateApiError, useAppTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
-import { Alert, Button, DescriptionList, EmptyState, PageContainer, PageHeader, SectionCard, Skeleton } from '../../shared/ui/index.js';
+import { Alert, Button, CardSkeleton, DescriptionList, EmptyState, PageContainer, PageHeader, SectionCard } from '../../shared/ui/index.js';
 import { PeopleCard } from '../../widgets/people/index.js';
 
 function SetupStep({ done, title, hint, action }: { done: boolean; title: string; hint: string; action?: ReactNode }) {
@@ -171,7 +171,7 @@ export function PartnerDetailPage() {
           </div>
         </>
       ) : (
-        <Skeleton className="h-40 w-full" />
+        <CardSkeleton className="h-40" />
       )}
     </PageContainer>
   );

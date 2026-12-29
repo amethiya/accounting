@@ -2,7 +2,7 @@ import { Download, ExternalLink, RotateCw, ZoomIn, ZoomOut } from 'lucide-react'
 import { useState } from 'react';
 
 import { useExpensesTranslation } from '../../../shared/i18n/index.js';
-import { Button, Skeleton } from '../../../shared/ui/index.js';
+import { Button, CardSkeleton } from '../../../shared/ui/index.js';
 import { useReceiptBlobUrl } from '../model/queries.js';
 import { saveReceiptFile } from '../model/saveFile.js';
 
@@ -57,7 +57,7 @@ export function ReceiptPreview({ id, fileName, contentType, companyId }: { id: s
         {failed ? (
           <p className="p-4 text-sm text-text-muted">{t('expenses:receipts.preview.failed')}</p>
         ) : loading || url === null ? (
-          <Skeleton className="h-64 w-full" />
+          <CardSkeleton className="h-64" />
         ) : isPdf ? (
           // Chrome refuses to show a PDF inside a `sandbox` frame, so the frame is not sandboxed. It only ever holds a blob the
           // server sent as exactly `application/pdf` (anything else gets the Download fallback), and a PDF viewer runs no page script.

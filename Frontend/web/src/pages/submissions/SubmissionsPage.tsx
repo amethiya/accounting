@@ -217,7 +217,7 @@ export function SubmissionsPage() {
   );
 
   return (
-    <PageContainer width="wide">
+    <PageContainer>
       <PageHeader title={t('review:submissions.title')} description={t('review:submissions.description')} icon={Send} />
       {(returnedCount.count ?? 0) > 0 ? (
         <Alert

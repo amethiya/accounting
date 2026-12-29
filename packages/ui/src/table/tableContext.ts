@@ -16,7 +16,7 @@ export interface TableSizes {
 
 const SIZES: Record<Density, TableSizes> = {
   compact: { row: 'h-9', head: 'h-9', padX: 'px-3', padY: 'py-1', text: 'text-sm' },
-  comfortable: { row: 'h-11', head: 'h-10', padX: 'px-4', padY: 'py-2', text: 'text-base' },
+  comfortable: { row: 'h-[3.25rem]', head: 'h-12', padX: 'px-4', padY: 'py-2', text: 'text-md' },
 };
 
 export function useTableSizes(): TableSizes {

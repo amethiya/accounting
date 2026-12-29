@@ -19,7 +19,7 @@ export function BusinessesPage() {
   const [status, setStatus] = useUrlFilter<PartnerStatus>('status', partnerStatus.options);
   return (
     <PlatformOnly permission="company.view" icon={Building2} title={t('customers:businesses.title')}>
-      <PageContainer width="wide">
+      <PageContainer>
         <PageHeader icon={Building2} title={t('customers:businesses.title')} description={t('customers:businesses.description')} />
         <BusinessTable
           list={list}

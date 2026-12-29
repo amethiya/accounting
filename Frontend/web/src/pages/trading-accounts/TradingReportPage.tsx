@@ -7,7 +7,7 @@ import { getTradingReport } from '../../shared/api/trading-accounts.js';
 import { useModuleQuery } from '../../shared/hooks/useModuleData.js';
 import { useTradingAccountsTranslation } from '../../shared/i18n/index.js';
 import { formatMoney } from '../../shared/lib/money.js';
-import { Alert, ApiErrorState, PlainTable, Skeleton, col } from '../../shared/ui/index.js';
+import { Alert, ApiErrorState, PlainTable, TableSkeleton, col } from '../../shared/ui/index.js';
 
 type RowId = TradingReportRow | 'grossProfit' | 'percent';
 type Figures = Pick<TradingReport['columns'][number], 'amounts' | 'grossProfit' | 'percent'>;
@@ -24,7 +24,7 @@ export function TradingReportPage() {
   const startMonth = settings.data?.financialYearStartMonth ?? 4;
   const { range, setRange, today } = useReportRange('thisFy', startMonth);
   const query = useModuleQuery(['trading-accounts', 'report', range], (signal) => getTradingReport(range, signal), !settings.isLoading);
-  if (settings.isLoading) return <Skeleton className="h-64 w-full" />;
+  if (settings.isLoading) return <TableSkeleton />;
   const report = query.data;
   const strong = (row: RowId, text: string) => (row === 'grossProfit' ? <strong>{text}</strong> : text);
   return (

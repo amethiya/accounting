@@ -12,18 +12,7 @@ import {
 } from '../../../entities/review-item/index.js';
 import { enumLabel, useReviewTranslation } from '../../../shared/i18n/index.js';
 import { formatMoney } from '../../../shared/lib/money.js';
-import {
-  ApiErrorState,
-  Button,
-  Sheet,
-  SheetBody,
-  SheetContent,
-  SheetDescription,
-  SheetFooter,
-  SheetHeader,
-  SheetTitle,
-  Skeleton,
-} from '../../../shared/ui/index.js';
+import { ApiErrorState, Button, CardSkeleton, Sheet, SheetBody, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle, Skeleton } from '../../../shared/ui/index.js';
 
 export interface SubmissionQuickViewProps {
   /** The submission to show; null keeps the sheet closed. */
@@ -64,7 +53,7 @@ function WhatChanged({ itemId, renderDiff }: { itemId: string; renderDiff: Submi
     return (
       <div className="flex flex-col gap-3" aria-busy="true">
         <Skeleton className="h-6 w-40" />
-        <Skeleton className="h-24 w-full" />
+        <CardSkeleton className="h-24" />
       </div>
     );
   }

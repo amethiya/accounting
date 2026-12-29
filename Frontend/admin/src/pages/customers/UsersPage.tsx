@@ -21,7 +21,7 @@ export function UsersPage() {
   const [state, setState] = useUrlFilter<AdminUserState>('state', adminUserState.options);
   return (
     <PlatformOnly permission="users.view" icon={UserSearch} title={t('users.title')}>
-      <PageContainer width="wide">
+      <PageContainer>
         <PageHeader icon={UserSearch} title={t('users.title')} description={t('users.description')} />
         <UserTable
           list={list}

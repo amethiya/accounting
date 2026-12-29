@@ -13,7 +13,7 @@ import { formatDate, todayIso } from '../../shared/lib/dates.js';
 import { stockQuantityText } from '../../shared/lib/lineUnits.js';
 import { lotsBody } from '../../shared/lib/lots.js';
 import { formatQuantity, normalizeDecimalInput, subMoney } from '../../shared/lib/money.js';
-import { ApiErrorState, BackLink, Can, ConfirmAction, DescriptionList, Input, PlainTable, QuantityField, Form, SectionCard, Skeleton, StatusChip, col, toast } from '../../shared/ui/index.js';
+import { ApiErrorState, BackLink, Can, ConfirmAction, DescriptionList, Form, Input, PageSkeleton, PlainTable, QuantityField, SectionCard, StatusChip, col, toast } from '../../shared/ui/index.js';
 
 const NONE = 'order';
 const LINES = 'lines';
@@ -116,7 +116,7 @@ export function ReceiveOrderPage() {
   const bill = useModuleMutation(billReceivedGoods);
   if (query.isError) return <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('procurement:field.order')} />;
   const o = query.data;
-  if (!o) return <Skeleton className="h-64 w-full" />;
+  if (!o) return <PageSkeleton variant="form" />;
   return (
     <div className="flex flex-col gap-4">
       <BackLink to="/procurement/receive">{t('procurement:receive.back')}</BackLink>

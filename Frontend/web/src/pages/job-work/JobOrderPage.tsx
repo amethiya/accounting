@@ -11,7 +11,7 @@ import { useModuleMutation, useModuleQuery } from '../../shared/hooks/useModuleD
 import { useJobWorkTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
 import { formatMoney, formatQuantity } from '../../shared/lib/money.js';
-import { ApiErrorState, BackLink, Button, Can, ConfirmAction, DescriptionList, Drawer, LotList, PlainTable, ReasonAction, SectionCard, Skeleton, StatCard, StatusChip, col, toast } from '../../shared/ui/index.js';
+import { ApiErrorState, BackLink, Button, Can, ConfirmAction, DescriptionList, Drawer, LotList, PageSkeleton, PlainTable, ReasonAction, SectionCard, StatCard, StatusChip, col, toast } from '../../shared/ui/index.js';
 
 type GoodsKind = 'material' | 'return' | 'deliver';
 type Panel = GoodsKind | 'edit' | 'finish';
@@ -53,7 +53,7 @@ export function JobOrderPage() {
 
   if (query.isError) return <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('jobWork:tab.orders')} />;
   const o = query.data;
-  if (!o) return <Skeleton className="h-64 w-full" />;
+  if (!o) return <PageSkeleton variant="detail" />;
   const open = o.status === 'planned' || o.status === 'in_progress';
   const anyOut = o.materials.some((m) => some(m.out));
   const canDeliver = o.side === 'received' && some(o.ready);

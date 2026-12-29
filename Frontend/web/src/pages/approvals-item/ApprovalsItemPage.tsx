@@ -33,7 +33,7 @@ import { useKeyboardShortcuts } from '../../shared/hooks/useKeyboardShortcuts.js
 import { enumLabel, useReviewTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
 import { usePageCrumb } from '../../shared/lib/page-crumb.js';
-import { ApiErrorState, Button, EmptyState, Kbd, PageContainer, PageHeader, Skeleton, toast } from '../../shared/ui/index.js';
+import { ApiErrorState, Button, CardSkeleton, EmptyState, Kbd, PageContainer, PageHeader, toast } from '../../shared/ui/index.js';
 import { ReviewComments } from '../../widgets/review-comments/index.js';
 import { ReviewDiff } from '../../widgets/review-diff/index.js';
 import { ReviewActionBar, ReviewDocumentLayout, ReviewNavigator, ReviewSnapshotView, WillPost } from '../../widgets/review-document/index.js';
@@ -254,9 +254,7 @@ function ApprovalScreen({ companyId, itemId }: { companyId: string; itemId: stri
   if (!data || !item || !caps) {
     return (
       <div className="flex flex-col gap-3" aria-busy="true">
-        <Skeleton className="h-8 w-64" />
-        <Skeleton className="h-12 w-full" />
-        <Skeleton className="h-64 w-full" />
+        <CardSkeleton className="h-64" />
       </div>
     );
   }
@@ -309,7 +307,7 @@ function ApprovalScreen({ companyId, itemId }: { companyId: string; itemId: stri
   }
 
   return (
-    <PageContainer width="wide">
+    <PageContainer>
       <BackLink search={search} />
       <PageHeader
         title={editing ? t('review:reviewScreen.edit.title') : title}

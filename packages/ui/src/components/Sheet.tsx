@@ -5,6 +5,7 @@ import type { ComponentPropsWithoutRef, ElementRef, HTMLAttributes } from 'react
 
 import { cn } from '../lib/cn.js';
 import { OVERLAY_MOTION, SHEET_MOTION } from '../lib/motionClasses.js';
+import { InsideFrameContext } from '../lib/pageFrame.js';
 import { WindowRoot } from '../lib/WindowRoot.js';
 import { useUiText } from '../text/useUiText.js';
 
@@ -60,7 +61,7 @@ export const SheetContent = forwardRef<
       )}
       {...props}
     >
-      {children}
+      <InsideFrameContext.Provider value>{children}</InsideFrameContext.Provider>
     </DialogPrimitive.Content>
   </SheetPortal>
 ));

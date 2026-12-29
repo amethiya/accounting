@@ -8,7 +8,7 @@ import { usePermission } from '../../../shared/hooks/usePermission.js';
 import { useGstTranslation } from '../../../shared/i18n/index.js';
 import { formatDate, formatDateTime } from '../../../shared/lib/dates.js';
 import { formatMoney, sumMoney } from '../../../shared/lib/money.js';
-import { ApiErrorState, Drawer, Skeleton } from '../../../shared/ui/index.js';
+import { ApiErrorState, CardSkeleton, Drawer } from '../../../shared/ui/index.js';
 
 const LINK = 'font-medium text-primary underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
 
@@ -151,7 +151,7 @@ export function GstDriftDrawer({ open, onOpenChange, returnType, period }: GstDr
     <Drawer open={open} onOpenChange={onOpenChange} title={t('gst:drift.title')} description={t('gst:drift.guidance')} size="lg">
       <div className="flex flex-col gap-4">
         {query.isError ? <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('gst:drift.what')} /> : null}
-        {query.isPending ? <Skeleton className="h-40 w-full" /> : null}
+        {query.isPending ? <CardSkeleton className="h-40" /> : null}
         {query.data ? <DriftBody data={query.data} /> : null}
         {canLock ? (
           <p className="text-sm text-text-muted">

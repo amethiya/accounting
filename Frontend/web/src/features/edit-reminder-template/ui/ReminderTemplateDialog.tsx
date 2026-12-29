@@ -6,19 +6,7 @@ import { useState } from 'react';
 import { useInvalidatePaymentTracking, useReminderTemplate } from '../../../entities/payment-tracking/index.js';
 import { putReminderTemplate, resetReminderTemplate } from '../../../shared/api/paymentTracking.js';
 import { translateApiError, useAppTranslation } from '../../../shared/i18n/index.js';
-import {
-  Alert,
-  Button,
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  Form,
-  SegmentedControl,
-  Skeleton,
-  toast,
-} from '../../../shared/ui/index.js';
+import { Alert, Button, CardSkeleton, Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Form, SegmentedControl, toast } from '../../../shared/ui/index.js';
 
 export interface ReminderTemplateDialogProps {
   open: boolean;
@@ -72,7 +60,7 @@ export function ReminderTemplateDialog({ open, onOpenChange }: ReminderTemplateD
             onValueChange={(v) => setLocale(v === 'hi' ? 'hi' : 'en')}
           />
           {template.isLoading ? (
-            <Skeleton className="h-40 w-full" />
+            <CardSkeleton className="h-40" />
           ) : template.error ? (
             <Alert tone="danger" title={translateApiError(template.error)} />
           ) : template.data ? (

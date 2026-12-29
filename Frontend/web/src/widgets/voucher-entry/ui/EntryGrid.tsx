@@ -66,7 +66,7 @@ export function EntryGrid({
 
   return (
     <div role="table" aria-label={t('accounting:entry.grid.label')} className="flex flex-col">
-      <div role="row" className={`hidden gap-2 rounded-t-md bg-header px-3 py-2.5 text-sm font-semibold text-header-foreground lg:grid ${columns}`}>
+      <div role="row" className={`hidden gap-2 rounded-t-md bg-primary-subtle px-3 py-2.5 text-sm font-bold text-primary lg:grid ${columns}`}>
         <span role="columnheader" className="text-center">
           {t('accounting:entry.grid.number')}
         </span>

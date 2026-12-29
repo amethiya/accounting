@@ -15,7 +15,7 @@ import { usePermission } from '../../shared/hooks/usePermission.js';
 import { translateApiError, useInventoryTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
 import { formatQuantity, normalizeDecimalInput } from '../../shared/lib/money.js';
-import { Alert, ApiErrorState, BackLink, Checkbox, ConfirmAction, EmptyState, FormField, Input, PlainTable, PrintButton, SectionCard, SegmentedControl, Skeleton, StatusChip, col } from '../../shared/ui/index.js';
+import { Alert, ApiErrorState, BackLink, Checkbox, ConfirmAction, EmptyState, FormField, Input, PageSkeleton, PlainTable, PrintButton, SectionCard, SegmentedControl, StatusChip, col } from '../../shared/ui/index.js';
 
 const SHOW = ['all', 'left', 'differs'] as const;
 type Show = (typeof SHOW)[number];
@@ -183,7 +183,7 @@ export function StockCountPage() {
   );
 
   if (query.isError) return <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('inventory:nav.counts')} />;
-  if (!sheet) return <Skeleton className="h-64 w-full" />;
+  if (!sheet) return <PageSkeleton variant="detail" />;
   const left = sheet.items - sheet.counted;
   const percent = sheet.items === 0 ? 0 : Math.round((sheet.counted / sheet.items) * 100);
 

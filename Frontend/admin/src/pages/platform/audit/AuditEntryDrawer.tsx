@@ -7,7 +7,7 @@ import { formatAuditTime, useAuditLabels } from './labels.js';
 import { auditKeys, getAuditEntry } from '../../../shared/api/audit.js';
 import { ApiError } from '../../../shared/api/client.js';
 import { translateApiError, useAppTranslation } from '../../../shared/i18n/index.js';
-import { Alert, Button, DescriptionList, Drawer, Skeleton } from '../../../shared/ui/index.js';
+import { Alert, Button, CardSkeleton, DescriptionList, Drawer, Skeleton } from '../../../shared/ui/index.js';
 
 export interface AuditEntryDrawerProps {
   /** The open entry's id; null closes the drawer. */
@@ -102,8 +102,8 @@ export function AuditEntryDrawer({ entryId, platform, onClose, onPrevious, onNex
       {query.isPending && entryId !== null ? (
         <div className="flex flex-col gap-3" aria-busy="true">
           <Skeleton className="h-6 w-1/2" />
-          <Skeleton className="h-24 w-full" />
-          <Skeleton className="h-32 w-full" />
+          <CardSkeleton className="h-24" />
+          <CardSkeleton className="h-32" />
         </div>
       ) : query.isError ? (
         <div className="flex flex-col gap-3">

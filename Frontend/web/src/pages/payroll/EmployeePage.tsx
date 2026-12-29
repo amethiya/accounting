@@ -9,7 +9,7 @@ import { useModuleMutation, useModuleQuery } from '../../shared/hooks/useModuleD
 import { usePayrollTranslation } from '../../shared/i18n/index.js';
 import { formatDate, formatMonth, todayIso } from '../../shared/lib/dates.js';
 import { formatMoney, sumMoney } from '../../shared/lib/money.js';
-import { Alert, ApiErrorState, BackLink, Button, Can, DescriptionList, Drawer, PlainTable, Form, SectionCard, Skeleton, StatusChip, col, toast } from '../../shared/ui/index.js';
+import { Alert, ApiErrorState, BackLink, Button, Can, DescriptionList, Drawer, Form, PageSkeleton, PlainTable, SectionCard, StatusChip, col, toast } from '../../shared/ui/index.js';
 
 /** `/payroll/employees/:id`: one person, their pay over time and their payslips. */
 export function EmployeePage() {
@@ -22,7 +22,7 @@ export function EmployeePage() {
   const pay = useModuleMutation((body: Parameters<typeof setEmployeePay>[1]) => setEmployeePay(id, body));
   if (query.isError) return <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('payroll:tab.employees')} />;
   const e = query.data;
-  if (!e) return <Skeleton className="h-64 w-full" />;
+  if (!e) return <PageSkeleton variant="detail" />;
   const saved = () => {
     toast({ tone: 'success', title: t('common:record.saved') });
     setPanel(null);

@@ -4,20 +4,7 @@ import { BooksStartForm } from '../../features/set-books-start/index.js';
 import { PeriodLockControl } from '../../features/set-period-lock/index.js';
 import { useAccountingTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
-import {
-  FadeIn,
-  ReportErrorState,
-  ScrollTarget,
-  SectionCard,
-  Skeleton,
-  StatusChip,
-  Table,
-  TableBody,
-  TableCell,
-  TableColumn,
-  TableHeader,
-  TableRow,
-} from '../../shared/ui/index.js';
+import { CardSkeleton, ReportErrorState, ScrollTarget, SectionCard, StatusChip, Table, TableBody, TableCell, TableColumn, TableHeader, TableRow } from '../../shared/ui/index.js';
 
 /** `/accounting/settings` (T-0806): books start date, financial years (read only) and the period lock. Changing needs `accounting.approve`. */
 export function AccountingSettingsPage() {
@@ -31,15 +18,15 @@ export function AccountingSettingsPage() {
   const data = settings.data;
 
   return (
-    <div className="flex max-w-3xl flex-col gap-4">
+    <div className="flex flex-col gap-4">
       <p className="text-sm text-text-muted">{t('accounting:settings.description')}</p>
       {!data ? (
         <div className="flex flex-col gap-3" aria-busy="true">
-          <Skeleton className="h-32 w-full" />
-          <Skeleton className="h-40 w-full" />
+          <CardSkeleton className="h-32" />
+          <CardSkeleton className="h-40" />
         </div>
       ) : (
-        <FadeIn className="flex flex-col gap-4">
+        <div className="flex flex-col gap-4">
           <SectionCard title={t('accounting:settings.booksStart.title')} description={t('accounting:settings.booksStart.description')}>
             <BooksStartForm settings={data} />
           </SectionCard>
@@ -94,7 +81,7 @@ export function AccountingSettingsPage() {
               <AuditLockControl />
             </SectionCard>
           </ScrollTarget>
-        </FadeIn>
+        </div>
       )}
     </div>
   );

@@ -8,7 +8,7 @@ import type { JournalPrefill } from '../../entities/voucher/index.js';
 import { createMemo, getMemo, updateMemo } from '../../shared/api/memos.js';
 import { useModuleMutation, useModuleQuery } from '../../shared/hooks/useModuleData.js';
 import { useAccountingTranslation } from '../../shared/i18n/index.js';
-import { ApiErrorState, FormField, Input, PageHeader, Skeleton, toast } from '../../shared/ui/index.js';
+import { ApiErrorState, FormField, Input, PageHeader, PageSkeleton, toast } from '../../shared/ui/index.js';
 import { VoucherEntry } from '../../widgets/voucher-entry/index.js';
 
 const prefillOf = (memo: MemoDetail): JournalPrefill => ({
@@ -26,7 +26,7 @@ export function MemoEntryPage() {
   const query = useModuleQuery(['accounting', 'memos', 'one', id ?? ''], (signal) => getMemo(id ?? '', signal), Boolean(id));
   if (id && query.isError) return <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('accounting:memo.what')} />;
   // The last answer is kept while another loads, so it must be this one.
-  if (id && query.data?.id !== id) return <Skeleton className="h-64 w-full" />;
+  if (id && query.data?.id !== id) return <PageSkeleton variant="form" />;
   return <MemoForm memo={query.data} />;
 }
 

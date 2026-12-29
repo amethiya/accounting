@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 
 import { cn, Table, TableBody, TableCell, TableColumn, TableFooter, TableHeader, TableRow } from '../../../shared/ui/index.js';
+import type { TablePaginationConfig } from '../../../shared/ui/index.js';
 import { formatReportCell } from '../model/formatCell.js';
 import type { ReportBalanceValue, ReportColumnKind } from '../model/formatCell.js';
 
@@ -33,6 +34,7 @@ export interface ReportTableProps<T> {
   caption: string;
   /** Extra classes for one body row (a voided document is muted by the register pages). */
   rowClassName?: (row: ReportTableRow<T>) => string | undefined;
+  pagination?: TablePaginationConfig | undefined;
 }
 
 const NUMERIC: readonly ReportColumnKind[] = ['money', 'signed_money', 'balance', 'quantity', 'count', 'percent'];
@@ -50,7 +52,7 @@ function sideOf({ align, kind = 'text' }: { align?: 'left' | 'right' | 'center';
  * indentation by depth, right-aligned tabular figures for numbers, Indian money grouping and DD-MM-YYYY dates.
  * It scrolls inside its own box (first column sticky), so a phone never gets a horizontal page scroll.
  */
-export function ReportTable<T extends Record<string, unknown>>({ columns, rows, caption, rowClassName }: ReportTableProps<T>) {
+export function ReportTable<T extends Record<string, unknown>>({ columns, rows, caption, rowClassName, pagination }: ReportTableProps<T>) {
   const body = rows.filter((r) => r.kind !== 'total');
   const totals = rows.filter((r) => r.kind === 'total');
 
@@ -76,7 +78,7 @@ export function ReportTable<T extends Record<string, unknown>>({ columns, rows, 
   };
 
   return (
-    <Table maxHeight="fit">
+    <Table maxHeight="fit" pagination={pagination}>
       <caption className="sr-only">{caption}</caption>
       <TableHeader>
         <tr>

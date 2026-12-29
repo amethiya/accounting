@@ -9,7 +9,7 @@ import { usePermission } from '../../shared/hooks/usePermission.js';
 import { translateApiError, useAppTranslation } from '../../shared/i18n/index.js';
 import { formatDateTimeIst } from '../../shared/lib/retention-format.js';
 import { useSessionStore } from '../../shared/model/session.store.js';
-import { Alert, Button, EmptyState, PageContainer, PageHeader, Pagination, SectionCard, Skeleton, StatusChip, toast } from '../../shared/ui/index.js';
+import { Alert, Button, CardSkeleton, EmptyState, PageContainer, PageHeader, Pagination, SectionCard, StatusChip, toast } from '../../shared/ui/index.js';
 
 const TONE: Record<SupportAccessState, 'success' | 'warning' | 'neutral' | 'danger'> = {
   requested: 'warning',
@@ -87,7 +87,7 @@ export function SupportAccessPage() {
   );
   if (!canView) {
     return (
-      <PageContainer width="wide">
+      <PageContainer>
         {header}
         <EmptyState title={t('noAccess.title')} description={t('noAccess.description')} />
       </PageContainer>
@@ -96,7 +96,7 @@ export function SupportAccessPage() {
 
   const rows = query.data?.data ?? [];
   return (
-    <PageContainer width="wide">
+    <PageContainer>
       {header}
       <HowItWorks />
       {query.isError ? (
@@ -109,7 +109,7 @@ export function SupportAccessPage() {
           </div>
         </>
       ) : null}
-      {query.isPending ? <Skeleton className="h-32 w-full" /> : null}
+      {query.isPending ? <CardSkeleton className="h-32" /> : null}
       {query.data && rows.length === 0 ? <EmptyState icon={LifeBuoy} title={t('empty')} description={t('emptyHint')} /> : null}
       {rows.length > 0 ? (
         <ul className="flex flex-col gap-3">

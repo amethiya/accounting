@@ -178,7 +178,7 @@ export function FilesPage() {
   );
 
   return (
-    <PageContainer width="wide">
+    <PageContainer>
       <PageHeader title={t('files:title')} description={t('files:description')} icon={FolderOpen} primaryAction={addButton} />
       {folders.data ? <FolderGrid folders={folders.data.folders} selected={folder} onSelect={(next) => params.setFilter('folder', next)} /> : null}
       

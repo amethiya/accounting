@@ -13,7 +13,7 @@ export function PlatformOnly({ permission, icon, title, children }: { permission
   const isPlatform = useSessionStore((s) => s.defaultScope?.scopeType === 'platform');
   if (allowed && isPlatform) return children;
   return (
-    <PageContainer width="wide">
+    <PageContainer>
       <PageHeader icon={icon} title={title} />
       <EmptyState title={t('noAccess.title')} description={t('noAccess.description')} />
     </PageContainer>

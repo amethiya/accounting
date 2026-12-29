@@ -7,7 +7,7 @@ import { RoleSummary } from './RoleSummary.js';
 import type { UsersScope } from '../../../shared/api/users.js';
 import { translateApiError, useRolesTranslation } from '../../../shared/i18n/index.js';
 import { useEntitlementsView } from '../../../shared/lib/entitlements.js';
-import { Alert, ApiErrorState, Button, Card, ConfirmDialog, Drawer, EmptyState, Skeleton, StatusChip, toast } from '../../../shared/ui/index.js';
+import { Alert, ApiErrorState, Button, Card, CardSkeleton, ConfirmDialog, Drawer, EmptyState, StatusChip, toast } from '../../../shared/ui/index.js';
 import { useDeleteRole, useRoleCatalogue } from '../model/useCustomRoles.js';
 
 type Open = { kind: 'view' | 'edit' | 'copy'; role: RoleCatalogueItem } | { kind: 'new' };
@@ -24,8 +24,8 @@ export function ManageRoles({ scope }: { scope: UsersScope }) {
   if (query.isPending) {
     return (
       <div className="flex flex-col gap-3" aria-busy="true">
-        <Skeleton className="h-24 w-full" />
-        <Skeleton className="h-24 w-full" />
+        <CardSkeleton className="h-24" />
+        <CardSkeleton className="h-24" />
       </div>
     );
   }
@@ -103,7 +103,7 @@ export function ManageRoles({ scope }: { scope: UsersScope }) {
     open === null ? '' : open.kind === 'view' ? open.role.name : open.kind === 'edit' ? t('roles:form.edit') : t('roles:form.create');
 
   return (
-    <div className="flex max-w-4xl flex-col gap-6">
+    <div className="flex flex-col gap-6">
       {planLocked ? <Alert tone="info" title={t('roles:locked.title')} description={t('roles:locked.body')} /> : null}
       <section className="flex flex-col gap-3">
         <div className="flex flex-wrap items-start justify-between gap-3">

@@ -14,7 +14,7 @@ import { stateName, translateApiError, useGstTranslation } from '../../shared/i1
 import { addDaysIso, formatDate, isIsoDate, todayIso } from '../../shared/lib/dates.js';
 import { saveBlob } from '../../shared/lib/download.js';
 import { formatMoney } from '../../shared/lib/money.js';
-import { Alert, ApiErrorState, Button, PageHeader, RecordTable, SegmentedControl, Skeleton, StatusChip, col, toast } from '../../shared/ui/index.js';
+import { Alert, ApiErrorState, Button, PageHeader, RecordTable, SegmentedControl, StatusChip, TableSkeleton, col, toast } from '../../shared/ui/index.js';
 
 const TONE = { needed: 'warning', ready: 'info', done: 'success', not_needed: 'neutral' } as const;
 const VIEWS = ['sales_invoice', 'delivery_challan', 'setup'] as const;
@@ -77,7 +77,7 @@ export function EwayBillsPage() {
         setup.data ? (
           <EwaySetupPanel setup={setup.data} />
         ) : setup.isLoading ? (
-          <Skeleton className="h-64" />
+          <TableSkeleton />
         ) : null
       ) : (
         <>

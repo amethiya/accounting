@@ -7,7 +7,7 @@ import { usePermission } from '../../shared/hooks/usePermission.js';
 import { usePayrollTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
 import { formatMoney } from '../../shared/lib/money.js';
-import { ApiErrorState, DescriptionList, PlainTable, Form, SectionCard, Skeleton, col, toast } from '../../shared/ui/index.js';
+import { ApiErrorState, DescriptionList, Form, PageSkeleton, PlainTable, SectionCard, col, toast } from '../../shared/ui/index.js';
 
 /** `/payroll/settings`: which pay counts for PF and ESI, and the legal rates in use. */
 export function PayrollSettingsPage() {
@@ -17,7 +17,7 @@ export function PayrollSettingsPage() {
   const save = useModuleMutation(savePayrollSettings);
   if (query.isError) return <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('payroll:tab.settings')} />;
   const s = query.data;
-  if (!s) return <Skeleton className="h-64 w-full" />;
+  if (!s) return <PageSkeleton variant="form" />;
   return (
     <div className="flex flex-col gap-4">
       <SectionCard title={t('payroll:settings.title')}>

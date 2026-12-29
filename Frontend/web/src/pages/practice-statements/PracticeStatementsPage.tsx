@@ -5,7 +5,7 @@ import { PRACTICE_OVERVIEW_PATH, usePracticeBankAccounts } from '../../entities/
 import { useFirmId } from '../../entities/review-queue/index.js';
 import { ClientStatementsUpload } from '../../features/upload-client-statements/index.js';
 import { useAppTranslation } from '../../shared/i18n/index.js';
-import { ApiErrorState, Button, Can, EmptyState, PageContainer, PageHeader, Skeleton } from '../../shared/ui/index.js';
+import { ApiErrorState, Button, Can, CardSkeleton, EmptyState, PageContainer, PageHeader } from '../../shared/ui/index.js';
 import { PracticeStatementList } from '../../widgets/practice-statement-list/index.js';
 
 /** `/practice/statements` (T-2622): upload bank statements of many clients at once, and see what became of each file. */
@@ -20,7 +20,7 @@ export function PracticeStatementsPage() {
     );
   }
   return (
-    <PageContainer width="wide">
+    <PageContainer>
       <PageHeader
         icon={FileUp}
         title={t('clientOverview:upload.pageTitle')}
@@ -42,7 +42,7 @@ export function PracticeStatementsPage() {
 function UploadSection({ firmId }: { firmId: string }) {
   const { t } = useAppTranslation('clientOverview');
   const query = usePracticeBankAccounts(firmId);
-  if (query.isPending) return <Skeleton className="h-48 w-full" />;
+  if (query.isPending) return <CardSkeleton className="h-48" />;
   if (!query.data) return <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('upload.what')} />;
   if (!query.data.clients.some((client) => client.accounts.length > 0)) {
     return <EmptyState icon={Landmark} title={t('upload.noneTitle')} description={t('upload.noneBody')} />;

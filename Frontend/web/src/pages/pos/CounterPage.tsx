@@ -16,7 +16,7 @@ import { translateApiError, usePosTranslation } from '../../shared/i18n/index.js
 import { newIdempotencyKey } from '../../shared/lib/idempotency.js';
 import { lotsBody } from '../../shared/lib/lots.js';
 import { compareMoney, formatMoney, isPositiveMoney, normalizeDecimalInput } from '../../shared/lib/money.js';
-import { Alert, ApiErrorState, Button, Drawer, EmptyState, FormField, Input, QuantityField, RateField, Form, SectionCard, Skeleton } from '../../shared/ui/index.js';
+import { Alert, ApiErrorState, Button, CardSkeleton, Drawer, EmptyState, Form, FormField, Input, QuantityField, RateField, SectionCard } from '../../shared/ui/index.js';
 
 interface CartRow {
   item: PosItem;
@@ -256,7 +256,7 @@ export function CounterPage() {
   const query = useModuleQuery(['pos', 'counter'], getCounter);
   if (query.isError) return <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('pos:tab.counter')} />;
   const counter = query.data;
-  if (!counter) return <Skeleton className="h-64 w-full" />;
+  if (!counter) return <CardSkeleton className="h-64" />;
   if (!counter.ready) return <EmptyState title={t('pos:counter.notReady')} description={t('pos:counter.notReadyBody')} />;
   return counter.shift ? <Till counter={counter} /> : <StartShift />;
 }

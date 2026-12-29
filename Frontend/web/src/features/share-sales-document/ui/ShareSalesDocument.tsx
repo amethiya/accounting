@@ -8,21 +8,7 @@ import { createInvoiceShare, emailInvoiceShare, fetchInvoiceShare, revokeInvoice
 import { useCompanyKey } from '../../../shared/hooks/useCompanyKey.js';
 import { translateApiError, useSalesTranslation } from '../../../shared/i18n/index.js';
 import { formatDate, formatDateTime } from '../../../shared/lib/dates.js';
-import {
-  Alert,
-  Button,
-  Can,
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  FormField,
-  Input,
-  Skeleton,
-  Textarea,
-  toast,
-} from '../../../shared/ui/index.js';
+import { Alert, Button, Can, CardSkeleton, Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, FormField, Input, Skeleton, Textarea, toast } from '../../../shared/ui/index.js';
 
 export interface ShareSalesDocumentProps {
   doc: { id: string; number: string | null; status: string };
@@ -69,7 +55,7 @@ function ShareBody({ invoiceId }: { invoiceId: string }) {
   if (view.error) return <Alert tone="danger" title={translateApiError(view.error)} />;
   return (
     <div className="flex flex-col gap-3" aria-busy="true">
-      <Skeleton className="h-28 w-full" />
+      <CardSkeleton className="h-28" />
       <Skeleton className="h-10 w-full" />
       <Skeleton className="h-10 w-full" />
     </div>

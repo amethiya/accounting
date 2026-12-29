@@ -36,7 +36,7 @@ export function ReportGate({ reportKey, children }: { reportKey: ReportKey; chil
 
   return (
     <div className="flex flex-col gap-3">
-      {item ? null : back}
+      {item || catalog.isLoading ? null : back}
       {body}
     </div>
   );

@@ -10,7 +10,7 @@ import { useModuleMutation, useModuleQuery } from '../../shared/hooks/useModuleD
 import { enumLabel, useInventoryTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
 import { formatQuantity } from '../../shared/lib/money.js';
-import { ApiErrorState, BackLink, Button, Can, DescriptionList, Drawer, PlainTable, Form, SectionCard, Skeleton, StatusChip, col, toast } from '../../shared/ui/index.js';
+import { ApiErrorState, BackLink, Button, Can, DescriptionList, Drawer, Form, PageSkeleton, PlainTable, SectionCard, StatusChip, col, toast } from '../../shared/ui/index.js';
 
 function Source({ source }: { source: NonNullable<LotEntryView['source']> }) {
   const path = stockDocumentPath(source.type, source.id);
@@ -38,7 +38,7 @@ export function BatchPage() {
   const update = useModuleMutation((body: Parameters<typeof updateLot>[1]) => updateLot(id, body));
   if (query.isError) return <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('inventory:nav.batches')} />;
   const lot = query.data;
-  if (!lot) return <Skeleton className="h-64 w-full" />;
+  if (!lot) return <PageSkeleton variant="detail" />;
   const serial = lot.item.tracking === 'serial';
   const codeLabel = t(serial ? 'inventory:batches.serialNumber' : 'common:lots.batchNumber');
   return (

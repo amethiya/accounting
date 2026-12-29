@@ -6,7 +6,7 @@ import { useTopListLinks } from './drillDown.js';
 import { useBusinessTop } from '../../../entities/dashboard/index.js';
 import { useAppTranslation } from '../../../shared/i18n/index.js';
 import { formatMoney, formatMoneyCompact, isPositiveMoney, sumMoney } from '../../../shared/lib/money.js';
-import { Button, Card, DonutChart, Skeleton } from '../../../shared/ui/index.js';
+import { Button, Card, CardSkeleton, DonutChart } from '../../../shared/ui/index.js';
 
 // Design system section 8: never more than six slices, so five categories plus Others.
 const LEGEND_SWATCH = ['bg-chart-1', 'bg-chart-2', 'bg-chart-3', 'bg-chart-4', 'bg-chart-5', 'bg-chart-6'] as const;
@@ -43,8 +43,8 @@ export function ExpenseAnalysisCard({ period, locale }: { period: DashboardPerio
   if (query.isLoading) {
     return (
       <Card className="flex flex-col gap-3 p-4" aria-busy="true">
-        <Skeleton className="h-5 w-40" />
-        <Skeleton className="h-48 w-full" />
+        <h3 className="text-base font-semibold text-text">{t('business.expenses.title')}</h3>
+        <CardSkeleton className="h-48" />
       </Card>
     );
   }

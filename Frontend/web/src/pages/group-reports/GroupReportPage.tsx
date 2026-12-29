@@ -10,7 +10,7 @@ import { GroupAdjustments } from '../../features/group-adjustments/index.js';
 import { ReportFilterBar, ReportRangePicker, useReportRange, type DateRange } from '../../features/pick-report-range/index.js';
 import { translateApiError, useGroupReportsTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
-import { ApiErrorState, Button, ConfirmDialog, PageHeader, Skeleton, TabNav, TabNavItem, toast } from '../../shared/ui/index.js';
+import { ApiErrorState, Button, ConfirmDialog, PageHeader, TabNav, TabNavItem, TableSkeleton, toast } from '../../shared/ui/index.js';
 import { GroupStatement } from '../../widgets/group-statement/index.js';
 
 const VIEWS = [...GROUP_REPORT_KINDS, 'adjustments'] as const;
@@ -107,7 +107,7 @@ export function GroupReportPage() {
 function Statement({ id, kind, range }: { id: string; kind: GroupReportKind; range: DateRange }) {
   const { t } = useGroupReportsTranslation();
   const query = useGroupReport(id, { kind, dateFrom: range.dateFrom, dateTo: range.dateTo });
-  if (query.isPending) return <Skeleton className="h-64 w-full" />;
+  if (query.isPending) return <TableSkeleton />;
   if (query.isError) return <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('groupReports:report.what')} />;
   return <GroupStatement report={query.data} />;
 }

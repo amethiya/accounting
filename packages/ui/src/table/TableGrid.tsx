@@ -2,6 +2,7 @@ import { flexRender } from '@tanstack/react-table';
 import type { Column, HeaderGroup, Row } from '@tanstack/react-table';
 import type { ReactNode } from 'react';
 
+import type { TablePaginationConfig } from './Pagination.js';
 import { keepClick } from './rowEvents.js';
 import type { SortState } from './sorting.js';
 import { Table } from './Table.js';
@@ -30,6 +31,7 @@ export interface TableGridProps<T> extends TableCardsProps<T> {
   stickyFirstColumn: boolean;
   maxHeight: string | undefined;
   density: Density | undefined;
+  pagination: TablePaginationConfig | undefined;
 }
 
 /** The table on a computer: `DataTable`'s columns and rows laid out with the table parts. */
@@ -50,6 +52,7 @@ export function TableGrid<T>({
   stickyFirstColumn,
   maxHeight,
   density,
+  pagination,
 }: TableGridProps<T>) {
   const text = useUiText();
   const width = columns.length + (selection ? 1 : 0) + (rowActions ? 1 : 0);
@@ -58,7 +61,7 @@ export function TableGrid<T>({
   const stickyAt = (index: number): StickyColumn | undefined => (stickyFirstColumn && index === 0 ? (selection ? 'second' : 'first') : undefined);
 
   return (
-    <Table maxHeight={maxHeight} density={density}>
+    <Table maxHeight={maxHeight} density={density} pagination={pagination}>
       <TableHeader>
         {headerGroups.map((group) => (
           <tr key={group.id}>
@@ -172,7 +175,10 @@ function GridRow<T>({ row, selection, selectionConfig, onRowClick, rowActions, r
           align={cell.column.columnDef.meta?.align}
           sticky={stickyAt(index)}
           // A row that opens something shows it: its name has the look of a link.
-          className={onRowClick && index === 0 && (cell.column.columnDef.meta?.kind ?? 'text') === 'text' ? 'font-semibold text-primary [&_.text-text]:text-primary' : undefined}
+          className={cn(
+            onRowClick && index === 0 && (cell.column.columnDef.meta?.kind ?? 'text') === 'text' && 'font-semibold text-primary [&_.text-text]:text-primary',
+            cell.column.columnDef.meta?.kind === 'money' && 'font-semibold',
+          )}
         >
           {flexRender(cell.column.columnDef.cell, cell.getContext())}
         </TableCell>

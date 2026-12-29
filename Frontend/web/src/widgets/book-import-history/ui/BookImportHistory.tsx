@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom';
 import { BookImportStatusChip, IMPORT_PATHS, useBookImports } from '../../../entities/book-import/index.js';
 import { useBookImportTranslation } from '../../../shared/i18n/index.js';
 import { formatDateTime } from '../../../shared/lib/dates.js';
-import { ApiErrorState, EmptyState, Pagination, SectionCard, Skeleton } from '../../../shared/ui/index.js';
+import { ApiErrorState, CardSkeleton, EmptyState, Pagination, SectionCard } from '../../../shared/ui/index.js';
 
 /** Every import of one kind, newest first. */
 export function BookImportHistory({ purpose }: { purpose: ImportPurpose }) {
@@ -19,7 +19,7 @@ export function BookImportHistory({ purpose }: { purpose: ImportPurpose }) {
   return (
     <SectionCard title={t('bookImport:history.title')} description={t('bookImport:history.description')} bodyClassName="flex flex-col gap-3">
       {query.isPending ? (
-        <Skeleton className="h-24 w-full" />
+        <CardSkeleton className="h-24" />
       ) : query.isError ? (
         <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('bookImport:history.what')} />
       ) : items.length === 0 ? (

@@ -12,7 +12,7 @@ import { usePermission } from '../../shared/hooks/usePermission.js';
 import { useAppTranslation, useNoticesTranslation, useSmallSuppliersTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
 import { formatMoney, sumMoney } from '../../shared/lib/money.js';
-import { Button, Card, Skeleton, cn } from '../../shared/ui/index.js';
+import { Button, Card, CardSkeleton, cn } from '../../shared/ui/index.js';
 
 interface Figure {
   label: string;
@@ -54,7 +54,7 @@ function WatchCard({ card, icon: Icon, to, figures, query }: WatchCardProps) {
           </Button>
         </div>
       ) : !figures ? (
-        <Skeleton className="h-24 w-full" />
+        <CardSkeleton className="h-24" />
       ) : figures.length === 0 ? (
         <p className="text-sm text-text">{t(`watch.${card}.empty`)}</p>
       ) : (

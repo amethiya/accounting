@@ -6,7 +6,7 @@ import { ApprovalRuleForm } from './ApprovalRuleForm.js';
 import { enumLabel, translateApiError, useSettingsTranslation } from '../../../shared/i18n/index.js';
 import type { SettingsT } from '../../../shared/i18n/index.js';
 import { formatMoney } from '../../../shared/lib/money.js';
-import { ApiErrorState, Button, Card, ConfirmDialog, Drawer, EmptyState, Skeleton, StatusChip, toast } from '../../../shared/ui/index.js';
+import { ApiErrorState, Button, Card, CardSkeleton, ConfirmDialog, Drawer, EmptyState, StatusChip, toast } from '../../../shared/ui/index.js';
 import { useApprovalRules, useDeleteApprovalRule } from '../model/useApprovalRules.js';
 
 function bandText(t: SettingsT, rule: ApprovalRuleView): string {
@@ -29,8 +29,8 @@ export function ManageApprovalRules({ canEdit }: { canEdit: boolean }) {
   if (query.isPending) {
     return (
       <div className="flex flex-col gap-3" aria-busy="true">
-        <Skeleton className="h-24 w-full" />
-        <Skeleton className="h-24 w-full" />
+        <CardSkeleton className="h-24" />
+        <CardSkeleton className="h-24" />
       </div>
     );
   }
@@ -58,7 +58,7 @@ export function ManageApprovalRules({ canEdit }: { canEdit: boolean }) {
   ) : null;
 
   return (
-    <div className="flex max-w-3xl flex-col gap-4">
+    <div className="flex flex-col gap-4">
       {rules.length === 0 ? (
         <Card>
           <EmptyState

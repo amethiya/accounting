@@ -3,7 +3,7 @@ import { useState } from 'react';
 
 import { useVoucher } from '../../entities/voucher/index.js';
 import { useReviewTranslation } from '../../shared/i18n/index.js';
-import { ApiErrorState, Skeleton } from '../../shared/ui/index.js';
+import { ApiErrorState, CardSkeleton } from '../../shared/ui/index.js';
 import { VoucherEntry } from '../../widgets/voucher-entry/index.js';
 
 export interface ReviewEditorProps {
@@ -29,8 +29,8 @@ export function ManualVoucherEditor({ item, companyId, onSaved, onCancel }: Revi
   if (!voucher.data) {
     return (
       <div className="flex flex-col gap-3" aria-busy="true">
-        <Skeleton className="h-24 w-full" />
-        <Skeleton className="h-48 w-full" />
+        <CardSkeleton className="h-24" />
+        <CardSkeleton className="h-48" />
       </div>
     );
   }
