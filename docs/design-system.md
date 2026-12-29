@@ -30,6 +30,8 @@ Reference: the PO's picks, option by option, on https://claude.ai/artifact/E1FWc
 - In a running product: admin portal, Branding, open the brand, Theme colour, Save changes. Screens, emails and PDFs follow within a minute.
 - The colour it ships with: `pnpm theme:color blue` or `pnpm theme:color "#1D4ED8"`. The website and phone app follow.
 
+**Each person can choose other colours for their own screen** (T-7003): the profile menu, Colours, in the app, the customer's login and the admin portal. Ten ready-made combinations (`COLOR_COMBINATIONS`, `withColorCombination`) change the main colour, the menu, the dark mode accent and a quiet second colour. Standard is the brand's own look. The choice is kept in the browser; the website, phone app, emails and PDFs keep the brand's look.
+
 Everyday names (`COLOR_ALIASES`) point at the tokens and work like any other colour class: `secondary`, `error`, `error-subtle`, `enabled`, `disabled`, `disabled-foreground`, `highlight`, `highlight-foreground`. Example: `bg-secondary text-secondary-foreground`, `text-error`, `bg-highlight`.
 
 | Token | Purpose | Used for | Never used for |
@@ -72,6 +74,8 @@ Rules:
 - Contrast floor (checked per brand, both modes): `text`, `textMuted`, `textSubtle` on `surface` and `background` at least 4.5:1; every `*Foreground` on its base at least 4.5:1; `sidebarForeground` on `sidebar` at least 7:1; `sidebarMuted` on `sidebar` at least 4.5:1; `sidebarActiveForeground` on `sidebarActive` at least 4.5:1; `borderStrong` and each `chartN` on `surface` at least 3:1.
 
 Eight derived colours come from the brand's own (`generateCssVars.ts`), so a partner's brand needs no extra values: `header` (the title band), `header-foreground`, `header-hover`, `header-border`, `header-action` and `header-tile` (the band's main button and icon tile), each of the last two with its `-foreground`. In light mode they follow `primary`; in dark mode the band is `surfaceElevated`, and only the button and the tile carry the brand's colour.
+
+`accent` and `accent-foreground` are the second colour of a chosen combination: only the logo tile and the 3px edge of the open menu entry. They are transparent in a brand's own look.
 
 ## 3. Typography
 

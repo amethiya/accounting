@@ -13,9 +13,9 @@ const colors = {
   ...Object.fromEntries(COLOR_TOKENS.map((token) => [toKebabCase(token), `var(${colorVarName(token)})`])),
   // Plain names for common jobs. Each points at a token above, so a brand never sets them.
   ...Object.fromEntries(Object.entries(COLOR_ALIASES).map(([alias, token]) => [alias, `var(${colorVarName(token)})`])),
-  // The page-title band, derived per brand in `generateCssVars`.
+  // The page-title band and the second colour, derived per brand in `generateCssVars`.
   ...Object.fromEntries(
-    ['header', 'header-foreground', 'header-hover', 'header-border', 'header-action', 'header-action-foreground', 'header-tile', 'header-tile-foreground'].map(
+    ['header', 'header-foreground', 'header-hover', 'header-border', 'header-action', 'header-action-foreground', 'header-tile', 'header-tile-foreground', 'accent', 'accent-foreground'].map(
       (name) => [name, `var(--color-${name})`],
     ),
   ),

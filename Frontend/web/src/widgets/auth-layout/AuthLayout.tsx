@@ -1,12 +1,12 @@
 import { BarChart3, Layers, ShieldCheck } from 'lucide-react';
-import { lazy, Suspense, useState } from 'react';
+import { lazy, Suspense } from 'react';
 import type { ReactNode } from 'react';
 
 import { useBrandMeta, useTheme } from '../../shared/hooks/useTheme.js';
 import { useAppTranslation } from '../../shared/i18n/index.js';
-import { logoOnInkClass } from '../../shared/lib/brand-logo.js';
 import { supportLinks } from '../../shared/lib/brandSupport.js';
-import { PoweredBy, cn } from '../../shared/ui/index.js';
+import { useColorChoiceStore } from '../../shared/model/color-choice.store.js';
+import { BrandLogo, PoweredBy } from '../../shared/ui/index.js';
 
 // The language picker pulls in the Radix select (~30 kB); it is a footer control, so it loads after the card (T-4219 AC1).
 const LanguageSelect = lazy(() =>
@@ -38,16 +38,9 @@ export function AuthLayout({ children, compactHeading, footer }: AuthLayoutProps
   const { support } = useBrandMeta();
   const links = supportLinks(support);
   const { t } = useAppTranslation(['auth', 'brand']);
-  const [logoFailed, setLogoFailed] = useState(false);
+  const tinted = useColorChoiceStore((state) => state.choice !== 'standard');
 
-  const logo = logoFailed ? null : (
-    <img
-      src={brand.logo}
-      alt={t('auth:logoAlt')}
-      className={cn('h-10 w-10 shrink-0', logoOnInkClass(brand.logo))}
-      onError={() => setLogoFailed(true)}
-    />
-  );
+  const logo = <BrandLogo src={brand.logo} alt={t('auth:logoAlt')} tinted={tinted} onInk className="h-10 w-10 shrink-0" />;
 
   return (
     <div className="flex min-h-screen bg-background">

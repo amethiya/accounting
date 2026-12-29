@@ -1,10 +1,13 @@
 import { installBrandStylesheet } from '@books/theme';
+import { withColorCombination } from '@books/theme/palette';
 
 import type { RuntimeBrand } from './runtimeBrand.js';
 import { resolveBrandAssetUrl } from '../../shared/api/brand.js';
 import { applyBrandStrings } from '../../shared/i18n/brandStrings.js';
 import { i18n, syncDocument } from '../../shared/i18n/index.js';
 import { rememberBrand } from '../../shared/i18n/preference.js';
+import { combinationOf } from '../../shared/lib/color-choice.js';
+import { useColorChoiceStore } from '../../shared/model/color-choice.store.js';
 
 /** Resolve a brand's relative asset paths against the API origin (T-2312 D5). */
 export function withAbsoluteAssets(value: RuntimeBrand): RuntimeBrand {
@@ -15,9 +18,10 @@ export function withAbsoluteAssets(value: RuntimeBrand): RuntimeBrand {
   };
 }
 
-/** Install the stylesheet and the tab icon. Safe to call before i18n is ready. */
+/** Install the stylesheet, in the colours the person chose if they did, and the tab icon. Safe to call before i18n is ready. */
 export function applyBrandVisuals(value: RuntimeBrand): void {
-  installBrandStylesheet(value.brand, document);
+  const chosen = combinationOf(useColorChoiceStore.getState().choice);
+  installBrandStylesheet(chosen ? withColorCombination(value.brand, chosen) : value.brand, document);
   let link = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
   if (!link) {
     link = document.createElement('link');

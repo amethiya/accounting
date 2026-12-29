@@ -1,16 +1,15 @@
 import { BarChart3, ShieldCheck, Layers } from 'lucide-react';
-import { useState } from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 
 import { CredentialsForm, ScopeChooser, useLoginFlow } from '../../features/login/index.js';
 import { LanguageSelect } from '../../features/switch-language/index.js';
 import { useBrandMeta, useTheme } from '../../shared/hooks/useTheme.js';
 import { useAppTranslation } from '../../shared/i18n/index.js';
-import { logoOnInkClass } from '../../shared/lib/brand-logo.js';
 import { supportLinks } from '../../shared/lib/brandSupport.js';
+import { useColorChoiceStore } from '../../shared/model/color-choice.store.js';
 import { useSessionStore } from '../../shared/model/session.store.js';
 import type { SignOutReasonKey } from '../../shared/model/session.store.js';
-import { Alert, Card, CardContent, CardDescription, CardHeader, CardTitle, PoweredBy, cn } from '../../shared/ui/index.js';
+import { Alert, BrandLogo, Card, CardContent, CardDescription, CardHeader, CardTitle, PoweredBy } from '../../shared/ui/index.js';
 
 interface LoginLocationState {
   reason?: SignOutReasonKey | null;
@@ -38,20 +37,13 @@ export function LoginPage() {
   const location = useLocation();
   const storeReason = useSessionStore((state) => state.signOutReason);
   const reason = (location.state as LoginLocationState | null)?.reason ?? storeReason;
-  const [logoFailed, setLogoFailed] = useState(false);
+  const tinted = useColorChoiceStore((state) => state.choice !== 'standard');
 
   if (status === 'authenticated') {
     return <Navigate to="/" replace />;
   }
 
-  const logo = logoFailed ? null : (
-    <img
-      src={brand.logo}
-      alt={t('auth:logoAlt')}
-      className={cn('h-10 w-10 shrink-0', logoOnInkClass(brand.logo))}
-      onError={() => setLogoFailed(true)}
-    />
-  );
+  const logo = <BrandLogo src={brand.logo} alt={t('auth:logoAlt')} tinted={tinted} onInk className="h-10 w-10 shrink-0" />;
 
   return (
     <div className="flex min-h-screen bg-background">

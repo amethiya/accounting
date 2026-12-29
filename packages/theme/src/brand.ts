@@ -19,6 +19,8 @@ export interface Brand {
    * fixture, which now supplies a real `darkColors` set too).
    */
   darkColors: Record<ColorToken, string>;
+  /** A second colour, set only by a ready-made combination (`withColorCombination`), never by a brand file. */
+  accent?: { color: string; foreground: string };
   /** Base corner radius. Every radius in the system is derived from this. */
   radius: string;
   fontFamily: string;
