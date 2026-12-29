@@ -855,6 +855,20 @@ export const ERROR_REASONS = [
   'EWAY_BILL_LIVE',
   'EWAY_BILL_NUMBER_USED',
   'EWAY_BILL_NOT_READY',
+  'EWAY_BILL_NEEDS_EINVOICE',
+  'EINVOICE_LIVE',
+  'EINVOICE_NOT_READY',
+  'EINVOICE_NUMBER_USED',
+  'EINVOICE_TOO_LATE',
+  'EINVOICE_FILE_TOO_LARGE',
+  'EINVOICE_ANSWER_UNREADABLE',
+  'EINVOICE_QR_DIFFERENT',
+  'EINVOICE_QR_UNREADABLE',
+  'GST_CONNECT_OFF',
+  'GST_CONNECT_NOT_READY',
+  'GST_CONNECT_REFUSED',
+  'GST_CONNECT_KEY',
+  'GST_CONNECT_NO_ANSWER',
   // Tax notices
   'NOTICE_FILES_FULL',
   // Sales leads
@@ -1236,6 +1250,10 @@ export interface ReasonsWithParams {
   EWAY_BILL_LIVE: { number: string };
   EWAY_BILL_NUMBER_USED: { number: string };
   EWAY_BILL_NOT_READY: { count: number };
+  EINVOICE_LIVE: { number: string };
+  EINVOICE_NOT_READY: { count: number };
+  EINVOICE_TOO_LATE: { hours: number };
+  GST_CONNECT_REFUSED: { message: string };
   PAYROLL_MONTH_EXISTS: { month: string };
   PAYROLL_NET_NEGATIVE: { name: string };
   PAYROLL_MONTH_CLOSED: { month: string };

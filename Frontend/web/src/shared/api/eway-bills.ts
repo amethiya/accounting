@@ -1,5 +1,5 @@
 import { ewayBillDetail, ewayBillListResponse, ewaySetup } from '@books/shared';
-import type { EwayBillBody, EwayBillNumberBody, EwayBillStatus, EwayBillDocType, EwayPlaceBody, EwaySettingsBody, EwayTransporterBody, ReasonBody } from '@books/shared';
+import type { EwayBillBody, EwayBillNumberBody, EwayBillStatus, EwayBillDocType, EwayPlaceBody, EwaySettingsBody, EwayTransporterBody, EwayVehicleBody, GovernmentCancelBody } from '@books/shared';
 
 import { apiFetchBlob } from './client.js';
 import { moduleGet, moduleSend } from './module-client.js';
@@ -20,7 +20,9 @@ export const getEwaySetup = (signal?: AbortSignal) => moduleGet(`${BASE}/setup`,
 export const getEwayBill = (documentId: string, signal?: AbortSignal) => moduleGet(`${BASE}/documents/${documentId}`, ewayBillDetail, {}, signal);
 export const saveEwayBill = (documentId: string, body: EwayBillBody) => moduleSend('PUT', `${BASE}/documents/${documentId}`, ewayBillDetail, body);
 export const saveEwayNumber = (documentId: string, body: EwayBillNumberBody) => moduleSend('POST', `${BASE}/documents/${documentId}/number`, ewayBillDetail, body);
-export const cancelEwayBill = (documentId: string, body: ReasonBody) => moduleSend('POST', `${BASE}/documents/${documentId}/cancel`, ewayBillDetail, body);
+export const cancelEwayBill = (documentId: string, body: GovernmentCancelBody) => moduleSend('POST', `${BASE}/documents/${documentId}/cancel`, ewayBillDetail, body);
+export const makeEwayBill = (documentId: string) => moduleSend('POST', `${BASE}/documents/${documentId}/generate`, ewayBillDetail);
+export const changeEwayVehicle = (documentId: string, body: EwayVehicleBody) => moduleSend('POST', `${BASE}/documents/${documentId}/vehicle`, ewayBillDetail, body);
 export const saveEwaySettings = (body: EwaySettingsBody) => moduleSend('PUT', `${BASE}/settings`, ewaySetup, body);
 type Saved = { id: string; version: number } | null;
 export const saveEwayPlace = (at: Saved, body: EwayPlaceBody) => moduleSend(at ? 'PUT' : 'POST', at ? `${BASE}/places/${at.id}` : `${BASE}/places`, ewaySetup, at ? { ...body, version: at.version } : body);

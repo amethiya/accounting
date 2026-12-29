@@ -165,3 +165,9 @@ The official format file refused a download, so the fields follow public guides.
 
 ### 16. Free goods on an e-way bill (T-6603, T-6706)
 **Default adopted:** the upload file gives the charged quantity, as the invoice does. When goods given free travel in the same vehicle, a CA should say if they must be counted in the quantity.
+
+### 17. The first real e-invoice (T-7101, T-7102)
+**Default adopted:** the file and the ClearTax calls follow published guides and were tested against sample answers only. Before relying on them, someone with a login should upload one file on the government's trial site, and a ClearTax trial account should make, cancel and print one e-invoice and one e-way bill.
+
+### 18. Free goods and round-off on an e-invoice (T-7102)
+**Default adopted:** the e-invoice carries the charged quantity, and rounding goes in the round-off field, as on the invoice. A CA should confirm it.

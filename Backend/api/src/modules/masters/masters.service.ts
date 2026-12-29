@@ -1785,3 +1785,9 @@ export async function listPartiesForReports(
 ): Promise<ReportParty[]> {
   return partiesRepo.listForReports(client, companyId, filter);
 }
+
+/** T-7102: legal name, city and PIN of parties, by id. Read-only. */
+export type PartyAddress = partiesRepo.PartyAddressRow;
+export async function listPartyAddresses(client: PoolClient, companyId: string, partyIds: string[]): Promise<PartyAddress[]> {
+  return partiesRepo.listAddresses(client, companyId, partyIds);
+}

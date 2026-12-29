@@ -37,6 +37,11 @@ export const GST_RULE_DEFS = [
   { key: 'gstr9c_turnover_limit', kind: 'money' },
   // T-6706: goods worth more than this need an e-way bill. A state may set its own limit for goods that stay inside it.
   { key: 'eway_bill_threshold', kind: 'money' },
+  // T-7102: who must make e-invoices, how soon the larger ones must, and how long one can be cancelled.
+  { key: 'einvoice_turnover_limit', kind: 'money' },
+  { key: 'einvoice_late_turnover', kind: 'money' },
+  { key: 'einvoice_late_days', kind: 'integer', min: 1, max: 365 },
+  { key: 'einvoice_cancel_hours', kind: 'integer', min: 1, max: 720 },
 ] as const satisfies readonly GstRuleDef[];
 
 export const GST_RULE_KEYS = GST_RULE_DEFS.map((d) => d.key) as unknown as readonly [

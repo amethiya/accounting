@@ -52,7 +52,7 @@ export function assertValidPeriod(period: string): void {
 
 // --------------------------------------------------------------------- settings
 
-async function loadSettings(ctx: GstCtx, forUpdate = false): Promise<SettingsRow> {
+async function loadSettings(ctx: Pick<GstCtx, 'client' | 'companyId'>, forUpdate = false): Promise<SettingsRow> {
   await repo.insertSettingsIfAbsent(ctx.client, ctx.companyId); // lazy defaults, like company_settings
   const row = await repo.findSettings(ctx.client, ctx.companyId, forUpdate);
   if (!row) throw new Error('gst_company_settings row missing after insert.');
@@ -64,8 +64,8 @@ export async function getSettings(ctx: GstCtx): Promise<GstSettingsView> {
 }
 
 /** The settings as the return logic reads them (T-1902+). */
-export async function readSettings(ctx: GstCtx): Promise<GstSettingsView> {
-  return getSettings(ctx);
+export async function readSettings(ctx: Pick<GstCtx, 'client' | 'companyId'>): Promise<GstSettingsView> {
+  return toView(await loadSettings(ctx));
 }
 
 export async function updateSettings(ctx: GstCtx, body: UpdateGstSettingsBody): Promise<GstSettingsView> {

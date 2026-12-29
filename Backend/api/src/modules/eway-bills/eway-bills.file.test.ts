@@ -14,7 +14,7 @@ const input: FileInput = {
   ],
   bill: {
     id: 'b', documentId: 'd', placeId: 'w', placeName: 'Godown', toAddress: 'Plot 5, Surat', toPlace: 'Surat', toPincode: '395003', toStateCode: '24', reason: null, reasonText: null, mode: 'road', distanceKm: 280,
-    transporterId: null, transporterName: null, transportDocNumber: null, transportDocDate: null, vehicleNumber: 'MH12AB1234', overDimensional: false, number: null, date: null, validUntil: null, fileMadeAt: null,
+    transporterId: null, transporterName: null, transportDocNumber: null, transportDocDate: null, vehicleNumber: 'MH12AB1234', overDimensional: false, number: null, source: 'typed', practice: false, date: null, validUntil: null, fileMadeAt: null,
     cancelledAt: null, cancelReason: null, version: 1,
   },
   place: { id: 'w', name: 'Godown', address: 'Gat 118, Chakan', place: 'Pune', pincode: '410501', stateCode: '27', registered: false, isDefault: true, status: 'active', version: 1 },

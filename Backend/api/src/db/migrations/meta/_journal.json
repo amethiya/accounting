@@ -841,6 +841,13 @@
       "when": 1787483700191,
       "tag": "0191_neutral_dark_look",
       "breakpoints": true
+    },
+    {
+      "idx": 141,
+      "version": "7",
+      "when": 1787483700200,
+      "tag": "0200_einvoices",
+      "breakpoints": true
     }
   ]
 }

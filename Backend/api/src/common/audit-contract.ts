@@ -510,6 +510,21 @@ export const AUDIT_ACTIONS = {
   EWAY_SETTINGS_SAVED: 'ewaybill.settings_saved',
   EWAY_PLACE_SAVED: 'ewaybill.place_saved',
   EWAY_TRANSPORTER_SAVED: 'ewaybill.transporter_saved',
+  EWAY_BILL_MADE: 'ewaybill.made',
+  EWAY_VEHICLE_CHANGED: 'ewaybill.vehicle_changed',
+  // E-invoices - entity `einvoice`.
+  EINVOICE_SETTINGS_SAVED: 'einvoice.settings_saved',
+  EINVOICE_DETAILS_SAVED: 'einvoice.details_saved',
+  EINVOICE_FILE_MADE: 'einvoice.file_made',
+  EINVOICE_NUMBER_SAVED: 'einvoice.number_saved',
+  EINVOICE_MADE: 'einvoice.made',
+  EINVOICE_CANCELLED: 'einvoice.cancelled',
+  // The connection to the GST company - entity `gst_connection`; a summary never carries the key.
+  GST_CONNECT_COMPANY_SWITCHED: 'gst_connect.company_switched',
+  GST_CONNECT_SETTINGS_SAVED: 'gst_connect.settings_saved',
+  GST_CONNECT_KEY_CHANGED: 'gst_connect.key_changed',
+  GST_CONNECT_KEY_REMOVED: 'gst_connect.key_removed',
+  GST_CONNECT_SWITCHED: 'gst_connect.switched',
   // Cash plan - entities `cash_plan_item`, `cash_plan_settings`.
   CASH_PLAN_ITEM_SAVED: 'cash_plan.item_saved',
   CASH_PLAN_ITEM_REMOVED: 'cash_plan.item_removed',

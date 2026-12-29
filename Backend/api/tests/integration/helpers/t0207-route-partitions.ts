@@ -227,8 +227,8 @@ export const isBankingRoute = (r: EnumeratedRoute): boolean => under(r, '/bankin
 export const isReportsRoute = (r: EnumeratedRoute): boolean => !isTaxPapersRoute(r) && under(r, '/reports');
 /** `rbac-matrix-payment-tracking.test.ts`: who owes what, reminders, and the dashboard. */
 export const isPaymentTrackingRoute = (r: EnumeratedRoute): boolean => under(r, '/payment-tracking', '/dashboard');
-/** `rbac-matrix-gst.test.ts`: GST settings, readiness, returns and matching. */
-export const isGstRoute = (r: EnumeratedRoute): boolean => under(r, '/gst');
+/** `rbac-matrix-gst.test.ts`: GST settings, readiness, returns, matching, e-invoices and the GST company. */
+export const isGstRoute = (r: EnumeratedRoute): boolean => under(r, '/gst', '/admin/gst-connection');
 /** `rbac-matrix-platform-rules.test.ts`: the platform's own GST rules, unit codes, retention and analytics. */
 export const isPlatformRulesRoute = (r: EnumeratedRoute): boolean => !isWebsiteLeadsRoute(r) && !isPlatformStaffOrSupportRoute(r) && under(r, '/platform');
 /** `rbac-matrix-branding.test.ts`: brand settings and the public brand lookup. */

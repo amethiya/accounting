@@ -7,6 +7,7 @@ import { amountInWords } from '../../../lib/amount-in-words.js';
 import { formatAmount, formatDate, formatPercent, formatQuantity, formatRate, formatRupees } from '../../../lib/format.js';
 import type { DocumentBrand } from '../../branding/branding.service.js';
 import { signatureBlock, type SignatureBlock, type SignatureLook } from '../../printing/printing.signature.js';
+import type { EinvoiceStamp } from '../sales.reportable.service.js';
 import type { ScanToPay } from '../sales.scan-to-pay.js';
 
 /**
@@ -40,6 +41,8 @@ export interface PdfModelInput {
   copy: CopyKind;
   /** T-6510: the company's signature, if it has one. */
   signing?: SignatureLook;
+  /** T-7102: the e-invoice number and code of this document, if it has them. */
+  einvoice?: EinvoiceStamp | null;
 }
 
 export interface PdfParty {
@@ -115,6 +118,7 @@ export interface PdfModel {
   terms: string | null;
   bank: Array<{ label: string; value: string }> | null;
   scanToPay: { qr: string; amount: string; upiId: string } | null;
+  einvoice: { qr: string | null; note: string | null; rows: Array<{ label: string; value: string }> } | null;
   signature: SignatureBlock | null;
   /** Numbered and neither a draft, with the reviewer nor cancelled. */
   issued: boolean;
@@ -337,6 +341,17 @@ export function buildPdfModel(input: PdfModelInput): PdfModel {
           ]
         : null,
     scanToPay: input.scanToPay ? { qr: input.scanToPay.qr, amount: formatRupees(input.scanToPay.amount), upiId: input.scanToPay.upiId } : null,
+    einvoice: input.einvoice
+      ? {
+          qr: input.einvoice.qr,
+          note: input.einvoice.practice ? t('einvoice.practice') : null,
+          rows: [
+            { label: t('einvoice.irn'), value: input.einvoice.irn },
+            { label: t('einvoice.ackNumber'), value: input.einvoice.ackNumber },
+            { label: t('einvoice.ackDate'), value: formatDate(input.einvoice.ackDate) ?? '' },
+          ],
+        }
+      : null,
     signature: print.showSignature
       ? signatureBlock({ t, company: input.profile.legalName ?? input.profile.name, label: print.signatoryLabel, signing: input.signing, issued })
       : null,

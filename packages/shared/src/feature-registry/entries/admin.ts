@@ -1055,6 +1055,51 @@ export const ADMIN_FEATURES: FeatureEntry[] = [
     },
   },
   {
+    id: 'admin.platform.gstConnection',
+    portal: 'admin',
+    kind: 'screen',
+    category: 'platform',
+    status: 'available',
+    route: '/gst-connection',
+    mode: 'any',
+    allOf: ['settings.view'],
+    related: ['admin.platform.gstRules'],
+    text: {
+      en: {
+        title: 'E-invoice connection',
+        description: 'Choose the approved GST company that passes e-invoices and e-way bills to the government, enter its key and switch it on.',
+        synonyms: ['GSP', 'GST Suvidha Provider', 'ClearTax', 'e-invoice API', 'e-way bill API', 'GST company key', 'direct GST connection', 'practice mode', 'IRP connection'],
+        keywords: ['API key', 'sandbox', 'IRN', 'NIC'],
+        guide: {
+          steps: [
+            'Open E-invoice connection from the Platform section of the menu.',
+            'To let customers practise, leave Practice chosen and press Switch on. Nothing is sent anywhere.',
+            'For real numbers, open an account with an approved GST company, choose it here, enter the address it gave you and save.',
+            'Press Enter key and paste its key, then press Try it.',
+            'When it worked, press Switch on. Each company then switches it on for itself under E-invoices, Set up.',
+          ],
+          tips: ['Changing the company or its account removes the key and every practice number.', 'Tick that the account is the real one only when it is. Otherwise its numbers are marked as practice.'],
+        },
+      },
+      hi: {
+        title: 'ई-इनवॉइस कनेक्शन',
+        description: 'वह मंज़ूर GST कंपनी चुनें जो ई-इनवॉइस और ई-वे बिल सरकार तक पहुँचाती है, उसकी कुंजी डालें और चालू करें।',
+        synonyms: ['GSP', 'जीएसपी', 'ClearTax', 'क्लियरटैक्स', 'ई-इनवॉइस API', 'GST कंपनी की कुंजी', 'सीधा GST कनेक्शन', 'अभ्यास मोड'],
+        keywords: ['कुंजी', 'IRN'],
+        guide: {
+          steps: [
+            'मेन्यू के प्लेटफ़ॉर्म भाग से ई-इनवॉइस कनेक्शन खोलें।',
+            'ग्राहकों को अभ्यास कराना हो तो अभ्यास चुना रहने दें और चालू करें दबाएँ। कहीं कुछ नहीं भेजा जाता।',
+            'असली नंबर के लिए मंज़ूर GST कंपनी में खाता खोलें, उसे यहाँ चुनें, उसका दिया पता भरें और सहेजें।',
+            'कुंजी डालें दबाकर उसकी कुंजी चिपकाएँ, फिर आज़माएँ दबाएँ।',
+            'चल जाए तो चालू करें दबाएँ। फिर हर कंपनी ई-इनवॉइस के सेटअप में इसे अपने लिए चालू करती है।',
+          ],
+          tips: ['कंपनी या खाता बदलने पर कुंजी और अभ्यास के सारे नंबर हट जाते हैं।', '“असली खाता” पर टिक तभी लगाएँ जब वह असली हो। नहीं तो उसके नंबर अभ्यास के माने जाते हैं।'],
+        },
+      },
+    },
+  },
+  {
     id: 'admin.platform.ai',
     portal: 'admin',
     kind: 'screen',

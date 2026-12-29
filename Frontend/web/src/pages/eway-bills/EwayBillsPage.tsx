@@ -81,7 +81,11 @@ export function EwayBillsPage() {
         ) : null
       ) : (
         <>
-          <Alert tone="info" title={t('gst:eway.portalNote')} />
+          {setup.data?.connection.on ? (
+            <Alert tone={setup.data.connection.practice ? 'warning' : 'info'} title={t(setup.data.connection.practice ? 'gst:connect.practiceNote' : 'gst:connect.liveNote')} />
+          ) : (
+            <Alert tone="info" title={t('gst:eway.portalNote')} />
+          )}
           <RecordTable<EwayBillRow>
             tableId="gst.eway.bills"
             query={query}
@@ -156,6 +160,8 @@ export function EwayBillsPage() {
               col('status', t('gst:eway.field.status'), (r) =>
                 r.problems.length > 0 && r.status !== 'done' && r.status !== 'not_needed' ? (
                   <StatusChip tone="danger">{t('gst:eway.toFix')}</StatusChip>
+                ) : r.practice ? (
+                  <StatusChip tone="warning">{t('gst:connect.practice')}</StatusChip>
                 ) : (
                   <StatusChip tone={TONE[r.status]}>{t(r.fileMadeAt && r.status === 'ready' ? 'gst:eway.status.fileMade' : `gst:eway.status.${r.status}`)}</StatusChip>
                 ),

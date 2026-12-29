@@ -247,7 +247,8 @@
     "closeOrder": "Close order",
     "reopenOrder": "Reopen order",
     "more": "More",
-    "ewayBill": "E-way bill"
+    "ewayBill": "E-way bill",
+    "einvoice": "E-invoice"
   },
   "toast": {
     "posted": "Invoice {{number}} posted",

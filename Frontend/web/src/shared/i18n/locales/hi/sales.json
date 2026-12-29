@@ -247,7 +247,8 @@
     "closeOrder": "ऑर्डर बंद करें",
     "reopenOrder": "ऑर्डर फिर से खोलें",
     "more": "और",
-    "ewayBill": "ई-वे बिल"
+    "ewayBill": "ई-वे बिल",
+    "einvoice": "ई-इनवॉइस"
   },
   "toast": {
     "posted": "इनवॉइस {{number}} पोस्ट हो गया",

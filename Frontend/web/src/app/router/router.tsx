@@ -91,6 +91,7 @@ const loadGst = () => import('../../pages/gst/index.js');
 const loadGstGstr1 = () => import('../../pages/gst-gstr1/index.js');
 const loadGstGstr3b = () => import('../../pages/gst-gstr3b/index.js');
 const loadGstGstr2b = () => import('../../pages/gst-gstr2b/index.js');
+const loadEinvoices = () => import('../../pages/einvoices/index.js');
 const loadEwayBills = () => import('../../pages/eway-bills/index.js');
 const loadGstAdvances = () => import('../../pages/gst-advances/index.js');
 const loadGstHsnSummary = () => import('../../pages/gst-hsn-summary/index.js');
@@ -400,6 +401,7 @@ const GstSettingsPage = page(loadGst, 'GstSettingsPage');
 const Gstr1Page = page(loadGstGstr1, 'Gstr1Page');
 const Gstr2bPage = page(loadGstGstr2b, 'Gstr2bPage');
 const Gstr3bPage = page(loadGstGstr3b, 'Gstr3bPage');
+const EinvoicesPage = page(loadEinvoices, 'EinvoicesPage');
 const EwayBillsPage = page(loadEwayBills, 'EwayBillsPage');
 const GstAdvancesPage = page(loadGstAdvances, 'GstAdvancesPage');
 const HsnSummaryPage = page(loadGstHsnSummary, 'HsnSummaryPage');
@@ -1364,6 +1366,14 @@ const router = createBrowserRouter([
         element: (
           <RequirePermission permission="gst.view">
             <Gstr2bPage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'gst/einvoices',
+        element: (
+          <RequirePermission permission="einvoice.view">
+            <EinvoicesPage />
           </RequirePermission>
         ),
       },

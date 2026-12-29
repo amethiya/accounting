@@ -1,9 +1,7 @@
 import type { AiProblem, AiSettingsView } from '@books/shared';
 import { AI_KEY_MAX } from '@books/shared';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { CheckCircle2, Circle } from 'lucide-react';
 import { useState } from 'react';
-import type { ReactNode } from 'react';
 
 import { AI_SETTINGS_KEY } from './keys.js';
 import { removeAiKey, setAiKey, switchAi, testAi } from '../../../shared/api/index.js';
@@ -11,25 +9,11 @@ import { usePermission } from '../../../shared/hooks/usePermission.js';
 import { translateApiError, useAppTranslation } from '../../../shared/i18n/index.js';
 import { formatRelative } from '../../../shared/lib/retention-format.js';
 import { Alert, Button, ConfirmDialog, FormDialog, SectionCard, StatusChip, toast } from '../../../shared/ui/index.js';
+import { SetupStep } from '../SetupStep.js';
 
-function Step({ done, title, text, children }: { done: boolean; title: string; text: string; children: ReactNode }) {
+function Step(props: Omit<Parameters<typeof SetupStep>[0], 'state'>) {
   const { t } = useAppTranslation('ai');
-  const Icon = done ? CheckCircle2 : Circle;
-  return (
-    <li className="flex flex-col gap-3 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between">
-      <div className="flex min-w-0 items-start gap-3">
-        <Icon className={`mt-0.5 h-5 w-5 shrink-0 ${done ? 'text-success' : 'text-text-muted'}`} aria-hidden="true" />
-        <div className="min-w-0">
-          <p className="font-medium text-text">
-            {title}
-            <span className="sr-only"> ({t(done ? 'start.done' : 'start.toDo')})</span>
-          </p>
-          <p className="text-sm text-text-muted">{text}</p>
-        </div>
-      </div>
-      <div className="flex shrink-0 flex-wrap gap-2 pl-8 sm:pl-0">{children}</div>
-    </li>
-  );
+  return <SetupStep {...props} state={t(props.done ? 'start.done' : 'start.toDo')} />;
 }
 
 /** Enter the key, try it, switch it on. Each step opens the next; the server checks the order again. */

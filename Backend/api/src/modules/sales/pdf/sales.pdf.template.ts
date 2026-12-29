@@ -150,6 +150,16 @@ export function salesPdfHtml(m: PdfModel): string {
     </div>
   </div>
   ${shipToBox(m)}
+  ${m.einvoice
+    ? html`<div class="box gap einvoice">
+        ${m.einvoice.qr ? html`<img class="qr" alt="" src="${m.einvoice.qr}">` : ''}
+        <div>
+          <h3>${t('einvoice.title')}</h3>
+          ${m.einvoice.note ? html`<div class="practice">${m.einvoice.note}</div>` : ''}
+          ${m.einvoice.rows.map((r) => html`<div><span class="muted">${r.label}:</span> <span class="long">${r.value}</span></div>`)}
+        </div>
+      </div>`
+    : ''}
 
   ${linesTable(m)}
 

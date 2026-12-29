@@ -12,6 +12,7 @@ import type dashboard from './locales/en/dashboard.json';
 import type enums from './locales/en/enums.json';
 import type featureSearch from './locales/en/featureSearch.json';
 import type errors from './locales/en/errors.json';
+import type gstConnection from './locales/en/gstConnection.json';
 import type gstRules from './locales/en/gstRules.json';
 import type partners from './locales/en/partners.json';
 import type people from './locales/en/people.json';
@@ -43,6 +44,7 @@ declare module 'i18next' {
       support: typeof support;
       retention: typeof retention;
       backups: typeof backups;
+      gstConnection: typeof gstConnection;
       gstRules: typeof gstRules;
       plans: typeof plans;
       referral: typeof referral;

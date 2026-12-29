@@ -1610,6 +1610,21 @@ export const ERROR_CATALOG = {
   EWAY_BILL_LIVE: { code: C.CONFLICT, status: 409, en: "This invoice has e-way bill {{number}}. Cancel the e-way bill first." },
   EWAY_BILL_NUMBER_USED: { code: C.CONFLICT, status: 409, en: "E-way bill {{number}} is already saved on another invoice." },
   EWAY_BILL_NOT_READY: { code: C.CONFLICT, status: 409, en: "Not ready for the file: {{count}}. Fill in their details or fix what is missing." },
+  // E-invoices and the direct connection
+  EWAY_BILL_NEEDS_EINVOICE: { code: C.CONFLICT, status: 409, en: "Make the e-invoice of this document first. The government asks for it before the e-way bill." },
+  EINVOICE_LIVE: { code: C.CONFLICT, status: 409, en: "{{number}} has an e-invoice. Cancel the e-invoice first. When that is no longer possible, make a credit note instead." },
+  EINVOICE_NOT_READY: { code: C.CONFLICT, status: 409, en: "Not ready: {{count}}. Open them to see what is missing." },
+  EINVOICE_NUMBER_USED: { code: C.CONFLICT, status: 409, en: "This e-invoice number is already saved on another document." },
+  EINVOICE_TOO_LATE: { code: C.CONFLICT, status: 409, en: "An e-invoice can be cancelled only within {{hours}} hours. Make a credit note instead." },
+  EINVOICE_FILE_TOO_LARGE: { code: C.CONFLICT, status: 409, en: "The government site takes files up to 2 MB. Choose fewer documents." },
+  EINVOICE_ANSWER_UNREADABLE: { code: C.VALIDATION_FAILED, status: 422, en: "No e-invoice numbers were found in this file. Choose the Excel or JSON file you downloaded after uploading." },
+  EINVOICE_QR_DIFFERENT: { code: C.VALIDATION_FAILED, status: 422, en: "This QR code belongs to another document or another number." },
+  EINVOICE_QR_UNREADABLE: { code: C.VALIDATION_FAILED, status: 422, en: "This is not the QR code text of an e-invoice. Copy the whole text, or leave it empty." },
+  GST_CONNECT_OFF: { code: C.CONFLICT, status: 409, en: "The direct connection is not switched on. Use the file instead." },
+  GST_CONNECT_NOT_READY: { code: C.CONFLICT, status: 409, en: "Enter the key and try it before switching this on." },
+  GST_CONNECT_REFUSED: { code: C.CONFLICT, status: 409, en: "The government site refused it: {{message}}" },
+  GST_CONNECT_KEY: { code: C.INTERNAL, status: 503, en: "The GST company did not accept our account. Tell the people who run this app, or use the file for now." },
+  GST_CONNECT_NO_ANSWER: { code: C.INTERNAL, status: 503, en: "No clear answer came. It may still have gone through, so look on the government site before you try again." },
   // TCS on the invoice
   TDS_ENTRY_ON_INVOICE: { code: C.CONFLICT, status: 409, en: "This TCS is part of invoice {{number}}. Cancel the invoice to undo it." },
   // Tax notices

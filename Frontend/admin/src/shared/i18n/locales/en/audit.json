@@ -133,7 +133,8 @@
     "plans": "Plans and billing",
     "tds": "TDS and TCS",
     "portal": "Customer papers",
-    "sign_off": "Sign-offs"
+    "sign_off": "Sign-offs",
+    "gst_connect": "GST connection"
   },
   "entity": {
     "company": "Company",
@@ -175,7 +176,8 @@
     "portal_login": "Customer login",
     "paper_list": "Monthly paper list",
     "paper_month": "Papers of a month",
-    "sign_off": "Sign-off"
+    "sign_off": "Sign-off",
+    "gst_connection": "GST connection"
   },
   "action": {
     "auth_login": "Signed in",
@@ -275,7 +277,12 @@
     "sign_off_changes_asked": "Customer asked for changes",
     "sign_off_cancelled": "Approval request cancelled",
     "sign_off_outdated": "Approval no longer counts: the figures changed",
-    "platform_backup_started": "Backup started"
+    "platform_backup_started": "Backup started",
+    "gst_connect_settings_saved": "GST company changed",
+    "gst_connect_key_changed": "GST company key entered",
+    "gst_connect_key_removed": "GST company key removed",
+    "gst_connect_switched": "GST connection switched on or off",
+    "gst_connect_company_switched": "Direct GST connection switched on or off"
   },
   "field": {
     "gstin": "GSTIN",

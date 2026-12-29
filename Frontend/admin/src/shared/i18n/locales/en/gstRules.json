@@ -34,7 +34,11 @@
     "gstr9_due": { "name": "GSTR-9 due date", "help": "Month and day (MM-DD) after the end of the year" },
     "gstr9_turnover_limit": { "name": "GSTR-9 turnover limit", "help": "Businesses up to this yearly turnover need not file" },
     "gstr9c_turnover_limit": { "name": "GSTR-9C turnover limit", "help": "Businesses above this yearly turnover also file GSTR-9C" },
-    "eway_bill_threshold": { "name": "E-way bill limit", "help": "Goods worth more than this need an e-way bill" }
+    "eway_bill_threshold": { "name": "E-way bill limit", "help": "Goods worth more than this need an e-way bill" },
+    "einvoice_turnover_limit": { "name": "E-invoice turnover limit", "help": "Businesses above this yearly turnover must make e-invoices" },
+    "einvoice_late_turnover": { "name": "Turnover for the e-invoice time limit", "help": "From this yearly turnover, e-invoices must be made in time" },
+    "einvoice_late_days": { "name": "Days to make an e-invoice", "help": "Counted from the invoice date" },
+    "einvoice_cancel_hours": { "name": "Hours to cancel an e-invoice", "help": "After this the government does not cancel it" }
   },
   "uqc": {
     "title": "UQC codes",

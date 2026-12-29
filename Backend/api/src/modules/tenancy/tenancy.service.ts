@@ -290,6 +290,14 @@ export async function getCompanyAddress(client: PoolClient, companyId: string): 
   return { address: [company.addressLine1, company.addressLine2].filter(Boolean).join(', '), place: company.city ?? '', pincode: company.pincode ?? '', stateCode: company.stateCode ?? '' };
 }
 
+/** T-7102: the caller's own company as the seller on an e-invoice. */
+export async function getCompanyAsSeller(client: PoolClient, companyId: string) {
+  const company = await repo.findCompanyById(client, companyId);
+  if (!company) throw companyForbidden();
+  const { gstin, stateCode, name, legalName, city, pincode, addressLine1, addressLine2 } = company;
+  return { gstin, stateCode, name, legalName: legalName ?? name, address: [addressLine1, addressLine2].filter(Boolean).join(', '), city: city ?? '', pincode: pincode ?? '' };
+}
+
 /** T-4901: name, PAN and address of the caller's own company, for the tax deduction working paper. The PAN falls back to the GSTIN's. */
 export async function getCompanyDeductorProfile(client: PoolClient, companyId: string): Promise<{ name: string; pan: string | null; address: string }> {
   const company = await repo.findCompanyById(client, companyId);

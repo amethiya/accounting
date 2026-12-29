@@ -219,6 +219,7 @@
     "AI_LIMIT_REACHED": "This month's limit for AI help is used up. It starts again next month.",
     "AI_RUN_NOT_FOUND": "This AI answer was not found.",
     "AI_KEY_NOT_READY": "Enter the key and try it first. AI can be switched on once a try has worked.",
+    "GST_CONNECT_NOT_READY": "Enter the key and try it before switching this on.",
     "AI_NOT_AGREED": "This customer has not agreed to use AI yet. Turn it on in Company settings first.",
     "AI_RUN_NOT_READY": "This AI answer is not ready, or was already used.",
     "AI_WRITTEN_NEEDED": "Confirm that you hold the customer's written permission.",

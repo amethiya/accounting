@@ -27,6 +27,8 @@ export interface ReasonDialogProps {
   tone?: 'default' | 'danger';
   /** The shortest reason accepted (after trimming). Default 1. */
   minLength?: number;
+  /** The longest reason the box takes. Default 500. */
+  maxLength?: number;
   /** Helper text under the reason box, for example the length rule or a counter. */
   hint?: ((length: number) => ReactNode) | undefined;
   /** Content shown between the description and the reason box (a summary of what is affected). */
@@ -51,6 +53,7 @@ export function ReasonDialog({
   cancelLabel,
   tone = 'default',
   minLength = 1,
+  maxLength = 500,
   hint,
   children,
   onSubmit,
@@ -103,7 +106,7 @@ export function ReasonDialog({
           <Textarea
             id={fieldId}
             value={reason}
-            maxLength={500}
+            maxLength={maxLength}
             rows={3}
             aria-required="true"
             aria-describedby={hint ? `${fieldId}-hint` : undefined}

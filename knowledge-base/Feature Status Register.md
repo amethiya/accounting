@@ -99,8 +99,8 @@ Uncommitted work (T-0901, T-0902, T-1001, T-1002 backend; T-0807, T-0705, T-0706
 | M62 | Market yard (APMC) trading [[Market Yard]] | T4 | **Built, not merged** | `modules/market-yard` (migration 0182): goods in, auction sales, buyer and seller bills, register. Web `/market-yard/*` | An accountant's check of GST on commission, review, browser check | M1, M3 | T-6803 |
 | M63 | Trading accounts by line of business [[Trading Accounts by Line]] | T4 | **Built, not merged** | `modules/trading-accounts` (migration 0180): gross profit of each part of the business. Web `/trading-accounts/*` | Review, browser check, Excel and PDF of the report | M3, M5, M6, M14 | T-6801 |
 | X1 | GST return filing with GSTN [[Excluded Scope]] | — | **Excluded** | — | — | — | — |
-| X2 | e-Invoice IRN [[Excluded Scope]] | — | **Excluded** | — | — | — | — |
-| X3 | e-Way bill API [[Excluded Scope]] | — | **Excluded** | — | — | — | — |
+| X2 | e-Invoices [[GST]] | — | **Built, not merged** | `modules/einvoices`, `modules/gst-connect` (migration 0200): file and result, direct number, QR code on the PDF, cancel. Web `/gst/einvoices`, admin `/gst-connection` | Review, a real GST company account | M5, M12 | T-7101, T-7102 |
+| X3 | e-Way bill directly [[GST]] | — | **Built, not merged** | `modules/eway-bills` (migration 0200): number, vehicle and cancelling through the GST company. Web `/gst/eway-bills` | Review, a real GST company account | M5, M12 | T-7103 |
 | X4 | GSP connectivity [[Excluded Scope]] | — | **Excluded** | — | — | — | — |
 | X5 | ITR filing [[Excluded Scope]] | — | **Excluded** | — | — | — | — |
 | X6 | WhatsApp Business API [[Excluded Scope]] | — | **Excluded** | — | — | — | — |

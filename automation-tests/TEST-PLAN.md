@@ -35,6 +35,7 @@ While any test runs, it also fails if a screen crashes or the server gives an er
 | Entry rules, last prices, memo entries, auditor's lock, printed slips and cheques | `accounts-extras` |
 | Two units, free goods, barcodes and labels, packing material, value method per item, counting | `stock-extras` |
 | Reports, downloads as Excel and PDF, home screen, income-tax papers | `reports` |
+| E-invoices and e-way bills: set up, file, number by hand and in one click (practice mode), change of vehicle, the admin's switch | `e-invoices` |
 | GSTR-1, GSTR-3B, HSN summary, return status, TDS | `gst-and-tds` |
 | Reading a bank statement and putting it in the books | `bank-statement` |
 | Books from Tally, books for other software, reading receipts, late payments | `old-books-and-receipts` |

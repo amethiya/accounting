@@ -1,0 +1,87 @@
+{
+  "title": "E-invoice connection",
+  "description": "The approved GST company that passes e-invoices and e-way bills to the government. Without one, customers upload a file themselves.",
+  "start": {
+    "title": "Start here",
+    "description": "Enter the key, try it, then switch it on.",
+    "practiceDescription": "Practice needs no account and no key. Customers can try every step, and nothing is sent anywhere.",
+    "isOn": "On",
+    "isOnPractice": "On, practice only",
+    "isOff": "Off",
+    "done": "done",
+    "toDo": "to do"
+  },
+  "key": {
+    "title": "Key",
+    "none": "Get a key from {{company}} and enter it here.",
+    "saved": "Saved. It ends in {{ending}}.",
+    "enter": "Enter key",
+    "replace": "Replace key",
+    "remove": "Remove",
+    "dialog": "Paste the key you got from {{company}}. It is stored locked and never shown again.",
+    "label": "Key",
+    "hint": "Do not send this key by chat or email.",
+    "wrong": "Paste the whole key, without spaces.",
+    "save": "Save key",
+    "done": "Key saved. Try it next.",
+    "removeTitle": "Remove the key?",
+    "removeText": "The connection is switched off for every company until a new key is entered.",
+    "removed": "Key removed. The connection is off."
+  },
+  "test": {
+    "title": "Try it",
+    "none": "Asks for an e-invoice that does not exist. No customer's data is sent.",
+    "run": "Try it",
+    "lastOk": "It worked {{when}}.",
+    "lastFailed": "It did not work {{when}}.",
+    "works": "It works. You can switch it on.",
+    "failed": "It did not work"
+  },
+  "switch": {
+    "title": "Switch it on",
+    "isOn": "The connection is on",
+    "first": "Possible once a try has worked.",
+    "ready": "Everything is ready.",
+    "onText_one": "{{count}} company uses it. Each one switches it on for itself.",
+    "onText_other": "{{count}} companies use it. Each one switches it on for itself.",
+    "turnOn": "Switch on",
+    "turnOff": "Switch off",
+    "onTitle": "Switch the connection on?",
+    "onLive": "Companies can then get real e-invoice and e-way bill numbers. Their invoices go to {{company}} and to the government.",
+    "onPractice": "Companies can then practise. Every number is marked as practice, and nothing reaches the government.",
+    "offTitle": "Switch the connection off?",
+    "offText": "Companies use the file again. Numbers already made stay as they are.",
+    "nowOn": "The connection is on.",
+    "nowOff": "The connection is off."
+  },
+  "company": {
+    "title": "GST company",
+    "description": "Another company can be added later without changing anything else in the app.",
+    "label": "Which one?",
+    "address": "Address of its service",
+    "addressHint": "The company gives it to you with the account. It starts with https://",
+    "addressWrong": "Enter an address such as https://api.example.com, without anything after it.",
+    "isLive": "This is the real account, not a practice one",
+    "isLiveHint": "Tick it only when the company says so. Otherwise every number is marked as practice.",
+    "changed": "Saving switches the connection off and removes the key and all practice numbers. Then enter the new key and try it.",
+    "save": "Save",
+    "saved": "Saved."
+  },
+  "provider": {
+    "sample": {
+      "name": "Practice",
+      "text": "No account needed. Made-up numbers that are clearly marked."
+    },
+    "cleartax": {
+      "name": "ClearTax",
+      "text": "An approved GST company. Needs a paid account with them. Not tried with a real account yet."
+    }
+  },
+  "problem": {
+    "key": "The GST company did not accept the key. Copy it again, or ask them for a new one.",
+    "busy": "The GST company is too busy just now. Try again in a minute.",
+    "unreachable": "The GST company could not be reached. Check the address, or try again in a minute.",
+    "unexpected": "The answer made no sense. Check the address.",
+    "refused": "The GST company refused. Ask them whether e-invoicing is switched on for the account."
+  }
+}

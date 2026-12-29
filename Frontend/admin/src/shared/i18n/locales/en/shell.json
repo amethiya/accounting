@@ -43,7 +43,8 @@
       "businesses": "Businesses",
       "users": "All users",
       "usage": "What people use",
-      "ai": "AI help"
+      "ai": "AI help",
+      "gstConnection": "E-invoice connection"
     }
   },
   "sidebar": {

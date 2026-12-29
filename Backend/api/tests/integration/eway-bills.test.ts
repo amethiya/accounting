@@ -93,7 +93,7 @@ describe('e-way bills', () => {
 
   it('cancelling keeps the old one and asks again', async () => {
     const now = await c.ok(c.get(`${base}/documents/${big}`));
-    const after = await c.ok(c.post(`${base}/documents/${big}/cancel`, { reason: 'Truck changed', version: now.bill.version }));
+    const after = await c.ok(c.post(`${base}/documents/${big}/cancel`, { reasonCode: 'mistake', reason: 'Truck changed', version: now.bill.version }));
     expect(after).toMatchObject({ status: 'needed', bill: null });
     expect(after.history[0]).toMatchObject({ number: '181200001234', cancelReason: 'Truck changed' });
     const doc = await c.ok(c.get(`/sales/invoices/${big}`));

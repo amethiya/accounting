@@ -9,6 +9,7 @@ import {
   CREDIT_NOTES_PATH,
   DocumentNumber,
   DocumentSummaryCard,
+  EinvoiceLink,
   SalesIssuesBanner,
   SalesStatusChip,
   SalesTotalsPanel,
@@ -141,6 +142,7 @@ export function SalesCreditNotePage() {
         actions={
           <div className="flex flex-wrap items-center gap-2">
             <RecordHistoryButton entityType="sales_document" entityId={doc.id} hasReviewPanel={Boolean(reviewItem)} />
+            <EinvoiceLink doc={doc} />
             <PrintSalesDocument type="credit_note" doc={doc} />
             <Actions
               doc={doc}

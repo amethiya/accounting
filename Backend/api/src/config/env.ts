@@ -88,6 +88,8 @@ const envSchema = z.object({
   PUSH_API_URL: z.string().url().default('https://exp.host/--/api/v2/push/send'),
   /** For tests and local trials only: every AI company's address is replaced by this one. The key itself is entered in the admin portal, never here. */
   AI_API_URL: z.string().url().optional(),
+  /** For tests and local trials only: replaces the GST company's address. The account itself is entered in the admin portal. */
+  GST_CONNECT_API_URL: z.string().url().optional(),
   /** Read only by src/scripts/setup.ts: the first Super Admin of a new server, created only while there is none. */
   FIRST_ADMIN_EMAIL: z.string().trim().email().or(z.literal('')).optional(),
   FIRST_ADMIN_PASSWORD: passwordPolicy.or(z.literal('')).optional(),

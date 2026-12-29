@@ -1874,3 +1874,10 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - Accountant test fixes · Sample GSTINs already written are corrected on the next run only where the database allows it; posted sample invoices keep the old one — posted documents are never edited, and sample data is no reason to switch that guard off.
 - T-7002 · Dark greys are one fixed slate for every brand, and the dark sidebar is no longer the picked green — the PO found the green dark look unprofessional; the brand's colour stays on buttons, links and chosen items. The light look keeps every pick.
 - T-7002 · Every `overflow-*-auto` box is `position: relative` through the Tailwind preset, not class by class — one rule also covers screens that are not built yet.
+- T-7101 · The GST company is behind one interface with a practice one and ClearTax — no GST company was chosen; ClearTax publishes its calls openly and takes the government's own e-invoice layout, so another is cheap to add.
+- T-7101 · Two switches: the platform's and the company's own — sending invoices to an outside company needs the customer's yes.
+- T-7101 · Changing the account deletes all practice numbers — they must never stand beside real ones.
+- T-7102 · A company switches e-invoices on itself, with a start date — its turnover in earlier years is not in the app, and old invoices must not fill the list.
+- T-7102 · Corrected addresses and SEZ or export details are kept beside the invoice, not in it — posted documents are never edited.
+- T-7102 · Without a QR code from the government the invoice prints without one, and the list asks for it — the app never draws its own.
+- T-7103 · A practice e-way bill does not hold back cancelling an invoice — nothing exists at the government.

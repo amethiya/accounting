@@ -10,6 +10,7 @@ import {
   DocumentNumber,
   DocumentSummaryCard,
   INVOICES_PATH,
+  EinvoiceLink,
   EwayBillLink,
   PackingListLink,
   SalesIssuesBanner,
@@ -205,6 +206,7 @@ function ViewInvoice({ id }: { id: string }) {
         actions={
           <div className="flex flex-wrap items-center gap-2">
             <RecordHistoryButton entityType="sales_document" entityId={doc.id} hasReviewPanel={Boolean(reviewItem)} />
+            <EinvoiceLink doc={doc} />
             <EwayBillLink doc={doc} />
             <PackingListLink doc={doc} />
             <PrintSalesDocument type="sales_invoice" doc={doc} />

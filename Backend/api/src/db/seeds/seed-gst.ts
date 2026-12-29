@@ -50,6 +50,12 @@ const RULES: { key: string; effectiveFrom: string; value: string; note: string }
   { key: 'gstr9c_turnover_limit', effectiveFrom: '2017-07-01', value: '20000000.00', note: 'GSTR-9C above Rs 2 crore of aggregate turnover for FY 2017-18.' },
   { key: 'gstr9c_turnover_limit', effectiveFrom: '2018-04-01', value: '50000000.00', note: 'GSTR-9C above Rs 5 crore of aggregate turnover from FY 2018-19 (rule 80(3) CGST Rules).' },
   { key: 'eway_bill_threshold', effectiveFrom: '2018-04-01', value: '50000.00', note: 'E-way bill needed for goods worth more than Rs 50,000 (rule 138(1) CGST Rules).' },
+  // T-7102: e-invoices.
+  { key: 'einvoice_turnover_limit', effectiveFrom: '2023-08-01', value: '50000000.00', note: 'E-invoices for yearly turnover above Rs 5 crore in any year from 2017-18 (notification 10/2023-Central Tax).' },
+  { key: 'einvoice_late_turnover', effectiveFrom: '2023-11-01', value: '1000000000.00', note: 'Turnover from which e-invoices must be made within the time limit: Rs 100 crore.' },
+  { key: 'einvoice_late_turnover', effectiveFrom: '2025-04-01', value: '100000000.00', note: 'Turnover from which e-invoices must be made within the time limit: Rs 10 crore.' },
+  { key: 'einvoice_late_days', effectiveFrom: '2023-11-01', value: '30', note: 'Days from the document date to make an e-invoice, for the larger businesses.' },
+  { key: 'einvoice_cancel_hours', effectiveFrom: '2020-10-01', value: '24', note: 'Hours in which the government site cancels an e-invoice.' },
 ];
 
 const UQC: [string, string][] = [

@@ -1004,8 +1004,8 @@
   },
   "eway": {
     "title": "E-way bills",
-    "description": "Papers that must travel with goods above the limit. Fill in the transport here, make the bill on the government site, and save its number.",
-    "portalNote": "This app does not connect to the government site. Download the file here, upload it there under Generate Bulk, then save the number you get.",
+    "description": "Papers that must travel with goods above the limit. Fill in the transport here, get the number, and save it with the invoice.",
+    "portalNote": "Download the file here and upload it on the government e-way bill site under Generate Bulk. Then save the number you get.",
     "setup": "Addresses and transporters",
     "show": "What to show",
     "view": {
@@ -1142,6 +1142,187 @@
       "vehicle": "May come later if you choose a transporter.",
       "transportDoc": "Lorry receipt, railway receipt or airway bill.",
       "number": "The 12 digits from the government site."
+    },
+    "einvoiceFirst": "This invoice needs an e-invoice first.",
+    "openEinvoice": "Open its e-invoice",
+    "cancelDirect": "The app cancels it with the government now. That is only possible within 24 hours of making it.",
+    "vehicle": {
+      "add": "Add vehicle",
+      "change": "Change vehicle",
+      "save": "Save vehicle",
+      "saved": "Vehicle saved",
+      "from": "Where the goods are now",
+      "why": "Why another vehicle",
+      "firstRemark": "First vehicle",
+      "missing": "No vehicle yet. Goods must not move by road until one is added.",
+      "byHand": "Change it on the government site too. Here it is only recorded.",
+      "reason": {
+        "breakdown": "The vehicle broke down",
+        "transshipment": "The goods were moved to another vehicle",
+        "others": "Something else"
+      }
+    }
+  },
+  "einvoice": {
+    "title": "E-invoices",
+    "one": "E-invoice",
+    "description": "Invoices to GST-registered or foreign buyers that must be reported to the government. Each one gets a number and a QR code, which are then printed on it.",
+    "portalNote": "Download the file here and upload it on the government e-invoice site under Bulk Upload. Then download the result there and upload it here.",
+    "offTitle": "E-invoices are switched off for this company",
+    "offBody": "Businesses with a yearly turnover above {{limit}} must make them. Switch them on under Set up.",
+    "offDocument": "Switch them on under Set up if your company has to make them.",
+    "setup": {
+      "title": "Set up",
+      "who": "Does your company make e-invoices?",
+      "whoBody": "It is compulsory when your yearly turnover was above {{limit}} in any year since 2017-18.",
+      "aboveLimit": "Your GST settings say that your turnover is above the limit, so you most likely need this.",
+      "on": "Yes, we make e-invoices",
+      "from": "Start with documents dated",
+      "fromHint": "Older documents are left alone.",
+      "timeLimit": "Our yearly turnover is {{limit}} or more",
+      "timeLimitHint_one": "Then an e-invoice must be made within {{count}} day of the invoice date.",
+      "timeLimitHint_other": "Then an e-invoice must be made within {{count}} days of the invoice date.",
+      "isOn": "Yes, for documents from {{date}}.",
+      "isOff": "No.",
+      "noGstin": "Add your company's GSTIN first.",
+      "openCompany": "Open company details"
+    },
+    "view": {
+      "sales_invoice": "Invoices",
+      "credit_note": "Credit notes",
+      "setup": "Set up"
+    },
+    "status": {
+      "needed": "To do",
+      "done": "Done",
+      "cancelled": "Cancelled",
+      "not_needed": "Not needed",
+      "fileMade": "File downloaded"
+    },
+    "empty": {
+      "needed": "Nothing is waiting for an e-invoice",
+      "done": "No e-invoices yet",
+      "cancelled": "No cancelled e-invoices",
+      "not_needed": "Nothing here"
+    },
+    "col": {
+      "gstin": "Buyer's GSTIN",
+      "value": "Total"
+    },
+    "abroad": "Abroad",
+    "chosenTitle": "Chosen documents",
+    "chosen_one": "{{count}} document ready.",
+    "chosen_other": "{{count}} documents ready.",
+    "sending": "Getting numbers: {{done}} of {{count}} done.",
+    "sent_one": "{{count}} number saved",
+    "sent_other": "{{count}} numbers saved",
+    "fileMade": "File downloaded. Upload it on the e-invoice site.",
+    "answer": {
+      "button": "Upload the result",
+      "saved_one": "{{count}} e-invoice number saved",
+      "saved_other": "{{count}} e-invoice numbers saved",
+      "withoutQr_one": "{{count}} came without its QR code. Open it to add the code.",
+      "withoutQr_other": "{{count}} came without their QR code. Open them to add the code.",
+      "why": {
+        "unknown_document": "no such invoice or credit note here",
+        "already_saved": "already has a number",
+        "different": "the QR code or date belongs to another document",
+        "incomplete": "the government site gave no number for it"
+      }
+    },
+    "next": "Now make the e-invoice",
+    "nextBody": "Download the file and upload it on the e-invoice site. Then upload the result on this page, or type the number here.",
+    "notNeededNote": "This one needs no e-invoice as it stands. If the buyer is in a special economic zone, say so below.",
+    "numberSaved": "E-invoice number saved",
+    "addQr": "Add the QR code",
+    "saveQr": "Save QR code",
+    "openEway": "E-way bill",
+    "cancel": "Cancel e-invoice",
+    "cancelTitle": "Cancel this e-invoice?",
+    "cancelDirect_one": "The app cancels it with the government now. This invoice number can never be reported again, so make a new invoice if you still need one.",
+    "cancelDirect_other": "The app cancels it with the government now. This invoice number can never be reported again, so make a new invoice if you still need one.",
+    "cancelByHand_one": "First cancel it on the government site, which is possible within {{count}} hour. Then record it here. This invoice number can never be reported again.",
+    "cancelByHand_other": "First cancel it on the government site, which is possible within {{count}} hours. Then record it here. This invoice number can never be reported again.",
+    "lateNote_one": "The {{count}} hour for cancelling is over. Make a credit note instead.",
+    "lateNote_other": "The {{count}} hours for cancelling are over. Make a credit note instead.",
+    "cancelledNote": "This number was cancelled. The document cannot be reported again: cancel it and make a new one.",
+    "qr": {
+      "yes": "Printed on the invoice",
+      "no": "Missing"
+    },
+    "supply": {
+      "regular": "Ordinary sale",
+      "sez": "Buyer in a special economic zone (SEZ)",
+      "deemed_export": "Deemed export"
+    },
+    "section": {
+      "buyer": "Buyer",
+      "ship": "Where the goods go",
+      "export": "Export"
+    },
+    "field": {
+      "supply": "Kind of sale",
+      "irn": "E-invoice number (IRN)",
+      "ackNumber": "Acknowledgement number",
+      "ackDate": "Acknowledgement date",
+      "qr": "QR code text",
+      "qrOnInvoice": "QR code",
+      "cancelledAt": "Cancelled on",
+      "cancelBefore": "Can be cancelled until",
+      "country": "Country code",
+      "port": "Port code",
+      "shippingBill": "Shipping bill number",
+      "shippingBillDate": "Shipping bill date"
+    },
+    "hint": {
+      "irn": "64 letters and digits from the government site.",
+      "qr": "The long text in the Signed QR Code column of the result. Without it, the printed invoice has no QR code.",
+      "country": "Two letters, such as US or AE.",
+      "port": "From the shipping bill, such as INNSA1."
+    },
+    "problem": {
+      "company_address": "Your company's address, city or PIN code is missing in company details.",
+      "hsn": "An item has no HSN code, or one that is too short. The government site needs it for every item.",
+      "number": "The government site takes up to 16 letters, digits, / and - in a document number, and it cannot start with 0, / or -.",
+      "buyer_address": "The buyer's address, city or PIN code is missing. Fill it in below.",
+      "ship_address": "The city or PIN code where the goods go is missing. Fill it in below.",
+      "country": "Choose the buyer's country below.",
+      "sez_tax": "A sale to a special economic zone carries IGST or no tax, but this invoice has CGST and SGST.",
+      "too_old": "The time for making this e-invoice is over. Ask your accountant what to do."
+    }
+  },
+  "connect": {
+    "title": "Direct connection",
+    "body": "Gets e-invoice and e-way bill numbers from the government in one click, through an approved GST company. Without it, use the file.",
+    "on": "On",
+    "off": "Off",
+    "practice": "Practice",
+    "unavailable": "Not available yet. The people who run this app have to switch it on first. Until then, use the file.",
+    "practiceNote": "Practice mode: nothing is sent to the government and the numbers are not real. Do not send goods or give a customer an invoice with them.",
+    "practiceNumber": "This is a practice number, not a government one. Remove it before you make the real one.",
+    "liveNote": "The direct connection is on. Numbers come straight from the government.",
+    "nextBody": "The app sends the details to the government and saves the number here.",
+    "turnOn": "Switch on",
+    "turnOff": "Switch off",
+    "onTitle": "Use the direct connection?",
+    "onBody": "When you ask for a number, that invoice's details go to the government through the GST company. Numbers you get are real.",
+    "onPractice": "It is in practice mode now, so you can try it safely. No number is real and nothing is sent to the government.",
+    "offTitle": "Stop using the direct connection?",
+    "offBody": "You can still use the file. Numbers already made stay as they are.",
+    "getNumber": "Get number now",
+    "getNumbers": "Get numbers now",
+    "removePractice": "Remove practice number",
+    "removeTitle": "Remove this practice number?",
+    "removeBody": "Nothing was sent to the government, so nothing is cancelled there."
+  },
+  "cancelNumber": {
+    "words": "In a few words",
+    "keep": "Keep it",
+    "reason": {
+      "duplicate": "It was made twice",
+      "mistake": "Something was filled in wrong",
+      "order_cancelled": "The order was cancelled",
+      "other": "Something else"
     }
   }
 }
