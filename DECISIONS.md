@@ -1872,3 +1872,5 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - Accountant test fixes · A 429 while the app checks the open company keeps that company, like a network failure — the server was busy, it did not refuse access.
 - Accountant test fixes · RATE_LIMIT_MAX defaults to 3000 a minute, the value docker-compose.prod.yml already sets — one page load makes 30 to 70 requests and an office shares one address, so 100 locked accountants out.
 - Accountant test fixes · Sample GSTINs already written are corrected on the next run only where the database allows it; posted sample invoices keep the old one — posted documents are never edited, and sample data is no reason to switch that guard off.
+- T-7002 · Dark greys are one fixed slate for every brand, and the dark sidebar is no longer the picked green — the PO found the green dark look unprofessional; the brand's colour stays on buttons, links and chosen items. The light look keeps every pick.
+- T-7002 · Every `overflow-*-auto` box is `position: relative` through the Tailwind preset, not class by class — one rule also covers screens that are not built yet.

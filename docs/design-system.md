@@ -6,7 +6,7 @@ Source of truth for values: the brand JSON files (`Frontend/web/src/app/theme/br
 
 ## 1. Visual direction
 
-**Evergreen ledger** (picked by the PO on 2026-12-23, `docs/tickets/T-5401-new-look.md`). A deep green sidebar, a light neutral canvas (`background`) carrying white cards (`surface`), one confident green used for the title band, table heads, the open tab and the main button, and generous whitespace around dense, perfectly aligned number columns. **The light look is the default in every portal, whatever the computer or phone is set to** (T-7001). Dark is something a person chooses in the profile menu: a near-grey page, clearly lighter cards and the light look's own green sidebar, so the three never run together; dark `primary` is a light tint of the brand hue.
+**Evergreen ledger** (picked by the PO on 2026-12-23, `docs/tickets/T-5401-new-look.md`). A deep green sidebar, a light neutral canvas (`background`) carrying white cards (`surface`), one confident green used for the title band, table heads, the open tab and the main button, and generous whitespace around dense, perfectly aligned number columns. **The light look is the default in every portal, whatever the computer or phone is set to** (T-7001). Dark is something a person chooses in the profile menu (T-7002): a deep slate page, clearly lighter cards, and the sidebar and top bar as one quiet frame. Greys are the same slate for every brand; the brand's hue is kept for what can be pressed or is chosen (main button, link, open tab, current menu entry, icon tile).
 
 Three adjectives: **calm, precise, trustworthy.** A user who handles money all day should feel the screen is quiet, that every figure lines up, and that nothing is decorative.
 
@@ -71,7 +71,7 @@ Rules:
 - Sidebar tokens only inside the shell navigation.
 - Contrast floor (checked per brand, both modes): `text`, `textMuted`, `textSubtle` on `surface` and `background` at least 4.5:1; every `*Foreground` on its base at least 4.5:1; `sidebarForeground` on `sidebar` at least 7:1; `sidebarMuted` on `sidebar` at least 4.5:1; `sidebarActiveForeground` on `sidebarActive` at least 4.5:1; `borderStrong` and each `chartN` on `surface` at least 3:1.
 
-Four derived colours come from the brand's own (`generateCssVars.ts`), so a partner's brand needs no extra values: `header` (the title band and table heads), `header-foreground`, `header-hover` and `header-border`. In light mode they follow `primary`; in dark mode they are a quiet tint of it.
+Eight derived colours come from the brand's own (`generateCssVars.ts`), so a partner's brand needs no extra values: `header` (the title band and table heads), `header-foreground`, `header-hover`, `header-border`, `header-action` and `header-tile` (the band's main button and icon tile), each of the last two with its `-foreground`. In light mode they follow `primary`; in dark mode the band is `surfaceElevated`, and only the button and the tile carry the brand's colour.
 
 ## 3. Typography
 
@@ -105,6 +105,7 @@ Number rules:
 - Page widths: `wide` (list and report pages, fluid up to 1600px), `default` (detail and entry pages, 1152px), `narrow` (settings forms, 768px). Content is centred in its width with the gutter as minimum margin.
 - Breakpoints: `sm` 640, `md` 768, `lg` 1024, `xl` 1280. Design for 360px first: no horizontal page scroll at 360px (only a table's own container scrolls).
 - Sidebar: 256px expanded, 64px collapsed, a sheet below `lg`.
+- Only the page area (`main`) scrolls. The window never does, so the menu and the top bar stay in place. Every `overflow-*-auto` box is a positioned box (`tailwind-preset.ts`), so a hidden label or native input inside it cannot stretch the window. The automation tests check this on every screen.
 
 ## 5. Radius and elevation
 

@@ -44,7 +44,7 @@ export const TabNavItem = forwardRef<HTMLAnchorElement, TabNavItemProps>(
 
     const badge =
       count === undefined ? null : (
-        <span className={cn('rounded-full px-1.5 text-xs font-semibold tabular-nums', active ? 'bg-header-hover text-header-foreground' : 'bg-surface text-text-muted')}>
+        <span className={cn('rounded-full px-1.5 text-xs font-semibold tabular-nums', active ? 'bg-header-tile text-header-tile-foreground' : 'bg-surface text-text-muted')}>
           {count}
         </span>
       );

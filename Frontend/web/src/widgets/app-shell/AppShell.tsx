@@ -107,7 +107,7 @@ export function AppShell() {
   return (
     <PageCrumbProvider>
       <DensityProvider value={mode === 'practice' ? 'compact' : 'comfortable'}>
-        <div data-paper-beside={paperBeside} className="group/shell flex h-screen overflow-hidden bg-background">
+        <div data-paper-beside={paperBeside} className="group/shell relative flex h-dvh overflow-hidden bg-background">
           <Sidebar collapsed={collapsed || paperBeside} onToggleCollapsed={toggleCollapsed} />
           <MobileNavSheet open={mobileNavOpen} onOpenChange={setMobileNavOpen} />
           <div className="flex min-w-0 flex-1 flex-col">
@@ -118,7 +118,7 @@ export function AppShell() {
                 <Ticker />
               </Suspense>
             )}
-            <main className="flex-1 overflow-y-auto bg-background px-4 pt-6 md:px-6">
+            <main className="relative flex-1 overflow-y-auto overscroll-contain bg-background px-4 pt-6 md:px-6">
               {/* Route content cross-fades (opacity only, no transform). Keyed by pathname so a
                   navigation replays it; the sidebar and topbar sit outside and never re-animate. */}
               <div key={location.pathname} className="pb-6 animate-in fade-in duration-fast ease-enter">

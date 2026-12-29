@@ -34,11 +34,14 @@ describe('withThemeColor', () => {
     expect(fixtureBrand).toEqual(before);
   });
 
-  it('keeps the dark page, cards and sidebar apart', () => {
+  it('keeps the dark page and cards apart, and neutral whatever the brand colour', () => {
     const { darkColors: dark } = withThemeColor(fixtureBrand, '#0B6B4F');
-    const light = (token: 'background' | 'surface' | 'sidebar') => contrastRatio(dark[token], '#000000');
-    expect(light('surface') / light('background')).toBeGreaterThan(1.1);
-    expect(light('sidebar') / light('background')).toBeGreaterThan(1.25);
+    const { darkColors: purple } = withThemeColor(fixtureBrand, '#6D28D9');
+    const light = (token: 'background' | 'surface' | 'surfaceElevated') => contrastRatio(dark[token], '#000000');
+    expect(light('surface') / light('background')).toBeGreaterThan(1.08);
+    expect(light('surfaceElevated') / light('surface')).toBeGreaterThan(1.08);
+    for (const token of ['background', 'surface', 'sidebar', 'text'] as const) expect(purple[token]).toBe(dark[token]);
+    expect(purple.primary).not.toBe(dark.primary);
   });
 
   it('gives the same result however many colours were tried before', () => {

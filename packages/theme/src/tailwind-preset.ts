@@ -14,7 +14,11 @@ const colors = {
   // Plain names for common jobs. Each points at a token above, so a brand never sets them.
   ...Object.fromEntries(Object.entries(COLOR_ALIASES).map(([alias, token]) => [alias, `var(${colorVarName(token)})`])),
   // The page-title band, derived per brand in `generateCssVars`.
-  ...Object.fromEntries(['header', 'header-foreground', 'header-hover', 'header-border'].map((name) => [name, `var(--color-${name})`])),
+  ...Object.fromEntries(
+    ['header', 'header-foreground', 'header-hover', 'header-border', 'header-action', 'header-action-foreground', 'header-tile', 'header-tile-foreground'].map(
+      (name) => [name, `var(--color-${name})`],
+    ),
+  ),
 };
 
 const cssVarMap = (prefix: string, values: Record<string, string>) =>
@@ -37,6 +41,17 @@ const motionBase = plugin(({ addBase }) => {
         ...Object.fromEntries(Object.keys(MOTION_DISTANCE).map((k) => [`--motion-distance-${k}`, '0px'])),
       },
     },
+  });
+});
+
+/**
+ * A box that scrolls holds everything inside it, hidden labels (`sr-only`) and native inputs behind a styled control
+ * included. Those are `absolute`: with no positioned box around them they stretch the document instead, and the whole
+ * page scrolls, menu and all, into empty space. A class that sets a position itself (`fixed`, `sticky`) still wins.
+ */
+const scrollBase = plugin(({ addBase }) => {
+  addBase({
+    '.overflow-auto, .overflow-y-auto, .overflow-x-auto': { position: 'relative' },
   });
 });
 
@@ -74,7 +89,7 @@ const preset: Config = {
       animationTimingFunction: { DEFAULT: 'var(--motion-ease-standard)', ...asVars('ease', MOTION_EASE) },
     },
   },
-  plugins: [tailwindcssAnimate, motionBase],
+  plugins: [tailwindcssAnimate, motionBase, scrollBase],
 };
 
 export default preset;

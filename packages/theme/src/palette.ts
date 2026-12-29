@@ -5,6 +5,7 @@ import type { ColorToken } from './tokens/semantic.js';
 /**
  * One theme colour in, a whole palette out. Every token that carries the brand's hue is worked out from the
  * chosen colour; status colours (success, warning, danger, info), the other chart colours, font and corners stay.
+ * In dark mode the page, cards, menu and text are a neutral slate, and only the accents follow the chosen colour.
  *
  * Colours are handled as OKLCH: lightness (0 to 1), chroma (how strong) and hue (0 to 360). Two colours with the
  * same lightness look equally bright, so a palette that is easy to read in green is easy to read in blue.
@@ -48,25 +49,32 @@ const LIGHT: Partial<Record<ColorToken, Shade>> = {
   sidebarBorder: [0.356, 0.049],
 };
 
-// A near-grey page, clearly lighter cards, and the light look's own sidebar, so the three never run together.
+/** The hue of the dark look's greys: a cool slate, the same for every brand, so the brand's colour stays an accent. */
+const SLATE = 258;
+
+// Dark is neutral: a deep slate page, clearly lighter cards, and the menu and top bar as one quiet frame.
+// Only these carry the brand's hue; everything in DARK_NEUTRAL is slate.
 const DARK: Partial<Record<ColorToken, Shade>> = {
-  background: [0.175, 0.004],
-  surface: [0.235, 0.006],
-  surfaceMuted: [0.278, 0.008],
-  surfaceElevated: [0.298, 0.009],
-  border: [0.35, 0.01],
-  borderStrong: [0.61, 0.014],
-  text: [0.944, 0.005],
-  textMuted: [0.785, 0.01],
-  textSubtle: [0.705, 0.012],
-  primaryForeground: [0.245, 0.044],
-  primarySubtle: [0.33, 0.052],
-  sidebar: [0.276, 0.042],
-  sidebarForeground: [0.946, 0.012],
-  sidebarMuted: [0.759, 0.031],
-  sidebarHover: [0.333, 0.05],
-  sidebarActive: [0.385, 0.055],
-  sidebarBorder: [0.356, 0.049],
+  primaryForeground: [0.2, 0.035],
+  primarySubtle: [0.29, 0.036],
+  sidebarActive: [0.29, 0.036],
+};
+
+const DARK_NEUTRAL: Partial<Record<ColorToken, Shade>> = {
+  background: [0.178, 0.01],
+  surface: [0.222, 0.012],
+  surfaceMuted: [0.252, 0.014],
+  surfaceElevated: [0.278, 0.016],
+  border: [0.335, 0.017],
+  borderStrong: [0.585, 0.022],
+  text: [0.935, 0.005],
+  textMuted: [0.775, 0.014],
+  textSubtle: [0.7, 0.017],
+  sidebar: [0.205, 0.012],
+  sidebarForeground: [0.875, 0.009],
+  sidebarMuted: [0.69, 0.017],
+  sidebarHover: [0.26, 0.015],
+  sidebarBorder: [0.3, 0.016],
 };
 
 /** The chroma the tables above were tuned for: a greyer brand colour gives greyer neutrals. */
@@ -139,8 +147,9 @@ export function withThemeColor<T extends Pick<Brand, 'colors' | 'darkColors'>>(b
   const lightMain = readableOn(main, [WHITE, light['primarySubtle'] ?? WHITE], -1);
   const primary = lightMain === main ? hex.toUpperCase() : oklchToHex(lightMain);
 
-  const dark = shades(DARK);
-  const darkMain = readableOn({ l: 0.76, c: Math.min(main.c, 0.12), h: main.h }, [dark['surface'], dark['primarySubtle'], dark['primaryForeground']] as string[], 1);
+  const slate = Object.fromEntries(Object.entries(DARK_NEUTRAL).map(([token, [l, c]]) => [token, oklchToHex({ l, c, h: SLATE })]));
+  const dark = { ...slate, ...shades(DARK) };
+  const darkMain = readableOn({ l: 0.73, c: Math.min(main.c * 1.35, 0.13), h: main.h }, [dark['surface'], dark['primarySubtle'], dark['primaryForeground']] as string[], 1);
   const darkPrimary = oklchToHex(darkMain);
 
   return {
@@ -161,7 +170,7 @@ export function withThemeColor<T extends Pick<Brand, 'colors' | 'darkColors'>>(b
       ...brand.darkColors,
       ...dark,
       primary: darkPrimary,
-      primaryHover: oklchToHex({ ...darkMain, l: darkMain.l + 0.07 }),
+      primaryHover: oklchToHex({ ...darkMain, l: darkMain.l + 0.06 }),
       ring: darkPrimary,
       sidebarActiveForeground: WHITE,
       chart1: darkPrimary,

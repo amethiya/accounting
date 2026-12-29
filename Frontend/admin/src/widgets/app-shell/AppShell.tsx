@@ -74,12 +74,12 @@ export function AppShell() {
 
   return (
     <DensityProvider value="comfortable">
-      <div className="flex h-screen overflow-hidden bg-background">
+      <div className="relative flex h-dvh overflow-hidden bg-background">
         <Sidebar collapsed={collapsed} onToggleCollapsed={toggleCollapsed} />
         <MobileNavSheet open={mobileNavOpen} onOpenChange={setMobileNavOpen} />
         <div className="flex min-w-0 flex-1 flex-col">
           <Topbar onOpenNav={() => setMobileNavOpen(true)} help={topbarHelp} currentFeature={currentFeature} />
-          <main className="flex-1 overflow-y-auto bg-background px-4 pt-6 md:px-6">
+          <main className="relative flex-1 overflow-y-auto overscroll-contain bg-background px-4 pt-6 md:px-6">
             {/* Route content cross-fades (opacity only). Keyed by pathname so a navigation replays it. */}
             <div key={location.pathname} className="pb-6 animate-in fade-in duration-fast ease-enter">
               <PageHeaderDefaultsContext.Provider value={headerDefaults}>
