@@ -60,13 +60,13 @@ Keep `BACKUP_KEY` somewhere safe outside AWS: without it no backup can be opened
 
 ## Sample companies and test sign-ins
 
-To let someone try the app, add three made-up companies (electricals, food, furniture) with about nine months of purchases, sales, stock, payments and expenses, and one test sign-in for each portal. The server must be on. Open **EC2 > Instances > vitta > Connect > Session Manager > Connect** and run, with your own email address:
+To let someone try the app, add three made-up companies (electricals, food, furniture) with about nine months of purchases, sales, stock, payments and expenses, and one test sign-in for each portal. Every feature gets some data too: the screens of each company, the accountant's own screens and the admin portal. The server must be on. Open **EC2 > Instances > vitta > Connect > Session Manager > Connect** and run, with your own email address:
 
 ```bash
 sudo sh /opt/accounting/deploy/sample-data.sh name@example.com
 ```
 
-Type a password when it asks. After about two minutes it lists the three sign-ins:
+Type a password when it asks. After about two to four minutes it lists the three sign-ins:
 
 | Portal | Email |
 |---|---|
@@ -76,7 +76,9 @@ Type a password when it asks. After about two minutes it lists the three sign-in
 
 They are separate because signing in on a second computer or browser ends the first sign-in of the same email. The first admin from the setup keeps working.
 
-Run the same command again to set another password, or if it was cut off: it adds only what is missing. An email that is already used in the app for something else is refused. A company that was cut off halfway leaves the accountant's list and is started over.
+Run the same command again to set another password, or if it was cut off: it adds only what is missing. An email that is already used in the app for something else is refused. A company that was cut off halfway leaves the accountant's list and is started over. If the sample companies are already there, it only fills the features that are still empty. A line that starts with "Left out" names a feature it could not fill; the rest is still added.
+
+These stay empty: AI usage (needs an AI key), backups (the daily backup fills the list), refer and earn (switched off), and the platform's own client fees. Mandi trade is filled for the food company only. Bills and plans in the admin portal belong to five other small made-up companies, because a plan would limit the three sample ones.
 
 The admin sign-in can see and change everything on the server. Use a strong password, and never write one in this repository, which is public. Before real customers use the app, deactivate the three test people: the admin in the admin portal, the other two in the accountant portal.
 

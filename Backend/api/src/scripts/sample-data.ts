@@ -1,9 +1,11 @@
-import { gstinCheckChar } from '@books/shared';
-import type { FastifyInstance } from 'fastify';
-import { randomUUID } from 'node:crypto';
+import { randomBytes } from 'node:crypto';
 import pg from 'pg';
 
+import { addDays, Client, firstDay, gstinOf, money, randomFrom, today, type Json } from './sample-client.js';
 import { SAMPLE_COMPANIES, SAMPLE_FIRM, type SampleCompany, type SampleCustomer } from './sample-companies.js';
+import { SAMPLE_FACTS } from './sample-feature-facts.js';
+import { addFeatureData, Steps, waitFor } from './sample-features.js';
+import { addAdminData, addFirmData, type FirmClient } from './sample-firm.js';
 import { env } from '../config/env.js';
 import { hashPassword } from '../lib/password.js';
 
@@ -23,70 +25,8 @@ const PARTNER = { name: 'Sample data', slug: 'sample-data' };
 const UNFINISHED = 'Sample data, not finished';
 /** Also how a later run recognises the accounts it may change. */
 const PEOPLE = { admin: 'Test Admin', accountant: 'Test Accountant', customer: 'Test Customer' };
-
-// eslint-disable-next-line @typescript-eslint/no-explicit-any -- answers of many different requests, read by field name
-type Json = any;
-
-class Client {
-  private token = '';
-  private signedInAt = 0;
-
-  constructor(
-    private readonly app: FastifyInstance,
-    private readonly email: string,
-    private readonly password: string,
-  ) {}
-
-  private async signIn(): Promise<void> {
-    const answer = await this.app.inject({ method: 'POST', url: '/api/v1/auth/login', payload: { email: this.email, password: this.password } });
-    if (answer.statusCode !== 200) throw new Error(`Signing in failed: ${answer.body}`);
-    this.token = answer.json<{ accessToken: string }>().accessToken;
-    this.signedInAt = Date.now();
-  }
-
-  /** `scope` is the company's id, or the firm written as `ca_firm:<id>`. */
-  async send(scope: string, method: 'GET' | 'POST' | 'PUT', path: string, payload?: object): Promise<Json> {
-    if (Date.now() - this.signedInAt > 8 * 60_000) await this.signIn();
-    const answer = await this.app.inject({
-      method,
-      url: `/api/v1${path}`,
-      headers: {
-        authorization: `Bearer ${this.token}`,
-        [scope.includes(':') ? 'x-scope' : 'x-company-id']: scope,
-        ...(method === 'POST' ? { 'idempotency-key': randomUUID() } : {}),
-      },
-      ...(payload ? { payload } : {}),
-    });
-    if (answer.statusCode > 299) throw new Error(`${method} ${path} was refused: ${answer.statusCode} ${answer.body}`);
-    return answer.body ? answer.json() : null;
-  }
-}
-
-const money = (value: number): string => value.toFixed(2);
-/** A GSTIN whose last character is the real check digit, so the GST screens accept it. */
-const gstinOf = (state: string, pan: string): string => `${state}${pan}1Z${gstinCheckChar(`${state}${pan}1Z`) ?? ''}`;
-const today = (): string => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
-
-function addDays(date: string, days: number): string {
-  const d = new Date(`${date}T00:00:00Z`);
-  d.setUTCDate(d.getUTCDate() + days);
-  return d.toISOString().slice(0, 10);
-}
-
-/** 1 April of this financial year; of the one before while this one is younger than three months, so there is always something to see. */
-function firstDay(now: string): string {
-  const [year, month] = now.split('-').map(Number) as [number, number];
-  return `${month >= 7 ? year : year - 1}-04-01`;
-}
-
-/** The same "random" numbers at every run, so the sample companies always look alike. */
-function randomFrom(seed: number): () => number {
-  let state = seed;
-  return () => {
-    state = (state * 1_103_515_245 + 12_345) % 2_147_483_648;
-    return state / 2_147_483_648;
-  };
-}
+/** People of the sample firm, so that tasks and clients can be shared out. */
+const STAFF = [['Neha Kulkarni', 'ca-manager'], ['Arjun Nair', 'ca-staff'], ['Fatima Sheikh', 'article-intern']] as const;
 
 async function fillCompany(client: Client, companyId: string, spec: SampleCompany, seed: number): Promise<number> {
   const get = (path: string) => client.send(companyId, 'GET', path);
@@ -305,7 +245,8 @@ async function repairGstins(pool: pg.Pool): Promise<void> {
             EXISTS (SELECT 1 FROM information_schema.columns s WHERE s.table_schema = 'public' AND s.table_name = c.table_name AND s.column_name = 'status') AS has_status
      FROM information_schema.columns c
      JOIN information_schema.tables t ON t.table_schema = c.table_schema AND t.table_name = c.table_name AND t.table_type = 'BASE TABLE'
-     WHERE c.table_schema = 'public' AND c.column_name ILIKE '%gstin%' AND c.data_type IN ('text', 'character varying')`,
+     WHERE c.table_schema = 'public' AND c.column_name ILIKE '%gstin%' AND c.data_type IN ('text', 'character varying')
+       AND c.table_name NOT LIKE 'gst\\_2b%'`, // A read GSTR-2B file is never edited, and must keep the number that is on the posted bill.
   );
   const olds = [...pairs.keys()];
   const rights = olds.map((old) => pairs.get(old)!);
@@ -366,7 +307,8 @@ async function main(): Promise<void> {
 
   const passwordHash = await hashPassword(password);
   await ensureRole(owner, await ensurePerson(owner, emails.admin, PEOPLE.admin, passwordHash), 'super-admin', 'platform', null);
-  await ensureRole(owner, await ensurePerson(owner, emails.accountant, PEOPLE.accountant, passwordHash), 'ca-owner', 'ca_firm', firm.id);
+  const accountantId = await ensurePerson(owner, emails.accountant, PEOPLE.accountant, passwordHash);
+  await ensureRole(owner, accountantId, 'ca-owner', 'ca_firm', firm.id);
 
   // ---- the companies
   const client = new Client(app, emails.accountant, password);
@@ -397,7 +339,53 @@ async function main(): Promise<void> {
     await client.send(scope, 'POST', `/practice/portal/customers/${companyIds[0]}/logins`, { fullName: PEOPLE.customer, loginId: emails.customer, access: 'simple' });
   }
   await ensurePerson(owner, emails.customer, PEOPLE.customer, passwordHash);
+
+  // ---- something in every feature. People nobody signs in as get a password that is thrown away.
+  const spare = randomBytes(24).toString('base64url');
+  const spareHash = await hashPassword(spare);
+  const staffIds: string[] = [];
+  for (const [n, [fullName, role]] of STAFF.entries()) {
+    const id = await ensurePerson(owner, `staff${n + 1}@sample-accountants.example.com`, fullName, spareHash);
+    await ensureRole(owner, id, role, 'ca_firm', firm.id);
+    staffIds.push(id);
+  }
+  const steps = new Steps();
+  const clients: FirmClient[] = [];
+  for (const [index, spec] of SAMPLE_COMPANIES.entries()) {
+    const id = companyIds[index]!;
+    const facts = SAMPLE_FACTS[spec.name]!;
+    const [bossEmail, customerEmail] = [spec.email.replace('accounts@', 'owner@'), spec.email];
+    await ensureRole(owner, await ensurePerson(owner, bossEmail, facts.owner, spareHash), 'business-owner', 'company', id);
+    let customer = new Client(app, emails.customer, password);
+    if (index > 0) {
+      if (!(await one(owner, 'SELECT id FROM users WHERE lower(email) = $1', [customerEmail]))) {
+        await client.send(scope, 'POST', `/practice/portal/customers/${id}/logins`, { fullName: facts.clerk, loginId: customerEmail, access: 'simple' });
+      }
+      await ensurePerson(owner, customerEmail, facts.clerk, spareHash);
+      customer = new Client(app, customerEmail, spare);
+    }
+    clients.push({ id, spec, facts, customer, owner: new Client(app, bossEmail, spare) });
+  }
+  for (const { id, spec, facts } of clients) {
+    console.warn(`${spec.name}: filling every feature, about a quarter of a minute...`);
+    await addFeatureData(client, id, spec, facts, steps, password);
+  }
+  // The app tells people about papers, questions and approvals through this.
+  const { startNotificationsWorker } = await import('../jobs/workers/notifications.worker.js');
+  const { notificationsQueue } = await import('../jobs/queues.js');
+  const notifications = startNotificationsWorker();
+  console.warn('The accountant\'s own screens and the admin portal...');
+  await addFirmData(client, firm.id, clients, accountantId, staffIds, steps);
+  await addAdminData(new Client(app, emails.admin, password), clients, steps);
+  if (steps.added > 0) await notificationsQueue.add('due_scan', { kind: 'due_scan' });
+  await waitFor(async () => {
+    const { waiting = 0, active = 0 } = await notificationsQueue.getJobCounts('waiting', 'active');
+    return waiting + active === 0;
+  }).catch(() => undefined);
+  await notifications.close();
   await owner.end();
+  console.warn(`Features filled in this run: ${steps.added}.`);
+  for (const line of steps.refused) console.warn(`Left out: ${line}`);
 
   console.warn(`
 Ready. All three use the password you typed.

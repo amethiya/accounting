@@ -1883,3 +1883,6 @@ Each built ticket's "Decisions" table holds the full list; these are the notable
 - PO design request 2026-12-29 · Every table follows pick D1, the hand-built ones on document and entry screens too; page numbers take the place of the words First, Previous, Next and Last; compact lists in a practice keep their 36px rows — a firm reads long lists.
 - T-7003 · A person's colours are kept in the browser, like light and dark, not on the account — no migration, and the sign-in page has them too; on another computer they choose again.
 - T-7003 · A person may also choose other colours in a partner's branded portal — the partner's name and logo stay, and Standard is the partner's look.
+- Sample data for every feature · A feature is filled only while its list is empty, and one that is refused is named and skipped — the same command tops up a server that already has the companies, and one problem does not stop the rest.
+- Sample data for every feature · Mandi trade only for the food company; plans and bills on five extra small companies — a mandi does not suit electricals or furniture, and a plan would limit the three sample companies.
+- Sample data for every feature · The sample GSTR-2B carries the supplier number written on the bill, and read files are left out of the number correction — posted bills keep the old number, and both sides must match.
