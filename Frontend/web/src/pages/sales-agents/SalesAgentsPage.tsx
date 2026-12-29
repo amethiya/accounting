@@ -9,7 +9,7 @@ import { useModuleMutation } from '../../shared/hooks/useModuleData.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { useSalesTranslation } from '../../shared/i18n/index.js';
 import { formatPercent } from '../../shared/lib/money.js';
-import { ApiErrorState, Button, Can, Drawer, PlainTable, Form, SearchInput, SectionCard, Skeleton, StatusChip, col, toast } from '../../shared/ui/index.js';
+import { ApiErrorState, Button, Can, Drawer, Form, PlainTable, SearchInput, SectionCard, StatusChip, TableSkeleton, col, toast } from '../../shared/ui/index.js';
 
 function AgentForm({ agent, onDone }: { agent: AgentView | null; onDone: () => void }) {
   const { t } = useSalesTranslation();
@@ -56,7 +56,7 @@ export function SalesAgentsPage() {
   const enabled = defaults.data?.features.salesAgents === true;
   const agents = useSalesAgents(enabled);
   const adding = canCreate && url.get('new') === '1';
-  if (defaults.isLoading) return <Skeleton className="h-40 w-full" />;
+  if (defaults.isLoading) return <TableSkeleton />;
   if (!enabled) return <Navigate to={INVOICES_PATH} replace />;
   if (agents.isError) return <ApiErrorState error={agents.error} onRetry={() => void agents.refetch()} what={t('sales:agents.title')} />;
   const close = () => {

@@ -280,7 +280,7 @@ function DebitNoteEntryForm({ doc, mode, companyId, directActionsAllowed = true,
         ) : isReturn ? (
           <div className="overflow-x-auto">
             <div role="table" aria-label={t('purchase:debitNote.grid.returnLabel')} className="flex flex-col lg:min-w-[52rem]">
-              <div role="row" className={`hidden gap-2 rounded-t-md bg-header px-3 py-2 text-sm font-semibold text-header-foreground lg:grid ${RETURN_COLUMNS}`}>
+              <div role="row" className={`hidden gap-2 rounded-t-md bg-primary-subtle px-3 py-2 text-sm font-bold text-primary lg:grid ${RETURN_COLUMNS}`}>
                 <span role="columnheader">{t('purchase:entry.grid.item')}</span>
                 <span role="columnheader" className="text-right">
                   {t('purchase:debitNote.grid.billed')}
@@ -399,7 +399,7 @@ function DebitNoteEntryForm({ doc, mode, companyId, directActionsAllowed = true,
         ) : (
           <div className="overflow-x-auto">
             <div role="table" aria-label={t('purchase:debitNote.grid.adjustmentLabel')} className="flex flex-col lg:min-w-[52rem]">
-              <div role="row" className={`hidden gap-2 rounded-t-md bg-header px-3 py-2 text-sm font-semibold text-header-foreground lg:grid ${ADJ_COLUMNS}`}>
+              <div role="row" className={`hidden gap-2 rounded-t-md bg-primary-subtle px-3 py-2 text-sm font-bold text-primary lg:grid ${ADJ_COLUMNS}`}>
                 <span role="columnheader">{t('purchase:debitNote.grid.billLine')}</span>
                 <span role="columnheader" className="text-right">
                   {t('purchase:debitNote.grid.leftToDebit')}

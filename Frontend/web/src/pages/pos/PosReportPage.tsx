@@ -7,7 +7,7 @@ import { useModuleQuery } from '../../shared/hooks/useModuleData.js';
 import { usePosTranslation } from '../../shared/i18n/index.js';
 import { isIsoDate, todayIso } from '../../shared/lib/dates.js';
 import { formatMoney, formatQuantity } from '../../shared/lib/money.js';
-import { ApiErrorState, FormField, Input, PlainTable, SectionCard, StatCard, col } from '../../shared/ui/index.js';
+import { ApiErrorState, CardGridSkeleton, FormField, Input, PlainTable, SectionCard, StatCard, col } from '../../shared/ui/index.js';
 
 const ENDS = ['from', 'to'] as const;
 
@@ -28,6 +28,7 @@ export function PosReportPage() {
           </FormField>
         ))}
       </div>
+      {query.isPending ? <CardGridSkeleton /> : null}
       {r ? (
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <StatCard tone="success" icon={ShoppingCart} label={t('pos:report.sales', { count: r.sales })} value={formatMoney(r.salesTotal)} />

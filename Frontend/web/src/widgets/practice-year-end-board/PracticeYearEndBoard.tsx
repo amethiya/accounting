@@ -188,7 +188,7 @@ export function PracticeYearEndBoard({ firmId }: { firmId: string }) {
   ];
 
   return (
-    <PageContainer width="wide">
+    <PageContainer>
       <PageHeader icon={CalendarCheck} title={t('practice:yearEnd.title')} description={t('practice:yearEnd.description')} />
 
       <ul aria-label={t('practice:yearEnd.summary')} className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">

@@ -28,7 +28,7 @@ import { usePermission } from '../../shared/hooks/usePermission.js';
 import { htmlLang, translateApiError, useTdsTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
 import { formatMoney, formatPercent, sumMoney } from '../../shared/lib/money.js';
-import { Alert, ApiErrorState, Button, DataTable, EmptyState, PageHeader, ReasonDialog, SectionCard, Skeleton, toast } from '../../shared/ui/index.js';
+import { Alert, ApiErrorState, Button, CardSkeleton, DataTable, EmptyState, PageHeader, ReasonDialog, SectionCard, toast } from '../../shared/ui/index.js';
 
 const LINK = 'font-medium underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
 const noSort = { sort: null, onSortChange: () => undefined } as const;
@@ -177,7 +177,7 @@ export function TdsOverviewPage() {
               ) : null}
             </>
           ) : (
-            <Skeleton className="h-32 w-full" />
+            <CardSkeleton className="h-32" />
           )}
 
           <SectionCard title={t('tds:pending.title')} description={t(`tds:pending.description.${kind}`)}>

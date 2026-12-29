@@ -38,7 +38,7 @@ export const POPUP_MOTION = [
 
 export const TOAST_MOTION = [
   'data-[state=open]:animate-in data-[state=open]:fade-in data-[state=open]:duration-base data-[state=open]:ease-enter',
-  'motion-safe:data-[state=open]:slide-in-from-bottom-full motion-safe:sm:data-[state=open]:slide-in-from-right-full',
+  'motion-safe:data-[state=open]:slide-in-from-right-full',
   'data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=closed]:duration-fast data-[state=closed]:ease-exit',
   'data-[swipe=move]:translate-x-[var(--radix-toast-swipe-move-x)] data-[swipe=cancel]:translate-x-0',
   'data-[swipe=end]:animate-out data-[swipe=end]:fade-out data-[swipe=end]:duration-fast',

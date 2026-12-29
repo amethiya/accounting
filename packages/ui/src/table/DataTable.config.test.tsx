@@ -54,6 +54,13 @@ describe('DataTable settings', () => {
     expect(screen.getByRole('navigation', { name: 'Pagination' })).toBeInTheDocument();
   });
 
+  it('keeps the pages bar inside the card of the table', () => {
+    renderWithText(<DataTable {...base} pagination={pages} />);
+    const card = screen.getByRole('navigation', { name: 'Pagination' }).parentElement!;
+    expect(card).toContainElement(screen.getByRole('table'));
+    expect(card).toHaveClass('rounded-xl', 'border');
+  });
+
   it('hides each one with enabled: false', () => {
     renderWithText(
       <DataTable

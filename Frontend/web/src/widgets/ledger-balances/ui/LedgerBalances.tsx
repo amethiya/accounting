@@ -5,20 +5,7 @@ import type { LedgerBalancesParams } from '../../../shared/api/accountingReports
 import { enumLabel, useAccountingTranslation } from '../../../shared/i18n/index.js';
 import { formatDate } from '../../../shared/lib/dates.js';
 import { formatDrCr } from '../../../shared/lib/money.js';
-import {
-  Badge,
-  EmptyState,
-  FadeIn,
-  Pagination,
-  ReportErrorState,
-  Skeleton,
-  Table,
-  TableBody,
-  TableCell,
-  TableColumn,
-  TableHeader,
-  TableRow,
-} from '../../../shared/ui/index.js';
+import { Badge, EmptyState, ReportErrorState, Skeleton, Table, TableBody, TableCell, TableColumn, TableHeader, TableRow } from '../../../shared/ui/index.js';
 
 export interface LedgerBalancesProps {
   params: LedgerBalancesParams;
@@ -55,8 +42,8 @@ export function LedgerBalances({ params, statementFrom, onPageChange, onPageSize
   }
 
   return (
-    <FadeIn className="flex flex-col gap-3">
-      <Table maxHeight="fit" className="min-w-[34rem]">
+    <div className="flex flex-col gap-3">
+      <Table maxHeight="fit" pagination={{ page, pageSize, total, totalPages, onPageChange, onPageSizeChange }} className="min-w-[34rem]">
         <caption className="sr-only">{t('accounting:ledgers.caption', { date: formatDate(params.asOf) })}</caption>
         <TableHeader>
           <tr>
@@ -94,14 +81,6 @@ export function LedgerBalances({ params, statementFrom, onPageChange, onPageSize
           ))}
         </TableBody>
       </Table>
-      <Pagination
-        page={page}
-        pageSize={pageSize}
-        total={total}
-        totalPages={totalPages}
-        onPageChange={onPageChange}
-        onPageSizeChange={onPageSizeChange}
-      />
-    </FadeIn>
+    </div>
   );
 }

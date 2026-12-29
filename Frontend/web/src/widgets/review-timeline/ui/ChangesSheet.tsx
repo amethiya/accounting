@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 
 import { useReviewEventSnapshots } from '../../../entities/review-item/index.js';
 import { useReviewTranslation } from '../../../shared/i18n/index.js';
-import { ApiErrorState, Sheet, SheetBody, SheetContent, SheetDescription, SheetHeader, SheetTitle, Skeleton } from '../../../shared/ui/index.js';
+import { ApiErrorState, CardSkeleton, Sheet, SheetBody, SheetContent, SheetDescription, SheetHeader, SheetTitle, Skeleton } from '../../../shared/ui/index.js';
 
 export interface ChangesTarget {
   event: ReviewEventView;
@@ -50,7 +50,7 @@ export function ChangesSheet({ itemId, target, actorName, onClose, renderDiff }:
           ) : loading ? (
             <div className="flex flex-col gap-3" aria-busy="true">
               <Skeleton className="h-6 w-40" />
-              <Skeleton className="h-24 w-full" />
+              <CardSkeleton className="h-24" />
             </div>
           ) : (
             renderDiff(before, after)

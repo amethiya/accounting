@@ -8,7 +8,7 @@ import { EditGstSettingsCards } from '../../features/edit-gst-settings/index.js'
 import { MapUnitsToUqcCard } from '../../features/map-units-to-uqc/index.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { useGstTranslation } from '../../shared/i18n/index.js';
-import { ApiErrorState, Button, FadeIn, PageHeader, Skeleton } from '../../shared/ui/index.js';
+import { ApiErrorState, Button, CardSkeleton, PageHeader } from '../../shared/ui/index.js';
 
 /** GST settings (T-1911 D4): filing, input tax credit, 0 % classification, unit to UQC. Read-only without `gst.edit`. */
 export function GstSettingsPage() {
@@ -40,19 +40,19 @@ export function GstSettingsPage() {
       />
       {settings.isPending ? (
         <div className="flex flex-col gap-4" aria-busy="true">
-          <Skeleton className="h-40 w-full" />
-          <Skeleton className="h-40 w-full" />
+          <CardSkeleton className="h-40" />
+          <CardSkeleton className="h-40" />
         </div>
       ) : settings.isError ? (
         <ApiErrorState error={settings.error} onRetry={() => void settings.refetch()} what={t('gst:settings.title')} />
       ) : (
-        <FadeIn>
-          <div className="flex max-w-4xl flex-col gap-6">
+        <div>
+          <div className="flex flex-col gap-6">
             <EditGstSettingsCards settings={settings.data} canEdit={canEdit} />
             <ClassifyZeroRatesCard canEdit={canEdit} />
             <MapUnitsToUqcCard canEdit={canEdit} />
           </div>
-        </FadeIn>
+        </div>
       )}
     </div>
   );

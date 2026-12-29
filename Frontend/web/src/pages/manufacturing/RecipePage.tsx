@@ -8,7 +8,7 @@ import { createWorkOrder, getRecipe, updateRecipe } from '../../shared/api/manuf
 import { useModuleMutation, useModuleQuery } from '../../shared/hooks/useModuleData.js';
 import { useManufacturingTranslation } from '../../shared/i18n/index.js';
 import { formatMoney, formatQuantity } from '../../shared/lib/money.js';
-import { Alert, ApiErrorState, BackLink, Button, Can, DescriptionList, Drawer, PlainTable, SectionCard, Skeleton, StatusChip, col, toast } from '../../shared/ui/index.js';
+import { Alert, ApiErrorState, BackLink, Button, Can, DescriptionList, Drawer, PageSkeleton, PlainTable, SectionCard, StatusChip, col, toast } from '../../shared/ui/index.js';
 
 /** `/manufacturing/recipes/:id`: the materials of one thing and what it should cost. */
 export function RecipePage() {
@@ -22,7 +22,7 @@ export function RecipePage() {
   const make = useModuleMutation(createWorkOrder);
   if (query.isError) return <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('manufacturing:tab.recipes')} />;
   const r = query.data;
-  if (!r) return <Skeleton className="h-64 w-full" />;
+  if (!r) return <PageSkeleton variant="detail" />;
   const amount = (v: string | null) => (v === null ? '—' : formatMoney(v));
   return (
     <div className="flex flex-col gap-4">

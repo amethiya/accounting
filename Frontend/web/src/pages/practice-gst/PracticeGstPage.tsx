@@ -131,7 +131,7 @@ export function PracticeGstPage() {
   ];
 
   return (
-    <PageContainer width="wide">
+    <PageContainer>
       <PageHeader title={t('gst:practice.title')} description={t('gst:practice.description')} icon={BadgeIndianRupee} />
 
       <div className="flex flex-col gap-2">

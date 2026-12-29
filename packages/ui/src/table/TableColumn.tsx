@@ -32,7 +32,7 @@ export function TableColumn({ kind, align, sortKey, sort, onSortChange, sticky, 
       scope="col"
       aria-sort={sortable ? ARIA_SORT[direction ?? 'none'] : undefined}
       className={cn(
-        'sticky top-0 whitespace-nowrap bg-header text-sm font-semibold text-header-foreground',
+        'sticky top-0 whitespace-nowrap bg-primary-subtle font-bold text-primary',
         sizes.head,
         sizes.padX,
         side === 'right' ? 'text-right' : 'text-left',
@@ -46,7 +46,7 @@ export function TableColumn({ kind, align, sortKey, sort, onSortChange, sticky, 
           type="button"
           onClick={() => onSortChange(nextSort(sort, sortKey))}
           className={cn(
-            'inline-flex items-center gap-1 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-header-foreground',
+            'inline-flex items-center gap-1 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
             side === 'right' && 'flex-row-reverse',
           )}
         >

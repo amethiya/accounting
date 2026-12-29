@@ -5,7 +5,7 @@ import type { ReactNode } from 'react';
 
 import { DashboardChart } from './DashboardChart.js';
 import { useDashboardLayout } from '../../entities/dashboard/index.js';
-import { Skeleton } from '../../shared/ui/index.js';
+import { CardSkeleton } from '../../shared/ui/index.js';
 
 const CHARTS = new Set<string>([...BUSINESS_CHART_KEYS, ...PRACTICE_CHART_KEYS]);
 const isChart = (key: DashboardWidgetKey): key is DashboardChartKey => CHARTS.has(key);
@@ -26,7 +26,7 @@ export function DashboardCards({ dashboard, cards, ...chartProps }: DashboardCar
     // Dense: a half-width card fills the gap a full-width one would leave.
     <div className="grid grid-flow-row-dense grid-cols-1 gap-4 lg:grid-cols-2">
       {layout.isPending ? (
-        <Skeleton className="h-80 w-full lg:col-span-2" />
+        <CardSkeleton className="h-80 lg:col-span-2" />
       ) : (
         widgets.filter((w) => w.shown).map((w) => (isChart(w.key) ? <DashboardChart key={w.key} chart={w.key} {...chartProps} /> : <Fragment key={w.key}>{cards[w.key]}</Fragment>))
       )}

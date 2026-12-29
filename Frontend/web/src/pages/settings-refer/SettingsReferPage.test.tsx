@@ -57,7 +57,7 @@ describe('SettingsReferPage', () => {
     expect(await screen.findByText('ABCD2345')).toBeInTheDocument();
     expect(screen.getByText(/They get .*400\.00 off/)).toBeInTheDocument();
     expect(screen.getByText(/You get .*500\.00 off/)).toBeInTheDocument();
-    expect(screen.getByText('Ready to use').parentElement?.parentElement).toHaveTextContent('300.00');
+    expect(screen.getByText('Ready to use').closest('.stat-card')).toHaveTextContent('300.00');
     expect(screen.getByText(/You got .*500\.00/)).toBeInTheDocument();
     expect(screen.getByText('Waiting for first payment')).toBeInTheDocument();
     expect(screen.queryByLabelText(/Referral code/)).not.toBeInTheDocument();

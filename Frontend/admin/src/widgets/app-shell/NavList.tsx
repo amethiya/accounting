@@ -6,7 +6,7 @@ import { matchNavLeaf } from './navTree.js';
 import type { NavLeaf, NavSection } from './navTree.js';
 import { useVisibleNavSections } from './useVisibleNavSections.js';
 import { useAppTranslation } from '../../shared/i18n/index.js';
-import { readExpandedSections, writeExpandedSections } from '../../shared/lib/nav-prefs.js';
+import { readExpandedSection, writeExpandedSection } from '../../shared/lib/nav-prefs.js';
 import { Popover, PopoverContent, PopoverTrigger, Tooltip, cn } from '../../shared/ui/index.js';
 
 export interface NavListProps {
@@ -219,8 +219,9 @@ function NavGroup({
 
 /**
  * The job-grouped navigation tree (T-4005 D1/D2), shared between the `lg`+ `Sidebar` (expanded and
- * rail) and the below-`lg` `MobileNavSheet` so the two never drift. The section holding the current
- * route auto-expands; the expanded set is remembered per browser (blocked storage falls back to
+ * rail) and the below-`lg` `MobileNavSheet` so the two never drift. One section is open at a
+ * time: opening another closes it. The section holding the current route opens itself; the open
+ * one is remembered per browser (blocked storage falls back to
  * defaults). Overview renders as a bare link.
  */
 export function NavList({ collapsed = false, onNavigate }: NavListProps) {
@@ -229,26 +230,17 @@ export function NavList({ collapsed = false, onNavigate }: NavListProps) {
   const { pathname } = useLocation();
   const activeLeafId = matchNavLeaf(pathname)?.leaf.id ?? null;
   const activeSectionId = matchNavLeaf(pathname)?.section.id ?? null;
-  const [expanded, setExpanded] = useState<string[]>(() => readExpandedSections());
+  const [expanded, setExpanded] = useState<string | null>(() => readExpandedSection());
 
-  // The section that holds the current route opens itself, and stays open afterwards.
-  useEffect(() => {
-    if (activeSectionId === null) return;
-    setExpanded((current) => {
-      if (current.includes(activeSectionId)) return current;
-      const next = [...current, activeSectionId];
-      writeExpandedSections(next);
-      return next;
-    });
-  }, [activeSectionId]);
-
-  function toggle(id: string) {
-    setExpanded((current) => {
-      const next = current.includes(id) ? current.filter((value) => value !== id) : [...current, id];
-      writeExpandedSections(next);
-      return next;
-    });
+  function open(id: string | null) {
+    setExpanded(id);
+    writeExpandedSection(id);
   }
+
+  // Going to a page opens the section that holds it.
+  useEffect(() => {
+    if (activeSectionId !== null) open(activeSectionId);
+  }, [activeSectionId]);
 
   const leafLabel = (leaf: NavLeaf) => t(`nav.items.${leaf.id}`);
   const sectionLabel = (id: NavSection['id']) => t(`nav.sections.${id}.label`);
@@ -282,8 +274,8 @@ export function NavList({ collapsed = false, onNavigate }: NavListProps) {
               <NavGroup
                 section={section}
                 label={sectionLabel(section.id)}
-                expanded={expanded.includes(section.id)}
-                onToggle={() => toggle(section.id)}
+                expanded={expanded === section.id}
+                onToggle={() => open(expanded === section.id ? null : section.id)}
                 activeLeafId={activeLeafId}
                 leafLabel={leafLabel}
                 onNavigate={onNavigate}

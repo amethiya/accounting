@@ -19,11 +19,11 @@ export interface TableRowProps extends Omit<ComponentPropsWithoutRef<'tr'>, 'onC
   onOpen?: (() => void) | undefined;
   /** Leave undefined in a table whose rows cannot be ticked. */
   selected?: boolean | undefined;
-  /** Colours the row in place of the stripe: `muted` for a heading or balance row, the others for a status. */
+  /** Colours the row: `muted` for a heading or balance row, the others for a status. */
   tone?: TableRowTone | undefined;
 }
 
-/** One row. Every second one is tinted by itself. */
+/** One row. */
 export function TableRow({ onOpen, selected, tone, className, ...props }: TableRowProps) {
   const sizes = useTableSizes();
   return (
@@ -32,7 +32,7 @@ export function TableRow({ onOpen, selected, tone, className, ...props }: TableR
       {...(onOpen ? { tabIndex: 0, onClick: onOpen, onKeyDown: (event) => openOnKey(event, onOpen) } : {})}
       className={cn(
         sizes.row,
-        selected ? TONES.primary : tone ? TONES[tone] : 'bg-surface even:bg-surface-muted hover:bg-primary-subtle',
+        selected ? TONES.primary : tone ? TONES[tone] : 'bg-surface hover:bg-primary-subtle',
         onOpen && 'cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring',
         className,
       )}

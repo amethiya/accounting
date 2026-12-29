@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 
 import { useCompanyGroups } from '../../entities/company-group/index.js';
 import { useGroupReportsTranslation } from '../../shared/i18n/index.js';
-import { ApiErrorState, Button, Card, EmptyState, PageHeader, Skeleton } from '../../shared/ui/index.js';
+import { ApiErrorState, Button, Card, CardSkeleton, EmptyState, PageHeader } from '../../shared/ui/index.js';
 
 /** `/group-reports` (M25): the person's own groups of companies. */
 export function GroupReportsPage() {
@@ -21,7 +21,7 @@ export function GroupReportsPage() {
     <div className="flex flex-col gap-6">
       <PageHeader icon={Building2} title={t('groupReports:page.title')} description={t('groupReports:page.description')} primaryAction={query.data?.groups.length ? create : null} />
       {query.isPending ? (
-        <Skeleton className="h-40 w-full" />
+        <CardSkeleton className="h-40" />
       ) : query.isError ? (
         <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('groupReports:list.what')} />
       ) : query.data.groups.length === 0 ? (

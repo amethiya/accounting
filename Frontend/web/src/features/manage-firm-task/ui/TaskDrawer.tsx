@@ -11,7 +11,7 @@ import { ApiError } from '../../../shared/api/client.js';
 import { translateApiError, useTasksTranslation } from '../../../shared/i18n/index.js';
 import { formatDateTime, todayIso } from '../../../shared/lib/dates.js';
 import { useSessionStore } from '../../../shared/model/session.store.js';
-import { ApiErrorState, Button, ConfirmDialog, Drawer, Form, FormActions, Skeleton, toast } from '../../../shared/ui/index.js';
+import { ApiErrorState, Button, CardSkeleton, ConfirmDialog, Drawer, Form, FormActions, Skeleton, toast } from '../../../shared/ui/index.js';
 import { useTaskMutations } from '../model/useTaskMutations.js';
 import type { TaskPatch } from '../model/useTaskMutations.js';
 
@@ -42,7 +42,7 @@ export function TaskDrawer({ taskId, initialClient = null, canAssign, onClose }:
         <div className="flex flex-col gap-4" aria-busy="true">
           <Skeleton className="h-10 w-full" />
           <Skeleton className="h-10 w-full" />
-          <Skeleton className="h-28 w-full" />
+          <CardSkeleton className="h-28" />
         </div>
       )}
     </Drawer>

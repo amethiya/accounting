@@ -3,7 +3,7 @@ import { useState } from 'react';
 import type { ReviewEditorProps } from './ManualVoucherEditor.js';
 import { usePurchaseDocument } from '../../entities/purchase-document/index.js';
 import { useReviewTranslation } from '../../shared/i18n/index.js';
-import { ApiErrorState, Skeleton } from '../../shared/ui/index.js';
+import { ApiErrorState, CardSkeleton } from '../../shared/ui/index.js';
 import { PurchaseAttachmentsPane } from '../../widgets/purchase-attachments/index.js';
 import { PurchaseDocumentEntry } from '../../widgets/purchase-document-entry/index.js';
 import type { PurchaseEntryDocumentType } from '../../widgets/purchase-document-entry/index.js';
@@ -22,8 +22,8 @@ function PurchaseReviewEditor({ documentType, item, companyId, onSaved, onCancel
   if (!doc.data) {
     return (
       <div className="flex flex-col gap-3" aria-busy="true">
-        <Skeleton className="h-24 w-full" />
-        <Skeleton className="h-48 w-full" />
+        <CardSkeleton className="h-24" />
+        <CardSkeleton className="h-48" />
       </div>
     );
   }

@@ -2,23 +2,21 @@
  * Per-browser sidebar preferences (T-4005 D2). Convenience only: every read and write is wrapped, so
  * blocked or cleared storage falls back to the defaults and never throws.
  */
-export const NAV_EXPANDED_KEY = 'books-admin:nav:expanded:v1';
+export const NAV_EXPANDED_KEY = 'books-admin:nav:expanded:v2';
 export const NAV_COLLAPSED_KEY = 'books-admin:nav:collapsed:v1';
 
-export function readExpandedSections(): string[] {
+/** The one open menu section, or null when all are closed. */
+export function readExpandedSection(): string | null {
   try {
-    const raw = window.localStorage.getItem(NAV_EXPANDED_KEY);
-    if (!raw) return [];
-    const parsed: unknown = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed.filter((value): value is string => typeof value === 'string') : [];
+    return window.localStorage.getItem(NAV_EXPANDED_KEY) || null;
   } catch {
-    return [];
+    return null;
   }
 }
 
-export function writeExpandedSections(ids: string[]): void {
+export function writeExpandedSection(id: string | null): void {
   try {
-    window.localStorage.setItem(NAV_EXPANDED_KEY, JSON.stringify(ids));
+    window.localStorage.setItem(NAV_EXPANDED_KEY, id ?? '');
   } catch {
     // Storage unavailable: the preference simply is not remembered.
   }

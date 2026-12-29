@@ -15,7 +15,7 @@ export function MonthsPage() {
   const { data } = useMonths(companyId);
   const [sending, setSending] = useState<{ kind: PortalUploadKind; period: string } | null>(null);
   return (
-    <PageContainer width="wide">
+    <PageContainer>
       <PageHeader icon={CalendarCheck2} title={t('months.title')} description={data?.accountant ? t('months.description', { accountant: data.accountant }) : t('months.descriptionPlain')} />
       <CompanyMonths companyId={companyId} onSend={data?.can.mark ? (kind, period) => setSending({ kind, period }) : undefined} />
       <SendPapersDialog open={sending !== null} onOpenChange={(open) => !open && setSending(null)} kind={sending?.kind} period={sending?.period} accountant={data?.accountant ?? null} />

@@ -6,7 +6,7 @@ import { disableMfa, enrollMfa, me, verifyMfa } from '../../../shared/api/auth.j
 import type { MfaSetup } from '../../../shared/api/auth.js';
 import { translateApiError, useAppTranslation } from '../../../shared/i18n/index.js';
 import { useSessionStore } from '../../../shared/model/session.store.js';
-import { Alert, Button, Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Form, Skeleton, toast } from '../../../shared/ui/index.js';
+import { Alert, Button, CardSkeleton, Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Form, toast } from '../../../shared/ui/index.js';
 
 /**
  * "Two-step sign-in" in the user menu. Turning it on: password, then a QR code and the first code from the authenticator app,
@@ -30,7 +30,7 @@ export function TwoStepDialog({ onClose }: { onClose: () => void }) {
           <DialogDescription>{t(`twoStep.${step}.body`)}</DialogDescription>
         </DialogHeader>
         {account.isPending ? (
-          <Skeleton className="h-24 w-full" />
+          <CardSkeleton className="h-24" />
         ) : account.isError ? (
           <Alert tone="danger" title={translateApiError(account.error)} />
         ) : codes ? (

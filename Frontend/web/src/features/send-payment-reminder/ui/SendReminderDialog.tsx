@@ -14,30 +14,7 @@ import { translateApiError, useAppTranslation } from '../../../shared/i18n/index
 import { formatDate } from '../../../shared/lib/dates.js';
 import { formatMoney } from '../../../shared/lib/money.js';
 import { formatRelative } from '../../../shared/lib/relativeTime.js';
-import {
-  Alert,
-  Button,
-  Checkbox,
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  FormField,
-  Input,
-  Label,
-  Skeleton,
-  Table,
-  TableBody,
-  TableCell,
-  TableColumn,
-  TableFooter,
-  TableHeader,
-  TableRow,
-  Textarea,
-  toast,
-} from '../../../shared/ui/index.js';
+import { Alert, Button, CardSkeleton, Checkbox, Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, FormField, Input, Label, Skeleton, Table, TableBody, TableCell, TableColumn, TableFooter, TableHeader, TableRow, Textarea, toast } from '../../../shared/ui/index.js';
 import { readLastMessage, writeLastMessage } from '../model/lastMessage.js';
 import { addRecipient } from '../model/recipients.js';
 
@@ -170,7 +147,7 @@ export function SendReminderDialog({ party, open, onOpenChange }: SendReminderDi
           <div className="flex flex-col gap-3" aria-busy="true">
             <Skeleton className="h-10 w-full" />
             <Skeleton className="h-10 w-full" />
-            <Skeleton className="h-32 w-full" />
+            <CardSkeleton className="h-32" />
           </div>
         ) : preview.error ? (
           <Alert tone="danger" title={translateApiError(preview.error)} />

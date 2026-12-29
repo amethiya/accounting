@@ -12,7 +12,7 @@ import {
 } from '../../../entities/audit-entry/index.js';
 import { ApiError } from '../../../shared/api/client.js';
 import { translateApiError, useAppTranslation } from '../../../shared/i18n/index.js';
-import { Alert, Button, Drawer, Skeleton } from '../../../shared/ui/index.js';
+import { Alert, Button, CardSkeleton, Drawer, Skeleton } from '../../../shared/ui/index.js';
 
 export interface RecordHistoryDrawerProps {
   open: boolean;
@@ -56,7 +56,7 @@ function HistoryItem({ entry }: { entry: AuditEntryView }) {
           {expanded ? (
             <div id={panelId} className="flex flex-col gap-2">
               {detail.isPending ? (
-                <Skeleton className="h-20 w-full" />
+                <CardSkeleton className="h-20" />
               ) : detail.isError ? (
                 <div className="flex flex-col gap-2">
                   <Alert

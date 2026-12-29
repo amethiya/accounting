@@ -50,7 +50,7 @@ export function PracticeNoticesPage() {
   }
 
   return (
-    <PageContainer width="wide">
+    <PageContainer>
       <PageHeader title={t('notices:page.practiceTitle')} description={t('notices:page.practiceDescription')} icon={MailWarning} />
       <NoticeCards summary={query.data?.summary} loading={query.isLoading} onShow={(v) => list.setFilters({ show: v === 'open' ? null : v })} />
       <RecordTable<PracticeNoticeRow>

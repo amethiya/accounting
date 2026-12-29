@@ -8,7 +8,7 @@ import { AiState, useAiRun, useAiStatus } from '../../entities/ai/index.js';
 import { askClientQuestion, getAiClientAnswer } from '../../shared/api/ai.js';
 import { useAppTranslation } from '../../shared/i18n/index.js';
 import { formatMonth } from '../../shared/lib/dates.js';
-import { Alert, ApiErrorState, Button, EmptyState, Input, Label, SectionCard, Skeleton } from '../../shared/ui/index.js';
+import { Alert, ApiErrorState, Button, CardSkeleton, EmptyState, Input, Label, SectionCard } from '../../shared/ui/index.js';
 import { AiButton } from '../ask-ai/index.js';
 
 const SHORTEST = 3;
@@ -74,7 +74,7 @@ export function AskAboutClients({ onOpen }: { onOpen: (companyId: string) => voi
         ) : answer.isError ? (
           <ApiErrorState error={answer.error} onRetry={() => void answer.refetch()} what={t('clients.what')} />
         ) : (
-          <Skeleton className="h-24 w-full" />
+          <CardSkeleton className="h-24" />
         )}
       </div>
     </SectionCard>

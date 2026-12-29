@@ -8,7 +8,7 @@ import { translateApiError, useSalesTranslation } from '../../shared/i18n/index.
 import { formatDate } from '../../shared/lib/dates.js';
 import { saveBlob } from '../../shared/lib/download.js';
 import { formatMoney } from '../../shared/lib/money.js';
-import { Alert, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Skeleton, StatusChip } from '../../shared/ui/index.js';
+import { Alert, Button, Card, CardContent, CardDescription, CardHeader, CardSkeleton, CardTitle, Skeleton, StatusChip } from '../../shared/ui/index.js';
 import { AuthLayout } from '../../widgets/auth-layout/index.js';
 
 /** Reads `#token=…`. The link carries it in the fragment, so no server, log or Referer ever sees it. */
@@ -90,8 +90,7 @@ export function SharedInvoicePage() {
         <CardContent className="flex flex-col gap-4">
           {state.kind === 'loading' ? (
             <div className="flex flex-col gap-2" aria-busy="true">
-              <Skeleton className="h-6 w-2/3" />
-              <Skeleton className="h-24 w-full" />
+              <CardSkeleton className="h-24" />
               <Skeleton className="h-10 w-full" />
             </div>
           ) : null}

@@ -6,7 +6,7 @@ import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'reac
 import { MANUAL_VOUCHER_DOCUMENT, useReviewStatus } from '../../entities/review-item/index.js';
 import { VoucherNumber, isManualType, moduleLabel, readJournalPrefillState, useVoucher } from '../../entities/voucher/index.js';
 import { enumLabel, useReviewTranslation } from '../../shared/i18n/index.js';
-import { ApiErrorState, Button, EmptyState, PageHeader, Skeleton, toast } from '../../shared/ui/index.js';
+import { ApiErrorState, Button, CardSkeleton, EmptyState, PageHeader, toast } from '../../shared/ui/index.js';
 import { VoucherEntry } from '../../widgets/voucher-entry/index.js';
 import type { EntryDoneExtra, EntryOutcome } from '../../widgets/voucher-entry/index.js';
 
@@ -77,9 +77,8 @@ export function VoucherEntryPage() {
   if (!voucher || (draftId !== null && reviewStatus.data === undefined) || lockedByReview) {
     return (
       <div className="flex flex-col gap-3" aria-busy="true">
-        <Skeleton className="h-8 w-64" />
-        <Skeleton className="h-32 w-full" />
-        <Skeleton className="h-64 w-full" />
+        <CardSkeleton className="h-32" />
+        <CardSkeleton className="h-64" />
       </div>
     );
   }

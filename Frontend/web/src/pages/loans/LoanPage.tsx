@@ -12,7 +12,7 @@ import { useModuleMutation, useModuleQuery } from '../../shared/hooks/useModuleD
 import { useLoansTranslation } from '../../shared/i18n/index.js';
 import { formatDate, todayIso } from '../../shared/lib/dates.js';
 import { formatMoney } from '../../shared/lib/money.js';
-import { Alert, ApiErrorState, Button, Can, DescriptionList, Drawer, PlainTable, ReasonDialog, Form, SectionCard, Skeleton, StatusChip, VoucherLink, col, toast } from '../../shared/ui/index.js';
+import { Alert, ApiErrorState, Button, Can, DescriptionList, Drawer, Form, PageSkeleton, PlainTable, ReasonDialog, SectionCard, StatusChip, VoucherLink, col, toast } from '../../shared/ui/index.js';
 
 /** Records an instalment or an early payment. The split starts from the schedule and can follow the bank's own figures. */
 function RepaymentForm({ loan, kind, onDone }: { loan: LoanDetail; kind: RepaymentKind; onDone: () => void }) {
@@ -81,7 +81,7 @@ export function LoanPage() {
 
   if (query.isError) return <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('loans:what')} />;
   const loan = query.data;
-  if (!loan) return <Skeleton className="h-64 w-full" />;
+  if (!loan) return <PageSkeleton variant="detail" />;
   const saved = () => {
     toast({ tone: 'success', title: t('common:record.saved') });
     close();

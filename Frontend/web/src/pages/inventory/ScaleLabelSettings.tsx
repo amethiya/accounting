@@ -5,7 +5,7 @@ import { getBarcodeSettings, saveBarcodeSettings } from '../../shared/api/barcod
 import { useModuleMutation, useModuleQuery } from '../../shared/hooks/useModuleData.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { useInventoryTranslation } from '../../shared/i18n/index.js';
-import { ApiErrorState, Form, SectionCard, Skeleton, toast } from '../../shared/ui/index.js';
+import { ApiErrorState, Form, PageSkeleton, SectionCard, toast } from '../../shared/ui/index.js';
 
 interface ScaleValues {
   scaleEnabled: boolean;
@@ -58,7 +58,7 @@ export function ScaleLabelSettings() {
   const save = useModuleMutation(saveBarcodeSettings);
   if (query.isError) return <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('inventory:scale.title')} />;
   const s = query.data;
-  if (!s) return <Skeleton className="h-64 w-full" />;
+  if (!s) return <PageSkeleton variant="form" />;
   return (
     <SectionCard title={t('inventory:scale.title')} description={t('inventory:scale.body')}>
       <Form<ScaleValues>

@@ -8,7 +8,7 @@ import { useReportUrl } from './useReportUrl.js';
 import { useFundFlow } from '../../entities/report/index.js';
 import { useAppTranslation } from '../../shared/i18n/index.js';
 import { formatMoney } from '../../shared/lib/money.js';
-import { Alert, Checkbox, FadeIn } from '../../shared/ui/index.js';
+import { Alert, Checkbox } from '../../shared/ui/index.js';
 import { DrillLink } from '../../widgets/register-table/index.js';
 import { ReportTable } from '../../widgets/report-viewer/index.js';
 import type { ReportTableColumn, ReportTableRow } from '../../widgets/report-viewer/index.js';
@@ -113,11 +113,11 @@ function FundFlowBody() {
       }
     >
       {data ? (
-        <FadeIn className="flex flex-col gap-6">
+        <div className="flex flex-col gap-6">
           {data.balanced ? null : <Alert tone="danger" title={t('fundFlow.notBalanced', { amount: formatMoney(data.difference) })} />}
           <Statement data={data} name={name} />
           <WorkingCapital data={data} name={name} />
-        </FadeIn>
+        </div>
       ) : null}
     </RegisterFrame>
   );

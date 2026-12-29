@@ -13,7 +13,7 @@ import { useLeadsTranslation } from '../../shared/i18n/index.js';
 import { formatDate, todayIso } from '../../shared/lib/dates.js';
 import { formatMoney } from '../../shared/lib/money.js';
 import { formatQuantity } from '../../shared/lib/quantity.js';
-import { ApiErrorState, Button, Can, DescriptionList, Drawer, EmptyState, Form, SectionCard, Skeleton, StatusChip, toast } from '../../shared/ui/index.js';
+import { ApiErrorState, Button, Can, DescriptionList, Drawer, EmptyState, Form, PageSkeleton, SectionCard, StatusChip, toast } from '../../shared/ui/index.js';
 
 type Panel = 'edit' | 'stage' | 'convert' | 'activity' | null;
 
@@ -34,7 +34,7 @@ export function LeadPage() {
 
   if (query.isError) return <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('leads:what')} />;
   const lead = query.data;
-  if (!lead) return <Skeleton className="h-64 w-full" />;
+  if (!lead) return <PageSkeleton variant="detail" />;
   const done = (title = t('common:record.saved')) => {
     toast({ tone: 'success', title });
     close();

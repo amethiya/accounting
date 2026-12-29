@@ -14,7 +14,7 @@ import { usePermission } from '../../shared/hooks/usePermission.js';
 import { useAppTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
 import { formatCount } from '../../shared/lib/retention-format.js';
-import { Alert, Button, EmptyState, PageContainer, PageHeader, SectionCard, Skeleton, StatCard } from '../../shared/ui/index.js';
+import { Alert, Button, EmptyState, PageContainer, PageHeader, PageSkeleton, SectionCard, StatCard } from '../../shared/ui/index.js';
 import { BusinessTable, LoadFailed, UserTable } from '../../widgets/customer-tables/index.js';
 
 function FirmView({ firm }: { firm: AdminFirmDetail }) {
@@ -25,7 +25,7 @@ function FirmView({ firm }: { firm: AdminFirmDetail }) {
   const { visible, plan, partner } = firm;
   const partnerStopped = partner !== null && partner.status !== 'active';
   return (
-    <PageContainer width="wide">
+    <PageContainer>
       <PageHeader
         icon={BookUser}
         title={firm.name}
@@ -108,9 +108,9 @@ function Firm() {
   if (query.data) return <FirmView key={query.data.id} firm={query.data} />;
   const missing = query.error instanceof ApiError && (query.error.status === 404 || query.error.status === 400);
   return (
-    <PageContainer width="wide">
+    <PageContainer>
       <PageHeader icon={BookUser} title={t('firms.title')} />
-      {missing ? <EmptyState title={t('firm.notFound')} /> : query.isError ? <LoadFailed query={query} /> : <Skeleton className="h-64 w-full" />}
+      {missing ? <EmptyState title={t('firm.notFound')} /> : query.isError ? <LoadFailed query={query} /> : <PageSkeleton variant="figures" />}
     </PageContainer>
   );
 }

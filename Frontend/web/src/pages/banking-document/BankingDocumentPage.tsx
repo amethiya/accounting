@@ -60,22 +60,7 @@ import { formatDate, formatDateTime } from "../../shared/lib/dates.js";
 import { formatMoney, isPositiveMoney } from "../../shared/lib/money.js";
 import { usePageCrumb } from "../../shared/lib/page-crumb.js";
 import { useSessionStore } from "../../shared/model/session.store.js";
-import {
-  Alert,
-  ApiErrorState,
-  Button,
-  Can,
-  DescriptionList,
-  FadeIn,
-  MoreActions,
-  PageContainer,
-  PageHeader,
-  SectionCard,
-  Skeleton,
-  StatusChip,
-  toast,
-  useMediaQuery,
-} from "../../shared/ui/index.js";
+import { Alert, ApiErrorState, Button, Can, CardSkeleton, DescriptionList, MoreActions, PageContainer, PageHeader, SectionCard, Skeleton, StatusChip, toast, useMediaQuery } from "../../shared/ui/index.js";
 import { BankingDocumentEntry } from "../../widgets/banking-document-entry/index.js";
 import type { BankingEntryOutcome } from "../../widgets/banking-document-entry/index.js";
 import { RecordHistoryButton } from "../../widgets/record-history/index.js";
@@ -254,9 +239,8 @@ function ViewDocument({ kind, id }: { kind: BankingKind; id: string }) {
     return (
       <PageContainer aria-busy="true">
         <Skeleton className="h-6 w-32" />
-        <Skeleton className="h-10 w-80" />
-        <Skeleton className="h-40 w-full" />
-        <Skeleton className="h-48 w-full" />
+        <CardSkeleton className="h-40" />
+        <CardSkeleton className="h-48" />
       </PageContainer>
     );
   }
@@ -317,7 +301,7 @@ function ViewDocument({ kind, id }: { kind: BankingKind; id: string }) {
   const typeLabel = enumLabel(t, "bankingDocType", doc.docType);
 
   return (
-    <FadeIn>
+    <div>
       <PageContainer>
         <Link
           to={bankingListPath(kind)}
@@ -469,7 +453,7 @@ function ViewDocument({ kind, id }: { kind: BankingKind; id: string }) {
           ) : null}
         </div>
       </PageContainer>
-    </FadeIn>
+    </div>
   );
 }
 
@@ -991,21 +975,21 @@ function Details({ doc }: { doc: BankingDocumentDetail }) {
               <caption className="sr-only">
                 {t("banking:view.allocations.caption")}
               </caption>
-              <thead className="bg-header text-xs font-semibold text-header-foreground">
+              <thead className="bg-primary-subtle text-sm font-bold text-primary">
                 <tr>
-                  <th scope="col" className="px-4 py-2 text-left font-medium">
+                  <th scope="col" className="px-4 py-2 text-left font-bold">
                     {t("banking:allocation.col.document")}
                   </th>
-                  <th scope="col" className="px-4 py-2 text-left font-medium">
+                  <th scope="col" className="px-4 py-2 text-left font-bold">
                     {t("banking:allocation.col.date")}
                   </th>
-                  <th scope="col" className="px-4 py-2 text-right font-medium">
+                  <th scope="col" className="px-4 py-2 text-right font-bold">
                     {t("banking:view.allocations.amount")}
                   </th>
-                  <th scope="col" className="px-4 py-2 text-right font-medium">
+                  <th scope="col" className="px-4 py-2 text-right font-bold">
                     {t("banking:view.allocations.currentBalance")}
                   </th>
-                  <th scope="col" className="px-4 py-2 text-left font-medium">
+                  <th scope="col" className="px-4 py-2 text-left font-bold">
                     {t("banking:view.allocations.status")}
                   </th>
                 </tr>
@@ -1080,18 +1064,18 @@ function Details({ doc }: { doc: BankingDocumentDetail }) {
               <caption className="sr-only">
                 {t("banking:view.history.caption")}
               </caption>
-              <thead className="bg-header text-xs font-semibold text-header-foreground">
+              <thead className="bg-primary-subtle text-sm font-bold text-primary">
                 <tr>
-                  <th scope="col" className="px-4 py-2 text-left font-medium">
+                  <th scope="col" className="px-4 py-2 text-left font-bold">
                     {t("banking:allocation.col.document")}
                   </th>
-                  <th scope="col" className="px-4 py-2 text-right font-medium">
+                  <th scope="col" className="px-4 py-2 text-right font-bold">
                     {t("banking:view.allocations.amount")}
                   </th>
-                  <th scope="col" className="px-4 py-2 text-left font-medium">
+                  <th scope="col" className="px-4 py-2 text-left font-bold">
                     {t("banking:view.history.releasedOn")}
                   </th>
-                  <th scope="col" className="px-4 py-2 text-left font-medium">
+                  <th scope="col" className="px-4 py-2 text-left font-bold">
                     {t("banking:view.history.reason")}
                   </th>
                 </tr>

@@ -34,7 +34,7 @@ import { stateName, translateApiError, usePurchaseTranslation } from '../../shar
 import { formatDate, formatDateTime } from '../../shared/lib/dates.js';
 import { formatMoney, formatPercent, formatQuantity, formatRate, isPositiveMoney, sumMoney } from '../../shared/lib/money.js';
 import { usePageCrumb } from '../../shared/lib/page-crumb.js';
-import { Alert, ApiErrorState, Button, Can, DescriptionList, FreeGoods, FadeIn, LotList, MoreActions, PageContainer, PageHeader, PageSkeleton, SectionCard, StatusChip, toast } from '../../shared/ui/index.js';
+import { Alert, ApiErrorState, Button, Can, DescriptionList, FreeGoods, LotList, MoreActions, PageContainer, PageHeader, PageSkeleton, SectionCard, StatusChip, toast } from '../../shared/ui/index.js';
 import { useAiFill } from '../../widgets/ai-bill-fill/index.js';
 import { DocumentPaymentsPanel } from '../../widgets/document-payments-panel/index.js';
 import { PurchaseAttachmentsPane } from '../../widgets/purchase-attachments/index.js';
@@ -180,7 +180,7 @@ function ViewBill({ id }: { id: string }) {
   const stillDraft = doc.status === 'draft' && !submittedNow;
 
   return (
-    <FadeIn>
+    <div>
     <PageContainer>
       <Link to={BILLS_PATH} state={{ changedId: arrival.changedId ?? id }} className={`${BACK_CLASS} max-md:hidden`}>
         <ArrowLeft aria-hidden="true" className="h-4 w-4" />
@@ -245,7 +245,7 @@ function ViewBill({ id }: { id: string }) {
         </Can>
       </div>
     </PageContainer>
-    </FadeIn>
+    </div>
   );
 }
 
@@ -479,52 +479,52 @@ function Details({ doc }: { doc: PurchaseDocumentDetail }) {
         <div className="overflow-x-auto">
         <table className={`${TABLE} min-w-[72rem]`}>
           <caption className="sr-only">{t('purchase:bill.lines.caption')}</caption>
-          <thead className="bg-header text-xs font-semibold text-header-foreground">
+          <thead className="bg-primary-subtle text-sm font-bold text-primary">
             <tr>
-              <th scope="col" className="w-10 px-3 py-2 text-center font-medium">
+              <th scope="col" className="w-10 px-3 py-2 text-center font-bold">
                 {t('purchase:entry.grid.number')}
               </th>
-              <th scope="col" className="px-3 py-2 text-left font-medium">
+              <th scope="col" className="px-3 py-2 text-left font-bold">
                 {t('purchase:entry.grid.item')}
               </th>
-              <th scope="col" className="px-3 py-2 text-left font-medium">
+              <th scope="col" className="px-3 py-2 text-left font-bold">
                 {t('purchase:entry.grid.hsn')}
               </th>
-              <th scope="col" className="px-3 py-2 text-right font-medium">
+              <th scope="col" className="px-3 py-2 text-right font-bold">
                 {t('purchase:entry.grid.quantity')}
               </th>
               {posted ? (
                 <>
-                  <th scope="col" className="px-3 py-2 text-right font-medium">
+                  <th scope="col" className="px-3 py-2 text-right font-bold">
                     {t('purchase:debitNote.grid.returned')}
                   </th>
-                  <th scope="col" className="px-3 py-2 text-right font-medium">
+                  <th scope="col" className="px-3 py-2 text-right font-bold">
                     {t('purchase:debitNote.grid.debited')}
                   </th>
                 </>
               ) : null}
-              <th scope="col" className="px-3 py-2 text-right font-medium">
+              <th scope="col" className="px-3 py-2 text-right font-bold">
                 {t('purchase:entry.grid.rate')}
               </th>
-              <th scope="col" className="px-3 py-2 text-right font-medium">
+              <th scope="col" className="px-3 py-2 text-right font-bold">
                 {t('purchase:entry.grid.discount')}
               </th>
-              <th scope="col" className="px-3 py-2 text-right font-medium">
+              <th scope="col" className="px-3 py-2 text-right font-bold">
                 {t('purchase:entry.grid.taxable')}
               </th>
-              <th scope="col" className="px-3 py-2 text-right font-medium">
+              <th scope="col" className="px-3 py-2 text-right font-bold">
                 {t('purchase:entry.grid.gst')}
               </th>
-              <th scope="col" className="px-3 py-2 text-right font-medium">
+              <th scope="col" className="px-3 py-2 text-right font-bold">
                 {inter ? t('purchase:totals.igst') : `${t('purchase:totals.cgst')} + ${half}`}
               </th>
-              <th scope="col" className="px-3 py-2 text-left font-medium">
+              <th scope="col" className="px-3 py-2 text-left font-bold">
                 {t('purchase:entry.grid.itc')}
               </th>
-              <th scope="col" className="px-3 py-2 text-left font-medium">
+              <th scope="col" className="px-3 py-2 text-left font-bold">
                 {t('purchase:entry.grid.rcm')}
               </th>
-              <th scope="col" className="px-3 py-2 text-right font-medium">
+              <th scope="col" className="px-3 py-2 text-right font-bold">
                 {t('purchase:entry.grid.total')}
               </th>
             </tr>

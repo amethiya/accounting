@@ -7,6 +7,7 @@ import type { HsnSplitFilter } from './filterHsnRows.js';
 import { useGstTranslation } from '../../../shared/i18n/index.js';
 import { formatMoney, sumMoney } from '../../../shared/lib/money.js';
 import { DataTable, EmptyState, Tooltip } from '../../../shared/ui/index.js';
+import type { TablePaginationConfig } from '../../../shared/ui/index.js';
 
 
 export interface Gstr1SectionTableProps {
@@ -18,6 +19,7 @@ export interface Gstr1SectionTableProps {
   /** HSN only: which B2B/B2C half to show, and an HSN prefix filter. */
   hsnSplit?: HsnSplitFilter;
   hsnPrefix?: string;
+  pagination?: TablePaginationConfig | undefined;
 }
 
 const noop = () => undefined;
@@ -26,7 +28,7 @@ const noop = () => undefined;
  * One table for all twelve GSTR-1 sections, each with its own column set (T-1912 D3). Presentational: the page owns the query,
  * the paging and the search. Money is formatted from the server's decimal strings; totals come from the server or `sumMoney`.
  */
-export function Gstr1SectionTable({ data, loading, periodLabel, hsnSplit = 'all', hsnPrefix = '' }: Gstr1SectionTableProps) {
+export function Gstr1SectionTable({ data, loading, periodLabel, hsnSplit = 'all', hsnPrefix = '', pagination }: Gstr1SectionTableProps) {
   const { t } = useGstTranslation();
 
   const empty = (
@@ -52,7 +54,7 @@ export function Gstr1SectionTable({ data, loading, periodLabel, hsnSplit = 'all'
     );
   }
 
-  const common = { loading, sort: null, onSortChange: noop, emptyState: empty, maxHeight: 'none' as const };
+  const common = { loading, sort: null, onSortChange: noop, emptyState: empty, maxHeight: 'none' as const, pagination };
 
   switch (data.section) {
     case 'b2b':

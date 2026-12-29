@@ -10,7 +10,7 @@ import { useModuleMutation, useModuleQuery } from '../../shared/hooks/useModuleD
 import { useMarketYardTranslation } from '../../shared/i18n/index.js';
 import { formatDate, todayIso } from '../../shared/lib/dates.js';
 import { formatMoney, formatQuantity, formatRate, subMoney } from '../../shared/lib/money.js';
-import { ApiErrorState, BackLink, Button, Can, DescriptionList, Drawer, Form, PlainTable, ReasonDialog, SectionCard, Skeleton, StatusChip, col, toast } from '../../shared/ui/index.js';
+import { ApiErrorState, BackLink, Button, Can, DescriptionList, Drawer, Form, PageSkeleton, PlainTable, ReasonDialog, SectionCard, StatusChip, col, toast } from '../../shared/ui/index.js';
 
 function SaleForm({ lot, onDone }: { lot: YardLotDetail; onDone: () => void }) {
   const { t } = useMarketYardTranslation();
@@ -51,7 +51,7 @@ export function YardLotPage() {
   const undo = useModuleMutation(({ saleId, ...body }: ReasonBody & { saleId: string }) => voidYardSale(saleId, body));
   if (query.isError) return <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('marketYard:lots.what')} />;
   const lot = query.data;
-  if (!lot) return <Skeleton className="h-64 w-full" />;
+  if (!lot) return <PageSkeleton variant="detail" />;
   const left = lot.bags > 0 ? `${lot.bags - lot.soldBags} ${t('marketYard:field.bags')}` : `${formatQuantity(subMoney(lot.weight, lot.soldWeight))} kg`;
   const bill = (b: YardSaleView['buyerBill']) =>
     b ? (

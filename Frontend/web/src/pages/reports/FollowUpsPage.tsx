@@ -11,24 +11,7 @@ import { closeFollowUp } from '../../shared/api/paymentTracking.js';
 import { useAllPermissions } from '../../shared/hooks/useAllPermissions.js';
 import { translateApiError, useAppTranslation } from '../../shared/i18n/index.js';
 import { addDaysIso, formatDate, todayIso } from '../../shared/lib/dates.js';
-import {
-  Alert,
-  Button,
-  cn,
-  ConfirmDialog,
-  EmptyState,
-  Pagination,
-  SegmentedControl,
-  Skeleton,
-  StatusChip,
-  Table,
-  TableBody,
-  TableCell,
-  TableColumn,
-  TableHeader,
-  TableRow,
-  toast,
-} from '../../shared/ui/index.js';
+import { Alert, Button, ConfirmDialog, EmptyState, SegmentedControl, StatusChip, Table, TableBody, TableCell, TableColumn, TableHeader, TableRow, TableSkeleton, cn, toast } from '../../shared/ui/index.js';
 
 const STATUSES = ['open', 'done', 'cancelled'] as const satisfies readonly FollowUpStatus[];
 const DUES = ['all', 'overdue', 'today', 'week'] as const;
@@ -205,42 +188,42 @@ export function FollowUpsPage() {
       ) : null}
 
       {list.isLoading ? (
-        <Skeleton className="h-40 w-full" />
+        <TableSkeleton />
       ) : list.error ? (
         <Alert tone="danger" title={translateApiError(list.error)} />
       ) : rows.length === 0 ? (
         <EmptyState icon={CalendarCheck} title={t('followUps.empty.title')} description={t(`followUps.empty.body.${status}`)} />
       ) : (
-        <div className="overflow-hidden rounded-lg border border-border bg-surface">
-          <Table bare maxHeight="none" className="min-w-[44rem]">
-            <caption className="sr-only">{t('followUps.caption')}</caption>
-            <TableHeader>
-              <tr>
-                <TableColumn>{t('followUps.col.party')}</TableColumn>
-                <TableColumn>{t('followUps.col.side')}</TableColumn>
-                <TableColumn>{t('followUps.col.due')}</TableColumn>
-                <TableColumn>{t('followUps.col.note')}</TableColumn>
-                <TableColumn>{t('followUps.col.assignee')}</TableColumn>
-                <TableColumn>{t('followUps.col.status')}</TableColumn>
-                <TableColumn align="right">{t('followUps.col.actions')}</TableColumn>
-              </tr>
-            </TableHeader>
-            <TableBody>
-              {rows.map((row) => (
-                <FollowUpRow key={row.id} row={row} onEdit={setEditing} onClose={(r, outcome) => (outcome === 'done' ? void closeRow(r, 'done') : setCancelling(r))} />
-              ))}
-            </TableBody>
-          </Table>
-          <Pagination
-            page={list.data?.page ?? 1}
-            pageSize={list.data?.pageSize ?? pageSize}
-            total={list.data?.total ?? 0}
-            totalPages={list.data?.totalPages ?? 1}
-            onPageChange={(p) => set('page', p <= 1 ? null : String(p), false)}
-            onPageSizeChange={(size) => set('pageSize', String(size))}
-            className="border-t border-border p-3"
-          />
-        </div>
+        <Table
+          maxHeight="none"
+          className="min-w-[44rem]"
+          pagination={{
+            page: list.data?.page ?? 1,
+            pageSize: list.data?.pageSize ?? pageSize,
+            total: list.data?.total ?? 0,
+            totalPages: list.data?.totalPages ?? 1,
+            onPageChange: (p) => set('page', p <= 1 ? null : String(p), false),
+            onPageSizeChange: (size) => set('pageSize', String(size)),
+          }}
+        >
+          <caption className="sr-only">{t('followUps.caption')}</caption>
+          <TableHeader>
+            <tr>
+              <TableColumn>{t('followUps.col.party')}</TableColumn>
+              <TableColumn>{t('followUps.col.side')}</TableColumn>
+              <TableColumn>{t('followUps.col.due')}</TableColumn>
+              <TableColumn>{t('followUps.col.note')}</TableColumn>
+              <TableColumn>{t('followUps.col.assignee')}</TableColumn>
+              <TableColumn>{t('followUps.col.status')}</TableColumn>
+              <TableColumn align="right">{t('followUps.col.actions')}</TableColumn>
+            </tr>
+          </TableHeader>
+          <TableBody>
+            {rows.map((row) => (
+              <FollowUpRow key={row.id} row={row} onEdit={setEditing} onClose={(r, outcome) => (outcome === 'done' ? void closeRow(r, 'done') : setCancelling(r))} />
+            ))}
+          </TableBody>
+        </Table>
       )}
 
       {editing ? <FollowUpDialog side={editing.side} followUp={editing} open onOpenChange={(open) => !open && setEditing(null)} /> : null}

@@ -14,7 +14,7 @@ import { useFirmId, useSubmittedCount } from '../../entities/review-queue/index.
 import { useSignOffsWaiting } from '../../entities/sign-off/index.js';
 import { useInventorySummary } from '../../entities/stock/index.js';
 import { useAppTranslation } from '../../shared/i18n/index.js';
-import { readExpandedSections, writeExpandedSections } from '../../shared/lib/nav-prefs.js';
+import { readExpandedSection, writeExpandedSection } from '../../shared/lib/nav-prefs.js';
 import { useSessionStore } from '../../shared/model/session.store.js';
 import { Badge, Popover, PopoverContent, PopoverTrigger, Skeleton, Tooltip, cn } from '../../shared/ui/index.js';
 
@@ -378,8 +378,9 @@ function NavGroup({
 
 /**
  * The job-grouped navigation tree (T-4004 D1/D4), shared between the `lg`+ `Sidebar` (expanded and
- * rail) and the below-`lg` `MobileNavSheet` so the two never drift. The section holding the current
- * route auto-expands; the expanded set is remembered per browser (blocked storage falls back to
+ * rail) and the below-`lg` `MobileNavSheet` so the two never drift. One section is open at a
+ * time: opening another closes it. The section holding the current route opens itself; the open
+ * one is remembered per browser (blocked storage falls back to
  * defaults). Single-leaf sections render as a direct link; Home renders bare links.
  */
 export function NavList({ collapsed = false, onNavigate }: NavListProps) {
@@ -389,26 +390,17 @@ export function NavList({ collapsed = false, onNavigate }: NavListProps) {
   const { pathname } = useLocation();
   const activeLeafId = matchNavLeaf(pathname)?.leaf.id ?? null;
   const activeSectionId = matchNavLeaf(pathname)?.section.id ?? null;
-  const [expanded, setExpanded] = useState<string[]>(() => readExpandedSections());
+  const [expanded, setExpanded] = useState<string | null>(() => readExpandedSection());
 
-  // The section that holds the current route opens itself, and stays open afterwards.
-  useEffect(() => {
-    if (activeSectionId === null) return;
-    setExpanded((current) => {
-      if (current.includes(activeSectionId)) return current;
-      const next = [...current, activeSectionId];
-      writeExpandedSections(next);
-      return next;
-    });
-  }, [activeSectionId]);
-
-  function toggle(id: string) {
-    setExpanded((current) => {
-      const next = current.includes(id) ? current.filter((value) => value !== id) : [...current, id];
-      writeExpandedSections(next);
-      return next;
-    });
+  function open(id: string | null) {
+    setExpanded(id);
+    writeExpandedSection(id);
   }
+
+  // Going to a page opens the section that holds it.
+  useEffect(() => {
+    if (activeSectionId !== null) open(activeSectionId);
+  }, [activeSectionId]);
 
   // A switch (or a sign-in) is waiting for the server's permissions: never show the previous
   // context's links, and never a half-filled list (T-0603 D3).
@@ -457,8 +449,8 @@ export function NavList({ collapsed = false, onNavigate }: NavListProps) {
               <NavGroup
                 section={section}
                 label={sectionLabel(section.id)}
-                expanded={expanded.includes(section.id)}
-                onToggle={() => toggle(section.id)}
+                expanded={expanded === section.id}
+                onToggle={() => open(expanded === section.id ? null : section.id)}
                 activeLeafId={activeLeafId}
                 leafLabel={leafLabel}
                 onNavigate={onNavigate}

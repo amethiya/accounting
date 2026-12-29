@@ -25,13 +25,13 @@ export function RequestPage() {
   const { t } = useRequestsTranslation();
   if (!id || !UUID.test(id)) {
     return (
-      <PageContainer width="default">
+      <PageContainer>
         <EmptyState title={t('requests:page.notFound')} action={<BackLink />} />
       </PageContainer>
     );
   }
   return (
-    <PageContainer width="default">
+    <PageContainer>
       <ClientRequestDetail requestId={id} breadcrumbs={<BackLink />} />
     </PageContainer>
   );

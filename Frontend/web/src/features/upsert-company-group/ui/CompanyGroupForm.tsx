@@ -36,7 +36,6 @@ export function CompanyGroupForm({ group, onSaved, onCancel }: CompanyGroupFormP
 
   return (
     <Form
-      className="max-w-2xl"
       columns={1}
       actions="bar"
       initialValues={{ name: group?.name ?? '', companies: group?.companies ?? [] }}

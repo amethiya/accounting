@@ -157,7 +157,7 @@ export function NewPartnerPage() {
   const header = <PageHeader icon={Handshake} title={t('partners:new.title')} description={t('partners:new.description')} />;
   if (access.isPending || access.isError || !access.data.canOnboard) {
     return (
-      <PageContainer width="narrow">
+      <PageContainer>
         {header}
         {access.isPending ? (
           <Spinner />
@@ -171,7 +171,7 @@ export function NewPartnerPage() {
   }
   if (create.data) {
     return (
-      <PageContainer width="narrow">
+      <PageContainer>
         {header}
         <Finished result={create.data} name={name.trim()} />
       </PageContainer>
@@ -180,7 +180,7 @@ export function NewPartnerPage() {
 
   const stepId = STEPS[step] ?? 'firm';
   return (
-    <PageContainer width="narrow">
+    <PageContainer>
       {header}
       <StepTrail current={step} />
       <SectionCard title={t(`partners:new.step.${stepId}`)} description={t(`partners:new.stepHint.${stepId}`)}>

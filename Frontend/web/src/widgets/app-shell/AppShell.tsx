@@ -20,14 +20,13 @@ import { readSidebarCollapsed, writeSidebarCollapsed } from '../../shared/lib/na
 import { PageCopyContext } from '../../shared/lib/page-copy.js';
 import { PageCrumbProvider } from '../../shared/lib/PageCrumbProvider.js';
 import { useSessionStore } from '../../shared/model/session.store.js';
-import { DensityProvider, PageContainer, PageHeaderDefaultsContext, PageHeaderHelpContext, PageSkeleton, Skeleton } from '../../shared/ui/index.js';
+import { DensityProvider, PageContainer, PageHeaderDefaultsContext, PageHeaderHelpContext, PageHeaderWhileLoading, PageSkeleton } from '../../shared/ui/index.js';
 import { Ticker } from '../ticker/index.js';
 
 /**
  * Layout for every authenticated route (HANDOFF §4.3 `widgets/`, T-4004). `lg` and above: the ink
  * sidebar (256px, or a 64px rail remembered per browser). Below `lg`: the same tree in a hamburger
- * `MobileNavSheet`. The page area has no fixed max width: until each area ticket picks its own
- * `PageContainer` width, content is wrapped at `wide`. Density follows the mode (Q-UI-02 A):
+ * `MobileNavSheet`. Page content fills the full width beside the sidebar. Density follows the mode (Q-UI-02 A):
  * compact inside a practice, comfortable inside one company's books.
  */
 const GuideDrawer = lazy(() =>
@@ -38,7 +37,7 @@ const PaperBeside = lazy(() => import('../../features/paper-beside/PaperBeside.j
 
 export function AppShell() {
   const location = useLocation();
-  const { t } = useAppTranslation('common');
+  const { t } = useAppTranslation('shell');
   const { i18n } = useAppTranslation('featureSearch');
   const navigate = useNavigate();
   const navigationType = useNavigationType();
@@ -87,11 +86,17 @@ export function AppShell() {
   const topbarHelp = currentFeatureId ? <HowToUseButton variant="topbar" onClick={() => openGuide(currentFeatureId)} /> : null;
   const currentFeature = current ? { id: current.entry.id, title: current.entry.text[language].title } : undefined;
 
+  const currentText = current?.entry.text[language];
   const headerDefaults = useMemo(() => {
     const match = matchNavLeaf(location.pathname);
-    return { icon: match?.leaf.icon ?? match?.section.icon, path: <AppBreadcrumbs /> };
-  }, [location.pathname]);
-  const currentText = current?.entry.text[language];
+    // The name is known ahead only for the pages in the menu; a record's name comes with the record, and Home greets.
+    const named = match && match.leaf.path === location.pathname && match.leaf.path !== '/';
+    return {
+      icon: match?.leaf.icon ?? match?.section.icon,
+      path: <AppBreadcrumbs />,
+      ...(named ? { title: currentText?.title ?? t(`nav.items.${match.leaf.id}`), description: currentText?.description } : {}),
+    };
+  }, [location.pathname, currentText, t]);
   const pageCopy = useMemo(
     () => (currentText ? { title: currentText.title, description: currentText.description } : null),
     [currentText],
@@ -119,24 +124,22 @@ export function AppShell() {
               </Suspense>
             )}
             <main className="relative flex-1 overflow-y-auto overscroll-contain bg-background px-4 pt-6 md:px-6">
-              {/* Route content cross-fades (opacity only, no transform). Keyed by pathname so a
-                  navigation replays it; the sidebar and topbar sit outside and never re-animate. */}
-              <div key={location.pathname} className="pb-6 animate-in fade-in duration-fast ease-enter">
-                <PageContainer width="wide">
+              {/* No fade between pages: the header and the frames are there from the first moment. */}
+              <div key={location.pathname} className="pb-6">
+                <PageContainer>
                   {syncing ? (
                     // A switch is waiting for the server's permissions for the new context (T-0603 D3):
                     // nothing from the previous context renders, not even for a frame.
-                    <div role="status" aria-busy="true" className="flex flex-col gap-4">
-                      <span className="sr-only">{t('state.loading')}</span>
-                      <Skeleton className="h-8 w-48" />
-                      <Skeleton className="h-10 w-full max-w-md" />
-                      <Skeleton className="h-64 w-full" />
-                    </div>
+                    <>
+                      <PageHeaderWhileLoading />
+                      <PageSkeleton variant="list" />
+                    </>
                   ) : (
                     <PageHeaderDefaultsContext.Provider value={headerDefaults}>
                       <PageCopyContext.Provider value={pageCopy}>
                         <PageHeaderHelpContext.Provider value={help}>
                           <SupportAccessNotice />
+                          <PageHeaderWhileLoading />
                           {/* Keyed by pathname so a failed chunk offers a reload only until the next navigation. */}
                           <ChunkErrorBoundary key={location.pathname}>
                             <Suspense fallback={<PageSkeleton variant="list" />}>

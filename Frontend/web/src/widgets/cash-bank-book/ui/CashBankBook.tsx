@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 
 import { VoucherNumber, VoucherTypeBadge } from '../../../entities/voucher/index.js';
 import { useAppTranslation } from '../../../shared/i18n/index.js';
-import { EmptyState, FadeIn, Pagination } from '../../../shared/ui/index.js';
+import { EmptyState } from '../../../shared/ui/index.js';
 import { ReportTable } from '../../report-viewer/index.js';
 import type { ReportTableColumn, ReportTableRow } from '../../report-viewer/index.js';
 
@@ -106,17 +106,14 @@ export function CashBankBook({ kind, data, dateFrom, dateTo, onPageChange, onPag
   }
 
   return (
-    <FadeIn className="flex flex-col gap-3" data-testid={`${kind}-book`}>
-      <ReportTable columns={columns} rows={rows} caption={t(`${labelPrefix}.caption`)} />
-      <Pagination
-        page={data.page}
-        pageSize={data.pageSize}
-        total={data.total}
-        totalPages={data.totalPages}
-        onPageChange={onPageChange}
-        onPageSizeChange={onPageSizeChange}
+    <div className="flex flex-col gap-3" data-testid={`${kind}-book`}>
+      <ReportTable
+        columns={columns}
+        rows={rows}
+        caption={t(`${labelPrefix}.caption`)}
+        pagination={{ page: data.page, pageSize: data.pageSize, total: data.total, totalPages: data.totalPages, onPageChange, onPageSizeChange }}
       />
-    </FadeIn>
+    </div>
   );
 }
 

@@ -5,7 +5,8 @@ import { VoucherNumber, VoucherTypeBadge } from '../../entities/voucher/index.js
 import { useAppTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
 import { formatMoney } from '../../shared/lib/money.js';
-import { Badge, FadeIn, cn } from '../../shared/ui/index.js';
+import { Badge, cn } from '../../shared/ui/index.js';
+import type { TablePaginationConfig } from '../../shared/ui/index.js';
 import { DrillLink } from '../../widgets/register-table/index.js';
 import { ReportTable } from '../../widgets/report-viewer/index.js';
 import type { ReportTableColumn, ReportTableRow } from '../../widgets/report-viewer/index.js';
@@ -47,7 +48,7 @@ export function PartyBlock({ party }: { party: Party }) {
 type EntryRow = Record<string, unknown> & { entry?: PartyStatementRow };
 
 /** The entries table (D2): opening row, entries with running Dr/Cr balance, totals, closing. */
-export function StatementEntries({ data }: { data: PartyStatementResponse }) {
+export function StatementEntries({ data, pagination }: { data: PartyStatementResponse; pagination: TablePaginationConfig }) {
   const { t } = useAppTranslation('reports');
 
   const columns: ReportTableColumn<EntryRow>[] = [
@@ -107,7 +108,7 @@ export function StatementEntries({ data }: { data: PartyStatementResponse }) {
     { id: 'closing', kind: 'total', data: { label: t('cashBook.closing'), balance: data.closing } },
   ];
 
-  return <ReportTable columns={columns} rows={rows} caption={t('partyStatement.caption.entries')} />;
+  return <ReportTable columns={columns} rows={rows} caption={t('partyStatement.caption.entries')} pagination={pagination} />;
 }
 
 type OpenRow = Record<string, unknown> & { bill?: OutstandingBillRow };
@@ -163,7 +164,7 @@ export function OpenItemsBlock({ block, asOf }: { block: PartyStatementOpenItems
     data: { ...bill, bill },
   }));
   return (
-    <FadeIn className="flex flex-col gap-3" data-testid={`open-items-${block.side}`}>
+    <div className="flex flex-col gap-3" data-testid={`open-items-${block.side}`}>
       <h3 className="text-base font-semibold text-text">{t(`partyStatement.open.title.${block.side}`, { date: formatDate(asOf) })}</h3>
       <dl className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
         <Figure label={t('ageing.buckets.not_due')} value={block.notDue} />
@@ -190,6 +191,6 @@ export function OpenItemsBlock({ block, asOf }: { block: PartyStatementOpenItems
           <dd className="tabular-nums text-text">{formatMoney(block.netOutstanding)}</dd>
         </div>
       </dl>
-    </FadeIn>
+    </div>
   );
 }

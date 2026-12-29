@@ -13,7 +13,7 @@ import { AgreementCard } from '../../../features/ask-ai/index.js';
 import { SendPapersDialog } from '../../../features/send-papers/index.js';
 import { useAppTranslation } from '../../../shared/i18n/index.js';
 import { useSessionStore } from '../../../shared/model/session.store.js';
-import { Button, PageHeader, Skeleton } from '../../../shared/ui/index.js';
+import { Button, CardSkeleton, PageHeader } from '../../../shared/ui/index.js';
 import { BusinessNoteCard } from '../../../widgets/ai-business-note/index.js';
 import { useVisibleNav } from '../../../widgets/app-shell/index.js';
 import { DashboardChart } from '../../../widgets/dashboard-charts/index.js';
@@ -90,9 +90,9 @@ export function PortalHome({ home }: { home: ClientHomeView }) {
       ) : null}
       <ClientKpiStrip />
       <BusinessNoteCard />
-      {summary.isPending ? <Skeleton className="h-64 w-full" /> : summary.data ? <PapersByMonth months={summary.data.months} onSend={send} /> : null}
+      {summary.isPending ? <CardSkeleton className="h-64" /> : summary.data ? <PapersByMonth months={summary.data.months} onSend={send} /> : null}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-        <Suspense fallback={<Skeleton className="h-80 w-full lg:col-span-2" />}>
+        <Suspense fallback={<CardSkeleton className="h-80 lg:col-span-2" />}>
           <TrendCard links={links} locale={i18n.language} />
         </Suspense>
         <TopListsCard period="thisFy" />

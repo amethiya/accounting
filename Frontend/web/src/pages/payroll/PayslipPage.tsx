@@ -5,7 +5,7 @@ import { useModuleQuery } from '../../shared/hooks/useModuleData.js';
 import { usePayrollTranslation } from '../../shared/i18n/index.js';
 import { formatMonth } from '../../shared/lib/dates.js';
 import { formatMoney, isPositiveMoney, subMoney } from '../../shared/lib/money.js';
-import { Alert, ApiErrorState, BackLink, DescriptionList, PrintSheet, Skeleton } from '../../shared/ui/index.js';
+import { Alert, ApiErrorState, BackLink, CardSkeleton, DescriptionList, PrintSheet } from '../../shared/ui/index.js';
 
 /** Title, then label and amount rows, leaving out what is zero. */
 function Amounts({ title, rows, total }: { title: string; rows: [string, string][]; total?: [string, string] }) {
@@ -37,7 +37,7 @@ export function PayslipPage() {
   const query = useModuleQuery(['payroll', 'slip', id], (signal) => getPayslip(id, signal));
   if (query.isError) return <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('payroll:slip.title')} />;
   const s = query.data;
-  if (!s) return <Skeleton className="h-64 w-full" />;
+  if (!s) return <CardSkeleton className="h-64" />;
   const note = (label: string, extra: string | null) => (extra ? `${label} (${extra})` : label);
   return (
     <div className="flex flex-col gap-4">

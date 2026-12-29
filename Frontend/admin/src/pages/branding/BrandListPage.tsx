@@ -120,7 +120,7 @@ export function BrandListPage() {
 
   if (!canView) {
     return (
-      <PageContainer width="wide">
+      <PageContainer>
         <PageHeader icon={Palette} title={t('branding:title')} description={t('branding:description')} />
         <EmptyState title={t('branding:noAccess.title')} description={t('branding:noAccess.description')} />
       </PageContainer>
@@ -134,7 +134,7 @@ export function BrandListPage() {
   }
 
   return (
-    <PageContainer width="wide">
+    <PageContainer>
       {header}
       <DataTable<BrandListItem>
         tableId="admin-brands"

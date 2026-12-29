@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { translateApiError, useAppTranslation } from '../../shared/i18n/index.js';
 import { useSessionStore } from '../../shared/model/session.store.js';
-import { Alert, Button, EmptyState, PageContainer, PageHeader, Skeleton, TabNav, TabNavItem } from '../../shared/ui/index.js';
+import { Alert, Button, CardSkeleton, EmptyState, PageContainer, PageHeader, TabNav, TabNavItem } from '../../shared/ui/index.js';
 
 const TABS = { plans: '/plans', customers: '/plans/customers', bills: '/plans/bills', refer: '/plans/refer', settings: '/plans/settings', mine: '/plans/mine' } as const;
 
@@ -40,14 +40,14 @@ export function PlansFrame({ tab, title, action, children }: { tab: keyof typeof
   );
   if (!allowed || !seller || (tab === 'mine' && seller !== 'partner')) {
     return (
-      <PageContainer width="wide">
+      <PageContainer>
         <PageHeader icon={Wallet} title={t('title')} />
         <EmptyState title={t('noAccess.title')} description={t('noAccess.description')} />
       </PageContainer>
     );
   }
   return (
-    <PageContainer width="wide">
+    <PageContainer>
       {header}
       {children}
     </PageContainer>
@@ -73,8 +73,8 @@ export function CardsLoading() {
   return (
     <div role="status" aria-busy="true" className="flex flex-col gap-4">
       <span className="sr-only">{t('state.loading')}</span>
-      <Skeleton className="h-48 w-full" />
-      <Skeleton className="h-64 w-full" />
+      <CardSkeleton className="h-48" />
+      <CardSkeleton className="h-64" />
     </div>
   );
 }

@@ -10,19 +10,7 @@ import { translateApiError, useAppTranslation } from '../../shared/i18n/index.js
 import { formatDate } from '../../shared/lib/dates.js';
 import { formatRuleValue, todayIst } from '../../shared/lib/gst-rule-format.js';
 import { formatDateTimeIst } from '../../shared/lib/retention-format.js';
-import {
-  Alert,
-  Button,
-  Can,
-  DataTable,
-  EmptyState,
-  PageContainer,
-  PageHeader,
-  SearchInput,
-  SectionCard,
-  Skeleton,
-  StatusChip,
-} from '../../shared/ui/index.js';
+import { Alert, Button, Can, CardSkeleton, DataTable, EmptyState, PageContainer, PageHeader, SearchInput, SectionCard, StatusChip } from '../../shared/ui/index.js';
 import type { DataTableProps } from '../../shared/ui/index.js';
 
 type UqcColumns = DataTableProps<GstUqcCode>['columns'];
@@ -102,7 +90,7 @@ export function GstRulesPage() {
   if (rulesQuery.isError) {
     const forbidden = rulesQuery.error instanceof ApiError && rulesQuery.error.status === 403;
     return (
-      <PageContainer width="wide">
+      <PageContainer>
         <PageHeader icon={Landmark} title={t('gstRules:title')} description={t('gstRules:description')} />
         {forbidden ? (
           <EmptyState title={t('gstRules:error.noAccessTitle')} description={t('gstRules:error.noAccess')} />
@@ -122,19 +110,19 @@ export function GstRulesPage() {
 
   if (!rulesQuery.data) {
     return (
-      <PageContainer width="wide">
+      <PageContainer>
         {header}
         <div role="status" aria-busy="true" className="flex flex-col gap-4">
           <span className="sr-only">{t('common:state.loading')}</span>
-          <Skeleton className="h-64 w-full" />
-          <Skeleton className="h-48 w-full" />
+          <CardSkeleton className="h-64" />
+          <CardSkeleton className="h-48" />
         </div>
       </PageContainer>
     );
   }
 
   return (
-    <PageContainer width="wide">
+    <PageContainer>
       {header}
 
       <SectionCard title={t('gstRules:rules.title')} description={t('gstRules:rules.description')} bodyClassName="p-0">
@@ -142,7 +130,7 @@ export function GstRulesPage() {
           <EmptyState variant="inline" icon={Landmark} title={t('gstRules:rules.empty')} />
         ) : (
           <div>
-            <div className="hidden grid-cols-[minmax(0,2.2fr)_minmax(0,1.1fr)_minmax(0,1fr)_minmax(0,1.6fr)_minmax(0,1.2fr)_auto] gap-4 bg-header px-4 py-2.5 text-sm font-semibold text-header-foreground lg:grid">
+            <div className="hidden grid-cols-[minmax(0,2.2fr)_minmax(0,1.1fr)_minmax(0,1fr)_minmax(0,1.6fr)_minmax(0,1.2fr)_auto] gap-4 bg-primary-subtle px-4 py-2.5 text-sm font-bold text-primary lg:grid">
               <span>{t('gstRules:rules.rule')}</span>
               <span className="text-right">{t('gstRules:rules.currentValue')}</span>
               <span>{t('gstRules:rules.effectiveFrom')}</span>

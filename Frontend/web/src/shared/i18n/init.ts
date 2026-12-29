@@ -51,3 +51,10 @@ export async function initI18n({ brand }: InitI18nOptions): Promise<void> {
   installZodErrorMap();
   syncDocument();
 }
+
+const NAMESPACES = Object.keys(import.meta.glob('./locales/en/*.json')).map((path) => path.slice(path.lastIndexOf('/') + 1, -'.json'.length));
+
+/** Loads the rest of the words after the first screen is up, so a page opened later never waits for them. */
+export async function preloadNamespaces(): Promise<void> {
+  await i18n.loadNamespaces(NAMESPACES).catch(() => undefined);
+}

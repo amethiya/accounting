@@ -13,7 +13,7 @@ export function PracticeTeamPage() {
     return <Navigate to="/" replace />;
   }
   return (
-    <PageContainer width="wide" className="flex flex-col gap-4">
+    <PageContainer className="flex flex-col gap-4">
       <PageHeader title={t('users:team.title')} description={t('users:team.description')} />
       <MemberDirectory scope={{ kind: 'ca_firm', firmId: context.scopeId }} scopeName={via?.name ?? ''} />
     </PageContainer>

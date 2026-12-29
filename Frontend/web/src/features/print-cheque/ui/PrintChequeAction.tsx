@@ -9,7 +9,7 @@ import { translateApiError, useBankingTranslation } from '../../../shared/i18n/i
 import { formatDate, formatDateTime } from '../../../shared/lib/dates.js';
 import { formatMoney } from '../../../shared/lib/money.js';
 import { printPdf } from '../../../shared/lib/print.js';
-import { Alert, Button, Can, Checkbox, DescriptionList, Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, FormField, Input, Skeleton } from '../../../shared/ui/index.js';
+import { Alert, Button, Can, CardSkeleton, Checkbox, DescriptionList, Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, FormField, Input } from '../../../shared/ui/index.js';
 
 /** "Print cheque" on a payment or contra made by cheque (`banking.print`, T-6509). */
 export function PrintChequeAction({ documentId }: { documentId: string }) {
@@ -59,7 +59,7 @@ function PrintChequeDialog({ documentId, onClose }: { documentId: string; onClos
             <DialogDescription>{t('banking:chequePrint.description')}</DialogDescription>
           </DialogHeader>
           {error ? <Alert tone="danger" title={translateApiError(error)} /> : null}
-          {query.isPending ? <Skeleton className="h-32 w-full" /> : null}
+          {query.isPending ? <CardSkeleton className="h-32" /> : null}
           {info ? (
             <>
               {last ? <Alert tone="warning" title={t('banking:chequePrint.printedBefore', { at: formatDateTime(last.at), by: last.by ?? '' })} description={t('banking:chequePrint.printedBeforeHint')} /> : null}

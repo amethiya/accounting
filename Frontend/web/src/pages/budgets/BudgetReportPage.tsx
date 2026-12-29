@@ -8,25 +8,7 @@ import { DeleteBudgetDialog } from '../../features/delete-budget/index.js';
 import { monthsOfYear } from '../../features/upsert-budget/index.js';
 import { useBudgetsTranslation } from '../../shared/i18n/index.js';
 import { absMoney, compareMoney, formatMoney, formatMoneyCompact } from '../../shared/lib/money.js';
-import {
-  ApiErrorState,
-  BarChart,
-  Button,
-  Can,
-  ChartCard,
-  EmptyState,
-  FormField,
-  PageHeader,
-  Select,
-  Skeleton,
-  StatCard,
-  Table,
-  TableBody,
-  TableCell,
-  TableColumn,
-  TableHeader,
-  TableRow,
-} from '../../shared/ui/index.js';
+import { ApiErrorState, BarChart, Button, Can, ChartCard, EmptyState, FormField, PageHeader, PageSkeleton, Select, StatCard, Table, TableBody, TableCell, TableColumn, TableHeader, TableRow } from '../../shared/ui/index.js';
 
 const COLUMNS = ['budget', 'actual', 'variance', 'used'] as const;
 const NATURES = ['income', 'expense'] as const;
@@ -67,7 +49,7 @@ export function BudgetReportPage() {
   const to = params.get('to') ?? undefined;
   const query = useBudgetReport(id, { ...(from ? { from } : {}), ...(to ? { to } : {}) });
 
-  if (query.isPending) return <Skeleton className="h-64 w-full" />;
+  if (query.isPending) return <PageSkeleton variant="figures" />;
   if (query.isError) {
     return <ApiErrorState error={query.error} onRetry={() => (from || to ? setParams({}) : void query.refetch())} what={t('budgets:report.what')} />;
   }

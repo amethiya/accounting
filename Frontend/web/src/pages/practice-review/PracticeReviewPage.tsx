@@ -176,7 +176,7 @@ export function PracticeReviewPage() {
   );
 
   return (
-    <PageContainer width="wide">
+    <PageContainer>
       <PageHeader
         title={t('review:inbox.title')}
         description={t('review:inbox.description')}

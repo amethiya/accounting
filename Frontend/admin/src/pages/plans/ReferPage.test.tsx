@@ -95,7 +95,7 @@ describe('ReferPage for platform staff', () => {
     const user = userEvent.setup();
     show('platform', ['plans.view', 'plans.approve']);
     expect((await screen.findAllByText('Bala & Co')).length).toBeGreaterThan(0);
-    expect(screen.getByText('Money off given').parentElement?.parentElement).toHaveTextContent('3,500.00');
+    expect(screen.getByText('Money off given').closest('.stat-card')).toHaveTextContent('3,500.00');
     const row = screen.getAllByText('Chitra Foods')[0]!.closest('tr');
     if (row) expect(within(row).queryByRole('button', { name: 'Decline' })).not.toBeInTheDocument();
 

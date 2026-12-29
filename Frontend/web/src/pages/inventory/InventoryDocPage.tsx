@@ -26,21 +26,7 @@ import { enumLabel, translateApiError, useInventoryTranslation, useReviewTransla
 import { formatDate, formatDateTime } from '../../shared/lib/dates.js';
 import { formatRate } from '../../shared/lib/money.js';
 import { usePageCrumb } from '../../shared/lib/page-crumb.js';
-import {
-  Alert,
-  ApiErrorState,
-  Button,
-  Can,
-  DescriptionList,
-  FadeIn,
-  LotList,
-  PageHeader,
-  SectionCard,
-  Skeleton,
-  StatusChip,
-  toast,
-  useMediaQuery,
-} from '../../shared/ui/index.js';
+import { Alert, ApiErrorState, Button, Can, CardSkeleton, DescriptionList, LotList, PageHeader, SectionCard, Skeleton, StatusChip, toast, useMediaQuery } from '../../shared/ui/index.js';
 import { ReviewActions } from '../../widgets/review-panel/index.js';
 import { StockAdjustmentEntry } from '../../widgets/stock-adjustment-entry/index.js';
 import { StockTransferEntry } from '../../widgets/stock-transfer-entry/index.js';
@@ -125,9 +111,8 @@ function ViewDoc({ kind, id }: { kind: InventoryDocKind; id: string }) {
     return (
       <div className="flex flex-col gap-3" aria-busy="true">
         <Skeleton className="h-6 w-32" />
-        <Skeleton className="h-10 w-80" />
-        <Skeleton className="h-40 w-full" />
-        <Skeleton className="h-48 w-full" />
+        <CardSkeleton className="h-40" />
+        <CardSkeleton className="h-48" />
       </div>
     );
   }
@@ -194,7 +179,7 @@ function ViewDoc({ kind, id }: { kind: InventoryDocKind; id: string }) {
   };
 
   return (
-    <FadeIn className="flex flex-col gap-4">
+    <div className="flex flex-col gap-4">
       <Link to={inventoryDocBase(kind)} state={{ changedId: arrival.changedId ?? id }} className={`${BACK_CLASS} max-md:hidden`}>
         <ArrowLeft aria-hidden="true" className="h-4 w-4" />
         {t(`inventory:docs.back.${kind}`)}
@@ -243,7 +228,7 @@ function ViewDoc({ kind, id }: { kind: InventoryDocKind; id: string }) {
         </div>
         {reviewItem ? <InventoryDocReviewPanel status={reviewItem} /> : null}
       </div>
-    </FadeIn>
+    </div>
   );
 }
 
@@ -411,38 +396,38 @@ function Details({ kind, doc }: { kind: InventoryDocKind; doc: Detail }) {
       <SectionCard title={t('inventory:docs.view.items.title')} bodyClassName="overflow-x-auto p-0">
         <table className={`${TABLE} ${adjustment ? 'min-w-[44rem]' : 'min-w-[30rem]'}`}>
           <caption className="sr-only">{t('inventory:docs.view.lines.caption')}</caption>
-          <thead className="bg-header text-xs font-semibold text-header-foreground">
+          <thead className="bg-primary-subtle text-sm font-bold text-primary">
             <tr>
-              <th scope="col" className="w-10 px-3 py-2 text-center font-medium">
+              <th scope="col" className="w-10 px-3 py-2 text-center font-bold">
                 {t('inventory:docs.entry.grid.number')}
               </th>
-              <th scope="col" className="px-3 py-2 text-left font-medium">
+              <th scope="col" className="px-3 py-2 text-left font-bold">
                 {t('inventory:docs.entry.grid.item')}
               </th>
               {adjustment ? (
                 <>
-                  <th scope="col" className="px-3 py-2 text-left font-medium">
+                  <th scope="col" className="px-3 py-2 text-left font-bold">
                     {t('inventory:docs.entry.grid.godown')}
                   </th>
-                  <th scope="col" className="px-3 py-2 text-left font-medium">
+                  <th scope="col" className="px-3 py-2 text-left font-bold">
                     {t('inventory:docs.entry.grid.direction')}
                   </th>
                 </>
               ) : null}
-              <th scope="col" className="px-3 py-2 text-right font-medium">
+              <th scope="col" className="px-3 py-2 text-right font-bold">
                 {t('inventory:docs.entry.grid.quantity')}
               </th>
               {showCost ? (
-                <th scope="col" className="px-3 py-2 text-right font-medium">
+                <th scope="col" className="px-3 py-2 text-right font-bold">
                   {t('inventory:docs.entry.grid.unitCost')}
                 </th>
               ) : null}
               {adjustment ? (
-                <th scope="col" className="px-3 py-2 text-left font-medium">
+                <th scope="col" className="px-3 py-2 text-left font-bold">
                   {t('inventory:docs.entry.grid.reason')}
                 </th>
               ) : null}
-              <th scope="col" className="px-3 py-2 text-left font-medium">
+              <th scope="col" className="px-3 py-2 text-left font-bold">
                 {t('inventory:docs.entry.grid.narration')}
               </th>
             </tr>

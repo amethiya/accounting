@@ -11,7 +11,7 @@ import { useModuleMutation, useModuleQuery } from '../../shared/hooks/useModuleD
 import { useManufacturingTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
 import { formatMoney, formatQuantity } from '../../shared/lib/money.js';
-import { ApiErrorState, BackLink, Button, Can, DescriptionList, Drawer, PlainTable, ReasonAction, SectionCard, Skeleton, StatCard, StatusChip, col, toast } from '../../shared/ui/index.js';
+import { ApiErrorState, BackLink, Button, Can, DescriptionList, Drawer, PageSkeleton, PlainTable, ReasonAction, SectionCard, StatCard, StatusChip, col, toast } from '../../shared/ui/index.js';
 
 type Panel = 'edit' | 'issue' | 'return' | 'finish';
 
@@ -30,7 +30,7 @@ export function WorkOrderPage() {
 
   if (query.isError) return <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('manufacturing:tab.orders')} />;
   const w = query.data;
-  if (!w) return <Skeleton className="h-64 w-full" />;
+  if (!w) return <PageSkeleton variant="detail" />;
   const open = w.status === 'planned' || w.status === 'in_progress';
   const drawer = (name: Panel) => ({ open: panel === name, onOpenChange: (o: boolean) => (o ? undefined : close()) });
   const drawers = { edit: drawer('edit'), issue: drawer('issue'), return: drawer('return'), finish: drawer('finish') };

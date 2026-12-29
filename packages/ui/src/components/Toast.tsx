@@ -89,8 +89,8 @@ export function ToastProvider({ children, duration = 5000 }: ToastProviderProps)
       <ToastPrimitive.Viewport
         label={text.toast.region({ hotkey: TOAST_HOTKEY })}
         className={cn(
-          'fixed inset-x-0 bottom-0 z-[100] flex w-full flex-col gap-2 p-4 sm:inset-x-auto',
-          'md:bottom-4 md:right-4 md:w-96',
+          // Top right, just under the top bar. The empty region lets clicks through to the page behind it.
+          'pointer-events-none fixed right-0 top-14 z-[100] flex w-full flex-col gap-2 p-4 sm:w-96',
           'outline-none',
         )}
       />

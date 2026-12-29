@@ -8,7 +8,7 @@ import { UserGuidesTab } from './UserGuidesTab.js';
 import { useReferenceRegistry } from '../../features/feature-search/index.js';
 import { useAppTranslation } from '../../shared/i18n/index.js';
 import { requestFeatureSearch } from '../../shared/lib/feature-search-bus.js';
-import { Button, Card, EmptyState, PageHeader, Skeleton, TabNav, TabNavItem } from '../../shared/ui/index.js';
+import { Button, Card, CardSkeleton, EmptyState, PageHeader, TabNav, TabNavItem } from '../../shared/ui/index.js';
 
 const TABS = ['admin', 'user', 'coverage'] as const;
 type TabId = (typeof TABS)[number];
@@ -65,7 +65,7 @@ function DirectoryBody({ onRetry }: { onRetry: () => void }) {
     body = (
       <div role="status" aria-label={t('directory.loading')} className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
         {Array.from({ length: 6 }, (_, i) => (
-          <Skeleton key={i} className="h-32 w-full" />
+          <CardSkeleton key={i} className="h-32" />
         ))}
       </div>
     );

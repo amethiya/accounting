@@ -7,6 +7,9 @@ export interface PageHeaderDefaults {
   icon?: LucideIcon | undefined;
   /** "Sales > Invoices", drawn above the first header on the page. It replaces a page's own back link. */
   path?: ReactNode;
+  /** The page's name and explanation, when they are known before the page itself has loaded. */
+  title?: string | undefined;
+  description?: string | undefined;
 }
 
 /** What the app shell knows about the page on screen, so every `PageHeader` matches without touching the pages. */

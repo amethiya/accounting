@@ -5,7 +5,7 @@ import { TaskDue, TaskPriorityChip, TaskProgress, taskPeriodLabel, useTasks } fr
 import { TaskQuickActions } from '../../features/manage-firm-task/index.js';
 import type { TaskListParams } from '../../shared/api/practice-tasks.js';
 import { useTasksTranslation } from '../../shared/i18n/index.js';
-import { ApiErrorState, Badge, Button, Skeleton } from '../../shared/ui/index.js';
+import { ApiErrorState, Badge, Button, CardSkeleton } from '../../shared/ui/index.js';
 
 export type TaskFilters = Pick<TaskListParams, 'companyId' | 'assignee' | 'due' | 'priority' | 'search'>;
 
@@ -32,8 +32,8 @@ function TaskColumn({ status, filters, onOpen }: { status: TaskStatus; filters: 
       </header>
       {list.isLoading ? (
         <div className="flex flex-col gap-3" aria-busy="true">
-          <Skeleton className="h-24 w-full" />
-          <Skeleton className="h-24 w-full" />
+          <CardSkeleton className="h-24" />
+          <CardSkeleton className="h-24" />
         </div>
       ) : list.error ? (
         <ApiErrorState error={list.error} onRetry={() => void list.refetch()} what={t('tasks:what.tasks')} />

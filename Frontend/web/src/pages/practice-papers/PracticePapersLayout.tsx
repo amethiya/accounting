@@ -21,7 +21,7 @@ export function PracticePapersLayout() {
     );
   }
   return (
-    <PageContainer width="wide">
+    <PageContainer>
       <PageHeader
         icon={Inbox}
         title={page.title}

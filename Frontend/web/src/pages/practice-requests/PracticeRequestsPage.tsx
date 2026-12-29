@@ -283,7 +283,7 @@ export function PracticeRequestsPage() {
     });
 
   return (
-    <PageContainer width="wide">
+    <PageContainer>
       <PageHeader
         title={t('requests:practice.title')}
         description={t('requests:practice.description')}

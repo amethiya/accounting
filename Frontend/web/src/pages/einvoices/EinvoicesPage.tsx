@@ -15,7 +15,7 @@ import { translateApiError, useGstTranslation } from '../../shared/i18n/index.js
 import { addDaysIso, formatDate, isIsoDate, todayIso } from '../../shared/lib/dates.js';
 import { saveBlob } from '../../shared/lib/download.js';
 import { formatMoney } from '../../shared/lib/money.js';
-import { Alert, ApiErrorState, Button, PageHeader, RecordTable, SegmentedControl, Skeleton, StatusChip, col, toast } from '../../shared/ui/index.js';
+import { Alert, ApiErrorState, Button, PageHeader, RecordTable, SegmentedControl, StatusChip, TableSkeleton, col, toast } from '../../shared/ui/index.js';
 
 const TONE = { needed: 'warning', done: 'success', cancelled: 'neutral', not_needed: 'neutral' } as const;
 const VIEWS = ['sales_invoice', 'credit_note', 'setup'] as const;
@@ -132,7 +132,7 @@ export function EinvoicesPage() {
         setup.data ? (
           <EinvoiceSetupPanel setup={setup.data} />
         ) : setup.isLoading ? (
-          <Skeleton className="h-64" />
+          <TableSkeleton />
         ) : null
       ) : (
         <>

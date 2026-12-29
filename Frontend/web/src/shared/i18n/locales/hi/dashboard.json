@@ -298,37 +298,39 @@
       "unknown": "तुलना के लिए पहले का आँकड़ा नहीं"
     },
     "kpi": {
+      "parts": {
+        "gross": "कुल",
+        "returns": "वापसी",
+        "overdue": "अतिदेय",
+        "notDue": "देय नहीं",
+        "bank": "बैंक",
+        "cash": "नकद",
+        "thisPeriod": "यह अवधि",
+        "previousPeriod": "पिछली अवधि"
+      },
       "sales": {
         "label": "बिक्री",
-        "secondary": "कुल {{gross}} · वापसी {{returns}}",
         "empty": "इस अवधि में कोई बिक्री दर्ज नहीं",
         "create": "इनवॉइस बनाएँ"
       },
       "purchases": {
         "label": "खरीद",
-        "secondary": "कुल {{gross}} · वापसी {{returns}}",
         "empty": "इस अवधि में कोई खरीद दर्ज नहीं"
       },
       "expenses": {
         "label": "खर्च",
-        "secondary": "पिछली अवधि {{previous}}",
         "empty": "इस अवधि में कोई खर्च दर्ज नहीं"
       },
       "cashBank": {
         "label": "नकद और बैंक",
-        "secondary": "नकद {{cash}} · बैंक {{bank}}",
         "empty": "अभी कोई नकद या बैंक शेष नहीं"
       },
       "receivables": {
         "label": "प्राप्य",
-        "secondary_one": "अतिदेय {{overdue}} · {{count}} पक्ष",
-        "secondary_other": "अतिदेय {{overdue}} · {{count}} पक्ष",
         "empty": "ग्राहकों पर कुछ बकाया नहीं"
       },
       "payables": {
         "label": "देय",
-        "secondary_one": "अतिदेय {{overdue}} · {{count}} पक्ष",
-        "secondary_other": "अतिदेय {{overdue}} · {{count}} पक्ष",
         "empty": "आपूर्तिकर्ताओं का कुछ बकाया नहीं"
       }
     },

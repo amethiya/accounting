@@ -30,7 +30,7 @@ import { enumLabel, stateName, translateApiError, useExpensesTranslation } from 
 import { formatDate, formatDateTime } from '../../shared/lib/dates.js';
 import { formatMoney, formatPercent, sumMoney } from '../../shared/lib/money.js';
 import { usePageCrumb } from '../../shared/lib/page-crumb.js';
-import { Alert, ApiErrorState, Button, Can, Card, DescriptionList, FadeIn, PageHeader, Skeleton, toast, useMediaQuery } from '../../shared/ui/index.js';
+import { Alert, ApiErrorState, Button, Can, Card, CardSkeleton, DescriptionList, PageHeader, Skeleton, toast, useMediaQuery } from '../../shared/ui/index.js';
 import { DocumentPaymentsPanel } from '../../widgets/document-payments-panel/index.js';
 import { ExpenseEntry } from '../../widgets/expense-entry/index.js';
 import type { ExpenseEntryOutcome } from '../../widgets/expense-entry/index.js';
@@ -122,9 +122,8 @@ function ViewExpense({ id }: { id: string }) {
     return (
       <div className="flex flex-col gap-3" aria-busy="true">
         <Skeleton className="h-6 w-32" />
-        <Skeleton className="h-10 w-80" />
-        <Skeleton className="h-40 w-full" />
-        <Skeleton className="h-48 w-full" />
+        <CardSkeleton className="h-40" />
+        <CardSkeleton className="h-48" />
       </div>
     );
   }
@@ -171,7 +170,7 @@ function ViewExpense({ id }: { id: string }) {
   const showPayments = doc.status === 'posted' && doc.paymentMode === 'payable';
 
   return (
-    <FadeIn className="flex flex-col gap-4">
+    <div className="flex flex-col gap-4">
       <Link to={EXPENSE_LIST_PATH} state={{ changedId: arrival.changedId ?? id }} className={`${BACK_CLASS} max-md:hidden`}>
         <ArrowLeft aria-hidden="true" className="h-4 w-4" />
         {t('expenses:view.back')}
@@ -252,7 +251,7 @@ function ViewExpense({ id }: { id: string }) {
           </div>
         ) : null}
       </div>
-    </FadeIn>
+    </div>
   );
 }
 
@@ -400,33 +399,33 @@ function Details({ doc }: { doc: ExpenseDetail }) {
       <Card className="overflow-x-auto shadow-card">
         <table className={`${TABLE} min-w-[56rem]`}>
           <caption className="sr-only">{t('expenses:view.lines.caption')}</caption>
-          <thead className="bg-header text-xs font-semibold text-header-foreground">
+          <thead className="bg-primary-subtle text-sm font-bold text-primary">
             <tr>
-              <th scope="col" className="w-10 px-3 py-2 text-center font-medium">
+              <th scope="col" className="w-10 px-3 py-2 text-center font-bold">
                 {t('expenses:entry.grid.number')}
               </th>
-              <th scope="col" className="px-3 py-2 text-left font-medium">
+              <th scope="col" className="px-3 py-2 text-left font-bold">
                 {t('expenses:entry.grid.category')}
               </th>
-              <th scope="col" className="px-3 py-2 text-right font-medium">
+              <th scope="col" className="px-3 py-2 text-right font-bold">
                 {t('expenses:entry.grid.amount')}
               </th>
-              <th scope="col" className="px-3 py-2 text-right font-medium">
+              <th scope="col" className="px-3 py-2 text-right font-bold">
                 {t('expenses:entry.grid.taxable')}
               </th>
-              <th scope="col" className="px-3 py-2 text-right font-medium">
+              <th scope="col" className="px-3 py-2 text-right font-bold">
                 {t('expenses:entry.grid.gst')}
               </th>
-              <th scope="col" className="px-3 py-2 text-right font-medium">
+              <th scope="col" className="px-3 py-2 text-right font-bold">
                 {inter ? t('expenses:totals.igst') : `${t('expenses:totals.cgst')} + ${half}`}
               </th>
-              <th scope="col" className="px-3 py-2 text-left font-medium">
+              <th scope="col" className="px-3 py-2 text-left font-bold">
                 {t('expenses:entry.grid.itc')}
               </th>
-              <th scope="col" className="px-3 py-2 text-left font-medium">
+              <th scope="col" className="px-3 py-2 text-left font-bold">
                 {t('expenses:entry.grid.rcm')}
               </th>
-              <th scope="col" className="px-3 py-2 text-right font-medium">
+              <th scope="col" className="px-3 py-2 text-right font-bold">
                 {t('expenses:entry.grid.total')}
               </th>
             </tr>

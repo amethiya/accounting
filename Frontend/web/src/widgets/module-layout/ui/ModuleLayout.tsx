@@ -8,7 +8,7 @@ import { useAllPermissions } from '../../../shared/hooks/useAllPermissions.js';
 import { usePermission } from '../../../shared/hooks/usePermission.js';
 import { useAppTranslation } from '../../../shared/i18n/index.js';
 import { usePageCopy } from '../../../shared/lib/page-copy.js';
-import { Button, EmptyState, PageHeader, Skeleton, TabNav, TabNavItem } from '../../../shared/ui/index.js';
+import { Button, EmptyState, PageHeader, TabNav, TabNavItem, TableSkeleton } from '../../../shared/ui/index.js';
 
 export interface ModuleTab {
   to: string;
@@ -49,7 +49,6 @@ export function ModuleLayout({ feature, icon, title, description, tabs, actions 
   const defaults = useDocumentDefaults();
   const canEditSettings = usePermission('settings.edit');
 
-  if (defaults.isPending) return <Skeleton className="h-24 w-full" />;
   if (defaults.data && defaults.data.features.find((f) => f.key === feature)?.enabled !== true) {
     return (
       <div className="flex flex-col gap-6">
@@ -91,7 +90,7 @@ export function ModuleLayout({ feature, icon, title, description, tabs, actions 
             }
           : {})}
       />
-      <Outlet />
+      {defaults.isPending ? <TableSkeleton /> : <Outlet />}
     </div>
   );
 }

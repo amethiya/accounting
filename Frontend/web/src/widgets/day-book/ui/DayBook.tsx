@@ -5,21 +5,7 @@ import type { DayBookParams } from '../../../shared/api/accountingReports.js';
 import { enumLabel, useAccountingTranslation } from '../../../shared/i18n/index.js';
 import { formatDate } from '../../../shared/lib/dates.js';
 import { formatMoney, isPositiveMoney } from '../../../shared/lib/money.js';
-import {
-  cn,
-  EmptyState,
-  FadeIn,
-  Pagination,
-  ReportErrorState,
-  Skeleton,
-  Table,
-  TableBody,
-  TableCell,
-  TableColumn,
-  TableFooter,
-  TableHeader,
-  TableRow,
-} from '../../../shared/ui/index.js';
+import { EmptyState, ReportErrorState, Skeleton, Table, TableBody, TableCell, TableColumn, TableFooter, TableHeader, TableRow, cn } from '../../../shared/ui/index.js';
 
 export interface DayBookProps {
   params: DayBookParams;
@@ -60,8 +46,8 @@ export function DayBook({ params, onPageChange, onPageSizeChange }: DayBookProps
   }
 
   return (
-    <FadeIn className="flex flex-col gap-3">
-      <Table maxHeight="fit" className="min-w-[40rem]">
+    <div className="flex flex-col gap-3">
+      <Table maxHeight="fit" pagination={{ page, pageSize, total, totalPages, onPageChange, onPageSizeChange }} className="min-w-[40rem]">
         <caption className="sr-only">{t('accounting:dayBook.caption')}</caption>
         <TableHeader>
           <tr>
@@ -132,14 +118,6 @@ export function DayBook({ params, onPageChange, onPageSizeChange }: DayBookProps
           </tr>
         </TableFooter>
       </Table>
-      <Pagination
-        page={page}
-        pageSize={pageSize}
-        total={total}
-        totalPages={totalPages}
-        onPageChange={onPageChange}
-        onPageSizeChange={onPageSizeChange}
-      />
-    </FadeIn>
+    </div>
   );
 }

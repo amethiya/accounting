@@ -10,7 +10,7 @@ import { useModuleMutation, useModuleQuery } from '../../shared/hooks/useModuleD
 import { translateApiError, usePayrollTranslation } from '../../shared/i18n/index.js';
 import { formatDate, formatMonth, todayIso } from '../../shared/lib/dates.js';
 import { formatMoney } from '../../shared/lib/money.js';
-import { ApiErrorState, BackLink, Button, Can, ConfirmAction, Drawer, PlainTable, ReasonAction, Form, SectionCard, Skeleton, StatCard, StatusChip, VoucherLink, col, toast } from '../../shared/ui/index.js';
+import { ApiErrorState, BackLink, Button, Can, ConfirmAction, Drawer, Form, PageSkeleton, PlainTable, ReasonAction, SectionCard, StatCard, StatusChip, VoucherLink, col, toast } from '../../shared/ui/index.js';
 
 type Due = PayrollRunDetail['dues'][number];
 
@@ -32,7 +32,7 @@ export function PayRunPage() {
 
   if (query.isError) return <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('payroll:tab.runs')} />;
   const run = query.data;
-  if (!run) return <Skeleton className="h-64 w-full" />;
+  if (!run) return <PageSkeleton variant="figures" />;
   const draft = run.status === 'draft';
 
   return (

@@ -9,25 +9,7 @@ import { useTrialBalance } from '../../../entities/voucher/index.js';
 import { useAccountingTranslation, useAppTranslation } from '../../../shared/i18n/index.js';
 import { formatDate } from '../../../shared/lib/dates.js';
 import { formatDrCr, formatMoney, isPositiveMoney } from '../../../shared/lib/money.js';
-import {
-  Alert,
-  Button,
-  EmptyState,
-  FadeIn,
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-  ReportErrorState,
-  Skeleton,
-  StatusChip,
-  Table,
-  TableBody,
-  TableCell,
-  TableColumn,
-  TableFooter,
-  TableHeader,
-  TableRow,
-} from '../../../shared/ui/index.js';
+import { Alert, Button, EmptyState, Popover, PopoverContent, PopoverTrigger, ReportErrorState, Skeleton, StatusChip, Table, TableBody, TableCell, TableColumn, TableFooter, TableHeader, TableRow } from '../../../shared/ui/index.js';
 
 type Row = TrialBalanceResponse['rows'][number];
 type Balance = Row['opening'];
@@ -99,7 +81,7 @@ export function TrialBalance({ dateFrom, dateTo, view, showZero, toggled, onTogg
   const columns = ledgerView ? 6 : 5;
 
   return (
-    <FadeIn className="flex flex-col gap-3">
+    <div className="flex flex-col gap-3">
       {!balanced ? (
         <Alert tone="danger" title={t('accounting:trialBalance.unbalanced.title')} description={t('accounting:trialBalance.unbalanced.body')} />
       ) : null}
@@ -251,7 +233,7 @@ export function TrialBalance({ dateFrom, dateTo, view, showZero, toggled, onTogg
           {closingStockLine}
         </p>
       ) : null}
-    </FadeIn>
+    </div>
   );
 }
 

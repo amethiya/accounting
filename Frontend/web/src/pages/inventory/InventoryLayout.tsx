@@ -7,7 +7,7 @@ import { useBatchesOn } from '../../features/pick-lots/index.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { useAppTranslation, useInventoryTranslation } from '../../shared/i18n/index.js';
 import { usePageCopy } from '../../shared/lib/page-copy.js';
-import { Button, Can, CanAny, EmptyState, PageHeader, Skeleton, TabNav, TabNavItem } from '../../shared/ui/index.js';
+import { Button, Can, CanAny, EmptyState, PageHeader, PageSkeleton, TabNav, TabNavItem, TableSkeleton } from '../../shared/ui/index.js';
 
 /** The same address with the New item drawer open, keeping the list's search and filters. */
 function withNewPanel(params: URLSearchParams): string {
@@ -40,10 +40,6 @@ export function InventoryLayout() {
 
   if (pathname === '/inventory' || pathname === '/inventory/') {
     return <Navigate to="/inventory/stock" replace />;
-  }
-
-  if (summary.isPending) {
-    return <Skeleton className="h-24 w-full" />;
   }
 
   if (summary.data && !summary.data.inventoryEnabled) {
@@ -90,7 +86,7 @@ export function InventoryLayout() {
   if (offLimits && switchesKnown) return <Navigate to="/inventory/stock" replace />;
 
   // A document's own page draws its own title band.
-  if (/^\/inventory\/(adjustments|transfers)\/./.test(pathname)) return <Outlet />;
+  if (/^\/inventory\/(adjustments|transfers)\/./.test(pathname)) return summary.isPending ? <PageSkeleton variant="detail" /> : <Outlet />;
 
   // One primary action per view, by tab and permission (T-4012 D1); on the list pages only, not on an entry or detail page.
   const primary =
@@ -164,7 +160,7 @@ export function InventoryLayout() {
           ))}
         </nav>
       ) : null}
-      <Outlet />
+      {summary.isPending ? <TableSkeleton /> : <Outlet />}
     </div>
   );
 }

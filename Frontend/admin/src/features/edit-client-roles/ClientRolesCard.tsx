@@ -4,7 +4,7 @@ import { useState } from 'react';
 
 import { getPartnerClientRoles, setPartnerClientRoles } from '../../shared/api/index.js';
 import { translateApiError, useAppTranslation } from '../../shared/i18n/index.js';
-import { Alert, Button, Checkbox, SectionCard, Skeleton, toast } from '../../shared/ui/index.js';
+import { Alert, Button, CardSkeleton, Checkbox, SectionCard, toast } from '../../shared/ui/index.js';
 
 const keyOf = (partnerId: string) => ['partners', 'client-roles', partnerId] as const;
 
@@ -24,7 +24,7 @@ export function ClientRolesCard({ partnerId }: { partnerId: string }) {
     },
   });
 
-  if (query.isPending) return <Skeleton className="h-40 w-full" />;
+  if (query.isPending) return <CardSkeleton className="h-40" />;
   const { roles, canEdit } = query.data ?? { roles: [], canEdit: false };
   const offered = draft ?? new Set(roles.filter((role) => role.offered).map((role) => role.id));
 

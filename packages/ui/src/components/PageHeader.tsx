@@ -1,25 +1,12 @@
 import type { LucideIcon } from 'lucide-react';
 import { useContext, useLayoutEffect, useRef, useState } from 'react';
-import type { ReactNode } from 'react';
+import type { ReactNode, RefObject } from 'react';
 
+import { Skeleton } from './Skeleton.js';
 import { cn } from '../lib/cn.js';
+import { addHeader, isEdgeHeader, waitsForHeader, watchPageFrame } from '../lib/pageFrame.js';
 import { PageHeaderDefaultsContext } from '../lib/pageHeaderDefaults.js';
 import { PageHeaderHelpContext } from '../lib/pageHeaderHelp.js';
-
-/**
- * Several headers can be mounted on one screen (a layout header above a child page header). Only
- * the last one in document order, the innermost, renders the help slot so a route shows one button,
- * and only the first draws the path.
- */
-const headerEls = new Set<HTMLElement>();
-const listeners = new Set<() => void>();
-function notifyHeaders() {
-  listeners.forEach((fn) => fn());
-}
-function isEdgeHeader(el: HTMLElement, edge: 'first' | 'last'): boolean {
-  const beyond = edge === 'first' ? Node.DOCUMENT_POSITION_PRECEDING : Node.DOCUMENT_POSITION_FOLLOWING;
-  return [...headerEls].every((other) => other === el || !(el.compareDocumentPosition(other) & beyond));
-}
 
 /** Buttons on the band take the band's colours (the doubled attribute lets a kind win over the general rule). Menus and dialogs they open are portalled out, so they keep their own. */
 const ON_BAND = [
@@ -51,7 +38,50 @@ export interface PageHeaderProps {
   icon?: LucideIcon;
 }
 
-export function PageHeader({
+/**
+ * Several headers can be mounted on one screen (a layout header above a child page header). Only the last one in
+ * document order, the innermost, renders the help slot so a route shows one button, and only the first draws the path.
+ */
+export function PageHeader(props: PageHeaderProps) {
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [innermost, setInnermost] = useState(false);
+  const [outermost, setOutermost] = useState(true);
+  useLayoutEffect(() => {
+    const el = rootRef.current;
+    if (!el) return undefined;
+    const remove = addHeader(el);
+    const unwatch = watchPageFrame(() => {
+      setInnermost(isEdgeHeader(el, 'last'));
+      setOutermost(isEdgeHeader(el, 'first'));
+    });
+    return () => {
+      unwatch();
+      remove();
+    };
+  }, []);
+  return <HeaderBand {...props} rootRef={rootRef} innermost={innermost} outermost={outermost} />;
+}
+
+/**
+ * The app shell keeps one of these above the page. While the page is still loading and has drawn no header of its own,
+ * it shows the path, the band and the title the shell already knows, so the top of the screen never jumps or goes blank.
+ */
+export function PageHeaderWhileLoading() {
+  const { title, description } = useContext(PageHeaderDefaultsContext);
+  const [shown, setShown] = useState(false);
+  useLayoutEffect(() => watchPageFrame(() => setShown(waitsForHeader())), []);
+  return shown ? <HeaderBand title={title} {...(title && description ? { description } : {})} innermost outermost /> : null;
+}
+
+interface HeaderBandProps extends Omit<PageHeaderProps, 'title'> {
+  /** None yet: a grey bar holds its place. */
+  title: string | undefined;
+  innermost: boolean;
+  outermost: boolean;
+  rootRef?: RefObject<HTMLDivElement>;
+}
+
+function HeaderBand({
   title,
   description,
   actions,
@@ -62,29 +92,13 @@ export function PageHeader({
   meta,
   tabs,
   icon,
-}: PageHeaderProps) {
+  innermost,
+  outermost,
+  rootRef,
+}: HeaderBandProps) {
   const defaults = useContext(PageHeaderDefaultsContext);
   const Icon = icon ?? defaults.icon;
   const providedHelp = useContext(PageHeaderHelpContext);
-  const rootRef = useRef<HTMLDivElement>(null);
-  const [innermost, setInnermost] = useState(false);
-  const [outermost, setOutermost] = useState(true);
-  useLayoutEffect(() => {
-    const el = rootRef.current;
-    if (!el) return undefined;
-    headerEls.add(el);
-    const update = () => {
-      setInnermost(isEdgeHeader(el, 'last'));
-      setOutermost(isEdgeHeader(el, 'first'));
-    };
-    listeners.add(update);
-    notifyHeaders();
-    return () => {
-      headerEls.delete(el);
-      listeners.delete(update);
-      notifyHeaders();
-    };
-  }, []);
   const path = defaults.path ? (outermost ? defaults.path : null) : breadcrumbs;
   const help = innermost ? providedHelp : null;
   // A lone help button sits beside the title on a phone too, instead of taking a row.
@@ -106,7 +120,14 @@ export function PageHeader({
             </span>
           ) : null}
           <div className="flex min-w-0 flex-col gap-0.5">
-            <h1 className="break-words text-xl font-semibold tracking-tight">{title}</h1>
+            {title === undefined ? (
+              <>
+                <Skeleton className="my-1 h-5 w-48 max-w-full bg-header-hover" />
+                <Skeleton className="my-0.5 h-3.5 w-72 max-w-full bg-header-hover" />
+              </>
+            ) : (
+              <h1 className="break-words text-xl font-semibold tracking-tight">{title}</h1>
+            )}
             {description ? <p className="text-sm">{description}</p> : null}
           </div>
         </div>

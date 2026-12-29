@@ -8,7 +8,7 @@ import { ApiError } from '../../shared/api/index.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { translateApiError, useAppTranslation } from '../../shared/i18n/index.js';
 import { formatBytes, formatDateTimeIst, formatRelative } from '../../shared/lib/retention-format.js';
-import { Alert, Button, ConfirmDialog, DataTable, DescriptionList, EmptyState, PageContainer, PageHeader, SectionCard, Skeleton, StatusChip, toast } from '../../shared/ui/index.js';
+import { Alert, Button, CardSkeleton, ConfirmDialog, DataTable, DescriptionList, EmptyState, PageContainer, PageHeader, SectionCard, StatusChip, toast } from '../../shared/ui/index.js';
 import type { DataTableProps } from '../../shared/ui/index.js';
 
 const KEY = ['platform', 'backups'];
@@ -106,7 +106,7 @@ export function BackupsPage() {
   if (query.isError && !data) {
     const forbidden = query.error instanceof ApiError && query.error.status === 403;
     return (
-      <PageContainer width="wide">
+      <PageContainer>
         {header}
         {forbidden ? (
           <EmptyState title={t('backups:error.noAccessTitle')} description={t('backups:error.noAccess')} />
@@ -118,12 +118,12 @@ export function BackupsPage() {
   }
   if (!data) {
     return (
-      <PageContainer width="wide">
+      <PageContainer>
         {header}
         <div role="status" aria-busy="true" className="flex flex-col gap-4">
           <span className="sr-only">{t('common:state.loading')}</span>
-          <Skeleton className="h-28 w-full" />
-          <Skeleton className="h-40 w-full" />
+          <CardSkeleton className="h-28" />
+          <CardSkeleton className="h-40" />
         </div>
       </PageContainer>
     );
@@ -137,7 +137,7 @@ export function BackupsPage() {
 
   if (!data.on) {
     return (
-      <PageContainer width="wide">
+      <PageContainer>
         {header}
         <Alert tone="warning" title={t('backups:off.title')} description={t('backups:off.body')} />
         <SectionCard title={t('backups:off.stepsTitle')}>
@@ -158,7 +158,7 @@ export function BackupsPage() {
   const stale = !data.running && !data.folderProblem && (!newest || Date.now() - new Date(newest.madeAt).getTime() > STALE_AFTER_MS);
 
   return (
-    <PageContainer width="wide">
+    <PageContainer>
       {header}
       {data.folderProblem ? <Alert tone="danger" title={t('backups:folderProblem.title')} description={t('backups:folderProblem.body')} /> : null}
       {stale ? <Alert tone="warning" title={t('backups:stale.title')} description={t('backups:stale.body')} /> : null}

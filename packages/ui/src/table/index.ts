@@ -1,5 +1,5 @@
 export { DataTable } from './DataTable.js';
-export type { DataTableProps, TableControls, TablePaginationConfig } from './DataTable.js';
+export type { DataTableProps, TableControls } from './DataTable.js';
 export { useLocalTable } from './useLocalTable.js';
 export type { LocalTable, LocalTableOptions } from './useLocalTable.js';
 

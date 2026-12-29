@@ -10,20 +10,7 @@ import { ExportItrPackButton } from '../../features/export-itr-pack/index.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { useAppTranslation } from '../../shared/i18n/index.js';
 import { formatDate, formatDateTime, todayIso } from '../../shared/lib/dates.js';
-import {
-  Alert,
-  ApiErrorState,
-  Button,
-  CardGridSkeleton,
-  EmptyState,
-  FadeIn,
-  FormField,
-  PageHeader,
-  SectionCard,
-  Select,
-  StatusChip,
-  Tooltip,
-} from '../../shared/ui/index.js';
+import { Alert, ApiErrorState, Button, CardGridSkeleton, EmptyState, FormField, PageHeader, SectionCard, Select, StatusChip, Tooltip } from '../../shared/ui/index.js';
 import { ItrPackSections } from '../../widgets/itr-pack-sections/index.js';
 
 const YEAR_PARAM = 'financialYearId';
@@ -100,7 +87,7 @@ function PackBody({ info, closedLine }: { info: ItrPackInfo; closedLine: string 
   const nothing = chosen.every((key) => key === 'cover');
 
   return (
-    <FadeIn className="flex flex-col gap-5">
+    <div className="flex flex-col gap-5">
       {info.provisional ? (
         <Alert
           tone="warning"
@@ -203,6 +190,6 @@ function PackBody({ info, closedLine }: { info: ItrPackInfo; closedLine: string 
           </ul>
         )}
       </SectionCard>
-    </FadeIn>
+    </div>
   );
 }

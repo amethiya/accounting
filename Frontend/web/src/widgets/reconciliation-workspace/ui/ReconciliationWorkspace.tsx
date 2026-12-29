@@ -49,18 +49,7 @@ import {
 import { formatDate, todayIso } from "../../../shared/lib/dates.js";
 import { formatMoney } from "../../../shared/lib/money.js";
 import { usePageCrumb } from '../../../shared/lib/page-crumb.js';
-import {
-  Alert,
-  Button,
-  Can,
-  EmptyState,
-  Input,
-  PageHeader,
-  SearchInput,
-  SegmentedControl,
-  Skeleton,
-  toast,
-} from "../../../shared/ui/index.js";
+import { Alert, Button, Can, CardSkeleton, EmptyState, Input, PageHeader, SearchInput, SegmentedControl, Skeleton, toast } from "../../../shared/ui/index.js";
 
 export interface ReconciliationWorkspaceProps {
   bankAccountId: string;
@@ -294,8 +283,8 @@ export function ReconciliationWorkspace({
     return (
       <div className="flex flex-col gap-4" aria-busy="true">
         <Skeleton className="h-10 w-1/2" />
-        <Skeleton className="h-64 w-full" />
-        <Skeleton className="h-64 w-full" />
+        <CardSkeleton className="h-64" />
+        <CardSkeleton className="h-64" />
       </div>
     );
   if (query.error || !data)

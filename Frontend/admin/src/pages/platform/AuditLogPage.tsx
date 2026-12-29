@@ -99,7 +99,7 @@ export function AuditLogPage() {
   if (list.isError && !list.data) {
     const forbidden = list.error instanceof ApiError && list.error.status === 403;
     return (
-      <PageContainer width="wide">
+      <PageContainer>
         {header}
         {forbidden ? (
           <EmptyState icon={<ScrollText className="h-8 w-8" />} title={t('noAccessTitle')} description={t('noAccess')} />
@@ -132,7 +132,7 @@ export function AuditLogPage() {
   );
 
   return (
-    <PageContainer width="wide">
+    <PageContainer>
       {header}
 
       <AuditTable

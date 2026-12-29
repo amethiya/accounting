@@ -73,7 +73,7 @@ function CompanyHome() {
   const canViewCompany = usePermission('company.view');
   const portal = useSessionStore((state) => hasPortalLook((key) => state.permissions.includes(key)));
   const home = useClientHomeQuery({ enabled: canViewCompany });
-  if (canViewCompany && home.isLoading) return <PageSkeleton variant="detail" />;
+  if (canViewCompany && home.isLoading) return <PageSkeleton variant="figures" />;
   const data = home.data;
   if (data && data.context.viewerSide === 'client' && data.context.managingFirm !== null) return portal ? <PortalHome home={data} /> : <ClientHome home={data} />;
   const openRequests = data && data.context.viewerSide === 'practice' && data.requests ? data.requests.counts.waitingOnOther : null;
@@ -96,7 +96,7 @@ export function DashboardPage() {
   if (mode === 'company') return <CompanyHome />;
   if (mode === 'practice') {
     return (
-      <Suspense fallback={<PageSkeleton variant="detail" />}>
+      <Suspense fallback={<PageSkeleton variant="figures" />}>
         <PracticeHome />
       </Suspense>
     );

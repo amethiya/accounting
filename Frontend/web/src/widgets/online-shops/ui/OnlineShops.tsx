@@ -8,7 +8,7 @@ import { usePermission } from '../../../shared/hooks/usePermission.js';
 import { htmlLang, useBookImportTranslation } from '../../../shared/i18n/index.js';
 import { formatDate, formatMonth } from '../../../shared/lib/dates.js';
 import { formatMoney } from '../../../shared/lib/money.js';
-import { ApiErrorState, EmptyState, SectionCard, Skeleton, Table, TableBody, TableCell, TableColumn, TableHeader, TableRow } from '../../../shared/ui/index.js';
+import { ApiErrorState, CardSkeleton, EmptyState, SectionCard, Table, TableBody, TableCell, TableColumn, TableHeader, TableRow } from '../../../shared/ui/index.js';
 
 function Shop({ shop }: { shop: OnlineShopView }) {
   const { t, i18n } = useBookImportTranslation();
@@ -65,7 +65,7 @@ export function OnlineShops() {
   return (
     <SectionCard title={t('bookImport:shops.title')} description={t('bookImport:shops.description')}>
       {query.isPending ? (
-        <Skeleton className="h-24 w-full" />
+        <CardSkeleton className="h-24" />
       ) : query.isError ? (
         <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('bookImport:shops.what')} />
       ) : query.data.items.length === 0 ? (

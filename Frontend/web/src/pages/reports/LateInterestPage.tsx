@@ -16,7 +16,7 @@ import { useModuleMutation, useModuleQuery } from '../../shared/hooks/useModuleD
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { translateApiError, useAppTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
-import { ApiErrorState, Button, Can, ConfirmDialog, Drawer, EmptyState, FadeIn, Form, Label, PlainTable, SectionCard, SegmentedControl, col, toast } from '../../shared/ui/index.js';
+import { ApiErrorState, Button, Can, ConfirmDialog, Drawer, EmptyState, Form, Label, PlainTable, SectionCard, SegmentedControl, col, toast } from '../../shared/ui/index.js';
 import { RegisterPartyFilter } from '../../widgets/register-table/index.js';
 import { ReportTable } from '../../widgets/report-viewer/index.js';
 import type { ReportTableColumn, ReportTableRow } from '../../widgets/report-viewer/index.js';
@@ -254,7 +254,7 @@ function LateInterestBody() {
       }
     >
       {data ? (
-        <FadeIn className="flex flex-col gap-5">
+        <div className="flex flex-col gap-5">
           <p className="text-sm text-text-muted">{t('lateInterest.hint')}</p>
           {data.rows.length > 0 ? (
             <ReportTable<Line> caption={t('items.late_payment_interest.title')} columns={columns} rows={rowsOf(data, t)} />
@@ -265,7 +265,7 @@ function LateInterestBody() {
             />
           )}
           <Rates side={side} />
-        </FadeIn>
+        </div>
       ) : null}
     </RegisterFrame>
   );

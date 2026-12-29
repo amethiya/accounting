@@ -1,9 +1,9 @@
 import { PROFIT_FIGURE_KEYS } from '@books/shared';
-import { lazy, Suspense } from 'react';
-import type { ComponentType, LazyExoticComponent } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { createBrowserRouter, Navigate, Outlet, RouterProvider } from 'react-router-dom';
 
 import { companyPages } from './companyPages.js';
+import { page, preloadPages } from './lazyPage.js';
 import { RequireAnyPermission } from './RequireAnyPermission.js';
 import { RequireAuth } from './RequireAuth.js';
 import { RequireMode } from './RequireMode.js';
@@ -13,6 +13,7 @@ import { DashboardPage } from '../../pages/dashboard/DashboardPage.js';
 import { LoginPage } from '../../pages/login/LoginPage.js';
 import { NotFoundPage } from '../../pages/not-found/NotFoundPage.js';
 import { ForgotPasswordPage, ResetPasswordPage } from '../../pages/reset-password/index.js';
+import { preloadNamespaces } from '../../shared/i18n/index.js';
 import { APPROVAL_PERMISSIONS, AppShell, SUBMISSION_PERMISSIONS } from '../../widgets/app-shell/index.js';
 
 /**
@@ -20,13 +21,6 @@ import { APPROVAL_PERMISSIONS, AppShell, SUBMISSION_PERMISSIONS } from '../../wi
  * per page barrel. Login, accept-invite, the app shell and the dashboard stay eager. The names are
  * unchanged, so the route objects below keep their literal shape for the registry coverage check.
  */
-/** One lazy page: `key` is the named export of the area barrel the loader returns. */
-function page<M extends Record<string, unknown>, K extends keyof M & string>(
-  load: () => Promise<M>,
-  key: K,
-): LazyExoticComponent<M[K] extends ComponentType<infer P> ? ComponentType<P> : never> {
-  return lazy(() => load().then((m) => ({ default: m[key] as never })));
-}
 const loadAccounting = () => import('../../pages/accounting/index.js');
 const loadNotifications = () => import('../../pages/notifications/index.js');
 const loadApprovals = () => import('../../pages/approvals/index.js');
@@ -469,6 +463,14 @@ const DesignShowcasePage = import.meta.env.DEV && import.meta.env.MODE !== 'prod
 
 const SharedInvoicePage = page(loadSharedInvoice, 'SharedInvoicePage');
 
+/** Signed in: fetch the words and the code of the other pages ahead of time. */
+function Preload() {
+  useEffect(() => {
+    void preloadNamespaces().then(preloadPages);
+  }, []);
+  return null;
+}
+
 const router = createBrowserRouter([
   {
     path: '/login',
@@ -498,6 +500,7 @@ const router = createBrowserRouter([
     path: '/',
     element: (
       <RequireAuth>
+        <Preload />
         <AppShell />
       </RequireAuth>
     ),

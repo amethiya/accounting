@@ -6,18 +6,7 @@ import { useMemo } from 'react';
 import { ApiError, getRetentionOverview } from '../../shared/api/index.js';
 import { translateApiError, useAppTranslation } from '../../shared/i18n/index.js';
 import { formatBytes, formatCount, formatDateTimeIst, formatRelative } from '../../shared/lib/retention-format.js';
-import {
-  Alert,
-  Button,
-  DataTable,
-  EmptyState,
-  PageContainer,
-  PageHeader,
-  SectionCard,
-  Skeleton,
-  StatCard,
-  StatusChip,
-} from '../../shared/ui/index.js';
+import { Alert, Button, CardSkeleton, DataTable, EmptyState, PageContainer, PageHeader, SectionCard, StatCard, StatusChip } from '../../shared/ui/index.js';
 import type { DataTableProps, StatusChipTone } from '../../shared/ui/index.js';
 
 /** The table's column type, taken from the shared DataTable so this app needs no direct table dependency. */
@@ -118,7 +107,7 @@ export function DataRetentionPage() {
   if (query.isError) {
     const forbidden = query.error instanceof ApiError && query.error.status === 403;
     return (
-      <PageContainer width="wide">
+      <PageContainer>
         {header}
         {forbidden ? (
           <EmptyState title={t('retention:error.noAccessTitle')} description={t('retention:error.noAccess')} />
@@ -138,13 +127,13 @@ export function DataRetentionPage() {
 
   if (!data) {
     return (
-      <PageContainer width="wide">
+      <PageContainer>
         {header}
         <div role="status" aria-busy="true" className="flex flex-col gap-4">
           <span className="sr-only">{t('common:state.loading')}</span>
-          <Skeleton className="h-28 w-full" />
-          <Skeleton className="h-40 w-full" />
-          <Skeleton className="h-40 w-full" />
+          <CardSkeleton className="h-28" />
+          <CardSkeleton className="h-40" />
+          <CardSkeleton className="h-40" />
         </div>
       </PageContainer>
     );
@@ -154,7 +143,7 @@ export function DataRetentionPage() {
   const days = data.policy.purgeAfterDays;
 
   return (
-    <PageContainer width="wide">
+    <PageContainer>
       {header}
 
       <SectionCard title={t('retention:policy.title')}>

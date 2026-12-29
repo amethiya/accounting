@@ -80,7 +80,7 @@ export function PartnerListPage() {
   );
   if (!canView) {
     return (
-      <PageContainer width="wide">
+      <PageContainer>
         {header}
         <EmptyState title={t('noAccess.title')} description={t('noAccess.description')} />
       </PageContainer>
@@ -88,7 +88,7 @@ export function PartnerListPage() {
   }
 
   return (
-    <PageContainer width="wide">
+    <PageContainer>
       {header}
       {query.data && !canOnboard ? <Alert tone="info" title={t('list.cannotAdd')} description={t('list.cannotAddHint')} /> : null}
       <DataTable<PartnerSummary>

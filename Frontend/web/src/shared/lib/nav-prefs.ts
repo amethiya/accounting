@@ -3,23 +3,21 @@
  * blocked or cleared storage (private window, disabled site data) falls back to the defaults and
  * never throws.
  */
-export const NAV_EXPANDED_KEY = 'books:nav:expanded:v1';
+export const NAV_EXPANDED_KEY = 'books:nav:expanded:v2';
 export const NAV_COLLAPSED_KEY = 'books:nav:collapsed:v1';
 
-export function readExpandedSections(): string[] {
+/** The one open menu section, or null when all are closed. */
+export function readExpandedSection(): string | null {
   try {
-    const raw = window.localStorage.getItem(NAV_EXPANDED_KEY);
-    if (!raw) return [];
-    const parsed: unknown = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed.filter((value): value is string => typeof value === 'string') : [];
+    return window.localStorage.getItem(NAV_EXPANDED_KEY) || null;
   } catch {
-    return [];
+    return null;
   }
 }
 
-export function writeExpandedSections(ids: string[]): void {
+export function writeExpandedSection(id: string | null): void {
   try {
-    window.localStorage.setItem(NAV_EXPANDED_KEY, JSON.stringify(ids));
+    window.localStorage.setItem(NAV_EXPANDED_KEY, id ?? '');
   } catch {
     // Storage unavailable: the preference simply is not remembered.
   }

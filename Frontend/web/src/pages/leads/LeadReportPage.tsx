@@ -8,7 +8,7 @@ import { useModuleQuery } from '../../shared/hooks/useModuleData.js';
 import { useLeadsTranslation } from '../../shared/i18n/index.js';
 import { isIsoDate } from '../../shared/lib/dates.js';
 import { formatMoney } from '../../shared/lib/money.js';
-import { ApiErrorState, FormField, Input, PlainTable, SectionCard, StatCard, col } from '../../shared/ui/index.js';
+import { ApiErrorState, FormField, Input, PageSkeleton, PlainTable, SectionCard, StatCard, col } from '../../shared/ui/index.js';
 
 type Group = LeadReport['total'];
 
@@ -53,6 +53,7 @@ export function LeadReportPage() {
         </FormField>
       </div>
       {query.isError ? <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('leads:tab.report')} /> : null}
+      {query.isPending ? <PageSkeleton variant="figures" /> : null}
       {r && !query.isError ? (
         <>
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">

@@ -7,7 +7,7 @@ import { useSharesTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
 import { yearOptions } from '../../shared/lib/financial-years.js';
 import { formatMoney, formatQuantity } from '../../shared/lib/money.js';
-import { Alert, ApiErrorState, DescriptionList, PlainTable, SectionCard, Select, StatusChip, col } from '../../shared/ui/index.js';
+import { Alert, ApiErrorState, CardSkeleton, DescriptionList, PlainTable, SectionCard, Select, StatusChip, col } from '../../shared/ui/index.js';
 
 const TOTALS = ['short', 'long', 'trading', 'intraday', 'dividend', 'tds', 'stt'] as const satisfies readonly (keyof ShareGains['totals'])[];
 
@@ -26,7 +26,9 @@ export function ShareGainsPage() {
         <SectionCard title={t('shares:tab.gains')} description={t('shares:gains.taxNote')}>
           <DescriptionList items={TOTALS.map((k) => ({ label: t(`shares:gains.${k}`), value: formatMoney(report.totals[k]) }))} />
         </SectionCard>
-      ) : null}
+      ) : (
+        <CardSkeleton className="h-40" />
+      )}
       {report?.rows.some((r) => r.grandfathered) ? <Alert tone="warning" title={t('shares:gains.oldNote')} /> : null}
       <PlainTable<ShareGainRow>
         tableId="shares.gains"

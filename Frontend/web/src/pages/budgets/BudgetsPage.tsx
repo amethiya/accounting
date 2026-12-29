@@ -4,20 +4,7 @@ import { Link } from 'react-router-dom';
 import { useBudgetList } from '../../entities/budget/index.js';
 import { useBudgetsTranslation } from '../../shared/i18n/index.js';
 import { formatMoney } from '../../shared/lib/money.js';
-import {
-  ApiErrorState,
-  Button,
-  Can,
-  Card,
-  EmptyState,
-  Skeleton,
-  Table,
-  TableBody,
-  TableCell,
-  TableColumn,
-  TableHeader,
-  TableRow,
-} from '../../shared/ui/index.js';
+import { ApiErrorState, Button, Can, Card, EmptyState, Table, TableBody, TableCell, TableColumn, TableHeader, TableRow, TableSkeleton } from '../../shared/ui/index.js';
 
 const LINK_CLASS = 'font-medium text-primary underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
 
@@ -25,7 +12,7 @@ const LINK_CLASS = 'font-medium text-primary underline underline-offset-2 focus-
 export function BudgetsPage() {
   const { t } = useBudgetsTranslation();
   const query = useBudgetList();
-  if (query.isPending) return <Skeleton className="h-40 w-full" />;
+  if (query.isPending) return <TableSkeleton />;
   if (query.isError) return <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('budgets:list.what')} />;
   const { budgets } = query.data;
   if (budgets.length === 0) {

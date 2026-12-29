@@ -1,7 +1,7 @@
 import { lazy, Suspense } from 'react';
 
 import { useCanViewCashBank } from './useCanViewCashBank.js';
-import { Skeleton } from '../../shared/ui/index.js';
+import { CardSkeleton } from '../../shared/ui/index.js';
 
 // The cash and bank chart pulls in the charting library (~0.5 MB), so it loads after the first paint (T-4219).
 const CashBankCard = lazy(() => import('./CashBankCard.js').then((m) => ({ default: m.CashBankCard })));
@@ -11,7 +11,7 @@ export function HomeCashBank() {
   const allowed = useCanViewCashBank();
   if (!allowed) return null;
   return (
-    <Suspense fallback={<Skeleton className="h-72 w-full" />}>
+    <Suspense fallback={<CardSkeleton className="h-72" />}>
       <CashBankCard />
     </Suspense>
   );

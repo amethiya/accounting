@@ -30,7 +30,7 @@ import { enumLabel, stateName, translateApiError, useSalesTranslation } from '..
 import { formatDate, formatDateTime } from '../../shared/lib/dates.js';
 import { formatMoney, formatPercent, formatQuantity, formatRate, sumMoney } from '../../shared/lib/money.js';
 import { usePageCrumb } from '../../shared/lib/page-crumb.js';
-import { Alert, ApiErrorState, Button, Can, DescriptionList, FreeGoods, FadeIn, LotList, MoreActions, PageContainer, PageHeader, PageSkeleton, SectionCard, toast } from '../../shared/ui/index.js';
+import { Alert, ApiErrorState, Button, Can, DescriptionList, FreeGoods, LotList, MoreActions, PageContainer, PageHeader, PageSkeleton, SectionCard, toast } from '../../shared/ui/index.js';
 import { CreditNoteEntry } from '../../widgets/credit-note-entry/index.js';
 import type { CreditNoteEntryOutcome } from '../../widgets/credit-note-entry/index.js';
 import { RecordHistoryButton } from '../../widgets/record-history/index.js';
@@ -128,7 +128,7 @@ export function SalesCreditNotePage() {
   const shownNumber = arrival.number ?? doc.number;
 
   return (
-    <FadeIn>
+    <div>
     <PageContainer>
       <Link to={CREDIT_NOTES_PATH} state={{ changedId: arrival.changedId ?? id }} className={`${BACK_CLASS} max-md:hidden`}>
         <ArrowLeft aria-hidden="true" className="h-4 w-4" />
@@ -191,7 +191,7 @@ export function SalesCreditNotePage() {
         {reviewItem ? <CreditNoteReviewPanel status={reviewItem} /> : null}
       </div>
     </PageContainer>
-    </FadeIn>
+    </div>
   );
 }
 
@@ -372,30 +372,30 @@ function Details({ doc }: { doc: SalesDocumentDetail }) {
         <div className="overflow-x-auto">
         <table className={`${TABLE} min-w-[48rem]`}>
           <caption className="sr-only">{t('sales:creditNote.lines.caption')}</caption>
-          <thead className="bg-header text-xs font-semibold text-header-foreground">
+          <thead className="bg-primary-subtle text-sm font-bold text-primary">
             <tr>
-              <th scope="col" className="w-10 px-3 py-2 text-center font-medium">
+              <th scope="col" className="w-10 px-3 py-2 text-center font-bold">
                 {t('sales:entry.grid.number')}
               </th>
-              <th scope="col" className="px-3 py-2 text-left font-medium">
+              <th scope="col" className="px-3 py-2 text-left font-bold">
                 {t('sales:entry.grid.item')}
               </th>
-              <th scope="col" className="px-3 py-2 text-right font-medium">
+              <th scope="col" className="px-3 py-2 text-right font-bold">
                 {t('sales:entry.grid.quantity')}
               </th>
-              <th scope="col" className="px-3 py-2 text-right font-medium">
+              <th scope="col" className="px-3 py-2 text-right font-bold">
                 {t('sales:entry.grid.rate')}
               </th>
-              <th scope="col" className="px-3 py-2 text-right font-medium">
+              <th scope="col" className="px-3 py-2 text-right font-bold">
                 {t('sales:entry.grid.taxable')}
               </th>
-              <th scope="col" className="px-3 py-2 text-right font-medium">
+              <th scope="col" className="px-3 py-2 text-right font-bold">
                 {t('sales:entry.grid.gst')}
               </th>
-              <th scope="col" className="px-3 py-2 text-right font-medium">
+              <th scope="col" className="px-3 py-2 text-right font-bold">
                 {inter ? t('sales:totals.igst') : `${t('sales:totals.cgst')} + ${half}`}
               </th>
-              <th scope="col" className="px-3 py-2 text-right font-medium">
+              <th scope="col" className="px-3 py-2 text-right font-bold">
                 {t('sales:entry.grid.total')}
               </th>
             </tr>

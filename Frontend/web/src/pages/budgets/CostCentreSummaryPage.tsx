@@ -7,19 +7,7 @@ import { ReportFilterBar, ReportRangePicker, useReportRange } from '../../featur
 import { useBudgetsTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
 import { formatMoney } from '../../shared/lib/money.js';
-import {
-  ApiErrorState,
-  Button,
-  EmptyState,
-  Skeleton,
-  Table,
-  TableBody,
-  TableCell,
-  TableColumn,
-  TableFooter,
-  TableHeader,
-  TableRow,
-} from '../../shared/ui/index.js';
+import { ApiErrorState, Button, EmptyState, Table, TableBody, TableCell, TableColumn, TableFooter, TableHeader, TableRow, TableSkeleton } from '../../shared/ui/index.js';
 
 const COLUMNS = ['income', 'expense', 'net'] as const;
 
@@ -40,7 +28,7 @@ export function CostCentreSummaryPage() {
         </Button>
       </ReportFilterBar>
       {query.isPending ? (
-        <Skeleton className="h-40 w-full" />
+        <TableSkeleton />
       ) : query.isError ? (
         <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('budgets:centres.what')} />
       ) : query.data.rows.some((r) => r.costCentre) ? (

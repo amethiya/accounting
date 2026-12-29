@@ -13,7 +13,7 @@ import {
 } from '../../entities/gst/index.js';
 import { ExportGstReturnMenu } from '../../features/export-gst-return/index.js';
 import { htmlLang, useGstTranslation } from '../../shared/i18n/index.js';
-import { ApiErrorState, FadeIn, PageHeader, Skeleton, TableToolbar } from '../../shared/ui/index.js';
+import { ApiErrorState, PageHeader, TableSkeleton, TableToolbar } from '../../shared/ui/index.js';
 import { Gstr1SectionTable, HsnSplitToggle, filterHsnRows } from '../../widgets/gstr1-section-table/index.js';
 import type { HsnSplitFilter } from '../../widgets/gstr1-section-table/index.js';
 
@@ -55,7 +55,7 @@ export function HsnSummaryPage() {
     return (
       <div className="flex flex-col gap-6">
         {header}
-        <Skeleton className="h-64 w-full" />
+        <TableSkeleton />
       </div>
     );
   }
@@ -78,7 +78,7 @@ export function HsnSummaryPage() {
       {notRegistered ? (
         <GstNotRegistered />
       ) : (
-        <FadeIn>
+        <div>
           <div className="flex flex-col gap-4">
             <p className="text-sm text-text-muted">
               {t('gst:hsn.info')}{' '}
@@ -101,7 +101,7 @@ export function HsnSummaryPage() {
               <Gstr1SectionTable data={data} loading={query.isPending || (query.data !== undefined && data === undefined)} periodLabel={periodLabel} hsnSplit={split} hsnPrefix={prefix} />
             )}
           </div>
-        </FadeIn>
+        </div>
       )}
     </div>
   );

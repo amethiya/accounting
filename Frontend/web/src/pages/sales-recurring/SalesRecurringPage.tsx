@@ -31,7 +31,7 @@ import { i18n, translateApiError, useFieldErrorText, useSalesTranslation } from 
 import { formatDate, formatDateTime } from '../../shared/lib/dates.js';
 import { formatMoney } from '../../shared/lib/money.js';
 import { usePageCrumb } from '../../shared/lib/page-crumb.js';
-import { Alert, ApiErrorState, Button, FadeIn, FormActions, FormSection, Input, PageContainer, PageHeader, PageSkeleton, SectionCard, toast } from '../../shared/ui/index.js';
+import { Alert, ApiErrorState, Button, FormActions, FormSection, Input, PageContainer, PageHeader, PageSkeleton, SectionCard, toast } from '../../shared/ui/index.js';
 import { RecurringScheduleForm } from '../../widgets/recurring-schedule-form/index.js';
 import { SalesDocumentEntry } from '../../widgets/sales-document-entry/index.js';
 
@@ -105,7 +105,7 @@ function ViewProfile({ id }: { id: string }) {
   }
 
   return (
-    <FadeIn>
+    <div>
     <PageContainer>
       <BackLink />
       <PageHeader
@@ -148,7 +148,7 @@ function ViewProfile({ id }: { id: string }) {
       <ProfileForm key={`${profile.id}-${profile.version}`} profile={profile} onSaved={() => void query.refetch()} />
       <RecentInvoices profile={profile} />
     </PageContainer>
-    </FadeIn>
+    </div>
   );
 }
 

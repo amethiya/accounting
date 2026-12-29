@@ -9,7 +9,7 @@ import { useModuleMutation, useModuleQuery } from '../../shared/hooks/useModuleD
 import { translateApiError, useMarketYardTranslation } from '../../shared/i18n/index.js';
 import { formatDate, isIsoDate, todayIso } from '../../shared/lib/dates.js';
 import { formatMoney, formatQuantity, formatRate, isPositiveMoney } from '../../shared/lib/money.js';
-import { Alert, ApiErrorState, BackLink, Button, Checkbox, DescriptionList, FormField, Input, PlainTable, QuantityField, SectionCard, Skeleton, col, toast } from '../../shared/ui/index.js';
+import { Alert, ApiErrorState, BackLink, Button, Checkbox, DescriptionList, FormField, Input, PageSkeleton, PlainTable, QuantityField, SectionCard, col, toast } from '../../shared/ui/index.js';
 
 /** The figures of a bill: goods, each charge, and what is paid or received. */
 export function BillFigures({ side, bill }: { side: YardSide; bill: Pick<YardBillPreview, 'goods' | 'charges' | 'chargesTotal' | 'total'> }) {
@@ -54,7 +54,7 @@ export function YardMakeBillPage() {
 
   const failed = sales.error ?? charges.error;
   if (failed) return <ApiErrorState error={failed} onRetry={() => void Promise.all([sales.refetch(), charges.refetch()])} what={t('marketYard:toBill.what')} />;
-  if (sales.isLoading || charges.isLoading) return <Skeleton className="h-64 w-full" />;
+  if (sales.isLoading || charges.isLoading) return <PageSkeleton variant="form" />;
   const party = rows[0]?.[side].name ?? '';
   const other = side === 'buyer' ? 'seller' : 'buyer';
   const toggle = (set: ReadonlySet<string>, id: string) => {

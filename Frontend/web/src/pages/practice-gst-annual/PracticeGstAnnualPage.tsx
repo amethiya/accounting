@@ -162,7 +162,7 @@ export function PracticeGstAnnualPage() {
   ];
 
   return (
-    <PageContainer width="wide">
+    <PageContainer>
       <PageHeader title={t('gst:annual.title')} description={t('gst:annual.description')} icon={BadgeIndianRupee} />
 
       {query.isError && !data ? (

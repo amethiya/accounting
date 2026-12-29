@@ -89,7 +89,7 @@ export function AllocationGrid({
     >
       <div
         role="row"
-        className={`hidden gap-2 rounded-t-md bg-header px-3 py-2 text-sm font-semibold text-header-foreground ${wide("xl:grid")} ${wide(COLUMNS)}`}
+        className={`hidden gap-2 rounded-t-md bg-primary-subtle px-3 py-2 text-sm font-bold text-primary ${wide("xl:grid")} ${wide(COLUMNS)}`}
       >
         <span role="columnheader">{t("banking:allocation.col.document")}</span>
         <span role="columnheader">{t("banking:allocation.col.date")}</span>

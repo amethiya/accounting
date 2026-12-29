@@ -185,7 +185,7 @@ export function ApprovalsPage() {
   );
 
   return (
-    <PageContainer width="wide">
+    <PageContainer>
       <PageHeader
         title={t('review:approvals.title')}
         description={t('review:approvals.description')}

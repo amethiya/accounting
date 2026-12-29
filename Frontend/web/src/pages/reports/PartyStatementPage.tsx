@@ -11,7 +11,7 @@ import { ReportFilterBar, ReportPeriodMeta, ReportRangePicker } from '../../feat
 import { PrintReportButton } from '../../features/print-report/index.js';
 import { useAccountingTranslation, useAppTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
-import { Alert, Checkbox, EmptyState, PageHeader, FadeIn, Label, Pagination, Skeleton } from '../../shared/ui/index.js';
+import { Alert, Checkbox, EmptyState, Label, PageHeader, Skeleton } from '../../shared/ui/index.js';
 import { ReportViewer } from '../../widgets/report-viewer/index.js';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -130,7 +130,7 @@ function PartyStatementBody() {
       {rangeProblem ? (
         <Alert tone="warning" title={rangeProblem} />
       ) : data ? (
-        <FadeIn className="flex flex-col gap-5" data-testid="party-statement">
+        <div className="flex flex-col gap-5" data-testid="party-statement">
           <section
             aria-label={t('partyStatement.confirmation.label')}
             className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-surface px-4 py-3"
@@ -148,22 +148,23 @@ function PartyStatementBody() {
           </section>
           <PartyBlock party={data.party} />
           <div className="flex flex-col gap-3">
-            <StatementEntries data={data} />
+            <StatementEntries
+              data={data}
+              pagination={{
+                page: data.page,
+                pageSize: data.pageSize,
+                total: data.total,
+                totalPages: data.totalPages,
+                onPageChange: (p) => url.update((next) => (p <= 1 ? next.delete('page') : next.set('page', String(p))), false),
+                onPageSizeChange: (size) => url.update((next) => next.set('pageSize', String(size))),
+              }}
+            />
             {data.data.length === 0 && data.total === 0 ? (
               <EmptyState title={t('partyStatement.empty.title')} description={t('partyStatement.empty.body')} />
-            ) : (
-              <Pagination
-                page={data.page}
-                pageSize={data.pageSize}
-                total={data.total}
-                totalPages={data.totalPages}
-                onPageChange={(p) => url.update((next) => (p <= 1 ? next.delete('page') : next.set('page', String(p))), false)}
-                onPageSizeChange={(size) => url.update((next) => next.set('pageSize', String(size)))}
-              />
-            )}
+            ) : null}
           </div>
           {data.openItems?.map((block) => <OpenItemsBlock key={block.side} block={block} asOf={range.dateTo} />)}
-        </FadeIn>
+        </div>
       ) : null}
     </ReportViewer>
   );

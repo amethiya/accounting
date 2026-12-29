@@ -5,7 +5,7 @@ import { ReferralPanel, useReferral } from '../../entities/referral/index.js';
 import { applyReferralCode } from '../../shared/api/billing.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { useAppTranslation } from '../../shared/i18n/index.js';
-import { ApiErrorState, EmptyState, PageHeader, Skeleton } from '../../shared/ui/index.js';
+import { ApiErrorState, CardSkeleton, EmptyState, PageHeader } from '../../shared/ui/index.js';
 
 /** Settings, Refer and earn: this company's code, its money off, and who joined with the code. */
 export function SettingsReferPage() {
@@ -25,8 +25,8 @@ export function SettingsReferPage() {
         <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('referral:load')} />
       ) : (
         <div className="flex flex-col gap-3" aria-busy="true">
-          <Skeleton className="h-40 w-full" />
-          <Skeleton className="h-28 w-full" />
+          <CardSkeleton className="h-40" />
+          <CardSkeleton className="h-28" />
         </div>
       )}
     </div>

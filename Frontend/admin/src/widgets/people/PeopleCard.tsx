@@ -9,7 +9,7 @@ import { deactivateMember, reactivateMember, resendInvitation, revokeInvitation 
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { translateApiError, useAppTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
-import { Alert, Button, ConfirmDialog, SectionCard, Skeleton, StatusChip, toast } from '../../shared/ui/index.js';
+import { Alert, Button, CardSkeleton, ConfirmDialog, SectionCard, StatusChip, toast } from '../../shared/ui/index.js';
 
 type Confirming = { kind: 'deactivate'; member: Member } | { kind: 'revoke'; invitation: Invitation };
 
@@ -80,7 +80,7 @@ export function PeopleCard({ team, title, description, removeBody, ownRolesLocke
         : {})}
     >
       {loadError ? <Alert tone="danger" title={translateApiError(loadError)} /> : null}
-      {members.isPending || invitations.isPending ? <Skeleton className="h-20 w-full" /> : null}
+      {members.isPending || invitations.isPending ? <CardSkeleton className="h-20" /> : null}
       {members.data?.length === 0 && invitations.data?.length === 0 ? <p className="text-sm text-text-muted">{t('people:empty')}</p> : null}
       <ul className="flex flex-col divide-y divide-border">
         {(members.data ?? []).map((member) => {

@@ -9,23 +9,7 @@ import type { BookImportT } from '../../../shared/i18n/index.js';
 import { formatDate, isIsoDate } from '../../../shared/lib/dates.js';
 import { formatCount } from '../../../shared/lib/format-count.js';
 import { formatDrCr, formatMoney, formatPercent, formatQuantity } from '../../../shared/lib/money.js';
-import {
-  ApiErrorState,
-  cn,
-  EmptyState,
-  Pagination,
-  SearchInput,
-  SectionCard,
-  SegmentedControl,
-  Skeleton,
-  StatusChip,
-  Table,
-  TableBody,
-  TableCell,
-  TableColumn,
-  TableHeader,
-  TableRow,
-} from '../../../shared/ui/index.js';
+import { ApiErrorState, EmptyState, Pagination, SearchInput, SectionCard, SegmentedControl, StatusChip, Table, TableBody, TableCell, TableColumn, TableHeader, TableRow, TableSkeleton, cn } from '../../../shared/ui/index.js';
 
 const SHOW = ['all', 'errors', 'warnings'] as const;
 type Show = (typeof SHOW)[number];
@@ -187,7 +171,7 @@ export function BookImportRows({ view }: { view: BookImportView }) {
         />
       </div>
       {query.isPending ? (
-        <Skeleton className="h-40 w-full" />
+        <TableSkeleton />
       ) : query.isError ? (
         <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('bookImport:rows.what')} />
       ) : rows.length === 0 ? (

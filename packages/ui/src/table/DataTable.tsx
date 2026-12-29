@@ -4,12 +4,13 @@ import { useMemo } from 'react';
 import type { ReactNode } from 'react';
 
 import { Pagination } from './Pagination.js';
-import type { PaginationProps } from './Pagination.js';
+import type { TablePaginationConfig } from './Pagination.js';
 import type { SortState } from './sorting.js';
 import { TableCards, TableLoadingCards } from './TableCards.js';
 import type { TableTotals } from './TableCards.js';
 import { TableColumnChooser } from './TableColumnChooser.js';
 import { TableGrid } from './TableGrid.js';
+import { hasPages } from './tablePages.js';
 import { tableSelection } from './tableSelection.js';
 import type { DataTableSelection } from './tableSelection.js';
 import { TableToolbar } from './TableToolbar.js';
@@ -20,11 +21,6 @@ import { useColumnPrefs } from '../lib/columnPrefs.js';
 import type { Density } from '../lib/density.js';
 import { BREAKPOINTS, useMediaQuery } from '../lib/useMediaQuery.js';
 import { useUiText } from '../text/useUiText.js';
-
-export interface TablePaginationConfig extends Omit<PaginationProps, 'className'> {
-  /** Default true. */
-  enabled?: boolean | undefined;
-}
 
 export interface DataTableProps<T> {
   /** One entry per column: its title, how to draw a value, and `meta` (what it holds, sorting, its place on a phone). */
@@ -55,7 +51,7 @@ export interface DataTableProps<T> {
   /** Adds the Columns menu. Needs `tableId`. */
   columnChooser?: boolean;
 
-  // Below the table.
+  // At the foot of the table, inside its card.
   pagination?: TablePaginationConfig | undefined;
 
   sort?: SortState | null;
@@ -84,7 +80,7 @@ export type TableControls = Pick<
 >;
 
 /**
- * The one table of both portals: toolbar on top, rows in the middle, pages below, each switched on by its
+ * The one table of both portals: toolbar on top, rows in the middle, pages at the foot of the same card, each switched on by its
  * setting. The page fetches the rows and holds the state; `useLocalTable` does both for a short list. How to use
  * it, with examples: `packages/ui/src/table/README.md`.
  */
@@ -153,7 +149,6 @@ export function DataTable<T>({
   };
 
   const chooser = columnChooser && tableId ? <TableColumnChooser tableId={tableId} columns={columns} /> : null;
-  const showPages = pagination !== undefined && pagination.enabled !== false && pagination.total > 0 && !error;
 
   return (
     <div className={cn('flex flex-col gap-4', className)}>
@@ -187,6 +182,7 @@ export function DataTable<T>({
               stickyFirstColumn={stickyFirstColumn}
               maxHeight={maxHeight ?? (totals ? 'fit' : undefined)}
               density={density}
+              pagination={pagination}
             />
           ) : loading ? (
             <TableLoadingCards />
@@ -195,9 +191,11 @@ export function DataTable<T>({
           ) : (
             <TableCards {...parts} />
           )}
+          {!isDesktop && hasPages(pagination) ? (
+            <Pagination {...pagination} className="mt-3 rounded-xl border border-primary-edge bg-surface p-3" />
+          ) : null}
         </div>
       )}
-      {showPages ? <Pagination {...pagination} /> : null}
     </div>
   );
 }

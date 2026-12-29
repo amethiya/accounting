@@ -9,7 +9,7 @@ import { useInvalidatePartners } from '../../entities/partner/index.js';
 import { checkPartnerDomain, getPartnerDomain, removePartnerDomain, setPartnerDomain } from '../../shared/api/index.js';
 import { translateApiError, useAppTranslation } from '../../shared/i18n/index.js';
 import { formatDateTimeIst } from '../../shared/lib/retention-format.js';
-import { Alert, Button, ConfirmDialog, FormField, Input, SectionCard, Skeleton, StatusChip, toast } from '../../shared/ui/index.js';
+import { Alert, Button, CardSkeleton, ConfirmDialog, FormField, Input, SectionCard, StatusChip, toast } from '../../shared/ui/index.js';
 
 const keyOf = (partnerId: string) => ['partners', 'domain', partnerId] as const;
 type Domain = NonNullable<PartnerDomainView['domain']>;
@@ -113,7 +113,7 @@ export function PartnerDomainCard({ partnerId, canEdit }: { partnerId: string; c
     onSettled: () => setRemoving(false),
   });
 
-  if (query.isPending) return <Skeleton className="h-40 w-full" />;
+  if (query.isPending) return <CardSkeleton className="h-40" />;
   const failed = query.error ?? save.error ?? check.error ?? remove.error;
   const view = query.data;
   const domain = view?.domain ?? null;

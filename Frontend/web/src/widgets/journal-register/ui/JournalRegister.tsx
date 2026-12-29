@@ -5,19 +5,7 @@ import { VoucherNumber, VoucherStatusBadge, VoucherTypeBadge } from '../../../en
 import { useAppTranslation } from '../../../shared/i18n/index.js';
 import { formatDate } from '../../../shared/lib/dates.js';
 import { formatMoney, isPositiveMoney } from '../../../shared/lib/money.js';
-import {
-  cn,
-  EmptyState,
-  FadeIn,
-  Pagination,
-  Table,
-  TableBody,
-  TableCell,
-  TableColumn,
-  TableFooter,
-  TableHeader,
-  TableRow,
-} from '../../../shared/ui/index.js';
+import { EmptyState, Table, TableBody, TableCell, TableColumn, TableFooter, TableHeader, TableRow, cn } from '../../../shared/ui/index.js';
 
 const LINK_CLASS =
   'font-medium text-primary underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
@@ -44,8 +32,8 @@ export function JournalRegister({ data, dateFrom, dateTo, onPageChange, onPageSi
   }
 
   return (
-    <FadeIn className="flex flex-col gap-3" data-testid="journal-register">
-      <Table maxHeight="fit" className="min-w-[36rem]">
+    <div className="flex flex-col gap-3" data-testid="journal-register">
+      <Table maxHeight="fit" pagination={{ page: data.page, pageSize: data.pageSize, total: data.total, totalPages: data.totalPages, onPageChange, onPageSizeChange }} className="min-w-[36rem]">
         <caption className="sr-only">{t('journalRegister.caption')}</caption>
         <TableHeader>
           <tr>
@@ -115,14 +103,6 @@ export function JournalRegister({ data, dateFrom, dateTo, onPageChange, onPageSi
           </tr>
         </TableFooter>
       </Table>
-      <Pagination
-        page={data.page}
-        pageSize={data.pageSize}
-        total={data.total}
-        totalPages={data.totalPages}
-        onPageChange={onPageChange}
-        onPageSizeChange={onPageSizeChange}
-      />
-    </FadeIn>
+    </div>
   );
 }

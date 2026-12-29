@@ -5,7 +5,7 @@ import { useYearEndOverview } from '../../entities/financial-year/index.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { useYearEndTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
-import { Alert, ApiErrorState, FadeIn, PageSkeleton } from '../../shared/ui/index.js';
+import { Alert, ApiErrorState, PageSkeleton } from '../../shared/ui/index.js';
 import { YearEndHistory, YearEndSummary } from '../../widgets/year-end-summary/index.js';
 import { YearEndDone, YearEndWizard } from '../../widgets/year-end-wizard/index.js';
 
@@ -27,7 +27,7 @@ export function YearEndPage() {
   const { financialYear } = overview;
   const closed = overview.status === 'closed';
   return (
-    <FadeIn className="flex flex-col gap-5">
+    <div className="flex flex-col gap-5">
       <div className="flex flex-col gap-1">
         <Link
           to="/accounting/year-end"
@@ -53,6 +53,6 @@ export function YearEndPage() {
           <YearEndHistory history={overview.history} />
         </>
       )}
-    </FadeIn>
+    </div>
   );
 }

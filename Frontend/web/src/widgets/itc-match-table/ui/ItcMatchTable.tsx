@@ -11,6 +11,7 @@ import type { GstT } from '../../../shared/i18n/index.js';
 import { formatDate } from '../../../shared/lib/dates.js';
 import { compareMoney, formatMoney, sumMoney } from '../../../shared/lib/money.js';
 import { DataTable, EmptyState, StatusChip } from '../../../shared/ui/index.js';
+import type { TablePaginationConfig } from '../../../shared/ui/index.js';
 
 const LINK =
   'font-medium text-primary underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
@@ -20,6 +21,7 @@ export interface ItcMatchTableProps {
   loading: boolean;
   period: string;
   periodLabel: string;
+  pagination?: TablePaginationConfig | undefined;
 }
 
 const noop = () => undefined;
@@ -171,7 +173,7 @@ function columns(t: GstT, period: string): ColumnDef<ItcMatchRow, unknown>[] {
 }
 
 /** The ITC match table (T-1913 D5). Presentational: the page owns the query, paging and filters. Below md the table becomes stacked cards. */
-export function ItcMatchTable({ rows, loading, period, periodLabel }: ItcMatchTableProps) {
+export function ItcMatchTable({ rows, loading, period, periodLabel, pagination }: ItcMatchTableProps) {
   const { t } = useGstTranslation();
   return (
     <DataTable<ItcMatchRow>
@@ -182,6 +184,7 @@ export function ItcMatchTable({ rows, loading, period, periodLabel }: ItcMatchTa
       onSortChange={noop}
       getRowId={(r) => r.key}
       maxHeight="none"
+      pagination={pagination}
       emptyState={<EmptyState icon={FileSearch} variant="inline" title={t('gst:itc.empty.title', { period: periodLabel })} description={t('gst:itc.empty.description')} />}
     />
   );

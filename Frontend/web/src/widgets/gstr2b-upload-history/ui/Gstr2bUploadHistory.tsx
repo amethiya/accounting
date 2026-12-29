@@ -6,7 +6,7 @@ import { DiscardGstr2bAction } from '../../../features/discard-gstr2b-upload/ind
 import { enumLabel, useGstTranslation } from '../../../shared/i18n/index.js';
 import { formatDateTime } from '../../../shared/lib/dates.js';
 import { formatCount } from '../../../shared/lib/format-count.js';
-import { ApiErrorState, Drawer, EmptyState, Skeleton, StatusChip } from '../../../shared/ui/index.js';
+import { ApiErrorState, CardSkeleton, Drawer, EmptyState, StatusChip } from '../../../shared/ui/index.js';
 import type { StatusChipTone } from '../../../shared/ui/index.js';
 
 export interface Gstr2bUploadHistoryProps {
@@ -29,8 +29,8 @@ export function Gstr2bUploadHistory({ open, onOpenChange, period, periodLabel }:
     <Drawer open={open} onOpenChange={onOpenChange} size="lg" title={t('gst:itc.history.title')} description={t('gst:itc.history.description', { period: periodLabel })}>
       {query.isPending ? (
         <div className="flex flex-col gap-3" aria-busy="true">
-          <Skeleton className="h-24 w-full" />
-          <Skeleton className="h-24 w-full" />
+          <CardSkeleton className="h-24" />
+          <CardSkeleton className="h-24" />
         </div>
       ) : query.isError ? (
         <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('gst:itc.history.what')} />

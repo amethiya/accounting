@@ -9,7 +9,7 @@ import { usePermission } from '../../shared/hooks/usePermission.js';
 import { translateApiError, useLeadsTranslation } from '../../shared/i18n/index.js';
 import { formatDate, todayIso } from '../../shared/lib/dates.js';
 import { formatMoney } from '../../shared/lib/money.js';
-import { ApiErrorState, Card, Select, Skeleton, StatusChip, toast } from '../../shared/ui/index.js';
+import { ApiErrorState, Card, CardSkeleton, Select, StatusChip, toast } from '../../shared/ui/index.js';
 
 /** `/leads/board`: open leads in one column per stage. A card moves by dragging it, or with its Move box. */
 export function LeadBoardPage() {
@@ -20,7 +20,7 @@ export function LeadBoardPage() {
   const [dragging, setDragging] = useState<LeadView | null>(null);
 
   if (query.isError) return <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('leads:what')} />;
-  if (!query.data) return <Skeleton className="h-64 w-full" />;
+  if (!query.data) return <CardSkeleton className="h-64" />;
   const { columns } = query.data;
   const send = async (lead: LeadView, stageId: string) => {
     if (lead.stage.id === stageId) return;

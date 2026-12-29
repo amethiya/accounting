@@ -33,26 +33,7 @@ import { formatDate, formatDateTime } from '../../shared/lib/dates.js';
 import { formatMoney, isPositiveMoney, sumMoney } from '../../shared/lib/money.js';
 import { withDefined } from '../../shared/lib/optional-props.js';
 import { usePageCrumb } from '../../shared/lib/page-crumb.js';
-import {
-  Alert,
-  ApiErrorState,
-  Button,
-  Can,
-  DescriptionList,
-  FadeIn,
-  PageHeader,
-  SectionCard,
-  SegmentedControl,
-  Skeleton,
-  Table,
-  TableBody,
-  TableCell,
-  TableColumn,
-  TableFooter,
-  TableHeader,
-  TableRow,
-  useMediaQuery,
-} from '../../shared/ui/index.js';
+import { Alert, ApiErrorState, Button, Can, CardSkeleton, DescriptionList, PageHeader, SectionCard, SegmentedControl, Skeleton, Table, TableBody, TableCell, TableColumn, TableFooter, TableHeader, TableRow, useMediaQuery } from '../../shared/ui/index.js';
 import { ReviewActions } from '../../widgets/review-panel/index.js';
 import { VoucherHistory } from '../../widgets/voucher-history/index.js';
 
@@ -113,15 +94,14 @@ export function VoucherPage() {
     return (
       <div className="flex flex-col gap-3" aria-busy="true">
         <Skeleton className="h-6 w-32" />
-        <Skeleton className="h-10 w-80" />
-        <Skeleton className="h-40 w-full" />
-        <Skeleton className="h-48 w-full" />
+        <CardSkeleton className="h-40" />
+        <CardSkeleton className="h-48" />
       </div>
     );
   }
 
   return (
-    <FadeIn className="flex flex-col gap-4">
+    <div className="flex flex-col gap-4">
       <Link to="/accounting/vouchers" state={{ changedId: arrival.changedId }} className={`${BACK_CLASS} max-md:hidden`}>
         <ArrowLeft aria-hidden="true" className="h-4 w-4" />
         {t('accounting:viewer.back')}
@@ -213,7 +193,7 @@ export function VoucherPage() {
           </div>
         ) : null}
       </div>
-    </FadeIn>
+    </div>
   );
 }
 

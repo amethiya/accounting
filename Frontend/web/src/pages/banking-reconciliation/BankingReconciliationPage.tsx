@@ -10,15 +10,7 @@ import {
   translateApiError,
 } from "../../shared/i18n/index.js";
 import { formatDate } from "../../shared/lib/dates.js";
-import {
-  Alert,
-  Button,
-  Can,
-  Card,
-  EmptyState,
-  Skeleton,
-  StatusChip,
-} from "../../shared/ui/index.js";
+import { Alert, Button, Can, Card, CardSkeleton, EmptyState, StatusChip } from "../../shared/ui/index.js";
 
 /**
  * `/banking/reconciliation` (T-1614 D1): one card per bank account with its bank name, last four digits, latest statement date, last
@@ -51,8 +43,8 @@ export function BankingReconciliationPage() {
         className="grid gap-4 md:grid-cols-2 xl:grid-cols-3"
         aria-busy="true"
       >
-        <Skeleton className="h-40 w-full" />
-        <Skeleton className="h-40 w-full" />
+        <CardSkeleton className="h-40" />
+        <CardSkeleton className="h-40" />
       </div>
     );
   if (query.error)

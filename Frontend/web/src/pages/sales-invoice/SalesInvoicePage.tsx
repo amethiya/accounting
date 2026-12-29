@@ -40,23 +40,7 @@ import { formatDate, formatDateTime } from '../../shared/lib/dates.js';
 import { formatMoney, formatPercent, formatQuantity, formatRate, isPositiveMoney, sumMoney } from '../../shared/lib/money.js';
 import { usePageCrumb } from '../../shared/lib/page-crumb.js';
 import { statusTone } from '../../shared/lib/status-tone.js';
-import {
-  Alert,
-  ApiErrorState,
-  Button,
-  Can,
-  DescriptionList,
-FreeGoods,
-  FadeIn,
-  LotList,
-  MoreActions,
-  PageContainer,
-  PageHeader,
-  PageSkeleton,
-  SectionCard,
-  StatusChip,
-  toast,
-} from '../../shared/ui/index.js';
+import { Alert, ApiErrorState, Button, Can, DescriptionList, FreeGoods, LotList, MoreActions, PageContainer, PageHeader, PageSkeleton, SectionCard, StatusChip, toast } from '../../shared/ui/index.js';
 import { useAiFill } from '../../widgets/ai-bill-fill/index.js';
 import { DocumentPaymentsPanel } from '../../widgets/document-payments-panel/index.js';
 import { RecordHistoryButton } from '../../widgets/record-history/index.js';
@@ -192,7 +176,7 @@ function ViewInvoice({ id }: { id: string }) {
   const shownNumber = arrival.number ?? doc.number;
 
   return (
-    <FadeIn>
+    <div>
     <PageContainer>
       <Link to={INVOICES_PATH} state={{ changedId: arrival.changedId ?? id }} className={`${BACK_CLASS} max-md:hidden`}>
         <ArrowLeft aria-hidden="true" className="h-4 w-4" />
@@ -258,7 +242,7 @@ function ViewInvoice({ id }: { id: string }) {
         ) : null}
       </div>
     </PageContainer>
-    </FadeIn>
+    </div>
   );
 }
 
@@ -476,40 +460,40 @@ function Details({ doc }: { doc: SalesDocumentDetail }) {
         <div className="overflow-x-auto">
         <table className={`${TABLE} ${hasCredits ? 'min-w-[68rem]' : 'min-w-[56rem]'}`}>
           <caption className="sr-only">{t('sales:invoice.lines.caption')}</caption>
-          <thead className="bg-header text-xs font-semibold text-header-foreground">
+          <thead className="bg-primary-subtle text-sm font-bold text-primary">
             <tr>
-              <th scope="col" className="w-10 px-3 py-2 text-center font-medium">
+              <th scope="col" className="w-10 px-3 py-2 text-center font-bold">
                 {t('sales:entry.grid.number')}
               </th>
-              <th scope="col" className="px-3 py-2 text-left font-medium">
+              <th scope="col" className="px-3 py-2 text-left font-bold">
                 {t('sales:entry.grid.item')}
               </th>
-              <th scope="col" className="px-3 py-2 text-left font-medium">
+              <th scope="col" className="px-3 py-2 text-left font-bold">
                 {t('sales:entry.grid.hsn')}
               </th>
-              <th scope="col" className="px-3 py-2 text-right font-medium">
+              <th scope="col" className="px-3 py-2 text-right font-bold">
                 {t('sales:entry.grid.quantity')}
               </th>
-              <th scope="col" className="px-3 py-2 text-right font-medium">
+              <th scope="col" className="px-3 py-2 text-right font-bold">
                 {t('sales:entry.grid.rate')}
               </th>
-              <th scope="col" className="px-3 py-2 text-right font-medium">
+              <th scope="col" className="px-3 py-2 text-right font-bold">
                 {t('sales:entry.grid.discount')}
               </th>
-              <th scope="col" className="px-3 py-2 text-right font-medium">
+              <th scope="col" className="px-3 py-2 text-right font-bold">
                 {t('sales:entry.grid.taxable')}
               </th>
-              <th scope="col" className="px-3 py-2 text-right font-medium">
+              <th scope="col" className="px-3 py-2 text-right font-bold">
                 {t('sales:entry.grid.gst')}
               </th>
-              <th scope="col" className="px-3 py-2 text-right font-medium">
+              <th scope="col" className="px-3 py-2 text-right font-bold">
                 {inter ? t('sales:totals.igst') : `${t('sales:totals.cgst')} + ${half}`}
               </th>
-              <th scope="col" className="px-3 py-2 text-right font-medium">
+              <th scope="col" className="px-3 py-2 text-right font-bold">
                 {t('sales:entry.grid.total')}
               </th>
               {hasCredits ? (
-                <th scope="col" className="px-3 py-2 text-right font-medium">
+                <th scope="col" className="px-3 py-2 text-right font-bold">
                   {t('sales:creditNote.invoice.credited')}
                 </th>
               ) : null}

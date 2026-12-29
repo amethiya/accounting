@@ -12,7 +12,7 @@ import { useModuleMutation, useModuleQuery } from '../../shared/hooks/useModuleD
 import { useFxTranslation } from '../../shared/i18n/index.js';
 import { formatDate, todayIso } from '../../shared/lib/dates.js';
 import { formatMoney } from '../../shared/lib/money.js';
-import { ApiErrorState, BackLink, Button, Can, DescriptionList, Drawer, PlainTable, ReasonAction, Form, SectionCard, Skeleton, StatusChip, VoucherLink, col, toast } from '../../shared/ui/index.js';
+import { ApiErrorState, BackLink, Button, Can, DescriptionList, Drawer, Form, PageSkeleton, PlainTable, ReasonAction, SectionCard, StatusChip, VoucherLink, col, toast } from '../../shared/ui/index.js';
 
 function PaymentForm({ doc: d, onDone }: { doc: FxDocumentDetail; onDone: () => void }) {
   const { t } = useFxTranslation();
@@ -76,7 +76,7 @@ export function FxDocumentPage() {
   const show = { pay: () => setPanel('pay'), shipping: () => setPanel('shipping') };
   if (query.isError) return <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('multicurrency:tab.documents')} />;
   const d = query.data;
-  if (!d) return <Skeleton className="h-64 w-full" />;
+  if (!d) return <PageSkeleton variant="detail" />;
   const isInvoice = d.kind === 'invoice';
   const live = d.state !== 'undone';
   const payLabel = t(isInvoice ? 'multicurrency:doc.pay' : 'multicurrency:doc.payOut');

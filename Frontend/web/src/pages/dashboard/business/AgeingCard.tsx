@@ -6,7 +6,7 @@ import type { DrillDownLinks } from './drillDown.js';
 import { useAppTranslation } from '../../../shared/i18n/index.js';
 import { formatDate } from '../../../shared/lib/dates.js';
 import { formatMoney, isPositiveMoney } from '../../../shared/lib/money.js';
-import { Button, Card, SegmentedControl, Skeleton } from '../../../shared/ui/index.js';
+import { Button, Card, CardSkeleton, SegmentedControl } from '../../../shared/ui/index.js';
 
 type Side = 'receivables' | 'payables';
 type Outstanding = NonNullable<BusinessSummaryView['receivables']>;
@@ -52,8 +52,8 @@ export function AgeingCard({ summary, isLoading, isError, onRetry, links }: Agei
   if (isLoading) {
     return (
       <Card className="flex flex-col gap-3 p-4">
-        <Skeleton className="h-5 w-40" />
-        <Skeleton className="h-40 w-full" />
+        <h3 className="text-base font-semibold text-text">{t('business.ageing.title')}</h3>
+        <CardSkeleton className="h-40" />
       </Card>
     );
   }

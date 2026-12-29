@@ -10,7 +10,7 @@ export interface SettingsFormProps<V extends object, B> extends Omit<FormProps<V
 /** One settings section: the shared `Form` in a card, with a single Save bar at the foot (T-4016 D2). */
 export function SettingsForm<V extends object, B>({ canEdit, saveLabel, ...form }: SettingsFormProps<V, B>) {
   return (
-    <Card className="max-w-3xl overflow-hidden">
+    <Card className="overflow-hidden">
       <Form
         {...form}
         className="gap-0"

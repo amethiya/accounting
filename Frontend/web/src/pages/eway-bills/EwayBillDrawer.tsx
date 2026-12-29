@@ -15,7 +15,7 @@ import { translateApiError, useGstTranslation } from '../../shared/i18n/index.js
 import { formatDate, todayIso } from '../../shared/lib/dates.js';
 import { saveBlob } from '../../shared/lib/download.js';
 import { formatMoney } from '../../shared/lib/money.js';
-import { Alert, ApiErrorState, Button, DescriptionList, Drawer, Form, Skeleton, toast } from '../../shared/ui/index.js';
+import { Alert, ApiErrorState, Button, CardSkeleton, DescriptionList, Drawer, Form, toast } from '../../shared/ui/index.js';
 
 function DetailsForm({ doc, setup, onDone }: { doc: EwayBillDetail; setup: EwaySetup; onDone: () => void }) {
   const { t } = useGstTranslation();
@@ -328,7 +328,7 @@ export function EwayBillDrawer({ documentId, setup, onClose }: { documentId: str
 
   let body;
   if (query.isError) body = <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('gst:eway.title')} />;
-  else if (!doc) body = <Skeleton className="h-64" />;
+  else if (!doc) body = <CardSkeleton className="h-64" />;
   else if (bill?.number)
     body = (
       <>

@@ -8,7 +8,7 @@ import { SignOffFigures, useInvalidateSignOffs, useSignOffChoices, useSignOffPre
 import { askSignOff } from '../../shared/api/signOffs.js';
 import { translateApiError, useAppTranslation } from '../../shared/i18n/index.js';
 import { todayIso } from '../../shared/lib/dates.js';
-import { Alert, Button, Combobox, Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, FormField, Input, RadioCards, Select, Skeleton, Textarea, toast } from '../../shared/ui/index.js';
+import { Alert, Button, CardSkeleton, Combobox, Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, FormField, Input, RadioCards, Select, Textarea, toast } from '../../shared/ui/index.js';
 
 export interface AskSignOffStart {
   company: { id: string; name: string } | null;
@@ -102,7 +102,7 @@ export function AskSignOffDialog({ start, firmId, onClose, onSent }: AskSignOffD
               <Select value={period} options={offered} disabled={send.isPending} onValueChange={setPicked} />
             </FormField>
           ) : null}
-          {period && preview.isPending ? <Skeleton className="h-32 w-full" /> : null}
+          {period && preview.isPending ? <CardSkeleton className="h-32" /> : null}
           {preview.isError ? <Alert tone="danger" title={translateApiError(preview.error)} /> : null}
           {preview.data ? (
             <section aria-label={t('signOff:ask.preview')} className="flex flex-col gap-2">

@@ -47,7 +47,7 @@ export function MobileNavSheet({ open, onOpenChange }: MobileNavSheetProps) {
             <X className="h-5 w-5" aria-hidden="true" />
           </SheetClose>
         </div>
-        <nav aria-label={t('nav.primaryLabel')} className="flex-1 overflow-y-auto p-2 pt-3">
+        <nav aria-label={t('nav.primaryLabel')} className="flex-1 overflow-y-auto scrollbar-none p-2 pt-3">
           <NavList onNavigate={() => onOpenChange(false)} />
         </nav>
         <div className="shrink-0 border-t border-sidebar-border p-2">

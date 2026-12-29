@@ -44,14 +44,14 @@ describe('GstStatusCard', () => {
 
   it('shows the overdue count and links to the late clients', async () => {
     renderCard(3);
-    expect(await screen.findByText('3')).toHaveClass('text-danger');
+    expect((await screen.findByText('3')).closest('.stat-card')).toHaveClass('stat-danger');
     expect(screen.getByText(/^5 clients still to file for /)).toBeInTheDocument();
     expect(screen.getByRole('link').getAttribute('href')).toMatch(/^\/practice\/gst\?period=\d{4}-\d{2}&status=overdue$/);
   });
 
   it('links to the whole board when nobody is late', async () => {
     renderCard(0);
-    expect(await screen.findByText('0')).not.toHaveClass('text-danger');
+    expect((await screen.findByText('0')).closest('.stat-card')).not.toHaveClass('stat-danger');
     expect(screen.getByRole('link').getAttribute('href')).toMatch(/^\/practice\/gst\?period=\d{4}-\d{2}$/);
   });
 });

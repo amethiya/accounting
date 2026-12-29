@@ -16,18 +16,7 @@ import { useAllPermissions } from '../../shared/hooks/useAllPermissions.js';
 import { useAppTranslation } from '../../shared/i18n/index.js';
 import { formatDate, isIsoDate, todayIso } from '../../shared/lib/dates.js';
 import { compareMoney, formatMoney, sumMoney } from '../../shared/lib/money.js';
-import {
-  Button,
-  Checkbox,
-  EmptyState,
-  Input,
-  Label,
-  SearchInput,
-  SegmentedControl,
-  Skeleton,
-  StatCard,
-  cn,
-} from '../../shared/ui/index.js';
+import { Button, Checkbox, EmptyState, Input, Label, SearchInput, SegmentedControl, StatCard, TableSkeleton, cn } from '../../shared/ui/index.js';
 import type { StatCardTone } from '../../shared/ui/index.js';
 import { RegisterTable, layoutRows } from '../../widgets/register-table/index.js';
 import type { RegisterColumn } from '../../widgets/register-table/index.js';
@@ -528,7 +517,7 @@ function OutstandingBody({ side }: { side: OutstandingSide }) {
       </div>
     );
   } else if (query.isLoading) {
-    body = <Skeleton className="h-40 w-full" />;
+    body = <TableSkeleton />;
   }
 
   return (

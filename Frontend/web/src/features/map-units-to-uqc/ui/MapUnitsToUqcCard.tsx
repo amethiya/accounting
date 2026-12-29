@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useSaveUnitMappings, useUnitMappings, useUqcCodes } from '../../../entities/gst/index.js';
 import { ApiError } from '../../../shared/api/client.js';
 import { enumLabel, translateApiError, useGstTranslation } from '../../../shared/i18n/index.js';
-import { Alert, ApiErrorState, Button, Combobox, EmptyState, SectionCard, Skeleton, StatusChip, toast } from '../../../shared/ui/index.js';
+import { Alert, ApiErrorState, Button, CardSkeleton, Combobox, EmptyState, SectionCard, StatusChip, toast } from '../../../shared/ui/index.js';
 
 const ROW = 'grid grid-cols-1 gap-2 px-1 py-3 sm:grid-cols-[8rem_8rem_minmax(0,1fr)_9rem] sm:items-center sm:gap-4';
 type Source = 'mapping' | 'code' | 'alias' | 'fallback';
@@ -66,7 +66,7 @@ export function MapUnitsToUqcCard({ canEdit }: { canEdit: boolean }) {
       }
     >
       {query.isPending ? (
-        <Skeleton className="h-24 w-full" />
+        <CardSkeleton className="h-24" />
       ) : query.isError ? (
         <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('gst:settings.units.title')} />
       ) : items.length === 0 ? (

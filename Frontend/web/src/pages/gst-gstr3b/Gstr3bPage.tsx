@@ -15,7 +15,7 @@ import { GstReturnActions, GstReturnStatusBar } from '../../features/transition-
 import { GstDriftBanner } from '../../features/view-gst-drift/index.js';
 import { htmlLang, useGstTranslation } from '../../shared/i18n/index.js';
 import { formatMoney, sumMoney } from '../../shared/lib/money.js';
-import { ApiErrorState, FadeIn, MoreActions, PageHeader, Skeleton } from '../../shared/ui/index.js';
+import { ApiErrorState, CardSkeleton, MoreActions, PageHeader, Skeleton } from '../../shared/ui/index.js';
 import { GstBooksCheck } from '../../widgets/gst-books-check/index.js';
 import { Gstr3bTables, NotClaimedPanel } from '../../widgets/gstr3b-tables/index.js';
 
@@ -74,7 +74,7 @@ export function Gstr3bPage() {
       <div className="flex flex-col gap-6">
         {header}
         <Skeleton className="h-12 w-full" />
-        <Skeleton className="h-64 w-full" />
+        <CardSkeleton className="h-64" />
       </div>
     );
   }
@@ -97,7 +97,7 @@ export function Gstr3bPage() {
       {notRegistered ? (
         <GstNotRegistered />
       ) : (
-        <FadeIn>
+        <div>
           <div className="flex flex-col gap-4">
             <GstReturnStatusBar returnType="gstr3b" period={period} />
             <GstDriftBanner returnType="gstr3b" period={period} />
@@ -107,8 +107,8 @@ export function Gstr3bPage() {
             ) : !view ? (
               <div className="flex flex-col gap-4" aria-busy="true">
                 <Skeleton className="h-16 w-full" />
-                <Skeleton className="h-64 w-full" />
-                <Skeleton className="h-64 w-full" />
+                <CardSkeleton className="h-64" />
+                <CardSkeleton className="h-64" />
               </div>
             ) : (
               <>
@@ -152,7 +152,7 @@ export function Gstr3bPage() {
               </>
             )}
           </div>
-        </FadeIn>
+        </div>
       )}
     </div>
   );

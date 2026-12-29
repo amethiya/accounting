@@ -10,7 +10,7 @@ import { approveSignOff, askSignOffChanges, cancelSignOff } from '../../shared/a
 import { translateApiError, useAppTranslation } from '../../shared/i18n/index.js';
 import { formatDate, formatDateTime } from '../../shared/lib/dates.js';
 import { usePageCrumb } from '../../shared/lib/page-crumb.js';
-import { Alert, ApiErrorState, Button, Checkbox, ConfirmDialog, PageHeader, ReasonDialog, SectionCard, Skeleton, toast } from '../../shared/ui/index.js';
+import { Alert, ApiErrorState, Button, CardSkeleton, Checkbox, ConfirmDialog, PageHeader, ReasonDialog, SectionCard, toast } from '../../shared/ui/index.js';
 
 export interface SignOffDetailProps {
   companyId: string;
@@ -52,7 +52,7 @@ export function SignOffDetail({ companyId, id, onSent }: SignOffDetailProps) {
     return (
       <>
         <PageHeader icon={Signature} title={t('signOff:title')} />
-        {query.isError ? <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('signOff:what')} /> : <Skeleton className="h-96 w-full" />}
+        {query.isError ? <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('signOff:what')} /> : <CardSkeleton className="h-96" />}
       </>
     );
   }

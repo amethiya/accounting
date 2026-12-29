@@ -6,26 +6,7 @@ import { useAddGroupAdjustment, useDeleteGroupAdjustment, useGroupAdjustments } 
 import { translateApiError, useGroupReportsTranslation } from '../../../shared/i18n/index.js';
 import { formatDate, isIsoDate } from '../../../shared/lib/dates.js';
 import { cellAmount, compareMoney, formatMoney, isPositiveMoney, sumMoney } from '../../../shared/lib/money.js';
-import {
-  Alert,
-  ApiErrorState,
-  Button,
-  Card,
-  Combobox,
-  ConfirmDialog,
-  EmptyState,
-  FormField,
-  FormGrid,
-  Input,
-  Skeleton,
-  Table,
-  TableBody,
-  TableCell,
-  TableColumn,
-  TableHeader,
-  TableRow,
-  toast,
-} from '../../../shared/ui/index.js';
+import { Alert, ApiErrorState, Button, Card, Combobox, ConfirmDialog, EmptyState, FormField, FormGrid, Input, Table, TableBody, TableCell, TableColumn, TableHeader, TableRow, TableSkeleton, toast } from '../../../shared/ui/index.js';
 
 const SIDES = ['debit', 'credit'] as const;
 interface Line {
@@ -42,7 +23,7 @@ export function GroupAdjustments({ groupId, defaultDate }: { groupId: string; de
   const query = useGroupAdjustments(groupId);
   const remove = useDeleteGroupAdjustment(groupId);
   const [deleting, setDeleting] = useState<string | null>(null);
-  if (query.isPending) return <Skeleton className="h-40 w-full" />;
+  if (query.isPending) return <TableSkeleton />;
   if (query.isError) return <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('groupReports:adjust.what')} />;
   const { accounts, adjustments } = query.data;
   return (

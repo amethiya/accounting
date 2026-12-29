@@ -6,26 +6,7 @@ import { useReminderDetail, useReminders } from '../../../entities/payment-track
 import { translateApiError, useAppTranslation } from '../../../shared/i18n/index.js';
 import { formatDate, formatDateTime } from '../../../shared/lib/dates.js';
 import { formatMoney } from '../../../shared/lib/money.js';
-import {
-  Alert,
-  Button,
-  EmptyState,
-  Sheet,
-  SheetBody,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle,
-  Skeleton,
-  StatusChip,
-  Table,
-  TableBody,
-  TableCell,
-  TableColumn,
-  TableFooter,
-  TableHeader,
-  TableRow,
-} from '../../../shared/ui/index.js';
+import { Alert, Button, CardSkeleton, EmptyState, Sheet, SheetBody, SheetContent, SheetDescription, SheetHeader, SheetTitle, Skeleton, StatusChip, Table, TableBody, TableCell, TableColumn, TableFooter, TableHeader, TableRow } from '../../../shared/ui/index.js';
 import type { StatusChipTone } from '../../../shared/ui/index.js';
 
 const TONE: Record<ReminderStatus, StatusChipTone> = { queued: 'info', sent: 'success', failed: 'danger' };
@@ -69,7 +50,7 @@ export function ReminderHistoryDrawer({ party, open, onOpenChange }: ReminderHis
                 {t('reminders.history.back')}
               </Button>
               {detail.isLoading ? (
-                <Skeleton className="h-48 w-full" />
+                <CardSkeleton className="h-48" />
               ) : detail.error ? (
                 <Alert tone="danger" title={translateApiError(detail.error)} />
               ) : detail.data ? (

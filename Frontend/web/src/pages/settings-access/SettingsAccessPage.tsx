@@ -12,16 +12,7 @@ import { useActingContext } from '../../shared/hooks/useActingContext.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { translateApiError, useAppTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
-import {
-  ApiErrorState,
-  Button,
-  EmptyState,
-  PageHeader,
-  Pagination,
-  SectionCard,
-  Skeleton,
-  StatusChip,
-} from '../../shared/ui/index.js';
+import { ApiErrorState, Button, CardSkeleton, EmptyState, PageHeader, Pagination, SectionCard, StatusChip } from '../../shared/ui/index.js';
 
 const ACCESS_PAGE_SIZE = 25;
 
@@ -67,8 +58,8 @@ export function SettingsAccessPage() {
 
       {query.isPending ? (
         <div className="flex flex-col gap-3" aria-busy="true">
-          <Skeleton className="h-36 w-full" />
-          <Skeleton className="h-36 w-full" />
+          <CardSkeleton className="h-36" />
+          <CardSkeleton className="h-36" />
         </div>
       ) : entries.length === 0 ? (
         <EmptyState title={t('practice:access.empty.title')} description={t('practice:access.empty.body')} />

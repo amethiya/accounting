@@ -12,7 +12,7 @@ import { EditValuationMethod } from '../../features/edit-valuation-method/index.
 import { ManageApprovalRules } from '../../features/manage-approval-rules/index.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { useInventoryTranslation, useSettingsTranslation } from '../../shared/i18n/index.js';
-import { ApiErrorState, FadeIn, PageHeader, ScrollTarget, Skeleton } from '../../shared/ui/index.js';
+import { ApiErrorState, CardSkeleton, PageHeader, ScrollTarget } from '../../shared/ui/index.js';
 
 /** Settings, Documents and defaults (T-0903 D5). */
 export function SettingsDocumentsPage() {
@@ -103,15 +103,14 @@ export function SettingsNumberingPage() {
       <PageHeader title={t('settings:numberSeries.title')} description={t('settings:numberSeries.description')} />
       {query.isPending ? (
         <div className="flex flex-col gap-3" aria-busy="true">
-          <Skeleton className="h-7 w-1/3" />
-          <Skeleton className="h-40 w-full" />
+          <CardSkeleton className="h-40" />
         </div>
       ) : query.isError ? (
         <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('settings:numberSeries.what')} />
       ) : (
-        <FadeIn>
+        <div>
           <EditNumberSeries data={query.data} canEdit={canEdit} />
-        </FadeIn>
+        </div>
       )}
     </div>
   );

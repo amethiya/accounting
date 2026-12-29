@@ -9,7 +9,7 @@ import { useActingContext } from '../../shared/hooks/useActingContext.js';
 import { useCompanyKey } from '../../shared/hooks/useCompanyKey.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { translateApiError, useAppTranslation } from '../../shared/i18n/index.js';
-import { Alert, ApiErrorState, Button, ConfirmDialog, EmptyState, PageHeader, SectionCard, Skeleton, StatusChip, toast } from '../../shared/ui/index.js';
+import { Alert, ApiErrorState, Button, CardSkeleton, ConfirmDialog, EmptyState, PageHeader, SectionCard, StatusChip, toast } from '../../shared/ui/index.js';
 
 /** Settings, Plan and billing (T-2203): this company's plan, what it uses, and its bills. */
 export function SettingsBillingPage() {
@@ -31,8 +31,7 @@ export function SettingsBillingPage() {
         <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('mine.load')} />
       ) : (
         <div className="flex flex-col gap-3" aria-busy="true">
-          <Skeleton className="h-7 w-1/3" />
-          <Skeleton className="h-40 w-full" />
+          <CardSkeleton className="h-40" />
         </div>
       )}
     </div>

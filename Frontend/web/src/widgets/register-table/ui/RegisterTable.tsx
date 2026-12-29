@@ -3,17 +3,7 @@ import { useMemo } from 'react';
 import type { ReactNode } from 'react';
 
 import { useAppTranslation } from '../../../shared/i18n/index.js';
-import {
-  Button,
-  DropdownMenu,
-  DropdownMenuCheckboxItem,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-  FadeIn,
-  Pagination,
-} from '../../../shared/ui/index.js';
+import { Button, DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '../../../shared/ui/index.js';
 import { ReportTable, formatReportCell } from '../../report-viewer/index.js';
 import type { ReportTableColumn, ReportTableRow } from '../../report-viewer/index.js';
 import { useHiddenColumns } from '../model/columnPrefs.js';
@@ -95,7 +85,7 @@ export function RegisterTable<T extends Record<string, unknown>>({
   );
 
   return (
-    <FadeIn className="flex flex-col gap-3" data-testid="register-table">
+    <div className="flex flex-col gap-3" data-testid="register-table">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="min-w-0 text-sm text-text-muted">{note}</p>
         {optional.length > 0 ? (
@@ -128,19 +118,12 @@ export function RegisterTable<T extends Record<string, unknown>>({
         ) : null}
       </div>
       <ReportTable<T>
+        pagination={{ ...paging, onPageChange, onPageSizeChange }}
         columns={visible}
         rows={tableRows}
         caption={caption}
         {...(rowClassName ? { rowClassName } : {})}
       />
-      <Pagination
-        page={paging.page}
-        pageSize={paging.pageSize}
-        total={paging.total}
-        totalPages={paging.totalPages}
-        onPageChange={onPageChange}
-        onPageSizeChange={onPageSizeChange}
-      />
-    </FadeIn>
+    </div>
   );
 }

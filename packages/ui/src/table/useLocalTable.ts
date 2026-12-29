@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 
-import type { TablePaginationConfig } from './DataTable.js';
 import type { FilterFields, FilterValues } from './filterFields.js';
+import type { TablePaginationConfig } from './Pagination.js';
 import type { SortState } from './sorting.js';
 import type { TableFilterConfig, TableSearchConfig } from './TableToolbar.js';
 

@@ -24,11 +24,6 @@ export interface UiText {
     previous: string;
     next: string;
     last: string;
-    /** The words on the buttons; the four above are what they are called aloud. */
-    firstShort: string;
-    previousShort: string;
-    nextShort: string;
-    lastShort: string;
     rowsPerPage: string;
     summary: (values: { from: number; to: number; total: number }) => string;
     pageOf: (values: { page: number; totalPages: number }) => string;

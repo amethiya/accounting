@@ -29,7 +29,7 @@ import { enumLabel, translateApiError, useBankingTranslation, useFieldErrorText 
 import { todayIso } from '../../../shared/lib/dates.js';
 import { newIdempotencyKey } from '../../../shared/lib/idempotency.js';
 import { compareMoney } from '../../../shared/lib/money.js';
-import { Alert, Button, DecimalField, Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, Input, Select, Skeleton, toast, SaveTip } from '../../../shared/ui/index.js';
+import { Alert, Button, CardSkeleton, DecimalField, Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, Input, SaveTip, Select, Skeleton, toast } from '../../../shared/ui/index.js';
 
 export interface RecordInvoiceReceiptDialogProps {
   open: boolean;
@@ -221,7 +221,7 @@ export function RecordInvoiceReceiptDialog({ open, onOpenChange, invoice, draft:
         {loading ? (
           <div className="flex flex-col gap-2" aria-busy="true">
             <Skeleton className="h-9 w-full" />
-            <Skeleton className="h-24 w-full" />
+            <CardSkeleton className="h-24" />
           </div>
         ) : (
           <div className="flex flex-col gap-4">

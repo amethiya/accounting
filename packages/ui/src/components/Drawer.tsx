@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 import { SheetOverlay } from './Sheet.js';
 import { cn } from '../lib/cn.js';
 import { POPUP_MOTION, SHEET_MOTION } from '../lib/motionClasses.js';
+import { InsideFrameContext } from '../lib/pageFrame.js';
 import { WindowRoot } from '../lib/WindowRoot.js';
 import { useUiText } from '../text/useUiText.js';
 
@@ -63,7 +64,7 @@ export function Drawer({ open, onOpenChange, title, description, size = 'md', pl
               <X aria-hidden="true" className="h-5 w-5" />
             </DialogPrimitive.Close>
           </div>
-          <div className="flex-1 overflow-y-auto px-4 pt-4 sm:px-6"><div className="pb-4">{children}</div></div>
+          <div className="flex-1 overflow-y-auto px-4 pt-4 sm:px-6"><div className="pb-4"><InsideFrameContext.Provider value>{children}</InsideFrameContext.Provider></div></div>
           {footer ? <div className="border-t border-border bg-surface-elevated sm:rounded-b-xl">{footer}</div> : null}
         </DialogPrimitive.Content>
       </DialogPrimitive.Portal>

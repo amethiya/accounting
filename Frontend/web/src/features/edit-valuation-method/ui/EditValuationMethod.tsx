@@ -6,21 +6,7 @@ import { useValuationMethods } from '../../../entities/stock/index.js';
 import { inventoryKeys, putValuationMethod } from '../../../shared/api/inventory.js';
 import { useCompanyKey } from '../../../shared/hooks/useCompanyKey.js';
 import { enumLabel, translateApiError, useInventoryTranslation } from '../../../shared/i18n/index.js';
-import {
-  Alert,
-  ApiErrorState,
-  ConfirmDialog,
-  Select,
-  Skeleton,
-  StatusChip,
-  Table,
-  TableBody,
-  TableCell,
-  TableColumn,
-  TableHeader,
-  TableRow,
-  toast,
-} from '../../../shared/ui/index.js';
+import { Alert, ApiErrorState, CardSkeleton, ConfirmDialog, Select, StatusChip, Table, TableBody, TableCell, TableColumn, TableHeader, TableRow, toast } from '../../../shared/ui/index.js';
 
 type Year = ValuationMethodsResponse['years'][number];
 
@@ -46,7 +32,7 @@ export function EditValuationMethod({ canEdit }: EditValuationMethodProps) {
   const [error, setError] = useState<string | null>(null);
 
   if (query.isPending) {
-    return <Skeleton className="h-40 w-full" />;
+    return <CardSkeleton className="h-40" />;
   }
   if (query.isError) {
     return <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('inventory:valuation.what')} />;

@@ -22,15 +22,7 @@ import { useAdminHome } from '../../entities/customer/index.js';
 import { getAnalyticsOverview, getAnalyticsTrends, getHealth, listPartnerOptions } from '../../shared/api/index.js';
 import { useSession } from '../../shared/hooks/useSession.js';
 import { translateApiError, useAppTranslation } from '../../shared/i18n/index.js';
-import {
-  Alert,
-  EmptyState,
-  PageContainer,
-  PageHeader,
-  SectionCard,
-  Skeleton,
-  StatusChip,
-} from '../../shared/ui/index.js';
+import { Alert, CardGridSkeleton, CardSkeleton, EmptyState, PageContainer, PageHeader, SectionCard, Skeleton, StatusChip } from '../../shared/ui/index.js';
 import { useVisibleNavSections } from '../../widgets/app-shell/index.js';
 
 type HealthKey = 'db' | 'redis' | 'parser';
@@ -99,14 +91,19 @@ export function PlatformOverviewPage() {
   }
 
   return (
-    <PageContainer width="wide">
+    <PageContainer>
       <PageHeader
         title={t('dashboard:title')}
         description={partnerScope ? partnerName ? t('dashboard:subtitlePartner', { name: partnerName }) : t('dashboard:subtitlePartnerFallback') : t('dashboard:subtitle')}
       />
 
       {home.isError ? <CardError error={home.error} onRetry={() => void home.refetch()} /> : null}
-      {home.isLoading ? <Skeleton className="h-40 w-full" /> : null}
+      {home.isLoading ? (
+        <>
+          <CardSkeleton className="h-40" />
+          <CardGridSkeleton />
+        </>
+      ) : null}
       {home.data ? <AttentionCard items={home.data.attention} /> : null}
       {home.data?.money ? <MoneyCards money={home.data.money} /> : null}
       {home.data ? <HomeCharts home={home.data} /> : null}

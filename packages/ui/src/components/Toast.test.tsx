@@ -25,6 +25,11 @@ describe('ToastProvider / toast', () => {
     }
   });
 
+  it('sits in the top right corner and lets clicks through when empty', () => {
+    renderWithText(<ToastProvider />);
+    expect(screen.getByRole('list')).toHaveClass('right-0', 'top-14', 'pointer-events-none');
+  });
+
   it('can be dismissed via the close button', async () => {
     renderWithText(<ToastProvider duration={60000} />);
     act(() => {

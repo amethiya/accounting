@@ -13,7 +13,7 @@ export function PlatformStaffPage() {
   const canView = usePermission('users.view');
   const isPartner = useSessionStore((s) => s.defaultScope?.scopeType === 'partner');
   return (
-    <PageContainer width="default">
+    <PageContainer>
       <PageHeader icon={Users} title={t('platform.title')} description={t('platform.description')} />
       {canView && !isPartner ? (
         <PeopleCard

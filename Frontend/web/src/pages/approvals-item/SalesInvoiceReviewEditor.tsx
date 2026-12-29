@@ -3,7 +3,7 @@ import { useState } from 'react';
 import type { ApprovalEditorProps } from './ManualVoucherEditor.js';
 import { useInvoice } from '../../entities/sales-document/index.js';
 import { useReviewTranslation } from '../../shared/i18n/index.js';
-import { ApiErrorState, Skeleton } from '../../shared/ui/index.js';
+import { ApiErrorState, CardSkeleton } from '../../shared/ui/index.js';
 import { SalesDocumentEntry } from '../../widgets/sales-document-entry/index.js';
 
 /**
@@ -19,8 +19,8 @@ export function SalesInvoiceReviewEditor({ item, companyId, onSaved, onCancel }:
   if (!doc.data) {
     return (
       <div className="flex flex-col gap-3" aria-busy="true">
-        <Skeleton className="h-24 w-full" />
-        <Skeleton className="h-48 w-full" />
+        <CardSkeleton className="h-24" />
+        <CardSkeleton className="h-48" />
       </div>
     );
   }

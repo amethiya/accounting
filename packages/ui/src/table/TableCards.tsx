@@ -29,7 +29,7 @@ export function TableLoadingCards({ cards = 8 }: { cards?: number }) {
   return (
     <ul className="flex flex-col gap-2">
       {Array.from({ length: cards }, (_, i) => (
-        <li key={i} className="rounded-md border border-border bg-surface p-4">
+        <li key={i} className="rounded-xl border border-primary-edge bg-surface p-4 shadow-tinted">
           <Skeleton className="mb-2 h-4 w-1/2" />
           <Skeleton className="h-3 w-1/3" />
         </li>
@@ -63,7 +63,7 @@ function TableCard<T>({ row, selection, selectionLabel, onOpen, actions, classNa
     <li
       {...(open ? { tabIndex: 0, onClick: open, onKeyDown: (event) => openOnKey(event, open) } : {})}
       className={cn(
-        'flex flex-col gap-2 rounded-md border border-border p-4',
+        'flex flex-col gap-2 rounded-xl border border-primary-edge p-4 shadow-tinted',
         selected ? 'bg-primary-subtle' : 'bg-surface',
         open && 'cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
         className,
@@ -99,7 +99,7 @@ function TableCard<T>({ row, selection, selectionLabel, onOpen, actions, classNa
             return (
               <div key={cell.id} className={cn('flex min-w-0 flex-col', mobile === 'wide' && 'col-span-2')}>
                 <dt className="text-xs text-text-muted">{columnName(cell.column)}</dt>
-                <dd className={cn('text-text', (kind === 'money' || kind === 'number') && 'tabular-nums')}>{show(cell)}</dd>
+                <dd className={cn('text-text', (kind === 'money' || kind === 'number') && 'tabular-nums', kind === 'money' && 'font-semibold')}>{show(cell)}</dd>
               </div>
             );
           })}
@@ -137,7 +137,7 @@ export function TableCards<T>({ rows, columns, selection, selectionConfig, onRow
           />
         </div>
       ) : null}
-      <ul className="flex flex-col gap-2">
+      <ul className="flex flex-col gap-3">
         {rows.map((row) => (
           <TableCard
             key={row.id}

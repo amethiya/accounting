@@ -31,7 +31,7 @@ import { enumLabel, stateName, translateApiError, usePurchaseTranslation } from 
 import { formatDate, formatDateTime } from '../../shared/lib/dates.js';
 import { formatMoney, formatPercent, formatQuantity, formatRate, sumMoney } from '../../shared/lib/money.js';
 import { usePageCrumb } from '../../shared/lib/page-crumb.js';
-import { Alert, ApiErrorState, Button, Can, DescriptionList, FreeGoods, FadeIn, LotList, MoreActions, PageContainer, PageHeader, PageSkeleton, SectionCard, StatusChip, toast } from '../../shared/ui/index.js';
+import { Alert, ApiErrorState, Button, Can, DescriptionList, FreeGoods, LotList, MoreActions, PageContainer, PageHeader, PageSkeleton, SectionCard, StatusChip, toast } from '../../shared/ui/index.js';
 import { DebitNoteEntry } from '../../widgets/debit-note-entry/index.js';
 import type { DebitNoteEntryOutcome } from '../../widgets/debit-note-entry/index.js';
 import { PurchaseAttachmentsPane } from '../../widgets/purchase-attachments/index.js';
@@ -133,7 +133,7 @@ export function PurchaseDebitNotePage() {
   const shownNumber = arrival.number ?? doc.number;
 
   return (
-    <FadeIn>
+    <div>
     <PageContainer>
       <Link to={DEBIT_NOTES_PATH} state={{ changedId: arrival.changedId ?? id }} className={`${BACK_CLASS} max-md:hidden`}>
         <ArrowLeft aria-hidden="true" className="h-4 w-4" />
@@ -196,7 +196,7 @@ export function PurchaseDebitNotePage() {
         </Can>
       </div>
     </PageContainer>
-    </FadeIn>
+    </div>
   );
 }
 
@@ -410,36 +410,36 @@ function Details({ doc }: { doc: PurchaseDocumentDetail }) {
         <div className="overflow-x-auto">
         <table className={`${TABLE} min-w-[56rem]`}>
           <caption className="sr-only">{t('purchase:debitNote.lines.caption')}</caption>
-          <thead className="bg-header text-xs font-semibold text-header-foreground">
+          <thead className="bg-primary-subtle text-sm font-bold text-primary">
             <tr>
-              <th scope="col" className="w-10 px-3 py-2 text-center font-medium">
+              <th scope="col" className="w-10 px-3 py-2 text-center font-bold">
                 {t('purchase:entry.grid.number')}
               </th>
-              <th scope="col" className="px-3 py-2 text-left font-medium">
+              <th scope="col" className="px-3 py-2 text-left font-bold">
                 {t('purchase:entry.grid.item')}
               </th>
-              <th scope="col" className="px-3 py-2 text-right font-medium">
+              <th scope="col" className="px-3 py-2 text-right font-bold">
                 {t('purchase:entry.grid.quantity')}
               </th>
-              <th scope="col" className="px-3 py-2 text-right font-medium">
+              <th scope="col" className="px-3 py-2 text-right font-bold">
                 {t('purchase:entry.grid.rate')}
               </th>
-              <th scope="col" className="px-3 py-2 text-right font-medium">
+              <th scope="col" className="px-3 py-2 text-right font-bold">
                 {t('purchase:entry.grid.taxable')}
               </th>
-              <th scope="col" className="px-3 py-2 text-right font-medium">
+              <th scope="col" className="px-3 py-2 text-right font-bold">
                 {t('purchase:entry.grid.gst')}
               </th>
-              <th scope="col" className="px-3 py-2 text-right font-medium">
+              <th scope="col" className="px-3 py-2 text-right font-bold">
                 {inter ? t('purchase:totals.igst') : `${t('purchase:totals.cgst')} + ${half}`}
               </th>
-              <th scope="col" className="px-3 py-2 text-left font-medium">
+              <th scope="col" className="px-3 py-2 text-left font-bold">
                 {t('purchase:debitNote.grid.itcReversed')}
               </th>
-              <th scope="col" className="px-3 py-2 text-left font-medium">
+              <th scope="col" className="px-3 py-2 text-left font-bold">
                 {t('purchase:entry.grid.rcm')}
               </th>
-              <th scope="col" className="px-3 py-2 text-right font-medium">
+              <th scope="col" className="px-3 py-2 text-right font-bold">
                 {t('purchase:entry.grid.total')}
               </th>
             </tr>

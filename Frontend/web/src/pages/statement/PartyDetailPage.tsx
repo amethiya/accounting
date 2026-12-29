@@ -21,19 +21,7 @@ import { useStatementTranslation } from '../../shared/i18n/index.js';
 import { formatCount } from '../../shared/lib/format-count.js';
 import { formatMoney } from '../../shared/lib/money.js';
 import { usePageCrumb } from '../../shared/lib/page-crumb.js';
-import {
-  Alert,
-  ApiErrorState,
-  Badge,
-  BREAKPOINTS,
-  Button,
-  EmptyState,
-  Skeleton,
-  StatCard,
-  TabNav,
-  TabNavItem,
-  useMediaQuery,
-} from '../../shared/ui/index.js';
+import { Alert, ApiErrorState, BREAKPOINTS, Badge, Button, PageSkeleton, EmptyState, StatCard, TabNav, TabNavItem, useMediaQuery } from '../../shared/ui/index.js';
 import type { SortState } from '../../shared/ui/index.js';
 import { StatementReviewTable } from '../../widgets/statement-review-table/index.js';
 import { StatementTxnDetailPanel } from '../../widgets/statement-txn-detail-panel/index.js';
@@ -224,9 +212,7 @@ export function PartyDetailPage() {
   if (query.isLoading) {
     return (
       <div className="flex flex-col gap-3">
-        <Skeleton className="h-7 w-1/3" />
-        <Skeleton className="h-4 w-1/2" />
-        <Skeleton className="h-40 w-full" />
+        <PageSkeleton variant="figures" />
       </div>
     );
   }

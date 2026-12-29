@@ -23,7 +23,7 @@ export function TasksLayout() {
   ].filter((tab) => tab.show);
 
   return (
-    <PageContainer width="wide">
+    <PageContainer>
       <PageHeader
         title={page.title}
         description={page.description}

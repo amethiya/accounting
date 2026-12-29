@@ -6,7 +6,7 @@ import { reviewDocumentRoute } from '../../entities/review-item/index.js';
 import { useCashPlanTranslation } from '../../shared/i18n/index.js';
 import { formatDate } from '../../shared/lib/dates.js';
 import { formatMoney } from '../../shared/lib/money.js';
-import { Pagination, PlainTable, SectionCard, SegmentedControl, StatusChip, col } from '../../shared/ui/index.js';
+import { PlainTable, SectionCard, SegmentedControl, StatusChip, col } from '../../shared/ui/index.js';
 
 /** Where an entry comes from; an amount added by hand is on this page already. */
 function sourceRoute(e: CashEntryView): string | null {
@@ -53,6 +53,17 @@ export function CashEntries({ entries }: { entries: readonly CashEntryView[] }) 
           rows={rows.slice((current - 1) * pageSize, current * pageSize)}
           getRowId={(r) => `${r.refId}-${r.date}-${r.amount}`}
           emptyTitle={t('cashPlan:entries.empty')}
+          pagination={{
+            page: current,
+            pageSize,
+            total: rows.length,
+            totalPages,
+            onPageChange: setPage,
+            onPageSizeChange: (size) => {
+              setPageSize(size);
+              setPage(1);
+            },
+          }}
           onRowClick={(r) => {
             const to = sourceRoute(r);
             if (to) navigate(to);
@@ -77,19 +88,6 @@ export function CashEntries({ entries }: { entries: readonly CashEntryView[] }) 
             col('amount', t('cashPlan:entries.amount'), (r) => formatMoney(r.amount), { kind: 'money' }),
           ]}
         />
-        {rows.length > 0 ? (
-          <Pagination
-            page={current}
-            pageSize={pageSize}
-            total={rows.length}
-            totalPages={totalPages}
-            onPageChange={setPage}
-            onPageSizeChange={(size) => {
-              setPageSize(size);
-              setPage(1);
-            }}
-          />
-        ) : null}
       </div>
     </SectionCard>
   );

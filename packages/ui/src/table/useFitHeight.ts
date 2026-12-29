@@ -22,7 +22,7 @@ export function useFitHeight(active: boolean): { ref: RefObject<HTMLDivElement>;
     window.addEventListener('resize', fit);
     const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(fit);
     // What sits above the table (figures, filter tags) changes its top edge.
-    const around = ref.current?.parentElement?.parentElement;
+    const around = ref.current?.parentElement?.parentElement?.parentElement;
     if (observer && around) observer.observe(around);
     return () => {
       window.removeEventListener('resize', fit);

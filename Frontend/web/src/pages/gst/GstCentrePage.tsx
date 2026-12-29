@@ -6,7 +6,7 @@ import { formatGstPeriod } from '../../entities/gst/index.js';
 import { ApiError } from '../../shared/api/client.js';
 import { usePermission } from '../../shared/hooks/usePermission.js';
 import { htmlLang, useGstTranslation } from '../../shared/i18n/index.js';
-import { ApiErrorState, Button, EmptyState, FadeIn, PageHeader, Skeleton } from '../../shared/ui/index.js';
+import { ApiErrorState, Button, CardSkeleton, EmptyState, PageHeader, Skeleton } from '../../shared/ui/index.js';
 import { GstReadinessChecklist } from '../../widgets/gst-readiness-checklist/index.js';
 import { GstReturnCards, GstSectionStrip } from '../../widgets/gst-return-cards/index.js';
 import { GstReturnsCalendar } from '../../widgets/gst-returns-calendar/index.js';
@@ -15,8 +15,8 @@ function PageSkeleton() {
   return (
     <div className="flex flex-col gap-4" aria-busy="true">
       <Skeleton className="h-16 w-full" />
-      <Skeleton className="h-48 w-full" />
-      <Skeleton className="h-48 w-full" />
+      <CardSkeleton className="h-48" />
+      <CardSkeleton className="h-48" />
     </div>
   );
 }
@@ -93,7 +93,7 @@ export function GstCentrePage() {
           }
         />
       ) : (
-        <FadeIn>
+        <div>
           <div className="flex flex-col gap-6">
             {summary.isError ? (
               <ApiErrorState error={summary.error} onRetry={() => void summary.refetch()} what={t('gst:what')} />
@@ -104,7 +104,7 @@ export function GstCentrePage() {
             <GstReadinessChecklist readiness={readiness.data} />
             {summary.data ? <GstSectionStrip summary={summary.data} period={period} /> : null}
           </div>
-        </FadeIn>
+        </div>
       )}
     </div>
   );

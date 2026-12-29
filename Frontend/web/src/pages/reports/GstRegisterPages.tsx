@@ -8,7 +8,7 @@ import { ReportGate } from './ReportGate.js';
 import { useRegisterRange } from './useRegisterRange.js';
 import { useGstPaymentRegister, useItcRegister, useRcmRegister } from '../../entities/report/index.js';
 import { useAppTranslation } from '../../shared/i18n/index.js';
-import { EmptyState, FadeIn } from '../../shared/ui/index.js';
+import { EmptyState } from '../../shared/ui/index.js';
 import { DrillLink, RegisterChoiceFilter } from '../../widgets/register-table/index.js';
 import { ReportTable } from '../../widgets/report-viewer/index.js';
 import type { ReportTableColumn, ReportTableRow } from '../../widgets/report-viewer/index.js';
@@ -73,10 +73,10 @@ function RcmRegisterBody() {
         data.rows.length === 0 ? (
           <EmptyState title={t('gstRegisters.rcm.empty')} description={t('gstRegisters.rcm.emptyBody')} />
         ) : (
-          <FadeIn className="flex flex-col gap-3">
+          <div className="flex flex-col gap-3">
             <p className="text-sm text-text-muted">{t('gstRegisters.rcm.hint')}</p>
             <ReportTable<InwardLine> caption={t('items.rcm_register.title')} columns={columns} rows={inwardRows(data.rows, data.totals)} />
-          </FadeIn>
+          </div>
         )
       ) : null}
     </RegisterFrame>
@@ -122,10 +122,10 @@ function ItcRegisterBody() {
         data.rows.length === 0 ? (
           <EmptyState title={t('gstRegisters.itc.empty')} description={t('registers.empty.body')} />
         ) : (
-          <FadeIn className="flex flex-col gap-3">
+          <div className="flex flex-col gap-3">
             <p className="text-sm text-text-muted">{t('gstRegisters.itc.hint')}</p>
             <ReportTable<InwardLine> caption={t('items.itc_register.title')} columns={columns} rows={inwardRows(data.rows, data.totals)} />
-          </FadeIn>
+          </div>
         )
       ) : null}
     </RegisterFrame>
@@ -175,7 +175,7 @@ function GstPaymentRegisterBody() {
         data.rows.length === 0 && Number(data.opening) === 0 ? (
           <EmptyState title={t('gstRegisters.payments.empty')} description={t('gstRegisters.payments.emptyBody')} />
         ) : (
-          <FadeIn className="flex flex-col gap-3">
+          <div className="flex flex-col gap-3">
             <p className="text-sm text-text-muted">{t('gstRegisters.payments.hint')}</p>
             <ReportTable<PaymentLine>
               caption={t('items.gst_payment_register.title')}
@@ -186,7 +186,7 @@ function GstPaymentRegisterBody() {
                 { id: 'closing', kind: 'total', data: { ...data.totals, balance: data.closing } },
               ]}
             />
-          </FadeIn>
+          </div>
         )
       ) : null}
     </RegisterFrame>

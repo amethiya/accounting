@@ -37,7 +37,7 @@ export function NotificationsPage() {
   }, [target, open, setParams]);
 
   return (
-    <PageContainer width="narrow">
+    <PageContainer>
       <PageHeader
         title={t('title')}
         description={t('description')}

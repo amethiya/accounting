@@ -8,20 +8,7 @@ import { enumLabel, useAccountingTranslation } from '../../../shared/i18n/index.
 import { formatDate, formatDateTime } from '../../../shared/lib/dates.js';
 import { formatMoney, isPositiveMoney } from '../../../shared/lib/money.js';
 import { statusTone } from '../../../shared/lib/status-tone.js';
-import {
-  ApiErrorState,
-  Button,
-  cn,
-  EmptyState,
-  Skeleton,
-  StatusChip,
-  Table,
-  TableBody,
-  TableCell,
-  TableColumn,
-  TableHeader,
-  TableRow,
-} from '../../../shared/ui/index.js';
+import { ApiErrorState, Button, EmptyState, Skeleton, StatusChip, Table, TableBody, TableCell, TableColumn, TableHeader, TableRow, TableSkeleton, cn } from '../../../shared/ui/index.js';
 import type { StatusChipTone } from '../../../shared/ui/index.js';
 
 // posted and voided follow the voucher tones (design system section 7); an edit is informational, a reversal needs attention.
@@ -57,7 +44,7 @@ export function VoucherHistory({ voucherId, stacked = false }: { voucherId: stri
       <div className="flex flex-col gap-2" aria-busy="true">
         <Skeleton className="h-14 w-full" />
         <Skeleton className="h-14 w-full" />
-        <Skeleton className="h-40 w-full" />
+        <TableSkeleton />
       </div>
     );
   }

@@ -12,21 +12,7 @@ import { useModuleMutation, useModuleQuery } from '../../shared/hooks/useModuleD
 import { translateApiError, useNoticesTranslation } from '../../shared/i18n/index.js';
 import { formatDate, todayIso } from '../../shared/lib/dates.js';
 import { formatMoney } from '../../shared/lib/money.js';
-import {
-  Alert,
-  ApiErrorState,
-  Button,
-  Can,
-  ConfirmDialog,
-  DescriptionList,
-  Drawer,
-  PageContainer,
-  PageHeader,
-  Form,
-  SectionCard,
-  Skeleton,
-  toast,
-} from '../../shared/ui/index.js';
+import { Alert, ApiErrorState, Button, Can, ConfirmDialog, DescriptionList, Drawer, Form, PageContainer, PageHeader, PageSkeleton, SectionCard, toast } from '../../shared/ui/index.js';
 
 type Panel = 'edit' | 'reply' | 'close' | null;
 
@@ -49,11 +35,11 @@ export function NoticePage() {
 
   if (query.isError) return <ApiErrorState error={query.error} onRetry={() => void query.refetch()} what={t('notices:what')} />;
   const n = query.data;
-  if (!n) return <Skeleton className="h-64 w-full" />;
+  if (!n) return <PageSkeleton variant="detail" />;
   const closed = n.status === 'closed';
 
   return (
-    <PageContainer width="wide">
+    <PageContainer>
       <Link to="/notices" className="inline-flex items-center gap-1 text-sm text-primary hover:underline">
         <ArrowLeft aria-hidden="true" className="h-4 w-4" />
         {t('notices:detail.back')}

@@ -947,7 +947,7 @@ function ExpenseEntryForm({
 
       <SectionCard title={t('expenses:entry.section.lines')} description={t('expenses:entry.section.linesHint')} className="overflow-hidden" bodyClassName="p-0 [container-type:inline-size]">
         <div role="table" aria-label={t('expenses:entry.grid.label')} className="flex flex-col" onKeyDown={onGridKeyDown}>
-          <div role="row" className={`hidden gap-2 rounded-t-md bg-header px-3 py-2 text-sm font-semibold text-header-foreground [@container_(min-width:62rem)]:grid ${COLUMNS}`}>
+          <div role="row" className={`hidden gap-2 rounded-t-md bg-primary-subtle px-3 py-2 text-sm font-bold text-primary [@container_(min-width:62rem)]:grid ${COLUMNS}`}>
             <span role="columnheader" className="text-center">
               {t('expenses:entry.grid.number')}
             </span>

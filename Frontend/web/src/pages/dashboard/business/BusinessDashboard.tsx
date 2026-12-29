@@ -13,7 +13,7 @@ import { useBusinessSummary } from '../../../entities/dashboard/index.js';
 import { ChooseCardsButton } from '../../../features/choose-dashboard-cards/index.js';
 import { useAppTranslation } from '../../../shared/i18n/index.js';
 import { formatDate } from '../../../shared/lib/dates.js';
-import { Skeleton } from '../../../shared/ui/index.js';
+import { CardSkeleton } from '../../../shared/ui/index.js';
 import { BusinessNoteCard } from '../../../widgets/ai-business-note/index.js';
 import { DashboardCards } from '../../../widgets/dashboard-charts/index.js';
 import { NoticesCard, SmallSuppliersCard, TaxDeductedCard } from '../WatchCards.js';
@@ -100,8 +100,6 @@ export function BusinessDashboard({ showTiles = true }: { showTiles?: boolean })
           isLoading={summary.isLoading}
           isError={summary.isError}
           onRetry={() => void summary.refetch()}
-          links={links}
-          locale={locale}
         />
       ) : null}
       <BusinessNoteCard />
@@ -110,7 +108,7 @@ export function BusinessDashboard({ showTiles = true }: { showTiles?: boolean })
         period={period}
         cards={{
           trend: showTrend ? (
-            <Suspense fallback={<Skeleton className="h-80 w-full lg:col-span-2" />}>
+            <Suspense fallback={<CardSkeleton className="h-80 lg:col-span-2" />}>
               <TrendCard links={links} locale={locale} />
             </Suspense>
           ) : null,
@@ -125,7 +123,7 @@ export function BusinessDashboard({ showTiles = true }: { showTiles?: boolean })
           ),
           topLists: <TopListsCard period={period} />,
           expenses: (
-            <Suspense fallback={<Skeleton className="h-80 w-full" />}>
+            <Suspense fallback={<CardSkeleton className="h-80" />}>
               <ExpenseAnalysisCard period={period} locale={locale} />
             </Suspense>
           ),

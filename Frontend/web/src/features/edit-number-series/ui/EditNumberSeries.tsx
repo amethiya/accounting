@@ -256,7 +256,7 @@ export function EditNumberSeries({ data, canEdit }: EditNumberSeriesProps) {
   const flashOf = (id: string) => (flash?.id === id ? flash.phase : null);
 
   return (
-    <div className="flex max-w-4xl flex-col gap-6">
+    <div className="flex flex-col gap-6">
       <SectionCard
         title={t('settings:numberSeries.templates.heading')}
         description={t('settings:numberSeries.templates.description')}
