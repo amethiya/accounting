@@ -48,6 +48,14 @@ function headerVars(colors: Record<string, string>, mode: ThemeMode): Record<str
   };
 }
 
+/** The second colour of a ready-made combination: the logo tile and the edge of the open menu entry. A brand without one shows no edge. */
+function accentVars(brand: Brand): Record<string, string> {
+  return {
+    '--color-accent': brand.accent?.color ?? 'transparent',
+    '--color-accent-foreground': brand.accent?.foreground ?? 'transparent',
+  };
+}
+
 /**
  * Brand JSON → CSS custom properties. This is the hinge of the white-label system:
  * a value changed in one JSON file lands here, becomes a CSS variable on :root, and
@@ -64,7 +72,7 @@ export function generateCssVars(brand: Brand, mode: ThemeMode = 'light'): Record
   for (const [token, value] of Object.entries(colorsForMode(brand, mode))) {
     vars[colorVarName(token)] = value;
   }
-  return { ...vars, ...headerVars(colorsForMode(brand, mode), mode) };
+  return { ...vars, ...headerVars(colorsForMode(brand, mode), mode), ...accentVars(brand) };
 }
 
 /** Serialise to a `:root { … }` block — used by PDF templates and server-rendered HTML.

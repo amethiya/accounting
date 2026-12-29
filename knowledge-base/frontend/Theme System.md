@@ -52,3 +52,7 @@ Both portals gained sidebar and chart tokens (light and dark), a bundled Inter f
 ## Step 40 redesign (2026-10-25)
 
 Both portals gained sidebar and chart tokens (light and dark), a bundled Inter font and a shared component kit in `packages/ui`; the written contract is `docs/design-system.md`. `Frontend/admin` now renders **light and dark** with a mode switch, superseding the "admin is light-only" statements above. As-built record: `docs/features/ui-design-system/v2.md`. Used by: [[Permission-Aware UI]] (nav gating kept), [[i18n and Motion]].
+
+## Each person's own colours (T-7003, 2026-12-29)
+
+The profile menu, Colours, offers the brand's own look and ten ready-made combinations (`COLOR_COMBINATIONS` in `packages/theme/src/palette.ts`), in both portals and both modes. The choice is kept in the browser. Emails, PDFs, the website and the phone app follow the brand.

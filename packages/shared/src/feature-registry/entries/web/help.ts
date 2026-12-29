@@ -109,6 +109,41 @@ export const helpEntries: FeatureEntry[] = [
     },
   }),
   webEntry({
+    id: 'web.help.colors',
+    kind: 'action',
+    category: 'help',
+    route: '/?change=colors',
+    mode: 'any',
+    allOf: [],
+    en: {
+      title: 'Colours',
+      description: 'Choose the colours of your own screen from ten calm combinations, in light and dark.',
+      synonyms: ['change colour', 'change color', 'change theme', 'theme colour', 'colour combination', 'screen colours', 'app colours', 'look of the app'],
+      keywords: ['appearance', 'navy', 'grey', 'palette'],
+      guide: {
+        steps: [
+          'Open the menu with your name at the top right and choose Colours.',
+          'Press a combination. The screen changes at once, so try a few.',
+          'Press Done. To go back, open Colours again and press Standard.',
+        ],
+        tips: ['Only your own screen changes, on this browser. Other people and printed papers keep their look.', 'Light and Dark are in the same menu and work with every combination.'],
+      },
+    },
+    hi: {
+      title: 'रंग',
+      description: 'दस शांत मेलों में से अपनी स्क्रीन के रंग चुनें, हल्के और गहरे दोनों रूप में।',
+      synonyms: ['रंग बदलें', 'थीम बदलें', 'स्क्रीन का रंग', 'rang badle', 'ऐप का रूप'],
+      guide: {
+        steps: [
+          'ऊपर दाईं ओर अपने नाम वाला मेन्यू खोलें और रंग चुनें।',
+          'कोई मेल दबाएँ। स्क्रीन तुरंत बदलती है, इसलिए कुछ आज़माकर देखें।',
+          'हो गया दबाएँ। वापस जाने के लिए रंग फिर खोलें और सामान्य दबाएँ।',
+        ],
+        tips: ['केवल आपकी अपनी स्क्रीन इस ब्राउज़र पर बदलती है। दूसरे लोगों की स्क्रीन और छपे काग़ज़ वैसे ही रहते हैं।', 'हल्का और गहरा रूप उसी मेन्यू में है और हर मेल के साथ चलता है।'],
+      },
+    },
+  }),
+  webEntry({
     id: 'web.help.two_step',
     kind: 'action',
     category: 'help',

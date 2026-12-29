@@ -239,7 +239,26 @@
     "allFeatures": "All features",
     "contactSupport": "Contact support",
     "changePassword": "Change password",
-    "twoStep": "Two-step sign-in"
+    "twoStep": "Two-step sign-in",
+    "colors": {
+      "title": "Colours",
+      "description": "Choose the colours of your screen. They change at once and are remembered on this browser. Printed papers keep the business’s own look.",
+      "choices": "Colour combinations",
+      "done": "Done",
+      "names": {
+        "standard": "Standard",
+        "navyBrass": "Bank navy and brass",
+        "steelSilver": "Steel blue and silver",
+        "charcoalIce": "Charcoal and ice blue",
+        "tealSand": "Deep teal and sand",
+        "prussianSky": "Prussian blue and sky",
+        "burgundyStone": "Burgundy and stone",
+        "indigoMist": "Dusk indigo and mist",
+        "espressoChampagne": "Espresso and champagne",
+        "harbourCopper": "Harbour blue and copper",
+        "plumPearl": "Smoky plum and pearl"
+      }
+    }
   },
   "settings": {
     "title": "Settings",

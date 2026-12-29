@@ -19,6 +19,7 @@ import {
   signalI18nReady,
 } from './app/theme/loadRuntimeBrand.js';
 import { initI18n } from './shared/i18n/index.js';
+import { useColorChoiceStore } from './shared/model/color-choice.store.js';
 import { syncSystemPreferenceListener } from './shared/model/theme-mode.store.js';
 import '@fontsource-variable/figtree';
 import '@fontsource-variable/inter';
@@ -38,6 +39,8 @@ const host = brandHost();
 const installed = initialRuntimeBrand(host);
 setInstalledBrand(installed);
 applyBrandVisuals(installed);
+// T-7003: someone chose other colours; the page changes in place.
+useColorChoiceStore.subscribe(() => applyBrandVisuals(getInstalledBrand() ?? installed));
 syncSystemPreferenceListener();
 
 const root = createRoot(rootElement);

@@ -33,10 +33,10 @@ describe('assertBrand', () => {
 });
 
 describe('generateCssVars — light mode', () => {
-  it('emits one CSS variable per colour token, plus radius, font and the title band, for light mode by default', () => {
+  it('emits one CSS variable per colour token, plus radius, font and the title band and second colour, for light mode by default', () => {
     assertBrand(fixtureBrand, 'fixture');
     const vars = generateCssVars(fixtureBrand);
-    expect(Object.keys(vars)).toHaveLength(COLOR_TOKENS.length + 2 + 8);
+    expect(Object.keys(vars)).toHaveLength(COLOR_TOKENS.length + 2 + 8 + 2);
     expect(vars['--color-primary']).toBe('#123456');
     expect(vars['--color-surface-muted']).toBe('#E8E8E8');
     expect(vars['--radius']).toBe('6px');

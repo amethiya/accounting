@@ -1,7 +1,8 @@
-import { ChevronDown, KeyRound, LayoutGrid, LogOut, ShieldCheck } from 'lucide-react';
+import { ChevronDown, KeyRound, LayoutGrid, LogOut, Palette, ShieldCheck } from 'lucide-react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 
 import { ChangePasswordDialog } from '../../features/change-password/index.js';
+import { ColorsSheet } from '../../features/switch-colors/index.js';
 import { LanguageMenuItems } from '../../features/switch-language/index.js';
 import { ThemeModeMenuItems } from '../../features/switch-theme-mode/index.js';
 import { TwoStepDialog } from '../../features/two-step-sign-in/index.js';
@@ -38,10 +39,10 @@ export function UserMenu() {
   const { t } = useAppTranslation('shell');
   const role = defaultScope ? t(`userMenu.roles.${defaultScope.scopeType}`) : null;
 
-  // The feature search opens these with `?change=password` and `?change=two-step`.
+  // The feature search opens these with `?change=password`, `?change=two-step` and `?change=colors`.
   const [params, setParams] = useSearchParams();
   const change = params.get('change');
-  const setChange = (what: 'password' | 'two-step' | null) =>
+  const setChange = (what: 'password' | 'two-step' | 'colors' | null) =>
     setParams(
       (now) => {
         const next = new URLSearchParams(now);
@@ -105,6 +106,10 @@ export function UserMenu() {
         <LanguageMenuItems />
         <DropdownMenuSeparator />
         <ThemeModeMenuItems />
+        <DropdownMenuItem onSelect={() => setChange('colors')}>
+          <Palette className="h-4 w-4" aria-hidden="true" />
+          {t('userMenu.colors.title')}
+        </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem onSelect={() => void navigate('/features')}>
           <LayoutGrid className="h-4 w-4" aria-hidden="true" />
@@ -119,6 +124,7 @@ export function UserMenu() {
     </DropdownMenu>
     {change === 'password' ? <ChangePasswordDialog open onOpenChange={() => setChange(null)} /> : null}
     {change === 'two-step' ? <TwoStepDialog onClose={() => setChange(null)} /> : null}
+    {change === 'colors' ? <ColorsSheet onClose={() => setChange(null)} /> : null}
     </>
   );
 }

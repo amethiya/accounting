@@ -20,6 +20,7 @@ import {
   signalI18nReady,
 } from './app/theme/loadRuntimeBrand.js';
 import { initI18n } from './shared/i18n/index.js';
+import { useColorChoiceStore } from './shared/model/color-choice.store.js';
 import { syncSystemPreferenceListener } from './shared/model/theme-mode.store.js';
 import { ToastProvider } from './shared/ui/index.js';
 
@@ -46,6 +47,8 @@ const host = brandHost();
 const installed = initialRuntimeBrand(host);
 setInstalledBrand(installed);
 applyBrandVisuals(installed);
+// T-7003: someone chose other colours; the page changes in place.
+useColorChoiceStore.subscribe(() => applyBrandVisuals(getInstalledBrand() ?? installed));
 // Re-sync the OS-preference listener now that the module graph (and therefore the
 // theme-mode store) has loaded — covers the default 'system' preference on first
 // load, and every subsequent reload.

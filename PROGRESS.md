@@ -39,6 +39,7 @@ Full history: `docs/progress-history.md` · Ticket-level events: `docs/build-log
 - M14 Item groups, second unit, free goods, barcodes and labels, packing material, value method per item and stock counting, T-6601 to T-6607: built with tests 2026-12-26 (migrations 0160 to 0165), tried in a browser, awaiting review.
 - Special business items of the requirements brief, T-6801 to T-6803: a trading account for each line of business (M63), share trading accounts (M61), market yard trading (M62); each off until turned on under Settings, Features; built with tests 2026-12-26 (migrations 0180 to 0182), not looked at in a browser, awaiting review. Pending: an accountant's check of the share holding periods and of GST on yard commission. As built: `docs/features/{trading-accounts,share-accounts,market-yard}/v2.md`.
 - T-6701 to T-6709 Requirements brief, GST and reports: fund flow, fast and slow stock, late payment interest, three GST registers, GST on advances, e-way bill details and file, TCS on the invoice, TDS and TCS card, ticker; built with tests 2026-12-26 (migrations 0170 to 0173), not looked at in a browser, awaiting review. Pending: a CA's check of `docs/open-questions.md` 11 to 14 and a first e-way bill file tried on the portal.
+- T-7003 Each person chooses the colours of their screen, ten combinations, web and admin portals: built with tests 2026-12-29 (no migration), tried in a browser, awaiting review.
 
 ## In progress
 - M16 Alerts and email copies, step 26 (T-2601): built, no reviewer verdict yet. Real email waits for a mail provider.

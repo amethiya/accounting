@@ -162,6 +162,28 @@ test.describe('My choices', () => {
     await expect.poll(background).toBe(light);
   });
 
+  test('choose other colours, keep them after a reload, and go back', async ({ page }) => {
+    await page.goto('/');
+    const colour = () => page.locator('html').evaluate((html) => getComputedStyle(html).getPropertyValue('--color-primary'));
+    const choose = async (name: string) => {
+      await page.getByRole('button', { name: /^Account menu/ }).click();
+      await page.getByRole('menuitem', { name: 'Colours' }).click();
+      const window = page.getByRole('dialog');
+      await expect(window.getByRole('group', { name: 'Colour combinations' }).getByRole('button')).toHaveCount(11);
+      await press(window, name);
+      await press(window, 'Done');
+      await expect(window).toBeHidden();
+    };
+    const standard = await colour();
+    await choose('Bank navy and brass');
+    expect(await colour()).not.toBe(standard);
+    const navy = await colour();
+    await page.reload();
+    await expect.poll(colour).toBe(navy);
+    await choose('Standard');
+    await expect.poll(colour).toBe(standard);
+  });
+
   test('change my name in my profile', async ({ page }) => {
     await page.goto('/');
     await page.getByRole('button', { name: /^Account menu/ }).click();

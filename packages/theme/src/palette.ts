@@ -23,6 +23,25 @@ export const THEME_COLORS = [
   { id: 'graphite', value: '#3F4A56' },
 ] as const;
 
+/**
+ * Ready-made combinations a person can choose for their own screen: the main colour, a quiet second colour, the menu,
+ * and what the main and second colour become in dark mode. Picked by the PO on 2026-12-29 (T-7003). The ids are saved in people's browsers.
+ */
+export const COLOR_COMBINATIONS = [
+  { id: 'navyBrass', main: '#1F3A5F', second: '#C2A15C', menu: '#14263F', darkMain: '#8FB0DA', darkSecond: '#C2A15C' },
+  { id: 'steelSilver', main: '#456785', second: '#BCC8D3', menu: '#22313F', darkMain: '#9DBAD6', darkSecond: '#6D757E' },
+  { id: 'charcoalIce', main: '#3A4652', second: '#9DB9CF', menu: '#1E252C', darkMain: '#A9BCCD', darkSecond: '#5D6D7B' },
+  { id: 'tealSand', main: '#2A5F5D', second: '#CDB78A', menu: '#173836', darkMain: '#7FBDB8', darkSecond: '#CDB78A' },
+  { id: 'prussianSky', main: '#1D4E74', second: '#A5C4DB', menu: '#112F47', darkMain: '#84B4DA', darkSecond: '#617382' },
+  { id: 'burgundyStone', main: '#68303D', second: '#C9B8A5', menu: '#331A21', darkMain: '#D9A0AB', darkSecond: '#746D66' },
+  { id: 'indigoMist', main: '#454B78', second: '#B7BCD9', menu: '#242845', darkMain: '#AAB0E0', darkSecond: '#6B6F81' },
+  { id: 'espressoChampagne', main: '#5C483A', second: '#D3BF9F', menu: '#2E241D', darkMain: '#D2B595', darkSecond: '#797063' },
+  { id: 'harbourCopper', main: '#2C566B', second: '#C0906F', menu: '#17303D', darkMain: '#86B6CC', darkSecond: '#C0906F' },
+  { id: 'plumPearl', main: '#594A63', second: '#CBC1D1', menu: '#2C2432', darkMain: '#C3AED0', darkSecond: '#75717D' },
+] as const;
+
+export type ColorCombination = (typeof COLOR_COMBINATIONS)[number];
+
 interface Oklch {
   l: number;
   c: number;
@@ -174,6 +193,57 @@ export function withThemeColor<T extends Pick<Brand, 'colors' | 'darkColors'>>(b
       ring: darkPrimary,
       sidebarActiveForeground: WHITE,
       chart1: darkPrimary,
+    },
+  };
+}
+
+const BLACK = '#000000';
+/** A mark on a chart must stand out this much from the card (WCAG, graphics). */
+const VISIBLE = 3;
+
+const channels = (hex: string) => [1, 3, 5].map((at) => Number.parseInt(hex.slice(at, at + 2), 16)) as [number, number, number];
+
+/** `amount` of 0 is `from`, 1 is `to`. */
+function mix(from: string, to: string, amount: number): string {
+  const end = channels(to);
+  return `#${channels(from)
+    .map((v, i) => Math.round(v + ((end[i] ?? v) - v) * amount).toString(16).padStart(2, '0'))
+    .join('')}`.toUpperCase();
+}
+
+/** The same brand (name, logo, status colours, font) in a ready-made combination. */
+export function withColorCombination<T extends Pick<Brand, 'colors' | 'darkColors' | 'accent'>>(brand: T, combination: ColorCombination): T {
+  const { main, second, menu, darkMain, darkSecond } = combination;
+  const base = withThemeColor(brand, main);
+  const dark = base.darkColors;
+
+  let chart2: string = second;
+  while (contrastRatio(chart2, WHITE) < VISIBLE) chart2 = mix(chart2, BLACK, 0.03);
+  const darkTint = mix(dark.surface, darkMain, 0.17);
+
+  return {
+    ...base,
+    accent: { color: second, foreground: mix(menu, BLACK, 0.45) },
+    colors: {
+      ...base.colors,
+      sidebar: menu,
+      sidebarForeground: mix(menu, WHITE, 0.93),
+      sidebarMuted: mix(menu, WHITE, 0.66),
+      sidebarHover: mix(menu, WHITE, 0.07),
+      sidebarActive: mix(menu, WHITE, 0.14),
+      sidebarBorder: mix(menu, WHITE, 0.1),
+      chart2,
+    },
+    darkColors: {
+      ...dark,
+      primary: darkMain,
+      primaryHover: mix(darkMain, WHITE, 0.2),
+      primaryForeground: mix(menu, BLACK, 0.4),
+      primarySubtle: darkTint,
+      ring: darkMain,
+      sidebarActive: darkTint,
+      chart1: darkMain,
+      chart2: darkSecond,
     },
   };
 }
